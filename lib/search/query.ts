@@ -110,7 +110,21 @@ const HEADING = [0, 2, 7, 10];
 const TRAIL = [0, 1, 3, 5];
 const TEXT = [0, 0.4, 1.2, 2];
 
-function score(p: Prepared, terms: string[], key: string): number {
+// Points when an entry holds the query exactly as typed (`--br-scale`, `data-theme="dark"`): its
+// words alone are common (`br` starts `brand`), so the page that documents the name must win
+const EXACT_HEADING = 16;
+const EXACT_TEXT = 12;
+
+/**
+ * The query as typed (folded, runs of spaces collapsed) when it holds punctuation that splits it
+ * into words, as an identifier does; empty for plain words or a query under four characters
+ */
+function exactPhrase(query: string): string {
+  const phrase = fold(query.trim()).replace(/\s+/g, ' ');
+  return phrase.length >= 4 && /[^a-z0-9\u00C0-\u024F ]/.test(phrase) ? phrase : '';
+}
+
+function score(p: Prepared, terms: string[], key: string, exact = ''): number {
   const isPage = p.entry.path.length === 0;
   // A heading entry shares its page's name; the page itself should rank above its headings on that match
   const pageWeight = isPage ? 1 : 0.5;
@@ -127,6 +141,10 @@ function score(p: Prepared, terms: string[], key: string): number {
   }
   if (isPage && key === p.pageKey) total += 20;
   else if (!isPage && key === p.headingKey) total += 8;
+  if (exact) {
+    if (p.heading.folded.includes(exact)) total += EXACT_HEADING;
+    else if (p.text.folded.includes(exact)) total += EXACT_TEXT;
+  }
   return total * (p.entry.weight ?? 1);
 }
 
@@ -206,9 +224,10 @@ export function search(index: PreparedIndex, query: string, { limit = 30, perPag
   const terms = queryTerms(query);
   if (terms.length === 0) return [];
   const key = terms.join('');
+  const exact = exactPhrase(query);
 
   const scored = index.entries
-    .map((p, order) => ({ p, order, score: score(p, terms, key) }))
+    .map((p, order) => ({ p, order, score: score(p, terms, key, exact) }))
     .filter((s) => s.score > 0)
     // Ties keep the sidebar order: pages before their own headings, headings top to bottom
     .sort((a, b) => b.score - a.score || a.order - b.order);
