@@ -144,21 +144,28 @@ A section ignores the pointer, so a click on an icon or a unit focuses the field
 
 ```tsx demo
 const [query, setQuery] = useState('');
+const inputRef = useRef<HTMLInputElement>(null);
+
+function clear() {
+  setQuery('');
+  inputRef.current?.focus();
+}
 
 return (
   <Input
+    ref={inputRef}
     aria-label="Search"
     placeholder="Type to search"
     value={query}
     onChange={event => setQuery(event.target.value)}
     endSection={query ? (
-      <Button type="button" xs ghost secondary onClick={() => setQuery('')}>Clear</Button>
+      <Button type="button" xs ghost secondary onClick={clear}>Clear</Button>
     ) : null}
   />
 );
 ```
 
-The `<input>` stays the same node when a section appears or goes away, so the field keeps focus and its text. With a section, the wrapper becomes the box the sections sit in: `className`, `wFit` and the other width props, and the sizing part of `style` (width, margin, flex) go to the wrapper, and `ref` and the other attributes stay on the `<input>`. An invalid field shows the alert icon just inside an end section. [Field](/docs/form-components/field) passes `startSection` and `endSection` to the Input it renders.
+The `<input>` stays the same node when a section appears or goes away, so the field keeps focus and its text. A button that removes itself, like Clear here, takes the focus with it, so its click handler moves focus back to the field. With a section, the wrapper becomes the box the sections sit in: `className`, `wFit` and the other width props, and the sizing part of `style` (width, margin, flex) go to the wrapper, and `ref` and the other attributes stay on the `<input>`. An invalid field shows the alert icon just inside an end section. [Field](/docs/form-components/field) passes `startSection` and `endSection` to the Input it renders.
 
 ## Customizing
 
