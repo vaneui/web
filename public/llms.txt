@@ -27,9 +27,9 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Core Concepts](https://vaneui.com/docs/getting-started/core-concepts.md): How VaneUI's boolean props API works in React: one prop per category, how props become Tailwind CSS classes and CSS variables, and where custom classes fit.
 - [Usage Basics](https://vaneui.com/docs/getting-started/usage-basics.md): Core VaneUI patterns in React: boolean size and appearance props, layout components, responsive visibility, typography, icons, images and overlays.
 - [Next.js](https://vaneui.com/docs/getting-started/nextjs.md): Set up VaneUI in a Next.js App Router project: add the Tailwind CSS v4 imports, render ThemeProvider in the root layout, and add dark mode without a flash.
-- [Vite](https://vaneui.com/docs/getting-started/vite.md): Set up VaneUI in a Vite React project: add the Tailwind CSS v4 plugin and the CSS imports, wrap the app in ThemeProvider, add dark mode without a flash, and link with React Router.
+- [Vite](https://vaneui.com/docs/getting-started/vite.md): Set up VaneUI in a Vite React project: the Tailwind CSS v4 plugin and CSS imports, ThemeProvider, dark mode without a flash, and links with React Router.
 - [AI Assistants](https://vaneui.com/docs/getting-started/ai-assistants.md): Connect Claude Code, Cursor or VS Code to the VaneUI MCP server, or point any AI assistant at llms.txt and Markdown docs, so it writes correct React props.
-- [Markdown Rendering](https://vaneui.com/docs/getting-started/markdown.md): Render Markdown as VaneUI components with @vaneui/md: use Md in server and client components, place components with vaneui fences, restyle each element, and handle untrusted content.
+- [Markdown Rendering](https://vaneui.com/docs/getting-started/markdown.md): Render Markdown as VaneUI components with @vaneui/md: Md in server and client components, vaneui fences, a style per element, and untrusted content.
 
 ## Basic Components
 
@@ -47,7 +47,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Progress](https://vaneui.com/docs/basic-components/progress.md): Progress is a role="progressbar" bar for a task such as an upload or a setup step: a fill that grows with value, or a sliding fill when the length is unknown.
 - [Avatar](https://vaneui.com/docs/basic-components/avatar.md): Avatar is a picture of a person or a team: an image, the initials of the name when there is none, or a person icon. AvatarGroup overlaps several in one row.
 - [Breadcrumb](https://vaneui.com/docs/basic-components/breadcrumb.md): Breadcrumb shows where a page sits in the site: a labelled nav with an ordered list of links that ends at the current page, marked with aria-current.
-- [Skeleton](https://vaneui.com/docs/basic-components/skeleton.md): The skeleton prop shows any component as a loading placeholder in its own layout, and on a container reaches everything inside. Skeleton is a plain box for custom areas.
+- [Skeleton](https://vaneui.com/docs/basic-components/skeleton.md): The skeleton prop shows any component as a loading placeholder in its own layout, and on a container everything inside. Skeleton is a box for custom areas.
 
 ## Form Components
 
@@ -80,15 +80,15 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Col](https://vaneui.com/docs/layout-components/col.md): React Col component for Tailwind CSS v4: a vertical flex column with a gap and no padding, for content inside a Row, Card or Section. See when to use Stack.
 - [Stack](https://vaneui.com/docs/layout-components/stack.md): React Stack component for Tailwind CSS v4: a padded, wrapping column or row with even gaps, set by boolean props. See when to use Col, Row or Card instead.
 - [Card](https://vaneui.com/docs/layout-components/card.md): Card is a container that groups related content with consistent styling. It can contain text, images, and other components.
-- [Grid](https://vaneui.com/docs/layout-components/grid.md): Responsive equal-width column layouts. Grid2 through Grid6 render two to six columns that reduce on smaller screens; they share one API and differ only in column count.
+- [Grid](https://vaneui.com/docs/layout-components/grid.md): Grid2 through Grid6 render two to six equal-width columns that reduce on smaller screens. They share one API and differ only in column count.
 - [Divider](https://vaneui.com/docs/layout-components/divider.md): Renders a thin line to separate content and create a clear visual hierarchy. Dividers can be used to group related items in lists and layouts.
 - [Img](https://vaneui.com/docs/layout-components/img.md): Displays images with VaneUI styling support including sizes, shapes, borders, shadows, and object-fit options.
-- [Table](https://vaneui.com/docs/layout-components/table.md): Renders semantic table markup with Table, Thead, Tbody, Tfoot, Tr, Th, Td, and Caption. The size prop cascades from the table to every cell, and a cell or row can override it.
+- [Table](https://vaneui.com/docs/layout-components/table.md): Table renders semantic table markup with Thead, Tbody, Tfoot, Tr, Th, Td and Caption. The size prop reaches every cell, and a row or cell can override it.
 
 ## Overlay Components
 
 - [Overlay](https://vaneui.com/docs/overlay-components/overlay.md): A fullscreen backdrop overlay for creating modal backgrounds, loading screens, and lightbox effects. Renders via portal with click-to-close and optional blur.
-- [Modal](https://vaneui.com/docs/overlay-components/modal.md): Modal is an accessible dialog with focus trapping, scroll lock, and keyboard navigation. Renders its portal backdrop with role="dialog" and aria-modal="true".
+- [Modal](https://vaneui.com/docs/overlay-components/modal.md): Modal is an accessible dialog with focus trapping, scroll lock and keyboard navigation, rendered in a portal with role="dialog" and aria-modal="true".
 - [Popup](https://vaneui.com/docs/overlay-components/popup.md): A floating element anchored to a trigger element using CSS Anchor Positioning. Supports 12 placement options, width matching, and click-outside dismissal.
 - [Menu](https://vaneui.com/docs/overlay-components/menu.md): A dropdown menu triggered by a button with full keyboard navigation. Contains MenuItem, Divider, and MenuLabel subcomponents.
 - [Tooltip](https://vaneui.com/docs/overlay-components/tooltip.md): A short ink label that describes its trigger on hover and keyboard focus. Comes in sizes xs to xl and takes Popup props directly.
@@ -101,7 +101,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [ThemeDefaults](https://vaneui.com/docs/customization/theme-defaults.md): Set app-wide default props with ThemeProvider themeDefaults, such as a filled VaneUI Button everywhere, and see how defaults merge with component props.
 - [ExtraClasses](https://vaneui.com/docs/customization/extra-classes.md): Attach your own Tailwind CSS classes to VaneUI components when a boolean prop is active, with ThemeProvider extraClasses: hover effects, animations, sizes.
 - [CSS Variables](https://vaneui.com/docs/customization/css-variables.md): Change VaneUI colors and sizing with CSS custom properties: the three-tier variable system, color groups, and global or scoped overrides, no component edits.
-- [Dark Mode](https://vaneui.com/docs/customization/dark-mode.md): Enable dark mode with data-theme="dark" on html or a wrapper, keep light regions with data-theme="light", and change colors in both schemes with light-dark().
+- [Dark Mode](https://vaneui.com/docs/customization/dark-mode.md): Use data-theme="dark" on html or a wrapper for dark mode, data-theme="light" for light regions, and light-dark() for colors in both schemes.
 - [Customizing Styles](https://vaneui.com/docs/customization/customizing-styles.md): Override VaneUI React component styles with Tailwind CSS classes in className: which properties win, when a CSS variable or a prop fits better, and pitfalls.
 - [Variant Inheritance](https://vaneui.com/docs/customization/variant-inheritance.md): Which VaneUI React components paint their own colors and which inherit them from a parent, why explicit props win, and how inheritAppearance works.
 

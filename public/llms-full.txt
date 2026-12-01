@@ -857,7 +857,7 @@ import { Button } from '@vaneui/ui';
 
 # Vite
 
-> Set up VaneUI in a Vite React project: add the Tailwind CSS v4 plugin and the CSS imports, wrap the app in ThemeProvider, add dark mode without a flash, and link with React Router.
+> Set up VaneUI in a Vite React project: the Tailwind CSS v4 plugin and CSS imports, ThemeProvider, dark mode without a flash, and links with React Router.
 
 Source: https://vaneui.com/docs/getting-started/vite
 
@@ -1086,7 +1086,7 @@ The [Core Concepts](/docs/getting-started/core-concepts) page explains why the p
 
 # Markdown Rendering
 
-> Render Markdown as VaneUI components with @vaneui/md: use Md in server and client components, place components with vaneui fences, restyle each element, and handle untrusted content.
+> Render Markdown as VaneUI components with @vaneui/md: Md in server and client components, vaneui fences, a style per element, and untrusted content.
 
 Source: https://vaneui.com/docs/getting-started/markdown
 
@@ -3931,7 +3931,7 @@ The size prop on Breadcrumb sets the text, the separator and the gap between ite
 
 ## Appearances
 
-An appearance on Breadcrumb colors the links and the current page. The default `secondary` keeps the trail quieter than the page title under it.
+An appearance on Breadcrumb colors the links. The current page keeps the strong text color and the separators the tertiary one in every appearance. The default `secondary` keeps the trail quieter than the page title under it. With `primary`, the links take the strong text color too, so they look like the current page until the pointer is over one.
 
 ```tsx demo
 <Col>
@@ -4043,7 +4043,7 @@ Layout and utility props (Cursor, Focus Visible, Transition, Whitespace) are lis
 
 # Skeleton
 
-> The skeleton prop shows any component as a loading placeholder in its own layout, and on a container reaches everything inside. Skeleton is a plain box for custom areas.
+> The skeleton prop shows any component as a loading placeholder in its own layout, and on a container everything inside. Skeleton is a box for custom areas.
 
 Source: https://vaneui.com/docs/basic-components/skeleton
 
@@ -4060,8 +4060,8 @@ const photo = "/puppy.webp";
 `skeleton` on a [Card](/docs/layout-components/card) reaches everything inside it. Text turns into bars, one per line and as long as the line. Buttons, badges, fields and avatars turn into solid shapes of their own size and corners. The Card keeps its surface and border, so the page reads before the data arrives.
 
 ```tsx demo
-<Row tabletStack itemsStart>
-  <Card skeleton className="w-80">
+<Row flexWrap itemsStart>
+  <Card skeleton className="w-80 max-w-full">
     <Row>
       <Avatar src={photo} name="Biscuit"/>
       <Col noGap>
@@ -4075,7 +4075,7 @@ const photo = "/puppy.webp";
       <Button filled>Follow</Button>
     </Row>
   </Card>
-  <Card className="w-80">
+  <Card className="w-80 max-w-full">
     <Row>
       <Avatar src={photo} name="Biscuit"/>
       <Col noGap>
@@ -4106,7 +4106,7 @@ return (
       <Checkbox checked={loading} onChange={() => setLoading(!loading)}/>
       Loading
     </Label>
-    <Card skeleton={loading} className="w-80">
+    <Card skeleton={loading} className="w-80 max-w-full">
       <Row>
         <Avatar src={user ? photo : undefined} name={user?.name}/>
         <Col noGap>
@@ -4127,7 +4127,7 @@ For a bar closer to the loaded length, pass placeholder text of about that lengt
 A text with nothing in it yet draws one bar 12 characters long and one line tall, at the text's own size. An empty Button, Badge, Chip, Code, Kbd or Mark takes the room of a 6-character label, at its usual height. This covers a Text, Title, Link, ListItem, Blockquote, table cell, NavLink, MenuItem or BreadcrumbItem whose data is still `undefined`:
 
 ```tsx demo
-<Card skeleton className="w-80">
+<Card skeleton className="w-80 max-w-full">
   <Row>
     <Avatar/>
     <Col noGap>
@@ -4788,21 +4788,28 @@ A section ignores the pointer, so a click on an icon or a unit focuses the field
 
 ```tsx demo
 const [query, setQuery] = useState('');
+const inputRef = useRef<HTMLInputElement>(null);
+
+function clear() {
+  setQuery('');
+  inputRef.current?.focus();
+}
 
 return (
   <Input
+    ref={inputRef}
     aria-label="Search"
     placeholder="Type to search"
     value={query}
     onChange={event => setQuery(event.target.value)}
     endSection={query ? (
-      <Button type="button" xs ghost secondary onClick={() => setQuery('')}>Clear</Button>
+      <Button type="button" xs ghost secondary onClick={clear}>Clear</Button>
     ) : null}
   />
 );
 ```
 
-The `<input>` stays the same node when a section appears or goes away, so the field keeps focus and its text. With a section, the wrapper becomes the box the sections sit in: `className`, `wFit` and the other width props, and the sizing part of `style` (width, margin, flex) go to the wrapper, and `ref` and the other attributes stay on the `<input>`. An invalid field shows the alert icon just inside an end section. [Field](/docs/form-components/field) passes `startSection` and `endSection` to the Input it renders.
+The `<input>` stays the same node when a section appears or goes away, so the field keeps focus and its text. A button that removes itself, like Clear here, takes the focus with it, so its click handler moves focus back to the field. With a section, the wrapper becomes the box the sections sit in: `className`, `wFit` and the other width props, and the sizing part of `style` (width, margin, flex) go to the wrapper, and `ref` and the other attributes stay on the `<input>`. An invalid field shows the alert icon just inside an end section. [Field](/docs/form-components/field) passes `startSection` and `endSection` to the Input it renders.
 
 ## Customizing
 
@@ -5124,8 +5131,8 @@ Set app-wide Checkbox defaults with `ThemeProvider`'s `themeDefaults` and tune t
   themeDefaults={{ checkbox: { input: { lg: true } } }}
   extraClasses={{ checkbox: { input: { primary: 'checked:bg-blue-600 checked:border-blue-600' } } }}
 >
-  <Label row itemsCenter htmlFor="terms">
-    <Checkbox id="terms"/>
+  <Label row itemsCenter htmlFor="terms-themed">
+    <Checkbox id="terms-themed"/>
     I agree to the terms
   </Label>
 </ThemeProvider>
@@ -6018,7 +6025,7 @@ No. Select is a native `<select>`: typing jumps to the first option that starts 
 
 ### How do I make a Select narrower?
 
-Pass the width in `className`, for example `className="w-48"`. Select is `wFull` by default, and `className` and the width props go to the wrapper that holds the field and its chevron, so the chevron stays at the field's edge. `style` goes to the `<select>` itself, so a width set there narrows the field while the chevron stays at the far edge of the full-width wrapper.
+Pass the width in `className`, for example `className="w-48"`. Select is `wFull` by default, and `className` and the width props go to the wrapper that holds the field and its chevron, so the chevron stays at the field's edge. Since `@vaneui/ui` 1.8.0 the sizing part of `style` (width, margin, flex) goes to that wrapper too, so `style={{ width: 200 }}` narrows the field and keeps the chevron with it. The rest of `style` stays on the `<select>`.
 
 ### How do I clear a Select back to its placeholder?
 
@@ -6844,7 +6851,7 @@ Text renders a `<p>`, and a paragraph cannot hold another paragraph or a block e
 
 ### Why doesn't `truncate` cut off my text?
 
-Text is `wFit` by default, so its box grows with the text and there is nothing to cut. Add `wFull`, as in [Truncate and line clamp](#truncate-and-line-clamp), so the box takes the width of its parent. Inside a Row, the flex item that holds the Text, such as a Col, also needs `className="min-w-0"`, because a flex item does not shrink below its content otherwise.
+Text is `wFit` by default, so its box grows with the text and there is nothing to cut. Add `wFull`, as in [Truncate and line clamp](#truncate-and-line-clamp), so the box takes the width of its parent. Inside a Row, the flex item that holds the Text, such as a Col, also needs `className="min-w-0"`, because a flex item does not shrink below its content otherwise. A Stack wraps its children by default (`flexWrap`), and a wrapping column sizes each child to its content instead of to the Stack's width, so a Text inside it, or inside a Col in it, never gets narrower than its text. Use a Col in place of the Stack, or add `flexNoWrap` to the Stack.
 
 ### Should I give Text an `href` or use Link?
 
@@ -7217,11 +7224,10 @@ SectionTitle is left-aligned by default. Use `textCenter`, `textRight`, or `text
 
 ## Custom HTML tag
 
-Override the rendered tag with the `tag` prop when the visual style of SectionTitle is wanted but a different semantic level is required.
+Override the rendered tag with the `tag` prop when the visual style of SectionTitle is wanted but a different semantic level is required. Keep one `<h1>` per page, the one [PageTitle](/docs/typography-components/page-title) renders.
 
 ```tsx demo
 <Col>
-  <SectionTitle tag="h1">Rendered as h1</SectionTitle>
   <SectionTitle>Rendered as h2 (default)</SectionTitle>
   <SectionTitle tag="h3">Rendered as h3</SectionTitle>
   <SectionTitle tag="h4">Rendered as h4</SectionTitle>
@@ -7444,11 +7450,10 @@ Title is left-aligned by default. Use `textCenter`, `textRight`, or `textJustify
 
 ## Custom HTML tag
 
-Override the rendered tag with the `tag` prop when the visual style of Title is wanted but a different semantic level is required.
+Override the rendered tag with the `tag` prop when the visual style of Title is wanted but a different semantic level is required. Keep one `<h1>` per page, the one [PageTitle](/docs/typography-components/page-title) renders.
 
 ```tsx demo
 <Col>
-  <Title tag="h1">Rendered as h1</Title>
   <Title tag="h2">Rendered as h2</Title>
   <Title>Rendered as h3 (default)</Title>
   <Title tag="h4">Rendered as h4</Title>
@@ -10031,7 +10036,7 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible
 
 # Grid
 
-> Responsive equal-width column layouts. Grid2 through Grid6 render two to six columns that reduce on smaller screens; they share one API and differ only in column count.
+> Grid2 through Grid6 render two to six equal-width columns that reduce on smaller screens. They share one API and differ only in column count.
 
 Source: https://vaneui.com/docs/layout-components/grid
 
@@ -10722,7 +10727,7 @@ Layout and utility props (Border, Display, Focus Visible, Height, Hide, Items, J
 
 # Table
 
-> Renders semantic table markup with Table, Thead, Tbody, Tfoot, Tr, Th, Td, and Caption. The size prop cascades from the table to every cell, and a cell or row can override it.
+> Table renders semantic table markup with Thead, Tbody, Tfoot, Tr, Th, Td and Caption. The size prop reaches every cell, and a row or cell can override it.
 
 Source: https://vaneui.com/docs/layout-components/table
 
@@ -11306,7 +11311,7 @@ Layout and utility props (Blur, Display, Height, Hide, Items, Justify, Overflow,
 
 # Modal
 
-> Modal is an accessible dialog with focus trapping, scroll lock, and keyboard navigation. Renders its portal backdrop with role="dialog" and aria-modal="true".
+> Modal is an accessible dialog with focus trapping, scroll lock and keyboard navigation, rendered in a portal with role="dialog" and aria-modal="true".
 
 Source: https://vaneui.com/docs/overlay-components/modal
 
@@ -14196,7 +14201,7 @@ To customize sizing globally, override the computed variables in your CSS:
 
 # Dark Mode
 
-> Enable dark mode with data-theme="dark" on html or a wrapper, keep light regions with data-theme="light", and change colors in both schemes with light-dark().
+> Use data-theme="dark" on html or a wrapper for dark mode, data-theme="light" for light regions, and light-dark() for colors in both schemes.
 
 Source: https://vaneui.com/docs/customization/dark-mode
 
