@@ -19,11 +19,7 @@ sets application-wide defaults, extra classes and theme overrides.
 
 Defaults keep JSX short: Button is `sm` + `primary` + `rounded` + `outline`; Card is `md` + `primary` + `rounded` + `outline`; Text is `md` + `inheritAppearance` + `outline`; Row is `md` + `sharp` + `outline`.
 
-Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem, Text, Title,
-SectionTitle and PageTitle render an `<a>` when given `href`; Link always does. Button,
-IconButton, NavLink, MenuItem, Link and the form controls show a keyboard focus-visible outline
-by default. Badge, Code, Card, Row, Col and Stack add it when given `href`, and Chip also when
-it has `onClick` or `tag="button"`. `noFocusVisible` opts out.
+Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem, BreadcrumbItem, Text, Title, SectionTitle and PageTitle render an `<a>` when given `href`; Link always does. Button, IconButton, NavLink, MenuItem, BreadcrumbItem, Link and the form controls show a keyboard focus-visible outline by default. Badge, Code, Card, Row, Col and Stack add it when given `href`, and Chip also when it has `onClick` or `tag="button"`. `noFocusVisible` opts out.
 
 ## Getting Started
 
