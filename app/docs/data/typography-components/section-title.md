@@ -130,11 +130,10 @@ SectionTitle is left-aligned by default. Use `textCenter`, `textRight`, or `text
 
 ## Custom HTML tag
 
-Override the rendered tag with the `tag` prop when the visual style of SectionTitle is wanted but a different semantic level is required.
+Override the rendered tag with the `tag` prop when the visual style of SectionTitle is wanted but a different semantic level is required. Keep one `<h1>` per page, the one [PageTitle](/docs/typography-components/page-title) renders.
 
 ```tsx demo
 <Col>
-  <SectionTitle tag="h1">Rendered as h1</SectionTitle>
   <SectionTitle>Rendered as h2 (default)</SectionTitle>
   <SectionTitle tag="h3">Rendered as h3</SectionTitle>
   <SectionTitle tag="h4">Rendered as h4</SectionTitle>
