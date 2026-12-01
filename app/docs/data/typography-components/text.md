@@ -246,7 +246,7 @@ Text renders a `<p>`, and a paragraph cannot hold another paragraph or a block e
 
 ### Why doesn't `truncate` cut off my text?
 
-Text is `wFit` by default, so its box grows with the text and there is nothing to cut. Add `wFull`, as in [Truncate and line clamp](#truncate-and-line-clamp), so the box takes the width of its parent. Inside a Row, the flex item that holds the Text, such as a Col, also needs `className="min-w-0"`, because a flex item does not shrink below its content otherwise.
+Text is `wFit` by default, so its box grows with the text and there is nothing to cut. Add `wFull`, as in [Truncate and line clamp](#truncate-and-line-clamp), so the box takes the width of its parent. Inside a Row, the flex item that holds the Text, such as a Col, also needs `className="min-w-0"`, because a flex item does not shrink below its content otherwise. A Stack wraps its children by default (`flexWrap`), and a wrapping column sizes each child to its content instead of to the Stack's width, so a Text inside it, or inside a Col in it, never gets narrower than its text. Use a Col in place of the Stack, or add `flexNoWrap` to the Stack.
 
 ### Should I give Text an `href` or use Link?
 

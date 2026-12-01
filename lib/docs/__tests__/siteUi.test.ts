@@ -18,6 +18,7 @@ import { DocsMarkdown } from '../../../app/docs/DocsMarkdown';
 import { CodeBlock } from '../../../app/components/CodeBlock';
 import { MetaStrip } from '../../../app/docs/MetaStrip';
 import { DocsPropsTable } from '../../../app/docs/DocsPropsTable';
+import { LivePreview } from '../../../app/docs/LivePreview';
 import { OnThisPage, TocAnchor } from '../../../app/docs/OnThisPage';
 import { goBack, GO_BACK_FALLBACK } from '../../../app/not-found-actions';
 
@@ -113,6 +114,16 @@ test('the 404 page has the site header and footer, and its message is in <main> 
   assert.match(main[0], /^<main\b[^>]*\bid="main-content"/, 'the skip link target is the main region');
   assert.match(main[1], /<h1\b[^>]*>404<\/h1>/, 'the message is inside <main>');
   assert.match(html, /href="#main-content"/, 'the skip link is there');
+});
+
+test('a demo frame does not wrap, so a Col or a truncated Text in a demo takes the frame width', () => {
+  const html = renderToStaticMarkup(createElement(LivePreview, { id: '0', slug: 'no-such-page' }));
+  const frame = html.match(/<div\b[^>]*class="(vane-stack\b[^"]*)"/)?.[1].split(/\s+/);
+  assert.ok(frame, 'the demo frame is a Stack');
+  // A wrapping column sizes its line to the widest child: `<Text wFull truncate>` never cut and
+  // the first Skeleton demo ran 292px past the frame at 1024px
+  assert.ok(frame.includes('flex-nowrap'), `demo frame classes: ${frame.join(' ')}`);
+  assert.ok(!frame.includes('flex-wrap'), 'the demo frame must not wrap');
 });
 
 test('the props table summary holds no link; the Common Props link is in the details body', () => {

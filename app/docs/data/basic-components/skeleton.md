@@ -17,8 +17,8 @@ const photo = "/puppy.webp";
 `skeleton` on a [Card](/docs/layout-components/card) reaches everything inside it. Text turns into bars, one per line and as long as the line. Buttons, badges, fields and avatars turn into solid shapes of their own size and corners. The Card keeps its surface and border, so the page reads before the data arrives.
 
 ```tsx demo
-<Row tabletStack itemsStart>
-  <Card skeleton className="w-80">
+<Row flexWrap itemsStart>
+  <Card skeleton className="w-80 max-w-full">
     <Row>
       <Avatar src={photo} name="Biscuit"/>
       <Col noGap>
@@ -32,7 +32,7 @@ const photo = "/puppy.webp";
       <Button filled>Follow</Button>
     </Row>
   </Card>
-  <Card className="w-80">
+  <Card className="w-80 max-w-full">
     <Row>
       <Avatar src={photo} name="Biscuit"/>
       <Col noGap>
@@ -63,7 +63,7 @@ return (
       <Checkbox checked={loading} onChange={() => setLoading(!loading)}/>
       Loading
     </Label>
-    <Card skeleton={loading} className="w-80">
+    <Card skeleton={loading} className="w-80 max-w-full">
       <Row>
         <Avatar src={user ? photo : undefined} name={user?.name}/>
         <Col noGap>
@@ -84,7 +84,7 @@ For a bar closer to the loaded length, pass placeholder text of about that lengt
 A text with nothing in it yet draws one bar 12 characters long and one line tall, at the text's own size. An empty Button, Badge, Chip, Code, Kbd or Mark takes the room of a 6-character label, at its usual height. This covers a Text, Title, Link, ListItem, Blockquote, table cell, NavLink, MenuItem or BreadcrumbItem whose data is still `undefined`:
 
 ```tsx demo
-<Card skeleton className="w-80">
+<Card skeleton className="w-80 max-w-full">
   <Row>
     <Avatar/>
     <Col noGap>
