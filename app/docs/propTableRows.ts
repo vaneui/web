@@ -47,6 +47,18 @@ export function resolveThemeNode(path: string): ThemeNode {
   throw new Error(`"${path}" is not a theme node of @vaneui/ui (a component key such as "button", or one part such as "menu.item")`);
 }
 
+/**
+ * A note some library descriptions carry ("Medium size (default)", "Medium rounded corners
+ * (default)"). It names the usual default, which is wrong for a node that sets another one
+ * (Button is `sm`, Avatar is `pill`), so the rows drop it and mark the node's own defaults.
+ */
+const DEFAULT_NOTE = /\s*\((?:the )?default\)/gi;
+
+/** A prop description without the library's fixed "(default)" note */
+function propDescription(text: string): string {
+  return text.replace(DEFAULT_NOTE, '');
+}
+
 export interface PropRow {
   prop: string;
   categoryKey: string;
@@ -73,7 +85,7 @@ export function getPropTableRows(node: string): PropRow[] {
       categoryKey: catKey,
       category: categoryName,
       isDefault: defaults[prop] === true,
-      description: categoryDescriptions[prop]?.description ?? '',
+      description: propDescription(categoryDescriptions[prop]?.description ?? ''),
       isCommon: COMMON_DOC_CATEGORIES.has(catKey as ComponentCategoryKey),
     }));
   });

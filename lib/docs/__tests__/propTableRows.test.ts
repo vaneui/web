@@ -76,6 +76,22 @@ test('layout and utility categories are marked common, the others are not', () =
   assert.ok(rows.every((r) => r.category.length > 0));
 });
 
+test('a description names no default of its own: the table marks the node\'s defaults', () => {
+  // The library describes `md` as "Medium size (default)" and `rounded` as "Medium rounded corners
+  // (default)", next to the tick on `sm` for Button and on `pill` for Avatar
+  const row = (node: string, prop: string) => getPropTableRows(node).find((r) => r.prop === prop);
+  assert.equal(row('button', 'sm')?.isDefault, true);
+  assert.equal(row('button', 'md')?.isDefault, false);
+  assert.equal(row('button', 'md')?.description, 'Medium size');
+  assert.equal(row('avatar', 'pill')?.isDefault, true);
+  assert.equal(row('avatar', 'rounded')?.description, 'Medium rounded corners');
+  for (const key of Object.keys(ComponentCategories)) {
+    for (const r of getPropTableRows(key)) {
+      assert.doesNotMatch(r.description, /\((the )?default\)/i, `${key}.${r.prop}: ${r.description}`);
+    }
+  }
+});
+
 test('a path that names no theme node throws and names the path', () => {
   for (const path of ['nope', 'menu.popupp', 'menu.item.defaults', 'constructor', 'menu.constructor', '']) {
     assert.throws(() => getPropTableRows(path), new RegExp(`^Error: "${path.replace(/\./g, '\\.')}" is not a theme node`), path);

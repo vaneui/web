@@ -127,13 +127,34 @@ test('a demo frame does not wrap, so a Col or a truncated Text in a demo takes t
 });
 
 test('the props table summary holds no link; the Common Props link is in the details body', () => {
-  const html = renderToStaticMarkup(createElement(DocsPropsTable, { node: 'button' }));
+  const html = renderToStaticMarkup(createElement(DocsPropsTable, { node: 'button', title: 'Button Props' }));
   const details = html.match(/<details\b[^>]*>(.*)<\/details>/s)?.[1];
   assert.ok(details, 'the common props are in a <details>');
   const summary = details.match(/<summary\b[^>]*>(.*?)<\/summary>/s)?.[1] ?? '';
   // A summary is a button: a link inside it is nested interactive content (axe nested-interactive)
   assert.doesNotMatch(summary, /<(a|button|input|select|textarea)\b/, 'no interactive element in the summary');
   assert.match(details.slice(details.indexOf('</summary>')), /<a\b[^>]*href="\/docs\/reference\/common-props"/);
+});
+
+test('a props table scrolls sideways in a labelled region the keyboard can focus', () => {
+  const html = renderToStaticMarkup(createElement(DocsPropsTable, { node: 'button', title: 'Button Props' }));
+  const scrollers = [...html.matchAll(/<div\b[^>]*\boverflow-x-auto\b[^>]*>/g)].map((m) => m[0]);
+  assert.equal(scrollers.length, 2, 'the Button table and its layout and utility table');
+  // At 390px the tables scroll sideways inside the wrapper (axe scrollable-region-focusable)
+  for (const scroller of scrollers) {
+    assert.equal(attr(scroller, 'tabindex'), '0', scroller);
+    assert.equal(attr(scroller, 'role'), 'region', scroller);
+  }
+  assert.deepEqual(scrollers.map((s) => attr(s, 'aria-label')), ['Button Props', 'Button Props: layout and utility']);
+});
+
+test('a default in a props table reads as yes, with no aria-label on a paragraph', () => {
+  const html = renderToStaticMarkup(createElement(DocsPropsTable, { node: 'button', title: 'Button Props' }));
+  assert.doesNotMatch(html, /<p\b[^>]*\saria-label=/, 'aria-label is not allowed on a <p>');
+  const row = html.match(/<tr>(?:(?!<\/tr>).)*<code\b[^>]*>sm<\/code>(?:(?!<\/tr>).)*<\/tr>/s)?.[0];
+  assert.ok(row, 'the sm row is in the table');
+  assert.match(row, /<span aria-hidden="true">✓<\/span>/);
+  assert.match(row, /<span\b[^>]*\bsr-only\b[^>]*>yes<\/span>/);
 });
 
 test('only the page link says aria-current="page": the TOC entry in view is a location', () => {

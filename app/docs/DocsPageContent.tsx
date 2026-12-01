@@ -95,7 +95,7 @@ export function DocsPageContent(
                 <Title xl tag="h2" className={titleClasses}>
                   <Link href={`#${table.id}`}>{table.title}</Link>
                 </Title>
-                <DocsPropsTable node={table.node} />
+                <DocsPropsTable node={table.node} title={table.title} />
               </Col>
             ))}
 

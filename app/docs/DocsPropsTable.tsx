@@ -30,6 +30,8 @@ function sortRows(rows: PropRow[]): PropRow[] {
 interface PropsTableProps {
   /** Theme node the rows come from: a component key (`button`) or one part (`menu.item`) */
   node: string;
+  /** The table's heading (`Button Props`): it names the scrollable region the table sits in */
+  title: string;
 }
 
 const tableClasses =
@@ -42,9 +44,11 @@ const narrowCellClasses = `${cellClasses} whitespace-nowrap`;
 const headCellClasses =
   'border-b border-gray-200 dark:border-gray-800 py-2 pr-4 font-semibold text-sm text-gray-700 dark:text-gray-300';
 
-function PropsTable({ rows }: { rows: PropRow[] }) {
+function PropsTable({ rows, label }: { rows: PropRow[]; label: string }) {
   return (
-    <div className="overflow-x-auto w-full">
+    // The table scrolls sideways on a phone: the scroller takes focus so the keyboard can scroll it,
+    // and its name says what the focus landed on
+    <div className="overflow-x-auto w-full" tabIndex={0} role="region" aria-label={label}>
       <table className={tableClasses}>
         <thead>
           <tr>
@@ -65,7 +69,11 @@ function PropsTable({ rows }: { rows: PropRow[] }) {
               </td>
               <td className={narrowCellClasses}>
                 {row.isDefault ? (
-                  <Text sm aria-label="default">{'✓'}</Text>
+                  // An aria-label on a paragraph is not read out: the tick is hidden and the cell says yes
+                  <Text sm>
+                    <span aria-hidden="true">{'✓'}</span>
+                    <Text srOnly tag="span">yes</Text>
+                  </Text>
                 ) : null}
               </td>
               <td className={cellClasses}>
@@ -81,7 +89,7 @@ function PropsTable({ rows }: { rows: PropRow[] }) {
   );
 }
 
-export function DocsPropsTable({ node }: PropsTableProps) {
+export function DocsPropsTable({ node, title }: PropsTableProps) {
   const rows = React.useMemo(() => getPropTableRows(node), [node]);
   const componentRows = React.useMemo(
     () => sortRows(rows.filter((r) => !r.isCommon)),
@@ -94,7 +102,7 @@ export function DocsPropsTable({ node }: PropsTableProps) {
 
   return (
     <>
-      {componentRows.length > 0 && <PropsTable rows={componentRows}/>}
+      {componentRows.length > 0 && <PropsTable rows={componentRows} label={title}/>}
       {commonRows.length > 0 && (
         <details className="mt-4">
           {/* A summary is one control, so the Common Props link goes in the body: inside the
@@ -111,7 +119,7 @@ export function DocsPropsTable({ node }: PropsTableProps) {
                 Common Props
               </VaneLink>.
             </Text>
-            <PropsTable rows={commonRows}/>
+            <PropsTable rows={commonRows} label={`${title}: layout and utility`}/>
           </Col>
         </details>
       )}
