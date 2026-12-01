@@ -91,7 +91,7 @@ The size prop on Breadcrumb sets the text, the separator and the gap between ite
 
 ## Appearances
 
-An appearance on Breadcrumb colors the links and the current page. The default `secondary` keeps the trail quieter than the page title under it.
+An appearance on Breadcrumb colors the links. The current page keeps the strong text color and the separators the tertiary one in every appearance. The default `secondary` keeps the trail quieter than the page title under it. With `primary`, the links take the strong text color too, so they look like the current page until the pointer is over one.
 
 ```tsx demo
 <Col>
