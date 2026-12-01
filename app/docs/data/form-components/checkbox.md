@@ -267,8 +267,8 @@ Set app-wide Checkbox defaults with `ThemeProvider`'s `themeDefaults` and tune t
   themeDefaults={{ checkbox: { input: { lg: true } } }}
   extraClasses={{ checkbox: { input: { primary: 'checked:bg-blue-600 checked:border-blue-600' } } }}
 >
-  <Label row itemsCenter htmlFor="terms">
-    <Checkbox id="terms"/>
+  <Label row itemsCenter htmlFor="terms-themed">
+    <Checkbox id="terms-themed"/>
     I agree to the terms
   </Label>
 </ThemeProvider>

@@ -1,5 +1,5 @@
-// Meta descriptions and the page outline: each page keeps its description short enough for a
-// search result, and live demos add no second <h1> to a docs page. Run with:
+// Meta descriptions and valid page markup: each page keeps its description short enough for a
+// search result, and its live demos add no second <h1> and no repeated id. Run with:
 //   npx tsx --test lib/seo/__tests__/pageMeta.test.ts
 
 import test from 'node:test';
@@ -42,4 +42,24 @@ test('no live demo on a docs page renders an <h1>: the page title is the only on
   }
   // The Title and SectionTitle tag demos rendered <Title tag="h1">
   assert.deepEqual(found, []);
+});
+
+test('no two live demos on a docs page give an element the same id', () => {
+  const repeated: string[] = [];
+  for (const section of docsSectionsMeta) {
+    for (const page of section.pages) {
+      const md = readPageMarkdown(ROOT, section, page);
+      if (!md) continue;
+      const seen = new Map<string, number>();
+      for (const fence of extractFences(md).fences) {
+        if (fence.kind !== 'demo') continue;
+        for (const [, id] of fence.body.matchAll(/\bid=["']([^"']+)["']/g)) {
+          if (seen.has(id)) repeated.push(`${section.slug}/${page.slug}: id="${id}" at lines ${seen.get(id)} and ${fence.line}`);
+          else seen.set(id, fence.line);
+        }
+      }
+    }
+  }
+  // Two Checkbox demos both rendered id="terms", so the second label pointed at the first box
+  assert.deepEqual(repeated, []);
 });
