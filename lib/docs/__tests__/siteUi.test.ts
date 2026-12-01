@@ -89,6 +89,17 @@ test('the import button in the page header wraps a long import', () => {
   assert.ok(!classes.includes('whitespace-nowrap'), 'the import must be able to wrap');
 });
 
+test('the Copy as Markdown button is named by its text, and a status line reports the copy', () => {
+  const html = renderToStaticMarkup(createElement(MetaStrip, {
+    frontmatter: { componentKey: 'button' }, slug: 'button', category: 'basic-components',
+  }));
+  const button = html.match(/<button\b[^>]*>(?:(?!<\/button>).)*Copy as Markdown(?:(?!<\/button>).)*<\/button>/s)?.[0];
+  assert.ok(button, 'the copy button is rendered');
+  // A fixed aria-label="Copy page as Markdown" stayed the name while the text said "Copied!"
+  assert.doesNotMatch(button.match(/<button\b[^>]*>/)![0], /\saria-label=/);
+  assert.match(html, /<span\b[^>]*\bsr-only\b[^>]*role="status"[^>]*><\/span>|<span\b[^>]*role="status"[^>]*\bsr-only\b[^>]*><\/span>/);
+});
+
 test('Go Back on the 404 returns to the previous page, or goes to the docs when the tab has none', () => {
   const calls: string[] = [];
   const history = (length: number) => ({ length, back: () => { calls.push('back'); } });
