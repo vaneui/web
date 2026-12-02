@@ -18,6 +18,7 @@ import { darkTheme, lightTheme } from '../../components/themes';
 import { markdownToHtml, markdownToHtmlDocument, markdownToJsx, textStats } from '../../../lib/markdown/exports';
 import { SAMPLES, type Sample } from './samples';
 import { draftNeedsConfirm, editText, takeShortcut } from './editing';
+import { PREVIEW_CONFIG } from './previewHeading';
 
 const STORAGE_KEY = 'vaneui-markdown-editor';
 const SAVE_DELAY_MS = 400;
@@ -273,8 +274,9 @@ export function MarkdownEditor() {
             <div data-theme={scheme} className="h-[37.5rem] w-full min-w-0 max-tablet:h-auto">
               <Card className="h-full overflow-auto" tabIndex={0} aria-label="Preview">
                 <PreviewBoundary resetKey={deferred}>
+                  {/* Headings render one level down, so the page keeps a single <h1> */}
                   <Md content={deferred} parseFrontmatter={parseYamlFrontmatter} components={defaultRegistry}
-                      sanitize={strictSanitizePolicy} highlight={highlight[scheme]}/>
+                      sanitize={strictSanitizePolicy} highlight={highlight[scheme]} config={PREVIEW_CONFIG}/>
                 </PreviewBoundary>
               </Card>
             </div>

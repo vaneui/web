@@ -18,6 +18,7 @@ import { DocsMarkdown } from '../../../app/docs/DocsMarkdown';
 import { CodeBlock } from '../../../app/components/CodeBlock';
 import { MetaStrip } from '../../../app/docs/MetaStrip';
 import { DocsPropsTable } from '../../../app/docs/DocsPropsTable';
+import { LivePreview } from '../../../app/docs/LivePreview';
 import { OnThisPage, TocAnchor } from '../../../app/docs/OnThisPage';
 import { goBack, GO_BACK_FALLBACK } from '../../../app/not-found-actions';
 
@@ -88,6 +89,17 @@ test('the import button in the page header wraps a long import', () => {
   assert.ok(!classes.includes('whitespace-nowrap'), 'the import must be able to wrap');
 });
 
+test('the Copy as Markdown button is named by its text, and a status line reports the copy', () => {
+  const html = renderToStaticMarkup(createElement(MetaStrip, {
+    frontmatter: { componentKey: 'button' }, slug: 'button', category: 'basic-components',
+  }));
+  const button = html.match(/<button\b[^>]*>(?:(?!<\/button>).)*Copy as Markdown(?:(?!<\/button>).)*<\/button>/s)?.[0];
+  assert.ok(button, 'the copy button is rendered');
+  // A fixed aria-label="Copy page as Markdown" stayed the name while the text said "Copied!"
+  assert.doesNotMatch(button.match(/<button\b[^>]*>/)![0], /\saria-label=/);
+  assert.match(html, /<span\b[^>]*\bsr-only\b[^>]*role="status"[^>]*><\/span>|<span\b[^>]*role="status"[^>]*\bsr-only\b[^>]*><\/span>/);
+});
+
 test('Go Back on the 404 returns to the previous page, or goes to the docs when the tab has none', () => {
   const calls: string[] = [];
   const history = (length: number) => ({ length, back: () => { calls.push('back'); } });
@@ -115,14 +127,45 @@ test('the 404 page has the site header and footer, and its message is in <main> 
   assert.match(html, /href="#main-content"/, 'the skip link is there');
 });
 
+test('a demo frame does not wrap, so a Col or a truncated Text in a demo takes the frame width', () => {
+  const html = renderToStaticMarkup(createElement(LivePreview, { id: '0', slug: 'no-such-page' }));
+  const frame = html.match(/<div\b[^>]*class="(vane-stack\b[^"]*)"/)?.[1].split(/\s+/);
+  assert.ok(frame, 'the demo frame is a Stack');
+  // A wrapping column sizes its line to the widest child: `<Text wFull truncate>` never cut and
+  // the first Skeleton demo ran 292px past the frame at 1024px
+  assert.ok(frame.includes('flex-nowrap'), `demo frame classes: ${frame.join(' ')}`);
+  assert.ok(!frame.includes('flex-wrap'), 'the demo frame must not wrap');
+});
+
 test('the props table summary holds no link; the Common Props link is in the details body', () => {
-  const html = renderToStaticMarkup(createElement(DocsPropsTable, { node: 'button' }));
+  const html = renderToStaticMarkup(createElement(DocsPropsTable, { node: 'button', title: 'Button Props' }));
   const details = html.match(/<details\b[^>]*>(.*)<\/details>/s)?.[1];
   assert.ok(details, 'the common props are in a <details>');
   const summary = details.match(/<summary\b[^>]*>(.*?)<\/summary>/s)?.[1] ?? '';
   // A summary is a button: a link inside it is nested interactive content (axe nested-interactive)
   assert.doesNotMatch(summary, /<(a|button|input|select|textarea)\b/, 'no interactive element in the summary');
   assert.match(details.slice(details.indexOf('</summary>')), /<a\b[^>]*href="\/docs\/reference\/common-props"/);
+});
+
+test('a props table scrolls sideways in a labelled region the keyboard can focus', () => {
+  const html = renderToStaticMarkup(createElement(DocsPropsTable, { node: 'button', title: 'Button Props' }));
+  const scrollers = [...html.matchAll(/<div\b[^>]*\boverflow-x-auto\b[^>]*>/g)].map((m) => m[0]);
+  assert.equal(scrollers.length, 2, 'the Button table and its layout and utility table');
+  // At 390px the tables scroll sideways inside the wrapper (axe scrollable-region-focusable)
+  for (const scroller of scrollers) {
+    assert.equal(attr(scroller, 'tabindex'), '0', scroller);
+    assert.equal(attr(scroller, 'role'), 'region', scroller);
+  }
+  assert.deepEqual(scrollers.map((s) => attr(s, 'aria-label')), ['Button Props', 'Button Props: layout and utility']);
+});
+
+test('a default in a props table reads as yes, with no aria-label on a paragraph', () => {
+  const html = renderToStaticMarkup(createElement(DocsPropsTable, { node: 'button', title: 'Button Props' }));
+  assert.doesNotMatch(html, /<p\b[^>]*\saria-label=/, 'aria-label is not allowed on a <p>');
+  const row = html.match(/<tr>(?:(?!<\/tr>).)*<code\b[^>]*>sm<\/code>(?:(?!<\/tr>).)*<\/tr>/s)?.[0];
+  assert.ok(row, 'the sm row is in the table');
+  assert.match(row, /<span aria-hidden="true">✓<\/span>/);
+  assert.match(row, /<span\b[^>]*\bsr-only\b[^>]*>yes<\/span>/);
 });
 
 test('only the page link says aria-current="page": the TOC entry in view is a location', () => {

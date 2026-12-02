@@ -70,7 +70,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         slug: 'vite',
         name: 'Vite',
         seoTitle: 'Vite Setup for VaneUI, React and Tailwind CSS v4',
-        description: 'Set up VaneUI in a Vite React project: add the Tailwind CSS v4 plugin and the CSS imports, wrap the app in ThemeProvider, add dark mode without a flash, and link with React Router.',
+        description: 'Set up VaneUI in a Vite React project: the Tailwind CSS v4 plugin and CSS imports, ThemeProvider, dark mode without a flash, and links with React Router.',
         mdPath: 'vite.md',
       },
       {
@@ -84,7 +84,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         slug: 'markdown',
         name: 'Markdown Rendering',
         seoTitle: 'Render Markdown with React Components | @vaneui/md',
-        description: 'Render Markdown as VaneUI components with @vaneui/md: use Md in server and client components, place components with vaneui fences, restyle each element, and handle untrusted content.',
+        description: 'Render Markdown as VaneUI components with @vaneui/md: Md in server and client components, vaneui fences, a style per element, and untrusted content.',
         mdPath: 'markdown.md',
       },
     ]
@@ -181,7 +181,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'skeleton',
         name: 'Skeleton',
-        description: 'The skeleton prop shows any component as a loading placeholder in its own layout, and on a container reaches everything inside. Skeleton is a plain box for custom areas.',
+        description: 'The skeleton prop shows any component as a loading placeholder in its own layout, and on a container everything inside. Skeleton is a box for custom areas.',
         componentKey: "skeleton",
       },
     ]
@@ -349,7 +349,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'grid',
         name: 'Grid',
-        description: 'Responsive equal-width column layouts. Grid2 through Grid6 render two to six columns that reduce on smaller screens; they share one API and differ only in column count.',
+        description: 'Grid2 through Grid6 render two to six equal-width columns that reduce on smaller screens. They share one API and differ only in column count.',
         componentKey: "grid3",
       },
       {
@@ -367,7 +367,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'table',
         name: 'Table',
-        description: 'Renders semantic table markup with Table, Thead, Tbody, Tfoot, Tr, Th, Td, and Caption. The size prop cascades from the table to every cell, and a cell or row can override it.',
+        description: 'Table renders semantic table markup with Thead, Tbody, Tfoot, Tr, Th, Td and Caption. The size prop reaches every cell, and a row or cell can override it.',
         componentKey: "table",
       },
     ]
@@ -386,7 +386,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'modal',
         name: 'Modal',
-        description: 'Modal is an accessible dialog with focus trapping, scroll lock, and keyboard navigation. Renders its portal backdrop with role="dialog" and aria-modal="true".',
+        description: 'Modal is an accessible dialog with focus trapping, scroll lock and keyboard navigation, rendered in a portal with role="dialog" and aria-modal="true".',
         componentKey: "modal",
       },
       {
@@ -460,7 +460,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         slug: 'dark-mode',
         name: 'Dark Mode',
         seoTitle: 'Dark Mode for React + Tailwind CSS Components | VaneUI',
-        description: 'Enable dark mode with data-theme="dark" on html or a wrapper, keep light regions with data-theme="light", and change colors in both schemes with light-dark().',
+        description: 'Use data-theme="dark" on html or a wrapper for dark mode, data-theme="light" for light regions, and light-dark() for colors in both schemes.',
         mdPath: 'dark-mode.md',
       },
       {

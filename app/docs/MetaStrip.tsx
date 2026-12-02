@@ -1,10 +1,11 @@
 'use client'
 
 import React, { useState } from 'react';
-import { Row, Button, Menu, MenuItem } from '@vaneui/ui';
+import { Row, Button, Menu, MenuItem, Text } from '@vaneui/ui';
 import { AlertCircle, Check, ChevronDown, Copy, Edit2, GitHub, ExternalLink, MessageSquare } from 'react-feather';
 import { DocPageFrontmatter } from './types';
 import { docsMarkdownPath, docsMarkdownUrl } from '../../lib/docs/markdownUrls';
+import { componentSourceUrl } from '../../lib/docs/sourceUrl';
 
 interface MetaStripProps {
   frontmatter: DocPageFrontmatter;
@@ -14,7 +15,6 @@ interface MetaStripProps {
 
 type CopyStatus = 'idle' | 'copying' | 'copied' | 'error';
 
-const VANEUI_REPO = 'https://github.com/vaneui/vaneui/blob/main';
 const WEB_REPO = 'https://github.com/vaneui/web/blob/main';
 
 // Chat apps that open with a prompt prefilled from the `q` query parameter.
@@ -24,35 +24,12 @@ const CHAT_APPS = [
   { name: 'Claude', url: 'https://claude.ai/new?q=' },
 ] as const;
 
-// Components that live under src/components/ui/typography/<key>/ instead of
-// the flat src/components/ui/<key>/ layout. Keep this list in sync with
-// vaneui's repo structure when new typography components ship.
-const TYPOGRAPHY_KEYS = new Set([
-  'blockquote', 'link', 'list', 'listItem',
-  'pageTitle', 'sectionTitle', 'text', 'title',
-]);
-
-/**
- * Compute the GitHub source URL for a component from its componentKey.
- * The frontmatter `sourceUrl` field is intentionally ignored — the
- * migration script populated it with a flat path that doesn't match
- * vaneui's actual nested layout, and authors shouldn't have to edit
- * the URL when files move.
- */
-function deriveSourceUrl(frontmatter: DocPageFrontmatter): string | undefined {
-  const key = frontmatter.componentKey;
-  if (!key) return undefined;
-  const pascal = key.charAt(0).toUpperCase() + key.slice(1);
-  const subdir = TYPOGRAPHY_KEYS.has(key) ? `typography/${key}` : key;
-  return `${VANEUI_REPO}/src/components/ui/${subdir}/${pascal}.tsx`;
-}
-
 export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
   const [importStatus, setImportStatus] = useState<CopyStatus>('idle');
   const [mdStatus, setMdStatus] = useState<CopyStatus>('idle');
 
   const { importPath } = frontmatter;
-  const sourceUrl = deriveSourceUrl(frontmatter);
+  const sourceUrl = componentSourceUrl(frontmatter.componentKey);
   const editUrl = `${WEB_REPO}/app/docs/data/${category}/${slug}.md`;
   // The chat apps fetch the public Markdown copy, so the prompt carries its absolute URL
   const chatPrompt = encodeURIComponent(
@@ -156,17 +133,21 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
           <ExternalLink className="size-3 opacity-60" aria-hidden="true" />
         </Button>
 
+        {/* The visible text is the name, so it reads "Copied!" while the text says so; the status
+            line tells a screen reader that the copy happened */}
         <Button
           xs
           secondary
           noShadow
           onClick={handleCopyMarkdown}
           disabled={mdStatus === 'copying'}
-          aria-label="Copy page as Markdown"
         >
           {copyIcon(mdStatus)}
           {copyLabel(mdStatus, 'Copy as Markdown', 'Copied!')}
         </Button>
+        <Text srOnly tag="span" role="status">
+          {mdStatus === 'copied' ? 'Page copied as Markdown' : mdStatus === 'error' ? 'Copy failed' : ''}
+        </Text>
 
         {/* One menu for the chat apps keeps the strip to two rows; items are links, so Enter opens them too */}
         <Menu

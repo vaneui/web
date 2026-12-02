@@ -86,7 +86,7 @@ An appearance on `Table` cascades to its rows and cells. `outline` (the default)
 
 ## Striped and hoverable rows
 
-`striped` tints every other body row, which helps the eye follow a wide row across the table. `hoverable` tints the row under the pointer. Both tints are a mix of the row's own text color, so they read on any appearance, in both color schemes, and a row or cell with its own fill keeps it. These props need `@vaneui/ui` 1.8.0 or later.
+`striped` tints every other body row, which helps the eye follow a wide row across the table. `hoverable` tints the row under the pointer. Both tints are a mix of the row's own text color, so they read on any appearance, in both color schemes, and a row or cell with its own fill keeps it. On a fill, a filled Table or a Table in a filled Card, the rows take the fill's hover and pressed colors instead, the colors of a filled Button. These props need `@vaneui/ui` 1.8.0 or later; the colors on a filled Card need 1.8.4.
 
 ```tsx demo
 <Table striped hoverable>

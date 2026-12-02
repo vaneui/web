@@ -91,7 +91,7 @@ The size prop on Breadcrumb sets the text, the separator and the gap between ite
 
 ## Appearances
 
-An appearance on Breadcrumb colors the links and the current page. The default `secondary` keeps the trail quieter than the page title under it.
+An appearance on Breadcrumb colors the links. The current page keeps the strong text color and the separators the tertiary one in every appearance. The default `secondary` keeps the trail quieter than the page title under it. With `primary`, the links take the strong text color too, so they look like the current page until the pointer is over one.
 
 ```tsx demo
 <Col>
@@ -112,7 +112,7 @@ An appearance on Breadcrumb colors the links and the current page. The default `
 
 ## Long trails on narrow screens
 
-The list wraps, and each item keeps its text on one line, so a long trail breaks between items rather than inside one. The separator stays with the item that follows it.
+The list wraps between items first, and the separator stays with the item that follows it. An item too long for the line, such as a long page title, wraps onto more lines, so the trail stays inside a phone screen. `whitespaceNowrap` on an item keeps it on one line. Before `@vaneui/ui` 1.8.4 every item kept to one line, and a long one ran past the edge of the screen.
 
 ```tsx demo
 <Card className="max-w-xs">
@@ -120,7 +120,7 @@ The list wraps, and each item keeps its text on one line, so a long trail breaks
     <BreadcrumbItem href="#home">Home</BreadcrumbItem>
     <BreadcrumbItem href="#docs">Documentation</BreadcrumbItem>
     <BreadcrumbItem href="#components">Form components</BreadcrumbItem>
-    <BreadcrumbItem>Field sections</BreadcrumbItem>
+    <BreadcrumbItem>Configuring field sections for prefixes and units</BreadcrumbItem>
   </Breadcrumb>
 </Card>
 ```

@@ -101,6 +101,28 @@ test('groupHits orders groups by their best hit', () => {
   assert.deepEqual(groups.map((g) => g.section.name), ['Customization']);
 });
 
+test('an identifier typed whole ranks the entry that holds it above entries that share its words', () => {
+  const ids = prepareIndex({
+    sections: fixture.sections,
+    entries: [
+      { url: '/docs/g/oklch#hex', page: 'OKLCH Color Scales', section: 1, path: ['Convert a hex brand color'], text: 'Scale a brand color into eleven steps.' },
+      { url: '/docs/g/oklch', page: 'OKLCH Color Scales', section: 1, path: [], text: 'Build color scales from a brand color.' },
+      { url: '/docs/c/css-variables#radius', page: 'CSS Variables', section: 1, path: ['Corner radius for the whole library'], text: 'Set --br-scale on :root to scale every corner.' },
+    ],
+  });
+  // `br` starts `brand` and `scale` starts `scales`, so the words alone ranked the radius section last
+  for (const q of ['--br-scale', 'br-scale', ' --BR-scale ']) {
+    assert.equal(search(ids, q)[0]?.entry.url, '/docs/c/css-variables#radius', q);
+  }
+  // Plain words keep their ranking: no phrase bonus
+  assert.equal(search(ids, 'brand scale')[0]?.entry.url, '/docs/g/oklch#hex');
+});
+
+test('--br-scale finds the CSS variables section that documents it first', () => {
+  const built = prepareIndex(buildSearchIndex(ROOT));
+  assert.equal(search(built, '--br-scale')[0]?.entry.url, '/docs/customization/css-variables#corner-radius-for-the-whole-library');
+});
+
 test('the built index covers every docs page with unique anchors per page', () => {
   const built = buildSearchIndex(ROOT);
   const pages = new Set(built.entries.filter((e) => e.path.length === 0).map((e) => e.url));

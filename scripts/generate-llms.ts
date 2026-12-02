@@ -12,6 +12,7 @@ import type { ComponentKey } from '@vaneui/ui';
 import { PRODUCT } from '../app/constants';
 import { docsSectionsMeta, type DocPageMeta, type DocSectionMeta } from '../app/docs/docsMetadata';
 import { getPropTableRows } from '../app/docs/propTableRows';
+import { linkAndFocusParagraph } from '../lib/docs/linkComponents';
 import { docsMarkdownUrl, SITE_URL } from '../lib/docs/markdownUrls';
 import { readPageMarkdown as readPageMarkdownFrom } from '../lib/docs/pageMarkdown';
 import { PACKAGE_NAME, renderPageMarkdown } from '../lib/docs/renderPageMarkdown';
@@ -67,11 +68,7 @@ sets application-wide defaults, extra classes and theme overrides.
 
 Defaults keep JSX short: Button is ${coreDefaults('button')}; Card is ${coreDefaults('card')}; Text is ${coreDefaults('text')}; Row is ${coreDefaults('row')}.
 
-Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem, Text, Title,
-SectionTitle and PageTitle render an \`<a>\` when given \`href\`; Link always does. Button,
-IconButton, NavLink, MenuItem, Link and the form controls show a keyboard focus-visible outline
-by default. Badge, Code, Card, Row, Col and Stack add it when given \`href\`, and Chip also when
-it has \`onClick\` or \`tag="button"\`. \`noFocusVisible\` opts out.
+${linkAndFocusParagraph()}
 `;
 
 const FULL_INTRO = `# VaneUI Documentation

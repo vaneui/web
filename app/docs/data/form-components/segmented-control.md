@@ -137,7 +137,7 @@ An icon takes the size of the segment's text. A segment with only an icon needs 
 
 ## Fill the width
 
-`wFull` stretches the control to the width of its container and shares it out between the segments.
+The control is as wide as its segments, also in a Card, a `Col` or a Field, which stretch their other children. `wFull` stretches the control to the width of its container and shares it out between the segments. Before `@vaneui/ui` 1.8.4 the control filled the width of a Card, `Col`, `Stack` or Field without `wFull`.
 
 ```tsx demo
 <SegmentedControl wFull aria-label="Billing" defaultValue="year">
@@ -167,7 +167,9 @@ An icon takes the size of the segment's text. A segment with only an icon needs 
 
 ## In a form or a Field
 
-Inside a [Field](/docs/form-components/field), the control is labelled by the Field's label and described by its help text, and it takes the Field's `disabled` and `required`. `name` is the key the form submits; without one the control generates a name, so its segments still act as one group.
+Inside a [Field](/docs/form-components/field), the control is labelled by the Field's label and described by its help text, and it takes the Field's `disabled`, `required` and `readOnly`, and its `error` as a danger ring. `name` is the key the form submits; without one the control generates a name, so its segments still act as one group.
+
+`readOnly` and `invalid` on the control do the same without a Field, and win over the Field's: `readOnly` keeps the selection (a click or an arrow key changes nothing), and `invalid` draws the danger ring and sets `aria-invalid`. They need `@vaneui/ui` 1.8.4 or later.
 
 ```tsx demo
 <form onSubmit={event => event.preventDefault()}>

@@ -130,11 +130,10 @@ Title is left-aligned by default. Use `textCenter`, `textRight`, or `textJustify
 
 ## Custom HTML tag
 
-Override the rendered tag with the `tag` prop when the visual style of Title is wanted but a different semantic level is required.
+Override the rendered tag with the `tag` prop when the visual style of Title is wanted but a different semantic level is required. Keep one `<h1>` per page, the one [PageTitle](/docs/typography-components/page-title) renders.
 
 ```tsx demo
 <Col>
-  <Title tag="h1">Rendered as h1</Title>
   <Title tag="h2">Rendered as h2</Title>
   <Title>Rendered as h3 (default)</Title>
   <Title tag="h4">Rendered as h4</Title>

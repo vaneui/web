@@ -182,3 +182,24 @@ test('Ahrefs analytics loads on site pages and not inside the block preview fram
   const layout = readFileSync(new URL('../../../app/layout.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(layout, /analytics\.ahrefs\.com/);
 });
+
+test('the Markdown editor page has one <h1>: a # heading in the preview renders an <h2>', async () => {
+  const { MarkdownEditor } = await import('../../../app/tools/markdown-editor/MarkdownEditor');
+  const html = renderToStaticMarkup(createElement(AppRouterContext.Provider, { value: router },
+    createElement(PathnameContext.Provider, { value: '/tools/markdown-editor' },
+      createElement(SearchParamsContext.Provider, { value: new URLSearchParams() as never }, createElement(MarkdownEditor)))));
+  // The page title, and not the sample's `# {% $markdoc.frontmatter.title %}` in the preview
+  assert.equal(html.match(/<h1[\s>]/g)?.length, 1, 'one <h1>');
+  const preview = html.slice(html.indexOf('aria-label="Preview"'));
+  assert.match(preview, /<h2\b[^>]*class="[^"]*vane-title\b/, 'the sample\'s # heading is an <h2> Title');
+
+  // Each level moves one down and keeps the size <Md> gives it; nothing internal reaches the DOM
+  const { Md } = await import('@vaneui/md');
+  const { PREVIEW_CONFIG } = await import('../../../app/tools/markdown-editor/previewHeading');
+  const levels = renderToStaticMarkup(createElement(Md, {
+    content: '# One\n\n## Two\n\n###### Six\n', config: PREVIEW_CONFIG,
+  }));
+  assert.deepEqual([...levels.matchAll(/<(h\d)\b[^>]*data-size="(\w+)"[^>]*>/g)].map((m) => `${m[1]} ${m[2]}`),
+    ['h2 xl', 'h3 lg', 'h6 xs']);
+  assert.doesNotMatch(levels, /mdcontext/i);
+});

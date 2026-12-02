@@ -227,7 +227,7 @@ No. Select is a native `<select>`: typing jumps to the first option that starts 
 
 ### How do I make a Select narrower?
 
-Pass the width in `className`, for example `className="w-48"`. Select is `wFull` by default, and `className` and the width props go to the wrapper that holds the field and its chevron, so the chevron stays at the field's edge. `style` goes to the `<select>` itself, so a width set there narrows the field while the chevron stays at the far edge of the full-width wrapper.
+Pass the width in `className`, for example `className="w-48"`. Select is `wFull` by default, and `className` and the width props go to the wrapper that holds the field and its chevron, so the chevron stays at the field's edge. Since `@vaneui/ui` 1.8.0 the sizing part of `style` (width, margin, flex) goes to that wrapper too, so `style={{ width: 200 }}` narrows the field and keeps the chevron with it. The rest of `style` stays on the `<select>`.
 
 ### How do I clear a Select back to its placeholder?
 
