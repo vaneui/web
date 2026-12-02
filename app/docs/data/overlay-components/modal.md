@@ -166,7 +166,7 @@ return (
 
 ## Form Modal
 
-Modals can host forms. Focus trapping keeps `Tab` / `Shift+Tab` navigation inside the modal, and pressing `Escape` closes it (unless disabled). Use `initialFocus` to direct keyboard focus to a specific field on open.
+Modals can host forms. Focus trapping keeps `Tab` / `Shift+Tab` navigation inside the modal, and pressing `Escape` closes it (unless disabled). A key pressed inside an iframe never reaches the page, so two invisible focus guards sit before and after the dialog and send focus that leaves an iframe at either end back into the dialog (from `@vaneui/ui` 1.8.4). Use `initialFocus` to direct keyboard focus to a specific field on open.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
