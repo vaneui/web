@@ -43,7 +43,7 @@ Add the same `mcpServers` entry as Cursor to `claude_desktop_config.json`, then 
 For assistants without MCP support, point them at the plain-text docs:
 
 - [llms.txt](/llms.txt) lists every docs page with a one-line summary and a link to its Markdown copy.
-- [llms-full.txt](/llms-full.txt) contains every docs page, including props tables, in one file.
+- [llms-full.txt](/llms-full.txt) contains every docs page, including props tables, in one file. The changelog is left out; its Markdown is at [/docs/reference/changelog.md](/docs/reference/changelog.md).
 - Every docs page has a Markdown copy at its URL with `.md` appended, for example [/docs/basic-components/button.md](/docs/basic-components/button.md). A request to the normal URL with an `Accept: text/markdown` header also returns Markdown.
 - The **Copy as Markdown** button under each page title copies the page for pasting into a chat.
 

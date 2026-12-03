@@ -12,7 +12,7 @@ Use the SOAR framework: **S**tructure, **O**riginality, **A**uthority, **R**ecen
 ## Site-wide signals already in place (verify still present)
 
 - `/llms.txt` enumerates sections with descriptions
-- `/llms-full.txt` inlines full markdown for every page (9000+ lines, no stub entries)
+- `/llms-full.txt` inlines full markdown for every page but the changelog (9000+ lines, no stub entries)
 - `<link rel="alternate" type="text/plain" href="/llms.txt">` in the homepage `<head>` (`app/page.tsx`)
 - Sitemap auto-derived, canonical URLs per page, OG and Twitter cards
 - `<title>` follows `Page - Category - VaneUI` format
