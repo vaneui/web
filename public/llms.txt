@@ -133,4 +133,4 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [OKLCH Converter](https://vaneui.com/tools/oklch-converter): Hex, RGB and HSL to OKLCH and back, with sliders and a gamut check.
 - [Contrast Checker](https://vaneui.com/tools/contrast-checker): WCAG ratios for a text and background pair in light and dark at once.
 - [Markdown Editor](https://vaneui.com/tools/markdown-editor): Write Markdown, see it as styled components, copy it as HTML or JSX.
-- [All docs in one file](https://vaneui.com/llms-full.txt): every page above concatenated, for bulk ingestion
+- [All docs in one file](https://vaneui.com/llms-full.txt): every docs page above but the changelog concatenated, for bulk ingestion

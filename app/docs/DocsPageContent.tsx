@@ -14,6 +14,10 @@ import Link from "next/link";
 import { docsSections } from "./docsSections";
 import { Eyebrow } from "../landing/frame";
 import { DocsTile } from "./DocsTile";
+import { ChangelogEarlierVersions, ChangelogPager } from "./ChangelogVersions";
+
+/** A release heading in the changelog: `1.8.5` */
+const RELEASE_TITLE = /^\d+\.\d+\.\d+$/;
 
 // Server component: the shell renders on the server; demos and OnThisPage hydrate as client islands
 export function DocsPageContent(
@@ -21,6 +25,7 @@ export function DocsPageContent(
     pageData,
     section,
     md,
+    changelog,
   }: DocsPageProps) {
 
   const pageTitle = pageData.name;
@@ -32,16 +37,20 @@ export function DocsPageContent(
     return { title, id: toHtmlId(title), node: table.node };
   });
 
+  // The changelog lists its releases, not the Added / Changed / Fixed under each of them
+  const headings = md && md.trim() ? extractMarkdownHeadings(md) : [];
+  const markdownSections = changelog
+    ? headings.filter(h => h.level === 1 && RELEASE_TITLE.test(h.title))
+    : headings;
+  const earlierVersions = changelog?.kind === 'latest' && changelog.older.length > 0
+    ? { title: 'Earlier versions', id: 'earlier-versions' }
+    : null;
+
   // Sections for OnThisPage; computed inline because server components don't re-render
   const sections: Array<{ title: string; id: string; level: number }> = [
     { title: pageTitle, id: pageTitleId, level: 0 },
-    ...(md && md.trim()
-      ? extractMarkdownHeadings(md).map(h => ({
-          title: h.title,
-          id: h.id,
-          level: h.level,
-        }))
-      : []),
+    ...markdownSections.map(h => ({ title: h.title, id: h.id, level: h.level })),
+    ...(earlierVersions ? [{ ...earlierVersions, level: 1 }] : []),
     ...propsTables.map(table => ({ title: table.title, id: table.id, level: 0 })),
   ];
 
@@ -88,6 +97,14 @@ export function DocsPageContent(
               <DocsMarkdown md={md} slug={pageData.slug} />
             }
 
+            {earlierVersions && changelog?.kind === 'latest' && (
+              <ChangelogEarlierVersions {...earlierVersions} versions={changelog.older}/>
+            )}
+
+            {changelog?.kind === 'minor' && (
+              <ChangelogPager index={sectionIndex} newer={changelog.newer} older={changelog.older}/>
+            )}
+
             {/* Auto-generated props tables; common layout categories collapse into a <details>.
                 Each heading is an h2 like the markdown sections, so it doesn't nest under the last one */}
             {propsTables.map(table => (
@@ -106,7 +123,8 @@ export function DocsPageContent(
                 <Eyebrow index={sectionIndex}>More in {section.name}</Eyebrow>
                 <Grid3 divided className="max-mobile:grid-cols-2">
                   {section.pages
-                    .filter(p => p.slug !== pageData.slug)
+                    // An older minor's page links back to the changelog too
+                    .filter(p => p.slug !== pageData.slug || changelog?.kind === 'minor')
                     .map(p => (
                       <DocsTile key={p.slug} href={`/docs/${section.slug}/${p.slug}`} name={p.name}/>
                     ))}

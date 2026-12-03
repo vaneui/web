@@ -61,6 +61,7 @@ app/
     OnThisPage.tsx        # Right-side table of contents
     DocsTile.tsx          # Hairline page tile (docs index and the "More in" links under each page)
     [category]/[slug]/page.tsx  # Dynamic route for each docs page
+    [category]/[slug]/[minor]/page.tsx  # The changelog's older minor versions (/docs/reference/changelog/1-7)
 
     data/                 # Documentation content
       basic-components/   # Component pages (button.md, badge.md, etc.)
@@ -116,6 +117,10 @@ Two types of docs pages, configured in `docsMetadata.ts`:
 - `lib/docs/includes.mjs` is the one include helper (plain ESM with JSDoc types, so the Next.js code, `tsx` scripts and the plain-node examples build all import it). Every reader of a page's raw Markdown (page route and its table of contents, raw `.md` route, search, `llms.txt`, `build-examples.mjs` through `scripts/lib/doc-pages.mjs`) expands includes through it. A new reader must go through the helper too, or it sees the bare tag. `lib/docs/__tests__/fenceParity.test.ts` checks that the page route and the examples build extract the same fences, and that every `tsx demo` fence Markdoc renders finds its entry. `DocsMarkdown.tsx` pairs them by `fenceKey` (`lib/docs/fenceBody.mjs`), which ignores the indentation of a list item or an indented include.
 - A missing, cyclic or out-of-root include throws an `IncludeError` whose message starts with the file and line from the repo root (`app/docs/data/basic-components/badge.md:28: Include "x.md" not found`), which fails `check:examples`, `npm run llms` and the build.
 - A page's modified date (sitemap, article metadata) is the latest git date among the page and the files it includes (`lastModifiedDate` in `lib/docs/gitDate.ts`).
+
+### Changelog pages
+
+The changelog (`packageMdPath: '@vaneui/ui/CHANGELOG.md'`) is split by minor version in `lib/docs/changelog.ts`: `/docs/reference/changelog` shows the intro and the newest minor, then links to the older ones, and each older minor has its own page at `/docs/reference/changelog/<major>-<minor>` (`lib/docs/changelogPages.ts`, sitemap, search). When a new minor ships, the previous one moves to its own page by itself. Release heading ids stay `id-1-6-0`, and a link to an older release on the changelog page is sent to its minor's page in the browser (`MovedReleaseRedirect`). The `.md` route serves the whole file, and llms-full.txt leaves the changelog out (llms.txt lists it under Optional).
 
 ### Adding a New Component Example Page
 

@@ -1,5 +1,6 @@
 import { ComponentKey } from "@vaneui/ui";
 import type { PropsTable } from "../../lib/docs/propsTables";
+import type { ChangelogMinorLink } from "../../lib/docs/changelog";
 
 export interface DocPageFrontmatter {
   /** Matches @vaneui/ui ComponentKey — drives the auto-generated props table. */
@@ -47,10 +48,17 @@ export interface DocsSection {
   pages: DocsPage[];
 }
 
+/** The changelog's views: the page with the newest minor, or one older minor on its own page */
+export type ChangelogView =
+  | { kind: 'latest'; older: ChangelogMinorLink[] }
+  | { kind: 'minor'; newer?: ChangelogMinorLink & { latest?: boolean }; older?: ChangelogMinorLink };
+
 export interface DocsPageProps {
   pageData: DocsPage;
   section: DocsSection;
   md?: string;
+  /** Set on the changelog and its older minor pages */
+  changelog?: ChangelogView;
 }
 
 // Re-export metadata types for convenience

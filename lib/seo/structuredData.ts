@@ -208,8 +208,11 @@ export function docsPageGraph(args: {
   dateModified?: string;
   /** The page's FAQ as plain text; no node is added when it is empty or missing */
   faq?: { question: string; answer: string }[];
+  /** Pages between Documentation and this one in the breadcrumb (the changelog above an older version) */
+  parents?: { name: string; path: string }[];
 }): JsonLdGraph {
   const url = `${SITE_URL}/docs/${args.category}/${args.slug}`;
+  const parents = (args.parents ?? []).map((p, i) => ({ '@type': 'ListItem', position: 3 + i, name: p.name, item: `${SITE_URL}${p.path}` }));
   const faq = args.faq?.length ? [faqPageNode(url, args.faq)] : [];
   return graph(
     {
@@ -218,7 +221,8 @@ export function docsPageGraph(args: {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: SITE_NAME, item: SITE_URL },
         { '@type': 'ListItem', position: 2, name: 'Documentation', item: `${SITE_URL}/docs` },
-        { '@type': 'ListItem', position: 3, name: args.pageName, item: url },
+        ...parents,
+        { '@type': 'ListItem', position: 3 + parents.length, name: args.pageName, item: url },
       ],
     },
     {

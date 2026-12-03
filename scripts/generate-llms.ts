@@ -25,7 +25,9 @@ const ROOT = resolve(__dirname, '..');
 const OUTPUT_INDEX = resolve(ROOT, 'public/llms.txt');
 const OUTPUT_FULL = resolve(ROOT, 'public/llms-full.txt');
 const BASE_URL = SITE_URL;
-// Pages llms.txt lists under `## Optional`, which agents may skip when context is short
+// Pages llms.txt lists under `## Optional`, which agents may skip when context is short. They stay
+// out of llms-full.txt too: the release notes were a tenth of the file, and agents that write code
+// need the current API, which the other pages describe. Their Markdown URLs remain in both files.
 const OPTIONAL_PAGES = new Set(['reference/changelog']);
 const isOptional = (section: DocSectionMeta, page: DocPageMeta) => OPTIONAL_PAGES.has(`${section.slug}/${page.slug}`);
 
@@ -86,9 +88,21 @@ const FULL_INTRO = `# VaneUI Documentation
 
 Pages follow the site navigation: ${docsSectionsMeta.map((s) => s.name).join(', ')}.
 Each page is also available on its own as Markdown at its URL plus \`.md\`.
+${optionalPagesNote()}
 `;
 
 const readPageMarkdown = (section: DocSectionMeta, page: DocPageMeta) => readPageMarkdownFrom(ROOT, section, page);
+
+/** The optional pages llms-full.txt leaves out, with their Markdown URLs */
+function optionalPages(): Array<{ section: DocSectionMeta; page: DocPageMeta }> {
+  return docsSectionsMeta.flatMap((section) =>
+    section.pages.filter((page) => isOptional(section, page)).map((page) => ({ section, page })));
+}
+
+function optionalPagesNote(): string {
+  const links = optionalPages().map(({ section, page }) => `${page.name} (${docsMarkdownUrl(section.slug, page.slug)})`);
+  return links.length ? `Not included, to keep the file to the current API: ${links.join(', ')}.` : '';
+}
 
 /** Compact TOC entry linking the page's Markdown version: `- [Title](url.md): description` */
 function tocEntry(section: DocSectionMeta, page: DocPageMeta): string {
@@ -113,7 +127,7 @@ function generateCompact(): string {
     ...BLOCKS.map((b) => `- [${b.name} block](${BASE_URL}${blockHref(b.slug)}): ${b.description}`),
     ...TOOLS.map((t) => `- [${t.name}](${BASE_URL}${toolHref(t.slug)}): ${t.summary}`),
   ];
-  lines.push('## Optional', '', ...optional, ...extras, `- [All docs in one file](${BASE_URL}/llms-full.txt): every page above concatenated, for bulk ingestion`);
+  lines.push('## Optional', '', ...optional, ...extras, `- [All docs in one file](${BASE_URL}/llms-full.txt): every docs page above but the ${optionalPages().map(({ page }) => page.name.toLowerCase()).join(' and ')} concatenated, for bulk ingestion`);
   return lines.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 }
 
@@ -123,6 +137,7 @@ function generateFull(): string {
   const parts = [FULL_INTRO.trimEnd()];
   for (const section of docsSectionsMeta) {
     for (const page of section.pages) {
+      if (isOptional(section, page)) continue;
       parts.push(renderPageMarkdown(ROOT, section, page, { props: 'list' }).trimEnd());
     }
   }
@@ -136,15 +151,16 @@ writeFileSync(OUTPUT_INDEX, indexOutput, 'utf-8');
 writeFileSync(OUTPUT_FULL, fullOutput, 'utf-8');
 
 const totalPages = docsSectionsMeta.reduce((sum, s) => sum + s.pages.length, 0);
+const fullPages = totalPages - optionalPages().length;
 let pagesWithBody = 0;
 for (const section of docsSectionsMeta) {
   for (const page of section.pages) {
-    if (readPageMarkdown(section, page)) pagesWithBody += 1;
+    if (!isOptional(section, page) && readPageMarkdown(section, page)) pagesWithBody += 1;
   }
 }
-const stubPages = totalPages - pagesWithBody;
+const stubPages = fullPages - pagesWithBody;
 console.log(`Generated llms.txt for ${PACKAGE_NAME} ${pkg.version}: ${totalPages} TOC entries (${indexOutput.length.toLocaleString()} bytes)`);
-console.log(`Generated llms-full.txt: ${pagesWithBody}/${totalPages} pages with full markdown content (${fullOutput.length.toLocaleString()} bytes)`);
+console.log(`Generated llms-full.txt: ${pagesWithBody}/${fullPages} pages with full markdown content (${fullOutput.length.toLocaleString()} bytes)`);
 if (stubPages > 0) {
   console.log(`Note: ${stubPages} pages have no source .md file; they fall back to description only.`);
 }
