@@ -3,11 +3,11 @@ import { TOKEN_TYPES } from './prismTypes';
 
 // Paper: grays plus one blue for component names, matching the landing's single accent
 const BG = '#f9fafb';     // gray-50
-const TEXT = '#374151';   // gray-700, JSX text content
+const TEXT = '#364153';   // gray-700, JSX text content
 const PROP = '#030712';   // gray-950, prop names: the part VaneUI is about
 const TAG = '#2563eb';    // blue-600, component names
-const PUNCT = '#9ca3af';  // gray-400, brackets and operators
-const VALUE = '#6b7280';  // gray-500, strings and numbers
+const PUNCT = '#99a1af';  // gray-400, brackets and operators
+const VALUE = '#6a7282';  // gray-500, strings and numbers
 
 export const lightTheme: PrismTheme = {
   plain: { color: TEXT, backgroundColor: BG },
