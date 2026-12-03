@@ -10,7 +10,9 @@ import { docPageDates } from "../../../../lib/docs/gitDate";
 import { expandDocIncludes, isMissingFileError } from "../../../../lib/docs/includes.mjs";
 import { packageMarkdownBody } from "../../../../lib/docs/pageMarkdown";
 import { pagePropsTables } from "../../../../lib/docs/propsTables";
-import type { DocPageFrontmatter, DocsPage } from "../../types";
+import type { ChangelogView, DocPageFrontmatter, DocsPage } from "../../types";
+import { latestChangelogMarkdown, minorLink, splitChangelog } from "../../../../lib/docs/changelog";
+import { MovedReleaseRedirect } from "../../MovedReleaseRedirect";
 import { JsonLd } from "../../../components/JsonLd";
 import { docsPageGraph, SITE_URL } from "../../../../lib/seo/structuredData";
 import { faqEntries } from "../../../../lib/seo/faq";
@@ -128,6 +130,8 @@ export default async function Page({params}: DocsPageProps) {
 
   let md = "";
   let frontmatter: DocPageFrontmatter | undefined;
+  let changelog: ChangelogView | undefined;
+  let olderMinorSlugs: string[] = [];
 
   // Path 1: per-component MD file at app/docs/data/<category>/<slug>.md.
   // Prefer this over a TSX-array page when both exist. Markdown from
@@ -147,7 +151,12 @@ export default async function Page({params}: DocsPageProps) {
     frontmatter = parsed.frontmatter as DocPageFrontmatter;
   } else if (docsPage.packageMdPath) {
     // Path 3: markdown owned by an installed package (e.g. @vaneui/ui/CHANGELOG.md).
-    md = (await readPackageMd(docsPage.packageMdPath)) ?? "";
+    // The changelog shows its newest minor version; each older one has a page of its own.
+    const parts = splitChangelog((await readPackageMd(docsPage.packageMdPath)) ?? "");
+    const base = `/docs/${docsSection.slug}/${docsPage.slug}`;
+    md = latestChangelogMarkdown(parts);
+    changelog = { kind: 'latest', older: parts.minors.slice(1).map(minor => minorLink(minor, base)) };
+    olderMinorSlugs = parts.minors.slice(1).map(minor => minor.slug);
   } else if (docsPage.mdPath) {
     // Path 2: legacy markdown guide referenced by mdPath.
     const filePath = path.join(process.cwd(), './app/docs/data/', docsSection.slug, docsPage.mdPath);
@@ -198,7 +207,11 @@ export default async function Page({params}: DocsPageProps) {
         pageData={enrichedPage}
         section={docsSection}
         md={md}
+        changelog={changelog}
       />
+      {changelog?.kind === 'latest' && (
+        <MovedReleaseRedirect base={`/docs/${docsSection.slug}/${docsPage.slug}`} olderSlugs={olderMinorSlugs}/>
+      )}
     </>
   );
 }

@@ -8,6 +8,7 @@ import { getPropTableRows } from '../../app/docs/propTableRows';
 import { createHeadingSlugger, toHtmlId } from '../../app/utils/stringUtils';
 import { parseFrontmatter } from '../docs/frontmatter';
 import { readPageMarkdown } from '../docs/pageMarkdown';
+import { latestChangelogMarkdown, minorPageText, splitChangelog } from '../docs/changelog';
 import { pagePropsTables, propsTableTitle, type PropsTable } from '../docs/propsTables';
 import { TOOLS, toolHref } from '../../app/tools/tools';
 import { BLOCKS, blockHref } from '../../app/blocks/blocks';
@@ -133,20 +134,36 @@ function propsEntry(base: Omit<SearchEntry, 'path' | 'text'>, table: PropsTable,
   return { ...base, url: `${base.url}#${toHtmlId(title)}`, path: [title], text: props.join(' ') };
 }
 
+/** A page's own entry and one per heading, each heading linked by the id its page gives it */
+function markdownEntries(base: Omit<SearchEntry, 'path' | 'text'>, description: string, body: string): SearchEntry[] {
+  const { intro, sections } = splitMarkdown(body);
+  const trails = headingTrails(sections);
+  return [
+    { ...base, path: [], text: [description, intro].filter(Boolean).join(' ') },
+    ...sections.map((s, i) => ({ ...base, url: s.id ? `${base.url}#${s.id}` : base.url, path: trails[i], text: s.text })),
+  ];
+}
+
 function pageEntries({ sectionIndex, page, body, tables }: PageSource, distinct: Set<string>): SearchEntry[] {
   const section = docsSectionsMeta[sectionIndex];
   const url = `/docs/${section.slug}/${page.slug}`;
   // The changelog repeats "Added" and "Fixed" for every release; rank it under the guides
   const base = { url, page: page.name, section: sectionIndex, ...(page.packageMdPath ? { weight: 0.4 } : {}) };
 
-  const { intro, sections } = splitMarkdown(body);
-  const trails = headingTrails(sections);
+  if (page.packageMdPath) {
+    // The changelog page holds the newest minor version, and each older one has its own page
+    const parts = splitChangelog(body);
+    const packageName = page.packageMdPath.split('/').slice(0, -1).join('/');
+    return [
+      ...markdownEntries(base, page.description, latestChangelogMarkdown(parts)),
+      ...parts.minors.slice(1).flatMap((minor) => {
+        const text = minorPageText(minor, packageName);
+        return markdownEntries({ ...base, url: `${url}/${minor.slug}`, page: text.name }, text.description, minor.md);
+      }),
+    ];
+  }
 
-  const entries: SearchEntry[] = [
-    { ...base, path: [], text: [page.description, intro].filter(Boolean).join(' ') },
-    ...sections.map((s, i) => ({ ...base, url: s.id ? `${url}#${s.id}` : url, path: trails[i], text: s.text })),
-  ];
-
+  const entries = markdownEntries(base, page.description, body);
   entries.push(...tables.map((table) => propsEntry(base, table, distinct)));
   return entries;
 }

@@ -3,6 +3,7 @@ import { docsSections } from './docs/docsSections';
 import { docPageDates, lastPathsDate } from '../lib/docs/gitDate';
 import { TOOLS, toolHref } from './tools/tools';
 import { BLOCKS, blockHref } from './blocks/blocks';
+import { changelogPages } from '../lib/docs/changelogPages';
 
 const BASE_URL = 'https://vaneui.com';
 
@@ -34,5 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entry(`${BASE_URL}/docs/${section.slug}/${page.slug}`, docPageDates(section.slug, page).modified)),
   );
 
-  return [...staticPages, ...toolPages, ...blockPages, ...docPages];
+  // The changelog's older minor versions, each on its own page, dated by its newest release
+  const changelogMinorPages: MetadataRoute.Sitemap = changelogPages().flatMap(({ base, parts }) =>
+    parts.minors.slice(1).map(minor => {
+      const date = minor.releases.find(r => r.date)?.date;
+      return entry(`${BASE_URL}${base}/${minor.slug}`, date ? new Date(`${date}T00:00:00Z`) : undefined);
+    }));
+
+  return [...staticPages, ...toolPages, ...blockPages, ...docPages, ...changelogMinorPages];
 }
