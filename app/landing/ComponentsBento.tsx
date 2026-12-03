@@ -2,17 +2,17 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Grid4, Col, Row, Stack, Text, PageTitle, IconButton, Link as VaneLink, ThemeProvider } from '@vaneui/ui';
+import { Grid4, Col, Row, Stack, Text, PageTitle, IconButton, Link as VaneLink } from '@vaneui/ui';
 import { ArrowUpRight } from 'react-feather';
 import { GALLERY_TILES } from './demos';
 import { Reveal } from './Reveal';
 import { Brackets, FrameRow, SectionHead } from './frame';
 
 // Placement on the 4-column grid: Forms 2x2, Data 2x1, the rest 1x1, then the count cell 2x1
-const LAYOUT: Record<string, { cell: string; demo: string; label: string; canvas?: boolean; compact?: boolean }> = {
+const LAYOUT: Record<string, { cell: string; demo: string; label: string; canvas?: boolean }> = {
   'Forms': { cell: 'col-span-2 row-span-2 max-tablet:row-span-1 max-mobile:col-span-1', demo: 'max-w-[22rem]', label: 'Forms', canvas: true },
   'Data': { cell: 'col-span-2 max-mobile:col-span-1', demo: '', label: 'Data' },
-  'Feedback and overlays': { cell: '', demo: '', label: 'Feedback', compact: true },
+  'Feedback and overlays': { cell: '', demo: '', label: 'Feedback' },
   'Settings': { cell: '', demo: '', label: 'Settings' },
   'Navigation': { cell: '', demo: 'max-w-[16rem]', label: 'Navigation' },
   'Choices': { cell: '', demo: '', label: 'Choices' },
@@ -36,9 +36,7 @@ export function ComponentsBento() {
               <Stack xl flexNoWrap flex1 itemsCenter justifyCenter relative className="py-10 max-mobile:py-8">
                 {l.canvas && <div aria-hidden="true" className="lp-dots"/>}
                 <Reveal delay={i * 50} className={`relative w-full ${l.demo}`}>
-                  {l.compact
-                    ? <ThemeProvider themeDefaults={{ alert: { sm: true } }}>{tile.demo}</ThemeProvider>
-                    : tile.demo}
+                  {tile.demo}
                 </Reveal>
               </Stack>
               <Row justifyBetween borderT className="px-8 py-3 max-tablet:px-6 max-mobile:px-4">
