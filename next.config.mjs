@@ -1,3 +1,5 @@
+import { securityHeaders } from './lib/security/headers.mjs';
+
 const SITE_URL = 'https://vaneui.com';
 
 // A docs page URL. The slug pattern has no dot, so it never matches the `.md` URL.
@@ -49,6 +51,14 @@ const nextConfig = {
   async headers() {
     const canonicalPage = `<${SITE_URL}/docs/:category/:slug>; rel="canonical", ${LLMS_LINK}`;
     return [
+      // Content-Security-Policy and the other security headers, on every response
+      {
+        source: '/:path*',
+        headers: securityHeaders({
+          dev: process.env.NODE_ENV === 'development',
+          preview: process.env.VERCEL_ENV === 'preview',
+        }),
+      },
       { source: '/:path((?!_next/).*)', headers: [{ key: 'Link', value: LLMS_LINK }] },
       // The page URL answers with HTML or Markdown depending on Accept, so caches must key on it.
       // (`next start` replaces Vary on rendered pages, so there only the Markdown answer carries it.)
