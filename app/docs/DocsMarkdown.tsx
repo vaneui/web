@@ -5,6 +5,8 @@ import { CodeBlock } from '../components/CodeBlock';
 import { Col, Title, SectionTitle } from '@vaneui/ui';
 import { Md, type MdTransform } from "@vaneui/md";
 import { addHeadingIds } from '../utils/stringUtils';
+import { CHANGELOG_MINOR, collapseOlderMinors } from '../../lib/docs/changelogGroups';
+import { ChangelogMinor } from './ChangelogMinor';
 import { extractFences, type ExtractedFence } from '../../lib/docs/extractFences';
 import { fenceKey } from '../../lib/docs/fenceBody.mjs';
 import { LivePreview } from './LivePreview';
@@ -20,6 +22,8 @@ interface DocsMarkdownProps {
    * where `example.md` is short narrative prose with no demo fences).
    */
   slug?: string;
+  /** The changelog: every minor version but the newest renders closed (lib/docs/changelogGroups.ts) */
+  changelog?: boolean;
 }
 
 interface MdHeadingProps {
@@ -190,7 +194,32 @@ function FenceWithLivePreview({ content = '', language = 'text' }: MdFenceProps)
  */
 const anchorHeadings: MdTransform = (tree) => addHeadingIds(tree);
 
-export function DocsMarkdown({md, slug}: DocsMarkdownProps) {
+/** The changelog: heading ids first, so they stay those of the full list, then the older minors close */
+const changelogTransform: MdTransform = (tree) => collapseOlderMinors(addHeadingIds(tree));
+
+/**
+ * A link to a release inside a closed changelog minor (`#id-1-6-0`) opens that minor and scrolls
+ * to the release, on load and when the hash changes in the page.
+ */
+function useOpenHashTarget(enabled: boolean) {
+  React.useEffect(() => {
+    if (!enabled) return;
+    const open = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const target = id ? document.getElementById(id) : null;
+      const details = target?.closest('details');
+      if (!target || !details || details.open) return;
+      details.open = true;
+      target.scrollIntoView({ block: 'start' });
+    };
+    open();
+    window.addEventListener('hashchange', open);
+    return () => window.removeEventListener('hashchange', open);
+  }, [enabled]);
+}
+
+export function DocsMarkdown({md, slug, changelog}: DocsMarkdownProps) {
+  useOpenHashTarget(Boolean(changelog));
   // Rebuild the lookup on every render. The lookup's per-body queues are
   // consumed (shifted) as `<Md>` walks the document, which means a single
   // lookup instance is single-use — recomputing here keeps each render pass
@@ -205,11 +234,12 @@ export function DocsMarkdown({md, slug}: DocsMarkdownProps) {
         // Docs pages show Markdoc syntax in their samples and use none themselves:
         // includes are expanded before this point (lib/docs/includes.mjs).
         tagSyntax={false}
-        transform={anchorHeadings}
+        transform={changelog ? changelogTransform : anchorHeadings}
         config={{
           components: {
             MdFence: FenceWithLivePreview,
             MdHeading: CustomMdHeading,
+            [CHANGELOG_MINOR]: ChangelogMinor,
           }
         }}
       />

@@ -10,6 +10,7 @@ import { OnThisPage } from './OnThisPage';
 import { MetaStrip } from './MetaStrip';
 import { DocsPropsTable } from './DocsPropsTable';
 import { propsTableTitle } from '../../lib/docs/propsTables';
+import { changelogMinors } from '../../lib/docs/changelogGroups';
 import Link from "next/link";
 import { docsSections } from "./docsSections";
 import { Eyebrow } from "../landing/frame";
@@ -32,16 +33,20 @@ export function DocsPageContent(
     return { title, id: toHtmlId(title), node: table.node };
   });
 
+  // The changelog (a package's CHANGELOG.md) lists its releases, not their Added / Fixed parts:
+  // each release of the newest minor, then one entry per older minor, whose releases are closed
+  const isChangelog = Boolean(pageData.packageMdPath);
+  const headings = md && md.trim() ? extractMarkdownHeadings(md) : [];
+  const markdownSections = isChangelog
+    ? changelogMinors(headings).flatMap((group, index) => index === 0
+        ? group.releases.map(r => ({ title: r.version, id: r.id, level: 1 }))
+        : [{ title: `${group.minor}.x`, id: group.id, level: 1 }])
+    : headings.map(h => ({ title: h.title, id: h.id, level: h.level }));
+
   // Sections for OnThisPage; computed inline because server components don't re-render
   const sections: Array<{ title: string; id: string; level: number }> = [
     { title: pageTitle, id: pageTitleId, level: 0 },
-    ...(md && md.trim()
-      ? extractMarkdownHeadings(md).map(h => ({
-          title: h.title,
-          id: h.id,
-          level: h.level,
-        }))
-      : []),
+    ...markdownSections,
     ...propsTables.map(table => ({ title: table.title, id: table.id, level: 0 })),
   ];
 
@@ -85,7 +90,7 @@ export function DocsPageContent(
             <Divider />
 
             {md !== "" && md !== undefined &&
-              <DocsMarkdown md={md} slug={pageData.slug} />
+              <DocsMarkdown md={md} slug={pageData.slug} changelog={isChangelog} />
             }
 
             {/* Auto-generated props tables; common layout categories collapse into a <details>.

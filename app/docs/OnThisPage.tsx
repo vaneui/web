@@ -98,9 +98,11 @@ export function OnThisPage({sections}: OnThisPageProps) {
     // Disable observer during navigation
     isClickNavigating.current = true;
 
-    // Scroll to the section instantly
+    // Scroll to the section instantly, opening the closed changelog minor it is in (or is)
     const element = document.getElementById(sectionId);
     if (element) {
+      const details = element.closest('details');
+      if (details) details.open = true;
       // Position element near the top but not at the very top
       element.scrollIntoView({behavior: 'auto', block: 'start'});
       window.history.pushState(null, '', `#${sectionId}`);
