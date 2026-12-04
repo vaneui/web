@@ -4,7 +4,8 @@ import { Title, Row } from '@vaneui/ui';
 import { PRODUCT } from '../constants';
 import Link from 'next/link'
 
-export function Logo({onClick}: { onClick?: () => void }) {
+/** `mobileMarkOnly` shows only the mark below 768px; the link keeps its name from `aria-label`. */
+export function Logo({onClick, mobileMarkOnly}: { onClick?: () => void; mobileMarkOnly?: boolean }) {
 
   return (
     <Link href="/" aria-label={`${PRODUCT.title} home`} onClick={onClick}>
@@ -15,7 +16,7 @@ export function Logo({onClick}: { onClick?: () => void }) {
             d="M0 0H1.38197C1.76074 0 2.107 0.214002 2.27639 0.552786L3.72361 3.44721C3.893 3.786 4.23926 4 4.61803 4H6L4.44721 0.894427C4.24175 0.483495 4.54056 0 5 0V0H8L6 4L5.27639 5.44721C5.107 5.786 4.76074 6 4.38197 6H3.61803C3.23926 6 2.893 5.786 2.72361 5.44721L0 0Z"
             fill="currentColor"/>
         </svg>
-        <Title sm tag="span">
+        <Title sm tag="span" mobileHide={mobileMarkOnly}>
           {PRODUCT.title}
         </Title>
       </Row>

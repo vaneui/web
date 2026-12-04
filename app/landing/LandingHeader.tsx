@@ -51,8 +51,8 @@ export function LandingHeader() {
         <Crosshairs bottom/>
         {/* Brand cell: as wide as the docs sidebar, so on docs its divider continues the sidebar's rail */}
         <Row sm noShrink className="px-5 max-mobile:px-4 lg:w-[calc(16rem-1px)]">
-          <Logo/>
-          <Chip xs fontMono primary>v{VERSION}</Chip>
+          <Logo mobileMarkOnly/>
+          <Chip xs fontMono primary mobileHide>v{VERSION}</Chip>
         </Row>
         <Divider vertical/>
 
@@ -88,7 +88,7 @@ export function LandingHeader() {
           </Menu>
         </Row>
         <Divider vertical tabletShow/>
-        <Row className="px-3">
+        <Row justifyCenter className="px-3 max-mobile:w-12 max-mobile:px-0">
           <Button pill tag="a" href={PRODUCT.githubUrl} target="_blank" rel="noopener noreferrer"
                   aria-label="VaneUI on GitHub (opens in a new tab)">
             <GitHubMark className="size-3.5"/>
