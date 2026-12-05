@@ -8,7 +8,7 @@ import { blocksIndexGraph } from './structuredData';
 
 const title = 'Responsive React UI Blocks for Tailwind CSS v4 | VaneUI';
 const description =
-  'Copy-paste React UI blocks built with VaneUI and Tailwind CSS v4: landing page, pricing, sign-in, app shell, settings, inbox, dashboard and data table.';
+  'Copy-paste React UI blocks built with VaneUI and Tailwind CSS v4: heroes, pricing, sign-up, settings, dashboards, tables, checkout, empty states and AI chat.';
 
 export const metadata: Metadata = {
   title,
