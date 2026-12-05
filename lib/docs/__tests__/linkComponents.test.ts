@@ -60,6 +60,6 @@ test('the components that add the outline with href, and Chip with a click handl
 test('the paragraph names BreadcrumbItem as a link and as an outlined component', () => {
   const paragraph = linkAndFocusParagraph();
   assert.match(paragraph, /MenuItem, BreadcrumbItem, Text, Title, SectionTitle and PageTitle render an `<a>` when given `href`/);
-  assert.match(paragraph, /Button, IconButton, NavLink, MenuItem, BreadcrumbItem, Link and the form controls show/);
+  assert.match(paragraph, /Button, IconButton, NavLink, MenuItem, BreadcrumbItem, AccordionItem, Link and the form controls show/);
   assert.match(paragraph, /Badge, Code, Card, Row, Col and Stack add it when given `href`, and Chip also/);
 });

@@ -188,6 +188,16 @@ The canonical full-bleed page band: a Section owns the outer padding and backgro
 </Section>
 ```
 
+## Shadow when the page scrolls
+
+`scrollShadow` fades a drop shadow in over the first 32px of page scroll, so a sticky Section lifts off the content under it. Give the Section an appearance such as `primary`, so content does not show through. `--scroll-shadow` sets the shadow; at the top of the page the Section keeps its own box-shadow. It uses CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them draws no scroll shadow. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Section sticky primary scrollShadow className="z-10">
+  <Text fontSemibold>Sticky band</Text>
+</Section>
+```
+
 ## Frequently asked questions
 
 ### Why doesn't my Section paint a background?

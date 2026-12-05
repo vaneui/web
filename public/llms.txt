@@ -19,7 +19,7 @@ sets application-wide defaults, extra classes and theme overrides.
 
 Defaults keep JSX short: Button is `sm` + `primary` + `rounded` + `outline`; Card is `md` + `primary` + `rounded` + `outline`; Text is `md` + `inheritAppearance` + `outline`; Row is `md` + `sharp` + `outline`.
 
-Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem, BreadcrumbItem, Text, Title, SectionTitle and PageTitle render an `<a>` when given `href`; Link always does. Button, IconButton, NavLink, MenuItem, BreadcrumbItem, Link and the form controls show a keyboard focus-visible outline by default. Badge, Code, Card, Row, Col and Stack add it when given `href`, and Chip also when it has `onClick` or `tag="button"`. `noFocusVisible` opts out.
+Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem, BreadcrumbItem, Text, Title, SectionTitle and PageTitle render an `<a>` when given `href`; Link always does. Button, IconButton, NavLink, MenuItem, BreadcrumbItem, AccordionItem, Link and the form controls show a keyboard focus-visible outline by default. Badge, Code, Card, Row, Col and Stack add it when given `href`, and Chip also when it has `onClick` or `tag="button"`. `noFocusVisible` opts out.
 
 ## Getting Started
 
@@ -80,6 +80,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Col](https://vaneui.com/docs/layout-components/col.md): React Col component for Tailwind CSS v4: a vertical flex column with a gap and no padding, for content inside a Row, Card or Section. See when to use Stack.
 - [Stack](https://vaneui.com/docs/layout-components/stack.md): React Stack component for Tailwind CSS v4: a padded, wrapping column or row with even gaps, set by boolean props. See when to use Col, Row or Card instead.
 - [Card](https://vaneui.com/docs/layout-components/card.md): Card is a container that groups related content with consistent styling. It can contain text, images, and other components.
+- [Accordion](https://vaneui.com/docs/layout-components/accordion.md): Accordion shows titled rows that expand to reveal their content. Each item is a native details element, with one open at a time or several with multiple.
 - [Grid](https://vaneui.com/docs/layout-components/grid.md): Grid2 through Grid6 render two to six equal-width columns that reduce on smaller screens. They share one API and differ only in column count.
 - [Divider](https://vaneui.com/docs/layout-components/divider.md): Renders a thin line to separate content and create a clear visual hierarchy. Dividers can be used to group related items in lists and layouts.
 - [Img](https://vaneui.com/docs/layout-components/img.md): Displays images with VaneUI styling support including sizes, shapes, borders, shadows, and object-fit options.
@@ -122,13 +123,48 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 
 - [Changelog](https://vaneui.com/docs/reference/changelog.md): Release notes for every @vaneui/ui version: added props and components, changes and fixes in the VaneUI React and Tailwind CSS library, newest first.
 - [Landing Page block](https://vaneui.com/blocks/landing): A header, a hero with text beside a visual, a feature grid, a call-to-action band and a footer, all on one page column.
+- [Navbar block](https://vaneui.com/blocks/navbar): A logo, page links, a sign-in link and a call to action, with the links moving into a menu below 1024px.
+- [Centered Hero block](https://vaneui.com/blocks/hero-centered): A news badge, a headline, two buttons and a product screen drawn with real components, all centered.
+- [Split Hero block](https://vaneui.com/blocks/hero-split): The headline, buttons and three perks beside a product screen, with the screen moving under the text below 1024px.
+- [Logo Cloud block](https://vaneui.com/blocks/logo-cloud): A "Trusted by" line over six one-color company logos that follow light and dark mode.
+- [Feature Grid block](https://vaneui.com/blocks/features-grid): Six features with an icon, a title and one line each, in three columns that drop to two and then one.
+- [Bento Feature Grid block](https://vaneui.com/blocks/features-bento): Tiles of two widths, each showing its feature with live components instead of a picture.
+- [Stats Band block](https://vaneui.com/blocks/stats-band): A heading over four large numbers with their labels, separated by thin lines.
+- [Testimonial block](https://vaneui.com/blocks/testimonial): One large quote, centered between the company logo and the name, role and avatar of the person quoted.
 - [Pricing block](https://vaneui.com/blocks/pricing): A centered heading and three plan cards of equal height, with the button at the bottom of each card.
+- [Pricing With Billing Switch block](https://vaneui.com/blocks/pricing-toggle): A monthly and yearly switch over three plan cards, changing every price and the billing line under it.
+- [FAQ block](https://vaneui.com/blocks/faq): A heading with a support link beside six questions and answers in two columns, all open, nothing to click.
+- [Install Section block](https://vaneui.com/blocks/install): A package manager switch, the install command with a copy button, and three next-step cards.
+- [Newsletter Signup block](https://vaneui.com/blocks/newsletter): An email field and a button in a card, replaced by a success message once the form is sent.
+- [Call to Action block](https://vaneui.com/blocks/cta-band): A filled band with a centered headline, one line of text and two buttons.
+- [Blog Grid block](https://vaneui.com/blocks/blog-grid): Three post cards with a cover, a tag, the title, an excerpt and the author, under a heading and a link to all posts.
+- [Footer block](https://vaneui.com/blocks/footer): The brand and a newsletter field beside four link columns, then the legal links and social buttons.
 - [Sign-In block](https://vaneui.com/blocks/sign-in): One narrow card centered in the window, with the email and password form in one column.
+- [Sign-Up block](https://vaneui.com/blocks/sign-up): GitHub and SSO buttons, a divider, then the work email form, in one narrow card centered in the window.
+- [Onboarding Checklist block](https://vaneui.com/blocks/onboarding-checklist): A progress bar over five setup tasks with checkboxes and links, and a button that dismisses the card.
 - [App Shell block](https://vaneui.com/blocks/app-shell): A sticky header, a sidebar of navigation links and the page content, with a menu button in place of the sidebar on small screens.
+- [Sidebar With Workspace Switcher block](https://vaneui.com/blocks/sidebar-workspace): A workspace menu on top, links with counts, a projects group and the signed-in account at the bottom.
+- [Page Header block](https://vaneui.com/blocks/page-header): A breadcrumb, the page title with a status, a meta line, buttons with an overflow menu, and a row of tabs.
 - [Settings block](https://vaneui.com/blocks/settings): Section navigation beside a column of forms, with the sections turning into a row of tabs on small screens.
+- [Team Members block](https://vaneui.com/blocks/team-members): An invite form over a table of members with avatars, a role select, status and a menu of actions.
+- [Billing block](https://vaneui.com/blocks/billing): The current plan with usage bars, the payment method, and a table of invoices with downloads.
 - [List and Detail block](https://vaneui.com/blocks/list-detail): A message list beside the open message, split into two screens with a back button on small screens.
+- [Form With Sections block](https://vaneui.com/blocks/form-sections): A long form split into titled sections, each a card of fields with two per row, ending in a bar with the buttons.
+- [Field Add-Ons block](https://vaneui.com/blocks/field-addons): A search field with a shortcut, an address prefix, a price with its unit, a percent field and a key with a show button.
+- [Profile Form block](https://vaneui.com/blocks/profile): An avatar with change and remove buttons, first and last name, a username with an @ prefix and a bio.
 - [Dashboard block](https://vaneui.com/blocks/dashboard): A header with a period picker, a row of stat cards, a chart beside a short list, and an activity table.
+- [Stat Cards block](https://vaneui.com/blocks/stat-cards): Four numbers with change badges and trend lines under a period switch, then a list of recent activity.
 - [Data Table block](https://vaneui.com/blocks/data-table): An orders table with an export action, a filter toolbar and pagination, shown as one card per order on a phone.
+- [Activity Feed block](https://vaneui.com/blocks/activity-feed): Who did what and when, grouped by day, with a project filter and quoted comments.
+- [Product Grid block](https://vaneui.com/blocks/product-grid): Eight products with a square shot, the name, the price, color swatches and a sale badge, under a sort menu.
+- [Product Page block](https://vaneui.com/blocks/product-page): A gallery with thumbnails beside the price, color and size choices, quantity and an Add to cart button.
+- [Shopping Cart block](https://vaneui.com/blocks/cart): Cart items with quantity and remove, beside an order summary with a promo code and the checkout button.
+- [Checkout block](https://vaneui.com/blocks/checkout): Contact, address, delivery options as radio cards and payment fields, beside an order summary that updates.
+- [Empty States block](https://vaneui.com/blocks/empty-states): Three empty states, first run, no results and no access, each with an icon, a title, one line and an action.
+- [Loading State block](https://vaneui.com/blocks/loading): A projects page with the skeleton prop on: the same layout drawn as placeholders while the data loads.
+- [Cookie Consent block](https://vaneui.com/blocks/cookie): A card pinned to the bottom with Accept, Reject and Choose; Choose opens a dialog with a switch per kind of cookie.
+- [AI Chat block](https://vaneui.com/blocks/ai-chat): A model picker, a question, an answer with steps, code and actions, and a prompt box pinned to the bottom.
+- [Suggested Prompts block](https://vaneui.com/blocks/suggested-prompts): A greeting, a prompt box and four starter prompts in two columns, centered on an empty screen.
 - [Theme Generator](https://vaneui.com/tools/theme-generator): One brand color in: an OKLCH scale and light and dark tokens out, checked for contrast.
 - [OKLCH Converter](https://vaneui.com/tools/oklch-converter): Hex, RGB and HSL to OKLCH and back, with sliders and a gamut check.
 - [Contrast Checker](https://vaneui.com/tools/contrast-checker): WCAG ratios for a text and background pair in light and dark at once.

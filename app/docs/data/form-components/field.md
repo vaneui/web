@@ -90,6 +90,8 @@ An empty string for `error` or `description` means no message, so `error={errors
 
 An invalid control gets a danger border and ring plus `aria-invalid="true"`, and on `Input` a trailing alert icon, so the state is never signalled by colour alone.
 
+A control the user has left invalid takes the danger border and ring on its own through `:user-invalid`, without `error` or `invalid`: an emptied `required` field, a wrong `type`, or any invalid field after a submit attempt. An untouched field keeps its look. This applies to Input, Textarea, Select, Checkbox, Radio and Switch from `@vaneui/ui` 1.9.0. The stylesheet adds no `aria-invalid` and no error icon, so a screen reader hears nothing until you pass an `error` or `invalid`. [Forms](/docs/form-components/forms#danger-look-for-fields-the-user-left-invalid) shows an example.
+
 ## Invalid without a message
 
 Set `invalid` on the Field when the control is invalid but the reason is reported elsewhere, such as a cross-field check or a server error shown in a banner. The control gets the same danger cue and `aria-invalid` as with an `error`, and no message element is rendered. `error={true}` does the same. The `invalid` prop needs `@vaneui/ui` 1.5.0 or later.

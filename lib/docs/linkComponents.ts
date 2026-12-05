@@ -11,7 +11,7 @@ export const HREF_COMPONENTS = [
 ] as const;
 
 /** Show a keyboard focus-visible outline by default, next to the form controls */
-export const FOCUS_VISIBLE_COMPONENTS = ['Button', 'IconButton', 'NavLink', 'MenuItem', 'BreadcrumbItem', 'Link'] as const;
+export const FOCUS_VISIBLE_COMPONENTS = ['Button', 'IconButton', 'NavLink', 'MenuItem', 'BreadcrumbItem', 'AccordionItem', 'Link'] as const;
 
 /** The form controls, which show the outline by default too */
 export const FORM_CONTROLS = ['Input', 'Textarea', 'Select', 'Checkbox', 'Radio', 'Switch'] as const;

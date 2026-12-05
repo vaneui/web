@@ -1,6 +1,6 @@
 Layout and utility props shared across most VaneUI components. Documented here once instead of on every component page. Per-component pages link here from the "Layout & utility props" disclosure under their props table.
 
-Component-specific categories are listed on each component's own page because defaults differ. These include **size** (`xs`/`sm`/`md`/`lg`/`xl`), **appearance** (`primary`/`accent`/`secondary`/`tertiary`/`success`/`danger`/`warning`/`info`/`inheritAppearance`), **variant** (`filled`/`outline`/`ghost`, default `outline`), **shape** (`pill`/`rounded`/`sharp`, default `rounded`), **padding** (`padding`/`paddingX`/`paddingY`/`noPadding`), **fontWeight**, and **textAlign**. Default **size** is `md`, except the controls and the dense components, which default to `sm`: `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Field`, `Label`, `NavLink`, `MenuItem`, `MenuLabel`, `Tooltip`, `Badge`, `Table` and `Breadcrumb`. The `ghost` variant renders a transparent background with no border and appearance-colored text, plus a tinted hover background.
+Component-specific categories are listed on each component's own page because defaults differ. These include **size** (`xs`/`sm`/`md`/`lg`/`xl`), **appearance** (`primary`/`accent`/`secondary`/`tertiary`/`success`/`danger`/`warning`/`info`/`inheritAppearance`), **variant** (`filled`/`outline`/`ghost`, default `outline`), **shape** (`pill`/`rounded`/`sharp`/`squircle`, default `rounded`; see [Shape](#shape)), **padding** (`padding`/`paddingX`/`paddingY`/`noPadding`), **fontWeight**, and **textAlign**. Default **size** is `md`, except the controls and the dense components, which default to `sm`: `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Field`, `Label`, `NavLink`, `MenuItem`, `MenuLabel`, `Tooltip`, `Badge`, `Table` and `Breadcrumb`. The `ghost` variant renders a transparent background with no border and appearance-colored text, plus a tinted hover background.
 
 ## Hide
 
@@ -368,6 +368,44 @@ Fixed width-to-height ratio. `Img`, `Card`, `Row`, `Col` and `Stack` take these 
 | `srOnly` | Hide the element visually and keep it in the accessibility tree, so screen readers still read it |
 
 `Text`, `Title`, `SectionTitle`, `PageTitle`, `Link`, `List`, `ListItem`, `Blockquote` and `Label` take `srOnly` from `@vaneui/ui` 1.8.0. It wins over the component's own width, padding and margin, so the text stays hidden whatever other props it has.
+
+## Shape
+
+Corner style, one value per component. `rounded` is the default on most components.
+
+| Prop | Description |
+|------|-------------|
+| `rounded` | Rounded corners, scaled by the size prop |
+| `pill` | Fully rounded corners |
+| `sharp` | No corner radius |
+| `squircle` | Smooth squircle corners at 1.8 times the `rounded` radius |
+
+`squircle` uses `corner-shape: squircle` where the browser supports it (Chrome 139, Safari 27.3). Elsewhere it looks exactly like `rounded`. `--br-scale` reaches it like the other shapes. `rounded` comes before `squircle` in the canonical order, so `<Button rounded squircle>` stays `rounded`. `squircle` needs `@vaneui/ui` 1.9.0 or later.
+
+## Glide
+
+| Prop | Description |
+|------|-------------|
+| `glide` | On `Row` and `Col`: one pill slides between the `NavLink`s that are direct children and rests on the current one |
+
+See [Row](/docs/layout-components/row#sliding-pill-with-glide). `glide` needs `@vaneui/ui` 1.9.0 or later and CSS anchor positioning; other browsers show each link's own tint.
+
+## Scroll effects
+
+| Prop | Description |
+|------|-------------|
+| `scrollShadow` | Fade a drop shadow in over the first 32px of page scroll (`Section`, `Container`, `Row`, `Col`, `Stack`, `Card`) |
+| `scrollFade` | Fade the edges of a scroll box where more content is scrolled away (`Col`, `Stack`, `Row`, `Card`, `ModalBody`, `Popup`) |
+
+Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the component as without the prop. `scrollFade` needs a box with a height and overflow. Both need `@vaneui/ui` 1.9.0 or later. See [Row](/docs/layout-components/row#shadow-when-the-page-scrolls) and [Col](/docs/layout-components/col#fading-the-edges-of-a-scrolling-column).
+
+## Multiple
+
+| Prop | Description |
+|------|-------------|
+| `multiple` | On `Accordion`: every item opens and closes on its own instead of one at a time |
+
+See [Accordion](/docs/layout-components/accordion#several-items-open-with-multiple). `multiple` needs `@vaneui/ui` 1.9.0 or later.
 
 ## Skeleton
 

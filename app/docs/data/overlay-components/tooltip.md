@@ -21,6 +21,8 @@ The trigger must accept a ref. `Button`, `IconButton`, `Badge`, `Link` and the o
 
 Tooltip takes [Popup](/docs/overlay-components/popup) props directly (size, appearance, variant, shape, placement, `arrow`, `offset`, `className` and the rest), and they style the label. Its own props are `content`, `open`, `defaultOpen`, `onOpenChange`, `openDelay` (default `300`), `closeDelay` (default `100`), `popupProps`, `popupId` and `disabled`.
 
+From `@vaneui/ui` 1.9.0 an open tooltip sits in the browser's top layer, like a [Popup](/docs/overlay-components/popup#top-layer), so no `z-index` on the page covers it. Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack by `z-index`. See [Top layer and stacking](/docs/overlay-components/modal#top-layer-and-stacking).
+
 ## Keyboard and pointer
 
 A tooltip that only opens on hover is invisible to keyboard users, so Tooltip opens on focus too. Tab to the second button to see it.

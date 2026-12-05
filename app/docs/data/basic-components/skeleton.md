@@ -51,7 +51,7 @@ const photo = "/puppy.webp";
 
 ## Switch between loading and loaded
 
-Render the real components while the data loads and pass the loading state to `skeleton`. A text with no data yet draws one bar 12 characters long, so the components need no filler text. The placeholders take the size and lines of the finished content, so nothing moves when it arrives.
+Render the real components while the data loads and pass the loading state to `skeleton`. A text with no data yet draws one bar 8 to 16 characters long, so the components need no filler text. The placeholders take the size and lines of the finished content, so nothing moves when it arrives.
 
 ```tsx demo
 const [loading, setLoading] = useState(true);
@@ -81,7 +81,7 @@ For a bar closer to the loaded length, pass placeholder text of about that lengt
 
 ## Bars for text that has not loaded yet
 
-A text with nothing in it yet draws one bar 12 characters long and one line tall, at the text's own size. An empty Button, Badge, Chip, Code, Kbd or Mark takes the room of a 6-character label, at its usual height. This covers a Text, Title, Link, ListItem, Blockquote, table cell, NavLink, MenuItem or BreadcrumbItem whose data is still `undefined`:
+A text with nothing in it yet draws one bar 8 to 16 characters long (`random(8ch, 16ch)`) and one line tall, at the text's own size. Each element gets its own length, so a column of placeholders reads as lines of text, and a bar keeps its length while the page lives. Browsers without `random()` (before Chrome 156, Firefox 161 and Safari 26.2) draw 12 characters. Before `@vaneui/ui` 1.9.0 every bar was 12 characters. An empty Button, Badge, Chip, Code, Kbd or Mark takes the room of a 6-character label, at its usual height. This covers a Text, Title, Link, ListItem, Blockquote, table cell, NavLink, MenuItem or BreadcrumbItem whose data is still `undefined`:
 
 ```tsx demo
 <Card skeleton className="w-80 max-w-full">
@@ -100,7 +100,7 @@ A text with nothing in it yet draws one bar 12 characters long and one line tall
 </Card>
 ```
 
-Set `--skeleton-text-width` to change the length of those text bars, and `--skeleton-label-width` for the empty boxes. A Badge with `dot` and no text stays a dot.
+Set `--skeleton-text-width` to give those text bars one length, and `--skeleton-label-width` for the empty boxes. A Badge with `dot` and no text stays a dot.
 
 ```css
 .loading-list {

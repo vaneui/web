@@ -39,6 +39,20 @@ Set `max` when the value counts something other than percent, such as steps or m
 </Col>
 ```
 
+## Page scroll position with scrollProgress
+
+`scrollProgress` fills the bar with the scroll position of the page, empty at the top and full at the bottom, and needs no `value`. The bar is decoration: it renders `aria-hidden` with no role or value, and a browser without scroll-driven animations (before Chrome 115, Safari 26 and Firefox 159) does not show it. `scrollProgress` needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Progress scrollProgress/>
+```
+
+To pin the bar to the top of the window as a reading indicator, fix its position:
+
+```tsx
+<Progress scrollProgress xs sharp style={{ position: 'fixed', top: 0, left: 0, right: 0 }}/>
+```
+
 ## Sizes
 
 Size sets the bar height: 2, 4, 8, 12 and 16px from `xs` to `xl`, with `md` (8px) as the default. In a [Row](/docs/layout-components/row), `flex1` lets the bar take the space its label leaves.

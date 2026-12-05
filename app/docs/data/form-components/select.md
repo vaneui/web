@@ -219,6 +219,23 @@ An `optgroup` labels a run of related options, and the placeholder stays above t
 </Select>
 ```
 
+## Fitting the selected option
+
+`autosize` makes the Select as wide as its selected option instead of filling the line, which suits a control inside a sentence. Browsers without `field-sizing` (before Safari 26.2 and Firefox 152) keep the field at full width. `autosize` needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Row>
+  <Text>Show</Text>
+  <Select autosize aria-label="Rows per page" defaultValue="10">
+    <option>10</option>
+    <option>100</option>
+  </Select>
+  <Text>rows</Text>
+</Row>
+```
+
+A Select the user has left invalid (a `required` field with no choice) takes the danger border, ring and chevron through `:user-invalid` without the `invalid` prop, from `@vaneui/ui` 1.9.0. It sets no `aria-invalid`, so pass `invalid` or a Field `error` to announce it.
+
 ## Frequently asked questions
 
 ### Can a Select filter its options as the user types?

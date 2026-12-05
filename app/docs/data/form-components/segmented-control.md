@@ -100,6 +100,18 @@ A segment with its own appearance or variant keeps it, which suits a choice wher
 </SegmentedControl>
 ```
 
+## Sliding selection
+
+Where the browser supports CSS anchor positioning (Safari 26, Firefox 147 and Chrome), the selected surface slides to the segment picked next, and moves at once with reduced motion. The control draws that surface once, and the selected segment's own background turns transparent. A segment with its own appearance, size, variant or shape, or a disabled one, paints its surface itself. Other browsers show the selected segment's own surface. The sliding surface needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<SegmentedControl aria-label="Period" defaultValue="week">
+  <SegmentedControlItem value="day">Day</SegmentedControlItem>
+  <SegmentedControlItem value="week">Week</SegmentedControlItem>
+  <SegmentedControlItem value="month">Month</SegmentedControlItem>
+</SegmentedControl>
+```
+
 ## Shapes
 
 `rounded` is the default. `pill` and `sharp` reach the track and the segments together.

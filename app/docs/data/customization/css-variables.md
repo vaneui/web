@@ -88,6 +88,38 @@ Replace `{appearance}` in variable names with one of:
 ### Focus ring colors
 - `--color-focus-{appearance}` - focus-visible outline color (used by all variants)
 
+## Seed colors
+
+`--seed-accent`, `--seed-success`, `--seed-danger`, `--seed-warning` and `--seed-info` derive the whole palette of their appearance, in light and dark, from one color. Set one on `:root`, on a wrapper or on a single component. No `data-theme` pair is needed, and the seed reaches every `accent`, `success`, `danger`, `warning` or `info` component under it. This needs `@vaneui/ui` 1.9.0 or later.
+
+```css
+:root { --seed-accent: #7c3aed; }
+.billing { --seed-success: teal; }
+```
+
+```tsx demo
+<Row flexWrap>
+  <div style={{ '--seed-accent': '#7c3aed' } as React.CSSProperties}>
+    <Row flexWrap>
+      <Button accent filled>Violet accent</Button>
+      <Button accent>Outline</Button>
+      <Badge accent>Badge</Badge>
+    </Row>
+  </div>
+  <div style={{ '--seed-accent': '#0d9488' } as React.CSSProperties}>
+    <Row flexWrap>
+      <Button accent filled>Teal accent</Button>
+      <Button accent>Outline</Button>
+      <Badge accent>Badge</Badge>
+    </Row>
+  </div>
+</Row>
+```
+
+The filled background is the seed itself. The text, the tints with their hover and pressed steps, the border and the focus ring are built from it in OKLCH, and the dark tints sit above a Card's raised surface. Text on the page and on the tints keeps its contrast: it is at most 0.5 OKLCH lightness in light and at least 0.78 in dark. Filled text is white or black by `contrast-color()` (Chrome 147, Firefox 146, Safari 26), or by a luminance check that picks the same where it is missing, and the filled hover and pressed shades keep that text at 4.5:1. The invalid cue of a field follows `--seed-danger`, and the `NavLink` indicator follows `--seed-accent`.
+
+A seed wins over the appearance's `--color-*` tokens. Without a seed, or in a browser without relative color syntax, every color is the token it was. `primary`, `secondary` and `tertiary` are the neutral grays and take no seed: change their `--color-*` tokens instead. [Dark mode](/docs/customization/dark-mode#seed-colors-in-both-schemes) shows a seed in both schemes.
+
 ## Base variables
 
 VaneUI defines base variables in the `@theme` block (in `tokens.css`) that control the foundation of the sizing system:

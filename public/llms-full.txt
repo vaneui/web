@@ -1567,7 +1567,7 @@ No. A `<button>` inside an `<a>` nests two interactive elements, which HTML does
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold` (default), `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -1788,7 +1788,7 @@ Yes. IconButton takes the same three variants as Button: `outline` (the default)
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -1976,6 +1976,8 @@ To mark the current item with a line as well as a tint, add `indicatorStart` or 
 
 Both indicators are inset shadows, so the text does not move when the active item changes. Inside a `dir="rtl"` container, the start rail moves to the right edge. The examples pair the indicators with `ghost` and `sharp`, so the lines meet square corners, and with `secondary` on the inactive links. The indicator props need `@vaneui/ui` 1.4.5 or later, and the `aria-selected` bar on `indicatorBottom` needs 1.5.0.
 
+`glide` on the [Row](/docs/layout-components/row#sliding-pill-with-glide) or [Col](/docs/layout-components/col#sliding-pill-with-glide) that holds the links replaces their individual hover tints with one pill that slides between them and rests on the active link. It needs `@vaneui/ui` 1.9.0 or later.
+
 ## Selected options in a listbox
 
 A NavLink with `aria-selected="true"` takes the hover fill, so the highlighted option in a listbox, such as a search result picked with the arrow keys, stays visible while the pointer is elsewhere. Give the container `role="listbox"` and each NavLink `role="option"`. With `indicatorStart`, the selected option also gets the accent mark.
@@ -2050,7 +2052,7 @@ NavLink's theme has two parts, `root` for the link and `label` for its text span
 - Indicator: `indicatorStart`, `indicatorBottom`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -2230,7 +2232,7 @@ Badge paints its own colors. It emits its appearance and variant, so a default B
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold` (default), `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill` (default), `sharp`, `rounded`
+- Shape: `pill` (default), `sharp`, `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -2469,7 +2471,7 @@ Pass `whitespaceNormal`. Chip defaults to `whitespaceNowrap`, so its label stays
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -2641,7 +2643,7 @@ Code defaults to the `secondary` appearance, a neutral tint. Pass another appear
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -2807,7 +2809,7 @@ Display a set of keyboard shortcuts in a structured layout.
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold` (default), `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -2922,6 +2924,16 @@ Mark elements blend naturally within body text for inline highlights.
 </Col>
 ```
 
+## Sweeping the highlight in on scroll
+
+`scrollHighlight` draws the highlight from the start of the line as the mark scrolls into view, in the mark's own color, and from the right under `dir="rtl"`. It runs as a CSS scroll-driven animation with no script, in Chrome 115, Safari 26 and Firefox 159. In a browser without support, and with reduced motion, the highlight shows in full. `scrollHighlight` needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Text>
+  Scroll this page and watch the <Mark scrollHighlight>highlight sweep in</Mark> as the phrase enters the viewport.
+</Text>
+```
+
 ## Search highlight pattern
 
 Use Mark to highlight search matches within text content.
@@ -2945,7 +2957,8 @@ Use Mark to highlight search matches within text content.
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize` (default), `noInheritSize`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
-- Shape: `pill`, `sharp` (default), `rounded`
+- Scroll Highlight: `scrollHighlight`
+- Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -3193,7 +3206,7 @@ Yes, as long as the icon renders an inline `<svg>`. Icon wraps whatever SVG elem
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink` (default)
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -3355,7 +3368,7 @@ Alert is an inline message: it renders in the page flow where you place it, and 
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -3519,6 +3532,20 @@ Set `max` when the value counts something other than percent, such as steps or m
 </Col>
 ```
 
+## Page scroll position with scrollProgress
+
+`scrollProgress` fills the bar with the scroll position of the page, empty at the top and full at the bottom, and needs no `value`. The bar is decoration: it renders `aria-hidden` with no role or value, and a browser without scroll-driven animations (before Chrome 115, Safari 26 and Firefox 159) does not show it. `scrollProgress` needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Progress scrollProgress/>
+```
+
+To pin the bar to the top of the window as a reading indicator, fix its position:
+
+```tsx
+<Progress scrollProgress xs sharp style={{ position: 'fixed', top: 0, left: 0, right: 0 }}/>
+```
+
 ## Sizes
 
 Size sets the bar height: 2, 4, 8, 12 and 16px from `xs` to `xl`, with `md` (8px) as the default. In a [Row](/docs/layout-components/row), `flex1` lets the bar take the space its label leaves.
@@ -3634,7 +3661,8 @@ Progress has two theme nodes for [themeDefaults](/docs/customization/theme-defau
 - Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin` (default)
-- Shape: `pill` (default), `sharp`, `rounded`
+- Scroll Progress: `scrollProgress`
+- Shape: `pill` (default), `sharp`, `rounded`, `squircle`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 
@@ -3823,7 +3851,7 @@ Wrap it in a [Link](/docs/typography-components/link) or a [Button](/docs/basic-
 - Appearance: `primary`, `accent`, `secondary` (default), `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
-- Shape: `pill` (default), `sharp`, `rounded`
+- Shape: `pill` (default), `sharp`, `rounded`, `squircle`
 - Shrink: `noShrink` (default)
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -4094,7 +4122,7 @@ const photo = "/puppy.webp";
 
 ## Switch between loading and loaded
 
-Render the real components while the data loads and pass the loading state to `skeleton`. A text with no data yet draws one bar 12 characters long, so the components need no filler text. The placeholders take the size and lines of the finished content, so nothing moves when it arrives.
+Render the real components while the data loads and pass the loading state to `skeleton`. A text with no data yet draws one bar 8 to 16 characters long, so the components need no filler text. The placeholders take the size and lines of the finished content, so nothing moves when it arrives.
 
 ```tsx demo
 const [loading, setLoading] = useState(true);
@@ -4124,7 +4152,7 @@ For a bar closer to the loaded length, pass placeholder text of about that lengt
 
 ## Bars for text that has not loaded yet
 
-A text with nothing in it yet draws one bar 12 characters long and one line tall, at the text's own size. An empty Button, Badge, Chip, Code, Kbd or Mark takes the room of a 6-character label, at its usual height. This covers a Text, Title, Link, ListItem, Blockquote, table cell, NavLink, MenuItem or BreadcrumbItem whose data is still `undefined`:
+A text with nothing in it yet draws one bar 8 to 16 characters long (`random(8ch, 16ch)`) and one line tall, at the text's own size. Each element gets its own length, so a column of placeholders reads as lines of text, and a bar keeps its length while the page lives. Browsers without `random()` (before Chrome 156, Firefox 161 and Safari 26.2) draw 12 characters. Before `@vaneui/ui` 1.9.0 every bar was 12 characters. An empty Button, Badge, Chip, Code, Kbd or Mark takes the room of a 6-character label, at its usual height. This covers a Text, Title, Link, ListItem, Blockquote, table cell, NavLink, MenuItem or BreadcrumbItem whose data is still `undefined`:
 
 ```tsx demo
 <Card skeleton className="w-80 max-w-full">
@@ -4143,7 +4171,7 @@ A text with nothing in it yet draws one bar 12 characters long and one line tall
 </Card>
 ```
 
-Set `--skeleton-text-width` to change the length of those text bars, and `--skeleton-label-width` for the empty boxes. A Badge with `dot` and no text stays a dot.
+Set `--skeleton-text-width` to give those text bars one length, and `--skeleton-label-width` for the empty boxes. A Badge with `dot` and no text stays a dot.
 
 ```css
 .loading-list {
@@ -4277,7 +4305,7 @@ It adds three attributes to the element that carries it: `data-skeleton`, `aria-
 
 - Aspect: `aspectSquare`, `aspectVideo`, `aspectAuto`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton` (default)
@@ -4409,6 +4437,18 @@ Three details in this example carry over to any form:
 - After a failed submit, the effect moves focus to the invalid control, so a keyboard or screen reader user lands on it and hears the message. With several fields, focus the first one that failed.
 
 A server error goes into `error` the same way, from the response. When the message is shown somewhere else, such as an Alert above the form, `invalid` on the Field marks the control without rendering text. That prop needs `@vaneui/ui` 1.5.0 or later.
+
+## Danger look for fields the user left invalid
+
+With native validation, a field the user has left invalid takes the danger border and ring through `:user-invalid`, without the `invalid` prop: a `required` field emptied, a value of the wrong `type`, or any invalid field after a submit attempt. An untouched field keeps its look. It applies to Input, Textarea, Select, Checkbox, Radio and Switch, and needs `@vaneui/ui` 1.9.0 or later. Type in the field below, then clear it and press Tab.
+
+```tsx demo
+<Field label="Name" description="Required." required>
+  <Input name="required-name" autoComplete="off"/>
+</Field>
+```
+
+The stylesheet adds no `aria-invalid` and no error icon, so a screen reader hears nothing about the error. To announce it, validate in JavaScript and pass `invalid` or a Field `error`, as in the previous section.
 
 ## Values of Checkbox, RadioGroup, Switch and Select
 
@@ -4639,7 +4679,7 @@ Give the `<form>` an `id`, and give the button `type="submit"` and `form` set to
 
 ### Why don't fields that fail browser validation turn red?
 
-VaneUI draws the invalid state from the `invalid` prop and a Field's `error`, not from the CSS `:invalid` state, so a control the browser rejects keeps its usual border while the browser shows its own message. For the danger border and messages of your own, add `noValidate` to the form and pass each message to `error`, as in [Showing errors with the Field `error` prop](#showing-errors-with-the-field-error-prop).
+Before `@vaneui/ui` 1.9.0, VaneUI drew the invalid state only from the `invalid` prop and a Field's `error`, so a control the browser rejected kept its usual border. From 1.9.0 a field the user has left invalid turns red through `:user-invalid`, but it carries no `aria-invalid` and no message of your own. For announced errors and messages of your own, add `noValidate` to the form and pass each message to `error`, as in [Showing errors with the Field `error` prop](#showing-errors-with-the-field-error-prop).
 
 # Input
 
@@ -4647,7 +4687,7 @@ VaneUI draws the invalid state from the `invalid` prop and a Field's `error`, no
 
 Source: https://vaneui.com/docs/form-components/input
 
-Import: `import { Input, Button, Col, Kbd, Label, Row, ThemeProvider } from "@vaneui/ui"`
+Import: `import { Input, Button, Col, Kbd, Label, Row, Text, ThemeProvider } from "@vaneui/ui"`
 
 Input takes a single-line value, such as a name, an email address or a search query, and renders a native `<input>`. With `invalid` set, it adds `aria-invalid="true"` and a trailing alert icon that screen readers skip. Text that runs over several lines needs a [Textarea](/docs/form-components/textarea), and a [Field](/docs/form-components/field) around an Input links its label, help text and error message.
 
@@ -4766,6 +4806,21 @@ Different input states: disabled, readonly, and validation feedback. Use appeara
 
 Input renders a wrapper `<span>` around the `<input>`. While the input is valid and has no section, the wrapper is `display: contents`, so it adds no box, and `ref`, `className` and `style` go to the `<input>`. The `<input>` stays the same node when `invalid` changes, so the field keeps focus and its text while it is validated as the user types. Before `@vaneui/ui` 1.6.0 the wrapper was rendered only while the input was invalid. A selector that expects the `<input>` as a direct child of its parent, such as `.form > input`, does not match.
 
+## Danger look after the user leaves a bad value
+
+Without the `invalid` prop, an Input the user has left invalid takes the same danger border and ring through `:user-invalid`: a `required` field emptied, a value of the wrong `type`, or any invalid field after a submit attempt. An untouched field keeps its look. The stylesheet adds no `aria-invalid` and no error icon, so pass `invalid`, or an `error` to a [Field](/docs/form-components/field), to announce the error. Textarea, Select, Checkbox, Radio and Switch behave the same way. This needs `@vaneui/ui` 1.9.0 or later; see [Forms](/docs/form-components/forms#danger-look-for-fields-the-user-left-invalid) for a full example.
+
+## Growing with the text
+
+`autosize` makes the Input as wide as its text instead of filling the line: from 4 characters inside its padding (or its placeholder) up to the width of its container, sections included. Browsers without `field-sizing` (before Safari 26.2 and Firefox 152) keep the field at full width. `autosize` needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Row>
+  <Text>Call me</Text>
+  <Input autosize aria-label="Nickname" placeholder="nickname" defaultValue="Biscuit"/>
+</Row>
+```
+
 ## Icons, prefixes and units inside the field
 
 `startSection` and `endSection` put content inside the field, at its start and end: a search icon, a prefix such as `https://`, a unit, a keyboard hint or a button. The field reserves the measured width of each section, so a long prefix pushes the text as far as it needs, and the section takes the field's size. Sections need `@vaneui/ui` 1.8.0 or later.
@@ -4841,6 +4896,7 @@ Pass it in `startSection` or `endSection`, as [Icons, prefixes and units inside 
 ## Props
 
 - Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- Autosize: `autosize`
 - Disabled: `disabled`
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
@@ -4848,7 +4904,7 @@ Pass it in `startSection` or `endSection`, as [Icons, prefixes and units inside 
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
 - Read Only: `readOnly`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -5157,7 +5213,7 @@ A checked Checkbox adds its `value` to the form data, or `"on"` when it has no `
 - Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Disabled: `disabled`
 - Read Only: `readOnly`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 - Validity: `invalid`
@@ -5477,6 +5533,8 @@ An empty string for `error` or `description` means no message, so `error={errors
 
 An invalid control gets a danger border and ring plus `aria-invalid="true"`, and on `Input` a trailing alert icon, so the state is never signalled by colour alone.
 
+A control the user has left invalid takes the danger border and ring on its own through `:user-invalid`, without `error` or `invalid`: an emptied `required` field, a wrong `type`, or any invalid field after a submit attempt. An untouched field keeps its look. This applies to Input, Textarea, Select, Checkbox, Radio and Switch from `@vaneui/ui` 1.9.0. The stylesheet adds no `aria-invalid` and no error icon, so a screen reader hears nothing until you pass an `error` or `invalid`. [Forms](/docs/form-components/forms#danger-look-for-fields-the-user-left-invalid) shows an example.
+
 ## Invalid without a message
 
 Set `invalid` on the Field when the control is invalid but the reason is reported elsewhere, such as a cross-field check or a server error shown in a banner. The control gets the same danger cue and `aria-invalid` as with an `error`, and no message element is rendered. `error={true}` does the same. The `invalid` prop needs `@vaneui/ui` 1.5.0 or later.
@@ -5642,7 +5700,7 @@ The message is a `<p>` linked to the control with `aria-describedby`, not a live
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
-- Shape: `pill`, `sharp` (default), `rounded`
+- Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -5731,7 +5789,7 @@ Note that the value itself never turns red. Colouring what the user typed hurts 
 
 ## Growing with the text
 
-`autosize` makes the box grow as the user types, from its minimum height (three lines, or `rows`) up, and drops the resize handle. Browsers with `field-sizing: content` size it in CSS; in the others, Textarea fits the height to the text on every input. Set a `max-h-*` class to stop the growth, and the box scrolls from there. `autosize` needs `@vaneui/ui` 1.8.0 or later.
+`autosize` makes the box grow as the user types, from its minimum height (three lines, or `rows`) up, and drops the resize handle. Browsers with `field-sizing: content` size it in CSS. In the others (before Safari 26.2 and Firefox 152), the box keeps its rows and its resize handle: since `@vaneui/ui` 1.9.0 no script fits the height to the text there. Set a `max-h-*` class to stop the growth, and the box scrolls from there. `autosize` needs `@vaneui/ui` 1.8.0 or later.
 
 ```tsx demo
 <Textarea autosize rows={2} placeholder="Type a few lines, the box grows with them"/>
@@ -5764,7 +5822,7 @@ Pass `rows`. Without `rows`, a Textarea is at least three lines tall; with `rows
 
 ### Can a Textarea grow with its content?
 
-Yes, with `autosize`, as [Growing with the text](#growing-with-the-text) shows. It uses `field-sizing: content` where the browser has it and fits the height to the text on every input where it does not. To turn off manual resizing without the growth, pass `resizeNone`. Before `@vaneui/ui` 1.8.0, set `field-sizing: content` in a class of your own and `style={{ resize: 'none' }}`.
+Yes, with `autosize`, as [Growing with the text](#growing-with-the-text) shows. It uses `field-sizing: content` where the browser has it. Where it does not (before Safari 26.2 and Firefox 152), the box keeps its rows and its resize handle. To turn off manual resizing without the growth, pass `resizeNone`. Before `@vaneui/ui` 1.8.0, set `field-sizing: content` in a class of your own and `style={{ resize: 'none' }}`.
 
 ### How do I show a character count?
 
@@ -5782,7 +5840,7 @@ Make the Textarea controlled, set `maxLength`, and put the count in the `descrip
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
 - Read Only: `readOnly`
 - Resize: `resizeY` (default), `resizeX`, `resize`, `resizeNone`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -5801,7 +5859,7 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible
 
 Source: https://vaneui.com/docs/form-components/select
 
-Import: `import { Select, Col, Field, Row } from "@vaneui/ui"`
+Import: `import { Select, Col, Field, Row, Text } from "@vaneui/ui"`
 
 Use Select to pick a value such as a country or a currency from a long list, with the options passed as `<option>` and `<optgroup>` children. A handful of options that should all stay visible reads better as a [Radio](/docs/form-components/radio) group, and commands belong in a [Menu](/docs/overlay-components/menu). Inside a [Field](/docs/form-components/field) set to `readOnly`, Select stays read-only even though a native select has no such attribute: opening and keyboard changes are blocked, while Tab still moves focus.
 
@@ -6017,6 +6075,23 @@ An `optgroup` labels a run of related options, and the placeholder stays above t
 </Select>
 ```
 
+## Fitting the selected option
+
+`autosize` makes the Select as wide as its selected option instead of filling the line, which suits a control inside a sentence. Browsers without `field-sizing` (before Safari 26.2 and Firefox 152) keep the field at full width. `autosize` needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Row>
+  <Text>Show</Text>
+  <Select autosize aria-label="Rows per page" defaultValue="10">
+    <option>10</option>
+    <option>100</option>
+  </Select>
+  <Text>rows</Text>
+</Row>
+```
+
+A Select the user has left invalid (a `required` field with no choice) takes the danger border, ring and chevron through `:user-invalid` without the `invalid` prop, from `@vaneui/ui` 1.9.0. It sets no `aria-invalid`, so pass `invalid` or a Field `error` to announce it.
+
 ## Frequently asked questions
 
 ### Can a Select filter its options as the user types?
@@ -6034,6 +6109,7 @@ Set its `value` to an empty string. The `placeholder` renders as a first option 
 ## Props
 
 - Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- Autosize: `autosize`
 - Disabled: `disabled`
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
@@ -6041,7 +6117,7 @@ Set its `value` to an empty string. The `placeholder` renders as a first option 
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
 - Read Only: `readOnly`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -6218,7 +6294,7 @@ Yes. Radios that share a `name` are mutually exclusive in the browser, as in the
 - Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Disabled: `disabled`
 - Read Only: `readOnly`
-- Shape: `pill` (default), `sharp`, `rounded`
+- Shape: `pill` (default), `sharp`, `rounded`, `squircle`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 - Validity: `invalid`
@@ -6325,6 +6401,18 @@ A segment with its own appearance or variant keeps it, which suits a choice wher
   <SegmentedControlItem value="passed" success>Passed</SegmentedControlItem>
   <SegmentedControlItem value="failed" danger>Failed</SegmentedControlItem>
   <SegmentedControlItem value="skipped">Skipped</SegmentedControlItem>
+</SegmentedControl>
+```
+
+## Sliding selection
+
+Where the browser supports CSS anchor positioning (Safari 26, Firefox 147 and Chrome), the selected surface slides to the segment picked next, and moves at once with reduced motion. The control draws that surface once, and the selected segment's own background turns transparent. A segment with its own appearance, size, variant or shape, or a disabled one, paints its surface itself. Other browsers show the selected segment's own surface. The sliding surface needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<SegmentedControl aria-label="Period" defaultValue="week">
+  <SegmentedControlItem value="day">Day</SegmentedControlItem>
+  <SegmentedControlItem value="week">Week</SegmentedControlItem>
+  <SegmentedControlItem value="month">Month</SegmentedControlItem>
 </SegmentedControl>
 ```
 
@@ -6451,7 +6539,7 @@ SegmentedControl has two theme nodes: `segmentedControl.main` for the track and 
 - Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
 - Variant: `filled`, `outline` (default), `ghost`
@@ -6466,7 +6554,7 @@ Layout and utility props (Display, Hide, Items, Justify, Overflow, Position, Res
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
 - Text Decoration: `underline`, `lineThrough`, `noUnderline`, `overline`
@@ -6596,7 +6684,7 @@ The same as a Checkbox: its `value`, or `"on"` without one, when it is on, and n
 - Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Disabled: `disabled`
 - Read Only: `readOnly`
-- Shape: `pill` (default), `sharp`, `rounded`
+- Shape: `pill` (default), `sharp`, `rounded`, `squircle`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 - Validity: `invalid`
@@ -8432,6 +8520,16 @@ The canonical page layout: a Section owns vertical padding and full-width backgr
 </Section>
 ```
 
+## Shadow when the page scrolls
+
+`scrollShadow` fades a drop shadow in over the first 32px of page scroll, so a sticky Container lifts off the content under it. Give it an appearance such as `primary`, so content does not show through. `--scroll-shadow` sets the shadow. It uses CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them draws no scroll shadow. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Container sticky primary scrollShadow padding className="z-10">
+  <Text fontSemibold>Sticky container</Text>
+</Container>
+```
+
 ## Frequently asked questions
 
 ### Why are the children of my Container narrower than it is?
@@ -8453,7 +8551,8 @@ Pass your own max-width class, such as `className="max-w-[68rem]"`: it replaces 
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
-- Shape: `pill`, `sharp` (default), `rounded`
+- Scroll Shadow: `scrollShadow`
+- Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -8654,6 +8753,16 @@ The canonical full-bleed page band: a Section owns the outer padding and backgro
 </Section>
 ```
 
+## Shadow when the page scrolls
+
+`scrollShadow` fades a drop shadow in over the first 32px of page scroll, so a sticky Section lifts off the content under it. Give the Section an appearance such as `primary`, so content does not show through. `--scroll-shadow` sets the shadow; at the top of the page the Section keeps its own box-shadow. It uses CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them draws no scroll shadow. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Section sticky primary scrollShadow className="z-10">
+  <Text fontSemibold>Sticky band</Text>
+</Section>
+```
+
 ## Frequently asked questions
 
 ### Why doesn't my Section paint a background?
@@ -8675,7 +8784,8 @@ Use `tag="section"` when the band has its own heading, and point `aria-labelledb
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp` (default), `rounded`
+- Scroll Shadow: `scrollShadow`
+- Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -8691,7 +8801,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 
 Source: https://vaneui.com/docs/layout-components/row
 
-Import: `import { Row, Badge, Button, Card, Col, Text, Title } from "@vaneui/ui"`
+Import: `import { Row, Badge, Button, Card, Col, NavLink, Text, Title } from "@vaneui/ui"`
 
 Row suits content that sits side by side at its natural width: a toolbar, a set of tags, an icon beside its label. When the children should share equal column widths instead, a [Grid](/docs/layout-components/grid) component such as Grid3 sizes them. For a vertical group, use [Col](/docs/layout-components/col), or [Stack](/docs/layout-components/stack) when the group also needs its own padding.
 
@@ -8950,6 +9060,45 @@ Row composes naturally inside a Card to lay out header actions, button groups, o
 </Card>
 ```
 
+## Sliding pill with glide
+
+`glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Row. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.9.0 or later, and `Col` takes it too.
+
+```tsx demo
+<Row tag="nav" aria-label="Sections" glide>
+  <NavLink href="#glide" active wFit>Overview</NavLink>
+  <NavLink href="#glide" wFit>Reviews</NavLink>
+  <NavLink href="#glide" wFit>Shipping</NavLink>
+</Row>
+```
+
+## Shadow when the page scrolls
+
+`scrollShadow` fades a drop shadow in over the first 32px of page scroll, so a sticky header lifts off the content under it. Give the header a surface such as `primary`, so content does not show through. `--scroll-shadow` sets the shadow. It uses CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them draws no scroll shadow. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Row sticky primary scrollShadow padding justifyBetween className="z-10">
+  <Text fontSemibold>Header</Text>
+  <Button>Action</Button>
+</Row>
+```
+
+## Fading the edges of a scrolling row
+
+`scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). A Row fades along the inline axis, so it needs a width limit and `overflowXAuto`. A Row that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Row scrollFade overflowXAuto className="max-w-sm">
+  <Badge noShrink>Design</Badge>
+  <Badge noShrink>Engineering</Badge>
+  <Badge noShrink>Marketing</Badge>
+  <Badge noShrink>Support</Badge>
+  <Badge noShrink>Finance</Badge>
+  <Badge noShrink>Legal</Badge>
+  <Badge noShrink>Operations</Badge>
+</Row>
+```
+
 ## As Link
 
 Add `href` to render the Row as an `<a>` tag, useful for clickable list rows. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`.
@@ -9005,9 +9154,12 @@ A Row keeps its children on one line, so when they need more width than the scre
 - Aspect: `aspectSquare`, `aspectVideo`, `aspectAuto`
 - Breakpoint: `desktopStack`, `tabletStack`, `mobileStack`
 - Flex: `flex1`, `flexAuto`, `flexNone`
+- Glide: `glide`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
-- Shape: `pill`, `sharp` (default), `rounded`
+- Scroll Fade: `scrollFade`
+- Scroll Shadow: `scrollShadow`
+- Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -9271,6 +9423,46 @@ Col is a natural container for a vertical stack of `NavLink`s in a sidebar.
 </Col>
 ```
 
+## Sliding pill with glide
+
+`glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Col. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.9.0 or later, and `Row` takes it too.
+
+```tsx demo
+<Col tag="nav" aria-label="Settings" noGap glide className="w-56">
+  <NavLink href="#glide" active>Profile</NavLink>
+  <NavLink href="#glide">Billing</NavLink>
+  <NavLink href="#glide">Notifications</NavLink>
+</Col>
+```
+
+## Shadow when the page scrolls
+
+`scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky sidebar or header Col. Give it a surface such as `primary`, so content does not show through. `--scroll-shadow` sets the shadow. It uses CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them draws no scroll shadow. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Col sticky primary scrollShadow padding className="z-10">
+  <Text fontSemibold>Sticky column</Text>
+  <Text secondary>The shadow grows as the page scrolls.</Text>
+</Col>
+```
+
+## Fading the edges of a scrolling column
+
+`scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). The Col needs a height and `overflowYAuto`. A Col that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Col scrollFade overflowYAuto className="h-40 w-56">
+  <Text>Item 1</Text>
+  <Text>Item 2</Text>
+  <Text>Item 3</Text>
+  <Text>Item 4</Text>
+  <Text>Item 5</Text>
+  <Text>Item 6</Text>
+  <Text>Item 7</Text>
+  <Text>Item 8</Text>
+</Col>
+```
+
 ## As Link
 
 Add `href` to render the Col as an `<a>` tag, useful for clickable feature tiles. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`.
@@ -9329,9 +9521,12 @@ A Col is already a column, and `mobileStack` only turns a row into a column, so 
 - Aspect: `aspectSquare`, `aspectVideo`, `aspectAuto`
 - Breakpoint: `desktopStack`, `tabletStack`, `mobileStack`
 - Flex: `flex1`, `flexAuto`, `flexNone`
+- Glide: `glide`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
-- Shape: `pill`, `sharp` (default), `rounded`
+- Scroll Fade: `scrollFade`
+- Scroll Shadow: `scrollShadow`
+- Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -9680,6 +9875,23 @@ import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 </Stack>
 ```
 
+## Scroll shadow and edge fade
+
+`scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky Stack with a surface such as `primary`. `scrollFade` masks the edges of a scrolling Stack where more content is scrolled away. The Stack needs a height, `overflowYAuto` and `flexNoWrap`, because a Stack wraps by default. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Stack as without the props. Both need `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Stack scrollFade overflowYAuto flexNoWrap noPadding className="h-40 w-56">
+  <Text>Item 1</Text>
+  <Text>Item 2</Text>
+  <Text>Item 3</Text>
+  <Text>Item 4</Text>
+  <Text>Item 5</Text>
+  <Text>Item 6</Text>
+  <Text>Item 7</Text>
+  <Text>Item 8</Text>
+</Stack>
+```
+
 ## Frequently asked questions
 
 ### Why does my Stack have less padding on a phone?
@@ -9702,7 +9914,9 @@ Use `paddingX` for the left and right sides or `paddingY` for the top and bottom
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp` (default), `rounded`
+- Scroll Fade: `scrollFade`
+- Scroll Shadow: `scrollShadow`
+- Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -9764,7 +9978,7 @@ Cards come in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size also
 
 ### Type sizes inside a Card
 
-A card reads one step smaller than the page. A `Title` placed in the Card, in one of its parts or in a `Col`, `Stack` or `Row` there runs 14, 16, 18, 20 and 24px from `xs` to `xl`, 18px by default, at every screen width. An unsized `Text`, `List` or `Blockquote` there is 14px, the size of `<Text sm>`. One with `xs`, `sm`, `lg` or `xl` keeps its size, so give a figure that should stand out a larger size (`<Title xl>` for a 24px stat). Text placed straight in the Card, without a `Text`, keeps the page size. Before `@vaneui/ui` 1.8.3 a Title in a Card was 24px and a Text 16px, the sizes of page headings and page copy.
+A card reads one step smaller than the page. A `Title` placed in the Card, in one of its parts or in a `Col`, `Stack`, `Row` or `Grid` wrapper there, at any depth, runs 14, 16, 18, 20 and 24px from `xs` to `xl`, 18px by default, at every screen width. An unsized `Text`, `List` or `Blockquote` there is 14px, the size of `<Text sm>`. One with `xs`, `sm`, `lg` or `xl` keeps its size, so give a figure that should stand out a larger size (`<Title xl>` for a 24px stat). Text placed straight in the Card, without a `Text`, keeps the page size. Before `@vaneui/ui` 1.8.3 a Title in a Card was 24px and a Text 16px, the sizes of page headings and page copy. Before 1.9.0 the sizes reached only four wrappers deep, and a browser without `@scope` (before Safari 26.4 and Firefox 146) shows the page sizes inside wrappers.
 
 | Element in a Card | `xs` | `sm` | `md` (default) | `lg` | `xl` |
 |---|---|---|---|---|---|
@@ -9992,6 +10206,23 @@ import { Card, Title, Text } from '@vaneui/ui';
 </Card>
 ```
 
+## Scroll shadow and edge fade
+
+`scrollShadow` fades a drop shadow in over the first 32px of page scroll, so a sticky Card lifts off the content under it; the Card keeps its own shadow at the top. `scrollFade` masks the edges of a scrolling Card where more content is scrolled away, and the Card needs a height and `overflowYAuto`. The fade masks the surface too, so the page shows through at a faded edge, while the border, shadow and focus outline stay. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Card as without the props. Both need `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Card scrollFade overflowYAuto className="h-40 w-64">
+  <Text>Line 1</Text>
+  <Text>Line 2</Text>
+  <Text>Line 3</Text>
+  <Text>Line 4</Text>
+  <Text>Line 5</Text>
+  <Text>Line 6</Text>
+  <Text>Line 7</Text>
+  <Text>Line 8</Text>
+</Card>
+```
+
 ## Customizing
 
 Set app-wide Card defaults with `ThemeProvider`'s `themeDefaults`:
@@ -10026,7 +10257,9 @@ Button paints its own colors: its default `primary` `outline` palette stays the 
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Scroll Fade: `scrollFade`
+- Scroll Shadow: `scrollShadow`
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -10035,6 +10268,183 @@ Button paints its own colors: its default `primary` `outline` palette stays the 
 - Variant: `filled`, `outline` (default), `ghost`
 
 Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+
+# Accordion
+
+> Accordion shows titled rows that expand to reveal their content. Each item is a native details element, with one open at a time or several with multiple.
+
+Source: https://vaneui.com/docs/layout-components/accordion
+
+Import: `import { Accordion, AccordionItem, Button, Col, Row, Text } from "@vaneui/ui"`
+
+Accordion shows a group of titled rows that expand to reveal their content, such as an FAQ or a set of settings. Each `AccordionItem` is a native `<details>` element, so the browser owns the open state, the Enter and Space keys on the row, and find-in-page. For a panel that stays fully visible, use a [Card](/docs/layout-components/card). Accordion and AccordionItem need `@vaneui/ui` 1.9.0 or later.
+
+## One item open at a time
+
+The items of an Accordion share a generated `name`, so opening one closes the other. Give an item a `title` for its row and put the content inside it. Wrap the content in `Text` or other components: the item adds the padding.
+
+```tsx demo
+<Accordion>
+  <AccordionItem title="What does it cost?" defaultOpen>
+    <Text>Nothing: the library is open source.</Text>
+  </AccordionItem>
+  <AccordionItem title="Can I theme it?">
+    <Text>Yes, through ThemeProvider or CSS variables.</Text>
+  </AccordionItem>
+  <AccordionItem title="Does it work with Next.js?">
+    <Text>Yes. The components render on the server and on the client.</Text>
+  </AccordionItem>
+</Accordion>
+```
+
+`name` on the Accordion sets the group name yourself, for two Accordions that should share one open item.
+
+## Several items open with multiple
+
+`multiple` drops the shared name, so every item opens and closes on its own.
+
+```tsx demo
+<Accordion multiple>
+  <AccordionItem title="Shipping" defaultOpen>
+    <Text>Orders leave the warehouse within two days.</Text>
+  </AccordionItem>
+  <AccordionItem title="Returns" defaultOpen>
+    <Text>Unused items can be returned within 30 days.</Text>
+  </AccordionItem>
+  <AccordionItem title="Warranty">
+    <Text>Every product carries a one-year warranty.</Text>
+  </AccordionItem>
+</Accordion>
+```
+
+## Open by default and controlled items
+
+`defaultOpen` opens an item on first render and leaves the rest to the browser. For a controlled item, pass `open` and `onOpenChange`, which receives the new open state.
+
+```tsx demo
+const [open, setOpen] = useState(true);
+
+return (
+  <Col>
+    <Button onClick={() => setOpen(!open)}>{open ? 'Close' : 'Open'} the item</Button>
+    <Accordion>
+      <AccordionItem title="Controlled item" open={open} onOpenChange={setOpen}>
+        <Text>The button and the row change the same state.</Text>
+      </AccordionItem>
+    </Accordion>
+  </Col>
+);
+```
+
+## Disabled items
+
+`disabled` on an item keeps it closed and out of reach of the pointer and the keyboard.
+
+```tsx demo
+<Accordion>
+  <AccordionItem title="Available">
+    <Text>This item opens.</Text>
+  </AccordionItem>
+  <AccordionItem title="Locked" disabled>
+    <Text>This content is not reachable.</Text>
+  </AccordionItem>
+</Accordion>
+```
+
+## Variants
+
+The variant goes on the Accordion. `outline` (default) draws the border and the dividers, `ghost` keeps the dividers only, and `filled` tints the group.
+
+```tsx demo
+<Col>
+  <Accordion>
+    <AccordionItem title="Outline" defaultOpen><Text>Border and dividers.</Text></AccordionItem>
+    <AccordionItem title="Second row"><Text>More content.</Text></AccordionItem>
+  </Accordion>
+  <Accordion ghost>
+    <AccordionItem title="Ghost" defaultOpen><Text>Dividers only.</Text></AccordionItem>
+    <AccordionItem title="Second row"><Text>More content.</Text></AccordionItem>
+  </Accordion>
+  <Accordion filled>
+    <AccordionItem title="Filled" defaultOpen><Text>A tinted group.</Text></AccordionItem>
+    <AccordionItem title="Second row"><Text>More content.</Text></AccordionItem>
+  </Accordion>
+</Col>
+```
+
+## Sizes
+
+Accordion comes in `xs`, `sm`, `md` (default), `lg` and `xl`. The items follow the size of the Accordion, so you set it once.
+
+```tsx demo
+<Col>
+  <Accordion xs>
+    <AccordionItem title="Extra small" defaultOpen><Text>Compact rows.</Text></AccordionItem>
+  </Accordion>
+  <Accordion>
+    <AccordionItem title="Medium" defaultOpen><Text>The default size.</Text></AccordionItem>
+  </Accordion>
+  <Accordion xl>
+    <AccordionItem title="Extra large" defaultOpen><Text>Roomy rows.</Text></AccordionItem>
+  </Accordion>
+</Col>
+```
+
+## Appearances and shapes
+
+Accordion takes the appearance props (`accent`, `success`, `danger` and the rest) and the shape props (`pill`, `sharp`, `squircle`) like [Card](/docs/layout-components/card).
+
+```tsx demo
+<Accordion accent sharp>
+  <AccordionItem title="Accent and sharp" defaultOpen>
+    <Text>The border and the focus ring take the accent color.</Text>
+  </AccordionItem>
+  <AccordionItem title="Second row">
+    <Text>More content.</Text>
+  </AccordionItem>
+</Accordion>
+```
+
+## Height animation and find-in-page
+
+Where the browser supports `::details-content` (Chrome 131, Safari 26), the item animates its height as it opens and closes. Elsewhere, and with reduced motion, it opens at once. Because the content is real DOM inside a `<details>`, find-in-page opens a closed item that contains the match.
+
+## Keep controls out of the title
+
+The whole row is the toggle, so a button or link inside `title` would trigger both actions. Put buttons and links in the item content.
+
+```tsx demo
+<Accordion>
+  <AccordionItem title="Billing" defaultOpen>
+    <Text>Your next invoice is due on the first of the month.</Text>
+    <Row>
+      <Button>Download invoice</Button>
+      <Button secondary>Change plan</Button>
+    </Row>
+  </AccordionItem>
+</Accordion>
+```
+
+## Props
+
+- Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- Multiple: `multiple`
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Size: `xs`, `sm`, `md` (default), `lg`, `xl`
+- Skeleton: `skeleton`
+- Strong Border: `strongBorder`
+- Variant: `filled`, `outline` (default), `ghost`
+
+Layout and utility props (Border, Display, Flex Direction, Height, Hide, Items, Justify, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+
+## AccordionItem props
+
+- Disabled: `disabled`
+- Size: `xs`, `sm`, `md` (default), `lg`, `xl`
+- Skeleton: `skeleton`
+
+Layout and utility props (Display, Hide, Items, Justify, Overflow, Position, Show) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Grid
 
@@ -10304,7 +10714,7 @@ Grid cells stretch to the height of the tallest cell in their row, which is what
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
-- Shape: `pill`, `sharp` (default), `rounded`
+- Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -10719,7 +11129,7 @@ Yes: pass it as the `tag`, as in `<Img tag={Image} src="/team.jpg" alt="The team
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Aspect: `aspectSquare`, `aspectVideo`, `aspectAuto`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -11207,9 +11617,11 @@ return (
 
 When `portal={false}` and `absolute` is set, the overlay anchors to the nearest `relative`/`absolute` ancestor instead of the viewport.
 
-## Z-index / stacking
+## Top layer and z-index
 
-Overlay reads its `z-index` from a managed stacking context (`--z-index`), so multiple overlays stack in mount order automatically. Override per instance with an inline `style={{ zIndex: 9999 }}` when you need to layer above a specific element (toasts, page chrome). A class that sets `--z-index` loses to the managed inline value.
+From `@vaneui/ui` 1.9.0, an open Overlay sits in the browser's top layer, as a manual popover, so no `z-index` on the page covers it, and an ancestor with `overflow: hidden` or a `transform` does not clip one rendered in place (`portal={false}`). The latest overlay opened is on top. An element of your own that must show above an Overlay takes `data-vane-overlay` or `useOverlayRegistration()`, as described under [Top layer and stacking](/docs/overlay-components/modal#top-layer-and-stacking) on the Modal page.
+
+In browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17), Overlay reads its `z-index` from a managed stacking context (`--z-index`), so multiple overlays stack in mount order. There, override per instance with an inline `style={{ zIndex: 9999 }}` to layer above a specific element (toasts, page chrome). A class that sets `--z-index` loses to the managed inline value. The demo below sets that style, which has no effect on stacking where the top layer is available.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
@@ -11357,6 +11769,12 @@ Use `ModalHeader`, `ModalBody`, `ModalFooter`, and `ModalCloseButton` for full c
 - `ModalCloseButton`: `sm`, `secondary`, `outline`, `transparent`, `noShadow`, `noInsetRing`
 
 The parts meet one inset apart: `ModalBody` keeps its padding, `ModalHeader` drops its bottom padding, `ModalFooter` drops its top padding, and the Modal puts no gap between them. A header with `borderB`, a footer with `borderT` and a `filled` part keep their padding on that side.
+
+A long body scrolls inside the Modal. Add `scrollFade` to `ModalBody` to fade the edges where more content is scrolled away (`@vaneui/ui` 1.9.0 or later, in browsers with scroll-driven animations: Chrome 115, Safari 26, Firefox 159):
+
+```tsx
+<ModalBody scrollFade>{longContent}</ModalBody>
+```
 
 ```tsx demo
 const [open, setOpen] = useState(false);
@@ -11559,7 +11977,7 @@ return (
 
 ## Sizes
 
-Size props control modal content width via `--modal-width`. Padding, gap, and border-radius scale with it. The text inside follows the [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card): a `Title` in the `ModalHeader` is 18px and an unsized `Text` in the `ModalBody` 14px, at every Modal size.
+Size props control modal content width via `--modal-width`. Padding, gap, and border-radius scale with it. The text inside follows the [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card): a `Title` in the `ModalHeader` is 18px and an unsized `Text` in the `ModalBody` 14px, at every Modal size. That holds inside `Col`, `Stack`, `Row` and `Grid` wrappers at any depth from `@vaneui/ui` 1.9.0 (earlier releases stopped at four wrappers). A browser without `@scope` (before Safari 26.4 and Firefox 146) shows the page sizes there.
 
 ```tsx demo
 const [size, setSize] = useState('');
@@ -11761,6 +12179,14 @@ function Toasts({ message }: { message: string }) {
 
 All three need `@vaneui/ui` 1.6.0 or later.
 
+## Top layer and stacking
+
+From `@vaneui/ui` 1.9.0, an open Modal, [Overlay](/docs/overlay-components/overlay) or [Popup](/docs/overlay-components/popup) (with the [Menu](/docs/overlay-components/menu) and [Tooltip](/docs/overlay-components/tooltip) built on it) sits in the browser's top layer, as a manual popover. No `z-index` on the page covers it, so a sticky header or a widget with a high `z-index` stays under an open dialog. An ancestor with `overflow: hidden` or a `transform` does not clip a popup rendered in place (`portal={false}`). The latest overlay opened is on top, so a Menu opened from a dialog sits above it. Focus, the inert background, `Escape` and outside clicks work as before.
+
+Because everything outside the top layer paints under an open overlay, an element of your own that must show above a Modal, such as a toast region, needs the `data-vane-overlay` attribute or `useOverlayRegistration()` from the section above. While a VaneUI overlay is open, that element is lifted into the top layer above it, and it goes back when the last overlay closes. A popover from another library (an element with its own `popover` attribute) is left alone.
+
+Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack the overlays by `z-index`, as earlier releases did. The `--z-index` stacking variable and the `zIndex` style an overlay accepts still apply there.
+
 ## Customizing
 
 Set app-wide Modal defaults with `ThemeProvider`'s `themeDefaults`:
@@ -11802,7 +12228,7 @@ Inside a `<form>`, a Button without a `type` is a submit button, Cancel included
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -11824,7 +12250,7 @@ Import: `import { Popup, Button, Divider, Input, PopupTrigger, Row, Text } from 
 
 Popup holds content that floats beside the element that opened it, and Menu and Tooltip are built on it. It renders a `<div>` with `role="dialog"` unless `role` says otherwise. For a short hover hint, use a [Tooltip](/docs/overlay-components/tooltip); for a dialog that blocks the page, use a [Modal](/docs/overlay-components/modal). Its surface defaults are `md`, `flex column`, `padding`, `gap`, `rounded`, `border`, `shadow`, `primary`, `outline`, `wFit` and `placeBottom`.
 
-> **Browser support:** Popup uses the CSS Anchor Positioning API (Chrome/Edge 129+, for the `span-*` alignment it relies on). Other browsers fall back to a JS positioning path that recomputes on scroll/resize.
+> **Browser support:** Popup uses the CSS Anchor Positioning API (Chrome/Edge 129+, for the `span-*` alignment it relies on). Browsers without it (before Safari 26 and Firefox 147) get a small script that places the popup on open, on scroll and resize, and when the popup changes size. It puts the popup on the requested side, or the other one when it does not fit and that one has more room, and keeps it in the window and no taller than the room. This script is smaller from `@vaneui/ui` 1.9.0, and it no longer watches the whole page for layout changes that move the anchor without a scroll or a resize.
 
 ## Basic usage
 
@@ -11929,6 +12355,22 @@ return (
 ```
 
 When the requested placement would overflow the viewport, Popup falls back through `flip-block → flip-inline → shift → clamp` and exposes the resolved placement via the `data-placement` attribute.
+
+## Popups taller than the room
+
+A popup taller than the room on both sides of its anchor takes the roomier side and scrolls inside itself, placed by the browser. A popup that fits on its own side or the other one goes there as before. Every popup gets this, not only a [Menu](/docs/overlay-components/menu), so a long popup no longer runs off the screen. Popups centred beside their anchor (`placeLeft`, `placeRight`) are excepted. This needs `@vaneui/ui` 1.9.0 or later; before it, Popup measured the room beside a menu's trigger on every scroll and resize and wrote it to `--popup-scroll-max-height`, a variable that no longer exists.
+
+Add `scrollFade` to fade the edges of the scrolling content where more is scrolled away (`@vaneui/ui` 1.9.0 or later, in browsers with scroll-driven animations: Chrome 115, Safari 26, Firefox 159). Menu dropdowns fade by default.
+
+```tsx
+<Popup scrollFade open={open} onClose={onClose} anchorRef={anchorRef}>
+  {longContent}
+</Popup>
+```
+
+## Top layer
+
+From `@vaneui/ui` 1.9.0, an open Popup sits in the browser's top layer, as a manual popover. No `z-index` on the page covers it, and an ancestor with `overflow: hidden` or a `transform` does not clip a popup rendered in place (`portal={false}`). The latest overlay opened is on top, so a popup opened from a [Modal](/docs/overlay-components/modal) sits above the dialog. Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack by `z-index`. [Top layer and stacking](/docs/overlay-components/modal#top-layer-and-stacking) covers elements of your own that must show above an overlay.
 
 ## Size, shape, variant and appearance
 
@@ -12143,7 +12585,7 @@ Only when you ask for it. `PopupTrigger` in click mode moves focus to the first 
 
 ### Why don't the styles of the surrounding element reach my Popup?
 
-The Popup renders through a portal at the end of `<body>`, so a selector such as `.sidebar .vane-popup`, the color or font a parent sets, and the `data-theme` of a wrapper do not apply to it. Style it with its own props and `className`. `portal={false}` renders it in place, but an ancestor with a `transform` or `filter` then becomes its containing block, which can shift or clip it.
+The Popup renders through a portal at the end of `<body>`, so a selector such as `.sidebar .vane-popup`, the color or font a parent sets, and the `data-theme` of a wrapper do not apply to it. Style it with its own props and `className`. `portal={false}` renders it in place. From 1.9.0 an open Popup sits in the top layer, so an ancestor with `overflow: hidden` or a `transform` no longer clips it. Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) still treat an ancestor with a `transform` or `filter` as its containing block, which can shift or clip it.
 
 ### How do I close a PopupTrigger popup from a button inside it?
 
@@ -12158,7 +12600,8 @@ Control the PopupTrigger: keep the open state in your component, pass it as `ope
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
 - Placement: `placeTop`, `placeTopStart`, `placeTopEnd`, `placeBottom` (default), `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Scroll Fade: `scrollFade`
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -12414,6 +12857,8 @@ To label an icon-only trigger, wrap it in a [Tooltip](/docs/overlay-components/t
 
 A menu that is taller than the space on screen scrolls inside its popup. Add `clampHeight` to cap the scrolling area at a maximum height that follows the menu's size. Scrolling needs `@vaneui/ui` 1.6.0 or later: before that, the last items ran off the screen.
 
+From 1.9.0 a menu taller than the room on both sides of its trigger takes the roomier side and scrolls inside itself, placed by the browser, the same as any [Popup](/docs/overlay-components/popup#popups-taller-than-the-room). The `--popup-scroll-max-height` variable earlier releases wrote is gone. Browsers without anchor positioning (before Safari 26 and Firefox 147) get a small script that places the menu on open, on scroll and resize, and when it changes size. Menu dropdowns fade their scrolling edges by default (`scrollFade`, 1.9.0 or later, in browsers with scroll-driven animations).
+
 ```tsx demo
 <Menu clampHeight trigger={<Button>City</Button>}>
   {['Honolulu', 'Anchorage', 'Los Angeles', 'Denver', 'Chicago', 'New York', 'Halifax', 'London', 'Berlin', 'Athens', 'Dubai', 'Karachi', 'Dhaka', 'Bangkok', 'Shanghai', 'Tokyo', 'Sydney', 'Auckland'].map((city) => (
@@ -12421,6 +12866,10 @@ A menu that is taller than the space on screen scrolls inside its popup. Add `cl
   ))}
 </Menu>
 ```
+
+## Top layer
+
+From `@vaneui/ui` 1.9.0, an open Menu dropdown sits in the browser's top layer, as a manual popover, so a sticky header or a widget with a higher `z-index` no longer covers it. A menu opened from a dialog sits above the dialog. Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack by `z-index`. See [Top layer and stacking](/docs/overlay-components/modal#top-layer-and-stacking).
 
 ## Advanced props
 
@@ -12470,7 +12919,8 @@ Menu has a theme node for each part: `menu.popup` for the dropdown, `menu.item` 
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding`
 - Placement: `placeTop`, `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart` (default), `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Scroll Fade: `scrollFade` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -12492,7 +12942,7 @@ Layout and utility props (Align Self, Border, Clamp Height, Constrain Width, Dis
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -12514,7 +12964,7 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -12549,6 +12999,8 @@ Tooltip describes its trigger with a short hint on hover and on keyboard focus. 
 The trigger must accept a ref. `Button`, `IconButton`, `Badge`, `Link` and the other element components do.
 
 Tooltip takes [Popup](/docs/overlay-components/popup) props directly (size, appearance, variant, shape, placement, `arrow`, `offset`, `className` and the rest), and they style the label. Its own props are `content`, `open`, `defaultOpen`, `onOpenChange`, `openDelay` (default `300`), `closeDelay` (default `100`), `popupProps`, `popupId` and `disabled`.
+
+From `@vaneui/ui` 1.9.0 an open tooltip sits in the browser's top layer, like a [Popup](/docs/overlay-components/popup#top-layer), so no `z-index` on the page covers it. Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack by `z-index`. See [Top layer and stacking](/docs/overlay-components/modal#top-layer-and-stacking).
 
 ## Keyboard and pointer
 
@@ -12723,7 +13175,8 @@ No. The hint closes when focus leaves the trigger, and it renders at the end of 
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding`
 - Placement: `placeTop` (default), `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
-- Shape: `pill`, `sharp`, `rounded` (default)
+- Scroll Fade: `scrollFade`
+- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -12791,6 +13244,10 @@ class SimpleConsumerClassMapper extends BaseClassMapper {
   }
 }
 ```
+
+## Changing colors
+
+Colors are CSS variables, not theme fields. To recolor an appearance from one brand color, set a [seed color](/docs/customization/css-variables#seed-colors) such as `--seed-accent` (`@vaneui/ui` 1.9.0 or later). To change individual tokens, see [CSS variables](/docs/customization/css-variables).
 
 ## Accessing the theme
 
@@ -14020,6 +14477,8 @@ The `extraClasses` system lets you extend VaneUI components with prop-conditiona
 
 Source: https://vaneui.com/docs/customization/css-variables
 
+Import: `import { Badge, Button, Row } from "@vaneui/ui"`
+
 VaneUI components use a three-tier CSS variable system. Override these variables to change colors globally or for any subtree. This page explains the variable architecture and how to customize it.
 
 ## Three-tier variable system
@@ -14109,6 +14568,38 @@ Replace `{appearance}` in variable names with one of:
 
 ### Focus ring colors
 - `--color-focus-{appearance}` - focus-visible outline color (used by all variants)
+
+## Seed colors
+
+`--seed-accent`, `--seed-success`, `--seed-danger`, `--seed-warning` and `--seed-info` derive the whole palette of their appearance, in light and dark, from one color. Set one on `:root`, on a wrapper or on a single component. No `data-theme` pair is needed, and the seed reaches every `accent`, `success`, `danger`, `warning` or `info` component under it. This needs `@vaneui/ui` 1.9.0 or later.
+
+```css
+:root { --seed-accent: #7c3aed; }
+.billing { --seed-success: teal; }
+```
+
+```tsx demo
+<Row flexWrap>
+  <div style={{ '--seed-accent': '#7c3aed' } as React.CSSProperties}>
+    <Row flexWrap>
+      <Button accent filled>Violet accent</Button>
+      <Button accent>Outline</Button>
+      <Badge accent>Badge</Badge>
+    </Row>
+  </div>
+  <div style={{ '--seed-accent': '#0d9488' } as React.CSSProperties}>
+    <Row flexWrap>
+      <Button accent filled>Teal accent</Button>
+      <Button accent>Outline</Button>
+      <Badge accent>Badge</Badge>
+    </Row>
+  </div>
+</Row>
+```
+
+The filled background is the seed itself. The text, the tints with their hover and pressed steps, the border and the focus ring are built from it in OKLCH, and the dark tints sit above a Card's raised surface. Text on the page and on the tints keeps its contrast: it is at most 0.5 OKLCH lightness in light and at least 0.78 in dark. Filled text is white or black by `contrast-color()` (Chrome 147, Firefox 146, Safari 26), or by a luminance check that picks the same where it is missing, and the filled hover and pressed shades keep that text at 4.5:1. The invalid cue of a field follows `--seed-danger`, and the `NavLink` indicator follows `--seed-accent`.
+
+A seed wins over the appearance's `--color-*` tokens. Without a seed, or in a browser without relative color syntax, every color is the token it was. `primary`, `secondary` and `tertiary` are the neutral grays and take no seed: change their `--color-*` tokens instead. [Dark mode](/docs/customization/dark-mode#seed-colors-in-both-schemes) shows a seed in both schemes.
 
 ## Base variables
 
@@ -14318,6 +14809,10 @@ Keep `light-dark()` pairs off a `:root`-only rule. Bundlers that compile `light-
 ## Browser support for light-dark()
 
 Uncompiled, `light-dark()` needs Chrome 123, Firefox 120 or Safari 17.5. Bundlers that compile it for older browsers keep those browsers working, and Next.js does so by default. The pairs apply only on `data-theme` elements, so a page without `data-theme` does not depend on `light-dark()` support.
+
+## Seed colors in both schemes
+
+From `@vaneui/ui` 1.9.0, one color derives the palette of an appearance in both schemes, so a brand color needs no `light-dark()` pairs. Set `--seed-accent` (or `--seed-success`, `--seed-danger`, `--seed-warning`, `--seed-info`) on `:root`, a wrapper or a component, and the dark scheme builds its text and tints from the same seed. The [CSS variables](/docs/customization/css-variables#seed-colors) page has the contrast rules and a demo. The neutral `primary`, `secondary` and `tertiary` appearances take no seed, so keep using token pairs for them.
 
 ## Custom named themes
 
@@ -15058,6 +15553,8 @@ VaneUI's default accent with both schemes side by side:
 </Grid2>
 ```
 
+From `@vaneui/ui` 1.9.0, a single `--seed-accent` color builds an equivalent set of roles in OKLCH for both schemes, which suits a brand color that needs no hand-tuned ramp; see [seed colors](/docs/customization/css-variables#seed-colors). The ramp below stays the route when you want to choose each step.
+
 To apply the generated blue ramp, write the light steps on `:root` and the pairs on the `data-theme` elements, after the VaneUI stylesheet. [Dark Mode Tokens with light-dark() and Tailwind CSS v4](/docs/guides/light-dark-tailwind-v4) explains the selectors:
 
 ```css
@@ -15626,7 +16123,7 @@ Source: https://vaneui.com/docs/reference/common-props
 
 Layout and utility props shared across most VaneUI components. Documented here once instead of on every component page. Per-component pages link here from the "Layout & utility props" disclosure under their props table.
 
-Component-specific categories are listed on each component's own page because defaults differ. These include **size** (`xs`/`sm`/`md`/`lg`/`xl`), **appearance** (`primary`/`accent`/`secondary`/`tertiary`/`success`/`danger`/`warning`/`info`/`inheritAppearance`), **variant** (`filled`/`outline`/`ghost`, default `outline`), **shape** (`pill`/`rounded`/`sharp`, default `rounded`), **padding** (`padding`/`paddingX`/`paddingY`/`noPadding`), **fontWeight**, and **textAlign**. Default **size** is `md`, except the controls and the dense components, which default to `sm`: `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Field`, `Label`, `NavLink`, `MenuItem`, `MenuLabel`, `Tooltip`, `Badge`, `Table` and `Breadcrumb`. The `ghost` variant renders a transparent background with no border and appearance-colored text, plus a tinted hover background.
+Component-specific categories are listed on each component's own page because defaults differ. These include **size** (`xs`/`sm`/`md`/`lg`/`xl`), **appearance** (`primary`/`accent`/`secondary`/`tertiary`/`success`/`danger`/`warning`/`info`/`inheritAppearance`), **variant** (`filled`/`outline`/`ghost`, default `outline`), **shape** (`pill`/`rounded`/`sharp`/`squircle`, default `rounded`; see [Shape](#shape)), **padding** (`padding`/`paddingX`/`paddingY`/`noPadding`), **fontWeight**, and **textAlign**. Default **size** is `md`, except the controls and the dense components, which default to `sm`: `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Field`, `Label`, `NavLink`, `MenuItem`, `MenuLabel`, `Tooltip`, `Badge`, `Table` and `Breadcrumb`. The `ghost` variant renders a transparent background with no border and appearance-colored text, plus a tinted hover background.
 
 ## Hide
 
@@ -15994,6 +16491,44 @@ Fixed width-to-height ratio. `Img`, `Card`, `Row`, `Col` and `Stack` take these 
 | `srOnly` | Hide the element visually and keep it in the accessibility tree, so screen readers still read it |
 
 `Text`, `Title`, `SectionTitle`, `PageTitle`, `Link`, `List`, `ListItem`, `Blockquote` and `Label` take `srOnly` from `@vaneui/ui` 1.8.0. It wins over the component's own width, padding and margin, so the text stays hidden whatever other props it has.
+
+## Shape
+
+Corner style, one value per component. `rounded` is the default on most components.
+
+| Prop | Description |
+|------|-------------|
+| `rounded` | Rounded corners, scaled by the size prop |
+| `pill` | Fully rounded corners |
+| `sharp` | No corner radius |
+| `squircle` | Smooth squircle corners at 1.8 times the `rounded` radius |
+
+`squircle` uses `corner-shape: squircle` where the browser supports it (Chrome 139, Safari 27.3). Elsewhere it looks exactly like `rounded`. `--br-scale` reaches it like the other shapes. `rounded` comes before `squircle` in the canonical order, so `<Button rounded squircle>` stays `rounded`. `squircle` needs `@vaneui/ui` 1.9.0 or later.
+
+## Glide
+
+| Prop | Description |
+|------|-------------|
+| `glide` | On `Row` and `Col`: one pill slides between the `NavLink`s that are direct children and rests on the current one |
+
+See [Row](/docs/layout-components/row#sliding-pill-with-glide). `glide` needs `@vaneui/ui` 1.9.0 or later and CSS anchor positioning; other browsers show each link's own tint.
+
+## Scroll effects
+
+| Prop | Description |
+|------|-------------|
+| `scrollShadow` | Fade a drop shadow in over the first 32px of page scroll (`Section`, `Container`, `Row`, `Col`, `Stack`, `Card`) |
+| `scrollFade` | Fade the edges of a scroll box where more content is scrolled away (`Col`, `Stack`, `Row`, `Card`, `ModalBody`, `Popup`) |
+
+Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the component as without the prop. `scrollFade` needs a box with a height and overflow. Both need `@vaneui/ui` 1.9.0 or later. See [Row](/docs/layout-components/row#shadow-when-the-page-scrolls) and [Col](/docs/layout-components/col#fading-the-edges-of-a-scrolling-column).
+
+## Multiple
+
+| Prop | Description |
+|------|-------------|
+| `multiple` | On `Accordion`: every item opens and closes on its own instead of one at a time |
+
+See [Accordion](/docs/layout-components/accordion#several-items-open-with-multiple). `multiple` needs `@vaneui/ui` 1.9.0 or later.
 
 ## Skeleton
 

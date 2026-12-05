@@ -108,6 +108,10 @@ Keep `light-dark()` pairs off a `:root`-only rule. Bundlers that compile `light-
 
 Uncompiled, `light-dark()` needs Chrome 123, Firefox 120 or Safari 17.5. Bundlers that compile it for older browsers keep those browsers working, and Next.js does so by default. The pairs apply only on `data-theme` elements, so a page without `data-theme` does not depend on `light-dark()` support.
 
+## Seed colors in both schemes
+
+From `@vaneui/ui` 1.9.0, one color derives the palette of an appearance in both schemes, so a brand color needs no `light-dark()` pairs. Set `--seed-accent` (or `--seed-success`, `--seed-danger`, `--seed-warning`, `--seed-info`) on `:root`, a wrapper or a component, and the dark scheme builds its text and tints from the same seed. The [CSS variables](/docs/customization/css-variables#seed-colors) page has the contrast rules and a demo. The neutral `primary`, `secondary` and `tertiary` appearances take no seed, so keep using token pairs for them.
+
 ## Custom named themes
 
 The dark scheme is one instance of a general pattern: re-declare any `--color-*` token under a selector of your choice. A named theme works the same way:

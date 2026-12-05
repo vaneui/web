@@ -145,6 +145,16 @@ The canonical page layout: a Section owns vertical padding and full-width backgr
 </Section>
 ```
 
+## Shadow when the page scrolls
+
+`scrollShadow` fades a drop shadow in over the first 32px of page scroll, so a sticky Container lifts off the content under it. Give it an appearance such as `primary`, so content does not show through. `--scroll-shadow` sets the shadow. It uses CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them draws no scroll shadow. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Container sticky primary scrollShadow padding className="z-10">
+  <Text fontSemibold>Sticky container</Text>
+</Container>
+```
+
 ## Frequently asked questions
 
 ### Why are the children of my Container narrower than it is?

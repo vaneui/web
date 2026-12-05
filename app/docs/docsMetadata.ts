@@ -347,6 +347,12 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         componentKey: "card",
       },
       {
+        slug: 'accordion',
+        name: 'Accordion',
+        description: 'Accordion shows titled rows that expand to reveal their content. Each item is a native details element, with one open at a time or several with multiple.',
+        componentKey: "accordion",
+      },
+      {
         slug: 'grid',
         name: 'Grid',
         description: 'Grid2 through Grid6 render two to six equal-width columns that reduce on smaller screens. They share one API and differ only in column count.',

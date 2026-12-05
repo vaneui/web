@@ -336,6 +336,23 @@ import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 </Stack>
 ```
 
+## Scroll shadow and edge fade
+
+`scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky Stack with a surface such as `primary`. `scrollFade` masks the edges of a scrolling Stack where more content is scrolled away. The Stack needs a height, `overflowYAuto` and `flexNoWrap`, because a Stack wraps by default. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Stack as without the props. Both need `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Stack scrollFade overflowYAuto flexNoWrap noPadding className="h-40 w-56">
+  <Text>Item 1</Text>
+  <Text>Item 2</Text>
+  <Text>Item 3</Text>
+  <Text>Item 4</Text>
+  <Text>Item 5</Text>
+  <Text>Item 6</Text>
+  <Text>Item 7</Text>
+  <Text>Item 8</Text>
+</Stack>
+```
+
 ## Frequently asked questions
 
 ### Why does my Stack have less padding on a phone?
