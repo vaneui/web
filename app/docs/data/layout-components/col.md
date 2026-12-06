@@ -253,7 +253,7 @@ Col is a natural container for a vertical stack of `NavLink`s in a sidebar.
 
 ## Sliding pill with glide
 
-`glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Col. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.9.0 or later, and `Row` takes it too.
+`glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Col. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.8.6 or later, and `Row` takes it too.
 
 ```tsx demo
 <Col tag="nav" aria-label="Settings" noGap glide className="w-56">
@@ -265,7 +265,7 @@ Col is a natural container for a vertical stack of `NavLink`s in a sidebar.
 
 ## Shadow when the page scrolls
 
-`scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky sidebar or header Col. Give it a surface such as `primary`, so content does not show through. `--scroll-shadow` sets the shadow. It uses CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them draws no scroll shadow. Needs `@vaneui/ui` 1.9.0 or later.
+`scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky sidebar or header Col. Give it a surface such as `primary`, so content does not show through. `--scroll-shadow` sets the shadow. It uses CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them draws no scroll shadow. Needs `@vaneui/ui` 1.8.6 or later.
 
 ```tsx demo
 <Col sticky primary scrollShadow padding className="z-10">
@@ -276,7 +276,7 @@ Col is a natural container for a vertical stack of `NavLink`s in a sidebar.
 
 ## Fading the edges of a scrolling column
 
-`scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). The Col needs a height and `overflowYAuto`. A Col that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.9.0 or later.
+`scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). The Col needs a height and `overflowYAuto`. A Col that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.8.6 or later.
 
 ```tsx demo
 <Col scrollFade overflowYAuto className="h-40 w-56">

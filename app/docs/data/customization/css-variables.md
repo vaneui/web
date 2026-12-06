@@ -90,7 +90,7 @@ Replace `{appearance}` in variable names with one of:
 
 ## Seed colors
 
-`--seed-accent`, `--seed-success`, `--seed-danger`, `--seed-warning` and `--seed-info` derive the whole palette of their appearance, in light and dark, from one color. Set one on `:root`, on a wrapper or on a single component. No `data-theme` pair is needed, and the seed reaches every `accent`, `success`, `danger`, `warning` or `info` component under it. This needs `@vaneui/ui` 1.9.0 or later.
+`--seed-accent`, `--seed-success`, `--seed-danger`, `--seed-warning` and `--seed-info` derive the whole palette of their appearance, in light and dark, from one color. Set one on `:root`, on a wrapper or on a single component. No `data-theme` pair is needed, and the seed reaches every `accent`, `success`, `danger`, `warning` or `info` component under it. This needs `@vaneui/ui` 1.8.6 or later.
 
 ```css
 :root { --seed-accent: #7c3aed; }

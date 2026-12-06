@@ -110,7 +110,7 @@ Uncompiled, `light-dark()` needs Chrome 123, Firefox 120 or Safari 17.5. Bundler
 
 ## Seed colors in both schemes
 
-From `@vaneui/ui` 1.9.0, one color derives the palette of an appearance in both schemes, so a brand color needs no `light-dark()` pairs. Set `--seed-accent` (or `--seed-success`, `--seed-danger`, `--seed-warning`, `--seed-info`) on `:root`, a wrapper or a component, and the dark scheme builds its text and tints from the same seed. The [CSS variables](/docs/customization/css-variables#seed-colors) page has the contrast rules and a demo. The neutral `primary`, `secondary` and `tertiary` appearances take no seed, so keep using token pairs for them.
+From `@vaneui/ui` 1.8.6, one color derives the palette of an appearance in both schemes, so a brand color needs no `light-dark()` pairs. Set `--seed-accent` (or `--seed-success`, `--seed-danger`, `--seed-warning`, `--seed-info`) on `:root`, a wrapper or a component, and the dark scheme builds its text and tints from the same seed. The [CSS variables](/docs/customization/css-variables#seed-colors) page has the contrast rules and a demo. The neutral `primary`, `secondary` and `tertiary` appearances take no seed, so keep using token pairs for them.
 
 ## Custom named themes
 

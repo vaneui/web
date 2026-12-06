@@ -118,7 +118,7 @@ A server error goes into `error` the same way, from the response. When the messa
 
 ## Danger look for fields the user left invalid
 
-With native validation, a field the user has left invalid takes the danger border and ring through `:user-invalid`, without the `invalid` prop: a `required` field emptied, a value of the wrong `type`, or any invalid field after a submit attempt. An untouched field keeps its look. It applies to Input, Textarea, Select, Checkbox, Radio and Switch, and needs `@vaneui/ui` 1.9.0 or later. Type in the field below, then clear it and press Tab.
+With native validation, a field the user has left invalid takes the danger border and ring through `:user-invalid`, without the `invalid` prop: a `required` field emptied, a value of the wrong `type`, or any invalid field after a submit attempt. An untouched field keeps its look. It applies to Input, Textarea, Select, Checkbox, Radio and Switch, and needs `@vaneui/ui` 1.8.6 or later. Type in the field below, then clear it and press Tab.
 
 ```tsx demo
 <Field label="Name" description="Required." required>
@@ -357,4 +357,4 @@ Give the `<form>` an `id`, and give the button `type="submit"` and `form` set to
 
 ### Why don't fields that fail browser validation turn red?
 
-Before `@vaneui/ui` 1.9.0, VaneUI drew the invalid state only from the `invalid` prop and a Field's `error`, so a control the browser rejected kept its usual border. From 1.9.0 a field the user has left invalid turns red through `:user-invalid`, but it carries no `aria-invalid` and no message of your own. For announced errors and messages of your own, add `noValidate` to the form and pass each message to `error`, as in [Showing errors with the Field `error` prop](#showing-errors-with-the-field-error-prop).
+Before `@vaneui/ui` 1.8.6, VaneUI drew the invalid state only from the `invalid` prop and a Field's `error`, so a control the browser rejected kept its usual border. From 1.8.6 a field the user has left invalid turns red through `:user-invalid`, but it carries no `aria-invalid` and no message of your own. For announced errors and messages of your own, add `noValidate` to the form and pass each message to `error`, as in [Showing errors with the Field `error` prop](#showing-errors-with-the-field-error-prop).

@@ -221,7 +221,7 @@ An `optgroup` labels a run of related options, and the placeholder stays above t
 
 ## Fitting the selected option
 
-`autosize` makes the Select as wide as its selected option instead of filling the line, which suits a control inside a sentence. Browsers without `field-sizing` (before Safari 26.2 and Firefox 152) keep the field at full width. `autosize` needs `@vaneui/ui` 1.9.0 or later.
+`autosize` makes the Select as wide as its selected option instead of filling the line, which suits a control inside a sentence. Browsers without `field-sizing` (before Safari 26.2 and Firefox 152) keep the field at full width. `autosize` needs `@vaneui/ui` 1.8.6 or later.
 
 ```tsx demo
 <Row>
@@ -234,7 +234,7 @@ An `optgroup` labels a run of related options, and the placeholder stays above t
 </Row>
 ```
 
-A Select the user has left invalid (a `required` field with no choice) takes the danger border, ring and chevron through `:user-invalid` without the `invalid` prop, from `@vaneui/ui` 1.9.0. It sets no `aria-invalid`, so pass `invalid` or a Field `error` to announce it.
+A Select the user has left invalid (a `required` field with no choice) takes the danger border, ring and chevron through `:user-invalid` without the `invalid` prop, from `@vaneui/ui` 1.8.6. It sets no `aria-invalid`, so pass `invalid` or a Field `error` to announce it.
 
 ## Frequently asked questions
 

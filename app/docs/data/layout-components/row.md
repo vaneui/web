@@ -264,7 +264,7 @@ Row composes naturally inside a Card to lay out header actions, button groups, o
 
 ## Sliding pill with glide
 
-`glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Row. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.9.0 or later, and `Col` takes it too.
+`glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Row. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.8.6 or later, and `Col` takes it too.
 
 ```tsx demo
 <Row tag="nav" aria-label="Sections" glide>
@@ -276,7 +276,7 @@ Row composes naturally inside a Card to lay out header actions, button groups, o
 
 ## Shadow when the page scrolls
 
-`scrollShadow` fades a drop shadow in over the first 32px of page scroll, so a sticky header lifts off the content under it. Give the header a surface such as `primary`, so content does not show through. `--scroll-shadow` sets the shadow. It uses CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them draws no scroll shadow. Needs `@vaneui/ui` 1.9.0 or later.
+`scrollShadow` fades a drop shadow in over the first 32px of page scroll, so a sticky header lifts off the content under it. Give the header a surface such as `primary`, so content does not show through. `--scroll-shadow` sets the shadow. It uses CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them draws no scroll shadow. Needs `@vaneui/ui` 1.8.6 or later.
 
 ```tsx demo
 <Row sticky primary scrollShadow padding justifyBetween className="z-10">
@@ -287,7 +287,7 @@ Row composes naturally inside a Card to lay out header actions, button groups, o
 
 ## Fading the edges of a scrolling row
 
-`scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). A Row fades along the inline axis, so it needs a width limit and `overflowXAuto`. A Row that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.9.0 or later.
+`scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). A Row fades along the inline axis, so it needs a width limit and `overflowXAuto`. A Row that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.8.6 or later.
 
 ```tsx demo
 <Row scrollFade overflowXAuto className="max-w-sm">

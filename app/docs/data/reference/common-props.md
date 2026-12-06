@@ -380,7 +380,7 @@ Corner style, one value per component. `rounded` is the default on most componen
 | `sharp` | No corner radius |
 | `squircle` | Smooth squircle corners at 1.8 times the `rounded` radius |
 
-`squircle` uses `corner-shape: squircle` where the browser supports it (Chrome 139, Safari 27.3). Elsewhere it looks exactly like `rounded`. `--br-scale` reaches it like the other shapes. `rounded` comes before `squircle` in the canonical order, so `<Button rounded squircle>` stays `rounded`. `squircle` needs `@vaneui/ui` 1.9.0 or later.
+`squircle` uses `corner-shape: squircle` where the browser supports it (Chrome 139, Safari 27.3). Elsewhere it looks exactly like `rounded`. `--br-scale` reaches it like the other shapes. `rounded` comes before `squircle` in the canonical order, so `<Button rounded squircle>` stays `rounded`. `squircle` needs `@vaneui/ui` 1.8.6 or later.
 
 ## Glide
 
@@ -388,7 +388,7 @@ Corner style, one value per component. `rounded` is the default on most componen
 |------|-------------|
 | `glide` | On `Row` and `Col`: one pill slides between the `NavLink`s that are direct children and rests on the current one |
 
-See [Row](/docs/layout-components/row#sliding-pill-with-glide). `glide` needs `@vaneui/ui` 1.9.0 or later and CSS anchor positioning; other browsers show each link's own tint.
+See [Row](/docs/layout-components/row#sliding-pill-with-glide). `glide` needs `@vaneui/ui` 1.8.6 or later and CSS anchor positioning; other browsers show each link's own tint.
 
 ## Scroll effects
 
@@ -397,7 +397,7 @@ See [Row](/docs/layout-components/row#sliding-pill-with-glide). `glide` needs `@
 | `scrollShadow` | Fade a drop shadow in over the first 32px of page scroll (`Section`, `Container`, `Row`, `Col`, `Stack`, `Card`) |
 | `scrollFade` | Fade the edges of a scroll box where more content is scrolled away (`Col`, `Stack`, `Row`, `Card`, `ModalBody`, `Popup`) |
 
-Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the component as without the prop. `scrollFade` needs a box with a height and overflow. Both need `@vaneui/ui` 1.9.0 or later. See [Row](/docs/layout-components/row#shadow-when-the-page-scrolls) and [Col](/docs/layout-components/col#fading-the-edges-of-a-scrolling-column).
+Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the component as without the prop. `scrollFade` needs a box with a height and overflow. Both need `@vaneui/ui` 1.8.6 or later. See [Row](/docs/layout-components/row#shadow-when-the-page-scrolls) and [Col](/docs/layout-components/col#fading-the-edges-of-a-scrolling-column).
 
 ## Multiple
 
@@ -405,7 +405,7 @@ Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a br
 |------|-------------|
 | `multiple` | On `Accordion`: every item opens and closes on its own instead of one at a time |
 
-See [Accordion](/docs/layout-components/accordion#several-items-open-with-multiple). `multiple` needs `@vaneui/ui` 1.9.0 or later.
+See [Accordion](/docs/layout-components/accordion#several-items-open-with-multiple). `multiple` needs `@vaneui/ui` 1.8.6 or later.
 
 ## Skeleton
 

@@ -102,7 +102,7 @@ A segment with its own appearance or variant keeps it, which suits a choice wher
 
 ## Sliding selection
 
-Where the browser supports CSS anchor positioning (Safari 26, Firefox 147 and Chrome), the selected surface slides to the segment picked next, and moves at once with reduced motion. The control draws that surface once, and the selected segment's own background turns transparent. A segment with its own appearance, size, variant or shape, or a disabled one, paints its surface itself. Other browsers show the selected segment's own surface. The sliding surface needs `@vaneui/ui` 1.9.0 or later.
+Where the browser supports CSS anchor positioning (Safari 26, Firefox 147 and Chrome), the selected surface slides to the segment picked next, and moves at once with reduced motion. The control draws that surface once, and the selected segment's own background turns transparent. A segment with its own appearance, size, variant or shape, or a disabled one, paints its surface itself. Other browsers show the selected segment's own surface. The sliding surface needs `@vaneui/ui` 1.8.6 or later.
 
 ```tsx demo
 <SegmentedControl aria-label="Period" defaultValue="week">

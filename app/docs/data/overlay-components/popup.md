@@ -7,7 +7,7 @@ since: 0.9.0
 
 Popup holds content that floats beside the element that opened it, and Menu and Tooltip are built on it. It renders a `<div>` with `role="dialog"` unless `role` says otherwise. For a short hover hint, use a [Tooltip](/docs/overlay-components/tooltip); for a dialog that blocks the page, use a [Modal](/docs/overlay-components/modal). Its surface defaults are `md`, `flex column`, `padding`, `gap`, `rounded`, `border`, `shadow`, `primary`, `outline`, `wFit` and `placeBottom`.
 
-> **Browser support:** Popup uses the CSS Anchor Positioning API (Chrome/Edge 129+, for the `span-*` alignment it relies on). Browsers without it (before Safari 26 and Firefox 147) get a small script that places the popup on open, on scroll and resize, and when the popup changes size. It puts the popup on the requested side, or the other one when it does not fit and that one has more room, and keeps it in the window and no taller than the room. This script is smaller from `@vaneui/ui` 1.9.0, and it no longer watches the whole page for layout changes that move the anchor without a scroll or a resize.
+> **Browser support:** Popup uses the CSS Anchor Positioning API (Chrome/Edge 129+, for the `span-*` alignment it relies on). Browsers without it (before Safari 26 and Firefox 147) get a small script that places the popup on open, on scroll and resize, and when the popup changes size. It puts the popup on the requested side, or the other one when it does not fit and that one has more room, and keeps it in the window and no taller than the room. This script is smaller from `@vaneui/ui` 1.8.6, and it no longer watches the whole page for layout changes that move the anchor without a scroll or a resize.
 
 ## Basic usage
 
@@ -115,9 +115,9 @@ When the requested placement would overflow the viewport, Popup falls back throu
 
 ## Popups taller than the room
 
-A popup taller than the room on both sides of its anchor takes the roomier side and scrolls inside itself, placed by the browser. A popup that fits on its own side or the other one goes there as before. Every popup gets this, not only a [Menu](/docs/overlay-components/menu), so a long popup no longer runs off the screen. Popups centred beside their anchor (`placeLeft`, `placeRight`) are excepted. This needs `@vaneui/ui` 1.9.0 or later; before it, Popup measured the room beside a menu's trigger on every scroll and resize and wrote it to `--popup-scroll-max-height`, a variable that no longer exists.
+A popup taller than the room on both sides of its anchor takes the roomier side and scrolls inside itself, placed by the browser. A popup that fits on its own side or the other one goes there as before. Every popup gets this, not only a [Menu](/docs/overlay-components/menu), so a long popup no longer runs off the screen. Popups centred beside their anchor (`placeLeft`, `placeRight`) are excepted. This needs `@vaneui/ui` 1.8.6 or later; before it, Popup measured the room beside a menu's trigger on every scroll and resize and wrote it to `--popup-scroll-max-height`, a variable that no longer exists.
 
-Add `scrollFade` to fade the edges of the scrolling content where more is scrolled away (`@vaneui/ui` 1.9.0 or later, in browsers with scroll-driven animations: Chrome 115, Safari 26, Firefox 159). Menu dropdowns fade by default.
+Add `scrollFade` to fade the edges of the scrolling content where more is scrolled away (`@vaneui/ui` 1.8.6 or later, in browsers with scroll-driven animations: Chrome 115, Safari 26, Firefox 159). Menu dropdowns fade by default.
 
 ```tsx
 <Popup scrollFade open={open} onClose={onClose} anchorRef={anchorRef}>
@@ -127,7 +127,7 @@ Add `scrollFade` to fade the edges of the scrolling content where more is scroll
 
 ## Top layer
 
-From `@vaneui/ui` 1.9.0, an open Popup sits in the browser's top layer, as a manual popover. No `z-index` on the page covers it, and an ancestor with `overflow: hidden` or a `transform` does not clip a popup rendered in place (`portal={false}`). The latest overlay opened is on top, so a popup opened from a [Modal](/docs/overlay-components/modal) sits above the dialog. Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack by `z-index`. [Top layer and stacking](/docs/overlay-components/modal#top-layer-and-stacking) covers elements of your own that must show above an overlay.
+From `@vaneui/ui` 1.8.6, an open Popup sits in the browser's top layer, as a manual popover. No `z-index` on the page covers it, and an ancestor with `overflow: hidden` or a `transform` does not clip a popup rendered in place (`portal={false}`). The latest overlay opened is on top, so a popup opened from a [Modal](/docs/overlay-components/modal) sits above the dialog. Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack by `z-index`. [Top layer and stacking](/docs/overlay-components/modal#top-layer-and-stacking) covers elements of your own that must show above an overlay.
 
 ## Size, shape, variant and appearance
 
@@ -342,7 +342,7 @@ Only when you ask for it. `PopupTrigger` in click mode moves focus to the first 
 
 ### Why don't the styles of the surrounding element reach my Popup?
 
-The Popup renders through a portal at the end of `<body>`, so a selector such as `.sidebar .vane-popup`, the color or font a parent sets, and the `data-theme` of a wrapper do not apply to it. Style it with its own props and `className`. `portal={false}` renders it in place. From 1.9.0 an open Popup sits in the top layer, so an ancestor with `overflow: hidden` or a `transform` no longer clips it. Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) still treat an ancestor with a `transform` or `filter` as its containing block, which can shift or clip it.
+The Popup renders through a portal at the end of `<body>`, so a selector such as `.sidebar .vane-popup`, the color or font a parent sets, and the `data-theme` of a wrapper do not apply to it. Style it with its own props and `className`. `portal={false}` renders it in place. From 1.8.6 an open Popup sits in the top layer, so an ancestor with `overflow: hidden` or a `transform` no longer clips it. Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) still treat an ancestor with a `transform` or `filter` as its containing block, which can shift or clip it.
 
 ### How do I close a PopupTrigger popup from a button inside it?
 

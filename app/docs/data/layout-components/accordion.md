@@ -3,10 +3,10 @@ componentKey: accordion
 propsTables: Accordion=accordion.main, AccordionItem=accordion.item
 importPath: 'import { Accordion, AccordionItem } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/accordion/Accordion.tsx
-since: 1.9.0
+since: 1.8.6
 ---
 
-Accordion shows a group of titled rows that expand to reveal their content, such as an FAQ or a set of settings. Each `AccordionItem` is a native `<details>` element, so the browser owns the open state, the Enter and Space keys on the row, and find-in-page. For a panel that stays fully visible, use a [Card](/docs/layout-components/card). Accordion and AccordionItem need `@vaneui/ui` 1.9.0 or later.
+Accordion shows a group of titled rows that expand to reveal their content, such as an FAQ or a set of settings. Each `AccordionItem` is a native `<details>` element, so the browser owns the open state, the Enter and Space keys on the row, and find-in-page. For a panel that stays fully visible, use a [Card](/docs/layout-components/card). Accordion and AccordionItem need `@vaneui/ui` 1.8.6 or later.
 
 ## One item open at a time
 

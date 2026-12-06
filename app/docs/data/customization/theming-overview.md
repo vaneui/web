@@ -49,7 +49,7 @@ class SimpleConsumerClassMapper extends BaseClassMapper {
 
 ## Changing colors
 
-Colors are CSS variables, not theme fields. To recolor an appearance from one brand color, set a [seed color](/docs/customization/css-variables#seed-colors) such as `--seed-accent` (`@vaneui/ui` 1.9.0 or later). To change individual tokens, see [CSS variables](/docs/customization/css-variables).
+Colors are CSS variables, not theme fields. To recolor an appearance from one brand color, set a [seed color](/docs/customization/css-variables#seed-colors) such as `--seed-accent` (`@vaneui/ui` 1.8.6 or later). To change individual tokens, see [CSS variables](/docs/customization/css-variables).
 
 ## Accessing the theme
 
