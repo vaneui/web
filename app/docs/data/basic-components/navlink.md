@@ -171,7 +171,17 @@ To mark the current item with a line as well as a tint, add `indicatorStart` or 
 </Row>
 ```
 
-Both indicators are inset shadows, so the text does not move when the active item changes. Inside a `dir="rtl"` container, the start rail moves to the right edge. The examples pair the indicators with `ghost` and `sharp`, so the lines meet square corners, and with `secondary` on the inactive links. The indicator props need `@vaneui/ui` 1.4.5 or later, and the `aria-selected` bar on `indicatorBottom` needs 1.5.0.
+The rail and the bottom bar sit on the edge of a `sharp` link. On a rounded, pill or squircle link (`rounded` is the default) the mark is a straight bar inside the link instead: `indicatorStart` draws a 3px accent bar half the link's height, 4px in from the start edge, and `indicatorBottom` a 2px bar under the label. Inactive rounded links draw no rail.
+
+```tsx demo
+<Col noGap className="w-56">
+  <NavLink href="#" indicatorStart secondary>Billing</NavLink>
+  <NavLink href="#" indicatorStart active>Team</NavLink>
+  <NavLink href="#" indicatorStart secondary>Integrations</NavLink>
+</Col>
+```
+
+Neither indicator changes the size of the link, so the text does not move when the active item changes. Inside a `dir="rtl"` container, the start rail and the start bar move to the right edge. The edge examples pair the indicators with `ghost` and `sharp`, so the lines meet square corners, and with `secondary` on the inactive links. The indicator props need `@vaneui/ui` 1.4.5 or later, and the `aria-selected` bar on `indicatorBottom` needs 1.5.0. Before 1.9.0 a rounded link drew the edge rail and mark too, bent along its corners.
 
 `glide` on the [Row](/docs/layout-components/row#sliding-pill-with-glide) or [Col](/docs/layout-components/col#sliding-pill-with-glide) that holds the links replaces their individual hover tints with one pill that slides between them and rests on the active link. It needs `@vaneui/ui` 1.8.6 or later.
 
