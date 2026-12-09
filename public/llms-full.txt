@@ -1,13 +1,13 @@
 # VaneUI Documentation
 
-> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.8.6),
+> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.9.0),
 > every doc page concatenated into one file. Each page starts with `# <page name>`, its URL and
 > one import line for the `@vaneui/ui` exports its examples use. Component pages end with
 > their props, grouped by category with defaults marked, generated from the installed package.
 
 - Repository: https://github.com/vaneui/vaneui
 - Documentation: https://vaneui.com
-- Package: `@vaneui/ui` 1.8.6
+- Package: `@vaneui/ui` 1.9.0
 - Index: https://vaneui.com/llms.txt
 - Contact: hello@vaneui.com
 
@@ -1974,7 +1974,17 @@ To mark the current item with a line as well as a tint, add `indicatorStart` or 
 </Row>
 ```
 
-Both indicators are inset shadows, so the text does not move when the active item changes. Inside a `dir="rtl"` container, the start rail moves to the right edge. The examples pair the indicators with `ghost` and `sharp`, so the lines meet square corners, and with `secondary` on the inactive links. The indicator props need `@vaneui/ui` 1.4.5 or later, and the `aria-selected` bar on `indicatorBottom` needs 1.5.0.
+The rail and the bottom bar sit on the edge of a `sharp` link. On a rounded, pill or squircle link (`rounded` is the default) the mark is a straight bar inside the link instead: `indicatorStart` draws a 3px accent bar half the link's height, 4px in from the start edge, and `indicatorBottom` a 2px bar under the label. Inactive rounded links draw no rail.
+
+```tsx demo
+<Col noGap className="w-56">
+  <NavLink href="#" indicatorStart secondary>Billing</NavLink>
+  <NavLink href="#" indicatorStart active>Team</NavLink>
+  <NavLink href="#" indicatorStart secondary>Integrations</NavLink>
+</Col>
+```
+
+Neither indicator changes the size of the link, so the text does not move when the active item changes. Inside a `dir="rtl"` container, the start rail and the start bar move to the right edge. The edge examples pair the indicators with `ghost` and `sharp`, so the lines meet square corners, and with `secondary` on the inactive links. The indicator props need `@vaneui/ui` 1.4.5 or later, and the `aria-selected` bar on `indicatorBottom` needs 1.5.0. Before 1.9.0 a rounded link drew the edge rail and mark too, bent along its corners.
 
 `glide` on the [Row](/docs/layout-components/row#sliding-pill-with-glide) or [Col](/docs/layout-components/col#sliding-pill-with-glide) that holds the links replaces their individual hover tints with one pill that slides between them and rests on the active link. It needs `@vaneui/ui` 1.8.6 or later.
 
@@ -2169,6 +2179,17 @@ Badges support different font weights.
 </Row>
 ```
 
+## Counts with tabularNums
+
+`tabularNums` gives every digit the same width, so a count badge that updates in place keeps its size from one number to the next. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Row flexWrap>
+  <Badge tabularNums>1,111</Badge>
+  <Badge tabularNums>8,888</Badge>
+</Row>
+```
+
 ## As Link
 
 Pass `href` to render the badge as an `<a>`, useful for clickable status labels. When `href` is set, the badge gains a keyboard focus-visible outline by default (opt out with `noFocusVisible`).
@@ -2229,6 +2250,7 @@ Badge paints its own colors. It emits its appearance and variant, so a default B
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
+- Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold` (default), `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
@@ -6850,11 +6872,11 @@ Align text with `textLeft` (default), `textCenter`, `textRight`, `textJustify`. 
 
 ## Truncate and line clamp
 
-Use `truncate` for single-line ellipsis, or `lineClamp2`/`lineClamp3`/`lineClamp4`/`lineClamp5` for multi-line clamping.
+Use `truncate` for single-line ellipsis, or `lineClamp2`/`lineClamp3`/`lineClamp4`/`lineClamp5` for multi-line clamping. From `@vaneui/ui` 1.9.0, `truncate` also caps the Text at the width of its parent, so a long line ends in an ellipsis without `wFull`. Before 1.9.0, add `wFull`. Inside a Row, the flex item that holds the Text takes `minW0`, as in the [Row example](/docs/layout-components/row#shrinking-a-flex-item-with-minw0).
 
 ```tsx demo
 <Col>
-  <Text wFull truncate>Truncated single line of text that will be cut off with an ellipsis when it exceeds the container width.</Text>
+  <Text truncate>Truncated single line of text that will be cut off with an ellipsis when it exceeds the container width.</Text>
   <Text wFull lineClamp2>Clamped to two lines. This release note covers the new size props, the revised default appearances, and the spacing changes that now scale with the size prop across every typography component in the library.</Text>
   <Text wFull lineClamp3>Clamped to three lines. The migration guide walks through each change in detail, from the renamed appearance props to the updated default margins, and explains how to update your existing components step by step so nothing renders differently after you upgrade to the latest version.</Text>
 </Col>
@@ -6890,6 +6912,18 @@ Control letter spacing with `trackingTighter`, `trackingTight`, `trackingNormal`
   <Text trackingWide>Wide letter spacing</Text>
   <Text trackingWider>Wider letter spacing</Text>
   <Text trackingWidest>Widest letter spacing</Text>
+</Col>
+```
+
+## Equal-width digits with tabularNums
+
+`tabularNums` gives every digit the same width, for numbers that update in place, such as a counter or a price, so the text does not shift. `proportionalNums` undoes it under an ancestor that set it. The setting is inherited. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Col>
+  <Text tabularNums>1,111.11</Text>
+  <Text tabularNums>8,888.88</Text>
+  <Text proportionalNums>1,111.11</Text>
 </Col>
 ```
 
@@ -6941,7 +6975,7 @@ Text renders a `<p>`, and a paragraph cannot hold another paragraph or a block e
 
 ### Why doesn't `truncate` cut off my text?
 
-Text is `wFit` by default, so its box grows with the text and there is nothing to cut. Add `wFull`, as in [Truncate and line clamp](#truncate-and-line-clamp), so the box takes the width of its parent. Inside a Row, the flex item that holds the Text, such as a Col, also needs `className="min-w-0"`, because a flex item does not shrink below its content otherwise. A Stack wraps its children by default (`flexWrap`), and a wrapping column sizes each child to its content instead of to the Stack's width, so a Text inside it, or inside a Col in it, never gets narrower than its text. Use a Col in place of the Stack, or add `flexNoWrap` to the Stack.
+Text is `wFit` by default, so its box grows with the text. From `@vaneui/ui` 1.9.0, `truncate` also caps the Text at the width of its parent, as in [Truncate and line clamp](#truncate-and-line-clamp), so no `wFull` is needed; with `wScreen` the cap does not apply. Before 1.9.0, add `wFull`. Inside a Row, the flex item that holds the Text, such as a Col, also needs `minW0`, because a flex item does not shrink below its content otherwise. A Stack wraps its children by default (`flexWrap`), and a wrapping column sizes each child to its content instead of to the Stack's width, so a Text inside it, or inside a Col in it, never gets narrower than its text. Use a Col in place of the Stack, or add `flexNoWrap` to the Stack.
 
 ### Should I give Text an `href` or use Link?
 
@@ -6952,6 +6986,7 @@ Use [Link](/docs/typography-components/link). Text with `href` renders an `<a>` 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` (default)
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
+- Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Color: `inheritColor`, `noInheritColor`
 - Inherit Size: `inheritSize`, `noInheritSize`
@@ -7164,6 +7199,7 @@ Pass `responsiveSizing={false}`. `responsiveSizing` is on by default for the hea
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` (default)
 - Font Family: `fontSans`, `fontSerif`, `fontMono`, `fontHeading` (default)
 - Font Style: `italic`, `notItalic`
+- Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold` (default), `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Color: `inheritColor`, `noInheritColor`
 - Inherit Size: `inheritSize`, `noInheritSize`
@@ -7390,6 +7426,7 @@ Put both in `<Row justifyBetween>`: the SectionTitle keeps its fit width, and th
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` (default)
 - Font Family: `fontSans`, `fontSerif`, `fontMono`, `fontHeading` (default)
 - Font Style: `italic`, `notItalic`
+- Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold` (default), `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Color: `inheritColor`, `noInheritColor`
 - Inherit Size: `inheritSize`, `noInheritSize`
@@ -7601,6 +7638,7 @@ Set the defaults on the flat `title` node, for example `themeDefaults={{ title: 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` (default)
 - Font Family: `fontSans`, `fontSerif`, `fontMono`, `fontHeading` (default)
 - Font Style: `italic`, `notItalic`
+- Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold` (default), `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Color: `inheritColor`, `noInheritColor`
 - Inherit Size: `inheritSize`, `noInheritSize`
@@ -7830,6 +7868,7 @@ Link is `fontSans` by default, so inside a `Text` with `fontSerif` or `fontMono`
 - Disabled: `disabled`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
+- Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Color: `inheritColor`, `noInheritColor`
 - Inherit Size: `inheritSize` (default), `noInheritSize`
@@ -8155,6 +8194,7 @@ Use `truncate` for a single clipped line, or `lineClamp2` through `lineClamp5` t
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` (default)
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
+- Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Bg: `inheritBg`, `noInheritBg`
 - Inherit Color: `inheritColor`, `noInheritColor`
@@ -8178,6 +8218,7 @@ Layout and utility props (Display, Gap, Height, Hide, Items, Justify, Overflow, 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
+- Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Color: `inheritColor`, `noInheritColor`
 - Inherit Size: `inheritSize`, `noInheritSize`
@@ -8355,6 +8396,7 @@ Pass `noBorder`. The accent border is the `borderStart` default, a border on the
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` (default)
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
+- Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Color: `inheritColor`, `noInheritColor`
 - Inherit Size: `inheritSize`, `noInheritSize`
@@ -8530,6 +8572,10 @@ The canonical page layout: a Section owns vertical padding and full-width backgr
 </Container>
 ```
 
+## Numbers and narrow containers
+
+`tabularNums` gives every digit the same width in the text inside the Container (the setting is inherited), and `minW0` lets a Container in a flex row shrink below its content. Both need `@vaneui/ui` 1.9.0 or later.
+
 ## Frequently asked questions
 
 ### Why are the children of my Container narrower than it is?
@@ -8549,7 +8595,9 @@ Pass your own max-width class, such as `className="max-w-[68rem]"`: it replaces 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Breakpoint: `desktopStack`, `tabletStack`, `mobileStack`
 - Flex: `flex1`, `flexAuto`, `flexNone`
+- Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- Min W: `minW0`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
 - Scroll Shadow: `scrollShadow`
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
@@ -8763,6 +8811,10 @@ The canonical full-bleed page band: a Section owns the outer padding and backgro
 </Section>
 ```
 
+## Numbers and narrow sections
+
+`tabularNums` gives every digit the same width in the text inside the Section (the setting is inherited), and `minW0` lets a Section in a flex row shrink below its content. Both need `@vaneui/ui` 1.9.0 or later.
+
 ## Frequently asked questions
 
 ### Why doesn't my Section paint a background?
@@ -8782,7 +8834,9 @@ Use `tag="section"` when the band has its own heading, and point `aria-labelledb
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Breakpoint: `desktopStack`, `tabletStack`, `mobileStack`
 - Flex: `flex1`, `flexAuto`, `flexNone`
+- Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- Min W: `minW0`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
 - Scroll Shadow: `scrollShadow`
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
@@ -8801,7 +8855,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 
 Source: https://vaneui.com/docs/layout-components/row
 
-Import: `import { Row, Badge, Button, Card, Col, NavLink, Text, Title } from "@vaneui/ui"`
+Import: `import { Row, Avatar, Badge, Button, Card, Col, NavLink, Text, Title } from "@vaneui/ui"`
 
 Row suits content that sits side by side at its natural width: a toolbar, a set of tags, an icon beside its label. When the children should share equal column widths instead, a [Grid](/docs/layout-components/grid) component such as Grid3 sizes them. For a vertical group, use [Col](/docs/layout-components/col), or [Stack](/docs/layout-components/stack) when the group also needs its own padding.
 
@@ -9060,6 +9114,43 @@ Row composes naturally inside a Card to lay out header actions, button groups, o
 </Card>
 ```
 
+## Lines between children with divided
+
+`divided` draws a 1px line in the divider color between the children, on the inline start of every child after the first, in place of the gap. The children bring their own padding. With `mobileStack`, `tabletStack` or `desktopStack` the lines turn horizontal below that width. The line goes on every child after the first in the markup, so a hidden first child leaves a line at the top, and a wrapping Row draws one at the start of each new line. `tabularNums` keeps the figures the same width. Needs `@vaneui/ui` 1.9.0 or later, and `Col`, `Stack` and the Grids take `divided` too.
+
+```tsx demo
+<Row divided mobileStack itemsStretch tabularNums>
+  <Col flex1 padding noGap>
+    <Text sm secondary>MRR</Text>
+    <Title>$128,430</Title>
+  </Col>
+  <Col flex1 padding noGap>
+    <Text sm secondary>Customers</Text>
+    <Title>1,284</Title>
+  </Col>
+  <Col flex1 padding noGap>
+    <Text sm secondary>Net revenue retention</Text>
+    <Title>112%</Title>
+  </Col>
+</Row>
+```
+
+## Shrinking a flex item with minW0
+
+A flex item does not shrink below its content's width, so a `Col` holding a long name in a Row pushes the row wider. `minW0` lets the Col shrink, and a `truncate` Text inside it ends in an ellipsis. `Col`, `Stack`, `Card`, the Grids, `Section` and `Container` take `minW0` too. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Card sm style={{ width: 240 }}>
+  <Row>
+    <Avatar name="Maya Okafor" />
+    <Col noGap minW0>
+      <Text truncate>Maya Okafor</Text>
+      <Text sm secondary truncate>maya.okafor@halcyon-labs.example</Text>
+    </Col>
+  </Row>
+</Card>
+```
+
 ## Sliding pill with glide
 
 `glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Row. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.8.6 or later, and `Col` takes it too.
@@ -9153,9 +9244,12 @@ A Row keeps its children on one line, so when they need more width than the scre
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Aspect: `aspectSquare`, `aspectVideo`, `aspectAuto`
 - Breakpoint: `desktopStack`, `tabletStack`, `mobileStack`
+- Divided: `divided`
 - Flex: `flex1`, `flexAuto`, `flexNone`
+- Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Glide: `glide`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- Min W: `minW0`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
 - Scroll Fade: `scrollFade`
 - Scroll Shadow: `scrollShadow`
@@ -9175,7 +9269,7 @@ Layout and utility props (Border, Display, Flex Direction, Focus Visible, Gap, H
 
 Source: https://vaneui.com/docs/layout-components/col
 
-Import: `import { Col, Badge, Button, Card, NavLink, Row, Text, Title } from "@vaneui/ui"`
+Import: `import { Col, Avatar, Badge, Button, Card, NavLink, Row, Text, Title } from "@vaneui/ui"`
 
 Col stacks content inside a surface that already supplies spacing, such as a Card or a Section, and forms the columns of a [Row](/docs/layout-components/row). It is a vertical flex column with a gap between its children and no padding or border. When the column needs padding of its own, use [Stack](/docs/layout-components/stack). For cells that should all share one column width, a [Grid](/docs/layout-components/grid) component such as Grid3 lays them out without a Col around each one.
 
@@ -9423,6 +9517,51 @@ Col is a natural container for a vertical stack of `NavLink`s in a sidebar.
 </Col>
 ```
 
+## Lines between children with divided
+
+`divided` draws a 1px line in the divider color above every child after the first, in place of the gap. The children bring their own padding, so give each row `paddingY`. `tabularNums` lines up the figures. Needs `@vaneui/ui` 1.9.0 or later, and `Row`, `Stack` and the Grids take `divided` too.
+
+```tsx demo
+<Card>
+  <Col divided tabularNums>
+    <Row sm justifyBetween paddingY>
+      <Text>Enterprise</Text>
+      <Text secondary>$59,070 · 46%</Text>
+    </Row>
+    <Row sm justifyBetween paddingY>
+      <Text>Business</Text>
+      <Text secondary>$39,810 · 31%</Text>
+    </Row>
+    <Row sm justifyBetween paddingY>
+      <Text>Pro</Text>
+      <Text secondary>$21,830 · 17%</Text>
+    </Row>
+    <Row sm justifyBetween paddingY>
+      <Text>Starter</Text>
+      <Text secondary>$7,720 · 6%</Text>
+    </Row>
+  </Col>
+</Card>
+```
+
+The line goes on every child after the first in the markup, so a hidden first child leaves a line at the top.
+
+## Shrinking inside a Row with minW0
+
+A Col that holds a long name or email, inside a [Row](/docs/layout-components/row), does not shrink below its content and pushes the row wider. `minW0` lets it shrink, and a `truncate` Text inside it ends in an ellipsis. See the [Row example](/docs/layout-components/row#shrinking-a-flex-item-with-minw0). Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Card sm style={{ width: 240 }}>
+  <Row>
+    <Avatar name="Tomas Lindqvist" />
+    <Col noGap minW0>
+      <Text truncate>Tomas Lindqvist</Text>
+      <Text sm secondary truncate>tomas.lindqvist@northwind.example</Text>
+    </Col>
+  </Row>
+</Card>
+```
+
 ## Sliding pill with glide
 
 `glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Col. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.8.6 or later, and `Row` takes it too.
@@ -9520,9 +9659,12 @@ A Col is already a column, and `mobileStack` only turns a row into a column, so 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Aspect: `aspectSquare`, `aspectVideo`, `aspectAuto`
 - Breakpoint: `desktopStack`, `tabletStack`, `mobileStack`
+- Divided: `divided`
 - Flex: `flex1`, `flexAuto`, `flexNone`
+- Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Glide: `glide`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- Min W: `minW0`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
 - Scroll Fade: `scrollFade`
 - Scroll Shadow: `scrollShadow`
@@ -9542,7 +9684,7 @@ Layout and utility props (Border, Display, Flex Direction, Focus Visible, Gap, H
 
 Source: https://vaneui.com/docs/layout-components/stack
 
-Import: `import { Stack, Button, Card, Checkbox, Col, Input, Label, PageTitle, Row, Text, Title } from "@vaneui/ui"`
+Import: `import { Stack, Badge, Button, Card, Checkbox, Col, Input, Label, PageTitle, Row, Text, Title } from "@vaneui/ui"`
 
 Stack holds a group of items and keeps them clear of its own edges: unlike [Col](/docs/layout-components/col), it comes with `padding` and `flexWrap`. It has no border and square corners, so when the group needs a visible border and rounded corners, use [Card](/docs/layout-components/card), which has both by default. For a single line of items that should not wrap, use [Row](/docs/layout-components/row).
 
@@ -9875,6 +10017,27 @@ import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 </Stack>
 ```
 
+## Lines between children with divided
+
+`divided` draws a 1px line in the divider color between the children in place of the gap, and the children bring their own padding. Add `noPadding` to the Stack so only the lines separate the rows. A Stack wraps by default, and a wrapping Stack draws a line at the start of each new line, so give it `flexNoWrap` when its items may wrap. Needs `@vaneui/ui` 1.9.0 or later, and `Row`, `Col` and the Grids take `divided` too.
+
+```tsx demo
+<Stack divided noPadding flexNoWrap>
+  <Row paddingY justifyBetween>
+    <Text>Invoices</Text>
+    <Badge success>Paid</Badge>
+  </Row>
+  <Row paddingY justifyBetween>
+    <Text>Payment method</Text>
+    <Text secondary>Visa ending 4242</Text>
+  </Row>
+  <Row paddingY justifyBetween>
+    <Text>Billing email</Text>
+    <Text secondary>billing@northwind.example</Text>
+  </Row>
+</Stack>
+```
+
 ## Scroll shadow and edge fade
 
 `scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky Stack with a surface such as `primary`. `scrollFade` masks the edges of a scrolling Stack where more content is scrolled away. The Stack needs a height, `overflowYAuto` and `flexNoWrap`, because a Stack wraps by default. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Stack as without the props. Both need `@vaneui/ui` 1.8.6 or later.
@@ -9911,8 +10074,11 @@ Use `paddingX` for the left and right sides or `paddingY` for the top and bottom
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Aspect: `aspectSquare`, `aspectVideo`, `aspectAuto`
 - Breakpoint: `desktopStack`, `tabletStack`, `mobileStack`
+- Divided: `divided`
 - Flex: `flex1`, `flexAuto`, `flexNone`
+- Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- Min W: `minW0`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
 - Scroll Fade: `scrollFade`
 - Scroll Shadow: `scrollShadow`
@@ -10223,6 +10389,17 @@ import { Card, Title, Text } from '@vaneui/ui';
 </Card>
 ```
 
+## Equal-width digits and narrow cards
+
+`tabularNums` gives every digit the same width, and the setting is inherited, so `<Card tabularNums>` keeps the figures inside it aligned and a counter that updates in place does not shift. `minW0` lets a Card in a flex row shrink below its content instead of pushing the row wider. Both need `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Card tabularNums>
+  <Text sm secondary>Open tickets</Text>
+  <Title>1,284</Title>
+</Card>
+```
+
 ## Customizing
 
 Set app-wide Card defaults with `ThemeProvider`'s `themeDefaults`:
@@ -10255,7 +10432,9 @@ Button paints its own colors: its default `primary` `outline` palette stays the 
 - Aspect: `aspectSquare`, `aspectVideo`, `aspectAuto`
 - Breakpoint: `desktopStack`, `tabletStack`, `mobileStack`
 - Flex: `flex1`, `flexAuto`, `flexNone`
+- Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- Min W: `minW0`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
 - Scroll Fade: `scrollFade`
 - Scroll Shadow: `scrollShadow`
@@ -10675,7 +10854,7 @@ Grid supports color appearances. Pair with `filled` or `border` to make the surf
 </Grid3>
 ```
 
-A divided grid owns its 1px gap, so `gap`, `noGap` and the size props no longer change the spacing between cells. The lines take the grid's divider color, which follows its appearance.
+A divided grid owns its 1px gap, so `gap`, `noGap` and the size props no longer change the spacing between cells. The lines take the grid's divider color, which follows its appearance. `Row`, `Col` and `Stack` take `divided` from `@vaneui/ui` 1.9.0, as a line between the children only. From the same release the Grids also take `tabularNums` (equal-width digits, inherited by the cells) and `minW0` (a grid inside a flex row can shrink below its content).
 
 ## Customizing
 
@@ -10712,7 +10891,9 @@ Grid cells stretch to the height of the tallest cell in their row, which is what
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Divided: `divided`
 - Flex: `flex1`, `flexAuto`, `flexNone`
+- Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- Min W: `minW0`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
@@ -11143,7 +11324,7 @@ Layout and utility props (Border, Display, Focus Visible, Height, Hide, Items, J
 
 Source: https://vaneui.com/docs/layout-components/table
 
-Import: `import { Table, Thead, Tbody, Tfoot, Tr, Th, Td, Caption, Badge, Col, Stack, Text, ThemeProvider } from "@vaneui/ui"`
+Import: `import { Table, Thead, Tbody, Tfoot, Tr, Th, Td, Caption, Avatar, Badge, Col, Row, Stack, Text, ThemeProvider } from "@vaneui/ui"`
 
 Use Table for data that readers compare across rows and down columns, such as a price list, a schedule or an order summary. To place cards or tiles in columns, use [Grid](/docs/layout-components/grid); for a single run of items, one per line, use [List](/docs/typography-components/list).
 
@@ -11288,6 +11469,65 @@ A `Text` inside a right-aligned cell is its own fit-width box, so give it `wFull
 
 Text in a cell wraps between words, never inside one, so a name or a price stays whole in a narrow column.
 
+## Vertical alignment of cells
+
+Cells sit at the top of their row (`alignTop`, the default). A row with an avatar and two lines of text in one cell leaves the short cells hanging at the top, so set `alignMiddle` once on the `Table` and every cell follows. `alignBottom` and `alignBaseline` work the same way. `Thead`, `Tbody`, `Tfoot`, `Tr`, `Th` and `Td` take the props too, and the nearest part or cell with its own value wins. A table nested in a cell starts at the top again. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Table alignMiddle>
+  <Thead>
+    <Tr><Th scope="col">Customer</Th><Th scope="col">Plan</Th><Th scope="col" textRight>Seats</Th></Tr>
+  </Thead>
+  <Tbody>
+    <Tr>
+      <Td>
+        <Row>
+          <Avatar name="Maya Okafor" />
+          <Col noGap>
+            <Text>Maya Okafor</Text>
+            <Text sm secondary>maya.okafor@example.com</Text>
+          </Col>
+        </Row>
+      </Td>
+      <Td>Business</Td>
+      <Td textRight>25</Td>
+    </Tr>
+    <Tr>
+      <Td>
+        <Row>
+          <Avatar name="Tomas Lindqvist" />
+          <Col noGap>
+            <Text>Tomas Lindqvist</Text>
+            <Text sm secondary>tomas@example.com</Text>
+          </Col>
+        </Row>
+      </Td>
+      <Td>Starter</Td>
+      <Td textRight>3</Td>
+    </Tr>
+  </Tbody>
+</Table>
+```
+
+A single cell can override the table: `<Td alignBottom>` sits at the bottom edge of its row while the other cells stay centered.
+
+## Equal-width digits with tabularNums
+
+`tabularNums` gives every digit the same width, so amounts in a column line up digit by digit. Set it once on the `Table` or on a `Th` or `Td`; the setting is inherited, so it also reaches text inside the cells. `proportionalNums` undoes it under an ancestor that set it. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Table tabularNums>
+  <Thead>
+    <Tr><Th scope="col">Invoice</Th><Th scope="col" textRight>Amount</Th></Tr>
+  </Thead>
+  <Tbody>
+    <Tr><Td>INV-2041</Td><Td textRight>$12,480.00</Td></Tr>
+    <Tr><Td>INV-2042</Td><Td textRight>$1,111.10</Td></Tr>
+    <Tr><Td>INV-2043</Td><Td textRight>$980.75</Td></Tr>
+  </Tbody>
+</Table>
+```
+
 ## Footer row
 
 Add a `Tfoot` for totals or summary rows. Header cells (`Th`) carry the semibold treatment, so they read well for a total.
@@ -11427,6 +11667,7 @@ Give the `Tr` an appearance and a variant, such as `<Tr filled info>` or `<Tr da
 
 - Appearance: `primary`, `accent`, `secondary` (default), `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
+- Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Hoverable: `hoverable`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
@@ -11434,6 +11675,7 @@ Give the `Tr` an appearance and a variant, such as `<Tr filled info>` or `<Tr da
 - Striped: `striped`
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
+- Vertical Align: `alignTop`, `alignMiddle`, `alignBottom`, `alignBaseline`
 
 Layout and utility props (Border, Hide, Responsive Sizing, Responsive Width, Show, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
@@ -16423,6 +16665,14 @@ Component width sizing.
 | `wAuto` | Set width to auto |
 | `wScreen` | Set width to 100vw (viewport width), removes max-width constraint |
 
+## Min width
+
+| Prop | Description |
+|------|-------------|
+| `minW0` | Let the box shrink below its content's width (`min-width: 0`) |
+
+On `Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`, `Section` and `Container`. A flex item does not shrink below its content, so a `Col` holding a long name in a `Row` pushes the row wider; with `minW0` it shrinks and a `truncate` Text inside it ends in an ellipsis. See [Row](/docs/layout-components/row#shrinking-a-flex-item-with-minw0). Needs `@vaneui/ui` 1.9.0 or later.
+
 ## Responsive width
 
 Full width below a breakpoint, on top of the component's base width.
@@ -16445,6 +16695,34 @@ Component height sizing.
 | `hFull` | Set height to 100% |
 | `hAuto` | Set height to auto |
 | `hScreen` | Set height to 100vh (viewport height), removes max-height constraint |
+
+## Numbers
+
+| Prop | Description |
+|------|-------------|
+| `tabularNums` | Give every digit the same width (`font-variant-numeric: tabular-nums`), so amounts in a column line up and a counter does not shift |
+| `proportionalNums` | Undo `tabularNums` under an ancestor that set it |
+
+On `Text`, `Title`, `SectionTitle`, `PageTitle`, `Link`, `List`, `ListItem`, `Blockquote`, `Badge`, `Table`, `Th`, `Td`, `Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`, `Section` and `Container`. The setting is inherited, so `<Table tabularNums>` or `<Card tabularNums>` reaches the text inside. Needs `@vaneui/ui` 1.9.0 or later.
+
+## Divided
+
+| Prop | Description |
+|------|-------------|
+| `divided` | A 1px line in the divider color between the children, in place of the gap |
+
+On `Row`, `Col` and `Stack`, and on `Grid2` to `Grid6`, where it also draws lines around the cells. The children bring their own padding. A `Row` with `mobileStack`, `tabletStack` or `desktopStack` turns its lines horizontal below that width. The line goes on every child after the first in the markup. `Row`, `Col` and `Stack` need `@vaneui/ui` 1.9.0 or later. See [Row](/docs/layout-components/row#lines-between-children-with-divided), [Col](/docs/layout-components/col#lines-between-children-with-divided) and [Grid](/docs/layout-components/grid#divided-grid-with-1px-lines).
+
+## Cell alignment
+
+| Prop | Description |
+|------|-------------|
+| `alignTop` | Cells sit at the top of their row (default) |
+| `alignMiddle` | Cells sit in the middle of their row |
+| `alignBottom` | Cells sit at the bottom of their row |
+| `alignBaseline` | Cells align on their text baseline |
+
+On `Table`, `Thead`, `Tbody`, `Tfoot`, `Tr`, `Th` and `Td`. Set it once on the `Table` and every cell follows; the nearest part or cell with its own value wins, and a table nested in a cell starts at the top again. See [Table](/docs/layout-components/table#vertical-alignment-of-cells). Needs `@vaneui/ui` 1.9.0 or later.
 
 ## Transparent
 
