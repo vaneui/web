@@ -1,13 +1,13 @@
 # VaneUI Documentation
 
-> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.9.0),
+> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.9.1),
 > every doc page concatenated into one file. Each page starts with `# <page name>`, its URL and
 > one import line for the `@vaneui/ui` exports its examples use. Component pages end with
 > their props, grouped by category with defaults marked, generated from the installed package.
 
 - Repository: https://github.com/vaneui/vaneui
 - Documentation: https://vaneui.com
-- Package: `@vaneui/ui` 1.9.0
+- Package: `@vaneui/ui` 1.9.1
 - Index: https://vaneui.com/llms.txt
 - Contact: hello@vaneui.com
 
