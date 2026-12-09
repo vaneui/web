@@ -155,6 +155,10 @@ The canonical page layout: a Section owns vertical padding and full-width backgr
 </Container>
 ```
 
+## Numbers and narrow containers
+
+`tabularNums` gives every digit the same width in the text inside the Container (the setting is inherited), and `minW0` lets a Container in a flex row shrink below its content. Both need `@vaneui/ui` 1.9.0 or later.
+
 ## Frequently asked questions
 
 ### Why are the children of my Container narrower than it is?

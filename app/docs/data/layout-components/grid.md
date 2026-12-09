@@ -226,7 +226,7 @@ Grid supports color appearances. Pair with `filled` or `border` to make the surf
 </Grid3>
 ```
 
-A divided grid owns its 1px gap, so `gap`, `noGap` and the size props no longer change the spacing between cells. The lines take the grid's divider color, which follows its appearance.
+A divided grid owns its 1px gap, so `gap`, `noGap` and the size props no longer change the spacing between cells. The lines take the grid's divider color, which follows its appearance. `Row`, `Col` and `Stack` take `divided` from `@vaneui/ui` 1.9.0, as a line between the children only. From the same release the Grids also take `tabularNums` (equal-width digits, inherited by the cells) and `minW0` (a grid inside a flex row can shrink below its content).
 
 ## Customizing
 

@@ -262,6 +262,43 @@ Row composes naturally inside a Card to lay out header actions, button groups, o
 </Card>
 ```
 
+## Lines between children with divided
+
+`divided` draws a 1px line in the divider color between the children, on the inline start of every child after the first, in place of the gap. The children bring their own padding. With `mobileStack`, `tabletStack` or `desktopStack` the lines turn horizontal below that width. The line goes on every child after the first in the markup, so a hidden first child leaves a line at the top, and a wrapping Row draws one at the start of each new line. `tabularNums` keeps the figures the same width. Needs `@vaneui/ui` 1.9.0 or later, and `Col`, `Stack` and the Grids take `divided` too.
+
+```tsx demo
+<Row divided mobileStack itemsStretch tabularNums>
+  <Col flex1 padding noGap>
+    <Text sm secondary>MRR</Text>
+    <Title>$128,430</Title>
+  </Col>
+  <Col flex1 padding noGap>
+    <Text sm secondary>Customers</Text>
+    <Title>1,284</Title>
+  </Col>
+  <Col flex1 padding noGap>
+    <Text sm secondary>Net revenue retention</Text>
+    <Title>112%</Title>
+  </Col>
+</Row>
+```
+
+## Shrinking a flex item with minW0
+
+A flex item does not shrink below its content's width, so a `Col` holding a long name in a Row pushes the row wider. `minW0` lets the Col shrink, and a `truncate` Text inside it ends in an ellipsis. `Col`, `Stack`, `Card`, the Grids, `Section` and `Container` take `minW0` too. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Card sm style={{ width: 240 }}>
+  <Row>
+    <Avatar name="Maya Okafor" />
+    <Col noGap minW0>
+      <Text truncate>Maya Okafor</Text>
+      <Text sm secondary truncate>maya.okafor@halcyon-labs.example</Text>
+    </Col>
+  </Row>
+</Card>
+```
+
 ## Sliding pill with glide
 
 `glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Row. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.8.6 or later, and `Col` takes it too.

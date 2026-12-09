@@ -198,6 +198,10 @@ The canonical full-bleed page band: a Section owns the outer padding and backgro
 </Section>
 ```
 
+## Numbers and narrow sections
+
+`tabularNums` gives every digit the same width in the text inside the Section (the setting is inherited), and `minW0` lets a Section in a flex row shrink below its content. Both need `@vaneui/ui` 1.9.0 or later.
+
 ## Frequently asked questions
 
 ### Why doesn't my Section paint a background?

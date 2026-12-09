@@ -155,11 +155,11 @@ Align text with `textLeft` (default), `textCenter`, `textRight`, `textJustify`. 
 
 ## Truncate and line clamp
 
-Use `truncate` for single-line ellipsis, or `lineClamp2`/`lineClamp3`/`lineClamp4`/`lineClamp5` for multi-line clamping.
+Use `truncate` for single-line ellipsis, or `lineClamp2`/`lineClamp3`/`lineClamp4`/`lineClamp5` for multi-line clamping. From `@vaneui/ui` 1.9.0, `truncate` also caps the Text at the width of its parent, so a long line ends in an ellipsis without `wFull`. Before 1.9.0, add `wFull`. Inside a Row, the flex item that holds the Text takes `minW0`, as in the [Row example](/docs/layout-components/row#shrinking-a-flex-item-with-minw0).
 
 ```tsx demo
 <Col>
-  <Text wFull truncate>Truncated single line of text that will be cut off with an ellipsis when it exceeds the container width.</Text>
+  <Text truncate>Truncated single line of text that will be cut off with an ellipsis when it exceeds the container width.</Text>
   <Text wFull lineClamp2>Clamped to two lines. This release note covers the new size props, the revised default appearances, and the spacing changes that now scale with the size prop across every typography component in the library.</Text>
   <Text wFull lineClamp3>Clamped to three lines. The migration guide walks through each change in detail, from the renamed appearance props to the updated default margins, and explains how to update your existing components step by step so nothing renders differently after you upgrade to the latest version.</Text>
 </Col>
@@ -195,6 +195,18 @@ Control letter spacing with `trackingTighter`, `trackingTight`, `trackingNormal`
   <Text trackingWide>Wide letter spacing</Text>
   <Text trackingWider>Wider letter spacing</Text>
   <Text trackingWidest>Widest letter spacing</Text>
+</Col>
+```
+
+## Equal-width digits with tabularNums
+
+`tabularNums` gives every digit the same width, for numbers that update in place, such as a counter or a price, so the text does not shift. `proportionalNums` undoes it under an ancestor that set it. The setting is inherited. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Col>
+  <Text tabularNums>1,111.11</Text>
+  <Text tabularNums>8,888.88</Text>
+  <Text proportionalNums>1,111.11</Text>
 </Col>
 ```
 
@@ -246,7 +258,7 @@ Text renders a `<p>`, and a paragraph cannot hold another paragraph or a block e
 
 ### Why doesn't `truncate` cut off my text?
 
-Text is `wFit` by default, so its box grows with the text and there is nothing to cut. Add `wFull`, as in [Truncate and line clamp](#truncate-and-line-clamp), so the box takes the width of its parent. Inside a Row, the flex item that holds the Text, such as a Col, also needs `className="min-w-0"`, because a flex item does not shrink below its content otherwise. A Stack wraps its children by default (`flexWrap`), and a wrapping column sizes each child to its content instead of to the Stack's width, so a Text inside it, or inside a Col in it, never gets narrower than its text. Use a Col in place of the Stack, or add `flexNoWrap` to the Stack.
+Text is `wFit` by default, so its box grows with the text. From `@vaneui/ui` 1.9.0, `truncate` also caps the Text at the width of its parent, as in [Truncate and line clamp](#truncate-and-line-clamp), so no `wFull` is needed; with `wScreen` the cap does not apply. Before 1.9.0, add `wFull`. Inside a Row, the flex item that holds the Text, such as a Col, also needs `minW0`, because a flex item does not shrink below its content otherwise. A Stack wraps its children by default (`flexWrap`), and a wrapping column sizes each child to its content instead of to the Stack's width, so a Text inside it, or inside a Col in it, never gets narrower than its text. Use a Col in place of the Stack, or add `flexNoWrap` to the Stack.
 
 ### Should I give Text an `href` or use Link?
 

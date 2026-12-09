@@ -148,6 +148,65 @@ A `Text` inside a right-aligned cell is its own fit-width box, so give it `wFull
 
 Text in a cell wraps between words, never inside one, so a name or a price stays whole in a narrow column.
 
+## Vertical alignment of cells
+
+Cells sit at the top of their row (`alignTop`, the default). A row with an avatar and two lines of text in one cell leaves the short cells hanging at the top, so set `alignMiddle` once on the `Table` and every cell follows. `alignBottom` and `alignBaseline` work the same way. `Thead`, `Tbody`, `Tfoot`, `Tr`, `Th` and `Td` take the props too, and the nearest part or cell with its own value wins. A table nested in a cell starts at the top again. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Table alignMiddle>
+  <Thead>
+    <Tr><Th scope="col">Customer</Th><Th scope="col">Plan</Th><Th scope="col" textRight>Seats</Th></Tr>
+  </Thead>
+  <Tbody>
+    <Tr>
+      <Td>
+        <Row>
+          <Avatar name="Maya Okafor" />
+          <Col noGap>
+            <Text>Maya Okafor</Text>
+            <Text sm secondary>maya.okafor@example.com</Text>
+          </Col>
+        </Row>
+      </Td>
+      <Td>Business</Td>
+      <Td textRight>25</Td>
+    </Tr>
+    <Tr>
+      <Td>
+        <Row>
+          <Avatar name="Tomas Lindqvist" />
+          <Col noGap>
+            <Text>Tomas Lindqvist</Text>
+            <Text sm secondary>tomas@example.com</Text>
+          </Col>
+        </Row>
+      </Td>
+      <Td>Starter</Td>
+      <Td textRight>3</Td>
+    </Tr>
+  </Tbody>
+</Table>
+```
+
+A single cell can override the table: `<Td alignBottom>` sits at the bottom edge of its row while the other cells stay centered.
+
+## Equal-width digits with tabularNums
+
+`tabularNums` gives every digit the same width, so amounts in a column line up digit by digit. Set it once on the `Table` or on a `Th` or `Td`; the setting is inherited, so it also reaches text inside the cells. `proportionalNums` undoes it under an ancestor that set it. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Table tabularNums>
+  <Thead>
+    <Tr><Th scope="col">Invoice</Th><Th scope="col" textRight>Amount</Th></Tr>
+  </Thead>
+  <Tbody>
+    <Tr><Td>INV-2041</Td><Td textRight>$12,480.00</Td></Tr>
+    <Tr><Td>INV-2042</Td><Td textRight>$1,111.10</Td></Tr>
+    <Tr><Td>INV-2043</Td><Td textRight>$980.75</Td></Tr>
+  </Tbody>
+</Table>
+```
+
 ## Footer row
 
 Add a `Tfoot` for totals or summary rows. Header cells (`Th`) carry the semibold treatment, so they read well for a total.

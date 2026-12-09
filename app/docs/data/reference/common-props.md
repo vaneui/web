@@ -300,6 +300,14 @@ Component width sizing.
 | `wAuto` | Set width to auto |
 | `wScreen` | Set width to 100vw (viewport width), removes max-width constraint |
 
+## Min width
+
+| Prop | Description |
+|------|-------------|
+| `minW0` | Let the box shrink below its content's width (`min-width: 0`) |
+
+On `Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`, `Section` and `Container`. A flex item does not shrink below its content, so a `Col` holding a long name in a `Row` pushes the row wider; with `minW0` it shrinks and a `truncate` Text inside it ends in an ellipsis. See [Row](/docs/layout-components/row#shrinking-a-flex-item-with-minw0). Needs `@vaneui/ui` 1.9.0 or later.
+
 ## Responsive width
 
 Full width below a breakpoint, on top of the component's base width.
@@ -322,6 +330,34 @@ Component height sizing.
 | `hFull` | Set height to 100% |
 | `hAuto` | Set height to auto |
 | `hScreen` | Set height to 100vh (viewport height), removes max-height constraint |
+
+## Numbers
+
+| Prop | Description |
+|------|-------------|
+| `tabularNums` | Give every digit the same width (`font-variant-numeric: tabular-nums`), so amounts in a column line up and a counter does not shift |
+| `proportionalNums` | Undo `tabularNums` under an ancestor that set it |
+
+On `Text`, `Title`, `SectionTitle`, `PageTitle`, `Link`, `List`, `ListItem`, `Blockquote`, `Badge`, `Table`, `Th`, `Td`, `Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`, `Section` and `Container`. The setting is inherited, so `<Table tabularNums>` or `<Card tabularNums>` reaches the text inside. Needs `@vaneui/ui` 1.9.0 or later.
+
+## Divided
+
+| Prop | Description |
+|------|-------------|
+| `divided` | A 1px line in the divider color between the children, in place of the gap |
+
+On `Row`, `Col` and `Stack`, and on `Grid2` to `Grid6`, where it also draws lines around the cells. The children bring their own padding. A `Row` with `mobileStack`, `tabletStack` or `desktopStack` turns its lines horizontal below that width. The line goes on every child after the first in the markup. `Row`, `Col` and `Stack` need `@vaneui/ui` 1.9.0 or later. See [Row](/docs/layout-components/row#lines-between-children-with-divided), [Col](/docs/layout-components/col#lines-between-children-with-divided) and [Grid](/docs/layout-components/grid#divided-grid-with-1px-lines).
+
+## Cell alignment
+
+| Prop | Description |
+|------|-------------|
+| `alignTop` | Cells sit at the top of their row (default) |
+| `alignMiddle` | Cells sit in the middle of their row |
+| `alignBottom` | Cells sit at the bottom of their row |
+| `alignBaseline` | Cells align on their text baseline |
+
+On `Table`, `Thead`, `Tbody`, `Tfoot`, `Tr`, `Th` and `Td`. Set it once on the `Table` and every cell follows; the nearest part or cell with its own value wins, and a table nested in a cell starts at the top again. See [Table](/docs/layout-components/table#vertical-alignment-of-cells). Needs `@vaneui/ui` 1.9.0 or later.
 
 ## Transparent
 

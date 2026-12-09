@@ -102,6 +102,17 @@ Badges support different font weights.
 </Row>
 ```
 
+## Counts with tabularNums
+
+`tabularNums` gives every digit the same width, so a count badge that updates in place keeps its size from one number to the next. Needs `@vaneui/ui` 1.9.0 or later.
+
+```tsx demo
+<Row flexWrap>
+  <Badge tabularNums>1,111</Badge>
+  <Badge tabularNums>8,888</Badge>
+</Row>
+```
+
 ## As Link
 
 Pass `href` to render the badge as an `<a>`, useful for clickable status labels. When `href` is set, the badge gains a keyboard focus-visible outline by default (opt out with `noFocusVisible`).
