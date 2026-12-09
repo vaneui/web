@@ -37,6 +37,7 @@ import { PricingToggle } from './library/pricing-toggle';
 import { ProductGrid } from './library/product-grid';
 import { ProductPage } from './library/product-page';
 import { Profile } from './library/profile';
+import { RevenueDashboard } from './library/revenue-dashboard';
 import { SettingsPage } from './library/settings';
 import { SidebarWorkspace } from './library/sidebar-workspace';
 import { SignIn } from './library/sign-in';
@@ -79,6 +80,7 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'form-sections': () => <FormSections/>,
   'field-addons': () => <FieldAddons/>,
   'profile': () => <Profile/>,
+  'revenue-dashboard': () => <RevenueDashboard/>,
   'dashboard': () => <Dashboard/>,
   'stat-cards': () => <StatCards/>,
   'data-table': () => <Orders/>,

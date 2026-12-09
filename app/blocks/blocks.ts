@@ -424,6 +424,20 @@ export const BLOCKS: BlockMeta[] = [
     ],
   },
   {
+    slug: 'revenue-dashboard',
+    name: 'Revenue Dashboard',
+    description: 'A full app screen: a sidebar, stat cards with trend lines, a revenue chart beside a plan split, and a customer table.',
+    category: 'Data',
+    seoTitle: 'Revenue Dashboard Block for React + Tailwind CSS | VaneUI',
+    components: ['Table', 'Grid4', 'Card', 'NavLink', 'SegmentedControl', 'Progress', 'Badge', 'Avatar', 'AvatarGroup', 'Breadcrumb', 'Menu', 'Input', 'Checkbox', 'Button', 'IconButton', 'Row', 'Col', 'Stack', 'Title', 'Text'],
+    adapts: [
+      '1280px and up: the sidebar sits beside the page, four stat cards share a row and the chart sits beside the plan split.',
+      'Below 1280px: the sidebar links move into a menu button in the top bar.',
+      'Below 1024px: two stat cards per row, the plan split moves under the chart and the table scrolls inside its card.',
+      'Below 768px: the breadcrumb, the chart tooltip and the trend lines hide, and the header buttons wrap under the title.',
+    ],
+  },
+  {
     slug: 'dashboard',
     name: 'Dashboard',
     description: 'A header with a period picker, a row of stat cards, a chart beside a short list, and an activity table.',

@@ -152,6 +152,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Form With Sections block](https://vaneui.com/blocks/form-sections): A long form split into titled sections, each a card of fields with two per row, ending in a bar with the buttons.
 - [Field Add-Ons block](https://vaneui.com/blocks/field-addons): A search field with a shortcut, an address prefix, a price with its unit, a percent field and a key with a show button.
 - [Profile Form block](https://vaneui.com/blocks/profile): An avatar with change and remove buttons, first and last name, a username with an @ prefix and a bio.
+- [Revenue Dashboard block](https://vaneui.com/blocks/revenue-dashboard): A full app screen: a sidebar, stat cards with trend lines, a revenue chart beside a plan split, and a customer table.
 - [Dashboard block](https://vaneui.com/blocks/dashboard): A header with a period picker, a row of stat cards, a chart beside a short list, and an activity table.
 - [Stat Cards block](https://vaneui.com/blocks/stat-cards): Four numbers with change badges and trend lines under a period switch, then a list of recent activity.
 - [Data Table block](https://vaneui.com/blocks/data-table): An orders table with an export action, a filter toolbar and pagination, shown as one card per order on a phone.
