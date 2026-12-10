@@ -5,7 +5,7 @@
  */
 
 /** The demo's props, in the order the code lists them */
-export const DEMO_PROPS = ['filled', 'ghost', 'pill', 'sharp', 'lg'] as const;
+export const DEMO_PROPS = ['filled', 'ghost', 'pill', 'sharp', 'xl'] as const;
 export type DemoProp = typeof DEMO_PROPS[number];
 
 /** Props in one group: a Button holds one value per group, so turning one on turns the other off */
@@ -33,7 +33,7 @@ export function toggleProp(props: readonly DemoProp[], prop: DemoProp): DemoProp
 export function propsSnippet(props: readonly DemoProp[]): string {
   const tag = ['Button', ...normalize(props)].join(' ');
   return `// Add or remove a prop and watch the button change.
-// More to try: accent, danger, xl, outline.
+// More to try: accent, danger, lg, outline.
 
 return (
   <Row>
