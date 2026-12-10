@@ -122,23 +122,23 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 ## Optional
 
 - [Changelog](https://vaneui.com/docs/reference/changelog.md): Release notes for every @vaneui/ui version: added props and components, changes and fixes in the VaneUI React and Tailwind CSS library, newest first.
-- [Landing Page block](https://vaneui.com/blocks/landing): A header, a hero with text beside a visual, a feature grid, a call-to-action band and a footer, all on one page column.
-- [Navbar block](https://vaneui.com/blocks/navbar): A logo, page links, a sign-in link and a call to action, with the links moving into a menu below 1024px.
-- [Centered Hero block](https://vaneui.com/blocks/hero-centered): A news badge, a headline, two buttons and a product screen drawn with real components, all centered.
-- [Split Hero block](https://vaneui.com/blocks/hero-split): The headline, buttons and three perks beside a product screen, with the screen moving under the text below 1024px.
-- [Logo Cloud block](https://vaneui.com/blocks/logo-cloud): A "Trusted by" line over six one-color company logos that follow light and dark mode.
-- [Feature Grid block](https://vaneui.com/blocks/features-grid): Six features with an icon, a title and one line each, in three columns that drop to two and then one.
-- [Bento Feature Grid block](https://vaneui.com/blocks/features-bento): Tiles of two widths, each showing its feature with live components instead of a picture.
-- [Stats Band block](https://vaneui.com/blocks/stats-band): A heading over four large numbers with their labels, separated by thin lines.
-- [Testimonial block](https://vaneui.com/blocks/testimonial): One large quote, centered between the company logo and the name, role and avatar of the person quoted.
-- [Pricing block](https://vaneui.com/blocks/pricing): A centered heading and three plan cards of equal height, with the button at the bottom of each card.
-- [Pricing With Billing Switch block](https://vaneui.com/blocks/pricing-toggle): A monthly and yearly switch over three plan cards, changing every price and the billing line under it.
-- [FAQ block](https://vaneui.com/blocks/faq): A heading with a support link beside six questions and answers in two columns, all open, nothing to click.
-- [Install Section block](https://vaneui.com/blocks/install): A package manager switch, the install command with a copy button, and three next-step cards.
-- [Newsletter Signup block](https://vaneui.com/blocks/newsletter): An email field and a button in a card, replaced by a success message once the form is sent.
-- [Call to Action block](https://vaneui.com/blocks/cta-band): A filled band with a centered headline, one line of text and two buttons.
-- [Blog Grid block](https://vaneui.com/blocks/blog-grid): Three post cards with a cover, a tag, the title, an excerpt and the author, under a heading and a link to all posts.
-- [Footer block](https://vaneui.com/blocks/footer): The brand and a newsletter field beside four link columns, then the legal links and social buttons.
+- [Landing Page block](https://vaneui.com/blocks/landing): A whole product page: header, a hero over the product screenshot, customer logos, three features, a quote with four numbers, a dark call to action and a footer.
+- [Navbar block](https://vaneui.com/blocks/navbar): An announcement bar over the logo, a product menu with descriptions, page links, search, sign in and a trial button, all in one menu below 1024px.
+- [Centered Hero block](https://vaneui.com/blocks/hero-centered): A news badge, a large headline, two buttons and a rating over a framed product screenshot that swaps with the light or dark theme.
+- [Split Hero block](https://vaneui.com/blocks/hero-split): A headline, an email signup and three perks beside a revenue chart card with a churn alert and a retention card floating over its corners.
+- [Logo Cloud block](https://vaneui.com/blocks/logo-cloud): One line about who uses the product over six customer logos, each a one-color mark in its own type style, in cells divided by thin lines.
+- [Feature Grid block](https://vaneui.com/blocks/features-grid): A heading and a docs button over six features, each with a tinted icon, a title and two lines, in cells divided by thin lines.
+- [Bento Feature Grid block](https://vaneui.com/blocks/features-bento): Tiles that show each feature as product UI: a revenue waterfall, churn alerts, a cohort grid, a forecast, data sources, segments and a board pack.
+- [Stats Band block](https://vaneui.com/blocks/stats-band): A heading and a button over four large numbers, each with a label and one line of context, in cells divided by thin lines.
+- [Testimonial block](https://vaneui.com/blocks/testimonial): A large featured quote with the company logo and two results, next to five shorter quotes, each with the person's avatar, name and role.
+- [Pricing block](https://vaneui.com/blocks/pricing): Three plans with the price first and a check list each, the popular plan in the accent color, an Enterprise row with a contact and what every plan includes.
+- [Pricing With Billing Switch block](https://vaneui.com/blocks/pricing-toggle): A monthly and yearly switch over a plan comparison table: prices, yearly totals and buttons in the header, then features grouped by area with checks.
+- [FAQ block](https://vaneui.com/blocks/faq): A heading with a support contact card beside six questions in an accordion, the first one open and one open at a time.
+- [Install Section block](https://vaneui.com/blocks/install): Three numbered steps and guide links beside a dark code window with a language switch, a copy button and a live event status.
+- [Newsletter Signup block](https://vaneui.com/blocks/newsletter): A newsletter card with a signup form and the readers' avatars beside a list of recent issues with dates and reading times.
+- [Call to Action block](https://vaneui.com/blocks/cta-band): A dark band with a headline, one line and two buttons beside a corner of the product's dark dashboard, the same in light and dark mode.
+- [Blog Grid block](https://vaneui.com/blocks/blog-grid): Topic filters, a featured post with a large cover and three post cards, each with a chart cover, a topic, an excerpt, the author and reading time.
+- [Footer block](https://vaneui.com/blocks/footer): The brand and a newsletter field beside four link columns, then the copyright, a status badge and social buttons.
 - [Sign-In block](https://vaneui.com/blocks/sign-in): One narrow card centered in the window, with the email and password form in one column.
 - [Sign-Up block](https://vaneui.com/blocks/sign-up): GitHub and SSO buttons, a divider, then the work email form, in one narrow card centered in the window.
 - [Onboarding Checklist block](https://vaneui.com/blocks/onboarding-checklist): A progress bar over five setup tasks with checkboxes and links, and a button that dismisses the card.

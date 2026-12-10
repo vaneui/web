@@ -1,84 +1,80 @@
-import { Badge, Button, Card, Col, Container, NavLink, PageTitle, Row, Section, Text, Title } from "@vaneui/ui";
+import { Avatar, AvatarGroup, Badge, Button, Card, Col, Container, Img, PageTitle, Row, Section, Text } from "@vaneui/ui";
 
-const stats = [
-  { label: "Open tasks", value: "128" },
-  { label: "Due this week", value: "24" },
-  { label: "Shipped", value: "312" },
-];
-const tasks = [
-  { name: "Billing page redesign", owner: "Ana Diaz", status: "In review", tone: { warning: true } },
-  { name: "Search filters", owner: "Lee Park", status: "Shipped", tone: { success: true } },
-  { name: "Mobile sign-in", owner: "Sam Ortiz", status: "In progress", tone: { info: true } },
+// Illustrated avatars (CC0). Without the files, Avatar shows the initials.
+const readers = [
+  { name: "Maya Okafor", file: "maya-okafor" },
+  { name: "Jonas Lindqvist", file: "jonas-lindqvist" },
+  { name: "Lucía Fernández", file: "lucia-fernandez" },
+  { name: "Kenji Sato", file: "kenji-sato" },
+  { name: "Hannah Weiss", file: "hannah-weiss" },
 ];
 
 function ArrowRight() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
   );
 }
 
-/** A small product screen made of real components, so the hero shows the product and not a grey box */
-function ProductPreview() {
+function PlayIcon() {
   return (
-    <Card noPadding overflowHidden shadow wFull className="max-w-5xl" aria-hidden="true">
-      <Row noGap itemsStretch>
-        <Col sm tabletHide borderR padding noShrink className="w-52">
-          <Text sm fontBold>Acme</Text>
-          <Col noGap>
-            {["Overview", "Projects", "Docs", "Team"].map((label) => (
-              <NavLink key={label} active={label === "Projects"} tabIndex={-1}>{label}</NavLink>
-            ))}
-          </Col>
-        </Col>
-        <Col flex1 padding className="min-w-0">
-          <Row justifyBetween>
-            <Title>Projects</Title>
-            <Button filled tabIndex={-1}>New project</Button>
-          </Row>
-          <Row itemsStretch>
-            {stats.map((s) => (
-              <Card key={s.label} sm flex1 className="min-w-0">
-                <Text sm secondary>{s.label}</Text>
-                <Title className="tabular-nums">{s.value}</Title>
-              </Card>
-            ))}
-          </Row>
-          <Col noGap>
-            {tasks.map((t) => (
-              <Row key={t.name} justifyBetween borderT paddingY>
-                <Text sm fontMedium>{t.name}</Text>
-                <Row sm>
-                  <Text sm secondary mobileHide>{t.owner}</Text>
-                  <Badge {...t.tone}>{t.status}</Badge>
-                </Row>
-              </Row>
-            ))}
-          </Col>
-        </Col>
-      </Row>
-    </Card>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z" />
+    </svg>
+  );
+}
+
+function Stars() {
+  return (
+    <Text tag="span" warning inheritSize>
+      <svg width="88" height="16" viewBox="0 0 88 16" aria-hidden="true">
+        {[0, 18, 36, 54, 72].map((x) => (
+          <path key={x} transform={`translate(${x} 0)`} fill="currentColor"
+                d="M8 1.2l2 4.3 4.7.6-3.4 3.3.8 4.7L8 11.9l-4.1 2.2.8-4.7L1.3 6.1 6 5.5z" />
+        ))}
+      </svg>
+    </Text>
   );
 }
 
 export function HeroCentered() {
   return (
     <Section lg>
-      <Container xl>
-        <Col lg itemsCenter className="max-w-3xl">
-          <Badge href="/changelog">New: shared workspaces <ArrowRight /></Badge>
-          <PageTitle lg textCenter className="text-balance">Plan, track and ship your team&apos;s work in one place</PageTitle>
-          <Text lg secondary textCenter className="text-balance">
-            Acme keeps projects, docs and decisions together, so nobody has to ask where things stand.
-          </Text>
-          <Row mobileStack mobileWFull>
-            <Button href="/signup" filled md mobileWFull>Start for free</Button>
-            <Button href="/demo" md mobileWFull>Book a demo</Button>
-          </Row>
-          <Text sm tertiary textCenter>Free for teams of up to 5. No credit card.</Text>
+      <Container itemsStretch>
+        <Col xl itemsCenter>
+          <Col lg itemsCenter className="max-w-3xl">
+            <Badge href="/changelog/forecasts" md>
+              <Badge accent filled xs>New</Badge> Forecasts: see next quarter&apos;s revenue today <ArrowRight />
+            </Badge>
+            <PageTitle xl textCenter className="text-balance">Know why your revenue moved, not only that it did</PageTitle>
+            <Text lg secondary textCenter className="text-balance">
+              Fieldnote reads your billing data and turns every upgrade, downgrade and failed payment into a
+              dashboard the whole team can follow.
+            </Text>
+            <Row mobileStack mobileWFull>
+              <Button href="/signup" filled md mobileWFull>Start a 14-day trial</Button>
+              <Button href="/demo" secondary md mobileWFull><PlayIcon /> Watch the 2-minute tour</Button>
+            </Row>
+            <Row sm flexWrap justifyCenter>
+              <AvatarGroup sm aria-label="Some of our customers">
+                {readers.map((r) => <Avatar key={r.name} src={`/images/avatars/${r.file}.svg`} name={r.name} />)}
+              </AvatarGroup>
+              <Col noGap>
+                <Stars />
+                <Text sm secondary>4.9 from 1,200 finance and growth teams</Text>
+              </Col>
+            </Row>
+          </Col>
+
+          {/* The product picture: a screenshot of the app, with a dark one for dark mode */}
+          <Card secondary sm wFull className="max-w-6xl">
+            <Img src="/images/blocks/fieldnote-dashboard-light.webp" width={1920} height={1200} wFull border shadow
+                 alt="The Fieldnote revenue dashboard: four stat cards, a revenue chart and a customer table" className="dark:hidden" />
+            <Img src="/images/blocks/fieldnote-dashboard-dark.webp" width={1920} height={1200} wFull border shadow
+                 alt="The Fieldnote revenue dashboard: four stat cards, a revenue chart and a customer table" className="hidden dark:block" />
+          </Card>
         </Col>
-        <ProductPreview />
       </Container>
     </Section>
   );

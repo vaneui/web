@@ -1,26 +1,33 @@
-import { Col, Container, Grid4, Section, SectionTitle, Text, Title } from "@vaneui/ui";
+import { Button, Col, Container, Grid4, PageTitle, Row, Section, SectionTitle, Text } from "@vaneui/ui";
 
 const stats = [
-  { value: "12,000+", label: "teams plan their work in Acme" },
-  { value: "99.98%", label: "uptime over the last 12 months" },
-  { value: "4.8/5", label: "average rating from 2,300 reviews" },
-  { value: "35", label: "countries, with support in 9 languages" },
+  { value: "$1.9B", label: "revenue tracked every month", note: "Across 2,400 companies in 41 countries." },
+  { value: "11 min", label: "to the first dashboard", note: "The median time from connecting billing to a chart." },
+  { value: "18%", label: "less churn after a year", note: "The median for teams that act on churn alerts." },
+  { value: "4.9", label: "average review score", note: "From 1,200 reviews by finance and growth teams." },
 ];
 
 export function StatsBand() {
   return (
-    <Section>
+    <Section lg>
       <Container itemsStretch>
         <Col xl>
-          <Col className="max-w-2xl">
-            <SectionTitle xl className="text-balance">Teams of every size run on Acme</SectionTitle>
-            <Text lg secondary>From five-person startups to companies with offices in a dozen countries.</Text>
-          </Col>
-          <Grid4 lg className="max-tablet:grid-cols-2">
+          <Row justifyBetween itemsEnd flexWrap>
+            <Col className="max-w-2xl">
+              <SectionTitle xl className="text-balance">The numbers behind 2,400 subscription companies</SectionTitle>
+              <Text lg secondary>Measured every hour from the billing data our customers connect, not from a survey.</Text>
+            </Col>
+            <Button href="/report-2026" secondary md>Read the 2026 report</Button>
+          </Row>
+
+          <Grid4 divided tabularNums className="max-tablet:grid-cols-2">
             {stats.map((s) => (
-              <Col key={s.value} xs borderT paddingY>
-                <Title xl tag="p" className="tabular-nums">{s.value}</Title>
-                <Text secondary>{s.label}</Text>
+              <Col key={s.label} lg padding justifyBetween>
+                <PageTitle tag="p" xl>{s.value}</PageTitle>
+                <Col xs>
+                  <Text fontMedium>{s.label}</Text>
+                  <Text sm secondary>{s.note}</Text>
+                </Col>
               </Col>
             ))}
           </Grid4>

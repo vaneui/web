@@ -1,33 +1,45 @@
-import { Col, Container, Grid2, Link, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
+import { Accordion, AccordionItem, Avatar, Button, Card, Col, Container, Row, Section, SectionTitle, Text } from "@vaneui/ui";
 
 const faqs = [
-  { q: "Is there a free plan?", a: "Yes. Teams of up to 5 people can use Acme for free, with unlimited projects and 1 GB of files." },
-  { q: "Can I change plans later?", a: "Any time. An upgrade starts at once, and a downgrade at the end of the billing period with the difference credited." },
-  { q: "How does billing work for teams?", a: "You pay for each member, monthly or yearly. Guests who only view and comment are free." },
-  { q: "Where is my data stored?", a: "In the EU or the US, chosen when you create the workspace. It is encrypted at rest and in transit." },
-  { q: "Can I import from other tools?", a: "Yes. Importers bring over projects, tasks and comments from CSV files and the most common project tools." },
-  { q: "Do you offer discounts?", a: "Nonprofits and schools get 50% off. Startups in an accelerator get the Pro plan free for a year." },
+  { q: "Which billing systems does Fieldnote read from?", a: "The common subscription billing systems, plus CSV files and a REST API for anything else. Most teams connect in under ten minutes with read-only access." },
+  { q: "How far back does the history go?", a: "As far as your billing data does. On the first sync Fieldnote rebuilds every month since your first invoice, so your charts start with your real history." },
+  { q: "Who can see the numbers?", a: "Everyone you invite, with a role: viewers read dashboards, editors build reports, admins manage sources and billing. Seats are unlimited on every plan." },
+  { q: "How do churn alerts decide an account is at risk?", a: "They watch seat usage, logins, failed payments and plan changes for each account, and flag the ones that move the way churned accounts did before they left." },
+  { q: "Where is our data stored?", a: "In the EU or the US, chosen when you create the workspace. It is encrypted at rest and in transit, and you can export or delete all of it at any time." },
+  { q: "What happens when the trial ends?", a: "Nothing is charged until you pick a plan. If you do not, the workspace becomes read-only for 30 days and then is deleted." },
 ];
 
 export function Faq() {
   return (
-    <Section>
+    <Section lg>
       <Container itemsStretch>
-        <Row tabletStack itemsStart xl>
-          <Col noShrink tabletWFull className="w-80">
-            <SectionTitle xl>Questions and answers</SectionTitle>
-            <Text secondary>
-              Can&apos;t find what you need? <Link href="/support">Contact support</Link> and we reply within a day.
-            </Text>
+        <Row xl itemsStart tabletStack>
+          <Col lg noShrink className="w-96 max-tablet:w-full">
+            <Col>
+              <SectionTitle xl className="text-balance">Questions finance teams ask before they connect billing</SectionTitle>
+              <Text lg secondary>The short answers. The security page and the docs have the long ones.</Text>
+            </Col>
+            <Card>
+              <Row sm>
+                <Avatar md src="/images/avatars/sofia-rossi.svg" name="Sofia Rossi" />
+                <Col noGap>
+                  <Text sm fontMedium>Sofia Rossi</Text>
+                  <Text sm secondary>Customer success</Text>
+                </Col>
+              </Row>
+              <Text secondary>Still not sure Fieldnote fits? Book 20 minutes and Sofia will walk through your own data with you.</Text>
+              <Button href="/book-a-call" secondary wFull>Book a call with Sofia</Button>
+            </Card>
           </Col>
-          <Grid2 lg flex1 wFull>
-            {faqs.map((f) => (
-              <Col key={f.q} xs>
-                <Title>{f.q}</Title>
-                <Text secondary>{f.a}</Text>
-              </Col>
-            ))}
-          </Grid2>
+          <Col flex1 minW0 wFull>
+            <Accordion>
+              {faqs.map((f, i) => (
+                <AccordionItem key={f.q} title={f.q} defaultOpen={i === 0}>
+                  <Text secondary>{f.a}</Text>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </Col>
         </Row>
       </Container>
     </Section>

@@ -1,41 +1,80 @@
 import type { ReactNode } from "react";
-import { Col, Container, Grid3, Icon, Section, SectionTitle, Text, Title } from "@vaneui/ui";
+import { Button, Col, Container, Grid3, Icon, Link, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
 
 function Svg({ children }: { children: ReactNode }) {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {children}
     </svg>
   );
 }
 
-const features: { title: string; text: string; icon: ReactNode }[] = [
-  { title: "Projects", text: "Boards, lists and timelines that share one set of tasks.", icon: <Svg><rect x="3" y="4" width="7" height="16" rx="1" /><rect x="14" y="4" width="7" height="10" rx="1" /></Svg> },
-  { title: "Docs", text: "Specs and meeting notes next to the work they describe.", icon: <Svg><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 13h6M10 17h6" /></Svg> },
-  { title: "Automations", text: "Move tasks, assign people and post updates when a rule matches.", icon: <Svg><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></Svg> },
-  { title: "Reports", text: "Progress and workload charts that update as work moves.", icon: <Svg><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></Svg> },
-  { title: "Integrations", text: "Connect GitHub, Slack and 40 other tools in two clicks.", icon: <Svg><path d="M9 7V3M15 7V3M6 7h12v4a6 6 0 0 1-12 0zM12 17v4" /></Svg> },
-  { title: "Permissions", text: "Roles for each workspace and project, with an audit log.", icon: <Svg><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></Svg> },
+const features = [
+  {
+    title: "Revenue dashboards",
+    text: "MRR, ARR, churn and net retention, rebuilt from your billing data every hour.",
+    icon: <path d="M3 20h18M6 16v-5M11 16V6M16 16v-8" />,
+  },
+  {
+    title: "Churn alerts",
+    text: "A message in your team chat when an account's seats or logins start to slide.",
+    icon: <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0" />,
+  },
+  {
+    title: "Cohorts",
+    text: "How each month's new customers keep paying, side by side, a year out.",
+    icon: <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><path d="M14 17.5h7M17.5 14v7" /></>,
+  },
+  {
+    title: "Forecasts",
+    text: "Next quarter's revenue from renewals and pipeline, shown as a range you can trust.",
+    icon: <path d="m3 17 6-6 4 4 8-8M15 7h6v6" />,
+  },
+  {
+    title: "Segments",
+    text: "Split any number by plan, country, company size or the month a customer joined.",
+    icon: <><circle cx="12" cy="12" r="9" /><path d="M12 3v9l6.4 6.4" /></>,
+  },
+  {
+    title: "Board reports",
+    text: "The monthly pack your investors ask for, ready on the first of every month.",
+    icon: <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5" />,
+  },
 ];
 
 export function FeaturesGrid() {
   return (
-    <Section>
+    <Section lg>
       <Container itemsStretch>
         <Col xl>
-          <Col className="max-w-2xl">
-            <SectionTitle xl className="text-balance">The tools your team uses every day, already connected</SectionTitle>
-            <Text lg secondary>Plan the work, write it down and see how it is going, without switching apps.</Text>
-          </Col>
-          <Grid3 lg>
+          <Row justifyBetween itemsEnd flexWrap>
+            <Col className="max-w-2xl">
+              <SectionTitle xl className="text-balance">Every number your board asks for, already worked out</SectionTitle>
+              <Text lg secondary>
+                Connect your billing system once. Fieldnote keeps the metrics, the history behind them and the reasons they changed.
+              </Text>
+            </Col>
+            <Button href="/product" secondary md noShrink>See how it works</Button>
+          </Row>
+
+          <Grid3 divided>
             {features.map((f) => (
-              <Col key={f.title} sm>
-                <Icon lg padding primary filled>{f.icon}</Icon>
-                <Title>{f.title}</Title>
-                <Text secondary>{f.text}</Text>
+              <Col key={f.title} lg padding>
+                <Icon accent filled lg padding>
+                  <Svg>{f.icon}</Svg>
+                </Icon>
+                <Col xs>
+                  <Title>{f.title}</Title>
+                  <Text secondary>{f.text}</Text>
+                </Col>
               </Col>
             ))}
           </Grid3>
+
+          <Row sm flexWrap justifyCenter>
+            <Text secondary>Works with your billing system, CRM and data warehouse.</Text>
+            <Link href="/integrations">See the 40 integrations</Link>
+          </Row>
         </Col>
       </Container>
     </Section>
