@@ -106,7 +106,7 @@ The default `resizeY` lets the user drag the box taller. `resizeNone` removes th
 
 ### How do I set the height of a Textarea?
 
-Pass `rows`. Without `rows`, a Textarea is at least three lines tall; with `rows` set, that minimum no longer applies, so `rows={2}` gives a two-line box and `rows={8}` a taller one. The font size follows the size prop, so the same `rows` gives a taller box at `lg` than at `sm`. The user can still drag the bottom edge to resize it, unless you pass `resizeNone`.
+Pass `rows`. Without `rows`, a Textarea is at least three lines tall; with `rows` set, that minimum no longer applies, so `rows={2}` gives a two-line box and `rows={8}` a taller one. The text size and padding follow the size prop, so the same `rows` gives a taller box at `xl` than at `sm` (from `sm` to `lg` the text stays 14px and only the padding grows). The user can still drag the bottom edge to resize it, unless you pass `resizeNone`.
 
 ### Can a Textarea grow with its content?
 

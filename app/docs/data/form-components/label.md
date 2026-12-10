@@ -17,7 +17,7 @@ A `Label` defaults to `sm` size and `inheritAppearance` appearance, so it picks 
 
 ## Sizes
 
-Labels come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Nested `Input` and `Checkbox` controls inherit the size.
+Labels come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The text is the size of a control's text: 12px at `xs`, 14px from `sm` to `lg` and 16px at `xl`, so a label matches the field it names while a larger field grows taller. Nested `Input` and `Checkbox` controls inherit the size.
 
 ```tsx demo
 <Col>

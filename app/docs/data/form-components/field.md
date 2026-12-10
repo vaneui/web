@@ -170,7 +170,7 @@ State set on the Field reaches every radio in the group, whether the group is a 
 
 ## Sizes
 
-Field's size sets the whole block: the label and the control both take it, and the help and error text sit one step below from `md` up so they stay subordinate. At the default `sm` they are 14px like the control text, in the secondary color, with 8px between the label and the control. You set it once, and an explicit size on the control still wins.
+Field's size sets the whole block: the label and the control both take it, and the label, help and error text match the control's text at every size (12px at `xs`, 14px from `sm` to `lg`, 16px at `xl`), so a larger Field grows taller, not louder. The help and error text are in the secondary color, with 8px between the label and the control at the default `sm`. You set it once, and an explicit size on the control still wins.
 
 ```tsx demo
 <Col>

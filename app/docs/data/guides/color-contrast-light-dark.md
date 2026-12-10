@@ -53,7 +53,7 @@ VaneUI's accent pairs, checked per scheme:
 |---------|-------|------|
 | `--color-text-accent` on `--color-bg-primary` | 6.83:1 (blue-700 on white) | 7.50:1 (blue-400 on neutral-950) |
 | `--color-text-accent` on `--color-bg-accent` | 6.27:1 (blue-700 on blue-50) | 5.60:1 (blue-400 on blue-950) |
-| `--color-text-filled-accent` on `--color-bg-filled-accent` | 5.24:1 (white on blue-600) | 6.83:1 (white on blue-700) |
+| `--color-text-filled-accent` on `--color-bg-filled-accent` | 5.24:1 (white on blue-600) | 5.24:1 (white on blue-600, the same fill in both schemes) |
 | `--color-focus-accent` against `--color-bg-primary` | 5.24:1 (blue-600 on white) | 7.50:1 (blue-400 on neutral-950) |
 
 Check each state as well. A hover or pressed background sits under the same text, so the text needs its minimum against every background a control can show. The [Dark Mode](/docs/customization/dark-mode) page describes which token groups switch between schemes.
