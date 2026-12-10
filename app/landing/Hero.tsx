@@ -173,7 +173,9 @@ export function Hero() {
 
       {/* Stage: the live card over the code that builds it, with redlines */}
       <FrameRow label="Live example: a card and the code that builds it">
-        <div ref={stageRef} className="relative">
+        {/* isolate: the caption (z-40), card and redlines stack inside the stage, so the sticky
+            header (also z-40, earlier in the page) stays on top when they scroll under it */}
+        <div ref={stageRef} className="relative isolate">
           <div aria-hidden="true" className="lp-dots"/>
           {/* Figure caption and the redline switch */}
           <Row justifyBetween absolute className="inset-x-0 top-0 z-40 px-8 pt-6 max-tablet:px-6 max-mobile:px-4">
