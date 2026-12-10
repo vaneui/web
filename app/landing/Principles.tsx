@@ -21,8 +21,8 @@ const STEPS: { props: PropKey[]; changed?: PropKey }[] = [
   { props: [] },
   { props: ['filled'], changed: 'filled' },
   { props: ['filled', 'pill'], changed: 'pill' },
-  { props: ['filled', 'pill', 'lg'], changed: 'lg' },
-  { props: ['filled', 'sharp', 'lg'], changed: 'sharp' },
+  { props: ['filled', 'pill', 'xl'], changed: 'xl' },
+  { props: ['filled', 'sharp', 'xl'], changed: 'sharp' },
 ];
 const STEP_MS = 2200;
 
