@@ -1,13 +1,13 @@
 # VaneUI
 
 > VaneUI is a React component library built on Tailwind CSS v4 with a boolean props API: write `<Button primary lg filled>` instead of variant strings.
-> Current release: `@vaneui/ui` 1.9.1.
+> Current release: `@vaneui/ui` 1.10.0.
 
 Props are grouped into mutually exclusive categories (size, appearance, variant, shape,
 padding and more), and only one value per category is active at a time. `ThemeProvider`
 sets application-wide defaults, extra classes and theme overrides.
 
-- Package: `@vaneui/ui` 1.9.1 (`npm install @vaneui/ui`)
+- Package: `@vaneui/ui` 1.10.0 (`npm install @vaneui/ui`)
 - Peer dependencies: `react ^18.0.0 || ^19.0.0`, `react-dom ^18.0.0 || ^19.0.0`
 - CSS with Tailwind CSS v4: `@import "tailwindcss"`, `@import "@vaneui/ui/tokens"`, `@import "@vaneui/ui/vars"` and `@source "../node_modules/@vaneui/ui"`
 - CSS without Tailwind: `@import "@vaneui/ui/css"`
@@ -17,7 +17,7 @@ sets application-wide defaults, extra classes and theme overrides.
 - MCP server for AI agents (docs and per-component props): `claude mcp add vaneui -- npx -y @vaneui/mcp`
 - Contact: hello@vaneui.com
 
-Defaults keep JSX short: Button is `sm` + `primary` + `rounded` + `outline`; Card is `md` + `primary` + `rounded` + `outline`; Text is `md` + `inheritAppearance` + `outline`; Row is `md` + `sharp` + `outline`.
+Defaults keep JSX short: Button is `sm` + `primary` + `squircle` + `outline`; Card is `md` + `primary` + `squircle` + `outline`; Text is `md` + `inheritAppearance` + `outline`; Row is `md` + `sharp` + `outline`.
 
 Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem, BreadcrumbItem, Text, Title, SectionTitle and PageTitle render an `<a>` when given `href`; Link always does. Button, IconButton, NavLink, MenuItem, BreadcrumbItem, AccordionItem, Link and the form controls show a keyboard focus-visible outline by default. Badge, Code, Card, Row, Col and Stack add it when given `href`, and Chip also when it has `onClick` or `tag="button"`. `noFocusVisible` opts out.
 

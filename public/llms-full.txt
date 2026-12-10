@@ -1,13 +1,13 @@
 # VaneUI Documentation
 
-> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.9.1),
+> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.10.0),
 > every doc page concatenated into one file. Each page starts with `# <page name>`, its URL and
 > one import line for the `@vaneui/ui` exports its examples use. Component pages end with
 > their props, grouped by category with defaults marked, generated from the installed package.
 
 - Repository: https://github.com/vaneui/vaneui
 - Documentation: https://vaneui.com
-- Package: `@vaneui/ui` 1.9.1
+- Package: `@vaneui/ui` 1.10.0
 - Index: https://vaneui.com/llms.txt
 - Contact: hello@vaneui.com
 
@@ -198,7 +198,7 @@ Props are organized into **categories**:
 - **size**: `xs`, `sm`, `md`, `lg`, `xl`
 - **appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **variant**: `filled`, `outline`, `ghost` (`ghost`: transparent background, no border, appearance-colored text, tinted hover background)
-- **shape**: `rounded`, `pill`, `sharp`
+- **shape**: `squircle` (default), `rounded`, `pill`, `sharp`
 - **typography**: `fontSans`, `fontSerif`, `fontMono`, `fontSemibold`, `fontBold`, etc.
 - **layout**: `flex`, `column`, `itemsCenter`, `justifyBetween`, etc.
 - **inheritance**: `inheritSize`, `inheritColor`, `inheritBg`, `inheritBorder` (and `noInherit*` toggles)
@@ -430,7 +430,8 @@ Control border radius:
 ```tsx demo
 <Row flexWrap>
   <Button sharp>Sharp (no radius)</Button>
-  <Button>Rounded (default)</Button>
+  <Button>Squircle (default)</Button>
+  <Button rounded>Rounded</Button>
   <Button pill>Pill (fully rounded)</Button>
 </Row>
 ```
@@ -542,7 +543,7 @@ Display images with VaneUI styling using the [Img](/docs/layout-components/img) 
 </Row>
 ```
 
-`Img` supports shape props (`rounded`, `pill`, `sharp`), `border`, `shadow`, size props, and object-fit props (`objectCover`, `objectContain`, `objectFill`).
+`Img` supports shape props (`squircle` (default), `rounded`, `pill`, `sharp`), `border`, `shadow`, size props, and object-fit props (`objectCover`, `objectContain`, `objectFill`).
 
 ## Icons
 
@@ -559,7 +560,7 @@ Wrap any SVG with the [Icon](/docs/basic-components/icon) component to inherit t
 
 ### Icon container mode
 
-By default `Icon` renders as a bare glyph that inherits color from its parent. Adding any of `padding`, `border`, `insetRing`, `shadow`, or `filled` switches it into *container mode*: the icon gains a sized box that shape props (`rounded`, `pill`, `sharp`) can act on:
+By default `Icon` renders as a bare glyph that inherits color from its parent. Adding any of `padding`, `border`, `insetRing`, `shadow`, or `filled` switches it into *container mode*: the icon gains a sized box that shape props (`squircle`, `rounded`, `pill`, `sharp`) can act on:
 
 ```tsx demo
 <Row>
@@ -1077,7 +1078,7 @@ Add these lines to your project's agent instructions, such as `CLAUDE.md`, `AGEN
 ```text
 - Style VaneUI components with boolean props: <Button danger lg filled>. Never pass variant, size or appearance strings.
 - Pass at most one value per category: one size, one appearance, one variant, one shape.
-- Leave out props that are already defaults. Button is already sm, primary, outline and rounded.
+- Leave out props that are already defaults. Button is already sm, primary, outline and squircle.
 - Wrap the app once in <ThemeProvider> at the root.
 - Prefer VaneUI props to Tailwind classes: fontBold, not className="font-bold".
 - Check prop names and defaults on vaneui.com/docs or with the @vaneui/mcp server before guessing.
@@ -1348,7 +1349,7 @@ Button triggers an action when the user clicks it; each `appearance` prop maps t
 
 ## Sizes
 
-Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables.
+Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. The heights are 24, 32, 36, 40 and 48px from `xs` to `xl`, shared with Input, Select and the SegmentedControl track, and the text is 14px up to `lg` and 16px at `xl`.
 
 ```tsx demo
 <Row flexWrap>
@@ -1386,7 +1387,7 @@ Buttons can be styled as `filled`, `outline` (default), or `ghost`.
 
 ## Shapes
 
-Button supports three border-radius styles: `rounded` (default), `pill`, and `sharp`.
+Button supports four shapes: `squircle` (default, a smooth corner that matches `rounded` in browsers without `corner-shape`), `rounded`, `pill`, and `sharp`.
 
 ```tsx demo
 <Row flexWrap>
@@ -1425,7 +1426,7 @@ The same size matrix paired with an inline icon.
 
 ## Font weights
 
-Buttons default to `fontSemibold`. Use any of the standard weight props to override.
+Buttons default to `fontMedium`. Use any of the standard weight props to override.
 
 ```tsx demo
 <Row flexWrap>
@@ -1564,10 +1565,10 @@ No. A `<button>` inside an `<a>` nests two interactive elements, which HTML does
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
-- Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold` (default), `fontBold`, `fontExtrabold`, `fontBlack`
+- Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -1618,7 +1619,7 @@ An icon-only button has no visible text, so assistive technology has nothing to 
 
 ## Sizes
 
-IconButton supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives the button's dimensions, padding, and border-radius; the aspect ratio stays square at every size.
+IconButton supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives the button's dimensions, padding, and border-radius; the aspect ratio stays square at every size. The sides are 24, 32, 36, 40 and 48px from `xs` to `xl`, the same heights as Button.
 
 ```tsx demo
 <Row flexWrap itemsEnd>
@@ -1672,13 +1673,13 @@ IconButton renders as `outline` (default) or `filled`.
 
 ## Shapes
 
-IconButton supports `rounded` (default), `pill`, and `sharp`. `pill` is especially well suited to icon-only buttons.
+IconButton supports `squircle` (default), `rounded`, `pill`, and `sharp`. `pill` is especially well suited to icon-only buttons.
 
 ```tsx demo
 <Row flexWrap>
   <Col itemsCenter>
     <IconButton filled aria-label="Favorite"><Star /></IconButton>
-    <Text sm secondary>rounded</Text>
+    <Text sm secondary>squircle (default)</Text>
   </Col>
   <Col itemsCenter>
     <IconButton pill filled aria-label="Favorite"><Star /></IconButton>
@@ -1788,7 +1789,7 @@ Yes. IconButton takes the same three variants as Button: `outline` (the default)
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -1887,11 +1888,11 @@ NavLinks default to `primary outline`. Use `filled` for solid backgrounds. Activ
 
 ## Shapes
 
-NavLink is `rounded` by default. `sharp` fits a full-bleed sidebar where the item runs to the panel edge; `pill` suits a horizontal nav.
+NavLink is `squircle` by default (`rounded` draws plain round corners). `sharp` fits a full-bleed sidebar where the item runs to the panel edge; `pill` suits a horizontal nav.
 
 ```tsx demo
 <Col className="w-72">
-  <NavLink href="#">Rounded, the default</NavLink>
+  <NavLink href="#">Squircle, the default</NavLink>
   <NavLink sharp href="#">Sharp</NavLink>
   <NavLink pill href="#">Pill</NavLink>
 </Col>
@@ -1974,7 +1975,7 @@ To mark the current item with a line as well as a tint, add `indicatorStart` or 
 </Row>
 ```
 
-The rail and the bottom bar sit on the edge of a `sharp` link. On a rounded, pill or squircle link (`rounded` is the default) the mark is a straight bar inside the link instead: `indicatorStart` draws a 3px accent bar half the link's height, 4px in from the start edge, and `indicatorBottom` a 2px bar under the label. Inactive rounded links draw no rail.
+The rail and the bottom bar sit on the edge of a `sharp` link. On a rounded, pill or squircle link (`squircle` is the default) the mark is a straight bar inside the link instead: `indicatorStart` draws a 3px accent bar half the link's height, 4px in from the start edge, and `indicatorBottom` a 2px bar under the label. Inactive rounded links draw no rail.
 
 ```tsx demo
 <Col noGap className="w-56">
@@ -2062,7 +2063,7 @@ NavLink's theme has two parts, `root` for the link and `label` for its text span
 - Indicator: `indicatorStart`, `indicatorBottom`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -2086,7 +2087,7 @@ Badge adds a short label, such as an unread count, "Live" or "Pro", next to a ti
 
 ## Basic usage
 
-Badge highlights a short piece of information such as a count or status, and each `appearance` prop maps to a semantic color from the active theme. Badge defaults to `sm`, `secondary`, `outline`, `pill`, and `fontSemibold` in normal case. Add `uppercase` for a status-chip look.
+Badge highlights a short piece of information such as a count or status, and each `appearance` prop maps to a semantic color from the active theme. Badge defaults to `sm`, `secondary`, `outline`, `pill`, and `fontMedium` in normal case. A `secondary` outline Badge is ink text on a gray fill with no ring, and a status outline Badge is a tint with its text. Add `uppercase` for a status-chip look.
 
 ```tsx demo
 <Row flexWrap>
@@ -2104,7 +2105,7 @@ Badge highlights a short piece of information such as a count or status, and eac
 
 ## Sizes
 
-Badges come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The default has 12px text and is 20px tall. At every size the text is centered by the height of its capital letters. It sits in a `<span class="vane-text-run">`, which [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+Badges come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The heights are 16, 20, 24, 28 and 32px from `xs` to `xl`, so the default has 12px text and is 20px tall. At every size the text is centered by the height of its capital letters. It sits in a `<span class="vane-text-run">`, which [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
 
 ```tsx demo
 <Row flexWrap>
@@ -2142,7 +2143,7 @@ Badges can be styled as `filled`, `outline` (default), or `ghost`.
 
 ## Shapes
 
-Badges support different border radius styles: `rounded`, `pill` (default), and `sharp`.
+Badges support different border radius styles: `squircle`, `rounded`, `pill` (default), and `sharp`.
 
 ```tsx demo
 <Row flexWrap>
@@ -2251,7 +2252,7 @@ Badge paints its own colors. It emits its appearance and variant, so a default B
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Variant Numeric: `tabularNums`, `proportionalNums`
-- Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold` (default), `fontBold`, `fontExtrabold`, `fontBlack`
+- Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
 - Shape: `pill` (default), `sharp`, `rounded`, `squircle`
@@ -2334,11 +2335,12 @@ Chips can be styled as `filled`, `outline` (default), or `ghost`.
 
 ## Shapes
 
-Chips support three border-radius styles: `rounded` (default), `pill`, and `sharp`.
+Chips support four shapes: `squircle` (default), `rounded`, `pill`, and `sharp`.
 
 ```tsx demo
 <Row flexWrap>
-  <Chip>rounded</Chip>
+  <Chip>squircle</Chip>
+  <Chip rounded>rounded</Chip>
   <Chip pill>pill</Chip>
   <Chip sharp>sharp</Chip>
 </Row>
@@ -2493,7 +2495,7 @@ Pass `whitespaceNormal`. Chip defaults to `whitespaceNowrap`, so its label stays
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -2572,7 +2574,7 @@ Code defaults to `outline` variant. Use `filled` for stronger visual emphasis.
 
 ## Shapes
 
-Code supports `rounded` (default), `pill`, and `sharp` border-radius styles.
+Code supports `squircle` (default), `rounded`, `pill`, and `sharp` border-radius styles.
 
 ```tsx demo
 <Row flexWrap>
@@ -2665,7 +2667,7 @@ Code defaults to the `secondary` appearance, a neutral tint. Pass another appear
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -2685,11 +2687,11 @@ Source: https://vaneui.com/docs/basic-components/kbd
 
 Import: `import { Kbd, Col, PageTitle, Row, SectionTitle, Text, Title } from "@vaneui/ui"`
 
-Use Kbd for the keys a reader presses and [Code](/docs/basic-components/code) for inline source or literal values. Kbd renders the native `<kbd>` element, with a font one step smaller than Code at the same size. Its keycap edge comes from a bottom border twice as thick as the other three sides.
+Use Kbd for the keys a reader presses and [Code](/docs/basic-components/code) for inline source or literal values. Kbd renders the native `<kbd>` element, with a font one step smaller than Code at the same size. It is a flat gray key with no border.
 
 ## Basic usage
 
-Display keyboard keys with the `Kbd` component. Kbd defaults to a monospace font, a border, and `md` size.
+Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. In 14px UI text it is a 20px key with 12px text. `border` adds an edge and `fontMono` the monospace font.
 
 ```tsx demo
 <Row flexWrap>
@@ -2751,7 +2753,8 @@ Different color appearances for keyboard keys.
 
 ```tsx demo
 <Row itemsCenter flexWrap>
-  <Kbd>rounded, the default</Kbd>
+  <Kbd>squircle, the default</Kbd>
+  <Kbd rounded>rounded</Kbd>
   <Kbd sharp>sharp</Kbd>
   <Kbd pill>pill</Kbd>
 </Row>
@@ -2759,7 +2762,7 @@ Different color appearances for keyboard keys.
 
 ## Variants
 
-Kbd is `outline` by default, which is what gives it the raised key edge. `filled` trades that for a solid block.
+Kbd is `outline` by default, a flat gray key. `filled` paints a solid block.
 
 ```tsx demo
 <Row itemsCenter flexWrap>
@@ -2796,7 +2799,7 @@ Kbd elements blend naturally within text content.
 
 ## In heading context
 
-Kbd uses an em-based geometry pipeline: its font-size, padding, and border-radius all scale proportionally to the surrounding text. The same `<Kbd>` keeps its keycap look at body, subheading, section heading, and page title sizes.
+Kbd uses an em-based geometry pipeline: its font-size, padding, and border-radius all scale proportionally to the surrounding text. The same `<Kbd>` keeps its look at body, subheading, section heading, and page title sizes.
 
 ```tsx demo
 <Col>
@@ -2826,12 +2829,12 @@ Display a set of keyboard shortcuts in a structured layout.
 - Appearance: `primary`, `accent`, `secondary` (default), `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Disabled: `disabled`
 - Flex: `flex1`, `flexAuto`, `flexNone`
-- Font Family: `fontSans`, `fontSerif`, `fontMono` (default), `fontHeading`
+- Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
-- Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold` (default), `fontBold`, `fontExtrabold`, `fontBlack`
+- Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -3123,7 +3126,7 @@ Shape props apply once the icon enters container mode (any of `padding`, `border
   </Col>
   <Col itemsCenter>
     <Icon padding primary filled><Star /></Icon>
-    <Text xs secondary>rounded</Text>
+    <Text xs secondary>squircle (default)</Text>
   </Col>
   <Col itemsCenter>
     <Icon padding primary filled pill><Star /></Icon>
@@ -3228,7 +3231,7 @@ Yes, as long as the icon renders an inline `<svg>`. Icon wraps whatever SVG elem
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink` (default)
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -3244,7 +3247,7 @@ Source: https://vaneui.com/docs/basic-components/alert
 
 Import: `import { Alert, Button, Col, Row, Text } from "@vaneui/ui"`
 
-Alert shows messages such as a save confirmation, a failed payment or an upload error. It renders a full-width `<div>` laid out as a flex row, in the `info` appearance unless another is set. A note that is part of the page from the first render fits a [Card](/docs/layout-components/card), and an error about one input fits the `error` prop of [Field](/docs/form-components/field). A message the user must answer before continuing belongs in a [Modal](/docs/overlay-components/modal).
+Alert shows messages such as a save confirmation, a failed payment or an upload error. It renders a full-width `<div>` laid out as a flex row, in the `primary` appearance (a neutral bordered strip) unless another is set. A status appearance colors its leading icon and its title, the first `Text` of the message block, and the `Text` after the title is secondary. A plain message with neither takes the status color itself. A note that is part of the page from the first render fits a [Card](/docs/layout-components/card), and an error about one input fits the `error` prop of [Field](/docs/form-components/field). A message the user must answer before continuing belongs in a [Modal](/docs/overlay-components/modal).
 
 ## Basic usage
 
@@ -3315,7 +3318,7 @@ For a message of several lines, or more than one button, put the buttons in the 
 
 ## With an icon
 
-A leading icon spans one text line, so it centres on the first line of the message. The Alert sets its width from the size prop: 20px at `md`. An icon with a `size-*` class keeps that size.
+A leading icon spans one text line, so it centres on the first line of the message. The Alert sets its width from the size prop: 16px at `md`. An icon with a `size-*` class keeps that size.
 
 ```tsx demo
 <Alert info>
@@ -3334,11 +3337,11 @@ Alert text renders in the sans font (`fontSans`, the default) with body line-hei
 
 ## Shapes
 
-Alert is `rounded` by default. `sharp` suits an alert pinned to the edge of a panel, where a radius would leave a gap against the edge.
+Alert is `squircle` by default (`rounded` draws plain round corners). `sharp` suits an alert pinned to the edge of a panel, where a radius would leave a gap against the edge.
 
 ```tsx demo
 <Col>
-  <Alert>Rounded, the default</Alert>
+  <Alert>Squircle, the default</Alert>
   <Alert sharp>Sharp</Alert>
   <Alert pill>Pill</Alert>
 </Col>
@@ -3352,11 +3355,11 @@ A `Text` that carries the message, on its own or in a `Col`, follows the Alert's
 
 | Size | Text | Radius | Padding | Gap | Icon |
 |------|------|--------|---------|-----|------|
-| `xs` | 12px | 6px | 8px | 6px | 17px |
-| `sm` | 13px | 7px | 12px | 8px | 19px |
-| `md` | 14px | 8px | 16px | 12px | 20px |
-| `lg` | 16px | 10px | 20px | 16px | 23px |
-| `xl` | 18px | 12px | 24px | 20px | 26px |
+| `xs` | 12px | 6px | 8px | 6px | 14px |
+| `sm` | 13px | 8px | 10px | 6px | 15px |
+| `md` | 14px | 9px | 12px | 8px | 16px |
+| `lg` | 16px | 10px | 16px | 12px | 18px |
+| `xl` | 18px | 12px | 20px | 16px | 21px |
 
 ```tsx demo
 <Col>
@@ -3384,13 +3387,13 @@ Alert is an inline message: it renders in the page flow where you place it, and 
 
 ## Props
 
-- Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info` (default), `inheritAppearance`
+- Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Breakpoint: `desktopStack`, `tabletStack`, `mobileStack`
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -3530,7 +3533,7 @@ Progress shows how much of a task is done, such as a file upload, an import or s
 <Progress value={40} aria-label="Upload"/>
 ```
 
-`md`, `primary`, `pill`, `transition` and `wFull` are defaults, so a bare `<Progress value={40}/>` is an 8px pill bar across the full width of its parent.
+`md`, `pill`, `transition` and `wFull` are defaults, so a bare `<Progress value={40}/>` is a 6px pill bar across the full width of its parent, with a blue (`accent`) fill.
 
 ## Setting the range with max
 
@@ -3570,7 +3573,7 @@ To pin the bar to the top of the window as a reading indicator, fix its position
 
 ## Sizes
 
-Size sets the bar height: 2, 4, 8, 12 and 16px from `xs` to `xl`, with `md` (8px) as the default. In a [Row](/docs/layout-components/row), `flex1` lets the bar take the space its label leaves.
+Size sets the bar height: 2, 4, 6, 8 and 12px from `xs` to `xl`, with `md` (6px) as the default. In a [Row](/docs/layout-components/row), `flex1` lets the bar take the space its label leaves.
 
 ```tsx demo
 <Col>
@@ -3599,7 +3602,7 @@ Size sets the bar height: 2, 4, 8, 12 and 16px from `xs` to `xl`, with `md` (8px
 
 ## Appearances
 
-The fill is a filled bar in the appearance color, and the track stays neutral whatever the appearance. With the default `primary`, the fill is near-black in light mode and near-white in dark mode.
+The fill is a filled bar in the appearance color, and the track stays neutral whatever the appearance. Without an appearance, the fill is the blue `accent`. Set `primary` for the near-black ink fill in light mode (near-white in dark mode).
 
 ```tsx demo
 <Col>
@@ -3616,7 +3619,7 @@ The fill is a filled bar in the appearance color, and the track stays neutral wh
 
 ## Shapes
 
-`pill` is the default. `rounded` and `sharp` square the ends off, and the fill follows the shape of the track.
+`pill` is the default. `squircle`, `rounded` and `sharp` square the ends off, and the fill follows the shape of the track.
 
 ```tsx demo
 <Col>
@@ -3734,7 +3737,7 @@ Initials get `role="img"` and the name as their `aria-label`, so the letters are
 
 ## Sizes
 
-Size sets the box, the corner radius and the initials together: 24, 32, 40, 48 and 64px from `xs` to `xl`, with `md` (40px) as the default.
+Size sets the box, the corner radius and the initials together: 20, 24, 32, 40 and 48px from `xs` to `xl`, with `md` (32px) as the default.
 
 ```tsx demo
 <Row>
@@ -3748,7 +3751,7 @@ Size sets the box, the corner radius and the initials together: 24, 32, 40, 48 a
 
 ## Appearances and variants
 
-The default is a neutral `secondary` `outline` circle with a thin edge. An appearance colors the initials and the icon, and `filled` paints the circle in the appearance color.
+The default is a flat gray `secondary` `outline` circle with no border. An appearance colors the initials and the icon, and `filled` paints the circle in the appearance color.
 
 ```tsx demo
 <Col>
@@ -3771,7 +3774,7 @@ The default is a neutral `secondary` `outline` circle with a thin edge. An appea
 
 ## Circle or square
 
-`pill` (a circle) is the default. `rounded` gives a square with corners a quarter of the size, which suits a team, a workspace or a company logo. `sharp` drops the corners.
+`pill` (a circle) is the default. `squircle` and `rounded` give a square with corners a quarter of the size (`squircle` is the smoother curve where the browser supports `corner-shape`), which suits a team, a workspace or a company logo. `sharp` drops the corners.
 
 ```tsx demo
 <Row>
@@ -4327,7 +4330,7 @@ It adds three attributes to the element that carries it: `data-skeleton`, `aria-
 
 - Aspect: `aspectSquare`, `aspectVideo`, `aspectAuto`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton` (default)
@@ -4715,7 +4718,7 @@ Input takes a single-line value, such as a name, an email address or a search qu
 
 ## Basic usage
 
-Input renders a styled text field for entering text, numbers, and other data. It defaults to `sm`, `primary`, `outline`, and `rounded`, with `insetRing` and `focusVisible`. Input is `wFull` by default, so it spans its container. Constrain the width with a sized parent or `className="w-64"`.
+Input renders a styled text field for entering text, numbers, and other data. It defaults to `sm`, `primary`, `outline`, and `squircle`, with `insetRing` and `focusVisible`. A focused Input draws its border in the focus color with a 3px halo. Input is `wFull` by default, so it spans its container. Constrain the width with a sized parent or `className="w-64"`.
 
 ```tsx demo
 <Input placeholder="Enter text..." />
@@ -4723,7 +4726,7 @@ Input renders a styled text field for entering text, numbers, and other data. It
 
 ## Sizes
 
-Inputs come in different sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. At the same size an Input is as tall as a `Button` and has the same corner radius. Both default to `sm`, so a field and a button with no size prop line up. When you size one, give the other the same prop.
+Inputs come in different sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. At the same size an Input is as tall as a `Button` (24, 32, 36, 40 and 48px from `xs` to `xl`) and has the same corner radius. Both default to `sm`, so a field and a button with no size prop line up. When you size one, give the other the same prop.
 
 ```tsx demo
 <Row>
@@ -4763,11 +4766,11 @@ Inputs are `outline` by default. Use `filled` for solid backgrounds.
 
 ## Shapes
 
-Inputs support border radius styles: `rounded` (default), `pill`, and `sharp`.
+Inputs support border radius styles: `squircle` (default), `rounded`, `pill`, and `sharp`.
 
 ```tsx demo
 <Row flexWrap>
-  <Input placeholder="Rounded (default)" />
+  <Input placeholder="Squircle (default)" />
   <Input pill placeholder="Pill shape" />
   <Input sharp placeholder="Sharp corners" />
 </Row>
@@ -4890,12 +4893,12 @@ The `<input>` stays the same node when a section appears or goes away, so the fi
 
 ## Customizing
 
-Set app-wide Input defaults with `ThemeProvider`'s `themeDefaults` and add a focus-ring colour with `extraClasses`:
+Set app-wide Input defaults with `ThemeProvider`'s `themeDefaults` and set the focus colour (the border and halo of a focused field) with `extraClasses`:
 
 ```tsx demo
 <ThemeProvider
   themeDefaults={{ input: { lg: true, filled: true } }}
-  extraClasses={{ input: { primary: 'focus:ring-2 focus:ring-blue-500/40' } }}
+  extraClasses={{ input: { primary: '[--focus-color:#7c3aed]' } }}
 >
   <Input placeholder="Email" />
 </ThemeProvider>
@@ -4926,7 +4929,7 @@ Pass it in `startSection` or `endSection`, as [Icons, prefixes and units inside 
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
 - Read Only: `readOnly`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -5013,12 +5016,12 @@ Setting the size on the Label is the usual route, but the Checkbox takes its own
 
 ## Appearances
 
-Different color appearances applied to the Checkbox; always place inside a Label.
+Different color appearances applied to the Checkbox; always place inside a Label. A checked Checkbox is blue (`accent`) by default, and `primary` gives the near-black ink look. An unchecked box keeps a neutral border whatever its appearance.
 
 ```tsx demo
 <Row flexWrap>
-  <Label row itemsCenter htmlFor="appearance-primary">
-    <Checkbox id="appearance-primary" defaultChecked/>
+  <Label row itemsCenter primary htmlFor="appearance-primary">
+    <Checkbox primary id="appearance-primary" defaultChecked/>
     Enable primary style
   </Label>
   <Label row itemsCenter accent htmlFor="appearance-accent">
@@ -5058,13 +5061,13 @@ Different color appearances applied to the Checkbox; always place inside a Label
 
 ## Shapes
 
-Checkboxes support border radius styles: `rounded` (default), `pill`, and `sharp`.
+Checkboxes support border radius styles: `squircle` (default), `rounded`, `pill`, and `sharp`.
 
 ```tsx demo
 <Row flexWrap>
   <Label row itemsCenter htmlFor="shape-rounded">
     <Checkbox id="shape-rounded" defaultChecked/>
-    Rounded (default)
+    Squircle (default)
   </Label>
   <Label row itemsCenter htmlFor="shape-pill">
     <Checkbox pill id="shape-pill" defaultChecked/>
@@ -5079,7 +5082,7 @@ Checkboxes support border radius styles: `rounded` (default), `pill`, and `sharp
 
 ## Variants
 
-Checkbox is `filled` by default: the box fills with the appearance colour when checked. `outline` and `ghost` keep the box unfilled and draw its border and the mark in the appearance colour. Before `@vaneui/ui` 1.6.0, a checked `outline` box lost its border and a checked `ghost` box showed no mark.
+Checkbox is `filled` by default: the box fills with the appearance colour (blue, `accent`, by default) when checked. `outline` and `ghost` keep the box unfilled and draw its border and the mark in the appearance colour. Before `@vaneui/ui` 1.6.0, a checked `outline` box lost its border and a checked `ghost` box showed no mark.
 
 ```tsx demo
 <Row flexWrap>
@@ -5232,10 +5235,10 @@ A checked Checkbox adds its `value` to the form data, or `"on"` when it has no `
 
 ## Props
 
-- Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- Appearance: `primary`, `accent` (default), `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Disabled: `disabled`
 - Read Only: `readOnly`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 - Validity: `invalid`
@@ -5263,7 +5266,7 @@ A `Label` defaults to `sm` size and `inheritAppearance` appearance, so it picks 
 
 ## Sizes
 
-Labels come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Nested `Input` and `Checkbox` controls inherit the size.
+Labels come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The text is the size of a control's text: 12px at `xs`, 14px from `sm` to `lg` and 16px at `xl`, so a label matches the field it names while a larger field grows taller. Nested `Input` and `Checkbox` controls inherit the size.
 
 ```tsx demo
 <Col>
@@ -5635,7 +5638,7 @@ State set on the Field reaches every radio in the group, whether the group is a 
 
 ## Sizes
 
-Field's size sets the whole block: the label and the control both take it, and the help and error text sit one step below so they stay subordinate. You set it once, and an explicit size on the control still wins.
+Field's size sets the whole block: the label and the control both take it, and the label, help and error text match the control's text at every size (12px at `xs`, 14px from `sm` to `lg`, 16px at `xl`), so a larger Field grows taller, not louder. The help and error text are in the secondary color, with 8px between the label and the control at the default `sm`. You set it once, and an explicit size on the control still wins.
 
 ```tsx demo
 <Col>
@@ -5786,7 +5789,7 @@ Textarea is `outline` by default. Use `filled` for a solid background, and the a
 
 ```tsx demo
 <Col>
-  <Textarea rows={2} placeholder="Rounded, the default"/>
+  <Textarea rows={2} placeholder="Squircle, the default"/>
   <Textarea sharp rows={2} placeholder="Sharp"/>
   <Textarea pill rows={2} placeholder="Pill"/>
 </Col>
@@ -5840,7 +5843,7 @@ The default `resizeY` lets the user drag the box taller. `resizeNone` removes th
 
 ### How do I set the height of a Textarea?
 
-Pass `rows`. Without `rows`, a Textarea is at least three lines tall; with `rows` set, that minimum no longer applies, so `rows={2}` gives a two-line box and `rows={8}` a taller one. The font size follows the size prop, so the same `rows` gives a taller box at `lg` than at `sm`. The user can still drag the bottom edge to resize it, unless you pass `resizeNone`.
+Pass `rows`. Without `rows`, a Textarea is at least three lines tall; with `rows` set, that minimum no longer applies, so `rows={2}` gives a two-line box and `rows={8}` a taller one. The text size and padding follow the size prop, so the same `rows` gives a taller box at `xl` than at `sm` (from `sm` to `lg` the text stays 14px and only the padding grows). The user can still drag the bottom edge to resize it, unless you pass `resizeNone`.
 
 ### Can a Textarea grow with its content?
 
@@ -5862,7 +5865,7 @@ Make the Textarea controlled, set `maxLength`, and put the count in the `descrip
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
 - Read Only: `readOnly`
 - Resize: `resizeY` (default), `resizeX`, `resize`, `resizeNone`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -6022,7 +6025,7 @@ Selects are `primary` by default and take the same appearance props as `Input`.
 
 ## Shapes
 
-`rounded` is the default, and the shape carries through to the dropdown: a `sharp` Select opens a sharp list rather than a rounded one on a square field.
+`squircle` is the default (`rounded` draws plain round corners), and the shape carries through to the dropdown: a `sharp` Select opens a sharp list rather than a rounded one on a square field.
 
 `pill` is the exception. It reshapes the field only, because a pill radius is effectively infinite and a tall list box given that radius swallows its own first and last rows.
 
@@ -6139,7 +6142,7 @@ Set its `value` to an empty string. The `placeholder` renders as a first option 
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
 - Read Only: `readOnly`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -6203,12 +6206,12 @@ Inside a `Field`, the group is labelled by reference with `aria-labelledby`, bec
 
 ## Appearances
 
-Radio takes the same appearance props as Checkbox: the appearance colours the box border, the selected fill and the focus ring. Set it on the `Label` too when you want the text to match.
+Radio takes the same appearance props as Checkbox: the appearance colours the box border, the selected fill and the focus ring. A selected Radio is blue (`accent`) by default, and an unselected one keeps a neutral border. Set it on the `Label` too when you want the text to match.
 
 ```tsx demo
 <Row flexWrap>
-  <Label row itemsCenter><Radio name="a-primary" defaultChecked/> primary (default)</Label>
-  <Label row itemsCenter accent><Radio accent name="a-accent" defaultChecked/> accent</Label>
+  <Label row itemsCenter><Radio name="a-default" defaultChecked/> accent (default)</Label>
+  <Label row itemsCenter><Radio primary name="a-primary" defaultChecked/> primary</Label>
   <Label row itemsCenter secondary><Radio secondary name="a-secondary" defaultChecked/> secondary</Label>
   <Label row itemsCenter tertiary><Radio tertiary name="a-tertiary" defaultChecked/> tertiary</Label>
   <Label row itemsCenter success><Radio success name="a-success" defaultChecked/> success</Label>
@@ -6220,7 +6223,7 @@ Radio takes the same appearance props as Checkbox: the appearance colours the bo
 
 ## Shapes
 
-Radio is `pill` by default, which is what distinguishes it from a Checkbox at a glance. `rounded` and `sharp` are available, but a square radio reads as a checkbox, so reach for them only when the surrounding design demands it.
+Radio is `pill` by default, which is what distinguishes it from a Checkbox at a glance. `squircle`, `rounded` and `sharp` are available, but a square radio reads as a checkbox, so reach for them only when the surrounding design demands it.
 
 ```tsx demo
 <Row flexWrap>
@@ -6232,7 +6235,7 @@ Radio is `pill` by default, which is what distinguishes it from a Checkbox at a 
 
 ## Variants
 
-Radio is `filled` by default: the box fills with the appearance colour when selected. `outline` keeps the box transparent and colours the dot instead.
+Radio is `filled` by default: the box fills with the appearance colour (`accent` by default) when selected. `outline` keeps the box transparent and colours the dot instead.
 
 ```tsx demo
 <Row flexWrap>
@@ -6313,7 +6316,7 @@ Yes. Radios that share a `name` are mutually exclusive in the browser, as in the
 
 ## Props
 
-- Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- Appearance: `primary`, `accent` (default), `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Disabled: `disabled`
 - Read Only: `readOnly`
 - Shape: `pill` (default), `sharp`, `rounded`, `squircle`
@@ -6440,7 +6443,7 @@ Where the browser supports CSS anchor positioning (Safari 26, Firefox 147 and Ch
 
 ## Shapes
 
-`rounded` is the default. `pill` and `sharp` reach the track and the segments together.
+`squircle` is the default. `rounded`, `pill` and `sharp` reach the track and the segments together.
 
 ```tsx demo
 <Col>
@@ -6561,7 +6564,7 @@ SegmentedControl has two theme nodes: `segmentedControl.main` for the track and 
 - Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
 - Variant: `filled`, `outline` (default), `ghost`
@@ -6576,7 +6579,7 @@ Layout and utility props (Display, Hide, Items, Justify, Overflow, Position, Res
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
 - Text Decoration: `underline`, `lineThrough`, `noUnderline`, `overline`
@@ -6622,12 +6625,12 @@ A Switch inside a Label inherits the Label's size, so set it once.
 
 ## Appearances
 
-The appearance colours the track when the switch is on, and the focus ring.
+The appearance colours the track when the switch is on, and the focus ring. A Switch is blue (`accent`) by default. A filled Switch that is off is a gray track with a white knob, and the default `md` track is 32x18px.
 
 ```tsx demo
 <Row flexWrap>
-  <Label row itemsCenter><Switch defaultChecked/> primary (default)</Label>
-  <Label row itemsCenter accent><Switch accent defaultChecked/> accent</Label>
+  <Label row itemsCenter><Switch defaultChecked/> accent (default)</Label>
+  <Label row itemsCenter primary><Switch primary defaultChecked/> primary</Label>
   <Label row itemsCenter secondary><Switch secondary defaultChecked/> secondary</Label>
   <Label row itemsCenter tertiary><Switch tertiary defaultChecked/> tertiary</Label>
   <Label row itemsCenter success><Switch success defaultChecked/> success</Label>
@@ -6703,7 +6706,7 @@ The same as a Checkbox: its `value`, or `"on"` without one, when it is on, and n
 
 ## Props
 
-- Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- Appearance: `primary`, `accent` (default), `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Disabled: `disabled`
 - Read Only: `readOnly`
 - Shape: `pill` (default), `sharp`, `rounded`, `squircle`
@@ -6902,7 +6905,7 @@ Control how long unbreakable strings behave when they would overflow the contain
 
 ## Letter spacing
 
-Control letter spacing with `trackingTighter`, `trackingTight`, `trackingNormal`, `trackingWide`, `trackingWider`, `trackingWidest`. Text defaults to a compact `-0.011em` tracking; `trackingNormal` resets it to `0`.
+Control letter spacing with `trackingTighter`, `trackingTight`, `trackingNormal`, `trackingWide`, `trackingWider`, `trackingWidest`. Text has no tracking by default (`0`), and the line height sits on a 4px grid (12/16, 14/20, 16/24, 18/28 and 20/28 from `xs` to `xl`).
 
 ```tsx demo
 <Col>
@@ -7024,7 +7027,7 @@ PageTitle renders a large `<h1>` heading for page titles. It defaults to `fontSe
 
 ## Sizes
 
-Page titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
+Page titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On desktop they run 20, 24, 30, 48 and 60px, so `md` is a 30px page heading and `lg` and `xl` are hero sizes.
 
 ```tsx demo
 <Col>
@@ -7237,7 +7240,7 @@ SectionTitle renders an `<h2>` heading for major section headings. It defaults t
 
 ## Sizes
 
-Section titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
+Section titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On desktop they run 16, 18, 20, 30 and 36px, so `md` is 20px and `lg` and `xl` are hero sizes.
 
 ```tsx demo
 <Col>
@@ -7464,7 +7467,7 @@ Title renders an `<h3>` heading for subsection headings. It defaults to `fontSem
 
 ## Sizes
 
-Titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On the page they run 18, 20, 24, 30 and 36px and scale down on tablets and phones. Inside a Card or a Modal a Title runs 14, 16, 18, 20 and 24px at every width (see [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card)).
+Titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On the page they run 14, 16, 18, 20 and 24px on desktop (18px at `md`), and from `md` up they step down on phones (`xl` on tablets too). Inside a Card or a Modal a Title runs 14, 16, 18, 20 and 24px at every width (see [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card)).
 
 ```tsx demo
 <Col>
@@ -7668,7 +7671,7 @@ Use Link for inline links in running text, footers and help copy. When it opens 
 
 ## Basic usage
 
-Link renders a styled anchor element for navigation. Unlike other typography components which default to `inheritAppearance`, Link renders its blue link color by default (no explicit appearance) with `underline`, and ships with `focusVisible` on for a keyboard focus outline.
+Link renders a styled anchor element for navigation. Unlike other typography components which default to `inheritAppearance`, Link renders its blue link color by default (no explicit appearance) with `underline` (a 1px line 0.2em below the text, at 45% opacity until hover), and ships with `focusVisible` on for a keyboard focus outline.
 
 ```tsx demo
 <Link href="#">Click here to learn more</Link>
@@ -10104,7 +10107,7 @@ Use a Card for one self-contained unit of content, such as a product, a profile 
 
 ## Basic usage
 
-A card container with default styling. `md`, `primary`, `outline`, `rounded`, `border`, `padding`, `gap`, `flex`, and `column` are all defaults: no need to specify them.
+A card container with default styling. `md`, `primary`, `outline`, `squircle`, `border`, `padding`, `gap`, `flex`, and `column` are all defaults: no need to specify them. A `md` Card has a 16px gap between its children.
 
 ```tsx demo
 <Card>
@@ -10144,7 +10147,7 @@ Cards come in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size also
 
 ### Type sizes inside a Card
 
-A card reads one step smaller than the page. A `Title` placed in the Card, in one of its parts or in a `Col`, `Stack`, `Row` or `Grid` wrapper there, at any depth, runs 14, 16, 18, 20 and 24px from `xs` to `xl`, 18px by default, at every screen width. An unsized `Text`, `List` or `Blockquote` there is 14px, the size of `<Text sm>`. One with `xs`, `sm`, `lg` or `xl` keeps its size, so give a figure that should stand out a larger size (`<Title xl>` for a 24px stat). Text placed straight in the Card, without a `Text`, keeps the page size. Before `@vaneui/ui` 1.8.3 a Title in a Card was 24px and a Text 16px, the sizes of page headings and page copy. Before 1.8.6 the sizes reached only four wrappers deep, and a browser without `@scope` (before Safari 26.4 and Firefox 146) shows the page sizes inside wrappers.
+A card reads one step smaller than the page. A `Title` placed in the Card, in one of its parts or in a `Col`, `Stack`, `Row` or `Grid` wrapper there, at any depth, runs 14, 16, 18, 20 and 24px from `xs` to `xl`, 18px by default, at every screen width. An unsized `Text`, `List` or `Blockquote` there is 14px, the size of `<Text sm>`. One with `xs`, `sm`, `lg` or `xl` keeps its size, so give a figure that should stand out a larger size (`<Title xl>` for a 24px stat). Text placed straight in the Card, without a `Text`, is 14px too, since 1.10 (it kept the page size before). Before `@vaneui/ui` 1.8.3 a Title in a Card was 24px and a Text 16px, the sizes of page headings and page copy. Before 1.8.6 the sizes reached only four wrappers deep, and a browser without `@scope` (before Safari 26.4 and Firefox 146) shows the page sizes inside wrappers.
 
 | Element in a Card | `xs` | `sm` | `md` (default) | `lg` | `xl` |
 |---|---|---|---|---|---|
@@ -10258,12 +10261,12 @@ The shadow props share one category with `shadow` and `noShadow`, so set one of 
 
 ## Shapes
 
-`rounded` is the default. Use `pill` for fully rounded corners or `sharp` for none.
+`squircle` is the default. Use `rounded` for plain round corners, `pill` for fully rounded corners or `sharp` for none.
 
 ```tsx demo
 <Row flexWrap>
   <Card>
-    <Title>Rounded</Title>
+    <Title>Squircle</Title>
     <Text>Default style</Text>
   </Card>
   <Card pill>
@@ -10438,7 +10441,7 @@ Button paints its own colors: its default `primary` `outline` palette stays the 
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
 - Scroll Fade: `scrollFade`
 - Scroll Shadow: `scrollShadow`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -10609,7 +10612,7 @@ The whole row is the toggle, so a button or link inside `title` would trigger bo
 - Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Multiple: `multiple`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 - Strong Border: `strongBorder`
@@ -11130,13 +11133,13 @@ Always pass a descriptive `alt` attribute. Use an empty `alt=""` for decorative 
 
 ## Shapes
 
-Control border radius with `rounded` (default), `pill` (great for avatars), and `sharp`.
+Control border radius with `squircle` (default), `rounded`, `pill` (great for avatars), and `sharp`.
 
 ```tsx demo
 <Row flexWrap>
   <Col itemsCenter>
-    <Img src={placeholderSrc} alt="Rounded image" />
-    <Text sm secondary>rounded (default)</Text>
+    <Img src={placeholderSrc} alt="Squircle image" />
+    <Text sm secondary>squircle (default)</Text>
   </Col>
   <Col itemsCenter>
     <Img pill src={avatarSrc} alt="Avatar" />
@@ -11310,7 +11313,7 @@ Yes: pass it as the `tag`, as in `<Img tag={Image} src="/team.jpg" alt="The team
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Aspect: `aspectSquare`, `aspectVideo`, `aspectAuto`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -11330,7 +11333,7 @@ Use Table for data that readers compare across rows and down columns, such as a 
 
 ## Basic usage
 
-Compose a table from `Table`, `Thead`, `Tbody`, `Tr`, `Th`, and `Td`. Header cells (`Th`) render semibold with muted text, and every cell gets a bottom row rule. `Table` defaults to `sm`, `wFull`, `noBorder`, and `fontSans`. Add `scope="col"` to header cells so assistive technology associates each column with its data.
+Compose a table from `Table`, `Thead`, `Tbody`, `Tr`, `Th`, and `Td`. Header cells (`Th`) render medium weight with muted text, and every cell gets a bottom row rule. `Table` defaults to `sm`, `primary`, `outline`, `wFull`, `noBorder`, and `fontSans`. Add `scope="col"` to header cells so assistive technology associates each column with its data.
 
 ```tsx demo
 <Table>
@@ -11358,7 +11361,7 @@ Compose a table from `Table`, `Thead`, `Tbody`, `Tr`, `Th`, and `Td`. Header cel
 
 ## Sizes
 
-The size prop scales both text and cell padding, and it cascades from the table to every cell. Set it once on `Table` to size the whole table: `xs`, `sm` (default), `md`, `lg`, `xl`. The default has 14px text.
+The size prop scales both text and cell padding, and it cascades from the table to every cell. Set it once on `Table` to size the whole table: `xs`, `sm` (default), `md`, `lg`, `xl`. The default has 14px text, 36px body rows under a 40px header row and 12px cell sides.
 
 ```tsx demo
 <Stack>
@@ -11530,7 +11533,7 @@ A single cell can override the table: `<Td alignBottom>` sits at the bottom edge
 
 ## Footer row
 
-Add a `Tfoot` for totals or summary rows. Header cells (`Th`) carry the semibold treatment, so they read well for a total.
+Add a `Tfoot` for totals or summary rows. Header cells (`Th`) carry the medium-weight treatment, so they read well for a total.
 
 ```tsx demo
 <Table>
@@ -11665,7 +11668,7 @@ Give the `Tr` an appearance and a variant, such as `<Tr filled info>` or `<Tr da
 
 ## Props
 
-- Appearance: `primary`, `accent`, `secondary` (default), `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Hoverable: `hoverable`
@@ -11979,7 +11982,7 @@ Use Modal when the user has to finish or dismiss a task before returning to the 
 
 A controlled modal opened by a Button. The Modal portals to `document.body`, traps focus inside the dialog while open, locks body scroll, and closes on overlay click or `Escape`. This one has no header, so `aria-label` gives the dialog its accessible name.
 
-Modal content defaults: `md`, `primary`, `outline`, `rounded`, `shadow`, `flex column`, `gap`, `wFull`, `overflowAuto`, `relative`, `noPadding` (sub-components own their own padding).
+Modal content defaults: `md`, `primary`, `outline`, `squircle`, `shadow`, `flex column`, `gap`, `wFull`, `overflowAuto`, `relative`, `noPadding` (sub-components own their own padding).
 
 ```tsx demo
 const [open, setOpen] = useState(false);
@@ -12175,7 +12178,7 @@ return (
 
 ## Shape, variant and appearance
 
-These apply to the modal panel, not the backdrop. Modal is `rounded`, `outline` and `primary` by default.
+These apply to the modal panel, not the backdrop. Modal is `squircle`, `outline` and `primary` by default.
 
 ```tsx demo
 const [shape, setShape] = useState('');
@@ -12470,7 +12473,7 @@ Inside a `<form>`, a Button without a `type` is a submit button, Cancel included
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -12490,7 +12493,7 @@ Source: https://vaneui.com/docs/overlay-components/popup
 
 Import: `import { Popup, Button, Divider, Input, PopupTrigger, Row, Text } from "@vaneui/ui"`
 
-Popup holds content that floats beside the element that opened it, and Menu and Tooltip are built on it. It renders a `<div>` with `role="dialog"` unless `role` says otherwise. For a short hover hint, use a [Tooltip](/docs/overlay-components/tooltip); for a dialog that blocks the page, use a [Modal](/docs/overlay-components/modal). Its surface defaults are `md`, `flex column`, `padding`, `gap`, `rounded`, `border`, `shadow`, `primary`, `outline`, `wFit` and `placeBottom`.
+Popup holds content that floats beside the element that opened it, and Menu and Tooltip are built on it. It renders a `<div>` with `role="dialog"` unless `role` says otherwise. For a short hover hint, use a [Tooltip](/docs/overlay-components/tooltip); for a dialog that blocks the page, use a [Modal](/docs/overlay-components/modal). Its surface defaults are `md`, `flex column`, `padding`, `gap`, `squircle`, `border`, `shadow`, `primary`, `outline`, `wFit` and `placeBottom`.
 
 > **Browser support:** Popup uses the CSS Anchor Positioning API (Chrome/Edge 129+, for the `span-*` alignment it relies on). Browsers without it (before Safari 26 and Firefox 147) get a small script that places the popup on open, on scroll and resize, and when the popup changes size. It puts the popup on the requested side, or the other one when it does not fit and that one has more room, and keeps it in the window and no taller than the room. This script is smaller from `@vaneui/ui` 1.8.6, and it no longer watches the whole page for layout changes that move the anchor without a scroll or a resize.
 
@@ -12616,7 +12619,7 @@ From `@vaneui/ui` 1.8.6, an open Popup sits in the browser's top layer, as a man
 
 ## Size, shape, variant and appearance
 
-Popup is `md`, `rounded`, `outline` and `primary` by default. Size drives the frame's padding, gap and radius together.
+Popup is `md`, `squircle`, `outline` and `primary` by default. Size drives the frame's padding, gap and radius together.
 
 ```tsx demo
 const xsRef = useRef<HTMLButtonElement>(null);
@@ -12843,7 +12846,7 @@ Control the PopupTrigger: keep the open state in your component, pass it as `ope
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
 - Placement: `placeTop`, `placeTopStart`, `placeTopEnd`, `placeBottom` (default), `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
 - Scroll Fade: `scrollFade`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -13000,7 +13003,7 @@ The props you set on `Menu` reach the dropdown frame, so the popup takes the sha
 
 ```tsx demo
 <Row flexWrap>
-  <Menu trigger={<Button>rounded, the default</Button>}>
+  <Menu trigger={<Button>squircle, the default</Button>}>
     <MenuItem>Edit</MenuItem>
     <MenuItem>Duplicate</MenuItem>
   </Menu>
@@ -13162,7 +13165,7 @@ Menu has a theme node for each part: `menu.popup` for the dropdown, `menu.item` 
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding`
 - Placement: `placeTop`, `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart` (default), `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
 - Scroll Fade: `scrollFade` (default)
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -13184,7 +13187,7 @@ Layout and utility props (Align Self, Border, Clamp Height, Constrain Width, Dis
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -13206,7 +13209,7 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -13261,7 +13264,7 @@ A tooltip that only opens on hover is invisible to keyboard users, so Tooltip op
 
 ## Sizes
 
-Tooltip defaults to `sm`. Its text, padding and corner radius follow its own size, `xs` to `xl`, and the text sits one font step under a Button of the same size. The tooltip does not shrink on phones. Text placed directly in the tooltip is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+Tooltip defaults to `sm`. Its text, padding and corner radius follow its own size, `xs` to `xl`. The text runs 10, 12, 12, 12 and 14px, 2px under the text of a Button of the same size, and a one-line tooltip is a little shorter than that Button. The tooltip does not shrink on phones. Text placed directly in the tooltip is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
 
 ```tsx demo
 <Row flexWrap>
@@ -13418,7 +13421,7 @@ No. The hint closes when focus leaves the trigger, and it renders at the end of 
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding`
 - Placement: `placeTop` (default), `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
 - Scroll Fade: `scrollFade`
-- Shape: `pill`, `sharp`, `rounded` (default), `squircle`
+- Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -13605,7 +13608,7 @@ A function with [direct access to the full theme](/docs/customization/theme-and-
   // Modify defaults
   theme.button.main.defaults = {
     ...theme.button.main.defaults,
-    fontSemibold: false, // clear the built-in weight, or it wins over fontBold
+    fontMedium: false, // clear the built-in weight, or it wins over fontBold
     fontBold: true,
   };
 
@@ -13808,7 +13811,7 @@ A function with [direct access to the full theme](/docs/customization/theme-and-
   // Modify default props
   theme.button.main.defaults = {
     ...theme.button.main.defaults,
-    fontSemibold: false, // clear the built-in weight, or it wins over fontBold
+    fontMedium: false, // clear the built-in weight, or it wins over fontBold
     fontBold: true,
   };
 
@@ -14407,31 +14410,34 @@ VaneUI components come with sensible built-in defaults. Only set defaults that d
 
 **Built-in defaults you don't need to specify** (cite the component's `{component}Defaults.ts` file as the source of truth when in doubt). Components that tag-switch to `<a>` via `href` (Badge, Card, Chip, Code, Row, Col, Stack) also get `focusVisible: true` auto-injected when `href` is set. Opt out per-instance with `noFocusVisible`.
 
-- **Button**: `sm`, `primary`, `outline`, `rounded`, `fontSemibold`, `padding`, `gap`, `insetRing`, `focusVisible`, `cursorPointer`, `transition` (note: defaults to `sm`, not `md`; no `shadow`)
-- **Card**: `md`, `primary`, `outline`, `rounded`, `border`, `padding`, `gap`, `flex`, `column`
+- **Button**: `sm`, `primary`, `outline`, `squircle`, `fontMedium`, `padding`, `gap`, `insetRing`, `focusVisible`, `cursorPointer`, `transition` (note: defaults to `sm`, not `md`; no `shadow`)
+- **Card**: `md`, `primary`, `outline`, `squircle`, `border`, `padding`, `gap`, `flex`, `column`
 - **Row**: `md`, `row`, `flex`, `itemsCenter`, `gap`, `noPadding`, `noBorder`, `noInsetRing`, `outline`, `sharp`
 - **Col**: `md`, `column`, `flex`, `gap`, `noPadding`, `noBorder`, `noInsetRing`, `outline`, `sharp`
 - **Stack**: `md`, `flex`, `column`, `flexWrap`, `gap`, `padding`, `noBorder`, `noInsetRing`, `outline`, `sharp`
 - **Section**: `md`, `wFull`, `flex`, `column`, `itemsStart`, `gap`, `padding`, `noBorder`, `noInsetRing`, `noShadow`, `outline`, `sharp`, `responsiveSizing`
 - **Container**: `md`, `wFull`, `flex`, `column`, `itemsCenter`, `gap`, `noPadding`, `outline`, `sharp`
-- **Input**: `md`, `wFull`, `primary`, `outline`, `rounded`, `padding`, `insetRing`, `focusVisible`
+- **Input**: `sm`, `wFull`, `primary`, `outline`, `squircle`, `padding`, `insetRing`, `focusVisible`
 - **Label**: `sm`, `flex`, `column`, `itemsStart`, `gap`, `inheritAppearance` (not `primary`), `fontMedium` (stacked label above field; use `<Label row itemsCenter>` for inline controls like `Checkbox`)
-- **Badge**: `md`, `secondary` (not `primary`), `outline`, `pill`, `fontSemibold`
-- **Chip**: `md`, `secondary` (not `primary`), `outline`, `rounded`, `fontSans`
+- **Badge**: `sm`, `secondary` (not `primary`), `outline`, `pill`, `fontMedium`
+- **Chip**: `md`, `secondary` (not `primary`), `outline`, `squircle`, `fontSans`
+- **Checkbox**, **Radio**, **Switch**, **Progress** fill: `accent` (checked controls are blue, buttons stay ink)
+- **Alert**: `md`, `primary` (a neutral strip), `outline`, `squircle`
+- **Table**: `sm`, `primary`, `outline`
 - **Link**: `md`, `underline`, `fontSans`, `cursorPointer`, `inheritSize`, `wFit`, `focusVisible` (link color by default; no appearance or variant default)
-- **NavLink**: `sm`, `primary`, `outline`, `rounded`, `wFull`, `textLeft`, `focusVisible`
-- **MenuItem**: `sm`, `primary`, `outline`, `rounded`, `wFull`, `textLeft`, `focusVisible`
+- **NavLink**: `sm`, `primary`, `outline`, `squircle`, `wFull`, `textLeft`, `focusVisible`
+- **MenuItem**: `sm`, `primary`, `outline`, `squircle`, `wFull`, `textLeft`, `focusVisible`
 - **Typography** (`Text`, `Title`, `SectionTitle`, `PageTitle`, `Blockquote`): `md`, `inheritAppearance` (not `primary`), `outline`
-- **Icon**: `md`, `inlineFlex`, `itemsCenter`, `justifyCenter`, `outline`, `rounded`, `noPadding`, `noBorder`, `noInsetRing`, `noShadow`, `noShrink`, `noTransition`, `wFit`
-- **Modal** content: `md`, `wFull`, `flex`, `column`, `rounded`, `shadow`, `primary`, `outline`
-- **Popup**: `md`, `flex`, `column`, `padding`, `gap`, `rounded`, `shadow`, `border`, `primary`, `outline`
+- **Icon**: `md`, `inlineFlex`, `itemsCenter`, `justifyCenter`, `outline`, `squircle`, `noPadding`, `noBorder`, `noInsetRing`, `noShadow`, `noShrink`, `noTransition`, `wFit`
+- **Modal** content: `md`, `wFull`, `flex`, `column`, `squircle`, `shadow`, `primary`, `outline`
+- **Popup**: `md`, `flex`, `column`, `padding`, `gap`, `squircle`, `shadow`, `border`, `primary`, `outline`
 
 ```tsx
 // Unnecessary - these are already the defaults
 <ThemeProvider themeDefaults={{
   stack: { gap: true },                 // gap is already true
   button: { main: { primary: true } },  // primary is already true
-  card: { main: { rounded: true } },    // rounded is already true
+  card: { main: { squircle: true } },   // squircle is already true
 }}>
 
 // Better - only specify what you're changing
@@ -14440,6 +14446,8 @@ VaneUI components come with sensible built-in defaults. Only set defaults that d
   card: { main: { lg: true } },         // change from md to lg
 }}>
 ```
+
+To keep the look of `@vaneui/ui` 1.9 and earlier, clear the new default and set the old one: `{ button: { main: { squircle: false, rounded: true } } }` for round corners, `{ button: { main: { fontMedium: false, fontSemibold: true } } }` and `{ badge: { fontMedium: false, fontSemibold: true } }` for semibold labels, and `{ checkbox: { input: { accent: false, primary: true }, wrapper: { accent: false, primary: true } } }` for ink checked controls (the same keys work for `radio` and `switch`). For the rose accent, set `--seed-accent: #f43f5e` on `:root`.
 
 ### Consistent defaults
 
@@ -14780,7 +14788,7 @@ Replace `{appearance}` in variable names with one of:
 - `primary` - neutral/default styling (gray tones)
 - `secondary` - subtle styling (light gray)
 - `tertiary` - muted styling (darker gray)
-- `accent` - highlight color (rose)
+- `accent` - highlight color (blue, and the checked state of `Checkbox`, `Radio`, `Switch` and the `Progress` fill)
 - `success` - positive feedback (green)
 - `danger` - error/destructive (red)
 - `warning` - caution (amber)
@@ -14802,11 +14810,11 @@ Replace `{appearance}` in variable names with one of:
 - `--color-bg-filled-{appearance}` - background for filled variant
 - `--color-bg-filled-hover-{appearance}` - filled hover state
 - `--color-bg-filled-active-{appearance}` - filled active state
-- `--color-bg-raised` - the [dark-scheme surface](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) of a primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button`: gray-900, one step above the gray-950 page. It is set on `data-theme="dark"` elements only. Elsewhere these components take `--color-bg-primary`, so a light override of the page color still reaches them. Needs `@vaneui/ui` 1.8.2 or later.
+- `--color-bg-raised` - the [dark-scheme surface](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) of a primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button`: neutral-900, one step above the neutral-950 page. It is set on `data-theme="dark"` elements only. Elsewhere these components take `--color-bg-primary`, so a light override of the page color still reaches them. Needs `@vaneui/ui` 1.8.2 or later.
 
 ### Border colors
 - `--color-border-{appearance}` - border color for outline variant
-- `--color-border-form` - border color for unchecked `Checkbox`, `Radio`, and `Switch` controls. One step darker than the layout border (`gray-300` vs `gray-200`) so controls stay distinct on light surfaces. Kept off the appearance system, so secondary or tertiary `Card`, `Button`, and `Chip` keep their lighter border.
+- `--color-border-form` - border color for unchecked `Checkbox`, `Radio`, and `Switch` controls. One step darker than the layout border (`neutral-300` vs `neutral-200`) so controls stay distinct on light surfaces. Kept off the appearance system, so secondary or tertiary `Card`, `Button`, and `Chip` keep their lighter border.
 
 ### Focus ring colors
 - `--color-focus-{appearance}` - focus-visible outline color (used by all variants)
@@ -14852,13 +14860,15 @@ VaneUI defines base variables in the `@theme` block (in `tokens.css`) that contr
   --fs-base: calc(var(--spacing) * 0.5);  /* Font size base (0.125rem at default spacing) */
   --br-base: var(--spacing);               /* Border radius base */
   --br-scale: 1;                           /* Multiplies every corner radius */
-  --lh-base: 1.6;                          /* Line height base */
+  --lh-base: calc(20 / 14);                /* Line height base (20px on 14px text) */
+  --ls-base: 0em;                          /* Letter spacing base */
+  --squircle-scale: 2.4;                   /* Squircle corner = rounded radius × this */
 }
 ```
 
 ### Corner radius for the whole library
 
-Every corner radius in VaneUI is multiplied by `--br-scale`: the controls (Button, Input, Checkbox, Badge, Avatar and the others), whose corners follow their height, and the surfaces (Card, Modal, Img, Popup, Tooltip, Alert), whose corners follow `--br-base`. Set it once to make the whole library sharper or rounder. `pill` and `sharp` keep their shape at any value.
+Every corner radius in VaneUI is multiplied by `--br-scale`: the controls (Button, Input, Checkbox, Badge, Avatar and the others), whose corners follow their height, and the surfaces (Card, Modal, Img, Popup, Tooltip, Alert), whose corners follow `--br-base`. Set it once to make the whole library sharper or rounder. `pill` and `sharp` keep their shape at any value. The default shape `squircle` draws `corner-shape: squircle` at `--squircle-scale` (2.4) times the `rounded` radius where the browser supports it, and exactly the `rounded` radius elsewhere (Firefox, Safari before 27.3). Lower `--squircle-scale` for tighter squircles (1.8 reads as round as `rounded`). Before `@vaneui/ui` 1.10.0 the factor was a fixed 1.8.
 
 ```css
 :root {
@@ -14946,7 +14956,7 @@ Import: `import { Button, Card, Row, Text } from "@vaneui/ui"`
 
 ## How the light-dark() color pairs resolve
 
-From `@vaneui/ui` 1.4.5, each scheme color is one [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark) pair of a light and a dark value, such as `--color-bg-primary: light-dark(#fff, oklch(13% 0.028 261.692))` (white and gray-950). The full list of pairs, covering text, background, hover, active, border, focus ring and overlay colors, is declared on every `data-theme="dark"` element and on every `data-theme="light"` element below `<html>`. The same rules set `color-scheme`, which picks the side of each pair:
+From `@vaneui/ui` 1.4.5, each scheme color is one [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark) pair of a light and a dark value, such as `--color-bg-primary: light-dark(#fff, oklch(14.5% 0 0))` (white and neutral-950). The full list of pairs, covering text, background, hover, active, border, focus ring and overlay colors, is declared on every `data-theme="dark"` element and on every `data-theme="light"` element below `<html>`. The same rules set `color-scheme`, which picks the side of each pair:
 
 | Attribute | `color-scheme` | Each pair resolves to |
 |-----------|----------------|-----------------------|
@@ -14990,7 +15000,7 @@ The wrapper `<div>` paints nothing on its own. Give the subtree a surface: a [Ca
 
 ## Raised surfaces in the dark scheme
 
-In the dark scheme a primary [Card](/docs/layout-components/card), [Modal](/docs/overlay-components/modal), `Popup`, Menu dropdown, open [Select](/docs/form-components/select) list and outline [Button](/docs/basic-components/button) paint `--color-bg-raised`: gray-900, one step lighter than the gray-950 page that `<Section primary>` paints. On a `secondary` panel, which is gray-900 too, they sit level with the panel and their border sets them apart. Fields keep `--color-bg-form`, the page color. The primary hover (gray-800) and pressed color (gray-700) sit above the raised step, so a hover shows on a Card and in a menu. Before 1.8.2 these surfaces painted the page color, and on a gray panel they looked sunken.
+In the dark scheme a primary [Card](/docs/layout-components/card), [Modal](/docs/overlay-components/modal), `Popup`, Menu dropdown, open [Select](/docs/form-components/select) list and outline [Button](/docs/basic-components/button) paint `--color-bg-raised`: neutral-900, one step lighter than the neutral-950 page that `<Section primary>` paints. On a `secondary` panel, which is neutral-900 too, they sit level with the panel and their border sets them apart. Fields keep `--color-bg-form`, the page color. The primary hover and pressed colors sit above the raised step, so a hover shows on a Card and in a menu. Before 1.8.2 these surfaces painted the page color, and on a gray panel they looked sunken.
 
 `--color-bg-raised` is declared on `data-theme="dark"` elements only. In the light scheme and in a `data-theme="light"` subtree it is unset, and the same components take `--color-bg-primary`, so a light override of the page color, a scoped one too, still reaches them. To change the dark step, declare it after the `@vaneui/ui` stylesheet:
 
@@ -15133,8 +15143,8 @@ State-specific overrides work too. Each state variant is resolved independently:
 // Override hover background
 <Button className="hover:bg-blue-700">Custom hover</Button>
 
-// Override focus ring
-<Input className="focus-visible:outline-purple-500" placeholder="Custom focus" />
+// Override the focus color (a field draws its border in it, with a 3px halo)
+<Input className="[--focus-color:purple]" placeholder="Custom focus" />
 
 // Override active state
 <Button className="active:bg-blue-900">Custom active</Button>
@@ -15473,7 +15483,7 @@ Size inheritance is separate. Only Link and Mark have `inheritSize: true` in the
 
 ### Code, Kbd: em-relative geometry
 
-[Code](/docs/basic-components/code) and Kbd use a different mechanism: their `.vane-code` / `.vane-kbd` rules override `--spacing` to `0.25em` locally, so the entire geometry pipeline (font-size, padding, border-radius, gap) resolves in em, proportional to the parent's font-size.
+[Code](/docs/basic-components/code) and Kbd use a different mechanism: their `.vane-code` / `.vane-kbd` rules override `--spacing` locally (`0.25em` on Code, `2/7em` on Kbd, which makes a `md` key 6/7 of the text around it), so the entire geometry pipeline (font-size, padding, border-radius, gap) resolves in em, proportional to the parent's font-size.
 
 ```tsx demo
 <Title lg>
@@ -15484,7 +15494,7 @@ Size inheritance is separate. Only Link and Mark have `inheritSize: true` in the
 - **Code** renders at 87.5% of Title's `lg` font-size (Code's default `md` ratio = 0.875×)
 - The size prop adjusts the ratio: `xs` = 0.625, `sm` = 0.75, `md` = 0.875 (default), `lg` = 1 (matches parent), `xl` = 1.125
 
-So inline Code feels right-sized in every context: body text at 14px / 16px, headings at 21px / 24px, hero displays at 42px / 48px.
+So inline Code feels right-sized in every context: in 14px or 16px body text, in an 18px or 20px heading, and in a 48px or 60px hero title.
 
 ### Opting out (Link, Mark)
 
@@ -15541,7 +15551,7 @@ Inside a custom property, the browser keeps `light-dark(a, b)` as written and re
 
 ```css
 @theme {
-  --color-text-accent: var(--color-rose-700);
+  --color-text-accent: var(--color-blue-700);
   --color-bg-primary: var(--color-white);
 }
 ```
@@ -15552,8 +15562,8 @@ Two rules set the scheme. `data-theme="dark"` sets `color-scheme: dark` and rais
 :root[data-theme="dark"],
 [data-theme="dark"],
 [data-theme="light"]:not(:root) {
-  --color-text-accent: light-dark(oklch(51.4% 0.222 16.935), oklch(71.2% 0.194 13.428)); /* rose-700 / rose-400 */
-  --color-bg-primary: light-dark(#fff, oklch(13% 0.028 261.692)); /* white / gray-950 */
+  --color-text-accent: light-dark(oklch(48.8% 0.243 264.376), oklch(70.7% 0.165 254.624)); /* blue-700 / blue-400 */
+  --color-bg-primary: light-dark(#fff, oklch(14.5% 0 0)); /* white / neutral-950 */
 }
 ```
 
@@ -15681,13 +15691,13 @@ Each step gets a fixed lightness and a share of the brand color's chroma:
 
 The light end moves in smaller lightness steps than the middle: near white, a few points of lightness already separate two tints. Chroma peaks at 500 and 600 and tapers toward both ends: a tint with full chroma looks neon, and a dark step with full chroma glows against a dark page.
 
-The targets sit close to the palette VaneUI's default accent uses. Its rose steps run 96.9, 94.1, 89.2, 81, 71.2, 64.5, 58.6, 51.4, 45.5, 41 and 27.1% lightness.
+The targets sit close to the palette VaneUI's default accent uses. Its blue steps run 97, 93.2, 88.2, 80.9, 70.7, 62.3, 54.6, 48.8, 42.4, 37.9 and 28.2% lightness.
 
 Keep the hue fixed for most colors. Yellows and oranges are the exception: sRGB holds less chroma for them at every step below about 80% lightness, so their dark steps turn brown. Rotating the hue toward orange at the dark end helps. VaneUI's warning tokens use an amber ramp that does this, from hue 95.3 at step 50 to 45.6 at step 950.
 
 ## Keep every step inside the sRGB gamut
 
-OKLCH can describe colors a standard screen cannot show. How much chroma fits depends on both lightness and hue: at hue 262.9 (blue), sRGB holds a chroma of 0.014 at 97% lightness and 0.242 at 56%. A color past that limit is mapped by the browser, and an exported hex value clips it, so the shown color and the stored token disagree. Wide-gamut values appear in shipped palettes too: VaneUI's light filled accent, rose-600 at `oklch(58.6% 0.253 17.585)`, sits outside sRGB, whose limit at that lightness and hue is a chroma of 0.235.
+OKLCH can describe colors a standard screen cannot show. How much chroma fits depends on both lightness and hue: at hue 262.9 (blue), sRGB holds a chroma of 0.014 at 97% lightness and 0.242 at 56%. A color past that limit is mapped by the browser, and an exported hex value clips it, so the shown color and the stored token disagree. Wide-gamut values appear in shipped palettes too: a vivid rose-600 at `oklch(58.6% 0.253 17.585)` sits outside sRGB, whose limit at that lightness and hue is a chroma of 0.235.
 
 Lowering chroma at fixed lightness and hue keeps the step's place in the ramp. A binary search finds the highest chroma that fits, the same direction CSS Color 4 gamut mapping takes:
 
@@ -15826,7 +15836,7 @@ To apply the generated blue ramp, write the light steps on `:root` and the pairs
 }
 ```
 
-With this ramp, accent text measures 6.52:1 on white and 7.74:1 on VaneUI's gray-950 dark page, and white text measures 4.84:1 on the light fill and 6.52:1 on the dark one. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
+With this ramp, accent text measures 6.52:1 on white and 7.61:1 on VaneUI's neutral-950 dark page, and white text measures 4.84:1 on the light fill and 6.52:1 on the dark one. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
 
 ## Convert a hex brand color to OKLCH
 
@@ -15899,22 +15909,22 @@ function contrast(a: string, b: string): number {
 contrast('#2563eb', '#ffffff'); // 5.168...
 ```
 
-An OKLCH color needs converting to sRGB first. `oklchToLinearSrgb` from [OKLCH Color Scales for UI Themes](/docs/guides/oklch-color-scales) returns linear channels, so a color inside the gamut goes straight to step 3. A color outside the gamut has to be brought inside first, and the method changes the result: VaneUI's light filled accent, rose-600, gives white text 4.52:1 when clipped to sRGB and 4.71:1 when its chroma is reduced instead. Unless noted, the ratios on this page come from colors clipped to sRGB, truncated to two decimals so a value shown as passing is never rounded up.
+An OKLCH color needs converting to sRGB first. `oklchToLinearSrgb` from [OKLCH Color Scales for UI Themes](/docs/guides/oklch-color-scales) returns linear channels, so a color inside the gamut goes straight to step 3. A color outside the gamut has to be brought inside first, and the method changes the result: a vivid rose-600 gives white text 4.52:1 when clipped to sRGB and 4.71:1 when its chroma is reduced instead. Unless noted, the ratios on this page come from colors clipped to sRGB, truncated to two decimals so a value shown as passing is never rounded up.
 
 OKLCH lightness is not WCAG luminance. The 600 steps of three ramps built with the OKLCH guide's code, from `#2563eb`, `#f5b700` and `#14b8a6`, all sit at 56% lightness. They give white text 4.84:1, 4.72:1 and 4.42:1, so the teal fails although all three look equally light.
 
 ## Why each color scheme needs its own check
 
-A `light-dark()` token holds two colors, and in dark mode the text and the surface under it both change. A pairing that passes in one scheme says nothing about the other. Rose-700 text measures 6.03:1 on white, but on VaneUI's gray-950 dark page it measures 3.33:1. That is why `--color-text-accent` moves to rose-400 in dark mode.
+A `light-dark()` token holds two colors, and in dark mode the text and the surface under it both change. A pairing that passes in one scheme says nothing about the other. Blue-700 text measures 6.83:1 on white, but on VaneUI's neutral-950 dark page it measures 2.89:1. That is why `--color-text-accent` moves to blue-400 in dark mode.
 
 VaneUI's accent pairs, checked per scheme:
 
 | Pairing | Light | Dark |
 |---------|-------|------|
-| `--color-text-accent` on `--color-bg-primary` | 6.03:1 (rose-700 on white) | 7.03:1 (rose-400 on gray-950) |
-| `--color-text-accent` on `--color-bg-accent` | 5.49:1 (rose-700 on rose-50) | 5.48:1 (rose-400 on rose-950) |
-| `--color-text-filled-accent` on `--color-bg-filled-accent` | 4.52:1 (white on rose-600) | 6.03:1 (white on rose-700) |
-| `--color-focus-accent` against `--color-bg-primary` | 4.52:1 (rose-600 on white) | 7.03:1 (rose-400 on gray-950) |
+| `--color-text-accent` on `--color-bg-primary` | 6.83:1 (blue-700 on white) | 7.50:1 (blue-400 on neutral-950) |
+| `--color-text-accent` on `--color-bg-accent` | 6.27:1 (blue-700 on blue-50) | 5.60:1 (blue-400 on blue-950) |
+| `--color-text-filled-accent` on `--color-bg-filled-accent` | 5.24:1 (white on blue-600) | 5.24:1 (white on blue-600, the same fill in both schemes) |
+| `--color-focus-accent` against `--color-bg-primary` | 5.24:1 (blue-600 on white) | 7.50:1 (blue-400 on neutral-950) |
 
 Check each state as well. A hover or pressed background sits under the same text, so the text needs its minimum against every background a control can show. The [Dark Mode](/docs/customization/dark-mode) page describes which token groups switch between schemes.
 
@@ -15972,7 +15982,7 @@ Filled buttons of each appearance in both schemes, with their default text token
 
 The formula fixes where white stops working. White text reaches 4.5:1 on a fill whose luminance is 0.183 or less, and black text on a fill of 0.175 or more, so every fill passes with one of the two. A dark gray is a different case: gray-900 text (luminance 0.009) needs a fill of 0.216 or more. A fill between 0.183 and 0.216 passes with neither white nor gray-900. Move the fill out of that band, or use a darker text color such as gray-950, which passes from 0.185.
 
-VaneUI's filled text tokens follow the same rule: each is the lightest text that keeps 4.5:1 on its fill. That gives white on the primary, accent and danger fills, gray-50 on tertiary, and a 100-level tint on the others, such as emerald-100 on emerald-700 (4.72:1) and amber-100 on amber-700 (4.51:1).
+VaneUI's filled text tokens follow the same rule: each is the lightest text that keeps 4.5:1 on its fill. That gives near-white (neutral-50) on the ink primary fill and on the secondary and tertiary fills, white on the accent and danger fills, and a 100-level tint on the others, such as emerald-100 on emerald-700 (4.72:1) and amber-100 on amber-700 (4.51:1).
 
 A light brand color reverses the choice. A yellow fill, `#facc15`, gives white text 1.53:1 and gray-900 text 11.58:1. To use it as the accent fill, set the fill steps in both schemes and switch the filled text to dark gray:
 
@@ -15997,7 +16007,7 @@ A light brand color reverses the choice. A yellow fill, `#facc15`, gives white t
 }
 ```
 
-Gray-900 text keeps 9.25:1 on the hover step and 6.04:1 on the pressed step. `--color-text-filled-accent` needs only the `:root` rule, because VaneUI keeps it out of the dark scheme pairs. The focus ring needs its own pair: the yellow measures 1.53:1 against a white page, under the 3:1 a focus indicator needs, while `#a16207` measures 4.92:1. On the gray-950 dark page the yellow itself measures 13.14:1. The props a filled [Button](/docs/basic-components/button) takes are listed on its page.
+Gray-900 text keeps 9.25:1 on the hover step and 6.04:1 on the pressed step. `--color-text-filled-accent` needs only the `:root` rule, because VaneUI keeps it out of the dark scheme pairs. The focus ring needs its own pair: the yellow measures 1.53:1 against a white page, under the 3:1 a focus indicator needs, while `#a16207` measures 4.92:1. On VaneUI's neutral-950 dark page the yellow itself measures 12.92:1. The props a filled [Button](/docs/basic-components/button) takes are listed on its page.
 
 Paste any of the pairs above into the [contrast checker](/tools/contrast-checker) to read both schemes at once, and change a step there until both sides pass.
 
@@ -16286,7 +16296,7 @@ Section, Card, Stack, Container, Modal and Popup are padded surfaces with `respo
 | Card | 24px | 20px | 16px |
 | Stack | 16px | 12px | 8px |
 
-Section's gap follows the same curve, 32px, then 24px, then 16px. The headings scale too: a SectionTitle at `md` is 36px on desktop, 32px below 1024px and 28px below 768px. Row, Col and Grid default to `noPadding` and add no inset, so they never double the padding of the surface around them.
+Section's gap follows the same curve, 32px, then 24px, then 16px. The headings scale too: a SectionTitle at `md` is 20px on desktop and below 1024px, and 18px below 768px (`lg` is 30px, 28px and 24px). Row, Col and Grid default to `noPadding` and add no inset, so they never double the padding of the surface around them.
 
 The size prop moves the whole curve: `<Section lg>` pads 72px on desktop and 36px top and bottom below 1024px, while its side padding stops at 32px there and at 16px on phones.
 
@@ -16772,16 +16782,16 @@ Fixed width-to-height ratio. `Img`, `Card`, `Row`, `Col` and `Stack` take these 
 
 ## Shape
 
-Corner style, one value per component. `rounded` is the default on most components.
+Corner style, one value per component. `squircle` is the default on most components.
 
 | Prop | Description |
 |------|-------------|
 | `rounded` | Rounded corners, scaled by the size prop |
 | `pill` | Fully rounded corners |
 | `sharp` | No corner radius |
-| `squircle` | Smooth squircle corners at 1.8 times the `rounded` radius |
+| `squircle` | Smooth squircle corners at `--squircle-scale` (2.4) times the `rounded` radius, the default |
 
-`squircle` uses `corner-shape: squircle` where the browser supports it (Chrome 139, Safari 27.3). Elsewhere it looks exactly like `rounded`. `--br-scale` reaches it like the other shapes. `rounded` comes before `squircle` in the canonical order, so `<Button rounded squircle>` stays `rounded`. `squircle` needs `@vaneui/ui` 1.8.6 or later.
+`squircle` uses `corner-shape: squircle` where the browser supports it (Chrome 139, Safari 27.3). Elsewhere it looks exactly like `rounded`. `--br-scale` reaches it like the other shapes. `rounded` comes before `squircle` in the canonical order, so `<Button rounded squircle>` stays `rounded`. `squircle` needs `@vaneui/ui` 1.8.6 or later, and is the default shape from 1.10.0 (before that, 1.8.6 to 1.9, `rounded` was the default and the factor a fixed 1.8).
 
 ## Glide
 
@@ -16876,16 +16886,16 @@ A row of badges that stacks on phones, written with classes and then with props:
 ```tsx
 // Classes
 <div className="flex flex-col md:flex-row items-stretch gap-6">
-  <span className="rounded-full border px-2 font-semibold uppercase">Active</span>
+  <span className="rounded-full border px-2 font-medium uppercase">Active</span>
 </div>
 
-// Props: Badge is already a pill and semibold
+// Props: Badge is already a pill and medium weight
 <Row mobileStack itemsStretch lg>
   <Badge uppercase>Active</Badge>
 </Row>
 ```
 
-Leave out the props that are already defaults. Row is `flex`, `row` and `itemsCenter` from the start, and Badge is `pill`, `fontSemibold` and `sm`, so writing them again changes nothing.
+Leave out the props that are already defaults. Row is `flex`, `row` and `itemsCenter` from the start, and Badge is `pill`, `fontMedium` and `sm`, so writing them again changes nothing.
 
 ## Layout: display, direction, position and overflow
 
@@ -17130,7 +17140,7 @@ The letter spacing props are on Text, the title components, Link and Blockquote.
 | `border-s` | `borderStart` | Flips under `dir="rtl"` |
 | `border-e` | `borderEnd` | Flips under `dir="rtl"` |
 | `border-0` | `noBorder` | |
-| `rounded-*` | `rounded` | Size-driven, the default shape |
+| `rounded-*` | `rounded` | Size-driven, plain round corners (`squircle` is the default shape) |
 | `rounded-full` | `pill` | |
 | `rounded-none` | `sharp` | |
 
