@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import {
   Avatar, AvatarGroup, Badge, Button, Card, Col, Container, Divider, Input, Row, SegmentedControl, SegmentedControlItem,
-  Text, Title,
+  Stack, Text, Title,
 } from "@vaneui/ui";
 
 // Illustrated avatars (CC0). Without the files, Avatar shows the initials.
@@ -42,8 +42,8 @@ function Item({ mark, time, last = false, extra, children }: { mark: ReactNode; 
         {mark}
         {last ? null : <Divider vertical className="flex-1 my-1" />}
       </Col>
-      <Col sm flex1 minW0 className={last ? "" : "pb-6"}>
-        <Row justifyBetween itemsStart className="min-h-8 pt-1.5">
+      <Col lg gapSm flex1 minW0 marginB={!last}>
+        <Row justifyBetween className="min-h-8">
           <Text sm>{children}</Text>
           <Text xs tertiary whitespaceNowrap>{time}</Text>
         </Row>
@@ -60,7 +60,7 @@ export function ActivityFeed() {
   return (
     <Col noGap secondary className="min-h-dvh">
       <Container tag="main" primary transparent itemsStretch>
-        <Col lg className="p-6 max-mobile:p-4">
+        <Stack lg flexNoWrap>
           <Row justifyBetween itemsEnd flexWrap>
             <Col xs noGap>
               <Title tag="h1" xl>Activity</Title>
@@ -77,7 +77,7 @@ export function ActivityFeed() {
             <Card flex1 minW0 lg>
               <Row sm>
                 <Avatar sm src={face("ana-diaz")} name="Ana Diaz" alt="" />
-                <Input aria-label="Add a comment" placeholder="Add a comment or mention someone with @" className="flex-1" />
+                <Input aria-label="Add a comment" placeholder="Add a comment or mention someone with @" flex1 />
                 <Button filled>Post</Button>
               </Row>
 
@@ -179,7 +179,7 @@ export function ActivityFeed() {
               </Card>
             </Col>
           </Row>
-        </Col>
+        </Stack>
       </Container>
     </Col>
   );

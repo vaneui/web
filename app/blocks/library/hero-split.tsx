@@ -108,9 +108,9 @@ function ProductCollage() {
 
 export function HeroSplit() {
   return (
-    <Section lg>
+    <Section xl>
       <Container itemsStretch>
-        <Row tabletStack xl itemsCenter className="tablet:py-16">
+        <Row tabletStack xl itemsCenter>
           <Col lg flex1 minW0 wFull>
             <Col>
               <PageTitle xl className="text-balance">Catch churn a month before it hits revenue</PageTitle>

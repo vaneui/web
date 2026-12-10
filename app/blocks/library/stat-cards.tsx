@@ -38,7 +38,9 @@ function Bars({ data, labels }: { data: number[]; labels: string[] }) {
     <Row xs itemsEnd className="h-16">
       {data.map((v, i) => (
         <Col key={i} xs noGap flex1 itemsCenter>
-          <span className="w-full rounded-sm" style={{ height: `${(v / max) * 44}px`, background: i === data.length - 1 ? ACCENT : tint(28) }} />
+          <svg width="100%" height={Math.round((v / max) * 44)} aria-hidden="true">
+            <rect width="100%" height="100%" rx="2" style={{ fill: i === data.length - 1 ? ACCENT : tint(28) }} />
+          </svg>
           <Text xs tertiary>{labels[i]}</Text>
         </Col>
       ))}
@@ -76,6 +78,20 @@ const today = [
   { label: "Refunds", value: "$49", note: "1 refund" },
 ];
 
+/** Revenue by plan as one bar split into segments, with a small gap between them */
+function PlanSplit() {
+  const starts = plans.map((_, i) => plans.slice(0, i).reduce((sum, p) => sum + p.share, 0));
+  return (
+    <Row pill overflowHidden role="img" aria-label={plans.map((p) => `${p.name} ${p.share}%`).join(", ")}>
+      <svg width="100%" height="10" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+        {plans.map((p, i) => (
+          <rect key={p.name} x={starts[i]} width={i < plans.length - 1 ? p.share - 1 : p.share} height="10" style={{ fill: tint(p.tone) }} />
+        ))}
+      </svg>
+    </Row>
+  );
+}
+
 export function StatCards() {
   return (
     <Col noGap secondary className="min-h-dvh">
@@ -109,9 +125,9 @@ export function StatCards() {
           {/* Progress to a goal */}
           <Card>
             <Text sm secondary>New customers</Text>
-            <Row xs itemsEnd>
+            <Row xs itemsBaseline>
               <Title tag="p" xl>86</Title>
-              <Text sm secondary className="pb-0.5">of 120 goal</Text>
+              <Text sm secondary>of 120 goal</Text>
             </Row>
             <Progress sm accent value={72} aria-label="New customers, 72% of the goal" />
             <Row justifyBetween>
@@ -140,11 +156,11 @@ export function StatCards() {
             <Col xs>
               <Row sm>
                 <Text xs secondary className="w-16">December</Text>
-                <span className="h-2 rounded-full" style={{ width: "56%", background: ACCENT }} />
+                <svg width="56%" height="8" aria-hidden="true"><rect width="100%" height="8" rx="4" style={{ fill: ACCENT }} /></svg>
               </Row>
               <Row sm>
                 <Text xs secondary className="w-16">November</Text>
-                <span className="h-2 rounded-full" style={{ width: "57%", background: tint(28) }} />
+                <svg width="57%" height="8" aria-hidden="true"><rect width="100%" height="8" rx="4" style={{ fill: tint(28) }} /></svg>
               </Row>
             </Col>
             <Text xs tertiary>Down while Starter grew faster</Text>
@@ -155,9 +171,7 @@ export function StatCards() {
           {/* A split of one number */}
           <Card>
             <Text sm secondary>Recurring revenue by plan</Text>
-            <Row gapXs pill overflowHidden className="h-2.5" role="img" aria-label="Enterprise 46%, Business 31%, Pro 17%, Starter 6%">
-              {plans.map((p) => <span key={p.name} className="h-full" style={{ width: `${p.share}%`, background: tint(p.tone) }} />)}
-            </Row>
+            <PlanSplit />
             <Grid2Legend />
           </Card>
 
@@ -173,7 +187,7 @@ export function StatCards() {
             </Row>
             <Grid4 divided>
               {[["Q1", "104%"], ["Q2", "107%"], ["Q3", "109%"], ["Q4", "112%"]].map(([q, v]) => (
-                <Col key={q} noGap itemsCenter className="py-2">
+                <Col key={q} xs paddingY noGap itemsCenter>
                   <Text xs tertiary>{q}</Text>
                   <Text sm fontMedium>{v}</Text>
                 </Col>
@@ -203,7 +217,7 @@ export function StatCards() {
         <Card noPadding overflowHidden>
           <Grid4 divided className="max-tablet:grid-cols-2">
             {today.map((t) => (
-              <Col key={t.label} xs noGap className="p-5">
+              <Col key={t.label} lg padding noGap>
                 <Text sm secondary>{t.label} today</Text>
                 <Title tag="p" lg>{t.value}</Title>
                 <Text xs tertiary>{t.note}</Text>
@@ -220,7 +234,7 @@ function Grid2Legend() {
   return (
     <Col noGap divided>
       {plans.map((p) => (
-        <Row key={p.name} sm justifyBetween className="py-1.5">
+        <Row key={p.name} xs paddingY justifyBetween>
           <Row sm>
             <svg width="10" height="10" aria-hidden="true"><rect width="10" height="10" rx="3" style={{ fill: tint(p.tone) }} /></svg>
             <Text sm>{p.name}</Text>

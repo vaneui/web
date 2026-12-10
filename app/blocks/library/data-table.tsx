@@ -75,7 +75,7 @@ export function Subscriptions() {
         </Row>
 
         <Card noPadding noGap>
-          <Row tag="nav" aria-label="Views" noGap relative overflowXAuto borderB className="px-3">
+          <Row tag="nav" aria-label="Views" sm paddingX noGap relative overflowXAuto borderB>
             {views.map((v, i) => (
               <NavLink key={v.label} href={`/subscriptions?view=${v.label.toLowerCase()}`} ghost sharp wFit indicatorBottom whitespaceNowrap active={i === 0} secondary={i !== 0}>
                 {v.label} <Badge xs tabularNums>{v.count}</Badge>
@@ -83,7 +83,7 @@ export function Subscriptions() {
             ))}
           </Row>
 
-          <Row justifyBetween flexWrap className="px-4 py-3">
+          <Row sm padding justifyBetween flexWrap>
             {selected.length ? (
               <Row sm>
                 <Text sm fontMedium>{selected.length} selected</Text>
@@ -106,7 +106,7 @@ export function Subscriptions() {
             <Table hoverable alignMiddle tabularNums>
               <Thead>
                 <Tr secondary>
-                  <Th className="w-10 pl-4">
+                  <Th className="w-10">
                     <Checkbox aria-label="Select all" checked={allOn} onChange={() => setSelected(allOn ? [] : rows.map((r) => r.id))} />
                   </Th>
                   <Th secondary fontMedium>Customer</Th>
@@ -123,7 +123,7 @@ export function Subscriptions() {
               <Tbody>
                 {rows.map((r) => (
                   <Tr key={r.id} aria-selected={selected.includes(r.id)} accent={selected.includes(r.id)}>
-                    <Td className="pl-4"><Checkbox aria-label={`Select ${r.company}`} checked={selected.includes(r.id)} onChange={() => toggle(r.id)} /></Td>
+                    <Td><Checkbox aria-label={`Select ${r.company}`} checked={selected.includes(r.id)} onChange={() => toggle(r.id)} /></Td>
                     <Td>
                       <Row sm>
                         <Avatar sm src={r.avatar && face(r.avatar)} name={r.contact} />
@@ -156,7 +156,7 @@ export function Subscriptions() {
           {/* One card per account on a phone */}
           <Col noGap divided borderT mobileShow>
             {rows.map((r) => (
-              <Row key={r.id} itemsStart className="p-4">
+              <Row key={r.id} sm padding itemsStart>
                 <Checkbox aria-label={`Select ${r.company}`} checked={selected.includes(r.id)} onChange={() => toggle(r.id)} />
                 <Col sm flex1 minW0>
                   <Row justifyBetween itemsStart>
@@ -178,7 +178,7 @@ export function Subscriptions() {
             ))}
           </Col>
 
-          <Row justifyBetween borderT className="px-4 py-3">
+          <Row sm padding justifyBetween borderT>
             <Text sm secondary tabularNums>1 to 8 of 1,284</Text>
             <Row xs>
               <Button secondary disabled>Previous</Button>

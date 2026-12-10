@@ -77,7 +77,7 @@ export function ProductGrid() {
               ))}
             </Row>
             <Row sm>
-              <Text sm secondary aria-live="polite" whitespaceNowrap className="tabular-nums">{shown.length} products</Text>
+              <Text sm secondary aria-live="polite" whitespaceNowrap tabularNums>{shown.length} products</Text>
               <Select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)} autosize>
                 <option value="featured">Featured</option>
                 <option value="price-asc">Price, low to high</option>

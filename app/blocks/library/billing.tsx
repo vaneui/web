@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import {
-  Badge, Button, Card, Col, Container, Divider, IconButton, Progress, Row, Table, Tbody, Td, Text, Th, Thead, Title, Tr,
+  Badge, Button, Card, Col, Container, Divider, IconButton, Progress, Row, Stack, Table, Tbody, Td, Text, Th, Thead, Title, Tr,
 } from "@vaneui/ui";
 
 const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
@@ -56,7 +56,7 @@ export function Billing() {
   return (
     <Col noGap secondary className="min-h-dvh">
       <Container tag="main" primary transparent itemsStretch>
-        <Col lg className="p-6 max-mobile:p-4">
+        <Stack lg flexNoWrap>
           <Row justifyBetween itemsEnd flexWrap>
             <Col xs noGap>
               <Title tag="h1" xl>Billing</Title>
@@ -75,9 +75,9 @@ export function Billing() {
                   </Row>
                   <Text sm secondary>Billed monthly. Renews on Jan 4, 2027.</Text>
                 </Col>
-                <Row xs itemsEnd tabularNums>
+                <Row xs itemsBaseline tabularNums>
                   <Title tag="p" xl>$149</Title>
-                  <Text sm secondary className="pb-0.5">per month</Text>
+                  <Text sm secondary>per month</Text>
                 </Row>
               </Row>
               <Col noGap divided>
@@ -123,7 +123,7 @@ export function Billing() {
           </Row>
 
           <Card noPadding noGap>
-            <Row justifyBetween className="px-5 py-4">
+            <Row sm padding justifyBetween>
               <Col noGap>
                 <Title tag="h2">Invoices</Title>
                 <Text sm secondary>Sent to ana@fieldnote.app on the day they are paid.</Text>
@@ -133,7 +133,7 @@ export function Billing() {
               <Table hoverable alignMiddle tabularNums>
                 <Thead>
                   <Tr>
-                    <Th secondary fontMedium className="pl-5">Invoice</Th>
+                    <Th secondary fontMedium>Invoice</Th>
                     <Th secondary fontMedium>Date</Th>
                     <Th secondary fontMedium>Description</Th>
                     <Th secondary fontMedium textRight>Amount</Th>
@@ -144,7 +144,7 @@ export function Billing() {
                 <Tbody>
                   {invoices.map((inv) => (
                     <Tr key={inv.id}>
-                      <Td className="pl-5"><Text sm fontMedium whitespaceNowrap>{inv.id}</Text></Td>
+                      <Td><Text sm fontMedium whitespaceNowrap>{inv.id}</Text></Td>
                       <Td><Text sm secondary whitespaceNowrap>{inv.date}</Text></Td>
                       <Td><Text sm whitespaceNowrap>{inv.text}</Text></Td>
                       <Td textRight>{inv.amount}</Td>
@@ -160,12 +160,12 @@ export function Billing() {
               </Table>
             </Col>
             <Divider />
-            <Row justifyBetween className="px-5 py-3">
+            <Row sm padding justifyBetween>
               <Text xs tertiary>6 invoices in 2026</Text>
               <Text xs tertiary tabularNums>Total paid $527.40</Text>
             </Row>
           </Card>
-        </Col>
+        </Stack>
       </Container>
     </Col>
   );

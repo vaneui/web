@@ -143,6 +143,20 @@ const customers = [
   { company: "Lumen Studio", owner: "Hannah Weiss", avatar: "hannah-weiss", email: "hannah@lumen.studio", plan: "Starter", status: "Churned", mrr: "$0", usage: 12, joined: "Dec 1, 2026" },
 ];
 
+/** Revenue by plan as one bar split into segments, with a small gap between them */
+function PlanSplit() {
+  const starts = plans.map((_, i) => plans.slice(0, i).reduce((sum, p) => sum + p.share, 0));
+  return (
+    <Row pill overflowHidden role="img" aria-label={plans.map((p) => `${p.name} ${p.share}%`).join(", ")}>
+      <svg width="100%" height="10" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+        {plans.map((p, i) => (
+          <rect key={p.name} x={starts[i]} width={i < plans.length - 1 ? p.share - 1 : p.share} height="10" style={{ fill: tint(p.tone) }} />
+        ))}
+      </svg>
+    </Row>
+  );
+}
+
 function StatusBadge({ status }: { status: string }) {
   if (status === "Active") return <Badge success dot>Active</Badge>;
   if (status === "Trial") return <Badge info dot>Trial</Badge>;
@@ -167,7 +181,7 @@ const workspace = [
 
 function Sidebar({ current }: { current: string }) {
   return (
-    <Col tag="aside" noShrink justifyBetween sticky desktopHide className="w-64 h-dvh px-3 py-4">
+    <Col tag="aside" noShrink justifyBetween sticky desktopHide sm padding className="w-64 h-dvh">
       <Col lg>
         <Row sm paddingX>
           <Logo />
@@ -187,7 +201,7 @@ function Sidebar({ current }: { current: string }) {
           ))}
         </Col>
         <Col sm>
-          <Text xs tertiary fontMedium className="px-2.5">Workspace</Text>
+          <Row sm paddingX><Text xs tertiary fontMedium>Workspace</Text></Row>
           <Col noGap glide tag="nav" aria-label="Workspace">
             {workspace.map((item) => (
               <NavLink key={item.href} href={item.href} secondary><Svg>{item.icon}</Svg> {item.label}</NavLink>
@@ -227,7 +241,7 @@ export function RevenueDashboard({ current = "/dashboard" }: { current?: string 
     <Row noGap itemsStretch secondary className="min-h-dvh" style={{ "--seed-accent": "#2f5bea" } as CSSProperties}>
       <Sidebar current={current} />
       <Card tag="main" flex1 noPadding noGap minW0 className="m-2 ml-0 max-desktop:ml-2">
-        <Row justifyBetween borderB className="h-14 px-4">
+        <Row paddingX justifyBetween borderB className="h-14">
           <Row sm minW0>
             <Menu trigger={<IconButton desktopShow ghost secondary aria-label="Open navigation"><Svg><path d="M4 6h16M4 12h16M4 18h16" /></Svg></IconButton>}>
               {[...nav, ...workspace].map((item) => (
@@ -330,9 +344,7 @@ export function RevenueDashboard({ current = "/dashboard" }: { current?: string 
                 <Text sm secondary>Recurring revenue by plan</Text>
                 <Title tag="p" xl>$128,430</Title>
               </Col>
-              <Row gapXs pill overflowHidden className="h-2.5" role="img" aria-label="Enterprise 46%, Business 31%, Pro 17%, Starter 6%">
-                {plans.map((p) => <span key={p.name} style={{ width: `${p.share}%`, background: tint(p.tone) }} className="h-full" />)}
-              </Row>
+              <PlanSplit />
               <Col divided>
                 {plans.map((p) => (
                   <Row key={p.name} sm justifyBetween paddingY>
@@ -352,7 +364,7 @@ export function RevenueDashboard({ current = "/dashboard" }: { current?: string 
           </Row>
 
           <Card noPadding noGap>
-            <Row justifyBetween flexWrap className="px-5 py-4">
+            <Row sm padding justifyBetween flexWrap>
               <Col noGap>
                 <Title>New and upgraded customers</Title>
                 <Text sm secondary>Accounts that joined or changed plan in the last 7 days</Text>
@@ -366,7 +378,7 @@ export function RevenueDashboard({ current = "/dashboard" }: { current?: string 
               <Table hoverable alignMiddle tabularNums>
                 <Thead>
                   <Tr secondary>
-                    <Th className="w-10 pl-5"><Checkbox aria-label="Select all" /></Th>
+                    <Th className="w-10"><Checkbox aria-label="Select all" /></Th>
                     <Th secondary fontMedium>Customer</Th>
                     <Th secondary fontMedium>Plan</Th>
                     <Th secondary fontMedium>Status</Th>
@@ -379,7 +391,7 @@ export function RevenueDashboard({ current = "/dashboard" }: { current?: string 
                 <Tbody>
                   {customers.map((c) => (
                     <Tr key={c.company}>
-                      <Td className="pl-5"><Checkbox aria-label={`Select ${c.company}`} /></Td>
+                      <Td><Checkbox aria-label={`Select ${c.company}`} /></Td>
                       <Td>
                         <Row sm>
                           <Avatar sm src={face(c.avatar)} name={c.owner} />

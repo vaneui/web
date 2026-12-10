@@ -49,7 +49,7 @@ export function OnboardingChecklist() {
               <Col xs>
                 <Text sm fontMedium accent>Getting started</Text>
                 <Title id="setup-title" tag="h2" lg>Set up Fieldnote</Title>
-                <Text sm secondary className="tabular-nums">
+                <Text sm secondary tabularNums>
                   {done.length} of {tasks.length} done{minutesLeft > 0 ? `, about ${minutesLeft} minutes left` : ". You are all set."}
                 </Text>
               </Col>
@@ -80,7 +80,7 @@ export function OnboardingChecklist() {
                     </Row>
                     {isDone
                       ? <Badge success>Done</Badge>
-                      : !isNext && <Text xs tertiary whitespaceNowrap className="tabular-nums">{t.minutes} min</Text>}
+                      : !isNext && <Text xs tertiary whitespaceNowrap tabularNums>{t.minutes} min</Text>}
                   </Row>
                 );
               })}

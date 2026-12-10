@@ -94,7 +94,7 @@ export function PricingToggle() {
                   <Th className="w-[34%]"><Text tag="span" srOnly>Feature</Text></Th>
                   {plans.map((p) => (
                     <Th key={p.name} className="w-[22%]">
-                      <Col sm className="py-2">
+                      <Col xs paddingY gapSm>
                         <Row xs>
                           <Title>{p.name}</Title>
                           {p.popular && <Badge accent filled>Popular</Badge>}

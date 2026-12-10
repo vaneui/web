@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import {
   Avatar, Badge, Button, Card, Col, Container, Divider, Grid3, IconButton, Input, Menu, MenuItem, Progress, Row,
-  SegmentedControl, SegmentedControlItem, Select, Table, Tbody, Td, Text, Th, Thead, Title, Tr,
+  SegmentedControl, SegmentedControlItem, Select, Stack, Table, Tbody, Td, Text, Th, Thead, Title, Tr,
 } from "@vaneui/ui";
 
 // Illustrated avatars (CC0). Without the files, Avatar shows the initials.
@@ -39,7 +39,7 @@ export function TeamMembers() {
   return (
     <Col noGap secondary className="min-h-dvh">
       <Container tag="main" primary transparent itemsStretch>
-        <Col lg className="p-6 max-mobile:p-4">
+        <Stack lg flexNoWrap>
           <Row justifyBetween itemsEnd flexWrap>
             <Col xs noGap>
               <Title tag="h1" xl>Team members</Title>
@@ -83,19 +83,19 @@ export function TeamMembers() {
           </Card>
 
           <Card noPadding noGap>
-            <Row justifyBetween flexWrap className="px-5 py-4">
+            <Row sm padding justifyBetween flexWrap>
               <SegmentedControl aria-label="Show" defaultValue="all">
                 <SegmentedControlItem value="all">All 8</SegmentedControlItem>
                 <SegmentedControlItem value="admins">Admins 2</SegmentedControlItem>
                 <SegmentedControlItem value="viewers">Viewers 2</SegmentedControlItem>
               </SegmentedControl>
-              <Input aria-label="Search members" placeholder="Search members" startSection={<SearchIcon />} className="w-60 max-mobile:w-full" />
+              <Input aria-label="Search members" placeholder="Search members" startSection={<SearchIcon />} mobileWFull className="w-60" />
             </Row>
             <Col noGap relative overflowXAuto borderT>
               <Table hoverable alignMiddle>
                 <Thead>
                   <Tr>
-                    <Th secondary fontMedium className="pl-5">Member</Th>
+                    <Th secondary fontMedium>Member</Th>
                     <Th secondary fontMedium>Role</Th>
                     <Th secondary fontMedium>Two-step</Th>
                     <Th secondary fontMedium>Last active</Th>
@@ -105,7 +105,7 @@ export function TeamMembers() {
                 <Tbody>
                   {members.map((m) => (
                     <Tr key={m.email}>
-                      <Td className="pl-5">
+                      <Td>
                         <Row sm>
                           <Avatar sm src={face(m.avatar)} name={m.name} />
                           <Col noGap>
@@ -172,7 +172,7 @@ export function TeamMembers() {
               ))}
             </Col>
           </Card>
-        </Col>
+        </Stack>
       </Container>
     </Col>
   );

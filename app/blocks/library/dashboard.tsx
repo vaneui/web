@@ -71,7 +71,7 @@ export function Dashboard({ current = "/retention" }: { current?: string }) {
   return (
     <Row noGap itemsStretch secondary className="min-h-dvh">
       {/* Icon rail, with the names in tooltips */}
-      <Col tag="nav" aria-label="Main" noShrink itemsCenter justifyBetween sticky tabletHide className="w-16 h-dvh py-4">
+      <Col tag="nav" aria-label="Main" noShrink itemsCenter justifyBetween sticky tabletHide paddingY className="w-16 h-dvh">
         <Col lg itemsCenter>
           <Logo />
           <Col sm noGap itemsCenter>
@@ -93,7 +93,7 @@ export function Dashboard({ current = "/retention" }: { current?: string }) {
       </Col>
 
       <Card tag="main" flex1 noPadding noGap minW0 className="m-2 tablet:ml-0">
-        <Row justifyBetween borderB flexWrap className="min-h-14 px-4 py-2">
+        <Row sm padding justifyBetween borderB flexWrap className="min-h-14">
           <Row sm>
             <Menu trigger={<IconButton tabletShow ghost secondary aria-label="Open navigation"><Svg><path d="M4 6h16M4 12h16M4 18h16" /></Svg></IconButton>}>
               {nav.map((item) => (
@@ -126,8 +126,8 @@ export function Dashboard({ current = "/retention" }: { current?: string }) {
           </Grid4>
 
           <Row itemsStretch desktopStack>
-            <Card flex1 minW0 noPadding noGap>
-              <Row justifyBetween itemsStart flexWrap className="px-5 pt-5 pb-3">
+            <Card flex1 minW0 paddingY gapSm>
+              <Row sm paddingX justifyBetween itemsStart flexWrap>
                 <Col noGap>
                   <Title tag="h2">Cohort retention</Title>
                   <Text sm secondary>Share of each month&apos;s new customers still paying</Text>
@@ -138,7 +138,7 @@ export function Dashboard({ current = "/retention" }: { current?: string }) {
                   <Text xs tertiary>More</Text>
                 </Row>
               </Row>
-              <Col noGap relative overflowXAuto className="px-3 pb-3">
+              <Col noGap relative overflowXAuto>
                 <Table xs alignMiddle tabularNums noBorder className="border-separate border-spacing-1">
                   <Thead>
                     <Tr>
@@ -191,7 +191,7 @@ export function Dashboard({ current = "/retention" }: { current?: string }) {
           </Row>
 
           <Card noPadding noGap>
-            <Row justifyBetween flexWrap className="px-5 py-4">
+            <Row sm padding justifyBetween flexWrap>
               <Col noGap>
                 <Title tag="h2">Accounts at risk</Title>
                 <Text sm secondary>Flagged by payment, usage and renewal signals</Text>
@@ -200,7 +200,7 @@ export function Dashboard({ current = "/retention" }: { current?: string }) {
             </Row>
             <Col noGap divided borderT>
               {atRisk.map((a) => (
-                <Row key={a.company} justifyBetween className="px-5 py-3" mobileStack itemsStretch>
+                <Row key={a.company} sm padding justifyBetween mobileStack itemsStretch>
                   <Row minW0>
                     <Avatar sm src={face(a.avatar)} name={a.contact} />
                     <Col noGap minW0>
@@ -209,7 +209,7 @@ export function Dashboard({ current = "/retention" }: { current?: string }) {
                     </Col>
                   </Row>
                   <Row noShrink justifyBetween tabularNums>
-                    <Text sm fontMedium className="w-16 text-right">{a.mrr}</Text>
+                    <Text sm fontMedium textRight className="w-16">{a.mrr}</Text>
                     {a.risk === "High" ? <Badge danger dot>High risk</Badge> : <Badge warning dot>Medium</Badge>}
                     <Avatar xs src={face(a.owner)} name={a.ownerName} mobileHide />
                     <Button secondary>Open playbook</Button>

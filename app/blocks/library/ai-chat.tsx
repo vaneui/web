@@ -104,9 +104,9 @@ export function AiChat() {
                     <Tbody>
                       {plans.map((p) => (
                         <Tr key={p.plan}>
-                          <Td className="pl-0">{p.plan}</Td>
+                          <Td noPadding>{p.plan}</Td>
                           <Td wFull><ChangeBar value={p.change} /></Td>
-                          <Td textRight className="pr-0">
+                          <Td textRight noPadding>
                             <Text tag="span" inheritSize whitespaceNowrap danger={p.change < 0} success={p.change > 0}>
                               {p.change > 0 ? "+" : "−"}${Math.abs(p.change).toLocaleString("en-US")}
                             </Text>

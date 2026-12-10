@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import {
   Avatar, Badge, Button, Card, Col, Divider, IconButton, Input, NavLink, Progress, Row, SegmentedControl, SegmentedControlItem,
-  Text, Textarea, Title,
+  Stack, Text, Textarea, Title,
 } from "@vaneui/ui";
 
 const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
@@ -90,7 +90,7 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
     <Row noGap itemsStretch className="min-h-dvh">
       {/* The list */}
       <Col tag="nav" aria-label="Conversations" noGap borderR noShrink tabletHide={!!selected} tabletWFull className="w-96">
-        <Col sm className="p-4" borderB>
+        <Col padding gapSm borderB>
           <Row justifyBetween>
             <Row sm>
               <Title tag="h1">Support</Title>
@@ -107,7 +107,7 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
         </Col>
         <Col noGap divided overflowYAuto>
           {conversations.map((c) => (
-            <NavLink key={c.id} href={`/support/${c.id}`} active={c.id === selectedId} secondary={c.id !== selectedId} sharp className="py-3 items-start">
+            <NavLink key={c.id} href={`/support/${c.id}`} active={c.id === selectedId} secondary={c.id !== selectedId} sharp md itemsStart>
               <Avatar sm src={face(c.avatar)} name={c.name} alt="" />
               <Col noGap flex1 minW0>
                 <Row justifyBetween>
@@ -119,7 +119,7 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
                 </Row>
                 <Text sm primary truncate wFull>{c.subject}</Text>
                 <Text xs secondary truncate wFull>{c.preview}</Text>
-                <Row xs className="pt-1.5">
+                <Row xs marginT>
                   <Badge xs>{c.tag}</Badge>
                   <Text xs tertiary>{c.company}</Text>
                 </Row>
@@ -133,7 +133,7 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
       <Col tag="main" flex1 minW0 noGap tabletHide={!selected}>
         {selected ? (
           <>
-            <Row justifyBetween borderB className="min-h-16 px-4 py-3" flexWrap>
+            <Row padding justifyBetween borderB flexWrap className="min-h-16">
               <Row sm minW0>
                 <IconButton href="/support" tabletShow ghost secondary aria-label="Back to conversations"><Svg><path d="m15 18-6-6 6-6" /></Svg></IconButton>
                 <Col noGap minW0>
@@ -148,29 +148,27 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
               </Row>
             </Row>
             <Row noGap itemsStretch flex1>
-              <Col flex1 minW0 noGap>
-                <Col lg flex1 className="p-6 max-mobile:p-4">
+              <Stack lg flex1 minW0 flexNoWrap>
+                <Col lg flex1>
                   {thread.map((m, i) => <Bubble key={i} m={m} />)}
                 </Col>
-                <Col className="p-4 pt-0">
-                  <Card sm noGap>
-                    <Textarea autosize rows={2} aria-label="Reply" placeholder={`Reply to ${selected.name.split(" ")[0]}`} noBorder noInsetRing />
-                    <Row justifyBetween>
-                      <Row xs>
-                        <IconButton ghost secondary aria-label="Attach a file"><Svg><path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7" /></Svg></IconButton>
-                        <IconButton ghost secondary aria-label="Insert a saved reply"><Svg><path d="M4 6h16M4 12h10M4 18h7" /></Svg></IconButton>
-                      </Row>
-                      <Row sm>
-                        <Button ghost secondary mobileHide>Add a note</Button>
-                        <Button filled>Send</Button>
-                      </Row>
+                <Card sm noGap>
+                  <Textarea autosize rows={2} aria-label="Reply" placeholder={`Reply to ${selected.name.split(" ")[0]}`} noBorder noInsetRing />
+                  <Row justifyBetween>
+                    <Row xs>
+                      <IconButton ghost secondary aria-label="Attach a file"><Svg><path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7" /></Svg></IconButton>
+                      <IconButton ghost secondary aria-label="Insert a saved reply"><Svg><path d="M4 6h16M4 12h10M4 18h7" /></Svg></IconButton>
                     </Row>
-                  </Card>
-                </Col>
-              </Col>
+                    <Row sm>
+                      <Button ghost secondary mobileHide>Add a note</Button>
+                      <Button filled>Send</Button>
+                    </Row>
+                  </Row>
+                </Card>
+              </Stack>
 
               {/* The customer, from 1280px */}
-              <Col tag="aside" aria-label="Customer" noShrink borderL desktopHide className="w-72 p-5">
+              <Col tag="aside" aria-label="Customer" lg padding gapMd noShrink borderL desktopHide className="w-72">
                 <Col sm itemsCenter textCenter>
                   <Avatar xl src={face(selected.avatar)} name={selected.name} />
                   <Col noGap itemsCenter>
@@ -202,7 +200,7 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
             </Row>
           </>
         ) : (
-          <Col flex1 itemsCenter justifyCenter textCenter className="p-6">
+          <Col lg padding flex1 itemsCenter justifyCenter textCenter>
             <Text secondary>Pick a conversation to read it.</Text>
           </Col>
         )}

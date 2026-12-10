@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import {
-  Avatar, Badge, Button, Card, Col, Container, Field, Grid2, NavLink, Row, Switch, Text, Title,
+  Avatar, Badge, Button, Card, Col, Container, Divider, Field, Grid2, NavLink, Row, Stack, Switch, Text, Title,
 } from "@vaneui/ui";
 
 const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
@@ -50,7 +50,7 @@ const alerts = [
 export function SettingsPage({ current = "/settings/profile" }: { current?: string }) {
   return (
     <Col noGap secondary className="min-h-dvh">
-      <Row tag="header" justifyBetween primary borderB className="h-14 px-4">
+      <Row tag="header" paddingX justifyBetween primary borderB className="h-14">
         <Row sm>
           <Logo />
           <Text fontSemibold>Fieldnote</Text>
@@ -61,7 +61,7 @@ export function SettingsPage({ current = "/settings/profile" }: { current?: stri
       </Row>
 
       <Container tag="main" primary transparent itemsStretch>
-        <Col lg className="p-6 max-mobile:p-4">
+        <Stack lg flexNoWrap>
           <Col xs noGap>
             <Title tag="h1" xl>Settings</Title>
             <Text secondary>Your profile, your alerts and the Growth team workspace.</Text>
@@ -71,7 +71,7 @@ export function SettingsPage({ current = "/settings/profile" }: { current?: stri
             <Col tag="nav" aria-label="Settings sections" lg noShrink sticky tabletHide className="w-56 top-6">
               {sections.map((s) => (
                 <Col key={s.group} sm>
-                  <Text xs tertiary fontMedium className="ps-2.5">{s.group}</Text>
+                  <Row sm paddingX><Text xs tertiary fontMedium>{s.group}</Text></Row>
                   <Col noGap glide>
                     {s.items.map((item) => (
                       <NavLink key={item.href} href={item.href} active={item.href === current} secondary={item.href !== current}>
@@ -129,7 +129,8 @@ export function SettingsPage({ current = "/settings/profile" }: { current?: stri
                   </Field>
                 </Grid2>
                 <Field textarea label="About" name="bio" defaultValue="I run growth at Fieldnote. Ask me about pricing tests and churn." description="Shown next to your name on shared reports." />
-                <Row justifyBetween borderT className="pt-5" flexWrap>
+                <Divider />
+                <Row justifyBetween flexWrap>
                   <Text xs tertiary>Last saved Dec 9, 2026</Text>
                   <Row sm>
                     <Button secondary type="reset">Cancel</Button>
@@ -167,7 +168,7 @@ export function SettingsPage({ current = "/settings/profile" }: { current?: stri
               </Card>
             </Col>
           </Row>
-        </Col>
+        </Stack>
       </Container>
     </Col>
   );

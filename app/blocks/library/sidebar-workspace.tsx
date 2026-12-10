@@ -51,7 +51,7 @@ export function SidebarWorkspace({ current = "/inbox" }: { current?: string }) {
   return (
     <Row noGap itemsStretch secondary className="min-h-dvh">
       {/* First level: the workspaces */}
-      <Col tag="nav" aria-label="Workspaces" noShrink itemsCenter justifyBetween sticky tabletHide className="w-16 h-dvh py-3">
+      <Col tag="nav" aria-label="Workspaces" noShrink itemsCenter justifyBetween sticky tabletHide sm paddingY className="w-16 h-dvh">
         <Col sm itemsCenter>
           {spaces.map((s, i) => (
             <Tooltip key={s.href} content={s.name} placeRight>
@@ -71,9 +71,9 @@ export function SidebarWorkspace({ current = "/inbox" }: { current?: string }) {
       </Col>
 
       {/* Second level: the current workspace */}
-      <Col tag="aside" primary noShrink justifyBetween sticky tabletHide className="w-64 h-dvh px-3 py-4">
+      <Col tag="aside" primary noShrink justifyBetween sticky tabletHide sm padding className="w-64 h-dvh">
         <Col lg>
-          <Row justifyBetween className="ps-2.5">
+          <Row sm paddingX justifyBetween>
             <Col noGap minW0>
               <Text sm fontSemibold>Growth team</Text>
               <Text xs tertiary>8 members, Growth plan</Text>
@@ -95,7 +95,7 @@ export function SidebarWorkspace({ current = "/inbox" }: { current?: string }) {
             ))}
           </Col>
           <Col sm>
-            <Row justifyBetween className="ps-2.5">
+            <Row sm paddingX justifyBetween>
               <Text xs tertiary fontMedium>Favorites</Text>
               <IconButton xs ghost secondary aria-label="Add a favorite"><Svg size={14}><path d="M12 5v14M5 12h14" /></Svg></IconButton>
             </Row>
@@ -120,7 +120,7 @@ export function SidebarWorkspace({ current = "/inbox" }: { current?: string }) {
             <Button filled>Choose a plan</Button>
           </Card>
           <Divider />
-          <Row sm className="ps-2.5">
+          <Row sm paddingX>
             <Col noGap flex1 minW0>
               <Text sm fontMedium truncate>Ana Diaz</Text>
               <Text xs tertiary truncate>ana@fieldnote.app</Text>
@@ -132,7 +132,7 @@ export function SidebarWorkspace({ current = "/inbox" }: { current?: string }) {
 
       {/* The page */}
       <Col tag="main" flex1 minW0 noGap primary borderL>
-        <Row justifyBetween borderB className="h-14 px-4">
+        <Row paddingX justifyBetween borderB className="h-14">
           <Row sm>
             <Menu trigger={<IconButton tabletShow ghost secondary aria-label="Open navigation"><Svg><path d="M4 6h16M4 12h16M4 18h16" /></Svg></IconButton>}>
               <MenuLabel>Growth team</MenuLabel>
@@ -154,7 +154,7 @@ export function SidebarWorkspace({ current = "/inbox" }: { current?: string }) {
           <Card noPadding>
             <Col noGap divided>
               {inbox.map((n) => (
-                <Row key={n.text} itemsStart className="px-4 py-3">
+                <Row key={n.text} sm padding itemsStart>
                   {"avatar" in n ? (
                     <Avatar sm src={face(n.avatar)} name={n.who} />
                   ) : (

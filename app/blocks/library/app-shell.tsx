@@ -143,10 +143,10 @@ function Reports() {
       <Grid3>
         {reports.map((r) => (
           <Card key={r.href} href={r.href} noPadding noGap overflowHidden>
-            <Col secondary noGap borderB className="px-4 pt-5 pb-3">
+            <Col padding secondary noGap borderB>
               <Preview kind={r.kind} />
             </Col>
-            <Col sm className="p-4">
+            <Col padding gapSm>
               <Row justifyBetween itemsStart>
                 <Col xs noGap minW0>
                   <Title sm>{r.title}</Title>
@@ -170,7 +170,7 @@ export function AppShell({ current = "/reports", children }: { current?: string;
   return (
     <Col noGap secondary className="min-h-dvh">
       <Col tag="header" noGap primary borderB sticky className="z-10">
-        <Row justifyBetween className="h-14 px-4">
+        <Row paddingX justifyBetween className="h-14">
           <Row sm minW0>
             <Logo />
             <Text fontSemibold mobileHide>Fieldnote</Text>
@@ -197,7 +197,7 @@ export function AppShell({ current = "/reports", children }: { current?: string;
             </Menu>
           </Row>
         </Row>
-        <Row tag="nav" aria-label="Main" noGap relative overflowXAuto className="px-2">
+        <Row tag="nav" aria-label="Main" xs paddingX noGap relative overflowXAuto>
           {tabs.map((t) => (
             <NavLink key={t.href} href={t.href} ghost sharp wFit indicatorBottom whitespaceNowrap active={t.href === current} secondary={t.href !== current}>
               {t.label}
