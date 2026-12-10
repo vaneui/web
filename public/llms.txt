@@ -139,9 +139,9 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Call to Action block](https://vaneui.com/blocks/cta-band): A dark band with a headline, one line and two buttons beside a corner of the product's dark dashboard, the same in light and dark mode.
 - [Blog Grid block](https://vaneui.com/blocks/blog-grid): Topic filters, a featured post with a large cover and three post cards, each with a chart cover, a topic, an excerpt, the author and reading time.
 - [Footer block](https://vaneui.com/blocks/footer): The brand and a newsletter field beside four link columns, then the copyright, a status badge and social buttons.
-- [Sign-In block](https://vaneui.com/blocks/sign-in): One narrow card centered in the window, with the email and password form in one column.
-- [Sign-Up block](https://vaneui.com/blocks/sign-up): GitHub and SSO buttons, a divider, then the work email form, in one narrow card centered in the window.
-- [Onboarding Checklist block](https://vaneui.com/blocks/onboarding-checklist): A progress bar over five setup tasks with checkboxes and links, and a button that dismisses the card.
+- [Sign-In block](https://vaneui.com/blocks/sign-in): A split sign-in page: Google and GitHub buttons, email and password with Keep me signed in, beside a customer quote over the product screenshot.
+- [Sign-Up block](https://vaneui.com/blocks/sign-up): What the trial gives, three perks and customer avatars, beside a sign-up card with social buttons and a password strength meter.
+- [Onboarding Checklist block](https://vaneui.com/blocks/onboarding-checklist): Six setup steps with a progress bar, the next step opened with its button, a call with a person and a product tour beside them.
 - [App Shell block](https://vaneui.com/blocks/app-shell): A sticky header with the logo, a workspace menu, search, alerts and the account menu over a tab bar, around a page of saved reports with chart previews.
 - [Sidebar With Workspace Switcher block](https://vaneui.com/blocks/sidebar-workspace): A rail of workspaces beside the current workspace's nav: search, links with counts, favorites, a trial card and the account, next to an inbox.
 - [Page Header block](https://vaneui.com/blocks/page-header): A customer record header: breadcrumb, logo, name with status badges, details, actions with an overflow menu and tabs with counts, over four key numbers.
@@ -149,23 +149,23 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Team Members block](https://vaneui.com/blocks/team-members): Seat, invite and two-step numbers, an invite form with a role, a member table with avatars, role selects and actions, and pending invites.
 - [Billing block](https://vaneui.com/blocks/billing): The current plan with its price and usage bars, a payment card with billing details, and a table of invoices with status and downloads.
 - [List and Detail block](https://vaneui.com/blocks/list-detail): A support inbox: conversations with avatars, tags and unread marks beside a thread with notes, files, a reply box and the customer's details.
-- [Form With Sections block](https://vaneui.com/blocks/form-sections): A long form split into titled sections, each a card of fields with two per row, ending in a bar with the buttons.
-- [Field Add-Ons block](https://vaneui.com/blocks/field-addons): A search field with a shortcut, an address prefix, a price with its unit, a percent field and a key with a show button.
-- [Profile Form block](https://vaneui.com/blocks/profile): An avatar with change and remove buttons, first and last name, a username with an @ prefix and a bio.
+- [Form With Sections block](https://vaneui.com/blocks/form-sections): A long report form in four titled sections: details, data with option cards, schedule and sharing, ending in a save bar that stays in view.
+- [Field Add-Ons block](https://vaneui.com/blocks/field-addons): Alert and API settings: a percent, a price with its unit, a Slack channel, a key with show and copy, beside a live preview of the alert.
+- [Profile Form block](https://vaneui.com/blocks/profile): A profile form with photo, title, team, location, bio and status, beside a live preview of the profile card teammates see.
 - [Revenue Dashboard block](https://vaneui.com/blocks/revenue-dashboard): A full app screen: a sidebar, stat cards with trend lines, a revenue chart beside a plan split, and a customer table.
 - [Dashboard block](https://vaneui.com/blocks/dashboard): A retention dashboard with an icon rail: four key numbers, a cohort grid, churn reasons as bars and a list of accounts at risk.
 - [Stat Cards block](https://vaneui.com/blocks/stat-cards): Eight ways to show a number: with a trend line, a goal, daily bars, a comparison, a split by plan, a ring gauge, top movers and a row of counts.
 - [Data Table block](https://vaneui.com/blocks/data-table): A subscriptions table with view tabs, search, filters, row selection with bulk actions, health bars and pagination, as one card per row on a phone.
 - [Activity Feed block](https://vaneui.com/blocks/activity-feed): A timeline grouped by day with avatars and event icons, a quoted comment, a plan change, a failed payment with actions, and a weekly summary beside it.
-- [Product Grid block](https://vaneui.com/blocks/product-grid): Eight products with a square shot, the name, the price, color swatches and a sale badge, under a sort menu.
-- [Product Page block](https://vaneui.com/blocks/product-page): A gallery with thumbnails beside the price, color and size choices, quantity and an Add to cart button.
-- [Shopping Cart block](https://vaneui.com/blocks/cart): Cart items with quantity and remove, beside an order summary with a promo code and the checkout button.
-- [Checkout block](https://vaneui.com/blocks/checkout): Contact, address, delivery options as radio cards and payment fields, beside an order summary that updates.
-- [Empty States block](https://vaneui.com/blocks/empty-states): Three empty states, first run, no results and no access, each with an icon, a title, one line and an action.
-- [Loading State block](https://vaneui.com/blocks/loading): A projects page with the skeleton prop on: the same layout drawn as placeholders while the data loads.
-- [Cookie Consent block](https://vaneui.com/blocks/cookie): A card pinned to the bottom with Accept, Reject and Choose; Choose opens a dialog with a switch per kind of cookie.
-- [AI Chat block](https://vaneui.com/blocks/ai-chat): A model picker, a question, an answer with steps, code and actions, and a prompt box pinned to the bottom.
-- [Suggested Prompts block](https://vaneui.com/blocks/suggested-prompts): A greeting, a prompt box and four starter prompts in two columns, centered on an empty screen.
+- [Product Grid block](https://vaneui.com/blocks/product-grid): Eight products with photos, sale and new badges, prices, glaze swatches and ratings, under category filters and a sort menu.
+- [Product Page block](https://vaneui.com/blocks/product-page): A gallery with four views per glaze, the price, glaze and size choices, a quantity stepper, details in an accordion and related products.
+- [Shopping Cart block](https://vaneui.com/blocks/cart): Cart items with photos, stock notes, quantity steppers and remove, a free shipping bar and a gift option, beside the order summary.
+- [Checkout block](https://vaneui.com/blocks/checkout): Contact, address, delivery dates as radio cards and card payment, beside the order with photos and quantity badges and a total that updates.
+- [Empty States block](https://vaneui.com/blocks/empty-states): Four empty states with drawings in the accent colour: no reports yet, no search results with its filters, nothing connected, and all caught up.
+- [Loading State block](https://vaneui.com/blocks/loading): A reports page with the skeleton prop on: key numbers, report cards, avatars and buttons drawn as placeholders of the same size.
+- [Cookie Consent block](https://vaneui.com/blocks/cookie): A cookie card pinned to the bottom with Reject, Accept and Choose; Choose opens a dialog with a switch, a note and a count per kind.
+- [AI Chat block](https://vaneui.com/blocks/ai-chat): An assistant answer with a bar chart by plan, a table of lost accounts, linked sources, actions and follow-ups, and a prompt box at the bottom.
+- [Suggested Prompts block](https://vaneui.com/blocks/suggested-prompts): A greeting with three numbers that moved, a prompt box with source toggles, four starter prompts and a list of recent chats.
 - [Theme Generator](https://vaneui.com/tools/theme-generator): One brand color in: an OKLCH scale and light and dark tokens out, checked for contrast.
 - [OKLCH Converter](https://vaneui.com/tools/oklch-converter): Hex, RGB and HSL to OKLCH and back, with sliders and a gamut check.
 - [Contrast Checker](https://vaneui.com/tools/contrast-checker): WCAG ratios for a text and background pair in light and dark at once.
