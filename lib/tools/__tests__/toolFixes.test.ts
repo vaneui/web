@@ -141,7 +141,7 @@ test('the segmented control buttons keep the default button size, at least 24px 
 
 test('a long subject in the List and Detail block ends in an ellipsis inside its row', () => {
   const html = renderToStaticMarkup(createElement(Inbox, {}));
-  const subject = html.match(/<p\b[^>]*class="([^"]*)"[^>]*>(?:(?!<\/p>).)*API rate limits/s);
+  const subject = html.match(/<p\b[^>]*class="([^"]*)"[^>]*>(?:(?!<\/p>).)*Single sign-on for 40 people/s);
   assert.ok(subject, 'no subject paragraph in the markup');
   const classes = subject[1].split(/\s+/);
   // `truncate` alone shrinks to the text and never cuts it; the full row width lets it cut

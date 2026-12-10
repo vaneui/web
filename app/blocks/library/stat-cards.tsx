@@ -1,77 +1,233 @@
-import { Avatar, Badge, Card, Col, Container, Grid4, Link, PageTitle, Row, Section, SegmentedControl, SegmentedControlItem, Text,
-  Title } from "@vaneui/ui";
+import type { ReactNode } from "react";
+import {
+  Avatar, Badge, Card, Col, Grid3, Grid4, IconButton, Progress, Row, SegmentedControl, SegmentedControlItem, Stack, Text, Title,
+} from "@vaneui/ui";
 
-const kpis = [
-  { label: "Revenue", value: "$48,210", change: "+12.4%", good: true, points: [8, 9, 7, 10, 12, 11, 14, 15] },
-  { label: "New customers", value: "312", change: "+4.1%", good: true, points: [6, 7, 7, 8, 7, 9, 9, 10] },
-  { label: "Churn", value: "1.8%", change: "-0.3%", good: true, points: [9, 8, 8, 7, 7, 6, 6, 5] },
-  { label: "Open tickets", value: "41", change: "+9", good: false, points: [4, 5, 5, 6, 8, 7, 9, 10] },
-];
-const feed = [
-  { who: "Ana Diaz", did: "upgraded", what: "Northwind", to: "to the Team plan", href: "/customers/northwind", when: "12 min ago" },
-  { who: "Lee Park", did: "refunded", what: "order #1041", to: "", href: "/orders/1041", when: "1h ago" },
-  { who: "Sam Ortiz", did: "closed", what: "ticket #882", to: "", href: "/tickets/882", when: "3h ago" },
-  { who: "Mia Chen", did: "invited", what: "2 people", to: "to Support", href: "/team", when: "Yesterday" },
-];
+// One accent hue for every chart; the rest takes the text color, so it follows light and dark.
+const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
+const tint = (pct: number) => `color-mix(in oklab, ${ACCENT} ${pct}%, transparent)`;
+// Illustrated avatars (CC0). Without the files, Avatar shows the initials.
+const face = (file: string) => `/images/avatars/${file}.svg`;
 
-/** A trend line for a card: decoration, as the number and the change badge carry the meaning */
-function Sparkline({ points }: { points: number[] }) {
-  const max = Math.max(...points);
-  const min = Math.min(...points);
-  const d = points.map((p, i) => `${(i / (points.length - 1)) * 100},${28 - ((p - min) / (max - min || 1)) * 26}`).join(" ");
+function Svg({ size = 16, children }: { size?: number; children: ReactNode }) {
   return (
-    <svg viewBox="0 0 100 30" preserveAspectRatio="none" className="h-8 w-full" aria-hidden="true">
-      <polyline points={d} fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {children}
     </svg>
   );
 }
 
+const UpIcon = () => <Svg size={12}><path d="m3 17 6-6 4 4 8-8M15 7h6v6" /></Svg>;
+const DownIcon = () => <Svg size={12}><path d="m3 7 6 6 4-4 8 8M15 17h6v-6" /></Svg>;
+const MoreIcon = () => <Svg size={14}><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></Svg>;
+
+function Area({ data }: { data: number[] }) {
+  const w = 240, h = 56, max = Math.max(...data), min = Math.min(...data);
+  const pts = data.map((v, i) => `${(i * w) / (data.length - 1)},${4 + (h - 8) * (1 - (v - min) / (max - min || 1))}`);
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="w-full h-14" aria-hidden="true">
+      <path d={`M${pts.join(" L")} L${w},${h} L0,${h} Z`} style={{ fill: tint(14) }} />
+      <path d={`M${pts.join(" L")}`} fill="none" style={{ stroke: ACCENT }} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Bars({ data, labels }: { data: number[]; labels: string[] }) {
+  const max = Math.max(...data);
+  return (
+    <Row xs itemsEnd className="h-16">
+      {data.map((v, i) => (
+        <Col key={i} xs noGap flex1 itemsCenter>
+          <span className="w-full rounded-sm" style={{ height: `${(v / max) * 44}px`, background: i === data.length - 1 ? ACCENT : tint(28) }} />
+          <Text xs tertiary>{labels[i]}</Text>
+        </Col>
+      ))}
+    </Row>
+  );
+}
+
+function Ring({ value }: { value: number }) {
+  const r = 34, c = 2 * Math.PI * r, shown = Math.min(value, 100) / 100;
+  return (
+    <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true" style={{ flexShrink: 0 }}>
+      <circle cx="44" cy="44" r={r} fill="none" stroke="currentColor" strokeOpacity="0.1" strokeWidth="9" />
+      <circle cx="44" cy="44" r={r} fill="none" style={{ stroke: ACCENT }} strokeWidth="9" strokeLinecap="round" strokeDasharray={`${c * shown} ${c}`} transform="rotate(-90 44 44)" />
+    </svg>
+  );
+}
+
+const plans = [
+  { name: "Enterprise", share: 46, tone: 100 },
+  { name: "Business", share: 31, tone: 62 },
+  { name: "Pro", share: 17, tone: 36 },
+  { name: "Starter", share: 6, tone: 18 },
+];
+
+const movers = [
+  { company: "Brightwave", contact: "Jonas Lindqvist", avatar: "jonas-lindqvist", change: "+$700", note: "Moved to Business", up: true },
+  { company: "Halcyon Labs", contact: "Maya Okafor", avatar: "maya-okafor", change: "+$600", note: "20 more seats", up: true },
+  { company: "Lumen Studio", contact: "Hannah Weiss", avatar: "hannah-weiss", change: "-$1,250", note: "Canceled", up: false },
+];
+
+const today = [
+  { label: "Signups", value: "18", note: "+5 on yesterday" },
+  { label: "Upgrades", value: "4", note: "$1,420 new MRR" },
+  { label: "Cancellations", value: "1", note: "$480 MRR" },
+  { label: "Refunds", value: "$49", note: "1 refund" },
+];
+
 export function StatCards() {
   return (
-    <Section>
-      <Container itemsStretch>
-        <Col lg>
-          <Row justifyBetween flexWrap>
-            <PageTitle>Overview</PageTitle>
-            <SegmentedControl aria-label="Period" defaultValue="30">
-              <SegmentedControlItem value="7">7 days</SegmentedControlItem>
-              <SegmentedControlItem value="30">30 days</SegmentedControlItem>
-              <SegmentedControlItem value="90">90 days</SegmentedControlItem>
-            </SegmentedControl>
-          </Row>
-          <Grid4 className="max-tablet:grid-cols-2 max-mobile:grid-cols-1">
-            {kpis.map((k) => (
-              <Card key={k.label}>
-                <Text sm secondary>{k.label}</Text>
-                <Row justifyBetween itemsBaseline>
-                  <Title xl tag="p" className="tabular-nums">{k.value}</Title>
-                  <Badge success={k.good} danger={!k.good}>{k.change}</Badge>
-                </Row>
-                <Text tag="div" tertiary wFull><Sparkline points={k.points} /></Text>
-              </Card>
-            ))}
-          </Grid4>
+    <Col noGap secondary className="min-h-dvh">
+      <Stack lg flexNoWrap primary transparent tabularNums>
+        <Row justifyBetween itemsEnd flexWrap>
+          <Col xs noGap>
+            <Title tag="h1" xl>Overview</Title>
+            <Text secondary>December 1 to 10, compared with the same days in November.</Text>
+          </Col>
+          <SegmentedControl aria-label="Period" defaultValue="month">
+            <SegmentedControlItem value="week">Week</SegmentedControlItem>
+            <SegmentedControlItem value="month">Month</SegmentedControlItem>
+            <SegmentedControlItem value="quarter">Quarter</SegmentedControlItem>
+          </SegmentedControl>
+        </Row>
+
+        <Grid4 className="max-tablet:grid-cols-2">
+          {/* A number with its trend */}
           <Card>
             <Row justifyBetween>
-              <Title tag="h2">Recent activity</Title>
-              <Link href="/activity">View all</Link>
+              <Text sm secondary>Recurring revenue</Text>
+              <IconButton xs ghost secondary aria-label="More about recurring revenue"><MoreIcon /></IconButton>
             </Row>
-            <Col noGap>
-              {feed.map((f) => (
-                <Row key={f.href} justifyBetween borderT paddingY>
-                  <Row sm className="min-w-0">
-                    <Avatar sm name={f.who} alt="" />
-                    <Text sm>
-                      <Text tag="span" sm fontSemibold>{f.who}</Text> {f.did} <Link href={f.href}>{f.what}</Link> {f.to}
-                    </Text>
+            <Row sm itemsEnd flexWrap>
+              <Title tag="p" xl>$128,430</Title>
+              <Badge success><UpIcon /> 3.0%</Badge>
+            </Row>
+            <Area data={[98, 102, 101, 108, 112, 110, 118, 121, 124.6, 128.4]} />
+          </Card>
+
+          {/* Progress to a goal */}
+          <Card>
+            <Text sm secondary>New customers</Text>
+            <Row xs itemsEnd>
+              <Title tag="p" xl>86</Title>
+              <Text sm secondary className="pb-0.5">of 120 goal</Text>
+            </Row>
+            <Progress sm accent value={72} aria-label="New customers, 72% of the goal" />
+            <Row justifyBetween>
+              <Text xs tertiary>34 to go</Text>
+              <Text xs tertiary>21 days left</Text>
+            </Row>
+          </Card>
+
+          {/* Daily bars */}
+          <Card>
+            <Row justifyBetween>
+              <Text sm secondary>Trials started</Text>
+              <Badge success><UpIcon /> 12%</Badge>
+            </Row>
+            <Title tag="p" xl>214</Title>
+            <Bars data={[24, 31, 28, 35, 22, 18, 36]} labels={["F", "S", "S", "M", "T", "W", "T"]} />
+          </Card>
+
+          {/* This period against the last one */}
+          <Card>
+            <Text sm secondary>Revenue per account</Text>
+            <Row sm itemsEnd flexWrap>
+              <Title tag="p" xl>$100.02</Title>
+              <Badge danger><DownIcon /> 1.1%</Badge>
+            </Row>
+            <Col xs>
+              <Row sm>
+                <Text xs secondary className="w-16">December</Text>
+                <span className="h-2 rounded-full" style={{ width: "56%", background: ACCENT }} />
+              </Row>
+              <Row sm>
+                <Text xs secondary className="w-16">November</Text>
+                <span className="h-2 rounded-full" style={{ width: "57%", background: tint(28) }} />
+              </Row>
+            </Col>
+            <Text xs tertiary>Down while Starter grew faster</Text>
+          </Card>
+        </Grid4>
+
+        <Grid3 className="max-tablet:grid-cols-1">
+          {/* A split of one number */}
+          <Card>
+            <Text sm secondary>Recurring revenue by plan</Text>
+            <Row gapXs pill overflowHidden className="h-2.5" role="img" aria-label="Enterprise 46%, Business 31%, Pro 17%, Starter 6%">
+              {plans.map((p) => <span key={p.name} className="h-full" style={{ width: `${p.share}%`, background: tint(p.tone) }} />)}
+            </Row>
+            <Grid2Legend />
+          </Card>
+
+          {/* A gauge */}
+          <Card>
+            <Row lg>
+              <Ring value={93} />
+              <Col xs noGap>
+                <Text sm secondary>Net revenue retention</Text>
+                <Title tag="p" xl>112%</Title>
+                <Text xs tertiary>93% of the way to 120% by June</Text>
+              </Col>
+            </Row>
+            <Grid4 divided>
+              {[["Q1", "104%"], ["Q2", "107%"], ["Q3", "109%"], ["Q4", "112%"]].map(([q, v]) => (
+                <Col key={q} noGap itemsCenter className="py-2">
+                  <Text xs tertiary>{q}</Text>
+                  <Text sm fontMedium>{v}</Text>
+                </Col>
+              ))}
+            </Grid4>
+          </Card>
+
+          {/* The biggest changes */}
+          <Card>
+            <Text sm secondary>Biggest changes this month</Text>
+            <Col noGap divided>
+              {movers.map((m) => (
+                <Row key={m.company} sm justifyBetween paddingY>
+                  <Row sm minW0>
+                    <Avatar xs src={face(m.avatar)} name={m.contact} />
+                    <Text sm fontMedium truncate>{m.company}</Text>
+                    <Text xs tertiary truncate>{m.note}</Text>
                   </Row>
-                  <Text xs tertiary whitespaceNowrap>{f.when}</Text>
+                  <Text sm fontMedium success={m.up} danger={!m.up} whitespaceNowrap>{m.change}</Text>
                 </Row>
               ))}
             </Col>
           </Card>
-        </Col>
-      </Container>
-    </Section>
+        </Grid3>
+
+        {/* Several small numbers in one card */}
+        <Card noPadding overflowHidden>
+          <Grid4 divided className="max-tablet:grid-cols-2">
+            {today.map((t) => (
+              <Col key={t.label} xs noGap className="p-5">
+                <Text sm secondary>{t.label} today</Text>
+                <Title tag="p" lg>{t.value}</Title>
+                <Text xs tertiary>{t.note}</Text>
+              </Col>
+            ))}
+          </Grid4>
+        </Card>
+      </Stack>
+    </Col>
+  );
+}
+
+function Grid2Legend() {
+  return (
+    <Col noGap divided>
+      {plans.map((p) => (
+        <Row key={p.name} sm justifyBetween className="py-1.5">
+          <Row sm>
+            <svg width="10" height="10" aria-hidden="true"><rect width="10" height="10" rx="3" style={{ fill: tint(p.tone) }} /></svg>
+            <Text sm>{p.name}</Text>
+          </Row>
+          <Text sm fontMedium>{p.share}%</Text>
+        </Row>
+      ))}
+    </Col>
   );
 }

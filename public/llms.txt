@@ -142,21 +142,21 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Sign-In block](https://vaneui.com/blocks/sign-in): One narrow card centered in the window, with the email and password form in one column.
 - [Sign-Up block](https://vaneui.com/blocks/sign-up): GitHub and SSO buttons, a divider, then the work email form, in one narrow card centered in the window.
 - [Onboarding Checklist block](https://vaneui.com/blocks/onboarding-checklist): A progress bar over five setup tasks with checkboxes and links, and a button that dismisses the card.
-- [App Shell block](https://vaneui.com/blocks/app-shell): A sticky header, a sidebar of navigation links and the page content, with a menu button in place of the sidebar on small screens.
-- [Sidebar With Workspace Switcher block](https://vaneui.com/blocks/sidebar-workspace): A workspace menu on top, links with counts, a projects group and the signed-in account at the bottom.
-- [Page Header block](https://vaneui.com/blocks/page-header): A breadcrumb, the page title with a status, a meta line, buttons with an overflow menu, and a row of tabs.
-- [Settings block](https://vaneui.com/blocks/settings): Section navigation beside a column of forms, with the sections turning into a row of tabs on small screens.
-- [Team Members block](https://vaneui.com/blocks/team-members): An invite form over a table of members with avatars, a role select, status and a menu of actions.
-- [Billing block](https://vaneui.com/blocks/billing): The current plan with usage bars, the payment method, and a table of invoices with downloads.
-- [List and Detail block](https://vaneui.com/blocks/list-detail): A message list beside the open message, split into two screens with a back button on small screens.
+- [App Shell block](https://vaneui.com/blocks/app-shell): A sticky header with the logo, a workspace menu, search, alerts and the account menu over a tab bar, around a page of saved reports with chart previews.
+- [Sidebar With Workspace Switcher block](https://vaneui.com/blocks/sidebar-workspace): A rail of workspaces beside the current workspace's nav: search, links with counts, favorites, a trial card and the account, next to an inbox.
+- [Page Header block](https://vaneui.com/blocks/page-header): A customer record header: breadcrumb, logo, name with status badges, details, actions with an overflow menu and tabs with counts, over four key numbers.
+- [Settings block](https://vaneui.com/blocks/settings): Grouped section links beside a profile form, email alert switches and a delete account card, with the sections as tabs on small screens.
+- [Team Members block](https://vaneui.com/blocks/team-members): Seat, invite and two-step numbers, an invite form with a role, a member table with avatars, role selects and actions, and pending invites.
+- [Billing block](https://vaneui.com/blocks/billing): The current plan with its price and usage bars, a payment card with billing details, and a table of invoices with status and downloads.
+- [List and Detail block](https://vaneui.com/blocks/list-detail): A support inbox: conversations with avatars, tags and unread marks beside a thread with notes, files, a reply box and the customer's details.
 - [Form With Sections block](https://vaneui.com/blocks/form-sections): A long form split into titled sections, each a card of fields with two per row, ending in a bar with the buttons.
 - [Field Add-Ons block](https://vaneui.com/blocks/field-addons): A search field with a shortcut, an address prefix, a price with its unit, a percent field and a key with a show button.
 - [Profile Form block](https://vaneui.com/blocks/profile): An avatar with change and remove buttons, first and last name, a username with an @ prefix and a bio.
 - [Revenue Dashboard block](https://vaneui.com/blocks/revenue-dashboard): A full app screen: a sidebar, stat cards with trend lines, a revenue chart beside a plan split, and a customer table.
-- [Dashboard block](https://vaneui.com/blocks/dashboard): A header with a period picker, a row of stat cards, a chart beside a short list, and an activity table.
-- [Stat Cards block](https://vaneui.com/blocks/stat-cards): Four numbers with change badges and trend lines under a period switch, then a list of recent activity.
-- [Data Table block](https://vaneui.com/blocks/data-table): An orders table with an export action, a filter toolbar and pagination, shown as one card per order on a phone.
-- [Activity Feed block](https://vaneui.com/blocks/activity-feed): Who did what and when, grouped by day, with a project filter and quoted comments.
+- [Dashboard block](https://vaneui.com/blocks/dashboard): A retention dashboard with an icon rail: four key numbers, a cohort grid, churn reasons as bars and a list of accounts at risk.
+- [Stat Cards block](https://vaneui.com/blocks/stat-cards): Eight ways to show a number: with a trend line, a goal, daily bars, a comparison, a split by plan, a ring gauge, top movers and a row of counts.
+- [Data Table block](https://vaneui.com/blocks/data-table): A subscriptions table with view tabs, search, filters, row selection with bulk actions, health bars and pagination, as one card per row on a phone.
+- [Activity Feed block](https://vaneui.com/blocks/activity-feed): A timeline grouped by day with avatars and event icons, a quoted comment, a plan change, a failed payment with actions, and a weekly summary beside it.
 - [Product Grid block](https://vaneui.com/blocks/product-grid): Eight products with a square shot, the name, the price, color swatches and a sale badge, under a sort menu.
 - [Product Page block](https://vaneui.com/blocks/product-page): A gallery with thumbnails beside the price, color and size choices, quantity and an Add to cart button.
 - [Shopping Cart block](https://vaneui.com/blocks/cart): Cart items with quantity and remove, beside an order summary with a promo code and the checkout button.

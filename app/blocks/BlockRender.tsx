@@ -13,7 +13,7 @@ import { Checkout } from './library/checkout';
 import { CookieConsent } from './library/cookie';
 import { CtaBand } from './library/cta-band';
 import { Dashboard } from './library/dashboard';
-import { Orders } from './library/data-table';
+import { Subscriptions } from './library/data-table';
 import { EmptyStates } from './library/empty-states';
 import { Faq } from './library/faq';
 import { FeaturesBento } from './library/features-bento';
@@ -83,7 +83,7 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'revenue-dashboard': () => <RevenueDashboard/>,
   'dashboard': () => <Dashboard/>,
   'stat-cards': () => <StatCards/>,
-  'data-table': () => <Orders/>,
+  'data-table': () => <Subscriptions/>,
   'activity-feed': () => <ActivityFeed/>,
   'product-grid': () => <ProductGrid/>,
   'product-page': () => <ProductPage/>,
