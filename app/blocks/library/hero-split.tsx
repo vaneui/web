@@ -55,7 +55,7 @@ export function HeroSplit() {
           <Col lg flex1 wFull className="min-w-0">
             <Col>
               <Text sm fontSemibold secondary>Sales analytics</Text>
-              <PageTitle className="text-balance">See every deal and every dollar on one screen</PageTitle>
+              <PageTitle lg className="text-balance">See every deal and every dollar on one screen</PageTitle>
               <Text lg secondary>Acme pulls your pipeline, invoices and payouts together, and updates the numbers as deals move.</Text>
             </Col>
             <Row mobileStack mobileWFull>

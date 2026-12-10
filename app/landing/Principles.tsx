@@ -243,7 +243,7 @@ function Tile({ n, feature, delay = 0 }: { n: string; feature: typeof FEATURES[n
       <Reveal delay={delay}>
         <Col>
           <Index n={n}/>
-          <Title sm trackingTight>{feature.title}</Title>
+          <Title lg trackingTight>{feature.title}</Title>
           <Text sm tertiary className="max-w-[44ch]">{feature.text}</Text>
         </Col>
       </Reveal>
@@ -271,7 +271,7 @@ export function Principles() {
             <Reveal>
               <Col>
                 <Index n="02.1"/>
-                <Title sm trackingTight>{f.props.title}</Title>
+                <Title lg trackingTight>{f.props.title}</Title>
                 <Text sm tertiary className="max-w-[40ch]">{f.props.text}</Text>
               </Col>
             </Reveal>
@@ -291,7 +291,7 @@ export function Principles() {
           <Reveal delay={50}>
             <Col>
               <Index n="02.2"/>
-              <Title sm trackingTight>{f.dark.title}</Title>
+              <Title lg trackingTight>{f.dark.title}</Title>
               <Text sm tertiary className="max-w-[44ch]">{f.dark.text}</Text>
             </Col>
           </Reveal>
@@ -310,7 +310,7 @@ export function Principles() {
             <Reveal delay={250} className="flex-1 min-w-0">
               <Col>
                 <Index n="02.6"/>
-                <Title sm trackingTight>{f.tailwind.title}</Title>
+                <Title lg trackingTight>{f.tailwind.title}</Title>
                 <Text sm tertiary className="max-w-[40ch]">{f.tailwind.text}</Text>
               </Col>
             </Reveal>

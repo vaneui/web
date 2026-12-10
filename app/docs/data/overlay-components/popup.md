@@ -5,7 +5,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/popup/Po
 since: 0.9.0
 ---
 
-Popup holds content that floats beside the element that opened it, and Menu and Tooltip are built on it. It renders a `<div>` with `role="dialog"` unless `role` says otherwise. For a short hover hint, use a [Tooltip](/docs/overlay-components/tooltip); for a dialog that blocks the page, use a [Modal](/docs/overlay-components/modal). Its surface defaults are `md`, `flex column`, `padding`, `gap`, `rounded`, `border`, `shadow`, `primary`, `outline`, `wFit` and `placeBottom`.
+Popup holds content that floats beside the element that opened it, and Menu and Tooltip are built on it. It renders a `<div>` with `role="dialog"` unless `role` says otherwise. For a short hover hint, use a [Tooltip](/docs/overlay-components/tooltip); for a dialog that blocks the page, use a [Modal](/docs/overlay-components/modal). Its surface defaults are `md`, `flex column`, `padding`, `gap`, `squircle`, `border`, `shadow`, `primary`, `outline`, `wFit` and `placeBottom`.
 
 > **Browser support:** Popup uses the CSS Anchor Positioning API (Chrome/Edge 129+, for the `span-*` alignment it relies on). Browsers without it (before Safari 26 and Firefox 147) get a small script that places the popup on open, on scroll and resize, and when the popup changes size. It puts the popup on the requested side, or the other one when it does not fit and that one has more room, and keeps it in the window and no taller than the room. This script is smaller from `@vaneui/ui` 1.8.6, and it no longer watches the whole page for layout changes that move the anchor without a scroll or a resize.
 
@@ -131,7 +131,7 @@ From `@vaneui/ui` 1.8.6, an open Popup sits in the browser's top layer, as a man
 
 ## Size, shape, variant and appearance
 
-Popup is `md`, `rounded`, `outline` and `primary` by default. Size drives the frame's padding, gap and radius together.
+Popup is `md`, `squircle`, `outline` and `primary` by default. Size drives the frame's padding, gap and radius together.
 
 ```tsx demo
 const xsRef = useRef<HTMLButtonElement>(null);

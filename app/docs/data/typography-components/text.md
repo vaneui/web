@@ -185,7 +185,7 @@ Control how long unbreakable strings behave when they would overflow the contain
 
 ## Letter spacing
 
-Control letter spacing with `trackingTighter`, `trackingTight`, `trackingNormal`, `trackingWide`, `trackingWider`, `trackingWidest`. Text defaults to a compact `-0.011em` tracking; `trackingNormal` resets it to `0`.
+Control letter spacing with `trackingTighter`, `trackingTight`, `trackingNormal`, `trackingWide`, `trackingWider`, `trackingWidest`. Text has no tracking by default (`0`), and the line height sits on a 4px grid (12/16, 14/20, 16/24, 18/28 and 20/28 from `xs` to `xl`).
 
 ```tsx demo
 <Col>

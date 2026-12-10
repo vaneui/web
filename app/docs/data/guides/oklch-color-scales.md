@@ -38,13 +38,13 @@ Each step gets a fixed lightness and a share of the brand color's chroma:
 
 The light end moves in smaller lightness steps than the middle: near white, a few points of lightness already separate two tints. Chroma peaks at 500 and 600 and tapers toward both ends: a tint with full chroma looks neon, and a dark step with full chroma glows against a dark page.
 
-The targets sit close to the palette VaneUI's default accent uses. Its rose steps run 96.9, 94.1, 89.2, 81, 71.2, 64.5, 58.6, 51.4, 45.5, 41 and 27.1% lightness.
+The targets sit close to the palette VaneUI's default accent uses. Its blue steps run 97, 93.2, 88.2, 80.9, 70.7, 62.3, 54.6, 48.8, 42.4, 37.9 and 28.2% lightness.
 
 Keep the hue fixed for most colors. Yellows and oranges are the exception: sRGB holds less chroma for them at every step below about 80% lightness, so their dark steps turn brown. Rotating the hue toward orange at the dark end helps. VaneUI's warning tokens use an amber ramp that does this, from hue 95.3 at step 50 to 45.6 at step 950.
 
 ## Keep every step inside the sRGB gamut
 
-OKLCH can describe colors a standard screen cannot show. How much chroma fits depends on both lightness and hue: at hue 262.9 (blue), sRGB holds a chroma of 0.014 at 97% lightness and 0.242 at 56%. A color past that limit is mapped by the browser, and an exported hex value clips it, so the shown color and the stored token disagree. Wide-gamut values appear in shipped palettes too: VaneUI's light filled accent, rose-600 at `oklch(58.6% 0.253 17.585)`, sits outside sRGB, whose limit at that lightness and hue is a chroma of 0.235.
+OKLCH can describe colors a standard screen cannot show. How much chroma fits depends on both lightness and hue: at hue 262.9 (blue), sRGB holds a chroma of 0.014 at 97% lightness and 0.242 at 56%. A color past that limit is mapped by the browser, and an exported hex value clips it, so the shown color and the stored token disagree. Wide-gamut values appear in shipped palettes too: a vivid rose-600 at `oklch(58.6% 0.253 17.585)` sits outside sRGB, whose limit at that lightness and hue is a chroma of 0.235.
 
 Lowering chroma at fixed lightness and hue keeps the step's place in the ramp. A binary search finds the highest chroma that fits, the same direction CSS Color 4 gamut mapping takes:
 
@@ -183,7 +183,7 @@ To apply the generated blue ramp, write the light steps on `:root` and the pairs
 }
 ```
 
-With this ramp, accent text measures 6.52:1 on white and 7.74:1 on VaneUI's gray-950 dark page, and white text measures 4.84:1 on the light fill and 6.52:1 on the dark one. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
+With this ramp, accent text measures 6.52:1 on white and 7.61:1 on VaneUI's neutral-950 dark page, and white text measures 4.84:1 on the light fill and 6.52:1 on the dark one. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
 
 ## Convert a hex brand color to OKLCH
 

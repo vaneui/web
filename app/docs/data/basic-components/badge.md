@@ -9,7 +9,7 @@ Badge adds a short label, such as an unread count, "Live" or "Pro", next to a ti
 
 ## Basic usage
 
-Badge highlights a short piece of information such as a count or status, and each `appearance` prop maps to a semantic color from the active theme. Badge defaults to `sm`, `secondary`, `outline`, `pill`, and `fontSemibold` in normal case. Add `uppercase` for a status-chip look.
+Badge highlights a short piece of information such as a count or status, and each `appearance` prop maps to a semantic color from the active theme. Badge defaults to `sm`, `secondary`, `outline`, `pill`, and `fontMedium` in normal case. A `secondary` outline Badge is ink text on a gray fill with no ring, and a status outline Badge is a tint with its text. Add `uppercase` for a status-chip look.
 
 ```tsx demo
 <Row flexWrap>
@@ -27,7 +27,7 @@ Badge highlights a short piece of information such as a count or status, and eac
 
 ## Sizes
 
-Badges come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The default has 12px text and is 20px tall. At every size the text is centered by the height of its capital letters. It sits in a `<span class="vane-text-run">`, which [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+Badges come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The heights are 16, 20, 24, 28 and 32px from `xs` to `xl`, so the default has 12px text and is 20px tall. At every size the text is centered by the height of its capital letters. It sits in a `<span class="vane-text-run">`, which [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
 
 ```tsx demo
 <Row flexWrap>
@@ -65,7 +65,7 @@ Badges can be styled as `filled`, `outline` (default), or `ghost`.
 
 ## Shapes
 
-Badges support different border radius styles: `rounded`, `pill` (default), and `sharp`.
+Badges support different border radius styles: `squircle`, `rounded`, `pill` (default), and `sharp`.
 
 ```tsx demo
 <Row flexWrap>

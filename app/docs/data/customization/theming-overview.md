@@ -165,7 +165,7 @@ A function with [direct access to the full theme](/docs/customization/theme-and-
   // Modify defaults
   theme.button.main.defaults = {
     ...theme.button.main.defaults,
-    fontSemibold: false, // clear the built-in weight, or it wins over fontBold
+    fontMedium: false, // clear the built-in weight, or it wins over fontBold
     fontBold: true,
   };
 

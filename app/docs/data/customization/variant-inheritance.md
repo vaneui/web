@@ -151,7 +151,7 @@ Size inheritance is separate. Only Link and Mark have `inheritSize: true` in the
 
 ### Code, Kbd: em-relative geometry
 
-[Code](/docs/basic-components/code) and Kbd use a different mechanism: their `.vane-code` / `.vane-kbd` rules override `--spacing` to `0.25em` locally, so the entire geometry pipeline (font-size, padding, border-radius, gap) resolves in em, proportional to the parent's font-size.
+[Code](/docs/basic-components/code) and Kbd use a different mechanism: their `.vane-code` / `.vane-kbd` rules override `--spacing` locally (`0.25em` on Code, `2/7em` on Kbd, which makes a `md` key 6/7 of the text around it), so the entire geometry pipeline (font-size, padding, border-radius, gap) resolves in em, proportional to the parent's font-size.
 
 ```tsx demo
 <Title lg>
@@ -162,7 +162,7 @@ Size inheritance is separate. Only Link and Mark have `inheritSize: true` in the
 - **Code** renders at 87.5% of Title's `lg` font-size (Code's default `md` ratio = 0.875×)
 - The size prop adjusts the ratio: `xs` = 0.625, `sm` = 0.75, `md` = 0.875 (default), `lg` = 1 (matches parent), `xl` = 1.125
 
-So inline Code feels right-sized in every context: body text at 14px / 16px, headings at 21px / 24px, hero displays at 42px / 48px.
+So inline Code feels right-sized in every context: in 14px or 16px body text, in an 18px or 20px heading, and in a 48px or 60px hero title.
 
 ### Opting out (Link, Mark)
 

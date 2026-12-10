@@ -54,7 +54,7 @@ Add these lines to your project's agent instructions, such as `CLAUDE.md`, `AGEN
 ```text
 - Style VaneUI components with boolean props: <Button danger lg filled>. Never pass variant, size or appearance strings.
 - Pass at most one value per category: one size, one appearance, one variant, one shape.
-- Leave out props that are already defaults. Button is already sm, primary, outline and rounded.
+- Leave out props that are already defaults. Button is already sm, primary, outline and squircle.
 - Wrap the app once in <ThemeProvider> at the root.
 - Prefer VaneUI props to Tailwind classes: fontBold, not className="font-bold".
 - Check prop names and defaults on vaneui.com/docs or with the @vaneui/mcp server before guessing.

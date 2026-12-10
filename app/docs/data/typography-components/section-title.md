@@ -17,7 +17,7 @@ SectionTitle renders an `<h2>` heading for major section headings. It defaults t
 
 ## Sizes
 
-Section titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
+Section titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On desktop they run 16, 18, 20, 30 and 36px, so `md` is 20px and `lg` and `xl` are hero sizes.
 
 ```tsx demo
 <Col>

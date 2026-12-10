@@ -15,7 +15,7 @@ Progress shows how much of a task is done, such as a file upload, an import or s
 <Progress value={40} aria-label="Upload"/>
 ```
 
-`md`, `primary`, `pill`, `transition` and `wFull` are defaults, so a bare `<Progress value={40}/>` is an 8px pill bar across the full width of its parent.
+`md`, `pill`, `transition` and `wFull` are defaults, so a bare `<Progress value={40}/>` is a 6px pill bar across the full width of its parent, with a blue (`accent`) fill.
 
 ## Setting the range with max
 
@@ -55,7 +55,7 @@ To pin the bar to the top of the window as a reading indicator, fix its position
 
 ## Sizes
 
-Size sets the bar height: 2, 4, 8, 12 and 16px from `xs` to `xl`, with `md` (8px) as the default. In a [Row](/docs/layout-components/row), `flex1` lets the bar take the space its label leaves.
+Size sets the bar height: 2, 4, 6, 8 and 12px from `xs` to `xl`, with `md` (6px) as the default. In a [Row](/docs/layout-components/row), `flex1` lets the bar take the space its label leaves.
 
 ```tsx demo
 <Col>
@@ -84,7 +84,7 @@ Size sets the bar height: 2, 4, 8, 12 and 16px from `xs` to `xl`, with `md` (8px
 
 ## Appearances
 
-The fill is a filled bar in the appearance color, and the track stays neutral whatever the appearance. With the default `primary`, the fill is near-black in light mode and near-white in dark mode.
+The fill is a filled bar in the appearance color, and the track stays neutral whatever the appearance. Without an appearance, the fill is the blue `accent`. Set `primary` for the near-black ink fill in light mode (near-white in dark mode).
 
 ```tsx demo
 <Col>
@@ -101,7 +101,7 @@ The fill is a filled bar in the appearance color, and the track stays neutral wh
 
 ## Shapes
 
-`pill` is the default. `rounded` and `sharp` square the ends off, and the fill follows the shape of the track.
+`pill` is the default. `squircle`, `rounded` and `sharp` square the ends off, and the fill follows the shape of the track.
 
 ```tsx demo
 <Col>

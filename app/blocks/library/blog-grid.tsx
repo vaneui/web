@@ -37,7 +37,7 @@ export function BlogGrid() {
         <Col xl>
           <Row justifyBetween itemsEnd flexWrap>
             <Col xs>
-              <SectionTitle>From the blog</SectionTitle>
+              <SectionTitle xl>From the blog</SectionTitle>
               <Text secondary>Guides, product news and stories from teams that use Acme.</Text>
             </Col>
             <Button href="/blog">All posts</Button>

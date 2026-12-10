@@ -39,22 +39,22 @@ function contrast(a: string, b: string): number {
 contrast('#2563eb', '#ffffff'); // 5.168...
 ```
 
-An OKLCH color needs converting to sRGB first. `oklchToLinearSrgb` from [OKLCH Color Scales for UI Themes](/docs/guides/oklch-color-scales) returns linear channels, so a color inside the gamut goes straight to step 3. A color outside the gamut has to be brought inside first, and the method changes the result: VaneUI's light filled accent, rose-600, gives white text 4.52:1 when clipped to sRGB and 4.71:1 when its chroma is reduced instead. Unless noted, the ratios on this page come from colors clipped to sRGB, truncated to two decimals so a value shown as passing is never rounded up.
+An OKLCH color needs converting to sRGB first. `oklchToLinearSrgb` from [OKLCH Color Scales for UI Themes](/docs/guides/oklch-color-scales) returns linear channels, so a color inside the gamut goes straight to step 3. A color outside the gamut has to be brought inside first, and the method changes the result: a vivid rose-600 gives white text 4.52:1 when clipped to sRGB and 4.71:1 when its chroma is reduced instead. Unless noted, the ratios on this page come from colors clipped to sRGB, truncated to two decimals so a value shown as passing is never rounded up.
 
 OKLCH lightness is not WCAG luminance. The 600 steps of three ramps built with the OKLCH guide's code, from `#2563eb`, `#f5b700` and `#14b8a6`, all sit at 56% lightness. They give white text 4.84:1, 4.72:1 and 4.42:1, so the teal fails although all three look equally light.
 
 ## Why each color scheme needs its own check
 
-A `light-dark()` token holds two colors, and in dark mode the text and the surface under it both change. A pairing that passes in one scheme says nothing about the other. Rose-700 text measures 6.03:1 on white, but on VaneUI's gray-950 dark page it measures 3.33:1. That is why `--color-text-accent` moves to rose-400 in dark mode.
+A `light-dark()` token holds two colors, and in dark mode the text and the surface under it both change. A pairing that passes in one scheme says nothing about the other. Blue-700 text measures 6.83:1 on white, but on VaneUI's neutral-950 dark page it measures 2.89:1. That is why `--color-text-accent` moves to blue-400 in dark mode.
 
 VaneUI's accent pairs, checked per scheme:
 
 | Pairing | Light | Dark |
 |---------|-------|------|
-| `--color-text-accent` on `--color-bg-primary` | 6.03:1 (rose-700 on white) | 7.03:1 (rose-400 on gray-950) |
-| `--color-text-accent` on `--color-bg-accent` | 5.49:1 (rose-700 on rose-50) | 5.48:1 (rose-400 on rose-950) |
-| `--color-text-filled-accent` on `--color-bg-filled-accent` | 4.52:1 (white on rose-600) | 6.03:1 (white on rose-700) |
-| `--color-focus-accent` against `--color-bg-primary` | 4.52:1 (rose-600 on white) | 7.03:1 (rose-400 on gray-950) |
+| `--color-text-accent` on `--color-bg-primary` | 6.83:1 (blue-700 on white) | 7.50:1 (blue-400 on neutral-950) |
+| `--color-text-accent` on `--color-bg-accent` | 6.27:1 (blue-700 on blue-50) | 5.60:1 (blue-400 on blue-950) |
+| `--color-text-filled-accent` on `--color-bg-filled-accent` | 5.24:1 (white on blue-600) | 6.83:1 (white on blue-700) |
+| `--color-focus-accent` against `--color-bg-primary` | 5.24:1 (blue-600 on white) | 7.50:1 (blue-400 on neutral-950) |
 
 Check each state as well. A hover or pressed background sits under the same text, so the text needs its minimum against every background a control can show. The [Dark Mode](/docs/customization/dark-mode) page describes which token groups switch between schemes.
 
@@ -112,7 +112,7 @@ Filled buttons of each appearance in both schemes, with their default text token
 
 The formula fixes where white stops working. White text reaches 4.5:1 on a fill whose luminance is 0.183 or less, and black text on a fill of 0.175 or more, so every fill passes with one of the two. A dark gray is a different case: gray-900 text (luminance 0.009) needs a fill of 0.216 or more. A fill between 0.183 and 0.216 passes with neither white nor gray-900. Move the fill out of that band, or use a darker text color such as gray-950, which passes from 0.185.
 
-VaneUI's filled text tokens follow the same rule: each is the lightest text that keeps 4.5:1 on its fill. That gives white on the primary, accent and danger fills, gray-50 on tertiary, and a 100-level tint on the others, such as emerald-100 on emerald-700 (4.72:1) and amber-100 on amber-700 (4.51:1).
+VaneUI's filled text tokens follow the same rule: each is the lightest text that keeps 4.5:1 on its fill. That gives near-white (neutral-50) on the ink primary fill and on the secondary and tertiary fills, white on the accent and danger fills, and a 100-level tint on the others, such as emerald-100 on emerald-700 (4.72:1) and amber-100 on amber-700 (4.51:1).
 
 A light brand color reverses the choice. A yellow fill, `#facc15`, gives white text 1.53:1 and gray-900 text 11.58:1. To use it as the accent fill, set the fill steps in both schemes and switch the filled text to dark gray:
 
@@ -137,6 +137,6 @@ A light brand color reverses the choice. A yellow fill, `#facc15`, gives white t
 }
 ```
 
-Gray-900 text keeps 9.25:1 on the hover step and 6.04:1 on the pressed step. `--color-text-filled-accent` needs only the `:root` rule, because VaneUI keeps it out of the dark scheme pairs. The focus ring needs its own pair: the yellow measures 1.53:1 against a white page, under the 3:1 a focus indicator needs, while `#a16207` measures 4.92:1. On the gray-950 dark page the yellow itself measures 13.14:1. The props a filled [Button](/docs/basic-components/button) takes are listed on its page.
+Gray-900 text keeps 9.25:1 on the hover step and 6.04:1 on the pressed step. `--color-text-filled-accent` needs only the `:root` rule, because VaneUI keeps it out of the dark scheme pairs. The focus ring needs its own pair: the yellow measures 1.53:1 against a white page, under the 3:1 a focus indicator needs, while `#a16207` measures 4.92:1. On VaneUI's neutral-950 dark page the yellow itself measures 12.92:1. The props a filled [Button](/docs/basic-components/button) takes are listed on its page.
 
 Paste any of the pairs above into the [contrast checker](/tools/contrast-checker) to read both schemes at once, and change a step there until both sides pass.

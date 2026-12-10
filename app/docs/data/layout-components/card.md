@@ -9,7 +9,7 @@ Use a Card for one self-contained unit of content, such as a product, a profile 
 
 ## Basic usage
 
-A card container with default styling. `md`, `primary`, `outline`, `rounded`, `border`, `padding`, `gap`, `flex`, and `column` are all defaults: no need to specify them.
+A card container with default styling. `md`, `primary`, `outline`, `squircle`, `border`, `padding`, `gap`, `flex`, and `column` are all defaults: no need to specify them. A `md` Card has a 16px gap between its children.
 
 ```tsx demo
 <Card>
@@ -163,12 +163,12 @@ The shadow props share one category with `shadow` and `noShadow`, so set one of 
 
 ## Shapes
 
-`rounded` is the default. Use `pill` for fully rounded corners or `sharp` for none.
+`squircle` is the default. Use `rounded` for plain round corners, `pill` for fully rounded corners or `sharp` for none.
 
 ```tsx demo
 <Row flexWrap>
   <Card>
-    <Title>Rounded</Title>
+    <Title>Squircle</Title>
     <Text>Default style</Text>
   </Card>
   <Card pill>

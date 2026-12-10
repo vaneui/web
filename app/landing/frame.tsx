@@ -100,7 +100,7 @@ export function SectionHead({ index, eyebrow, title, children }: {
         <Reveal>
           <Col lg>
             <Eyebrow index={index}>{eyebrow}</Eyebrow>
-            <SectionTitle trackingTight className="max-w-[16ch]">{title}</SectionTitle>
+            <SectionTitle xl trackingTight className="max-w-[16ch]">{title}</SectionTitle>
           </Col>
         </Reveal>
       </Stack>

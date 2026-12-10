@@ -45,7 +45,7 @@ export function Landing() {
         <Container itemsStretch>
           <Row tabletStack itemsStretch xl>
             <Col flex1 justifyCenter className="min-w-0">
-              <PageTitle className="text-balance">Ship the dashboard this week</PageTitle>
+              <PageTitle lg className="text-balance">Ship the dashboard this week</PageTitle>
               <Text lg secondary>Components that read like the design, so the first version is close to the final one.</Text>
               <Row mobileStack itemsStretch>
                 <Button href="/signup" filled md mobileWFull>Start free</Button>
@@ -61,7 +61,7 @@ export function Landing() {
         <Container itemsStretch>
           <Col lg>
             <Col xs>
-              <SectionTitle>What you get</SectionTitle>
+              <SectionTitle xl>What you get</SectionTitle>
               <Text secondary>Six things that save time on every screen.</Text>
             </Col>
             <Grid3>
@@ -80,7 +80,7 @@ export function Landing() {
         <Container itemsStretch>
           <Row justifyBetween mobileStack itemsStretch>
             <Col xs>
-              <SectionTitle>Start building today</SectionTitle>
+              <SectionTitle xl>Start building today</SectionTitle>
               <Text>Free for personal projects.</Text>
             </Col>
             <Button href="/signup" secondary filled md mobileWFull>Create an account</Button>

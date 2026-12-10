@@ -24,7 +24,7 @@ export function FeaturesGrid() {
       <Container itemsStretch>
         <Col xl>
           <Col className="max-w-2xl">
-            <SectionTitle className="text-balance">The tools your team uses every day, already connected</SectionTitle>
+            <SectionTitle xl className="text-balance">The tools your team uses every day, already connected</SectionTitle>
             <Text lg secondary>Plan the work, write it down and see how it is going, without switching apps.</Text>
           </Col>
           <Grid3 lg>

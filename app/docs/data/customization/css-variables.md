@@ -57,7 +57,7 @@ Replace `{appearance}` in variable names with one of:
 - `primary` - neutral/default styling (gray tones)
 - `secondary` - subtle styling (light gray)
 - `tertiary` - muted styling (darker gray)
-- `accent` - highlight color (rose)
+- `accent` - highlight color (blue, and the checked state of `Checkbox`, `Radio`, `Switch` and the `Progress` fill)
 - `success` - positive feedback (green)
 - `danger` - error/destructive (red)
 - `warning` - caution (amber)
@@ -79,11 +79,11 @@ Replace `{appearance}` in variable names with one of:
 - `--color-bg-filled-{appearance}` - background for filled variant
 - `--color-bg-filled-hover-{appearance}` - filled hover state
 - `--color-bg-filled-active-{appearance}` - filled active state
-- `--color-bg-raised` - the [dark-scheme surface](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) of a primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button`: gray-900, one step above the gray-950 page. It is set on `data-theme="dark"` elements only. Elsewhere these components take `--color-bg-primary`, so a light override of the page color still reaches them. Needs `@vaneui/ui` 1.8.2 or later.
+- `--color-bg-raised` - the [dark-scheme surface](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) of a primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button`: neutral-900, one step above the neutral-950 page. It is set on `data-theme="dark"` elements only. Elsewhere these components take `--color-bg-primary`, so a light override of the page color still reaches them. Needs `@vaneui/ui` 1.8.2 or later.
 
 ### Border colors
 - `--color-border-{appearance}` - border color for outline variant
-- `--color-border-form` - border color for unchecked `Checkbox`, `Radio`, and `Switch` controls. One step darker than the layout border (`gray-300` vs `gray-200`) so controls stay distinct on light surfaces. Kept off the appearance system, so secondary or tertiary `Card`, `Button`, and `Chip` keep their lighter border.
+- `--color-border-form` - border color for unchecked `Checkbox`, `Radio`, and `Switch` controls. One step darker than the layout border (`neutral-300` vs `neutral-200`) so controls stay distinct on light surfaces. Kept off the appearance system, so secondary or tertiary `Card`, `Button`, and `Chip` keep their lighter border.
 
 ### Focus ring colors
 - `--color-focus-{appearance}` - focus-visible outline color (used by all variants)
@@ -129,13 +129,15 @@ VaneUI defines base variables in the `@theme` block (in `tokens.css`) that contr
   --fs-base: calc(var(--spacing) * 0.5);  /* Font size base (0.125rem at default spacing) */
   --br-base: var(--spacing);               /* Border radius base */
   --br-scale: 1;                           /* Multiplies every corner radius */
-  --lh-base: 1.6;                          /* Line height base */
+  --lh-base: calc(20 / 14);                /* Line height base (20px on 14px text) */
+  --ls-base: 0em;                          /* Letter spacing base */
+  --squircle-scale: 2.4;                   /* Squircle corner = rounded radius × this */
 }
 ```
 
 ### Corner radius for the whole library
 
-Every corner radius in VaneUI is multiplied by `--br-scale`: the controls (Button, Input, Checkbox, Badge, Avatar and the others), whose corners follow their height, and the surfaces (Card, Modal, Img, Popup, Tooltip, Alert), whose corners follow `--br-base`. Set it once to make the whole library sharper or rounder. `pill` and `sharp` keep their shape at any value.
+Every corner radius in VaneUI is multiplied by `--br-scale`: the controls (Button, Input, Checkbox, Badge, Avatar and the others), whose corners follow their height, and the surfaces (Card, Modal, Img, Popup, Tooltip, Alert), whose corners follow `--br-base`. Set it once to make the whole library sharper or rounder. `pill` and `sharp` keep their shape at any value. The default shape `squircle` draws `corner-shape: squircle` at `--squircle-scale` (2.4) times the `rounded` radius where the browser supports it, and exactly the `rounded` radius elsewhere (Firefox, Safari before 27.3). Lower `--squircle-scale` for tighter squircles (1.8 reads as round as `rounded`). Before `@vaneui/ui` 1.10.0 the factor was a fixed 1.8.
 
 ```css
 :root {

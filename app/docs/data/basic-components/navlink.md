@@ -84,11 +84,11 @@ NavLinks default to `primary outline`. Use `filled` for solid backgrounds. Activ
 
 ## Shapes
 
-NavLink is `rounded` by default. `sharp` fits a full-bleed sidebar where the item runs to the panel edge; `pill` suits a horizontal nav.
+NavLink is `squircle` by default (`rounded` draws plain round corners). `sharp` fits a full-bleed sidebar where the item runs to the panel edge; `pill` suits a horizontal nav.
 
 ```tsx demo
 <Col className="w-72">
-  <NavLink href="#">Rounded, the default</NavLink>
+  <NavLink href="#">Squircle, the default</NavLink>
   <NavLink sharp href="#">Sharp</NavLink>
   <NavLink pill href="#">Pill</NavLink>
 </Col>
@@ -171,7 +171,7 @@ To mark the current item with a line as well as a tint, add `indicatorStart` or 
 </Row>
 ```
 
-The rail and the bottom bar sit on the edge of a `sharp` link. On a rounded, pill or squircle link (`rounded` is the default) the mark is a straight bar inside the link instead: `indicatorStart` draws a 3px accent bar half the link's height, 4px in from the start edge, and `indicatorBottom` a 2px bar under the label. Inactive rounded links draw no rail.
+The rail and the bottom bar sit on the edge of a `sharp` link. On a rounded, pill or squircle link (`squircle` is the default) the mark is a straight bar inside the link instead: `indicatorStart` draws a 3px accent bar half the link's height, 4px in from the start edge, and `indicatorBottom` a 2px bar under the label. Inactive rounded links draw no rail.
 
 ```tsx demo
 <Col noGap className="w-56">

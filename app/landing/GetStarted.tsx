@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Col, Row, Stack, Text, SectionTitle, Button } from '@vaneui/ui';
+import { Col, Row, Stack, Text, PageTitle, Button } from '@vaneui/ui';
 import { ArrowRight } from 'react-feather';
 import { INSTALL, PRODUCT } from './content';
 import { Reveal } from './Reveal';
@@ -17,10 +17,10 @@ export function GetStarted() {
           <Eyebrow index="05">Get started</Eyebrow>
         </Reveal>
         <Reveal delay={60}>
-          <SectionTitle lg textCenter trackingTighter>
+          <PageTitle lg tag="h2" textCenter trackingTighter>
             Build your next interface{' '}
             <Text tag="span" block wFull secondary inheritSize textCenter>with VaneUI</Text>
-          </SectionTitle>
+          </PageTitle>
         </Reveal>
         <Reveal delay={120}>
           <Text tertiary textCenter className="max-w-[48ch]">

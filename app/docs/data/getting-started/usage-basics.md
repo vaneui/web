@@ -75,7 +75,8 @@ Control border radius:
 ```tsx demo
 <Row flexWrap>
   <Button sharp>Sharp (no radius)</Button>
-  <Button>Rounded (default)</Button>
+  <Button>Squircle (default)</Button>
+  <Button rounded>Rounded</Button>
   <Button pill>Pill (fully rounded)</Button>
 </Row>
 ```
@@ -187,7 +188,7 @@ Display images with VaneUI styling using the [Img](/docs/layout-components/img) 
 </Row>
 ```
 
-`Img` supports shape props (`rounded`, `pill`, `sharp`), `border`, `shadow`, size props, and object-fit props (`objectCover`, `objectContain`, `objectFill`).
+`Img` supports shape props (`squircle` (default), `rounded`, `pill`, `sharp`), `border`, `shadow`, size props, and object-fit props (`objectCover`, `objectContain`, `objectFill`).
 
 ## Icons
 
@@ -204,7 +205,7 @@ Wrap any SVG with the [Icon](/docs/basic-components/icon) component to inherit t
 
 ### Icon container mode
 
-By default `Icon` renders as a bare glyph that inherits color from its parent. Adding any of `padding`, `border`, `insetRing`, `shadow`, or `filled` switches it into *container mode*: the icon gains a sized box that shape props (`rounded`, `pill`, `sharp`) can act on:
+By default `Icon` renders as a bare glyph that inherits color from its parent. Adding any of `padding`, `border`, `insetRing`, `shadow`, or `filled` switches it into *container mode*: the icon gains a sized box that shape props (`squircle`, `rounded`, `pill`, `sharp`) can act on:
 
 ```tsx demo
 <Row>

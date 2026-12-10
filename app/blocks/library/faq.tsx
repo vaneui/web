@@ -15,7 +15,7 @@ export function Faq() {
       <Container itemsStretch>
         <Row tabletStack itemsStart xl>
           <Col noShrink tabletWFull className="w-80">
-            <SectionTitle>Questions and answers</SectionTitle>
+            <SectionTitle xl>Questions and answers</SectionTitle>
             <Text secondary>
               Can&apos;t find what you need? <Link href="/support">Contact support</Link> and we reply within a day.
             </Text>

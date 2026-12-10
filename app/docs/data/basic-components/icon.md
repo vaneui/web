@@ -128,7 +128,7 @@ Shape props apply once the icon enters container mode (any of `padding`, `border
   </Col>
   <Col itemsCenter>
     <Icon padding primary filled><Star /></Icon>
-    <Text xs secondary>rounded</Text>
+    <Text xs secondary>squircle (default)</Text>
   </Col>
   <Col itemsCenter>
     <Icon padding primary filled pill><Star /></Icon>

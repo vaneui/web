@@ -29,7 +29,7 @@ Inside a custom property, the browser keeps `light-dark(a, b)` as written and re
 
 ```css
 @theme {
-  --color-text-accent: var(--color-rose-700);
+  --color-text-accent: var(--color-blue-700);
   --color-bg-primary: var(--color-white);
 }
 ```
@@ -40,8 +40,8 @@ Two rules set the scheme. `data-theme="dark"` sets `color-scheme: dark` and rais
 :root[data-theme="dark"],
 [data-theme="dark"],
 [data-theme="light"]:not(:root) {
-  --color-text-accent: light-dark(oklch(51.4% 0.222 16.935), oklch(71.2% 0.194 13.428)); /* rose-700 / rose-400 */
-  --color-bg-primary: light-dark(#fff, oklch(13% 0.028 261.692)); /* white / gray-950 */
+  --color-text-accent: light-dark(oklch(48.8% 0.243 264.376), oklch(70.7% 0.165 254.624)); /* blue-700 / blue-400 */
+  --color-bg-primary: light-dark(#fff, oklch(14.5% 0 0)); /* white / neutral-950 */
 }
 ```
 

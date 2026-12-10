@@ -87,7 +87,7 @@ export default async function BlockPage({ params }: BlockPageProps) {
 
         <Col>
           <Col sm>
-            <Title tag="h2">Copy the code</Title>
+            <Title xl tag="h2">Copy the code</Title>
             <Text sm tertiary>
               One file with one component and its sample data. It needs <Code>@vaneui/ui</Code> and its stylesheet,
               set up as in the <InlineLink href="/docs/getting-started/installation">installation guide</InlineLink>.

@@ -39,7 +39,7 @@ export function FeaturesBento() {
       <Container itemsStretch>
         <Col xl>
           <Col className="max-w-2xl">
-            <SectionTitle className="text-balance">One workspace for planning, tracking and shipping</SectionTitle>
+            <SectionTitle xl className="text-balance">One workspace for planning, tracking and shipping</SectionTitle>
             <Text lg secondary>Each tile shows the feature with the same components you build with.</Text>
           </Col>
           <Grid3>

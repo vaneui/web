@@ -32,13 +32,12 @@ interface MdHeadingProps {
 function CustomMdHeading({level, children, id}: MdHeadingProps) {
   const titleClasses = "after:content-['#'] after:invisible hover:after:visible after:ml-2 after:opacity-25";
 
-  // Markdown ## (level 2) → SectionTitle (h2), ### and below → Title (h3)
+  // Markdown ## (level 2) → Title xl as an h2, ### and below → Title (h3)
   // Level 1 is not expected in markdown body (page title is set by DocsPageContent)
-  if (level <= 2) {
-    const sizeProps = level === 1 ? {lg: true} : {md: true};
+  if (level === 1) {
     return (
       <SectionTitle
-        {...sizeProps}
+        lg
         className={titleClasses}
       >
         <Link href={`#${id}`} id={id}>
@@ -48,16 +47,20 @@ function CustomMdHeading({level, children, id}: MdHeadingProps) {
     );
   }
 
+  // A docs page steps 30px (page title), 24px (##), 20px (###), 18px and 16px
   let sizeProps = {};
   switch (level) {
+    case 2:
+      sizeProps = {xl: true, tag: 'h2'};
+      break;
     case 3:
-      sizeProps = {md: true};
+      sizeProps = {lg: true};
       break;
     case 4:
-      sizeProps = {sm: true};
+      sizeProps = {md: true};
       break;
     default:
-      sizeProps = {xs: true};
+      sizeProps = {sm: true};
   }
 
   return (

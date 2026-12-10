@@ -42,7 +42,7 @@ Initials get `role="img"` and the name as their `aria-label`, so the letters are
 
 ## Sizes
 
-Size sets the box, the corner radius and the initials together: 24, 32, 40, 48 and 64px from `xs` to `xl`, with `md` (40px) as the default.
+Size sets the box, the corner radius and the initials together: 20, 24, 32, 40 and 48px from `xs` to `xl`, with `md` (32px) as the default.
 
 ```tsx demo
 <Row>
@@ -56,7 +56,7 @@ Size sets the box, the corner radius and the initials together: 24, 32, 40, 48 a
 
 ## Appearances and variants
 
-The default is a neutral `secondary` `outline` circle with a thin edge. An appearance colors the initials and the icon, and `filled` paints the circle in the appearance color.
+The default is a flat gray `secondary` `outline` circle with no border. An appearance colors the initials and the icon, and `filled` paints the circle in the appearance color.
 
 ```tsx demo
 <Col>
@@ -79,7 +79,7 @@ The default is a neutral `secondary` `outline` circle with a thin edge. An appea
 
 ## Circle or square
 
-`pill` (a circle) is the default. `rounded` gives a square with corners a quarter of the size, which suits a team, a workspace or a company logo. `sharp` drops the corners.
+`pill` (a circle) is the default. `squircle` and `rounded` give a square with corners a quarter of the size (`squircle` is the smoother curve where the browser supports `corner-shape`), which suits a team, a workspace or a company logo. `sharp` drops the corners.
 
 ```tsx demo
 <Row>

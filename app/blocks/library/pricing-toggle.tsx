@@ -19,7 +19,7 @@ export function PricingToggle() {
         <Col lg>
           <Col itemsCenter>
             <Col xs itemsCenter>
-              <PageTitle textCenter>Pricing</PageTitle>
+              <PageTitle lg textCenter>Pricing</PageTitle>
               <Text secondary textCenter>Start free. Pay yearly and get two months for free.</Text>
             </Col>
             <Row sm flexWrap justifyCenter>

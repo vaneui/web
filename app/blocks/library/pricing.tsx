@@ -12,7 +12,7 @@ export function Pricing() {
       <Container itemsStretch>
         <Col lg>
           <Col xs itemsCenter textCenter>
-            <PageTitle>Pricing</PageTitle>
+            <PageTitle lg>Pricing</PageTitle>
             <Text secondary>Start free. Upgrade when you need more.</Text>
           </Col>
           <Row mobileStack itemsStretch>

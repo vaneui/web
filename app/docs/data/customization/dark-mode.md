@@ -2,7 +2,7 @@
 
 ## How the light-dark() color pairs resolve
 
-From `@vaneui/ui` 1.4.5, each scheme color is one [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark) pair of a light and a dark value, such as `--color-bg-primary: light-dark(#fff, oklch(13% 0.028 261.692))` (white and gray-950). The full list of pairs, covering text, background, hover, active, border, focus ring and overlay colors, is declared on every `data-theme="dark"` element and on every `data-theme="light"` element below `<html>`. The same rules set `color-scheme`, which picks the side of each pair:
+From `@vaneui/ui` 1.4.5, each scheme color is one [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark) pair of a light and a dark value, such as `--color-bg-primary: light-dark(#fff, oklch(14.5% 0 0))` (white and neutral-950). The full list of pairs, covering text, background, hover, active, border, focus ring and overlay colors, is declared on every `data-theme="dark"` element and on every `data-theme="light"` element below `<html>`. The same rules set `color-scheme`, which picks the side of each pair:
 
 | Attribute | `color-scheme` | Each pair resolves to |
 |-----------|----------------|-----------------------|
@@ -46,7 +46,7 @@ The wrapper `<div>` paints nothing on its own. Give the subtree a surface: a [Ca
 
 ## Raised surfaces in the dark scheme
 
-In the dark scheme a primary [Card](/docs/layout-components/card), [Modal](/docs/overlay-components/modal), `Popup`, Menu dropdown, open [Select](/docs/form-components/select) list and outline [Button](/docs/basic-components/button) paint `--color-bg-raised`: gray-900, one step lighter than the gray-950 page that `<Section primary>` paints. On a `secondary` panel, which is gray-900 too, they sit level with the panel and their border sets them apart. Fields keep `--color-bg-form`, the page color. The primary hover (gray-800) and pressed color (gray-700) sit above the raised step, so a hover shows on a Card and in a menu. Before 1.8.2 these surfaces painted the page color, and on a gray panel they looked sunken.
+In the dark scheme a primary [Card](/docs/layout-components/card), [Modal](/docs/overlay-components/modal), `Popup`, Menu dropdown, open [Select](/docs/form-components/select) list and outline [Button](/docs/basic-components/button) paint `--color-bg-raised`: neutral-900, one step lighter than the neutral-950 page that `<Section primary>` paints. On a `secondary` panel, which is neutral-900 too, they sit level with the panel and their border sets them apart. Fields keep `--color-bg-form`, the page color. The primary hover and pressed colors sit above the raised step, so a hover shows on a Card and in a menu. Before 1.8.2 these surfaces painted the page color, and on a gray panel they looked sunken.
 
 `--color-bg-raised` is declared on `data-theme="dark"` elements only. In the light scheme and in a `data-theme="light"` subtree it is unset, and the same components take `--color-bg-primary`, so a light override of the page color, a scoped one too, still reaches them. To change the dark step, declare it after the `@vaneui/ui` stylesheet:
 

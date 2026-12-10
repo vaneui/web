@@ -17,7 +17,7 @@ PageTitle renders a large `<h1>` heading for page titles. It defaults to `fontSe
 
 ## Sizes
 
-Page titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
+Page titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On desktop they run 20, 24, 30, 48 and 60px, so `md` is a 30px page heading and `lg` and `xl` are hero sizes.
 
 ```tsx demo
 <Col>

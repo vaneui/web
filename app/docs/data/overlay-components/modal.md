@@ -11,7 +11,7 @@ Use Modal when the user has to finish or dismiss a task before returning to the 
 
 A controlled modal opened by a Button. The Modal portals to `document.body`, traps focus inside the dialog while open, locks body scroll, and closes on overlay click or `Escape`. This one has no header, so `aria-label` gives the dialog its accessible name.
 
-Modal content defaults: `md`, `primary`, `outline`, `rounded`, `shadow`, `flex column`, `gap`, `wFull`, `overflowAuto`, `relative`, `noPadding` (sub-components own their own padding).
+Modal content defaults: `md`, `primary`, `outline`, `squircle`, `shadow`, `flex column`, `gap`, `wFull`, `overflowAuto`, `relative`, `noPadding` (sub-components own their own padding).
 
 ```tsx demo
 const [open, setOpen] = useState(false);
@@ -207,7 +207,7 @@ return (
 
 ## Shape, variant and appearance
 
-These apply to the modal panel, not the backdrop. Modal is `rounded`, `outline` and `primary` by default.
+These apply to the modal panel, not the backdrop. Modal is `squircle`, `outline` and `primary` by default.
 
 ```tsx demo
 const [shape, setShape] = useState('');

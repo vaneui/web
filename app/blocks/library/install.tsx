@@ -49,7 +49,7 @@ export function Install() {
       <Container itemsStretch>
         <Col xl>
           <Col className="max-w-2xl">
-            <SectionTitle>Install the SDK</SectionTitle>
+            <SectionTitle xl>Install the SDK</SectionTitle>
             <Text lg secondary>Add Acme to a JavaScript project in one command, then follow a guide.</Text>
           </Col>
           <Card className="max-w-2xl">

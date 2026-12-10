@@ -64,7 +64,7 @@ Code defaults to `outline` variant. Use `filled` for stronger visual emphasis.
 
 ## Shapes
 
-Code supports `rounded` (default), `pill`, and `sharp` border-radius styles.
+Code supports `squircle` (default), `rounded`, `pill`, and `sharp` border-radius styles.
 
 ```tsx demo
 <Row flexWrap>

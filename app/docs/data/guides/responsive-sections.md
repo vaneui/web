@@ -52,7 +52,7 @@ Section, Card, Stack, Container, Modal and Popup are padded surfaces with `respo
 | Card | 24px | 20px | 16px |
 | Stack | 16px | 12px | 8px |
 
-Section's gap follows the same curve, 32px, then 24px, then 16px. The headings scale too: a SectionTitle at `md` is 36px on desktop, 32px below 1024px and 28px below 768px. Row, Col and Grid default to `noPadding` and add no inset, so they never double the padding of the surface around them.
+Section's gap follows the same curve, 32px, then 24px, then 16px. The headings scale too: a SectionTitle at `md` is 20px on desktop and below 1024px, and 18px below 768px (`lg` is 30px, 28px and 24px). Row, Col and Grid default to `noPadding` and add no inset, so they never double the padding of the surface around them.
 
 The size prop moves the whole curve: `<Section lg>` pads 72px on desktop and 36px top and bottom below 1024px, while its side padding stops at 32px there and at 16px on phones.
 

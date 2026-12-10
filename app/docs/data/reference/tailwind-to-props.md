@@ -7,16 +7,16 @@ A row of badges that stacks on phones, written with classes and then with props:
 ```tsx
 // Classes
 <div className="flex flex-col md:flex-row items-stretch gap-6">
-  <span className="rounded-full border px-2 font-semibold uppercase">Active</span>
+  <span className="rounded-full border px-2 font-medium uppercase">Active</span>
 </div>
 
-// Props: Badge is already a pill and semibold
+// Props: Badge is already a pill and medium weight
 <Row mobileStack itemsStretch lg>
   <Badge uppercase>Active</Badge>
 </Row>
 ```
 
-Leave out the props that are already defaults. Row is `flex`, `row` and `itemsCenter` from the start, and Badge is `pill`, `fontSemibold` and `sm`, so writing them again changes nothing.
+Leave out the props that are already defaults. Row is `flex`, `row` and `itemsCenter` from the start, and Badge is `pill`, `fontMedium` and `sm`, so writing them again changes nothing.
 
 ## Layout: display, direction, position and overflow
 
@@ -261,7 +261,7 @@ The letter spacing props are on Text, the title components, Link and Blockquote.
 | `border-s` | `borderStart` | Flips under `dir="rtl"` |
 | `border-e` | `borderEnd` | Flips under `dir="rtl"` |
 | `border-0` | `noBorder` | |
-| `rounded-*` | `rounded` | Size-driven, the default shape |
+| `rounded-*` | `rounded` | Size-driven, plain round corners (`squircle` is the default shape) |
 | `rounded-full` | `pill` | |
 | `rounded-none` | `sharp` | |
 

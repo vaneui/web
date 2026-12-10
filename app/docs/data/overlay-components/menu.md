@@ -143,7 +143,7 @@ The props you set on `Menu` reach the dropdown frame, so the popup takes the sha
 
 ```tsx demo
 <Row flexWrap>
-  <Menu trigger={<Button>rounded, the default</Button>}>
+  <Menu trigger={<Button>squircle, the default</Button>}>
     <MenuItem>Edit</MenuItem>
     <MenuItem>Duplicate</MenuItem>
   </Menu>

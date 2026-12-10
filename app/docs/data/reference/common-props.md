@@ -407,16 +407,16 @@ Fixed width-to-height ratio. `Img`, `Card`, `Row`, `Col` and `Stack` take these 
 
 ## Shape
 
-Corner style, one value per component. `rounded` is the default on most components.
+Corner style, one value per component. `squircle` is the default on most components.
 
 | Prop | Description |
 |------|-------------|
 | `rounded` | Rounded corners, scaled by the size prop |
 | `pill` | Fully rounded corners |
 | `sharp` | No corner radius |
-| `squircle` | Smooth squircle corners at 1.8 times the `rounded` radius |
+| `squircle` | Smooth squircle corners at `--squircle-scale` (2.4) times the `rounded` radius, the default |
 
-`squircle` uses `corner-shape: squircle` where the browser supports it (Chrome 139, Safari 27.3). Elsewhere it looks exactly like `rounded`. `--br-scale` reaches it like the other shapes. `rounded` comes before `squircle` in the canonical order, so `<Button rounded squircle>` stays `rounded`. `squircle` needs `@vaneui/ui` 1.8.6 or later.
+`squircle` uses `corner-shape: squircle` where the browser supports it (Chrome 139, Safari 27.3). Elsewhere it looks exactly like `rounded`. `--br-scale` reaches it like the other shapes. `rounded` comes before `squircle` in the canonical order, so `<Button rounded squircle>` stays `rounded`. `squircle` needs `@vaneui/ui` 1.8.6 or later, and is the default shape from 1.10.0 (before that, 1.8.6 to 1.9, `rounded` was the default and the factor a fixed 1.8).
 
 ## Glide
 

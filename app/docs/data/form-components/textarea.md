@@ -52,7 +52,7 @@ Textarea is `outline` by default. Use `filled` for a solid background, and the a
 
 ```tsx demo
 <Col>
-  <Textarea rows={2} placeholder="Rounded, the default"/>
+  <Textarea rows={2} placeholder="Squircle, the default"/>
   <Textarea sharp rows={2} placeholder="Sharp"/>
   <Textarea pill rows={2} placeholder="Pill"/>
 </Col>

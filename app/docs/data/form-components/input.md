@@ -9,7 +9,7 @@ Input takes a single-line value, such as a name, an email address or a search qu
 
 ## Basic usage
 
-Input renders a styled text field for entering text, numbers, and other data. It defaults to `sm`, `primary`, `outline`, and `rounded`, with `insetRing` and `focusVisible`. Input is `wFull` by default, so it spans its container. Constrain the width with a sized parent or `className="w-64"`.
+Input renders a styled text field for entering text, numbers, and other data. It defaults to `sm`, `primary`, `outline`, and `squircle`, with `insetRing` and `focusVisible`. A focused Input draws its border in the focus color with a 3px halo. Input is `wFull` by default, so it spans its container. Constrain the width with a sized parent or `className="w-64"`.
 
 ```tsx demo
 <Input placeholder="Enter text..." />
@@ -17,7 +17,7 @@ Input renders a styled text field for entering text, numbers, and other data. It
 
 ## Sizes
 
-Inputs come in different sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. At the same size an Input is as tall as a `Button` and has the same corner radius. Both default to `sm`, so a field and a button with no size prop line up. When you size one, give the other the same prop.
+Inputs come in different sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. At the same size an Input is as tall as a `Button` (24, 32, 36, 40 and 48px from `xs` to `xl`) and has the same corner radius. Both default to `sm`, so a field and a button with no size prop line up. When you size one, give the other the same prop.
 
 ```tsx demo
 <Row>
@@ -57,11 +57,11 @@ Inputs are `outline` by default. Use `filled` for solid backgrounds.
 
 ## Shapes
 
-Inputs support border radius styles: `rounded` (default), `pill`, and `sharp`.
+Inputs support border radius styles: `squircle` (default), `rounded`, `pill`, and `sharp`.
 
 ```tsx demo
 <Row flexWrap>
-  <Input placeholder="Rounded (default)" />
+  <Input placeholder="Squircle (default)" />
   <Input pill placeholder="Pill shape" />
   <Input sharp placeholder="Sharp corners" />
 </Row>
@@ -184,12 +184,12 @@ The `<input>` stays the same node when a section appears or goes away, so the fi
 
 ## Customizing
 
-Set app-wide Input defaults with `ThemeProvider`'s `themeDefaults` and add a focus-ring colour with `extraClasses`:
+Set app-wide Input defaults with `ThemeProvider`'s `themeDefaults` and set the focus colour (the border and halo of a focused field) with `extraClasses`:
 
 ```tsx demo
 <ThemeProvider
   themeDefaults={{ input: { lg: true, filled: true } }}
-  extraClasses={{ input: { primary: 'focus:ring-2 focus:ring-blue-500/40' } }}
+  extraClasses={{ input: { primary: '[--focus-color:#7c3aed]' } }}
 >
   <Input placeholder="Email" />
 </ThemeProvider>

@@ -34,7 +34,7 @@ export function BlockFacts({ components, adapts }: { components: ComponentLink[]
   return (
     <Grid3 divided className="max-tablet:grid-cols-1">
       <Stack xl flexNoWrap primary>
-        <Title sm tag="h2">Components in this block</Title>
+        <Title lg tag="h2">Components in this block</Title>
         <Row xs flexWrap tag="ul">
           {components.map(c => (
             <li key={c.name}>
@@ -47,7 +47,7 @@ export function BlockFacts({ components, adapts }: { components: ComponentLink[]
       </Stack>
 
       <Stack xl flexNoWrap primary>
-        <Title sm tag="h2">How it adapts</Title>
+        <Title lg tag="h2">How it adapts</Title>
         <List sm>
           {adapts.map(line => <ListItem key={line}>{line}</ListItem>)}
         </List>
@@ -57,7 +57,7 @@ export function BlockFacts({ components, adapts }: { components: ComponentLink[]
       </Stack>
 
       <Stack xl flexNoWrap primary>
-        <Title sm tag="h2">Adapt it with your coding agent</Title>
+        <Title lg tag="h2">Adapt it with your coding agent</Title>
         <Text sm tertiary>
           Add the VaneUI MCP server, and your agent reads the component docs and prop tables while it changes the
           block: the copy, the sample data or the layout.

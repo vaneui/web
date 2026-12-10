@@ -68,7 +68,7 @@ export function HeroCentered() {
       <Container xl>
         <Col lg itemsCenter className="max-w-3xl">
           <Badge href="/changelog">New: shared workspaces <ArrowRight /></Badge>
-          <PageTitle textCenter className="text-balance">Plan, track and ship your team&apos;s work in one place</PageTitle>
+          <PageTitle lg textCenter className="text-balance">Plan, track and ship your team&apos;s work in one place</PageTitle>
           <Text lg secondary textCenter className="text-balance">
             Acme keeps projects, docs and decisions together, so nobody has to ask where things stand.
           </Text>

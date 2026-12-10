@@ -34,13 +34,13 @@ Always pass a descriptive `alt` attribute. Use an empty `alt=""` for decorative 
 
 ## Shapes
 
-Control border radius with `rounded` (default), `pill` (great for avatars), and `sharp`.
+Control border radius with `squircle` (default), `rounded`, `pill` (great for avatars), and `sharp`.
 
 ```tsx demo
 <Row flexWrap>
   <Col itemsCenter>
-    <Img src={placeholderSrc} alt="Rounded image" />
-    <Text sm secondary>rounded (default)</Text>
+    <Img src={placeholderSrc} alt="Squircle image" />
+    <Text sm secondary>squircle (default)</Text>
   </Col>
   <Col itemsCenter>
     <Img pill src={avatarSrc} alt="Avatar" />

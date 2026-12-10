@@ -13,7 +13,7 @@ export function StatsBand() {
       <Container itemsStretch>
         <Col xl>
           <Col className="max-w-2xl">
-            <SectionTitle className="text-balance">Teams of every size run on Acme</SectionTitle>
+            <SectionTitle xl className="text-balance">Teams of every size run on Acme</SectionTitle>
             <Text lg secondary>From five-person startups to companies with offices in a dozen countries.</Text>
           </Col>
           <Grid4 lg className="max-tablet:grid-cols-2">

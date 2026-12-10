@@ -27,7 +27,7 @@ Button triggers an action when the user clicks it; each `appearance` prop maps t
 
 ## Sizes
 
-Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables.
+Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. The heights are 24, 32, 36, 40 and 48px from `xs` to `xl`, shared with Input, Select and the SegmentedControl track, and the text is 14px up to `lg` and 16px at `xl`.
 
 ```tsx demo
 <Row flexWrap>
@@ -65,7 +65,7 @@ Buttons can be styled as `filled`, `outline` (default), or `ghost`.
 
 ## Shapes
 
-Button supports three border-radius styles: `rounded` (default), `pill`, and `sharp`.
+Button supports four shapes: `squircle` (default, a smooth corner that matches `rounded` in browsers without `corner-shape`), `rounded`, `pill`, and `sharp`.
 
 ```tsx demo
 <Row flexWrap>
@@ -104,7 +104,7 @@ The same size matrix paired with an inline icon.
 
 ## Font weights
 
-Buttons default to `fontSemibold`. Use any of the standard weight props to override.
+Buttons default to `fontMedium`. Use any of the standard weight props to override.
 
 ```tsx demo
 <Row flexWrap>

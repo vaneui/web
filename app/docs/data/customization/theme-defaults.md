@@ -306,31 +306,34 @@ VaneUI components come with sensible built-in defaults. Only set defaults that d
 
 **Built-in defaults you don't need to specify** (cite the component's `{component}Defaults.ts` file as the source of truth when in doubt). Components that tag-switch to `<a>` via `href` (Badge, Card, Chip, Code, Row, Col, Stack) also get `focusVisible: true` auto-injected when `href` is set. Opt out per-instance with `noFocusVisible`.
 
-- **Button**: `sm`, `primary`, `outline`, `rounded`, `fontSemibold`, `padding`, `gap`, `insetRing`, `focusVisible`, `cursorPointer`, `transition` (note: defaults to `sm`, not `md`; no `shadow`)
-- **Card**: `md`, `primary`, `outline`, `rounded`, `border`, `padding`, `gap`, `flex`, `column`
+- **Button**: `sm`, `primary`, `outline`, `squircle`, `fontMedium`, `padding`, `gap`, `insetRing`, `focusVisible`, `cursorPointer`, `transition` (note: defaults to `sm`, not `md`; no `shadow`)
+- **Card**: `md`, `primary`, `outline`, `squircle`, `border`, `padding`, `gap`, `flex`, `column`
 - **Row**: `md`, `row`, `flex`, `itemsCenter`, `gap`, `noPadding`, `noBorder`, `noInsetRing`, `outline`, `sharp`
 - **Col**: `md`, `column`, `flex`, `gap`, `noPadding`, `noBorder`, `noInsetRing`, `outline`, `sharp`
 - **Stack**: `md`, `flex`, `column`, `flexWrap`, `gap`, `padding`, `noBorder`, `noInsetRing`, `outline`, `sharp`
 - **Section**: `md`, `wFull`, `flex`, `column`, `itemsStart`, `gap`, `padding`, `noBorder`, `noInsetRing`, `noShadow`, `outline`, `sharp`, `responsiveSizing`
 - **Container**: `md`, `wFull`, `flex`, `column`, `itemsCenter`, `gap`, `noPadding`, `outline`, `sharp`
-- **Input**: `md`, `wFull`, `primary`, `outline`, `rounded`, `padding`, `insetRing`, `focusVisible`
+- **Input**: `sm`, `wFull`, `primary`, `outline`, `squircle`, `padding`, `insetRing`, `focusVisible`
 - **Label**: `sm`, `flex`, `column`, `itemsStart`, `gap`, `inheritAppearance` (not `primary`), `fontMedium` (stacked label above field; use `<Label row itemsCenter>` for inline controls like `Checkbox`)
-- **Badge**: `md`, `secondary` (not `primary`), `outline`, `pill`, `fontSemibold`
-- **Chip**: `md`, `secondary` (not `primary`), `outline`, `rounded`, `fontSans`
+- **Badge**: `sm`, `secondary` (not `primary`), `outline`, `pill`, `fontMedium`
+- **Chip**: `md`, `secondary` (not `primary`), `outline`, `squircle`, `fontSans`
+- **Checkbox**, **Radio**, **Switch**, **Progress** fill: `accent` (checked controls are blue, buttons stay ink)
+- **Alert**: `md`, `primary` (a neutral strip), `outline`, `squircle`
+- **Table**: `sm`, `primary`, `outline`
 - **Link**: `md`, `underline`, `fontSans`, `cursorPointer`, `inheritSize`, `wFit`, `focusVisible` (link color by default; no appearance or variant default)
-- **NavLink**: `sm`, `primary`, `outline`, `rounded`, `wFull`, `textLeft`, `focusVisible`
-- **MenuItem**: `sm`, `primary`, `outline`, `rounded`, `wFull`, `textLeft`, `focusVisible`
+- **NavLink**: `sm`, `primary`, `outline`, `squircle`, `wFull`, `textLeft`, `focusVisible`
+- **MenuItem**: `sm`, `primary`, `outline`, `squircle`, `wFull`, `textLeft`, `focusVisible`
 - **Typography** (`Text`, `Title`, `SectionTitle`, `PageTitle`, `Blockquote`): `md`, `inheritAppearance` (not `primary`), `outline`
-- **Icon**: `md`, `inlineFlex`, `itemsCenter`, `justifyCenter`, `outline`, `rounded`, `noPadding`, `noBorder`, `noInsetRing`, `noShadow`, `noShrink`, `noTransition`, `wFit`
-- **Modal** content: `md`, `wFull`, `flex`, `column`, `rounded`, `shadow`, `primary`, `outline`
-- **Popup**: `md`, `flex`, `column`, `padding`, `gap`, `rounded`, `shadow`, `border`, `primary`, `outline`
+- **Icon**: `md`, `inlineFlex`, `itemsCenter`, `justifyCenter`, `outline`, `squircle`, `noPadding`, `noBorder`, `noInsetRing`, `noShadow`, `noShrink`, `noTransition`, `wFit`
+- **Modal** content: `md`, `wFull`, `flex`, `column`, `squircle`, `shadow`, `primary`, `outline`
+- **Popup**: `md`, `flex`, `column`, `padding`, `gap`, `squircle`, `shadow`, `border`, `primary`, `outline`
 
 ```tsx
 // Unnecessary - these are already the defaults
 <ThemeProvider themeDefaults={{
   stack: { gap: true },                 // gap is already true
   button: { main: { primary: true } },  // primary is already true
-  card: { main: { rounded: true } },    // rounded is already true
+  card: { main: { squircle: true } },   // squircle is already true
 }}>
 
 // Better - only specify what you're changing
@@ -339,6 +342,8 @@ VaneUI components come with sensible built-in defaults. Only set defaults that d
   card: { main: { lg: true } },         // change from md to lg
 }}>
 ```
+
+To keep the look of `@vaneui/ui` 1.9 and earlier, clear the new default and set the old one: `{ button: { main: { squircle: false, rounded: true } } }` for round corners, `{ button: { main: { fontMedium: false, fontSemibold: true } } }` and `{ badge: { fontMedium: false, fontSemibold: true } }` for semibold labels, and `{ checkbox: { input: { accent: false, primary: true }, wrapper: { accent: false, primary: true } } }` for ink checked controls (the same keys work for `radio` and `switch`). For the rose accent, set `--seed-accent: #f43f5e` on `:root`.
 
 ### Consistent defaults
 

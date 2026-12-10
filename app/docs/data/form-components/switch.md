@@ -34,12 +34,12 @@ A Switch inside a Label inherits the Label's size, so set it once.
 
 ## Appearances
 
-The appearance colours the track when the switch is on, and the focus ring.
+The appearance colours the track when the switch is on, and the focus ring. A Switch is blue (`accent`) by default. A filled Switch that is off is a gray track with a white knob, and the default `md` track is 32x18px.
 
 ```tsx demo
 <Row flexWrap>
-  <Label row itemsCenter><Switch defaultChecked/> primary (default)</Label>
-  <Label row itemsCenter accent><Switch accent defaultChecked/> accent</Label>
+  <Label row itemsCenter><Switch defaultChecked/> accent (default)</Label>
+  <Label row itemsCenter primary><Switch primary defaultChecked/> primary</Label>
   <Label row itemsCenter secondary><Switch secondary defaultChecked/> secondary</Label>
   <Label row itemsCenter tertiary><Switch tertiary defaultChecked/> tertiary</Label>
   <Label row itemsCenter success><Switch success defaultChecked/> success</Label>

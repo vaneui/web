@@ -114,7 +114,7 @@ Where the browser supports CSS anchor positioning (Safari 26, Firefox 147 and Ch
 
 ## Shapes
 
-`rounded` is the default. `pill` and `sharp` reach the track and the segments together.
+`squircle` is the default. `rounded`, `pill` and `sharp` reach the track and the segments together.
 
 ```tsx demo
 <Col>

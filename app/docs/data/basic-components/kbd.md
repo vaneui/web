@@ -5,11 +5,11 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/kbd/Kbd.
 since: 0.9.0
 ---
 
-Use Kbd for the keys a reader presses and [Code](/docs/basic-components/code) for inline source or literal values. Kbd renders the native `<kbd>` element, with a font one step smaller than Code at the same size. Its keycap edge comes from a bottom border twice as thick as the other three sides.
+Use Kbd for the keys a reader presses and [Code](/docs/basic-components/code) for inline source or literal values. Kbd renders the native `<kbd>` element, with a font one step smaller than Code at the same size. It is a flat gray key with no border.
 
 ## Basic usage
 
-Display keyboard keys with the `Kbd` component. Kbd defaults to a monospace font, a border, and `md` size.
+Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. In 14px UI text it is a 20px key with 12px text. `border` adds an edge and `fontMono` the monospace font.
 
 ```tsx demo
 <Row flexWrap>
@@ -71,7 +71,8 @@ Different color appearances for keyboard keys.
 
 ```tsx demo
 <Row itemsCenter flexWrap>
-  <Kbd>rounded, the default</Kbd>
+  <Kbd>squircle, the default</Kbd>
+  <Kbd rounded>rounded</Kbd>
   <Kbd sharp>sharp</Kbd>
   <Kbd pill>pill</Kbd>
 </Row>
@@ -79,7 +80,7 @@ Different color appearances for keyboard keys.
 
 ## Variants
 
-Kbd is `outline` by default, which is what gives it the raised key edge. `filled` trades that for a solid block.
+Kbd is `outline` by default, a flat gray key. `filled` paints a solid block.
 
 ```tsx demo
 <Row itemsCenter flexWrap>
@@ -116,7 +117,7 @@ Kbd elements blend naturally within text content.
 
 ## In heading context
 
-Kbd uses an em-based geometry pipeline: its font-size, padding, and border-radius all scale proportionally to the surrounding text. The same `<Kbd>` keeps its keycap look at body, subheading, section heading, and page title sizes.
+Kbd uses an em-based geometry pipeline: its font-size, padding, and border-radius all scale proportionally to the surrounding text. The same `<Kbd>` keeps its look at body, subheading, section heading, and page title sizes.
 
 ```tsx demo
 <Col>

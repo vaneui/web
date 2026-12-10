@@ -65,11 +65,12 @@ Chips can be styled as `filled`, `outline` (default), or `ghost`.
 
 ## Shapes
 
-Chips support three border-radius styles: `rounded` (default), `pill`, and `sharp`.
+Chips support four shapes: `squircle` (default), `rounded`, `pill`, and `sharp`.
 
 ```tsx demo
 <Row flexWrap>
-  <Chip>rounded</Chip>
+  <Chip>squircle</Chip>
+  <Chip rounded>rounded</Chip>
   <Chip pill>pill</Chip>
   <Chip sharp>sharp</Chip>
 </Row>
