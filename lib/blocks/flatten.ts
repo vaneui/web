@@ -165,14 +165,16 @@ export function flattenBlock(entry: string): string {
     }
   }
 
-  // Keep every statement of the blocks, and from the shared modules only what they reach
+  // Keep every statement of the blocks, and from the shared modules only what they reach. A name a
+  // block declares itself is its own, so a shared helper of the same name is not pulled in for it
   const kept = new Set(chunks.filter(c => !c.shared));
+  const ownNames = new Set([...kept].flatMap(c => c.declares));
   const needed = new Set<string>();
   const queue = [...kept];
   while (queue.length) {
     const chunk = queue.pop()!;
     for (const name of chunk.mentions) {
-      if (needed.has(name)) continue;
+      if (needed.has(name) || ownNames.has(name)) continue;
       needed.add(name);
       for (const candidate of chunks) {
         if (candidate.shared && !kept.has(candidate) && candidate.declares.includes(name)) {

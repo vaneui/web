@@ -3,17 +3,27 @@
 // The blocks as rendered on the site: the gallery thumbnails and the preview pages. A client
 // module, so the library files stay exactly as they are copied (event handlers and all).
 import React from 'react';
+import { AccountsAtRiskCard } from './library/accounts-at-risk';
 import { ActivityFeed } from './library/activity-feed';
+import { ActivityTimelineCard } from './library/activity-timeline';
 import { AiChat } from './library/ai-chat';
+import { AppHeader } from './library/app-header';
 import { AppShell } from './library/app-shell';
+import { AppSidebar } from './library/app-sidebar';
 import { Billing } from './library/billing';
 import { BlogGrid } from './library/blog-grid';
 import { Cart } from './library/cart';
 import { Checkout } from './library/checkout';
+import { ChurnReasonsCard } from './library/churn-reasons';
+import { CohortHeatmapCard } from './library/cohort-heatmap';
+import { ConversationList } from './library/conversation-list';
 import { CookieConsent } from './library/cookie';
 import { CtaBand } from './library/cta-band';
+import { CustomerTable } from './library/customer-table';
 import { Dashboard } from './library/dashboard';
 import { Subscriptions } from './library/data-table';
+import { DeleteAccountCard } from './library/delete-account';
+import { EmailAlertsCard } from './library/email-alerts';
 import { EmptyConnect } from './library/empty-connect';
 import { EmptyDone } from './library/empty-done';
 import { EmptyReports } from './library/empty-reports';
@@ -27,22 +37,39 @@ import { Footer } from './library/footer';
 import { FormSections } from './library/form-sections';
 import { HeroCentered } from './library/hero-centered';
 import { HeroSplit } from './library/hero-split';
+import { IconRail } from './library/icon-rail';
 import { Install } from './library/install';
+import { InvitePeopleCard } from './library/invite-people';
+import { InvoicesTable } from './library/invoices-table';
 import { Landing } from './library/landing';
 import { Inbox } from './library/list-detail';
 import { ProjectsLoading } from './library/loading';
 import { LogoCloud } from './library/logo-cloud';
+import { MembersTable } from './library/members-table';
+import { MessageThread } from './library/message-thread';
+import { MostActiveCard } from './library/most-active';
 import { Navbar } from './library/navbar';
 import { Newsletter } from './library/newsletter';
+import { NotificationListCard } from './library/notification-list';
 import { OnboardingChecklist } from './library/onboarding-checklist';
 import { PageHeader } from './library/page-header';
+import { PaymentMethodCard } from './library/payment-method';
+import { PendingInvitesCard } from './library/pending-invites';
+import { PlanBreakdownCard } from './library/plan-breakdown';
+import { PlanUsageCard } from './library/plan-usage';
 import { Pricing } from './library/pricing';
 import { PricingToggle } from './library/pricing-toggle';
 import { ProductGrid } from './library/product-grid';
 import { ProductPage } from './library/product-page';
 import { Profile } from './library/profile';
+import { ProfileSettingsCard } from './library/profile-settings';
+import { RecordHeader } from './library/record-header';
+import { ReplyBox } from './library/reply-box';
+import { ReportCard } from './library/report-card';
+import { RevenueChartCard } from './library/revenue-chart';
 import { RevenueDashboard } from './library/revenue-dashboard';
 import { SettingsPage } from './library/settings';
+import { SettingsNav } from './library/settings-nav';
 import { SidebarWorkspace } from './library/sidebar-workspace';
 import { SignIn } from './library/sign-in';
 import { SignUp } from './library/sign-up';
@@ -53,16 +80,22 @@ import { StatGaugeCard } from './library/stat-gauge';
 import { StatGoalCard } from './library/stat-goal';
 import { StatGroupCard } from './library/stat-group';
 import { StatMoversCard } from './library/stat-movers';
+import { StatSimpleCard } from './library/stat-simple';
+import { StatSparkCard } from './library/stat-spark';
 import { StatSplitCard } from './library/stat-split';
 import { StatTrendCard } from './library/stat-trend';
 import { StatsBand } from './library/stats-band';
 import { SuggestedPrompts } from './library/suggested-prompts';
 import { TeamMembers } from './library/team-members';
 import { Testimonial } from './library/testimonial';
+import { WeekSummaryCard } from './library/week-summary';
+import { WorkspaceSidebar } from './library/workspace-sidebar';
 
 const RENDER: Record<string, () => React.ReactElement> = {
   'landing': () => <Landing/>,
   'navbar': () => <Navbar/>,
+  'app-header': () => <AppHeader/>,
+  'record-header': () => <RecordHeader/>,
   'hero-centered': () => <HeroCentered/>,
   'hero-split': () => <HeroSplit/>,
   'logo-cloud': () => <LogoCloud/>,
@@ -90,9 +123,20 @@ const RENDER: Record<string, () => React.ReactElement> = {
   // With a message open, so the wide layout shows both panes and the narrow one shows the back button
   'list-detail': () => <Inbox selectedId="m1"/>,
   'form-sections': () => <FormSections/>,
+  'profile-settings': () => <ProfileSettingsCard/>,
+  'email-alerts': () => <EmailAlertsCard/>,
+  'delete-account': () => <DeleteAccountCard/>,
+  'invite-people': () => <InvitePeopleCard/>,
+  'pending-invites': () => <PendingInvitesCard/>,
   'field-addons': () => <FieldAddons/>,
   'profile': () => <Profile/>,
   'revenue-dashboard': () => <RevenueDashboard/>,
+  'app-sidebar': () => <AppSidebar/>,
+  'workspace-sidebar': () => <WorkspaceSidebar/>,
+  'conversation-list': () => <ConversationList selectedId="m1"/>,
+  'message-thread': () => <MessageThread/>,
+  'icon-rail': () => <IconRail/>,
+  'settings-nav': () => <SettingsNav/>,
   'dashboard': () => <Dashboard/>,
   'stat-cards': () => <StatCards/>,
   'stat-bars': () => <StatBarsCard/>,
@@ -103,7 +147,25 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'stat-movers': () => <StatMoversCard/>,
   'stat-split': () => <StatSplitCard/>,
   'stat-trend': () => <StatTrendCard/>,
+  'stat-spark': () => <StatSparkCard/>,
+  'stat-simple': () => <StatSimpleCard/>,
+  'week-summary': () => <WeekSummaryCard/>,
+  'most-active': () => <MostActiveCard/>,
+  'revenue-chart': () => <RevenueChartCard/>,
+  'plan-breakdown': () => <PlanBreakdownCard/>,
+  'plan-usage': () => <PlanUsageCard/>,
+  'payment-method': () => <PaymentMethodCard/>,
+  'cohort-heatmap': () => <CohortHeatmapCard/>,
+  'churn-reasons': () => <ChurnReasonsCard/>,
   'data-table': () => <Subscriptions/>,
+  'customer-table': () => <CustomerTable/>,
+  'accounts-at-risk': () => <AccountsAtRiskCard/>,
+  'invoices-table': () => <InvoicesTable/>,
+  'members-table': () => <MembersTable/>,
+  'activity-timeline': () => <ActivityTimelineCard/>,
+  'report-card': () => <ReportCard/>,
+  'notification-list': () => <NotificationListCard/>,
+  'reply-box': () => <ReplyBox/>,
   'activity-feed': () => <ActivityFeed/>,
   'product-grid': () => <ProductGrid/>,
   'product-page': () => <ProductPage/>,

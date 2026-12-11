@@ -53,6 +53,27 @@ export function MyCard() {
   assert.match(out, /export function MyCard\(\)/);
 });
 
+test('a block that declares a name of its own keeps it, and the shared one stays out', () => {
+  const dir = library({
+    '_shared.tsx': SHARED,
+    'card.tsx': `import { Card } from "@vaneui/ui";
+import { tint } from "./_shared";
+
+function Logo() {
+  return <svg aria-hidden="true" />;
+}
+
+export function MyCard() {
+  return <Card style={{ background: tint(10) }}><Logo /></Card>;
+}
+`,
+  });
+  const out = flattenBlock(join(dir, 'card.tsx'));
+  assert.equal(out.match(/function Logo\(\)/g)?.length, 1);
+  assert.match(out, /return <svg aria-hidden="true" \/>;/);
+  assert.doesNotMatch(out, /Row/);
+});
+
 test('a page inlines its parts without their exports and merges the imports', () => {
   const dir = library({
     '_shared.tsx': SHARED,
