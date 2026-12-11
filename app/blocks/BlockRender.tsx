@@ -10,6 +10,9 @@ import { AiChat } from './library/ai-chat';
 import { AppHeader } from './library/app-header';
 import { AppShell } from './library/app-shell';
 import { AppSidebar } from './library/app-sidebar';
+import { AreaChartCard } from './library/area-chart';
+import { BarChartCard } from './library/bar-chart';
+import { BarListCard } from './library/bar-list';
 import { Billing } from './library/billing';
 import { BlogGrid } from './library/blog-grid';
 import { Cart } from './library/cart';
@@ -25,6 +28,7 @@ import { CustomerTable } from './library/customer-table';
 import { Dashboard } from './library/dashboard';
 import { Subscriptions } from './library/data-table';
 import { DeleteAccountCard } from './library/delete-account';
+import { DonutChartCard } from './library/donut-chart';
 import { EmailAlertsCard } from './library/email-alerts';
 import { EmptyConnect } from './library/empty-connect';
 import { EmptyDone } from './library/empty-done';
@@ -36,8 +40,10 @@ import { FeaturesBento } from './library/features-bento';
 import { FeaturesGrid } from './library/features-grid';
 import { FieldAddons } from './library/field-addons';
 import { Footer } from './library/footer';
+import { ForecastChartCard } from './library/forecast-chart';
 import { FormSections } from './library/form-sections';
 import { FreeShipping } from './library/free-shipping';
+import { FunnelChartCard } from './library/funnel-chart';
 import { HeroCentered } from './library/hero-centered';
 import { HeroSplit } from './library/hero-split';
 import { IconRail } from './library/icon-rail';
@@ -45,6 +51,7 @@ import { Install } from './library/install';
 import { InvitePeopleCard } from './library/invite-people';
 import { InvoicesTable } from './library/invoices-table';
 import { Landing } from './library/landing';
+import { LineChartCard } from './library/line-chart';
 import { Inbox } from './library/list-detail';
 import { ProjectsLoading } from './library/loading';
 import { LogoCloud } from './library/logo-cloud';
@@ -81,6 +88,8 @@ import { SidebarWorkspace } from './library/sidebar-workspace';
 import { SignIn } from './library/sign-in';
 import { SignUp } from './library/sign-up';
 import { SignUpForm } from './library/sign-up-form';
+import { SparkListCard } from './library/spark-list';
+import { StackedBarChartCard } from './library/stacked-bar-chart';
 import { StarterPrompt } from './library/starter-prompt';
 import { StatBarsCard } from './library/stat-bars';
 import { StatCards } from './library/stat-cards';
@@ -94,6 +103,7 @@ import { StatSparkCard } from './library/stat-spark';
 import { StatSplitCard } from './library/stat-split';
 import { StatTrendCard } from './library/stat-trend';
 import { StatsBand } from './library/stats-band';
+import { StatusTrackerCard } from './library/status-tracker';
 import { SuggestedPrompts } from './library/suggested-prompts';
 import { TeamMembers } from './library/team-members';
 import { Testimonial } from './library/testimonial';
@@ -155,6 +165,7 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'stat-gauge': () => <StatGaugeCard/>,
   'stat-goal': () => <StatGoalCard/>,
   'stat-group': () => <StatGroupCard/>,
+  'spark-list': () => <SparkListCard/>,
   'what-moved': () => <WhatMoved/>,
   'stat-movers': () => <StatMoversCard/>,
   'stat-split': () => <StatSplitCard/>,
@@ -165,6 +176,14 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'most-active': () => <MostActiveCard/>,
   'revenue-chart': () => <RevenueChartCard/>,
   'mrr-by-plan': () => <MrrByPlan/>,
+  'area-chart': () => <AreaChartCard/>,
+  'line-chart': () => <LineChartCard/>,
+  'bar-chart': () => <BarChartCard/>,
+  'stacked-bar-chart': () => <StackedBarChartCard/>,
+  'donut-chart': () => <DonutChartCard/>,
+  'bar-list': () => <BarListCard/>,
+  'funnel-chart': () => <FunnelChartCard/>,
+  'forecast-chart': () => <ForecastChartCard/>,
   'plan-breakdown': () => <PlanBreakdownCard/>,
   'plan-usage': () => <PlanUsageCard/>,
   'payment-method': () => <PaymentMethodCard/>,
@@ -174,6 +193,7 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'customer-table': () => <CustomerTable/>,
   'accounts-at-risk': () => <AccountsAtRiskCard/>,
   'lost-accounts': () => <LostAccounts/>,
+  'status-tracker': () => <StatusTrackerCard/>,
   'invoices-table': () => <InvoicesTable/>,
   'members-table': () => <MembersTable/>,
   'activity-timeline': () => <ActivityTimelineCard/>,

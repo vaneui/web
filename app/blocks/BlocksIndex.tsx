@@ -29,10 +29,10 @@ export const BLOCK_INDEX_COPY: Record<'all' | BlockKind, { title: string; descri
     intro: 'The full-width parts of a page: navbars, heroes, features, pricing, FAQs, forms, tables and footers. Each one previews at 390, 768, 1024 and 1280px.',
   },
   card: {
-    title: 'Stat Cards and UI Cards for React + Tailwind CSS | VaneUI',
-    description: 'Cards built with VaneUI and Tailwind CSS v4: stat cards with trend lines, goals, bars and gauges, and empty states, shown at the widths they take in a grid.',
+    title: 'Chart, Stat and UI Cards for React + Tailwind CSS | VaneUI',
+    description: 'Cards built with VaneUI and Tailwind CSS v4: area, line, bar and donut charts, stat cards, forms, tables and empty states, at the widths they take in a grid.',
     heading: 'Cards',
-    intro: 'Boxes for a grid or a sidebar: stat cards with trend lines, goals, bars and gauges, and empty states. Each one previews at the widths a card takes in a layout, from 320 to 960px.',
+    intro: 'Boxes for a grid or a sidebar: charts, stat cards with trend lines and gauges, forms, tables and empty states. Each one previews at the widths a card takes in a layout, from 320 to 960px.',
   },
 };
 

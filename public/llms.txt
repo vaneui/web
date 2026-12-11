@@ -176,6 +176,14 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Most Active Card block](https://vaneui.com/blocks/most-active): The three most active people of the week, each with an avatar, a name and what they did: replies, shared reports or comments.
 - [Revenue Chart Card block](https://vaneui.com/blocks/revenue-chart): Revenue per month this year against a dashed line for last year, with the total, its change, a legend and a tooltip card.
 - [Change by Plan Card block](https://vaneui.com/blocks/mrr-by-plan): A change chart in rows: each plan with a bar to the left or right of zero, gains in the accent and losses in the danger colour, and the amount.
+- [Area Chart Card block](https://vaneui.com/blocks/area-chart): One number over time as a filled area: active customers with the change over the range and a 3, 6 or 12 month switch.
+- [Line Chart Card block](https://vaneui.com/blocks/line-chart): Three series over eight quarters in shades of the accent, a line at 100% and a legend that holds each series' latest value.
+- [Bar Chart Card block](https://vaneui.com/blocks/bar-chart): A bar per month with the best month in the accent, the rest in a tint, a dashed average line and the year's total with its change.
+- [Stacked Bar Chart Card block](https://vaneui.com/blocks/stacked-bar-chart): MRR movements as stacked bars around zero: new and expansion above, contraction and churn below, with the month's net change.
+- [Donut Chart Card block](https://vaneui.com/blocks/donut-chart): A donut of revenue by region with the total in its middle and a legend of each region's value and share.
+- [Bar List Card block](https://vaneui.com/blocks/bar-list): A ranked list with a bar behind each name: trials by source or by country, switched with a segmented control, and the total.
+- [Funnel Chart Card block](https://vaneui.com/blocks/funnel-chart): A trial funnel as bars: each step's count, its share of the first step, how many dropped and the step that loses the most.
+- [Forecast Chart Card block](https://vaneui.com/blocks/forecast-chart): Six months of measured MRR, then a dashed forecast inside a shaded range that widens with time, and the likely value in June.
 - [Plan Breakdown Card block](https://vaneui.com/blocks/plan-breakdown): Recurring revenue split by plan: the total, one segmented bar in shades of the accent, each plan's amount and share, and a report button.
 - [Plan Usage Card block](https://vaneui.com/blocks/plan-usage): The current plan with its price and renewal date, a usage bar for each limit (amber with a note when one runs low) and plan buttons.
 - [Payment Method Card block](https://vaneui.com/blocks/payment-method): The card on file drawn as a bank card in a gradient of the accent, with an update button and the billing email, company and VAT number.
@@ -184,6 +192,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Customer Table block](https://vaneui.com/blocks/customer-table): New and upgraded customers in a table card: search, row selection, avatars, plan, status badges, MRR, seat usage bars and actions.
 - [Accounts at Risk Card block](https://vaneui.com/blocks/accounts-at-risk): A list card of accounts at risk: avatar, company and the signal behind it, MRR, a risk badge, the owner and a playbook button.
 - [Lost Accounts Table Card block](https://vaneui.com/blocks/lost-accounts): A small table card of the accounts behind a drop: the account, the MRR it took with it and the reason it gave when it cancelled.
+- [Status Tracker Card block](https://vaneui.com/blocks/status-tracker): Sync status for three data sources as a bar per day for 60 days, green, amber or red, with each source's share of days on time.
 - [Invoices Table block](https://vaneui.com/blocks/invoices-table): Invoices in a table card: number, date, description, amount, a paid or refunded badge and a PDF download, with the year's total under it.
 - [Members Table block](https://vaneui.com/blocks/members-table): Team members in a table card: a role filter and search, avatars with a You badge, a role picker, two-step status and an actions menu.
 - [Activity Timeline Card block](https://vaneui.com/blocks/activity-timeline): A comment box over a timeline grouped by day: avatars and event icons on a line, a quoted comment, a plan change and a failed payment.
@@ -197,6 +206,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Ring Gauge Card block](https://vaneui.com/blocks/stat-gauge): Net revenue retention on a ring that fills toward a target, with the last four quarters in a row of cells under it.
 - [Top Movers Card block](https://vaneui.com/blocks/stat-movers): The three accounts that changed revenue most this month, each with an avatar, what changed and the amount in green or red.
 - [Grouped Stats Card block](https://vaneui.com/blocks/stat-group): Four small numbers for today in one card, split by lines: signups, upgrades, cancellations and refunds, each with a note.
+- [Spark List Card block](https://vaneui.com/blocks/spark-list): Five metrics in rows, each with its value, a small line of the last eight months and its change, red when the change hurts.
 - [What Moved Card block](https://vaneui.com/blocks/what-moved): Three numbers that changed since the last visit in one divided card, each with its change as a green or red badge with an arrow.
 - [Data Table block](https://vaneui.com/blocks/data-table): A subscriptions table with view tabs, search, filters, row selection with bulk actions, health bars and pagination, as one card per row on a phone.
 - [Activity Feed block](https://vaneui.com/blocks/activity-feed): A timeline grouped by day with avatars and event icons, a quoted comment, a plan change, a failed payment with actions, and a weekly summary beside it.

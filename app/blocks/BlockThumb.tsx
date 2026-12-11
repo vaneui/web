@@ -65,8 +65,9 @@ export function BlockThumb({ block }: { block: BlockMeta }) {
     <div inert className="pointer-events-none absolute top-0 left-0 origin-top-left select-none [&_.min-h-dvh]:min-h-full"
          style={{ width: fit.width, height: fit.height, transform: `scale(${fit.scale})` }}>
       {isCard ? (
-        <Col noGap itemsCenter justifyCenter className="size-full">
-          <div style={{ width: cardWidth }}><BlockRender slug={block.slug}/></div>
+        // Auto margins centre the card while it fits and keep its top in view when it is taller than the stage
+        <Col noGap itemsCenter paddingY className="size-full">
+          <div className="my-auto" style={{ width: cardWidth }}><BlockRender slug={block.slug}/></div>
         </Col>
       ) : (
         <BlockRender slug={block.slug}/>
