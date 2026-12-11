@@ -1,24 +1,5 @@
-import type { ReactNode } from "react";
 import { Button, Col, Container, Divider, IconButton, Kbd, Link, Menu, MenuItem, MenuLabel, NavLink, Row, Section, Text } from "@vaneui/ui";
-
-const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
-
-function Svg({ size = 16, children }: { size?: number; children: ReactNode }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {children}
-    </svg>
-  );
-}
-
-function Logo() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" style={{ flexShrink: 0 }}>
-      <rect width="28" height="28" rx="7" style={{ fill: ACCENT }} />
-      <path d="M8 18.5 L12 13.5 L15.5 16.5 L20 9.5" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+import { Logo, Svg } from "./_shared";
 
 const ChevronDown = () => <Svg size={14}><path d="m6 9 6 6 6-6" /></Svg>;
 const MenuIcon = () => <Svg size={18}><path d="M4 6h16M4 12h16M4 18h16" /></Svg>;

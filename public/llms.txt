@@ -122,7 +122,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 ## Optional
 
 - [Changelog](https://vaneui.com/docs/reference/changelog.md): Release notes for every @vaneui/ui version: added props and components, changes and fixes in the VaneUI React and Tailwind CSS library, newest first.
-- [Landing Page block](https://vaneui.com/blocks/landing): A whole product page: header, a hero over the product screenshot, customer logos, three features, a quote with four numbers, a dark call to action and a footer.
+- [Landing Page block](https://vaneui.com/blocks/landing): A whole product page built from the marketing sections: navbar, hero over the product screenshot, logos, features, numbers, quotes, a call to action and footer.
 - [Navbar block](https://vaneui.com/blocks/navbar): An announcement bar over the logo, a product menu with descriptions, page links, search, sign in and a trial button, all in one menu below 1024px.
 - [App Header block](https://vaneui.com/blocks/app-header): A sticky app header: logo, a workspace menu, search with a shortcut, notifications and an account menu over a row of tabs.
 - [Record Header block](https://vaneui.com/blocks/record-header): A customer record's header: breadcrumb, logo tile, name with status and plan badges, details, actions and tabs with counts.

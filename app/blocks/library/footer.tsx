@@ -1,24 +1,5 @@
-import type { ReactNode } from "react";
 import { Badge, Button, Col, Container, Divider, Grid4, IconButton, Input, Label, Link, Row, Section, Text } from "@vaneui/ui";
-
-const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
-
-function Svg({ children }: { children: ReactNode }) {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {children}
-    </svg>
-  );
-}
-
-function Logo() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" style={{ flexShrink: 0 }}>
-      <rect width="28" height="28" rx="7" style={{ fill: ACCENT }} />
-      <path d="M8 18.5 L12 13.5 L15.5 16.5 L20 9.5" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+import { Logo, Svg } from "./_shared";
 
 const columns = [
   { title: "Product", links: [["Dashboards", "/product/dashboards"], ["Churn alerts", "/product/alerts"], ["Forecasts", "/product/forecasts"], ["Board reports", "/product/reports"], ["Integrations", "/integrations"], ["Pricing", "/pricing"]] },
@@ -85,7 +66,7 @@ export function Footer() {
             </Row>
             <Row xs>
               {social.map((s) => (
-                <IconButton key={s.href} href={s.href} ghost secondary aria-label={s.label}><Svg>{s.icon}</Svg></IconButton>
+                <IconButton key={s.href} href={s.href} ghost secondary aria-label={s.label}><Svg size={18}>{s.icon}</Svg></IconButton>
               ))}
             </Row>
           </Row>

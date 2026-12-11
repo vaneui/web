@@ -68,15 +68,16 @@ export const BLOCKS: BlockMeta[] = [
   {
     slug: 'landing',
     name: 'Landing Page',
-    description: 'A whole product page: header, a hero over the product screenshot, customer logos, three features, a quote with four numbers, a dark call to action and a footer.',
+    description: 'A whole product page built from the marketing sections: navbar, hero over the product screenshot, logos, features, numbers, quotes, a call to action and footer.',
     category: 'Marketing',
     kind: 'page',
+    parts: ['navbar', 'hero-centered', 'logo-cloud', 'features-grid', 'stats-band', 'testimonial', 'cta-band', 'footer'],
     seoTitle: 'Landing Page Block for React + Tailwind CSS | VaneUI',
-    components: ['Section', 'Container', 'PageTitle', 'Img', 'Grid6', 'Grid3', 'Grid4', 'Card', 'Icon', 'AvatarGroup', 'Avatar', 'Badge', 'NavLink', 'Menu', 'MenuItem', 'IconButton', 'Button', 'Link', 'Divider', 'SectionTitle', 'Title', 'Text', 'Row', 'Col'],
+    components: ['Section', 'Container', 'PageTitle', 'Img', 'Grid6', 'Grid4', 'Grid3', 'Card', 'Icon', 'AvatarGroup', 'Avatar', 'Badge', 'NavLink', 'Menu', 'MenuItem', 'IconButton', 'Button', 'Input', 'Link', 'Divider', 'SectionTitle', 'Title', 'Text', 'Row', 'Col'],
     adapts: [
-      '1024px and up: the links sit in the header, with six logos, three feature cards and four numbers in their rows.',
-      'Below 1024px: a menu button holds the links, the logos go to three per row and the features and numbers to two.',
-      'Below 768px: the hero buttons fill the width, the logos go to two per row and the features to one.',
+      '1024px and up: the links sit in the header, with six logos per row, the features in three columns and four numbers in a row.',
+      'Below 1024px: a menu button holds the links, the logos go to three per row and the numbers to two.',
+      'Below 768px: the announcement bar hides, the hero buttons fill the width, the logos go to two per row and the footer links to two columns.',
     ],
   },
   {

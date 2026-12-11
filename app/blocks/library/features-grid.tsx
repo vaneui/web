@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Button, Col, Container, Grid3, Icon, Link, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
 
-function Svg({ children }: { children: ReactNode }) {
+function Glyph({ children }: { children: ReactNode }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {children}
@@ -61,7 +61,7 @@ export function FeaturesGrid() {
             {features.map((f) => (
               <Col key={f.title} lg padding>
                 <Icon accent filled lg padding>
-                  <Svg>{f.icon}</Svg>
+                  <Glyph>{f.icon}</Glyph>
                 </Icon>
                 <Col xs>
                   <Title>{f.title}</Title>
