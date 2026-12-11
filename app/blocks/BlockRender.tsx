@@ -13,6 +13,8 @@ import { AppSidebar } from './library/app-sidebar';
 import { Billing } from './library/billing';
 import { BlogGrid } from './library/blog-grid';
 import { Cart } from './library/cart';
+import { CartSummary } from './library/cart-summary';
+import { ChatThread } from './library/chat-thread';
 import { Checkout } from './library/checkout';
 import { ChurnReasonsCard } from './library/churn-reasons';
 import { CohortHeatmapCard } from './library/cohort-heatmap';
@@ -35,6 +37,7 @@ import { FeaturesGrid } from './library/features-grid';
 import { FieldAddons } from './library/field-addons';
 import { Footer } from './library/footer';
 import { FormSections } from './library/form-sections';
+import { FreeShipping } from './library/free-shipping';
 import { HeroCentered } from './library/hero-centered';
 import { HeroSplit } from './library/hero-split';
 import { IconRail } from './library/icon-rail';
@@ -45,13 +48,16 @@ import { Landing } from './library/landing';
 import { Inbox } from './library/list-detail';
 import { ProjectsLoading } from './library/loading';
 import { LogoCloud } from './library/logo-cloud';
+import { LostAccounts } from './library/lost-accounts';
 import { MembersTable } from './library/members-table';
 import { MessageThread } from './library/message-thread';
 import { MostActiveCard } from './library/most-active';
+import { MrrByPlan } from './library/mrr-by-plan';
 import { Navbar } from './library/navbar';
 import { Newsletter } from './library/newsletter';
 import { NotificationListCard } from './library/notification-list';
 import { OnboardingChecklist } from './library/onboarding-checklist';
+import { OrderReview } from './library/order-review';
 import { PageHeader } from './library/page-header';
 import { PaymentMethodCard } from './library/payment-method';
 import { PendingInvitesCard } from './library/pending-invites';
@@ -63,6 +69,7 @@ import { ProductGrid } from './library/product-grid';
 import { ProductPage } from './library/product-page';
 import { Profile } from './library/profile';
 import { ProfileSettingsCard } from './library/profile-settings';
+import { PromptBox } from './library/prompt-box';
 import { RecordHeader } from './library/record-header';
 import { ReplyBox } from './library/reply-box';
 import { ReportCard } from './library/report-card';
@@ -73,6 +80,8 @@ import { SettingsNav } from './library/settings-nav';
 import { SidebarWorkspace } from './library/sidebar-workspace';
 import { SignIn } from './library/sign-in';
 import { SignUp } from './library/sign-up';
+import { SignUpForm } from './library/sign-up-form';
+import { StarterPrompt } from './library/starter-prompt';
 import { StatBarsCard } from './library/stat-bars';
 import { StatCards } from './library/stat-cards';
 import { StatComparisonCard } from './library/stat-comparison';
@@ -89,6 +98,7 @@ import { SuggestedPrompts } from './library/suggested-prompts';
 import { TeamMembers } from './library/team-members';
 import { Testimonial } from './library/testimonial';
 import { WeekSummaryCard } from './library/week-summary';
+import { WhatMoved } from './library/what-moved';
 import { WorkspaceSidebar } from './library/workspace-sidebar';
 
 const RENDER: Record<string, () => React.ReactElement> = {
@@ -113,6 +123,7 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'footer': () => <Footer/>,
   'sign-in': () => <SignIn/>,
   'sign-up': () => <SignUp/>,
+  'sign-up-form': () => <SignUpForm/>,
   'onboarding-checklist': () => <OnboardingChecklist/>,
   'app-shell': () => <AppShell/>,
   'sidebar-workspace': () => <SidebarWorkspace/>,
@@ -144,6 +155,7 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'stat-gauge': () => <StatGaugeCard/>,
   'stat-goal': () => <StatGoalCard/>,
   'stat-group': () => <StatGroupCard/>,
+  'what-moved': () => <WhatMoved/>,
   'stat-movers': () => <StatMoversCard/>,
   'stat-split': () => <StatSplitCard/>,
   'stat-trend': () => <StatTrendCard/>,
@@ -152,6 +164,7 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'week-summary': () => <WeekSummaryCard/>,
   'most-active': () => <MostActiveCard/>,
   'revenue-chart': () => <RevenueChartCard/>,
+  'mrr-by-plan': () => <MrrByPlan/>,
   'plan-breakdown': () => <PlanBreakdownCard/>,
   'plan-usage': () => <PlanUsageCard/>,
   'payment-method': () => <PaymentMethodCard/>,
@@ -160,6 +173,7 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'data-table': () => <Subscriptions/>,
   'customer-table': () => <CustomerTable/>,
   'accounts-at-risk': () => <AccountsAtRiskCard/>,
+  'lost-accounts': () => <LostAccounts/>,
   'invoices-table': () => <InvoicesTable/>,
   'members-table': () => <MembersTable/>,
   'activity-timeline': () => <ActivityTimelineCard/>,
@@ -171,6 +185,9 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'product-page': () => <ProductPage/>,
   'cart': () => <Cart/>,
   'checkout': () => <Checkout/>,
+  'free-shipping': () => <FreeShipping/>,
+  'cart-summary': () => <CartSummary/>,
+  'order-review': () => <OrderReview/>,
   'empty-states': () => <EmptyStates/>,
   'empty-connect': () => <EmptyConnect/>,
   'empty-done': () => <EmptyDone/>,
@@ -180,6 +197,9 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'cookie': () => <CookieConsent/>,
   'ai-chat': () => <AiChat/>,
   'suggested-prompts': () => <SuggestedPrompts/>,
+  'chat-thread': () => <ChatThread/>,
+  'prompt-box': () => <PromptBox/>,
+  'starter-prompt': () => <StarterPrompt/>,
 };
 
 /** One block from app/blocks/library, by its slug */

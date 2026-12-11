@@ -28,11 +28,12 @@ export const PlusIcon = () => <Svg size={14}><path d="M12 5v14M5 12h14" /></Svg>
 export const SearchIcon = () => <Svg size={14}><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></Svg>;
 export const MailIcon = () => <Svg><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Svg>;
 export const CloseIcon = () => <Svg size={12}><path d="M6 6l12 12M18 6 6 18" /></Svg>;
+export const TicketIcon = () => <Svg size={14}><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 0 0-4V4H3zM13 4v16" /></Svg>;
 
 /** The Fieldnote mark: a rounded square in the accent with a white trend line */
-export function Logo() {
+export function Logo({ size = 28 }: { size?: number }) {
   return (
-    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" style={{ flexShrink: 0 }}>
+    <svg width={size} height={size} viewBox="0 0 28 28" aria-hidden="true" style={{ flexShrink: 0 }}>
       <rect width="28" height="28" rx="7" style={{ fill: ACCENT }} />
       <path d="M8 18.5 L12 13.5 L15.5 16.5 L20 9.5" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>

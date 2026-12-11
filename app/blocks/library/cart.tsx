@@ -1,30 +1,19 @@
-import { useState, type ReactNode } from "react";
-import { Button, Card, Checkbox, Col, Container, Divider, IconButton, Img, Input, Label, Link, PageTitle, Progress, Row, Section,
-  Text, Title } from "@vaneui/ui";
-
-const shot = (file: string) => `/images/blocks/store/${file}.svg`;
-
-function Svg({ size = 16, children }: { size?: number; children: ReactNode }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {children}
-    </svg>
-  );
-}
+import { useState } from "react";
+import { Button, Card, Checkbox, Col, Container, IconButton, Img, Label, Link, PageTitle, Row, Section, Text, Title } from "@vaneui/ui";
+import { Svg } from "./_shared";
+import { money, shot } from "./_store";
+import { FREE_SHIPPING, FreeShipping } from "./free-shipping";
+import { CartSummary } from "./cart-summary";
 
 const MinusIcon = () => <Svg size={14}><path d="M5 12h14" /></Svg>;
 const PlusIcon = () => <Svg size={14}><path d="M12 5v14M5 12h14" /></Svg>;
-const TruckIcon = () => <Svg><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" /></Svg>;
-const LockIcon = () => <Svg size={14}><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></Svg>;
 const GiftIcon = () => <Svg><path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zM12 9c2-4 6-4 6-1.5S15 9 12 9z" /></Svg>;
 
-const FREE_SHIPPING = 150;
 const initialItems = [
   { id: "mug", name: "Morning mug", options: "Sage, 350 ml", img: "mug-sage", price: 34, qty: 2, stock: "In stock" },
   { id: "bowl", name: "Ramen bowl", options: "Speckled sand, 1 l", img: "bowl-sand", price: 42, qty: 1, stock: "In stock" },
   { id: "vase", name: "Bud vase", options: "Terracotta, 18 cm", img: "vase-terracotta", price: 28, qty: 1, stock: "Only 3 left" },
 ];
-const money = (n: number) => `$${n.toFixed(2)}`;
 
 export function Cart() {
   const [items, setItems] = useState(initialItems);
@@ -35,8 +24,6 @@ export function Cart() {
   const subtotal = items.reduce((sum, it) => sum + it.price * it.qty, 0);
   const count = items.reduce((sum, it) => sum + it.qty, 0);
   const shipping = subtotal >= FREE_SHIPPING || subtotal === 0 ? 0 : 9;
-  const tax = subtotal * 0.23;
-  const left = FREE_SHIPPING - subtotal;
 
   return (
     <Section>
@@ -52,18 +39,7 @@ export function Cart() {
 
           <Row tabletStack itemsStart xl>
             <Col lg flex1 minW0 tabletWFull>
-              {/* How far the cart is from free shipping */}
-              <Card sm>
-                <Row sm>
-                  <Text tag="span" secondary><TruckIcon /></Text>
-                  <Text sm aria-live="polite">
-                    {left > 0
-                      ? <>Add <Text tag="span" sm fontSemibold tabularNums>{money(left)}</Text> more for free shipping.</>
-                      : <>Your order ships free.</>}
-                  </Text>
-                </Row>
-                <Progress sm accent value={Math.min(subtotal, FREE_SHIPPING)} max={FREE_SHIPPING} aria-label="Progress to free shipping" />
-              </Card>
+              <FreeShipping subtotal={subtotal} />
 
               <Col tag="ul" noGap aria-label="Items in your cart">
                 {items.map((it, i) => (
@@ -105,28 +81,7 @@ export function Cart() {
               </Card>
             </Col>
 
-            <Card tag="section" aria-labelledby="summary-title" lg sticky tabletWFull className="w-96">
-              <Title id="summary-title" tag="h2">Order summary</Title>
-              <Col sm>
-                {[["Subtotal", money(subtotal)], ["Shipping", shipping ? money(shipping) : "Free"], ["VAT, included", money(tax)]].map(([label, value]) => (
-                  <Row key={label} justifyBetween>
-                    <Text sm secondary>{label}</Text>
-                    <Text sm tabularNums>{value}</Text>
-                  </Row>
-                ))}
-              </Col>
-              <Input aria-label="Discount code" placeholder="Discount code" endSection={<Button type="button" xs ghost>Apply</Button>} />
-              <Divider />
-              <Row justifyBetween itemsBaseline>
-                <Text fontSemibold>Total</Text>
-                <Text lg fontSemibold tabularNums>{money(subtotal + shipping)}</Text>
-              </Row>
-              <Button href="/checkout" filled md wFull>Check out</Button>
-              <Row xs justifyCenter>
-                <Text tag="span" xs tertiary><LockIcon /></Text>
-                <Text xs tertiary>Secure checkout. Free returns within 30 days.</Text>
-              </Row>
-            </Card>
+            <CartSummary subtotal={subtotal} shipping={shipping} sticky tabletWFull className="w-96" />
           </Row>
         </Col>
       </Container>
