@@ -3,11 +3,11 @@
 // Client-side so `tag={Link}` works from the server page
 import React from 'react';
 import NextLink from 'next/link';
-import { Card, Chip, Col, Grid2, Grid3, Link, List, ListItem, Row, Stack, Text, Title } from '@vaneui/ui';
+import { Card, Chip, Col, Grid2, Grid3, Grid4, Link, List, ListItem, Row, Stack, Text, Title } from '@vaneui/ui';
 import { ArrowLeft, ArrowRight } from 'react-feather';
 import { MCP_COMMAND } from '../../landing/content';
 import { Brackets, CopyButton } from '../../landing/frame';
-import { blockHref, type BlockMeta } from '../blocks';
+import { BLOCK_KINDS, blockHref, blockKindHref, type BlockKind, type BlockMeta } from '../blocks';
 
 export interface ComponentLink {
   name: string;
@@ -20,12 +20,41 @@ export function InlineLink({ href, children }: { href: string; children: React.R
   return <Link tag={NextLink} href={href}>{children}</Link>;
 }
 
-/** "All blocks" link above the page title */
-export function BlocksBackLink() {
+const kindOf = (kind: BlockKind) => BLOCK_KINDS.find(k => k.kind === kind)!;
+
+/** "All cards" (or pages, sections) link above the page title */
+export function BlocksBackLink({ kind }: { kind: BlockKind }) {
   return (
-    <Link sm secondary noUnderline tag={NextLink} href="/blocks">
-      <ArrowLeft aria-hidden="true" className="inline size-3.5 align-[-0.125em]"/> All blocks
+    <Link sm secondary noUnderline tag={NextLink} href={blockKindHref(kind)}>
+      <ArrowLeft aria-hidden="true" className="inline size-3.5 align-[-0.125em]"/> All {kindOf(kind).plural.toLowerCase()}
     </Link>
+  );
+}
+
+/** Links to related blocks: the parts a page is built from, or the pages a card is used in */
+export function BlockRelations({ title, note, blocks }: { title: string; note: string; blocks: BlockMeta[] }) {
+  const Grid = blocks.length > 3 ? Grid4 : Grid3;
+  return (
+    <Col>
+      <Col sm>
+        <Title xl tag="h2">{title}</Title>
+        <Text sm tertiary>{note}</Text>
+      </Col>
+      <Grid divided tag="ul" className="max-tablet:grid-cols-2 max-mobile:grid-cols-1">
+        {blocks.map(b => (
+          <Stack key={b.slug} lg flexNoWrap primary relative tag="li">
+            <Brackets/>
+            <Col noGap>
+              <Link tag={NextLink} href={blockHref(b.slug)} primary noUnderline fontMedium
+                    className="after:absolute after:inset-0 after:content-['']">
+                {b.name}
+              </Link>
+              <Text sm tertiary>{kindOf(b.kind).label} · {b.category}</Text>
+            </Col>
+          </Stack>
+        ))}
+      </Grid>
+    </Col>
   );
 }
 
@@ -82,7 +111,7 @@ export function BlockFacts({ components, adapts }: { components: ComponentLink[]
   );
 }
 
-/** Links to the blocks before and after this one */
+/** Links to the blocks of the same kind before and after this one */
 export function BlockPager({ prev, next }: { prev: BlockMeta; next: BlockMeta }) {
   return (
     <Grid2 divided tag="nav" aria-label="More blocks">
@@ -94,7 +123,7 @@ export function BlockPager({ prev, next }: { prev: BlockMeta; next: BlockMeta })
         </Row>
         <Col noGap>
           <Text fontMedium>{prev.name}</Text>
-          <Text sm tertiary>{prev.category}</Text>
+          <Text sm tertiary>{kindOf(prev.kind).label} · {prev.category}</Text>
         </Col>
       </Stack>
       <Stack xl flexNoWrap primary relative itemsEnd textRight tag={NextLink} href={blockHref(next.slug)}>
@@ -105,7 +134,7 @@ export function BlockPager({ prev, next }: { prev: BlockMeta; next: BlockMeta })
         </Row>
         <Col noGap itemsEnd>
           <Text fontMedium>{next.name}</Text>
-          <Text sm tertiary>{next.category}</Text>
+          <Text sm tertiary>{kindOf(next.kind).label} · {next.category}</Text>
         </Col>
       </Stack>
     </Grid2>

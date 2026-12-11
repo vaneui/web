@@ -1,0 +1,19 @@
+import { Badge, Card, IconButton, Row, Text, Title } from "@vaneui/ui";
+import { MoreIcon, TrendArea, UpIcon } from "./_shared";
+
+/** A number with its change and a line of the last ten days */
+export function StatTrendCard() {
+  return (
+    <Card tabularNums>
+      <Row justifyBetween>
+        <Text sm secondary>Recurring revenue</Text>
+        <IconButton xs ghost secondary aria-label="More about recurring revenue"><MoreIcon /></IconButton>
+      </Row>
+      <Row sm itemsEnd flexWrap>
+        <Title tag="p" xl>$128,430</Title>
+        <Badge success><UpIcon /> 3.0%</Badge>
+      </Row>
+      <TrendArea data={[98, 102, 101, 108, 112, 110, 118, 121, 124.6, 128.4]} />
+    </Card>
+  );
+}

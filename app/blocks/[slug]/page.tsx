@@ -8,11 +8,11 @@ import { BASE_OPEN_GRAPH } from '../../constants';
 import { JsonLd } from '../../components/JsonLd';
 import { CodeBlock } from '../../components/CodeBlock';
 import { Eyebrow } from '../../landing/frame';
-import { BLOCKS, blockHref, findBlock } from '../blocks';
+import { BLOCK_KINDS, BLOCKS, blockHref, findBlock, partsOf, usedIn } from '../blocks';
 import { BlocksShell } from '../BlocksShell';
 import { componentDocsHref } from '../componentDocs';
 import { blockPageGraph } from '../structuredData';
-import { BlockFacts, BlockPager, BlocksBackLink, InlineLink } from './BlockAside';
+import { BlockFacts, BlockPager, BlockRelations, BlocksBackLink, InlineLink } from './BlockAside';
 import { BlockPreview } from './BlockPreview';
 
 interface BlockPageProps {
@@ -63,33 +63,48 @@ export default async function BlockPage({ params }: BlockPageProps) {
   const block = findBlock(slug);
   if (!block) notFound();
 
-  // Read at build time from the file the preview renders, so the code shown is the code that runs
-  const source = await fs.readFile(path.join(process.cwd(), 'app/blocks/library', `${block.slug}.tsx`), 'utf8');
+  // The one file to copy: the block with the parts and shared helpers it imports inlined
+  // (scripts/build-blocks.ts writes it from app/blocks/library before the build)
+  const source = await fs.readFile(path.join(process.cwd(), 'app/blocks/.generated', `${block.slug}.tsx`), 'utf8');
   const handler = source.match(EVENT_HANDLER)?.[0].trim().replace(/=\{$/, '');
 
-  const index = BLOCKS.indexOf(block);
-  const prev = BLOCKS[(index - 1 + BLOCKS.length) % BLOCKS.length];
-  const next = BLOCKS[(index + 1) % BLOCKS.length];
+  // Previous and next among the blocks of the same kind
+  const sameKind = BLOCKS.filter(b => b.kind === block.kind);
+  const index = sameKind.indexOf(block);
+  const prev = sameKind[(index - 1 + sameKind.length) % sameKind.length];
+  const next = sameKind[(index + 1) % sameKind.length];
   const components = block.components.map(name => ({ name, href: componentDocsHref(name) }));
+  const kind = BLOCK_KINDS.find(k => k.kind === block.kind)!;
+  const parts = partsOf(block);
+  const users = usedIn(block.slug);
+  const kindName = kind.label.toLowerCase();
 
   return (
     <BlocksShell>
       <JsonLd data={blockPageGraph(block)}/>
       <Col xl wFull>
         <Col>
-          <BlocksBackLink/>
-          <Eyebrow index={String(index + 1).padStart(2, '0')}>{block.category}</Eyebrow>
+          <BlocksBackLink kind={block.kind}/>
+          <Eyebrow index={String(index + 1).padStart(2, '0')}>{kind.label} · {block.category}</Eyebrow>
           <PageTitle>{block.name}</PageTitle>
           <Text secondary className="max-w-[70ch]">{block.description}</Text>
         </Col>
 
-        <BlockPreview slug={block.slug} name={block.name}/>
+        <BlockPreview slug={block.slug} name={block.name} kind={block.kind} cardWidth={block.cardWidth}/>
+
+        {parts.length > 0 && (
+          <BlockRelations title={`Built from ${parts.length} blocks`} blocks={parts}
+                          note={`Each part has its own page and its own code. The file below has them all in it.`}/>
+        )}
 
         <Col>
           <Col sm>
             <Title xl tag="h2">Copy the code</Title>
             <Text sm tertiary>
-              One file with one component and its sample data. It needs <Code>@vaneui/ui</Code> and its stylesheet,
+              {parts.length > 0
+                ? <>One file with the {kindName}, the {parts.length} blocks it is built from and their sample data.</>
+                : <>One file with one component and its sample data.</>}
+              {' '}It needs <Code>@vaneui/ui</Code> and its stylesheet,
               set up as in the <InlineLink href="/docs/getting-started/installation">installation guide</InlineLink>.
               {handler && <> It passes an <Code>{handler}</Code> handler, so in the Next.js App Router add{' '}
                 <Code>&quot;use client&quot;</Code> at the top of its file.</>}
@@ -97,6 +112,11 @@ export default async function BlockPage({ params }: BlockPageProps) {
           </Col>
           <CodeBlock code={source} language="tsx" fileName={`${block.slug}.tsx`}/>
         </Col>
+
+        {users.length > 0 && (
+          <BlockRelations title="Used in" blocks={users}
+                          note={`This ${kindName} is a part of ${users.length === 1 ? 'this block' : 'these blocks'}, with the same code and data.`}/>
+        )}
 
         <BlockFacts components={components} adapts={block.adapts}/>
         <BlockPager prev={prev} next={next}/>

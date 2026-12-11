@@ -1,0 +1,135 @@
+// The one-file copy of a block: local parts and shared helpers inlined, imports merged. Run with:
+//   npx tsx --test lib/blocks/__tests__/flatten.test.ts
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, writeFileSync, readFileSync, existsSync, readdirSync } from 'fs';
+import { tmpdir } from 'os';
+import { join, resolve } from 'path';
+import { directParts, flattenBlock } from '../flatten';
+import { BLOCKS, BLOCK_KIND_SLUGS, usedIn } from '../../../app/blocks/blocks';
+
+function library(files: Record<string, string>): string {
+  const dir = mkdtempSync(join(tmpdir(), 'blocks-'));
+  for (const [name, text] of Object.entries(files)) writeFileSync(join(dir, name), text);
+  return dir;
+}
+
+const SHARED = `import type { ReactNode } from "react";
+import { Row } from "@vaneui/ui";
+
+// One accent hue
+export const ACCENT = "var(--seed-accent)";
+export const tint = (pct: number) => \`color-mix(in oklab, \${ACCENT} \${pct}%, transparent)\`;
+
+/** Not used by the test blocks */
+export function Logo() {
+  return <Row>Logo</Row>;
+}
+
+export function Svg({ children }: { children: ReactNode }) {
+  return <svg aria-hidden="true">{children}</svg>;
+}
+`;
+
+test('a card keeps only the shared helpers it uses, with their imports', () => {
+  const dir = library({
+    '_shared.tsx': SHARED,
+    'card.tsx': `import { Card, Text } from "@vaneui/ui";
+import { tint } from "./_shared";
+
+export function MyCard() {
+  return <Card style={{ background: tint(10) }}><Text>Hi</Text></Card>;
+}
+`,
+  });
+  const out = flattenBlock(join(dir, 'card.tsx'));
+  assert.match(out, /^import \{ Card, Text \} from "@vaneui\/ui";\n\n/);
+  // tint needs ACCENT, which comes along; Logo, Svg and their imports stay out
+  assert.match(out, /\/\/ One accent hue\nconst ACCENT = /);
+  assert.match(out, /const tint = /);
+  assert.doesNotMatch(out, /Logo|Svg|ReactNode|Row/);
+  assert.doesNotMatch(out, /\.\/_shared/);
+  assert.match(out, /export function MyCard\(\)/);
+});
+
+test('a page inlines its parts without their exports and merges the imports', () => {
+  const dir = library({
+    '_shared.tsx': SHARED,
+    'part-a.tsx': `import { Card, Text } from "@vaneui/ui";
+import { Svg } from "./_shared";
+
+export function PartA() {
+  return <Card><Svg><path /></Svg><Text>A</Text></Card>;
+}
+`,
+    'part-b.tsx': `import type { ReactNode } from "react";
+import { Card } from "@vaneui/ui";
+
+export function PartB({ children }: { children?: ReactNode }) {
+  return <Card>{children}</Card>;
+}
+`,
+    'page.tsx': `import { Grid2 } from "@vaneui/ui";
+import { PartA } from "./part-a";
+import { PartB } from "./part-b";
+
+export function Page() {
+  return <Grid2><PartA /><PartB /></Grid2>;
+}
+`,
+  });
+  const out = flattenBlock(join(dir, 'page.tsx'));
+  assert.match(out, /^import type \{ ReactNode \} from "react";\nimport \{ Card, Grid2, Text \} from "@vaneui\/ui";\n\n/);
+  assert.match(out, /\nfunction PartA\(\)/);
+  assert.match(out, /\nfunction PartB\(/);
+  assert.match(out, /\nexport function Page\(\)/);
+  // Shared helpers come first, then the parts, then the page
+  assert.ok(out.indexOf('function Svg') < out.indexOf('function PartA'));
+  assert.ok(out.indexOf('function PartB') < out.indexOf('export function Page'));
+  assert.deepEqual(directParts(join(dir, 'page.tsx')), ['part-a', 'part-b']);
+});
+
+test('two parts that declare the same name fail with both files named', () => {
+  const dir = library({
+    'a.tsx': `import { Card } from "@vaneui/ui";\nconst data = [1];\nexport function A() { return <Card>{data}</Card>; }\n`,
+    'b.tsx': `import { Card } from "@vaneui/ui";\nconst data = [2];\nexport function B() { return <Card>{data}</Card>; }\n`,
+    'page.tsx': `import { A } from "./a";\nimport { B } from "./b";\nexport function Page() { return <><A /><B /></>; }\n`,
+  });
+  assert.throws(() => flattenBlock(join(dir, 'page.tsx')), /"data" is declared in both a\.tsx and b\.tsx/);
+});
+
+const ROOT = resolve(__dirname, '../../..');
+
+test('every block in the gallery flattens, and its listed parts match its imports', () => {
+  for (const block of BLOCKS) {
+    const file = join(ROOT, 'app/blocks/library', `${block.slug}.tsx`);
+    assert.ok(existsSync(file), `${block.slug}.tsx is missing`);
+    assert.deepEqual(directParts(file), block.parts ?? [], `${block.slug}: parts`);
+    const out = flattenBlock(file);
+    assert.doesNotMatch(out, /from "\.\//, `${block.slug}: a local import is left`);
+    // The copy is the block's own export, once
+    const own = readFileSync(file, 'utf8').match(/export function (\w+)/)?.[1];
+    assert.ok(own && out.includes(`export function ${own}`), `${block.slug}: export`);
+  }
+});
+
+test('every library file is a block or a shared module, and parts point at blocks', () => {
+  const slugs = new Set(BLOCKS.map(b => b.slug));
+  for (const name of readdirSync(join(ROOT, 'app/blocks/library'))) {
+    const slug = name.replace(/\.tsx?$/, '');
+    assert.ok(slug.startsWith('_') || slugs.has(slug), `${name} is not in blocks.ts`);
+  }
+  for (const block of BLOCKS) {
+    for (const part of block.parts ?? []) assert.ok(slugs.has(part), `${block.slug}: unknown part ${part}`);
+  }
+  // A card is never built from other blocks, and every card a section or page uses links back
+  for (const block of BLOCKS.filter(b => b.kind === 'card')) assert.deepEqual(block.parts ?? [], [], block.slug);
+  assert.ok(usedIn('stat-trend').some(b => b.slug === 'stat-cards'));
+});
+
+test('no block takes the URL of a kind index page', () => {
+  for (const slug of Object.values(BLOCK_KIND_SLUGS)) {
+    assert.ok(!BLOCKS.some(b => b.slug === slug), slug);
+  }
+});

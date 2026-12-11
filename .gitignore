@@ -149,6 +149,7 @@ test-tw*
 
 # Generated documentation examples
 app/docs/.generated/
+app/blocks/.generated/
 
 # Claude Code personal settings and worktrees (per machine, not shared)
 .claude/settings.local.json

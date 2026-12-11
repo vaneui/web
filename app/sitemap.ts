@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { docsSections } from './docs/docsSections';
 import { docPageDates, lastPathsDate } from '../lib/docs/gitDate';
 import { TOOLS, toolHref } from './tools/tools';
-import { BLOCKS, blockHref } from './blocks/blocks';
+import { BLOCK_KINDS, BLOCKS, blockHref, blockKindHref } from './blocks/blocks';
 import { changelogPages } from '../lib/docs/changelogPages';
 
 const BASE_URL = 'https://vaneui.com';
@@ -21,14 +21,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(`${BASE_URL}/docs`, lastPathsDate(['app/docs/page.tsx', 'app/docs/DocsIndex.tsx', 'app/docs/docsMetadata.ts'])),
     entry(`${BASE_URL}/playground`, lastPathsDate(['app/playground'])),
     entry(`${BASE_URL}/tools`, lastPathsDate(['app/tools/page.tsx', 'app/tools/ToolsHub.tsx', 'app/tools/tools.ts'])),
-    entry(`${BASE_URL}/blocks`, lastPathsDate(['app/blocks/page.tsx', 'app/blocks/BlocksGallery.tsx', 'app/blocks/blocks.ts'])),
+    entry(`${BASE_URL}/blocks`, lastPathsDate(['app/blocks/page.tsx', 'app/blocks/BlocksIndex.tsx', 'app/blocks/BlocksGallery.tsx', 'app/blocks/blocks.ts'])),
+    // The gallery filtered to pages, sections or cards
+    ...BLOCK_KINDS.map(({ kind }) =>
+      entry(`${BASE_URL}${blockKindHref(kind)}`, lastPathsDate([`app${blockKindHref(kind)}`, 'app/blocks/BlocksIndex.tsx', 'app/blocks/BlocksGallery.tsx', 'app/blocks/blocks.ts']))),
   ];
 
   // The preview pages under /blocks/<slug>/preview are noindex and stay out
   const toolPages: MetadataRoute.Sitemap = TOOLS.map(tool =>
     entry(`${BASE_URL}${toolHref(tool.slug)}`, lastPathsDate([`app/tools/${tool.slug}`, 'app/tools/ToolShell.tsx', 'lib/color'])));
   const blockPages: MetadataRoute.Sitemap = BLOCKS.map(block =>
-    entry(`${BASE_URL}${blockHref(block.slug)}`, lastPathsDate([`app/blocks/library/${block.slug}.tsx`, 'app/blocks/[slug]'])));
+    entry(`${BASE_URL}${blockHref(block.slug)}`, lastPathsDate([
+      `app/blocks/library/${block.slug}.tsx`,
+      ...(block.parts ?? []).map(part => `app/blocks/library/${part}.tsx`),
+      'app/blocks/[slug]',
+    ])));
 
   const docPages: MetadataRoute.Sitemap = docsSections.flatMap(section =>
     section.pages.map(page =>

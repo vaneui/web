@@ -3,6 +3,12 @@
 
 export type BlockCategory = 'Marketing' | 'Auth' | 'App' | 'Forms' | 'Data' | 'E-commerce' | 'Feedback' | 'AI';
 
+/**
+ * What a block is: a whole screen, a full-width strip of a page, or one box that sits in a grid
+ * or a sidebar. A page is built from sections and cards, and a section can hold cards.
+ */
+export type BlockKind = 'page' | 'section' | 'card';
+
 export interface BlockMeta {
   /** URL segment and file name: /blocks/<slug>, app/blocks/library/<slug>.tsx */
   slug: string;
@@ -11,6 +17,14 @@ export interface BlockMeta {
   /** One sentence for the gallery card, the page intro and the meta description */
   description: string;
   category: BlockCategory;
+  kind: BlockKind;
+  /**
+   * The blocks this one imports and is built from, as slugs in the order of its imports. The
+   * page's copy inlines them (lib/blocks/flatten.ts); a test keeps this list equal to the imports.
+   */
+  parts?: string[];
+  /** A card's width in a layout, from CARD_WIDTHS: its preview and thumbnail start at it */
+  cardWidth?: number;
   /** The `<title>` and Open Graph title of the block page */
   seoTitle: string;
   /** VaneUI components the block renders, most telling first; Table stands for its parts (Thead, Tr, Td...) */
@@ -29,6 +43,24 @@ export const BLOCK_WIDTHS = [
   { label: 'Desktop', width: 1280 },
 ] as const;
 
+/** The widths a card is previewed at: a slot in a four-, three- or two-column grid, or a full row */
+export const CARD_WIDTHS = [
+  { label: 'Narrow', width: 320 },
+  { label: 'Medium', width: 400 },
+  { label: 'Wide', width: 600 },
+  { label: 'Full', width: 960 },
+] as const;
+
+/** The kinds, in the order the gallery lists them, with their index pages */
+export const BLOCK_KINDS: { kind: BlockKind; label: string; plural: string }[] = [
+  { kind: 'page', label: 'Page', plural: 'Pages' },
+  { kind: 'section', label: 'Section', plural: 'Sections' },
+  { kind: 'card', label: 'Card', plural: 'Cards' },
+];
+
+/** The URL segment of each kind's index page: /blocks/pages, /blocks/sections, /blocks/cards */
+export const BLOCK_KIND_SLUGS: Record<BlockKind, string> = { page: 'pages', section: 'sections', card: 'cards' };
+
 export const BLOCK_THEMES = ['light', 'dark'] as const;
 export type BlockTheme = typeof BLOCK_THEMES[number];
 
@@ -38,6 +70,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Landing Page',
     description: 'A whole product page: header, a hero over the product screenshot, customer logos, three features, a quote with four numbers, a dark call to action and a footer.',
     category: 'Marketing',
+    kind: 'page',
     seoTitle: 'Landing Page Block for React + Tailwind CSS | VaneUI',
     components: ['Section', 'Container', 'PageTitle', 'Img', 'Grid6', 'Grid3', 'Grid4', 'Card', 'Icon', 'AvatarGroup', 'Avatar', 'Badge', 'NavLink', 'Menu', 'MenuItem', 'IconButton', 'Button', 'Link', 'Divider', 'SectionTitle', 'Title', 'Text', 'Row', 'Col'],
     adapts: [
@@ -51,6 +84,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Navbar',
     description: 'An announcement bar over the logo, a product menu with descriptions, page links, search, sign in and a trial button, all in one menu below 1024px.',
     category: 'Marketing',
+    kind: 'section',
     seoTitle: 'Navbar Block for React + Tailwind CSS | VaneUI',
     components: ['NavLink', 'Menu', 'MenuItem', 'MenuLabel', 'Kbd', 'Button', 'IconButton', 'Link', 'Divider', 'Section', 'Container', 'Row', 'Col', 'Text'],
     adapts: [
@@ -64,6 +98,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Centered Hero',
     description: 'A news badge, a large headline, two buttons and a rating over a framed product screenshot that swaps with the light or dark theme.',
     category: 'Marketing',
+    kind: 'section',
     seoTitle: 'Centered Hero Section Block for React + Tailwind CSS | VaneUI',
     components: ['PageTitle', 'Img', 'Badge', 'Button', 'AvatarGroup', 'Avatar', 'Card', 'Section', 'Container', 'Row', 'Col', 'Text'],
     adapts: [
@@ -77,6 +112,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Split Hero',
     description: 'A headline, an email signup and three perks beside a revenue chart card with a churn alert and a retention card floating over its corners.',
     category: 'Marketing',
+    kind: 'section',
     seoTitle: 'Split Hero Section Block for React + Tailwind CSS | VaneUI',
     components: ['PageTitle', 'Card', 'Input', 'Label', 'Button', 'Badge', 'Avatar', 'Section', 'Container', 'Row', 'Col', 'Text'],
     adapts: [
@@ -90,6 +126,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Logo Cloud',
     description: 'One line about who uses the product over six customer logos, each a one-color mark in its own type style, in cells divided by thin lines.',
     category: 'Marketing',
+    kind: 'section',
     seoTitle: 'Logo Cloud Block for React + Tailwind CSS | VaneUI',
     components: ['Grid6', 'Link', 'Section', 'Container', 'Row', 'Col', 'Text'],
     adapts: [
@@ -103,6 +140,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Feature Grid',
     description: 'A heading and a docs button over six features, each with a tinted icon, a title and two lines, in cells divided by thin lines.',
     category: 'Marketing',
+    kind: 'section',
     seoTitle: 'Feature Grid Block for React + Tailwind CSS | VaneUI',
     components: ['Grid3', 'Icon', 'SectionTitle', 'Button', 'Link', 'Section', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -116,6 +154,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Bento Feature Grid',
     description: 'Tiles that show each feature as product UI: a revenue waterfall, churn alerts, a cohort grid, a forecast, data sources, segments and a board pack.',
     category: 'Marketing',
+    kind: 'section',
     seoTitle: 'Bento Grid Block for React + Tailwind CSS | VaneUI',
     components: ['Grid3', 'Card', 'Progress', 'Badge', 'AvatarGroup', 'Avatar', 'SectionTitle', 'Section', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -129,6 +168,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Stats Band',
     description: 'A heading and a button over four large numbers, each with a label and one line of context, in cells divided by thin lines.',
     category: 'Marketing',
+    kind: 'section',
     seoTitle: 'Stats Section Block for React + Tailwind CSS | VaneUI',
     components: ['Grid4', 'PageTitle', 'SectionTitle', 'Button', 'Section', 'Container', 'Row', 'Col', 'Text'],
     adapts: [
@@ -142,6 +182,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Testimonial',
     description: 'A large featured quote with the company logo and two results, next to five shorter quotes, each with the person\'s avatar, name and role.',
     category: 'Marketing',
+    kind: 'section',
     seoTitle: 'Testimonial Block for React + Tailwind CSS | VaneUI',
     components: ['Card', 'Avatar', 'Grid3', 'SectionTitle', 'Section', 'Container', 'Row', 'Col', 'Text'],
     adapts: [
@@ -155,6 +196,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Pricing',
     description: 'Three plans with the price first and a check list each, the popular plan in the accent color, an Enterprise row with a contact and what every plan includes.',
     category: 'Marketing',
+    kind: 'section',
     seoTitle: 'Pricing Section Block for React + Tailwind CSS | VaneUI',
     components: ['Card', 'Badge', 'Button', 'Avatar', 'Divider', 'Grid3', 'PageTitle', 'SectionTitle', 'Section', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -168,6 +210,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Pricing With Billing Switch',
     description: 'A monthly and yearly switch over a plan comparison table: prices, yearly totals and buttons in the header, then features grouped by area with checks.',
     category: 'Marketing',
+    kind: 'section',
     seoTitle: 'Pricing Toggle Block for React + Tailwind CSS | VaneUI',
     components: ['SegmentedControl', 'Table', 'Badge', 'Button', 'Card', 'SectionTitle', 'Section', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -181,6 +224,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'FAQ',
     description: 'A heading with a support contact card beside six questions in an accordion, the first one open and one open at a time.',
     category: 'Marketing',
+    kind: 'section',
     seoTitle: 'FAQ Section Block for React + Tailwind CSS | VaneUI',
     components: ['Accordion', 'AccordionItem', 'Card', 'Avatar', 'Button', 'SectionTitle', 'Section', 'Container', 'Row', 'Col', 'Text'],
     adapts: [
@@ -194,6 +238,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Install Section',
     description: 'Three numbered steps and guide links beside a dark code window with a language switch, a copy button and a live event status.',
     category: 'Marketing',
+    kind: 'section',
     seoTitle: 'Install Section Block for React + Tailwind CSS | VaneUI',
     components: ['SegmentedControl', 'Card', 'IconButton', 'Badge', 'Link', 'Divider', 'SectionTitle', 'Section', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -207,6 +252,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Newsletter Signup',
     description: 'A newsletter card with a signup form and the readers\' avatars beside a list of recent issues with dates and reading times.',
     category: 'Marketing',
+    kind: 'section',
     seoTitle: 'Newsletter Signup Block for React + Tailwind CSS | VaneUI',
     components: ['Card', 'Input', 'Label', 'Button', 'Badge', 'AvatarGroup', 'Avatar', 'Link', 'SectionTitle', 'Section', 'Container', 'Row', 'Col', 'Text'],
     adapts: [
@@ -220,6 +266,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Call to Action',
     description: 'A dark band with a headline, one line and two buttons beside a corner of the product\'s dark dashboard, the same in light and dark mode.',
     category: 'Marketing',
+    kind: 'section',
     seoTitle: 'Call to Action Block for React + Tailwind CSS | VaneUI',
     components: ['Card', 'Img', 'Button', 'SectionTitle', 'Section', 'Container', 'Row', 'Col', 'Text'],
     adapts: [
@@ -233,6 +280,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Blog Grid',
     description: 'Topic filters, a featured post with a large cover and three post cards, each with a chart cover, a topic, an excerpt, the author and reading time.',
     category: 'Marketing',
+    kind: 'section',
     seoTitle: 'Blog Grid Block for React + Tailwind CSS | VaneUI',
     components: ['Card', 'Img', 'Badge', 'Avatar', 'Button', 'Link', 'Grid3', 'SectionTitle', 'Section', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -246,6 +294,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Footer',
     description: 'The brand and a newsletter field beside four link columns, then the copyright, a status badge and social buttons.',
     category: 'Marketing',
+    kind: 'section',
     seoTitle: 'Footer Block for React + Tailwind CSS | VaneUI',
     components: ['Grid4', 'Link', 'Input', 'Label', 'Button', 'IconButton', 'Badge', 'Divider', 'Section', 'Container', 'Row', 'Col', 'Text'],
     adapts: [
@@ -259,6 +308,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Sign-In',
     description: 'A split sign-in page: Google and GitHub buttons, email and password with Keep me signed in, beside a customer quote over the product screenshot.',
     category: 'Auth',
+    kind: 'page',
     seoTitle: 'Sign-In Form Block for React + Tailwind CSS | VaneUI',
     components: ['Field', 'Button', 'Checkbox', 'Label', 'Link', 'Divider', 'Grid2', 'Avatar', 'Img', 'Section', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -272,6 +322,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Sign-Up',
     description: 'What the trial gives, three perks and customer avatars, beside a sign-up card with social buttons and a password strength meter.',
     category: 'Auth',
+    kind: 'page',
     seoTitle: 'Sign-Up Form Block for React + Tailwind CSS | VaneUI',
     components: ['Field', 'Button', 'Progress', 'Badge', 'Avatar', 'AvatarGroup', 'Divider', 'Grid2', 'Link', 'Card', 'Section', 'Container', 'PageTitle', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -285,6 +336,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Onboarding Checklist',
     description: 'Six setup steps with a progress bar, the next step opened with its button, a call with a person and a product tour beside them.',
     category: 'Auth',
+    kind: 'section',
     seoTitle: 'Onboarding Checklist Block for React + Tailwind CSS | VaneUI',
     components: ['Card', 'Progress', 'Checkbox', 'Label', 'Button', 'Badge', 'IconButton', 'Avatar', 'Img', 'Section', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -298,6 +350,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'App Shell',
     description: 'A sticky header with the logo, a workspace menu, search, alerts and the account menu over a tab bar, around a page of saved reports with chart previews.',
     category: 'App',
+    kind: 'page',
     seoTitle: 'App Shell Layout Block for React + Tailwind CSS | VaneUI',
     components: ['NavLink', 'Menu', 'MenuItem', 'MenuLabel', 'Input', 'Kbd', 'IconButton', 'Button', 'Avatar', 'SegmentedControl', 'Grid3', 'Card', 'Badge', 'Container', 'Stack', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -311,6 +364,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Sidebar With Workspace Switcher',
     description: 'A rail of workspaces beside the current workspace\'s nav: search, links with counts, favorites, a trial card and the account, next to an inbox.',
     category: 'App',
+    kind: 'page',
     seoTitle: 'Sidebar Block for React + Tailwind CSS | VaneUI',
     components: ['NavLink', 'Tooltip', 'IconButton', 'Avatar', 'Input', 'Kbd', 'Badge', 'Menu', 'MenuItem', 'MenuLabel', 'Progress', 'Card', 'SegmentedControl', 'Button', 'Divider', 'Stack', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -324,6 +378,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Page Header',
     description: 'A customer record header: breadcrumb, logo, name with status badges, details, actions with an overflow menu and tabs with counts, over four key numbers.',
     category: 'App',
+    kind: 'page',
     seoTitle: 'Page Header Block for React + Tailwind CSS | VaneUI',
     components: ['Breadcrumb', 'BreadcrumbItem', 'Badge', 'Button', 'IconButton', 'Menu', 'MenuItem', 'NavLink', 'Avatar', 'Card', 'Grid4', 'Progress', 'Container', 'Stack', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -337,6 +392,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Settings',
     description: 'Grouped section links beside a profile form, email alert switches and a delete account card, with the sections as tabs on small screens.',
     category: 'App',
+    kind: 'page',
     seoTitle: 'Settings Page Block for React + Tailwind CSS | VaneUI',
     components: ['Field', 'Switch', 'NavLink', 'Avatar', 'Button', 'Badge', 'Card', 'Grid2', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -350,6 +406,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Team Members',
     description: 'Seat, invite and two-step numbers, an invite form with a role, a member table with avatars, role selects and actions, and pending invites.',
     category: 'App',
+    kind: 'page',
     seoTitle: 'Team Members Block for React + Tailwind CSS | VaneUI',
     components: ['Table', 'Select', 'Avatar', 'Badge', 'Menu', 'MenuItem', 'IconButton', 'Input', 'Button', 'SegmentedControl', 'Progress', 'Grid3', 'Card', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -363,6 +420,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Billing',
     description: 'The current plan with its price and usage bars, a payment card with billing details, and a table of invoices with status and downloads.',
     category: 'App',
+    kind: 'page',
     seoTitle: 'Billing Page Block for React + Tailwind CSS | VaneUI',
     components: ['Table', 'Progress', 'Badge', 'Button', 'IconButton', 'Card', 'Divider', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -376,6 +434,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'List and Detail',
     description: 'A support inbox: conversations with avatars, tags and unread marks beside a thread with notes, files, a reply box and the customer\'s details.',
     category: 'App',
+    kind: 'page',
     seoTitle: 'List and Detail Block for React + Tailwind CSS | VaneUI',
     components: ['NavLink', 'Avatar', 'Badge', 'SegmentedControl', 'Input', 'Textarea', 'Card', 'Button', 'IconButton', 'Progress', 'Divider', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -389,6 +448,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Form With Sections',
     description: 'A long report form in four titled sections: details, data with option cards, schedule and sharing, ending in a save bar that stays in view.',
     category: 'Forms',
+    kind: 'section',
     seoTitle: 'Form Layout Block for React + Tailwind CSS | VaneUI',
     components: ['Field', 'Checkbox', 'SegmentedControl', 'Select', 'Input', 'Avatar', 'IconButton', 'Badge', 'Breadcrumb', 'Card', 'Grid2', 'Button', 'Section', 'Container', 'PageTitle', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -402,6 +462,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Field Add-Ons',
     description: 'Alert and API settings: a percent, a price with its unit, a Slack channel, a key with show and copy, beside a live preview of the alert.',
     category: 'Forms',
+    kind: 'section',
     seoTitle: 'Input Add-Ons Block for React + Tailwind CSS | VaneUI',
     components: ['Field', 'Input', 'Kbd', 'IconButton', 'Badge', 'Button', 'Card', 'Grid2', 'Section', 'Container', 'PageTitle', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -415,6 +476,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Profile Form',
     description: 'A profile form with photo, title, team, location, bio and status, beside a live preview of the profile card teammates see.',
     category: 'Forms',
+    kind: 'section',
     seoTitle: 'Profile Form Block for React + Tailwind CSS | VaneUI',
     components: ['Field', 'SegmentedControl', 'Avatar', 'Badge', 'Button', 'Card', 'Grid2', 'Grid3', 'Section', 'Container', 'PageTitle', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -428,6 +490,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Revenue Dashboard',
     description: 'A full app screen: a sidebar, stat cards with trend lines, a revenue chart beside a plan split, and a customer table.',
     category: 'Data',
+    kind: 'page',
     seoTitle: 'Revenue Dashboard Block for React + Tailwind CSS | VaneUI',
     components: ['Table', 'Grid4', 'Card', 'NavLink', 'SegmentedControl', 'Progress', 'Badge', 'Avatar', 'AvatarGroup', 'Breadcrumb', 'Menu', 'Input', 'Checkbox', 'Button', 'IconButton', 'Row', 'Col', 'Stack', 'Title', 'Text'],
     adapts: [
@@ -442,6 +505,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Dashboard',
     description: 'A retention dashboard with an icon rail: four key numbers, a cohort grid, churn reasons as bars and a list of accounts at risk.',
     category: 'Data',
+    kind: 'page',
     seoTitle: 'Dashboard Block for React + Tailwind CSS | VaneUI',
     components: ['Table', 'Tooltip', 'IconButton', 'Grid4', 'Card', 'Progress', 'Badge', 'Avatar', 'SegmentedControl', 'Menu', 'MenuItem', 'Button', 'Stack', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -455,6 +519,8 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Stat Cards',
     description: 'Eight ways to show a number: with a trend line, a goal, daily bars, a comparison, a split by plan, a ring gauge, top movers and a row of counts.',
     category: 'Data',
+    kind: 'section',
+    parts: ['stat-bars', 'stat-comparison', 'stat-gauge', 'stat-goal', 'stat-group', 'stat-movers', 'stat-split', 'stat-trend'],
     seoTitle: 'Stat Cards Block for React + Tailwind CSS | VaneUI',
     components: ['Card', 'Grid4', 'Grid3', 'Badge', 'Progress', 'Avatar', 'SegmentedControl', 'IconButton', 'Stack', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -464,10 +530,131 @@ export const BLOCKS: BlockMeta[] = [
     ],
   },
   {
+    slug: 'stat-trend',
+    name: 'Stat Card with Trend Line',
+    description: 'Recurring revenue with its change this month, a menu button and a filled line of the last ten days that stretches with the card.',
+    category: 'Data',
+    kind: 'card',
+    cardWidth: 320,
+    seoTitle: 'Stat Card with Trend Line for React + Tailwind CSS | VaneUI',
+    components: ['Card', 'Badge', 'IconButton', 'Title', 'Text', 'Row'],
+    adapts: [
+      'The line stretches to the card\'s width and keeps its height.',
+      'In a narrow slot the change badge wraps under the number.',
+      'Numbers use tabular figures, so they keep their width as they change.',
+    ],
+  },
+  {
+    slug: 'stat-goal',
+    name: 'Goal Progress Card',
+    description: 'New customers against a goal of 120: the count, a progress bar in the accent color, how many are left and the days left.',
+    category: 'Data',
+    kind: 'card',
+    cardWidth: 320,
+    seoTitle: 'Goal Progress Card for React + Tailwind CSS | VaneUI',
+    components: ['Card', 'Progress', 'Title', 'Text', 'Row'],
+    adapts: [
+      'The progress bar fills the card\'s width.',
+      'The two notes under the bar sit at its two ends.',
+      'Numbers use tabular figures, so they keep their width as they change.',
+    ],
+  },
+  {
+    slug: 'stat-bars',
+    name: 'Stat Card with Daily Bars',
+    description: 'Trials started this week with the change on last week and a bar per day, the latest day in the full accent color.',
+    category: 'Data',
+    kind: 'card',
+    cardWidth: 320,
+    seoTitle: 'Stat Card with Daily Bars for React + Tailwind CSS | VaneUI',
+    components: ['Card', 'Badge', 'Title', 'Text', 'Row', 'Col'],
+    adapts: [
+      'The seven bars share the card\'s width, each with its day under it.',
+      'Bar heights follow the values, so the card needs no chart library.',
+      'Numbers use tabular figures, so they keep their width as they change.',
+    ],
+  },
+  {
+    slug: 'stat-comparison',
+    name: 'Period Comparison Card',
+    description: 'Revenue per account this month and last month as two bars side by side, with the drop and a line on why it moved.',
+    category: 'Data',
+    kind: 'card',
+    cardWidth: 320,
+    seoTitle: 'Period Comparison Card for React + Tailwind CSS | VaneUI',
+    components: ['Card', 'Badge', 'Title', 'Text', 'Row', 'Col'],
+    adapts: [
+      'Each bar is as long as its month\'s value, against the same scale.',
+      'In a narrow slot the change badge wraps under the number.',
+      'Numbers use tabular figures, so they keep their width as they change.',
+    ],
+  },
+  {
+    slug: 'stat-split',
+    name: 'Revenue Split Card',
+    description: 'Recurring revenue by plan as one segmented bar in shades of the accent, with a legend that gives each plan its share.',
+    category: 'Data',
+    kind: 'card',
+    cardWidth: 400,
+    seoTitle: 'Revenue Split Card for React + Tailwind CSS | VaneUI',
+    components: ['Card', 'Text', 'Row', 'Col'],
+    adapts: [
+      'The bar fills the card\'s width; each segment is as long as its share.',
+      'The bar has a text alternative that lists every share.',
+      'Numbers use tabular figures, so they keep their width as they change.',
+    ],
+  },
+  {
+    slug: 'stat-gauge',
+    name: 'Ring Gauge Card',
+    description: 'Net revenue retention on a ring that fills toward a target, with the last four quarters in a row of cells under it.',
+    category: 'Data',
+    kind: 'card',
+    cardWidth: 400,
+    seoTitle: 'Ring Gauge Card for React + Tailwind CSS | VaneUI',
+    components: ['Card', 'Grid4', 'Title', 'Text', 'Row', 'Col'],
+    adapts: [
+      'The ring keeps its size and the text beside it takes the rest of the width.',
+      'The four quarters share the width, split by lines.',
+      'Numbers use tabular figures, so they keep their width as they change.',
+    ],
+  },
+  {
+    slug: 'stat-movers',
+    name: 'Top Movers Card',
+    description: 'The three accounts that changed revenue most this month, each with an avatar, what changed and the amount in green or red.',
+    category: 'Data',
+    kind: 'card',
+    cardWidth: 400,
+    seoTitle: 'Top Movers Card for React + Tailwind CSS | VaneUI',
+    components: ['Card', 'Avatar', 'Text', 'Row', 'Col'],
+    adapts: [
+      'A long account name or note ends in an ellipsis instead of pushing the amount out.',
+      'The amounts stay on one line at the end of each row.',
+      'Numbers use tabular figures, so they keep their width as they change.',
+    ],
+  },
+  {
+    slug: 'stat-group',
+    name: 'Grouped Stats Card',
+    description: 'Four small numbers for today in one card, split by lines: signups, upgrades, cancellations and refunds, each with a note.',
+    category: 'Data',
+    kind: 'card',
+    cardWidth: 960,
+    seoTitle: 'Grouped Stats Card for React + Tailwind CSS | VaneUI',
+    components: ['Card', 'Grid4', 'Title', 'Text', 'Col'],
+    adapts: [
+      '1024px and up: the four numbers in one row.',
+      'Below 1024px: two rows of two.',
+      'Numbers use tabular figures, so they keep their width as they change.',
+    ],
+  },
+  {
     slug: 'data-table',
     name: 'Data Table',
     description: 'A subscriptions table with view tabs, search, filters, row selection with bulk actions, health bars and pagination, as one card per row on a phone.',
     category: 'Data',
+    kind: 'section',
     seoTitle: 'Data Table Block for React + Tailwind CSS | VaneUI',
     components: ['Table', 'Checkbox', 'NavLink', 'Badge', 'Progress', 'Avatar', 'Input', 'Button', 'IconButton', 'Menu', 'MenuItem', 'Card', 'Stack', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -481,6 +668,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Activity Feed',
     description: 'A timeline grouped by day with avatars and event icons, a quoted comment, a plan change, a failed payment with actions, and a weekly summary beside it.',
     category: 'Data',
+    kind: 'page',
     seoTitle: 'Activity Feed Block for React + Tailwind CSS | VaneUI',
     components: ['Avatar', 'AvatarGroup', 'Badge', 'Card', 'Input', 'Button', 'SegmentedControl', 'Divider', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -494,6 +682,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Product Grid',
     description: 'Eight products with photos, sale and new badges, prices, glaze swatches and ratings, under category filters and a sort menu.',
     category: 'E-commerce',
+    kind: 'section',
     seoTitle: 'Product Grid Block for React + Tailwind CSS | VaneUI',
     components: ['Grid4', 'Img', 'Badge', 'Chip', 'Select', 'SectionTitle', 'Section', 'Container', 'Row', 'Col', 'Text'],
     adapts: [
@@ -507,6 +696,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Product Page',
     description: 'A gallery with four views per glaze, the price, glaze and size choices, a quantity stepper, details in an accordion and related products.',
     category: 'E-commerce',
+    kind: 'page',
     seoTitle: 'Product Page Block for React + Tailwind CSS | VaneUI',
     components: ['Img', 'RadioGroup', 'Radio', 'SegmentedControl', 'IconButton', 'Button', 'Accordion', 'AccordionItem', 'Card', 'Grid4', 'Breadcrumb', 'Link', 'PageTitle', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -520,6 +710,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Shopping Cart',
     description: 'Cart items with photos, stock notes, quantity steppers and remove, a free shipping bar and a gift option, beside the order summary.',
     category: 'E-commerce',
+    kind: 'page',
     seoTitle: 'Shopping Cart Block for React + Tailwind CSS | VaneUI',
     components: ['Img', 'Progress', 'IconButton', 'Button', 'Checkbox', 'Label', 'Input', 'Divider', 'Link', 'Card', 'Section', 'Container', 'PageTitle', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -533,6 +724,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Checkout',
     description: 'Contact, address, delivery dates as radio cards and card payment, beside the order with photos and quantity badges and a total that updates.',
     category: 'E-commerce',
+    kind: 'page',
     seoTitle: 'Checkout Form Block for React + Tailwind CSS | VaneUI',
     components: ['Field', 'RadioGroup', 'Radio', 'Checkbox', 'Label', 'Input', 'Img', 'Badge', 'Breadcrumb', 'Card', 'Grid2', 'Button', 'Divider', 'Link', 'Section', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -546,6 +738,8 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Empty States',
     description: 'Four empty states with drawings in the accent colour: no reports yet, no search results with its filters, nothing connected, and all caught up.',
     category: 'Feedback',
+    kind: 'section',
+    parts: ['empty-connect', 'empty-done', 'empty-reports', 'empty-search'],
     seoTitle: 'Empty State Block for React + Tailwind CSS | VaneUI',
     components: ['Card', 'Button', 'Chip', 'Link', 'Grid2', 'Section', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -555,10 +749,67 @@ export const BLOCKS: BlockMeta[] = [
     ],
   },
   {
+    slug: 'empty-reports',
+    name: 'No Reports Empty State',
+    description: 'An empty state for a list with nothing in it yet: a drawing, what a report does and two ways to make the first one.',
+    category: 'Feedback',
+    kind: 'card',
+    cardWidth: 600,
+    seoTitle: 'No Reports Empty State for React + Tailwind CSS | VaneUI',
+    components: ['Card', 'Button', 'Title', 'Text', 'Row', 'Col'],
+    adapts: [
+      'The card is at least 384px tall and centers its content; the drawing takes the accent and text colors, so it follows dark mode.',
+      'In a narrow slot the two buttons wrap and stay centered.',
+    ],
+  },
+  {
+    slug: 'empty-search',
+    name: 'No Results Empty State',
+    description: 'An empty search result that names the two filters behind it, as chips that remove them, and a button that clears them all.',
+    category: 'Feedback',
+    kind: 'card',
+    cardWidth: 600,
+    seoTitle: 'No Results Empty State for React + Tailwind CSS | VaneUI',
+    components: ['Card', 'Chip', 'Button', 'Title', 'Text', 'Row', 'Col'],
+    adapts: [
+      'The card is at least 384px tall and centers its content; the drawing takes the accent and text colors, so it follows dark mode.',
+      'Each filter chip is a button named for the filter it removes.',
+    ],
+  },
+  {
+    slug: 'empty-connect',
+    name: 'Connect Integration Empty State',
+    description: 'A first-run card that asks to connect billing: one main integration, two others side by side and a CSV upload for the rest.',
+    category: 'Feedback',
+    kind: 'card',
+    cardWidth: 600,
+    seoTitle: 'Connect Integration Empty State for React + Tailwind CSS | VaneUI',
+    components: ['Card', 'Button', 'Link', 'Title', 'Text', 'Row', 'Col'],
+    adapts: [
+      'The card is at least 384px tall and centers its content; the drawing takes the accent and text colors, so it follows dark mode.',
+      'The buttons stop at 256px wide, so they keep their shape in a wide slot.',
+    ],
+  },
+  {
+    slug: 'empty-done',
+    name: 'All Caught Up Empty State',
+    description: 'A done state for an alerts inbox: when the last alert came, where the next one will show and a button to the alert rules.',
+    category: 'Feedback',
+    kind: 'card',
+    cardWidth: 600,
+    seoTitle: 'All Caught Up Empty State for React + Tailwind CSS | VaneUI',
+    components: ['Card', 'Button', 'Title', 'Text', 'Col'],
+    adapts: [
+      'The card is at least 384px tall and centers its content; the drawing takes the accent and text colors, so it follows dark mode.',
+      'The text stops at 384px wide, so the lines stay short in a wide slot.',
+    ],
+  },
+  {
     slug: 'loading',
     name: 'Loading State',
     description: 'A reports page with the skeleton prop on: key numbers, report cards, avatars and buttons drawn as placeholders of the same size.',
     category: 'Feedback',
+    kind: 'page',
     seoTitle: 'Loading Skeleton Block for React + Tailwind CSS | VaneUI',
     components: ['Skeleton', 'Card', 'Badge', 'Avatar', 'AvatarGroup', 'Button', 'SegmentedControl', 'Grid4', 'Grid3', 'Section', 'Container', 'PageTitle', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -572,6 +823,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Cookie Consent',
     description: 'A cookie card pinned to the bottom with Reject, Accept and Choose; Choose opens a dialog with a switch, a note and a count per kind.',
     category: 'Feedback',
+    kind: 'section',
     seoTitle: 'Cookie Consent Banner Block for React + Tailwind CSS | VaneUI',
     components: ['Card', 'Button', 'Badge', 'Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'Switch', 'Label', 'Link', 'Section', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -585,6 +837,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'AI Chat',
     description: 'An assistant answer with a bar chart by plan, a table of lost accounts, linked sources, actions and follow-ups, and a prompt box at the bottom.',
     category: 'AI',
+    kind: 'page',
     seoTitle: 'AI Chat Interface Block for React + Tailwind CSS | VaneUI',
     components: ['Textarea', 'Table', 'Card', 'Chip', 'Avatar', 'IconButton', 'Button', 'Tooltip', 'Select', 'Kbd', 'Section', 'Container', 'Row', 'Col', 'Text'],
     adapts: [
@@ -598,6 +851,7 @@ export const BLOCKS: BlockMeta[] = [
     name: 'Suggested Prompts',
     description: 'A greeting with three numbers that moved, a prompt box with source toggles, four starter prompts and a list of recent chats.',
     category: 'AI',
+    kind: 'page',
     seoTitle: 'AI Prompt Suggestions Block for React + Tailwind CSS | VaneUI',
     components: ['Textarea', 'Card', 'Chip', 'Badge', 'IconButton', 'Link', 'Grid2', 'Grid3', 'PageTitle', 'Section', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
@@ -610,6 +864,15 @@ export const BLOCKS: BlockMeta[] = [
 
 /** A block's page */
 export const blockHref = (slug: string) => `/blocks/${slug}`;
+
+/** The gallery, or the index page of one kind */
+export const blockKindHref = (kind?: BlockKind) => (kind ? `/blocks/${BLOCK_KIND_SLUGS[kind]}` : '/blocks');
+
+/** The pages and sections built from this block */
+export const usedIn = (slug: string) => BLOCKS.filter(b => b.parts?.includes(slug));
+
+/** The blocks this one is built from */
+export const partsOf = (block: BlockMeta) => (block.parts ?? []).map(slug => findBlock(slug)).filter((b): b is BlockMeta => !!b);
 
 /** A block's bare preview page: the block alone, in one theme */
 export const blockPreviewHref = (slug: string, theme: BlockTheme) => `/blocks/${slug}/preview/${theme}`;

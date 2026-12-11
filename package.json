@@ -11,15 +11,16 @@
     "llms": "tsx scripts/generate-llms.ts",
     "start": "npm run check:all && next start",
     "lint": "eslint .",
-    "pretest": "npm run build:examples",
+    "pretest": "npm run build:examples && npm run build:blocks",
     "test": "tsx --test \"lib/**/__tests__/*.test.ts\" && node --test \"scripts/__tests__/*.test.mjs\"",
     "typecheck": "tsc --noEmit",
-    "check:all": "npm run check:examples && npm run typecheck && npm run lint",
+    "check:all": "npm run build:blocks && npm run check:examples && npm run typecheck && npm run lint",
     "prebuild": "npm run git:history && npm run check:all",
     "git:history": "tsx scripts/git-history.ts",
     "screenshot": "tsx scripts/screenshot.ts",
     "screenshot:clean": "tsx scripts/screenshot.ts --clean",
     "build:examples": "node scripts/build-examples.mjs",
+    "build:blocks": "tsx scripts/build-blocks.ts",
     "check:examples": "node scripts/check-examples.mjs"
   },
   "dependencies": {

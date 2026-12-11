@@ -2,7 +2,7 @@
 // lib/seo/structuredData.ts: the site nodes first, then the page's own.
 import { VERSION } from '../landing/content';
 import { homeGraph, IDS, SITE_URL, type JsonLdGraph, type JsonLdNode } from '../../lib/seo/structuredData';
-import { BLOCKS, blockHref, type BlockMeta } from './blocks';
+import { blockHref, type BlockMeta } from './blocks';
 
 // The Organization and WebSite nodes every page carries, taken from the home graph so they stay identical
 const SITE_NODES = homeGraph({ version: VERSION })['@graph']
@@ -13,9 +13,9 @@ const graph = (...nodes: JsonLdNode[]): JsonLdGraph =>
 
 const ABOUT = { '@type': 'SoftwareSourceCode', '@id': IDS.software, name: 'VaneUI' };
 
-/** The gallery: a collection page whose main entity is the list of blocks */
-export function blocksIndexGraph(args: { name: string; description: string }): JsonLdGraph {
-  const url = `${SITE_URL}/blocks`;
+/** The gallery, or one kind's index page: a collection page whose main entity is the list of blocks */
+export function blocksIndexGraph(args: { name: string; description: string; path: string; blocks: BlockMeta[] }): JsonLdGraph {
+  const url = `${SITE_URL}${args.path}`;
   return graph({
     '@type': 'CollectionPage',
     '@id': `${url}#webpage`,
@@ -27,8 +27,8 @@ export function blocksIndexGraph(args: { name: string; description: string }): J
     about: ABOUT,
     mainEntity: {
       '@type': 'ItemList',
-      numberOfItems: BLOCKS.length,
-      itemListElement: BLOCKS.map((block, i) => ({
+      numberOfItems: args.blocks.length,
+      itemListElement: args.blocks.map((block, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         name: block.name,

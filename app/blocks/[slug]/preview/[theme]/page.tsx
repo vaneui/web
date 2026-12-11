@@ -49,9 +49,20 @@ export default async function BlockPreviewPage({ params }: PreviewPageProps) {
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: previewScript(theme) }}/>
-      <Col noGap primary data-theme={theme} className="min-h-dvh">
-        <BlockRender slug={block.slug}/>
-      </Col>
+      {block.kind === 'card' ? (
+        // A card on a gray stage, in a slot as wide as the preview's chosen width (--block-slot, set
+        // by the block page), with room around it; the slot shrinks with a narrower screen
+        <Col noGap secondary itemsCenter data-theme={theme}>
+          <div data-block-root className="w-full p-10 max-mobile:p-4"
+               style={{ maxWidth: `calc(var(--block-slot, ${block.cardWidth ?? 400}px) + 5rem)` }}>
+            <BlockRender slug={block.slug}/>
+          </div>
+        </Col>
+      ) : (
+        <Col noGap primary data-theme={theme} data-block-root className="min-h-dvh">
+          <BlockRender slug={block.slug}/>
+        </Col>
+      )}
     </>
   );
 }

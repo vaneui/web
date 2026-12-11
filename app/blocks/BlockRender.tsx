@@ -14,6 +14,10 @@ import { CookieConsent } from './library/cookie';
 import { CtaBand } from './library/cta-band';
 import { Dashboard } from './library/dashboard';
 import { Subscriptions } from './library/data-table';
+import { EmptyConnect } from './library/empty-connect';
+import { EmptyDone } from './library/empty-done';
+import { EmptyReports } from './library/empty-reports';
+import { EmptySearch } from './library/empty-search';
 import { EmptyStates } from './library/empty-states';
 import { Faq } from './library/faq';
 import { FeaturesBento } from './library/features-bento';
@@ -42,7 +46,15 @@ import { SettingsPage } from './library/settings';
 import { SidebarWorkspace } from './library/sidebar-workspace';
 import { SignIn } from './library/sign-in';
 import { SignUp } from './library/sign-up';
+import { StatBarsCard } from './library/stat-bars';
 import { StatCards } from './library/stat-cards';
+import { StatComparisonCard } from './library/stat-comparison';
+import { StatGaugeCard } from './library/stat-gauge';
+import { StatGoalCard } from './library/stat-goal';
+import { StatGroupCard } from './library/stat-group';
+import { StatMoversCard } from './library/stat-movers';
+import { StatSplitCard } from './library/stat-split';
+import { StatTrendCard } from './library/stat-trend';
 import { StatsBand } from './library/stats-band';
 import { SuggestedPrompts } from './library/suggested-prompts';
 import { TeamMembers } from './library/team-members';
@@ -83,6 +95,14 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'revenue-dashboard': () => <RevenueDashboard/>,
   'dashboard': () => <Dashboard/>,
   'stat-cards': () => <StatCards/>,
+  'stat-bars': () => <StatBarsCard/>,
+  'stat-comparison': () => <StatComparisonCard/>,
+  'stat-gauge': () => <StatGaugeCard/>,
+  'stat-goal': () => <StatGoalCard/>,
+  'stat-group': () => <StatGroupCard/>,
+  'stat-movers': () => <StatMoversCard/>,
+  'stat-split': () => <StatSplitCard/>,
+  'stat-trend': () => <StatTrendCard/>,
   'data-table': () => <Subscriptions/>,
   'activity-feed': () => <ActivityFeed/>,
   'product-grid': () => <ProductGrid/>,
@@ -90,6 +110,10 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'cart': () => <Cart/>,
   'checkout': () => <Checkout/>,
   'empty-states': () => <EmptyStates/>,
+  'empty-connect': () => <EmptyConnect/>,
+  'empty-done': () => <EmptyDone/>,
+  'empty-reports': () => <EmptyReports/>,
+  'empty-search': () => <EmptySearch/>,
   'loading': () => <ProjectsLoading/>,
   'cookie': () => <CookieConsent/>,
   'ai-chat': () => <AiChat/>,

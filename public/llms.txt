@@ -155,6 +155,14 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Revenue Dashboard block](https://vaneui.com/blocks/revenue-dashboard): A full app screen: a sidebar, stat cards with trend lines, a revenue chart beside a plan split, and a customer table.
 - [Dashboard block](https://vaneui.com/blocks/dashboard): A retention dashboard with an icon rail: four key numbers, a cohort grid, churn reasons as bars and a list of accounts at risk.
 - [Stat Cards block](https://vaneui.com/blocks/stat-cards): Eight ways to show a number: with a trend line, a goal, daily bars, a comparison, a split by plan, a ring gauge, top movers and a row of counts.
+- [Stat Card with Trend Line block](https://vaneui.com/blocks/stat-trend): Recurring revenue with its change this month, a menu button and a filled line of the last ten days that stretches with the card.
+- [Goal Progress Card block](https://vaneui.com/blocks/stat-goal): New customers against a goal of 120: the count, a progress bar in the accent color, how many are left and the days left.
+- [Stat Card with Daily Bars block](https://vaneui.com/blocks/stat-bars): Trials started this week with the change on last week and a bar per day, the latest day in the full accent color.
+- [Period Comparison Card block](https://vaneui.com/blocks/stat-comparison): Revenue per account this month and last month as two bars side by side, with the drop and a line on why it moved.
+- [Revenue Split Card block](https://vaneui.com/blocks/stat-split): Recurring revenue by plan as one segmented bar in shades of the accent, with a legend that gives each plan its share.
+- [Ring Gauge Card block](https://vaneui.com/blocks/stat-gauge): Net revenue retention on a ring that fills toward a target, with the last four quarters in a row of cells under it.
+- [Top Movers Card block](https://vaneui.com/blocks/stat-movers): The three accounts that changed revenue most this month, each with an avatar, what changed and the amount in green or red.
+- [Grouped Stats Card block](https://vaneui.com/blocks/stat-group): Four small numbers for today in one card, split by lines: signups, upgrades, cancellations and refunds, each with a note.
 - [Data Table block](https://vaneui.com/blocks/data-table): A subscriptions table with view tabs, search, filters, row selection with bulk actions, health bars and pagination, as one card per row on a phone.
 - [Activity Feed block](https://vaneui.com/blocks/activity-feed): A timeline grouped by day with avatars and event icons, a quoted comment, a plan change, a failed payment with actions, and a weekly summary beside it.
 - [Product Grid block](https://vaneui.com/blocks/product-grid): Eight products with photos, sale and new badges, prices, glaze swatches and ratings, under category filters and a sort menu.
@@ -162,6 +170,10 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Shopping Cart block](https://vaneui.com/blocks/cart): Cart items with photos, stock notes, quantity steppers and remove, a free shipping bar and a gift option, beside the order summary.
 - [Checkout block](https://vaneui.com/blocks/checkout): Contact, address, delivery dates as radio cards and card payment, beside the order with photos and quantity badges and a total that updates.
 - [Empty States block](https://vaneui.com/blocks/empty-states): Four empty states with drawings in the accent colour: no reports yet, no search results with its filters, nothing connected, and all caught up.
+- [No Reports Empty State block](https://vaneui.com/blocks/empty-reports): An empty state for a list with nothing in it yet: a drawing, what a report does and two ways to make the first one.
+- [No Results Empty State block](https://vaneui.com/blocks/empty-search): An empty search result that names the two filters behind it, as chips that remove them, and a button that clears them all.
+- [Connect Integration Empty State block](https://vaneui.com/blocks/empty-connect): A first-run card that asks to connect billing: one main integration, two others side by side and a CSV upload for the rest.
+- [All Caught Up Empty State block](https://vaneui.com/blocks/empty-done): A done state for an alerts inbox: when the last alert came, where the next one will show and a button to the alert rules.
 - [Loading State block](https://vaneui.com/blocks/loading): A reports page with the skeleton prop on: key numbers, report cards, avatars and buttons drawn as placeholders of the same size.
 - [Cookie Consent block](https://vaneui.com/blocks/cookie): A cookie card pinned to the bottom with Reject, Accept and Choose; Choose opens a dialog with a switch, a note and a count per kind.
 - [AI Chat block](https://vaneui.com/blocks/ai-chat): An assistant answer with a bar chart by plan, a table of lost accounts, linked sources, actions and follow-ups, and a prompt box at the bottom.
