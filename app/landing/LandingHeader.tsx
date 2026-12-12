@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Row, Container, Button, IconButton, Divider, Chip, Text, Menu, MenuItem, NavLink } from '@vaneui/ui';
+import { Row, Container, Button, IconButton, Text, Menu, MenuItem, NavLink } from '@vaneui/ui';
 import { Menu as MenuIcon } from 'react-feather';
 import { Logo } from '../components/Logo';
 import { ThemeToggle } from '../components/ThemeToggle';
@@ -49,47 +49,38 @@ export function LandingHeader() {
       </Button>
       <Container xl row noGap borderX itemsStretch relative className={`${FRAME} h-14`}>
         <Crosshairs bottom/>
-        {/* Brand cell: as wide as the docs sidebar, so on docs its divider continues the sidebar's rail */}
+        {/* Brand cell: as wide as the docs sidebar, so on docs the nav starts at the content column */}
         <Row sm noShrink className="px-5 max-mobile:px-4 lg:w-[calc(16rem-1px)]">
           <Logo mobileMarkOnly/>
-          <Chip xs fontMono primary mobileHide>v{VERSION}</Chip>
+          <Text tag="span" xs fontMono tertiary mobileHide>v{VERSION}</Text>
         </Row>
-        <Divider vertical/>
 
-        {/* Nav cells */}
+        {/* Nav links: no cell borders; the current section keeps its accent bar on the bottom line */}
         <Row noGap itemsStretch tabletHide tag="nav" aria-label="Main">
           {NAV.map(item => (
-            <React.Fragment key={item.label}>
-              <NavLink ghost sharp secondary={item.href !== current} active={item.href === current} indicatorBottom
-                       fontNormal hFull wAuto desktopHide={item.wide} tag={NavCellLink} href={item.href}
-                       className="px-5 max-desktop:px-4">
-                {item.label}
-              </NavLink>
-              <Divider vertical desktopHide={item.wide}/>
-            </React.Fragment>
+            <NavLink key={item.label} ghost sharp secondary={item.href !== current} active={item.href === current}
+                     indicatorBottom fontNormal hFull wAuto desktopHide={item.wide} tag={NavCellLink} href={item.href}
+                     className="px-3">
+              {item.label}
+            </NavLink>
           ))}
         </Row>
 
         {/* Search fills the remaining width: a field on wide screens, an icon on phones */}
-        <Row flex1 justifyEnd className="px-3 max-mobile:px-2">
+        <Row flex1 justifyEnd className="px-2 max-mobile:px-1">
           <DocsSearch className="w-56 max-desktop:w-44 max-tablet:w-64 max-mobile:w-auto"/>
         </Row>
-        <Divider vertical/>
-        <Row justifyCenter className="w-14 max-mobile:w-12">
+        <Row sm noGap noShrink className="pe-3 max-mobile:pe-2">
           <ThemeToggle/>
-        </Row>
-        <Divider vertical/>
-        {/* Below 1024px the nav cells are hidden, so the links move into a menu */}
-        <Row tag="nav" aria-label="Main" justifyCenter tabletShow className="w-14 max-mobile:w-12">
-          <Menu trigger={<IconButton ghost secondary aria-label="Open menu"><MenuIcon aria-hidden="true"/></IconButton>}>
-            {NAV.map(item => (
-              <MenuItem key={item.label} tag={Link} href={item.href}>{item.label}</MenuItem>
-            ))}
-          </Menu>
-        </Row>
-        <Divider vertical tabletShow/>
-        <Row justifyCenter className="px-3 max-mobile:w-12 max-mobile:px-0">
-          <Button pill tag="a" href={PRODUCT.githubUrl} target="_blank" rel="noopener noreferrer"
+          {/* Below 1024px the nav links are hidden, so they move into a menu */}
+          <Row tag="nav" aria-label="Main" tabletShow>
+            <Menu trigger={<IconButton ghost secondary aria-label="Open menu"><MenuIcon aria-hidden="true"/></IconButton>}>
+              {NAV.map(item => (
+                <MenuItem key={item.label} tag={Link} href={item.href}>{item.label}</MenuItem>
+              ))}
+            </Menu>
+          </Row>
+          <Button pill ghost tag="a" href={PRODUCT.githubUrl} target="_blank" rel="noopener noreferrer"
                   aria-label="VaneUI on GitHub (opens in a new tab)">
             <GitHubMark className="size-3.5"/>
             <Text tag="span" inheritSize mobileHide>GitHub</Text>
