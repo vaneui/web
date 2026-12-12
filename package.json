@@ -29,6 +29,7 @@
     "@mdx-js/react": "^3.0.1",
     "@tailwindcss/postcss": "^4.0.14",
     "@uiw/react-codemirror": "^4.25.11",
+    "@vaneui/charts": "^0.1.1",
     "@vaneui/md": "^1.4.4",
     "@vaneui/ui": "^1.10.2",
     "@vercel/analytics": "^1.6.1",

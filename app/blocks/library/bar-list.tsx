@@ -1,24 +1,24 @@
 import { useState } from "react";
 import { Card, Col, Row, SegmentedControl, SegmentedControlItem, Text, Title, type CardProps } from "@vaneui/ui";
-import { tint } from "./_shared";
+import { BarList } from "@vaneui/charts";
 
 // Trials started in the last 30 days, by where the visitor came from and by country
 const lists = {
   source: [
-    { name: "Organic search", value: 412 },
-    { name: "Direct", value: 268 },
-    { name: "Stripe App Marketplace", value: 190 },
-    { name: "LinkedIn", value: 122 },
-    { name: "Referral program", value: 84 },
-    { name: "Revenue Notes newsletter", value: 45 },
+    { label: "Organic search", value: 412 },
+    { label: "Direct", value: 268 },
+    { label: "Stripe App Marketplace", value: 190 },
+    { label: "LinkedIn", value: 122 },
+    { label: "Referral program", value: 84 },
+    { label: "Revenue Notes newsletter", value: 45 },
   ],
   country: [
-    { name: "United States", value: 384 },
-    { name: "United Kingdom", value: 176 },
-    { name: "Germany", value: 142 },
-    { name: "Canada", value: 98 },
-    { name: "Netherlands", value: 86 },
-    { name: "Australia", value: 71 },
+    { label: "United States", value: 384 },
+    { label: "United Kingdom", value: 176 },
+    { label: "Germany", value: 142 },
+    { label: "Canada", value: 98 },
+    { label: "Netherlands", value: 86 },
+    { label: "Australia", value: 71 },
   ],
 };
 type View = keyof typeof lists;
@@ -27,7 +27,6 @@ type View = keyof typeof lists;
 export function BarListCard(props: CardProps) {
   const [view, setView] = useState<View>("source");
   const rows = lists[view];
-  const max = Math.max(...rows.map((r) => r.value));
 
   return (
     <Card tabularNums {...props}>
@@ -43,19 +42,7 @@ export function BarListCard(props: CardProps) {
           <Text xs fontMedium tertiary>{view === "source" ? "Source" : "Country"}</Text>
           <Text xs fontMedium tertiary>Trials</Text>
         </Row>
-        <Col xs tag="ul">
-          {rows.map((r) => (
-            <Row key={r.name} tag="li">
-              <Row xs paddingX paddingY relative flex1 minW0>
-                <svg className="absolute inset-y-0 left-0 h-full" style={{ width: `${(r.value / max) * 100}%` }} aria-hidden="true">
-                  <rect width="100%" height="100%" rx="6" style={{ fill: tint(16) }} />
-                </svg>
-                <Text sm truncate relative>{r.name}</Text>
-              </Row>
-              <Text sm fontMedium textRight className="w-10">{r.value}</Text>
-            </Row>
-          ))}
-        </Col>
+        <BarList data={rows} aria-label={`Trials by ${view}, last 30 days`} />
       </Col>
       <Text xs tertiary>{rows.reduce((sum, r) => sum + r.value, 0).toLocaleString("en-US")} trials in all</Text>
     </Card>

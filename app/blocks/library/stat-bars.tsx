@@ -1,7 +1,13 @@
 import { Badge, Card, Row, Text, Title } from "@vaneui/ui";
-import { DayBars, UpIcon } from "./_shared";
+import { BarChart } from "@vaneui/charts";
+import { UpIcon } from "./_shared";
 
-/** A weekly total with a bar per day */
+const days = [
+  { day: "Fri", trials: 24 }, { day: "Sat", trials: 31 }, { day: "Sun", trials: 28 }, { day: "Mon", trials: 35 },
+  { day: "Tue", trials: 22 }, { day: "Wed", trials: 18 }, { day: "Thu", trials: 36 },
+];
+
+/** A weekly total with a bar per day, today in the full accent */
 export function StatBarsCard() {
   return (
     <Card tabularNums>
@@ -10,7 +16,7 @@ export function StatBarsCard() {
         <Badge success><UpIcon /> 12%</Badge>
       </Row>
       <Title tag="p" xl>214</Title>
-      <DayBars data={[24, 31, 28, 35, 22, 18, 36]} labels={["F", "S", "S", "M", "T", "W", "T"]} />
+      <BarChart sm data={days} x="day" highlight={days.length - 1} noYAxis noGrid height={48} aria-label="Trials started per day, last 7 days" />
     </Card>
   );
 }

@@ -1,4 +1,5 @@
-import { Button, Card, Col, Progress, Row, Text, Title, type CardProps } from "@vaneui/ui";
+import { Button, Card, Col, Text, Title, type CardProps } from "@vaneui/ui";
+import { BarList } from "@vaneui/charts";
 
 const reasons = [
   { label: "Price", value: 34 },
@@ -8,7 +9,7 @@ const reasons = [
   { label: "Support", value: 9 },
 ];
 
-/** Why customers left, from exit surveys: a label, a share and a bar for each reason */
+/** Why customers left, from exit surveys: each reason with its share and a bar behind it */
 export function ChurnReasonsCard(props: CardProps) {
   return (
     <Card {...props}>
@@ -16,17 +17,7 @@ export function ChurnReasonsCard(props: CardProps) {
         <Title tag="h2">Why customers leave</Title>
         <Text sm secondary>From 41 exit surveys since July</Text>
       </Col>
-      <Col tabularNums>
-        {reasons.map((r) => (
-          <Col key={r.label} xs>
-            <Row justifyBetween>
-              <Text sm>{r.label}</Text>
-              <Text sm fontMedium>{r.value}%</Text>
-            </Row>
-            <Progress xs accent value={r.value} max={40} aria-label={`${r.label}, ${r.value}%`} />
-          </Col>
-        ))}
-      </Col>
+      <BarList data={reasons} format={{ style: "unit", unit: "percent" }} aria-label="Reasons for leaving, share of exit surveys" />
       <Button secondary>Read the survey answers</Button>
     </Card>
   );
