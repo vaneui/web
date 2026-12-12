@@ -3,6 +3,8 @@
 @import "@vaneui/ui/vars";
 /* @vaneui/md prose rhythm — rules-only, builds on the vaneui vars above */
 @import "@vaneui/md/styles";
+/* @vaneui/charts: chart tokens and layout, used by the chart blocks */
+@import "@vaneui/charts/css";
 @import "./code-theme.css";
 
 @source "../node_modules/@vaneui/ui";

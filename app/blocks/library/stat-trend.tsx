@@ -1,5 +1,6 @@
 import { Badge, Card, IconButton, Row, Text, Title } from "@vaneui/ui";
-import { MoreIcon, TrendArea, UpIcon } from "./_shared";
+import { Sparkline } from "@vaneui/charts";
+import { MoreIcon, UpIcon } from "./_shared";
 
 /** A number with its change and a line of the last ten days */
 export function StatTrendCard() {
@@ -13,7 +14,7 @@ export function StatTrendCard() {
         <Title tag="p" xl>$128,430</Title>
         <Badge success><UpIcon /> 3.0%</Badge>
       </Row>
-      <TrendArea data={[98, 102, 101, 108, 112, 110, 118, 121, 124.6, 128.4]} />
+      <Sparkline area height={56} data={[98, 102, 101, 108, 112, 110, 118, 121, 124.6, 128.4]} aria-label="Recurring revenue, last 10 days" />
     </Card>
   );
 }

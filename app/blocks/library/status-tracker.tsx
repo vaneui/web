@@ -1,7 +1,6 @@
 import { Badge, Card, Col, Row, Text, Title, type CardProps } from "@vaneui/ui";
-import { DANGER, LegendItem, SUCCESS, WARNING } from "./_charts";
+import { StatusTracker, type StatusTrackerItem } from "@vaneui/charts";
 
-type Day = "ok" | "late" | "failed";
 const DAYS = 60;
 // The day each problem happened, counted back from today (0)
 const sources: { name: string; detail: string; late: number[]; failed: number[] }[] = [
@@ -9,29 +8,32 @@ const sources: { name: string; detail: string; late: number[]; failed: number[] 
   { name: "HubSpot", detail: "CRM, every hour", late: [3, 4, 22], failed: [2] },
   { name: "Snowflake", detail: "Warehouse, nightly", late: [], failed: [] },
 ];
-const fill: Record<Day, string> = { ok: SUCCESS, late: WARNING, failed: DANGER };
-const words: Record<Day, string> = { ok: "synced on time", late: "synced late", failed: "sync failed" };
+// The tracker's states, named for a sync: they show in its tooltip and its data table
+const words = { success: "On time", warning: "Late", danger: "Failed" };
 
-function dayOf(source: (typeof sources)[number], ago: number): Day {
-  if (source.failed.includes(ago)) return "failed";
-  return source.late.includes(ago) ? "late" : "ok";
+function daysOf(source: (typeof sources)[number]): StatusTrackerItem[] {
+  return Array.from({ length: DAYS }, (_, i) => {
+    const ago = DAYS - 1 - i;
+    const status = source.failed.includes(ago) ? "danger" : source.late.includes(ago) ? "warning" : "success";
+    return { label: ago === 0 ? "Today" : ago === 1 ? "Yesterday" : `${ago} days ago`, status };
+  });
 }
 
-/** A row of day bars per data source, green, amber or red, with the share of days it synced on time */
+/** A row of day blocks per data source, green, amber or red, with the share of days it synced on time */
 export function StatusTrackerCard(props: CardProps) {
   return (
     <Card tabularNums {...props}>
       <Row justifyBetween itemsStart flexWrap>
         <Col xs noGap>
           <Title>Data sync</Title>
-          <Text sm secondary>Each bar is one day, the last 60 days</Text>
+          <Text sm secondary>The last 60 days, a block a day: green on time, amber late, red failed</Text>
         </Col>
         <Badge warning dot>HubSpot is 2 hours behind</Badge>
       </Row>
       <Col lg>
-        {sources.map((s) => {
-          const days = Array.from({ length: DAYS }, (_, i) => dayOf(s, DAYS - 1 - i));
-          const onTime = (days.filter((d) => d === "ok").length / DAYS) * 100;
+        {sources.map((s, i) => {
+          const days = daysOf(s);
+          const onTime = (days.filter((d) => d.status === "success").length / DAYS) * 100;
           return (
             <Col key={s.name} xs>
               <Row justifyBetween itemsBaseline>
@@ -41,23 +43,12 @@ export function StatusTrackerCard(props: CardProps) {
                 </Row>
                 <Text sm secondary>{onTime.toFixed(1)}% on time</Text>
               </Row>
-              <svg viewBox={`0 0 ${DAYS * 10} 32`} preserveAspectRatio="none" className="block w-full h-8" role="img"
-                   aria-label={`${s.name}: ${days.filter((d) => d === "late").length} days late and ${days.filter((d) => d === "failed").length} failed in the last ${DAYS} days`}>
-                {days.map((d, i) => (
-                  <rect key={i} x={i * 10 + 1.5} width="7" height="32" style={{ fill: fill[d] }}>
-                    <title>{`${DAYS - 1 - i === 0 ? "Today" : `${DAYS - 1 - i} days ago`}: ${words[d]}`}</title>
-                  </rect>
-                ))}
-              </svg>
+              <StatusTracker sm data={days} strings={words} noXAxis={i < sources.length - 1}
+                             aria-label={`${s.name} sync, last ${DAYS} days`} />
             </Col>
           );
         })}
       </Col>
-      <Row flexWrap>
-        <LegendItem color={SUCCESS} shape="square">On time</LegendItem>
-        <LegendItem color={WARNING} shape="square">Late</LegendItem>
-        <LegendItem color={DANGER} shape="square">Failed</LegendItem>
-      </Row>
     </Card>
   );
 }

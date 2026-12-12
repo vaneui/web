@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Card, Col, Row, Text, Title } from "@vaneui/ui";
 import { plans } from "./_data";
 
-// One accent hue for every chart; the rest takes the text color, so it follows light and dark.
+// One accent hue for every drawing; the rest takes the text color, so it follows light and dark.
 export const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
 export const tint = (pct: number) => `color-mix(in oklab, ${ACCENT} ${pct}%, transparent)`;
 // The surface a card paints, and the text color at a lower strength, for drawings on a card
@@ -36,58 +36,6 @@ export function Logo({ size = 28 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 28 28" aria-hidden="true" style={{ flexShrink: 0 }}>
       <rect width="28" height="28" rx="7" style={{ fill: ACCENT }} />
       <path d="M8 18.5 L12 13.5 L15.5 16.5 L20 9.5" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-/** A smooth line through the points (Catmull-Rom as cubic curves), as an SVG path */
-export function smooth(pts: [number, number][]) {
-  let d = `M${pts[0][0]},${pts[0][1]}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] ?? pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] ?? p2;
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-    d += ` C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`;
-  }
-  return d;
-}
-
-/** A filled area under a line, scaled to the card's width */
-export function TrendArea({ data }: { data: number[] }) {
-  const w = 240, h = 56, max = Math.max(...data), min = Math.min(...data);
-  const pts = data.map((v, i) => `${(i * w) / (data.length - 1)},${4 + (h - 8) * (1 - (v - min) / (max - min || 1))}`);
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="w-full h-14" aria-hidden="true">
-      <path d={`M${pts.join(" L")} L${w},${h} L0,${h} Z`} style={{ fill: tint(14) }} />
-      <path d={`M${pts.join(" L")}`} fill="none" style={{ stroke: ACCENT }} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-/** A bar per day, the last one in the full accent */
-export function DayBars({ data, labels }: { data: number[]; labels: string[] }) {
-  const max = Math.max(...data);
-  return (
-    <Row xs itemsEnd className="h-16">
-      {data.map((v, i) => (
-        <Col key={i} xs noGap flex1 itemsCenter>
-          <svg width="100%" height={Math.round((v / max) * 44)} aria-hidden="true">
-            <rect width="100%" height="100%" rx="2" style={{ fill: i === data.length - 1 ? ACCENT : tint(28) }} />
-          </svg>
-          <Text xs tertiary>{labels[i]}</Text>
-        </Col>
-      ))}
-    </Row>
-  );
-}
-
-/** A ring filled to `value` percent */
-export function RingGauge({ value }: { value: number }) {
-  const r = 34, c = 2 * Math.PI * r, shown = Math.min(value, 100) / 100;
-  return (
-    <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true" style={{ flexShrink: 0 }}>
-      <circle cx="44" cy="44" r={r} fill="none" stroke="currentColor" strokeOpacity="0.1" strokeWidth="9" />
-      <circle cx="44" cy="44" r={r} fill="none" style={{ stroke: ACCENT }} strokeWidth="9" strokeLinecap="round" strokeDasharray={`${c * shown} ${c}`} transform="rotate(-90 44 44)" />
     </svg>
   );
 }

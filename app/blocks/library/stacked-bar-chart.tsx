@@ -1,22 +1,29 @@
 import { Card, Col, Row, Text, Title, type CardProps } from "@vaneui/ui";
-import { ACCENT, tint } from "./_shared";
-import { ChartFrame, DANGER, LegendItem, dangerTint, plotY } from "./_charts";
+import { BarChart, type ChartSeries } from "@vaneui/charts";
 
-const MONTHS = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-// Where recurring revenue came from and went each month, in thousands of dollars
-const parts = [
-  { name: "New", color: ACCENT, data: [8.8, 10.4, 9.6, 11.2, 12.8, 9.4] },
-  { name: "Expansion", color: tint(45), data: [3.1, 2.6, 4.2, 3.8, 4.6, 3.9] },
-  { name: "Contraction", color: dangerTint(60), data: [-1.2, -0.9, -1.6, -1.1, -2.0, -1.4] },
-  { name: "Churn", color: DANGER, data: [-3.4, -2.8, -4.1, -3.0, -9.8, -3.2] },
+// Where recurring revenue came from and went each month, in dollars: gains above zero, losses below
+const rows = [
+  { month: "Jul", new: 8800, expansion: 3100, contraction: -1200, churn: -3400 },
+  { month: "Aug", new: 10400, expansion: 2600, contraction: -900, churn: -2800 },
+  { month: "Sep", new: 9600, expansion: 4200, contraction: -1600, churn: -4100 },
+  { month: "Oct", new: 11200, expansion: 3800, contraction: -1100, churn: -3000 },
+  { month: "Nov", new: 12800, expansion: 4600, contraction: -2000, churn: -9800 },
+  { month: "Dec", new: 9400, expansion: 3900, contraction: -1400, churn: -3200 },
 ];
-const TICKS = [20, 10, 0, -10, -20];
-const net = MONTHS.map((_, i) => parts.reduce((sum, p) => sum + p.data[i], 0));
-const money = (v: number) => `${v < 0 ? "−" : "+"}$${Math.abs(v).toFixed(1)}k`;
+type Movement = (typeof rows)[number];
+// Gains in the accent and losses in the danger colour, each with a tint for the smaller part
+const series: ChartSeries<Movement>[] = [
+  { key: "new", label: "New", color: "accent" },
+  { key: "expansion", label: "Expansion", color: "color-mix(in oklab, var(--chart-1) 45%, transparent)" },
+  { key: "contraction", label: "Contraction", color: "color-mix(in oklab, var(--chart-danger) 50%, transparent)" },
+  { key: "churn", label: "Churn", color: "danger" },
+];
+const last = rows[rows.length - 1];
+const net = last.new + last.expansion + last.contraction + last.churn;
+const money = (v: number) => `${v < 0 ? "−" : "+"}$${(Math.abs(v) / 1000).toFixed(1)}k`;
 
-/** Bars that stack gains above zero and losses below it, a month per bar, with the net change under each */
+/** Bars that stack gains above zero and losses below it, a month per bar */
 export function StackedBarChartCard(props: CardProps) {
-  const slot = 100 / MONTHS.length;
   return (
     <Card tabularNums {...props}>
       <Row justifyBetween itemsStart flexWrap>
@@ -26,30 +33,12 @@ export function StackedBarChartCard(props: CardProps) {
         </Col>
         <Col xs noGap itemsEnd>
           <Text xs secondary>Net in December</Text>
-          <Text lg fontSemibold success={net[5] > 0} danger={net[5] < 0}>{money(net[5])}</Text>
+          <Text lg fontSemibold success={net > 0} danger={net < 0}>{money(net)}</Text>
         </Col>
       </Row>
-      <ChartFrame ticks={TICKS} format={(v) => (v ? `${v > 0 ? "+" : "−"}$${Math.abs(v)}k` : "$0")}
-                  labels={MONTHS} label="MRR movements per month, July to December">
-        {MONTHS.map((m, i) => {
-          let up = 0, down = 0;
-          return parts.map((p) => {
-            const v = p.data[i];
-            const from = v >= 0 ? up : down;
-            if (v >= 0) up += v; else down += v;
-            const y1 = plotY(from, TICKS), y2 = plotY(from + v, TICKS);
-            return (
-              <rect key={`${m}-${p.name}`} x={i * slot + slot * 0.24} width={slot * 0.52} y={Math.min(y1, y2)} height={Math.abs(y2 - y1)}
-                    style={{ fill: p.color }}>
-                <title>{`${m}, ${p.name.toLowerCase()}: ${money(v)}`}</title>
-              </rect>
-            );
-          });
-        })}
-      </ChartFrame>
-      <Row flexWrap>
-        {parts.map((p) => <LegendItem key={p.name} color={p.color} shape="square">{p.name}</LegendItem>)}
-      </Row>
+      <BarChart data={rows} x="month" series={series} stacked
+                format={{ style: "currency", currency: "USD", notation: "compact", signDisplay: "exceptZero" }}
+                aria-label="MRR movements per month, July to December" />
     </Card>
   );
 }
