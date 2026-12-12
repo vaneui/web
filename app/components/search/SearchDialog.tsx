@@ -115,11 +115,8 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
       {/* Search field: the input owns focus; arrows move the selection through the list below */}
       <Row noShrink borderB className="pl-4 pr-14 py-1">
         <Search aria-hidden="true" className="size-4 shrink-0 opacity-60"/>
-        {/* The field fills the bar, so the bar itself is the focused control: no ring or outline of its own.
-            Since @vaneui/ui 1.10 a focused field draws its border and halo as a box-shadow from an unlayered
-            rule that `noFocusVisible` does not reach, so the inline style takes it off. */}
+        {/* The field fills the bar, so the bar itself is the focused control: no ring or outline of its own */}
         <Input ref={inputRef} md paddingY transparent noInsetRing noFocusVisible className="outline-none"
-               style={{ boxShadow: 'none' }}
                placeholder="Search docs" enterKeyHint="go" autoComplete="off" spellCheck={false}
                role="combobox" aria-label="Search documentation" aria-autocomplete="list"
                aria-expanded={hits.length > 0} aria-controls={listId}
