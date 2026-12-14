@@ -53,7 +53,7 @@ export function ProfileCard({
           <Row xs><Text tag="span" xs tertiary><ClockIcon /></Text><Text xs secondary tabularNums>4:12 PM local time</Text></Row>
         </Row>
         {bio && <Text sm>{bio}</Text>}
-        <Grid3 divided className="max-tablet:grid-cols-3">
+        <Grid3 divided noCollapse>
           {[["18", "Reports"], ["6", "Dashboards"], ["142", "Comments"]].map(([n, label]) => (
             <Col key={label} noGap itemsCenter paddingY>
               <Text lg fontSemibold tabularNums>{n}</Text>

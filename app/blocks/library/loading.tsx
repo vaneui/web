@@ -65,7 +65,7 @@ export function ProjectsLoading({ loading = true }: { loading?: boolean }) {
             </Row>
           </Row>
 
-          <Grid4 className="max-tablet:grid-cols-2">
+          <Grid4>
             {kpis.map((k) => (
               <Card key={k.label}>
                 <Text sm secondary>{k.label}</Text>
@@ -77,7 +77,7 @@ export function ProjectsLoading({ loading = true }: { loading?: boolean }) {
             ))}
           </Grid4>
 
-          <Grid3 className="max-tablet:grid-cols-3">
+          <Grid3 autoFit>
             {reports.map((r) => (
               <Card key={r.name}>
                 <Row justifyBetween itemsStart>

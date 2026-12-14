@@ -42,7 +42,7 @@ export function AppearanceSettings(props: CardProps) {
 
       <Col tag="fieldset" sm minW0>
         <Text tag="legend" sm fontMedium marginB>Theme</Text>
-        <Grid3 sm className="grid-cols-[repeat(auto-fit,minmax(4.5rem,1fr))] max-tablet:grid-cols-[repeat(auto-fit,minmax(4.5rem,1fr))] max-mobile:grid-cols-[repeat(auto-fit,minmax(4.5rem,1fr))]">
+        <Grid3 sm autoFit style={{ "--grid-min": "4.5rem" } as CSSProperties}>
           {themes.map((t) => (
             <Card key={t.value} tag="label" sm noPadding noGap overflowHidden cursorPointer
                   className="has-checked:outline-2 has-checked:-outline-offset-1 has-checked:outline-(--seed-accent)">
@@ -74,7 +74,7 @@ export function AppearanceSettings(props: CardProps) {
         </Row>
       </Col>
 
-      <Grid2 className="grid-cols-[repeat(auto-fit,minmax(max(12rem,40%),1fr))] max-tablet:grid-cols-[repeat(auto-fit,minmax(max(12rem,40%),1fr))] max-mobile:grid-cols-[repeat(auto-fit,minmax(max(12rem,40%),1fr))]">
+      <Grid2 autoFit>
         <Label>
           Density
           <SegmentedControl aria-label="Density" defaultValue="comfortable" wFull>

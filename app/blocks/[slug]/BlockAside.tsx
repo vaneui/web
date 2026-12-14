@@ -40,7 +40,7 @@ export function BlockRelations({ title, note, blocks }: { title: string; note: s
         <Title xl tag="h2">{title}</Title>
         <Text sm tertiary>{note}</Text>
       </Col>
-      <Grid divided tag="ul" className="max-tablet:grid-cols-2 max-mobile:grid-cols-1">
+      <Grid divided tag="ul" className="max-mobile:grid-cols-1">
         {blocks.map(b => (
           <Stack key={b.slug} lg flexNoWrap primary relative tag="li">
             <Brackets/>

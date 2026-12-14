@@ -17,7 +17,7 @@ export function TeamMembers() {
             <Button secondary><Svg size={15}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></Svg> Export list</Button>
           </Row>
 
-          <Grid3 tabularNums className="max-tablet:grid-cols-3">
+          <Grid3 tabularNums autoFit>
             <Card>
               <Row justifyBetween><Text sm secondary>Seats used</Text><Text xs tertiary>Growth plan</Text></Row>
               <Title tag="p" xl>8 of 10</Title>

@@ -20,7 +20,7 @@ export function StatsBand() {
             <Button href="/report-2026" secondary md>Read the 2026 report</Button>
           </Row>
 
-          <Grid4 divided tabularNums className="max-tablet:grid-cols-2">
+          <Grid4 divided tabularNums>
             {stats.map((s) => (
               <Col key={s.label} lg padding justifyBetween>
                 <PageTitle tag="p" xl>{s.value}</PageTitle>

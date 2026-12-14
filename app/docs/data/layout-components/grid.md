@@ -72,9 +72,47 @@ Each grid reduces its column count on smaller screens so cells never get too nar
 |-----------|---------|--------|--------|
 | `Grid2`   | 2       | 2      | 1      |
 | `Grid3`   | 3       | 2      | 1      |
-| `Grid4`   | 4       | 3      | 2      |
+| `Grid4`   | 4       | 2      | 2      |
 | `Grid5`   | 5       | 3      | 2      |
 | `Grid6`   | 6       | 4      | 2      |
+
+Before `@vaneui/ui` 1.12.0 a `Grid4` showed three columns below 1024px, which left one cell alone on the second row of a four-card grid. To keep that layout, give it `className="max-tablet:grid-cols-3"`.
+
+## Keep the columns on a phone with noCollapse
+
+`noCollapse` keeps the grid's column count at every width. Use it for cells that stay readable when narrow: a strip of short figures, color swatches, a row of thumbnails or of small checkboxes.
+
+```tsx demo
+<Grid3 noCollapse divided>
+  <Col itemsCenter paddingY noGap>
+    <Title>18</Title>
+    <Text sm secondary>Reports</Text>
+  </Col>
+  <Col itemsCenter paddingY noGap>
+    <Title>6</Title>
+    <Text sm secondary>Dashboards</Text>
+  </Col>
+  <Col itemsCenter paddingY noGap>
+    <Title>142</Title>
+    <Text sm secondary>Comments</Text>
+  </Col>
+</Grid3>
+```
+
+## Fit the columns to the grid's width with autoFit
+
+`autoFit` lays the columns out by the grid's own width instead of the screen's. Each column is at least `--grid-min` wide (12rem by default), and the grid shows as many columns as fit, never more than its count. A grid narrower than `--grid-min` shows one column. Use it for a grid in a sidebar, a dialog or a card, where the screen width says little about the room the grid has, and set `--grid-min` on the grid or on a parent.
+
+```tsx demo
+<Grid4 autoFit style={{ '--grid-min': '10rem' } as React.CSSProperties}>
+  <Card><Text>Signups</Text></Card>
+  <Card><Text>Upgrades</Text></Card>
+  <Card><Text>Cancellations</Text></Card>
+  <Card><Text>Refunds</Text></Card>
+</Grid4>
+```
+
+`noCollapse` and `autoFit` need `@vaneui/ui` 1.12.0 or later. With either prop the grid ignores the tablet and mobile column counts in the table above, and a `grid-cols-*` class with the same breakpoint still wins over both.
 
 ## Sizes
 
@@ -248,7 +286,7 @@ Set app-wide Grid defaults with `ThemeProvider`'s `themeDefaults`. Each column c
 
 ### How do I keep two columns on a phone?
 
-Pass the column count for that width as a class: `<Grid2 className="max-mobile:grid-cols-2">` keeps two columns below 768px. A class with the same breakpoint replaces the grid's own, while a class without one, such as `grid-cols-2`, does not reach the smaller widths. A class that VaneUI does not use itself needs your own Tailwind build with the `@vaneui/ui/tokens` import, which defines `max-mobile`.
+Add `noCollapse`: `<Grid2 noCollapse>` keeps two columns at every width. For another count at one width, pass it as a class with that breakpoint: `<Grid3 className="max-tablet:grid-cols-1">` drops to one column below 1024px. A class with the same breakpoint replaces the grid's own, while a class without one, such as `grid-cols-2`, does not reach the smaller widths. A class that VaneUI does not use itself needs your own Tailwind build with the `@vaneui/ui/tokens` import, which defines `max-mobile` and `max-tablet`.
 
 ### How do I make one cell span two columns?
 

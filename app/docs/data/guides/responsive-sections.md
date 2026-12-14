@@ -25,7 +25,7 @@ A stacked Row keeps its default `itemsCenter`, so each child shrinks to its cont
 </Row>
 ```
 
-Grids collapse without a prop: Grid3 shows three columns, two below 1024px and one below 768px. Pick a Row with `tabletStack` when every item must stay in one line or one column, and a Grid when the items can wrap into rows. The [Grid](/docs/layout-components/grid) page lists the column counts for each width.
+Grids collapse without a prop: Grid3 shows three columns, two below 1024px and one below 768px. `noCollapse` keeps the columns at every width, and `autoFit` fits them to the grid's own width instead of the screen's, for a grid in a sidebar or a card (both from `@vaneui/ui` 1.12.0). Pick a Row with `tabletStack` when every item must stay in one line or one column, and a Grid when the items can wrap into rows. The [Grid](/docs/layout-components/grid) page lists the column counts for each width.
 
 ## Hide and show by width
 

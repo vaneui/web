@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Button, Card, Col, Field, Grid2, Link, Row, Text, Title, type CardProps } from "@vaneui/ui";
 import { Svg } from "./_shared";
 
@@ -30,7 +30,7 @@ export function ContactForm(props: CardProps) {
         <Title id="contact-title" tag="h2" lg>Talk to sales</Title>
         <Text sm secondary>We answer within one working day, usually the same afternoon.</Text>
       </Col>
-      <Grid2 className="grid-cols-[repeat(auto-fit,minmax(max(10rem,40%),1fr))] max-tablet:grid-cols-[repeat(auto-fit,minmax(max(10rem,40%),1fr))] max-mobile:grid-cols-[repeat(auto-fit,minmax(max(10rem,40%),1fr))]">
+      <Grid2 autoFit style={{ "--grid-min": "10rem" } as CSSProperties}>
         <Field type="text" label="First name" name="firstName" autoComplete="given-name" required />
         <Field type="text" label="Last name" name="lastName" autoComplete="family-name" required />
         <Field type="email" label="Work email" name="email" autoComplete="email" required placeholder="you@company.com" />

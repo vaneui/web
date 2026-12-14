@@ -8,7 +8,7 @@ export function PageHeader({ current = "/customers/halcyon-labs" }: { current?: 
 
       <Container tag="main" primary transparent itemsStretch>
         <Stack lg gapMd flexNoWrap>
-          <Grid4 tabularNums className="max-tablet:grid-cols-2">
+          <Grid4 tabularNums>
             <Card>
               <Text sm secondary>Recurring revenue</Text>
               <Title tag="p" xl>$4,800</Title>

@@ -31,7 +31,7 @@ export function PageIntro({
               <Text lg secondary className="max-w-2xl">{text}</Text>
             </Col>
           </Col>
-          <Grid4 className="max-tablet:grid-cols-2">
+          <Grid4>
             {facts.map((f) => (
               <Col key={f.label} xs noGap paddingY borderT>
                 <SectionTitle tag="p" lg tabularNums>{f.value}</SectionTitle>

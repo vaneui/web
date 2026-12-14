@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Card, Col, Grid4, Text, Title } from "@vaneui/ui";
 
 const today = [
@@ -11,7 +12,7 @@ const today = [
 export function StatGroupCard() {
   return (
     <Card noPadding overflowHidden tabularNums>
-      <Grid4 divided className="grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] max-tablet:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] max-mobile:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
+      <Grid4 divided autoFit style={{ "--grid-min": "9rem" } as CSSProperties}>
         {today.map((t) => (
           <Col key={t.label} lg padding noGap>
             <Text sm secondary>{t.label} today</Text>

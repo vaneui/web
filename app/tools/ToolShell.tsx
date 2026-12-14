@@ -61,7 +61,7 @@ export function ToolShell({ slug, actions, children }: {
       </Text>
       <Col lg tag="nav" aria-label="More free tools">
         <Eyebrow index="T">More free tools</Eyebrow>
-        <Grid4 divided className="max-tablet:grid-cols-2">
+        <Grid4 divided>
           {TOOLS.filter(t => t.slug !== slug).map(t => (
             <DocsTile key={t.slug} href={toolHref(t.slug)} name={t.name}/>
           ))}

@@ -1,13 +1,13 @@
 # VaneUI Documentation
 
-> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.11.1),
+> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.12.0),
 > every doc page concatenated into one file. Each page starts with `# <page name>`, its URL and
 > one import line for the `@vaneui/ui` exports its examples use. Component pages end with
 > their props, grouped by category with defaults marked, generated from the installed package.
 
 - Repository: https://github.com/vaneui/vaneui
 - Documentation: https://vaneui.com
-- Package: `@vaneui/ui` 1.11.1
+- Package: `@vaneui/ui` 1.12.0
 - Index: https://vaneui.com/llms.txt
 - Contact: hello@vaneui.com
 
@@ -10703,9 +10703,47 @@ Each grid reduces its column count on smaller screens so cells never get too nar
 |-----------|---------|--------|--------|
 | `Grid2`   | 2       | 2      | 1      |
 | `Grid3`   | 3       | 2      | 1      |
-| `Grid4`   | 4       | 3      | 2      |
+| `Grid4`   | 4       | 2      | 2      |
 | `Grid5`   | 5       | 3      | 2      |
 | `Grid6`   | 6       | 4      | 2      |
+
+Before `@vaneui/ui` 1.12.0 a `Grid4` showed three columns below 1024px, which left one cell alone on the second row of a four-card grid. To keep that layout, give it `className="max-tablet:grid-cols-3"`.
+
+## Keep the columns on a phone with noCollapse
+
+`noCollapse` keeps the grid's column count at every width. Use it for cells that stay readable when narrow: a strip of short figures, color swatches, a row of thumbnails or of small checkboxes.
+
+```tsx demo
+<Grid3 noCollapse divided>
+  <Col itemsCenter paddingY noGap>
+    <Title>18</Title>
+    <Text sm secondary>Reports</Text>
+  </Col>
+  <Col itemsCenter paddingY noGap>
+    <Title>6</Title>
+    <Text sm secondary>Dashboards</Text>
+  </Col>
+  <Col itemsCenter paddingY noGap>
+    <Title>142</Title>
+    <Text sm secondary>Comments</Text>
+  </Col>
+</Grid3>
+```
+
+## Fit the columns to the grid's width with autoFit
+
+`autoFit` lays the columns out by the grid's own width instead of the screen's. Each column is at least `--grid-min` wide (12rem by default), and the grid shows as many columns as fit, never more than its count. A grid narrower than `--grid-min` shows one column. Use it for a grid in a sidebar, a dialog or a card, where the screen width says little about the room the grid has, and set `--grid-min` on the grid or on a parent.
+
+```tsx demo
+<Grid4 autoFit style={{ '--grid-min': '10rem' } as React.CSSProperties}>
+  <Card><Text>Signups</Text></Card>
+  <Card><Text>Upgrades</Text></Card>
+  <Card><Text>Cancellations</Text></Card>
+  <Card><Text>Refunds</Text></Card>
+</Grid4>
+```
+
+`noCollapse` and `autoFit` need `@vaneui/ui` 1.12.0 or later. With either prop the grid ignores the tablet and mobile column counts in the table above, and a `grid-cols-*` class with the same breakpoint still wins over both.
 
 ## Sizes
 
@@ -10879,7 +10917,7 @@ Set app-wide Grid defaults with `ThemeProvider`'s `themeDefaults`. Each column c
 
 ### How do I keep two columns on a phone?
 
-Pass the column count for that width as a class: `<Grid2 className="max-mobile:grid-cols-2">` keeps two columns below 768px. A class with the same breakpoint replaces the grid's own, while a class without one, such as `grid-cols-2`, does not reach the smaller widths. A class that VaneUI does not use itself needs your own Tailwind build with the `@vaneui/ui/tokens` import, which defines `max-mobile`.
+Add `noCollapse`: `<Grid2 noCollapse>` keeps two columns at every width. For another count at one width, pass it as a class with that breakpoint: `<Grid3 className="max-tablet:grid-cols-1">` drops to one column below 1024px. A class with the same breakpoint replaces the grid's own, while a class without one, such as `grid-cols-2`, does not reach the smaller widths. A class that VaneUI does not use itself needs your own Tailwind build with the `@vaneui/ui/tokens` import, which defines `max-mobile` and `max-tablet`.
 
 ### How do I make one cell span two columns?
 
@@ -10895,6 +10933,7 @@ Grid cells stretch to the height of the tallest cell in their row, which is what
 - Divided: `divided`
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Variant Numeric: `tabularNums`, `proportionalNums`
+- Grid Columns: `noCollapse`, `autoFit`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Min W: `minW0`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
@@ -16269,7 +16308,7 @@ A stacked Row keeps its default `itemsCenter`, so each child shrinks to its cont
 </Row>
 ```
 
-Grids collapse without a prop: Grid3 shows three columns, two below 1024px and one below 768px. Pick a Row with `tabletStack` when every item must stay in one line or one column, and a Grid when the items can wrap into rows. The [Grid](/docs/layout-components/grid) page lists the column counts for each width.
+Grids collapse without a prop: Grid3 shows three columns, two below 1024px and one below 768px. `noCollapse` keeps the columns at every width, and `autoFit` fits them to the grid's own width instead of the screen's, for a grid in a sidebar or a card (both from `@vaneui/ui` 1.12.0). Pick a Row with `tabletStack` when every item must stay in one line or one column, and a Grid when the items can wrap into rows. The [Grid](/docs/layout-components/grid) page lists the column counts for each width.
 
 ## Hide and show by width
 
@@ -17202,6 +17241,8 @@ VaneUI's `mobile`, `tablet` and `desktop` breakpoints sit at 48rem, 64rem and 80
 | `max-lg:w-full` | `tabletWFull` |
 | `max-xl:w-full` | `desktopWFull` |
 | `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3` | `Grid3`, with no prop |
+| `grid grid-cols-3` at every width | `Grid3 noCollapse` (1.12.0) |
+| `grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]` | `Grid4 autoFit`, at most 4 columns; `--grid-min` sets the 12rem (1.12.0) |
 | `p-4 md:p-6 lg:p-12 gap-4 md:gap-6 lg:gap-8` | `Section`, with no prop |
 
 The stack props only change row-direction components, which in practice means Row. A Tailwind CSS v4 build needs `@import "@vaneui/ui/tokens"` for these props to emit any CSS, as the [Installation](/docs/getting-started/installation) page shows. [Responsive Page Sections Without Breakpoint Classes](/docs/guides/responsive-sections) builds a full section with them.

@@ -24,7 +24,7 @@ export function StatCards() {
           </SegmentedControl>
         </Row>
 
-        <Grid4 className="max-tablet:grid-cols-2">
+        <Grid4>
           <StatTrendCard />
           <StatGoalCard />
           <StatBarsCard />

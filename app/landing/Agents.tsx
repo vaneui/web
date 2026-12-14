@@ -62,7 +62,7 @@ export function Agents() {
               <Text xs fontMono uppercase trackingWider tertiary>Works with</Text>
             </Reveal>
           </Stack>
-          <Grid3 divided borderT flex1 className="max-tablet:grid-cols-3 max-mobile:grid-cols-3">
+          <Grid3 divided borderT flex1 noCollapse>
             {AI_CLIENTS.map((client, i) => (
               <Stack key={client.name} xl flexNoWrap itemsCenter justifyCenter primary relative className="min-h-40 max-mobile:min-h-0">
                 <Reveal delay={120 + i * 50}>

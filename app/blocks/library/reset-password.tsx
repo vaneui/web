@@ -36,7 +36,7 @@ export function ResetPassword() {
                  value={password} onChange={(e) => setPassword(e.target.value)} />
           {/* Four segments fill with the rules met; the word says the same for screen readers */}
           <Row sm>
-            <Grid4 xs flex1 aria-hidden="true" className="max-mobile:grid-cols-4">
+            <Grid4 xs flex1 noCollapse aria-hidden="true">
               {[0, 1, 2, 3].map((i) => (
                 <Col key={i} noGap pill filled className="h-1.5"
                      danger={i < passed && passed <= 1} warning={i < passed && passed === 2} success={i < passed && passed >= 3} tertiary={i >= passed} />

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Badge, Button, Col, Container, Divider, Grid4, IconButton, Input, Label, Link, Row, Section, Text } from "@vaneui/ui";
 import { Logo, Svg } from "./_shared";
 
@@ -43,7 +44,7 @@ export function Footer() {
               </form>
             </Col>
 
-            <Grid4 flex1 wFull className="max-tablet:grid-cols-4">
+            <Grid4 flex1 wFull autoFit style={{ "--grid-min": "8rem" } as CSSProperties}>
               {columns.map((c) => (
                 <Col key={c.title} tag="nav" aria-label={c.title}>
                   <Text sm fontMedium>{c.title}</Text>

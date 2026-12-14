@@ -18,7 +18,7 @@ export function TeamGrid() {
             </Text>
           </Col>
 
-          <Grid4 className="max-tablet:grid-cols-2 max-mobile:grid-cols-1">
+          <Grid4 className="max-mobile:grid-cols-1">
             {team.map((m) => <TeamMember key={m.file} member={m} />)}
           </Grid4>
 

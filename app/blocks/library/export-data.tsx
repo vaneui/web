@@ -55,7 +55,7 @@ export function ExportDataDialog({ open, onClose }: { open: boolean; onClose: ()
               <Text sm fontMedium>Columns</Text>
               <Text xs secondary tabularNums>{picked.length} of {columns.length}</Text>
             </Row>
-            <Grid2 sm className="max-mobile:grid-cols-2">
+            <Grid2 sm noCollapse>
               {columns.map((c) => (
                 <Label key={c} row itemsCenter>
                   <Checkbox checked={picked.includes(c)} onChange={() => toggle(c)} />

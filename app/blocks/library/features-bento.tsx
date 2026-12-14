@@ -183,7 +183,7 @@ export function FeaturesBento() {
             </Tile>
 
             <Tile title="Connects in ten minutes" text="Read-only access to the tools you already pay for. Nothing to install.">
-              <Grid3 sm className="max-tablet:grid-cols-3 max-mobile:grid-cols-3">
+              <Grid3 sm noCollapse>
                 {sources.map((s) => (
                   <Col key={s.name} xs itemsCenter>
                     <Card sm itemsCenter justifyCenter><Text tag="span" accent inheritSize><Svg size={20}>{s.icon}</Svg></Text></Card>

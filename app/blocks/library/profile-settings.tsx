@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Avatar, Button, Card, Col, Divider, Field, Grid2, Row, Text, Title } from "@vaneui/ui";
 import { face } from "./_shared";
 
@@ -19,7 +20,7 @@ export function ProfileSettingsCard() {
           <Text xs tertiary>A square PNG or JPG, at least 256px.</Text>
         </Col>
       </Row>
-      <Grid2 className="grid-cols-[repeat(auto-fit,minmax(max(10rem,40%),1fr))] max-tablet:grid-cols-[repeat(auto-fit,minmax(max(10rem,40%),1fr))] max-mobile:grid-cols-[repeat(auto-fit,minmax(max(10rem,40%),1fr))]">
+      <Grid2 autoFit style={{ "--grid-min": "10rem" } as CSSProperties}>
         <Field type="text" label="First name" name="firstName" autoComplete="given-name" defaultValue="Ana" />
         <Field type="text" label="Last name" name="lastName" autoComplete="family-name" defaultValue="Diaz" />
         <Field type="email" label="Email" name="email" autoComplete="email" defaultValue="ana@fieldnote.app" description="We send alerts and the weekly summary here." />

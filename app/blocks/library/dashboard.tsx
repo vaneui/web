@@ -40,7 +40,7 @@ export function Dashboard({ current = "/retention" }: { current?: string }) {
         </Row>
 
         <Stack flexNoWrap>
-          <Grid4 tabularNums className="max-tablet:grid-cols-2">
+          <Grid4 tabularNums>
             {kpis.map((k) => <StatSimpleCard key={k.label} stat={k} />)}
           </Grid4>
 
