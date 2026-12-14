@@ -8,22 +8,22 @@ export type Product = {
 };
 
 export const products: Product[] = [
-  { name: "Morning mug", href: "/shop/morning-mug", img: "mug-sage", detail: "Sage, 350 ml", price: 34, category: "cups", rating: 4.9, reviews: 212,
-    colors: [["Sage", "#97ad96"], ["Sand", "#d8c6a6"], ["Slate", "#5d6f82"]] },
-  { name: "Ramen bowl", href: "/shop/ramen-bowl", img: "bowl-sand", detail: "Speckled sand, 1 l", price: 42, category: "table", rating: 4.8, reviews: 96,
-    colors: [["Sand", "#d8c6a6"], ["Cream", "#ece4d4"]] },
-  { name: "Bud vase", href: "/shop/bud-vase", img: "vase-terracotta", detail: "Terracotta, 18 cm", price: 28, was: 36, category: "home", rating: 4.7, reviews: 58,
-    colors: [["Terracotta", "#c0714f"], ["Blush", "#e3b9a8"]] },
-  { name: "Dinner plate", href: "/shop/dinner-plate", img: "plate-cream", detail: "Cream, 27 cm", price: 38, category: "table", rating: 4.9, reviews: 141,
-    colors: [["Cream", "#ece4d4"], ["Sand", "#d8c6a6"], ["Slate", "#5d6f82"]] },
-  { name: "Pouring jug", href: "/shop/pouring-jug", img: "jug-slate", detail: "Slate, 800 ml", price: 56, category: "serve", rating: 4.8, reviews: 37,
-    colors: [["Slate", "#5d6f82"]] },
-  { name: "Tumbler pair", href: "/shop/tumbler-pair", img: "tumblers-ink", detail: "Ink and sand, 2 pieces", price: 48, category: "cups", rating: 4.6, reviews: 73,
-    colors: [["Ink and sand", "#2f3a48"]] },
-  { name: "Herb planter", href: "/shop/herb-planter", img: "planter-cream", detail: "Cream, 14 cm", price: 45, was: 52, category: "home", rating: 4.7, reviews: 44,
-    colors: [["Cream", "#ece4d4"], ["Sage", "#97ad96"]] },
-  { name: "Low teapot", href: "/shop/low-teapot", img: "teapot-celadon", detail: "Celadon, 900 ml", price: 88, isNew: true, category: "serve", rating: 5.0, reviews: 12,
-    colors: [["Celadon", "#a8c3b4"], ["Ink", "#2f3a48"]] },
+  { name: "Morning mug", href: "/shop/morning-mug", img: "mug-terracotta", detail: "Terracotta, 350 ml", price: 34, category: "cups", rating: 4.9, reviews: 212,
+    colors: [["Terracotta", "#b8583c"], ["Treacle", "#2b2322"], ["Moss", "#5b5530"]] },
+  { name: "Ramen bowl", href: "/shop/ramen-bowl", img: "bowl-tenmoku", detail: "Tenmoku, 1 l", price: 42, category: "table", rating: 4.8, reviews: 96,
+    colors: [["Tenmoku", "#5a3b27"], ["Celadon", "#8fa58f"]] },
+  { name: "Bud vase", href: "/shop/bud-vase", img: "vase-moss", detail: "Moss, 18 cm", price: 28, was: 36, category: "home", rating: 4.7, reviews: 58,
+    colors: [["Moss", "#4d7339"], ["Terracotta", "#b8583c"]] },
+  { name: "Serving dish", href: "/shop/serving-dish", img: "plate-straw", detail: "Straw, 24 cm", price: 38, category: "table", rating: 4.9, reviews: 141,
+    colors: [["Straw", "#d8cc8e"], ["Celadon", "#8fa58f"]] },
+  { name: "Pouring jug", href: "/shop/pouring-jug", img: "jug-blush", detail: "Blush, 800 ml", price: 56, category: "serve", rating: 4.8, reviews: 37,
+    colors: [["Blush", "#ead8d3"]] },
+  { name: "Tumbler", href: "/shop/tumbler", img: "tumbler-celadon", detail: "Celadon, 250 ml", price: 24, category: "cups", rating: 4.6, reviews: 73,
+    colors: [["Celadon", "#8fa58f"]] },
+  { name: "Herb planter", href: "/shop/herb-planter", img: "planter-plum", detail: "Plum, 14 cm", price: 45, was: 52, category: "home", rating: 4.7, reviews: 44,
+    colors: [["Plum", "#8a5b86"], ["Sky", "#a9c1d6"]] },
+  { name: "Round teapot", href: "/shop/round-teapot", img: "teapot-cream", detail: "Cream, 900 ml", price: 88, isNew: true, category: "serve", rating: 5.0, reviews: 12,
+    colors: [["Cream", "#e6e1d6"], ["Treacle", "#2b2322"]] },
 ];
 
 function Star() {

@@ -2,9 +2,9 @@ import { Badge, Button, Card, Col, Divider, Img, Input, Row, Text, Title, type C
 import { money, shot } from "./_store";
 
 const items = [
-  { name: "Morning mug", detail: "Sage, 350 ml", img: "mug-sage", qty: 2, price: 68 },
-  { name: "Ramen bowl", detail: "Speckled sand", img: "bowl-sand", qty: 1, price: 42 },
-  { name: "Bud vase", detail: "Terracotta", img: "vase-terracotta", qty: 1, price: 28 },
+  { name: "Morning mug", detail: "Terracotta, 350 ml", img: "mug-terracotta", qty: 2, price: 68 },
+  { name: "Ramen bowl", detail: "Tenmoku", img: "bowl-tenmoku", qty: 1, price: 42 },
+  { name: "Bud vase", detail: "Moss", img: "vase-moss", qty: 1, price: 28 },
 ];
 export const SUBTOTAL = 138;
 export const GIFT_WRAP = 9;

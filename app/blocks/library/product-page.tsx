@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from "react";
-import { Accordion, AccordionItem, Breadcrumb, BreadcrumbItem, Button, Card, Col, Container, Grid4, IconButton, Img, Link,
+import { Accordion, AccordionItem, Breadcrumb, BreadcrumbItem, Button, Card, Col, Container, Grid3, Grid4, IconButton, Img, Link,
   PageTitle, Radio, RadioGroup, Row, Section, SegmentedControl, SegmentedControlItem, Text, Title } from "@vaneui/ui";
 
 // One accent hue: the library's accent fill, or your --seed-accent.
 const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
-const shot = (file: string) => `/images/blocks/store/${file}.svg`;
+const shot = (file: string) => `/images/blocks/store/${file}.jpg`;
 
 function Svg({ size = 16, children }: { size?: number; children: ReactNode }) {
   return (
@@ -35,25 +35,24 @@ function Stars() {
 
 const views = [
   { id: "", label: "Front" },
-  { id: "-handle", label: "Handle" },
+  { id: "-back", label: "Back" },
   { id: "-glaze", label: "Glaze up close" },
-  { id: "-coffee", label: "With coffee" },
 ];
 const colors = [
-  { value: "sage", label: "Sage", hex: "#97ad96" },
-  { value: "sand", label: "Sand", hex: "#d8c6a6" },
-  { value: "slate", label: "Slate", hex: "#5d6f82" },
+  { value: "terracotta", label: "Terracotta", hex: "#b8583c" },
+  { value: "treacle", label: "Treacle", hex: "#2b2322" },
+  { value: "moss", label: "Moss", hex: "#5b5530" },
 ];
 const related = [
-  { name: "Ramen bowl", href: "/shop/ramen-bowl", img: "bowl-sand", price: "$42" },
-  { name: "Dinner plate", href: "/shop/dinner-plate", img: "plate-cream", price: "$38" },
-  { name: "Tumbler pair", href: "/shop/tumbler-pair", img: "tumblers-ink", price: "$48" },
-  { name: "Low teapot", href: "/shop/low-teapot", img: "teapot-celadon", price: "$88" },
+  { name: "Ramen bowl", href: "/shop/ramen-bowl", img: "bowl-tenmoku", price: "$42" },
+  { name: "Serving dish", href: "/shop/serving-dish", img: "plate-straw", price: "$38" },
+  { name: "Tumbler", href: "/shop/tumbler", img: "tumbler-celadon", price: "$24" },
+  { name: "Round teapot", href: "/shop/round-teapot", img: "teapot-cream", price: "$88" },
 ];
 
 export function ProductPage() {
   const [view, setView] = useState(0);
-  const [color, setColor] = useState("sage");
+  const [color, setColor] = useState("terracotta");
   const [qty, setQty] = useState(1);
   const [saved, setSaved] = useState(false);
   const colorLabel = colors.find((c) => c.value === color)?.label ?? "";
@@ -73,14 +72,14 @@ export function ProductPage() {
             <Col flex1 minW0 tabletWFull>
               <Img src={shot(`mug-${color}${views[view].id}`)} width={800} height={800} wFull aspectSquare
                    alt={`Morning mug in ${colorLabel.toLowerCase()}, ${views[view].label.toLowerCase()}`} />
-              <Grid4 sm className="max-tablet:grid-cols-4 max-mobile:grid-cols-4">
+              <Grid3 sm className="max-tablet:grid-cols-3 max-mobile:grid-cols-3">
                 {views.map((v, i) => (
                   <Card key={v.id} tag="button" type="button" noPadding overflowHidden cursorPointer focusVisible strongBorder={i === view}
                         aria-pressed={i === view} aria-label={`Show ${v.label.toLowerCase()}`} onClick={() => setView(i)}>
                     <Img src={shot(`mug-${color}${v.id}`)} width={800} height={800} wFull aspectSquare sharp alt="" />
                   </Card>
                 ))}
-              </Grid4>
+              </Grid3>
             </Col>
 
             <Col tag="form" lg flex1 minW0 tabletWFull onSubmit={(e) => e.preventDefault()}>
@@ -97,7 +96,7 @@ export function ProductPage() {
                 <Text sm secondary>Free shipping from $150</Text>
               </Row>
               <Text secondary>
-                A straight mug with room for a long coffee. The glaze stops short of the foot, so you feel the raw speckled clay in your hand.
+                A straight mug with room for a long coffee. Each one is thrown and glazed by hand, so the glaze pools and breaks a little differently on every piece.
               </Text>
 
               <Col sm>

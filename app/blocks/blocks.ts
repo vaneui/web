@@ -2194,7 +2194,7 @@ export const BLOCKS: BlockMeta[] = [
   {
     slug: 'product-page',
     name: 'Product Page',
-    description: 'A gallery with four views per glaze, the price, glaze and size choices, a quantity stepper, details in an accordion and related products.',
+    description: 'A gallery with three views per glaze, the price, glaze and size choices, a quantity stepper, details in an accordion and related products.',
     category: 'E-commerce',
     kind: 'page',
     seoTitle: 'Product Page Block for React + Tailwind CSS | VaneUI',

@@ -10,9 +10,9 @@ const PlusIcon = () => <Svg size={14}><path d="M12 5v14M5 12h14" /></Svg>;
 const GiftIcon = () => <Svg><path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zM12 9c2-4 6-4 6-1.5S15 9 12 9z" /></Svg>;
 
 const initialItems = [
-  { id: "mug", name: "Morning mug", options: "Sage, 350 ml", img: "mug-sage", price: 34, qty: 2, stock: "In stock" },
-  { id: "bowl", name: "Ramen bowl", options: "Speckled sand, 1 l", img: "bowl-sand", price: 42, qty: 1, stock: "In stock" },
-  { id: "vase", name: "Bud vase", options: "Terracotta, 18 cm", img: "vase-terracotta", price: 28, qty: 1, stock: "Only 3 left" },
+  { id: "mug", name: "Morning mug", options: "Terracotta, 350 ml", img: "mug-terracotta", price: 34, qty: 2, stock: "In stock" },
+  { id: "bowl", name: "Ramen bowl", options: "Tenmoku, 1 l", img: "bowl-tenmoku", price: 42, qty: 1, stock: "In stock" },
+  { id: "vase", name: "Bud vase", options: "Moss, 18 cm", img: "vase-moss", price: 28, qty: 1, stock: "Only 3 left" },
 ];
 
 export function Cart() {
