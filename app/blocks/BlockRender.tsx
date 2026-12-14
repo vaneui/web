@@ -3,6 +3,7 @@
 // The blocks as rendered on the site: the gallery thumbnails and the preview pages. A client
 // module, so the library files stay exactly as they are copied (event handlers and all).
 import React from 'react';
+import { AboutPage } from './library/about-page';
 import { AcceptInvite } from './library/accept-invite';
 import { AccountsAtRiskCard } from './library/accounts-at-risk';
 import { ActivityFeed } from './library/activity-feed';
@@ -21,12 +22,15 @@ import { BarChartCard } from './library/bar-chart';
 import { BarListCard } from './library/bar-list';
 import { Billing } from './library/billing';
 import { BlogGrid } from './library/blog-grid';
+import { BlogPage } from './library/blog-page';
 import { BlogPost } from './library/blog-post';
 import { BookCall } from './library/book-call';
 import { Careers } from './library/careers';
+import { CareersPage } from './library/careers-page';
 import { Cart } from './library/cart';
 import { CartSummary } from './library/cart-summary';
 import { Changelog } from './library/changelog';
+import { ChangelogPage } from './library/changelog-page';
 import { ChatThread } from './library/chat-thread';
 import { Checkout } from './library/checkout';
 import { ChurnReasonsCard } from './library/churn-reasons';
@@ -34,6 +38,7 @@ import { CodeWindow } from './library/code-window';
 import { CohortHeatmapCard } from './library/cohort-heatmap';
 import { Contact } from './library/contact';
 import { ContactForm } from './library/contact-form';
+import { ContactPage } from './library/contact-page';
 import { ConversationList } from './library/conversation-list';
 import { CookieConsent } from './library/cookie';
 import { CtaBand } from './library/cta-band';
@@ -73,6 +78,8 @@ import { InvoiceCard } from './library/invoice-card';
 import { InvoicesTable } from './library/invoices-table';
 import { KanbanBoard } from './library/kanban-board';
 import { Landing } from './library/landing';
+import { LegalDoc } from './library/legal-doc';
+import { LegalPage } from './library/legal-page';
 import { LineChartCard } from './library/line-chart';
 import { Inbox } from './library/list-detail';
 import { ProjectsLoading } from './library/loading';
@@ -84,6 +91,7 @@ import { MostActiveCard } from './library/most-active';
 import { MrrByPlan } from './library/mrr-by-plan';
 import { Navbar } from './library/navbar';
 import { Newsletter } from './library/newsletter';
+import { NotFound } from './library/not-found';
 import { NotificationListCard } from './library/notification-list';
 import { NotificationMatrix } from './library/notification-matrix';
 import { OnboardingChecklist } from './library/onboarding-checklist';
@@ -95,6 +103,7 @@ import { PaymentMethodCard } from './library/payment-method';
 import { PendingInvitesCard } from './library/pending-invites';
 import { PlanBreakdownCard } from './library/plan-breakdown';
 import { PlanUsageCard } from './library/plan-usage';
+import { PostPage } from './library/post-page';
 import { Pricing } from './library/pricing';
 import { PricingPlan } from './library/pricing-plan';
 import { PricingToggle } from './library/pricing-toggle';
@@ -114,6 +123,7 @@ import { ResetPassword } from './library/reset-password';
 import { RevenueChartCard } from './library/revenue-chart';
 import { RevenueDashboard } from './library/revenue-dashboard';
 import { SecuritySessions } from './library/security-sessions';
+import { ServerError } from './library/server-error';
 import { SettingsPage } from './library/settings';
 import { SettingsNav } from './library/settings-nav';
 import { SetupChecklist } from './library/setup-checklist';
@@ -156,6 +166,13 @@ import { WorkspaceSidebar } from './library/workspace-sidebar';
 
 const RENDER: Record<string, () => React.ReactElement> = {
   'landing': () => <Landing/>,
+  'about-page': () => <AboutPage/>,
+  'careers-page': () => <CareersPage/>,
+  'contact-page': () => <ContactPage/>,
+  'blog-page': () => <BlogPage/>,
+  'post-page': () => <PostPage/>,
+  'changelog-page': () => <ChangelogPage/>,
+  'legal-page': () => <LegalPage/>,
   'navbar': () => <Navbar/>,
   'announcement-bar': () => <AnnouncementBar/>,
   'app-header': () => <AppHeader/>,
@@ -192,6 +209,7 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'featured-post': () => <FeaturedPost/>,
   'blog-post': () => <BlogPost/>,
   'article': () => <Article/>,
+  'legal-doc': () => <LegalDoc/>,
   'footer': () => <Footer/>,
   'sign-in': () => <SignIn/>,
   'sign-up': () => <SignUp/>,
@@ -300,6 +318,8 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'empty-reports': () => <EmptyReports/>,
   'empty-search': () => <EmptySearch/>,
   'loading': () => <ProjectsLoading/>,
+  'not-found': () => <NotFound/>,
+  'server-error': () => <ServerError/>,
   'cookie': () => <CookieConsent/>,
   'ai-chat': () => <AiChat/>,
   'suggested-prompts': () => <SuggestedPrompts/>,

@@ -32,14 +32,14 @@ const releases: { date: string; iso: string; version: string; title: string; tex
 ];
 
 /** A product changelog: each release with its date and version on the side, a summary and its changes by kind */
-export function Changelog() {
+export function Changelog({ titleTag = "h2" }: { titleTag?: "h1" | "h2" }) {
   return (
     <Section lg>
       <Container itemsStretch>
         <Col xl className="max-w-4xl">
           <Row justifyBetween itemsEnd flexWrap>
             <Col>
-              <SectionTitle xl>What changed in Fieldnote</SectionTitle>
+              <SectionTitle tag={titleTag} xl>What changed in Fieldnote</SectionTitle>
               <Text lg secondary>New features and fixes, every other Wednesday.</Text>
             </Col>
             <Button href="/changelog/rss.xml" secondary><RssIcon /> Subscribe</Button>

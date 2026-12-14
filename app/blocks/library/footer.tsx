@@ -27,7 +27,7 @@ export function Footer() {
                   <Logo />
                   <Text lg fontSemibold>Fieldnote</Text>
                 </Row>
-                <Text secondary>Revenue analytics for subscription companies. Built in Lisbon and Toronto.</Text>
+                <Text secondary>Revenue analytics for subscription companies. Built in Lisbon and Porto.</Text>
               </Col>
               <form action="/subscribe">
                 <Col sm>

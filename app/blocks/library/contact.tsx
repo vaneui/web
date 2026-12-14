@@ -14,14 +14,14 @@ const channels = [
 ];
 
 /** A contact page body: who to write to for what, the office, and the sales form beside them */
-export function Contact() {
+export function Contact({ titleTag = "h2" }: { titleTag?: "h1" | "h2" }) {
   return (
     <Section lg>
       <Container itemsStretch>
         <Row xl itemsStart tabletStack>
           <Col xl flex1 minW0 wFull>
             <Col>
-              <SectionTitle xl className="text-balance">Talk to the people who build Fieldnote</SectionTitle>
+              <SectionTitle tag={titleTag} xl className="text-balance">Talk to the people who build Fieldnote</SectionTitle>
               <Text lg secondary>Every message reaches a person on the team in Lisbon or Porto, not a ticket queue.</Text>
             </Col>
 
