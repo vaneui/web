@@ -17,7 +17,6 @@ import { parseDemoProps, propsSnippet, withoutProps } from '../../lib/playground
  */
 function EditorFallback() {
   return (
-    // eslint-disable-next-line @vaneui/no-theme-classes -- the code editor's monospace text, not a VaneUI size
     <Row noGap itemsStretch flex1 overflowHidden className="font-[monospace] text-sm leading-[1.4]">
       <Col noGap secondary borderR textRight aria-hidden="true" className="py-1 pr-0.75 pl-1.25">
         {STARTER_CODE.split('\n').map((_, i) => <span key={i}>{i + 1}</span>)}

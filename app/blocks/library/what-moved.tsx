@@ -11,7 +11,7 @@ const changes = [
 export function WhatMoved(props: CardProps) {
   return (
     <Card noPadding overflowHidden {...props}>
-      <Grid3 divided className="max-tablet:grid-cols-3 max-mobile:grid-cols-1">
+      <Grid3 divided className="max-tablet:grid-cols-3">
         {changes.map((c) => (
           <Row key={c.label} justifyBetween padding>
             <Col noGap>

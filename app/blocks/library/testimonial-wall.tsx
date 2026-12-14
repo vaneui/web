@@ -8,7 +8,7 @@ export function TestimonialWall() {
       <Container itemsStretch>
         <Col xl>
           <Col itemsCenter>
-            <SectionTitle xl textCenter className="text-balance">What 1,900 finance teams say on a Monday</SectionTitle>
+            <SectionTitle xl textCenter>What 1,900 finance teams say on a Monday</SectionTitle>
             <Text lg secondary textCenter className="max-w-2xl text-balance">
               Reviews from the people who read Fieldnote every week. Rated 4.8 out of 5 from 312 reviews.
             </Text>

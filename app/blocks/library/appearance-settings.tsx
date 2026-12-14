@@ -42,7 +42,7 @@ export function AppearanceSettings(props: CardProps) {
 
       <Col tag="fieldset" sm minW0>
         <Text tag="legend" sm fontMedium marginB>Theme</Text>
-        <Grid3 sm className="max-mobile:grid-cols-1">
+        <Grid3 sm>
           {themes.map((t) => (
             <Card key={t.value} tag="label" sm noPadding noGap overflowHidden cursorPointer
                   className="has-checked:outline-2 has-checked:-outline-offset-1 has-checked:outline-(--seed-accent)">

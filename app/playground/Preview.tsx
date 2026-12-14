@@ -6,7 +6,7 @@ import { compile } from './compile';
 
 function ErrorNotice({ message }: { message: string }) {
   return (
-    <Col danger filled padding className="rounded-md">
+    <Col danger filled padding rounded>
       <Text sm fontSemibold>Error</Text>
       <Text sm fontMono whitespacePreWrap breakWords>{message}</Text>
     </Col>

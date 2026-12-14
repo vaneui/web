@@ -47,7 +47,7 @@ export function HeroCentered() {
             <Badge href="/changelog/forecasts" md>
               <Badge accent filled xs>New</Badge> Forecasts: see next quarter&apos;s revenue today <ArrowRight />
             </Badge>
-            <PageTitle xl textCenter className="text-balance">Know why your revenue moved, not only that it did</PageTitle>
+            <PageTitle xl textCenter>Know why your revenue moved, not only that it did</PageTitle>
             <Text lg secondary textCenter className="text-balance">
               Fieldnote reads your billing data and turns every upgrade, downgrade and failed payment into a
               dashboard the whole team can follow.

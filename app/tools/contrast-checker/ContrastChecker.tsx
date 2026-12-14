@@ -135,7 +135,7 @@ function PairCard({ scheme, pair, onChange }: { scheme: Scheme; pair: Pair; onCh
       </Col>
 
       {fixed && (
-        <Row sm padding justifyBetween flexWrap className="rounded-lg border border-(--color-border-primary)">
+        <Row sm padding rounded border justifyBetween flexWrap>
           <Row xs minW0>
             <span aria-hidden="true" className="size-5 shrink-0 rounded border border-(--color-border-primary)"
                   style={{ background: hexOf(fixed) }}/>

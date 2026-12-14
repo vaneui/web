@@ -62,7 +62,7 @@ export function Article() {
                 <Badge accent>Research</Badge>
                 <Text sm secondary>8 min read</Text>
               </Row>
-              <PageTitle lg className="text-balance">Why net retention beats new revenue in a slow year</PageTitle>
+              <PageTitle lg>Why net retention beats new revenue in a slow year</PageTitle>
               <Text lg secondary>
                 What 2,400 subscription companies did differently in 2026, and the number that warned them months ahead.
               </Text>

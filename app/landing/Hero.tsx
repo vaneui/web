@@ -184,7 +184,7 @@ export function Hero() {
               <Text xs fontMono uppercase trackingWidest tertiary>Fig. 01: live render</Text>
             </Row>
             <Label xs row itemsCenter tabletHide>
-              <Switch xs checked={redlines} onChange={e => setRedlines(e.target.checked)}/>
+              <Switch checked={redlines} onChange={e => setRedlines(e.target.checked)}/>
               <Text tag="span" fontMono inheritSize>Redlines</Text>
             </Label>
           </Row>

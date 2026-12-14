@@ -136,7 +136,7 @@ export function FeaturesBento() {
       <Container itemsStretch>
         <Col xl>
           <Col className="max-w-2xl">
-            <SectionTitle xl className="text-balance">Your revenue, explained line by line</SectionTitle>
+            <SectionTitle xl>Your revenue, explained line by line</SectionTitle>
             <Text lg secondary>Each tile below is a screen in Fieldnote, drawn with the same components you get in this block.</Text>
           </Col>
 

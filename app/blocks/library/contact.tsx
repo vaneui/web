@@ -21,7 +21,7 @@ export function Contact({ titleTag = "h2" }: { titleTag?: "h1" | "h2" }) {
         <Row xl itemsStart tabletStack>
           <Col xl flex1 minW0 wFull>
             <Col>
-              <SectionTitle tag={titleTag} xl className="text-balance">Talk to the people who build Fieldnote</SectionTitle>
+              <SectionTitle tag={titleTag} xl>Talk to the people who build Fieldnote</SectionTitle>
               <Text lg secondary>Every message reaches a person on the team in Lisbon or Porto, not a ticket queue.</Text>
             </Col>
 

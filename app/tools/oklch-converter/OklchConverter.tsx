@@ -85,13 +85,13 @@ export function OklchConverter() {
               <CopyValue label="CSS" value={`--color-brand: ${css};`}/>
             </Col>
             {!fits && (
-              <Row sm padding justifyBetween flexWrap className="rounded-lg border border-(--color-border-warning)">
+              <Row sm padding rounded border warning justifyBetween flexWrap>
                 <Text sm className="min-w-0 flex-1">
                   Screens limited to sRGB can&apos;t show this chroma. HEX, RGB and HSL above use the nearest
                   sRGB color, <Text tag="span" sm fontMono>{toOklchString(mapped)}</Text>, which keeps the
                   lightness and hue.
                 </Text>
-                <Button type="button" warning onClick={() => setColor(mapped)}>Use the sRGB color</Button>
+                <Button type="button" warning filled onClick={() => setColor(mapped)}>Use the sRGB color</Button>
               </Row>
             )}
           </Card>
@@ -103,7 +103,7 @@ export function OklchConverter() {
                 // As the screen shows the color (its hex), so white reads 21:1 on black, not 20.99:1
                 const ratio = contrastRatio(toRgb8(rgb), s.bg);
                 return (
-                  <Row key={s.name} sm padding justifyBetween flex1 className="rounded-lg border border-(--color-border-primary)"
+                  <Row key={s.name} sm padding rounded border justifyBetween flex1
                        style={{ background: s.fg }}>
                     <Text lg fontSemibold style={{ color: hex }}>Aa {s.name.toLowerCase()}</Text>
                     <Badge success={ratio >= WCAG.text} warning={ratio >= WCAG.large && ratio < WCAG.text}

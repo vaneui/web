@@ -52,7 +52,7 @@ export function ProductGrid() {
             </Row>
           </Row>
 
-          <Grid4 lg className="max-tablet:grid-cols-3 max-mobile:grid-cols-2">
+          <Grid4 lg>
             {shown.map((p) => <ProductCard key={p.href} product={p} />)}
           </Grid4>
         </Col>

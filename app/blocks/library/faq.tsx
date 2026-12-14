@@ -16,7 +16,7 @@ export function Faq() {
         <Row xl itemsStart tabletStack>
           <Col lg noShrink tabletWFull className="w-96">
             <Col>
-              <SectionTitle xl className="text-balance">Questions finance teams ask before they connect billing</SectionTitle>
+              <SectionTitle xl>Questions finance teams ask before they connect billing</SectionTitle>
               <Text lg secondary>The short answers. The security page and the docs have the long ones.</Text>
             </Col>
             <Card>

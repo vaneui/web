@@ -65,7 +65,7 @@ export function InviteMembersDialog({ open, onClose }: { open: boolean; onClose:
                 ))}
               </Row>
             )}
-            <Input ref={emailField} md type="email" value={draft} placeholder="name@company.com, then Enter" autoComplete="off"
+            <Input ref={emailField} type="email" value={draft} placeholder="name@company.com, then Enter" autoComplete="off"
                    onChange={(e) => setDraft(e.target.value)} onKeyDown={onKeyDown} onBlur={add} />
           </Col>
         </Label>

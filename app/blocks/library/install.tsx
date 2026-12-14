@@ -20,7 +20,7 @@ export function Install() {
         <Row xl tabletStack>
           <Col xl flex1 minW0 wFull>
             <Col>
-              <SectionTitle xl className="text-balance">Send revenue events from your own app</SectionTitle>
+              <SectionTitle xl>Send revenue events from your own app</SectionTitle>
               <Text lg secondary>
                 Billing data covers most of it. For trials, usage and anything your billing system never sees, one call does the rest.
               </Text>

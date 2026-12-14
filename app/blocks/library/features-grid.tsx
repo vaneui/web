@@ -49,7 +49,7 @@ export function FeaturesGrid() {
         <Col xl>
           <Row justifyBetween itemsEnd flexWrap>
             <Col className="max-w-2xl">
-              <SectionTitle xl className="text-balance">Every number your board asks for, already worked out</SectionTitle>
+              <SectionTitle xl>Every number your board asks for, already worked out</SectionTitle>
               <Text lg secondary>
                 Connect your billing system once. Fieldnote keeps the metrics, the history behind them and the reasons they changed.
               </Text>

@@ -36,7 +36,7 @@ export function Timeline() {
       <Container>
         <Col xl wFull className="max-w-3xl">
           <Col>
-            <SectionTitle xl className="text-balance">How a spreadsheet became Fieldnote</SectionTitle>
+            <SectionTitle xl>How a spreadsheet became Fieldnote</SectionTitle>
             <Text lg secondary>Five years, from a script two analysts wrote for themselves to the numbers 1,900 companies read on Monday.</Text>
           </Col>
 

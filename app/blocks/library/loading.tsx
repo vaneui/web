@@ -77,7 +77,7 @@ export function ProjectsLoading({ loading = true }: { loading?: boolean }) {
             ))}
           </Grid4>
 
-          <Grid3 className="max-tablet:grid-cols-3 max-mobile:grid-cols-1">
+          <Grid3 className="max-tablet:grid-cols-3">
             {reports.map((r) => (
               <Card key={r.name}>
                 <Row justifyBetween itemsStart>

@@ -10,7 +10,6 @@ export function InvitePeopleCard() {
         <Text sm secondary>Separate several addresses with commas. Two seats are left on your plan.</Text>
       </Col>
       <Row mobileStack itemsStretch>
-        {/* eslint-disable-next-line @vaneui/prefer-prop -- with a section, flex1 lands on the inner input and the wrapper stops growing; the class goes to the wrapper */}
         <Input type="email" multiple aria-label="Email addresses" placeholder="name@company.com" startSection={<MailIcon />} className="flex-1" />
         <Select aria-label="Role" defaultValue="member" autosize>
           <option value="member">Member</option>

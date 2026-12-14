@@ -293,7 +293,7 @@ Set by `data-variant` + `data-appearance` attributes:
 
 You can always [add your own Tailwind classes](/docs/customization/customizing-styles) via `className` to fine-tune any edge case:
 ```tsx demo
-<Button primary lg filled className="hover:opacity-80 shadow-xl">
+<Button lg filled className="hover:opacity-80 shadow-xl">
   Get started
 </Button>
 ```
@@ -470,8 +470,8 @@ Compose layouts:
 Use breakpoint props to change layout on different screen sizes:
 
 ```tsx demo
-<Row tabletStack>
-  {/* Row on desktop, column on tablet and below */}
+<Row tabletStack itemsStretch>
+  {/* Row on desktop, column on tablet and below; itemsStretch keeps the stacked cards full width */}
   <Card>Left</Card>
   <Card>Right</Card>
 </Row>
@@ -539,7 +539,7 @@ Display images with VaneUI styling using the [Img](/docs/layout-components/img) 
 <Row>
   <Img src="/photo.jpg" alt="Photo" rounded border shadow />
   <Img src="/avatar.jpg" alt="Avatar" pill />
-  <Img src="/banner.jpg" alt="Banner" sharp objectCover />
+  <Img src="/banner.jpg" alt="Banner" sharp />
 </Row>
 ```
 
@@ -591,7 +591,7 @@ return (
         <Text>Dialog content goes here.</Text>
       </ModalBody>
       <ModalFooter>
-        <Button primary filled onClick={() => setOpen(false)}>Close</Button>
+        <Button filled onClick={() => setOpen(false)}>Close</Button>
       </ModalFooter>
     </Modal>
   </>
@@ -1460,7 +1460,7 @@ Pass `href` to render the button as an `<a>` for navigation. Use `disabled` to p
 Set `loading` to swap the label for a spinner and auto-disable the button. The width is kept, so the layout does not jump when the state flips.
 
 ```tsx demo
-<Row flexWrap itemsCenter>
+<Row flexWrap>
   <Button loading>Saving</Button>
   <Button loading filled danger>Deleting</Button>
   <Button loading lg>Large</Button>
@@ -1730,7 +1730,7 @@ import { Settings } from 'react-feather';
 Set `loading` to replace the icon with a spinner and auto-disable the button.
 
 ```tsx demo
-<Row flexWrap itemsCenter>
+<Row flexWrap>
   <IconButton loading aria-label="Refreshing"><RefreshCw /></IconButton>
   <IconButton loading filled danger aria-label="Deleting"><Trash2 /></IconButton>
   <IconButton loading lg aria-label="Saving"><Star /></IconButton>
@@ -2596,7 +2596,7 @@ Code elements used within text content.
   </Text>
   <p>
     Install the package with <Code primary>npm i @vaneui/ui</Code> and then
-    import it using <Code secondary>{'import { Button } from "@vaneui/ui"'}</Code>.
+    import it using <Code>{'import { Button } from "@vaneui/ui"'}</Code>.
   </p>
   <Text>
     The <Code info>useState</Code> hook returns an array with two elements:
@@ -2752,7 +2752,7 @@ Different color appearances for keyboard keys.
 ## Shapes
 
 ```tsx demo
-<Row itemsCenter flexWrap>
+<Row flexWrap>
   <Kbd>squircle, the default</Kbd>
   <Kbd rounded>rounded</Kbd>
   <Kbd sharp>sharp</Kbd>
@@ -2765,7 +2765,7 @@ Different color appearances for keyboard keys.
 Kbd is `outline` by default, a flat gray key. `filled` paints a solid block.
 
 ```tsx demo
-<Row itemsCenter flexWrap>
+<Row flexWrap>
   <Kbd>outline, the default</Kbd>
   <Kbd filled>filled</Kbd>
   <Kbd ghost>ghost</Kbd>
@@ -3140,7 +3140,7 @@ Shape props apply once the icon enters container mode (any of `padding`, `border
 Add `padding` to give the icon a sized box, then combine `filled`, `border`, `insetRing`, or `shadow` to style the container. Padding and radius scale with the size prop.
 
 ```tsx demo
-<Row flexWrap itemsCenter>
+<Row flexWrap>
   <Col itemsCenter>
     <Icon padding pill primary filled><Heart /></Icon>
     <Text xs secondary>filled</Text>
@@ -3175,7 +3175,7 @@ Add `padding` to give the icon a sized box, then combine `filled`, `border`, `in
 That leaves the glyph in the "on this fill" colour with no fill of its own, so it belongs on a filled surface of the same appearance, where that colour is the readable one. On a plain surface, use the default `outline` variant instead.
 
 ```tsx demo
-<Row flexWrap itemsCenter>
+<Row flexWrap>
   <Col itemsCenter>
     <Icon padding pill danger filled><AlertCircle /></Icon>
     <Text xs secondary>filled: paints its own surface</Text>
@@ -3203,9 +3203,9 @@ Icons work naturally alongside text and inside buttons.
     <Button danger><AlertCircle /> Delete</Button>
   </Row>
   <Text><Icon xs info><Info /></Icon> Icon sizes are fixed per size prop; in body text use `xs` so the line keeps its height.</Text>
-  <Row itemsCenter>
+  <Row>
     <Icon padding pill primary filled><Star /></Icon>
-    <Col gap noPadding>
+    <Col>
       <Text fontBold>Container-mode icons</Text>
       <Text sm secondary>Pair a padded icon with adjacent text for compact summaries.</Text>
     </Col>
@@ -3427,7 +3427,7 @@ It renders `role="status"`, so assistive technology announces the label when the
 The ring is one em square, so it scales with the size prop and lines up with text of the same size.
 
 ```tsx demo
-<Row itemsCenter flexWrap>
+<Row flexWrap>
   <Spinner xs aria-label="Loading"/>
   <Spinner sm aria-label="Loading"/>
   <Spinner aria-label="Loading"/>
@@ -3441,7 +3441,7 @@ The ring is one em square, so it scales with the size prop and lines up with tex
 The ring is drawn in the current text colour, so an appearance prop colours it directly.
 
 ```tsx demo
-<Row itemsCenter flexWrap>
+<Row flexWrap>
   <Spinner primary aria-label="Loading"/>
   <Spinner accent aria-label="Loading"/>
   <Spinner secondary aria-label="Loading"/>
@@ -3461,7 +3461,7 @@ An appearance only becomes a colour through a variant, so Spinner carries the sa
 
 ```tsx demo
 <Col>
-  <Row itemsCenter flexWrap>
+  <Row flexWrap>
     <Spinner danger aria-label="Loading"/>
     <Spinner success aria-label="Loading"/>
     <Spinner info aria-label="Loading"/>
@@ -3477,10 +3477,10 @@ An appearance only becomes a colour through a variant, so Spinner carries the sa
 Most of the time you do not need either. With no appearance prop the Spinner inherits the colour of whatever it sits in, which is what makes it readable inside a filled Badge, Card or Button without being told anything.
 
 ```tsx demo
-<Row itemsCenter flexWrap>
+<Row flexWrap>
   <Badge info filled><Spinner xs aria-label="Loading"/> Syncing</Badge>
   <Card sm filled secondary wFit>
-    <Row itemsCenter>
+    <Row>
       <Spinner sm aria-label="Loading"/>
       <Text sm>Rebuilding index</Text>
     </Row>
@@ -3499,7 +3499,7 @@ Spinner honours `prefers-reduced-motion`: the animation stops for users who ask 
 Because the ring is sized in em, it matches the surrounding text without any manual tuning.
 
 ```tsx demo
-<Row itemsCenter>
+<Row>
   <Spinner sm aria-label="Loading"/>
   <Text sm secondary>Checking availability…</Text>
 </Row>
@@ -7698,7 +7698,7 @@ Links render their blue link color by default. Set an explicit appearance to ove
 Link renders its own link colour rather than an appearance by default. Like all typography, Link is background-less: `filled` paints no surface behind it, and with an explicit appearance the text colour matches `outline`.
 
 ```tsx demo
-<Row flexWrap itemsCenter>
+<Row flexWrap>
   <Link href="#">outline, the default</Link>
   <Link filled info href="#">filled info</Link>
   <Link filled success href="#">filled success</Link>
@@ -7813,15 +7813,15 @@ Combine links with icons using Row for visual navigation cues.
 
 ```tsx demo
 <Col>
-  <Row itemsCenter>
+  <Row>
     <ExternalLink size={14} />
     <Link href="#">Open in new window</Link>
   </Row>
-  <Row itemsCenter>
+  <Row>
     <FileText size={14} />
     <Link href="#">View documentation</Link>
   </Row>
-  <Row itemsCenter>
+  <Row>
     <GitHub size={14} />
     <Link href="#">Source on GitHub</Link>
   </Row>
@@ -8336,7 +8336,7 @@ Blockquote inherits the parent appearance, so it blends into themed containers.
 
 ```tsx demo
 <Row flexWrap>
-  <Card primary>
+  <Card>
     <Blockquote>Inherits primary from the card.</Blockquote>
   </Card>
   <Card success>
@@ -9205,7 +9205,7 @@ Add `href` to render the Row as an `<a>` tag, useful for clickable list rows. A 
   </Row>
   <Row href="#as-link" justifyBetween padding border rounded>
     <Text fontSemibold>Drafts</Text>
-    <Badge secondary>3</Badge>
+    <Badge>3</Badge>
   </Row>
   <Row href="https://github.com" target="_blank" rel="noopener noreferrer" justifyBetween padding border rounded>
     <Text fontSemibold>GitHub</Text>
@@ -9994,14 +9994,14 @@ Stack's built-in padding makes it a natural container for a form: each `Label` s
 
 ## As Link
 
-Add `href` to render the Stack as an `<a>` tag, useful for hero cards and large clickable surfaces. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`.
+Add `href` to render the Stack as an `<a>` tag, useful for hero cards and large clickable surfaces. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`. A button-styled label inside the link takes `tag="span"`: a `<button>` inside an `<a>` is invalid HTML, and the inner control cannot be reached.
 
 ```tsx demo
 <Stack href="/docs/getting-started/installation" border rounded itemsStart className="max-w-md">
   <Zap size={28} />
   <PageTitle>Get started in minutes</PageTitle>
   <Text>Install the package, drop in ThemeProvider, and start shipping.</Text>
-  <Button filled>Read the guide</Button>
+  <Button tag="span" filled>Read the guide</Button>
 </Stack>
 ```
 
@@ -10016,7 +10016,7 @@ import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 <Stack href="/docs/getting-started" tag={Link} border rounded itemsStart>
   <PageTitle>Get started in minutes</PageTitle>
   <Text>Install the package, drop in ThemeProvider, and start shipping.</Text>
-  <Button filled>Read the guide</Button>
+  <Button tag="span" filled>Read the guide</Button>
 </Stack>
 ```
 
@@ -11178,7 +11178,7 @@ Add `border` and `shadow` props for visual emphasis.
 Img paints no surface of its own, so an appearance only shows through the border it draws. `filled` gives it a background, which is visible behind a transparent PNG or while the image is still loading.
 
 ```tsx demo
-<Row flexWrap itemsCenter>
+<Row flexWrap>
   <Img border success src="https://placehold.co/80x60/png" alt="Success border" />
   <Img border danger src="https://placehold.co/80x60/png" alt="Danger border" />
   <Img filled secondary className="w-20 h-15" alt="" />
@@ -11974,7 +11974,7 @@ Layout and utility props (Blur, Display, Height, Hide, Items, Justify, Overflow,
 
 Source: https://vaneui.com/docs/overlay-components/modal
 
-Import: `import { Modal, Button, Checkbox, Input, Label, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Row, Stack, Text, ThemeProvider, Title, useOverlayRegistration } from "@vaneui/ui"`
+Import: `import { Modal, Button, Checkbox, Col, Input, Label, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Row, Stack, Text, ThemeProvider, Title, useOverlayRegistration } from "@vaneui/ui"`
 
 Use Modal when the user has to finish or dismiss a task before returning to the page, such as a confirmation, a short form or a detail view. While it is open, the rest of the page gets `inert` and `aria-hidden`. A panel that leaves the page usable belongs in a [Popup](/docs/overlay-components/popup), and a message that needs no response in an [Alert](/docs/basic-components/alert).
 
@@ -11996,7 +11996,7 @@ return (
         <Text>Are you sure?</Text>
         <Row justifyEnd>
           <Button onClick={() => setOpen(false)}>Cancel</Button>
-          <Button primary filled onClick={() => setOpen(false)}>Confirm</Button>
+          <Button filled onClick={() => setOpen(false)}>Confirm</Button>
         </Row>
       </Stack>
     </Modal>
@@ -12033,16 +12033,16 @@ return (
         <ModalCloseButton />
       </ModalHeader>
       <ModalBody>
-        <Stack>
+        <Col>
           <Label>Name</Label>
           <Input placeholder="Enter your name" />
           <Label>Email</Label>
           <Input placeholder="Enter your email" />
-        </Stack>
+        </Col>
       </ModalBody>
       <ModalFooter>
-        <Button sm onClick={() => setOpen(false)}>Cancel</Button>
-        <Button sm primary filled onClick={() => setOpen(false)}>Save</Button>
+        <Button onClick={() => setOpen(false)}>Cancel</Button>
+        <Button filled onClick={() => setOpen(false)}>Save</Button>
       </ModalFooter>
     </Modal>
   </>
@@ -12068,7 +12068,7 @@ return (
         <Input placeholder="Project name" />
       </ModalBody>
       <ModalFooter>
-        <ModalCloseButton secondary>Cancel</ModalCloseButton>
+        <ModalCloseButton>Cancel</ModalCloseButton>
         <Button filled onClick={() => setOpen(false)}>Save</Button>
       </ModalFooter>
     </Modal>
@@ -12102,8 +12102,8 @@ return (
       title="Quick Confirmation"
       footer={
         <Row justifyEnd>
-          <Button sm onClick={() => setOpen(false)}>Cancel</Button>
-          <Button sm primary filled onClick={() => setOpen(false)}>Confirm</Button>
+          <Button onClick={() => setOpen(false)}>Cancel</Button>
+          <Button filled onClick={() => setOpen(false)}>Confirm</Button>
         </Row>
       }
     >
@@ -12130,8 +12130,8 @@ return (
       title="Delete account?"
       footer={
         <Row justifyEnd>
-          <Button sm onClick={() => setOpen(false)}>Cancel</Button>
-          <Button sm danger filled onClick={() => setOpen(false)}>Delete</Button>
+          <Button onClick={() => setOpen(false)}>Cancel</Button>
+          <Button danger filled onClick={() => setOpen(false)}>Delete</Button>
         </Row>
       }
     >
@@ -12159,8 +12159,8 @@ return (
       title="Edit Profile"
       footer={
         <Row justifyEnd>
-          <Button sm onClick={() => setOpen(false)}>Cancel</Button>
-          <Button sm primary filled onClick={() => setOpen(false)}>Save</Button>
+          <Button onClick={() => setOpen(false)}>Cancel</Button>
+          <Button filled onClick={() => setOpen(false)}>Save</Button>
         </Row>
       }
     >
@@ -12752,7 +12752,7 @@ return (
       closeOnEscape={false}
     >
       <Text>Stays open until dismissed.</Text>
-      <Button sm onClick={() => setOpen(false)}>Close</Button>
+      <Button onClick={() => setOpen(false)}>Close</Button>
     </Popup>
   </>
 );
@@ -15256,7 +15256,7 @@ Good uses of `className`:
 
 ```tsx
 {/* Custom width/height */}
-<Card className="w-full max-w-md">Fixed-width card</Card>
+<Card wFull className="max-w-md">Fixed-width card</Card>
 
 {/* Stacking order: the sticky prop already pins the row to the top edge */}
 <Row sticky className="z-10">Sticky header</Row>
@@ -15269,8 +15269,8 @@ Good uses of `className`:
   Gradient card
 </Card>
 
-{/* Aspect ratio */}
-<Img className="aspect-video" src="/banner.jpg" alt="Banner" />
+{/* An aspect ratio with no prop (aspectSquare and aspectVideo cover 1:1 and 16:9) */}
+<Img className="aspect-[4/3]" src="/banner.jpg" alt="Banner" />
 ```
 
 ## className pitfalls to avoid

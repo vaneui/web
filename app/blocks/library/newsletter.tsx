@@ -22,7 +22,7 @@ export function Newsletter() {
             <Col lg flex1 justifyCenter>
               <Col>
                 <Badge accent>Every other Tuesday</Badge>
-                <SectionTitle xl className="text-balance">Revenue Notes</SectionTitle>
+                <SectionTitle xl>Revenue Notes</SectionTitle>
                 <Text lg secondary>
                   One short email about the numbers subscription companies watch: what changed, why, and what other teams did about it.
                 </Text>

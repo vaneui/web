@@ -30,7 +30,7 @@ export function KeyboardShortcutsDialog({ open, onClose }: { open: boolean; onCl
         <Input ref={filterField} md type="search" aria-label="Filter shortcuts" placeholder="Filter shortcuts" startSection={<SearchIcon />}
                value={query} onChange={(e) => setQuery(e.target.value)} />
         {shown.length === 0 && <Text sm secondary>No shortcut matches &ldquo;{query}&rdquo;.</Text>}
-        <Grid2 lg className="max-mobile:grid-cols-1">
+        <Grid2 lg>
           {shown.map((g) => (
             <Col key={g.name} sm>
               <Text tag="h3" xs fontMedium uppercase secondary>{g.name}</Text>

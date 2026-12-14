@@ -76,7 +76,7 @@ export function HeroSplit() {
         <Row tabletStack xl>
           <Col lg flex1 minW0 wFull>
             <Col>
-              <PageTitle xl className="text-balance">Catch churn a month before it hits revenue</PageTitle>
+              <PageTitle xl>Catch churn a month before it hits revenue</PageTitle>
               <Text lg secondary>
                 Fieldnote watches seat usage, logins and failed payments for every account, and tells you which
                 customers are about to downgrade while there is still time to call them.
