@@ -1,13 +1,13 @@
 # VaneUI
 
 > VaneUI is a React component library built on Tailwind CSS v4 with a boolean props API: write `<Button primary lg filled>` instead of variant strings.
-> Current release: `@vaneui/ui` 1.10.2.
+> Current release: `@vaneui/ui` 1.11.0.
 
 Props are grouped into mutually exclusive categories (size, appearance, variant, shape,
 padding and more), and only one value per category is active at a time. `ThemeProvider`
 sets application-wide defaults, extra classes and theme overrides.
 
-- Package: `@vaneui/ui` 1.10.2 (`npm install @vaneui/ui`)
+- Package: `@vaneui/ui` 1.11.0 (`npm install @vaneui/ui`)
 - Peer dependencies: `react ^18.0.0 || ^19.0.0`, `react-dom ^18.0.0 || ^19.0.0`
 - CSS with Tailwind CSS v4: `@import "tailwindcss"`, `@import "@vaneui/ui/tokens"`, `@import "@vaneui/ui/vars"` and `@source "../node_modules/@vaneui/ui"`
 - CSS without Tailwind: `@import "@vaneui/ui/css"`
@@ -217,6 +217,10 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Week Summary Card block](https://vaneui.com/blocks/week-summary): The week in five counts: new customers, upgrades, failed payments, cancellations and comments, one per row with thin lines between.
 - [Most Active Card block](https://vaneui.com/blocks/most-active): The three most active people of the week, each with an avatar, a name and what they did: replies, shared reports or comments.
 - [Revenue Chart Card block](https://vaneui.com/blocks/revenue-chart): Revenue per month this year against a dashed line for last year, with the total, its change, a legend and both years' values on hover.
+- [Plan vs Actual Chart Card block](https://vaneui.com/blocks/plan-vs-actual): New MRR won each month as bars against a dashed plan line in one combo chart, with the half-year total and how many months hit the plan.
+- [Bubble Chart Card block](https://vaneui.com/blocks/account-map): Accounts as bubbles: weekly active seats across, MRR up and seats as the size, coloured by plan, with the low-usage band shaded.
+- [Heatmap Card block](https://vaneui.com/blocks/busiest-hours): Report views by weekday and two-hour slot as a heatmap, darker for more views, with the busiest slot named in the header.
+- [Target Range Chart Card block](https://vaneui.com/blocks/revenue-target): MRR by month as a line against a shaded target band, with a second band for the months of a pricing test and the year-end value.
 - [Change by Plan Card block](https://vaneui.com/blocks/mrr-by-plan): A change chart in rows: each plan with a bar to the left or right of zero, gains in the accent and losses in the danger colour, and the amount.
 - [Area Chart Card block](https://vaneui.com/blocks/area-chart): One number over time as a filled area: active customers with the change over the range and a 3, 6 or 12 month switch.
 - [Line Chart Card block](https://vaneui.com/blocks/line-chart): Three plans over eight quarters, a dashed line at 100%, a legend and each plan's latest value above the chart.
@@ -226,7 +230,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Bar List Card block](https://vaneui.com/blocks/bar-list): A ranked list with a bar behind each name: trials by source or by country, switched with a segmented control, and the total.
 - [Funnel Chart Card block](https://vaneui.com/blocks/funnel-chart): A trial funnel as columns: each step's share of the first above its bar, the step before behind it, and the step that loses the most.
 - [Forecast Chart Card block](https://vaneui.com/blocks/forecast-chart): Six months of measured MRR, then a dashed forecast between a high and a low case in a shaded forecast band, and the likely value in June.
-- [Plan Breakdown Card block](https://vaneui.com/blocks/plan-breakdown): Recurring revenue split by plan: the total, one segmented bar in shades of the accent, each plan's amount and share, and a report button.
+- [Plan Breakdown Card block](https://vaneui.com/blocks/plan-breakdown): Recurring revenue split by plan: the total, a SegmentedBar chart in shades of the accent, each plan's amount and share, and a report button.
 - [Plan Usage Card block](https://vaneui.com/blocks/plan-usage): The current plan with its price and renewal date, a usage bar for each limit (amber with a note when one runs low) and plan buttons.
 - [Trial Ends block](https://vaneui.com/blocks/trial-ends): The end of a free trial: days left as a bar, what the team built so far, and a button to choose a plan.
 - [Usage Limit block](https://vaneui.com/blocks/usage-limit): A plan limit about to run out, on a warning tint: the share used, when it runs out at this pace, a bar and the upgrade button.
@@ -251,7 +255,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Goal Progress Card block](https://vaneui.com/blocks/stat-goal): New customers against a goal of 120: the count, a progress bar in the accent color, how many are left and the days left.
 - [Stat Card with Daily Bars block](https://vaneui.com/blocks/stat-bars): Trials started this week with the change on last week and a bar per day, the latest day in the full accent color.
 - [Period Comparison Card block](https://vaneui.com/blocks/stat-comparison): Revenue per account this month and last month as two bars side by side, with the drop and a line on why it moved.
-- [Revenue Split Card block](https://vaneui.com/blocks/stat-split): Recurring revenue by plan as one segmented bar in shades of the accent, with a legend that gives each plan its share.
+- [Revenue Split Card block](https://vaneui.com/blocks/stat-split): Recurring revenue by plan as a SegmentedBar chart in shades of the accent, with a one-line legend that gives each plan its share.
 - [Gauge Card block](https://vaneui.com/blocks/stat-gauge): Net revenue retention on a gauge that fills toward a target, with the last four quarters in a row of cells under it.
 - [Top Movers Card block](https://vaneui.com/blocks/stat-movers): The three accounts that changed revenue most this month, each with an avatar, what changed and the amount in green or red.
 - [Grouped Stats Card block](https://vaneui.com/blocks/stat-group): Four small numbers for today in one card, split by lines: signups, upgrades, cancellations and refunds, each with a note.
