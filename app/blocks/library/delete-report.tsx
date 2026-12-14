@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button, Col, Field, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Row, Text, Title } from "@vaneui/ui";
 import { Svg } from "./_shared";
 
@@ -9,9 +9,11 @@ export function DeleteReportDialog({ open, onClose }: { open: boolean; onClose: 
   const [typed, setTyped] = useState("");
   const matches = typed.trim() === report.name;
   const close = () => { setTyped(""); onClose(); };
+  // The dialog opens on the confirm field, so the name can be typed at once
+  const confirmField = useRef<HTMLInputElement>(null);
 
   return (
-    <Modal open={open} onClose={close}>
+    <Modal open={open} onClose={close} initialFocus={confirmField}>
       <ModalHeader itemsStart>
         <Row itemsStart>
           <Col danger pill itemsCenter justifyCenter noShrink className="size-10">
@@ -30,7 +32,7 @@ export function DeleteReportDialog({ open, onClose }: { open: boolean; onClose: 
           <Text tag="li" sm primary>The email {report.schedule} stops</Text>
           <Text tag="li" sm primary>Its {report.views} views leave the usage page</Text>
         </Col>
-        <Field md type="text" label={<>Type <Text tag="span" inheritSize fontSemibold>{report.name}</Text> to confirm</>}
+        <Field ref={confirmField} md type="text" label={<>Type <Text tag="span" inheritSize fontSemibold>{report.name}</Text> to confirm</>}
                value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" spellCheck={false} />
       </ModalBody>
       <ModalFooter>

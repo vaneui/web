@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { Button, Chip, Col, Field, IconButton, Input, Label, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Row, Text,
   Title } from "@vaneui/ui";
@@ -15,6 +15,8 @@ const looksLikeEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valu
 
 /** Invites people by email: addresses as chips, one role for all of them and a note */
 export function InviteMembersDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  // The dialog opens on the address field, so typing starts at once
+  const emailField = useRef<HTMLInputElement>(null);
   const [emails, setEmails] = useState(["tomas@halcyonlabs.io", "priya@halcyonlabs.io"]);
   const [draft, setDraft] = useState("");
   const [role, setRole] = useState<Role>("member");
@@ -39,7 +41,7 @@ export function InviteMembersDialog({ open, onClose }: { open: boolean; onClose:
   };
 
   return (
-    <Modal lg open={open} onClose={onClose}>
+    <Modal lg open={open} onClose={onClose} initialFocus={emailField}>
       <ModalHeader>
         <Col xs noGap>
           <Title>Invite members</Title>
@@ -63,7 +65,7 @@ export function InviteMembersDialog({ open, onClose }: { open: boolean; onClose:
                 ))}
               </Row>
             )}
-            <Input md type="email" value={draft} placeholder="name@company.com, then Enter" autoComplete="off"
+            <Input ref={emailField} md type="email" value={draft} placeholder="name@company.com, then Enter" autoComplete="off"
                    onChange={(e) => setDraft(e.target.value)} onKeyDown={onKeyDown} onBlur={add} />
           </Col>
         </Label>

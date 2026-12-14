@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Avatar, Badge, Button, Col, Divider, Input, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Row, Select, Text,
   Title } from "@vaneui/ui";
 import { Svg, face } from "./_shared";
@@ -18,6 +18,8 @@ type Access = keyof typeof access;
 
 /** Shares a report: invite by email, a role per person, who else can open the link, and Copy link */
 export function ShareReportDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  // The dialog opens on the address field, so typing starts at once
+  const emailField = useRef<HTMLInputElement>(null);
   const [general, setGeneral] = useState<Access>("company");
   const [copied, setCopied] = useState(false);
 
@@ -29,14 +31,14 @@ export function ShareReportDialog({ open, onClose }: { open: boolean; onClose: (
   };
 
   return (
-    <Modal lg open={open} onClose={onClose}>
+    <Modal lg open={open} onClose={onClose} initialFocus={emailField}>
       <ModalHeader>
         <Title>Share &ldquo;Q4 board pack&rdquo;</Title>
         <ModalCloseButton />
       </ModalHeader>
       <ModalBody>
         <Row tag="form" sm itemsStretch onSubmit={(e) => e.preventDefault()}>
-          <Input md type="email" aria-label="Add people by email" placeholder="Add people by email" />
+          <Input ref={emailField} md type="email" aria-label="Add people by email" placeholder="Add people by email" />
           <Button md type="submit" filled noShrink>Invite</Button>
         </Row>
 

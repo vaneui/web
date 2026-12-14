@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Button, Card, Col, Field, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Radio, Text, Title } from "@vaneui/ui";
 import { Svg } from "./_shared";
@@ -11,11 +11,13 @@ const templates: { id: string; name: string; text: string; icon: ReactNode }[] =
 
 /** Starts a report: a name, a template as radio cards and an optional email schedule */
 export function NewReportDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  // The dialog opens on the name field, so typing starts at once
+  const nameField = useRef<HTMLInputElement>(null);
   const [name, setName] = useState("December board pack");
   const [template, setTemplate] = useState("board");
 
   return (
-    <Modal lg open={open} onClose={onClose}>
+    <Modal lg open={open} onClose={onClose} initialFocus={nameField}>
       <ModalHeader>
         <Col xs noGap>
           <Title>New report</Title>
@@ -24,7 +26,7 @@ export function NewReportDialog({ open, onClose }: { open: boolean; onClose: () 
         <ModalCloseButton />
       </ModalHeader>
       <ModalBody>
-        <Field md type="text" label="Name" value={name} onChange={(e) => setName(e.target.value)} required />
+        <Field ref={nameField} md type="text" label="Name" value={name} onChange={(e) => setName(e.target.value)} required />
         <Col tag="fieldset" sm>
           <Text tag="legend" sm fontMedium marginB>Start from</Text>
           <Col sm>

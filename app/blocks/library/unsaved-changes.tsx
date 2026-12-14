@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button, Col, List, ListItem, Modal, ModalBody, ModalFooter, ModalHeader, Text, Title } from "@vaneui/ui";
 
 const changes = ["Time zone: Lisbon (UTC+0), was Madrid", "Currency: euro, was US dollar", "About: two new sentences"];
@@ -8,8 +8,10 @@ const changes = ["Time zone: Lisbon (UTC+0), was Madrid", "Currency: euro, was U
  * closing on a click outside, so the choice is made with one of the two buttons (or Escape, which keeps editing).
  */
 export function UnsavedChangesDialog({ open, onKeep, onDiscard }: { open: boolean; onKeep: () => void; onDiscard: () => void }) {
+  // The dialog opens on Keep editing, the choice that loses nothing
+  const keepButton = useRef<HTMLButtonElement>(null);
   return (
-    <Modal role="alertdialog" open={open} onClose={onKeep} closeOnOverlayClick={false}>
+    <Modal role="alertdialog" open={open} onClose={onKeep} closeOnOverlayClick={false} initialFocus={keepButton}>
       <ModalHeader>
         <Title>Leave without saving?</Title>
       </ModalHeader>
@@ -22,7 +24,7 @@ export function UnsavedChangesDialog({ open, onKeep, onDiscard }: { open: boolea
         </Col>
       </ModalBody>
       <ModalFooter>
-        <Button type="button" secondary onClick={onKeep}>Keep editing</Button>
+        <Button ref={keepButton} type="button" secondary onClick={onKeep}>Keep editing</Button>
         <Button type="button" danger filled onClick={onDiscard}>Discard changes</Button>
       </ModalFooter>
     </Modal>

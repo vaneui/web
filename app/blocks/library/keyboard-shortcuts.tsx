@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button, Col, Grid2, Input, Kbd, Modal, ModalBody, ModalCloseButton, ModalHeader, Row, Text, Title } from "@vaneui/ui";
 import { SearchIcon } from "./_shared";
 
@@ -12,6 +12,8 @@ const groups: { name: string; sequence?: boolean; keys: [string, string[]][] }[]
 
 /** Lists the keyboard shortcuts in groups, with a filter */
 export function KeyboardShortcutsDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  // The dialog opens on the filter, so typing narrows the list at once
+  const filterField = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
   const shown = groups
@@ -19,13 +21,13 @@ export function KeyboardShortcutsDialog({ open, onClose }: { open: boolean; onCl
     .filter((g) => g.keys.length > 0);
 
   return (
-    <Modal xl open={open} onClose={() => { setQuery(""); onClose(); }}>
+    <Modal xl open={open} onClose={() => { setQuery(""); onClose(); }} initialFocus={filterField}>
       <ModalHeader>
         <Title>Keyboard shortcuts</Title>
         <ModalCloseButton />
       </ModalHeader>
       <ModalBody>
-        <Input md type="search" aria-label="Filter shortcuts" placeholder="Filter shortcuts" startSection={<SearchIcon />}
+        <Input ref={filterField} md type="search" aria-label="Filter shortcuts" placeholder="Filter shortcuts" startSection={<SearchIcon />}
                value={query} onChange={(e) => setQuery(e.target.value)} />
         {shown.length === 0 && <Text sm secondary>No shortcut matches &ldquo;{query}&rdquo;.</Text>}
         <Grid2 lg className="max-mobile:grid-cols-1">
