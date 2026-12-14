@@ -203,3 +203,36 @@ test('the Markdown editor page has one <h1>: a # heading in the preview renders 
     ['h2 xl', 'h3 lg', 'h6 xs']);
   assert.doesNotMatch(levels, /mdcontext/i);
 });
+
+test('every token color of the code themes keeps 4.5:1 on the code background', async () => {
+  // Punctuation was gray-400 on gray-50 (2.5:1) and nearly vanished in the docs and the editor
+  const { lightTheme, darkTheme } = await import('../../../app/components/themes');
+  const { contrastRatio } = await import('../../color/color');
+  const rgb = (hex: string) => {
+    const n = parseInt(hex.slice(1), 16);
+    return { r: (n >> 16) / 255, g: ((n >> 8) & 255) / 255, b: (n & 255) / 255 };
+  };
+  for (const [name, theme] of [['light', lightTheme], ['dark', darkTheme]] as const) {
+    const bg = rgb(theme.plain.backgroundColor as string);
+    const colors = [theme.plain, ...theme.styles.map(s => s.style)]
+      .flatMap(style => (style.color ? [style.color] : []));
+    for (const color of colors) {
+      assert.ok(contrastRatio(rgb(color), bg) >= 4.5, `${name}: ${color} on ${theme.plain.backgroundColor}`);
+    }
+  }
+});
+
+test('the Markdown editor preview highlights a bash fence', async () => {
+  // prism-react-renderer bundles no bash grammar, so `npm install` was plain text
+  const { MarkdownEditor } = await import('../../../app/tools/markdown-editor/MarkdownEditor');
+  const html = renderToStaticMarkup(createElement(AppRouterContext.Provider, { value: router },
+    createElement(PathnameContext.Provider, { value: '/tools/markdown-editor' },
+      createElement(SearchParamsContext.Provider, { value: new URLSearchParams() as never }, createElement(MarkdownEditor)))));
+  const preview = html.slice(html.indexOf('aria-label="Preview"'));
+  assert.match(SAMPLES[0].body, /```bash\nnpm install/);
+  assert.match(preview, /<span class="token function"[^>]*>npm<\/span>/);
+  // `sh` and `shell` name the same grammar
+  const { Prism } = await import('prism-react-renderer');
+  assert.equal(Prism.languages.sh, Prism.languages.bash);
+  assert.equal(Prism.languages.shell, Prism.languages.bash);
+});

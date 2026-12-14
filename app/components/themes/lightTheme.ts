@@ -6,7 +6,7 @@ const BG = '#f9fafb';     // gray-50
 const TEXT = '#364153';   // gray-700, JSX text content
 const PROP = '#030712';   // gray-950, prop names: the part VaneUI is about
 const TAG = '#2563eb';    // blue-600, component names
-const PUNCT = '#99a1af';  // gray-400, brackets and operators
+const PUNCT = '#6a7282';  // gray-500, brackets and operators: the quietest gray that keeps 4.5:1 on BG
 const VALUE = '#6a7282';  // gray-500, strings and numbers
 
 export const lightTheme: PrismTheme = {

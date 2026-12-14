@@ -37,6 +37,7 @@
     "next": "16.4.6",
     "postcss": "^8.4.35",
     "prism-react-renderer": "^2.4.1",
+    "prismjs": "^1.30.0",
     "react-feather": "^2.0.10",
     "react-is": "^19.1.0",
     "sucrase": "^3.35.1",
