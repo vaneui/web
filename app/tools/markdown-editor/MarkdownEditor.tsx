@@ -15,6 +15,8 @@ import { ToolShell } from '../ToolShell';
 import { Segmented } from '../_components/controls';
 import { CodeBlock } from '../../components/CodeBlock';
 import { darkTheme, lightTheme } from '../../components/themes';
+// The preview highlights with the same Prism instance, so it gets the same grammars
+import '../../components/prismLanguages';
 import { markdownToHtml, markdownToHtmlDocument, markdownToJsx, textStats } from '../../../lib/markdown/exports';
 import { SAMPLES, type Sample } from './samples';
 import { draftNeedsConfirm, editText, takeShortcut } from './editing';
