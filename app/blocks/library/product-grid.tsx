@@ -35,7 +35,7 @@ export function ProductGrid() {
           <Row justifyBetween flexWrap>
             <Row sm flexWrap role="group" aria-label="Category">
               {categories.map((c) => (
-                <Chip key={c.id} tag="button" type="button" cursorPointer focusVisible primary={category === c.id} filled={category === c.id}
+                <Chip key={c.id} tag="button" cursorPointer focusVisible primary={category === c.id} filled={category === c.id}
                       aria-pressed={category === c.id} onClick={() => setCategory(c.id)}>
                   {c.label}
                 </Chip>

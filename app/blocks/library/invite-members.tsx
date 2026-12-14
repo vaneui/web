@@ -82,14 +82,14 @@ export function InviteMembersDialog({ open, onClose }: { open: boolean; onClose:
         </Text>
       </ModalBody>
       <ModalFooter justifyBetween flexWrap>
-        <Button type="button" ghost secondary onClick={copyLink}>
+        <Button ghost secondary onClick={copyLink}>
           <Svg size={14}><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" /><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /></Svg>
           {copied ? "Link copied" : "Copy invite link"}
         </Button>
         {/* ms-auto keeps the two buttons at the end when the footer wraps on a phone */}
         <Row sm className="ms-auto">
-          <Button type="button" secondary onClick={onClose}>Cancel</Button>
-          <Button type="button" filled disabled={emails.length === 0 || seats > seatsLeft} onClick={onClose}>
+          <Button secondary onClick={onClose}>Cancel</Button>
+          <Button filled disabled={emails.length === 0 || seats > seatsLeft} onClick={onClose}>
             {emails.length === 1 ? "Send invite" : `Send ${emails.length} invites`}
           </Button>
         </Row>

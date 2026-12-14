@@ -32,10 +32,10 @@ export function CookieConsent() {
           </Col>
         </Row>
         <Row justifyBetween flexWrap>
-          <Button type="button" ghost secondary onClick={() => setChoicesOpen(true)}>Choose cookies</Button>
+          <Button ghost secondary onClick={() => setChoicesOpen(true)}>Choose cookies</Button>
           <Row sm>
-            <Button type="button" onClick={close}>Reject all</Button>
-            <Button type="button" onClick={close}>Accept all</Button>
+            <Button onClick={close}>Reject all</Button>
+            <Button onClick={close}>Accept all</Button>
           </Row>
         </Row>
       </Card>

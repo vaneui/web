@@ -82,8 +82,8 @@ export function ExportDataDialog({ open, onClose }: { open: boolean; onClose: ()
       )}
 
       <ModalFooter>
-        <Button type="button" secondary onClick={close}>{done ? "Close" : "Cancel"}</Button>
-        {progress === null && <Button type="button" filled disabled={picked.length === 0} onClick={() => setProgress(0)}>Export {formats[format]}</Button>}
+        <Button secondary onClick={close}>{done ? "Close" : "Cancel"}</Button>
+        {progress === null && <Button filled disabled={picked.length === 0} onClick={() => setProgress(0)}>Export {formats[format]}</Button>}
         {progress !== null && <Button href={`/exports/${file}`} filled disabled={!done}>Download</Button>}
       </ModalFooter>
     </Modal>

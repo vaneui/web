@@ -36,8 +36,8 @@ export function DeleteReportDialog({ open, onClose }: { open: boolean; onClose: 
                value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" spellCheck={false} />
       </ModalBody>
       <ModalFooter>
-        <Button type="button" secondary onClick={close}>Cancel</Button>
-        <Button type="button" danger filled disabled={!matches} onClick={close}>Delete report</Button>
+        <Button secondary onClick={close}>Cancel</Button>
+        <Button danger filled disabled={!matches} onClick={close}>Delete report</Button>
       </ModalFooter>
     </Modal>
   );

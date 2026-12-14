@@ -15,7 +15,7 @@ export function CartSummary({ subtotal = 138, shipping = 9, ...props }: { subtot
           </Row>
         ))}
       </Col>
-      <Input aria-label="Discount code" placeholder="Discount code" endSection={<Button type="button" xs ghost>Apply</Button>} />
+      <Input aria-label="Discount code" placeholder="Discount code" endSection={<Button xs ghost>Apply</Button>} />
       <Divider />
       <Row justifyBetween itemsBaseline>
         <Text fontSemibold>Total</Text>

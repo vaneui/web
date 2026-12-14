@@ -60,8 +60,8 @@ export function ChatThread(props: SectionProps) {
               <Col sm>
                 <Text xs secondary>Ask next</Text>
                 <Row sm flexWrap>
-                  <Chip tag="button" type="button" cursorPointer focusVisible>Which accounts look at risk now?</Chip>
-                  <Chip tag="button" type="button" cursorPointer focusVisible>Compare with November last year</Chip>
+                  <Chip tag="button" cursorPointer focusVisible>Which accounts look at risk now?</Chip>
+                  <Chip tag="button" cursorPointer focusVisible>Compare with November last year</Chip>
                 </Row>
               </Col>
             </Col>

@@ -1,4 +1,4 @@
-import { Avatar, Badge, Button, Card, Col, Grid2, Grid3, Row, Text, Title, type CardProps } from "@vaneui/ui";
+import { Avatar, Badge, Button, Card, Col, Grid3, Row, Text, Title, type CardProps } from "@vaneui/ui";
 import { SURFACE, Svg, face, tint } from "./_shared";
 
 export const PinIcon = () => <Svg size={14}><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></Svg>;
@@ -61,10 +61,10 @@ export function ProfileCard({
             </Col>
           ))}
         </Grid3>
-        <Grid2 sm className="max-mobile:grid-cols-2">
-          <Button type="button" filled wFull>Message</Button>
-          <Button type="button" wFull>View reports</Button>
-        </Grid2>
+        <Row sm>
+          <Button filled flex1>Message</Button>
+          <Button flex1>View reports</Button>
+        </Row>
       </Col>
     </Card>
   );

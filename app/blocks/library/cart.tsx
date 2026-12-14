@@ -56,13 +56,13 @@ export function Cart() {
                       <Text xs success={it.stock === "In stock"} warning={it.stock !== "In stock"}>{it.stock}</Text>
                       <Row justifyBetween>
                         <Card sm noPadding row itemsCenter noGap role="group" aria-label={`Quantity of ${it.name}`}>
-                          <IconButton type="button" ghost secondary aria-label="One less" disabled={it.qty <= 1} onClick={() => change(it.id, -1)}>
+                          <IconButton ghost secondary aria-label="One less" disabled={it.qty <= 1} onClick={() => change(it.id, -1)}>
                             <MinusIcon />
                           </IconButton>
                           <Text tag="output" sm textCenter tabularNums className="w-7">{it.qty}</Text>
-                          <IconButton type="button" ghost secondary aria-label="One more" onClick={() => change(it.id, 1)}><PlusIcon /></IconButton>
+                          <IconButton ghost secondary aria-label="One more" onClick={() => change(it.id, 1)}><PlusIcon /></IconButton>
                         </Card>
-                        <Button type="button" ghost secondary aria-label={`Remove ${it.name}`} onClick={() => remove(it.id)}>Remove</Button>
+                        <Button ghost secondary aria-label={`Remove ${it.name}`} onClick={() => remove(it.id)}>Remove</Button>
                       </Row>
                     </Col>
                   </Row>

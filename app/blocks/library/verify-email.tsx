@@ -21,7 +21,7 @@ export function VerifyEmail({ email = "ana@fieldnote.app" }: { email?: string })
           We sent a link to <Text tag="span" inheritSize primary fontMedium>{email}</Text>. Open it on this device to finish setting up Fieldnote.
         </AuthHead>
         <Button href="mailto:" filled md wFull>Open your email</Button>
-        <Button type="button" md wFull disabled={wait > 0} onClick={() => setWait(30)} aria-live="polite">
+        <Button md wFull disabled={wait > 0} onClick={() => setWait(30)} aria-live="polite">
           {wait > 0 ? `Resend in 0:${String(wait).padStart(2, "0")}` : "Resend the link"}
         </Button>
         <Divider />

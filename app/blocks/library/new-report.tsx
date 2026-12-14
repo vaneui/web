@@ -51,8 +51,8 @@ export function NewReportDialog({ open, onClose }: { open: boolean; onClose: () 
         </Field>
       </ModalBody>
       <ModalFooter>
-        <Button type="button" secondary onClick={onClose}>Cancel</Button>
-        <Button type="button" filled disabled={name.trim() === ""} onClick={onClose}>Create report</Button>
+        <Button secondary onClick={onClose}>Cancel</Button>
+        <Button filled disabled={name.trim() === ""} onClick={onClose}>Create report</Button>
       </ModalFooter>
     </Modal>
   );

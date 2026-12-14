@@ -24,8 +24,8 @@ export function UnsavedChangesDialog({ open, onKeep, onDiscard }: { open: boolea
         </Col>
       </ModalBody>
       <ModalFooter>
-        <Button ref={keepButton} type="button" secondary onClick={onKeep}>Keep editing</Button>
-        <Button type="button" danger filled onClick={onDiscard}>Discard changes</Button>
+        <Button ref={keepButton} secondary onClick={onKeep}>Keep editing</Button>
+        <Button danger filled onClick={onDiscard}>Discard changes</Button>
       </ModalFooter>
     </Modal>
   );

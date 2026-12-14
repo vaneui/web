@@ -79,8 +79,8 @@ export function UpgradePlanDialog({ open, onClose }: { open: boolean; onClose: (
         </Row>
       </ModalBody>
       <ModalFooter>
-        <Button type="button" secondary onClick={onClose}>Cancel</Button>
-        <Button type="button" filled disabled={paying} onClick={pay}>{paying ? "Paying..." : `Pay ${usd(due)} and upgrade`}</Button>
+        <Button secondary onClick={onClose}>Cancel</Button>
+        <Button filled disabled={paying} onClick={pay}>{paying ? "Paying..." : `Pay ${usd(due)} and upgrade`}</Button>
       </ModalFooter>
     </Modal>
   );

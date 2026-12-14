@@ -31,7 +31,7 @@ export function OrderReview({ shipping = 0, ...props }: { shipping?: number } & 
       </Col>
       <Row sm>
         <Input aria-label="Discount code" placeholder="Discount code" />
-        <Button type="button">Apply</Button>
+        <Button>Apply</Button>
       </Row>
       <Divider />
       <Col sm>

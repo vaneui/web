@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Card, Col, Divider, Field, Grid2, Link, Progress, Row, Text, Title, type CardProps } from "@vaneui/ui";
+import { Button, Card, Col, Divider, Field, Link, Progress, Row, Text, Title, type CardProps } from "@vaneui/ui";
 
 function GoogleIcon() {
   return (
@@ -39,10 +39,10 @@ export function SignUpForm(props: CardProps) {
         <Title tag="h1" lg>Create your account</Title>
         <Text sm secondary>Already have one? <Link href="/signin">Sign in</Link></Text>
       </Col>
-      <Grid2 sm className="max-mobile:grid-cols-2">
-        <Button type="button" md wFull><GoogleIcon /> Google</Button>
-        <Button type="button" md wFull><GithubIcon /> GitHub</Button>
-      </Grid2>
+      <Row sm>
+        <Button type="button" md flex1><GoogleIcon /> Google</Button>
+        <Button type="button" md flex1><GithubIcon /> GitHub</Button>
+      </Row>
       <Row sm>
         <Divider />
         <Text xs tertiary whitespaceNowrap>or with email</Text>

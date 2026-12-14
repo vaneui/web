@@ -48,8 +48,8 @@ export function CookiePreferencesDialog({ open, onClose, onDone }: { open: boole
         </Col>
       </ModalBody>
       <ModalFooter>
-        <Button type="button" secondary onClick={onDone}>Accept all</Button>
-        <Button type="button" filled onClick={onDone}>Save my choices</Button>
+        <Button secondary onClick={onDone}>Accept all</Button>
+        <Button filled onClick={onDone}>Save my choices</Button>
       </ModalFooter>
     </Modal>
   );

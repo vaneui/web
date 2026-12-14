@@ -1,4 +1,4 @@
-import { Avatar, Button, Checkbox, Col, Divider, Field, Grid2, Img, Label, Link, Row, Section, Text, Title } from "@vaneui/ui";
+import { Avatar, Button, Checkbox, Col, Divider, Field, Img, Label, Link, Row, Section, Text, Title } from "@vaneui/ui";
 
 // One accent hue: the library's accent fill, or your --seed-accent.
 const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
@@ -60,10 +60,10 @@ export function SignIn() {
             <Title tag="h1" xl>Welcome back</Title>
             <Text secondary>Sign in to see this week&apos;s revenue.</Text>
           </Col>
-          <Grid2 sm className="max-mobile:grid-cols-2">
-            <Button type="button" md wFull><GoogleIcon /> Google</Button>
-            <Button type="button" md wFull><GithubIcon /> GitHub</Button>
-          </Grid2>
+          <Row sm>
+            <Button type="button" md flex1><GoogleIcon /> Google</Button>
+            <Button type="button" md flex1><GithubIcon /> GitHub</Button>
+          </Row>
           <Row sm>
             <Divider />
             <Text xs tertiary whitespaceNowrap>or with email</Text>

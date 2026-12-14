@@ -23,7 +23,7 @@ export function SendFeedbackDialog({ open, onClose }: { open: boolean; onClose: 
               Noah on the product team reads every note. If you said we can reply, expect an email within two working days.
             </Text>
           </Col>
-          <Button type="button" filled onClick={close}>Close</Button>
+          <Button filled onClick={close}>Close</Button>
         </ModalBody>
       ) : (
         <>
@@ -55,8 +55,8 @@ export function SendFeedbackDialog({ open, onClose }: { open: boolean; onClose: 
             </Col>
           </ModalBody>
           <ModalFooter>
-            <Button type="button" secondary onClick={close}>Cancel</Button>
-            <Button type="button" filled disabled={mood === "" && text.trim() === ""} onClick={() => setSent(true)}>Send feedback</Button>
+            <Button secondary onClick={close}>Cancel</Button>
+            <Button filled disabled={mood === "" && text.trim() === ""} onClick={() => setSent(true)}>Send feedback</Button>
           </ModalFooter>
         </>
       )}
