@@ -111,7 +111,7 @@ Set by `data-variant` + `data-appearance` attributes:
 
 You can always [add your own Tailwind classes](/docs/customization/customizing-styles) via `className` to fine-tune any edge case:
 ```tsx demo
-<Button primary lg filled className="hover:opacity-80 shadow-xl">
+<Button lg filled className="hover:opacity-80 shadow-xl">
   Get started
 </Button>
 ```

@@ -17,7 +17,7 @@ export function Integrations() {
       <Container itemsStretch>
         <Col xl>
           <Col>
-            <SectionTitle xl className="text-balance">Works with the tools you already pay for</SectionTitle>
+            <SectionTitle xl>Works with the tools you already pay for</SectionTitle>
             <Text lg secondary className="max-w-2xl">
               Connect billing once and Fieldnote rebuilds your history. The rest send alerts where your team reads them and copy the
               numbers to your warehouse and your books.
@@ -39,7 +39,7 @@ export function Integrations() {
 
           <Text srOnly aria-live="polite">{shown.length} integrations</Text>
           {shown.length > 0 ? (
-            <Grid3 className="max-tablet:grid-cols-2">
+            <Grid3>
               {shown.map((i) => <IntegrationCard key={i.name} integration={i} />)}
             </Grid3>
           ) : (

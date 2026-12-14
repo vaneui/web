@@ -70,7 +70,7 @@ Different color appearances for keyboard keys.
 ## Shapes
 
 ```tsx demo
-<Row itemsCenter flexWrap>
+<Row flexWrap>
   <Kbd>squircle, the default</Kbd>
   <Kbd rounded>rounded</Kbd>
   <Kbd sharp>sharp</Kbd>
@@ -83,7 +83,7 @@ Different color appearances for keyboard keys.
 Kbd is `outline` by default, a flat gray key. `filled` paints a solid block.
 
 ```tsx demo
-<Row itemsCenter flexWrap>
+<Row flexWrap>
   <Kbd>outline, the default</Kbd>
   <Kbd filled>filled</Kbd>
   <Kbd ghost>ghost</Kbd>

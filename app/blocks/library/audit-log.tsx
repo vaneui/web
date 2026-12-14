@@ -52,11 +52,11 @@ export function AuditLog(props: CardProps) {
         <Table hoverable alignMiddle>
           <Thead>
             <Tr>
-              <Th secondary fontMedium>When</Th>
-              <Th secondary fontMedium>Who</Th>
-              <Th secondary fontMedium>Kind</Th>
-              <Th secondary fontMedium>What</Th>
-              <Th secondary fontMedium>Where</Th>
+              <Th secondary>When</Th>
+              <Th secondary>Who</Th>
+              <Th secondary>Kind</Th>
+              <Th secondary>What</Th>
+              <Th secondary>Where</Th>
             </Tr>
           </Thead>
           <Tbody>

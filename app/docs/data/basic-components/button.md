@@ -138,7 +138,7 @@ Pass `href` to render the button as an `<a>` for navigation. Use `disabled` to p
 Set `loading` to swap the label for a spinner and auto-disable the button. The width is kept, so the layout does not jump when the state flips.
 
 ```tsx demo
-<Row flexWrap itemsCenter>
+<Row flexWrap>
   <Button loading>Saving</Button>
   <Button loading filled danger>Deleting</Button>
   <Button loading lg>Large</Button>

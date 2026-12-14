@@ -167,7 +167,7 @@ export function ProductPage() {
 
           <Col>
             <Title tag="h2" lg>Pairs well with</Title>
-            <Grid4 className="max-tablet:grid-cols-4 max-mobile:grid-cols-2">
+            <Grid4 className="max-tablet:grid-cols-4">
               {related.map((r) => (
                 <Col key={r.href} href={r.href} sm>
                   <Img src={shot(r.img)} width={800} height={800} wFull aspectSquare alt="" />

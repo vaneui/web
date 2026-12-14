@@ -136,7 +136,7 @@ export function FeaturesBento() {
       <Container itemsStretch>
         <Col xl>
           <Col className="max-w-2xl">
-            <SectionTitle xl className="text-balance">Your revenue, explained line by line</SectionTitle>
+            <SectionTitle xl>Your revenue, explained line by line</SectionTitle>
             <Text lg secondary>Each tile below is a screen in Fieldnote, drawn with the same components you get in this block.</Text>
           </Col>
 
@@ -186,7 +186,7 @@ export function FeaturesBento() {
               <Grid3 sm className="max-tablet:grid-cols-3 max-mobile:grid-cols-3">
                 {sources.map((s) => (
                   <Col key={s.name} xs itemsCenter>
-                    <Card sm itemsCenter justifyCenter padding><Text tag="span" accent inheritSize><Svg size={20}>{s.icon}</Svg></Text></Card>
+                    <Card sm itemsCenter justifyCenter><Text tag="span" accent inheritSize><Svg size={20}>{s.icon}</Svg></Text></Card>
                     <Text xs secondary textCenter>{s.name}</Text>
                   </Col>
                 ))}

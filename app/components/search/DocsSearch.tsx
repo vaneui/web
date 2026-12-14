@@ -43,7 +43,7 @@ export function DocsSearch({ className }: { className?: string }) {
 
   return (
     <>
-      <Button sm pill secondary fontNormal justifyBetween className={className}
+      <Button pill secondary fontNormal justifyBetween className={className}
               aria-label="Search docs" aria-haspopup="dialog" aria-keyshortcuts={apple ? 'Meta+K /' : 'Control+K /'}
               onClick={() => setOpen(true)} onPointerEnter={preload} onFocus={preload}>
         <Row xs>

@@ -27,7 +27,7 @@ export function UsageLimit({ used = 460200, limit = 500000, ...props }: { used?:
       </Col>
       <Row sm flexWrap>
         <Button href="/billing/plans?plan=scale" warning filled>Upgrade to Scale</Button>
-        <Button href="/billing/usage" ghost primary>See usage</Button>
+        <Button href="/billing/usage" ghost>See usage</Button>
       </Row>
     </Card>
   );

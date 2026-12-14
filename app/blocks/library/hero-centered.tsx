@@ -47,7 +47,7 @@ export function HeroCentered() {
             <Badge href="/changelog/forecasts" md>
               <Badge accent filled xs>New</Badge> Forecasts: see next quarter&apos;s revenue today <ArrowRight />
             </Badge>
-            <PageTitle xl textCenter className="text-balance">Know why your revenue moved, not only that it did</PageTitle>
+            <PageTitle xl textCenter>Know why your revenue moved, not only that it did</PageTitle>
             <Text lg secondary textCenter className="text-balance">
               Fieldnote reads your billing data and turns every upgrade, downgrade and failed payment into a
               dashboard the whole team can follow.
@@ -72,7 +72,7 @@ export function HeroCentered() {
             <Img src="/images/blocks/fieldnote-dashboard-light.webp" width={1920} height={1200} wFull border shadow
                  alt="The Fieldnote revenue dashboard: four stat cards, a revenue chart and a customer table" className="dark:hidden" />
             <Img src="/images/blocks/fieldnote-dashboard-dark.webp" width={1920} height={1200} wFull border shadow
-                 alt="The Fieldnote revenue dashboard: four stat cards, a revenue chart and a customer table" className="hidden dark:block" />
+                 alt="The Fieldnote revenue dashboard: four stat cards, a revenue chart and a customer table" hidden className="dark:block" />
           </Card>
         </Col>
       </Container>

@@ -350,7 +350,7 @@ Add `href` to render the Row as an `<a>` tag, useful for clickable list rows. A 
   </Row>
   <Row href="#as-link" justifyBetween padding border rounded>
     <Text fontSemibold>Drafts</Text>
-    <Badge secondary>3</Badge>
+    <Badge>3</Badge>
   </Row>
   <Row href="https://github.com" target="_blank" rel="noopener noreferrer" justifyBetween padding border rounded>
     <Text fontSemibold>GitHub</Text>

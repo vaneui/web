@@ -96,7 +96,7 @@ Blockquote inherits the parent appearance, so it blends into themed containers.
 
 ```tsx demo
 <Row flexWrap>
-  <Card primary>
+  <Card>
     <Blockquote>Inherits primary from the card.</Blockquote>
   </Card>
   <Card success>

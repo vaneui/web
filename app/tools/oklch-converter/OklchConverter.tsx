@@ -50,11 +50,11 @@ export function OklchConverter() {
                    style={{ background: css }}/>
             ) : (
               <Row noGap overflowHidden rounded border aria-hidden="true" className="h-32">
-                <Col flex1 justifyEnd className="h-full p-2" style={{ background: css }}>
-                  <Badge xs className="w-fit">as written</Badge>
+                <Col flex1 justifyEnd hFull xs padding style={{ background: css }}>
+                  <Badge xs>as written</Badge>
                 </Col>
-                <Col flex1 justifyEnd className="h-full p-2" style={{ background: hex }}>
-                  <Badge xs className="w-fit">nearest sRGB</Badge>
+                <Col flex1 justifyEnd hFull xs padding style={{ background: hex }}>
+                  <Badge xs>nearest sRGB</Badge>
                 </Col>
               </Row>
             )}
@@ -71,7 +71,7 @@ export function OklchConverter() {
         </Col>
 
         {/* Output */}
-        <Col lg flex1 tabletWFull className="min-w-0">
+        <Col lg flex1 tabletWFull minW0>
           <Card>
             <Row justifyBetween flexWrap>
               <Title sm tag="h2">Values</Title>
@@ -85,13 +85,13 @@ export function OklchConverter() {
               <CopyValue label="CSS" value={`--color-brand: ${css};`}/>
             </Col>
             {!fits && (
-              <Row justifyBetween flexWrap className="rounded-lg border border-(--color-border-warning) p-3">
+              <Row sm padding rounded border warning justifyBetween flexWrap>
                 <Text sm className="min-w-0 flex-1">
                   Screens limited to sRGB can&apos;t show this chroma. HEX, RGB and HSL above use the nearest
                   sRGB color, <Text tag="span" sm fontMono>{toOklchString(mapped)}</Text>, which keeps the
                   lightness and hue.
                 </Text>
-                <Button sm type="button" warning onClick={() => setColor(mapped)}>Use the sRGB color</Button>
+                <Button type="button" warning filled onClick={() => setColor(mapped)}>Use the sRGB color</Button>
               </Row>
             )}
           </Card>
@@ -103,7 +103,7 @@ export function OklchConverter() {
                 // As the screen shows the color (its hex), so white reads 21:1 on black, not 20.99:1
                 const ratio = contrastRatio(toRgb8(rgb), s.bg);
                 return (
-                  <Row key={s.name} justifyBetween className="flex-1 rounded-lg border border-(--color-border-primary) p-3"
+                  <Row key={s.name} sm padding rounded border justifyBetween flex1
                        style={{ background: s.fg }}>
                     <Text lg fontSemibold style={{ color: hex }}>Aa {s.name.toLowerCase()}</Text>
                     <Badge success={ratio >= WCAG.text} warning={ratio >= WCAG.large && ratio < WCAG.text}
@@ -121,13 +121,13 @@ export function OklchConverter() {
           <Card>
             <Row justifyBetween flexWrap>
               <Title sm tag="h2">The same hue, 50 to 950</Title>
-              <Button sm secondary tag={NextLink} href={`/tools/theme-generator?${colorParams(mapped)}`}>
+              <Button secondary tag={NextLink} href={`/tools/theme-generator?${colorParams(mapped)}`}>
                 Make a theme from it
               </Button>
             </Row>
             <Row noGap overflowHidden rounded>
               {STEPS.map(s => (
-                <Col key={s} xs flex1 itemsCenter className="min-w-0 py-3" style={{ background: toOklchString(scale[s]) }}>
+                <Col key={s} xs flex1 itemsCenter minW0 className="py-3" style={{ background: toOklchString(scale[s]) }}>
                   <Text xs fontMono style={{ color: scale[s].l > 0.6 ? '#111' : '#fff' }}>{s}</Text>
                 </Col>
               ))}

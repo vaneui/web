@@ -54,7 +54,7 @@ export function Testimonial() {
       <Container itemsStretch>
         <Col xl>
           <Col itemsCenter>
-            <SectionTitle xl textCenter className="text-balance">Finance teams stopped rebuilding the same spreadsheet</SectionTitle>
+            <SectionTitle xl textCenter>Finance teams stopped rebuilding the same spreadsheet</SectionTitle>
             <Text lg secondary textCenter>What the people who read Fieldnote every Monday say about it.</Text>
           </Col>
 

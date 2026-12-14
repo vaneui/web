@@ -8,14 +8,14 @@ export function TestimonialWall() {
       <Container itemsStretch>
         <Col xl>
           <Col itemsCenter>
-            <SectionTitle xl textCenter className="text-balance">What 1,900 finance teams say on a Monday</SectionTitle>
+            <SectionTitle xl textCenter>What 1,900 finance teams say on a Monday</SectionTitle>
             <Text lg secondary textCenter className="max-w-2xl text-balance">
               Reviews from the people who read Fieldnote every week. Rated 4.8 out of 5 from 312 reviews.
             </Text>
           </Col>
 
           {/* Columns let each quote keep its own height; a card never splits across two columns */}
-          <Col block noGap className="columns-3 gap-6 max-tablet:columns-2 max-mobile:columns-1">
+          <Col block gapLg className="columns-3 max-tablet:columns-2 max-mobile:columns-1">
             {quotes.map((q) => (
               <QuoteCard key={q.name} quote={q} className="mb-6 break-inside-avoid" />
             ))}

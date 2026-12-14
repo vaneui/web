@@ -19,7 +19,7 @@ export function CtaBand() {
           <Row noGap itemsStretch tabletStack>
             <Col xl justifyCenter flex1 padding className="tablet:p-14">
               <Col>
-                <SectionTitle xl className="text-balance">Your next board meeting, already prepared</SectionTitle>
+                <SectionTitle xl>Your next board meeting, already prepared</SectionTitle>
                 <Text lg secondary>
                   Connect your billing system today and Fieldnote rebuilds the last three years of revenue before your coffee is done.
                 </Text>

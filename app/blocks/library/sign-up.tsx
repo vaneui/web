@@ -17,7 +17,7 @@ export function SignUp() {
   return (
     <Section tag="main" justifyCenter lg className="min-h-dvh">
       <Container itemsStretch>
-        <Row itemsCenter xl tabletStack>
+        <Row xl tabletStack>
           {/* Why sign up: what the trial gives, and who uses it */}
           <Col xl flex1 minW0 tabletWFull>
             <Row sm>
@@ -25,7 +25,7 @@ export function SignUp() {
               <Text lg fontSemibold>Fieldnote</Text>
             </Row>
             <Col>
-              <Badge accent wFit>14-day free trial, no card needed</Badge>
+              <Badge accent>14-day free trial, no card needed</Badge>
               <PageTitle lg>Know your revenue by Monday morning</PageTitle>
               <Text lg secondary className="max-w-lg">Connect your billing and see where growth comes from, and where it leaks, in ten minutes.</Text>
             </Col>

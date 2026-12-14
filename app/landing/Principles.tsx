@@ -136,7 +136,7 @@ function MiniCard({ notify, onNotify, mirror = false }: { notify: boolean; onNot
       </Row>
       <Divider/>
       <Label row itemsCenter justifyBetween wFull>
-        Notify me <Switch sm checked={notify} onChange={e => onNotify(e.target.checked)} tabIndex={tabIndex}/>
+        Notify me <Switch checked={notify} onChange={e => onNotify(e.target.checked)} tabIndex={tabIndex}/>
       </Label>
       <Row xs>
         <Button xs filled flex1 tabIndex={tabIndex}>Adopt</Button>

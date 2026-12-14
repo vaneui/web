@@ -142,7 +142,7 @@ Shape props apply once the icon enters container mode (any of `padding`, `border
 Add `padding` to give the icon a sized box, then combine `filled`, `border`, `insetRing`, or `shadow` to style the container. Padding and radius scale with the size prop.
 
 ```tsx demo
-<Row flexWrap itemsCenter>
+<Row flexWrap>
   <Col itemsCenter>
     <Icon padding pill primary filled><Heart /></Icon>
     <Text xs secondary>filled</Text>
@@ -177,7 +177,7 @@ Add `padding` to give the icon a sized box, then combine `filled`, `border`, `in
 That leaves the glyph in the "on this fill" colour with no fill of its own, so it belongs on a filled surface of the same appearance, where that colour is the readable one. On a plain surface, use the default `outline` variant instead.
 
 ```tsx demo
-<Row flexWrap itemsCenter>
+<Row flexWrap>
   <Col itemsCenter>
     <Icon padding pill danger filled><AlertCircle /></Icon>
     <Text xs secondary>filled: paints its own surface</Text>
@@ -205,9 +205,9 @@ Icons work naturally alongside text and inside buttons.
     <Button danger><AlertCircle /> Delete</Button>
   </Row>
   <Text><Icon xs info><Info /></Icon> Icon sizes are fixed per size prop; in body text use `xs` so the line keeps its height.</Text>
-  <Row itemsCenter>
+  <Row>
     <Icon padding pill primary filled><Star /></Icon>
-    <Col gap noPadding>
+    <Col>
       <Text fontBold>Container-mode icons</Text>
       <Text sm secondary>Pair a padded icon with adjacent text for compact summaries.</Text>
     </Col>

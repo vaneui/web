@@ -35,7 +35,7 @@ export function TwoFactor() {
           Open your authenticator app and type the six digits it shows for Fieldnote.
         </AuthHead>
 
-        <Col tag="fieldset" sm className="min-w-0">
+        <Col tag="fieldset" sm minW0>
           <Text tag="legend" srOnly>Six-digit code</Text>
           <Row sm justifyCenter>
             {digits.map((d, i) => (

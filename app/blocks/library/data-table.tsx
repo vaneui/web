@@ -92,7 +92,7 @@ export function Subscriptions() {
                 <Button secondary mobileHide>Send reminder</Button>
               </Row>
             ) : (
-              <Input aria-label="Search subscriptions" placeholder="Search company, contact or domain" startSection={<SearchIcon />} className="w-80 max-mobile:w-full" />
+              <Input aria-label="Search subscriptions" placeholder="Search company, contact or domain" startSection={<SearchIcon />} mobileWFull className="w-80" />
             )}
             <Row sm>
               <Button secondary><Svg size={15}><path d="M4 6h16M7 12h10M10 18h4" /></Svg> Plan</Button>
@@ -109,14 +109,14 @@ export function Subscriptions() {
                   <Th className="w-10">
                     <Checkbox aria-label="Select all" checked={allOn} onChange={() => setSelected(allOn ? [] : rows.map((r) => r.id))} />
                   </Th>
-                  <Th secondary fontMedium>Customer</Th>
-                  <Th secondary fontMedium>Plan</Th>
-                  <Th secondary fontMedium>Status</Th>
-                  <Th secondary fontMedium textRight aria-sort="descending"><Row xs justifyEnd>MRR <SortIcon /></Row></Th>
-                  <Th secondary fontMedium>Seats</Th>
-                  <Th secondary fontMedium>Health</Th>
-                  <Th secondary fontMedium>Renews</Th>
-                  <Th secondary fontMedium>Owner</Th>
+                  <Th secondary>Customer</Th>
+                  <Th secondary>Plan</Th>
+                  <Th secondary>Status</Th>
+                  <Th secondary textRight aria-sort="descending"><Row xs justifyEnd>MRR <SortIcon /></Row></Th>
+                  <Th secondary>Seats</Th>
+                  <Th secondary>Health</Th>
+                  <Th secondary>Renews</Th>
+                  <Th secondary>Owner</Th>
                   <Th className="w-12"><Text srOnly>Actions</Text></Th>
                 </Tr>
               </Thead>

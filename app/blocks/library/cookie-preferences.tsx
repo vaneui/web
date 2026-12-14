@@ -29,7 +29,7 @@ export function CookiePreferencesDialog({ open, onClose, onDone }: { open: boole
         <Col noGap>
           {kinds.map((k, i) => (
             <Row key={k.id} paddingY borderT={i > 0}>
-              <Label row justifyBetween itemsStart flex1>
+              <Label row justifyBetween flex1>
                 <Col xs>
                   <Row sm>
                     <Text fontMedium>{k.label}</Text>

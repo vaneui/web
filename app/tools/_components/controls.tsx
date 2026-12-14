@@ -72,7 +72,8 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
   onChange: (v: T) => void;
 }) {
   return (
-    <Row noGap border rounded flexWrap role="group" aria-label={label} className="w-fit max-w-full p-0.5">
+    // eslint-disable-next-line @vaneui/no-theme-classes -- a 2px inset around the pressed button, below the smallest padding step
+    <Row noGap border rounded flexWrap role="group" aria-label={label} wFit className="max-w-full p-0.5">
       {options.map(o => {
         const on = o.value === value;
         return (

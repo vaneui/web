@@ -29,7 +29,7 @@ export function Careers() {
       <Container itemsStretch>
         <Col xl>
           <Col>
-            <SectionTitle xl className="text-balance">Open roles</SectionTitle>
+            <SectionTitle xl>Open roles</SectionTitle>
             <Text lg secondary className="max-w-2xl">
               Every role lists its pay range. Interviews take three conversations and one paid task, and you hear back within a week.
             </Text>

@@ -57,7 +57,7 @@ export function ApiKeys(props: CardProps) {
                   <Text sm fontMedium>{k.name}</Text>
                   <Badge accent={k.scope !== "Read"}>{k.scope}</Badge>
                 </Row>
-                <Code className="w-fit">{k.prefix}&hellip;</Code>
+                <Code>{k.prefix}&hellip;</Code>
                 <Text xs secondary={!k.stale} warning={k.stale}>
                   Created {k.created}. {k.used === "Never" ? "Never used" : `Last used ${k.used}`}.{k.stale ? " Unused for 90 days." : ""}
                 </Text>
