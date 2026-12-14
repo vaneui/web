@@ -276,6 +276,16 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Loading State block](https://vaneui.com/blocks/loading): A reports page with the skeleton prop on: key numbers, report cards, avatars and buttons drawn as placeholders of the same size.
 - [404 Page block](https://vaneui.com/blocks/not-found): A page not found screen inside the site: what happened, a search field, four places to go next and a way to report the broken link, between navbar and footer.
 - [500 Page block](https://vaneui.com/blocks/server-error): A server error page that stands on its own: what happened, a retry button, the status of each service and an error ID to copy for support.
+- [Delete Report Dialog block](https://vaneui.com/blocks/delete-report): A delete confirmation that lists what goes with the report and enables Delete only once its name is typed back.
+- [Invite Members Dialog block](https://vaneui.com/blocks/invite-members): An invite dialog: addresses turn into chips on Enter, one role for all with what it allows, a note and the seats it uses.
+- [Share Report Dialog block](https://vaneui.com/blocks/share-report): A share dialog: invite by email, a role per person, who else can open the link, and Copy link that confirms it copied.
+- [New Report Dialog block](https://vaneui.com/blocks/new-report): A create dialog: a name, three templates as radio cards with an icon and a line each, and an optional email schedule.
+- [Upgrade Plan Dialog block](https://vaneui.com/blocks/upgrade-plan): An upgrade dialog: monthly or yearly, what the new plan adds, the prorated total with a credit, and the card it is charged to.
+- [Export Data Dialog block](https://vaneui.com/blocks/export-data): An export dialog: date range, format and columns to include, then a progress bar and a Download button when the file is ready.
+- [Keyboard Shortcuts Dialog block](https://vaneui.com/blocks/keyboard-shortcuts): A shortcuts dialog: a filter and four groups of keys as definition lists, with key sequences joined by then.
+- [Send Feedback Dialog block](https://vaneui.com/blocks/send-feedback): A feedback dialog: how it is going as a segmented choice, a note, a screenshot and reply checkbox, then a thank-you from the team.
+- [Unsaved Changes Dialog block](https://vaneui.com/blocks/unsaved-changes): An alert dialog before leaving a form: the changes that would be lost, Keep editing and Discard, and no close on a click outside.
+- [Cookie Preferences Dialog block](https://vaneui.com/blocks/cookie-preferences): The cookie choices dialog from the consent banner: a switch, a note and a count per kind, with the necessary ones always on.
 - [Cookie Consent block](https://vaneui.com/blocks/cookie): A cookie card pinned to the bottom with Reject, Accept and Choose; Choose opens a dialog with a switch, a note and a count per kind.
 - [AI Chat block](https://vaneui.com/blocks/ai-chat): An assistant answer with a bar chart by plan, a table of lost accounts, linked sources, actions and follow-ups, and a prompt box at the bottom.
 - [Suggested Prompts block](https://vaneui.com/blocks/suggested-prompts): A greeting with three numbers that moved, a prompt box with source toggles, four starter prompts and a list of recent chats.

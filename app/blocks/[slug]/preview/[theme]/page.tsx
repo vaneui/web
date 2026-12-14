@@ -41,6 +41,20 @@ document.addEventListener('click', function (event) {
   if (link && link.getAttribute('href').charAt(0) !== '#') event.preventDefault();
 }, true);`;
 
+/**
+ * A dialog opens with its page and moves focus into itself. In a frame it waits until someone is
+ * in the frame, so the block page around the preview keeps its focus and scroll position. The
+ * gallery's thumbnail (#thumb) is a picture: nothing in it takes focus or the pointer.
+ */
+const dialogScript = `
+if (window.top !== window) {
+  var focusElement = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function (options) {
+    if (document.hasFocus()) focusElement.call(this, options);
+  };
+}
+if (location.hash === '#thumb') document.documentElement.inert = true;`;
+
 export default async function BlockPreviewPage({ params }: PreviewPageProps) {
   const { slug, theme } = await params;
   const block = findBlock(slug);
@@ -48,8 +62,14 @@ export default async function BlockPreviewPage({ params }: PreviewPageProps) {
 
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: previewScript(theme) }}/>
-      {block.kind === 'card' ? (
+      <script dangerouslySetInnerHTML={{ __html: previewScript(theme) + (block.kind === 'dialog' ? dialogScript : '') }}/>
+      {block.kind === 'dialog' ? (
+        // The page behind the dialog: its button in the middle of a gray screen. The open dialog
+        // sits above it in the top layer, outside this root
+        <Col noGap secondary itemsCenter justifyCenter data-theme={theme} data-block-root className="min-h-dvh">
+          <BlockRender slug={block.slug}/>
+        </Col>
+      ) : block.kind === 'card' ? (
         // A card on a gray stage, in a slot as wide as the preview's chosen width (--block-slot, set
         // by the block page), with room around it; the slot shrinks with a narrower screen
         <Col noGap secondary itemsCenter data-theme={theme}>

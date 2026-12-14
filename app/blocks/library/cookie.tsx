@@ -1,13 +1,6 @@
 import { useState } from "react";
-import { Badge, Button, Card, Col, Label, Link, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Row, Section, Switch, Text,
-  Title } from "@vaneui/ui";
-
-const kinds = [
-  { id: "necessary", label: "Necessary", text: "Sign-in, security and your workspace settings. The app does not work without them.", locked: true, count: 4 },
-  { id: "preferences", label: "Preferences", text: "Your language, theme and the last report you opened.", count: 3 },
-  { id: "analytics", label: "Analytics", text: "Counts of visits and clicks, so we know which pages help. No ads, no selling.", count: 2 },
-  { id: "marketing", label: "Marketing", text: "Measures our ads on other sites. Off unless you turn it on.", count: 5 },
-];
+import { Button, Card, Col, Link, Row, Section, Text, Title } from "@vaneui/ui";
+import { CookiePreferencesDialog } from "./cookie-preferences";
 
 function CookieIcon() {
   return (
@@ -21,10 +14,8 @@ function CookieIcon() {
 export function CookieConsent() {
   const [answered, setAnswered] = useState(false);
   const [choicesOpen, setChoicesOpen] = useState(false);
-  const [allowed, setAllowed] = useState<string[]>(["necessary", "preferences"]);
   if (answered) return null;
 
-  const toggle = (id: string) => setAllowed((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id]));
   const close = () => { setChoicesOpen(false); setAnswered(true); };
 
   return (
@@ -49,38 +40,7 @@ export function CookieConsent() {
         </Row>
       </Card>
 
-      <Modal open={choicesOpen} onClose={() => setChoicesOpen(false)} className="max-w-lg">
-        <ModalHeader>
-          <Col xs noGap>
-            <Title>Cookie choices</Title>
-            <Text sm secondary>Change them any time under Settings, Privacy.</Text>
-          </Col>
-          <ModalCloseButton />
-        </ModalHeader>
-        <ModalBody>
-          <Col noGap>
-            {kinds.map((k, i) => (
-              <Row key={k.id} paddingY borderT={i > 0}>
-                <Label row justifyBetween itemsStart flex1>
-                <Col xs noGap>
-                  <Row sm>
-                    <Text fontMedium>{k.label}</Text>
-                    {k.locked && <Badge>Always on</Badge>}
-                  </Row>
-                  <Text sm secondary>{k.text}</Text>
-                  <Text xs tertiary>{k.count} cookies</Text>
-                </Col>
-                  <Switch checked={k.locked || allowed.includes(k.id)} disabled={k.locked} onChange={() => toggle(k.id)} />
-                </Label>
-              </Row>
-            ))}
-          </Col>
-        </ModalBody>
-        <ModalFooter>
-          <Button type="button" secondary onClick={close}>Accept all</Button>
-          <Button type="button" filled onClick={close}>Save my choices</Button>
-        </ModalFooter>
-      </Modal>
+      <CookiePreferencesDialog open={choicesOpen} onClose={() => setChoicesOpen(false)} onDone={close} />
     </Section>
   );
 }

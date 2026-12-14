@@ -4,10 +4,11 @@
 export type BlockCategory = 'Marketing' | 'Auth' | 'App' | 'Forms' | 'Data' | 'Charts' | 'Numbers' | 'E-commerce' | 'Feedback' | 'AI';
 
 /**
- * What a block is: a whole screen, a full-width strip of a page, or one box that sits in a grid
- * or a sidebar. A page is built from sections and cards, and a section can hold cards.
+ * What a block is: a whole screen, a full-width strip of a page, one box that sits in a grid
+ * or a sidebar, or a dialog that opens over a page. A page is built from sections and cards, and
+ * a section can hold cards and open dialogs.
  */
-export type BlockKind = 'page' | 'section' | 'card';
+export type BlockKind = 'page' | 'section' | 'card' | 'dialog';
 
 export interface BlockMeta {
   /** URL segment and file name: /blocks/<slug>, app/blocks/library/<slug>.tsx */
@@ -56,10 +57,11 @@ export const BLOCK_KINDS: { kind: BlockKind; label: string; plural: string }[] =
   { kind: 'page', label: 'Page', plural: 'Pages' },
   { kind: 'section', label: 'Section', plural: 'Sections' },
   { kind: 'card', label: 'Card', plural: 'Cards' },
+  { kind: 'dialog', label: 'Dialog', plural: 'Dialogs' },
 ];
 
-/** The URL segment of each kind's index page: /blocks/pages, /blocks/sections, /blocks/cards */
-export const BLOCK_KIND_SLUGS: Record<BlockKind, string> = { page: 'pages', section: 'sections', card: 'cards' };
+/** The URL segment of each kind's index page: /blocks/pages, /blocks/sections, /blocks/cards, /blocks/dialogs */
+export const BLOCK_KIND_SLUGS: Record<BlockKind, string> = { page: 'pages', section: 'sections', card: 'cards', dialog: 'dialogs' };
 
 export const BLOCK_THEMES = ['light', 'dark'] as const;
 export type BlockTheme = typeof BLOCK_THEMES[number];
@@ -2333,11 +2335,152 @@ export const BLOCKS: BlockMeta[] = [
     ],
   },
   {
+    slug: 'delete-report',
+    name: 'Delete Report Dialog',
+    description: 'A delete confirmation that lists what goes with the report and enables Delete only once its name is typed back.',
+    category: 'App',
+    kind: 'dialog',
+    seoTitle: 'Delete Confirmation Dialog for React + Tailwind CSS | VaneUI',
+    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'Field', 'Button', 'Title', 'Text', 'Row', 'Col'],
+    adapts: [
+      '768px and up: the dialog is 448px wide in the middle of the screen.',
+      'Below 768px: the dialog fills the width, with a small margin, and keeps Cancel and Delete side by side.',
+      'Delete report stays disabled until the typed name matches, and closing the dialog clears it.',
+    ],
+  },
+  {
+    slug: 'invite-members',
+    name: 'Invite Members Dialog',
+    description: 'An invite dialog: addresses turn into chips on Enter, one role for all with what it allows, a note and the seats it uses.',
+    category: 'App',
+    kind: 'dialog',
+    seoTitle: 'Invite Members Dialog for React + Tailwind CSS | VaneUI',
+    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'Chip', 'IconButton', 'Input', 'Field', 'Label', 'Button', 'Title', 'Text', 'Row', 'Col'],
+    adapts: [
+      '768px and up: the dialog is 512px wide, with Copy invite link on the left of the footer and Cancel and Send on the right.',
+      'Below 768px: the dialog fills the width with a small margin, and the footer wraps so the two buttons sit under the link.',
+      'Enter, a comma or a space adds the typed address as a chip; Backspace in the empty field removes the last one.',
+    ],
+  },
+  {
+    slug: 'share-report',
+    name: 'Share Report Dialog',
+    description: 'A share dialog: invite by email, a role per person, who else can open the link, and Copy link that confirms it copied.',
+    category: 'App',
+    kind: 'dialog',
+    seoTitle: 'Share Dialog for React + Tailwind CSS | VaneUI',
+    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'Avatar', 'Select', 'Badge', 'Input', 'Button', 'Divider', 'Title', 'Text', 'Row', 'Col'],
+    adapts: [
+      '768px and up: the dialog is 512px wide; each person\'s role sits at the end of their row.',
+      'Below 768px: the dialog fills the width with a small margin, and long names and emails end in an ellipsis.',
+      'The icon and the note under General access change with the choice: a lock for invited people only, a globe otherwise.',
+    ],
+  },
+  {
+    slug: 'new-report',
+    name: 'New Report Dialog',
+    description: 'A create dialog: a name, three templates as radio cards with an icon and a line each, and an optional email schedule.',
+    category: 'App',
+    kind: 'dialog',
+    seoTitle: 'Create Dialog with Radio Cards for React + Tailwind CSS | VaneUI',
+    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'Card', 'Radio', 'Field', 'Button', 'Title', 'Text', 'Row', 'Col'],
+    adapts: [
+      '768px and up: the dialog is 512px wide with the templates stacked as full-width cards.',
+      'Below 768px: the dialog fills the width with a small margin; the template text wraps under the name.',
+      'The chosen template takes an accent outline, and Create report stays disabled while the name is empty.',
+    ],
+  },
+  {
+    slug: 'upgrade-plan',
+    name: 'Upgrade Plan Dialog',
+    description: 'An upgrade dialog: monthly or yearly, what the new plan adds, the prorated total with a credit, and the card it is charged to.',
+    category: 'App',
+    kind: 'dialog',
+    seoTitle: 'Upgrade Plan Dialog for React + Tailwind CSS | VaneUI',
+    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'SegmentedControl', 'Card', 'List', 'Badge', 'Divider', 'Link', 'Button', 'Title', 'Text', 'Row', 'Col'],
+    adapts: [
+      '768px and up: the dialog is 512px wide with the amounts aligned to the right edge.',
+      'Below 768px: the dialog fills the width with a small margin; the yearly badge stays in its segment.',
+      'The total and the renewal line follow the billing cycle, and the pay button shows the amount due today.',
+    ],
+  },
+  {
+    slug: 'export-data',
+    name: 'Export Data Dialog',
+    description: 'An export dialog: date range, format and columns to include, then a progress bar and a Download button when the file is ready.',
+    category: 'Data',
+    kind: 'dialog',
+    seoTitle: 'Export Dialog for React + Tailwind CSS | VaneUI',
+    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'Field', 'SegmentedControl', 'Checkbox', 'Label', 'Grid2', 'Progress', 'Button', 'Title', 'Text', 'Row', 'Col'],
+    adapts: [
+      '768px and up: the dialog is 512px wide with the columns in two rows of checkboxes.',
+      'Below 768px: the dialog fills the width with a small margin and keeps the two columns of checkboxes.',
+      'Export swaps the form for the file name and a progress bar; Download turns on when it reaches the end.',
+    ],
+  },
+  {
+    slug: 'keyboard-shortcuts',
+    name: 'Keyboard Shortcuts Dialog',
+    description: 'A shortcuts dialog: a filter and four groups of keys as definition lists, with key sequences joined by then.',
+    category: 'App',
+    kind: 'dialog',
+    seoTitle: 'Keyboard Shortcuts Dialog for React + Tailwind CSS | VaneUI',
+    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalCloseButton', 'Kbd', 'Input', 'Grid2', 'Title', 'Text', 'Row', 'Col'],
+    adapts: [
+      '768px and up: the dialog is 576px wide with the groups in two columns.',
+      'Below 768px: the dialog fills the width with a small margin and the groups go to one column.',
+      'Typing in the filter hides the shortcuts that do not match, and an empty result says so.',
+    ],
+  },
+  {
+    slug: 'send-feedback',
+    name: 'Send Feedback Dialog',
+    description: 'A feedback dialog: how it is going as a segmented choice, a note, a screenshot and reply checkbox, then a thank-you from the team.',
+    category: 'Feedback',
+    kind: 'dialog',
+    seoTitle: 'Feedback Dialog for React + Tailwind CSS | VaneUI',
+    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'SegmentedControl', 'Field', 'Checkbox', 'Label', 'Avatar', 'Button', 'Title', 'Text', 'Row', 'Col'],
+    adapts: [
+      '768px and up: the dialog is 512px wide with the four answers in one row.',
+      'Below 768px: the dialog fills the width with a small margin and the answers share the row in smaller segments.',
+      'Send feedback turns on once an answer is picked or a note is written, and the dialog then thanks the sender.',
+    ],
+  },
+  {
+    slug: 'unsaved-changes',
+    name: 'Unsaved Changes Dialog',
+    description: 'An alert dialog before leaving a form: the changes that would be lost, Keep editing and Discard, and no close on a click outside.',
+    category: 'Feedback',
+    kind: 'dialog',
+    seoTitle: 'Unsaved Changes Alert Dialog for React + Tailwind CSS | VaneUI',
+    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'List', 'ListItem', 'Button', 'Title', 'Text', 'Col'],
+    adapts: [
+      '768px and up: the dialog is 384px wide in the middle of the screen.',
+      'Below 768px: the dialog fills the width with a small margin.',
+      'It has the alertdialog role; Escape keeps editing, and a click outside does nothing.',
+    ],
+  },
+  {
+    slug: 'cookie-preferences',
+    name: 'Cookie Preferences Dialog',
+    description: 'The cookie choices dialog from the consent banner: a switch, a note and a count per kind, with the necessary ones always on.',
+    category: 'Feedback',
+    kind: 'dialog',
+    seoTitle: 'Cookie Preferences Dialog for React + Tailwind CSS | VaneUI',
+    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'Switch', 'Label', 'Badge', 'Button', 'Title', 'Text', 'Row', 'Col'],
+    adapts: [
+      '768px and up: the dialog is 512px wide with each switch at the end of its row.',
+      'Below 768px: the dialog fills the width with a small margin and the notes wrap beside the switches.',
+      'The necessary cookies show as always on, with their switch turned on and disabled.',
+    ],
+  },
+  {
     slug: 'cookie',
     name: 'Cookie Consent',
     description: 'A cookie card pinned to the bottom with Reject, Accept and Choose; Choose opens a dialog with a switch, a note and a count per kind.',
     category: 'Feedback',
     kind: 'section',
+    parts: ['cookie-preferences'],
     seoTitle: 'Cookie Consent Banner Block for React + Tailwind CSS | VaneUI',
     components: ['Card', 'Button', 'Badge', 'Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'Switch', 'Label', 'Link', 'Section', 'Row', 'Col', 'Title', 'Text'],
     adapts: [

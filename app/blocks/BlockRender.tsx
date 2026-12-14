@@ -41,11 +41,13 @@ import { ContactForm } from './library/contact-form';
 import { ContactPage } from './library/contact-page';
 import { ConversationList } from './library/conversation-list';
 import { CookieConsent } from './library/cookie';
+import { CookiePreferences } from './library/cookie-preferences';
 import { CtaBand } from './library/cta-band';
 import { CustomerTable } from './library/customer-table';
 import { Dashboard } from './library/dashboard';
 import { Subscriptions } from './library/data-table';
 import { DeleteAccountCard } from './library/delete-account';
+import { DeleteReport } from './library/delete-report';
 import { DetailsPanel } from './library/details-panel';
 import { DonutChartCard } from './library/donut-chart';
 import { EmailAlertsCard } from './library/email-alerts';
@@ -54,6 +56,7 @@ import { EmptyDone } from './library/empty-done';
 import { EmptyReports } from './library/empty-reports';
 import { EmptySearch } from './library/empty-search';
 import { EmptyStates } from './library/empty-states';
+import { ExportData } from './library/export-data';
 import { Faq } from './library/faq';
 import { FeatureUpsell } from './library/feature-upsell';
 import { FeaturedPost } from './library/featured-post';
@@ -73,10 +76,12 @@ import { IconRail } from './library/icon-rail';
 import { Install } from './library/install';
 import { IntegrationCard } from './library/integration-card';
 import { Integrations } from './library/integrations';
+import { InviteMembers } from './library/invite-members';
 import { InvitePeopleCard } from './library/invite-people';
 import { InvoiceCard } from './library/invoice-card';
 import { InvoicesTable } from './library/invoices-table';
 import { KanbanBoard } from './library/kanban-board';
+import { KeyboardShortcuts } from './library/keyboard-shortcuts';
 import { Landing } from './library/landing';
 import { LegalDoc } from './library/legal-doc';
 import { LegalPage } from './library/legal-page';
@@ -90,6 +95,7 @@ import { MessageThread } from './library/message-thread';
 import { MostActiveCard } from './library/most-active';
 import { MrrByPlan } from './library/mrr-by-plan';
 import { Navbar } from './library/navbar';
+import { NewReport } from './library/new-report';
 import { Newsletter } from './library/newsletter';
 import { NotFound } from './library/not-found';
 import { NotificationListCard } from './library/notification-list';
@@ -123,10 +129,12 @@ import { ResetPassword } from './library/reset-password';
 import { RevenueChartCard } from './library/revenue-chart';
 import { RevenueDashboard } from './library/revenue-dashboard';
 import { SecuritySessions } from './library/security-sessions';
+import { SendFeedback } from './library/send-feedback';
 import { ServerError } from './library/server-error';
 import { SettingsPage } from './library/settings';
 import { SettingsNav } from './library/settings-nav';
 import { SetupChecklist } from './library/setup-checklist';
+import { ShareReport } from './library/share-report';
 import { SidebarWorkspace } from './library/sidebar-workspace';
 import { SignIn } from './library/sign-in';
 import { SignUp } from './library/sign-up';
@@ -157,6 +165,8 @@ import { TestimonialWall } from './library/testimonial-wall';
 import { Timeline } from './library/timeline';
 import { TrialEnds } from './library/trial-ends';
 import { TwoFactor } from './library/two-factor';
+import { UnsavedChanges } from './library/unsaved-changes';
+import { UpgradePlan } from './library/upgrade-plan';
 import { UsageLimit } from './library/usage-limit';
 import { VerifyEmail } from './library/verify-email';
 import { Webhooks } from './library/webhooks';
@@ -320,6 +330,16 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'loading': () => <ProjectsLoading/>,
   'not-found': () => <NotFound/>,
   'server-error': () => <ServerError/>,
+  'delete-report': () => <DeleteReport/>,
+  'invite-members': () => <InviteMembers/>,
+  'share-report': () => <ShareReport/>,
+  'new-report': () => <NewReport/>,
+  'upgrade-plan': () => <UpgradePlan/>,
+  'export-data': () => <ExportData/>,
+  'keyboard-shortcuts': () => <KeyboardShortcuts/>,
+  'send-feedback': () => <SendFeedback/>,
+  'unsaved-changes': () => <UnsavedChanges/>,
+  'cookie-preferences': () => <CookiePreferences/>,
   'cookie': () => <CookieConsent/>,
   'ai-chat': () => <AiChat/>,
   'suggested-prompts': () => <SuggestedPrompts/>,
