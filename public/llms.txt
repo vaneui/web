@@ -163,6 +163,11 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Sign-In block](https://vaneui.com/blocks/sign-in): A split sign-in page: Google and GitHub buttons, email and password with Keep me signed in, beside a customer quote over the product screenshot.
 - [Sign-Up block](https://vaneui.com/blocks/sign-up): What the trial gives, three perks and customer avatars, beside a sign-up card with social buttons and a password strength meter.
 - [Sign-Up Form Card block](https://vaneui.com/blocks/sign-up-form): A sign-up form in a raised card: Google and GitHub buttons, name, work email and a password with a strength meter that names the level.
+- [Forgot Password block](https://vaneui.com/blocks/forgot-password): A forgot password page: one email field in a centered card, then a check-your-inbox view with the address and a resend button.
+- [Reset Password block](https://vaneui.com/blocks/reset-password): Set a new password: a four-step strength meter and rules that tick as you type, a confirm field that checks the match, and the save button.
+- [Verify Email block](https://vaneui.com/blocks/verify-email): Verify your email after sign-up: the address, a button to the mail app, a resend button that counts down 30 seconds, and a way to fix a typo.
+- [Two-Step Code block](https://vaneui.com/blocks/two-factor): The two-step sign-in code: six boxes that move on as you type, take a pasted code and go back on Backspace, with a backup code link.
+- [Accept Invite block](https://vaneui.com/blocks/accept-invite): Accept an invitation: who invited you to which workspace, its members, your role, and a short form to join, with sign-in for existing accounts.
 - [Onboarding Checklist block](https://vaneui.com/blocks/onboarding-checklist): Six setup steps with a progress bar, the next step opened with its button, a call with a person and a product tour beside them.
 - [Setup Checklist Card block](https://vaneui.com/blocks/setup-checklist): Six setup tasks with checkboxes, progress and minutes left; the next open task shows what it does and the button that starts it.
 - [Book a Call Card block](https://vaneui.com/blocks/book-call): A person to talk to during setup: photo, name and role, what the call is for and a full-width button to book 20 minutes.

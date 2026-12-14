@@ -3,6 +3,7 @@
 // The blocks as rendered on the site: the gallery thumbnails and the preview pages. A client
 // module, so the library files stay exactly as they are copied (event handlers and all).
 import React from 'react';
+import { AcceptInvite } from './library/accept-invite';
 import { AccountsAtRiskCard } from './library/accounts-at-risk';
 import { ActivityFeed } from './library/activity-feed';
 import { ActivityTimelineCard } from './library/activity-timeline';
@@ -56,6 +57,7 @@ import { FeaturesGrid } from './library/features-grid';
 import { FieldAddons } from './library/field-addons';
 import { Footer } from './library/footer';
 import { ForecastChartCard } from './library/forecast-chart';
+import { ForgotPassword } from './library/forgot-password';
 import { FormSections } from './library/form-sections';
 import { FreeShipping } from './library/free-shipping';
 import { FunnelChartCard } from './library/funnel-chart';
@@ -108,6 +110,7 @@ import { QuoteCard } from './library/quote-card';
 import { RecordHeader } from './library/record-header';
 import { ReplyBox } from './library/reply-box';
 import { ReportCard } from './library/report-card';
+import { ResetPassword } from './library/reset-password';
 import { RevenueChartCard } from './library/revenue-chart';
 import { RevenueDashboard } from './library/revenue-dashboard';
 import { SecuritySessions } from './library/security-sessions';
@@ -143,7 +146,9 @@ import { Testimonial } from './library/testimonial';
 import { TestimonialWall } from './library/testimonial-wall';
 import { Timeline } from './library/timeline';
 import { TrialEnds } from './library/trial-ends';
+import { TwoFactor } from './library/two-factor';
 import { UsageLimit } from './library/usage-limit';
+import { VerifyEmail } from './library/verify-email';
 import { Webhooks } from './library/webhooks';
 import { WeekSummaryCard } from './library/week-summary';
 import { WhatMoved } from './library/what-moved';
@@ -191,6 +196,11 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'sign-in': () => <SignIn/>,
   'sign-up': () => <SignUp/>,
   'sign-up-form': () => <SignUpForm/>,
+  'forgot-password': () => <ForgotPassword/>,
+  'reset-password': () => <ResetPassword/>,
+  'verify-email': () => <VerifyEmail/>,
+  'two-factor': () => <TwoFactor/>,
+  'accept-invite': () => <AcceptInvite/>,
   'onboarding-checklist': () => <OnboardingChecklist/>,
   'setup-checklist': () => <SetupChecklist/>,
   'book-call': () => <BookCall/>,
