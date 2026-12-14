@@ -68,7 +68,7 @@ function writeSettings(s: Settings): URLSearchParams {
 
 function Sheet({ theme, scheme }: { theme: GeneratedTheme; scheme: Scheme }) {
   return (
-    <Card data-theme={scheme} style={roleStyle(theme, scheme) as React.CSSProperties} className="min-w-0 flex-1">
+    <Card data-theme={scheme} style={roleStyle(theme, scheme) as React.CSSProperties} minW0 flex1>
       <Row justifyBetween>
         <Text sm fontSemibold>{scheme === 'light' ? 'Light' : 'Dark'}</Text>
         <Text xs tertiary fontMono>{scheme === 'light' ? 'on white' : 'on gray-950'}</Text>
@@ -97,8 +97,8 @@ function Sheet({ theme, scheme }: { theme: GeneratedTheme; scheme: Scheme }) {
         <Input defaultValue="Ada Lovelace"/>
       </Field>
       <Row justifyBetween flexWrap>
-        <Label row sm><Checkbox accent defaultChecked/> Email me updates</Label>
-        <Label row sm><Switch accent defaultChecked/> Public profile</Label>
+        <Label row><Checkbox defaultChecked/> Email me updates</Label>
+        <Label row><Switch defaultChecked/> Public profile</Label>
       </Row>
       <Progress accent value={64} aria-label="Storage used"/>
       <Text sm>
@@ -110,11 +110,11 @@ function Sheet({ theme, scheme }: { theme: GeneratedTheme; scheme: Scheme }) {
 
 function Checks({ theme, scheme }: { theme: GeneratedTheme; scheme: Scheme }) {
   return (
-    <Col xs flex1 mobileWFull className="min-w-0">
+    <Col xs flex1 mobileWFull minW0>
       <Text sm fontSemibold>{scheme === 'light' ? 'Light' : 'Dark'}</Text>
       {theme.checks[scheme].map(c => (
         <Row key={c.label} justifyBetween borderB className="py-1.5">
-          <Row xs className="min-w-0">
+          <Row xs minW0>
             <span aria-hidden="true" className="size-4 shrink-0 rounded border border-(--color-border-primary)"
                   style={{ background: toOklchString(c.bg) }}>
               <span className="block size-2 translate-x-1 translate-y-1 rounded-full" style={{ background: toOklchString(c.fg) }}/>
@@ -177,7 +177,7 @@ export function ThemeGenerator() {
                 ? 'Every step sits at a fixed lightness, so buttons and text pass WCAG AA for any hue. Your color may move a little.'
                 : 'Filled buttons use your exact color. Their text switches to a dark shade when white is too faint on it.'}
             </Text>
-            <Label row sm>
+            <Label row>
               <Switch checked={links} onChange={e => setLinks(e.target.checked)}/>
               Use it for links too
             </Label>
@@ -203,7 +203,7 @@ export function ThemeGenerator() {
         </Col>
 
         {/* Preview, checks, export */}
-        <Col lg flex1 tabletWFull className="min-w-0" id="preview">
+        <Col lg flex1 tabletWFull minW0 id="preview">
           <Row justifyBetween flexWrap>
             <Title sm tag="h2">Preview on VaneUI components</Title>
             <Segmented label="Preview" options={VIEWS} value={view} onChange={setView}/>

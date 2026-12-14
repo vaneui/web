@@ -14,14 +14,14 @@ export function Faq() {
     <Section lg>
       <Container itemsStretch>
         <Row xl itemsStart tabletStack>
-          <Col lg noShrink className="w-96 max-tablet:w-full">
+          <Col lg noShrink tabletWFull className="w-96">
             <Col>
               <SectionTitle xl className="text-balance">Questions finance teams ask before they connect billing</SectionTitle>
               <Text lg secondary>The short answers. The security page and the docs have the long ones.</Text>
             </Col>
             <Card>
               <Row sm>
-                <Avatar md src="/images/avatars/sofia-rossi.svg" name="Sofia Rossi" />
+                <Avatar src="/images/avatars/sofia-rossi.svg" name="Sofia Rossi" />
                 <Col noGap>
                   <Text sm fontMedium>Sofia Rossi</Text>
                   <Text sm secondary>Customer success</Text>

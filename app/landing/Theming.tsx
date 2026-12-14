@@ -80,7 +80,7 @@ export function Theming() {
               <Card row mobileStack overflowHidden
                     className={`max-w-xl max-mobile:max-w-80 ${theme.cssVars}`}>
                 <Img tag={Image} src={dog.image} alt="" width={200} height={200} noShrink mobileWFull/>
-                <Stack sm>
+                <Col sm>
                   <Row justifyBetween>
                     <Title tag="p">{dog.name}</Title>
                     <Chip sm>{dog.gender}</Chip>
@@ -91,7 +91,7 @@ export function Theming() {
                     <Button success filled mobileWFull>Adopt</Button>
                     <Button secondary mobileWFull>Learn more</Button>
                   </Row>
-                </Stack>
+                </Col>
               </Card>
             </ThemeProvider>
           </Reveal>

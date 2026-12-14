@@ -25,7 +25,7 @@ export function MrrByPlan(props: CardProps) {
   return (
     <Card sm {...props}>
       <Text xs fontMedium secondary>Net MRR change in November, by plan</Text>
-      <Table sm alignMiddle tabularNums noBorder>
+      <Table alignMiddle tabularNums>
         <Tbody>
           {planChange.map((p) => (
             <Tr key={p.plan}>

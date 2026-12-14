@@ -17,7 +17,7 @@ export function Install() {
   return (
     <Section lg>
       <Container itemsStretch>
-        <Row xl itemsCenter tabletStack>
+        <Row xl tabletStack>
           <Col xl flex1 minW0 wFull>
             <Col>
               <SectionTitle xl className="text-balance">Send revenue events from your own app</SectionTitle>

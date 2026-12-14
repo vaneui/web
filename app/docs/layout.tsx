@@ -57,7 +57,7 @@ export default function DocsLayout({children}: DocsLayoutProps) {
           </Col>
 
           {/* The skip link's target: focusable from script only, and no ring around the whole region */}
-          <Col noGap flex1 tag="main" id={MAIN_CONTENT_ID} tabIndex={-1} className="min-w-0 outline-none">
+          <Col noGap flex1 tag="main" id={MAIN_CONTENT_ID} tabIndex={-1} minW0 className="outline-none">
             {/* Below 1024px the sidebar is hidden, so a bar under the header opens it */}
             <Row sm sticky primary borderB justifyBetween tabletShow className="top-14 z-30 px-2 py-1.5">
               {/* The dialog exists only while open, so that is when aria-controls can point at it */}

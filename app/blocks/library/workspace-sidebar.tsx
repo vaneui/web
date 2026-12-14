@@ -35,7 +35,7 @@ export function WorkspaceSidebar({ current = "/inbox" }: { current?: string }) {
           {spaces.map((s, i) => (
             <Tooltip key={s.href} content={s.name} placeRight>
               <IconButton href={s.href} ghost secondary aria-label={s.name} aria-current={i === 0 ? "true" : undefined}>
-                <Avatar sm rounded noBorder accent={i === 0} filled={i === 0} name={s.name} alt="" />
+                <Avatar sm rounded accent={i === 0} filled={i === 0} name={s.name} alt="" />
               </IconButton>
             </Tooltip>
           ))}

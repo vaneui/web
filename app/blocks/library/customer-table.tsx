@@ -38,12 +38,12 @@ export function CustomerTable() {
           <Thead>
             <Tr secondary>
               <Th className="w-10"><Checkbox aria-label="Select all" /></Th>
-              <Th secondary fontMedium>Customer</Th>
-              <Th secondary fontMedium>Plan</Th>
-              <Th secondary fontMedium>Status</Th>
-              <Th secondary fontMedium textRight>MRR</Th>
-              <Th secondary fontMedium>Seat usage</Th>
-              <Th secondary fontMedium>Joined</Th>
+              <Th secondary>Customer</Th>
+              <Th secondary>Plan</Th>
+              <Th secondary>Status</Th>
+              <Th secondary textRight>MRR</Th>
+              <Th secondary>Seat usage</Th>
+              <Th secondary>Joined</Th>
               <Th className="w-12"><Text srOnly>Actions</Text></Th>
             </Tr>
           </Thead>

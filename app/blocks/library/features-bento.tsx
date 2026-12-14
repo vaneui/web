@@ -186,7 +186,7 @@ export function FeaturesBento() {
               <Grid3 sm className="max-tablet:grid-cols-3">
                 {sources.map((s) => (
                   <Col key={s.name} xs itemsCenter>
-                    <Card sm itemsCenter justifyCenter padding><Text tag="span" accent inheritSize><Svg size={20}>{s.icon}</Svg></Text></Card>
+                    <Card sm itemsCenter justifyCenter><Text tag="span" accent inheritSize><Svg size={20}>{s.icon}</Svg></Text></Card>
                     <Text xs secondary textCenter>{s.name}</Text>
                   </Col>
                 ))}

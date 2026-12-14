@@ -73,7 +73,7 @@ export function Cart() {
               </Col>
 
               <Card sm>
-                <Label row itemsStart>
+                <Label row>
                   <Checkbox name="gift" />
                   <Text tag="span" secondary><GiftIcon /></Text>
                   It&apos;s a gift: hide the prices and add a handwritten note

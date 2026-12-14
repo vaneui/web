@@ -10,8 +10,8 @@ export function ProductTour(props: CardProps) {
     <Card href="/tour" noPadding overflowHidden {...props}>
       <Col relative noGap>
         <Img src="/images/blocks/fieldnote-dashboard-light.webp" width={1920} height={1200} wFull sharp alt={TOUR_ALT} className="dark:hidden" />
-        <Img src="/images/blocks/fieldnote-dashboard-dark.webp" width={1920} height={1200} wFull sharp alt={TOUR_ALT} className="hidden dark:block" />
-        <Row absolute itemsCenter justifyCenter className="inset-0">
+        <Img src="/images/blocks/fieldnote-dashboard-dark.webp" width={1920} height={1200} wFull sharp alt={TOUR_ALT} hidden className="dark:block" />
+        <Row absolute justifyCenter className="inset-0">
           <Col primary filled pill shadow itemsCenter justifyCenter className="size-12"><PlayIcon /></Col>
         </Row>
       </Col>

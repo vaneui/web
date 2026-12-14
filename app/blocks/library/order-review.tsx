@@ -19,7 +19,7 @@ export function OrderReview({ shipping = 0, ...props }: { shipping?: number } & 
           <Row key={it.name} tag="li">
             <Col relative noGap noShrink>
               <Img src={shot(it.img)} width={800} height={800} aspectSquare alt="" className="w-16" />
-              <Badge xs filled absolute pill className="-top-2 -right-2" aria-label={`Quantity ${it.qty}`}>{it.qty}</Badge>
+              <Badge xs filled absolute className="-top-2 -right-2" aria-label={`Quantity ${it.qty}`}>{it.qty}</Badge>
             </Col>
             <Col noGap flex1 minW0>
               <Text sm fontMedium>{it.name}</Text>

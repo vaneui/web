@@ -21,7 +21,7 @@ export function Footer() {
       <Container itemsStretch>
         <Col xl>
           <Row xl itemsStart tabletStack>
-            <Col lg noShrink className="w-80 max-tablet:w-full">
+            <Col lg noShrink tabletWFull className="w-80">
               <Col>
                 <Row href="/" xs aria-label="Fieldnote home">
                   <Logo />

@@ -72,7 +72,7 @@ export function HeroCentered() {
             <Img src="/images/blocks/fieldnote-dashboard-light.webp" width={1920} height={1200} wFull border shadow
                  alt="The Fieldnote revenue dashboard: four stat cards, a revenue chart and a customer table" className="dark:hidden" />
             <Img src="/images/blocks/fieldnote-dashboard-dark.webp" width={1920} height={1200} wFull border shadow
-                 alt="The Fieldnote revenue dashboard: four stat cards, a revenue chart and a customer table" className="hidden dark:block" />
+                 alt="The Fieldnote revenue dashboard: four stat cards, a revenue chart and a customer table" hidden className="dark:block" />
           </Card>
         </Col>
       </Container>

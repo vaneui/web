@@ -24,11 +24,11 @@ export function InvoicesTable() {
         <Table hoverable alignMiddle tabularNums>
           <Thead>
             <Tr>
-              <Th secondary fontMedium>Invoice</Th>
-              <Th secondary fontMedium>Date</Th>
-              <Th secondary fontMedium>Description</Th>
-              <Th secondary fontMedium textRight>Amount</Th>
-              <Th secondary fontMedium>Status</Th>
+              <Th secondary>Invoice</Th>
+              <Th secondary>Date</Th>
+              <Th secondary>Description</Th>
+              <Th secondary textRight>Amount</Th>
+              <Th secondary>Status</Th>
               <Th className="w-12"><Text srOnly>Download</Text></Th>
             </Tr>
           </Thead>

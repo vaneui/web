@@ -7,7 +7,7 @@ export function PageHeader({ current = "/customers/halcyon-labs" }: { current?: 
       <RecordHeader current={current} />
 
       <Container tag="main" primary transparent itemsStretch>
-        <Stack flexNoWrap noPadding className="p-6 max-mobile:p-4">
+        <Stack lg gapMd flexNoWrap>
           <Grid4 tabularNums className="max-tablet:grid-cols-2">
             <Card>
               <Text sm secondary>Recurring revenue</Text>

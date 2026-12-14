@@ -10,7 +10,7 @@ const lost = [
 export function LostAccounts(props: CardProps) {
   return (
     <Card sm noPadding overflowXAuto {...props}>
-      <Table sm alignMiddle tabularNums>
+      <Table alignMiddle tabularNums>
         <Thead>
           <Tr>
             <Th>Account</Th>

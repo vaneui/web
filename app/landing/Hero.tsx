@@ -76,14 +76,14 @@ function Redlines({ g }: { g: Geometry }) {
       {/* Each label box is exactly its chip (a flex row), so the chip's middle sits on the leader line */}
       <Row noGap absolute style={{ left: card.x + card.w / 2, top: dimY, transform: 'translate(-50%, -50%)' }}>
         <Row noGap className="lp-lead-label" style={{ '--d': `${start + 300}ms` } as React.CSSProperties}>
-          <Chip xs fontMono accent whitespaceNowrap>{width}px</Chip>
+          <Chip xs fontMono accent>{width}px</Chip>
         </Row>
       </Row>
       {leads.map((l, i) => (
         <Row key={l.key} noGap absolute
              style={{ left: l.at[0], top: l.at[1], transform: l.side === 'l' ? 'translate(-100%, -50%)' : 'translate(0, -50%)' }}>
           <Row noGap className="lp-lead-label" style={{ '--d': `${start + step * (i + 1) + 380}ms` } as React.CSSProperties}>
-            <Chip xs fontMono accent whitespaceNowrap>{l.label}</Chip>
+            <Chip xs fontMono accent>{l.label}</Chip>
           </Row>
         </Row>
       ))}

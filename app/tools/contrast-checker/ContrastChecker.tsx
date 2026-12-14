@@ -85,7 +85,7 @@ function PairCard({ scheme, pair, onChange }: { scheme: Scheme; pair: Pair; onCh
   const opacity = (alpha: number) => `${Math.round(alpha * 100)}%`;
 
   return (
-    <Card className="min-w-0 flex-1">
+    <Card minW0 flex1>
       <Row justifyBetween>
         <Title sm tag="h2">{name} mode</Title>
         <IconButton xs ghost secondary type="button" aria-label={`Swap ${name.toLowerCase()} text and background`}
@@ -94,19 +94,19 @@ function PairCard({ scheme, pair, onChange }: { scheme: Scheme; pair: Pair; onCh
         </IconButton>
       </Row>
       <Row sm itemsStart mobileStack>
-        <Col flex1 mobileWFull className="min-w-0">
+        <Col flex1 mobileWFull minW0>
           <ColorField label="Text" value={pair.fg} alpha={pair.fgAlpha}
                       onChange={(c, a) => onChange({ ...pair, fg: c, fgAlpha: a })}
                       description={pair.fgAlpha < 1 ? `At ${opacity(pair.fgAlpha)} opacity it shows as ${fg} on this background, and that is the color checked.` : undefined}/>
         </Col>
-        <Col flex1 mobileWFull className="min-w-0">
+        <Col flex1 mobileWFull minW0>
           <ColorField label="Background" value={pair.bg} alpha={pair.bgAlpha}
                       onChange={(c, a) => onChange({ ...pair, bg: c, bgAlpha: a })}
                       description={pair.bgAlpha < 1 ? `At ${opacity(pair.bgAlpha)} opacity it shows as ${bg} on a ${page.name} page, and that is the color checked.` : undefined}/>
         </Col>
       </Row>
 
-      <Col sm className="rounded-lg border border-(--color-border-primary) p-5" style={{ background: bg, color: fg, '--text-color': fg } as React.CSSProperties}>
+      <Card sm style={{ background: bg, color: fg, '--text-color': fg } as React.CSSProperties}>
         <Row justifyBetween itemsEnd>
           <SectionTitle tag="p" aria-hidden="true">Aa</SectionTitle>
           <SectionTitle tag="p">{formatRatio(ratio)}</SectionTitle>
@@ -117,14 +117,14 @@ function PairCard({ scheme, pair, onChange }: { scheme: Scheme; pair: Pair; onCh
           <span aria-hidden="true" className="size-5 rounded-full border-2" style={{ borderColor: fg }}/>
           <Text xs>Icons and borders need 3:1.</Text>
         </Row>
-      </Col>
+      </Card>
 
       <Col noGap>
         {LEVELS.map(l => {
           const pass = ratio >= l.min;
           return (
             <Row key={l.label + l.level + l.note} justifyBetween borderB className="py-1.5 last:border-b-0">
-              <Col noGap className="min-w-0">
+              <Col noGap minW0>
                 <Text sm>{l.label} <Text tag="span" sm tertiary>{l.level}</Text></Text>
                 <Text xs tertiary truncate>{l.note}</Text>
               </Col>
@@ -135,8 +135,8 @@ function PairCard({ scheme, pair, onChange }: { scheme: Scheme; pair: Pair; onCh
       </Col>
 
       {fixed && (
-        <Row justifyBetween flexWrap className="rounded-lg border border-(--color-border-primary) p-3">
-          <Row xs className="min-w-0">
+        <Row sm padding justifyBetween flexWrap className="rounded-lg border border-(--color-border-primary)">
+          <Row xs minW0>
             <span aria-hidden="true" className="size-5 shrink-0 rounded border border-(--color-border-primary)"
                   style={{ background: hexOf(fixed) }}/>
             <Text sm>
@@ -144,7 +144,7 @@ function PairCard({ scheme, pair, onChange }: { scheme: Scheme; pair: Pair; onCh
               ({formatRatio(contrastRatio(toRgb8(oklchToRgb(fixed)), bgRgb))})
             </Text>
           </Row>
-          <Button sm type="button" onClick={() => onChange({ ...pair, fg: fixed, fgAlpha: 1 })}>Use it</Button>
+          <Button type="button" onClick={() => onChange({ ...pair, fg: fixed, fgAlpha: 1 })}>Use it</Button>
         </Row>
       )}
     </Card>

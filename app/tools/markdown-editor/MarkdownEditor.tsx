@@ -235,7 +235,7 @@ export function MarkdownEditor() {
       <Row justifyBetween flexWrap>
         <Row xs flexWrap role="group" aria-label="Formatting">
           {ACTIONS.map(a => (
-            <IconButton key={a.label} sm ghost secondary type="button" onClick={() => apply(a.run)}
+            <IconButton key={a.label} ghost secondary type="button" onClick={() => apply(a.run)}
                         aria-label={a.key ? `${a.label} (Ctrl+${a.key.toUpperCase()})` : a.label}
                         title={a.key ? `${a.label} (Ctrl+${a.key.toUpperCase()})` : a.label}>
               <a.icon aria-hidden="true"/>
@@ -251,17 +251,17 @@ export function MarkdownEditor() {
       </Row>
 
       <Row itemsStretch tabletStack>
-        <Col xs flex1 tabletWFull className="min-w-0">
+        <Col xs flex1 tabletWFull minW0>
           <Textarea ref={area} fontMono value={text} onChange={e => setText(e.target.value)} onKeyDown={onKeyDown}
                     aria-label="Markdown" spellCheck={false}
-                    className="h-[40rem] resize-none max-tablet:h-[24rem]"/>
+                    resizeNone className="h-[40rem] max-tablet:h-[24rem]"/>
           <Text xs tertiary>
             {stats.words.toLocaleString('en')} words · {stats.characters.toLocaleString('en')} characters ·{' '}
             {stats.minutes} min read · the draft stays in this browser
           </Text>
         </Col>
 
-        <Col xs flex1 tabletWFull itemsStretch className="min-w-0">
+        <Col xs flex1 tabletWFull itemsStretch minW0>
           <Row justifyBetween flexWrap>
             <Segmented label="Output" options={TABS} value={tab} onChange={setTab}/>
             {tab === 'preview' && <Segmented label="Preview scheme" options={SCHEMES} value={scheme} onChange={setScheme}/>}
@@ -272,7 +272,7 @@ export function MarkdownEditor() {
             </div>
           ) : (
             <div data-theme={scheme} className="h-[37.5rem] w-full min-w-0 max-tablet:h-auto">
-              <Card className="h-full overflow-auto" tabIndex={0} aria-label="Preview">
+              <Card hFull overflowAuto tabIndex={0} aria-label="Preview">
                 <PreviewBoundary resetKey={deferred}>
                   {/* Headings render one level down, so the page keeps a single <h1> */}
                   <Md content={deferred} parseFrontmatter={parseYamlFrontmatter} components={defaultRegistry}
