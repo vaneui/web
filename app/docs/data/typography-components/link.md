@@ -36,7 +36,7 @@ Links render their blue link color by default. Set an explicit appearance to ove
 Link renders its own link colour rather than an appearance by default. Like all typography, Link is background-less: `filled` paints no surface behind it, and with an explicit appearance the text colour matches `outline`.
 
 ```tsx demo
-<Row flexWrap itemsCenter>
+<Row flexWrap>
   <Link href="#">outline, the default</Link>
   <Link filled info href="#">filled info</Link>
   <Link filled success href="#">filled success</Link>
@@ -151,15 +151,15 @@ Combine links with icons using Row for visual navigation cues.
 
 ```tsx demo
 <Col>
-  <Row itemsCenter>
+  <Row>
     <ExternalLink size={14} />
     <Link href="#">Open in new window</Link>
   </Row>
-  <Row itemsCenter>
+  <Row>
     <FileText size={14} />
     <Link href="#">View documentation</Link>
   </Row>
-  <Row itemsCenter>
+  <Row>
     <GitHub size={14} />
     <Link href="#">Source on GitHub</Link>
   </Row>

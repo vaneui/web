@@ -15,7 +15,7 @@ const titleClasses = "after:content-['#'] after:invisible hover:after:visible af
 export function ChangelogEarlierVersions({ id, title, versions }: { id: string; title: string; versions: ChangelogMinorLink[] }) {
   return (
     <Col wFull>
-      <SectionTitle md className={titleClasses}>
+      <SectionTitle className={titleClasses}>
         <Link href={`#${id}`} id={id}>{title}</Link>
       </SectionTitle>
       <Col noGap>

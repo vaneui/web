@@ -92,13 +92,13 @@ export function Playground() {
             <Button secondary onClick={reset}>Reset</Button>
           </Row>
           <Row noGap flex1 overflowHidden wFull mobileStack itemsStretch>
-            <Col noGap flex1 overflowHidden className="min-w-0 max-md:h-1/2 border-(--color-border-primary) md:border-r max-md:border-b">
+            <Col noGap flex1 overflowHidden minW0 className="max-md:h-1/2 border-(--color-border-primary) md:border-r max-md:border-b">
               <CodeEditor value={code} onChange={setCode} />
             </Col>
             {/* Preview on the landing's dot-grid canvas */}
-            <Col noGap flex1 relative className="min-w-0 max-md:h-1/2">
+            <Col noGap flex1 relative minW0 className="max-md:h-1/2">
               <div aria-hidden="true" className="lp-dots lp-dots--soft"/>
-              <Col noGap flex1 overflowYAuto relative className="styled-scrollbar p-6">
+              <Col noGap flex1 overflowYAuto relative lg padding className="styled-scrollbar">
                 <Preview code={preview} />
               </Col>
             </Col>

@@ -86,7 +86,7 @@ Code elements used within text content.
   </Text>
   <p>
     Install the package with <Code primary>npm i @vaneui/ui</Code> and then
-    import it using <Code secondary>{'import { Button } from "@vaneui/ui"'}</Code>.
+    import it using <Code>{'import { Button } from "@vaneui/ui"'}</Code>.
   </p>
   <Text>
     The <Code info>useState</Code> hook returns an array with two elements:

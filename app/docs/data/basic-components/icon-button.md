@@ -147,7 +147,7 @@ import { Settings } from 'react-feather';
 Set `loading` to replace the icon with a spinner and auto-disable the button.
 
 ```tsx demo
-<Row flexWrap itemsCenter>
+<Row flexWrap>
   <IconButton loading aria-label="Refreshing"><RefreshCw /></IconButton>
   <IconButton loading filled danger aria-label="Deleting"><Trash2 /></IconButton>
   <IconButton loading lg aria-label="Saving"><Star /></IconButton>

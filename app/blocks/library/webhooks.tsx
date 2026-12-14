@@ -20,6 +20,7 @@ const look = {
 function Deliveries({ recent, paused }: { recent: string; paused: boolean }) {
   const failed = [...recent].filter((r) => r === "x").length;
   return (
+    // eslint-disable-next-line @vaneui/no-theme-classes -- 2px between the delivery ticks, below the smallest gap step
     <Row noGap role="img" aria-label={`Last ${recent.length} deliveries: ${failed} failed`} className="gap-0.5">
       {[...recent].map((r, i) => (
         <Col key={i} noGap rounded filled className="h-5 w-1.5" success={r === "o" && !paused} danger={r === "x"} tertiary={paused && r === "o"} />
@@ -47,7 +48,7 @@ export function Webhooks(props: CardProps) {
             <Col tag="li" key={e.url} sm paddingY>
               <Row justifyBetween itemsStart>
                 <Col xs minW0>
-                  <Code className="w-fit max-w-full truncate">{e.url}</Code>
+                  <Code className="max-w-full truncate">{e.url}</Code>
                   <Text xs secondary>{e.events}</Text>
                 </Col>
                 <Row xs noShrink>

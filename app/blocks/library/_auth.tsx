@@ -26,7 +26,7 @@ export function AuthHead({ icon, title, children }: { icon: ReactNode; title: st
     <Col itemsCenter textCenter>
       <Col accent rounded itemsCenter justifyCenter noShrink className="size-12">{icon}</Col>
       <Col xs itemsCenter>
-        <Title tag="h1" xl textCenter className="text-balance">{title}</Title>
+        <Title tag="h1" xl textCenter>{title}</Title>
         <Text secondary textCenter>{children}</Text>
       </Col>
     </Col>

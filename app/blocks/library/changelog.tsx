@@ -60,7 +60,7 @@ export function Changelog({ titleTag = "h2" }: { titleTag?: "h1" | "h2" }) {
                   <Col sm tag="ul" aria-label={`Changes in ${r.version}`}>
                     {r.changes.map(([kind, change]) => (
                       <Row key={change} tag="li" sm itemsStart>
-                        <Badge {...look[kind]} noShrink className="w-20 justify-center">{kind}</Badge>
+                        <Badge {...look[kind]} noShrink justifyCenter className="w-20">{kind}</Badge>
                         <Text sm>{change}</Text>
                       </Row>
                     ))}

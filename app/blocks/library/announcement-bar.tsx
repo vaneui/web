@@ -18,7 +18,7 @@ export function AnnouncementBar() {
             <Text sm primary textCenter>Forecasts now show a likely range for the next four quarters.</Text>
             <Link href="/changelog" sm fontMedium>See what changed</Link>
           </Row>
-          <IconButton type="button" sm ghost accent noShrink aria-label="Hide the announcement" onClick={() => setOpen(false)}>
+          <IconButton type="button" ghost accent noShrink aria-label="Hide the announcement" onClick={() => setOpen(false)}>
             <CloseIcon />
           </IconButton>
         </Row>

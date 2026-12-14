@@ -72,10 +72,10 @@ export function DocsPageContent(
           md: titleClasses,
         },
       }}>
-      <Container wFull>
+      <Container>
         <Row xl relative itemsStart wFull>
           {/* Main Content */}
-          <Col flex1 className="min-w-0">
+          <Col flex1 minW0>
             <Col>
               <Eyebrow index={sectionIndex}>{section.name}</Eyebrow>
               <PageTitle>

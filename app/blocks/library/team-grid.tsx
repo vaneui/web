@@ -12,7 +12,7 @@ export function TeamGrid() {
       <Container itemsStretch>
         <Col xl>
           <Col itemsCenter>
-            <SectionTitle xl textCenter className="text-balance">The team behind the numbers</SectionTitle>
+            <SectionTitle xl textCenter>The team behind the numbers</SectionTitle>
             <Text lg secondary textCenter className="max-w-2xl text-balance">
               Analysts, engineers and designers who have all closed a month-end by hand, and would rather not again.
             </Text>

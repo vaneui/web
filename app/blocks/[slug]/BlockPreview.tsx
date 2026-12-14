@@ -170,6 +170,7 @@ export function BlockPreview({ slug, name, kind, cardWidth }: { slug: string; na
       </Row>
 
       {/* A page or a section on the site's dot-grid canvas; a card on its own page's gray stage */}
+      {/* eslint-disable-next-line @vaneui/no-theme-classes -- the preview canvas inset (24px, 12px on phones), not a component size */}
       <Col sm relative itemsCenter className={isCard ? undefined : 'p-6 max-mobile:p-3'}>
         {!isCard && <div aria-hidden="true" className="lp-dots lp-dots--soft"/>}
         {!isCard && <Text xs fontMono tertiary relative>{caption}</Text>}

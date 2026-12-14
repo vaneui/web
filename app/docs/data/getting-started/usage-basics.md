@@ -115,8 +115,8 @@ Compose layouts:
 Use breakpoint props to change layout on different screen sizes:
 
 ```tsx demo
-<Row tabletStack>
-  {/* Row on desktop, column on tablet and below */}
+<Row tabletStack itemsStretch>
+  {/* Row on desktop, column on tablet and below; itemsStretch keeps the stacked cards full width */}
   <Card>Left</Card>
   <Card>Right</Card>
 </Row>
@@ -184,7 +184,7 @@ Display images with VaneUI styling using the [Img](/docs/layout-components/img) 
 <Row>
   <Img src="/photo.jpg" alt="Photo" rounded border shadow />
   <Img src="/avatar.jpg" alt="Avatar" pill />
-  <Img src="/banner.jpg" alt="Banner" sharp objectCover />
+  <Img src="/banner.jpg" alt="Banner" sharp />
 </Row>
 ```
 
@@ -236,7 +236,7 @@ return (
         <Text>Dialog content goes here.</Text>
       </ModalBody>
       <ModalFooter>
-        <Button primary filled onClick={() => setOpen(false)}>Close</Button>
+        <Button filled onClick={() => setOpen(false)}>Close</Button>
       </ModalFooter>
     </Modal>
   </>

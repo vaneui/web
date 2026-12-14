@@ -83,7 +83,7 @@ export function HowItWorks() {
       <Container itemsStretch>
         <Col xl>
           <Col itemsCenter>
-            <SectionTitle xl textCenter className="text-balance">From billing data to a Monday email in ten minutes</SectionTitle>
+            <SectionTitle xl textCenter>From billing data to a Monday email in ten minutes</SectionTitle>
             <Text lg secondary textCenter className="max-w-2xl text-balance">No spreadsheet to clean first and no analyst to hire. Three steps, and the first two run once.</Text>
           </Col>
 

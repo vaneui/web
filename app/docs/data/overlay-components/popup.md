@@ -264,7 +264,7 @@ return (
       closeOnEscape={false}
     >
       <Text>Stays open until dismissed.</Text>
-      <Button sm onClick={() => setOpen(false)}>Close</Button>
+      <Button onClick={() => setOpen(false)}>Close</Button>
     </Popup>
   </>
 );

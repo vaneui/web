@@ -46,7 +46,7 @@ export function ServerError() {
       <Col xl itemsCenter wFull className="max-w-lg">
         <Col itemsCenter>
           <Text fontMono fontSemibold danger>Error 500</Text>
-          <PageTitle textCenter className="text-balance">Something went wrong on our side</PageTitle>
+          <PageTitle textCenter>Something went wrong on our side</PageTitle>
           <Text lg secondary textCenter className="text-balance">
             Your data is safe and nothing was lost. We have been alerted and are already looking into it.
           </Text>

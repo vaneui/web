@@ -32,7 +32,7 @@ export function ProductGrid() {
             <Text secondary className="max-w-xl">Thrown by hand in our Porto studio, glazed in small batches. Safe in the dishwasher, oven and microwave.</Text>
           </Col>
 
-          <Row justifyBetween itemsCenter flexWrap>
+          <Row justifyBetween flexWrap>
             <Row sm flexWrap role="group" aria-label="Category">
               {categories.map((c) => (
                 <Chip key={c.id} tag="button" type="button" cursorPointer focusVisible primary={category === c.id} filled={category === c.id}
@@ -52,7 +52,7 @@ export function ProductGrid() {
             </Row>
           </Row>
 
-          <Grid4 lg className="max-tablet:grid-cols-3 max-mobile:grid-cols-2">
+          <Grid4 lg>
             {shown.map((p) => <ProductCard key={p.href} product={p} />)}
           </Grid4>
         </Col>

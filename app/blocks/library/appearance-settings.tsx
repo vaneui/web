@@ -40,7 +40,7 @@ export function AppearanceSettings(props: CardProps) {
         <Text sm secondary>How Fieldnote looks on this device. Reports you share keep the reader&apos;s own settings.</Text>
       </Col>
 
-      <Col tag="fieldset" sm className="min-w-0">
+      <Col tag="fieldset" sm minW0>
         <Text tag="legend" sm fontMedium marginB>Theme</Text>
         <Grid3 sm className="grid-cols-[repeat(auto-fit,minmax(4.5rem,1fr))] max-tablet:grid-cols-[repeat(auto-fit,minmax(4.5rem,1fr))] max-mobile:grid-cols-[repeat(auto-fit,minmax(4.5rem,1fr))]">
           {themes.map((t) => (
@@ -59,7 +59,7 @@ export function AppearanceSettings(props: CardProps) {
         </Grid3>
       </Col>
 
-      <Col tag="fieldset" sm className="min-w-0">
+      <Col tag="fieldset" sm minW0>
         <Text tag="legend" sm fontMedium marginB>Accent color</Text>
         <Row sm flexWrap className="py-1">
           {accents.map((a) => (

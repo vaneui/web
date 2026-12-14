@@ -128,7 +128,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
       </Row>
 
       <ModalBody className="styled-scrollbar">
-        {!index && !failed && <Row justifyCenter className="py-6"><Spinner secondary/></Row>}
+        {!index && !failed && <Row justifyCenter className="py-6"><Spinner secondary aria-label="Loading the search index"/></Row>}
         {status && hits.length === 0 && (
           <Text sm secondary textCenter wFull className="py-6">{status}</Text>
         )}
@@ -155,7 +155,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                       {isPage
                         ? <FileText aria-hidden="true" className="mt-0.5 opacity-50"/>
                         : <Hash aria-hidden="true" className="mt-0.5 opacity-50"/>}
-                      <Col xs flex1 className="min-w-0">
+                      <Col xs flex1 minW0>
                         <Text sm fontMedium truncate wFull>
                           {!isPage && <Text tag="span" inheritSize tertiary>{trail} › </Text>}
                           <Highlighted segments={hit.title}/>

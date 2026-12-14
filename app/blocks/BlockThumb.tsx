@@ -91,7 +91,7 @@ export function BlockThumb({ block }: { block: BlockMeta }) {
     <Col noGap border rounded overflowHidden relative aria-hidden="true" className="aspect-[16/10]">
       {block.kind === 'page' && (
         // A browser's title bar, so a whole screen reads as one
-        <Row xs paddingX borderB className="h-5 shrink-0">
+        <Row xs paddingX borderB noShrink className="h-5">
           {[0, 1, 2].map(i => <span key={i} className="size-1.5 rounded-full bg-current opacity-20"/>)}
         </Row>
       )}

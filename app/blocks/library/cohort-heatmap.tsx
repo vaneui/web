@@ -27,12 +27,12 @@ export function CohortHeatmapCard(props: CardProps) {
         </Row>
       </Row>
       <Col noGap relative overflowXAuto>
-        <Table xs alignMiddle tabularNums noBorder className="border-separate border-spacing-1">
+        <Table xs alignMiddle tabularNums className="border-separate border-spacing-1">
           <Thead>
             <Tr>
-              <Th secondary fontMedium>Cohort</Th>
-              <Th secondary fontMedium textRight>Customers</Th>
-              {[0, 1, 2, 3, 4, 5].map((m) => <Th key={m} secondary fontMedium textCenter><Text tag="span" inheritSize whitespaceNowrap>Month {m}</Text></Th>)}
+              <Th secondary>Cohort</Th>
+              <Th secondary textRight>Customers</Th>
+              {[0, 1, 2, 3, 4, 5].map((m) => <Th key={m} secondary textCenter><Text tag="span" inheritSize whitespaceNowrap>Month {m}</Text></Th>)}
             </Tr>
           </Thead>
           <Tbody>

@@ -27,11 +27,11 @@ export function PageIntro({
               <BreadcrumbItem>{page}</BreadcrumbItem>
             </Breadcrumb>
             <Col>
-              <PageTitle lg className="max-w-3xl text-balance">{title}</PageTitle>
+              <PageTitle lg className="max-w-3xl">{title}</PageTitle>
               <Text lg secondary className="max-w-2xl">{text}</Text>
             </Col>
           </Col>
-          <Grid4 className="max-tablet:grid-cols-2 max-mobile:grid-cols-2">
+          <Grid4 className="max-tablet:grid-cols-2">
             {facts.map((f) => (
               <Col key={f.label} xs noGap paddingY borderT>
                 <SectionTitle tag="p" lg tabularNums>{f.value}</SectionTitle>

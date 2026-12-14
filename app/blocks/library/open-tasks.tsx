@@ -32,7 +32,7 @@ export function OpenTasks(props: CardProps) {
       <Col tag="ul" noGap divided>
         {tasks.map((t) => (
           <Row tag="li" key={t.id} sm paddingY itemsStart>
-            <Label row itemsStart flex1>
+            <Label row flex1>
               <Checkbox checked={!!t.done} onChange={() => toggle(t.id)} />
               <Col xs minW0>
                 <Text sm fontMedium lineThrough={t.done} secondary={t.done}>{t.account}</Text>

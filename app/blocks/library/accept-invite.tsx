@@ -12,7 +12,7 @@ export function AcceptInvite() {
         <Col itemsCenter textCenter>
           <Avatar lg src={face("kenji-sato")} name="Kenji Sato" />
           <Col xs itemsCenter>
-            <Title tag="h1" xl textCenter className="text-balance">Kenji invited you to Fieldnote Finance</Title>
+            <Title tag="h1" xl textCenter>Kenji invited you to Fieldnote Finance</Title>
             <Text secondary textCenter>Join to read the revenue reports your team shares every Monday.</Text>
           </Col>
         </Col>

@@ -103,7 +103,7 @@ export function LegalDoc() {
               </Col>
               <Button href="/legal/terms.pdf" secondary noShrink><DownloadIcon /> Download PDF</Button>
             </Row>
-            <Row tag="nav" aria-label="Legal documents" noGap borderB className="overflow-x-auto">
+            <Row tag="nav" aria-label="Legal documents" noGap borderB overflowXAuto>
               {documents.map((d, i) => (
                 <NavLink key={d.href} href={d.href} indicatorBottom ghost sharp wFit whitespaceNowrap
                          active={i === 0} secondary={i !== 0}>{d.label}</NavLink>
@@ -112,7 +112,7 @@ export function LegalDoc() {
           </Col>
 
           <Row xl itemsStart tabletStack>
-            <Col tag="nav" aria-label="On this page" sm sticky noShrink className="top-6 w-60 max-tablet:static max-tablet:w-full">
+            <Col tag="nav" aria-label="On this page" sm sticky noShrink tabletWFull className="top-6 w-60 max-tablet:static">
               <Text xs secondary uppercase fontSemibold>On this page</Text>
               <Col tag="ol" noGap tabularNums>
                 {sections.map((s, i) => (

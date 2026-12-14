@@ -310,14 +310,14 @@ Stack's built-in padding makes it a natural container for a form: each `Label` s
 
 ## As Link
 
-Add `href` to render the Stack as an `<a>` tag, useful for hero cards and large clickable surfaces. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`.
+Add `href` to render the Stack as an `<a>` tag, useful for hero cards and large clickable surfaces. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`. A button-styled label inside the link takes `tag="span"`: a `<button>` inside an `<a>` is invalid HTML, and the inner control cannot be reached.
 
 ```tsx demo
 <Stack href="/docs/getting-started/installation" border rounded itemsStart className="max-w-md">
   <Zap size={28} />
   <PageTitle>Get started in minutes</PageTitle>
   <Text>Install the package, drop in ThemeProvider, and start shipping.</Text>
-  <Button filled>Read the guide</Button>
+  <Button tag="span" filled>Read the guide</Button>
 </Stack>
 ```
 
@@ -332,7 +332,7 @@ import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 <Stack href="/docs/getting-started" tag={Link} border rounded itemsStart>
   <PageTitle>Get started in minutes</PageTitle>
   <Text>Install the package, drop in ThemeProvider, and start shipping.</Text>
-  <Button filled>Read the guide</Button>
+  <Button tag="span" filled>Read the guide</Button>
 </Stack>
 ```
 

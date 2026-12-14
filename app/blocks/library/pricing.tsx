@@ -9,7 +9,7 @@ export function Pricing() {
       <Container itemsStretch>
         <Col xl>
           <Col itemsCenter>
-            <PageTitle lg textCenter className="text-balance">Pay for the revenue you track, not the seats you add</PageTitle>
+            <PageTitle lg textCenter>Pay for the revenue you track, not the seats you add</PageTitle>
             <Text lg secondary textCenter className="max-w-2xl text-balance">
               Every plan has unlimited seats, so the whole company can read the numbers. Prices are per month, billed yearly.
             </Text>

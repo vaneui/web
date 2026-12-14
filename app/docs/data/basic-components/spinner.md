@@ -22,7 +22,7 @@ It renders `role="status"`, so assistive technology announces the label when the
 The ring is one em square, so it scales with the size prop and lines up with text of the same size.
 
 ```tsx demo
-<Row itemsCenter flexWrap>
+<Row flexWrap>
   <Spinner xs aria-label="Loading"/>
   <Spinner sm aria-label="Loading"/>
   <Spinner aria-label="Loading"/>
@@ -36,7 +36,7 @@ The ring is one em square, so it scales with the size prop and lines up with tex
 The ring is drawn in the current text colour, so an appearance prop colours it directly.
 
 ```tsx demo
-<Row itemsCenter flexWrap>
+<Row flexWrap>
   <Spinner primary aria-label="Loading"/>
   <Spinner accent aria-label="Loading"/>
   <Spinner secondary aria-label="Loading"/>
@@ -56,7 +56,7 @@ An appearance only becomes a colour through a variant, so Spinner carries the sa
 
 ```tsx demo
 <Col>
-  <Row itemsCenter flexWrap>
+  <Row flexWrap>
     <Spinner danger aria-label="Loading"/>
     <Spinner success aria-label="Loading"/>
     <Spinner info aria-label="Loading"/>
@@ -72,10 +72,10 @@ An appearance only becomes a colour through a variant, so Spinner carries the sa
 Most of the time you do not need either. With no appearance prop the Spinner inherits the colour of whatever it sits in, which is what makes it readable inside a filled Badge, Card or Button without being told anything.
 
 ```tsx demo
-<Row itemsCenter flexWrap>
+<Row flexWrap>
   <Badge info filled><Spinner xs aria-label="Loading"/> Syncing</Badge>
   <Card sm filled secondary wFit>
-    <Row itemsCenter>
+    <Row>
       <Spinner sm aria-label="Loading"/>
       <Text sm>Rebuilding index</Text>
     </Row>
@@ -94,7 +94,7 @@ Spinner honours `prefers-reduced-motion`: the animation stops for users who ask 
 Because the ring is sized in em, it matches the surrounding text without any manual tuning.
 
 ```tsx demo
-<Row itemsCenter>
+<Row>
   <Spinner sm aria-label="Loading"/>
   <Text sm secondary>Checking availability…</Text>
 </Row>

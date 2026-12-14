@@ -112,7 +112,7 @@ export function SignIn() {
           <Img src="/images/blocks/fieldnote-dashboard-light.webp" width={1920} height={1200} wFull border shadow alt={DASHBOARD_ALT}
                className="dark:hidden" />
           <Img src="/images/blocks/fieldnote-dashboard-dark.webp" width={1920} height={1200} wFull border shadow alt={DASHBOARD_ALT}
-               className="hidden dark:block" />
+               hidden className="dark:block" />
         </Col>
       </Col>
     </Row>

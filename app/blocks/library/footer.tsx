@@ -21,7 +21,7 @@ export function Footer() {
       <Container itemsStretch>
         <Col xl>
           <Row xl itemsStart tabletStack>
-            <Col lg noShrink className="w-80 max-tablet:w-full">
+            <Col lg noShrink tabletWFull className="w-80">
               <Col>
                 <Row href="/" xs aria-label="Fieldnote home">
                   <Logo />
@@ -43,7 +43,7 @@ export function Footer() {
               </form>
             </Col>
 
-            <Grid4 flex1 wFull className="max-tablet:grid-cols-4 max-mobile:grid-cols-2">
+            <Grid4 flex1 wFull className="max-tablet:grid-cols-4">
               {columns.map((c) => (
                 <Col key={c.title} tag="nav" aria-label={c.title}>
                   <Text sm fontMedium>{c.title}</Text>

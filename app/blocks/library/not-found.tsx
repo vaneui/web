@@ -20,18 +20,18 @@ export function NotFound() {
             <Col lg itemsCenter className="py-12 max-mobile:py-4">
               <Col itemsCenter>
                 <Text fontMono fontSemibold accent>Error 404</Text>
-                <PageTitle lg textCenter className="max-w-2xl text-balance">We can&apos;t find that page</PageTitle>
+                <PageTitle lg textCenter className="max-w-2xl">We can&apos;t find that page</PageTitle>
                 <Text lg secondary textCenter className="max-w-xl text-balance">
                   The link may be old, or the address has a typo. Search for what you need, or start from one of the pages below.
                 </Text>
               </Col>
-              <Row tag="form" role="search" mobileStack itemsStretch className="w-full max-w-md" onSubmit={(e) => e.preventDefault()}>
+              <Row tag="form" role="search" mobileStack itemsStretch wFull className="max-w-md" onSubmit={(e) => e.preventDefault()}>
                 <Input md type="search" name="q" aria-label="Search Fieldnote" placeholder="Search docs and pages" startSection={<SearchIcon />} />
                 <Button md filled type="submit" noShrink mobileWFull>Search</Button>
               </Row>
             </Col>
 
-            <Grid2 className="max-mobile:grid-cols-1">
+            <Grid2>
               {places.map((p) => (
                 <Card key={p.href} href={p.href} row itemsStart>
                   <Col accent rounded itemsCenter justifyCenter noShrink className="size-10"><Svg size={18}>{p.icon}</Svg></Col>
