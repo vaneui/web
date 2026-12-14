@@ -266,7 +266,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Activity Feed block](https://vaneui.com/blocks/activity-feed): A timeline grouped by day with avatars and event icons, a quoted comment, a plan change, a failed payment with actions, and a weekly summary beside it.
 - [Product Grid block](https://vaneui.com/blocks/product-grid): Eight products with photos, sale and new badges, prices, glaze swatches and ratings, under category filters and a sort menu.
 - [Product Card block](https://vaneui.com/blocks/product-card): A shop tile linking to the product: square photo with a sale or new badge, name, price with the old price struck, glazes and rating.
-- [Product Page block](https://vaneui.com/blocks/product-page): A gallery with four views per glaze, the price, glaze and size choices, a quantity stepper, details in an accordion and related products.
+- [Product Page block](https://vaneui.com/blocks/product-page): A gallery with three views per glaze, the price, glaze and size choices, a quantity stepper, details in an accordion and related products.
 - [Shopping Cart block](https://vaneui.com/blocks/cart): Cart items with photos, stock notes, quantity steppers and remove, a free shipping bar and a gift option, beside the order summary.
 - [Checkout block](https://vaneui.com/blocks/checkout): Contact, address, delivery dates as radio cards and card payment, beside the order with photos and quantity badges and a total that updates.
 - [Free Shipping Progress Card block](https://vaneui.com/blocks/free-shipping): How far a cart is from free shipping: a truck icon, the amount still to add and a bar in the accent that fills toward the threshold.
