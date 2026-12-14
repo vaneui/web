@@ -1,24 +1,19 @@
-import { Card, Col, Row, Text } from "@vaneui/ui";
+import { Card, Text } from "@vaneui/ui";
+import { SegmentedBar } from "@vaneui/charts";
 import { plans } from "./_data";
-import { PlanSplit, tint } from "./_shared";
 
-/** One number split into its parts: a segmented bar and a legend with shares */
+/** One number split into its parts: a segmented bar and a one-line legend with shares */
 export function StatSplitCard() {
   return (
     <Card tabularNums>
       <Text sm secondary>Recurring revenue by plan</Text>
-      <PlanSplit />
-      <Col noGap divided>
-        {plans.map((p) => (
-          <Row key={p.name} xs paddingY justifyBetween>
-            <Row sm>
-              <svg width="10" height="10" aria-hidden="true"><rect width="10" height="10" rx="3" style={{ fill: tint(p.tone) }} /></svg>
-              <Text sm>{p.name}</Text>
-            </Row>
-            <Text sm fontMedium>{p.share}%</Text>
-          </Row>
-        ))}
-      </Col>
+      <SegmentedBar
+        monochrome
+        inlineLegend
+        aria-label="Recurring revenue by plan"
+        data={plans.map((p) => ({ label: p.name, value: p.amount }))}
+        format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
+      />
     </Card>
   );
 }

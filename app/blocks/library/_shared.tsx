@@ -1,8 +1,7 @@
 // Helpers the blocks share. Not a block: a block's copy (lib/blocks/flatten.ts) takes in only the
 // declarations it uses, so every copied file stays one self-contained file.
 import type { ReactNode } from "react";
-import { Card, Col, Row, Text, Title } from "@vaneui/ui";
-import { plans } from "./_data";
+import { Card, Col, Text, Title } from "@vaneui/ui";
 
 // One accent hue for every drawing; the rest takes the text color, so it follows light and dark.
 export const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
@@ -37,20 +36,6 @@ export function Logo({ size = 28 }: { size?: number }) {
       <rect width="28" height="28" rx="7" style={{ fill: ACCENT }} />
       <path d="M8 18.5 L12 13.5 L15.5 16.5 L20 9.5" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
-  );
-}
-
-/** Revenue by plan as one bar split into segments, with a small gap between them */
-export function PlanSplit() {
-  const starts = plans.map((_, i) => plans.slice(0, i).reduce((sum, p) => sum + p.share, 0));
-  return (
-    <Row pill overflowHidden role="img" aria-label={plans.map((p) => `${p.name} ${p.share}%`).join(", ")}>
-      <svg width="100%" height="10" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
-        {plans.map((p, i) => (
-          <rect key={p.name} x={starts[i]} width={i < plans.length - 1 ? p.share - 1 : p.share} height="10" style={{ fill: tint(p.tone) }} />
-        ))}
-      </svg>
-    </Row>
   );
 }
 

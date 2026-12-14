@@ -5,6 +5,7 @@
 import React from 'react';
 import { AboutPage } from './library/about-page';
 import { AcceptInvite } from './library/accept-invite';
+import { AccountMap } from './library/account-map';
 import { AccountsAtRiskCard } from './library/accounts-at-risk';
 import { ActivityFeed } from './library/activity-feed';
 import { ActivityTimelineCard } from './library/activity-timeline';
@@ -25,6 +26,7 @@ import { BlogGrid } from './library/blog-grid';
 import { BlogPage } from './library/blog-page';
 import { BlogPost } from './library/blog-post';
 import { BookCall } from './library/book-call';
+import { BusiestHours } from './library/busiest-hours';
 import { Careers } from './library/careers';
 import { CareersPage } from './library/careers-page';
 import { Cart } from './library/cart';
@@ -109,6 +111,7 @@ import { PaymentMethodCard } from './library/payment-method';
 import { PendingInvitesCard } from './library/pending-invites';
 import { PlanBreakdownCard } from './library/plan-breakdown';
 import { PlanUsageCard } from './library/plan-usage';
+import { PlanVsActual } from './library/plan-vs-actual';
 import { PostPage } from './library/post-page';
 import { Pricing } from './library/pricing';
 import { PricingPlan } from './library/pricing-plan';
@@ -128,6 +131,7 @@ import { ReportCard } from './library/report-card';
 import { ResetPassword } from './library/reset-password';
 import { RevenueChartCard } from './library/revenue-chart';
 import { RevenueDashboard } from './library/revenue-dashboard';
+import { RevenueTarget } from './library/revenue-target';
 import { SecuritySessions } from './library/security-sessions';
 import { SendFeedback } from './library/send-feedback';
 import { ServerError } from './library/server-error';
@@ -280,6 +284,10 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'week-summary': () => <WeekSummaryCard/>,
   'most-active': () => <MostActiveCard/>,
   'revenue-chart': () => <RevenueChartCard/>,
+  'account-map': () => <AccountMap/>,
+  'busiest-hours': () => <BusiestHours/>,
+  'plan-vs-actual': () => <PlanVsActual/>,
+  'revenue-target': () => <RevenueTarget/>,
   'mrr-by-plan': () => <MrrByPlan/>,
   'area-chart': () => <AreaChartCard/>,
   'line-chart': () => <LineChartCard/>,
