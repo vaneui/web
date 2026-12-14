@@ -5,7 +5,7 @@ import { FunnelChart } from "@vaneui/charts";
 const steps = [
   { label: "Trial", value: 1120 },
   { label: "Billing", value: 784 },
-  { label: "Teammate", value: 512 },
+  { label: "Invite", value: 512 },
   { label: "Report", value: 470 },
   { label: "Paid", value: 212 },
 ];

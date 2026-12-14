@@ -26,8 +26,8 @@ export function ApiKeys(props: CardProps) {
 
   return (
     <Card lg {...props}>
-      <Row justifyBetween itemsStart mobileStack>
-        <Col xs noGap>
+      <Row justifyBetween itemsStart flexWrap>
+        <Col xs noGap flex1 className="min-w-56">
           <Title tag="h2">API keys</Title>
           <Text sm secondary>Keys let scripts and tools read your Fieldnote data. Treat them like passwords.</Text>
         </Col>

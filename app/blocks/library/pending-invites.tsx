@@ -16,8 +16,8 @@ export function PendingInvitesCard() {
       </Row>
       <Col noGap divided>
         {invites.map((inv) => (
-          <Row key={inv.email} justifyBetween paddingY mobileStack className="max-mobile:items-start">
-            <Row minW0>
+          <Row key={inv.email} justifyBetween paddingY flexWrap>
+            <Row minW0 flex1 className="min-w-52">
               <Col secondary noGap noShrink itemsCenter justifyCenter pill className="size-9"><MailIcon /></Col>
               <Col xs minW0>
                 <Row xs>

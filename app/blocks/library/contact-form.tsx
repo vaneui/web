@@ -30,7 +30,7 @@ export function ContactForm(props: CardProps) {
         <Title id="contact-title" tag="h2" lg>Talk to sales</Title>
         <Text sm secondary>We answer within one working day, usually the same afternoon.</Text>
       </Col>
-      <Grid2>
+      <Grid2 className="grid-cols-[repeat(auto-fit,minmax(max(10rem,40%),1fr))] max-tablet:grid-cols-[repeat(auto-fit,minmax(max(10rem,40%),1fr))] max-mobile:grid-cols-[repeat(auto-fit,minmax(max(10rem,40%),1fr))]">
         <Field type="text" label="First name" name="firstName" autoComplete="given-name" required />
         <Field type="text" label="Last name" name="lastName" autoComplete="family-name" required />
         <Field type="email" label="Work email" name="email" autoComplete="email" required placeholder="you@company.com" />
@@ -44,10 +44,12 @@ export function ContactForm(props: CardProps) {
       </Field>
       <Field textarea label="What should we know?" name="message" rows={4}
              placeholder="Your billing system, how many products and currencies, and what you report on today." />
-      <Row justifyBetween mobileStack itemsStretch>
-        <Text xs tertiary>
-          We use your details to answer you, nothing else. <Link href="/legal/privacy">Privacy policy</Link>
-        </Text>
+      <Row justifyBetween flexWrap>
+        <Col flex1 className="min-w-48">
+          <Text xs tertiary>
+            We use your details to answer you, nothing else. <Link href="/legal/privacy">Privacy policy</Link>
+          </Text>
+        </Col>
         <Button type="submit" filled md noShrink mobileWFull>Send message</Button>
       </Row>
     </Card>
