@@ -15,11 +15,14 @@ import { BarChartCard } from './library/bar-chart';
 import { BarListCard } from './library/bar-list';
 import { Billing } from './library/billing';
 import { BlogGrid } from './library/blog-grid';
+import { BlogPost } from './library/blog-post';
+import { BookCall } from './library/book-call';
 import { Cart } from './library/cart';
 import { CartSummary } from './library/cart-summary';
 import { ChatThread } from './library/chat-thread';
 import { Checkout } from './library/checkout';
 import { ChurnReasonsCard } from './library/churn-reasons';
+import { CodeWindow } from './library/code-window';
 import { CohortHeatmapCard } from './library/cohort-heatmap';
 import { ConversationList } from './library/conversation-list';
 import { CookieConsent } from './library/cookie';
@@ -36,6 +39,7 @@ import { EmptyReports } from './library/empty-reports';
 import { EmptySearch } from './library/empty-search';
 import { EmptyStates } from './library/empty-states';
 import { Faq } from './library/faq';
+import { FeaturedPost } from './library/featured-post';
 import { FeaturesBento } from './library/features-bento';
 import { FeaturesGrid } from './library/features-grid';
 import { FieldAddons } from './library/field-addons';
@@ -71,10 +75,14 @@ import { PendingInvitesCard } from './library/pending-invites';
 import { PlanBreakdownCard } from './library/plan-breakdown';
 import { PlanUsageCard } from './library/plan-usage';
 import { Pricing } from './library/pricing';
+import { PricingPlan } from './library/pricing-plan';
 import { PricingToggle } from './library/pricing-toggle';
+import { ProductCard } from './library/product-card';
 import { ProductGrid } from './library/product-grid';
 import { ProductPage } from './library/product-page';
+import { ProductTour } from './library/product-tour';
 import { Profile } from './library/profile';
+import { ProfileCard } from './library/profile-card';
 import { ProfileSettingsCard } from './library/profile-settings';
 import { PromptBox } from './library/prompt-box';
 import { RecordHeader } from './library/record-header';
@@ -84,10 +92,12 @@ import { RevenueChartCard } from './library/revenue-chart';
 import { RevenueDashboard } from './library/revenue-dashboard';
 import { SettingsPage } from './library/settings';
 import { SettingsNav } from './library/settings-nav';
+import { SetupChecklist } from './library/setup-checklist';
 import { SidebarWorkspace } from './library/sidebar-workspace';
 import { SignIn } from './library/sign-in';
 import { SignUp } from './library/sign-up';
 import { SignUpForm } from './library/sign-up-form';
+import { SlackAlert } from './library/slack-alert';
 import { SparkListCard } from './library/spark-list';
 import { StackedBarChartCard } from './library/stacked-bar-chart';
 import { StarterPrompt } from './library/starter-prompt';
@@ -124,17 +134,24 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'stats-band': () => <StatsBand/>,
   'testimonial': () => <Testimonial/>,
   'pricing': () => <Pricing/>,
+  'pricing-plan': () => <PricingPlan/>,
   'pricing-toggle': () => <PricingToggle/>,
   'faq': () => <Faq/>,
   'install': () => <Install/>,
+  'code-window': () => <CodeWindow/>,
   'newsletter': () => <Newsletter/>,
   'cta-band': () => <CtaBand/>,
   'blog-grid': () => <BlogGrid/>,
+  'featured-post': () => <FeaturedPost/>,
+  'blog-post': () => <BlogPost/>,
   'footer': () => <Footer/>,
   'sign-in': () => <SignIn/>,
   'sign-up': () => <SignUp/>,
   'sign-up-form': () => <SignUpForm/>,
   'onboarding-checklist': () => <OnboardingChecklist/>,
+  'setup-checklist': () => <SetupChecklist/>,
+  'book-call': () => <BookCall/>,
+  'product-tour': () => <ProductTour/>,
   'app-shell': () => <AppShell/>,
   'sidebar-workspace': () => <SidebarWorkspace/>,
   'page-header': () => <PageHeader/>,
@@ -150,7 +167,9 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'invite-people': () => <InvitePeopleCard/>,
   'pending-invites': () => <PendingInvitesCard/>,
   'field-addons': () => <FieldAddons/>,
+  'slack-alert': () => <SlackAlert/>,
   'profile': () => <Profile/>,
+  'profile-card': () => <ProfileCard/>,
   'revenue-dashboard': () => <RevenueDashboard/>,
   'app-sidebar': () => <AppSidebar/>,
   'workspace-sidebar': () => <WorkspaceSidebar/>,
@@ -202,6 +221,7 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'reply-box': () => <ReplyBox/>,
   'activity-feed': () => <ActivityFeed/>,
   'product-grid': () => <ProductGrid/>,
+  'product-card': () => <ProductCard/>,
   'product-page': () => <ProductPage/>,
   'cart': () => <Cart/>,
   'checkout': () => <Checkout/>,

@@ -1,50 +1,19 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Badge, Button, Card, Col, Container, Field, Grid2, IconButton, Input, Kbd, PageTitle, Row, Section, Text, Title } from "@vaneui/ui";
-
-// One accent hue: the library's accent fill, or your --seed-accent.
-const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
-
-function Svg({ size = 16, children }: { size?: number; children: ReactNode }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {children}
-    </svg>
-  );
-}
+import { Svg } from "./_shared";
+import { SlackAlert } from "./slack-alert";
 
 const SearchIcon = () => <Svg><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></Svg>;
 const MailIcon = () => <Svg><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Svg>;
 const ClockIcon = () => <Svg><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Svg>;
 const CopyIcon = () => <Svg><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h8" /></Svg>;
 const CheckIcon = () => <Svg><path d="m5 12 5 5 9-10" /></Svg>;
-const DownIcon = () => <Svg size={12}><path d="m3 7 6 6 4-4 8 8M21 11v6h-6" /></Svg>;
 function EyeIcon({ off }: { off: boolean }) {
   return (
     <Svg>
       <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" />
       {off && <path d="M4 4l16 16" />}
     </Svg>
-  );
-}
-
-function Logo({ size = 28 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 28 28" aria-hidden="true" style={{ flexShrink: 0 }}>
-      <rect width="28" height="28" rx="7" style={{ fill: ACCENT }} />
-      <path d="M8 18.5 L12 13.5 L15.5 16.5 L20 9.5" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-/** The last two weeks of MRR, in thousands, ending in the drop the alert reports */
-const DAYS = [101.2, 101.8, 102.4, 102.1, 103.0, 103.6, 103.9, 104.2, 104.0, 104.6, 104.9, 104.6, 98.1];
-function Spark() {
-  const W = 240, H = 48, min = 96, max = 106;
-  const pts = DAYS.map((v, i) => `${(i * W) / (DAYS.length - 1)},${H - ((v - min) / (max - min)) * H}`);
-  return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-12" preserveAspectRatio="none" aria-hidden="true">
-      <polyline points={pts.join(" ")} fill="none" style={{ stroke: ACCENT }} strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-    </svg>
   );
 }
 
@@ -130,34 +99,7 @@ export function FieldAddons() {
             </Col>
 
             {/* What the alert looks like in Slack, with the values above */}
-            <Card tag="aside" aria-label="Alert preview" sticky desktopWFull className="w-80">
-              <Text xs secondary>Preview in #{channel || "channel"}</Text>
-              <Row itemsStart sm>
-                <Logo size={36} />
-                <Col xs flex1 minW0>
-                  <Row xs flexWrap>
-                    <Text sm fontSemibold>Fieldnote</Text>
-                    <Badge xs>App</Badge>
-                    <Text xs tertiary>9:41 AM</Text>
-                  </Row>
-                  <Text sm>
-                    <Text tag="span" sm fontSemibold>MRR dropped 6.2% today</Text>, past your {drop || 0}% limit.
-                    Three accounts cancelled: Brightwave, Tidewell and Quarry Supply.
-                  </Text>
-                  <Card sm noGap>
-                    <Row justifyBetween>
-                      <Text sm fontSemibold tabularNums>$98,120</Text>
-                      <Badge danger><DownIcon /> $6,480</Badge>
-                    </Row>
-                    <Spark />
-                  </Card>
-                  <Row xs>
-                    <Button xs href="/revenue">Open in Fieldnote</Button>
-                    <Button xs ghost secondary>Mute for a day</Button>
-                  </Row>
-                </Col>
-              </Row>
-            </Card>
+            <SlackAlert sticky desktopWFull className="w-80" channel={channel} drop={drop} />
           </Row>
         </Col>
       </Container>
