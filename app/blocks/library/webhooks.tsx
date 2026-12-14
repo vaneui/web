@@ -48,7 +48,7 @@ export function Webhooks(props: CardProps) {
             <Col tag="li" key={e.url} sm paddingY>
               <Row justifyBetween itemsStart>
                 <Col xs minW0>
-                  <Code className="max-w-full truncate">{e.url}</Code>
+                  <Code truncate className="max-w-full">{e.url}</Code>
                   <Text xs secondary>{e.events}</Text>
                 </Col>
                 <Row xs noShrink>

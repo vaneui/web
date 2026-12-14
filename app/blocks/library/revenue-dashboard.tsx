@@ -19,7 +19,7 @@ const kpis = [
 
 export function RevenueDashboard({ current = "/dashboard" }: { current?: string }) {
   return (
-    <Row noGap itemsStretch secondary className="min-h-dvh" style={{ "--seed-accent": "#2f5bea" } as CSSProperties}>
+    <Row noGap itemsStretch secondary minHDvh style={{ "--seed-accent": "#2f5bea" } as CSSProperties}>
       <AppSidebar current={current} desktopHide />
       <Card tag="main" flex1 noPadding noGap minW0 className="m-2 ml-0 max-desktop:ml-2">
         <Row paddingX justifyBetween borderB className="h-14">

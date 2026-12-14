@@ -48,7 +48,7 @@ export function HeroCentered() {
               <Badge accent filled xs>New</Badge> Forecasts: see next quarter&apos;s revenue today <ArrowRight />
             </Badge>
             <PageTitle xl textCenter>Know why your revenue moved, not only that it did</PageTitle>
-            <Text lg secondary textCenter className="text-balance">
+            <Text lg secondary textCenter textBalance>
               Fieldnote reads your billing data and turns every upgrade, downgrade and failed payment into a
               dashboard the whole team can follow.
             </Text>

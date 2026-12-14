@@ -84,7 +84,7 @@ export function HowItWorks() {
         <Col xl>
           <Col itemsCenter>
             <SectionTitle xl textCenter>From billing data to a Monday email in ten minutes</SectionTitle>
-            <Text lg secondary textCenter className="max-w-2xl text-balance">No spreadsheet to clean first and no analyst to hire. Three steps, and the first two run once.</Text>
+            <Text lg secondary textCenter textBalance className="max-w-2xl">No spreadsheet to clean first and no analyst to hire. Three steps, and the first two run once.</Text>
           </Col>
 
           <Grid3 tag="ol" lg itemsStretch className="max-tablet:grid-cols-1">

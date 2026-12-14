@@ -36,9 +36,9 @@ function Bubble({ m }: { m: Message }) {
   if (m.kind === "event") {
     return (
       <Row sm justifyCenter>
-        <Divider className="flex-1" />
+        <Divider flex1 />
         <Text xs tertiary whitespaceNowrap>{m.text}</Text>
-        <Divider className="flex-1" />
+        <Divider flex1 />
       </Row>
     );
   }

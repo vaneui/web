@@ -43,7 +43,7 @@ function Reports() {
 
 export function AppShell({ current = "/reports", children }: { current?: string; children?: ReactNode }) {
   return (
-    <Col noGap secondary className="min-h-dvh">
+    <Col noGap secondary minHDvh>
       <AppHeader current={current} />
       <Container tag="main" primary transparent flex1 itemsStretch>
         <Stack lg flexNoWrap>

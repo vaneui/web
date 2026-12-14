@@ -40,7 +40,7 @@ export function ApiKeys(props: CardProps) {
             <Text fontSemibold>Copy your new key now</Text>
             <Text>You will not see it again. Store it in your password manager or your secrets store.</Text>
             <Row sm>
-              <Code className="min-w-0 truncate">{fresh}</Code>
+              <Code minW0 truncate>{fresh}</Code>
               <IconButton xs success aria-label="Copy the new key" onClick={() => navigator.clipboard?.writeText(fresh)}><CopyIcon /></IconButton>
             </Row>
           </Col>

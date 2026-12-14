@@ -5,7 +5,7 @@ import { Svg } from "./_shared";
 
 export function SidebarWorkspace({ current = "/inbox" }: { current?: string }) {
   return (
-    <Row noGap itemsStretch secondary className="min-h-dvh">
+    <Row noGap itemsStretch secondary minHDvh>
       <WorkspaceSidebar current={current} />
 
       {/* The page */}

@@ -6,7 +6,7 @@ import { Svg, face } from "./_shared";
 export function Inbox({ selectedId }: { selectedId?: string }) {
   const selected = conversations.find((c) => c.id === selectedId);
   return (
-    <Row noGap itemsStretch className="min-h-dvh">
+    <Row noGap itemsStretch minHDvh>
       {/* The list */}
       <ConversationList selectedId={selectedId} tabletHide={!!selected} />
 

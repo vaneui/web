@@ -50,7 +50,7 @@ export function LogoCloud() {
     <Section lg>
       <Container itemsStretch>
         <Col lg itemsCenter>
-          <Text secondary textCenter className="text-balance">
+          <Text secondary textCenter textBalance>
             Finance and growth teams at 2,400 subscription companies start their week in Fieldnote
           </Text>
           <Grid6 divided wFull className="max-tablet:grid-cols-3" aria-label="Customers">

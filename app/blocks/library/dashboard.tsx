@@ -17,7 +17,7 @@ const kpis = [
 
 export function Dashboard({ current = "/retention" }: { current?: string }) {
   return (
-    <Row noGap itemsStretch secondary className="min-h-dvh">
+    <Row noGap itemsStretch secondary minHDvh>
       <IconRail current={current} tabletHide />
 
       <Card tag="main" flex1 noPadding noGap minW0 className="m-2 tablet:ml-0">

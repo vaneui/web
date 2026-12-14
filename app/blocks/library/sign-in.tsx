@@ -47,7 +47,7 @@ const DASHBOARD_ALT = "The Fieldnote revenue dashboard: four stat cards, a reven
 
 export function SignIn() {
   return (
-    <Row tag="main" noGap itemsStretch className="min-h-dvh">
+    <Row tag="main" noGap itemsStretch minHDvh>
       {/* The form side: logo on top, the form in the middle, the small print at the bottom */}
       <Section flex1 itemsStretch justifyBetween lg>
         <Row sm>

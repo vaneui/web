@@ -61,7 +61,7 @@ export function Subscriptions() {
   const allOn = selected.length === rows.length;
 
   return (
-    <Col noGap secondary className="min-h-dvh">
+    <Col noGap secondary minHDvh>
       <Stack lg flexNoWrap primary transparent>
         <Row justifyBetween itemsEnd flexWrap>
           <Col xs noGap>

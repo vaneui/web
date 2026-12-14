@@ -21,7 +21,7 @@ export function NotFound() {
               <Col itemsCenter>
                 <Text fontMono fontSemibold accent>Error 404</Text>
                 <PageTitle lg textCenter className="max-w-2xl">We can&apos;t find that page</PageTitle>
-                <Text lg secondary textCenter className="max-w-xl text-balance">
+                <Text lg secondary textCenter textBalance className="max-w-xl">
                   The link may be old, or the address has a typo. Search for what you need, or start from one of the pages below.
                 </Text>
               </Col>
@@ -43,7 +43,7 @@ export function NotFound() {
               ))}
             </Grid2>
 
-            <Text sm secondary textCenter wFull className="text-balance">
+            <Text sm secondary textCenter wFull textBalance>
               Followed a broken link on our site? <Link href="/contact">Tell us where</Link> and we will fix it.
             </Text>
           </Col>

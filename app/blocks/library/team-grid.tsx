@@ -13,7 +13,7 @@ export function TeamGrid() {
         <Col xl>
           <Col itemsCenter>
             <SectionTitle xl textCenter>The team behind the numbers</SectionTitle>
-            <Text lg secondary textCenter className="max-w-2xl text-balance">
+            <Text lg secondary textCenter textBalance className="max-w-2xl">
               Analysts, engineers and designers who have all closed a month-end by hand, and would rather not again.
             </Text>
           </Col>

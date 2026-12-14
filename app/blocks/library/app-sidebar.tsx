@@ -38,7 +38,7 @@ export const workspace = [
 /** The app's sidebar: the workspace, search, the main and workspace links, plan usage and the signed-in user */
 export function AppSidebar({ current = "/dashboard", ...props }: { current?: string } & ColProps) {
   return (
-    <Col tag="aside" noShrink justifyBetween sticky sm padding className="w-64 h-dvh" {...props}>
+    <Col tag="aside" noShrink justifyBetween sticky sm padding hDvh className="w-64" {...props}>
       <Col lg>
         <Row sm paddingX>
           <Logo />

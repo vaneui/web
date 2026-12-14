@@ -66,7 +66,7 @@ export default async function BlockPreviewPage({ params }: PreviewPageProps) {
       {block.kind === 'dialog' ? (
         // The page behind the dialog: its button in the middle of a gray screen. The open dialog
         // sits above it in the top layer, outside this root
-        <Col noGap secondary itemsCenter justifyCenter data-theme={theme} data-block-root className="min-h-dvh">
+        <Col noGap secondary itemsCenter justifyCenter data-theme={theme} data-block-root minHDvh>
           <BlockRender slug={block.slug}/>
         </Col>
       ) : block.kind === 'card' ? (
@@ -79,7 +79,7 @@ export default async function BlockPreviewPage({ params }: PreviewPageProps) {
           </div>
         </Col>
       ) : (
-        <Col noGap primary data-theme={theme} data-block-root className="min-h-dvh">
+        <Col noGap primary data-theme={theme} data-block-root minHDvh>
           <BlockRender slug={block.slug}/>
         </Col>
       )}

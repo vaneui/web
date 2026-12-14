@@ -7,7 +7,7 @@ import { Logo, face } from "./_shared";
 
 export function SettingsPage({ current = "/settings/profile" }: { current?: string }) {
   return (
-    <Col noGap secondary className="min-h-dvh">
+    <Col noGap secondary minHDvh>
       <Row tag="header" paddingX justifyBetween primary borderB className="h-14">
         <Row sm>
           <Logo />

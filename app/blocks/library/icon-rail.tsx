@@ -12,7 +12,7 @@ export const railNav = [
 /** A narrow sidebar of icon links, with the names in tooltips, settings and the signed-in user */
 export function IconRail({ current = "/retention", ...props }: { current?: string } & ColProps) {
   return (
-    <Col tag="nav" aria-label="Main" noShrink itemsCenter justifyBetween sticky paddingY className="w-16 h-dvh" {...props}>
+    <Col tag="nav" aria-label="Main" noShrink itemsCenter justifyBetween sticky paddingY hDvh className="w-16" {...props}>
       <Col lg itemsCenter>
         <Logo />
         <Col sm noGap itemsCenter>

@@ -40,7 +40,7 @@ export function FieldAddons() {
               <Text secondary>When Fieldnote should speak up, and how other tools reach it.</Text>
             </Col>
             <Input type="search" aria-label="Search settings" placeholder="Search settings" startSection={<SearchIcon />}
-                   endSection={<Kbd xs>⌘K</Kbd>} className="w-64 self-center" mobileWFull />
+                   endSection={<Kbd xs>⌘K</Kbd>} alignSelfCenter className="w-64" mobileWFull />
           </Row>
 
           <Row itemsStart lg desktopStack>

@@ -86,7 +86,7 @@ export function OklchConverter() {
             </Col>
             {!fits && (
               <Row sm padding rounded border warning justifyBetween flexWrap>
-                <Text sm className="min-w-0 flex-1">
+                <Text sm flex1 className="min-w-0">
                   Screens limited to sRGB can&apos;t show this chroma. HEX, RGB and HSL above use the nearest
                   sRGB color, <Text tag="span" sm fontMono>{toOklchString(mapped)}</Text>, which keeps the
                   lightness and hue.

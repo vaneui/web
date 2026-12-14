@@ -37,7 +37,7 @@ export function ServerError() {
   };
 
   return (
-    <Section tag="main" lg itemsCenter justifyBetween className="min-h-dvh">
+    <Section tag="main" lg itemsCenter justifyBetween minHDvh>
       <Row sm>
         <Logo />
         <Text lg fontSemibold>Fieldnote</Text>
@@ -47,7 +47,7 @@ export function ServerError() {
         <Col itemsCenter>
           <Text fontMono fontSemibold danger>Error 500</Text>
           <PageTitle textCenter>Something went wrong on our side</PageTitle>
-          <Text lg secondary textCenter className="text-balance">
+          <Text lg secondary textCenter textBalance>
             Your data is safe and nothing was lost. We have been alerted and are already looking into it.
           </Text>
         </Col>

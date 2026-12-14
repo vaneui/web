@@ -99,7 +99,7 @@ Row is a flex row by default, and Col, Stack, Card and Section are flex columns,
 | `flex-none` | `flexNone` |
 | `shrink-0` | `noShrink` |
 
-Row centers its children on the cross axis by default, and Section aligns them to the start. `itemsStretch` makes the children of either fill it. The `alignSelf*` and `justifySelf*` props exist only on Popup, Tooltip and the Checkbox, Radio and Switch controls; on a Card or Col, `self-*` stays in `className`.
+Row centers its children on the cross axis by default, and Section aligns them to the start. `itemsStretch` makes the children of either fill it. The `alignSelf*` and `justifySelf*` props exist only on Popup, Tooltip and the form controls (`alignSelf*` on Input, Select and Textarea, where a sectioned Input and a Select put it on the wrapper around the field); on a Card or Col, `self-*` stays in `className`. `flex1` and `noShrink` are on the layout boxes, the controls, the typography components and Divider.
 
 ## Spacing: gap, padding and margin
 
@@ -143,8 +143,11 @@ Section, Card, Stack and Container set their own padding and gap for each size a
 | `h-fit` | `hFit` |
 | `h-auto` | `hAuto` |
 | `h-screen max-h-none` | `hScreen` |
+| `h-dvh max-h-none` | `hDvh` |
+| `min-w-0` | `minW0` |
+| `min-h-dvh` | `minHDvh` |
 
-Button, Badge and Text are `wFit`; Input, NavLink, Section and Container are `wFull`.
+Button, Badge and Text are `wFit`; Input, NavLink, Section and Container are `wFull`. `hDvh` and `minHDvh` follow the visible viewport of a phone, whose browser bars `hScreen` runs under; `minHDvh` and `minW0` are on Row, Col, Stack, Card, Section, Container and the Grids, and `minW0` on Code too.
 
 ## Typography: size, weight, case and wrapping
 
@@ -210,6 +213,8 @@ The titles, Button, Badge and the other components keep their own scales, and on
 | Tailwind CSS class | VaneUI prop |
 |--------------------|-------------|
 | `truncate` | `truncate` |
+| `text-balance` | `textBalance` |
+| `text-pretty` | `textPretty` |
 | `line-clamp-2` | `lineClamp2` |
 | `line-clamp-3` | `lineClamp3` |
 | `line-clamp-4` | `lineClamp4` |
@@ -232,7 +237,7 @@ The titles, Button, Badge and the other components keep their own scales, and on
 | `break-all` | `breakAll` |
 | `break-keep` | `breakKeep` |
 
-The letter spacing props are on Text, the title components, Link and Blockquote. Truncation and word breaking also reach List, ListItem and several form parts.
+The letter spacing and text wrap props are on Text, the title components, Link and Blockquote (`textBalance` and `textPretty` on ListItem too). Truncation and word breaking also reach List, ListItem, Code and several form parts.
 
 ### List markers
 
@@ -362,13 +367,13 @@ The stack props only change row-direction components, which in practice means Ro
 | `h-px w-full` on a rule | Divider, horizontal by default |
 | `w-px h-full` on a rule | `vertical` on Divider |
 
-The cursor props are on Button, Badge, Card, the typography components and the form controls, not on Row, Col or Stack. The transition props are on the controls, `object*` on Img and `backdropBlur` on Overlay. The `aspect*` props are on Img, Card, Row, Col and Stack, `srOnly` on the typography components and Label, and the resize props and `autosize` on Textarea.
+The cursor props are on Button, Badge, Card, Row, Col, Stack, the typography components and the form controls. The transition props are on the controls, `object*` on Img and `backdropBlur` on Overlay. The `aspect*` props are on Img, Card, Row, Col and Stack, `srOnly` on the typography components and Label (on Checkbox, Radio and Switch it hides the whole control and keeps its input in the tab order), and the resize props and `autosize` on Textarea.
 
 ## Classes with no prop
 
 These stay in `className`:
 
-- Widths and heights other than full, fit, auto and screen: `w-64`, `max-w-3xl`, `min-h-screen`, `size-8`.
+- Widths and heights other than full, fit, auto, screen and the dynamic viewport: `w-64`, `max-w-3xl`, `min-h-96`, `size-8`.
 - Offsets and stacking order: `top-4`, `inset-0`, `z-10`.
 - Grid placement: `col-span-2`, `grid-cols-[200px_1fr]`.
 - Margins on the inline sides, or an exact amount: `ml-4`, `me-2`, `mt-[13px]`.

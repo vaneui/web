@@ -62,7 +62,7 @@ export function Testimonial() {
             <Card tag="figure" lg justifyBetween className="col-span-2 row-span-2 max-tablet:col-span-2 max-mobile:col-span-1">
               <Col lg>
                 <HalcyonLogo />
-                <Text tag="blockquote" xl className="text-balance">&ldquo;{featured.quote}&rdquo;</Text>
+                <Text tag="blockquote" xl textBalance>&ldquo;{featured.quote}&rdquo;</Text>
               </Col>
               <Col lg>
                 <Row xl flexWrap>

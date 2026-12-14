@@ -6,7 +6,7 @@ import { Svg } from "./_shared";
 
 export function Billing() {
   return (
-    <Col noGap secondary className="min-h-dvh">
+    <Col noGap secondary minHDvh>
       <Container tag="main" primary transparent itemsStretch>
         <Stack lg flexNoWrap>
           <Row justifyBetween itemsEnd flexWrap>

@@ -30,7 +30,7 @@ export function WorkspaceSidebar({ current = "/inbox" }: { current?: string }) {
   return (
     <Row noGap itemsStretch noShrink>
       {/* First level: the workspaces */}
-      <Col tag="nav" aria-label="Workspaces" noShrink itemsCenter justifyBetween sticky tabletHide sm paddingY className="w-16 h-dvh">
+      <Col tag="nav" aria-label="Workspaces" noShrink itemsCenter justifyBetween sticky tabletHide sm paddingY hDvh className="w-16">
         <Col sm itemsCenter>
           {spaces.map((s, i) => (
             <Tooltip key={s.href} content={s.name} placeRight>
@@ -50,7 +50,7 @@ export function WorkspaceSidebar({ current = "/inbox" }: { current?: string }) {
       </Col>
 
       {/* Second level: the current workspace */}
-      <Col tag="aside" primary noShrink justifyBetween sticky tabletHide sm padding className="w-64 h-dvh">
+      <Col tag="aside" primary noShrink justifyBetween sticky tabletHide sm padding hDvh className="w-64">
         <Col lg>
           <Row sm paddingX justifyBetween>
             <Col noGap minW0>

@@ -21,7 +21,7 @@ export function SuggestedPrompts() {
   const toggle = (s: string) => setOn((list) => (list.includes(s) ? list.filter((x) => x !== s) : [...list, s]));
 
   return (
-    <Section tag="main" justifyCenter className="min-h-dvh">
+    <Section tag="main" justifyCenter minHDvh>
       <Container>
         <Col xl wFull className="max-w-3xl">
           <Col itemsCenter>

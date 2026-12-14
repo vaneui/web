@@ -65,9 +65,9 @@ export function AppearanceSettings(props: CardProps) {
           {accents.map((a) => (
             // The swatch is the label: its radio is hidden but keeps the keyboard, and the outline shows checked and focus (py-1 on the row gives it room)
             <Col key={a.value} tag="label" noGap pill noShrink
-                 className="size-8 cursor-pointer outline-offset-2 has-checked:outline-2 has-checked:outline-current has-focus-visible:outline-2 has-focus-visible:outline-current"
+                 cursorPointer className="size-8 outline-offset-2 has-checked:outline-2 has-checked:outline-current has-focus-visible:outline-2 has-focus-visible:outline-current"
                  style={{ background: a.value, color: a.value }}>
-              <Radio name="accent" value={a.value} checked={accent === a.value} onChange={() => setAccent(a.value)} className="sr-only" />
+              <Radio name="accent" value={a.value} checked={accent === a.value} onChange={() => setAccent(a.value)} srOnly />
               <Text tag="span" srOnly>{a.label}</Text>
             </Col>
           ))}

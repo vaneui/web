@@ -15,7 +15,7 @@ const readers = ["maya-okafor", "jonas-lindqvist", "hannah-weiss", "ravi-menon",
 
 export function SignUp() {
   return (
-    <Section tag="main" justifyCenter lg className="min-h-dvh">
+    <Section tag="main" justifyCenter lg minHDvh>
       <Container itemsStretch>
         <Row xl tabletStack>
           {/* Why sign up: what the trial gives, and who uses it */}

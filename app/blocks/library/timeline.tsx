@@ -52,7 +52,7 @@ export function Timeline() {
                   <Col noGap itemsCenter noShrink>
                     {/* The dot sits on the line; the current milestone is filled */}
                     <Col noGap noShrink pill accent filled={m.now} border strongBorder className="size-3.5 mt-1" />
-                    {last ? null : <Divider vertical className="flex-1 my-1" />}
+                    {last ? null : <Divider vertical flex1 className="my-1" />}
                   </Col>
                   <Col sm flex1 minW0 marginB={!last}>
                     <Row sm flexWrap>

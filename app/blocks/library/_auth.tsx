@@ -5,7 +5,7 @@ import { Logo, Svg } from "./_shared";
 /** The frame of a one-step auth page: logo on top, one card in the middle, the small print at the bottom */
 export function AuthFrame({ children }: { children: ReactNode }) {
   return (
-    <Section tag="main" lg itemsCenter justifyBetween className="min-h-dvh">
+    <Section tag="main" lg itemsCenter justifyBetween minHDvh>
       <Row sm>
         <Logo />
         <Text lg fontSemibold>Fieldnote</Text>

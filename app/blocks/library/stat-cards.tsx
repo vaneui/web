@@ -10,7 +10,7 @@ import { StatTrendCard } from "./stat-trend";
 
 export function StatCards() {
   return (
-    <Col noGap secondary className="min-h-dvh">
+    <Col noGap secondary minHDvh>
       <Stack lg flexNoWrap primary transparent tabularNums>
         <Row justifyBetween itemsEnd flexWrap>
           <Col xs noGap>
