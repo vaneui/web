@@ -1,6 +1,11 @@
 import { Button, Card, Checkbox, Col, Row, Switch, Table, Tbody, Td, Text, Th, Thead, Title, Tr, type CardProps } from "@vaneui/ui";
 
-const channels = ["Email", "Team chat", "In app"] as const;
+// Short column heads keep the three checkbox columns narrow enough for a phone
+const channels = [
+  { label: "Email", name: "email" },
+  { label: "Chat", name: "team chat" },
+  { label: "App", name: "in-app notice" },
+] as const;
 
 // For each event, which channels start checked: email, team chat, in app
 const events: { id: string; name: string; text: string; on: [boolean, boolean, boolean] }[] = [
@@ -20,25 +25,26 @@ export function NotificationMatrix(props: CardProps) {
         <Text sm secondary>Pick where each alert reaches you. Team chat posts go to the channel set in Integrations.</Text>
       </Col>
 
-      <Col noGap overflowXAuto>
+      {/* In a card narrower than the table, the table scrolls sideways and its edges fade */}
+      <Row noGap overflowXAuto scrollFade>
         <Table alignMiddle>
           <Thead>
             <Tr>
               <Th><Text srOnly>Event</Text></Th>
-              {channels.map((c) => <Th key={c} textCenter><Text xs secondary fontMedium whitespaceNowrap textCenter wFull>{c}</Text></Th>)}
+              {channels.map((c) => <Th key={c.label} textCenter><Text xs secondary fontMedium whitespaceNowrap textCenter wFull>{c.label}</Text></Th>)}
             </Tr>
           </Thead>
           <Tbody>
             {events.map((e) => (
               <Tr key={e.id}>
-                <Th scope="row">
+                <Th scope="row" className="min-w-32">
                   <Text sm fontMedium>{e.name}</Text>
                   <Text xs secondary fontNormal>{e.text}</Text>
                 </Th>
                 {channels.map((c, i) => (
-                  <Td key={c}>
+                  <Td key={c.label}>
                     <Row justifyCenter>
-                      <Checkbox defaultChecked={e.on[i]} aria-label={`${e.name} by ${c.toLowerCase()}`} />
+                      <Checkbox defaultChecked={e.on[i]} aria-label={`${e.name} by ${c.name}`} />
                     </Row>
                   </Td>
                 ))}
@@ -46,7 +52,7 @@ export function NotificationMatrix(props: CardProps) {
             ))}
           </Tbody>
         </Table>
-      </Col>
+      </Row>
 
       <Row justifyBetween>
         <Col noGap minW0>

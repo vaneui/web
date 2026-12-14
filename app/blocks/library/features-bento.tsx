@@ -19,8 +19,8 @@ function Waterfall() {
   const steps = [
     { label: "Start", value: 98.2, base: 0, kind: "total" },
     { label: "New", value: 8.4, base: 98.2, kind: "up" },
-    { label: "Upgrades", value: 4.2, base: 106.6, kind: "up" },
-    { label: "Downgrades", value: 1.8, base: 109, kind: "down" },
+    { label: "Upsell", value: 4.2, base: 106.6, kind: "up" },
+    { label: "Downsell", value: 1.8, base: 109, kind: "down" },
     { label: "Churn", value: 2.3, base: 106.7, kind: "down" },
     { label: "End", value: 104.4, base: 0, kind: "total" },
   ];
@@ -183,7 +183,7 @@ export function FeaturesBento() {
             </Tile>
 
             <Tile title="Connects in ten minutes" text="Read-only access to the tools you already pay for. Nothing to install.">
-              <Grid3 sm className="max-tablet:grid-cols-3">
+              <Grid3 sm className="max-tablet:grid-cols-3 max-mobile:grid-cols-3">
                 {sources.map((s) => (
                   <Col key={s.name} xs itemsCenter>
                     <Card sm itemsCenter justifyCenter padding><Text tag="span" accent inheritSize><Svg size={20}>{s.icon}</Svg></Text></Card>

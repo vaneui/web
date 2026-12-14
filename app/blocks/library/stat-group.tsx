@@ -11,7 +11,7 @@ const today = [
 export function StatGroupCard() {
   return (
     <Card noPadding overflowHidden tabularNums>
-      <Grid4 divided className="max-tablet:grid-cols-2">
+      <Grid4 divided className="grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] max-tablet:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] max-mobile:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
         {today.map((t) => (
           <Col key={t.label} lg padding noGap>
             <Text sm secondary>{t.label} today</Text>

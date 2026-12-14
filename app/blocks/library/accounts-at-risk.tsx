@@ -21,15 +21,15 @@ export function AccountsAtRiskCard() {
       </Row>
       <Col noGap divided borderT>
         {atRisk.map((a) => (
-          <Row key={a.company} sm padding justifyBetween mobileStack itemsStretch>
-            <Row minW0>
+          <Row key={a.company} sm padding justifyBetween flexWrap>
+            <Row minW0 flex1 className="min-w-48">
               <Avatar sm src={face(a.avatar)} name={a.contact} />
               <Col noGap minW0>
                 <Text sm fontMedium truncate>{a.company}</Text>
                 <Text xs tertiary truncate>{a.signal}</Text>
               </Col>
             </Row>
-            <Row noShrink justifyBetween tabularNums>
+            <Row flexWrap tabularNums>
               <Text sm fontMedium textRight className="w-16">{a.mrr}</Text>
               {a.risk === "High" ? <Badge danger dot>High risk</Badge> : <Badge warning dot>Medium</Badge>}
               <Avatar xs src={face(a.owner)} name={a.ownerName} mobileHide />

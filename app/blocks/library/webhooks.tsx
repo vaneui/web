@@ -32,8 +32,8 @@ function Deliveries({ recent, paused }: { recent: string; paused: boolean }) {
 export function Webhooks(props: CardProps) {
   return (
     <Card lg {...props}>
-      <Row justifyBetween itemsStart mobileStack>
-        <Col xs noGap>
+      <Row justifyBetween itemsStart flexWrap>
+        <Col xs noGap flex1 className="min-w-56">
           <Title tag="h2">Webhooks</Title>
           <Text sm secondary>Fieldnote posts each event to these URLs as JSON, signed with your secret.</Text>
         </Col>

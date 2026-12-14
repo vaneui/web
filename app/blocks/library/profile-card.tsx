@@ -32,12 +32,17 @@ export function ProfileCard({
 }: Person & CardProps) {
   return (
     <Card tag="article" noPadding noGap overflowHidden {...props}>
-      <Cover />
+      {/* The status sits on the cover's bottom edge, centred on it, at the body's inset */}
+      <Col noGap relative>
+        <Cover />
+        <Row paddingX justifyEnd pointerEventsNone className="absolute inset-x-0 bottom-0 translate-y-1/2">
+          <Badge dot {...statuses[status].look}>{statuses[status].label}</Badge>
+        </Row>
+      </Col>
       <Col padding>
-        <Row justifyBetween itemsEnd className="-mt-12">
+        <Row className="-mt-12">
           <Avatar xl src={face("ana-diaz")} name={name} alt=""
                   style={{ boxShadow: `0 0 0 4px ${SURFACE}` }} />
-          <Badge dot {...statuses[status].look}>{statuses[status].label}</Badge>
         </Row>
         <Col xs noGap>
           <Title tag="h2" lg>{name}</Title>

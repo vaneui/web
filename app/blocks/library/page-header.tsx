@@ -12,7 +12,7 @@ export function PageHeader({ current = "/customers/halcyon-labs" }: { current?: 
             <Card>
               <Text sm secondary>Recurring revenue</Text>
               <Title tag="p" xl>$4,800</Title>
-              <Row xs><Badge success>+$600</Badge><Text xs tertiary>since the upgrade in Oct</Text></Row>
+              <Row xs flexWrap><Badge success>+$600</Badge><Text xs tertiary className="flex-1 min-w-28">since the upgrade in Oct</Text></Row>
             </Card>
             <Card>
               <Text sm secondary>Seats in use</Text>
@@ -22,7 +22,7 @@ export function PageHeader({ current = "/customers/halcyon-labs" }: { current?: 
             <Card>
               <Text sm secondary>Health score</Text>
               <Title tag="p" xl>92</Title>
-              <Row xs><Badge success dot>Healthy</Badge><Text xs tertiary>up 4 this month</Text></Row>
+              <Row xs flexWrap><Badge success dot>Healthy</Badge><Text xs tertiary className="flex-1 min-w-20">up 4 this month</Text></Row>
             </Card>
             <Card>
               <Text sm secondary>Renews</Text>

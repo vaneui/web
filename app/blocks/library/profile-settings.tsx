@@ -9,17 +9,17 @@ export function ProfileSettingsCard() {
         <Title tag="h2">Profile</Title>
         <Text secondary>How you appear on shared reports and comments.</Text>
       </Col>
-      <Row lg mobileStack className="max-mobile:items-start">
+      <Row lg flexWrap>
         <Avatar xl src={face("ana-diaz")} name="Ana Diaz" />
-        <Col sm>
-          <Row sm>
+        <Col sm flex1 className="min-w-48">
+          <Row sm flexWrap>
             <Button secondary type="button">Upload a photo</Button>
             <Button ghost secondary type="button">Remove</Button>
           </Row>
           <Text xs tertiary>A square PNG or JPG, at least 256px.</Text>
         </Col>
       </Row>
-      <Grid2>
+      <Grid2 className="grid-cols-[repeat(auto-fit,minmax(max(10rem,40%),1fr))] max-tablet:grid-cols-[repeat(auto-fit,minmax(max(10rem,40%),1fr))] max-mobile:grid-cols-[repeat(auto-fit,minmax(max(10rem,40%),1fr))]">
         <Field type="text" label="First name" name="firstName" autoComplete="given-name" defaultValue="Ana" />
         <Field type="text" label="Last name" name="lastName" autoComplete="family-name" defaultValue="Diaz" />
         <Field type="email" label="Email" name="email" autoComplete="email" defaultValue="ana@fieldnote.app" description="We send alerts and the weekly summary here." />

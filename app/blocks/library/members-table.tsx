@@ -33,7 +33,7 @@ export function MembersTable() {
             <Tr>
               <Th secondary fontMedium>Member</Th>
               <Th secondary fontMedium>Role</Th>
-              <Th secondary fontMedium>Two-step</Th>
+              <Th secondary fontMedium><Text tag="span" inheritSize inheritColor whitespaceNowrap>Two-step</Text></Th>
               <Th secondary fontMedium>Last active</Th>
               <Th className="w-12"><Text srOnly>Actions</Text></Th>
             </Tr>

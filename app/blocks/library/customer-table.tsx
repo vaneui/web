@@ -28,7 +28,7 @@ export function CustomerTable() {
           <Title>New and upgraded customers</Title>
           <Text sm secondary>Accounts that joined or changed plan in the last 7 days</Text>
         </Col>
-        <Row sm>
+        <Row sm flexWrap>
           <Input aria-label="Search customers" placeholder="Search customers" startSection={<SearchIcon />} className="w-56" mobileHide />
           <Button secondary>View all</Button>
         </Row>

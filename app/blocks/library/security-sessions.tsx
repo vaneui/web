@@ -27,8 +27,8 @@ export function SecuritySessions(props: CardProps) {
         <Text sm secondary>How you sign in, and where you are signed in now.</Text>
       </Col>
 
-      <Row itemsStart mobileStack>
-        <Row itemsStart flex1 minW0>
+      <Row itemsStart flexWrap>
+        <Row itemsStart flex1 minW0 className="min-w-56">
           <Col success rounded itemsCenter justifyCenter noShrink className="size-10"><ShieldIcon /></Col>
           <Col xs minW0>
             <Row xs flexWrap>
