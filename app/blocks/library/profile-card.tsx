@@ -35,7 +35,7 @@ export function ProfileCard({
       {/* The status sits on the cover's bottom edge, centred on it, at the body's inset */}
       <Col noGap relative>
         <Cover />
-        <Row paddingX justifyEnd pointerEventsNone className="absolute inset-x-0 bottom-0 translate-y-1/2">
+        <Row paddingX justifyEnd pointerEventsNone absolute className="inset-x-0 bottom-0 translate-y-1/2">
           <Badge dot {...statuses[status].look}>{statuses[status].label}</Badge>
         </Row>
       </Col>
