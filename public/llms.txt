@@ -177,9 +177,14 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Form With Sections block](https://vaneui.com/blocks/form-sections): A long report form in four titled sections: details, data with option cards, schedule and sharing, ending in a save bar that stays in view.
 - [Profile Settings Card block](https://vaneui.com/blocks/profile-settings): A profile form in a card: photo upload, first and last name, email, role, time zone, currency, an about field, and save and cancel.
 - [Email Alerts Card block](https://vaneui.com/blocks/email-alerts): A switch for each email alert, with a title and one line on when it is sent, in rows divided by thin lines.
+- [Notification Matrix block](https://vaneui.com/blocks/notification-matrix): Notification settings as a grid: a row per event, a checkbox per channel (email, team chat, in app) and a switch to pause at weekends.
+- [Appearance Settings block](https://vaneui.com/blocks/appearance-settings): Theme cards that preview light and dark, accent swatches that recolor the card through one seed color, density and number format.
 - [Delete Account Card block](https://vaneui.com/blocks/delete-account): A danger zone card in the danger tint: what deleting the account does to your reports, and the filled delete button.
+- [Security and Sessions block](https://vaneui.com/blocks/security-sessions): Account security: two-step sign-in status with backup codes, then every signed-in device with a sign-out button for each.
 - [Invite People Card block](https://vaneui.com/blocks/invite-people): An invite form in one row: email addresses with a mail icon, a role picker as wide as its value and a send button.
 - [Pending Invites Card block](https://vaneui.com/blocks/pending-invites): Invites waiting for an answer, each with its email, a role badge, who sent it and when it expires, and buttons to resend or revoke.
+- [API Keys block](https://vaneui.com/blocks/api-keys): API keys in a settings card: name, access, masked key and last use, a menu to roll or revoke, and a new key shown once to copy.
+- [Webhooks block](https://vaneui.com/blocks/webhooks): Webhook endpoints: the URL, the events it gets, a health badge and a bar for each of the last 24 deliveries, with actions in a menu.
 - [Field Add-Ons block](https://vaneui.com/blocks/field-addons): Alert and API settings: a percent, a price with its unit, a Slack channel, a key with show and copy, beside a live preview of the alert.
 - [Slack Alert Preview Card block](https://vaneui.com/blocks/slack-alert): How a revenue alert reads in a Slack channel: the app message, the drop with a mini chart, and buttons to open it or mute it.
 - [Profile Form block](https://vaneui.com/blocks/profile): A profile form with photo, title, team, location, bio and status, beside a live preview of the profile card teammates see.
@@ -217,6 +222,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Cohort Heatmap Card block](https://vaneui.com/blocks/cohort-heatmap): Retention by monthly cohort as a heatmap table: each cell is the share still paying, in a stronger accent the higher it is.
 - [Churn Reasons Card block](https://vaneui.com/blocks/churn-reasons): Why customers leave, from exit surveys: five reasons, each with its share and a bar behind it, and a button to read the answers.
 - [Customer Table block](https://vaneui.com/blocks/customer-table): New and upgraded customers in a table card: search, row selection, avatars, plan, status badges, MRR, seat usage bars and actions.
+- [Details Panel block](https://vaneui.com/blocks/details-panel): A customer's details as a description list: plan, MRR, dates, owner, health and tags, under the name and status badge.
 - [Accounts at Risk Card block](https://vaneui.com/blocks/accounts-at-risk): A list card of accounts at risk: avatar, company and the signal behind it, MRR, a risk badge, the owner and a playbook button.
 - [Open Tasks block](https://vaneui.com/blocks/open-tasks): This week's accounts to call as a checklist: why each one, the due day and owner, with a count and bar that follow the checks.
 - [Lost Accounts Table Card block](https://vaneui.com/blocks/lost-accounts): A small table card of the accounts behind a drop: the account, the MRR it took with it and the reason it gave when it cancelled.
@@ -225,6 +231,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Invoice Card block](https://vaneui.com/blocks/invoice-card): One invoice: sender and customer, line items in a table, VAT and the total, a Paid badge and buttons to download or send it.
 - [Members Table block](https://vaneui.com/blocks/members-table): Team members in a table card: a role filter and search, avatars with a You badge, a role picker, two-step status and an actions menu.
 - [Activity Timeline Card block](https://vaneui.com/blocks/activity-timeline): A comment box over a timeline grouped by day: avatars and event icons on a line, a quoted comment, a plan change and a failed payment.
+- [Audit Log block](https://vaneui.com/blocks/audit-log): A workspace audit log: search, a kind filter and export over a table of who did what, to what, when and where, with pages.
 - [Report Card block](https://vaneui.com/blocks/report-card): A saved report as a link card: a small chart preview on a tinted band, the title, a one-line note, a pinned badge and the owner.
 - [Notification List Card block](https://vaneui.com/blocks/notification-list): Notifications in one card: avatars and tinted event icons, a quoted comment, the time and an unread dot in the accent.
 - [Reply Box block](https://vaneui.com/blocks/reply-box): A reply box that grows with its text, with buttons to attach a file and insert a saved reply, an internal note and Send.
@@ -238,6 +245,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Spark List Card block](https://vaneui.com/blocks/spark-list): Five metrics in rows, each with its value, a small line of the last eight months and its change, red when the change hurts.
 - [What Moved Card block](https://vaneui.com/blocks/what-moved): Three numbers that changed since the last visit in one divided card, each with its change as a green or red badge with an arrow.
 - [Data Table block](https://vaneui.com/blocks/data-table): A subscriptions table with view tabs, search, filters, row selection with bulk actions, health bars and pagination, as one card per row on a phone.
+- [Kanban Board block](https://vaneui.com/blocks/kanban-board): A renewals board: four stages as columns of account cards with MRR, due date, owner and risk, scrolling sideways on small screens.
 - [Activity Feed block](https://vaneui.com/blocks/activity-feed): A timeline grouped by day with avatars and event icons, a quoted comment, a plan change, a failed payment with actions, and a weekly summary beside it.
 - [Product Grid block](https://vaneui.com/blocks/product-grid): Eight products with photos, sale and new badges, prices, glaze swatches and ratings, under category filters and a sort menu.
 - [Product Card block](https://vaneui.com/blocks/product-card): A shop tile linking to the product: square photo with a sale or new badge, name, price with the old price struck, glazes and rating.

@@ -8,11 +8,14 @@ import { ActivityFeed } from './library/activity-feed';
 import { ActivityTimelineCard } from './library/activity-timeline';
 import { AiChat } from './library/ai-chat';
 import { AnnouncementBar } from './library/announcement-bar';
+import { ApiKeys } from './library/api-keys';
 import { AppHeader } from './library/app-header';
 import { AppShell } from './library/app-shell';
 import { AppSidebar } from './library/app-sidebar';
+import { AppearanceSettings } from './library/appearance-settings';
 import { AreaChartCard } from './library/area-chart';
 import { Article } from './library/article';
+import { AuditLog } from './library/audit-log';
 import { BarChartCard } from './library/bar-chart';
 import { BarListCard } from './library/bar-list';
 import { Billing } from './library/billing';
@@ -37,6 +40,7 @@ import { CustomerTable } from './library/customer-table';
 import { Dashboard } from './library/dashboard';
 import { Subscriptions } from './library/data-table';
 import { DeleteAccountCard } from './library/delete-account';
+import { DetailsPanel } from './library/details-panel';
 import { DonutChartCard } from './library/donut-chart';
 import { EmailAlertsCard } from './library/email-alerts';
 import { EmptyConnect } from './library/empty-connect';
@@ -65,6 +69,7 @@ import { Integrations } from './library/integrations';
 import { InvitePeopleCard } from './library/invite-people';
 import { InvoiceCard } from './library/invoice-card';
 import { InvoicesTable } from './library/invoices-table';
+import { KanbanBoard } from './library/kanban-board';
 import { Landing } from './library/landing';
 import { LineChartCard } from './library/line-chart';
 import { Inbox } from './library/list-detail';
@@ -78,6 +83,7 @@ import { MrrByPlan } from './library/mrr-by-plan';
 import { Navbar } from './library/navbar';
 import { Newsletter } from './library/newsletter';
 import { NotificationListCard } from './library/notification-list';
+import { NotificationMatrix } from './library/notification-matrix';
 import { OnboardingChecklist } from './library/onboarding-checklist';
 import { OpenTasks } from './library/open-tasks';
 import { OrderReview } from './library/order-review';
@@ -104,6 +110,7 @@ import { ReplyBox } from './library/reply-box';
 import { ReportCard } from './library/report-card';
 import { RevenueChartCard } from './library/revenue-chart';
 import { RevenueDashboard } from './library/revenue-dashboard';
+import { SecuritySessions } from './library/security-sessions';
 import { SettingsPage } from './library/settings';
 import { SettingsNav } from './library/settings-nav';
 import { SetupChecklist } from './library/setup-checklist';
@@ -137,6 +144,7 @@ import { TestimonialWall } from './library/testimonial-wall';
 import { Timeline } from './library/timeline';
 import { TrialEnds } from './library/trial-ends';
 import { UsageLimit } from './library/usage-limit';
+import { Webhooks } from './library/webhooks';
 import { WeekSummaryCard } from './library/week-summary';
 import { WhatMoved } from './library/what-moved';
 import { WorkspaceSidebar } from './library/workspace-sidebar';
@@ -198,9 +206,14 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'form-sections': () => <FormSections/>,
   'profile-settings': () => <ProfileSettingsCard/>,
   'email-alerts': () => <EmailAlertsCard/>,
+  'notification-matrix': () => <NotificationMatrix/>,
+  'appearance-settings': () => <AppearanceSettings/>,
   'delete-account': () => <DeleteAccountCard/>,
+  'security-sessions': () => <SecuritySessions/>,
   'invite-people': () => <InvitePeopleCard/>,
   'pending-invites': () => <PendingInvitesCard/>,
+  'api-keys': () => <ApiKeys/>,
+  'webhooks': () => <Webhooks/>,
   'field-addons': () => <FieldAddons/>,
   'slack-alert': () => <SlackAlert/>,
   'profile': () => <Profile/>,
@@ -247,7 +260,9 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'cohort-heatmap': () => <CohortHeatmapCard/>,
   'churn-reasons': () => <ChurnReasonsCard/>,
   'data-table': () => <Subscriptions/>,
+  'kanban-board': () => <KanbanBoard/>,
   'customer-table': () => <CustomerTable/>,
+  'details-panel': () => <DetailsPanel/>,
   'accounts-at-risk': () => <AccountsAtRiskCard/>,
   'open-tasks': () => <OpenTasks/>,
   'lost-accounts': () => <LostAccounts/>,
@@ -256,6 +271,7 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'invoice-card': () => <InvoiceCard/>,
   'members-table': () => <MembersTable/>,
   'activity-timeline': () => <ActivityTimelineCard/>,
+  'audit-log': () => <AuditLog/>,
   'report-card': () => <ReportCard/>,
   'notification-list': () => <NotificationListCard/>,
   'reply-box': () => <ReplyBox/>,
