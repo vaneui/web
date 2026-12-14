@@ -68,6 +68,7 @@ export default async function BlockPage({ params }: BlockPageProps) {
   const source = await fs.readFile(path.join(process.cwd(), 'app/blocks/.generated', `${block.slug}.tsx`), 'utf8');
   const handler = source.match(EVENT_HANDLER)?.[0].trim().replace(/=\{$/, '');
   const usesCharts = source.includes('from "@vaneui/charts"');
+  const usesMd = source.includes('from "@vaneui/md"');
 
   // Previous and next among the blocks of the same kind
   const sameKind = BLOCKS.filter(b => b.kind === block.kind);
@@ -109,6 +110,8 @@ export default async function BlockPage({ params }: BlockPageProps) {
               set up as in the <InlineLink href="/docs/getting-started/installation">installation guide</InlineLink>.
               {usesCharts && <> Its charts come from <Code>@vaneui/charts</Code>: install it and import{' '}
                 <Code>@vaneui/charts/css</Code> next to the VaneUI stylesheet.</>}
+              {usesMd && <> Its Markdown is rendered by <Code>@vaneui/md</Code>: install it and import{' '}
+                <Code>@vaneui/md/styles</Code> next to the VaneUI stylesheet.</>}
               {handler && <> It passes an <Code>{handler}</Code> handler, so in the Next.js App Router add{' '}
                 <Code>&quot;use client&quot;</Code> at the top of its file.</>}
             </Text>

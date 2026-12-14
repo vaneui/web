@@ -11,19 +11,24 @@ import { AppHeader } from './library/app-header';
 import { AppShell } from './library/app-shell';
 import { AppSidebar } from './library/app-sidebar';
 import { AreaChartCard } from './library/area-chart';
+import { Article } from './library/article';
 import { BarChartCard } from './library/bar-chart';
 import { BarListCard } from './library/bar-list';
 import { Billing } from './library/billing';
 import { BlogGrid } from './library/blog-grid';
 import { BlogPost } from './library/blog-post';
 import { BookCall } from './library/book-call';
+import { Careers } from './library/careers';
 import { Cart } from './library/cart';
 import { CartSummary } from './library/cart-summary';
+import { Changelog } from './library/changelog';
 import { ChatThread } from './library/chat-thread';
 import { Checkout } from './library/checkout';
 import { ChurnReasonsCard } from './library/churn-reasons';
 import { CodeWindow } from './library/code-window';
 import { CohortHeatmapCard } from './library/cohort-heatmap';
+import { Contact } from './library/contact';
+import { ContactForm } from './library/contact-form';
 import { ConversationList } from './library/conversation-list';
 import { CookieConsent } from './library/cookie';
 import { CtaBand } from './library/cta-band';
@@ -52,6 +57,8 @@ import { HeroCentered } from './library/hero-centered';
 import { HeroSplit } from './library/hero-split';
 import { IconRail } from './library/icon-rail';
 import { Install } from './library/install';
+import { IntegrationCard } from './library/integration-card';
+import { Integrations } from './library/integrations';
 import { InvitePeopleCard } from './library/invite-people';
 import { InvoicesTable } from './library/invoices-table';
 import { Landing } from './library/landing';
@@ -70,6 +77,7 @@ import { NotificationListCard } from './library/notification-list';
 import { OnboardingChecklist } from './library/onboarding-checklist';
 import { OrderReview } from './library/order-review';
 import { PageHeader } from './library/page-header';
+import { PageIntro } from './library/page-intro';
 import { PaymentMethodCard } from './library/payment-method';
 import { PendingInvitesCard } from './library/pending-invites';
 import { PlanBreakdownCard } from './library/plan-breakdown';
@@ -115,6 +123,8 @@ import { StatTrendCard } from './library/stat-trend';
 import { StatsBand } from './library/stats-band';
 import { StatusTrackerCard } from './library/status-tracker';
 import { SuggestedPrompts } from './library/suggested-prompts';
+import { TeamGrid } from './library/team-grid';
+import { TeamMember } from './library/team-member';
 import { TeamMembers } from './library/team-members';
 import { Testimonial } from './library/testimonial';
 import { WeekSummaryCard } from './library/week-summary';
@@ -128,22 +138,32 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'record-header': () => <RecordHeader/>,
   'hero-centered': () => <HeroCentered/>,
   'hero-split': () => <HeroSplit/>,
+  'page-intro': () => <PageIntro/>,
   'logo-cloud': () => <LogoCloud/>,
   'features-grid': () => <FeaturesGrid/>,
   'features-bento': () => <FeaturesBento/>,
+  'integrations': () => <Integrations/>,
+  'integration-card': () => <IntegrationCard/>,
   'stats-band': () => <StatsBand/>,
   'testimonial': () => <Testimonial/>,
+  'team-grid': () => <TeamGrid/>,
+  'team-member': () => <TeamMember/>,
+  'careers': () => <Careers/>,
   'pricing': () => <Pricing/>,
   'pricing-plan': () => <PricingPlan/>,
   'pricing-toggle': () => <PricingToggle/>,
   'faq': () => <Faq/>,
+  'contact': () => <Contact/>,
+  'contact-form': () => <ContactForm/>,
   'install': () => <Install/>,
   'code-window': () => <CodeWindow/>,
+  'changelog': () => <Changelog/>,
   'newsletter': () => <Newsletter/>,
   'cta-band': () => <CtaBand/>,
   'blog-grid': () => <BlogGrid/>,
   'featured-post': () => <FeaturedPost/>,
   'blog-post': () => <BlogPost/>,
+  'article': () => <Article/>,
   'footer': () => <Footer/>,
   'sign-in': () => <SignIn/>,
   'sign-up': () => <SignUp/>,

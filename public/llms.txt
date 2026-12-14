@@ -128,22 +128,32 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Record Header block](https://vaneui.com/blocks/record-header): A customer record's header: breadcrumb, logo tile, name with status and plan badges, details, actions and tabs with counts.
 - [Centered Hero block](https://vaneui.com/blocks/hero-centered): A news badge, a large headline, two buttons and a rating over a framed product screenshot that swaps with the light or dark theme.
 - [Split Hero block](https://vaneui.com/blocks/hero-split): A headline, an email signup and three perks beside a revenue chart card with a churn alert and a retention card floating over its corners.
+- [Page Intro block](https://vaneui.com/blocks/page-intro): The top of an inner page such as About: breadcrumb, a large title, a standfirst and four facts under a rule.
 - [Logo Cloud block](https://vaneui.com/blocks/logo-cloud): One line about who uses the product over six customer logos, each a one-color mark in its own type style, in cells divided by thin lines.
 - [Feature Grid block](https://vaneui.com/blocks/features-grid): A heading and a docs button over six features, each with a tinted icon, a title and two lines, in cells divided by thin lines.
 - [Bento Feature Grid block](https://vaneui.com/blocks/features-bento): Tiles that show each feature as product UI: a revenue waterfall, churn alerts, a cohort grid, a forecast, data sources, segments and a board pack.
+- [Integrations block](https://vaneui.com/blocks/integrations): An integrations directory: category chips and a search over a grid of integration cards, each with a connect switch.
+- [Integration Card block](https://vaneui.com/blocks/integration-card): One integration: a lettered mark in its own color, name and kind, what it brings in, the last sync and a switch to connect it.
 - [Stats Band block](https://vaneui.com/blocks/stats-band): A heading and a button over four large numbers, each with a label and one line of context, in cells divided by thin lines.
 - [Testimonial block](https://vaneui.com/blocks/testimonial): A large featured quote with the company logo and two results, next to five shorter quotes, each with the person's avatar, name and role.
+- [Team Grid block](https://vaneui.com/blocks/team-grid): The people behind the product: eight team cards in a grid and a hiring card with the rest of the team as an avatar group.
+- [Team Member Card block](https://vaneui.com/blocks/team-member): One person on the team: large photo, name, role in the accent, a line about their work, their city and links to email and profile.
+- [Careers block](https://vaneui.com/blocks/careers): Open roles grouped by team, with a team filter showing counts, the place, contract and pay range of each role, and new roles marked.
 - [Pricing block](https://vaneui.com/blocks/pricing): Three plans with the price first and a check list each, the popular plan in the accent color, an Enterprise row with a contact and what every plan includes.
 - [Pricing Plan Card block](https://vaneui.com/blocks/pricing-plan): One plan: name, monthly price, who it is for, the trial button and what it includes, with an accent tint and badge for the popular plan.
 - [Pricing With Billing Switch block](https://vaneui.com/blocks/pricing-toggle): A monthly and yearly switch over a plan comparison table: prices, yearly totals and buttons in the header, then features grouped by area with checks.
 - [FAQ block](https://vaneui.com/blocks/faq): A heading with a support contact card beside six questions in an accordion, the first one open and one open at a time.
+- [Contact block](https://vaneui.com/blocks/contact): A contact page body: sales, support and press addresses with what each is for, the office and its hours, and a sales form beside them.
+- [Contact Form Card block](https://vaneui.com/blocks/contact-form): A sales contact form: name, work email, company, a revenue band and a message. Sending it shows a thank-you with the reply address.
 - [Install Section block](https://vaneui.com/blocks/install): Three numbered steps and guide links beside a dark code window with a language switch, a copy button and a live event status.
 - [Code Window Card block](https://vaneui.com/blocks/code-window): A dark code sample with a Node.js, Python and cURL switch, the install line, a copy button and a live status badge.
+- [Changelog block](https://vaneui.com/blocks/changelog): A product changelog: each release with its date and version on the side, a summary, and its changes marked New, Improved or Fixed.
 - [Newsletter Signup block](https://vaneui.com/blocks/newsletter): A newsletter card with a signup form and the readers' avatars beside a list of recent issues with dates and reading times.
 - [Call to Action block](https://vaneui.com/blocks/cta-band): A dark band with a headline, one line and two buttons beside a corner of the product's dark dashboard, the same in light and dark mode.
 - [Blog Grid block](https://vaneui.com/blocks/blog-grid): Topic filters, a featured post with a large cover and three post cards, each with a chart cover, a topic, an excerpt, the author and reading time.
 - [Featured Post Card block](https://vaneui.com/blocks/featured-post): The lead story of a blog: a wide cover beside the topic, title, excerpt and author line, with the title as the link.
 - [Blog Post Card block](https://vaneui.com/blocks/blog-post): A post in a blog grid: 16:9 cover, topic badge, title link, excerpt and the author with the date and reading time.
+- [Article block](https://vaneui.com/blocks/article): A blog post body: breadcrumb, topic, title, standfirst, author with share buttons, cover, and the post itself written in Markdown.
 - [Footer block](https://vaneui.com/blocks/footer): The brand and a newsletter field beside four link columns, then the copyright, a status badge and social buttons.
 - [Sign-In block](https://vaneui.com/blocks/sign-in): A split sign-in page: Google and GitHub buttons, email and password with Keep me signed in, beside a customer quote over the product screenshot.
 - [Sign-Up block](https://vaneui.com/blocks/sign-up): What the trial gives, three perks and customer avatars, beside a sign-up card with social buttons and a password strength meter.
