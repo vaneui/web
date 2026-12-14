@@ -7,6 +7,7 @@ import { AccountsAtRiskCard } from './library/accounts-at-risk';
 import { ActivityFeed } from './library/activity-feed';
 import { ActivityTimelineCard } from './library/activity-timeline';
 import { AiChat } from './library/ai-chat';
+import { AnnouncementBar } from './library/announcement-bar';
 import { AppHeader } from './library/app-header';
 import { AppShell } from './library/app-shell';
 import { AppSidebar } from './library/app-sidebar';
@@ -44,6 +45,7 @@ import { EmptyReports } from './library/empty-reports';
 import { EmptySearch } from './library/empty-search';
 import { EmptyStates } from './library/empty-states';
 import { Faq } from './library/faq';
+import { FeatureUpsell } from './library/feature-upsell';
 import { FeaturedPost } from './library/featured-post';
 import { FeaturesBento } from './library/features-bento';
 import { FeaturesGrid } from './library/features-grid';
@@ -55,11 +57,13 @@ import { FreeShipping } from './library/free-shipping';
 import { FunnelChartCard } from './library/funnel-chart';
 import { HeroCentered } from './library/hero-centered';
 import { HeroSplit } from './library/hero-split';
+import { HowItWorks } from './library/how-it-works';
 import { IconRail } from './library/icon-rail';
 import { Install } from './library/install';
 import { IntegrationCard } from './library/integration-card';
 import { Integrations } from './library/integrations';
 import { InvitePeopleCard } from './library/invite-people';
+import { InvoiceCard } from './library/invoice-card';
 import { InvoicesTable } from './library/invoices-table';
 import { Landing } from './library/landing';
 import { LineChartCard } from './library/line-chart';
@@ -75,6 +79,7 @@ import { Navbar } from './library/navbar';
 import { Newsletter } from './library/newsletter';
 import { NotificationListCard } from './library/notification-list';
 import { OnboardingChecklist } from './library/onboarding-checklist';
+import { OpenTasks } from './library/open-tasks';
 import { OrderReview } from './library/order-review';
 import { PageHeader } from './library/page-header';
 import { PageIntro } from './library/page-intro';
@@ -93,6 +98,7 @@ import { Profile } from './library/profile';
 import { ProfileCard } from './library/profile-card';
 import { ProfileSettingsCard } from './library/profile-settings';
 import { PromptBox } from './library/prompt-box';
+import { QuoteCard } from './library/quote-card';
 import { RecordHeader } from './library/record-header';
 import { ReplyBox } from './library/reply-box';
 import { ReportCard } from './library/report-card';
@@ -127,6 +133,10 @@ import { TeamGrid } from './library/team-grid';
 import { TeamMember } from './library/team-member';
 import { TeamMembers } from './library/team-members';
 import { Testimonial } from './library/testimonial';
+import { TestimonialWall } from './library/testimonial-wall';
+import { Timeline } from './library/timeline';
+import { TrialEnds } from './library/trial-ends';
+import { UsageLimit } from './library/usage-limit';
 import { WeekSummaryCard } from './library/week-summary';
 import { WhatMoved } from './library/what-moved';
 import { WorkspaceSidebar } from './library/workspace-sidebar';
@@ -134,6 +144,7 @@ import { WorkspaceSidebar } from './library/workspace-sidebar';
 const RENDER: Record<string, () => React.ReactElement> = {
   'landing': () => <Landing/>,
   'navbar': () => <Navbar/>,
+  'announcement-bar': () => <AnnouncementBar/>,
   'app-header': () => <AppHeader/>,
   'record-header': () => <RecordHeader/>,
   'hero-centered': () => <HeroCentered/>,
@@ -142,13 +153,17 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'logo-cloud': () => <LogoCloud/>,
   'features-grid': () => <FeaturesGrid/>,
   'features-bento': () => <FeaturesBento/>,
+  'how-it-works': () => <HowItWorks/>,
   'integrations': () => <Integrations/>,
   'integration-card': () => <IntegrationCard/>,
   'stats-band': () => <StatsBand/>,
   'testimonial': () => <Testimonial/>,
+  'testimonial-wall': () => <TestimonialWall/>,
+  'quote-card': () => <QuoteCard/>,
   'team-grid': () => <TeamGrid/>,
   'team-member': () => <TeamMember/>,
   'careers': () => <Careers/>,
+  'timeline': () => <Timeline/>,
   'pricing': () => <Pricing/>,
   'pricing-plan': () => <PricingPlan/>,
   'pricing-toggle': () => <PricingToggle/>,
@@ -225,15 +240,20 @@ const RENDER: Record<string, () => React.ReactElement> = {
   'forecast-chart': () => <ForecastChartCard/>,
   'plan-breakdown': () => <PlanBreakdownCard/>,
   'plan-usage': () => <PlanUsageCard/>,
+  'trial-ends': () => <TrialEnds/>,
+  'usage-limit': () => <UsageLimit/>,
+  'feature-upsell': () => <FeatureUpsell/>,
   'payment-method': () => <PaymentMethodCard/>,
   'cohort-heatmap': () => <CohortHeatmapCard/>,
   'churn-reasons': () => <ChurnReasonsCard/>,
   'data-table': () => <Subscriptions/>,
   'customer-table': () => <CustomerTable/>,
   'accounts-at-risk': () => <AccountsAtRiskCard/>,
+  'open-tasks': () => <OpenTasks/>,
   'lost-accounts': () => <LostAccounts/>,
   'status-tracker': () => <StatusTrackerCard/>,
   'invoices-table': () => <InvoicesTable/>,
+  'invoice-card': () => <InvoiceCard/>,
   'members-table': () => <MembersTable/>,
   'activity-timeline': () => <ActivityTimelineCard/>,
   'report-card': () => <ReportCard/>,

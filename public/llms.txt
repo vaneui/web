@@ -124,6 +124,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Changelog](https://vaneui.com/docs/reference/changelog.md): Release notes for every @vaneui/ui version: added props and components, changes and fixes in the VaneUI React and Tailwind CSS library, newest first.
 - [Landing Page block](https://vaneui.com/blocks/landing): A whole product page built from the marketing sections: navbar, hero over the product screenshot, logos, features, numbers, quotes, a call to action and footer.
 - [Navbar block](https://vaneui.com/blocks/navbar): An announcement bar over the logo, a product menu with descriptions, page links, search, sign in and a trial button, all in one menu below 1024px.
+- [Announcement Bar block](https://vaneui.com/blocks/announcement-bar): A thin accent bar above the site header: a New badge, one line about what changed, a link to read more and a button that hides it.
 - [App Header block](https://vaneui.com/blocks/app-header): A sticky app header: logo, a workspace menu, search with a shortcut, notifications and an account menu over a row of tabs.
 - [Record Header block](https://vaneui.com/blocks/record-header): A customer record's header: breadcrumb, logo tile, name with status and plan badges, details, actions and tabs with counts.
 - [Centered Hero block](https://vaneui.com/blocks/hero-centered): A news badge, a large headline, two buttons and a rating over a framed product screenshot that swaps with the light or dark theme.
@@ -132,13 +133,17 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Logo Cloud block](https://vaneui.com/blocks/logo-cloud): One line about who uses the product over six customer logos, each a one-color mark in its own type style, in cells divided by thin lines.
 - [Feature Grid block](https://vaneui.com/blocks/features-grid): A heading and a docs button over six features, each with a tinted icon, a title and two lines, in cells divided by thin lines.
 - [Bento Feature Grid block](https://vaneui.com/blocks/features-bento): Tiles that show each feature as product UI: a revenue waterfall, churn alerts, a cohort grid, a forecast, data sources, segments and a board pack.
+- [How It Works block](https://vaneui.com/blocks/how-it-works): Three numbered steps from sign-up to the first result, each over a small live picture of the product: a connect list, an import bar, an email.
 - [Integrations block](https://vaneui.com/blocks/integrations): An integrations directory: category chips and a search over a grid of integration cards, each with a connect switch.
 - [Integration Card block](https://vaneui.com/blocks/integration-card): One integration: a lettered mark in its own color, name and kind, what it brings in, the last sync and a switch to connect it.
 - [Stats Band block](https://vaneui.com/blocks/stats-band): A heading and a button over four large numbers, each with a label and one line of context, in cells divided by thin lines.
 - [Testimonial block](https://vaneui.com/blocks/testimonial): A large featured quote with the company logo and two results, next to five shorter quotes, each with the person's avatar, name and role.
+- [Testimonial Wall block](https://vaneui.com/blocks/testimonial-wall): Nine customer quotes in columns of their own height, each with a star rating and a highlighted phrase, under a title and the average rating.
+- [Quote Card block](https://vaneui.com/blocks/quote-card): One customer quote: a five-star rating, the quote with its key phrase highlighted, and the person with their photo and role.
 - [Team Grid block](https://vaneui.com/blocks/team-grid): The people behind the product: eight team cards in a grid and a hiring card with the rest of the team as an avatar group.
 - [Team Member Card block](https://vaneui.com/blocks/team-member): One person on the team: large photo, name, role in the accent, a line about their work, their city and links to email and profile.
 - [Careers block](https://vaneui.com/blocks/careers): Open roles grouped by team, with a team filter showing counts, the place, contract and pay range of each role, and new roles marked.
+- [Timeline block](https://vaneui.com/blocks/timeline): A company story as a vertical timeline: the date, a dot on the line, what happened and who did it, with the current milestone filled.
 - [Pricing block](https://vaneui.com/blocks/pricing): Three plans with the price first and a check list each, the popular plan in the accent color, an Enterprise row with a contact and what every plan includes.
 - [Pricing Plan Card block](https://vaneui.com/blocks/pricing-plan): One plan: name, monthly price, who it is for, the trial button and what it includes, with an accent tint and badge for the popular plan.
 - [Pricing With Billing Switch block](https://vaneui.com/blocks/pricing-toggle): A monthly and yearly switch over a plan comparison table: prices, yearly totals and buttons in the header, then features grouped by area with checks.
@@ -205,14 +210,19 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Forecast Chart Card block](https://vaneui.com/blocks/forecast-chart): Six months of measured MRR, then a dashed forecast between a high and a low case in a shaded forecast band, and the likely value in June.
 - [Plan Breakdown Card block](https://vaneui.com/blocks/plan-breakdown): Recurring revenue split by plan: the total, one segmented bar in shades of the accent, each plan's amount and share, and a report button.
 - [Plan Usage Card block](https://vaneui.com/blocks/plan-usage): The current plan with its price and renewal date, a usage bar for each limit (amber with a note when one runs low) and plan buttons.
+- [Trial Ends block](https://vaneui.com/blocks/trial-ends): The end of a free trial: days left as a bar, what the team built so far, and a button to choose a plan.
+- [Usage Limit block](https://vaneui.com/blocks/usage-limit): A plan limit about to run out, on a warning tint: the share used, when it runs out at this pace, a bar and the upgrade button.
+- [Feature Upsell block](https://vaneui.com/blocks/feature-upsell): A feature the current plan lacks: a locked preview of it, what it does, three things it brings and the upgrade button with its price.
 - [Payment Method Card block](https://vaneui.com/blocks/payment-method): The card on file drawn as a bank card in a gradient of the accent, with an update button and the billing email, company and VAT number.
 - [Cohort Heatmap Card block](https://vaneui.com/blocks/cohort-heatmap): Retention by monthly cohort as a heatmap table: each cell is the share still paying, in a stronger accent the higher it is.
 - [Churn Reasons Card block](https://vaneui.com/blocks/churn-reasons): Why customers leave, from exit surveys: five reasons, each with its share and a bar behind it, and a button to read the answers.
 - [Customer Table block](https://vaneui.com/blocks/customer-table): New and upgraded customers in a table card: search, row selection, avatars, plan, status badges, MRR, seat usage bars and actions.
 - [Accounts at Risk Card block](https://vaneui.com/blocks/accounts-at-risk): A list card of accounts at risk: avatar, company and the signal behind it, MRR, a risk badge, the owner and a playbook button.
+- [Open Tasks block](https://vaneui.com/blocks/open-tasks): This week's accounts to call as a checklist: why each one, the due day and owner, with a count and bar that follow the checks.
 - [Lost Accounts Table Card block](https://vaneui.com/blocks/lost-accounts): A small table card of the accounts behind a drop: the account, the MRR it took with it and the reason it gave when it cancelled.
 - [Status Tracker Card block](https://vaneui.com/blocks/status-tracker): Sync status for three data sources as a block per day for 60 days, green, amber or red, with each source's share of days on time.
 - [Invoices Table block](https://vaneui.com/blocks/invoices-table): Invoices in a table card: number, date, description, amount, a paid or refunded badge and a PDF download, with the year's total under it.
+- [Invoice Card block](https://vaneui.com/blocks/invoice-card): One invoice: sender and customer, line items in a table, VAT and the total, a Paid badge and buttons to download or send it.
 - [Members Table block](https://vaneui.com/blocks/members-table): Team members in a table card: a role filter and search, avatars with a You badge, a role picker, two-step status and an actions menu.
 - [Activity Timeline Card block](https://vaneui.com/blocks/activity-timeline): A comment box over a timeline grouped by day: avatars and event icons on a line, a quoted comment, a plan change and a failed payment.
 - [Report Card block](https://vaneui.com/blocks/report-card): A saved report as a link card: a small chart preview on a tinted band, the title, a one-line note, a pinned badge and the owner.
