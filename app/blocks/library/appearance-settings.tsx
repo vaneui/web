@@ -4,7 +4,7 @@ import { Button, Card, Col, Grid2, Grid3, Label, Radio, Row, SegmentedControl, S
 const themes = [
   { value: "light", label: "Light" },
   { value: "dark", label: "Dark" },
-  { value: "system", label: "System" },
+  { value: "system", label: "Auto" },
 ];
 
 // Each swatch sets --seed-accent on the card, so the whole accent palette follows it
@@ -42,7 +42,7 @@ export function AppearanceSettings(props: CardProps) {
 
       <Col tag="fieldset" sm className="min-w-0">
         <Text tag="legend" sm fontMedium marginB>Theme</Text>
-        <Grid3 sm className="grid-cols-[repeat(auto-fit,minmax(5rem,1fr))] max-tablet:grid-cols-[repeat(auto-fit,minmax(5rem,1fr))] max-mobile:grid-cols-[repeat(auto-fit,minmax(5rem,1fr))]">
+        <Grid3 sm className="grid-cols-[repeat(auto-fit,minmax(4.5rem,1fr))] max-tablet:grid-cols-[repeat(auto-fit,minmax(4.5rem,1fr))] max-mobile:grid-cols-[repeat(auto-fit,minmax(4.5rem,1fr))]">
           {themes.map((t) => (
             <Card key={t.value} tag="label" sm noPadding noGap overflowHidden cursorPointer
                   className="has-checked:outline-2 has-checked:-outline-offset-1 has-checked:outline-(--seed-accent)">
