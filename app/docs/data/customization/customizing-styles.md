@@ -167,7 +167,7 @@ Good uses of `className`:
 
 ```tsx
 {/* Custom width/height */}
-<Card className="w-full max-w-md">Fixed-width card</Card>
+<Card wFull className="max-w-md">Fixed-width card</Card>
 
 {/* Stacking order: the sticky prop already pins the row to the top edge */}
 <Row sticky className="z-10">Sticky header</Row>
@@ -180,8 +180,8 @@ Good uses of `className`:
   Gradient card
 </Card>
 
-{/* Aspect ratio */}
-<Img className="aspect-video" src="/banner.jpg" alt="Banner" />
+{/* An aspect ratio with no prop (aspectSquare and aspectVideo cover 1:1 and 16:9) */}
+<Img className="aspect-[4/3]" src="/banner.jpg" alt="Banner" />
 ```
 
 ## className pitfalls to avoid

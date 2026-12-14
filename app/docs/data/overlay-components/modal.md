@@ -25,7 +25,7 @@ return (
         <Text>Are you sure?</Text>
         <Row justifyEnd>
           <Button onClick={() => setOpen(false)}>Cancel</Button>
-          <Button primary filled onClick={() => setOpen(false)}>Confirm</Button>
+          <Button filled onClick={() => setOpen(false)}>Confirm</Button>
         </Row>
       </Stack>
     </Modal>
@@ -62,16 +62,16 @@ return (
         <ModalCloseButton />
       </ModalHeader>
       <ModalBody>
-        <Stack>
+        <Col>
           <Label>Name</Label>
           <Input placeholder="Enter your name" />
           <Label>Email</Label>
           <Input placeholder="Enter your email" />
-        </Stack>
+        </Col>
       </ModalBody>
       <ModalFooter>
-        <Button sm onClick={() => setOpen(false)}>Cancel</Button>
-        <Button sm primary filled onClick={() => setOpen(false)}>Save</Button>
+        <Button onClick={() => setOpen(false)}>Cancel</Button>
+        <Button filled onClick={() => setOpen(false)}>Save</Button>
       </ModalFooter>
     </Modal>
   </>
@@ -97,7 +97,7 @@ return (
         <Input placeholder="Project name" />
       </ModalBody>
       <ModalFooter>
-        <ModalCloseButton secondary>Cancel</ModalCloseButton>
+        <ModalCloseButton>Cancel</ModalCloseButton>
         <Button filled onClick={() => setOpen(false)}>Save</Button>
       </ModalFooter>
     </Modal>
@@ -131,8 +131,8 @@ return (
       title="Quick Confirmation"
       footer={
         <Row justifyEnd>
-          <Button sm onClick={() => setOpen(false)}>Cancel</Button>
-          <Button sm primary filled onClick={() => setOpen(false)}>Confirm</Button>
+          <Button onClick={() => setOpen(false)}>Cancel</Button>
+          <Button filled onClick={() => setOpen(false)}>Confirm</Button>
         </Row>
       }
     >
@@ -159,8 +159,8 @@ return (
       title="Delete account?"
       footer={
         <Row justifyEnd>
-          <Button sm onClick={() => setOpen(false)}>Cancel</Button>
-          <Button sm danger filled onClick={() => setOpen(false)}>Delete</Button>
+          <Button onClick={() => setOpen(false)}>Cancel</Button>
+          <Button danger filled onClick={() => setOpen(false)}>Delete</Button>
         </Row>
       }
     >
@@ -188,8 +188,8 @@ return (
       title="Edit Profile"
       footer={
         <Row justifyEnd>
-          <Button sm onClick={() => setOpen(false)}>Cancel</Button>
-          <Button sm primary filled onClick={() => setOpen(false)}>Save</Button>
+          <Button onClick={() => setOpen(false)}>Cancel</Button>
+          <Button filled onClick={() => setOpen(false)}>Save</Button>
         </Row>
       }
     >
