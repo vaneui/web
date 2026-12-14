@@ -44,7 +44,7 @@ export function RecordHeader({ current = "/customers/halcyon-labs" }: { current?
           <Row justifyBetween itemsStart tabletStack>
             <Row lg itemsStart minW0>
               <Card sm noShrink itemsCenter justifyCenter className="size-16"><HalcyonMark /></Card>
-              <Col sm noGap minW0>
+              <Col xs minW0>
                 <Row sm flexWrap>
                   <Title tag="h1" xl>Halcyon Labs</Title>
                   <Badge success dot>Active</Badge>
@@ -66,7 +66,7 @@ export function RecordHeader({ current = "/customers/halcyon-labs" }: { current?
             </Row>
             <Row sm noShrink>
               <Button secondary><Svg size={15}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Svg> Email Maya</Button>
-              <Button filled><Svg size={15}><path d="M12 5v14M5 12h14" /></Svg> <Text tag="span" inheritSize mobileHide>Create</Text> invoice</Button>
+              <Button filled><Svg size={15}><path d="M12 5v14M5 12h14" /></Svg> Create invoice</Button>
               <Menu trigger={<IconButton secondary aria-label="More actions"><Svg><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></Svg></IconButton>}>
                 <MenuItem>Add a note</MenuItem>
                 <MenuItem>Export to CSV</MenuItem>

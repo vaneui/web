@@ -19,7 +19,7 @@ export function PendingInvitesCard() {
           <Row key={inv.email} justifyBetween paddingY mobileStack className="max-mobile:items-start">
             <Row minW0>
               <Col secondary noGap noShrink itemsCenter justifyCenter pill className="size-9"><MailIcon /></Col>
-              <Col noGap minW0>
+              <Col xs minW0>
                 <Row xs>
                   <Text sm fontMedium truncate>{inv.email}</Text>
                   <Badge xs>{inv.role}</Badge>

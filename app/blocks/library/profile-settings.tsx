@@ -11,7 +11,7 @@ export function ProfileSettingsCard() {
       </Col>
       <Row lg mobileStack className="max-mobile:items-start">
         <Avatar xl src={face("ana-diaz")} name="Ana Diaz" />
-        <Col sm noGap>
+        <Col sm>
           <Row sm>
             <Button secondary type="button">Upload a photo</Button>
             <Button ghost secondary type="button">Remove</Button>

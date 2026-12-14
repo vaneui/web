@@ -56,7 +56,7 @@ export function SignUpForm(props: CardProps) {
         <Row sm>
           <Progress xs value={score} max={4} aria-label="Password strength"
                     danger={score > 0 && score < 2} warning={score === 2} success={score > 2} />
-          <Text id="password-strength" xs secondary whitespaceNowrap textRight className="w-16">
+          <Text id="password-strength" xs secondary whitespaceNowrap textRight className="w-16 shrink-0">
             {password ? levels[score] : "12+ chars"}
           </Text>
         </Row>

@@ -30,7 +30,7 @@ export function SecuritySessions(props: CardProps) {
       <Row itemsStart mobileStack>
         <Row itemsStart flex1 minW0>
           <Col success rounded itemsCenter justifyCenter noShrink className="size-10"><ShieldIcon /></Col>
-          <Col xs noGap minW0>
+          <Col xs minW0>
             <Row xs flexWrap>
               <Text sm fontMedium>Two-step sign-in</Text>
               <Badge success dot>On</Badge>
@@ -53,7 +53,7 @@ export function SecuritySessions(props: CardProps) {
             <Row tag="li" key={s.id} sm paddingY justifyBetween>
               <Row sm minW0>
                 <Text tag="span" secondary inlineFlex>{s.device === "phone" ? <PhoneIcon /> : <LaptopIcon />}</Text>
-                <Col noGap minW0>
+                <Col xs minW0>
                   <Row xs flexWrap>
                     <Text sm>{s.name}</Text>
                     {s.current ? <Badge success>This device</Badge> : null}
@@ -71,7 +71,7 @@ export function SecuritySessions(props: CardProps) {
       </Col>
 
       <Row>
-        <Button danger ghost disabled={others === 0} onClick={() => setSessions((all) => all.filter((x) => x.current))}>
+        <Button danger disabled={others === 0} onClick={() => setSessions((all) => all.filter((x) => x.current))}>
           Sign out of all other devices
         </Button>
       </Row>

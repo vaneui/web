@@ -41,7 +41,7 @@ export function AppearanceSettings(props: CardProps) {
       </Col>
 
       <Col tag="fieldset" sm className="min-w-0">
-        <Text tag="legend" sm fontMedium>Theme</Text>
+        <Text tag="legend" sm fontMedium marginB>Theme</Text>
         <Grid3 sm className="max-mobile:grid-cols-1">
           {themes.map((t) => (
             <Card key={t.value} tag="label" sm noPadding noGap overflowHidden cursorPointer
@@ -50,7 +50,8 @@ export function AppearanceSettings(props: CardProps) {
                 {t.value === "system" ? <><Window theme="light" /><Window theme="dark" /></> : <Window theme={t.value as "light" | "dark"} />}
               </Row>
               <Row xs padding>
-                <Radio name="theme" value={t.value} defaultChecked={t.value === "system"} />
+                {/* The radio's own box sits at the top of its line: the Col centres it on the label */}
+                <Col><Radio name="theme" value={t.value} defaultChecked={t.value === "system"} /></Col>
                 <Text sm>{t.label}</Text>
               </Row>
             </Card>
@@ -59,10 +60,10 @@ export function AppearanceSettings(props: CardProps) {
       </Col>
 
       <Col tag="fieldset" sm className="min-w-0">
-        <Text tag="legend" sm fontMedium>Accent color</Text>
-        <Row sm flexWrap>
+        <Text tag="legend" sm fontMedium marginB>Accent color</Text>
+        <Row sm flexWrap className="py-1">
           {accents.map((a) => (
-            // The swatch is the label: its radio is hidden but keeps the keyboard, and the outline shows checked and focus
+            // The swatch is the label: its radio is hidden but keeps the keyboard, and the outline shows checked and focus (py-1 on the row gives it room)
             <Col key={a.value} tag="label" noGap pill noShrink
                  className="size-8 cursor-pointer outline-offset-2 has-checked:outline-2 has-checked:outline-current has-focus-visible:outline-2 has-focus-visible:outline-current"
                  style={{ background: a.value, color: a.value }}>

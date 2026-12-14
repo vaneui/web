@@ -51,25 +51,28 @@ export function SetupChecklist({ onDismiss, ...props }: { onDismiss?: () => void
           const isDone = done.includes(t.id);
           const isNext = t === next;
           return (
-            <Row key={t.id} tag="li" itemsStart paddingY borderT>
-              <Row sm itemsStart flex1 minW0>
+            <Row key={t.id} tag="li" sm itemsStart paddingY borderT>
+              {/* A column one title line tall centres the checkbox on the first line */}
+              <Col justifyCenter noShrink className="h-6">
                 <Checkbox id={`task-${t.id}`} checked={isDone} onChange={() => toggle(t.id)} />
-                <Col sm flex1 minW0>
+              </Col>
+              <Col sm flex1 minW0>
+                <Row justifyBetween>
                   <Label md htmlFor={`task-${t.id}`}>
                     <Text tag="span" fontMedium secondary={isDone} lineThrough={isDone}>{t.title}</Text>
                   </Label>
-                  {isNext && <Text sm secondary>{t.text}</Text>}
-                  {isNext && (
-                    <Row sm flexWrap>
-                      <Button href={t.href} filled>{t.action} <ArrowIcon /></Button>
-                      <Text xs tertiary>About {t.minutes} min</Text>
-                    </Row>
-                  )}
-                </Col>
-              </Row>
-              {isDone
-                ? <Badge success>Done</Badge>
-                : !isNext && <Text xs tertiary whitespaceNowrap tabularNums>{t.minutes} min</Text>}
+                  {isDone
+                    ? <Badge success>Done</Badge>
+                    : !isNext && <Text xs tertiary whitespaceNowrap tabularNums>{t.minutes} min</Text>}
+                </Row>
+                {isNext && <Text sm secondary>{t.text}</Text>}
+                {isNext && (
+                  <Row sm flexWrap>
+                    <Button href={t.href} filled>{t.action} <ArrowIcon /></Button>
+                    <Text xs tertiary>About {t.minutes} min</Text>
+                  </Row>
+                )}
+              </Col>
             </Row>
           );
         })}

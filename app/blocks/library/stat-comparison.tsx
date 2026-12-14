@@ -12,11 +12,11 @@ export function StatComparisonCard() {
       </Row>
       <Col xs>
         <Row sm>
-          <Text xs secondary className="w-16">December</Text>
+          <Text xs secondary className="w-16 shrink-0">December</Text>
           <svg width="56%" height="8" aria-hidden="true"><rect width="100%" height="8" rx="4" style={{ fill: ACCENT }} /></svg>
         </Row>
         <Row sm>
-          <Text xs secondary className="w-16">November</Text>
+          <Text xs secondary className="w-16 shrink-0">November</Text>
           <svg width="57%" height="8" aria-hidden="true"><rect width="100%" height="8" rx="4" style={{ fill: tint(28) }} /></svg>
         </Row>
       </Col>

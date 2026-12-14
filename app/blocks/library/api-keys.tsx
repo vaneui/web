@@ -52,7 +52,7 @@ export function ApiKeys(props: CardProps) {
           <Row tag="li" key={k.id} paddingY justifyBetween itemsStart>
             <Row sm itemsStart minW0>
               <Col secondary rounded border itemsCenter justifyCenter noShrink className="size-9"><KeyIcon /></Col>
-              <Col xs noGap minW0>
+              <Col xs minW0>
                 <Row xs flexWrap>
                   <Text sm fontMedium>{k.name}</Text>
                   <Badge accent={k.scope !== "Read"}>{k.scope}</Badge>

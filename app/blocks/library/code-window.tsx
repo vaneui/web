@@ -3,9 +3,9 @@ import type { MouseEvent, ReactNode } from "react";
 import { Badge, Card, Col, Divider, IconButton, Row, SegmentedControl, SegmentedControlItem, Text, type CardProps } from "@vaneui/ui";
 
 // Token colors for the code sample, from the theme's text colors
-const Kw = ({ children }: { children: ReactNode }) => <Text tag="span" accent inheritSize>{children}</Text>;
-const Str = ({ children }: { children: ReactNode }) => <Text tag="span" success inheritSize>{children}</Text>;
-const Dim = ({ children }: { children: ReactNode }) => <Text tag="span" secondary inheritSize>{children}</Text>;
+const Kw = ({ children }: { children: ReactNode }) => <Text tag="span" accent fontMono inheritSize>{children}</Text>;
+const Str = ({ children }: { children: ReactNode }) => <Text tag="span" success fontMono inheritSize>{children}</Text>;
+const Dim = ({ children }: { children: ReactNode }) => <Text tag="span" secondary fontMono inheritSize>{children}</Text>;
 
 const samples = {
   node: {
@@ -93,7 +93,7 @@ export function CodeWindow(props: CardProps) {
   // data-theme="dark" gives the window the dark tokens in both color modes
   return (
     <Card data-theme="dark" data-code="" noPadding noGap shadow overflowHidden {...props}>
-      <Row justifyBetween paddingX paddingY borderB>
+      <Row sm justifyBetween padding borderB>
         <SegmentedControl xs aria-label="Language" value={language} onChange={(e) => setLanguage(e.target.value as Language)}>
           {(Object.keys(samples) as Language[]).map((l) => <SegmentedControlItem key={l} value={l}>{samples[l].label}</SegmentedControlItem>)}
         </SegmentedControl>
@@ -106,7 +106,7 @@ export function CodeWindow(props: CardProps) {
         <Divider />
         <Text tag="pre" sm fontMono whitespacePre><code>{sample.code}</code></Text>
       </Col>
-      <Row justifyBetween flexWrap paddingX paddingY borderT>
+      <Row sm justifyBetween flexWrap padding borderT>
         <Text xs secondary>Events appear on the dashboard within a minute.</Text>
         <Badge success dot>Listening for events</Badge>
       </Row>

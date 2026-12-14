@@ -44,7 +44,7 @@ export function MembersTable() {
                 <Td>
                   <Row sm>
                     <Avatar sm src={face(m.avatar)} name={m.name} />
-                    <Col noGap>
+                    <Col xs>
                       <Row xs>
                         <Text sm fontMedium whitespaceNowrap>{m.name}</Text>
                         {m.you ? <Badge xs>You</Badge> : null}
