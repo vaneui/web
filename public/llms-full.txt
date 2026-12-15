@@ -6896,7 +6896,7 @@ Use `truncate` for single-line ellipsis, or `lineClamp2`/`lineClamp3`/`lineClamp
 
 ## Even line lengths with textBalance
 
-`textBalance` gives a heading or a short centred line lines of even length, and `textPretty` keeps a single word off the last line of a paragraph. Both set CSS `text-wrap` (from `@vaneui/ui` 1.12.1; a `text-balance` class did this before), and a browser without it wraps the text as usual. The titles, Link, Blockquote and ListItem take them too.
+`textBalance` gives a heading or a short centred line lines of even length, and `textPretty` keeps a single word off the last line of a paragraph. Both set CSS `text-wrap` (from `@vaneui/ui` 1.12.1), and a browser without it wraps the text as usual. The titles, Link, Blockquote and ListItem take them too.
 
 ```tsx demo
 <Col className="max-w-sm">
@@ -8786,7 +8786,7 @@ Use `row` for horizontal layout. `gap` is already on by default; pair with `noPa
 
 ## Full-height pages with minHDvh
 
-`minHDvh` makes the Section at least as tall as the visible viewport (`min-height: 100dvh`) and lets it grow with its content, for a sign-in or error page that centres its card with `itemsCenter justifyCenter`. `hDvh` makes it exactly that tall, for an app shell whose panes scroll on their own. Both follow a phone's browser bars, where `hScreen` (`100vh`) runs under them. Row, Col, Stack, Card, Container and the Grids take them too (from `@vaneui/ui` 1.12.1; a `min-h-dvh` class did this before).
+`minHDvh` makes the Section at least as tall as the visible viewport (`min-height: 100dvh`) and lets it grow with its content, for a sign-in or error page that centres its card with `itemsCenter justifyCenter`. `hDvh` makes it exactly that tall, for an app shell whose panes scroll on their own. Both follow a phone's browser bars, where `hScreen` (`100vh`) runs under them. Row, Col, Stack, Card, Container and the Grids take them too (from `@vaneui/ui` 1.12.1).
 
 ```tsx
 <Section minHDvh itemsCenter justifyCenter>
@@ -11141,7 +11141,7 @@ Pass `vertical` to render a vertical separator. Useful for inline navigation or 
 
 ## A divider that fills a row
 
-`flex1` makes a horizontal Divider take the free room in a `Row`, for a line after a date heading or between a label and its value (from `@vaneui/ui` 1.12.1; a `flex-1` class did this before). Give the label `noShrink` so the line never squeezes it.
+`flex1` makes a horizontal Divider take the free room in a `Row`, for a line after a date heading or between a label and its value (from `@vaneui/ui` 1.12.1). Give the label `noShrink` so the line never squeezes it.
 
 ```tsx demo
 <Row>

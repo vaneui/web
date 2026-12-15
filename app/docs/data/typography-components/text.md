@@ -167,7 +167,7 @@ Use `truncate` for single-line ellipsis, or `lineClamp2`/`lineClamp3`/`lineClamp
 
 ## Even line lengths with textBalance
 
-`textBalance` gives a heading or a short centred line lines of even length, and `textPretty` keeps a single word off the last line of a paragraph. Both set CSS `text-wrap` (from `@vaneui/ui` 1.12.1; a `text-balance` class did this before), and a browser without it wraps the text as usual. The titles, Link, Blockquote and ListItem take them too.
+`textBalance` gives a heading or a short centred line lines of even length, and `textPretty` keeps a single word off the last line of a paragraph. Both set CSS `text-wrap` (from `@vaneui/ui` 1.12.1), and a browser without it wraps the text as usual. The titles, Link, Blockquote and ListItem take them too.
 
 ```tsx demo
 <Col className="max-w-sm">
