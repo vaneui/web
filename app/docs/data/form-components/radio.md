@@ -152,6 +152,10 @@ Add `row` to the RadioGroup. It is a flex column by default and takes the layout
 
 Give the group a way back, because a native radio cannot be unchecked by clicking it again. Add an option such as "None" with its own `value`, or a reset button. In a controlled group, set `value` to an empty string: no Radio matches it, so none is checked. In an uncontrolled form, a `type="reset"` button restores the group's `defaultValue`.
 
+### How do I build a colour picker from radios?
+
+Pass `srOnly` to each Radio and put it inside the label that draws the swatch, such as `<Col tag="label" cursorPointer>`. `srOnly` hides the whole control and keeps its input in the tab order, so the arrow keys still move the choice. Give the label an outline on `:has(:checked)` and `:has(:focus-visible)` so the choice and the keyboard focus still show. Checkbox and Switch take `srOnly` the same way (from `@vaneui/ui` 1.12.1).
+
 ### Can I use Radio without a RadioGroup?
 
 Yes. Radios that share a `name` are mutually exclusive in the browser, as in the size examples on this page. Without a RadioGroup the set loses the `radiogroup` role, the generated name, the shared `value` and `onChange`, and the group state props, and a [Field](/docs/form-components/field#radio-groups) around bare radios gives all of them its single id. Keep the group for any set a user fills in.

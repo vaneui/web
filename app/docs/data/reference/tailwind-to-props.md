@@ -1,4 +1,4 @@
-Most Tailwind CSS utility classes that style a VaneUI component have a boolean prop named after the class in camelCase: `items-center` is `itemsCenter`, `font-semibold` is `fontSemibold`, `flex-1` is `flex1`. A few take a shorter name, such as `pill` for `rounded-full`. The tables below map each class to its prop, grouped by category, for `@vaneui/ui` 1.8.0. A prop works on the components that include its category; each component page lists its props, and [Common Props](/docs/reference/common-props) describes the shared layout props.
+Most Tailwind CSS utility classes that style a VaneUI component have a boolean prop named after the class in camelCase: `items-center` is `itemsCenter`, `font-semibold` is `fontSemibold`, `flex-1` is `flex1`. A few take a shorter name, such as `pill` for `rounded-full`. The tables below map each class to its prop, grouped by category, for `@vaneui/ui` 1.12.1. A prop works on the components that include its category; each component page lists its props, and [Common Props](/docs/reference/common-props) describes the shared layout props.
 
 Rows marked **size-driven** have no fixed value of their own. Gap, padding, margin, border radius, shadow and font size come from the component's size prop, `xs` to `xl`, so `<Card lg>` enlarges its padding, gap and radius together. To change one of those amounts, change the size prop rather than add a class. [Core Concepts](/docs/getting-started/core-concepts) explains the size system.
 
@@ -143,9 +143,9 @@ Section, Card, Stack and Container set their own padding and gap for each size a
 | `h-fit` | `hFit` |
 | `h-auto` | `hAuto` |
 | `h-screen max-h-none` | `hScreen` |
-| `h-dvh max-h-none` | `hDvh` |
+| `h-dvh max-h-none` | `hDvh` (1.12.1) |
 | `min-w-0` | `minW0` |
-| `min-h-dvh` | `minHDvh` |
+| `min-h-dvh` | `minHDvh` (1.12.1) |
 
 Button, Badge and Text are `wFit`; Input, NavLink, Section and Container are `wFull`. `hDvh` and `minHDvh` follow the visible viewport of a phone, whose browser bars `hScreen` runs under; `minHDvh` and `minW0` are on Row, Col, Stack, Card, Section, Container and the Grids, and `minW0` on Code too.
 
@@ -213,8 +213,8 @@ The titles, Button, Badge and the other components keep their own scales, and on
 | Tailwind CSS class | VaneUI prop |
 |--------------------|-------------|
 | `truncate` | `truncate` |
-| `text-balance` | `textBalance` |
-| `text-pretty` | `textPretty` |
+| `text-balance` | `textBalance` (1.12.1) |
+| `text-pretty` | `textPretty` (1.12.1) |
 | `line-clamp-2` | `lineClamp2` |
 | `line-clamp-3` | `lineClamp3` |
 | `line-clamp-4` | `lineClamp4` |

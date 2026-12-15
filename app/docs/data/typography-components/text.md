@@ -165,6 +165,19 @@ Use `truncate` for single-line ellipsis, or `lineClamp2`/`lineClamp3`/`lineClamp
 </Col>
 ```
 
+## Even line lengths with textBalance
+
+`textBalance` gives a heading or a short centred line lines of even length, and `textPretty` keeps a single word off the last line of a paragraph. Both set CSS `text-wrap` (from `@vaneui/ui` 1.12.1; a `text-balance` class did this before), and a browser without it wraps the text as usual. The titles, Link, Blockquote and ListItem take them too.
+
+```tsx demo
+<Col className="max-w-sm">
+  <Text textCenter>Connect a data source and the first report is ready in a few minutes.</Text>
+  <Text textCenter textBalance>Connect a data source and the first report is ready in a few minutes.</Text>
+</Col>
+```
+
+In a `Row`, `flex1` makes a Text take the free room and `noShrink` keeps a short label at its own width next to an item that grows (also from 1.12.1, with `flexAuto` and `flexNone`).
+
 ## Word break
 
 Control how long unbreakable strings behave when they would overflow the container. `breakWords` wraps a long word onto the next line (`overflow-wrap: break-word`), `breakAll` breaks between any two characters, `breakKeep` prevents breaks in CJK text, and `breakNormal` sets `overflow-wrap: normal` so the string overflows. By default Text already wraps long strings (`overflow-wrap: anywhere`). This is the opposite of `truncate`: instead of hiding the overflow, the text wraps to fit.

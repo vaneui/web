@@ -130,6 +130,17 @@ Pass `vertical` to render a vertical separator. Useful for inline navigation or 
 </Row>
 ```
 
+## A divider that fills a row
+
+`flex1` makes a horizontal Divider take the free room in a `Row`, for a line after a date heading or between a label and its value (from `@vaneui/ui` 1.12.1; a `flex-1` class did this before). Give the label `noShrink` so the line never squeezes it.
+
+```tsx demo
+<Row>
+  <Text sm secondary noShrink>12 December</Text>
+  <Divider flex1 />
+</Row>
+```
+
 ## Separating list items
 
 Use `Divider` between items in a `Stack` or `Col` to group related rows.
