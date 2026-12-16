@@ -26,12 +26,14 @@ const money = (v: number) => `${v < 0 ? "−" : "+"}$${(Math.abs(v) / 1000).toFi
 export function StackedBarChartCard(props: CardProps) {
   return (
     <Card tabularNums {...props}>
-      <Row justifyBetween itemsStart flexWrap>
+      {/* The figure sits at the end beside the title. Below the width where it runs out of room it goes
+          under the title, lined up with its start edge (a container query: the row's own width) */}
+      <Row justifyBetween itemsStart flexWrap className="@container">
         <Col xs noGap>
           <Title>MRR movements</Title>
           <Text sm secondary>New and expansion revenue against contraction and churn</Text>
         </Col>
-        <Col xs noGap itemsEnd>
+        <Col xs noGap itemsEnd className="@max-[32rem]:basis-full @max-[32rem]:items-start">
           <Text xs secondary>Net in December</Text>
           <Text lg fontSemibold success={net > 0} danger={net < 0}>{money(net)}</Text>
         </Col>

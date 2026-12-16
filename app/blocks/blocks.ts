@@ -1575,7 +1575,7 @@ export const BLOCKS: BlockMeta[] = [
     adapts: [
       'Bars share the width evenly, and each month\'s label sits under its bar.',
       'Hover or the arrow keys show each month\'s value.',
-      'The best month moves to the end of the header row, or under the total on a narrow card.',
+      'The best month sits at the end of the header row, or under the total on a narrow card, lined up with it.',
     ],
   },
   {

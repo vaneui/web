@@ -18,12 +18,14 @@ const worst = steps.slice(1).reduce((w, s, i) => (steps[i].value - s.value > w.l
 export function FunnelChartCard(props: CardProps) {
   return (
     <Card tabularNums {...props}>
-      <Row justifyBetween itemsStart flexWrap>
+      {/* The figure sits at the end beside the title. Below the width where it runs out of room it goes
+          under the title, lined up with its start edge (a container query: the row's own width) */}
+      <Row justifyBetween itemsStart flexWrap className="@container">
         <Col xs noGap>
           <Title>Trial to paid</Title>
           <Text sm secondary>Trials started in October, followed for 30 days</Text>
         </Col>
-        <Col xs noGap itemsEnd>
+        <Col xs noGap itemsEnd className="@max-[24rem]:basis-full @max-[24rem]:items-start">
           <Text xs secondary>Converted</Text>
           <Text lg fontSemibold>{((steps[steps.length - 1].value / first) * 100).toFixed(1)}%</Text>
         </Col>
