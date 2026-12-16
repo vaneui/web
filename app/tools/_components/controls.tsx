@@ -98,7 +98,7 @@ export function CopyValue({ label, value, dense, mark }: { label: string; value:
         {label}
         {mark && <><span aria-hidden="true"> ●</span><span className="sr-only">, {mark}</span></>}
       </Text>
-      <Text sm={!dense} xs={dense} fontMono truncate flex1 className="min-w-0">{value}</Text>
+      <Text sm={!dense} xs={dense} fontMono flex1 className="min-w-0">{value}</Text>
       <CopyButton value={value} label={`Copy ${label}`}/>
     </Row>
   );

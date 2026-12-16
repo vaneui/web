@@ -113,13 +113,13 @@ function Checks({ theme, scheme }: { theme: GeneratedTheme; scheme: Scheme }) {
     <Col xs flex1 mobileWFull minW0>
       <Text sm fontSemibold>{scheme === 'light' ? 'Light' : 'Dark'}</Text>
       {theme.checks[scheme].map(c => (
-        <Row key={c.label} justifyBetween borderB className="py-1.5">
-          <Row xs minW0>
+        <Row key={c.label} xs justifyBetween borderB flexWrap className="py-1.5">
+          <Row xs flex1 className="min-w-40">
             <span aria-hidden="true" className="size-4 shrink-0 rounded border border-(--color-border-primary)"
                   style={{ background: toOklchString(c.bg) }}>
               <span className="block size-2 translate-x-1 translate-y-1 rounded-full" style={{ background: toOklchString(c.fg) }}/>
             </span>
-            <Text sm truncate>{c.label}</Text>
+            <Text sm>{c.label}</Text>
           </Row>
           <Row xs noShrink>
             <Text sm fontMono>{formatRatio(c.ratio)}</Text>
