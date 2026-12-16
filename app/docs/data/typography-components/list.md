@@ -290,7 +290,7 @@ The same toggles apply per item, so one entry can stand out without affecting th
 
 ## Truncating long items
 
-Use `truncate` for a single clipped line, or `lineClamp2` through `lineClamp5` to cap an item at a fixed number of lines.
+Use `truncate` for a single clipped line, or `lineClamp2` through `lineClamp5` to cap an item at a fixed number of lines. The item keeps its bullet or number (and its `icon`): the text is cut in an inner `span.vane-list-item-text`. Before `@vaneui/ui` 1.13.0 `truncate` clipped the marker and `lineClamp2` to `lineClamp5` removed it.
 
 ```tsx demo
 <List className="w-72 max-w-full">

@@ -165,7 +165,7 @@ Overlay renders into `document.body` by default via React portal. Set `portal={f
 const [open, setOpen] = useState(false);
 
 return (
-  <Card relative className="h-64">
+  <Card relative overflowHidden className="h-64">
     <Text>Parent card</Text>
     <Button onClick={() => setOpen(true)}>Show scoped overlay</Button>
     <Overlay open={open} onClose={() => setOpen(false)} portal={false} absolute>
@@ -175,11 +175,11 @@ return (
 );
 ```
 
-When `portal={false}` and `absolute` is set, the overlay anchors to the nearest `relative`/`absolute` ancestor instead of the viewport.
+When `portal={false}` and `absolute` are set, the overlay covers its nearest positioned ancestor (`relative` or `absolute`) instead of the screen. It stays in the page rather than the top layer, keeps its `z-index`, and still closes on `Escape` and on a click on the scrim. `overflowHidden` on the Card keeps the square scrim inside the Card's rounded corners. This needs `@vaneui/ui` 1.13.0 or later: from 1.8.6 to 1.12.1 such an overlay went into the top layer and covered the top of the page instead.
 
 ## Top layer and z-index
 
-From `@vaneui/ui` 1.8.6, an open Overlay sits in the browser's top layer, as a manual popover, so no `z-index` on the page covers it, and an ancestor with `overflow: hidden` or a `transform` does not clip one rendered in place (`portal={false}`). The latest overlay opened is on top. An element of your own that must show above an Overlay takes `data-vane-overlay` or `useOverlayRegistration()`, as described under [Top layer and stacking](/docs/overlay-components/modal#top-layer-and-stacking) on the Modal page.
+From `@vaneui/ui` 1.8.6, an open Overlay sits in the browser's top layer, as a manual popover, so no `z-index` on the page covers it, and an ancestor with `overflow: hidden` or a `transform` does not clip a fixed one rendered in place (`portal={false}`). An overlay rendered in place that is `absolute` stays in the page (see [Portal target](#portal-target)). The latest overlay opened is on top. An element of your own that must show above an Overlay takes `data-vane-overlay` or `useOverlayRegistration()`, as described under [Top layer and stacking](/docs/overlay-components/modal#top-layer-and-stacking) on the Modal page.
 
 In browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17), Overlay reads its `z-index` from a managed stacking context (`--z-index`), so multiple overlays stack in mount order. There, override per instance with an inline `style={{ zIndex: 9999 }}` to layer above a specific element (toasts, page chrome). A class that sets `--z-index` loses to the managed inline value. The demo below sets that style, which has no effect on stacking where the top layer is available.
 

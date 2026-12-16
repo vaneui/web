@@ -149,7 +149,7 @@ An icon takes the size of the segment's text. A segment with only an icon needs 
 
 ## Fill the width
 
-The control is as wide as its segments, also in a Card, a `Col` or a Field, which stretch their other children. `wFull` stretches the control to the width of its container and shares it out between the segments. Before `@vaneui/ui` 1.8.4 the control filled the width of a Card, `Col`, `Stack` or Field without `wFull`.
+The control is as wide as its segments, also in a Card, a `Col` or a Field, which stretch their other children. In a container narrower than its segments (a phone's Card) the control stops at the container's width, the segments shrink and a label without room ends in an ellipsis. Before `@vaneui/ui` 1.13.0 it ran past the container's edge. `wFull` stretches the control to the width of its container and shares it out between the segments. Before `@vaneui/ui` 1.8.4 the control filled the width of a Card, `Col`, `Stack` or Field without `wFull`.
 
 ```tsx demo
 <SegmentedControl wFull aria-label="Billing" defaultValue="year">

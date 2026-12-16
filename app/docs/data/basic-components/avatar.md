@@ -56,7 +56,7 @@ Size sets the box, the corner radius and the initials together: 20, 24, 32, 40 a
 
 ## Appearances and variants
 
-The default is a flat gray `secondary` `outline` circle with no border. An appearance colors the initials and the icon, and `filled` paints the circle in the appearance color.
+The default is a flat gray `secondary` `outline` circle with no border. A `primary` outline avatar is the page color with a hairline around it, like a primary outline Button; the other appearances tint the circle (from `@vaneui/ui` 1.13.0). An appearance colors the initials and the icon, and `filled` paints the circle in the appearance color.
 
 ```tsx demo
 <Col>

@@ -27,7 +27,7 @@ Historically a native `<select>` hands its option list to the operating system, 
 
 On engines that support `appearance: base-select` the list becomes real DOM instead, and VaneUI styles it to match a `Menu`: themed surface, border, radius, shadow, padded rows, a hover state, and a checkmark on the selected option. Everywhere else the OS picker still appears, with `option` and `optgroup` carrying the field's surface and text colours so the list at least stays on your palette in both light and dark mode.
 
-The list opens below the field and flips above it only when it genuinely does not fit. Browsers default to whichever side has more room, which sends the list upward for any field past the middle of the window even when there is space below it.
+The list opens below the field when all of it fits there, or at least 12rem of a long list, and above it otherwise (`@vaneui/ui` 1.13.0; before, a field near the bottom of the window opened a list one option tall below it). Browsers default to whichever side has more room, which sends the list upward for any field past the middle of the window even when there is space below it, so VaneUI keeps below first. From 1.13.0, `Escape` on an open list in a Modal closes the list only, and the next `Escape` closes the dialog.
 
 Options are children of the field, so they inherit its colours: the list follows the appearance and variant you set rather than staying pinned to the light surface. A disabled option, typically a placeholder, fades toward the list's own background instead of a fixed grey, so it stays readable on a filled list too.
 

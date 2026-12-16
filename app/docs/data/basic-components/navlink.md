@@ -120,7 +120,7 @@ Without `href`, NavLink renders as a `<button>`, useful for menu items that trig
 
 ## Sidebar navigation
 
-A real-world sidebar pattern with icons, active state, dividers, and trailing badges. The active item is semibold on a tinted background, the label takes the free space so a trailing `Badge` sits at the row's end, and icons take the NavLink's size.
+A real-world sidebar pattern with icons, active state, dividers, and trailing badges. The active item is semibold on a tinted background, the label takes the free space so a trailing `Badge` sits at the row's end, and icons take the NavLink's size. The active item's text, and any secondary or tertiary Text inside it, is drawn a step closer to the primary text color, so it keeps 4.5:1 on the tint in every appearance (from `@vaneui/ui` 1.13.0).
 
 ```tsx demo
 <Card className="w-64 max-w-full" noGap>

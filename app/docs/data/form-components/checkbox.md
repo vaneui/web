@@ -71,7 +71,7 @@ Setting the size on the Label is the usual route, but the Checkbox takes its own
 
 ## Appearances
 
-Different color appearances applied to the Checkbox; always place inside a Label. A checked Checkbox is blue (`accent`) by default, and `primary` gives the near-black ink look. An unchecked box keeps a neutral border whatever its appearance.
+Different color appearances applied to the Checkbox; always place inside a Label. A checked Checkbox is blue (`accent`) by default, and `primary` gives the near-black ink look. An unchecked box keeps a neutral border whatever its appearance, drawn at 3:1 against the page so it shows where the control is (from `@vaneui/ui` 1.13.0).
 
 ```tsx demo
 <Row flexWrap>

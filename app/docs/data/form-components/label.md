@@ -150,7 +150,7 @@ Apply text decorations as needed.
 
 ## Size propagation
 
-When an `Input` or `Checkbox` is nested inside a `Label`, it automatically picks up the label's size. Set it once and everything scales together. Pass a size on the child to opt out for that one element.
+When an `Input` or `Checkbox` is nested inside a `Label`, it automatically picks up the label's size. Set it once and everything scales together. Pass a size on the child to opt out for that one element. Text with inline `Code`, `Kbd`, `Mark`, `Link` or emphasis in a Label stays one sentence next to its control (from `@vaneui/ui` 1.13.0).
 
 ```tsx demo
 <Col>

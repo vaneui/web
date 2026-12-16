@@ -385,4 +385,4 @@ Give the item before it `flex1`, so that item takes the free width and everythin
 
 ### Why do the items in my Row overflow on a phone?
 
-A Row keeps its children on one line, so when they need more width than the screen has, they run past its edge. Add `flexWrap` to let them wrap onto a new line, or `mobileStack` to stack them below 768px. A long word or URL in a child can still overflow; `breakWords` on that `Text` lets it break.
+A Row keeps its children on one line, so when they need more width than the screen has, they run past its edge. Add `flexWrap` to let them wrap onto a new line, or `mobileStack` to stack them below 768px. A long token in a child `Text` (an email, a URL) wraps inside the row in browsers with `calc-size()` (Chrome 129, from `@vaneui/ui` 1.13.0); elsewhere add `breakAll` to that `Text`.

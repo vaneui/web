@@ -112,7 +112,7 @@ An appearance on Breadcrumb colors the links. The current page keeps the strong 
 
 ## Long trails on narrow screens
 
-The list wraps between items first, and the separator stays with the item that follows it. An item too long for the line, such as a long page title, wraps onto more lines, so the trail stays inside a phone screen. `whitespaceNowrap` on an item keeps it on one line. Before `@vaneui/ui` 1.8.4 every item kept to one line, and a long one ran past the edge of the screen.
+The list wraps between items first, and the separator stays with the item that follows it. An item too long for the line, such as a long page title, wraps onto more lines, so the trail stays inside a phone screen. The separator before it stays on its first line (from `@vaneui/ui` 1.13.0; before, it sat between the item's lines). `whitespaceNowrap` on an item keeps it on one line. Before `@vaneui/ui` 1.8.4 every item kept to one line, and a long one ran past the edge of the screen.
 
 ```tsx demo
 <Card className="max-w-xs">

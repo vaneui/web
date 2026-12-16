@@ -55,6 +55,8 @@ Inputs are `outline` by default. Use `filled` for solid backgrounds.
 </Col>
 ```
 
+A filled field's placeholder reaches 4.5:1 on its fill (from `@vaneui/ui` 1.13.0). On the neutral fills it is lighter than a value; a status fill leaves no room for that (its text is 4.5 to 5.3:1), so the placeholder takes the text color, and the label tells the user what the field asks for. Prefer `outline` fields where an empty field should look empty.
+
 ## Shapes
 
 Inputs support border radius styles: `squircle` (default), `rounded`, `pill`, and `sharp`.

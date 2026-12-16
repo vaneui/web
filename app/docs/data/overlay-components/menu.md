@@ -106,6 +106,17 @@ Pass `href` to render a `MenuItem` as an anchor tag. For client-side navigation 
 </Menu>
 ```
 
+## The current page in a navigation menu
+
+A navigation menu, such as the links a phone header folds into a menu button, marks the page it is on with `aria-current="page"` on its `MenuItem`. The item takes the tint and the semibold weight of an active `NavLink`, and assistive technology announces it as the current page. The look needs `@vaneui/ui` 1.13.0 or later.
+
+```tsx demo
+<Menu trigger={<Button>Menu</Button>}>
+  <MenuItem href="#pricing">Pricing</MenuItem>
+  <MenuItem href="#changelog" aria-current="page">Changelog</MenuItem>
+</Menu>
+```
+
 ## Selected items
 
 A `MenuItem` with `aria-selected="true"` takes the hover fill, the same rule NavLink follows, so an item stays highlighted while the pointer and focus are elsewhere. The rule needs `@vaneui/ui` 1.4.5 or later.
@@ -243,6 +254,8 @@ To label an icon-only trigger, wrap it in a [Tooltip](/docs/overlay-components/t
 A menu that is taller than the space on screen scrolls inside its popup. Add `clampHeight` to cap the scrolling area at a maximum height that follows the menu's size. Scrolling needs `@vaneui/ui` 1.6.0 or later: before that, the last items ran off the screen.
 
 From 1.8.6 a menu taller than the room on both sides of its trigger takes the roomier side and scrolls inside itself, placed by the browser, the same as any [Popup](/docs/overlay-components/popup#popups-taller-than-the-room). The `--popup-scroll-max-height` variable earlier releases wrote is gone. Browsers without anchor positioning (before Safari 26 and Firefox 147) get a small script that places the menu on open, on scroll and resize, and when it changes size. Menu dropdowns fade their scrolling edges by default (`scrollFade`, 1.8.6 or later, in browsers with scroll-driven animations).
+
+From `@vaneui/ui` 1.13.0 a Menu keeps the width of its longest item, up to half the screen, and opens past the other edge of its trigger, or above it, when the room on its own side is narrower or shorter. That needs `calc-size()` (Chrome 129); in other browsers the menu shrinks into the room.
 
 ```tsx demo
 <Menu clampHeight trigger={<Button>City</Button>}>
