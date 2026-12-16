@@ -1084,7 +1084,7 @@ export const BLOCKS: BlockMeta[] = [
     adapts: [
       'The theme previews use data-theme, so the dark one is dark in either mode.',
       'An accent swatch sets --seed-accent on the card, and the button and checked marks follow it.',
-      'The theme cards and the two fields stack on a phone.',
+      'The theme cards stay three across on a phone, and the Auto preview keeps its light and dark halves; the two fields stack.',
     ],
   },
   {

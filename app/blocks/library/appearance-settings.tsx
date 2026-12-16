@@ -16,11 +16,12 @@ const accents = [
   { value: "#db2777", label: "Pink" },
 ];
 
-// A tiny window: a sidebar, a title bar and an accent button, drawn in the theme it sits in
+// A tiny window: a sidebar, a title bar and an accent button, drawn in the theme it sits in. In a narrow
+// card it keeps its sidebar and cuts its end, so the Auto card still shows a light and a dark half
 function Window({ theme }: { theme: "light" | "dark" }) {
   return (
-    <Row data-theme={theme} noGap itemsStretch primary flex1 className="h-16">
-      <Col xs secondary paddingY className="w-5" />
+    <Row data-theme={theme} noGap itemsStretch primary flex1 minW0 overflowHidden className="h-16">
+      <Col xs secondary paddingY noShrink className="w-5" />
       <Col xs padding flex1>
         <Col tertiary pill className="h-1.5 w-3/4" />
         <Col tertiary pill className="h-1.5 w-1/2" />
