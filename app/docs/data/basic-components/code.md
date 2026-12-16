@@ -141,7 +141,7 @@ Code is for inline snippets: it renders an inline `<code>`. For a listing of sev
 
 ### Why does inline code overflow its container on a phone?
 
-Code wraps with its sentence: it breaks at its spaces, a token longer than the line (a key, a hash) breaks anywhere, and every line keeps the chip's padding and corners. Pass `whitespaceNowrap` to keep a short command on one line. Before `@vaneui/ui` 1.13.0 Code defaulted to `whitespaceNowrap`, so a long snippet ran past a narrow column. Code takes the same `whitespace` and `wordBreak` props as the other inline components. To keep it on one line in a `Row` instead, pass `truncate minW0`: the Code shrinks with the row and ends in an ellipsis (from `@vaneui/ui` 1.12.1).
+Code wraps with its sentence: it breaks at its spaces, a token longer than the line (a key, a hash) breaks anywhere, and every line keeps the chip's padding and corners. Pass `whitespaceNowrap` to keep a short command on one line. Before `@vaneui/ui` 1.13.0 Code defaulted to `whitespaceNowrap`, so a long snippet ran past a narrow column. In a table cell a token keeps its whole width, so a column of prop names or keys is as wide as its longest one (from `@vaneui/ui` 1.13.1). Code takes the same `whitespace` and `wordBreak` props as the other inline components. To keep it on one line in a `Row` instead, pass `truncate minW0`: the Code shrinks with the row and ends in an ellipsis (from `@vaneui/ui` 1.12.1).
 
 ### Why is inline code gray when I set no appearance?
 
