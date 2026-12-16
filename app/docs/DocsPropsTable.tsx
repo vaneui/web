@@ -47,8 +47,10 @@ const headCellClasses =
 function PropsTable({ rows, label }: { rows: PropRow[]; label: string }) {
   return (
     // The table scrolls sideways on a phone: the scroller takes focus so the keyboard can scroll it,
-    // and its name says what the focus landed on
-    <div className="overflow-x-auto w-full" tabIndex={0} role="region" aria-label={label}>
+    // and its name says what the focus landed on. `relative` makes it the containing block of the
+    // visually hidden "yes" spans (position: absolute), so the scroller clips them; without it they
+    // sat past the table's end and widened the page
+    <div className="relative overflow-x-auto w-full" tabIndex={0} role="region" aria-label={label}>
       <table className={tableClasses}>
         <thead>
           <tr>
