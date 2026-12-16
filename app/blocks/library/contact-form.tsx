@@ -10,7 +10,7 @@ export function ContactForm(props: CardProps) {
 
   if (sentTo) {
     return (
-      <Card lg itemsCenter justifyCenter paddingY {...props}>
+      <Card lg itemsCenter justifyCenter {...props}>
         <Col itemsCenter textCenter className="max-w-sm">
           <Col success pill itemsCenter justifyCenter noShrink className="size-12"><SentIcon /></Col>
           <Col xs noGap itemsCenter role="status">
