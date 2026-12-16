@@ -44,7 +44,7 @@ export function HeroCentered() {
       <Container itemsStretch>
         <Col xl itemsCenter>
           <Col lg itemsCenter className="max-w-3xl">
-            <Badge href="/changelog/forecasts" md>
+            <Badge href="/changelog/forecasts" md whitespaceNormal>
               <Badge accent filled xs>New</Badge> Forecasts: see next quarter&apos;s revenue today <ArrowRight />
             </Badge>
             <PageTitle xl textCenter>Know why your revenue moved, not only that it did</PageTitle>
