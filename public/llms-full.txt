@@ -1,13 +1,13 @@
 # VaneUI Documentation
 
-> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.12.1),
+> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.13.0),
 > every doc page concatenated into one file. Each page starts with `# <page name>`, its URL and
 > one import line for the `@vaneui/ui` exports its examples use. Component pages end with
 > their props, grouped by category with defaults marked, generated from the installed package.
 
 - Repository: https://github.com/vaneui/vaneui
 - Documentation: https://vaneui.com
-- Package: `@vaneui/ui` 1.12.1
+- Package: `@vaneui/ui` 1.13.0
 - Index: https://vaneui.com/llms.txt
 - Contact: hello@vaneui.com
 
@@ -1816,7 +1816,7 @@ NavLink is one entry in a sidebar or a tab bar and points at one destination. Fo
 NavLink renders as an `<a>` when `href` is provided. Defaults to `sm` size, `primary` appearance, `outline` variant, `wFull` and `textLeft` layout, ideal for stacking inside a sidebar `Col`.
 
 ```tsx demo
-<Col className="w-64">
+<Col className="w-64 max-w-full">
   <NavLink href="#">Home</NavLink>
   <NavLink href="#">Dashboard</NavLink>
   <NavLink href="#">Settings</NavLink>
@@ -1828,7 +1828,7 @@ NavLink renders as an `<a>` when `href` is provided. Defaults to `sm` size, `pri
 NavLink supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. At every size the label is centered by the height of its capital letters: NavLink trims its label span (`vane-nav-link-label`) the way [Button trims its text](/docs/basic-components/button#how-button-centers-its-label).
 
 ```tsx demo
-<Col className="w-72">
+<Col className="w-72 max-w-full">
   <NavLink xs href="#"><Home size={12} /> XS NavLink</NavLink>
   <NavLink href="#"><Home size={14} /> SM NavLink</NavLink>
   <NavLink md href="#"><Home size={16} /> MD NavLink</NavLink>
@@ -1842,7 +1842,7 @@ NavLink supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives
 Use the `active` prop to indicate the current page. Active NavLinks get a `data-active` attribute for styling; the `href` (anchor) form also gets `aria-current="page"` (the no-href button form omits it).
 
 ```tsx demo
-<Col className="w-64">
+<Col className="w-64 max-w-full">
   <NavLink href="#">Home</NavLink>
   <NavLink href="#" active>Dashboard</NavLink>
   <NavLink href="#">Settings</NavLink>
@@ -1855,7 +1855,7 @@ Use the `active` prop to indicate the current page. Active NavLinks get a `data-
 Drop an icon directly inside the NavLink. `gap` is on by default, so spacing is automatic. React elements rendered before any text become the leading icon; text is auto-wrapped in a label span with truncation; elements after text become trailing accessories.
 
 ```tsx demo
-<Col className="w-64">
+<Col className="w-64 max-w-full">
   <NavLink href="#"><Home size={16} /> Home</NavLink>
   <NavLink href="#" active><FileText size={16} /> Documents</NavLink>
   <NavLink href="#"><Users size={16} /> Team</NavLink>
@@ -1869,14 +1869,14 @@ NavLinks default to `primary outline`. Use `filled` for solid backgrounds. Activ
 
 ```tsx demo
 <Row flexWrap>
-  <Col className="w-48">
+  <Col className="w-48 max-w-full">
     <Text sm fontSemibold secondary>Outline (default)</Text>
     <NavLink href="#" active>Primary</NavLink>
     <NavLink href="#" success active>Success</NavLink>
     <NavLink href="#" danger active>Danger</NavLink>
     <NavLink href="#" secondary active>Secondary</NavLink>
   </Col>
-  <Col className="w-48">
+  <Col className="w-48 max-w-full">
     <Text sm fontSemibold secondary>Filled</Text>
     <NavLink href="#" filled active>Primary</NavLink>
     <NavLink href="#" success filled active>Success</NavLink>
@@ -1891,7 +1891,7 @@ NavLinks default to `primary outline`. Use `filled` for solid backgrounds. Activ
 NavLink is `squircle` by default (`rounded` draws plain round corners). `sharp` fits a full-bleed sidebar where the item runs to the panel edge; `pill` suits a horizontal nav.
 
 ```tsx demo
-<Col className="w-72">
+<Col className="w-72 max-w-full">
   <NavLink href="#">Squircle, the default</NavLink>
   <NavLink sharp href="#">Sharp</NavLink>
   <NavLink pill href="#">Pill</NavLink>
@@ -1903,7 +1903,7 @@ NavLink is `squircle` by default (`rounded` draws plain round corners). `sharp` 
 Use `disabled` to prevent interaction. When `disabled` is combined with `href`, the `href` is dropped and it renders as a non-navigable anchor (`role="link"`, `aria-disabled="true"`) that stays focusable but cannot be followed.
 
 ```tsx demo
-<Col className="w-64">
+<Col className="w-64 max-w-full">
   <NavLink href="#"><Home size={16} /> Active Link</NavLink>
   <NavLink href="#" disabled><Lock size={16} /> Disabled Link</NavLink>
   <NavLink href="#" active><Settings size={16} /> Current Page</NavLink>
@@ -1916,7 +1916,7 @@ Use `disabled` to prevent interaction. When `disabled` is combined with `href`, 
 Without `href`, NavLink renders as a `<button>`, useful for menu items that trigger actions instead of navigating.
 
 ```tsx demo
-<Col className="w-64">
+<Col className="w-64 max-w-full">
   <NavLink onClick={() => alert('Profile')}><User size={16} /> Profile</NavLink>
   <NavLink onClick={() => alert('Sign out')}><LogOut size={16} /> Sign out</NavLink>
 </Col>
@@ -1924,10 +1924,10 @@ Without `href`, NavLink renders as a `<button>`, useful for menu items that trig
 
 ## Sidebar navigation
 
-A real-world sidebar pattern with icons, active state, dividers, and trailing badges. The active item is semibold on a tinted background, the label takes the free space so a trailing `Badge` sits at the row's end, and icons take the NavLink's size.
+A real-world sidebar pattern with icons, active state, dividers, and trailing badges. The active item is semibold on a tinted background, the label takes the free space so a trailing `Badge` sits at the row's end, and icons take the NavLink's size. The active item's text, and any secondary or tertiary Text inside it, is drawn a step closer to the primary text color, so it keeps 4.5:1 on the tint in every appearance (from `@vaneui/ui` 1.13.0).
 
 ```tsx demo
-<Card className="w-64" noGap>
+<Card className="w-64 max-w-full" noGap>
   <Text sm fontSemibold secondary>Navigation</Text>
   <Divider />
   <NavLink href="#"><Home /> Home</NavLink>
@@ -1946,7 +1946,7 @@ A real-world sidebar pattern with icons, active state, dividers, and trailing ba
 NavLink is `wFull` so sidebar items fill the column. In a horizontal nav or a tab bar, add `wFit` so each item keeps its own width.
 
 ```tsx demo
-<Row>
+<Row flexWrap>
   <NavLink href="#" active wFit>Description</NavLink>
   <NavLink href="#" wFit>Reviews</NavLink>
   <NavLink href="#" wFit>Shipping</NavLink>
@@ -1958,27 +1958,27 @@ NavLink is `wFull` so sidebar items fill the column. In a horizontal nav or a ta
 To mark the current item with a line as well as a tint, add `indicatorStart` or `indicatorBottom`. `indicatorStart` draws a 1px rail on the start edge of every link, and on the `active` link it turns into a 2px mark in the accent color. Stacked links join their rails into one line down the sidebar.
 
 ```tsx demo
-<Col noGap className="w-56">
+<Col noGap className="w-56 max-w-full">
   <NavLink href="#" indicatorStart ghost sharp secondary>Installation</NavLink>
   <NavLink href="#" indicatorStart ghost sharp active>Core concepts</NavLink>
   <NavLink href="#" indicatorStart ghost sharp secondary>Theming</NavLink>
 </Col>
 ```
 
-`indicatorBottom` draws an accent bar under the active link, or under a link with `aria-selected="true"` such as a `role="tab"` tab, for a tab bar. Put the tabs in a [Row](/docs/layout-components/row) with `noGap` and `borderB`, so the bar sits on the row's bottom border.
+`indicatorBottom` draws an accent bar under the active link, or under a link with `aria-selected="true"` such as a `role="tab"` tab, for a tab bar. Put the tabs in a [Row](/docs/layout-components/row) with `noGap` and `borderB`, so the bar sits on the row's bottom border. On a narrow screen `overflowXAuto` on the Row and `noShrink` on the tabs let the bar scroll sideways instead of cutting the labels.
 
 ```tsx demo
-<Row noGap borderB>
-  <NavLink href="#" indicatorBottom ghost sharp active wFit>Docs</NavLink>
-  <NavLink href="#" indicatorBottom ghost sharp secondary wFit>Playground</NavLink>
-  <NavLink href="#" indicatorBottom ghost sharp secondary wFit>Changelog</NavLink>
+<Row noGap borderB overflowXAuto>
+  <NavLink href="#" indicatorBottom ghost sharp active wFit noShrink>Docs</NavLink>
+  <NavLink href="#" indicatorBottom ghost sharp secondary wFit noShrink>Playground</NavLink>
+  <NavLink href="#" indicatorBottom ghost sharp secondary wFit noShrink>Changelog</NavLink>
 </Row>
 ```
 
 The rail and the bottom bar sit on the edge of a `sharp` link. On a rounded, pill or squircle link (`squircle` is the default) the mark is a straight bar inside the link instead: `indicatorStart` draws a 3px accent bar half the link's height, 4px in from the start edge, and `indicatorBottom` a 2px bar under the label. Inactive rounded links draw no rail.
 
 ```tsx demo
-<Col noGap className="w-56">
+<Col noGap className="w-56 max-w-full">
   <NavLink href="#" indicatorStart secondary>Billing</NavLink>
   <NavLink href="#" indicatorStart active>Team</NavLink>
   <NavLink href="#" indicatorStart secondary>Integrations</NavLink>
@@ -1994,7 +1994,7 @@ Neither indicator changes the size of the link, so the text does not move when t
 A NavLink with `aria-selected="true"` takes the hover fill, so the highlighted option in a listbox, such as a search result picked with the arrow keys, stays visible while the pointer is elsewhere. Give the container `role="listbox"` and each NavLink `role="option"`. With `indicatorStart`, the selected option also gets the accent mark.
 
 ```tsx demo
-<Col noGap role="listbox" aria-label="Search results" className="w-56">
+<Col noGap role="listbox" aria-label="Search results" className="w-56 max-w-full">
   <NavLink role="option" aria-selected="true" indicatorStart ghost sharp>Button</NavLink>
   <NavLink role="option" aria-selected="false" indicatorStart ghost sharp secondary>Badge</NavLink>
   <NavLink role="option" aria-selected="false" indicatorStart ghost sharp secondary>Card</NavLink>
@@ -2515,7 +2515,7 @@ Source: https://vaneui.com/docs/basic-components/code
 
 Import: `import { Code, Button, Col, PageTitle, Row, SectionTitle, Text, Title } from "@vaneui/ui"`
 
-Code sets apart the parts of a sentence that a reader would type or copy, such as a package name, a hook or a prop value. It renders a native `<code>` whose text does not wrap, so it suits short snippets rather than multi-line listings. For keys the reader presses, use [Kbd](/docs/basic-components/kbd), and for a phrase that only needs emphasis, a [Mark](/docs/basic-components/mark) highlight.
+Code sets apart the parts of a sentence that a reader would type or copy, such as a package name, a hook or a prop value. It renders a native `<code>` that wraps with the sentence around it, so it suits short snippets rather than multi-line listings. For keys the reader presses, use [Kbd](/docs/basic-components/kbd), and for a phrase that only needs emphasis, a [Mark](/docs/basic-components/mark) highlight.
 
 ## Basic usage
 
@@ -2647,11 +2647,11 @@ import { Code, Text } from '@vaneui/ui';
 
 ### How do I show a multi-line code block?
 
-Code is for inline snippets: it renders a `<code>` whose text does not wrap. For a listing of several lines, render a `<pre>` through your own syntax highlighter, or a `Text` with `tag="pre"` and `fontMono` for plain output such as a log. With [@vaneui/md](/docs/getting-started/markdown), a fenced code block in Markdown renders as a code block on its own.
+Code is for inline snippets: it renders an inline `<code>`. For a listing of several lines, render a `<pre>` through your own syntax highlighter, or a `Text` with `tag="pre"` and `fontMono` for plain output such as a log. With [@vaneui/md](/docs/getting-started/markdown), a fenced code block in Markdown renders as a code block on its own.
 
 ### Why does inline code overflow its container on a phone?
 
-Code defaults to `whitespaceNowrap`, so a long command or package name never breaks and can run past a narrow column. Pass `whitespaceNormal` to let it wrap at spaces, and add `breakWords` or `breakAll` for a long string with no spaces, such as a URL or a hash. Code takes the same `whitespace` and `wordBreak` props as the other inline components. To keep it on one line in a `Row` instead, pass `truncate minW0`: the Code shrinks with the row and ends in an ellipsis (from `@vaneui/ui` 1.12.1).
+Code wraps with its sentence: it breaks at its spaces, a token longer than the line (a key, a hash) breaks anywhere, and every line keeps the chip's padding and corners. Pass `whitespaceNowrap` to keep a short command on one line. Before `@vaneui/ui` 1.13.0 Code defaulted to `whitespaceNowrap`, so a long snippet ran past a narrow column. Code takes the same `whitespace` and `wordBreak` props as the other inline components. To keep it on one line in a `Row` instead, pass `truncate minW0`: the Code shrinks with the row and ends in an ellipsis (from `@vaneui/ui` 1.12.1).
 
 ### Why is inline code gray when I set no appearance?
 
@@ -3003,7 +3003,7 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible
 
 Source: https://vaneui.com/docs/basic-components/icon
 
-Import: `import { Icon, Button, Card, Col, Row, Text } from "@vaneui/ui"`
+Import: `import { Icon, Button, Card, Code, Col, Row, Text } from "@vaneui/ui"`
 
 Icon displays an SVG glyph that is not itself clickable; an icon the user clicks belongs in an [IconButton](/docs/basic-components/icon-button), or inside a [Button](/docs/basic-components/button) next to its label. It wraps the SVG in an inline-flex `<span>` that centers the glyph and keeps it from shrinking in a flex row. Without an accessible name the wrapper gets `aria-hidden`, so screen readers skip it; with `aria-label`, `aria-labelledby` or `title` it gets `role="img"` and is announced.
 
@@ -3199,12 +3199,12 @@ Icons work naturally alongside text and inside buttons.
 
 ```tsx demo
 <Col>
-  <Row>
+  <Row flexWrap>
     <Button><Search /> Search</Button>
     <Button success filled><Check /> Saved</Button>
     <Button danger><AlertCircle /> Delete</Button>
   </Row>
-  <Text><Icon xs info><Info /></Icon> Icon sizes are fixed per size prop; in body text use `xs` so the line keeps its height.</Text>
+  <Text><Icon xs info><Info /></Icon> Icon sizes are fixed per size prop; in body text use <Code>xs</Code> so the line keeps its height.</Text>
   <Row>
     <Icon padding pill primary filled><Star /></Icon>
     <Col>
@@ -3249,7 +3249,7 @@ Source: https://vaneui.com/docs/basic-components/alert
 
 Import: `import { Alert, Button, Col, Row, Text } from "@vaneui/ui"`
 
-Alert shows messages such as a save confirmation, a failed payment or an upload error. It renders a full-width `<div>` laid out as a flex row, in the `primary` appearance (a neutral bordered strip) unless another is set. A status appearance colors its leading icon and its title, the first `Text` of the message block, and the `Text` after the title is secondary. A plain message with neither takes the status color itself. A note that is part of the page from the first render fits a [Card](/docs/layout-components/card), and an error about one input fits the `error` prop of [Field](/docs/form-components/field). A message the user must answer before continuing belongs in a [Modal](/docs/overlay-components/modal).
+Alert shows messages such as a save confirmation, a failed payment or an upload error. It renders a full-width `<div>` laid out as a flex row, in the `primary` appearance (a neutral bordered strip) unless another is set. A status appearance colors its leading icon and its title, the first `Text` of the message block (a `Col` or `Stack`, also one nested inside a `Row` or `Col` of the message), and the `Text` after the title is secondary. A plain message with neither takes the status color itself. A note that is part of the page from the first render fits a [Card](/docs/layout-components/card), and an error about one input fits the `error` prop of [Field](/docs/form-components/field). A message the user must answer before continuing belongs in a [Modal](/docs/overlay-components/modal).
 
 ## Basic usage
 
@@ -3310,7 +3310,7 @@ For a message of several lines, or more than one button, put the buttons in the 
       <Text fontSemibold>Payment failed</Text>
       <Text>The card ending in 4242 was declined. Update the card or try another payment method. Your projects keep running for seven days.</Text>
     </Col>
-    <Row>
+    <Row flexWrap>
       <Button danger filled>Update card</Button>
       <Button danger ghost>Contact support</Button>
     </Row>
@@ -3353,7 +3353,7 @@ Alert is `squircle` by default (`rounded` draws plain round corners). `sharp` su
 
 The size prop sets the text, radius, padding, gap and icon together. Alert text runs one step below body text, so `md` renders 14px text, and the radius matches an Input of the same size. Text placed directly in the Alert is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
 
-A `Text` that carries the message, on its own or in a `Col`, follows the Alert's size too: an unsized `Text` takes the Alert's text size, and `<Text sm>` sits one step below it (12px at `md`, too small for a description). Give the title and the description the same size and set the title apart with `fontSemibold`, as in the examples above. This needs `@vaneui/ui` 1.7.2 or later. Before it, such a `Text` stayed at 16px at every Alert size.
+A `Text` that carries the message, on its own or in a `Col`, `Stack` or `Row` of the message (at any depth: a `Col` of title and description above a `Row` of buttons counts), follows the Alert's size too: an unsized `Text` takes the Alert's text size, and `<Text sm>` sits one step below it (12px at `md`, too small for a description). Give the title and the description the same size and set the title apart with `fontSemibold`, as in the examples above. This needs `@vaneui/ui` 1.7.2 or later. Before it, such a `Text` stayed at 16px at every Alert size. From `@vaneui/ui` 1.13.0 the wrappers count at any depth; before it only a `Text` one wrapper deep took the Alert's size, title color and secondary description. Browsers without `@scope` (Firefox before 146) keep the one-wrapper rule.
 
 | Size | Text | Radius | Padding | Gap | Icon |
 |------|------|--------|---------|-----|------|
@@ -3644,7 +3644,7 @@ return (
   <Card sm className="max-w-md">
     <Row justifyBetween>
       <Text sm fontSemibold>quarterly-report.pdf</Text>
-      <Text sm secondary>{sent} of {total}MB</Text>
+      <Text sm secondary noShrink>{sent} of {total}MB</Text>
     </Row>
     <Progress sm success={done} value={sent} max={total} aria-label="Uploading quarterly-report.pdf"/>
     <Row justifyBetween>
@@ -3753,7 +3753,7 @@ Size sets the box, the corner radius and the initials together: 20, 24, 32, 40 a
 
 ## Appearances and variants
 
-The default is a flat gray `secondary` `outline` circle with no border. An appearance colors the initials and the icon, and `filled` paints the circle in the appearance color.
+The default is a flat gray `secondary` `outline` circle with no border. A `primary` outline avatar is the page color with a hairline around it, like a primary outline Button; the other appearances tint the circle (from `@vaneui/ui` 1.13.0). An appearance colors the initials and the icon, and `filled` paints the circle in the appearance color.
 
 ```tsx demo
 <Col>
@@ -4008,7 +4008,7 @@ An appearance on Breadcrumb colors the links. The current page keeps the strong 
 
 ## Long trails on narrow screens
 
-The list wraps between items first, and the separator stays with the item that follows it. An item too long for the line, such as a long page title, wraps onto more lines, so the trail stays inside a phone screen. `whitespaceNowrap` on an item keeps it on one line. Before `@vaneui/ui` 1.8.4 every item kept to one line, and a long one ran past the edge of the screen.
+The list wraps between items first, and the separator stays with the item that follows it. An item too long for the line, such as a long page title, wraps onto more lines, so the trail stays inside a phone screen. The separator before it stays on its first line (from `@vaneui/ui` 1.13.0; before, it sat between the item's lines). `whitespaceNowrap` on an item keeps it on one line. Before `@vaneui/ui` 1.8.4 every item kept to one line, and a long one ran past the edge of the screen.
 
 ```tsx demo
 <Card className="max-w-xs">
@@ -4179,7 +4179,7 @@ For a bar closer to the loaded length, pass placeholder text of about that lengt
 
 ## Bars for text that has not loaded yet
 
-A text with nothing in it yet draws one bar 8 to 16 characters long (`random(8ch, 16ch)`) and one line tall, at the text's own size. Each element gets its own length, so a column of placeholders reads as lines of text, and a bar keeps its length while the page lives. Browsers without `random()` (before Chrome 156, Firefox 161 and Safari 26.2) draw 12 characters. Before `@vaneui/ui` 1.8.6 every bar was 12 characters. An empty Button, Badge, Chip, Code, Kbd or Mark takes the room of a 6-character label, at its usual height. This covers a Text, Title, Link, ListItem, Blockquote, table cell, NavLink, MenuItem or BreadcrumbItem whose data is still `undefined`:
+A text with nothing in it yet draws one bar 8 to 16 characters long (`random(8ch, 16ch)`) and one line tall, at the text's own size. A bar is never wider than its container, so in a narrow Card it stops at the Card's padding (from `@vaneui/ui` 1.13.0; before, a long bar could stick out of a `w-80` Card on a 320px screen). Each element gets its own length, so a column of placeholders reads as lines of text, and a bar keeps its length while the page lives. Browsers without `random()` (before Chrome 156, Firefox 161 and Safari 26.2) draw 12 characters. Before `@vaneui/ui` 1.8.6 every bar was 12 characters. An empty Button, Badge, Chip, Code, Kbd or Mark takes the room of a 6-character label, at its usual height. This covers a Text, Title, Link, ListItem, Blockquote, table cell, NavLink, MenuItem or BreadcrumbItem whose data is still `undefined`:
 
 ```tsx demo
 <Card skeleton className="w-80 max-w-full">
@@ -4236,7 +4236,7 @@ The prop works the same on any container, so a table or a sidebar keeps its rows
 
 ```tsx demo
 <Row tabletStack itemsStart>
-  <Col skeleton noGap className="w-56">
+  <Col skeleton noGap className="w-56 max-w-full">
     <NavLink href="#home" active>Dashboard</NavLink>
     <NavLink href="#projects">Projects</NavLink>
     <NavLink href="#settings">Settings</NavLink>
@@ -4257,8 +4257,8 @@ The prop works the same on any container, so a table or a sidebar keeps its rows
 
 ```tsx demo
 <Row itemsStart flexWrap>
-  <Skeleton aspectVideo className="w-64"/>
-  <Col className="w-64">
+  <Skeleton aspectVideo className="w-64 max-w-full"/>
+  <Col className="w-64 max-w-full">
     <Skeleton xs/>
     <Skeleton/>
     <Skeleton xl/>
@@ -4303,7 +4303,7 @@ The fill is a light shade of the secondary text color, mixed into the page surfa
 
 ```tsx demo
 <ThemeProvider themeDefaults={{ skeleton: { pill: true, sm: true } }}>
-  <Col className="w-64">
+  <Col className="w-64 max-w-full">
     <Skeleton/>
     <Skeleton className="w-1/2"/>
   </Col>
@@ -4662,7 +4662,7 @@ return (
           {visible ? <EyeOff/> : <Eye/>}
         </IconButton>
       </Row>
-      <Row>
+      <Row flexWrap>
         <Button type="submit" md filled loading={saving}>Save</Button>
         <Button type="reset" md>Reset</Button>
         <Button
@@ -4765,6 +4765,8 @@ Inputs are `outline` by default. Use `filled` for solid backgrounds.
   </Row>
 </Col>
 ```
+
+A filled field's placeholder reaches 4.5:1 on its fill (from `@vaneui/ui` 1.13.0). On the neutral fills it is lighter than a value; a status fill leaves no room for that (its text is 4.5 to 5.3:1), so the placeholder takes the text color, and the label tells the user what the field asks for. Prefer `outline` fields where an empty field should look empty.
 
 ## Shapes
 
@@ -5018,7 +5020,7 @@ Setting the size on the Label is the usual route, but the Checkbox takes its own
 
 ## Appearances
 
-Different color appearances applied to the Checkbox; always place inside a Label. A checked Checkbox is blue (`accent`) by default, and `primary` gives the near-black ink look. An unchecked box keeps a neutral border whatever its appearance.
+Different color appearances applied to the Checkbox; always place inside a Label. A checked Checkbox is blue (`accent`) by default, and `primary` gives the near-black ink look. An unchecked box keeps a neutral border whatever its appearance, drawn at 3:1 against the page so it shows where the control is (from `@vaneui/ui` 1.13.0).
 
 ```tsx demo
 <Row flexWrap>
@@ -5402,7 +5404,7 @@ Apply text decorations as needed.
 
 ## Size propagation
 
-When an `Input` or `Checkbox` is nested inside a `Label`, it automatically picks up the label's size. Set it once and everything scales together. Pass a size on the child to opt out for that one element.
+When an `Input` or `Checkbox` is nested inside a `Label`, it automatically picks up the label's size. Set it once and everything scales together. Pass a size on the child to opt out for that one element. Text with inline `Code`, `Kbd`, `Mark`, `Link` or emphasis in a Label stays one sentence next to its control (from `@vaneui/ui` 1.13.0).
 
 ```tsx demo
 <Col>
@@ -5788,6 +5790,8 @@ Textarea is `outline` by default. Use `filled` for a solid background, and the a
 </Col>
 ```
 
+A filled field's placeholder reaches 4.5:1 on its fill (from `@vaneui/ui` 1.13.0). On the neutral fills it is lighter than a value; a status fill leaves no room for that (its text is 4.5 to 5.3:1), so the placeholder takes the text color, and the label tells the user what the field asks for. Prefer `outline` fields where an empty field should look empty.
+
 ## Shapes
 
 ```tsx demo
@@ -5911,7 +5915,7 @@ Historically a native `<select>` hands its option list to the operating system, 
 
 On engines that support `appearance: base-select` the list becomes real DOM instead, and VaneUI styles it to match a `Menu`: themed surface, border, radius, shadow, padded rows, a hover state, and a checkmark on the selected option. Everywhere else the OS picker still appears, with `option` and `optgroup` carrying the field's surface and text colours so the list at least stays on your palette in both light and dark mode.
 
-The list opens below the field and flips above it only when it genuinely does not fit. Browsers default to whichever side has more room, which sends the list upward for any field past the middle of the window even when there is space below it.
+The list opens below the field when all of it fits there, or at least 12rem of a long list, and above it otherwise (`@vaneui/ui` 1.13.0; before, a field near the bottom of the window opened a list one option tall below it). Browsers default to whichever side has more room, which sends the list upward for any field past the middle of the window even when there is space below it, so VaneUI keeps below first. From 1.13.0, `Escape` on an open list in a Modal closes the list only, and the next `Escape` closes the dialog.
 
 Options are children of the field, so they inherit its colours: the list follows the appearance and variant you set rather than staying pinned to the light surface. A disabled option, typically a placeholder, fades toward the list's own background instead of a fixed grey, so it stays readable on a filled list too.
 
@@ -6391,7 +6395,7 @@ The control is `sm` by default, as are Button and Input, and at every size it is
 ```tsx demo
 <Col>
   {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(size => (
-    <Row key={size}>
+    <Row key={size} flexWrap>
       <SegmentedControl {...{ [size]: true }} aria-label={`Period, ${size}`} defaultValue="week">
         <SegmentedControlItem value="day">Day</SegmentedControlItem>
         <SegmentedControlItem value="week">Week</SegmentedControlItem>
@@ -6486,7 +6490,7 @@ An icon takes the size of the segment's text. A segment with only an icon needs 
 
 ## Fill the width
 
-The control is as wide as its segments, also in a Card, a `Col` or a Field, which stretch their other children. `wFull` stretches the control to the width of its container and shares it out between the segments. Before `@vaneui/ui` 1.8.4 the control filled the width of a Card, `Col`, `Stack` or Field without `wFull`.
+The control is as wide as its segments, also in a Card, a `Col` or a Field, which stretch their other children. In a container narrower than its segments (a phone's Card) the control stops at the container's width, the segments shrink and a label without room ends in an ellipsis. Before `@vaneui/ui` 1.13.0 it ran past the container's edge. `wFull` stretches the control to the width of its container and shares it out between the segments. Before `@vaneui/ui` 1.8.4 the control filled the width of a Card, `Col`, `Stack` or Field without `wFull`.
 
 ```tsx demo
 <SegmentedControl wFull aria-label="Billing" defaultValue="year">
@@ -7174,7 +7178,7 @@ Page titles work well as the main heading of a page, paired with a subtitle.
 
 ```tsx demo
 <Card>
-  <PageTitle lg primary>Product Documentation</PageTitle>
+  <PageTitle primary>Product Documentation</PageTitle>
   <Text secondary>Learn how to use VaneUI components in your projects.</Text>
   <Text>Get started with our comprehensive guides and examples.</Text>
 </Card>
@@ -7201,7 +7205,7 @@ Combine an `xl` PageTitle with a large subtitle and a call to action for a marke
 <Stack itemsCenter>
   <PageTitle xl textCenter>Build Faster with VaneUI</PageTitle>
   <Text lg secondary textCenter>A boolean-props React component library powered by Tailwind CSS v4.</Text>
-  <Row>
+  <Row flexWrap justifyCenter>
     <Button filled>Get Started</Button>
     <Button>View on GitHub</Button>
   </Row>
@@ -8079,14 +8083,14 @@ Use `listOutside` (the default) to hang markers outside the content box so multi
 <Col>
   <div>
     <Text fontSemibold>outside (default)</Text>
-    <List listOutside className="w-64">
+    <List listOutside className="w-64 max-w-full">
       <ListItem>A short item.</ListItem>
       <ListItem>A much longer item that wraps onto a second line so you can see the hanging marker behaviour.</ListItem>
     </List>
   </div>
   <div>
     <Text fontSemibold>inside</Text>
-    <List listInside className="w-64">
+    <List listInside className="w-64 max-w-full">
       <ListItem>A short item.</ListItem>
       <ListItem>A much longer item that wraps onto a second line, markers flow inline with the text.</ListItem>
     </List>
@@ -8219,10 +8223,10 @@ The same toggles apply per item, so one entry can stand out without affecting th
 
 ## Truncating long items
 
-Use `truncate` for a single clipped line, or `lineClamp2` through `lineClamp5` to cap an item at a fixed number of lines.
+Use `truncate` for a single clipped line, or `lineClamp2` through `lineClamp5` to cap an item at a fixed number of lines. The item keeps its bullet or number (and its `icon`): the text is cut in an inner `span.vane-list-item-text`. Before `@vaneui/ui` 1.13.0 `truncate` clipped the marker and `lineClamp2` to `lineClamp5` removed it.
 
 ```tsx demo
-<List className="w-72">
+<List className="w-72 max-w-full">
   <ListItem truncate>This item is clipped to one line with an ellipsis when it runs past the width.</ListItem>
   <ListItem lineClamp2>This item is clamped to two lines, so longer content wraps once and then cuts off with an ellipsis at the end of the second line.</ListItem>
   <ListItem>A short item.</ListItem>
@@ -8771,7 +8775,7 @@ Use `row` for horizontal layout. `gap` is already on by default; pair with `noPa
 
 ```tsx demo
 <Col>
-  <Section row border>
+  <Section row border flexWrap>
     <Text fontSemibold>Row Layout</Text>
     <Text>Content flows horizontally</Text>
     <Text>With gap between items</Text>
@@ -8923,9 +8927,9 @@ A horizontal flex container. `Row` defaults to `gap`, `itemsCenter`, `noPadding`
 
 ```tsx demo
 <Row>
-  <div className="p-4 bg-gray-100 rounded">Item 1</div>
-  <div className="p-4 bg-gray-100 rounded">Item 2</div>
-  <div className="p-4 bg-gray-100 rounded">Item 3</div>
+  <Card xs>Item 1</Card>
+  <Card xs>Item 2</Card>
+  <Card xs>Item 3</Card>
 </Row>
 ```
 
@@ -8936,40 +8940,40 @@ Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to control the gap amount, or `noG
 ```tsx demo
 <Col>
   <Text fontSemibold>xs</Text>
-  <Row xs>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+  <Row xs flexWrap>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Row>
   <Text fontSemibold>sm</Text>
-  <Row sm>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+  <Row sm flexWrap>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Row>
   <Text fontSemibold>md (default)</Text>
-  <Row>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+  <Row flexWrap>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Row>
   <Text fontSemibold>lg</Text>
-  <Row lg>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+  <Row lg flexWrap>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Row>
   <Text fontSemibold>xl</Text>
-  <Row xl>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+  <Row xl flexWrap>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Row>
   <Text fontSemibold>noGap</Text>
-  <Row noGap>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+  <Row noGap flexWrap>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Row>
 </Col>
 ```
@@ -8982,39 +8986,39 @@ Control horizontal distribution with `justifyStart`, `justifyEnd`, `justifyCente
 <Col>
   <Text fontSemibold>justifyStart</Text>
   <Row justifyStart className="border-2 border-dashed border-gray-300 p-2">
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
-    <div className="p-2 bg-gray-100 rounded">C</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
+    <Card xs>C</Card>
   </Row>
   <Text fontSemibold>justifyEnd</Text>
   <Row justifyEnd className="border-2 border-dashed border-gray-300 p-2">
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
-    <div className="p-2 bg-gray-100 rounded">C</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
+    <Card xs>C</Card>
   </Row>
   <Text fontSemibold>justifyCenter</Text>
   <Row justifyCenter className="border-2 border-dashed border-gray-300 p-2">
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
-    <div className="p-2 bg-gray-100 rounded">C</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
+    <Card xs>C</Card>
   </Row>
   <Text fontSemibold>justifyBetween</Text>
   <Row justifyBetween className="border-2 border-dashed border-gray-300 p-2">
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
-    <div className="p-2 bg-gray-100 rounded">C</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
+    <Card xs>C</Card>
   </Row>
   <Text fontSemibold>justifyAround</Text>
   <Row justifyAround className="border-2 border-dashed border-gray-300 p-2">
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
-    <div className="p-2 bg-gray-100 rounded">C</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
+    <Card xs>C</Card>
   </Row>
   <Text fontSemibold>justifyEvenly</Text>
   <Row justifyEvenly className="border-2 border-dashed border-gray-300 p-2">
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
-    <div className="p-2 bg-gray-100 rounded">C</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
+    <Card xs>C</Card>
   </Row>
 </Col>
 ```
@@ -9027,21 +9031,21 @@ Control vertical alignment with `itemsStart`, `itemsEnd`, `itemsCenter` (default
 <Col>
   <Text fontSemibold>itemsStart</Text>
   <Row itemsStart className="border-2 border-dashed border-gray-300 p-2 h-24">
-    <div className="p-2 bg-gray-100 rounded">Small</div>
-    <div className="p-6 bg-gray-100 rounded">Tall</div>
-    <div className="p-2 bg-gray-100 rounded">Small</div>
+    <Card xs>Small</Card>
+    <Card>Tall</Card>
+    <Card xs>Small</Card>
   </Row>
   <Text fontSemibold>itemsEnd</Text>
   <Row itemsEnd className="border-2 border-dashed border-gray-300 p-2 h-24">
-    <div className="p-2 bg-gray-100 rounded">Small</div>
-    <div className="p-6 bg-gray-100 rounded">Tall</div>
-    <div className="p-2 bg-gray-100 rounded">Small</div>
+    <Card xs>Small</Card>
+    <Card>Tall</Card>
+    <Card xs>Small</Card>
   </Row>
   <Text fontSemibold>itemsCenter (default)</Text>
   <Row className="border-2 border-dashed border-gray-300 p-2 h-24">
-    <div className="p-2 bg-gray-100 rounded">Small</div>
-    <div className="p-6 bg-gray-100 rounded">Tall</div>
-    <div className="p-2 bg-gray-100 rounded">Small</div>
+    <Card xs>Small</Card>
+    <Card>Tall</Card>
+    <Card xs>Small</Card>
   </Row>
   <Text fontSemibold>itemsBaseline</Text>
   <Row itemsBaseline className="border-2 border-dashed border-gray-300 p-2 h-24">
@@ -9051,9 +9055,9 @@ Control vertical alignment with `itemsStart`, `itemsEnd`, `itemsCenter` (default
   </Row>
   <Text fontSemibold>itemsStretch</Text>
   <Row itemsStretch className="border-2 border-dashed border-gray-300 p-2 h-24">
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
-    <div className="p-2 bg-gray-100 rounded">C</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
+    <Card xs>C</Card>
   </Row>
 </Col>
 ```
@@ -9064,11 +9068,11 @@ Use `flexWrap` to allow items to wrap to the next line when they overflow.
 
 ```tsx demo
 <Row flexWrap className="max-w-md border-2 border-dashed border-gray-300 p-2">
-  <div className="p-4 bg-gray-100 rounded">Item 1</div>
-  <div className="p-4 bg-gray-100 rounded">Item 2</div>
-  <div className="p-4 bg-gray-100 rounded">Item 3</div>
-  <div className="p-4 bg-gray-100 rounded">Item 4</div>
-  <div className="p-4 bg-gray-100 rounded">Item 5</div>
+  <Card sm>Item 1</Card>
+  <Card sm>Item 2</Card>
+  <Card sm>Item 3</Card>
+  <Card sm>Item 4</Card>
+  <Card sm>Item 5</Card>
 </Row>
 ```
 
@@ -9077,10 +9081,10 @@ Use `flexWrap` to allow items to wrap to the next line when they overflow.
 Use `rowReverse` to reverse the visual order of children.
 
 ```tsx demo
-<Row rowReverse className="border-2 border-dashed border-gray-300 p-2">
-  <div className="p-4 bg-gray-100 rounded">First in DOM</div>
-  <div className="p-4 bg-gray-100 rounded">Second</div>
-  <div className="p-4 bg-gray-100 rounded">Last in DOM</div>
+<Row rowReverse flexWrap className="border-2 border-dashed border-gray-300 p-2">
+  <Card sm>First in DOM</Card>
+  <Card sm>Second</Card>
+  <Card sm>Last in DOM</Card>
 </Row>
 ```
 
@@ -9092,25 +9096,25 @@ Use `mobileStack` to stack on mobile, or `tabletStack` to stack on tablet and be
 <Col>
   <Text fontSemibold>tabletStack (stacks below 1024px)</Text>
   <Row tabletStack>
-    <Col flex1 className="p-4 bg-primary-100 rounded">
+    <Card flex1>
       <Text fontSemibold>Column 1</Text>
       <Text>Horizontal on desktop, stacked on tablet and below.</Text>
-    </Col>
-    <Col flex1 className="p-4 bg-primary-100 rounded">
+    </Card>
+    <Card flex1>
       <Text fontSemibold>Column 2</Text>
       <Text>Resize to see the responsive behavior.</Text>
-    </Col>
+    </Card>
   </Row>
   <Text fontSemibold>mobileStack (stacks below 768px)</Text>
   <Row mobileStack>
-    <Col flex1 className="p-4 bg-primary-100 rounded">
+    <Card flex1>
       <Text fontSemibold>Column 1</Text>
       <Text>Horizontal until mobile.</Text>
-    </Col>
-    <Col flex1 className="p-4 bg-primary-100 rounded">
+    </Card>
+    <Card flex1>
       <Text fontSemibold>Column 2</Text>
       <Text>Stacks only on narrow viewports.</Text>
-    </Col>
+    </Card>
   </Row>
 </Col>
 ```
@@ -9125,13 +9129,13 @@ Use `filled` or `outline` with appearance props for styled rows. Row uses `sharp
 
 ```tsx demo
 <Col>
-  <Row filled primary padding rounded>
-    <div className="p-4 bg-white/80 rounded">Filled Primary</div>
-    <div className="p-4 bg-white/80 rounded">Item 2</div>
+  <Row filled primary padding rounded flexWrap>
+    <Card sm>Filled Primary</Card>
+    <Card sm>Item 2</Card>
   </Row>
-  <Row border success padding rounded>
-    <div className="p-4 rounded">Outline Success</div>
-    <div className="p-4 rounded">Item 2</div>
+  <Row border success padding rounded flexWrap>
+    <Card sm success>Outline Success</Card>
+    <Card sm success>Item 2</Card>
   </Row>
 </Col>
 ```
@@ -9198,7 +9202,7 @@ Row composes naturally inside a Card to lay out header actions, button groups, o
 A flex item does not shrink below its content's width, so a `Col` holding a long name in a Row pushes the row wider. `minW0` lets the Col shrink, and a `truncate` Text inside it ends in an ellipsis. `Col`, `Stack`, `Card`, the Grids, `Section` and `Container` take `minW0` too. Needs `@vaneui/ui` 1.9.0 or later.
 
 ```tsx demo
-<Card sm style={{ width: 240 }}>
+<Card sm style={{ width: 240, maxWidth: '100%' }}>
   <Row>
     <Avatar name="Maya Okafor" />
     <Col noGap minW0>
@@ -9214,7 +9218,7 @@ A flex item does not shrink below its content's width, so a `Col` holding a long
 `glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Row. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.8.6 or later, and `Col` takes it too.
 
 ```tsx demo
-<Row tag="nav" aria-label="Sections" glide>
+<Row tag="nav" aria-label="Sections" glide flexWrap>
   <NavLink href="#glide" active wFit>Overview</NavLink>
   <NavLink href="#glide" wFit>Reviews</NavLink>
   <NavLink href="#glide" wFit>Shipping</NavLink>
@@ -9295,7 +9299,7 @@ Give the item before it `flex1`, so that item takes the free width and everythin
 
 ### Why do the items in my Row overflow on a phone?
 
-A Row keeps its children on one line, so when they need more width than the screen has, they run past its edge. Add `flexWrap` to let them wrap onto a new line, or `mobileStack` to stack them below 768px. A long word or URL in a child can still overflow; `breakWords` on that `Text` lets it break.
+A Row keeps its children on one line, so when they need more width than the screen has, they run past its edge. Add `flexWrap` to let them wrap onto a new line, or `mobileStack` to stack them below 768px. A long token in a child `Text` (an email, a URL) wraps inside the row in browsers with `calc-size()` (Chrome 129, from `@vaneui/ui` 1.13.0); elsewhere add `breakAll` to that `Text`.
 
 ## Props
 
@@ -9338,9 +9342,9 @@ Col stacks content inside a surface that already supplies spacing, such as a Car
 
 ```tsx demo
 <Col>
-  <div className="p-4 bg-gray-100 rounded">Item 1</div>
-  <div className="p-4 bg-gray-100 rounded">Item 2</div>
-  <div className="p-4 bg-gray-100 rounded">Item 3</div>
+  <Card sm>Item 1</Card>
+  <Card sm>Item 2</Card>
+  <Card sm>Item 3</Card>
 </Col>
 ```
 
@@ -9349,42 +9353,42 @@ Col stacks content inside a surface that already supplies spacing, such as a Car
 Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to control the gap, or `noGap` to disable.
 
 ```tsx demo
-<Row itemsStart>
-  <Col xs flex1>
+<Row itemsStart flexWrap>
+  <Col xs flex1 className="min-w-20">
     <Text fontSemibold>xs</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Col>
-  <Col sm flex1>
+  <Col sm flex1 className="min-w-20">
     <Text fontSemibold>sm</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Col>
-  <Col flex1>
+  <Col flex1 className="min-w-20">
     <Text fontSemibold>md (default)</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Col>
-  <Col lg flex1>
+  <Col lg flex1 className="min-w-20">
     <Text fontSemibold>lg</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Col>
-  <Col xl flex1>
+  <Col xl flex1 className="min-w-20">
     <Text fontSemibold>xl</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Col>
-  <Col noGap flex1>
+  <Col noGap flex1 className="min-w-20">
     <Text fontSemibold>noGap</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Col>
 </Row>
 ```
@@ -9394,26 +9398,26 @@ Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to control the gap, or `noGap` to 
 Col has no `items` default, so children stretch to fill the width. Use `itemsStart`, `itemsCenter`, `itemsEnd`, `itemsBaseline`, or `itemsStretch` to override.
 
 ```tsx demo
-<Row itemsStart>
-  <Col flex1 className="border-2 border-dashed border-gray-300 p-2">
+<Row itemsStart flexWrap>
+  <Col flex1 className="min-w-28 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>default (stretch)</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
-  <Col itemsStart flex1 className="border-2 border-dashed border-gray-300 p-2">
+  <Col itemsStart flex1 className="min-w-28 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>itemsStart</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
-  <Col itemsCenter flex1 className="border-2 border-dashed border-gray-300 p-2">
+  <Col itemsCenter flex1 className="min-w-28 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>itemsCenter</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
-  <Col itemsEnd flex1 className="border-2 border-dashed border-gray-300 p-2">
+  <Col itemsEnd flex1 className="min-w-28 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>itemsEnd</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
 </Row>
 ```
@@ -9423,36 +9427,36 @@ Col has no `items` default, so children stretch to fill the width. Use `itemsSta
 Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, or `justifyEvenly`. The Col needs a fixed height for these to have any effect.
 
 ```tsx demo
-<Row itemsStart>
-  <Col justifyStart flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
+<Row itemsStart flexWrap>
+  <Col justifyStart flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyStart</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
-  <Col justifyCenter flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
+  <Col justifyCenter flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyCenter</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
-  <Col justifyEnd flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
+  <Col justifyEnd flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyEnd</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
-  <Col justifyBetween flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
+  <Col justifyBetween flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyBetween</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
-  <Col justifyAround flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
+  <Col justifyAround flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyAround</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
-  <Col justifyEvenly flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
+  <Col justifyEvenly flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyEvenly</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
 </Row>
 ```
@@ -9463,9 +9467,9 @@ Use `columnReverse` to reverse the visual order of children.
 
 ```tsx demo
 <Col columnReverse className="border-2 border-dashed border-gray-300 p-2">
-  <div className="p-3 bg-gray-100 rounded">First in DOM</div>
-  <div className="p-3 bg-gray-100 rounded">Second</div>
-  <div className="p-3 bg-gray-100 rounded">Last in DOM</div>
+  <Card xs>First in DOM</Card>
+  <Card xs>Second</Card>
+  <Card xs>Last in DOM</Card>
 </Col>
 ```
 
@@ -9474,14 +9478,14 @@ Use `columnReverse` to reverse the visual order of children.
 Use `filled` with an appearance prop for a filled background. Col defaults to `sharp`: pair with `rounded` or `pill` for curved corners, and add `padding` so the background has breathing room.
 
 ```tsx demo
-<Row itemsStart>
-  <Col filled primary padding rounded flex1>
-    <div className="p-4 bg-white/80 rounded">Filled Primary</div>
-    <div className="p-4 bg-white/80 rounded">Item 2</div>
+<Row itemsStart flexWrap>
+  <Col filled primary padding rounded flex1 className="min-w-40">
+    <Card sm>Filled Primary</Card>
+    <Card sm>Item 2</Card>
   </Col>
-  <Col border success padding rounded flex1>
-    <div className="p-4 rounded">Outline Success</div>
-    <div className="p-4 rounded">Item 2</div>
+  <Col border success padding rounded flex1 className="min-w-40">
+    <Card sm success>Outline Success</Card>
+    <Card sm success>Item 2</Card>
   </Col>
 </Row>
 ```
@@ -9491,16 +9495,16 @@ Use `filled` with an appearance prop for a filled background. Col defaults to `s
 Use `textLeft`, `textCenter`, `textRight`, or `textJustify` to control text alignment within the column.
 
 ```tsx demo
-<Row itemsStart>
-  <Col textLeft flex1 className="border-2 border-dashed border-gray-300 p-4">
+<Row itemsStart flexWrap>
+  <Col textLeft flex1 className="min-w-40 border-2 border-dashed border-gray-300 p-4">
     <Text fontSemibold>Left Aligned</Text>
     <Text>Content aligned to the left.</Text>
   </Col>
-  <Col textCenter flex1 className="border-2 border-dashed border-gray-300 p-4">
+  <Col textCenter flex1 className="min-w-40 border-2 border-dashed border-gray-300 p-4">
     <Text fontSemibold>Center Aligned</Text>
     <Text>Content centered within the column.</Text>
   </Col>
-  <Col textRight flex1 className="border-2 border-dashed border-gray-300 p-4">
+  <Col textRight flex1 className="min-w-40 border-2 border-dashed border-gray-300 p-4">
     <Text fontSemibold>Right Aligned</Text>
     <Text>Content aligned to the right.</Text>
   </Col>
@@ -9512,20 +9516,20 @@ Use `textLeft`, `textCenter`, `textRight`, or `textJustify` to control text alig
 Col is commonly used inside Row to create multi-column layouts. Use `flex1` so each column shares the available width equally.
 
 ```tsx demo
-<Row itemsStart>
-  <Col flex1>
+<Row itemsStart flexWrap>
+  <Col flex1 className="min-w-40">
     <Card>
       <Title>Column 1</Title>
       <Text sm secondary>First column content.</Text>
     </Card>
   </Col>
-  <Col flex1>
+  <Col flex1 className="min-w-40">
     <Card>
       <Title>Column 2</Title>
       <Text sm secondary>Second column content.</Text>
     </Card>
   </Col>
-  <Col flex1>
+  <Col flex1 className="min-w-40">
     <Card>
       <Title>Column 3</Title>
       <Text sm secondary>Third column content.</Text>
@@ -9567,7 +9571,7 @@ Col composes naturally inside a Card to lay out a vertical cluster: labelled fie
 Col is a natural container for a vertical stack of `NavLink`s in a sidebar.
 
 ```tsx demo
-<Col className="w-56 border-2 border-dashed border-gray-300 p-3">
+<Col className="w-56 max-w-full border-2 border-dashed border-gray-300 p-3">
   <NavLink href="#" active>Dashboard</NavLink>
   <NavLink href="#">Projects</NavLink>
   <NavLink href="#">Team</NavLink>
@@ -9610,7 +9614,7 @@ The line goes on every child after the first in the markup, so a hidden first ch
 A Col that holds a long name or email, inside a [Row](/docs/layout-components/row), does not shrink below its content and pushes the row wider. `minW0` lets it shrink, and a `truncate` Text inside it ends in an ellipsis. See the [Row example](/docs/layout-components/row#shrinking-a-flex-item-with-minw0). Needs `@vaneui/ui` 1.9.0 or later.
 
 ```tsx demo
-<Card sm style={{ width: 240 }}>
+<Card sm style={{ width: 240, maxWidth: '100%' }}>
   <Row>
     <Avatar name="Tomas Lindqvist" />
     <Col noGap minW0>
@@ -9626,7 +9630,7 @@ A Col that holds a long name or email, inside a [Row](/docs/layout-components/ro
 `glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Col. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.8.6 or later, and `Row` takes it too.
 
 ```tsx demo
-<Col tag="nav" aria-label="Settings" noGap glide className="w-56">
+<Col tag="nav" aria-label="Settings" noGap glide className="w-56 max-w-full">
   <NavLink href="#glide" active>Profile</NavLink>
   <NavLink href="#glide">Billing</NavLink>
   <NavLink href="#glide">Notifications</NavLink>
@@ -9649,7 +9653,7 @@ A Col that holds a long name or email, inside a [Row](/docs/layout-components/ro
 `scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). The Col needs a height and `overflowYAuto`. A Col that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.8.6 or later.
 
 ```tsx demo
-<Col scrollFade overflowYAuto className="h-40 w-56">
+<Col scrollFade overflowYAuto className="h-40 w-56 max-w-full">
   <Text>Item 1</Text>
   <Text>Item 2</Text>
   <Text>Item 3</Text>
@@ -9666,18 +9670,18 @@ A Col that holds a long name or email, inside a [Row](/docs/layout-components/ro
 Add `href` to render the Col as an `<a>` tag, useful for clickable feature tiles. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`.
 
 ```tsx demo
-<Row itemsStart>
-  <Col href="/docs" flex1 padding border rounded>
+<Row itemsStart flexWrap>
+  <Col href="/docs" flex1 padding border rounded className="min-w-44">
     <BookOpen size={20} />
     <Title>Documentation</Title>
     <Text secondary>Browse guides and API reference.</Text>
   </Col>
-  <Col href="#as-link" flex1 padding border rounded>
+  <Col href="#as-link" flex1 padding border rounded className="min-w-44">
     <Codepen size={20} />
     <Title>Examples</Title>
     <Text secondary>Copy-ready component patterns.</Text>
   </Col>
-  <Col href="https://github.com" target="_blank" rel="noopener noreferrer" flex1 padding border rounded>
+  <Col href="https://github.com" target="_blank" rel="noopener noreferrer" flex1 padding border rounded className="min-w-44">
     <GitHub size={20} />
     <Title>Source</Title>
     <Text secondary>View the project on GitHub.</Text>
@@ -9754,9 +9758,9 @@ Stack holds a group of items and keeps them clear of its own edges: unlike [Col]
 
 ```tsx demo
 <Stack>
-  <div className="p-4 bg-gray-100 rounded">Item 1</div>
-  <div className="p-4 bg-gray-100 rounded">Item 2</div>
-  <div className="p-4 bg-gray-100 rounded">Item 3</div>
+  <Card sm>Item 1</Card>
+  <Card sm>Item 2</Card>
+  <Card sm>Item 3</Card>
 </Stack>
 ```
 
@@ -9774,15 +9778,15 @@ Use `Stack` when the column owns its own breathing room. Use `Col` when an outer
   <Col flex1>
     <Text fontSemibold>Stack (padded by default)</Text>
     <Stack className="border-2 border-dashed border-gray-300">
-      <div className="p-3 bg-gray-100 rounded">Item 1</div>
-      <div className="p-3 bg-gray-100 rounded">Item 2</div>
+      <Card xs>Item 1</Card>
+      <Card xs>Item 2</Card>
     </Stack>
   </Col>
   <Col flex1>
     <Text fontSemibold>Col (no padding)</Text>
     <Col className="border-2 border-dashed border-gray-300">
-      <div className="p-3 bg-gray-100 rounded">Item 1</div>
-      <div className="p-3 bg-gray-100 rounded">Item 2</div>
+      <Card xs>Item 1</Card>
+      <Card xs>Item 2</Card>
     </Col>
   </Col>
 </Row>
@@ -9797,15 +9801,15 @@ Use `row` for horizontal layout. Default is `column` (vertical).
   <Col flex1>
     <Text fontSemibold>column (default)</Text>
     <Stack className="border-2 border-dashed border-gray-300">
-      <div className="p-3 bg-gray-100 rounded">Item 1</div>
-      <div className="p-3 bg-gray-100 rounded">Item 2</div>
+      <Card xs>Item 1</Card>
+      <Card xs>Item 2</Card>
     </Stack>
   </Col>
   <Col flex1>
     <Text fontSemibold>row</Text>
     <Stack row className="border-2 border-dashed border-gray-300">
-      <div className="p-3 bg-gray-100 rounded">Item 1</div>
-      <div className="p-3 bg-gray-100 rounded">Item 2</div>
+      <Card xs>Item 1</Card>
+      <Card xs>Item 2</Card>
     </Stack>
   </Col>
 </Row>
@@ -9816,31 +9820,31 @@ Use `row` for horizontal layout. Default is `column` (vertical).
 Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to scale gap and padding together, or `noGap` to remove the gap.
 
 ```tsx demo
-<Row itemsStart>
-  <Stack xs flex1 className="border-2 border-dashed border-gray-300">
+<Row sm itemsStart flexWrap>
+  <Stack xs className="border-2 border-dashed border-gray-300">
     <Text fontSemibold>xs</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
   </Stack>
-  <Stack sm flex1 className="border-2 border-dashed border-gray-300">
+  <Stack sm className="border-2 border-dashed border-gray-300">
     <Text fontSemibold>sm</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
   </Stack>
-  <Stack flex1 className="border-2 border-dashed border-gray-300">
+  <Stack className="border-2 border-dashed border-gray-300">
     <Text fontSemibold>md (default)</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
   </Stack>
-  <Stack lg flex1 className="border-2 border-dashed border-gray-300">
+  <Stack lg className="border-2 border-dashed border-gray-300">
     <Text fontSemibold>lg</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
   </Stack>
-  <Stack xl flex1 className="border-2 border-dashed border-gray-300">
+  <Stack xl className="border-2 border-dashed border-gray-300">
     <Text fontSemibold>xl</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
   </Stack>
 </Row>
 ```
@@ -9850,28 +9854,28 @@ Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to scale gap and padding together,
 `padding` is on by default. The padding value scales with the size prop. Use `noPadding` to remove it entirely.
 
 ```tsx demo
-<Row itemsStart>
-  <Stack xs filled secondary flex1>
+<Row itemsStart flexWrap>
+  <Stack xs filled secondary flex1 className="min-w-36">
     <Text fontSemibold>xs padding</Text>
     <Card xs>Item</Card>
   </Stack>
-  <Stack sm filled secondary flex1>
+  <Stack sm filled secondary flex1 className="min-w-36">
     <Text fontSemibold>sm padding</Text>
     <Card xs>Item</Card>
   </Stack>
-  <Stack filled secondary flex1>
+  <Stack filled secondary flex1 className="min-w-36">
     <Text fontSemibold>md padding (default)</Text>
     <Card xs>Item</Card>
   </Stack>
-  <Stack lg filled secondary flex1>
+  <Stack lg filled secondary flex1 className="min-w-36">
     <Text fontSemibold>lg padding</Text>
     <Card xs>Item</Card>
   </Stack>
-  <Stack xl filled secondary flex1>
+  <Stack xl filled secondary flex1 className="min-w-36">
     <Text fontSemibold>xl padding</Text>
     <Card xs>Item</Card>
   </Stack>
-  <Stack noPadding filled secondary flex1>
+  <Stack noPadding filled secondary flex1 className="min-w-36">
     <Text fontSemibold>noPadding</Text>
     <Card xs>Item</Card>
   </Stack>
@@ -9883,90 +9887,90 @@ Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to scale gap and padding together,
 Stack has no `items` default, so children stretch to fill the width. Override with `itemsStart`, `itemsCenter`, `itemsEnd`, `itemsBaseline`, or `itemsStretch`.
 
 ```tsx demo
-<Row itemsStart>
-  <Stack flex1 className="border-2 border-dashed border-gray-300">
+<Row itemsStart flexWrap>
+  <Stack flex1 className="min-w-32 border-2 border-dashed border-gray-300">
     <Text fontSemibold>default (stretch)</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
-  <Stack itemsStart flex1 className="border-2 border-dashed border-gray-300">
+  <Stack itemsStart flex1 className="min-w-32 border-2 border-dashed border-gray-300">
     <Text fontSemibold>itemsStart</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
-  <Stack itemsCenter flex1 className="border-2 border-dashed border-gray-300">
+  <Stack itemsCenter flex1 className="min-w-32 border-2 border-dashed border-gray-300">
     <Text fontSemibold>itemsCenter</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
-  <Stack itemsEnd flex1 className="border-2 border-dashed border-gray-300">
+  <Stack itemsEnd flex1 className="min-w-32 border-2 border-dashed border-gray-300">
     <Text fontSemibold>itemsEnd</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
 </Row>
 ```
 
 ## Justify (main axis)
 
-Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, or `justifyEvenly`. The Stack needs a fixed height for these to have any effect.
+Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, or `justifyEvenly`. The Stack needs a fixed height for these to have any effect, and `flexNoWrap`: a Stack wraps by default, so a child that does not fit the height moves into a second column.
 
 ```tsx demo
-<Row itemsStart>
-  <Stack justifyStart flex1 className="h-48 border-2 border-dashed border-gray-300">
+<Row itemsStart flexWrap>
+  <Stack justifyStart flexNoWrap flex1 className="min-w-44 h-56 border-2 border-dashed border-gray-300">
     <Text fontSemibold>justifyStart</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
-  <Stack justifyCenter flex1 className="h-48 border-2 border-dashed border-gray-300">
+  <Stack justifyCenter flexNoWrap flex1 className="min-w-44 h-56 border-2 border-dashed border-gray-300">
     <Text fontSemibold>justifyCenter</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
-  <Stack justifyEnd flex1 className="h-48 border-2 border-dashed border-gray-300">
+  <Stack justifyEnd flexNoWrap flex1 className="min-w-44 h-56 border-2 border-dashed border-gray-300">
     <Text fontSemibold>justifyEnd</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
-  <Stack justifyBetween flex1 className="h-48 border-2 border-dashed border-gray-300">
+  <Stack justifyBetween flexNoWrap flex1 className="min-w-44 h-56 border-2 border-dashed border-gray-300">
     <Text fontSemibold>justifyBetween</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
-  <Stack justifyAround flex1 className="h-48 border-2 border-dashed border-gray-300">
+  <Stack justifyAround flexNoWrap flex1 className="min-w-44 h-56 border-2 border-dashed border-gray-300">
     <Text fontSemibold>justifyAround</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
-  <Stack justifyEvenly flex1 className="h-48 border-2 border-dashed border-gray-300">
+  <Stack justifyEvenly flexNoWrap flex1 className="min-w-44 h-56 border-2 border-dashed border-gray-300">
     <Text fontSemibold>justifyEvenly</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
 </Row>
 ```
 
 ## Wrap behavior
 
-`flexWrap` is on by default. In a horizontal Stack, items wrap to the next line when they would overflow the container. Use `flexNoWrap` to force everything onto a single line.
+`flexWrap` is on by default. In a horizontal Stack, items wrap to the next line when they would overflow the container. Use `flexNoWrap` to force everything onto a single line: the items shrink as far as their content allows, and `overflowXAuto` scrolls the rest.
 
 ```tsx demo
 <Col>
   <Text fontSemibold>flexWrap (default): items wrap when they overflow</Text>
-  <Stack row className="max-w-md border-2 border-dashed border-gray-300">
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
-    <div className="p-3 bg-gray-100 rounded">Item 4</div>
-    <div className="p-3 bg-gray-100 rounded">Item 5</div>
+  <Stack row className="max-w-xs border-2 border-dashed border-gray-300">
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
+    <Card xs>Item 4</Card>
+    <Card xs>Item 5</Card>
   </Stack>
-  <Text fontSemibold>flexNoWrap: items shrink to fit</Text>
-  <Stack row flexNoWrap className="max-w-md border-2 border-dashed border-gray-300">
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
-    <div className="p-3 bg-gray-100 rounded">Item 4</div>
-    <div className="p-3 bg-gray-100 rounded">Item 5</div>
+  <Text fontSemibold>flexNoWrap: items shrink to fit one line</Text>
+  <Stack row flexNoWrap overflowXAuto className="max-w-xs border-2 border-dashed border-gray-300">
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
+    <Card xs>Item 4</Card>
+    <Card xs>Item 5</Card>
   </Stack>
 </Col>
 ```
@@ -9976,12 +9980,12 @@ Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`
 Use `filled` or `outline` with appearance props for styled containers. Stack defaults to `sharp`: pair with `rounded` or `pill` for curved corners.
 
 ```tsx demo
-<Row itemsStart>
-  <Stack filled primary rounded flex1>
+<Row itemsStart flexWrap>
+  <Stack filled primary rounded flex1 className="min-w-40">
     <Card sm>Filled Primary</Card>
     <Card sm>Item 2</Card>
   </Stack>
-  <Stack border success rounded flex1>
+  <Stack border success rounded flex1 className="min-w-40">
     <Card sm success>Outline Success</Card>
     <Card sm success>Item 2</Card>
   </Stack>
@@ -9993,16 +9997,16 @@ Use `filled` or `outline` with appearance props for styled containers. Stack def
 Use `textLeft`, `textCenter`, `textRight`, or `textJustify` to control text alignment within the stack.
 
 ```tsx demo
-<Row itemsStart>
-  <Stack textLeft flex1 className="border-2 border-dashed border-gray-300">
+<Row itemsStart flexWrap>
+  <Stack textLeft flex1 className="min-w-40 border-2 border-dashed border-gray-300">
     <Text fontSemibold>Left Aligned</Text>
     <Text>Content aligned to the left.</Text>
   </Stack>
-  <Stack textCenter flex1 className="border-2 border-dashed border-gray-300">
+  <Stack textCenter flex1 className="min-w-40 border-2 border-dashed border-gray-300">
     <Text fontSemibold>Center Aligned</Text>
     <Text>Content centered within the stack.</Text>
   </Stack>
-  <Stack textRight flex1 className="border-2 border-dashed border-gray-300">
+  <Stack textRight flex1 className="min-w-40 border-2 border-dashed border-gray-300">
     <Text fontSemibold>Right Aligned</Text>
     <Text>Content aligned to the right.</Text>
   </Stack>
@@ -10015,14 +10019,14 @@ Use `mobileStack` or `tabletStack` on a horizontal Stack to switch back to a col
 
 ```tsx demo
 <Stack row tabletStack>
-  <Col flex1 className="p-4 bg-primary-100 rounded">
+  <Card flex1>
     <Text fontSemibold>Column 1</Text>
     <Text>Horizontal on desktop, stacked on tablet and below.</Text>
-  </Col>
-  <Col flex1 className="p-4 bg-primary-100 rounded">
+  </Card>
+  <Card flex1>
     <Text fontSemibold>Column 2</Text>
     <Text>Resize to see the responsive behavior.</Text>
-  </Col>
+  </Card>
 </Stack>
 ```
 
@@ -10083,15 +10087,15 @@ import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 
 ```tsx demo
 <Stack divided noPadding flexNoWrap>
-  <Row paddingY justifyBetween>
+  <Row paddingY justifyBetween flexWrap>
     <Text>Invoices</Text>
     <Badge success>Paid</Badge>
   </Row>
-  <Row paddingY justifyBetween>
+  <Row paddingY justifyBetween flexWrap>
     <Text>Payment method</Text>
     <Text secondary>Visa ending 4242</Text>
   </Row>
-  <Row paddingY justifyBetween>
+  <Row paddingY justifyBetween flexWrap>
     <Text>Billing email</Text>
     <Text secondary>billing@northwind.example</Text>
   </Row>
@@ -10103,7 +10107,7 @@ import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 `scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky Stack with a surface such as `primary`. `scrollFade` masks the edges of a scrolling Stack where more content is scrolled away. The Stack needs a height, `overflowYAuto` and `flexNoWrap`, because a Stack wraps by default. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Stack as without the props. Both need `@vaneui/ui` 1.8.6 or later.
 
 ```tsx demo
-<Stack scrollFade overflowYAuto flexNoWrap noPadding className="h-40 w-56">
+<Stack scrollFade overflowYAuto flexNoWrap noPadding className="h-40 w-56 max-w-full">
   <Text>Item 1</Text>
   <Text>Item 2</Text>
   <Text>Item 3</Text>
@@ -10438,7 +10442,7 @@ import { Card, Title, Text } from '@vaneui/ui';
 `scrollShadow` fades a drop shadow in over the first 32px of page scroll, so a sticky Card lifts off the content under it; the Card keeps its own shadow at the top. `scrollFade` masks the edges of a scrolling Card where more content is scrolled away, and the Card needs a height and `overflowYAuto`. The fade masks the surface too, so the page shows through at a faded edge, while the border, shadow and focus outline stay. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Card as without the props. Both need `@vaneui/ui` 1.8.6 or later.
 
 ```tsx demo
-<Card scrollFade overflowYAuto className="h-40 w-64">
+<Card scrollFade overflowYAuto className="h-40 w-64 max-w-full">
   <Text>Line 1</Text>
   <Text>Line 2</Text>
   <Text>Line 3</Text>
@@ -10780,11 +10784,11 @@ Before `@vaneui/ui` 1.12.0 a `Grid4` showed three columns below 1024px, which le
   </Col>
   <Col itemsCenter paddingY noGap>
     <Title>6</Title>
-    <Text sm secondary>Dashboards</Text>
+    <Text sm secondary>Charts</Text>
   </Col>
   <Col itemsCenter paddingY noGap>
     <Title>142</Title>
-    <Text sm secondary>Comments</Text>
+    <Text sm secondary>Alerts</Text>
   </Col>
 </Grid3>
 ```
@@ -11445,30 +11449,32 @@ Use Table for data that readers compare across rows and down columns, such as a 
 
 ## Basic usage
 
-Compose a table from `Table`, `Thead`, `Tbody`, `Tr`, `Th`, and `Td`. Header cells (`Th`) render medium weight with muted text, and every cell gets a bottom row rule. `Table` defaults to `sm`, `primary`, `outline`, `wFull`, `noBorder`, and `fontSans`. Add `scope="col"` to header cells so assistive technology associates each column with its data.
+Compose a table from `Table`, `Thead`, `Tbody`, `Tr`, `Th`, and `Td`. Header cells (`Th`) render medium weight with muted text, and every cell gets a bottom row rule. `Table` defaults to `sm`, `primary`, `outline`, `wFull`, `noBorder`, and `fontSans`. Add `scope="col"` to header cells so assistive technology associates each column with its data. The `Col` around the table lets it scroll in its own box on a narrow screen (see [Wide tables on small screens](#wide-tables-on-small-screens)).
 
 ```tsx demo
-<Table>
-  <Thead>
-    <Tr>
-      <Th scope="col">Service</Th>
-      <Th scope="col">Region</Th>
-      <Th scope="col" textRight>Latency</Th>
-    </Tr>
-  </Thead>
-  <Tbody>
-    <Tr>
-      <Td>api-gateway</Td>
-      <Td>europe-west</Td>
-      <Td textRight>42ms</Td>
-    </Tr>
-    <Tr>
-      <Td>auth</Td>
-      <Td>us-east</Td>
-      <Td textRight>88ms</Td>
-    </Tr>
-  </Tbody>
-</Table>
+<Col overflowXAuto relative>
+  <Table>
+    <Thead>
+      <Tr>
+        <Th scope="col">Service</Th>
+        <Th scope="col">Region</Th>
+        <Th scope="col" textRight>Latency</Th>
+      </Tr>
+    </Thead>
+    <Tbody>
+      <Tr>
+        <Td>api-gateway</Td>
+        <Td>europe-west</Td>
+        <Td textRight>42ms</Td>
+      </Tr>
+      <Tr>
+        <Td>auth</Td>
+        <Td>us-east</Td>
+        <Td textRight>88ms</Td>
+      </Tr>
+    </Tbody>
+  </Table>
+</Col>
 ```
 
 ## Sizes
@@ -11589,39 +11595,41 @@ Text in a cell wraps between words, never inside one, so a name or a price stays
 Cells sit at the top of their row (`alignTop`, the default). A row with an avatar and two lines of text in one cell leaves the short cells hanging at the top, so set `alignMiddle` once on the `Table` and every cell follows. `alignBottom` and `alignBaseline` work the same way. `Thead`, `Tbody`, `Tfoot`, `Tr`, `Th` and `Td` take the props too, and the nearest part or cell with its own value wins. A table nested in a cell starts at the top again. Needs `@vaneui/ui` 1.9.0 or later.
 
 ```tsx demo
-<Table alignMiddle>
-  <Thead>
-    <Tr><Th scope="col">Customer</Th><Th scope="col">Plan</Th><Th scope="col" textRight>Seats</Th></Tr>
-  </Thead>
-  <Tbody>
-    <Tr>
-      <Td>
-        <Row>
-          <Avatar name="Maya Okafor" />
-          <Col noGap>
-            <Text>Maya Okafor</Text>
-            <Text sm secondary>maya.okafor@example.com</Text>
-          </Col>
-        </Row>
-      </Td>
-      <Td>Business</Td>
-      <Td textRight>25</Td>
-    </Tr>
-    <Tr>
-      <Td>
-        <Row>
-          <Avatar name="Tomas Lindqvist" />
-          <Col noGap>
-            <Text>Tomas Lindqvist</Text>
-            <Text sm secondary>tomas@example.com</Text>
-          </Col>
-        </Row>
-      </Td>
-      <Td>Starter</Td>
-      <Td textRight>3</Td>
-    </Tr>
-  </Tbody>
-</Table>
+<Col overflowXAuto relative>
+  <Table alignMiddle>
+    <Thead>
+      <Tr><Th scope="col">Customer</Th><Th scope="col">Plan</Th><Th scope="col" textRight>Seats</Th></Tr>
+    </Thead>
+    <Tbody>
+      <Tr>
+        <Td>
+          <Row>
+            <Avatar name="Maya Okafor" />
+            <Col noGap>
+              <Text>Maya Okafor</Text>
+              <Text sm secondary>maya.okafor@example.com</Text>
+            </Col>
+          </Row>
+        </Td>
+        <Td>Business</Td>
+        <Td textRight>25</Td>
+      </Tr>
+      <Tr>
+        <Td>
+          <Row>
+            <Avatar name="Tomas Lindqvist" />
+            <Col noGap>
+              <Text>Tomas Lindqvist</Text>
+              <Text sm secondary>tomas@example.com</Text>
+            </Col>
+          </Row>
+        </Td>
+        <Td>Starter</Td>
+        <Td textRight>3</Td>
+      </Tr>
+    </Tbody>
+  </Table>
+</Col>
 ```
 
 A single cell can override the table: `<Td alignBottom>` sits at the bottom edge of its row while the other cells stay centered.
@@ -11698,28 +11706,30 @@ Add a `Tfoot` for totals or summary rows. Header cells (`Th`) carry the medium-w
 Cells accept any VaneUI component. Drop a `Badge` into a status column.
 
 ```tsx demo
-<Table>
-  <Thead>
-    <Tr><Th scope="col">Service</Th><Th scope="col">Region</Th><Th scope="col">Status</Th></Tr>
-  </Thead>
-  <Tbody>
-    <Tr>
-      <Td>api-gateway</Td>
-      <Td>europe-west</Td>
-      <Td><Badge success filled>Healthy</Badge></Td>
-    </Tr>
-    <Tr>
-      <Td>worker</Td>
-      <Td>us-east</Td>
-      <Td><Badge warning filled>Degraded</Badge></Td>
-    </Tr>
-    <Tr>
-      <Td>scheduler</Td>
-      <Td>us-east</Td>
-      <Td><Badge danger filled>Down</Badge></Td>
-    </Tr>
-  </Tbody>
-</Table>
+<Col overflowXAuto relative>
+  <Table>
+    <Thead>
+      <Tr><Th scope="col">Service</Th><Th scope="col">Region</Th><Th scope="col">Status</Th></Tr>
+    </Thead>
+    <Tbody>
+      <Tr>
+        <Td>api-gateway</Td>
+        <Td>europe-west</Td>
+        <Td><Badge success filled>Healthy</Badge></Td>
+      </Tr>
+      <Tr>
+        <Td>worker</Td>
+        <Td>us-east</Td>
+        <Td><Badge warning filled>Degraded</Badge></Td>
+      </Tr>
+      <Tr>
+        <Td>scheduler</Td>
+        <Td>us-east</Td>
+        <Td><Badge danger filled>Down</Badge></Td>
+      </Tr>
+    </Tbody>
+  </Table>
+</Col>
 ```
 
 ## Font family
@@ -11962,7 +11972,7 @@ Overlay renders into `document.body` by default via React portal. Set `portal={f
 const [open, setOpen] = useState(false);
 
 return (
-  <Card relative className="h-64">
+  <Card relative overflowHidden className="h-64">
     <Text>Parent card</Text>
     <Button onClick={() => setOpen(true)}>Show scoped overlay</Button>
     <Overlay open={open} onClose={() => setOpen(false)} portal={false} absolute>
@@ -11972,11 +11982,11 @@ return (
 );
 ```
 
-When `portal={false}` and `absolute` is set, the overlay anchors to the nearest `relative`/`absolute` ancestor instead of the viewport.
+When `portal={false}` and `absolute` are set, the overlay covers its nearest positioned ancestor (`relative` or `absolute`) instead of the screen. It stays in the page rather than the top layer, keeps its `z-index`, and still closes on `Escape` and on a click on the scrim. `overflowHidden` on the Card keeps the square scrim inside the Card's rounded corners. This needs `@vaneui/ui` 1.13.0 or later: from 1.8.6 to 1.12.1 such an overlay went into the top layer and covered the top of the page instead.
 
 ## Top layer and z-index
 
-From `@vaneui/ui` 1.8.6, an open Overlay sits in the browser's top layer, as a manual popover, so no `z-index` on the page covers it, and an ancestor with `overflow: hidden` or a `transform` does not clip one rendered in place (`portal={false}`). The latest overlay opened is on top. An element of your own that must show above an Overlay takes `data-vane-overlay` or `useOverlayRegistration()`, as described under [Top layer and stacking](/docs/overlay-components/modal#top-layer-and-stacking) on the Modal page.
+From `@vaneui/ui` 1.8.6, an open Overlay sits in the browser's top layer, as a manual popover, so no `z-index` on the page covers it, and an ancestor with `overflow: hidden` or a `transform` does not clip a fixed one rendered in place (`portal={false}`). An overlay rendered in place that is `absolute` stays in the page (see [Portal target](#portal-target)). The latest overlay opened is on top. An element of your own that must show above an Overlay takes `data-vane-overlay` or `useOverlayRegistration()`, as described under [Top layer and stacking](/docs/overlay-components/modal#top-layer-and-stacking) on the Modal page.
 
 In browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17), Overlay reads its `z-index` from a managed stacking context (`--z-index`), so multiple overlays stack in mount order. There, override per instance with an inline `style={{ zIndex: 9999 }}` to layer above a specific element (toasts, page chrome). A class that sets `--z-index` loses to the managed inline value. The demo below sets that style, which has no effect on stacking where the top layer is available.
 
@@ -12388,7 +12398,7 @@ const [openDanger, setOpenDanger] = useState(false);
 
 return (
   <>
-    <Row>
+    <Row flexWrap>
       <Button primary filled onClick={() => setOpenPrimary(true)}>Primary modal</Button>
       <Button danger filled onClick={() => setOpenDanger(true)}>Danger modal</Button>
     </Row>
@@ -12538,7 +12548,7 @@ All three need `@vaneui/ui` 1.6.0 or later.
 
 ## Top layer and stacking
 
-From `@vaneui/ui` 1.8.6, an open Modal, [Overlay](/docs/overlay-components/overlay) or [Popup](/docs/overlay-components/popup) (with the [Menu](/docs/overlay-components/menu) and [Tooltip](/docs/overlay-components/tooltip) built on it) sits in the browser's top layer, as a manual popover. No `z-index` on the page covers it, so a sticky header or a widget with a high `z-index` stays under an open dialog. An ancestor with `overflow: hidden` or a `transform` does not clip a popup rendered in place (`portal={false}`). The latest overlay opened is on top, so a Menu opened from a dialog sits above it. Focus, the inert background, `Escape` and outside clicks work as before.
+From `@vaneui/ui` 1.8.6, an open Modal, [Overlay](/docs/overlay-components/overlay) or [Popup](/docs/overlay-components/popup) (with the [Menu](/docs/overlay-components/menu) and [Tooltip](/docs/overlay-components/tooltip) built on it) sits in the browser's top layer, as a manual popover. No `z-index` on the page covers it, so a sticky header or a widget with a high `z-index` stays under an open dialog. An ancestor with `overflow: hidden` or a `transform` does not clip a popup rendered in place (`portal={false}`). An Overlay rendered in place with `absolute` is the exception: from `@vaneui/ui` 1.13.0 it stays in the page and covers its positioned ancestor. The latest overlay opened is on top, so a Menu opened from a dialog sits above it. Focus, the inert background, `Escape` and outside clicks work as before.
 
 Because everything outside the top layer paints under an open overlay, an element of your own that must show above a Modal, such as a toast region, needs the `data-vane-overlay` attribute or `useOverlayRegistration()` from the section above. While a VaneUI overlay is open, that element is lifted into the top layer above it, and it goes back when the last overlay closes. A popover from another library (an element with its own `popover` attribute) is left alone.
 
@@ -12603,7 +12613,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 
 Source: https://vaneui.com/docs/overlay-components/popup
 
-Import: `import { Popup, Button, Divider, Input, PopupTrigger, Row, Text } from "@vaneui/ui"`
+Import: `import { Popup, Button, Col, Divider, Input, PopupTrigger, Text } from "@vaneui/ui"`
 
 Popup holds content that floats beside the element that opened it, and Menu and Tooltip are built on it. It renders a `<div>` with `role="dialog"` unless `role` says otherwise. For a short hover hint, use a [Tooltip](/docs/overlay-components/tooltip); for a dialog that blocks the page, use a [Modal](/docs/overlay-components/modal). Its surface defaults are `md`, `flex column`, `padding`, `gap`, `squircle`, `border`, `shadow`, `primary`, `outline`, `wFit` and `placeBottom`.
 
@@ -12711,7 +12721,7 @@ return (
 );
 ```
 
-When the requested placement would overflow the viewport, Popup falls back through `flip-block → flip-inline → shift → clamp` and exposes the resolved placement via the `data-placement` attribute.
+When the requested placement would overflow the viewport, a popup aligned to an edge of its anchor (`placeBottomStart` and the others) tries the other side, the other edge, then both, so in a corner of the screen it opens above its anchor on the other side; a centered one (`placeTop`, `placeBottom`) flips to the other side and then shifts along it. The resolved placement is in the `data-placement` attribute. The edge-aligned order needs `@vaneui/ui` 1.13.0 or later.
 
 ## Popups taller than the room
 
@@ -12740,19 +12750,19 @@ const sharpRef = useRef<HTMLButtonElement>(null);
 const filledRef = useRef<HTMLButtonElement>(null);
 
 return (
-  <Row flexWrap>
-    <Button ref={xsRef}>xs</Button>
-    <Popup xs defaultOpen anchorRef={xsRef}><Text xs>Extra small frame</Text></Popup>
-
+  <Col gapXl itemsStart paddingY>
     <Button ref={xlRef}>xl</Button>
-    <Popup xl defaultOpen anchorRef={xlRef}><Text>Extra large frame</Text></Popup>
+    <Popup xl defaultOpen placeRight anchorRef={xlRef}><Text>Extra large frame</Text></Popup>
+
+    <Button ref={xsRef}>xs</Button>
+    <Popup xs defaultOpen placeRight anchorRef={xsRef}><Text xs>Extra small frame</Text></Popup>
 
     <Button ref={sharpRef}>sharp</Button>
-    <Popup sharp defaultOpen anchorRef={sharpRef}><Text>Sharp corners</Text></Popup>
+    <Popup sharp defaultOpen placeRight anchorRef={sharpRef}><Text>Sharp corners</Text></Popup>
 
     <Button ref={filledRef}>filled info</Button>
-    <Popup filled info defaultOpen anchorRef={filledRef}><Text>Filled info surface</Text></Popup>
-  </Row>
+    <Popup filled info defaultOpen placeRight anchorRef={filledRef}><Text>Filled info surface</Text></Popup>
+  </Col>
 );
 ```
 
@@ -13078,6 +13088,17 @@ Pass `href` to render a `MenuItem` as an anchor tag. For client-side navigation 
 </Menu>
 ```
 
+## The current page in a navigation menu
+
+A navigation menu, such as the links a phone header folds into a menu button, marks the page it is on with `aria-current="page"` on its `MenuItem`. The item takes the tint and the semibold weight of an active `NavLink`, and assistive technology announces it as the current page. The look needs `@vaneui/ui` 1.13.0 or later.
+
+```tsx demo
+<Menu trigger={<Button>Menu</Button>}>
+  <MenuItem href="#pricing">Pricing</MenuItem>
+  <MenuItem href="#changelog" aria-current="page">Changelog</MenuItem>
+</Menu>
+```
+
 ## Selected items
 
 A `MenuItem` with `aria-selected="true"` takes the hover fill, the same rule NavLink follows, so an item stays highlighted while the pointer and focus are elsewhere. The rule needs `@vaneui/ui` 1.4.5 or later.
@@ -13215,6 +13236,8 @@ To label an icon-only trigger, wrap it in a [Tooltip](/docs/overlay-components/t
 A menu that is taller than the space on screen scrolls inside its popup. Add `clampHeight` to cap the scrolling area at a maximum height that follows the menu's size. Scrolling needs `@vaneui/ui` 1.6.0 or later: before that, the last items ran off the screen.
 
 From 1.8.6 a menu taller than the room on both sides of its trigger takes the roomier side and scrolls inside itself, placed by the browser, the same as any [Popup](/docs/overlay-components/popup#popups-taller-than-the-room). The `--popup-scroll-max-height` variable earlier releases wrote is gone. Browsers without anchor positioning (before Safari 26 and Firefox 147) get a small script that places the menu on open, on scroll and resize, and when it changes size. Menu dropdowns fade their scrolling edges by default (`scrollFade`, 1.8.6 or later, in browsers with scroll-driven animations).
+
+From `@vaneui/ui` 1.13.0 a Menu keeps the width of its longest item, up to half the screen, and opens past the other edge of its trigger, or above it, when the room on its own side is narrower or shorter. That needs `calc-size()` (Chrome 129); in other browsers the menu shrinks into the room.
 
 ```tsx demo
 <Menu clampHeight trigger={<Button>City</Button>}>
@@ -14195,7 +14218,7 @@ Child overrides build on parent modifications:
     theme.button.main.base += ' tracking-widest';
     return theme;
   }}>
-    <Button>Uppercase + Wide Tracking</Button>
+    <Button>Plus wide tracking</Button>
   </ThemeProvider>
 </ThemeProvider>
 ```
@@ -14923,10 +14946,13 @@ Replace `{appearance}` in variable names with one of:
 - `--color-bg-filled-hover-{appearance}` - filled hover state
 - `--color-bg-filled-active-{appearance}` - filled active state
 - `--color-bg-raised` - the [dark-scheme surface](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) of a primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button`: neutral-900, one step above the neutral-950 page. It is set on `data-theme="dark"` elements only. Elsewhere these components take `--color-bg-primary`, so a light override of the page color still reaches them. Needs `@vaneui/ui` 1.8.2 or later.
+- `--color-bg-toggle` - the track of a filled `Switch` that is off: neutral 62% in light, 52% in dark, 3:1 against the page and a raised Card. Needs `@vaneui/ui` 1.13.0 or later.
+- `--color-bg-toggle-knob` - the knob of that Switch. Needs `@vaneui/ui` 1.13.0 or later.
 
 ### Border colors
 - `--color-border-{appearance}` - border color for outline variant
-- `--color-border-form` - border color for unchecked `Checkbox`, `Radio`, and `Switch` controls. One step darker than the layout border (`neutral-300` vs `neutral-200`) so controls stay distinct on light surfaces. Kept off the appearance system, so secondary or tertiary `Card`, `Button`, and `Chip` keep their lighter border.
+- `--color-border-form` - border color for text fields (`Input`, `Textarea`, `Select`). One step darker than the layout border so a field stays distinct on light surfaces. Kept off the appearance system, so secondary or tertiary `Card`, `Button`, and `Chip` keep their lighter border.
+- `--color-border-toggle` - the edge of an unchecked `Checkbox` or `Radio` and of a `Switch` that is off (and the knob of an outline or ghost Switch): neutral 62% in light, 55% in dark, 3:1 against the page and a raised Card (WCAG 1.4.11). Needs `@vaneui/ui` 1.13.0 or later; earlier releases drew these edges in `--color-border-form`.
 
 ### Focus ring colors
 - `--color-focus-{appearance}` - focus-visible outline color (used by all variants)
@@ -15482,9 +15508,9 @@ Two kinds of components emit no `data-appearance`, so they read colors from the 
 When you explicitly set an appearance or variant on a component, VaneUI emits data attributes and the component's own CSS rule fires, overriding any inherited values:
 
 ```tsx demo
-<Card filled primary>
-  {/* Inherits from Card: white text on dark background */}
-  <Text>I'm white</Text>
+<Card info>
+  {/* Inherits from Card: the info text color on its tint */}
+  <Text>I'm blue, like the Card</Text>
 
   {/* Explicit appearance: own CSS rule fires, ignoring the Card */}
   <Text warning>I'm amber</Text>
@@ -15492,7 +15518,7 @@ When you explicitly set an appearance or variant on a component, VaneUI emits da
 </Card>
 ```
 
-An explicit appearance opts out of inheritance completely, so pick one that reads on the surface you are on. `<Text primary outline>` inside a `filled primary` Card resolves to the surface's own dark colour and disappears into it.
+An explicit appearance opts out of inheritance completely, so pick one that reads on the surface you are on. The status text colors suit the page and tinted surfaces such as the info Card above; on a `filled primary` Card, `warning` and `success` text fall below 4.5:1, and `<Text primary outline>` resolves to the surface's own dark colour and disappears into it.
 
 ## Nested layouts
 
