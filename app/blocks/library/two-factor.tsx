@@ -37,12 +37,13 @@ export function TwoFactor() {
 
         <Col tag="fieldset" sm minW0>
           <Text tag="legend" srOnly>Six-digit code</Text>
+          {/* The boxes share the row, up to 48px each, so all six fit a phone; no side padding, so a digit fits a narrow box */}
           <Row sm justifyCenter>
             {digits.map((d, i) => (
-              <Input key={i} ref={(el) => { boxes.current[i] = el; }} lg textCenter fontMono
+              <Input key={i} ref={(el) => { boxes.current[i] = el; }} lg paddingY flex1 textCenter fontMono
                      value={d} onChange={(e) => set(i, e.target.value)} onKeyDown={(e) => back(i, e)} onPaste={paste}
                      inputMode="numeric" autoComplete={i === 0 ? "one-time-code" : "off"} maxLength={1}
-                     aria-label={`Digit ${i + 1} of ${LENGTH}`} className="w-12 max-mobile:w-10" />
+                     aria-label={`Digit ${i + 1} of ${LENGTH}`} className="min-w-0 max-w-12" />
             ))}
           </Row>
         </Col>
