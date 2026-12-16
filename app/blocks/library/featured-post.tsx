@@ -17,13 +17,14 @@ export const featured: Post = {
 export function FeaturedPost({ post = featured, ...props }: { post?: Post } & CardProps) {
   return (
     <Card tag="article" noPadding noGap overflowHidden {...props}>
-      {/* Cover and text sit side by side while each gets 20rem, and stack in a narrower card */}
+      {/* Cover and text sit side by side while each gets 20rem, and stack in a narrower card,
+          where each takes the card's width even when that is less than 20rem */}
       <Row noGap itemsStretch flexWrap>
-        <Col flex1 className="min-w-80">
+        <Col flex1 className="min-w-[min(20rem,100%)]">
           {/* hFull: beside the text the cover fills the row's height; stacked, it keeps 16:9 */}
           <Img src={post.cover} alt="" width={1200} height={675} sharp wFull hFull aspectVideo />
         </Col>
-        <Col lg flex1 justifyCenter padding className="min-w-80 tablet:p-10">
+        <Col lg flex1 justifyCenter padding className="min-w-[min(20rem,100%)] tablet:p-10">
           <Col>
             <Row sm>
               <Badge accent>{post.category}</Badge>
