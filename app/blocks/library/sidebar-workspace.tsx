@@ -1,23 +1,18 @@
-import { Badge, Button, Col, IconButton, Menu, MenuItem, MenuLabel, Row, SegmentedControl, SegmentedControlItem, Stack, Title } from "@vaneui/ui";
+import { Badge, Button, Col, Row, SegmentedControl, SegmentedControlItem, Stack, Title } from "@vaneui/ui";
 import { NotificationListCard } from "./notification-list";
-import { WorkspaceSidebar, favorites, workspaceLinks } from "./workspace-sidebar";
-import { Svg } from "./_shared";
+import { WorkspaceMenu, WorkspaceSidebar } from "./workspace-sidebar";
 
 export function SidebarWorkspace({ current = "/inbox" }: { current?: string }) {
   return (
     <Row noGap itemsStretch secondary minHDvh>
-      <WorkspaceSidebar current={current} />
+      {/* The page header holds the menu button below 1024px */}
+      <WorkspaceSidebar current={current} menuButton={false} />
 
       {/* The page */}
       <Col tag="main" flex1 minW0 noGap primary borderL>
         <Row paddingX justifyBetween borderB className="h-14">
           <Row sm>
-            <Menu trigger={<IconButton tabletShow ghost secondary aria-label="Open navigation"><Svg><path d="M4 6h16M4 12h16M4 18h16" /></Svg></IconButton>}>
-              <MenuLabel>Growth team</MenuLabel>
-              {[...workspaceLinks, ...favorites].map((item) => (
-                <MenuItem key={item.href} href={item.href} aria-current={item.href === current ? "page" : undefined}>{item.label}</MenuItem>
-              ))}
-            </Menu>
+            <WorkspaceMenu current={current} />
             <Title tag="h1">Inbox</Title>
             <Badge accent>5 new</Badge>
           </Row>

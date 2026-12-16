@@ -9,26 +9,47 @@ const spaces = [
   { href: "/w/success", name: "Customer success" },
 ];
 
-export const workspaceLinks = [
+const workspaceLinks = [
   { href: "/inbox", label: "Inbox", count: 5, icon: <path d="M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z" /> },
   { href: "/reports", label: "My reports", icon: <path d="M3 20h18M6 16v-5M11 16V6M16 16v-8" /> },
   { href: "/customers", label: "Customers", icon: <path d="M4 21V5l8-3v19M12 8h8v13M2 21h20" /> },
   { href: "/forecasts", label: "Forecasts", icon: <path d="m3 17 6-6 4 4 8-8M15 7h6v6" /> },
   { href: "/goals", label: "Goals", icon: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /></> },
 ];
-export const favorites = [
+const favorites = [
   { href: "/reports/mrr", label: "MRR this year", tone: 100 },
   { href: "/reports/q4-churn", label: "Q4 churn review", tone: 60 },
   { href: "/reports/board-december", label: "Board pack, December", tone: 30 },
 ];
 
+/** The sidebar's links and favorites in a menu, for screens below 1024px where both levels hide */
+export function WorkspaceMenu({ current = "/inbox" }: { current?: string }) {
+  return (
+    <Menu trigger={<IconButton tabletShow ghost secondary aria-label="Open navigation"><Svg><path d="M4 6h16M4 12h16M4 18h16" /></Svg></IconButton>}>
+      <MenuLabel>Growth team</MenuLabel>
+      {[...workspaceLinks, ...favorites].map((item) => (
+        <MenuItem key={item.href} href={item.href} aria-current={item.href === current ? "page" : undefined}>{item.label}</MenuItem>
+      ))}
+    </Menu>
+  );
+}
+
 /**
  * A two-level sidebar: a rail of workspaces with their names in tooltips, then the current
  * workspace's links, favorites, a trial card and the user. Both levels stay in view while the page scrolls.
+ * Below 1024px both hide and a slim strip shows the menu button; a page that has a header can
+ * pass menuButton={false} and put WorkspaceMenu in the header instead.
  */
-export function WorkspaceSidebar({ current = "/inbox" }: { current?: string }) {
+export function WorkspaceSidebar({ current = "/inbox", menuButton = true }: { current?: string; menuButton?: boolean }) {
   return (
     <Row noGap itemsStretch noShrink>
+      {/* Below 1024px: the menu button, at the top of a strip that stays in view */}
+      {menuButton && (
+        <Col tabletShow noShrink itemsCenter sticky sm paddingY hDvh className="w-14">
+          <WorkspaceMenu current={current} />
+        </Col>
+      )}
+
       {/* First level: the workspaces */}
       <Col tag="nav" aria-label="Workspaces" noShrink itemsCenter justifyBetween sticky tabletHide sm paddingY hDvh className="w-16">
         <Col sm itemsCenter>

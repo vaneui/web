@@ -1277,7 +1277,7 @@ export const BLOCKS: BlockMeta[] = [
     components: ['NavLink', 'Tooltip', 'IconButton', 'Avatar', 'Menu', 'Input', 'Kbd', 'Card', 'Progress', 'Badge', 'Button', 'Col', 'Row', 'Text'],
     adapts: [
       'Both levels are as tall as the screen and stay in place while the page scrolls.',
-      'Below 1024px both levels hide, and the page shows a menu button instead.',
+      'Below 1024px both levels hide, and a slim strip shows a menu button with the links; a page with a header can show that button there instead.',
       'Long favorite names end in an ellipsis.',
     ],
   },
