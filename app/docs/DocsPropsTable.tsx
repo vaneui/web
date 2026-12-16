@@ -9,11 +9,13 @@ import { getPropTableRows, type PropRow } from './propTableRows';
  * Render a prop description, turning markdown-style `inline code` backtick
  * spans into <Code> elements. PropDescriptions come from @vaneui/ui JSDoc,
  * which uses backticks for class names and CSS values (e.g. `flex-1`).
+ * The chips stay on one line: the table scrolls sideways on a phone, and a
+ * chip that wraps lets the Description column shrink to a narrow strip.
  */
 function renderDescription(text: string): React.ReactNode {
   return text.split(/(`[^`]+`)/g).map((part, i) =>
     part.length > 1 && part.startsWith('`') && part.endsWith('`') ? (
-      <Code key={i}>{part.slice(1, -1)}</Code>
+      <Code key={i} whitespaceNowrap>{part.slice(1, -1)}</Code>
     ) : (
       part
     ),
