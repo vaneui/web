@@ -12,7 +12,9 @@ const changes = [
 export function WhatMoved(props: CardProps) {
   return (
     <Card noPadding overflowHidden {...props}>
-      <Grid3 divided autoFit style={{ "--grid-min": "12.5rem" } as CSSProperties}>
+      {/* Three cells across in a card 36rem wide or more, one per row below that: there the
+          second term makes the minimum wider than the card, so no row is left half empty */}
+      <Grid3 divided autoFit style={{ "--grid-min": "max(12rem, (36rem - 100%) * 999)" } as CSSProperties}>
         {changes.map((c) => (
           <Row key={c.label} justifyBetween padding>
             <Col noGap>
