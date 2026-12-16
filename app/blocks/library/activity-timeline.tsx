@@ -74,7 +74,7 @@ export function ActivityTimelineCard(props: CardProps) {
             <B>Brightwave</B> moved from Pro to Business
           </Item>
           <Item mark={<Mark icon={icons.failed} tone="danger" />} time="7:55" extra={
-            <Row sm>
+            <Row sm flexWrap>
               <Button secondary>Email Lucía</Button>
               <Button ghost secondary>Open customer</Button>
             </Row>

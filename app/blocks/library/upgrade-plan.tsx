@@ -78,7 +78,7 @@ export function UpgradePlanDialog({ open, onClose }: { open: boolean; onClose: (
           <Link sm href="/billing/payment">Change</Link>
         </Row>
       </ModalBody>
-      <ModalFooter>
+      <ModalFooter flexWrap>
         <Button secondary onClick={onClose}>Cancel</Button>
         <Button filled disabled={paying} onClick={pay}>{paying ? "Paying..." : `Pay ${usd(due)} and upgrade`}</Button>
       </ModalFooter>

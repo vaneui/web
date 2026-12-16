@@ -21,7 +21,7 @@ export function ActivityFeed() {
           </Row>
 
           <Row itemsStart tabletStack>
-            <ActivityTimelineCard flex1 minW0 />
+            <ActivityTimelineCard flex1 minW0 tabletWFull />
 
             <Col tabletWFull className="w-80">
               <WeekSummaryCard />

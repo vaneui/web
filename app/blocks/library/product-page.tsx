@@ -127,7 +127,7 @@ export function ProductPage() {
                 <Text xs tertiary>450 ml is back from the kiln on January 8.</Text>
               </Col>
 
-              <Row>
+              <Row flexWrap>
                 <Card sm noPadding row itemsCenter noGap noShrink role="group" aria-label="Quantity">
                   <IconButton type="button" md ghost secondary aria-label="One less" disabled={qty <= 1}
                               onClick={() => setQty((q) => Math.max(1, q - 1))}><MinusIcon /></IconButton>

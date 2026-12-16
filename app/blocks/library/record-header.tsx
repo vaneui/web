@@ -64,7 +64,7 @@ export function RecordHeader({ current = "/customers/halcyon-labs" }: { current?
                 </Row>
               </Col>
             </Row>
-            <Row sm noShrink>
+            <Row sm noShrink flexWrap>
               <Button secondary><Svg size={15}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Svg> Email Maya</Button>
               <Button filled><Svg size={15}><path d="M12 5v14M5 12h14" /></Svg> Create invoice</Button>
               <Menu trigger={<IconButton secondary aria-label="More actions"><Svg><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></Svg></IconButton>}>

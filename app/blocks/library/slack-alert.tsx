@@ -39,7 +39,7 @@ export function SlackAlert({ channel = "revenue-alerts", drop = "5", ...props }:
             </Row>
             <Spark />
           </Card>
-          <Row xs>
+          <Row xs flexWrap>
             <Button xs href="/revenue">Open in Fieldnote</Button>
             <Button xs ghost secondary>Mute for a day</Button>
           </Row>

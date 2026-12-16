@@ -68,7 +68,7 @@ export function SetupChecklist({ onDismiss, ...props }: { onDismiss?: () => void
                 {isNext && <Text sm secondary>{t.text}</Text>}
                 {isNext && (
                   <Row sm flexWrap>
-                    <Button href={t.href} filled>{t.action} <ArrowIcon /></Button>
+                    <Button href={t.href} filled whitespaceNormal>{t.action} <ArrowIcon /></Button>
                     <Text xs tertiary>About {t.minutes} min</Text>
                   </Row>
                 )}
