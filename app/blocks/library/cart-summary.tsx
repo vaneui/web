@@ -3,7 +3,8 @@ import { LockIcon, money } from "./_store";
 
 /** The cart's totals, a discount code and the button to check out; VAT is included in the prices */
 export function CartSummary({ subtotal = 138, shipping = 9, ...props }: { subtotal?: number; shipping?: number } & CardProps) {
-  const tax = subtotal * 0.23;
+  // Prices include 23% VAT, so the VAT in a price is 23/123 of it, not 23% of it
+  const tax = (subtotal * 23) / 123;
   return (
     <Card tag="section" aria-labelledby="summary-title" lg {...props}>
       <Title id="summary-title" tag="h2">Order summary</Title>
