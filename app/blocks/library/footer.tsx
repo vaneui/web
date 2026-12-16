@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { Badge, Button, Col, Container, Divider, Grid4, IconButton, Input, Label, Link, Row, Section, Text } from "@vaneui/ui";
 import { Logo, Svg } from "./_shared";
 
@@ -22,7 +21,7 @@ export function Footer() {
       <Container itemsStretch>
         <Col xl>
           <Row xl itemsStart tabletStack>
-            <Col lg noShrink tabletWFull className="w-80">
+            <Col lg noShrink tabletWFull className="w-80 max-desktop:w-72">
               <Col>
                 <Row href="/" xs aria-label="Fieldnote home">
                   <Logo />
@@ -44,7 +43,7 @@ export function Footer() {
               </form>
             </Col>
 
-            <Grid4 flex1 wFull autoFit style={{ "--grid-min": "8rem" } as CSSProperties}>
+            <Grid4 flex1 wFull className="max-tablet:grid-cols-4 max-mobile:grid-cols-2">
               {columns.map((c) => (
                 <Col key={c.title} tag="nav" aria-label={c.title}>
                   <Text sm fontMedium>{c.title}</Text>
