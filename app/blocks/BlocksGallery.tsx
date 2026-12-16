@@ -62,7 +62,7 @@ function KindNav({ kind }: { kind?: BlockKind }) {
       {items.map(item => (
         <NavLink key={item.href} md tag={NextLink} href={item.href} active={item.active} indicatorBottom ghost sharp
                  secondary={!item.active} wFit>
-          {item.label} <Text tag="span" xs fontMono inheritColor className="opacity-60">{item.count}</Text>
+          {item.label} <Text tag="span" xs fontMono inheritColor>{item.count}</Text>
         </NavLink>
       ))}
     </Row>
@@ -87,7 +87,7 @@ export function BlocksGallery({ kind }: { kind?: BlockKind }) {
           return (
             <Chip key={f} tag="button" cursorPointer aria-pressed={active} primary={active} filled={active}
                   onClick={() => setFilter(f)}>
-              {f} <Text tag="span" xs fontMono inheritColor className="opacity-60">{count(f)}</Text>
+              {f} <Text tag="span" xs fontMono inheritColor>{count(f)}</Text>
             </Chip>
           );
         })}

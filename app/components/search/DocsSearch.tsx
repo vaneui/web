@@ -44,13 +44,15 @@ export function DocsSearch({ className }: { className?: string }) {
   return (
     <>
       <Button pill secondary fontNormal justifyBetween className={className}
-              aria-label="Search docs" aria-haspopup="dialog" aria-keyshortcuts={apple ? 'Meta+K /' : 'Control+K /'}
+              aria-haspopup="dialog" aria-keyshortcuts={apple ? 'Meta+K /' : 'Control+K /'}
               onClick={() => setOpen(true)} onPointerEnter={preload} onFocus={preload}>
         <Row xs>
           <Search aria-hidden="true" className="size-3.5"/>
-          <Text tag="span" inheritSize mobileHide>Search docs</Text>
+          {/* The visible label names the button; on a phone it stays for screen readers only */}
+          <Text tag="span" inheritSize className="max-mobile:sr-only">Search docs</Text>
         </Row>
-        {apple !== null && <Kbd xs mobileHide>{apple ? '⌘K' : 'Ctrl K'}</Kbd>}
+        {/* aria-keyshortcuts announces the shortcut */}
+        {apple !== null && <Kbd xs mobileHide aria-hidden="true">{apple ? '⌘K' : 'Ctrl K'}</Kbd>}
       </Button>
       <SearchDialog open={open} onClose={() => setOpen(false)}/>
     </>

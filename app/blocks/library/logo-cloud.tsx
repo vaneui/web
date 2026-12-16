@@ -53,7 +53,7 @@ export function LogoCloud() {
           <Text secondary textCenter textBalance>
             Finance and growth teams at 2,400 subscription companies start their week in Fieldnote
           </Text>
-          <Grid6 divided wFull className="max-tablet:grid-cols-3" aria-label="Customers">
+          <Grid6 divided wFull className="max-tablet:grid-cols-3" role="group" aria-label="Customers">
             {logos.map((logo) => (
               <Row key={logo.name} lg paddingY justifyCenter>
                 <CompanyLogo {...logo} />

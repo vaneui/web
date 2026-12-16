@@ -73,6 +73,16 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         run: npm run build
 
+      - name: Install Chromium
+        if: steps.diff.outputs.changed == 'true'
+        run: npx playwright install --with-deps chromium
+
+      # A release that passes the build can still break a page in the browser (a label that no
+      # longer fits a phone, a color that fails in dark): the update is not pushed then.
+      - name: Audit Pages
+        if: steps.diff.outputs.changed == 'true'
+        run: npm run audit
+
       - name: Commit and Push
         if: steps.diff.outputs.changed == 'true'
         run: |

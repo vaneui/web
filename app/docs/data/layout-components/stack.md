@@ -220,7 +220,7 @@ Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`
     <Card xs>Item 5</Card>
   </Stack>
   <Text fontSemibold>flexNoWrap: items shrink to fit one line</Text>
-  <Stack row flexNoWrap overflowXAuto className="max-w-xs border-2 border-dashed border-gray-300">
+  <Stack row flexNoWrap overflowXAuto tabIndex={0} role="region" aria-label="Items on one line" className="max-w-xs border-2 border-dashed border-gray-300">
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
     <Card xs>Item 3</Card>
@@ -359,10 +359,10 @@ import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 
 ## Scroll shadow and edge fade
 
-`scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky Stack with a surface such as `primary`. `scrollFade` masks the edges of a scrolling Stack where more content is scrolled away. The Stack needs a height, `overflowYAuto` and `flexNoWrap`, because a Stack wraps by default. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Stack as without the props. Both need `@vaneui/ui` 1.8.6 or later.
+`scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky Stack with a surface such as `primary`. `scrollFade` masks the edges of a scrolling Stack where more content is scrolled away. The Stack needs a height, `overflowYAuto` and `flexNoWrap`, because a Stack wraps by default. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Stack as without the props. Both need `@vaneui/ui` 1.8.6 or later. A scroll box with no link or control inside takes `tabIndex={0}`, so a keyboard can scroll it, with `role="region"` and an `aria-label` that name it.
 
 ```tsx demo
-<Stack scrollFade overflowYAuto flexNoWrap noPadding className="h-40 w-56 max-w-full">
+<Stack scrollFade overflowYAuto flexNoWrap noPadding tabIndex={0} role="region" aria-label="Items" className="h-40 w-56 max-w-full">
   <Text>Item 1</Text>
   <Text>Item 2</Text>
   <Text>Item 3</Text>

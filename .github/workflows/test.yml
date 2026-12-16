@@ -1,7 +1,8 @@
 name: Test
 
-# Runs the unit tests and the production build for every pull request and every push to main,
-# so a change that breaks either is seen before it is merged or deployed.
+# Runs the unit tests, the production build and the browser audit of the built pages for every
+# pull request and every push to main, so a change that breaks any of them is seen before it is
+# merged or deployed.
 on:
   pull_request:
   push:
@@ -18,7 +19,7 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -38,3 +39,12 @@ jobs:
       # Gates on check:examples, typecheck and lint before the Next.js build.
       - name: Build
         run: npm run build
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      # Every page of the build in Chromium, light and dark, at 1280, 768, 375 and 320px: a page
+      # that scrolls sideways, content past the screen's edge, an overlay off the screen, and axe's
+      # serious and critical violations, color contrast included (scripts/audit-site.mjs).
+      - name: Audit Pages
+        run: npm run audit

@@ -93,7 +93,8 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
           textLeft
           onClick={handleCopyImport}
           title={importStatus === 'copied' ? 'Copied!' : `Click to copy: ${importPath}`}
-          aria-label="Copy import statement"
+          // The name starts with the code it shows, so a voice command that reads the button works
+          aria-label={`${importPath}, copy`}
         >
           {copyIcon(importStatus)}
           {importPath}

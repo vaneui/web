@@ -81,8 +81,9 @@ test('the import button in the page header wraps a long import', () => {
   const html = renderToStaticMarkup(createElement(MetaStrip, {
     frontmatter: { componentKey: 'table', importPath }, slug: 'table', category: 'layout-components',
   }));
-  const button = html.match(/<button\b[^>]*aria-label="Copy import statement"[^>]*>/)?.[0];
-  assert.ok(button, 'the import button is rendered');
+  // Its name starts with the import it shows (WCAG 2.5.3, label in name), so a voice command works
+  const button = html.match(/<button\b[^>]*aria-label="import \{ Table[^"]*, copy"[^>]*>/)?.[0];
+  assert.ok(button, 'the import button is rendered, named by the import it shows');
   const classes = button.match(/class="([^"]*)"/)![1].split(/\s+/);
   // On one line, the Table import made the button 583px wide on a 390px phone
   assert.ok(classes.includes('whitespace-normal'), `import button classes: ${classes.join(' ')}`);
