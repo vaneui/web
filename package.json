@@ -62,7 +62,7 @@
     "baseline-browser-mapping": "^2.9.5",
     "eslint": "^9.39.1",
     "eslint-config-next": "^16.0.7",
-    "playwright": "^1.58.2",
+    "playwright": "^1.66.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "rimraf": "^5.0.10",
