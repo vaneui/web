@@ -1250,7 +1250,7 @@ export const BLOCKS: BlockMeta[] = [
       '1280px and up: the sidebar sits beside the page, four stat cards share a row and the chart sits beside the plan split.',
       'Below 1280px: the sidebar links move into a menu button in the top bar.',
       'Below 1024px: two stat cards per row, the plan split moves under the chart and the table scrolls inside its card.',
-      'Below 768px: the breadcrumb and the trend lines hide, and the header buttons wrap under the title.',
+      'Below 768px: one stat card per row, the breadcrumb and the trend lines hide, and the header buttons wrap under the title.',
     ],
   },
   {

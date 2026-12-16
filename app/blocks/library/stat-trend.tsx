@@ -11,7 +11,7 @@ export function StatTrendCard() {
         <IconButton xs ghost secondary aria-label="More about recurring revenue"><MoreIcon /></IconButton>
       </Row>
       <Row sm itemsEnd flexWrap>
-        <Title tag="p" xl>$128,430</Title>
+        <Title tag="p" xl whitespaceNowrap>$128,430</Title>
         <Badge success><UpIcon /> 3.0%</Badge>
       </Row>
       <Sparkline area height={56} data={[98, 102, 101, 108, 112, 110, 118, 121, 124.6, 128.4]} aria-label="Recurring revenue, last 10 days" />

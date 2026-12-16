@@ -24,7 +24,7 @@ export function StatCards() {
           </SegmentedControl>
         </Row>
 
-        <Grid4>
+        <Grid4 className="max-mobile:grid-cols-1">
           <StatTrendCard />
           <StatGoalCard />
           <StatBarsCard />
