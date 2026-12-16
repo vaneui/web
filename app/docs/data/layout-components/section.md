@@ -111,7 +111,7 @@ Use `row` for horizontal layout. `gap` is already on by default; pair with `noPa
 
 ```tsx demo
 <Col>
-  <Section row border>
+  <Section row border flexWrap>
     <Text fontSemibold>Row Layout</Text>
     <Text>Content flows horizontally</Text>
     <Text>With gap between items</Text>

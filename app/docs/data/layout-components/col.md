@@ -24,38 +24,38 @@ Col stacks content inside a surface that already supplies spacing, such as a Car
 Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to control the gap, or `noGap` to disable.
 
 ```tsx demo
-<Row itemsStart>
-  <Col xs flex1>
+<Row itemsStart flexWrap>
+  <Col xs flex1 className="min-w-20">
     <Text fontSemibold>xs</Text>
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
     <Card xs>Item 3</Card>
   </Col>
-  <Col sm flex1>
+  <Col sm flex1 className="min-w-20">
     <Text fontSemibold>sm</Text>
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
     <Card xs>Item 3</Card>
   </Col>
-  <Col flex1>
+  <Col flex1 className="min-w-20">
     <Text fontSemibold>md (default)</Text>
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
     <Card xs>Item 3</Card>
   </Col>
-  <Col lg flex1>
+  <Col lg flex1 className="min-w-20">
     <Text fontSemibold>lg</Text>
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
     <Card xs>Item 3</Card>
   </Col>
-  <Col xl flex1>
+  <Col xl flex1 className="min-w-20">
     <Text fontSemibold>xl</Text>
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
     <Card xs>Item 3</Card>
   </Col>
-  <Col noGap flex1>
+  <Col noGap flex1 className="min-w-20">
     <Text fontSemibold>noGap</Text>
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
@@ -69,23 +69,23 @@ Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to control the gap, or `noGap` to 
 Col has no `items` default, so children stretch to fill the width. Use `itemsStart`, `itemsCenter`, `itemsEnd`, `itemsBaseline`, or `itemsStretch` to override.
 
 ```tsx demo
-<Row itemsStart>
-  <Col flex1 className="border-2 border-dashed border-gray-300 p-2">
+<Row itemsStart flexWrap>
+  <Col flex1 className="min-w-28 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>default (stretch)</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Col>
-  <Col itemsStart flex1 className="border-2 border-dashed border-gray-300 p-2">
+  <Col itemsStart flex1 className="min-w-28 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>itemsStart</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Col>
-  <Col itemsCenter flex1 className="border-2 border-dashed border-gray-300 p-2">
+  <Col itemsCenter flex1 className="min-w-28 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>itemsCenter</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Col>
-  <Col itemsEnd flex1 className="border-2 border-dashed border-gray-300 p-2">
+  <Col itemsEnd flex1 className="min-w-28 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>itemsEnd</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
@@ -98,33 +98,33 @@ Col has no `items` default, so children stretch to fill the width. Use `itemsSta
 Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, or `justifyEvenly`. The Col needs a fixed height for these to have any effect.
 
 ```tsx demo
-<Row itemsStart>
-  <Col justifyStart flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
+<Row itemsStart flexWrap>
+  <Col justifyStart flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyStart</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Col>
-  <Col justifyCenter flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
+  <Col justifyCenter flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyCenter</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Col>
-  <Col justifyEnd flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
+  <Col justifyEnd flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyEnd</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Col>
-  <Col justifyBetween flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
+  <Col justifyBetween flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyBetween</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Col>
-  <Col justifyAround flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
+  <Col justifyAround flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyAround</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Col>
-  <Col justifyEvenly flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
+  <Col justifyEvenly flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyEvenly</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
@@ -149,12 +149,12 @@ Use `columnReverse` to reverse the visual order of children.
 Use `filled` with an appearance prop for a filled background. Col defaults to `sharp`: pair with `rounded` or `pill` for curved corners, and add `padding` so the background has breathing room.
 
 ```tsx demo
-<Row itemsStart>
-  <Col filled primary padding rounded flex1>
+<Row itemsStart flexWrap>
+  <Col filled primary padding rounded flex1 className="min-w-40">
     <Card sm>Filled Primary</Card>
     <Card sm>Item 2</Card>
   </Col>
-  <Col border success padding rounded flex1>
+  <Col border success padding rounded flex1 className="min-w-40">
     <Card sm success>Outline Success</Card>
     <Card sm success>Item 2</Card>
   </Col>
@@ -166,16 +166,16 @@ Use `filled` with an appearance prop for a filled background. Col defaults to `s
 Use `textLeft`, `textCenter`, `textRight`, or `textJustify` to control text alignment within the column.
 
 ```tsx demo
-<Row itemsStart>
-  <Col textLeft flex1 className="border-2 border-dashed border-gray-300 p-4">
+<Row itemsStart flexWrap>
+  <Col textLeft flex1 className="min-w-40 border-2 border-dashed border-gray-300 p-4">
     <Text fontSemibold>Left Aligned</Text>
     <Text>Content aligned to the left.</Text>
   </Col>
-  <Col textCenter flex1 className="border-2 border-dashed border-gray-300 p-4">
+  <Col textCenter flex1 className="min-w-40 border-2 border-dashed border-gray-300 p-4">
     <Text fontSemibold>Center Aligned</Text>
     <Text>Content centered within the column.</Text>
   </Col>
-  <Col textRight flex1 className="border-2 border-dashed border-gray-300 p-4">
+  <Col textRight flex1 className="min-w-40 border-2 border-dashed border-gray-300 p-4">
     <Text fontSemibold>Right Aligned</Text>
     <Text>Content aligned to the right.</Text>
   </Col>
@@ -187,20 +187,20 @@ Use `textLeft`, `textCenter`, `textRight`, or `textJustify` to control text alig
 Col is commonly used inside Row to create multi-column layouts. Use `flex1` so each column shares the available width equally.
 
 ```tsx demo
-<Row itemsStart>
-  <Col flex1>
+<Row itemsStart flexWrap>
+  <Col flex1 className="min-w-40">
     <Card>
       <Title>Column 1</Title>
       <Text sm secondary>First column content.</Text>
     </Card>
   </Col>
-  <Col flex1>
+  <Col flex1 className="min-w-40">
     <Card>
       <Title>Column 2</Title>
       <Text sm secondary>Second column content.</Text>
     </Card>
   </Col>
-  <Col flex1>
+  <Col flex1 className="min-w-40">
     <Card>
       <Title>Column 3</Title>
       <Text sm secondary>Third column content.</Text>
@@ -242,7 +242,7 @@ Col composes naturally inside a Card to lay out a vertical cluster: labelled fie
 Col is a natural container for a vertical stack of `NavLink`s in a sidebar.
 
 ```tsx demo
-<Col className="w-56 border-2 border-dashed border-gray-300 p-3">
+<Col className="w-56 max-w-full border-2 border-dashed border-gray-300 p-3">
   <NavLink href="#" active>Dashboard</NavLink>
   <NavLink href="#">Projects</NavLink>
   <NavLink href="#">Team</NavLink>
@@ -285,7 +285,7 @@ The line goes on every child after the first in the markup, so a hidden first ch
 A Col that holds a long name or email, inside a [Row](/docs/layout-components/row), does not shrink below its content and pushes the row wider. `minW0` lets it shrink, and a `truncate` Text inside it ends in an ellipsis. See the [Row example](/docs/layout-components/row#shrinking-a-flex-item-with-minw0). Needs `@vaneui/ui` 1.9.0 or later.
 
 ```tsx demo
-<Card sm style={{ width: 240 }}>
+<Card sm style={{ width: 240, maxWidth: '100%' }}>
   <Row>
     <Avatar name="Tomas Lindqvist" />
     <Col noGap minW0>
@@ -301,7 +301,7 @@ A Col that holds a long name or email, inside a [Row](/docs/layout-components/ro
 `glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Col. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.8.6 or later, and `Row` takes it too.
 
 ```tsx demo
-<Col tag="nav" aria-label="Settings" noGap glide className="w-56">
+<Col tag="nav" aria-label="Settings" noGap glide className="w-56 max-w-full">
   <NavLink href="#glide" active>Profile</NavLink>
   <NavLink href="#glide">Billing</NavLink>
   <NavLink href="#glide">Notifications</NavLink>
@@ -324,7 +324,7 @@ A Col that holds a long name or email, inside a [Row](/docs/layout-components/ro
 `scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). The Col needs a height and `overflowYAuto`. A Col that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.8.6 or later.
 
 ```tsx demo
-<Col scrollFade overflowYAuto className="h-40 w-56">
+<Col scrollFade overflowYAuto className="h-40 w-56 max-w-full">
   <Text>Item 1</Text>
   <Text>Item 2</Text>
   <Text>Item 3</Text>
@@ -341,18 +341,18 @@ A Col that holds a long name or email, inside a [Row](/docs/layout-components/ro
 Add `href` to render the Col as an `<a>` tag, useful for clickable feature tiles. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`.
 
 ```tsx demo
-<Row itemsStart>
-  <Col href="/docs" flex1 padding border rounded>
+<Row itemsStart flexWrap>
+  <Col href="/docs" flex1 padding border rounded className="min-w-44">
     <BookOpen size={20} />
     <Title>Documentation</Title>
     <Text secondary>Browse guides and API reference.</Text>
   </Col>
-  <Col href="#as-link" flex1 padding border rounded>
+  <Col href="#as-link" flex1 padding border rounded className="min-w-44">
     <Codepen size={20} />
     <Title>Examples</Title>
     <Text secondary>Copy-ready component patterns.</Text>
   </Col>
-  <Col href="https://github.com" target="_blank" rel="noopener noreferrer" flex1 padding border rounded>
+  <Col href="https://github.com" target="_blank" rel="noopener noreferrer" flex1 padding border rounded className="min-w-44">
     <GitHub size={20} />
     <Title>Source</Title>
     <Text secondary>View the project on GitHub.</Text>

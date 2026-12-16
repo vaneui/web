@@ -9,30 +9,32 @@ Use Table for data that readers compare across rows and down columns, such as a 
 
 ## Basic usage
 
-Compose a table from `Table`, `Thead`, `Tbody`, `Tr`, `Th`, and `Td`. Header cells (`Th`) render medium weight with muted text, and every cell gets a bottom row rule. `Table` defaults to `sm`, `primary`, `outline`, `wFull`, `noBorder`, and `fontSans`. Add `scope="col"` to header cells so assistive technology associates each column with its data.
+Compose a table from `Table`, `Thead`, `Tbody`, `Tr`, `Th`, and `Td`. Header cells (`Th`) render medium weight with muted text, and every cell gets a bottom row rule. `Table` defaults to `sm`, `primary`, `outline`, `wFull`, `noBorder`, and `fontSans`. Add `scope="col"` to header cells so assistive technology associates each column with its data. The `Col` around the table lets it scroll in its own box on a narrow screen (see [Wide tables on small screens](#wide-tables-on-small-screens)).
 
 ```tsx demo
-<Table>
-  <Thead>
-    <Tr>
-      <Th scope="col">Service</Th>
-      <Th scope="col">Region</Th>
-      <Th scope="col" textRight>Latency</Th>
-    </Tr>
-  </Thead>
-  <Tbody>
-    <Tr>
-      <Td>api-gateway</Td>
-      <Td>europe-west</Td>
-      <Td textRight>42ms</Td>
-    </Tr>
-    <Tr>
-      <Td>auth</Td>
-      <Td>us-east</Td>
-      <Td textRight>88ms</Td>
-    </Tr>
-  </Tbody>
-</Table>
+<Col overflowXAuto relative>
+  <Table>
+    <Thead>
+      <Tr>
+        <Th scope="col">Service</Th>
+        <Th scope="col">Region</Th>
+        <Th scope="col" textRight>Latency</Th>
+      </Tr>
+    </Thead>
+    <Tbody>
+      <Tr>
+        <Td>api-gateway</Td>
+        <Td>europe-west</Td>
+        <Td textRight>42ms</Td>
+      </Tr>
+      <Tr>
+        <Td>auth</Td>
+        <Td>us-east</Td>
+        <Td textRight>88ms</Td>
+      </Tr>
+    </Tbody>
+  </Table>
+</Col>
 ```
 
 ## Sizes
@@ -153,39 +155,41 @@ Text in a cell wraps between words, never inside one, so a name or a price stays
 Cells sit at the top of their row (`alignTop`, the default). A row with an avatar and two lines of text in one cell leaves the short cells hanging at the top, so set `alignMiddle` once on the `Table` and every cell follows. `alignBottom` and `alignBaseline` work the same way. `Thead`, `Tbody`, `Tfoot`, `Tr`, `Th` and `Td` take the props too, and the nearest part or cell with its own value wins. A table nested in a cell starts at the top again. Needs `@vaneui/ui` 1.9.0 or later.
 
 ```tsx demo
-<Table alignMiddle>
-  <Thead>
-    <Tr><Th scope="col">Customer</Th><Th scope="col">Plan</Th><Th scope="col" textRight>Seats</Th></Tr>
-  </Thead>
-  <Tbody>
-    <Tr>
-      <Td>
-        <Row>
-          <Avatar name="Maya Okafor" />
-          <Col noGap>
-            <Text>Maya Okafor</Text>
-            <Text sm secondary>maya.okafor@example.com</Text>
-          </Col>
-        </Row>
-      </Td>
-      <Td>Business</Td>
-      <Td textRight>25</Td>
-    </Tr>
-    <Tr>
-      <Td>
-        <Row>
-          <Avatar name="Tomas Lindqvist" />
-          <Col noGap>
-            <Text>Tomas Lindqvist</Text>
-            <Text sm secondary>tomas@example.com</Text>
-          </Col>
-        </Row>
-      </Td>
-      <Td>Starter</Td>
-      <Td textRight>3</Td>
-    </Tr>
-  </Tbody>
-</Table>
+<Col overflowXAuto relative>
+  <Table alignMiddle>
+    <Thead>
+      <Tr><Th scope="col">Customer</Th><Th scope="col">Plan</Th><Th scope="col" textRight>Seats</Th></Tr>
+    </Thead>
+    <Tbody>
+      <Tr>
+        <Td>
+          <Row>
+            <Avatar name="Maya Okafor" />
+            <Col noGap>
+              <Text>Maya Okafor</Text>
+              <Text sm secondary>maya.okafor@example.com</Text>
+            </Col>
+          </Row>
+        </Td>
+        <Td>Business</Td>
+        <Td textRight>25</Td>
+      </Tr>
+      <Tr>
+        <Td>
+          <Row>
+            <Avatar name="Tomas Lindqvist" />
+            <Col noGap>
+              <Text>Tomas Lindqvist</Text>
+              <Text sm secondary>tomas@example.com</Text>
+            </Col>
+          </Row>
+        </Td>
+        <Td>Starter</Td>
+        <Td textRight>3</Td>
+      </Tr>
+    </Tbody>
+  </Table>
+</Col>
 ```
 
 A single cell can override the table: `<Td alignBottom>` sits at the bottom edge of its row while the other cells stay centered.
@@ -262,28 +266,30 @@ Add a `Tfoot` for totals or summary rows. Header cells (`Th`) carry the medium-w
 Cells accept any VaneUI component. Drop a `Badge` into a status column.
 
 ```tsx demo
-<Table>
-  <Thead>
-    <Tr><Th scope="col">Service</Th><Th scope="col">Region</Th><Th scope="col">Status</Th></Tr>
-  </Thead>
-  <Tbody>
-    <Tr>
-      <Td>api-gateway</Td>
-      <Td>europe-west</Td>
-      <Td><Badge success filled>Healthy</Badge></Td>
-    </Tr>
-    <Tr>
-      <Td>worker</Td>
-      <Td>us-east</Td>
-      <Td><Badge warning filled>Degraded</Badge></Td>
-    </Tr>
-    <Tr>
-      <Td>scheduler</Td>
-      <Td>us-east</Td>
-      <Td><Badge danger filled>Down</Badge></Td>
-    </Tr>
-  </Tbody>
-</Table>
+<Col overflowXAuto relative>
+  <Table>
+    <Thead>
+      <Tr><Th scope="col">Service</Th><Th scope="col">Region</Th><Th scope="col">Status</Th></Tr>
+    </Thead>
+    <Tbody>
+      <Tr>
+        <Td>api-gateway</Td>
+        <Td>europe-west</Td>
+        <Td><Badge success filled>Healthy</Badge></Td>
+      </Tr>
+      <Tr>
+        <Td>worker</Td>
+        <Td>us-east</Td>
+        <Td><Badge warning filled>Degraded</Badge></Td>
+      </Tr>
+      <Tr>
+        <Td>scheduler</Td>
+        <Td>us-east</Td>
+        <Td><Badge danger filled>Down</Badge></Td>
+      </Tr>
+    </Tbody>
+  </Table>
+</Col>
 ```
 
 ## Font family

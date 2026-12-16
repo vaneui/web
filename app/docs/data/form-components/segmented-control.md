@@ -54,7 +54,7 @@ The control is `sm` by default, as are Button and Input, and at every size it is
 ```tsx demo
 <Col>
   {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(size => (
-    <Row key={size}>
+    <Row key={size} flexWrap>
       <SegmentedControl {...{ [size]: true }} aria-label={`Period, ${size}`} defaultValue="week">
         <SegmentedControlItem value="day">Day</SegmentedControlItem>
         <SegmentedControlItem value="week">Week</SegmentedControlItem>

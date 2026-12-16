@@ -38,9 +38,9 @@ Two kinds of components emit no `data-appearance`, so they read colors from the 
 When you explicitly set an appearance or variant on a component, VaneUI emits data attributes and the component's own CSS rule fires, overriding any inherited values:
 
 ```tsx demo
-<Card filled primary>
-  {/* Inherits from Card: white text on dark background */}
-  <Text>I'm white</Text>
+<Card info>
+  {/* Inherits from Card: the info text color on its tint */}
+  <Text>I'm blue, like the Card</Text>
 
   {/* Explicit appearance: own CSS rule fires, ignoring the Card */}
   <Text warning>I'm amber</Text>
@@ -48,7 +48,7 @@ When you explicitly set an appearance or variant on a component, VaneUI emits da
 </Card>
 ```
 
-An explicit appearance opts out of inheritance completely, so pick one that reads on the surface you are on. `<Text primary outline>` inside a `filled primary` Card resolves to the surface's own dark colour and disappears into it.
+An explicit appearance opts out of inheritance completely, so pick one that reads on the surface you are on. The status text colors suit the page and tinted surfaces such as the info Card above; on a `filled primary` Card, `warning` and `success` text fall below 4.5:1, and `<Text primary outline>` resolves to the surface's own dark colour and disappears into it.
 
 ## Nested layouts
 

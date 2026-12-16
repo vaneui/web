@@ -138,7 +138,7 @@ The prop works the same on any container, so a table or a sidebar keeps its rows
 
 ```tsx demo
 <Row tabletStack itemsStart>
-  <Col skeleton noGap className="w-56">
+  <Col skeleton noGap className="w-56 max-w-full">
     <NavLink href="#home" active>Dashboard</NavLink>
     <NavLink href="#projects">Projects</NavLink>
     <NavLink href="#settings">Settings</NavLink>
@@ -159,8 +159,8 @@ The prop works the same on any container, so a table or a sidebar keeps its rows
 
 ```tsx demo
 <Row itemsStart flexWrap>
-  <Skeleton aspectVideo className="w-64"/>
-  <Col className="w-64">
+  <Skeleton aspectVideo className="w-64 max-w-full"/>
+  <Col className="w-64 max-w-full">
     <Skeleton xs/>
     <Skeleton/>
     <Skeleton xl/>
@@ -205,7 +205,7 @@ The fill is a light shade of the secondary text color, mixed into the page surfa
 
 ```tsx demo
 <ThemeProvider themeDefaults={{ skeleton: { pill: true, sm: true } }}>
-  <Col className="w-64">
+  <Col className="w-64 max-w-full">
     <Skeleton/>
     <Skeleton className="w-1/2"/>
   </Col>

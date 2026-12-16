@@ -13,9 +13,9 @@ A horizontal flex container. `Row` defaults to `gap`, `itemsCenter`, `noPadding`
 
 ```tsx demo
 <Row>
-  <Card sm>Item 1</Card>
-  <Card sm>Item 2</Card>
-  <Card sm>Item 3</Card>
+  <Card xs>Item 1</Card>
+  <Card xs>Item 2</Card>
+  <Card xs>Item 3</Card>
 </Row>
 ```
 
@@ -26,37 +26,37 @@ Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to control the gap amount, or `noG
 ```tsx demo
 <Col>
   <Text fontSemibold>xs</Text>
-  <Row xs>
+  <Row xs flexWrap>
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
     <Card xs>Item 3</Card>
   </Row>
   <Text fontSemibold>sm</Text>
-  <Row sm>
+  <Row sm flexWrap>
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
     <Card xs>Item 3</Card>
   </Row>
   <Text fontSemibold>md (default)</Text>
-  <Row>
+  <Row flexWrap>
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
     <Card xs>Item 3</Card>
   </Row>
   <Text fontSemibold>lg</Text>
-  <Row lg>
+  <Row lg flexWrap>
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
     <Card xs>Item 3</Card>
   </Row>
   <Text fontSemibold>xl</Text>
-  <Row xl>
+  <Row xl flexWrap>
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
     <Card xs>Item 3</Card>
   </Row>
   <Text fontSemibold>noGap</Text>
-  <Row noGap>
+  <Row noGap flexWrap>
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
     <Card xs>Item 3</Card>
@@ -167,7 +167,7 @@ Use `flexWrap` to allow items to wrap to the next line when they overflow.
 Use `rowReverse` to reverse the visual order of children.
 
 ```tsx demo
-<Row rowReverse className="border-2 border-dashed border-gray-300 p-2">
+<Row rowReverse flexWrap className="border-2 border-dashed border-gray-300 p-2">
   <Card sm>First in DOM</Card>
   <Card sm>Second</Card>
   <Card sm>Last in DOM</Card>
@@ -215,11 +215,11 @@ Use `filled` or `outline` with appearance props for styled rows. Row uses `sharp
 
 ```tsx demo
 <Col>
-  <Row filled primary padding rounded>
+  <Row filled primary padding rounded flexWrap>
     <Card sm>Filled Primary</Card>
     <Card sm>Item 2</Card>
   </Row>
-  <Row border success padding rounded>
+  <Row border success padding rounded flexWrap>
     <Card sm success>Outline Success</Card>
     <Card sm success>Item 2</Card>
   </Row>
@@ -288,7 +288,7 @@ Row composes naturally inside a Card to lay out header actions, button groups, o
 A flex item does not shrink below its content's width, so a `Col` holding a long name in a Row pushes the row wider. `minW0` lets the Col shrink, and a `truncate` Text inside it ends in an ellipsis. `Col`, `Stack`, `Card`, the Grids, `Section` and `Container` take `minW0` too. Needs `@vaneui/ui` 1.9.0 or later.
 
 ```tsx demo
-<Card sm style={{ width: 240 }}>
+<Card sm style={{ width: 240, maxWidth: '100%' }}>
   <Row>
     <Avatar name="Maya Okafor" />
     <Col noGap minW0>
@@ -304,7 +304,7 @@ A flex item does not shrink below its content's width, so a `Col` holding a long
 `glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Row. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.8.6 or later, and `Col` takes it too.
 
 ```tsx demo
-<Row tag="nav" aria-label="Sections" glide>
+<Row tag="nav" aria-label="Sections" glide flexWrap>
   <NavLink href="#glide" active wFit>Overview</NavLink>
   <NavLink href="#glide" wFit>Reviews</NavLink>
   <NavLink href="#glide" wFit>Shipping</NavLink>

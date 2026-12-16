@@ -140,19 +140,19 @@ const sharpRef = useRef<HTMLButtonElement>(null);
 const filledRef = useRef<HTMLButtonElement>(null);
 
 return (
-  <Row flexWrap>
-    <Button ref={xsRef}>xs</Button>
-    <Popup xs defaultOpen anchorRef={xsRef}><Text xs>Extra small frame</Text></Popup>
-
+  <Col gapXl itemsStart paddingY>
     <Button ref={xlRef}>xl</Button>
-    <Popup xl defaultOpen anchorRef={xlRef}><Text>Extra large frame</Text></Popup>
+    <Popup xl defaultOpen placeRight anchorRef={xlRef}><Text>Extra large frame</Text></Popup>
+
+    <Button ref={xsRef}>xs</Button>
+    <Popup xs defaultOpen placeRight anchorRef={xsRef}><Text xs>Extra small frame</Text></Popup>
 
     <Button ref={sharpRef}>sharp</Button>
-    <Popup sharp defaultOpen anchorRef={sharpRef}><Text>Sharp corners</Text></Popup>
+    <Popup sharp defaultOpen placeRight anchorRef={sharpRef}><Text>Sharp corners</Text></Popup>
 
     <Button ref={filledRef}>filled info</Button>
-    <Popup filled info defaultOpen anchorRef={filledRef}><Text>Filled info surface</Text></Popup>
-  </Row>
+    <Popup filled info defaultOpen placeRight anchorRef={filledRef}><Text>Filled info surface</Text></Popup>
+  </Col>
 );
 ```
 

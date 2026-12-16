@@ -313,7 +313,7 @@ return (
           {visible ? <EyeOff/> : <Eye/>}
         </IconButton>
       </Row>
-      <Row>
+      <Row flexWrap>
         <Button type="submit" md filled loading={saving}>Save</Button>
         <Button type="reset" md>Reset</Button>
         <Button

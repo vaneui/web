@@ -124,7 +124,7 @@ return (
   <Card sm className="max-w-md">
     <Row justifyBetween>
       <Text sm fontSemibold>quarterly-report.pdf</Text>
-      <Text sm secondary>{sent} of {total}MB</Text>
+      <Text sm secondary noShrink>{sent} of {total}MB</Text>
     </Row>
     <Progress sm success={done} value={sent} max={total} aria-label="Uploading quarterly-report.pdf"/>
     <Row justifyBetween>

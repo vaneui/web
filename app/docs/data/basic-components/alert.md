@@ -66,7 +66,7 @@ For a message of several lines, or more than one button, put the buttons in the 
       <Text fontSemibold>Payment failed</Text>
       <Text>The card ending in 4242 was declined. Update the card or try another payment method. Your projects keep running for seven days.</Text>
     </Col>
-    <Row>
+    <Row flexWrap>
       <Button danger filled>Update card</Button>
       <Button danger ghost>Contact support</Button>
     </Row>

@@ -199,12 +199,12 @@ Icons work naturally alongside text and inside buttons.
 
 ```tsx demo
 <Col>
-  <Row>
+  <Row flexWrap>
     <Button><Search /> Search</Button>
     <Button success filled><Check /> Saved</Button>
     <Button danger><AlertCircle /> Delete</Button>
   </Row>
-  <Text><Icon xs info><Info /></Icon> Icon sizes are fixed per size prop; in body text use `xs` so the line keeps its height.</Text>
+  <Text><Icon xs info><Info /></Icon> Icon sizes are fixed per size prop; in body text use <Code>xs</Code> so the line keeps its height.</Text>
   <Row>
     <Icon padding pill primary filled><Star /></Icon>
     <Col>

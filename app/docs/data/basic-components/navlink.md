@@ -12,7 +12,7 @@ NavLink is one entry in a sidebar or a tab bar and points at one destination. Fo
 NavLink renders as an `<a>` when `href` is provided. Defaults to `sm` size, `primary` appearance, `outline` variant, `wFull` and `textLeft` layout, ideal for stacking inside a sidebar `Col`.
 
 ```tsx demo
-<Col className="w-64">
+<Col className="w-64 max-w-full">
   <NavLink href="#">Home</NavLink>
   <NavLink href="#">Dashboard</NavLink>
   <NavLink href="#">Settings</NavLink>
@@ -24,7 +24,7 @@ NavLink renders as an `<a>` when `href` is provided. Defaults to `sm` size, `pri
 NavLink supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. At every size the label is centered by the height of its capital letters: NavLink trims its label span (`vane-nav-link-label`) the way [Button trims its text](/docs/basic-components/button#how-button-centers-its-label).
 
 ```tsx demo
-<Col className="w-72">
+<Col className="w-72 max-w-full">
   <NavLink xs href="#"><Home size={12} /> XS NavLink</NavLink>
   <NavLink href="#"><Home size={14} /> SM NavLink</NavLink>
   <NavLink md href="#"><Home size={16} /> MD NavLink</NavLink>
@@ -38,7 +38,7 @@ NavLink supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives
 Use the `active` prop to indicate the current page. Active NavLinks get a `data-active` attribute for styling; the `href` (anchor) form also gets `aria-current="page"` (the no-href button form omits it).
 
 ```tsx demo
-<Col className="w-64">
+<Col className="w-64 max-w-full">
   <NavLink href="#">Home</NavLink>
   <NavLink href="#" active>Dashboard</NavLink>
   <NavLink href="#">Settings</NavLink>
@@ -51,7 +51,7 @@ Use the `active` prop to indicate the current page. Active NavLinks get a `data-
 Drop an icon directly inside the NavLink. `gap` is on by default, so spacing is automatic. React elements rendered before any text become the leading icon; text is auto-wrapped in a label span with truncation; elements after text become trailing accessories.
 
 ```tsx demo
-<Col className="w-64">
+<Col className="w-64 max-w-full">
   <NavLink href="#"><Home size={16} /> Home</NavLink>
   <NavLink href="#" active><FileText size={16} /> Documents</NavLink>
   <NavLink href="#"><Users size={16} /> Team</NavLink>
@@ -65,14 +65,14 @@ NavLinks default to `primary outline`. Use `filled` for solid backgrounds. Activ
 
 ```tsx demo
 <Row flexWrap>
-  <Col className="w-48">
+  <Col className="w-48 max-w-full">
     <Text sm fontSemibold secondary>Outline (default)</Text>
     <NavLink href="#" active>Primary</NavLink>
     <NavLink href="#" success active>Success</NavLink>
     <NavLink href="#" danger active>Danger</NavLink>
     <NavLink href="#" secondary active>Secondary</NavLink>
   </Col>
-  <Col className="w-48">
+  <Col className="w-48 max-w-full">
     <Text sm fontSemibold secondary>Filled</Text>
     <NavLink href="#" filled active>Primary</NavLink>
     <NavLink href="#" success filled active>Success</NavLink>
@@ -87,7 +87,7 @@ NavLinks default to `primary outline`. Use `filled` for solid backgrounds. Activ
 NavLink is `squircle` by default (`rounded` draws plain round corners). `sharp` fits a full-bleed sidebar where the item runs to the panel edge; `pill` suits a horizontal nav.
 
 ```tsx demo
-<Col className="w-72">
+<Col className="w-72 max-w-full">
   <NavLink href="#">Squircle, the default</NavLink>
   <NavLink sharp href="#">Sharp</NavLink>
   <NavLink pill href="#">Pill</NavLink>
@@ -99,7 +99,7 @@ NavLink is `squircle` by default (`rounded` draws plain round corners). `sharp` 
 Use `disabled` to prevent interaction. When `disabled` is combined with `href`, the `href` is dropped and it renders as a non-navigable anchor (`role="link"`, `aria-disabled="true"`) that stays focusable but cannot be followed.
 
 ```tsx demo
-<Col className="w-64">
+<Col className="w-64 max-w-full">
   <NavLink href="#"><Home size={16} /> Active Link</NavLink>
   <NavLink href="#" disabled><Lock size={16} /> Disabled Link</NavLink>
   <NavLink href="#" active><Settings size={16} /> Current Page</NavLink>
@@ -112,7 +112,7 @@ Use `disabled` to prevent interaction. When `disabled` is combined with `href`, 
 Without `href`, NavLink renders as a `<button>`, useful for menu items that trigger actions instead of navigating.
 
 ```tsx demo
-<Col className="w-64">
+<Col className="w-64 max-w-full">
   <NavLink onClick={() => alert('Profile')}><User size={16} /> Profile</NavLink>
   <NavLink onClick={() => alert('Sign out')}><LogOut size={16} /> Sign out</NavLink>
 </Col>
@@ -123,7 +123,7 @@ Without `href`, NavLink renders as a `<button>`, useful for menu items that trig
 A real-world sidebar pattern with icons, active state, dividers, and trailing badges. The active item is semibold on a tinted background, the label takes the free space so a trailing `Badge` sits at the row's end, and icons take the NavLink's size.
 
 ```tsx demo
-<Card className="w-64" noGap>
+<Card className="w-64 max-w-full" noGap>
   <Text sm fontSemibold secondary>Navigation</Text>
   <Divider />
   <NavLink href="#"><Home /> Home</NavLink>
@@ -142,7 +142,7 @@ A real-world sidebar pattern with icons, active state, dividers, and trailing ba
 NavLink is `wFull` so sidebar items fill the column. In a horizontal nav or a tab bar, add `wFit` so each item keeps its own width.
 
 ```tsx demo
-<Row>
+<Row flexWrap>
   <NavLink href="#" active wFit>Description</NavLink>
   <NavLink href="#" wFit>Reviews</NavLink>
   <NavLink href="#" wFit>Shipping</NavLink>
@@ -154,27 +154,27 @@ NavLink is `wFull` so sidebar items fill the column. In a horizontal nav or a ta
 To mark the current item with a line as well as a tint, add `indicatorStart` or `indicatorBottom`. `indicatorStart` draws a 1px rail on the start edge of every link, and on the `active` link it turns into a 2px mark in the accent color. Stacked links join their rails into one line down the sidebar.
 
 ```tsx demo
-<Col noGap className="w-56">
+<Col noGap className="w-56 max-w-full">
   <NavLink href="#" indicatorStart ghost sharp secondary>Installation</NavLink>
   <NavLink href="#" indicatorStart ghost sharp active>Core concepts</NavLink>
   <NavLink href="#" indicatorStart ghost sharp secondary>Theming</NavLink>
 </Col>
 ```
 
-`indicatorBottom` draws an accent bar under the active link, or under a link with `aria-selected="true"` such as a `role="tab"` tab, for a tab bar. Put the tabs in a [Row](/docs/layout-components/row) with `noGap` and `borderB`, so the bar sits on the row's bottom border.
+`indicatorBottom` draws an accent bar under the active link, or under a link with `aria-selected="true"` such as a `role="tab"` tab, for a tab bar. Put the tabs in a [Row](/docs/layout-components/row) with `noGap` and `borderB`, so the bar sits on the row's bottom border. On a narrow screen `overflowXAuto` on the Row and `noShrink` on the tabs let the bar scroll sideways instead of cutting the labels.
 
 ```tsx demo
-<Row noGap borderB>
-  <NavLink href="#" indicatorBottom ghost sharp active wFit>Docs</NavLink>
-  <NavLink href="#" indicatorBottom ghost sharp secondary wFit>Playground</NavLink>
-  <NavLink href="#" indicatorBottom ghost sharp secondary wFit>Changelog</NavLink>
+<Row noGap borderB overflowXAuto>
+  <NavLink href="#" indicatorBottom ghost sharp active wFit noShrink>Docs</NavLink>
+  <NavLink href="#" indicatorBottom ghost sharp secondary wFit noShrink>Playground</NavLink>
+  <NavLink href="#" indicatorBottom ghost sharp secondary wFit noShrink>Changelog</NavLink>
 </Row>
 ```
 
 The rail and the bottom bar sit on the edge of a `sharp` link. On a rounded, pill or squircle link (`squircle` is the default) the mark is a straight bar inside the link instead: `indicatorStart` draws a 3px accent bar half the link's height, 4px in from the start edge, and `indicatorBottom` a 2px bar under the label. Inactive rounded links draw no rail.
 
 ```tsx demo
-<Col noGap className="w-56">
+<Col noGap className="w-56 max-w-full">
   <NavLink href="#" indicatorStart secondary>Billing</NavLink>
   <NavLink href="#" indicatorStart active>Team</NavLink>
   <NavLink href="#" indicatorStart secondary>Integrations</NavLink>
@@ -190,7 +190,7 @@ Neither indicator changes the size of the link, so the text does not move when t
 A NavLink with `aria-selected="true"` takes the hover fill, so the highlighted option in a listbox, such as a search result picked with the arrow keys, stays visible while the pointer is elsewhere. Give the container `role="listbox"` and each NavLink `role="option"`. With `indicatorStart`, the selected option also gets the accent mark.
 
 ```tsx demo
-<Col noGap role="listbox" aria-label="Search results" className="w-56">
+<Col noGap role="listbox" aria-label="Search results" className="w-56 max-w-full">
   <NavLink role="option" aria-selected="true" indicatorStart ghost sharp>Button</NavLink>
   <NavLink role="option" aria-selected="false" indicatorStart ghost sharp secondary>Badge</NavLink>
   <NavLink role="option" aria-selected="false" indicatorStart ghost sharp secondary>Card</NavLink>

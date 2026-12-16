@@ -305,7 +305,7 @@ const [openDanger, setOpenDanger] = useState(false);
 
 return (
   <>
-    <Row>
+    <Row flexWrap>
       <Button primary filled onClick={() => setOpenPrimary(true)}>Primary modal</Button>
       <Button danger filled onClick={() => setOpenDanger(true)}>Danger modal</Button>
     </Row>

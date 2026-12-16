@@ -150,14 +150,14 @@ Use `listOutside` (the default) to hang markers outside the content box so multi
 <Col>
   <div>
     <Text fontSemibold>outside (default)</Text>
-    <List listOutside className="w-64">
+    <List listOutside className="w-64 max-w-full">
       <ListItem>A short item.</ListItem>
       <ListItem>A much longer item that wraps onto a second line so you can see the hanging marker behaviour.</ListItem>
     </List>
   </div>
   <div>
     <Text fontSemibold>inside</Text>
-    <List listInside className="w-64">
+    <List listInside className="w-64 max-w-full">
       <ListItem>A short item.</ListItem>
       <ListItem>A much longer item that wraps onto a second line, markers flow inline with the text.</ListItem>
     </List>
@@ -293,7 +293,7 @@ The same toggles apply per item, so one entry can stand out without affecting th
 Use `truncate` for a single clipped line, or `lineClamp2` through `lineClamp5` to cap an item at a fixed number of lines.
 
 ```tsx demo
-<List className="w-72">
+<List className="w-72 max-w-full">
   <ListItem truncate>This item is clipped to one line with an ellipsis when it runs past the width.</ListItem>
   <ListItem lineClamp2>This item is clamped to two lines, so longer content wraps once and then cuts off with an ellipsis at the end of the second line.</ListItem>
   <ListItem>A short item.</ListItem>

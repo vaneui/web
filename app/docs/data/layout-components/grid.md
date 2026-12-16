@@ -90,11 +90,11 @@ Before `@vaneui/ui` 1.12.0 a `Grid4` showed three columns below 1024px, which le
   </Col>
   <Col itemsCenter paddingY noGap>
     <Title>6</Title>
-    <Text sm secondary>Dashboards</Text>
+    <Text sm secondary>Charts</Text>
   </Col>
   <Col itemsCenter paddingY noGap>
     <Title>142</Title>
-    <Text sm secondary>Comments</Text>
+    <Text sm secondary>Alerts</Text>
   </Col>
 </Grid3>
 ```

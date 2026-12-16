@@ -139,7 +139,7 @@ Page titles work well as the main heading of a page, paired with a subtitle.
 
 ```tsx demo
 <Card>
-  <PageTitle lg primary>Product Documentation</PageTitle>
+  <PageTitle primary>Product Documentation</PageTitle>
   <Text secondary>Learn how to use VaneUI components in your projects.</Text>
   <Text>Get started with our comprehensive guides and examples.</Text>
 </Card>
@@ -166,7 +166,7 @@ Combine an `xl` PageTitle with a large subtitle and a call to action for a marke
 <Stack itemsCenter>
   <PageTitle xl textCenter>Build Faster with VaneUI</PageTitle>
   <Text lg secondary textCenter>A boolean-props React component library powered by Tailwind CSS v4.</Text>
-  <Row>
+  <Row flexWrap justifyCenter>
     <Button filled>Get Started</Button>
     <Button>View on GitHub</Button>
   </Row>

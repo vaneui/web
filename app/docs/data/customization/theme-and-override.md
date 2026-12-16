@@ -79,7 +79,7 @@ Child overrides build on parent modifications:
     theme.button.main.base += ' tracking-widest';
     return theme;
   }}>
-    <Button>Uppercase + Wide Tracking</Button>
+    <Button>Plus wide tracking</Button>
   </ThemeProvider>
 </ThemeProvider>
 ```
