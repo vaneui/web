@@ -21,7 +21,13 @@ export function AppHeader({ current = "/reports" }: { current?: string }) {
           <Logo />
           <Text fontSemibold mobileHide>Fieldnote</Text>
           <Text tertiary mobileHide aria-hidden="true">/</Text>
-          <Menu trigger={<Button ghost secondary>Growth team <Svg size={14}><path d="m8 9 4-4 4 4M8 15l4 4 4-4" /></Svg></Button>}>
+          {/* min-w-0 lets the button shrink on a narrow phone, and its label ends in an ellipsis */}
+          <Menu trigger={
+            <Button ghost secondary className="min-w-0">
+              <span className="vane-text-run truncate">Growth team</span>
+              <Svg size={14}><path d="m8 9 4-4 4 4M8 15l4 4 4-4" /></Svg>
+            </Button>
+          }>
             <MenuLabel>Workspaces</MenuLabel>
             <MenuItem aria-current="true">Growth team</MenuItem>
             <MenuItem>Finance</MenuItem>
