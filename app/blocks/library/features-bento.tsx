@@ -20,7 +20,8 @@ function Waterfall() {
     { label: "Start", value: 98.2, base: 0, kind: "total" },
     { label: "New", value: 8.4, base: 98.2, kind: "up" },
     { label: "Upsell", value: 4.2, base: 106.6, kind: "up" },
-    { label: "Downsell", value: 1.8, base: 109, kind: "down" },
+    // The soft hyphen lets a phone break the label as "Down-" / "sell" rather than "Downs" / "ell"
+    { label: "Down\u00adsell", value: 1.8, base: 109, kind: "down" },
     { label: "Churn", value: 2.3, base: 106.7, kind: "down" },
     { label: "End", value: 104.4, base: 0, kind: "total" },
   ];
@@ -39,8 +40,8 @@ function Waterfall() {
           );
         })}
       </svg>
-      <Row noGap>
-        {steps.map((s) => <Col key={s.label} flex1 itemsCenter><Text xs tertiary>{s.label}</Text></Col>)}
+      <Row noGap itemsStart>
+        {steps.map((s) => <Col key={s.label} flex1 itemsCenter><Text xs tertiary textCenter>{s.label}</Text></Col>)}
       </Row>
     </Col>
   );
@@ -72,7 +73,7 @@ function CohortGrid() {
             {Array.from({ length: 6 }, (_, c) => (
               <Col key={c} xs flex1 itemsCenter justifyCenter rounded className="h-7"
                    style={{ background: row[c] ? tint(Math.round((row[c] - 72) * 2.4)) : "transparent" }}>
-                {row[c] ? <Text xs>{row[c]}</Text> : null}
+                {row[c] ? <Text xs whitespaceNowrap>{row[c]}</Text> : null}
               </Col>
             ))}
           </Row>
@@ -187,7 +188,7 @@ export function FeaturesBento() {
                 {sources.map((s) => (
                   <Col key={s.name} xs itemsCenter>
                     <Card sm itemsCenter justifyCenter><Text tag="span" accent inheritSize><Svg size={20}>{s.icon}</Svg></Text></Card>
-                    <Text xs secondary textCenter>{s.name}</Text>
+                    <Text xs secondary textCenter whitespaceNowrap>{s.name}</Text>
                   </Col>
                 ))}
               </Grid3>

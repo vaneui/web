@@ -41,7 +41,7 @@ export function StatusTrackerCard(props: CardProps) {
                   <Text sm fontMedium>{s.name}</Text>
                   <Text xs tertiary truncate>{s.detail}</Text>
                 </Row>
-                <Text sm secondary>{onTime.toFixed(1)}% on time</Text>
+                <Text sm secondary whitespaceNowrap noShrink>{onTime.toFixed(1)}% on time</Text>
               </Row>
               <StatusTracker sm data={days} strings={words} noXAxis={i < sources.length - 1}
                              aria-label={`${s.name} sync, last ${DAYS} days`} />

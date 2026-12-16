@@ -23,7 +23,7 @@ export function StatsBand() {
           <Grid4 divided tabularNums>
             {stats.map((s) => (
               <Col key={s.label} lg padding justifyBetween>
-                <PageTitle tag="p" xl>{s.value}</PageTitle>
+                <PageTitle tag="p" xl whitespaceNowrap>{s.value}</PageTitle>
                 <Col xs>
                   <Text fontMedium>{s.label}</Text>
                   <Text sm secondary>{s.note}</Text>
