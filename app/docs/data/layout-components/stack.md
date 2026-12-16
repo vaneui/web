@@ -13,9 +13,9 @@ Stack holds a group of items and keeps them clear of its own edges: unlike [Col]
 
 ```tsx demo
 <Stack>
-  <div className="p-4 bg-gray-100 rounded">Item 1</div>
-  <div className="p-4 bg-gray-100 rounded">Item 2</div>
-  <div className="p-4 bg-gray-100 rounded">Item 3</div>
+  <Card sm>Item 1</Card>
+  <Card sm>Item 2</Card>
+  <Card sm>Item 3</Card>
 </Stack>
 ```
 
@@ -33,15 +33,15 @@ Use `Stack` when the column owns its own breathing room. Use `Col` when an outer
   <Col flex1>
     <Text fontSemibold>Stack (padded by default)</Text>
     <Stack className="border-2 border-dashed border-gray-300">
-      <div className="p-3 bg-gray-100 rounded">Item 1</div>
-      <div className="p-3 bg-gray-100 rounded">Item 2</div>
+      <Card xs>Item 1</Card>
+      <Card xs>Item 2</Card>
     </Stack>
   </Col>
   <Col flex1>
     <Text fontSemibold>Col (no padding)</Text>
     <Col className="border-2 border-dashed border-gray-300">
-      <div className="p-3 bg-gray-100 rounded">Item 1</div>
-      <div className="p-3 bg-gray-100 rounded">Item 2</div>
+      <Card xs>Item 1</Card>
+      <Card xs>Item 2</Card>
     </Col>
   </Col>
 </Row>
@@ -56,15 +56,15 @@ Use `row` for horizontal layout. Default is `column` (vertical).
   <Col flex1>
     <Text fontSemibold>column (default)</Text>
     <Stack className="border-2 border-dashed border-gray-300">
-      <div className="p-3 bg-gray-100 rounded">Item 1</div>
-      <div className="p-3 bg-gray-100 rounded">Item 2</div>
+      <Card xs>Item 1</Card>
+      <Card xs>Item 2</Card>
     </Stack>
   </Col>
   <Col flex1>
     <Text fontSemibold>row</Text>
     <Stack row className="border-2 border-dashed border-gray-300">
-      <div className="p-3 bg-gray-100 rounded">Item 1</div>
-      <div className="p-3 bg-gray-100 rounded">Item 2</div>
+      <Card xs>Item 1</Card>
+      <Card xs>Item 2</Card>
     </Stack>
   </Col>
 </Row>
@@ -78,28 +78,28 @@ Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to scale gap and padding together,
 <Row itemsStart>
   <Stack xs flex1 className="border-2 border-dashed border-gray-300">
     <Text fontSemibold>xs</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
   </Stack>
   <Stack sm flex1 className="border-2 border-dashed border-gray-300">
     <Text fontSemibold>sm</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
   </Stack>
   <Stack flex1 className="border-2 border-dashed border-gray-300">
     <Text fontSemibold>md (default)</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
   </Stack>
   <Stack lg flex1 className="border-2 border-dashed border-gray-300">
     <Text fontSemibold>lg</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
   </Stack>
   <Stack xl flex1 className="border-2 border-dashed border-gray-300">
     <Text fontSemibold>xl</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
   </Stack>
 </Row>
 ```
@@ -145,23 +145,23 @@ Stack has no `items` default, so children stretch to fill the width. Override wi
 <Row itemsStart>
   <Stack flex1 className="border-2 border-dashed border-gray-300">
     <Text fontSemibold>default (stretch)</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
   <Stack itemsStart flex1 className="border-2 border-dashed border-gray-300">
     <Text fontSemibold>itemsStart</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
   <Stack itemsCenter flex1 className="border-2 border-dashed border-gray-300">
     <Text fontSemibold>itemsCenter</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
   <Stack itemsEnd flex1 className="border-2 border-dashed border-gray-300">
     <Text fontSemibold>itemsEnd</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
 </Row>
 ```
@@ -174,33 +174,33 @@ Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`
 <Row itemsStart>
   <Stack justifyStart flex1 className="h-48 border-2 border-dashed border-gray-300">
     <Text fontSemibold>justifyStart</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
   <Stack justifyCenter flex1 className="h-48 border-2 border-dashed border-gray-300">
     <Text fontSemibold>justifyCenter</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
   <Stack justifyEnd flex1 className="h-48 border-2 border-dashed border-gray-300">
     <Text fontSemibold>justifyEnd</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
   <Stack justifyBetween flex1 className="h-48 border-2 border-dashed border-gray-300">
     <Text fontSemibold>justifyBetween</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
   <Stack justifyAround flex1 className="h-48 border-2 border-dashed border-gray-300">
     <Text fontSemibold>justifyAround</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
   <Stack justifyEvenly flex1 className="h-48 border-2 border-dashed border-gray-300">
     <Text fontSemibold>justifyEvenly</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Stack>
 </Row>
 ```
@@ -213,19 +213,19 @@ Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`
 <Col>
   <Text fontSemibold>flexWrap (default): items wrap when they overflow</Text>
   <Stack row className="max-w-md border-2 border-dashed border-gray-300">
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
-    <div className="p-3 bg-gray-100 rounded">Item 4</div>
-    <div className="p-3 bg-gray-100 rounded">Item 5</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
+    <Card xs>Item 4</Card>
+    <Card xs>Item 5</Card>
   </Stack>
   <Text fontSemibold>flexNoWrap: items shrink to fit</Text>
   <Stack row flexNoWrap className="max-w-md border-2 border-dashed border-gray-300">
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
-    <div className="p-3 bg-gray-100 rounded">Item 4</div>
-    <div className="p-3 bg-gray-100 rounded">Item 5</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
+    <Card xs>Item 4</Card>
+    <Card xs>Item 5</Card>
   </Stack>
 </Col>
 ```
@@ -274,14 +274,14 @@ Use `mobileStack` or `tabletStack` on a horizontal Stack to switch back to a col
 
 ```tsx demo
 <Stack row tabletStack>
-  <Col flex1 className="p-4 bg-primary-100 rounded">
+  <Card flex1>
     <Text fontSemibold>Column 1</Text>
     <Text>Horizontal on desktop, stacked on tablet and below.</Text>
-  </Col>
-  <Col flex1 className="p-4 bg-primary-100 rounded">
+  </Card>
+  <Card flex1>
     <Text fontSemibold>Column 2</Text>
     <Text>Resize to see the responsive behavior.</Text>
-  </Col>
+  </Card>
 </Stack>
 ```
 

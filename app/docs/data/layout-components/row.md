@@ -13,9 +13,9 @@ A horizontal flex container. `Row` defaults to `gap`, `itemsCenter`, `noPadding`
 
 ```tsx demo
 <Row>
-  <div className="p-4 bg-gray-100 rounded">Item 1</div>
-  <div className="p-4 bg-gray-100 rounded">Item 2</div>
-  <div className="p-4 bg-gray-100 rounded">Item 3</div>
+  <Card sm>Item 1</Card>
+  <Card sm>Item 2</Card>
+  <Card sm>Item 3</Card>
 </Row>
 ```
 
@@ -27,39 +27,39 @@ Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to control the gap amount, or `noG
 <Col>
   <Text fontSemibold>xs</Text>
   <Row xs>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Row>
   <Text fontSemibold>sm</Text>
   <Row sm>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Row>
   <Text fontSemibold>md (default)</Text>
   <Row>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Row>
   <Text fontSemibold>lg</Text>
   <Row lg>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Row>
   <Text fontSemibold>xl</Text>
   <Row xl>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Row>
   <Text fontSemibold>noGap</Text>
   <Row noGap>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Row>
 </Col>
 ```
@@ -72,39 +72,39 @@ Control horizontal distribution with `justifyStart`, `justifyEnd`, `justifyCente
 <Col>
   <Text fontSemibold>justifyStart</Text>
   <Row justifyStart className="border-2 border-dashed border-gray-300 p-2">
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
-    <div className="p-2 bg-gray-100 rounded">C</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
+    <Card xs>C</Card>
   </Row>
   <Text fontSemibold>justifyEnd</Text>
   <Row justifyEnd className="border-2 border-dashed border-gray-300 p-2">
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
-    <div className="p-2 bg-gray-100 rounded">C</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
+    <Card xs>C</Card>
   </Row>
   <Text fontSemibold>justifyCenter</Text>
   <Row justifyCenter className="border-2 border-dashed border-gray-300 p-2">
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
-    <div className="p-2 bg-gray-100 rounded">C</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
+    <Card xs>C</Card>
   </Row>
   <Text fontSemibold>justifyBetween</Text>
   <Row justifyBetween className="border-2 border-dashed border-gray-300 p-2">
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
-    <div className="p-2 bg-gray-100 rounded">C</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
+    <Card xs>C</Card>
   </Row>
   <Text fontSemibold>justifyAround</Text>
   <Row justifyAround className="border-2 border-dashed border-gray-300 p-2">
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
-    <div className="p-2 bg-gray-100 rounded">C</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
+    <Card xs>C</Card>
   </Row>
   <Text fontSemibold>justifyEvenly</Text>
   <Row justifyEvenly className="border-2 border-dashed border-gray-300 p-2">
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
-    <div className="p-2 bg-gray-100 rounded">C</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
+    <Card xs>C</Card>
   </Row>
 </Col>
 ```
@@ -117,21 +117,21 @@ Control vertical alignment with `itemsStart`, `itemsEnd`, `itemsCenter` (default
 <Col>
   <Text fontSemibold>itemsStart</Text>
   <Row itemsStart className="border-2 border-dashed border-gray-300 p-2 h-24">
-    <div className="p-2 bg-gray-100 rounded">Small</div>
-    <div className="p-6 bg-gray-100 rounded">Tall</div>
-    <div className="p-2 bg-gray-100 rounded">Small</div>
+    <Card xs>Small</Card>
+    <Card>Tall</Card>
+    <Card xs>Small</Card>
   </Row>
   <Text fontSemibold>itemsEnd</Text>
   <Row itemsEnd className="border-2 border-dashed border-gray-300 p-2 h-24">
-    <div className="p-2 bg-gray-100 rounded">Small</div>
-    <div className="p-6 bg-gray-100 rounded">Tall</div>
-    <div className="p-2 bg-gray-100 rounded">Small</div>
+    <Card xs>Small</Card>
+    <Card>Tall</Card>
+    <Card xs>Small</Card>
   </Row>
   <Text fontSemibold>itemsCenter (default)</Text>
   <Row className="border-2 border-dashed border-gray-300 p-2 h-24">
-    <div className="p-2 bg-gray-100 rounded">Small</div>
-    <div className="p-6 bg-gray-100 rounded">Tall</div>
-    <div className="p-2 bg-gray-100 rounded">Small</div>
+    <Card xs>Small</Card>
+    <Card>Tall</Card>
+    <Card xs>Small</Card>
   </Row>
   <Text fontSemibold>itemsBaseline</Text>
   <Row itemsBaseline className="border-2 border-dashed border-gray-300 p-2 h-24">
@@ -141,9 +141,9 @@ Control vertical alignment with `itemsStart`, `itemsEnd`, `itemsCenter` (default
   </Row>
   <Text fontSemibold>itemsStretch</Text>
   <Row itemsStretch className="border-2 border-dashed border-gray-300 p-2 h-24">
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
-    <div className="p-2 bg-gray-100 rounded">C</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
+    <Card xs>C</Card>
   </Row>
 </Col>
 ```
@@ -154,11 +154,11 @@ Use `flexWrap` to allow items to wrap to the next line when they overflow.
 
 ```tsx demo
 <Row flexWrap className="max-w-md border-2 border-dashed border-gray-300 p-2">
-  <div className="p-4 bg-gray-100 rounded">Item 1</div>
-  <div className="p-4 bg-gray-100 rounded">Item 2</div>
-  <div className="p-4 bg-gray-100 rounded">Item 3</div>
-  <div className="p-4 bg-gray-100 rounded">Item 4</div>
-  <div className="p-4 bg-gray-100 rounded">Item 5</div>
+  <Card sm>Item 1</Card>
+  <Card sm>Item 2</Card>
+  <Card sm>Item 3</Card>
+  <Card sm>Item 4</Card>
+  <Card sm>Item 5</Card>
 </Row>
 ```
 
@@ -168,9 +168,9 @@ Use `rowReverse` to reverse the visual order of children.
 
 ```tsx demo
 <Row rowReverse className="border-2 border-dashed border-gray-300 p-2">
-  <div className="p-4 bg-gray-100 rounded">First in DOM</div>
-  <div className="p-4 bg-gray-100 rounded">Second</div>
-  <div className="p-4 bg-gray-100 rounded">Last in DOM</div>
+  <Card sm>First in DOM</Card>
+  <Card sm>Second</Card>
+  <Card sm>Last in DOM</Card>
 </Row>
 ```
 
@@ -182,25 +182,25 @@ Use `mobileStack` to stack on mobile, or `tabletStack` to stack on tablet and be
 <Col>
   <Text fontSemibold>tabletStack (stacks below 1024px)</Text>
   <Row tabletStack>
-    <Col flex1 className="p-4 bg-primary-100 rounded">
+    <Card flex1>
       <Text fontSemibold>Column 1</Text>
       <Text>Horizontal on desktop, stacked on tablet and below.</Text>
-    </Col>
-    <Col flex1 className="p-4 bg-primary-100 rounded">
+    </Card>
+    <Card flex1>
       <Text fontSemibold>Column 2</Text>
       <Text>Resize to see the responsive behavior.</Text>
-    </Col>
+    </Card>
   </Row>
   <Text fontSemibold>mobileStack (stacks below 768px)</Text>
   <Row mobileStack>
-    <Col flex1 className="p-4 bg-primary-100 rounded">
+    <Card flex1>
       <Text fontSemibold>Column 1</Text>
       <Text>Horizontal until mobile.</Text>
-    </Col>
-    <Col flex1 className="p-4 bg-primary-100 rounded">
+    </Card>
+    <Card flex1>
       <Text fontSemibold>Column 2</Text>
       <Text>Stacks only on narrow viewports.</Text>
-    </Col>
+    </Card>
   </Row>
 </Col>
 ```
@@ -216,12 +216,12 @@ Use `filled` or `outline` with appearance props for styled rows. Row uses `sharp
 ```tsx demo
 <Col>
   <Row filled primary padding rounded>
-    <div className="p-4 bg-white/80 rounded">Filled Primary</div>
-    <div className="p-4 bg-white/80 rounded">Item 2</div>
+    <Card sm>Filled Primary</Card>
+    <Card sm>Item 2</Card>
   </Row>
   <Row border success padding rounded>
-    <div className="p-4 rounded">Outline Success</div>
-    <div className="p-4 rounded">Item 2</div>
+    <Card sm success>Outline Success</Card>
+    <Card sm success>Item 2</Card>
   </Row>
 </Col>
 ```

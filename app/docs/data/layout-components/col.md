@@ -13,9 +13,9 @@ Col stacks content inside a surface that already supplies spacing, such as a Car
 
 ```tsx demo
 <Col>
-  <div className="p-4 bg-gray-100 rounded">Item 1</div>
-  <div className="p-4 bg-gray-100 rounded">Item 2</div>
-  <div className="p-4 bg-gray-100 rounded">Item 3</div>
+  <Card sm>Item 1</Card>
+  <Card sm>Item 2</Card>
+  <Card sm>Item 3</Card>
 </Col>
 ```
 
@@ -27,39 +27,39 @@ Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to control the gap, or `noGap` to 
 <Row itemsStart>
   <Col xs flex1>
     <Text fontSemibold>xs</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Col>
   <Col sm flex1>
     <Text fontSemibold>sm</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Col>
   <Col flex1>
     <Text fontSemibold>md (default)</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Col>
   <Col lg flex1>
     <Text fontSemibold>lg</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Col>
   <Col xl flex1>
     <Text fontSemibold>xl</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Col>
   <Col noGap flex1>
     <Text fontSemibold>noGap</Text>
-    <div className="p-3 bg-gray-100 rounded">Item 1</div>
-    <div className="p-3 bg-gray-100 rounded">Item 2</div>
-    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+    <Card xs>Item 1</Card>
+    <Card xs>Item 2</Card>
+    <Card xs>Item 3</Card>
   </Col>
 </Row>
 ```
@@ -72,23 +72,23 @@ Col has no `items` default, so children stretch to fill the width. Use `itemsSta
 <Row itemsStart>
   <Col flex1 className="border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>default (stretch)</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
   <Col itemsStart flex1 className="border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>itemsStart</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
   <Col itemsCenter flex1 className="border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>itemsCenter</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
   <Col itemsEnd flex1 className="border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>itemsEnd</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
 </Row>
 ```
@@ -101,33 +101,33 @@ Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`
 <Row itemsStart>
   <Col justifyStart flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyStart</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
   <Col justifyCenter flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyCenter</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
   <Col justifyEnd flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyEnd</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
   <Col justifyBetween flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyBetween</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
   <Col justifyAround flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyAround</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
   <Col justifyEvenly flex1 className="h-48 border-2 border-dashed border-gray-300 p-2">
     <Text fontSemibold>justifyEvenly</Text>
-    <div className="p-2 bg-gray-100 rounded">A</div>
-    <div className="p-2 bg-gray-100 rounded">B</div>
+    <Card xs>A</Card>
+    <Card xs>B</Card>
   </Col>
 </Row>
 ```
@@ -138,9 +138,9 @@ Use `columnReverse` to reverse the visual order of children.
 
 ```tsx demo
 <Col columnReverse className="border-2 border-dashed border-gray-300 p-2">
-  <div className="p-3 bg-gray-100 rounded">First in DOM</div>
-  <div className="p-3 bg-gray-100 rounded">Second</div>
-  <div className="p-3 bg-gray-100 rounded">Last in DOM</div>
+  <Card xs>First in DOM</Card>
+  <Card xs>Second</Card>
+  <Card xs>Last in DOM</Card>
 </Col>
 ```
 
@@ -151,12 +151,12 @@ Use `filled` with an appearance prop for a filled background. Col defaults to `s
 ```tsx demo
 <Row itemsStart>
   <Col filled primary padding rounded flex1>
-    <div className="p-4 bg-white/80 rounded">Filled Primary</div>
-    <div className="p-4 bg-white/80 rounded">Item 2</div>
+    <Card sm>Filled Primary</Card>
+    <Card sm>Item 2</Card>
   </Col>
   <Col border success padding rounded flex1>
-    <div className="p-4 rounded">Outline Success</div>
-    <div className="p-4 rounded">Item 2</div>
+    <Card sm success>Outline Success</Card>
+    <Card sm success>Item 2</Card>
   </Col>
 </Row>
 ```
