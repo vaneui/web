@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Card, Col, Row, Table, Tbody, Td, Text, Th, Thead, Title, Tr, type CardProps } from "@vaneui/ui";
 import { tint } from "./_shared";
 
@@ -45,8 +46,11 @@ export function CohortHeatmapCard(props: CardProps) {
                   if (v === undefined) return <Td key={m} />;
                   // 85% and below is light, 100% is the full accent
                   const strength = Math.max(14, (v - 84) * 6);
+                  // Only the full accent is dark enough for white text (4.6:1); on the lighter tints the dark
+                  // text reads better. The Text takes the cell's --text-color, not its CSS color
+                  const cell = { background: tint(strength), ...(strength > 90 && { "--text-color": "white" }) } as CSSProperties;
                   return (
-                    <Td key={m} textCenter className="rounded-md" style={{ background: tint(strength), color: strength > 55 ? "white" : undefined }}>
+                    <Td key={m} textCenter className="rounded-md" style={cell}>
                       <Text tag="span" sm inheritColor fontMedium>{v}%</Text>
                     </Td>
                   );
