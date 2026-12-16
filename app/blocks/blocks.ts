@@ -979,7 +979,7 @@ export const BLOCKS: BlockMeta[] = [
     components: ['Table', 'Select', 'Avatar', 'Badge', 'Menu', 'MenuItem', 'IconButton', 'Input', 'Button', 'SegmentedControl', 'Progress', 'Grid3', 'Card', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
       '768px and up: the invite field, role and button share one row, over the member table.',
-      'Below 768px: the invite form stacks, the numbers go to one column and the table scrolls sideways in its card.',
+      'Below 768px: the invite role and button move under the field, the numbers go to one column and the table scrolls sideways in its card.',
       'The owner shows a badge instead of a role select, and every select and menu is named after its member.',
     ],
   },
@@ -1128,7 +1128,7 @@ export const BLOCKS: BlockMeta[] = [
     components: ['Card', 'Input', 'Select', 'Button', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
       'The email field takes the free width; the role picker is as wide as its value.',
-      'Below 768px the field, the picker and the button stack and fill the card.',
+      'In a narrow card the picker and the button move together onto a second line, at the end under the field; the field keeps at least 12rem.',
       'The email field takes several addresses separated by commas.',
     ],
   },
@@ -2605,7 +2605,7 @@ export const BLOCKS: BlockMeta[] = [
     components: ['Card', 'Textarea', 'Chip', 'IconButton', 'Kbd', 'Row', 'Text'],
     adapts: [
       'The field starts at one line and grows with its text.',
-      'Below 768px the Enter hint hides and Send keeps its place.',
+      'In a narrow card the Enter hint moves onto a line of its own under the field (in the narrowest, the chip too), and Send keeps its place at the bottom end.',
       'The toggle chip shows its state in the accent and with aria-pressed.',
     ],
   },

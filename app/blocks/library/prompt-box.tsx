@@ -12,16 +12,16 @@ export function PromptBox(props: CardProps) {
   return (
     <Card tag="form" onSubmit={(e) => e.preventDefault()} shadow {...props}>
       <Textarea autosize rows={1} noBorder noInsetRing transparent aria-label="Message" placeholder="Ask about revenue, customers or churn" />
-      <Row justifyBetween>
-        <Row sm>
+      {/* Send stays at the bottom end. The tools before it wrap upwards: in a narrow card the Enter hint
+          moves to a line of its own under the field, then the chip */}
+      <Row sm itemsEnd>
+        <Row sm flex1 minW0 flexWrapReverse>
           <IconButton type="button" ghost secondary aria-label="Attach a file"><ClipIcon /></IconButton>
           <Chip tag="button" type="button" sm cursorPointer focusVisible accent={tickets} aria-pressed={tickets}
                 onClick={() => setTickets((on) => !on)}><TicketIcon /> Include support tickets</Chip>
+          <Text xs tertiary flex1 textEnd whitespaceNowrap><Kbd>Enter</Kbd> to send</Text>
         </Row>
-        <Row sm>
-          <Text xs tertiary mobileHide><Kbd>Enter</Kbd> to send</Text>
-          <IconButton type="submit" filled aria-label="Send"><SendIcon /></IconButton>
-        </Row>
+        <IconButton type="submit" filled aria-label="Send"><SendIcon /></IconButton>
       </Row>
     </Card>
   );
