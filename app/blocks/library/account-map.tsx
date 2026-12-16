@@ -29,7 +29,8 @@ export function AccountMap(props: CardProps) {
         </Col>
         <Badge warning dot>{atRisk} large accounts under {LOW}%</Badge>
       </Row>
-      <ScatterChart data={accounts} x="usage" y="mrr" size="seats" group="plan" label="name"
+      <ScatterChart data={accounts} x={{ key: "usage", label: "Active seats" }} y={{ key: "mrr", label: "MRR" }}
+                    size={{ key: "seats", label: "Seats" }} group="plan" label="name"
                     xFormat={{ style: "unit", unit: "percent" }}
                     format={{ style: "currency", currency: "USD", notation: "compact" }}
                     referenceRanges={[{ x: [0, LOW], label: "Low usage", color: "warning" }]}
