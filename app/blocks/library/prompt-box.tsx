@@ -19,7 +19,7 @@ export function PromptBox(props: CardProps) {
                 onClick={() => setTickets((on) => !on)}><TicketIcon /> Include support tickets</Chip>
         </Row>
         <Row sm>
-          <Text xs tertiary mobileHide><Kbd xs>Enter</Kbd> to send</Text>
+          <Text xs tertiary mobileHide><Kbd>Enter</Kbd> to send</Text>
           <IconButton type="submit" filled aria-label="Send"><SendIcon /></IconButton>
         </Row>
       </Row>
