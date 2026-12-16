@@ -62,10 +62,10 @@ export function RevenueDashboard({ current = "/dashboard" }: { current?: string 
 
           <Row justifyBetween flexWrap>
             <SegmentedControl aria-label="Period" defaultValue="12m">
-              <SegmentedControlItem value="12m">12 months</SegmentedControlItem>
-              <SegmentedControlItem value="30d">30 days</SegmentedControlItem>
-              <SegmentedControlItem value="7d">7 days</SegmentedControlItem>
-              <SegmentedControlItem value="24h">24 hours</SegmentedControlItem>
+              <SegmentedControlItem value="12m">Year</SegmentedControlItem>
+              <SegmentedControlItem value="30d">Month</SegmentedControlItem>
+              <SegmentedControlItem value="7d">Week</SegmentedControlItem>
+              <SegmentedControlItem value="24h">Day</SegmentedControlItem>
             </SegmentedControl>
             <Row sm flexWrap>
               <Button secondary><Svg size={15}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></Svg> Dec 8, 2025 - Dec 8, 2026</Button>

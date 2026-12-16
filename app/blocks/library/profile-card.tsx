@@ -19,7 +19,7 @@ function Cover() {
 export const statuses = {
   available: { label: "Available", look: { success: true } },
   focusing: { label: "Focusing", look: { warning: true } },
-  away: { label: "Out of office", look: { secondary: true } },
+  away: { label: "Away", look: { secondary: true } },
 } as const;
 export type Status = keyof typeof statuses;
 
