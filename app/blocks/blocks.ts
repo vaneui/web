@@ -526,8 +526,8 @@ export const BLOCKS: BlockMeta[] = [
     seoTitle: 'Pricing Toggle Block for React + Tailwind CSS | VaneUI',
     components: ['SegmentedControl', 'Table', 'Badge', 'Button', 'Card', 'SectionTitle', 'Section', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
-      '1024px and up: the whole table fits, four columns with the plan names over their prices.',
-      'Below 768px: the table keeps its 720px width and scrolls sideways inside its card.',
+      '768px and up: the whole table fits, four columns with the plan names over their prices.',
+      'Below 768px: the table keeps its 680px width and scrolls sideways inside its card, with faded edges and a tab stop for the keyboard.',
       'The switch is a radio group, so the arrow keys move between Monthly and Yearly, and each check has a text for screen readers.',
     ],
   },
@@ -1843,7 +1843,7 @@ export const BLOCKS: BlockMeta[] = [
     seoTitle: 'Lost Accounts Table Card for React + Tailwind CSS | VaneUI',
     components: ['Card', 'Table', 'Text'],
     adapts: [
-      'The table scrolls sideways inside the card when the card is narrower than the table.',
+      'The table scrolls sideways inside the card when the card is narrower than the table, with faded edges and a tab stop for the keyboard.',
       'Amounts are right-aligned with tabular digits.',
       'Reasons wrap onto a second line instead of widening the card.',
     ],
