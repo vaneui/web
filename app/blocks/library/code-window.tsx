@@ -101,7 +101,8 @@ export function CodeWindow(props: CardProps) {
           {copied ? <CheckIcon /> : <CopyIcon />}
         </IconButton>
       </Row>
-      <Col padding overflowXAuto>
+      {/* A long line scrolls inside the window; the tab stop lets a keyboard scroll it */}
+      <Col padding overflowXAuto tabIndex={0} role="region" aria-label={`${sample.label} code`}>
         <Text sm fontMono secondary>{language === "curl" ? sample.install : `$ ${sample.install}`}</Text>
         <Divider />
         <Text tag="pre" sm fontMono whitespacePre><code>{sample.code}</code></Text>

@@ -587,7 +587,7 @@ export const BLOCKS: BlockMeta[] = [
     adapts: [
       '1024px and up: the steps on the left and the code window on the right.',
       'Below 1024px: the code window moves under the steps.',
-      'A long line of code scrolls inside the window, and the copy button copies the code of the selected language.',
+      'A long line of code scrolls inside the window (a tab stop, so the keyboard can scroll it too), and the copy button copies the code of the selected language.',
     ],
   },
   {
