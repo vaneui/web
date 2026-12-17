@@ -121,7 +121,9 @@ export function DocsPageContent(
               <Col lg wFull tag="nav" aria-label={`More in ${section.name}`}>
                 <Divider/>
                 <Eyebrow index={sectionIndex}>More in {section.name}</Eyebrow>
-                <Grid3 divided className="max-mobile:grid-cols-2">
+                {/* Tiles at least 9rem wide: two across on a phone, one at 320px, where a name like
+                    SegmentedControl does not fit half the width */}
+                <Grid3 divided autoFit style={{ '--grid-min': '9rem' } as React.CSSProperties}>
                   {section.pages
                     // An older minor's page links back to the changelog too
                     .filter(p => p.slug !== pageData.slug || changelog?.kind === 'minor')

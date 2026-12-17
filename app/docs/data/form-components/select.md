@@ -12,7 +12,7 @@ Use Select to pick a value such as a country or a currency from a long list, wit
 Select renders a real `<select>`, so keyboard support, screen-reader semantics, form submission and constraint validation all come from the platform rather than from re-implemented JavaScript.
 
 ```tsx demo
-<Select>
+<Select aria-label="Country">
   <option>Cyprus</option>
   <option>Estonia</option>
   <option>Portugal</option>
@@ -39,31 +39,31 @@ Selects come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The chevron 
 
 ```tsx demo
 <Col>
-  <Select xs defaultValue="sm">
+  <Select aria-label="Size" xs defaultValue="sm">
     <option value="xs">Extra small</option>
     <option value="sm">Small</option>
     <option value="md">Medium</option>
     <option value="lg">Large</option>
   </Select>
-  <Select defaultValue="sm">
+  <Select aria-label="Size" defaultValue="sm">
     <option value="xs">Extra small</option>
     <option value="sm">Small</option>
     <option value="md">Medium</option>
     <option value="lg">Large</option>
   </Select>
-  <Select md defaultValue="sm">
+  <Select aria-label="Size" md defaultValue="sm">
     <option value="xs">Extra small</option>
     <option value="sm">Small</option>
     <option value="md">Medium</option>
     <option value="lg">Large</option>
   </Select>
-  <Select lg defaultValue="sm">
+  <Select aria-label="Size" lg defaultValue="sm">
     <option value="xs">Extra small</option>
     <option value="sm">Small</option>
     <option value="md">Medium</option>
     <option value="lg">Large</option>
   </Select>
-  <Select xl defaultValue="sm">
+  <Select aria-label="Size" xl defaultValue="sm">
     <option value="xs">Extra small</option>
     <option value="sm">Small</option>
     <option value="md">Medium</option>
@@ -78,17 +78,17 @@ Selects come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The chevron 
 
 ```tsx demo
 <Col>
-  <Select defaultValue="eur">
+  <Select aria-label="Currency" defaultValue="eur">
     <option value="eur">Euro</option>
     <option value="usd">US dollar</option>
     <option value="gbp">Pound sterling</option>
   </Select>
-  <Select invalid placeholder="Select a currency">
+  <Select aria-label="Currency" invalid placeholder="Select a currency">
     <option value="eur">Euro</option>
     <option value="usd">US dollar</option>
     <option value="gbp">Pound sterling</option>
   </Select>
-  <Select disabled defaultValue="eur">
+  <Select aria-label="Currency" disabled defaultValue="eur">
     <option value="eur">Euro</option>
     <option value="usd">US dollar</option>
     <option value="gbp">Pound sterling</option>
@@ -102,19 +102,19 @@ Selects are `primary` by default and take the same appearance props as `Input`.
 
 ```tsx demo
 <Row flexWrap>
-  <Select className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" className="w-40" defaultValue="eur">
     <option value="eur">Primary</option>
     <option value="usd">US dollar</option>
   </Select>
-  <Select success className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" success className="w-40" defaultValue="eur">
     <option value="eur">Success</option>
     <option value="usd">US dollar</option>
   </Select>
-  <Select warning className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" warning className="w-40" defaultValue="eur">
     <option value="eur">Warning</option>
     <option value="usd">US dollar</option>
   </Select>
-  <Select danger className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" danger className="w-40" defaultValue="eur">
     <option value="eur">Danger</option>
     <option value="usd">US dollar</option>
   </Select>
@@ -127,15 +127,15 @@ Selects are `primary` by default and take the same appearance props as `Input`.
 
 ```tsx demo
 <Row flexWrap>
-  <Select className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" className="w-40" defaultValue="eur">
     <option value="eur">Outline</option>
     <option value="usd">US dollar</option>
   </Select>
-  <Select filled className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" filled className="w-40" defaultValue="eur">
     <option value="eur">Filled</option>
     <option value="usd">US dollar</option>
   </Select>
-  <Select ghost className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" ghost className="w-40" defaultValue="eur">
     <option value="eur">Ghost</option>
     <option value="usd">US dollar</option>
   </Select>
@@ -150,15 +150,15 @@ Selects are `primary` by default and take the same appearance props as `Input`.
 
 ```tsx demo
 <Row flexWrap>
-  <Select rounded className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" rounded className="w-40" defaultValue="eur">
     <option value="eur">Rounded</option>
     <option value="usd">US dollar</option>
   </Select>
-  <Select pill className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" pill className="w-40" defaultValue="eur">
     <option value="eur">Pill</option>
     <option value="usd">US dollar</option>
   </Select>
-  <Select sharp className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" sharp className="w-40" defaultValue="eur">
     <option value="eur">Sharp</option>
     <option value="usd">US dollar</option>
   </Select>
@@ -171,7 +171,7 @@ Selects are `primary` by default and take the same appearance props as `Input`.
 
 ```tsx demo
 <Col>
-  <Select placeholder="Choose a currency">
+  <Select aria-label="Currency" placeholder="Choose a currency">
     <option value="eur">Euro</option>
     <option value="usd">US dollar</option>
     <option value="gbp">Pound sterling</option>

@@ -321,10 +321,10 @@ A Col that holds a long name or email, inside a [Row](/docs/layout-components/ro
 
 ## Fading the edges of a scrolling column
 
-`scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). The Col needs a height and `overflowYAuto`. A Col that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.8.6 or later.
+`scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). The Col needs a height and `overflowYAuto`. A Col that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.8.6 or later. A scroll box with no link or control inside takes `tabIndex={0}`, so a keyboard can scroll it, with `role="region"` and an `aria-label` that name it.
 
 ```tsx demo
-<Col scrollFade overflowYAuto className="h-40 w-56 max-w-full">
+<Col scrollFade overflowYAuto tabIndex={0} role="region" aria-label="Items" className="h-40 w-56 max-w-full">
   <Text>Item 1</Text>
   <Text>Item 2</Text>
   <Text>Item 3</Text>

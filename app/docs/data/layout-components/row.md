@@ -324,10 +324,10 @@ A flex item does not shrink below its content's width, so a `Col` holding a long
 
 ## Fading the edges of a scrolling row
 
-`scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). A Row fades along the inline axis, so it needs a width limit and `overflowXAuto`. A Row that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.8.6 or later.
+`scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). A Row fades along the inline axis, so it needs a width limit and `overflowXAuto`. A Row that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.8.6 or later. A scroll box with no link or control inside takes `tabIndex={0}`, so a keyboard can scroll it, with `role="region"` and an `aria-label` that name it.
 
 ```tsx demo
-<Row scrollFade overflowXAuto className="max-w-sm">
+<Row scrollFade overflowXAuto tabIndex={0} role="region" aria-label="Teams" className="max-w-sm">
   <Badge noShrink>Design</Badge>
   <Badge noShrink>Engineering</Badge>
   <Badge noShrink>Marketing</Badge>

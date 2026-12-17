@@ -5810,12 +5810,12 @@ Note that the value itself never turns red. Colouring what the user typed hurts 
 
 ```tsx demo
 <Col>
-  <Textarea placeholder="Default"/>
-  <Field error="Tell us at least a sentence about what changed.">
+  <Textarea aria-label="Notes" placeholder="Default"/>
+  <Field label="Release notes" error="Tell us at least a sentence about what changed.">
     <Textarea defaultValue="Too short"/>
   </Field>
-  <Textarea disabled defaultValue="Disabled"/>
-  <Textarea readOnly defaultValue="Read only"/>
+  <Textarea aria-label="Notes" disabled defaultValue="Disabled"/>
+  <Textarea aria-label="Notes" readOnly defaultValue="Read only"/>
 </Col>
 ```
 
@@ -5900,7 +5900,7 @@ Use Select to pick a value such as a country or a currency from a long list, wit
 Select renders a real `<select>`, so keyboard support, screen-reader semantics, form submission and constraint validation all come from the platform rather than from re-implemented JavaScript.
 
 ```tsx demo
-<Select>
+<Select aria-label="Country">
   <option>Cyprus</option>
   <option>Estonia</option>
   <option>Portugal</option>
@@ -5927,31 +5927,31 @@ Selects come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The chevron 
 
 ```tsx demo
 <Col>
-  <Select xs defaultValue="sm">
+  <Select aria-label="Size" xs defaultValue="sm">
     <option value="xs">Extra small</option>
     <option value="sm">Small</option>
     <option value="md">Medium</option>
     <option value="lg">Large</option>
   </Select>
-  <Select defaultValue="sm">
+  <Select aria-label="Size" defaultValue="sm">
     <option value="xs">Extra small</option>
     <option value="sm">Small</option>
     <option value="md">Medium</option>
     <option value="lg">Large</option>
   </Select>
-  <Select md defaultValue="sm">
+  <Select aria-label="Size" md defaultValue="sm">
     <option value="xs">Extra small</option>
     <option value="sm">Small</option>
     <option value="md">Medium</option>
     <option value="lg">Large</option>
   </Select>
-  <Select lg defaultValue="sm">
+  <Select aria-label="Size" lg defaultValue="sm">
     <option value="xs">Extra small</option>
     <option value="sm">Small</option>
     <option value="md">Medium</option>
     <option value="lg">Large</option>
   </Select>
-  <Select xl defaultValue="sm">
+  <Select aria-label="Size" xl defaultValue="sm">
     <option value="xs">Extra small</option>
     <option value="sm">Small</option>
     <option value="md">Medium</option>
@@ -5966,17 +5966,17 @@ Selects come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The chevron 
 
 ```tsx demo
 <Col>
-  <Select defaultValue="eur">
+  <Select aria-label="Currency" defaultValue="eur">
     <option value="eur">Euro</option>
     <option value="usd">US dollar</option>
     <option value="gbp">Pound sterling</option>
   </Select>
-  <Select invalid placeholder="Select a currency">
+  <Select aria-label="Currency" invalid placeholder="Select a currency">
     <option value="eur">Euro</option>
     <option value="usd">US dollar</option>
     <option value="gbp">Pound sterling</option>
   </Select>
-  <Select disabled defaultValue="eur">
+  <Select aria-label="Currency" disabled defaultValue="eur">
     <option value="eur">Euro</option>
     <option value="usd">US dollar</option>
     <option value="gbp">Pound sterling</option>
@@ -5990,19 +5990,19 @@ Selects are `primary` by default and take the same appearance props as `Input`.
 
 ```tsx demo
 <Row flexWrap>
-  <Select className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" className="w-40" defaultValue="eur">
     <option value="eur">Primary</option>
     <option value="usd">US dollar</option>
   </Select>
-  <Select success className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" success className="w-40" defaultValue="eur">
     <option value="eur">Success</option>
     <option value="usd">US dollar</option>
   </Select>
-  <Select warning className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" warning className="w-40" defaultValue="eur">
     <option value="eur">Warning</option>
     <option value="usd">US dollar</option>
   </Select>
-  <Select danger className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" danger className="w-40" defaultValue="eur">
     <option value="eur">Danger</option>
     <option value="usd">US dollar</option>
   </Select>
@@ -6015,15 +6015,15 @@ Selects are `primary` by default and take the same appearance props as `Input`.
 
 ```tsx demo
 <Row flexWrap>
-  <Select className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" className="w-40" defaultValue="eur">
     <option value="eur">Outline</option>
     <option value="usd">US dollar</option>
   </Select>
-  <Select filled className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" filled className="w-40" defaultValue="eur">
     <option value="eur">Filled</option>
     <option value="usd">US dollar</option>
   </Select>
-  <Select ghost className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" ghost className="w-40" defaultValue="eur">
     <option value="eur">Ghost</option>
     <option value="usd">US dollar</option>
   </Select>
@@ -6038,15 +6038,15 @@ Selects are `primary` by default and take the same appearance props as `Input`.
 
 ```tsx demo
 <Row flexWrap>
-  <Select rounded className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" rounded className="w-40" defaultValue="eur">
     <option value="eur">Rounded</option>
     <option value="usd">US dollar</option>
   </Select>
-  <Select pill className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" pill className="w-40" defaultValue="eur">
     <option value="eur">Pill</option>
     <option value="usd">US dollar</option>
   </Select>
-  <Select sharp className="w-40" defaultValue="eur">
+  <Select aria-label="Currency" sharp className="w-40" defaultValue="eur">
     <option value="eur">Sharp</option>
     <option value="usd">US dollar</option>
   </Select>
@@ -6059,7 +6059,7 @@ Selects are `primary` by default and take the same appearance props as `Input`.
 
 ```tsx demo
 <Col>
-  <Select placeholder="Choose a currency">
+  <Select aria-label="Currency" placeholder="Choose a currency">
     <option value="eur">Euro</option>
     <option value="usd">US dollar</option>
     <option value="gbp">Pound sterling</option>
@@ -9238,10 +9238,10 @@ A flex item does not shrink below its content's width, so a `Col` holding a long
 
 ## Fading the edges of a scrolling row
 
-`scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). A Row fades along the inline axis, so it needs a width limit and `overflowXAuto`. A Row that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.8.6 or later.
+`scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). A Row fades along the inline axis, so it needs a width limit and `overflowXAuto`. A Row that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.8.6 or later. A scroll box with no link or control inside takes `tabIndex={0}`, so a keyboard can scroll it, with `role="region"` and an `aria-label` that name it.
 
 ```tsx demo
-<Row scrollFade overflowXAuto className="max-w-sm">
+<Row scrollFade overflowXAuto tabIndex={0} role="region" aria-label="Teams" className="max-w-sm">
   <Badge noShrink>Design</Badge>
   <Badge noShrink>Engineering</Badge>
   <Badge noShrink>Marketing</Badge>
@@ -9650,10 +9650,10 @@ A Col that holds a long name or email, inside a [Row](/docs/layout-components/ro
 
 ## Fading the edges of a scrolling column
 
-`scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). The Col needs a height and `overflowYAuto`. A Col that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.8.6 or later.
+`scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). The Col needs a height and `overflowYAuto`. A Col that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.8.6 or later. A scroll box with no link or control inside takes `tabIndex={0}`, so a keyboard can scroll it, with `role="region"` and an `aria-label` that name it.
 
 ```tsx demo
-<Col scrollFade overflowYAuto className="h-40 w-56 max-w-full">
+<Col scrollFade overflowYAuto tabIndex={0} role="region" aria-label="Items" className="h-40 w-56 max-w-full">
   <Text>Item 1</Text>
   <Text>Item 2</Text>
   <Text>Item 3</Text>
@@ -9965,7 +9965,7 @@ Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`
     <Card xs>Item 5</Card>
   </Stack>
   <Text fontSemibold>flexNoWrap: items shrink to fit one line</Text>
-  <Stack row flexNoWrap overflowXAuto className="max-w-xs border-2 border-dashed border-gray-300">
+  <Stack row flexNoWrap overflowXAuto tabIndex={0} role="region" aria-label="Items on one line" className="max-w-xs border-2 border-dashed border-gray-300">
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
     <Card xs>Item 3</Card>
@@ -10104,10 +10104,10 @@ import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 
 ## Scroll shadow and edge fade
 
-`scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky Stack with a surface such as `primary`. `scrollFade` masks the edges of a scrolling Stack where more content is scrolled away. The Stack needs a height, `overflowYAuto` and `flexNoWrap`, because a Stack wraps by default. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Stack as without the props. Both need `@vaneui/ui` 1.8.6 or later.
+`scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky Stack with a surface such as `primary`. `scrollFade` masks the edges of a scrolling Stack where more content is scrolled away. The Stack needs a height, `overflowYAuto` and `flexNoWrap`, because a Stack wraps by default. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Stack as without the props. Both need `@vaneui/ui` 1.8.6 or later. A scroll box with no link or control inside takes `tabIndex={0}`, so a keyboard can scroll it, with `role="region"` and an `aria-label` that name it.
 
 ```tsx demo
-<Stack scrollFade overflowYAuto flexNoWrap noPadding className="h-40 w-56 max-w-full">
+<Stack scrollFade overflowYAuto flexNoWrap noPadding tabIndex={0} role="region" aria-label="Items" className="h-40 w-56 max-w-full">
   <Text>Item 1</Text>
   <Text>Item 2</Text>
   <Text>Item 3</Text>
@@ -10439,10 +10439,10 @@ import { Card, Title, Text } from '@vaneui/ui';
 
 ## Scroll shadow and edge fade
 
-`scrollShadow` fades a drop shadow in over the first 32px of page scroll, so a sticky Card lifts off the content under it; the Card keeps its own shadow at the top. `scrollFade` masks the edges of a scrolling Card where more content is scrolled away, and the Card needs a height and `overflowYAuto`. The fade masks the surface too, so the page shows through at a faded edge, while the border, shadow and focus outline stay. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Card as without the props. Both need `@vaneui/ui` 1.8.6 or later.
+`scrollShadow` fades a drop shadow in over the first 32px of page scroll, so a sticky Card lifts off the content under it; the Card keeps its own shadow at the top. `scrollFade` masks the edges of a scrolling Card where more content is scrolled away, and the Card needs a height and `overflowYAuto`. The fade masks the surface too, so the page shows through at a faded edge, while the border, shadow and focus outline stay. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Card as without the props. Both need `@vaneui/ui` 1.8.6 or later. A scroll box with no link or control inside takes `tabIndex={0}`, so a keyboard can scroll it, with `role="region"` and an `aria-label` that name it.
 
 ```tsx demo
-<Card scrollFade overflowYAuto className="h-40 w-64 max-w-full">
+<Card scrollFade overflowYAuto tabIndex={0} role="region" aria-label="Lines" className="h-40 w-64 max-w-full">
   <Text>Line 1</Text>
   <Text>Line 2</Text>
   <Text>Line 3</Text>

@@ -30,6 +30,18 @@ test('the update workflow runs the unit tests before it builds and pushes an upd
   assert.equal(list[tests].if, list[build].if);
 });
 
+test('the update workflow audits the built pages before it pushes an update', () => {
+  const list = steps(workflow);
+  const build = list.findIndex((step) => step.run === 'npm run build');
+  const audit = list.findIndex((step) => step.run === 'npm run audit');
+  const push = workflow.split(/\n(?= {6}- name: )/).slice(1).findIndex((text) => /\bgit push\b/.test(text));
+  assert.notEqual(audit, -1, 'no `npm run audit` step');
+  assert.notEqual(push, -1, 'no step pushes');
+  assert.ok(build < audit, 'the audit runs before the build');
+  assert.ok(audit < push, 'the update is pushed before the audit');
+  assert.equal(list[audit].if, list[build].if);
+});
+
 /** The shell script of the step that installs the packages (`id: diff`), without its YAML indentation */
 function updateScript() {
   const step = workflow.split(/\n(?= {6}- name: )/).find((text) => /\n {8}id: diff\n/.test(text));

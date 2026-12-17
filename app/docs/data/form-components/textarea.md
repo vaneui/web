@@ -68,12 +68,12 @@ Note that the value itself never turns red. Colouring what the user typed hurts 
 
 ```tsx demo
 <Col>
-  <Textarea placeholder="Default"/>
-  <Field error="Tell us at least a sentence about what changed.">
+  <Textarea aria-label="Notes" placeholder="Default"/>
+  <Field label="Release notes" error="Tell us at least a sentence about what changed.">
     <Textarea defaultValue="Too short"/>
   </Field>
-  <Textarea disabled defaultValue="Disabled"/>
-  <Textarea readOnly defaultValue="Read only"/>
+  <Textarea aria-label="Notes" disabled defaultValue="Disabled"/>
+  <Textarea aria-label="Notes" readOnly defaultValue="Read only"/>
 </Col>
 ```
 

@@ -1,5 +1,6 @@
 // The pull request workflow: every pull request and every push to main runs
-// the unit tests and the production build, read-only and with a time limit.
+// the unit tests, the production build and the browser audit of the built pages,
+// read-only and with a time limit.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -39,11 +40,12 @@ test('runs are grouped per ref and every job has a time limit', () => {
   for (const job of jobs) assert.match(job, /\n {4}timeout-minutes: \d+\n/);
 });
 
-test('it installs with npm ci on Node 24, then tests, then builds, with no step skipped', () => {
+test('it installs with npm ci on Node 24, then tests, builds and audits, with no step skipped', () => {
   const list = steps(workflow);
-  const order = ['npm ci', 'npm test', 'npm run build'].map((run) => list.findIndex((step) => step.run === run));
+  const order = ['npm ci', 'npm test', 'npm run build', 'npx playwright install --with-deps chromium', 'npm run audit']
+    .map((run) => list.findIndex((step) => step.run === run));
   assert.ok(order.every((index) => index !== -1), `missing a step: ${order}`);
-  assert.deepEqual(order, [...order].sort((a, b) => a - b), 'install, test and build are out of order');
+  assert.deepEqual(order, [...order].sort((a, b) => a - b), 'install, test, build and audit are out of order');
   assert.ok(list.every((step) => step.if === undefined), 'a step is conditional');
   assert.doesNotMatch(workflow, /continue-on-error/);
 

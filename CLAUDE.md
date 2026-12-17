@@ -20,7 +20,22 @@ npm run screenshot:clean  # Delete screenshots
 
 Requires Node.js 24.x. Screenshots require Playwright browsers (`npx playwright install chromium`).
 
-`.github/workflows/test.yml` runs `npm test` and `npm run build` for every pull request and every push to `main`.
+`.github/workflows/test.yml` runs `npm test`, `npm run build` and `npm run audit` for every pull request and every push to `main`.
+
+```bash
+npm run audit        # Every built page in Chromium (needs `npm run build` and `npx playwright install chromium`)
+node scripts/audit-site.mjs --start --only /docs/basic-components/button,/blocks/pricing-plan
+```
+
+`scripts/audit-site.mjs` starts `next start` on the build and opens every page of the sitemap, with each block page swapped for its preview, in light and dark at 1280, 768, 375 and 320px. It fails on a page that scrolls sideways, an element past the screen's edge, an overlay off the screen, a page error, a failed request to the site, and axe's serious and critical violations (color contrast included, at 1280px). The hourly package update runs it too and does not push a release that fails it. A finding that is fine on purpose goes in `ALLOWED` in the script, with its reason.
+
+## Done means checked on a phone and in dark
+
+The unit tests and the build never open a page, and most bugs this site shipped were visible only in a browser: a row that ran past a phone's screen, text that disappeared in dark mode, a card that broke at 320px. Before reporting a page, block or docs change complete:
+
+- Run `npm run build` and `node scripts/audit-site.mjs --start --only <the pages you changed>`; it must report nothing.
+- Look at the changed page at 375px and in dark (`npm run screenshot -- --width 375`), not only at desktop width.
+- A bug fixed on one page is looked for on the others: the same block part, the same pattern in other blocks, the same docs demo shape. Fix them in the same change.
 
 ## Stack
 
