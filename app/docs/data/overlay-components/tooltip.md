@@ -165,6 +165,8 @@ A common use is explaining a control that has no visible label.
 
 A Tooltip can be the trigger of a [Menu](/docs/overlay-components/menu) or a `PopupTrigger`. The ref, event handlers and `aria-*` attributes they pass to their trigger go on to the Tooltip's child, so a click opens the popup, it anchors to the button, and the tooltip still describes it on hover and focus. This needs `@vaneui/ui` 1.5.0 or later.
 
+The Tooltip can also wrap the `Menu` or `PopupTrigger` itself. It then moves onto their trigger, so the result is the same. This needs `@vaneui/ui` 1.13.2 or later; before it, the tooltip landed on the menu's dropdown or was dropped, and never showed.
+
 ```tsx demo
 <PopupTrigger popup={<Text sm>Display settings</Text>}>
   <Tooltip content="Settings">

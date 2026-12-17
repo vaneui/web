@@ -81,6 +81,8 @@ Set `triggerOnFocus` to show on focus and hide on blur. Useful for search autoco
 </PopupTrigger>
 ```
 
+The attributes `PopupTrigger` adds follow the element its child renders. A button or link gets `aria-haspopup`, `aria-expanded` and, while open, `aria-controls`. A text field, textarea or select gets only `aria-controls`, since ARIA does not allow the other two on a text field, and the popup is named after the field's label: its `aria-label`, its `Label` or `Field`, or its placeholder. For the combobox pattern give the `Input` `role="combobox"`; it then gets `aria-expanded` as well. `aria-haspopup` takes the value ARIA has for the popup's `role` (`dialog` for an `alertdialog`) and is left off for a role without one. This needs `@vaneui/ui` 1.13.2 or later.
+
 ## All 12 placements
 
 Placement is set via boolean props: `placeTop`, `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`. Exactly one wins (first-truthy per category). Default is `placeBottom`.

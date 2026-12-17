@@ -1,13 +1,13 @@
 # VaneUI Documentation
 
-> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.13.1),
+> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.13.2),
 > every doc page concatenated into one file. Each page starts with `# <page name>`, its URL and
 > one import line for the `@vaneui/ui` exports its examples use. Component pages end with
 > their props, grouped by category with defaults marked, generated from the installed package.
 
 - Repository: https://github.com/vaneui/vaneui
 - Documentation: https://vaneui.com
-- Package: `@vaneui/ui` 1.13.1
+- Package: `@vaneui/ui` 1.13.2
 - Index: https://vaneui.com/llms.txt
 - Contact: hello@vaneui.com
 
@@ -12691,6 +12691,8 @@ Set `triggerOnFocus` to show on focus and hide on blur. Useful for search autoco
 </PopupTrigger>
 ```
 
+The attributes `PopupTrigger` adds follow the element its child renders. A button or link gets `aria-haspopup`, `aria-expanded` and, while open, `aria-controls`. A text field, textarea or select gets only `aria-controls`, since ARIA does not allow the other two on a text field, and the popup is named after the field's label: its `aria-label`, its `Label` or `Field`, or its placeholder. For the combobox pattern give the `Input` `role="combobox"`; it then gets `aria-expanded` as well. `aria-haspopup` takes the value ARIA has for the popup's `role` (`dialog` for an `alertdialog`) and is left off for a role without one. This needs `@vaneui/ui` 1.13.2 or later.
+
 ## All 12 placements
 
 Placement is set via boolean props: `placeTop`, `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`. Exactly one wins (first-truthy per category). Default is `placeBottom`.
@@ -12996,6 +12998,8 @@ A dropdown menu triggered by a button. Pass the trigger as a React element via t
 
 The popup takes its accessible name from the trigger through `aria-labelledby`, and a trigger without an `id` gets a generated one. An `aria-label` or `aria-labelledby` you set on the menu is kept. The item focused last is the menu's one tab stop, and hovering an item focuses it. These need `@vaneui/ui` 1.6.0 or later.
 
+The trigger should be a button: a `Button`, an `IconButton`, a `NavLink` without `href`, or a `MenuItem` for a submenu. ARIA allows `aria-haspopup` and `aria-expanded` on none of a `Badge`, an `Avatar`, a `Card` or a text field, so a trigger that renders one of those gets only `aria-controls`, and a development warning names it. A keyboard cannot reach such a trigger either: put the `Avatar` or `Badge` inside an `IconButton` or a `Button`. This needs `@vaneui/ui` 1.13.2 or later; before it, every trigger got both attributes.
+
 ```tsx demo
 <Menu trigger={<Button>Actions</Button>}>
   <MenuItem>Edit</MenuItem>
@@ -13216,7 +13220,7 @@ return (
 
 ## Tooltip on the trigger
 
-To label an icon-only trigger, wrap it in a [Tooltip](/docs/overlay-components/tooltip) and pass the Tooltip as the `trigger`. The menu's ref, click handler and `aria-haspopup` and `aria-expanded` attributes go to the button inside, so the menu opens on click and anchors to it, while the tooltip shows on hover and focus. This needs `@vaneui/ui` 1.5.0 or later.
+To label an icon-only trigger, wrap it in a [Tooltip](/docs/overlay-components/tooltip) and pass the Tooltip as the `trigger`. The menu's ref, click handler and `aria-haspopup` and `aria-expanded` attributes go to the button inside, so the menu opens on click and anchors to it, while the tooltip shows on hover and focus. This needs `@vaneui/ui` 1.5.0 or later. A Tooltip wrapped around the whole `Menu` works the same way: it moves onto the trigger (1.13.2 or later; before, it landed on the dropdown and never showed).
 
 ```tsx demo
 <Menu trigger={
@@ -13523,6 +13527,8 @@ A common use is explaining a control that has no visible label.
 ## Tooltip on a Menu or PopupTrigger trigger
 
 A Tooltip can be the trigger of a [Menu](/docs/overlay-components/menu) or a `PopupTrigger`. The ref, event handlers and `aria-*` attributes they pass to their trigger go on to the Tooltip's child, so a click opens the popup, it anchors to the button, and the tooltip still describes it on hover and focus. This needs `@vaneui/ui` 1.5.0 or later.
+
+The Tooltip can also wrap the `Menu` or `PopupTrigger` itself. It then moves onto their trigger, so the result is the same. This needs `@vaneui/ui` 1.13.2 or later; before it, the tooltip landed on the menu's dropdown or was dropped, and never showed.
 
 ```tsx demo
 <PopupTrigger popup={<Text sm>Display settings</Text>}>

@@ -64,11 +64,6 @@ export const ALLOWED = [
     issue: `axe label-content-name-mismatch: a[href$="${href}"]`,
     reason: "a workspace link shows the workspace's initials in an Avatar and is named by the workspace's full name, which its tooltip shows",
   }))),
-  {
-    path: '/docs/overlay-components/popup',
-    issue: 'axe aria-allowed-attr',
-    reason: '@vaneui/ui PopupTrigger puts aria-expanded and aria-haspopup on an Input trigger, which a text field does not allow; remove this entry when the library leaves them off',
-  },
 ];
 
 /** The sitemap's pages as paths, with each block page swapped for its preview (the block alone). */
