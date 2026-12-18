@@ -52,6 +52,26 @@ The layout pass opens a page; the interaction pass (`scripts/interaction-audit.m
 
 A check asserts what a reader needs (focus visible, below the header, announced), never the current markup. Wait for React to hydrate a control before pressing a key on it (`untilHydrated`), or the test reads the server markup on a busy machine.
 
+## Three roles: tests, code, review
+
+A change to the site's code (`app/`, `lib/`, `scripts/`) is written by three agents
+(`.claude/agents/`), each in a fresh context with only the tools its job needs, because one agent that
+writes the code, its tests and its checklist shares its own blind spots with all three:
+
+1. **`test-writer`** writes the tests and audit checks first, from the ask and
+   `.claude/checklist.md`, and shows that each fails on the current site. It edits tests and the audit
+   scripts only (`__tests__/`, `*.test.*`, `scripts/audit-site.mjs`, `scripts/interaction-audit.mjs`).
+2. **`implementer`** makes them pass. It cannot edit a test or the audit (nor its `ALLOWED` list); a
+   check it thinks is wrong goes back to the test writer.
+3. **`reviewer`** reads the diff against `.claude/checklist.md` in a fresh context, runs the tests,
+   the build and the audit on the changed pages, and returns a verdict. It is read-only. A merge to
+   `main` waits for its `pass`, and its verdict goes in the pull request.
+
+`.claude/hooks/role-guard.mjs` holds each role to its files (a `PreToolUse` hook in each agent's
+frontmatter). The main session hands the work from one role to the next and does not write the code
+or the tests itself. Docs pages go through the docs pipeline below and then the reviewer. The hourly
+package update (`update-vaneui.yml`) is gated by its own audit run.
+
 ## Stack
 
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript 5.9
@@ -239,6 +259,9 @@ When a task matches an agent's trigger below, you **MUST** delegate to that agen
 | SEO audit (titles, descriptions, headings, keyword placement) | `seo-optimizer` | Per-page audit against current sitemap / metadata pipeline |
 | AI-citation audit (ChatGPT, Perplexity, AI Overviews) | `ai-optimization` | SOAR framework: Structure, Originality, Authority, Recency |
 | Final pre-merge gate on docs changes | `quality-checker` | Single pass/fail summary across every check; BLOCKING if any fail |
+| Writing the tests and audit checks for a change to `app/`, `lib/` or `scripts/`, before its code | `test-writer` | Spec-first from the ask and `.claude/checklist.md`; edits tests and the audit only |
+| Writing the code that makes them pass | `implementer` | Cannot edit tests or the audit |
+| Gate before any merge to `main` | `reviewer` | Read-only, fresh context; runs the checks and the audit |
 
 **Exception:** Do not delegate tasks completable in 1-2 tool calls (reading a file, small inline edit).
 
