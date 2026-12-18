@@ -10,6 +10,9 @@ const extensions = [
   javascript({ jsx: true, typescript: true }),
   // The editable area is a bare contenteditable; this gives it a name for screen readers
   EditorView.contentAttributes.of({ 'aria-label': 'Code editor' }),
+  // The editor's own focus outline is a 1px dotted line in a fixed dark gray, which the clipping
+  // column cuts and the dark theme hides; this ring is the code's text color, inside the edge
+  EditorView.theme({ '&.cm-focused': { outline: '2px solid currentColor', outlineOffset: '-2px' } }),
 ];
 
 // The dark editor theme with its two colors that read under 4.5:1 on its background lightened:
