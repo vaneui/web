@@ -297,9 +297,11 @@
 
 /* ---------- docs ---------- */
 
-/* Anchored headings land below the sticky header (and the mobile docs bar) */
-.lp-site [id] { scroll-margin-top: 5.5rem; }
-@media (max-width: 1023.98px) { .lp-site [id] { scroll-margin-top: 8.5rem; } }
+/* Whatever the page scrolls into view stops below the sticky header (and the docs menu bar below
+   1024px): an anchored heading, and the control keyboard focus moves to, which has no id. Only on
+   pages with the site header: the block previews in iframes keep their own top. */
+html:has(header.lp-chrome) { scroll-padding-top: 5.5rem; }
+@media (max-width: 1023.98px) { html:has(.lp-docs-bar) { scroll-padding-top: 8.5rem; } }
 
 /* ---------- motion ---------- */
 
