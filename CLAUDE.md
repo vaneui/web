@@ -67,9 +67,15 @@ writes the code, its tests and its checklist shares its own blind spots with all
    the build and the audit on the changed pages, and returns a verdict. It is read-only. A merge to
    `main` waits for its `pass`, and its verdict goes in the pull request.
 
-`.claude/hooks/role-guard.mjs` holds each role to its files (a `PreToolUse` hook in each agent's
-frontmatter). The main session hands the work from one role to the next and does not write the code
-or the tests itself. Docs pages go through the docs pipeline below and then the reviewer. The hourly
+`.claude/hooks/role-guard.mjs` holds each role to its files. As a `PreToolUse` hook in each agent's
+frontmatter it refuses an edit or a shell command that writes outside the role's files (the test
+configuration belongs to the test writer), and every role is kept from the gate itself
+(`.claude/agents`, `.claude/hooks`, the checklist, the review records, `.claude/settings*`), from
+commits and from GitHub. A hook reads commands, and a script can still write anywhere, so the main
+session also checks the files: `node .claude/hooks/role-guard.mjs snapshot` before it starts a role,
+`node .claude/hooks/role-guard.mjs verify <tests|code|review>` when the role returns, then it commits
+that role's work on its own. The main session hands the work from one role to the next and does not
+write the code or the tests itself. `node --test .claude/hooks/role-guard.test.mjs` tests the guard. Docs pages go through the docs pipeline below and then the reviewer. The hourly
 package update (`update-vaneui.yml`) is gated by its own audit run.
 
 ## Stack

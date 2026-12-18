@@ -9,7 +9,7 @@ tools: Read, Grep, Glob, Bash
 disallowedTools: Edit, Write, NotebookEdit
 hooks:
   PreToolUse:
-    - matcher: "Bash"
+    - matcher: "Bash|Edit|Write|MultiEdit|NotebookEdit"
       hooks:
         - type: command
           command: 'node "$CLAUDE_PROJECT_DIR/.claude/hooks/role-guard.mjs" review'
@@ -31,6 +31,10 @@ conversation that produced it: judge the diff, not the intent. You never edit; y
 4. Run the checks: `npm test`, `npm run build`, then the audit on every page the diff touches, both
    passes (`node scripts/audit-site.mjs --start --only <pages>`), and look at those pages at 375px
    and in dark. Write logs and screenshots only under `/tmp`.
+   To see a test fail without the change, copy the tree to `/tmp` (`git archive <commit> | tar -x -C
+   /tmp/<dir>`, then link `node_modules`) and run it there: never stash, check out or reset in the
+   repository. The hook refuses writes outside `/tmp`, inline code and git commands that change
+   anything, and the main session checks that the review changed no file.
 5. Read the docs text the diff changes against `.claude/rules/content-style-rules.md`, and check each
    claim about the library against the installed `@vaneui/ui`.
 
