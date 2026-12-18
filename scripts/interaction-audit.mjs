@@ -534,15 +534,40 @@ async function noScript(browser, base, path) {
   return issues;
 }
 
+/** A check that has not finished by then is reported and its pages are closed: one wait that never
+ *  ends (a frame that never comes on a busy machine) must not hold the audit, and the CI job, open. */
+export const CHECK_TIMEOUT = 120_000;
+
+/**
+ * Runs one check and returns its issues. A check that throws, or runs past `timeout`, comes back
+ * as one issue; the browser contexts it opened are closed.
+ * @param {{ contexts(): Array<{ close(): Promise<void> }> }} browser
+ * @param {string} name
+ * @param {() => Promise<string[]>} fn
+ */
+export async function runCheck(browser, name, fn, timeout = CHECK_TIMEOUT) {
+  const before = new Set(browser.contexts());
+  let timer;
+  try {
+    const timedOut = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(`it did not finish in ${timeout / 1000}s`)), timeout);
+    });
+    return await Promise.race([fn(), timedOut]);
+  } catch (error) {
+    for (const context of browser.contexts()) {
+      if (!before.has(context)) await context.close().catch(() => {});
+    }
+    return [`${name}: the check could not run: ${String(error).split('\n')[0].slice(0, 160)}`];
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** All checks for one page; each returns nothing on a page without the thing it checks */
 export async function auditInteractions(browser, base, path) {
   const issues = [];
   const run = async (name, fn) => {
-    try {
-      issues.push(...await fn());
-    } catch (error) {
-      issues.push(`${name}: the check could not run: ${String(error).split('\n')[0].slice(0, 160)}`);
-    }
+    issues.push(...await runCheck(browser, name, fn));
   };
   await run('keyboard', () => walk(browser, base, path, { width: 1280, rings: true }));
   await run('keyboard', () => walk(browser, base, path, { width: 1280, theme: 'dark', rings: true }));
