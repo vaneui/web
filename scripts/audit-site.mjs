@@ -7,15 +7,23 @@
  * - an element reaches past the screen's edge with no scrolling or clipping box around it,
  * - an open dialog, menu or popover sits partly off the screen,
  * - axe finds a serious or critical violation (color contrast included), checked at 1280px,
- * - the page throws, or a request to the site fails.
+ * - an animation runs forever although the visitor asked for reduced motion,
+ * - the page throws, logs a warning or an error to the console (a preload warning only when the
+ *   page never uses the file), or a request to the site fails.
  * The unit tests and the build cannot see any of these; they are what a phone or a dark page shows.
+ *
+ * Then the interaction pass (scripts/interaction-audit.mjs) presses keys on a sample of pages, one
+ * of each template (INTERACTION_PAGES), or on the pages given with --only: focus under the sticky
+ * header, focus rings that do not show, the table of contents, copy buttons, the code editor, the
+ * current page in the menus, the gallery filter after Back, and a block preview without JavaScript.
  *
  * Usage:
  *   node scripts/audit-site.mjs --start                    # starts `next start` on the build, audits, stops it
  *   node scripts/audit-site.mjs --base http://localhost:3000
  *   node scripts/audit-site.mjs --start --only /docs/basic-components/button,/blocks/pricing-plan
  *   node scripts/audit-site.mjs --start --report audit-report.json
- * Options: --widths 1280,768,375,320  --themes light,dark  --concurrency 4
+ *   node scripts/audit-site.mjs --start --checks interaction   # the interaction pass only
+ * Options: --widths 1280,768,375,320  --themes light,dark  --concurrency 4  --checks layout,interaction
  * Needs a production build (`npm run build`) and Playwright's Chromium (`npx playwright install
  * chromium`); CHROMIUM_PATH points it at another Chromium binary.
  */
@@ -25,6 +33,7 @@ import net from 'node:net';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
+import { INTERACTION_PAGES, auditInteractions } from './interaction-audit.mjs';
 
 const { values: args } = parseArgs({
   options: {
@@ -35,6 +44,7 @@ const { values: args } = parseArgs({
     concurrency: { type: 'string', default: '4' },
     only: { type: 'string' },
     report: { type: 'string' },
+    checks: { type: 'string', default: 'layout,interaction' },
   },
 });
 
@@ -140,6 +150,40 @@ function layoutIssues() {
   return issues;
 }
 
+/** Runs in the page: animations that never end and still run, under prefers-reduced-motion: reduce */
+function endlessAnimations() {
+  return document.getAnimations()
+    .filter((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations === Infinity)
+    .map((a) => a.effect.target)
+    .filter((el) => el instanceof Element && el.checkVisibility({ visibilityProperty: true, opacityProperty: true }))
+    .map((el) => `${el.tagName.toLowerCase()} "${(el.textContent || el.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 30)}"`);
+}
+
+/** Console messages that say something is wrong; a failed request is reported with its status instead */
+export function consoleIssue(type, text) {
+  if (type !== 'warning' && type !== 'error') return null;
+  if (/^Failed to load resource/.test(text)) return null;
+  return `console ${type}: ${text.replace(/\s+/g, ' ').slice(0, 200)}`;
+}
+
+/** Chromium reports an unused preload a few seconds after the load event */
+const CONSOLE_SETTLE_MS = 4_000;
+
+/** The URL in Chromium's warning about a preload the page did not use within a few seconds */
+export function unusedPreload(text) {
+  return /^The resource (\S+) was preloaded using link preload but not used/.exec(text)?.[1] ?? null;
+}
+
+/**
+ * Runs in the page: the preloaded URLs no stylesheet or script of the page uses by now. A preload
+ * used late (a script inserted after hydration on a busy machine) also gets the warning; one never
+ * used is a download the page wastes.
+ */
+function stillUnused(urls) {
+  const used = new Set([...document.querySelectorAll('link[rel=stylesheet][href], script[src]')].map((el) => el.href || el.src));
+  return urls.filter((url) => !used.has(url));
+}
+
 const waitForPort = (port, deadline) => new Promise((resolve, reject) => {
   const attempt = () => {
     const socket = net.connect(port, '127.0.0.1');
@@ -172,15 +216,27 @@ async function auditTarget(browser, base, target, theme, widths) {
   const path = target.path.replace('{theme}', theme);
   const issues = [];
   page.on('pageerror', (error) => issues.push(`the page throws: ${error.message.slice(0, 160)}`));
+  const preloads = [];
+  page.on('console', (message) => {
+    const preload = unusedPreload(message.text());
+    if (preload) {
+      preloads.push(preload);
+      return;
+    }
+    const issue = consoleIssue(message.type(), message.text());
+    if (issue) issues.push(issue);
+  });
   page.on('response', (response) => {
     if (response.status() >= 400 && response.url().startsWith(base)) issues.push(`HTTP ${response.status()}: ${new URL(response.url()).pathname}`);
   });
   try {
     await page.goto(base + path, { waitUntil: 'load', timeout: 60_000 });
+    const loaded = Date.now();
     // Images and late requests, within limits: a lazy iframe that never loads (the dialog
     // thumbnails) keeps Playwright's network idle from ever arriving.
     await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {});
     await page.evaluate(() => document.fonts.ready);
+    for (const target of await page.evaluate(endlessAnimations)) issues.push(`an animation keeps running with reduced motion: ${target}`);
     for (const [i, width] of widths.entries()) {
       if (i > 0) {
         await page.setViewportSize({ width, height: 900 });
@@ -200,6 +256,9 @@ async function auditTarget(browser, base, target, theme, widths) {
         }
       }
     }
+    // Late warnings (an unused preload) arrive a few seconds after the load event
+    await page.waitForTimeout(Math.max(0, CONSOLE_SETTLE_MS - (Date.now() - loaded)));
+    for (const url of await page.evaluate(stillUnused, preloads)) issues.push(`console warning: ${url} is preloaded but the page never uses it`);
   } catch (error) {
     issues.push(`the page does not load: ${String(error).split('\n')[0].slice(0, 160)}`);
   }
@@ -208,32 +267,58 @@ async function auditTarget(browser, base, target, theme, widths) {
   return { path, theme, issues: [...new Set(kept)] };
 }
 
+/** Runs `jobs` on `concurrency` workers; `run` returns one result per job */
+async function pool(jobs, concurrency, run, progress) {
+  const results = [];
+  let next = 0;
+  const worker = async () => {
+    while (next < jobs.length) {
+      const job = jobs[next++];
+      results.push(await run(job));
+      if (progress && results.length % 50 === 0) console.log(`${results.length} of ${jobs.length}`);
+    }
+  };
+  await Promise.all(Array.from({ length: concurrency }, worker));
+  return results;
+}
+
 async function main() {
   const widths = args.widths.split(',').map(Number);
   const themes = args.themes.split(',');
+  const checks = new Set(args.checks.split(','));
+  const concurrency = Number(args.concurrency);
   const server = args.start ? await startServer() : null;
   const base = (server?.base ?? args.base ?? 'http://localhost:3000').replace(/\/$/, '');
   try {
-    let targets;
-    if (args.only) targets = args.only.split(',').map((path) => ({ path: /^\/blocks\/[a-z0-9-]+$/.test(path) && !/^\/blocks\/(pages|sections|cards|dialogs)$/.test(path) ? `${path}/preview/{theme}` : path }));
-    else {
-      const response = await fetch(`${base}/sitemap.xml`);
-      if (!response.ok) throw new Error(`no sitemap at ${base}/sitemap.xml (HTTP ${response.status})`);
-      targets = targetsFromSitemap(await response.text());
-    }
-    const jobs = targets.flatMap((target) => themes.map((theme) => [target, theme]));
-    console.log(`Auditing ${targets.length} pages in ${themes.join(' and ')} at ${widths.join(', ')}px`);
     const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
     const results = [];
-    let next = 0;
-    const worker = async () => {
-      while (next < jobs.length) {
-        const [target, theme] = jobs[next++];
-        results.push(await auditTarget(browser, base, target, theme, widths));
-        if (results.length % 50 === 0) console.log(`${results.length} of ${jobs.length}`);
+    const started = Date.now();
+
+    if (checks.has('layout')) {
+      let targets;
+      if (args.only) targets = args.only.split(',').map((path) => ({ path: /^\/blocks\/[a-z0-9-]+$/.test(path) && !/^\/blocks\/(pages|sections|cards|dialogs)$/.test(path) ? `${path}/preview/{theme}` : path }));
+      else {
+        const response = await fetch(`${base}/sitemap.xml`);
+        if (!response.ok) throw new Error(`no sitemap at ${base}/sitemap.xml (HTTP ${response.status})`);
+        targets = targetsFromSitemap(await response.text());
       }
-    };
-    await Promise.all(Array.from({ length: Number(args.concurrency) }, worker));
+      const jobs = targets.flatMap((target) => themes.map((theme) => [target, theme]));
+      console.log(`Auditing ${targets.length} pages in ${themes.join(' and ')} at ${widths.join(', ')}px`);
+      results.push(...await pool(jobs, concurrency, ([target, theme]) => auditTarget(browser, base, target, theme, widths), true));
+      console.log(`Layout pass: ${Math.round((Date.now() - started) / 1000)}s`);
+    }
+
+    if (checks.has('interaction')) {
+      const interactionStarted = Date.now();
+      const paths = args.only ? args.only.split(',') : INTERACTION_PAGES;
+      console.log(`Pressing keys on ${paths.length} pages`);
+      results.push(...await pool(paths, concurrency, async (path) => {
+        const issues = await auditInteractions(browser, base, path);
+        const kept = issues.filter((issue) => !ALLOWED.some((a) => path.startsWith(a.path) && issue.replace(/^\d+px( dark)?( Shift\+Tab)?: /, '').startsWith(a.issue)));
+        return { path, theme: 'interaction', issues: kept };
+      }));
+      console.log(`Interaction pass: ${Math.round((Date.now() - interactionStarted) / 1000)}s`);
+    }
     await browser.close();
 
     results.sort((a, b) => a.path.localeCompare(b.path) || a.theme.localeCompare(b.theme));
@@ -243,7 +328,7 @@ async function main() {
       console.log(`\n${r.path} (${r.theme})`);
       for (const issue of r.issues) console.log(`  ${issue}`);
     }
-    console.log(`\n${failed.length} of ${results.length} page and theme runs have issues.`);
+    console.log(`\n${failed.length} of ${results.length} runs have issues.`);
     process.exitCode = failed.length ? 1 : 0;
   } finally {
     server?.stop();

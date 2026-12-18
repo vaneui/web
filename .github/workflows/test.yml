@@ -44,7 +44,10 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       # Every page of the build in Chromium, light and dark, at 1280, 768, 375 and 320px: a page
-      # that scrolls sideways, content past the screen's edge, an overlay off the screen, and axe's
-      # serious and critical violations, color contrast included (scripts/audit-site.mjs).
+      # that scrolls sideways, content past the screen's edge, an overlay off the screen, console
+      # warnings, endless animations under reduced motion, and axe's serious and critical
+      # violations, color contrast included (scripts/audit-site.mjs). Then keys pressed on one page
+      # of each template: focus under the sticky header, rings, copy buttons, menus, Back, no
+      # JavaScript (scripts/interaction-audit.mjs).
       - name: Audit Pages
         run: npm run audit
