@@ -1,7 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { Container, Col, Row, Section, PageTitle, Text, SectionTitle } from '@vaneui/ui';
-import './landing/landing.css';
 import { LandingHeader, MAIN_CONTENT_ID } from './landing/LandingHeader';
 import { LandingFooter } from './landing/LandingFooter';
 import { FRAME } from './landing/frame';
