@@ -175,7 +175,16 @@ export function BlockPreview({ slug, name, kind, cardWidth }: { slug: string; na
         {!isCard && <div aria-hidden="true" className="lp-dots lp-dots--soft"/>}
         {!isCard && <Text xs fontMono tertiary relative>{caption}</Text>}
         <div ref={stageRef} className="relative w-full">
-          <Col noGap border={!isCard} overflowHidden className="mx-auto"
+          {/* Without JavaScript nothing measures the column, so the frame below never gets its src:
+              the block shows in a frame as wide as the column instead, in the light theme the page
+              has without the theme script, and the empty box gives way to it */}
+          {scale === null && (
+            <noscript>
+              <iframe src={blockPreviewHref(slug, 'light')} title={`${name} block preview, light theme`}
+                      className="block w-full border-0" style={{ height: kind === 'dialog' ? DIALOG_MIN_HEIGHT : MIN_HEIGHT }}/>
+            </noscript>
+          )}
+          <Col noGap border={!isCard} overflowHidden className="mx-auto noscript:hidden"
                style={scale === null
                  ? { visibility: 'hidden', height: MIN_HEIGHT / 2 }
                  : { width: Math.floor(frameWidth * scale) + border, height: Math.ceil(height * scale) + border }}>
