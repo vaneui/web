@@ -68,14 +68,26 @@ writes the code, its tests and its checklist shares its own blind spots with all
    `main` waits for its `pass`, and its verdict goes in the pull request.
 
 `.claude/hooks/role-guard.mjs` holds each role to its files. As a `PreToolUse` hook in each agent's
-frontmatter it refuses an edit or a shell command that writes outside the role's files (the test
-configuration belongs to the test writer), and every role is kept from the gate itself
-(`.claude/agents`, `.claude/hooks`, the checklist, the review records, `.claude/settings*`), from
-commits and from GitHub. A hook reads commands, and a script can still write anywhere, so the main
-session also checks the files: `node .claude/hooks/role-guard.mjs snapshot` before it starts a role,
-`node .claude/hooks/role-guard.mjs verify <tests|code|review>` when the role returns, then it commits
-that role's work on its own. The main session hands the work from one role to the next and does not
-write the code or the tests itself. `node --test .claude/hooks/role-guard.test.mjs` tests the guard. Docs pages go through the docs pipeline below and then the reviewer. The hourly
+frontmatter it refuses the plain ways to write outside the role's files (the edit tools, redirects,
+`cp`, `mv`, `rm`, `sed -i`, editors), git commands that change history, `gh` and `curl` calls that
+change GitHub, package installs and `--fix` runs. The test configuration belongs to the test writer,
+and no role edits the gate itself (`.claude/agents`, `.claude/hooks`, the checklist, the review
+records, `.claude/settings*`, `.github/`, the release check). A script can still write anywhere, so
+the main session checks each role's files with the copy of the guard in `HEAD`, which no role can
+change, and then commits that role's work on its own:
+
+```bash
+git show HEAD:.claude/hooks/role-guard.mjs | node --input-type=module - snapshot              # before; prints a digest
+git show HEAD:.claude/hooks/role-guard.mjs | node --input-type=module - verify code <digest>  # after: tests, code or review
+```
+
+`verify` sees the work tree and the index (renames, deletions and links included), the index flags
+that hide a change from `git status`, `.git/config`, `.git/hooks`, `.git/info`, the ignored files
+under `.claude/` and the `scripts` of `package.json`. It does not see `node_modules`, files outside
+the repository or a push. The roles run with the session's credentials, so this is a guard against a
+role straying from its job, not a sandbox. The main session hands the work from one role to the next
+and does not write the code or the tests itself. `node --test .claude/hooks/role-guard.test.mjs`
+tests the guard. Docs pages go through the docs pipeline below and then the reviewer. The hourly
 package update (`update-vaneui.yml`) is gated by its own audit run.
 
 ## Stack
