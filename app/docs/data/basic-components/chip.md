@@ -193,7 +193,7 @@ Add prop-conditional classes with `extraClasses`, applied whenever the matching 
 ```tsx demo
 <ThemeProvider extraClasses={{
   chip: {
-    danger: 'animate-pulse',
+    danger: 'motion-safe:animate-pulse',
     success: 'shadow-sm',
   },
 }}>

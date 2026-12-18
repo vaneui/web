@@ -150,7 +150,7 @@ export function CodeBlock({
                               parts.push(
                                 <span
                                   key={`cursor-${charIndex}`}
-                                  className="inline-flex align-top w-0.5 h-5 bg-green-500 dark:bg-green-400 animate-pulse"
+                                  className="inline-flex align-top w-0.5 h-5 bg-green-500 dark:bg-green-400 motion-safe:animate-pulse"
                                 />
                               );
                             }

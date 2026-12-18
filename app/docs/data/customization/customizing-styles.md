@@ -173,7 +173,7 @@ Good uses of `className`:
 <Row sticky className="z-10">Sticky header</Row>
 
 {/* Animations */}
-<Badge className="animate-pulse">Live</Badge>
+<Badge className="motion-safe:animate-pulse">Live</Badge>
 
 {/* Gradients */}
 <Card className="bg-gradient-to-br from-indigo-500 to-purple-600">

@@ -85,7 +85,7 @@ export function OnThisPage({sections}: OnThisPageProps) {
 
             containerRef.current.scrollTo({
               top: Math.max(0, scrollTop),
-              behavior: 'smooth'
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
             });
           }
         }

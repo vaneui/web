@@ -1532,7 +1532,7 @@ Add prop-conditional classes with `extraClasses`, applied whenever the matching 
   button: {
     main: {
       primary: 'shadow-lg hover:shadow-xl transition-shadow',
-      danger: 'animate-pulse',
+      danger: 'motion-safe:animate-pulse',
     },
   },
 }}>
@@ -2463,7 +2463,7 @@ Add prop-conditional classes with `extraClasses`, applied whenever the matching 
 ```tsx demo
 <ThemeProvider extraClasses={{
   chip: {
-    danger: 'animate-pulse',
+    danger: 'motion-safe:animate-pulse',
     success: 'shadow-sm',
   },
 }}>
@@ -13717,7 +13717,7 @@ const extraClasses: ThemeExtraClasses = {
   button: {
     main: {
       primary: 'shadow-lg hover:shadow-xl transition-shadow',
-      danger: 'animate-pulse',
+      danger: 'motion-safe:animate-pulse',
     },
   },
   card: {
@@ -13922,7 +13922,7 @@ Add additional CSS classes based on active props:
   button: {
     main: {
       primary: 'shadow-lg hover:shadow-xl transition-shadow',
-      danger: 'animate-pulse',
+      danger: 'motion-safe:animate-pulse',
     },
   },
   card: {
@@ -14674,7 +14674,7 @@ function App() {
       button: {
         main: {
           primary: 'shadow-lg hover:shadow-xl transition-shadow',
-          danger: 'animate-pulse',
+          danger: 'motion-safe:animate-pulse',
         },
       },
       badge: {
@@ -14733,18 +14733,18 @@ Create engaging interactions with animation classes:
 
 ### Attention-grabbing effects
 
-Draw attention to important elements:
+Draw attention to important elements. The `motion-safe:` variant runs an endless animation only for visitors who have not asked their system for reduced motion:
 
 ```tsx demo
 <ThemeProvider extraClasses={{
   button: {
     main: {
-      danger: 'animate-pulse',
-      warning: 'animate-bounce',
+      danger: 'motion-safe:animate-pulse',
+      warning: 'motion-safe:animate-bounce',
     },
   },
   badge: {
-    danger: 'animate-ping',
+    danger: 'motion-safe:animate-ping',
   },
 }}>
   <Button danger>Pulsing Alert</Button>
@@ -15400,7 +15400,7 @@ Good uses of `className`:
 <Row sticky className="z-10">Sticky header</Row>
 
 {/* Animations */}
-<Badge className="animate-pulse">Live</Badge>
+<Badge className="motion-safe:animate-pulse">Live</Badge>
 
 {/* Gradients */}
 <Card className="bg-gradient-to-br from-indigo-500 to-purple-600">

@@ -23,7 +23,7 @@ function App() {
       button: {
         main: {
           primary: 'shadow-lg hover:shadow-xl transition-shadow',
-          danger: 'animate-pulse',
+          danger: 'motion-safe:animate-pulse',
         },
       },
       badge: {
@@ -82,18 +82,18 @@ Create engaging interactions with animation classes:
 
 ### Attention-grabbing effects
 
-Draw attention to important elements:
+Draw attention to important elements. The `motion-safe:` variant runs an endless animation only for visitors who have not asked their system for reduced motion:
 
 ```tsx demo
 <ThemeProvider extraClasses={{
   button: {
     main: {
-      danger: 'animate-pulse',
-      warning: 'animate-bounce',
+      danger: 'motion-safe:animate-pulse',
+      warning: 'motion-safe:animate-bounce',
     },
   },
   badge: {
-    danger: 'animate-ping',
+    danger: 'motion-safe:animate-ping',
   },
 }}>
   <Button danger>Pulsing Alert</Button>
