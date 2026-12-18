@@ -39,6 +39,7 @@ export const MAIN_CONTENT_ID = 'main-content';
 /** Site header, identical on every page so nothing shifts when moving between landing, docs and playground */
 export function LandingHeader() {
   const current = useCurrentHref();
+  const pathname = usePathname();
   return (
     <Row tag="header" sticky primary borderB noGap justifyCenter className="lp-chrome top-0 z-40">
       {/* First Tab stop on every page: jumps past the header and, on docs, the sidebar. Parked above
@@ -74,9 +75,14 @@ export function LandingHeader() {
           <ThemeToggle/>
           {/* Below 1024px the nav links are hidden, so they move into a menu */}
           <Row tag="nav" aria-label="Main" tabletShow>
+            {/* The current section is marked as in the wide nav: "page" on the page itself, "true"
+                on a page inside the section */}
             <Menu trigger={<IconButton ghost secondary aria-label="Open menu"><MenuIcon aria-hidden="true"/></IconButton>}>
               {NAV.map(item => (
-                <MenuItem key={item.label} tag={Link} href={item.href}>{item.label}</MenuItem>
+                <MenuItem key={item.label} tag={Link} href={item.href}
+                          aria-current={item.href !== current ? undefined : item.href === pathname ? 'page' : 'true'}>
+                  {item.label}
+                </MenuItem>
               ))}
             </Menu>
           </Row>
