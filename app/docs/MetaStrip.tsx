@@ -52,6 +52,8 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
   }
 
   async function handleCopyMarkdown() {
+    // Not `disabled` while it copies: a disabled button loses keyboard focus to the page
+    if (mdStatus === 'copying') return;
     setMdStatus('copying');
     try {
       const res = await fetch(docsMarkdownPath(category, slug));
@@ -100,6 +102,12 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
           {importPath}
         </Button>
       )}
+      {/* The button's name stays the code it copies, so the status line tells a screen reader */}
+      {importPath && (
+        <Text srOnly tag="span" role="status">
+          {importStatus === 'copied' ? 'Import copied' : importStatus === 'error' ? 'Copy failed' : ''}
+        </Text>
+      )}
 
       <Row justifyEnd flexWrap>
         {sourceUrl && (
@@ -141,7 +149,7 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
           secondary
           noShadow
           onClick={handleCopyMarkdown}
-          disabled={mdStatus === 'copying'}
+          aria-disabled={mdStatus === 'copying'}
         >
           {copyIcon(mdStatus)}
           {copyLabel(mdStatus, 'Copy as Markdown', 'Copied!')}

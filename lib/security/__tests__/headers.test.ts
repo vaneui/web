@@ -70,6 +70,18 @@ test('the policy blocks framing by other sites, plugins and a changed base URL',
   assert.equal(header['X-Content-Type-Options'], 'nosniff');
 });
 
+// Features browsers have dropped: a current Chrome logs "Unrecognized feature" for each one in the
+// console of every page (interest-cohort since FLoC ended, browsing-topics since Chrome 160).
+const RETIRED_FEATURES = ['browsing-topics', 'interest-cohort'];
+
+test('the Permissions-Policy names no feature browsers have dropped', () => {
+  const header = Object.fromEntries(securityHeaders().map(({ key, value }) => [key, value]));
+  const features = header['Permissions-Policy'].split(',').map((entry) => entry.trim().split('=')[0]);
+  assert.deepEqual(features.filter((feature) => RETIRED_FEATURES.includes(feature)), []);
+  // the features the site turns off are still off
+  for (const feature of ['camera', 'microphone', 'geolocation', 'payment', 'usb']) assert.ok(features.includes(feature), feature);
+});
+
 test('the production policy leaves out the dev server and the Vercel Toolbar', () => {
   const production = contentSecurityPolicy();
   assert.doesNotMatch(production, /vercel\.live|pusher|va\.vercel-scripts\.com|\bws:/);

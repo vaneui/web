@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useSyncExternalStore } from 'react';
 import NextLink from 'next/link';
 import { Chip, Col, Grid3, Link, NavLink, Row, Stack, Text, Title } from '@vaneui/ui';
 import { Brackets } from '../landing/frame';
@@ -8,6 +8,7 @@ import {
   BLOCK_CATEGORIES, BLOCK_KINDS, BLOCKS, blockHref, blockKindHref, type BlockCategory, type BlockKind, type BlockMeta,
 } from './blocks';
 import { BlockThumb } from './BlockThumb';
+import { categoryFromSearch, searchWithCategory } from '../../lib/blocks/galleryFilter';
 
 type Filter = BlockCategory | 'All';
 
@@ -21,6 +22,28 @@ function usesLine(components: string[]) {
 }
 
 const kindLabel = (kind: BlockKind) => BLOCK_KINDS.find(k => k.kind === kind)!.label;
+
+// The filter lives in the URL (`?category=charts`), so Back from a block, a reload and a shared link
+// keep it. The page is prerendered without a query, so the server and hydration show All; a page
+// opened by client navigation (Back) reads the URL in its first render.
+const FILTER_EVENT = 'blocks-gallery-filter';
+const subscribeToSearch = (onChange: () => void) => {
+  window.addEventListener('popstate', onChange);
+  window.addEventListener(FILTER_EVENT, onChange);
+  return () => {
+    window.removeEventListener('popstate', onChange);
+    window.removeEventListener(FILTER_EVENT, onChange);
+  };
+};
+const currentSearch = () => window.location.search;
+const noSearch = () => '';
+
+/** Puts the category in the URL in place of the current entry, so Back still leaves the gallery */
+function chooseCategory(category: BlockCategory | null) {
+  const { pathname, search, hash } = window.location;
+  window.history.replaceState(null, '', `${pathname}${searchWithCategory(search, category)}${hash}`);
+  window.dispatchEvent(new Event(FILTER_EVENT));
+}
 
 /** One gallery cell: the live thumbnail, then the name (a link that covers the whole cell) */
 function BlockCard({ block }: { block: BlockMeta }) {
@@ -72,8 +95,10 @@ function KindNav({ kind }: { kind?: BlockKind }) {
 /** The kinds as tabs, category filter chips, and the grid of block cards */
 export function BlocksGallery({ kind }: { kind?: BlockKind }) {
   const inKind = kind ? BLOCKS.filter(b => b.kind === kind) : BLOCKS;
-  const filters: Filter[] = ['All', ...BLOCK_CATEGORIES.filter(c => inKind.some(b => b.category === c))];
-  const [filter, setFilter] = useState<Filter>('All');
+  const categories = BLOCK_CATEGORIES.filter(c => inKind.some(b => b.category === c));
+  const filters: Filter[] = ['All', ...categories];
+  const search = useSyncExternalStore(subscribeToSearch, currentSearch, noSearch);
+  const filter: Filter = categoryFromSearch(search, categories) ?? 'All';
   const shown = filter === 'All' ? inKind : inKind.filter(b => b.category === filter);
   const count = (f: Filter) => (f === 'All' ? inKind : inKind.filter(b => b.category === f)).length;
   const noun = kind ? BLOCK_KINDS.find(k => k.kind === kind)!.plural.toLowerCase() : 'blocks';
@@ -86,7 +111,7 @@ export function BlocksGallery({ kind }: { kind?: BlockKind }) {
           const active = f === filter;
           return (
             <Chip key={f} tag="button" cursorPointer aria-pressed={active} primary={active} filled={active}
-                  onClick={() => setFilter(f)}>
+                  onClick={() => chooseCategory(f === 'All' ? null : f)}>
               {f} <Text tag="span" xs fontMono inheritColor>{count(f)}</Text>
             </Chip>
           );

@@ -297,9 +297,11 @@
 
 /* ---------- docs ---------- */
 
-/* Anchored headings land below the sticky header (and the mobile docs bar) */
-.lp-site [id] { scroll-margin-top: 5.5rem; }
-@media (max-width: 1023.98px) { .lp-site [id] { scroll-margin-top: 8.5rem; } }
+/* Whatever the page scrolls into view stops below the sticky header (and the docs menu bar below
+   1024px): an anchored heading, and the control keyboard focus moves to, which has no id. Only on
+   pages with the site header: the block previews in iframes keep their own top. */
+html:has(header.lp-chrome) { scroll-padding-top: 5.5rem; }
+@media (max-width: 1023.98px) { html:has(.lp-docs-bar) { scroll-padding-top: 8.5rem; } }
 
 /* ---------- motion ---------- */
 
@@ -307,6 +309,8 @@
 [data-reveal] { transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); }
 [data-reveal="out"] { opacity: 0; transform: translateY(18px); }
 [data-reveal="in"] { opacity: 1; transform: none; }
+/* A block that keyboard focus reaches shows at once: the focused control is never see-through */
+[data-reveal]:focus-within { opacity: 1; transform: none; transition: none; }
 
 @keyframes lp-draw { from { stroke-dashoffset: var(--lp-dash, 400); } to { stroke-dashoffset: 0; } }
 

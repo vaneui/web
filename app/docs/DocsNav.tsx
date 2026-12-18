@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Col, NavLink } from '@vaneui/ui';
 import { docsSections } from "./docsSections";
 import Link from "next/link";
@@ -13,10 +13,35 @@ const SectionLink = React.forwardRef<HTMLAnchorElement, React.ComponentPropsWith
   },
 );
 
+/**
+ * Scrolls the box the list scrolls in (the sticky sidebar, the phone menu's body), never the page,
+ * until the current page's link is in view: a page low in the list would otherwise open with the
+ * sidebar at its top and the reader's place out of sight.
+ */
+function revealCurrent(root: HTMLElement) {
+  const link = root.querySelector<HTMLElement>('[aria-current]:not([aria-current="false"])');
+  if (!link) return;
+  let box = link.parentElement;
+  while (box && box !== document.body) {
+    if (/(auto|scroll)/.test(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight) break;
+    box = box.parentElement;
+  }
+  if (!box || box === document.body) return;
+  const view = box.getBoundingClientRect();
+  const rect = link.getBoundingClientRect();
+  if (rect.top >= view.top && rect.bottom <= view.bottom) return;
+  box.scrollTop += rect.top - view.top - (box.clientHeight - rect.height) / 2;
+}
+
 /** Sidebar: one `[01] Section` eyebrow per category, its pages hanging off a hairline track */
 export function DocsNav({currentPath, onMenuItemClickAction}: { currentPath?: string, onMenuItemClickAction?: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (ref.current) revealCurrent(ref.current);
+  }, [currentPath]);
+
   return (
-    <Col lg className="lp-chrome">
+    <Col ref={ref} lg className="lp-chrome">
       {docsSections.map((section, i) => (
         <Col sm key={section.slug}>
           <Eyebrow tight index={String(i + 1).padStart(2, '0')}>{section.name}</Eyebrow>

@@ -76,9 +76,11 @@ export function CodeBlock({
           {fileName && <Text sm fontMono secondary>{fileName}</Text>}
         </Row>
         <Button xs onClick={copyToClipboard} primary={!copied} success={copied}>
-          {copied ? <Check className="size-4"/> : <Copy className="size-4"/>}
+          {copied ? <Check className="size-4" aria-hidden="true"/> : <Copy className="size-4" aria-hidden="true"/>}
           {copied ? "Copied!" : "Copy"}
         </Button>
+        {/* Screen readers do not announce a focused button's new name, so the status line says it */}
+        <Text srOnly tag="span" role="status">{copied ? 'Code copied' : ''}</Text>
       </Stack>
       <Stack xs primary noPadding overflowXAuto hFull>
         <Highlight
@@ -93,8 +95,11 @@ export function CodeBlock({
               highlightRanges.some(r => pos >= r.start && pos < r.end);
 
             return (
+              // Focusable so the keyboard can scroll it. The browser's own ring follows the page's
+              // scheme, not this block's (a dark block on a light page hid it), so the ring is the
+              // code's own text color, inset so the clipping frame does not cut it
               <pre
-                className={`m-0 py-4 px-6 flex-1 overflow-visible ${highlightClassName}`}
+                className={`m-0 py-4 px-6 flex-1 overflow-visible focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current ${highlightClassName}`}
                 style={style}
                 tabIndex={0}
               >
@@ -145,7 +150,7 @@ export function CodeBlock({
                               parts.push(
                                 <span
                                   key={`cursor-${charIndex}`}
-                                  className="inline-flex align-top w-0.5 h-5 bg-green-500 dark:bg-green-400 animate-pulse"
+                                  className="inline-flex align-top w-0.5 h-5 bg-green-500 dark:bg-green-400 motion-safe:animate-pulse"
                                 />
                               );
                             }

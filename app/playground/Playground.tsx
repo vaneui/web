@@ -2,12 +2,13 @@
 
 import React from 'react';
 import dynamic from 'next/dynamic';
-import { Col, Row, Container, Button, Title } from '@vaneui/ui';
+import { Col, Row, Container, Button, Text, Title } from '@vaneui/ui';
 import '../landing/landing.css';
 import { LandingHeader, MAIN_CONTENT_ID } from '../landing/LandingHeader';
 import { FRAME } from '../landing/frame';
 import { Preview } from './Preview';
 import { STARTER_CODE } from './starter';
+import { EDITOR_HINT_ID } from './editorHint';
 import { browserStorage, clearSavedCode, loadSavedCode, withoutReset, writeSavedCode } from '../../lib/playground/savedCode';
 import { parseDemoProps, propsSnippet, withoutProps } from '../../lib/playground/propsSnippet';
 
@@ -93,7 +94,14 @@ export function Playground() {
           </Row>
           <Row noGap flex1 overflowHidden wFull mobileStack itemsStretch>
             <Col noGap flex1 overflowHidden minW0 className="max-md:h-1/2 border-(--color-border-primary) md:border-r max-md:border-b">
-              <CodeEditor value={code} onChange={setCode} />
+              <Col noGap flex1 overflowHidden>
+                <CodeEditor value={code} onChange={setCode} />
+              </Col>
+              {/* Tab indents in the editor, so it says how to move on; the editor points at this
+                  line with aria-describedby */}
+              <Row noShrink borderT className="px-4 py-1.5">
+                <Text xs secondary id={EDITOR_HINT_ID}>Tab indents. Press Esc, then Tab, to leave the editor.</Text>
+              </Row>
             </Col>
             {/* Preview on the landing's dot-grid canvas */}
             <Col noGap flex1 relative minW0 className="max-md:h-1/2">

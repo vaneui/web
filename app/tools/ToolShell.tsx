@@ -4,7 +4,6 @@ import React from 'react';
 import NextLink from 'next/link';
 import { Col, Container, Divider, Grid4, Link, PageTitle, Row, Stack, Text } from '@vaneui/ui';
 import '../landing/landing.css';
-import './tools.css';
 import { LandingHeader, MAIN_CONTENT_ID } from '../landing/LandingHeader';
 import { LandingFooter } from '../landing/LandingFooter';
 import { Eyebrow, FRAME } from '../landing/frame';

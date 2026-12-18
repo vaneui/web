@@ -13,6 +13,8 @@ export const TocAnchor = React.forwardRef<HTMLAnchorElement, React.ComponentProp
   },
 );
 
+const FOCUSABLE = 'a[href], button, input, select, textarea, summary, [tabindex]';
+
 interface OnThisPageProps {
   sections: Array<{
     title: string;
@@ -83,7 +85,7 @@ export function OnThisPage({sections}: OnThisPageProps) {
 
             containerRef.current.scrollTo({
               top: Math.max(0, scrollTop),
-              behavior: 'smooth'
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
             });
           }
         }
@@ -101,9 +103,15 @@ export function OnThisPage({sections}: OnThisPageProps) {
     // Scroll to the section instantly
     const element = document.getElementById(sectionId);
     if (element) {
-      // Position element near the top but not at the very top
+      // The scroll padding on <html> (landing.css) stops it below the sticky header
       element.scrollIntoView({behavior: 'auto', block: 'start'});
       window.history.pushState(null, '', `#${sectionId}`);
+      // The click is not a native jump to the anchor, so move focus as one would: the next Tab
+      // goes into the section, and a screen reader reads its heading. A heading's id sits on its
+      // own anchor link; a props table's on the box around its heading link.
+      const target = element.matches(FOCUSABLE) ? element : element.querySelector<HTMLElement>(`a[href="#${CSS.escape(sectionId)}"]`) ?? element;
+      if (!target.matches(FOCUSABLE)) target.setAttribute('tabindex', '-1');
+      target.focus({preventScroll: true});
 
       // Re-enable observer after a short delay
       setTimeout(() => {

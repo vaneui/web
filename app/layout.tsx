@@ -1,5 +1,9 @@
 import { Plus_Jakarta_Sans, DM_Serif_Display, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
+// The site frame's styles, on every page. Loaded here and not only by the layouts that use them:
+// Next.js preloads the stylesheet of the root not-found page (which shows the site header) on every
+// page, so a block preview, which has no site header, preloaded it and never used it.
+import './landing/landing.css';
 import React from 'react';
 import ThemeWrapper from "./themeWrapper";
 import { SiteAnalytics } from "./components/SiteAnalytics";

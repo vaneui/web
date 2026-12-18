@@ -210,7 +210,7 @@ Add prop-conditional classes with `extraClasses`, applied whenever the matching 
   button: {
     main: {
       primary: 'shadow-lg hover:shadow-xl transition-shadow',
-      danger: 'animate-pulse',
+      danger: 'motion-safe:animate-pulse',
     },
   },
 }}>

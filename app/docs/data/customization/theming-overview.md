@@ -139,7 +139,7 @@ const extraClasses: ThemeExtraClasses = {
   button: {
     main: {
       primary: 'shadow-lg hover:shadow-xl transition-shadow',
-      danger: 'animate-pulse',
+      danger: 'motion-safe:animate-pulse',
     },
   },
   card: {

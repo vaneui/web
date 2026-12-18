@@ -27,7 +27,7 @@ npm run audit        # Every built page in Chromium (needs `npm run build` and `
 node scripts/audit-site.mjs --start --only /docs/basic-components/button,/blocks/pricing-plan
 ```
 
-`scripts/audit-site.mjs` starts `next start` on the build and opens every page of the sitemap, with each block page swapped for its preview, in light and dark at 1280, 768, 375 and 320px. It fails on a page that scrolls sideways, an element past the screen's edge, an overlay off the screen, a page error, a failed request to the site, and axe's serious and critical violations (color contrast included, at 1280px). The hourly package update runs it too and does not push a release that fails it. A finding that is fine on purpose goes in `ALLOWED` in the script, with its reason.
+`scripts/audit-site.mjs` starts `next start` on the build and opens every page of the sitemap, with each block page swapped for its preview, in light and dark at 1280, 768, 375 and 320px. It fails on a page that scrolls sideways, an element past the screen's edge, an overlay off the screen, a page error, a console warning or error, an animation that runs forever under reduced motion, a failed request to the site, and axe's serious and critical violations (color contrast included, at 1280px). Then its interaction pass (`scripts/interaction-audit.mjs`) presses keys on one page of each template (`INTERACTION_PAGES`, or the `--only` pages): Tab and Shift+Tab at 1280 and 375px (focus never under the sticky header, never on a see-through control, a visible ring in light and dark), the table of contents, copy buttons and the theme button (announced, focus kept), the code editor's way out, the current page in the phone menu and the docs sidebar, the gallery filter after Back, and a block preview without JavaScript. `--checks layout` or `--checks interaction` runs one pass. The hourly package update runs it too and does not push a release that fails it. A finding that is fine on purpose goes in `ALLOWED` in the script, with its reason.
 
 ## Done means checked on a phone and in dark
 
@@ -36,6 +36,21 @@ The unit tests and the build never open a page, and most bugs this site shipped 
 - Run `npm run build` and `node scripts/audit-site.mjs --start --only <the pages you changed>`; it must report nothing.
 - Look at the changed page at 375px and in dark (`npm run screenshot -- --width 375`), not only at desktop width.
 - A bug fixed on one page is looked for on the others: the same block part, the same pattern in other blocks, the same docs demo shape. Fix them in the same change.
+
+## Done also means checked with the keyboard
+
+The layout pass opens a page; the interaction pass (`scripts/interaction-audit.mjs`, part of `npm run audit`) uses it. A change to a page template, the header, the sidebar, a copy or toggle button, a code block or an editor runs `node scripts/audit-site.mjs --start --checks interaction --only <a page of each template it touches>`, and a new template adds one page to `INTERACTION_PAGES`. It holds the site to this:
+
+- Tab and Shift+Tab, at 1280 and 375px: focus never stops under a sticky bar, never on a control at opacity below 0.5, never stays on one control, and each kind of control shows a focus ring in light and in dark.
+- A control that changes its own label (copy, theme) also says it in a `role="status"` line or with `aria-pressed`, and keeps keyboard focus (no `disabled` while busy: use `aria-disabled`).
+- A link that scrolls by script moves focus to its target.
+- A component that keeps Tab (a code editor) names its way out, visibly and in its description.
+- Navigation marks the current page with `aria-current` in every form (wide nav, phone menu, sidebar) and shows it without scrolling the page.
+- State a reader chose on a listing (a filter) is in the URL and survives Back.
+- A page that needs JavaScript for its main content has a `<noscript>` fallback.
+- No console warning or error (a preload counts when the page never uses the file), and no animation that runs forever under reduced motion: an endless `animate-*` in a demo is `motion-safe:animate-*`.
+
+A check asserts what a reader needs (focus visible, below the header, announced), never the current markup. Wait for React to hydrate a control before pressing a key on it (`untilHydrated`), or the test reads the server markup on a busy machine.
 
 ## Stack
 
