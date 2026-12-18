@@ -100,6 +100,12 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
           {importPath}
         </Button>
       )}
+      {/* The button's name stays the code it copies, so the status line tells a screen reader */}
+      {importPath && (
+        <Text srOnly tag="span" role="status">
+          {importStatus === 'copied' ? 'Import copied' : importStatus === 'error' ? 'Copy failed' : ''}
+        </Text>
+      )}
 
       <Row justifyEnd flexWrap>
         {sourceUrl && (

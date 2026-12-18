@@ -76,9 +76,11 @@ export function CodeBlock({
           {fileName && <Text sm fontMono secondary>{fileName}</Text>}
         </Row>
         <Button xs onClick={copyToClipboard} primary={!copied} success={copied}>
-          {copied ? <Check className="size-4"/> : <Copy className="size-4"/>}
+          {copied ? <Check className="size-4" aria-hidden="true"/> : <Copy className="size-4" aria-hidden="true"/>}
           {copied ? "Copied!" : "Copy"}
         </Button>
+        {/* Screen readers do not announce a focused button's new name, so the status line says it */}
+        <Text srOnly tag="span" role="status">{copied ? 'Code copied' : ''}</Text>
       </Stack>
       <Stack xs primary noPadding overflowXAuto hFull>
         <Highlight
