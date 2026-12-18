@@ -37,6 +37,21 @@ The unit tests and the build never open a page, and most bugs this site shipped 
 - Look at the changed page at 375px and in dark (`npm run screenshot -- --width 375`), not only at desktop width.
 - A bug fixed on one page is looked for on the others: the same block part, the same pattern in other blocks, the same docs demo shape. Fix them in the same change.
 
+## Done also means checked with the keyboard
+
+The layout pass opens a page; the interaction pass (`scripts/interaction-audit.mjs`, part of `npm run audit`) uses it. A change to a page template, the header, the sidebar, a copy or toggle button, a code block or an editor runs `node scripts/audit-site.mjs --start --checks interaction --only <a page of each template it touches>`, and a new template adds one page to `INTERACTION_PAGES`. It holds the site to this:
+
+- Tab and Shift+Tab, at 1280 and 375px: focus never stops under a sticky bar, never on a control at opacity below 0.5, never stays on one control, and each kind of control shows a focus ring in light and in dark.
+- A control that changes its own label (copy, theme) also says it in a `role="status"` line or with `aria-pressed`, and keeps keyboard focus (no `disabled` while busy: use `aria-disabled`).
+- A link that scrolls by script moves focus to its target.
+- A component that keeps Tab (a code editor) names its way out, visibly and in its description.
+- Navigation marks the current page with `aria-current` in every form (wide nav, phone menu, sidebar) and shows it without scrolling the page.
+- State a reader chose on a listing (a filter) is in the URL and survives Back.
+- A page that needs JavaScript for its main content has a `<noscript>` fallback.
+- No console warning or error (a preload counts when the page never uses the file), and no animation that runs forever under reduced motion: an endless `animate-*` in a demo is `motion-safe:animate-*`.
+
+A check asserts what a reader needs (focus visible, below the header, announced), never the current markup. Wait for React to hydrate a control before pressing a key on it (`untilHydrated`), or the test reads the server markup on a busy machine.
+
 ## Stack
 
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript 5.9
