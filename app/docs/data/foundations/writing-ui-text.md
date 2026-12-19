@@ -1,8 +1,8 @@
-The words in an interface are part of the component: a button label sets what a click does, an error message decides whether a user recovers, and a tooltip decides whether a hint helps or gets in the way. These rules apply to the text you put inside VaneUI components. Each one is short enough to check in review, and they pair with [accessibility](/docs/foundations/accessibility), because most of them also decide what a screen reader announces.
+The words in an interface are part of the component: a button label sets what a click does, an error message decides whether a user recovers, and a tooltip decides whether a hint helps or gets in the way. The main rule: text says what will happen or what to do, in plain sentence case. These rules apply to the text you put inside VaneUI components. Each is short enough to check in review, and most also decide what a screen reader announces (see [accessibility](/docs/foundations/accessibility)).
 
 ## Sentence case everywhere
 
-**Write buttons, labels, titles, menu items and badges in sentence case.** Capitalize the first word and proper nouns only. Title Case slows reading and makes a label look like a heading, and ALL CAPS is harder to scan and read aloud letter by letter by some screen readers. Reserve `uppercase` for a short eyebrow above a title.
+**Write buttons, labels, titles, menu items and badges in sentence case.** Capitalize the first word and proper nouns only. Title Case slows reading and makes a label look like a heading, and ALL CAPS is harder to scan, and some screen readers read a word typed in capitals as an abbreviation. Reserve `uppercase` for a short eyebrow above a title.
 
 **Do:** sentence case, and `uppercase` only on a short eyebrow.
 
@@ -62,7 +62,7 @@ The words in an interface are part of the component: a button label sets what a 
 
 **Don't:** put the label in the placeholder ("Enter your email"), or report an error as "Invalid input".
 
-## Empty states
+## Empty states name the missing content
 
 **An empty state says what will appear here and how to add the first one.** A blank panel looks broken. One line on what the area holds and one button that creates the first item turns a dead end into the next step.
 

@@ -1,4 +1,4 @@
-Elevation says what sits above what. In VaneUI, depth comes from four layers (flat in the flow, sticky, floating, modal), and each layer has one visual signal: a border, a scroll shadow, a shadow, a scrim. This page lists the surfaces, shadow tokens and defaults behind those layers, and the rules that keep them readable. It supports the principle that content in the page stays flat and shadows belong to what floats (see [principles](/docs/foundations/principles)).
+Elevation says what sits above what. In VaneUI, depth comes from four layers (flat in the flow, sticky, floating, modal), and each layer has one visual signal: a border, a scroll shadow, a shadow, a scrim. The main rule: content in the page stays flat, and shadows belong to what floats (see [principles](/docs/foundations/principles)). This page lists the surfaces, shadow tokens and defaults behind the layers, then the rules that keep them readable.
 
 ## Surfaces and shadow tokens
 
@@ -89,9 +89,9 @@ The `shadow` prop turns the shadow on, `noShadow` turns it off, and `shadowXs` t
 </Card>
 ```
 
-## The four layers
+## The four elevation layers and their signals
 
-Each layer has a fixed signal and a fixed set of components.
+**Each layer has one signal and a fixed set of components.**
 
 | Layer | Components | Signal | Props and tokens |
 |-------|------------|--------|------------------|

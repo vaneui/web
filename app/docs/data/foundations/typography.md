@@ -1,4 +1,4 @@
-Type in VaneUI is set by size props and a small set of weights, never by pixel values. A size prop moves the font size, line height, padding and radius of a component together, so text and the box around it stay in proportion. This page lists the scale, the weights and the rules for using them: hierarchy comes from weight and color before size, and figures line up.
+Type in VaneUI is set by size props and a small set of weights, never by pixel values. A size prop moves the font size, line height, padding and radius of a component together, so text and the box around it stay in proportion. This page lists the scale and the weights. Its main rule: hierarchy comes from weight and color before size.
 
 ## Font stacks
 
@@ -50,7 +50,9 @@ Line height follows size. UI text (14px) has 20px lines, body text at `md` has 2
 
 ## Heading order and levels
 
-**One `PageTitle` (h1) per page, then `SectionTitle` (h2), then `Title` (h3).** Screen reader users move through a page by heading level, so skip no levels. When the visual size and the outline level disagree, set the level with `tag` and keep the look:
+**One `PageTitle` (h1) per page, then `SectionTitle` (h2), then `Title` (h3).**
+
+Screen reader users move through a page by heading level, so skip no levels. When the visual size and the outline level disagree, set the level with `tag` and keep the look:
 
 ```tsx
 <Col>
@@ -61,7 +63,9 @@ Line height follows size. UI text (14px) has 20px lines, body text at `md` has 2
 
 ## Product screens and marketing pages
 
-**App screens keep `md` titles. Marketing pages choose `lg` or `xl`.** A `PageTitle` at `lg` is 48px and at `xl` 60px on desktop, which suits a landing page and crowds a settings screen. Dense screens stay readable when the biggest text on them is 30px.
+**App screens keep `md` titles. Marketing pages choose `lg` or `xl`.**
+
+A `PageTitle` at `lg` is 48px and at `xl` 60px on desktop, which suits a landing page and crowds a settings screen. Dense screens stay readable when the biggest text on them is 30px.
 
 **Do:** set a settings screen header at the default size.
 
@@ -83,7 +87,9 @@ Line height follows size. UI text (14px) has 20px lines, body text at `md` has 2
 
 ## Secondary text instead of smaller text
 
-**Mark supporting text with `secondary`, not with a smaller size.** `secondary` uses the muted text color and keeps the size, so help text stays at a readable 14px or more. `xs` text is already 12px, the smallest step in the scale.
+**Mark supporting text with `secondary`, not with a smaller size.**
+
+`secondary` uses the muted text color and keeps the size, so help text stays at a readable 14px or more. `xs` text is already 12px, the smallest step in the scale.
 
 **Do:** keep the size and change the color.
 
@@ -103,7 +109,7 @@ Line height follows size. UI text (14px) has 20px lines, body text at `md` has 2
 </Col>
 ```
 
-## Weight and title mistakes
+## Semibold titles and regular paragraphs
 
 **Do:** give a section a semibold `Title` and leave the paragraph at regular weight.
 
@@ -125,7 +131,9 @@ Line height follows size. UI text (14px) has 20px lines, body text at `md` has 2
 
 ## Numbers and balanced lines
 
-**Figures that update or sit in columns use `tabularNums`**, so every digit has the same width and columns line up. The prop is inherited, so one `Table tabularNums` reaches every cell, and it works on `Text`, `Title`, `Badge`, `Card` and the layout boxes. `proportionalNums` undoes it below an ancestor that set it.
+**Figures that update or sit in columns use `tabularNums`.**
+
+Every digit then has the same width and columns line up. The prop is inherited, so one `Table tabularNums` reaches every cell, and it works on `Text`, `Title`, `Badge`, `Card` and the layout boxes. `proportionalNums` undoes it below an ancestor that set it.
 
 `textBalance` evens out the lines of a heading or short centered text. `textPretty` keeps a single word off the last line of a paragraph.
 
@@ -138,6 +146,8 @@ Line height follows size. UI text (14px) has 20px lines, body text at `md` has 2
 ```
 
 ## Long text in narrow boxes
+
+**Let a long name shrink and truncate instead of pushing the row wider.**
 
 A flex item does not shrink below its content, so a long name pushes a row wider. `minW0` on the parent lets it shrink, and `truncate` ends the text in an ellipsis. `lineClamp2` to `lineClamp5` on a `ListItem` cut it after that many lines, and `breakAll` breaks a long token such as a URL anywhere.
 

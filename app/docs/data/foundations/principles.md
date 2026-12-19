@@ -1,4 +1,4 @@
-These are the rules the VaneUI defaults encode. A bare `<Button>`, `<Card>` or `<Title>` already follows them, so the quickest way to design well is to use the components as they come and add props only to say something the defaults cannot. Each principle below states a rule, the reason for it, the props that support it and a pair of examples. The pages linked from each section go deeper.
+These are the rules the VaneUI defaults encode. A bare `<Button>`, `<Card>` or `<Title>` already follows them, so use the components as they come and add props only to say something the defaults cannot. Each principle states a rule in bold, the reason for it, the props that support it and a Do/Don't pair. The linked pages go deeper.
 
 ## One focal point per region
 
@@ -113,7 +113,9 @@ A size prop changes four values through one variable set, so the proportions sta
 
 **Color is neutral by default, accent marks the current place and selected state, and a status color appears only for a status, always with a word or icon.**
 
-If every element has a color, color says nothing. `primary`, `secondary` and `tertiary` are neutral grays. `accent` is blue. `success`, `danger`, `warning` and `info` are for state. A reader with color vision loss or a monochrome display must still get the status, so the word does the work and the color supports it. See [Color](/docs/foundations/color).
+If every element has a color, color says nothing. A reader with color vision loss or a monochrome display must still get the status, so the word does the work and the color supports it.
+
+`primary`, `secondary` and `tertiary` are neutral grays. `accent` is blue. `success`, `danger`, `warning` and `info` are for state. See [Color](/docs/foundations/color).
 
 **Do:** a status color with its word.
 
@@ -211,10 +213,9 @@ Controls default to `sm` and titles to `md`, which suits an app. For a page that
 ```
 
 **Don't:** a marketing hero and a dense table on the same scale. Pick the size per page type, not per component.
+## Where each principle is documented in detail
 
-## How the principles map to the Foundations pages
-
-Each principle has a home page where the exact values and props live.
+Each principle has a page that lists the exact values and props.
 
 | Principle | Page |
 |-----------|------|

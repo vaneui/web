@@ -1,4 +1,4 @@
-VaneUI color is neutral by default. Most of a screen is gray text on a white or near-black surface, one accent marks state, and the status colors appear only when something has a status. Each color role is a token, so the same component reads correctly in light and dark mode. This page covers the roles, the variants, the tokens behind them and the rules for using them.
+VaneUI color is neutral by default: gray text on a white or near-black surface, one accent for state, and status colors only when something has a status. Each color role is a token, so the same component reads correctly in light and dark mode. This page covers the eight appearances, the three variants, the tokens behind them and five rules for using color.
 
 ## The eight appearances and what each is for
 
@@ -50,7 +50,9 @@ The three neutrals have no hue, so a screen built from them has no color until y
 
 ## Status needs a word or an icon
 
-**Never show status by color alone.** A reader with color vision loss, a monochrome display or a screen reader gets nothing from a red dot.
+**Never show status by color alone.**
+
+A reader with color vision loss, a monochrome display or a screen reader gets nothing from a red dot. Pair every status color (`success`, `warning`, `danger`) with a word or an icon.
 
 **Do:** a status color together with its word.
 
@@ -66,7 +68,11 @@ The three neutrals have no hue, so a screen built from them has no color until y
 
 ## One accent per screen
 
-**Use `accent` for the current place and for checked or selected state, and keep it to one meaning.** The `indicatorStart` or `indicatorBottom` mark of an active `NavLink`, a checked `Checkbox`, `Radio` or `Switch`, and the focus ring of the neutral appearances all use the accent blue, so the eye learns that blue means "here" or "on". A second brand color competes with it. For a different blue, set a seed color (below) instead of adding an appearance.
+**Use `accent` for the current place and for checked or selected state, and keep it to one meaning.**
+
+The `indicatorStart` or `indicatorBottom` mark of an active `NavLink`, a checked `Checkbox`, `Radio` or `Switch`, and the focus ring of the neutral appearances all use the accent blue, so the eye learns that blue means "here" or "on". A second brand color competes with it.
+
+For a different blue, set a seed color (see "Seed colors for a brand color") instead of adding an appearance.
 
 ## Tokens behind each role
 
@@ -98,7 +104,7 @@ The neutral appearances use the accent blue for focus, so focus reads as state. 
 
 ## What the defaults guarantee
 
-- **Text reaches 4.5:1** against its surface, for every appearance and variant that shows text, on the light page, the dark page and a dark Card. The contrast end-to-end sweep in the library asserts this.
+- **Text reaches 4.5:1** against its surface, for every appearance and variant that shows text, on the light page, the dark page and a dark Card. The library's end-to-end contrast sweep asserts this.
 - **Checkbox, Radio and Switch edges reach 3:1** against the page and a raised Card (WCAG 1.4.11), because the edge is all that shows the control.
 - **Focus indicators reach 3:1** against the page. In dark mode the focus tokens are 400-level colors, 6.8:1 or higher on the neutral-950 page.
 - **Text fields use a lighter hairline** (`--color-border-form`). Their label, placeholder and size identify them, and a focused field adds a line and a 3px halo.
@@ -112,7 +118,9 @@ Each scheme token is a `light-dark()` pair, declared on every `data-theme` eleme
 
 ## Seed colors for a brand color
 
-**To use your brand color, set a seed, not a hex value in `className`.** One seed derives the whole palette of an appearance in both schemes: the filled background is the seed, and the text, tints, hover steps, border and focus ring keep its hue.
+**To use your brand color, set a seed, not a hex value in `className`.**
+
+One seed derives the whole palette of an appearance in both schemes: the filled background is the seed, and the text, tints, hover steps, border and focus ring keep its hue.
 
 ```css
 :root { --seed-accent: #7c3aed; }
@@ -141,7 +149,7 @@ On a filled Card, Section or Alert, the fill decides the color of whatever has n
 
 Inside the Card, the ghost Cancel button takes the fill's text color, so its own appearance does not show. For a colored action on a fill, use an outline or filled Button, which keeps its colors.
 
-## Rules for using color
+## Five rules for using color on a screen
 
 1. **One accent per screen,** with one meaning.
 2. **Never color alone for status.** Add a word or an icon.

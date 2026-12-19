@@ -1,6 +1,6 @@
-Space in VaneUI comes from one base unit and the size prop. `--spacing` is 0.25rem (4px), and gap, padding, margin and radius are multiples of it that grow with `xs`, `sm`, `md`, `lg` and `xl`. Layout components already space their children, so a screen rarely needs a spacing class. This page lists the steps, the defaults that apply them and the rules for grouping, stacking and adapting to narrow screens.
+Space in VaneUI comes from one base unit and the size prop. `--spacing` is 0.25rem (4px), and gap, padding, margin and radius are multiples of it that grow with `xs`, `sm`, `md`, `lg` and `xl`. Layout components already space their children, so a screen rarely needs a spacing class. This page lists the steps and the defaults that apply them, then gives the rules for grouping, stacking and adapting to narrow screens.
 
-## The spacing steps
+## Spacing steps by size
 
 Layout components (`Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`) space their children on larger steps than the gap inside a control, such as the space between a `Button`'s icon and its label.
 
@@ -36,7 +36,7 @@ Padded surfaces step down on smaller screens without a prop. At `md`, a `Card` p
 
 ## Defaults that already space
 
-`Row`, `Col`, `Stack`, `Card` and the grids have a gap. `Row` and `Col` have no padding and no border, so they add nothing around their children. `Stack`, `Card` and `Section` pad. Because of that, writing `gap` on any of them, `padding` on `Stack`, `Card` or `Section`, or `column` on `Col`, `Stack` or `Card` repeats a default.
+`Row`, `Col`, `Stack`, `Card` and the grids have a gap. `Row` and `Col` have no padding and no border, so they add nothing around their children. `Stack`, `Card` and `Section` pad. Writing `gap` on any of them, `padding` on `Stack`, `Card` or `Section`, or `column` on `Col`, `Stack` or `Card` repeats a default.
 
 **Group with space, separate with lines, raise with surfaces.** A smaller gap says "these belong together", a `Divider` or `divided` says "this is the next item", and a `Card` says "this is a unit of its own".
 
@@ -92,9 +92,9 @@ The parts of a Card or Modal (`CardHeader`, `CardBody`, `CardFooter`, and the Mo
 </Card>
 ```
 
-## Breakpoints
+## Breakpoint props and the widths they apply below
 
-VaneUI is desktop-first. Props apply below a width, and the boundary pixel belongs to the larger tier: at exactly 768px the mobile props are off.
+**Design for desktop, then adapt downward.** VaneUI is desktop-first: props apply below a width, and the boundary pixel belongs to the larger tier, so at exactly 768px the mobile props are off.
 
 | Breakpoint | Applies below | Props |
 |------------|---------------|-------|
@@ -146,9 +146,9 @@ A flex item does not shrink below its content, so add `minW0` to the `Col` or `C
 </Row>
 ```
 
-## Navigation lists
+## Spacing a column of NavLinks
 
-`NavLink` carries its own padding, so a column of links uses `noGap` and the links touch:
+**Use `noGap` on a column of `NavLink`s.** Each link carries its own padding, so a gap would double the space between them:
 
 ```tsx
 <Col noGap>

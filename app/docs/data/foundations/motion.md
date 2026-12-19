@@ -1,4 +1,4 @@
-Motion in VaneUI explains where something came from or went: a color that eases on hover, a pill that slides to the next link, a panel that opens. It runs on two tokens, a short duration and an ease-out curve, and every moving part honors `prefers-reduced-motion`. This page lists what moves by default, what each effect does for users who ask for less motion, and the rules for adding your own animation. See [principles](/docs/foundations/principles) for how motion fits the rest of the system.
+Motion in VaneUI explains where something came from or went: a color that eases on hover, a pill that slides to the next link, a panel that opens. It runs on two tokens, a short duration and an ease-out curve, and every moving part honors `prefers-reduced-motion`. The main rule: animate only to explain a change. This page lists what moves by default and what each effect does under reduced motion, then gives the rules for your own animation. See [principles](/docs/foundations/principles) for how motion fits the rest of the system.
 
 ## The two motion tokens
 
@@ -78,7 +78,7 @@ Four props tie an effect to scroll position instead of time, with no script. The
 
 `scrollProgress` renders `aria-hidden` with no role or value, so it is decoration. Do not use it as the only way to show progress through a form or a task.
 
-## Reduced motion
+## Reduced motion behavior of each effect
 
 **Under `prefers-reduced-motion: reduce`, every time-based VaneUI effect either stops or collapses to an instant change.** The library handles it, so you add no code for the components above.
 

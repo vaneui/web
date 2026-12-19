@@ -1,4 +1,4 @@
-Shape is the corner radius of a component, set by one of four props: `squircle`, `rounded`, `pill` and `sharp`. Each component has a default that matches its job, and the radius grows with the size prop. Pick one shape family for a product and let the defaults carry it, because corners are noticed in the mix before they are noticed alone.
+Shape is the corner radius of a component, set by one of four props: `squircle`, `rounded`, `pill` and `sharp`. Each component has a default that matches its job, and the radius grows with the size prop. The main rule: pick one shape family for a product and let the defaults carry it, because mixed corners are noticed before any single corner is.
 
 ## The four shapes
 
@@ -64,7 +64,7 @@ When a product wants rounder or squarer controls everywhere, set the shape once 
 
 ## Pill for status and people, sharp for structure
 
-Use `pill` for things that read as a tag or a person: `Badge`, `Avatar`, a toggle. Use `sharp` for page structure and anything that touches the screen edge, such as a sticky header `Row`, a sidebar or a full-width banner. A rounded corner against the viewport edge leaves a gap and looks unfinished.
+**Use `pill` for things that read as a tag or a person, and `sharp` for page structure.** `Badge`, `Avatar` and a toggle take `pill`. A sticky header `Row`, a sidebar or a full-width banner takes `sharp`, because a rounded corner against the viewport edge leaves a gap and looks unfinished.
 
 ```tsx
 <Row>
@@ -73,7 +73,7 @@ Use `pill` for things that read as a tag or a person: `Badge`, `Avatar`, a toggl
 </Row>
 ```
 
-## Concentric corners
+## Concentric corners on nested surfaces
 
 **An inner corner equals the outer radius minus the distance between them.** A box inside a padded Card with the same radius as the Card pinches at the corners, because the curves are not parallel. VaneUI computes the inner radius for you where it nests parts: a `SegmentedControl` segment uses the control's radius minus its padding, a Menu item uses the popup's radius minus the popup padding and border, and an `Img` that opens a Card built from parts takes the Card's corner on that edge.
 

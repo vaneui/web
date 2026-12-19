@@ -1,4 +1,4 @@
-VaneUI components handle the parts of accessibility that live in a component: focus indication, contrast of the default tokens, keyboard behavior, native elements and live regions. They cannot handle the parts that depend on your content: what a control is called, which heading comes first, whether a link says where it goes. This page lists both halves, so you know what to leave alone and what to check on every screen. It targets WCAG 2.2 level AA.
+VaneUI components handle the parts of accessibility that live in a component: focus indication, contrast of the default tokens, keyboard behavior, native elements and live regions. They cannot handle what depends on your content: what a control is called, which heading comes first, whether a link says where it goes. This page lists both halves, so you know what to leave alone and what to check on every screen. It targets WCAG 2.2 level AA.
 
 ## What VaneUI does for you
 
@@ -67,13 +67,13 @@ VaneUI components handle the parts of accessibility that live in a component: fo
 
 **Describe images, or say they are decoration.** Give `Img` and `Avatar` an `alt` or `name`. Use `alt=""` when the image repeats nearby text.
 
-**Keep one `PageTitle` (the `<h1>`) per page and headings in order.** Go `PageTitle`, `SectionTitle`, `Title` without skipping a level to change the look. Change the size with a size prop and keep the level. See [Typography](/docs/foundations/typography).
+**Keep one `PageTitle` (the `<h1>`) per page and headings in order.** Go `PageTitle`, `SectionTitle`, `Title` without skipping a level. To change the look, change the size with a size prop and keep the level. See [Typography](/docs/foundations/typography).
 
 **Write link text that names the destination.** "Read the billing guide" works out of context. "Click here" does not. See [Writing UI text](/docs/foundations/writing-ui-text).
 
 **Never show status by color alone.** A `Badge danger dot` with no text is invisible to a screen reader unless it has an `aria-label`. Prefer a visible word.
 
-**Check with the keyboard and at 200% zoom.** Press Tab through the screen: focus should move in reading order, never disappear and never get trapped outside a dialog. Zoom to 200% and at 320px wide: nothing should scroll sideways or overlap.
+**Check with the keyboard and at 200% zoom.** Press Tab through the screen: focus moves in reading order, never disappears and never gets trapped outside a dialog. At 200% zoom and at 320px wide, nothing scrolls sideways or overlaps.
 
 ## Checklist by component
 
