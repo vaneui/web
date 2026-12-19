@@ -187,4 +187,4 @@ Forward the ref to the component's DOM element and spread the rest of its props 
 
 ### Can a Tooltip contain a link or a button?
 
-No. The hint closes when focus leaves the trigger, and it renders at the end of `<body>`, so a keyboard user can never reach a control inside it, and a screen reader reads its text as the description of the trigger. Put interactive content in a Popup that opens on click through `PopupTrigger`, which moves focus into it.
+Avoid it. A screen reader reads the hint's text as the description of the trigger, and it closes on `Escape` and when focus leaves. From `@vaneui/ui` 1.14.0 the hint's content comes right after its trigger in the Tab order, so `Tab` from the trigger reaches a link inside it; before 1.14.0 a keyboard user could never reach a control inside it. Put interactive content in a Popup that opens on click through `PopupTrigger`, which moves focus into it.

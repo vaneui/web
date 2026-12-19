@@ -87,7 +87,7 @@ Text defaults to the `inheritAppearance` appearance: it picks up its color from 
 </Row>
 ```
 
-An explicit appearance stops inheriting, so it has to read on the surface it lands on. Inside a filled Card, `<Text danger>` resolves to the outline danger colour, which is close in weight to the filled surface behind it.
+Off a fill, an explicit appearance stops inheriting, so it has to read on the surface it lands on. From `@vaneui/ui` 1.14.0, inside a filled Card, Section or Alert, `<Text danger>` takes the fill's text colour whatever its appearance, because Text paints no surface of its own. An outline Card or Alert inside the fill starts over, so the text in it keeps its own colour. A third nested fill does not hand its colour on.
 
 ## Font weights
 
@@ -142,11 +142,11 @@ Use `uppercase`, `lowercase`, `capitalize`.
 
 ## Text alignment
 
-Align text with `textLeft` (default), `textCenter`, `textRight`, `textJustify`. Text defaults to `wFit`, so set `wFull` to see alignment effects across the container.
+Align text with `textStart` (default), `textCenter`, `textRight`, `textJustify`. From `@vaneui/ui` 1.14.0, `textStart` is the left in left-to-right pages and the right under `dir="rtl"`, while `textLeft` always means the physical left. Text defaults to `wFit`, so set `wFull` to see alignment effects across the container.
 
 ```tsx demo
 <Col>
-  <Text wFull>Left aligned (default)</Text>
+  <Text wFull>Start aligned (default)</Text>
   <Text wFull textCenter>Center aligned</Text>
   <Text wFull textRight>Right aligned</Text>
   <Text wFull textJustify>Justified text spreads to fill the line, distributing extra space between words across the full container width.</Text>

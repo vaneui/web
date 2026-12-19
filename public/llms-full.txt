@@ -1813,7 +1813,7 @@ NavLink is one entry in a sidebar or a tab bar and points at one destination. Fo
 
 ## Basic usage
 
-NavLink renders as an `<a>` when `href` is provided. Defaults to `sm` size, `primary` appearance, `outline` variant, `wFull` and `textLeft` layout, ideal for stacking inside a sidebar `Col`.
+NavLink renders as an `<a>` when `href` is provided. Defaults to `sm` size, `primary` appearance, `outline` variant, `wFull` and `textStart` layout (from `@vaneui/ui` 1.14.0; start is the left in left-to-right pages and the right under `dir="rtl"`), ideal for stacking inside a sidebar `Col`.
 
 ```tsx demo
 <Col className="w-64 max-w-full">
@@ -5440,7 +5440,7 @@ Use appearances to indicate field status: `danger` for errors, `success` for val
 
 ### Which controls take their size from a Label?
 
-`Input`, `Textarea`, `Select`, `Checkbox`, `Radio` and `Switch` inside a Label take the Label's size, which is `sm` unless you set another. A size prop on the control still wins. Other children, such as a `Text` hint or a `Button`, keep their own sizes. A [Field](/docs/form-components/field#sizes) passes its size to the control inside it in the same way.
+`Input`, `Textarea`, `Select`, `Checkbox`, `Radio` and `Switch` inside a Label take the Label's size, which is `sm` unless you set another. From `@vaneui/ui` 1.14.0 the order is, strongest first: the control's own size prop, a size chosen on the Label (its prop, or a ThemeProvider default for the Label), the ThemeProvider default for the control, the Label's built-in `sm`, and the control's built-in size. So `themeDefaults={{ checkbox: { input: { lg: true } } }}` makes a Checkbox in a plain Label large, and `<Label xs>` still makes it small. Other children, such as a `Text` hint or a `Button`, keep their own sizes. A [Field](/docs/form-components/field#sizes) passes its size to the control inside it in the same way.
 
 ### How do I label a group of checkboxes?
 
@@ -5643,7 +5643,7 @@ State set on the Field reaches every radio in the group, whether the group is a 
 
 ## Sizes
 
-Field's size sets the whole block: the label and the control both take it, and the label, help and error text match the control's text at every size (12px at `xs`, 14px from `sm` to `lg`, 16px at `xl`), so a larger Field grows taller, not louder. The help and error text are in the secondary color, with 8px between the label and the control at the default `sm`. You set it once, and an explicit size on the control still wins.
+Field's size sets the whole block: the label and the control both take it, and the label, help and error text match the control's text at every size (12px at `xs`, 14px from `sm` to `lg`, 16px at `xl`), so a larger Field grows taller, not louder. The help and error text are in the secondary color, with 8px between the label and the control at the default `sm`. You set it once. From `@vaneui/ui` 1.14.0 the order is, strongest first: the control's own size prop, a size chosen on the Field (its prop, or a ThemeProvider default for the Field), the ThemeProvider default for the control, the Field's built-in `sm`, and the control's built-in size.
 
 ```tsx demo
 <Col>
@@ -6820,7 +6820,7 @@ Text defaults to the `inheritAppearance` appearance: it picks up its color from 
 </Row>
 ```
 
-An explicit appearance stops inheriting, so it has to read on the surface it lands on. Inside a filled Card, `<Text danger>` resolves to the outline danger colour, which is close in weight to the filled surface behind it.
+Off a fill, an explicit appearance stops inheriting, so it has to read on the surface it lands on. From `@vaneui/ui` 1.14.0, inside a filled Card, Section or Alert, `<Text danger>` takes the fill's text colour whatever its appearance, because Text paints no surface of its own. An outline Card or Alert inside the fill starts over, so the text in it keeps its own colour. A third nested fill does not hand its colour on.
 
 ## Font weights
 
@@ -6875,11 +6875,11 @@ Use `uppercase`, `lowercase`, `capitalize`.
 
 ## Text alignment
 
-Align text with `textLeft` (default), `textCenter`, `textRight`, `textJustify`. Text defaults to `wFit`, so set `wFull` to see alignment effects across the container.
+Align text with `textStart` (default), `textCenter`, `textRight`, `textJustify`. From `@vaneui/ui` 1.14.0, `textStart` is the left in left-to-right pages and the right under `dir="rtl"`, while `textLeft` always means the physical left. Text defaults to `wFit`, so set `wFull` to see alignment effects across the container.
 
 ```tsx demo
 <Col>
-  <Text wFull>Left aligned (default)</Text>
+  <Text wFull>Start aligned (default)</Text>
   <Text wFull textCenter>Center aligned</Text>
   <Text wFull textRight>Right aligned</Text>
   <Text wFull textJustify>Justified text spreads to fill the line, distributing extra space between words across the full container width.</Text>
@@ -11558,7 +11558,7 @@ A size on a `Th`, `Td`, or `Tr` overrides the table for that cell or row. Here a
 
 ## Column alignment
 
-Set `textLeft` (default), `textCenter`, or `textRight` per cell. Right-align numeric columns so the digits line up.
+Set `textStart` (default from `@vaneui/ui` 1.14.0, the left in left-to-right pages), `textCenter`, or `textRight` per cell. Right-align numeric columns so the digits line up.
 
 ```tsx demo
 <Table>
@@ -12575,9 +12575,9 @@ return (
 
 ## Frequently asked questions
 
-### Why does my Modal ignore the `data-theme` of a wrapper?
+### Why does my Modal not pick up a token I set on a wrapper?
 
-Modal renders through a portal at the end of `<body>`, outside the wrapper, so it resolves the theme set on `<html>` or `<body>` instead. Put `data-theme="dark"` on `<html>` for a dark page, as described under [Overlays follow the page theme](/docs/customization/dark-mode#overlays-follow-the-page-theme). The same holds for `Popup`, `Menu` and `Tooltip`, which render through a portal too.
+Modal renders through a portal at the end of `<body>`, outside the wrapper. From `@vaneui/ui` 1.14.0 it takes the direction, `lang`, `data-theme`, seed colors, corner scales and font stacks of the place it was rendered in, as described under [Overlays take the theme of where they open](/docs/customization/dark-mode#overlays-take-the-theme-of-where-they-open). Other tokens re-declared under a class of your own stay behind: declare them on a `data-theme` selector or on `:root`, or use `portal={false}`. Before 1.14.0, put `data-theme="dark"` on `<html>`. The same holds for `Popup`, `Menu` and `Tooltip`, which render through a portal too.
 
 ### How do I make a Modal wider than `xl`?
 
@@ -12950,11 +12950,11 @@ return (
 
 ### Does focus move into a Popup when it opens?
 
-Only when you ask for it. `PopupTrigger` in click mode moves focus to the first focusable element inside, but a Popup used on its own leaves focus on its trigger unless you set `autoFocus`. The Popup renders at the end of `<body>`, so `Tab` from the trigger does not reach it otherwise. `modal` also traps `Tab` inside the Popup, returns focus on close and sets `aria-modal`.
+Only when you ask for it. `PopupTrigger` in click mode moves focus to the first focusable element inside, but a Popup used on its own leaves focus on its trigger unless you set `autoFocus`. From `@vaneui/ui` 1.14.0 an open Popup's content comes right after its trigger in the Tab order, although it renders at the end of `<body>`: `Tab` from the trigger goes into it, and `Tab` from its last control goes on to the control after the trigger. `modal` also traps `Tab` inside the Popup, returns focus on close and sets `aria-modal`.
 
 ### Why don't the styles of the surrounding element reach my Popup?
 
-The Popup renders through a portal at the end of `<body>`, so a selector such as `.sidebar .vane-popup`, the color or font a parent sets, and the `data-theme` of a wrapper do not apply to it. Style it with its own props and `className`. `portal={false}` renders it in place. From 1.8.6 an open Popup sits in the top layer, so an ancestor with `overflow: hidden` or a `transform` no longer clips it. Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) still treat an ancestor with a `transform` or `filter` as its containing block, which can shift or clip it.
+The Popup renders through a portal at the end of `<body>`, so a selector such as `.sidebar .vane-popup`, the color or font a parent sets, and tokens re-declared on a wrapper under a class of your own do not apply to it. From `@vaneui/ui` 1.14.0 it does take from its anchor the direction, `lang`, `data-theme`, seed colors, the corner scales and font stacks where they differ from `<body>`. Style it with its own props and `className`. `portal={false}` renders it in place. From 1.8.6 an open Popup sits in the top layer, so an ancestor with `overflow: hidden` or a `transform` no longer clips it. Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) still treat an ancestor with a `transform` or `filter` as its containing block, which can shift or clip it.
 
 ### How do I close a PopupTrigger popup from a button inside it?
 
@@ -12994,7 +12994,7 @@ Menu holds actions that apply to one object or view, such as edit, duplicate or 
 
 ## Basic usage
 
-A dropdown menu triggered by a button. Pass the trigger as a React element via the `trigger` prop; children are the menu contents. Includes full keyboard navigation (Arrow keys, Enter, Escape, Tab) and focus management with a keyboard-visible outline on each item. Focus returns to the trigger when the menu closes. Escape closes only the topmost layer: a submenu before its parent menu, and a menu inside a `Modal` before the dialog. Moving the pointer to another item closes a submenu that is open.
+A dropdown menu triggered by a button. Pass the trigger as a React element via the `trigger` prop; children are the menu contents. Includes full keyboard navigation (Arrow keys, Enter, Escape, Tab) and focus management with a keyboard-visible outline on each item. Focus returns to the trigger when the menu closes, only if it was in the menu (from `@vaneui/ui` 1.14.0). `Tab` and `Shift+Tab` close an open menu and move focus to the control after the trigger (or the one before it), from a submenu too. Escape closes only the topmost layer: a submenu before its parent menu, and a menu inside a `Modal` before the dialog. Moving the pointer to another item closes a submenu that is open.
 
 The popup takes its accessible name from the trigger through `aria-labelledby`, and a trigger without an `id` gets a generated one. An `aria-label` or `aria-labelledby` you set on the menu is kept. The item focused last is the menu's one tab stop, and hovering an item focuses it. These need `@vaneui/ui` 1.6.0 or later.
 
@@ -13241,7 +13241,7 @@ A menu that is taller than the space on screen scrolls inside its popup. Add `cl
 
 From 1.8.6 a menu taller than the room on both sides of its trigger takes the roomier side and scrolls inside itself, placed by the browser, the same as any [Popup](/docs/overlay-components/popup#popups-taller-than-the-room). The `--popup-scroll-max-height` variable earlier releases wrote is gone. Browsers without anchor positioning (before Safari 26 and Firefox 147) get a small script that places the menu on open, on scroll and resize, and when it changes size. Menu dropdowns fade their scrolling edges by default (`scrollFade`, 1.8.6 or later, in browsers with scroll-driven animations).
 
-From `@vaneui/ui` 1.13.0 a Menu keeps the width of its longest item, up to half the screen, and opens past the other edge of its trigger, or above it, when the room on its own side is narrower or shorter. That needs `calc-size()` (Chrome 129); in other browsers the menu shrinks into the room.
+From `@vaneui/ui` 1.13.0 a Menu keeps the width of its longest item, up to half the screen, and opens past the other edge of its trigger, or above it, when the room on its own side is narrower or shorter. That needs `calc-size()` (Chrome 129); in other browsers the menu keeps at least the size's minimum width (`--popup-min-w`, 8rem at `md`) and opens past the other edge of its trigger when its own side is narrower.
 
 ```tsx demo
 <Menu clampHeight trigger={<Button>City</Button>}>
@@ -13284,7 +13284,7 @@ Menu supports additional configuration for fine-tuning behavior:
 
 ### How do I add a submenu?
 
-Nest a `Menu` inside a Menu and give it a `MenuItem` as its `trigger`, as in `<Menu trigger={<MenuItem>Share</MenuItem>}>`. The submenu opens on hover, on click and with `ArrowRight`, and `ArrowLeft` or `Escape` closes only that level. It opens to the right of its item and flips when there is no room, and picking an item in it closes every level.
+Nest a `Menu` inside a Menu and give it a `MenuItem` as its `trigger`, as in `<Menu trigger={<MenuItem>Share</MenuItem>}>`. The submenu opens on hover, on click and with `ArrowRight`, and `ArrowLeft` or `Escape` closes only that level. It opens on the inline end of its item (the right) and flips when there is no room. On a right-to-left page, from `@vaneui/ui` 1.14.0, it opens on the left, `ArrowLeft` opens it and `ArrowRight` closes it. A `place*` prop on the submenu still wins. Picking an item in it closes every level.
 
 ### Why doesn't my own trigger component open the Menu?
 
@@ -13550,7 +13550,7 @@ Forward the ref to the component's DOM element and spread the rest of its props 
 
 ### Can a Tooltip contain a link or a button?
 
-No. The hint closes when focus leaves the trigger, and it renders at the end of `<body>`, so a keyboard user can never reach a control inside it, and a screen reader reads its text as the description of the trigger. Put interactive content in a Popup that opens on click through `PopupTrigger`, which moves focus into it.
+Avoid it. A screen reader reads the hint's text as the description of the trigger, and it closes on `Escape` and when focus leaves. From `@vaneui/ui` 1.14.0 the hint's content comes right after its trigger in the Tab order, so `Tab` from the trigger reaches a link inside it; before 1.14.0 a keyboard user could never reach a control inside it. Put interactive content in a Popup that opens on click through `PopupTrigger`, which moves focus into it.
 
 ## Props
 
@@ -13749,8 +13749,7 @@ A function with [direct access to the full theme](/docs/customization/theme-and-
   // Modify defaults
   theme.button.main.defaults = {
     ...theme.button.main.defaults,
-    fontMedium: false, // clear the built-in weight, or it wins over fontBold
-    fontBold: true,
+    fontBold: true, // wins over the built-in fontMedium (from 1.14.0)
   };
 
   return theme;
@@ -13952,8 +13951,7 @@ A function with [direct access to the full theme](/docs/customization/theme-and-
   // Modify default props
   theme.button.main.defaults = {
     ...theme.button.main.defaults,
-    fontMedium: false, // clear the built-in weight, or it wins over fontBold
-    fontBold: true,
+    fontBold: true, // wins over the built-in fontMedium (from 1.14.0)
   };
 
   return theme;
@@ -14566,8 +14564,8 @@ VaneUI components come with sensible built-in defaults. Only set defaults that d
 - **Alert**: `md`, `primary` (a neutral strip), `outline`, `squircle`
 - **Table**: `sm`, `primary`, `outline`
 - **Link**: `md`, `underline`, `fontSans`, `cursorPointer`, `inheritSize`, `wFit`, `focusVisible` (link color by default; no appearance or variant default)
-- **NavLink**: `sm`, `primary`, `outline`, `squircle`, `wFull`, `textLeft`, `focusVisible`
-- **MenuItem**: `sm`, `primary`, `outline`, `squircle`, `wFull`, `textLeft`, `focusVisible`
+- **NavLink**: `sm`, `primary`, `outline`, `squircle`, `wFull`, `textStart`, `focusVisible`
+- **MenuItem**: `sm`, `primary`, `outline`, `squircle`, `wFull`, `textStart`, `focusVisible`
 - **Typography** (`Text`, `Title`, `SectionTitle`, `PageTitle`, `Blockquote`): `md`, `inheritAppearance` (not `primary`), `outline`
 - **Icon**: `md`, `inlineFlex`, `itemsCenter`, `justifyCenter`, `outline`, `squircle`, `noPadding`, `noBorder`, `noInsetRing`, `noShadow`, `noShrink`, `noTransition`, `wFit`
 - **Modal** content: `md`, `wFull`, `flex`, `column`, `squircle`, `shadow`, `primary`, `outline`
@@ -15178,9 +15176,9 @@ In the dark scheme a primary [Card](/docs/layout-components/card), [Modal](/docs
 
 The demo renders the same in both site themes: the outer wrapper is always dark and the inner one always light. On `<html>` itself, `data-theme="light"` changes nothing, since the light rule skips the root element. Token customizations for the light page keep working when a theme toggle sets `data-theme="light"` on `<html>`.
 
-## Overlays follow the page theme
+## Overlays take the theme of where they open
 
-[Modal](/docs/overlay-components/modal), `Popup`, and `Overlay` render through a portal at the end of `<body>`, so they resolve the theme set on `<html>` or `<body>`, not the theme of an inner wrapper. Subtree theming covers in-flow content. For overlays, `<html data-theme="dark">` is the primary supported mode.
+[Modal](/docs/overlay-components/modal), `Popup`, and `Overlay` render through a portal at the end of `<body>`. From `@vaneui/ui` 1.14.0, when they open they take from the place they were opened from (a Popup's anchor, the spot a Modal or Overlay is rendered in) what differs from `<body>`: the direction, `lang`, `data-theme`, the seed colors, the corner scales and the font stacks. A dialog opened from inside a `data-theme="dark"` wrapper is dark, and the overlay's own props win. Other tokens re-declared on a wrapper under a class of your own stay behind: declare them on a `data-theme` selector or on `:root`, or render the overlay in place with `portal={false}`. Before 1.14.0, overlays resolved only the theme set on `<html>` or `<body>`.
 
 ## Changing a color in both schemes
 
@@ -15474,7 +15472,7 @@ Source: https://vaneui.com/docs/customization/variant-inheritance
 
 Import: `import { Badge, Card, Code, Link, Stack, Text, ThemeProvider, Title } from "@vaneui/ui"`
 
-VaneUI has two color behaviors. Components with their own appearance (Button, Card, Badge, and most others) emit `data-appearance`/`data-variant` and paint their own colors regardless of context. Inherit-mode components (the typography components, plus Icon) emit nothing and read their colors from the nearest ancestor through native [CSS custom-property cascade](/docs/customization/css-variables). This page explains the split, how the cascade works, and how to control it.
+VaneUI has two color behaviors. Components with their own appearance (Button, Card, Badge, and most others) emit `data-appearance`/`data-variant` and paint their own colors, except that on a filled surface whatever paints no surface of its own takes the fill's text color. Inherit-mode components (the typography components, plus Icon) emit nothing and read their colors from the nearest ancestor through native [CSS custom-property cascade](/docs/customization/css-variables). This page explains the split, how the cascade works, and how to control it.
 
 ## How variants and appearances cascade through nesting
 
@@ -15496,11 +15494,13 @@ VaneUI's color system has three layers:
 
 ### Components that paint their own colors
 
-Every component with a concrete appearance default emits `data-appearance` and `data-variant`, so its own CSS rule fires and it keeps its colors regardless of the surrounding context:
+Every component with a concrete appearance default emits `data-appearance` and `data-variant`, so its own CSS rule fires. Where it paints a surface of its own, it keeps its colors on a page, a tinted Card and a filled one alike:
 
 **Button, Card, Badge, Chip, Code, Kbd, Mark, Input, Checkbox, IconButton, NavLink** (and any component you give an explicit appearance).
 
-A default `<Button>` inside a `<Card filled primary>` renders in its own primary-outline palette (dark text on white), not the Card's white-on-dark. A `<Mark>` inside a `<Card filled danger>` stays warning-yellow, and a `<Badge>` keeps its secondary colors. These components do not inherit color; set an explicit appearance to change them.
+A default `<Button>` inside a `<Card filled primary>` renders in its own primary-outline palette (dark text on white), not the Card's white-on-dark. A `<Mark>` inside a `<Card filled danger>` stays warning-yellow, and a `<Badge>` keeps its secondary colors. An outline or filled Button, IconButton, Badge, Chip, Code, Kbd, Mark, Avatar, field or SegmentedControl, a filled NavLink or MenuItem while it is current, selected or open, and the box of a checked toggle keep their colors this way. Set an explicit appearance to change them.
+
+From `@vaneui/ui` 1.14.0, a component that paints no surface of its own takes the fill's text color inside a filled Card, Section or Alert, whatever its appearance. That covers the typography, Link, Label, List, ListItem, Blockquote, Breadcrumb, MenuLabel, a Table that is not filled, any `ghost` component but a toggle, and an outline NavLink or MenuItem. So `<Button ghost danger>` looks like `<Button ghost>` on a fill. An outline Card or Alert inside the fill starts over with its own colors, and a third nested fill does not hand its color on.
 
 ### Components that inherit
 
@@ -15511,20 +15511,20 @@ Two kinds of components emit no `data-appearance`, so they read colors from the 
 
 ## Explicit props always win
 
-When you explicitly set an appearance or variant on a component, VaneUI emits data attributes and the component's own CSS rule fires, overriding any inherited values:
+When you explicitly set an appearance or variant on a component, VaneUI emits data attributes and the component's own CSS rule fires, overriding any inherited values. That holds on the page and on a tinted surface such as the info Card below; on a filled surface, a component that paints no surface of its own takes the fill's text color instead:
 
 ```tsx demo
 <Card info>
   {/* Inherits from Card: the info text color on its tint */}
   <Text>I'm blue, like the Card</Text>
 
-  {/* Explicit appearance: own CSS rule fires, ignoring the Card */}
+  {/* Explicit appearance: own CSS rule fires, ignoring this tinted Card */}
   <Text warning>I'm amber</Text>
   <Text success>I'm green</Text>
 </Card>
 ```
 
-An explicit appearance opts out of inheritance completely, so pick one that reads on the surface you are on. The status text colors suit the page and tinted surfaces such as the info Card above; on a `filled primary` Card, `warning` and `success` text fall below 4.5:1, and `<Text primary outline>` resolves to the surface's own dark colour and disappears into it.
+Off a fill, an explicit appearance opts out of inheritance, so pick one that reads on the surface you are on. The status text colors suit the page and tinted surfaces such as the info Card above. From `@vaneui/ui` 1.14.0, on a `filled primary` Card, `<Text warning>`, `<Text success>` and `<Text primary outline>` all take the Card's text color, so they stay readable but no longer show their appearance. For a colored message on a fill, use a component with a surface of its own, such as a Badge or an outline Button, or set the appearance of what sits in a third nested fill yourself, since it does not take the fill's color.
 
 ## Nested layouts
 
@@ -15777,9 +15777,9 @@ Uncompiled, a pair declared once on `:root` would switch in every `data-theme` s
 
 Declaring the pair on every `data-theme` element gives each scheme root its own declaration, and the compiled form resolves again there. Write your own pairs the same way: the light value on `:root`, the pair on `:root[data-theme], [data-theme]:not(:root)`.
 
-## Portals read the theme of the page root
+## Portals take the theme of where they open
 
-[Modal](/docs/overlay-components/modal), Popup and Overlay render through a portal at the end of `<body>`, and so do Menu and Tooltip, which float in a Popup. Their tokens come from `<html>` and `<body>`, not from the wrapper around the button that opened them. A `data-theme="dark"` wrapper themes in-flow content, and a dialog opened from inside it stays light. For an app whose overlays must match the page, put the attribute on `<html>`.
+[Modal](/docs/overlay-components/modal), Popup and Overlay render through a portal at the end of `<body>`, and so do Menu and Tooltip, which float in a Popup. From `@vaneui/ui` 1.14.0, when they open they take from the place they were opened from what differs from `<body>`: the direction, `lang`, `data-theme`, the seed colors, the corner scales and the font stacks. A dialog opened from inside a `data-theme="dark"` wrapper is dark. Other tokens re-declared on a wrapper under a class of your own stay behind: declare them on a `data-theme` selector or on `:root`, or render the overlay in place with `portal={false}`. Before 1.14.0, put the attribute on `<html>` so overlays match the page.
 
 ## Browser support for light-dark()
 
@@ -16327,11 +16327,11 @@ export const registry = { ...defaultRegistry, PlanCard };
 
 `rendererTheme` holds one slot per renderer, and each slot takes VaneUI boolean props for that element only. Quotes and code blocks both render a [Card](/docs/layout-components/card), yet `mdBlockquote` and `mdFence` style them apart.
 
-The merge with the package defaults works per category. `mdBlockquote` defaults to `{ secondary: true, borderL: true }`:
+The merge with the package defaults works per category. `mdBlockquote` defaults to `{ secondary: true, borderStart: true }` (from `@vaneui/md` 1.7.0; before it was `borderL`), so the bar sits at the start edge, on the right in a right-to-left document:
 
 | Your slot | Result |
 |-----------|--------|
-| `{ primary: true }` | `primary`, `borderL`: the appearance is replaced, the left bar stays |
+| `{ primary: true }` | `primary`, `borderStart`: the appearance is replaced, the start bar stays |
 | `{ border: true }` | `secondary`, `border`: the border is replaced, the appearance stays |
 | `{ primary: true, border: true }` | both categories replaced |
 
@@ -17229,7 +17229,7 @@ The titles, Button, Badge and the other components keep their own scales, and on
 | `text-start` | `textStart` |
 | `text-end` | `textEnd` |
 
-`textStart` and `textEnd` follow the reading direction and flip under `dir="rtl"`; `textLeft` and `textRight` never flip. Text and the title components are `textLeft` by default, so `textCenter` on a parent does not center their lines: put it on the Text itself.
+`textStart` and `textEnd` follow the reading direction and flip under `dir="rtl"`; `textLeft` and `textRight` never flip. From `@vaneui/ui` 1.14.0, Text, the title components, NavLink, MenuItem, MenuLabel, Th, Td and Caption are `textStart` by default (the left in left-to-right pages, the right under `dir="rtl"`), so `textCenter` on a parent does not center their lines: put it on the Text itself.
 
 ### Truncation, letter spacing and wrapping
 

@@ -482,9 +482,9 @@ return (
 
 ## Frequently asked questions
 
-### Why does my Modal ignore the `data-theme` of a wrapper?
+### Why does my Modal not pick up a token I set on a wrapper?
 
-Modal renders through a portal at the end of `<body>`, outside the wrapper, so it resolves the theme set on `<html>` or `<body>` instead. Put `data-theme="dark"` on `<html>` for a dark page, as described under [Overlays follow the page theme](/docs/customization/dark-mode#overlays-follow-the-page-theme). The same holds for `Popup`, `Menu` and `Tooltip`, which render through a portal too.
+Modal renders through a portal at the end of `<body>`, outside the wrapper. From `@vaneui/ui` 1.14.0 it takes the direction, `lang`, `data-theme`, seed colors, corner scales and font stacks of the place it was rendered in, as described under [Overlays take the theme of where they open](/docs/customization/dark-mode#overlays-take-the-theme-of-where-they-open). Other tokens re-declared under a class of your own stay behind: declare them on a `data-theme` selector or on `:root`, or use `portal={false}`. Before 1.14.0, put `data-theme="dark"` on `<html>`. The same holds for `Popup`, `Menu` and `Tooltip`, which render through a portal too.
 
 ### How do I make a Modal wider than `xl`?
 

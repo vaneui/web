@@ -186,7 +186,7 @@ Use appearances to indicate field status: `danger` for errors, `success` for val
 
 ### Which controls take their size from a Label?
 
-`Input`, `Textarea`, `Select`, `Checkbox`, `Radio` and `Switch` inside a Label take the Label's size, which is `sm` unless you set another. A size prop on the control still wins. Other children, such as a `Text` hint or a `Button`, keep their own sizes. A [Field](/docs/form-components/field#sizes) passes its size to the control inside it in the same way.
+`Input`, `Textarea`, `Select`, `Checkbox`, `Radio` and `Switch` inside a Label take the Label's size, which is `sm` unless you set another. From `@vaneui/ui` 1.14.0 the order is, strongest first: the control's own size prop, a size chosen on the Label (its prop, or a ThemeProvider default for the Label), the ThemeProvider default for the control, the Label's built-in `sm`, and the control's built-in size. So `themeDefaults={{ checkbox: { input: { lg: true } } }}` makes a Checkbox in a plain Label large, and `<Label xs>` still makes it small. Other children, such as a `Text` hint or a `Button`, keep their own sizes. A [Field](/docs/form-components/field#sizes) passes its size to the control inside it in the same way.
 
 ### How do I label a group of checkboxes?
 

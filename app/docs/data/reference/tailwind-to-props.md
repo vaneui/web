@@ -206,7 +206,7 @@ The titles, Button, Badge and the other components keep their own scales, and on
 | `text-start` | `textStart` |
 | `text-end` | `textEnd` |
 
-`textStart` and `textEnd` follow the reading direction and flip under `dir="rtl"`; `textLeft` and `textRight` never flip. Text and the title components are `textLeft` by default, so `textCenter` on a parent does not center their lines: put it on the Text itself.
+`textStart` and `textEnd` follow the reading direction and flip under `dir="rtl"`; `textLeft` and `textRight` never flip. From `@vaneui/ui` 1.14.0, Text, the title components, NavLink, MenuItem, MenuLabel, Th, Td and Caption are `textStart` by default (the left in left-to-right pages, the right under `dir="rtl"`), so `textCenter` on a parent does not center their lines: put it on the Text itself.
 
 ### Truncation, letter spacing and wrapping
 

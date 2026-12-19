@@ -170,7 +170,7 @@ State set on the Field reaches every radio in the group, whether the group is a 
 
 ## Sizes
 
-Field's size sets the whole block: the label and the control both take it, and the label, help and error text match the control's text at every size (12px at `xs`, 14px from `sm` to `lg`, 16px at `xl`), so a larger Field grows taller, not louder. The help and error text are in the secondary color, with 8px between the label and the control at the default `sm`. You set it once, and an explicit size on the control still wins.
+Field's size sets the whole block: the label and the control both take it, and the label, help and error text match the control's text at every size (12px at `xs`, 14px from `sm` to `lg`, 16px at `xl`), so a larger Field grows taller, not louder. The help and error text are in the secondary color, with 8px between the label and the control at the default `sm`. You set it once. From `@vaneui/ui` 1.14.0 the order is, strongest first: the control's own size prop, a size chosen on the Field (its prop, or a ThemeProvider default for the Field), the ThemeProvider default for the control, the Field's built-in `sm`, and the control's built-in size.
 
 ```tsx demo
 <Col>

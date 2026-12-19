@@ -80,9 +80,9 @@ In the dark scheme a primary [Card](/docs/layout-components/card), [Modal](/docs
 
 The demo renders the same in both site themes: the outer wrapper is always dark and the inner one always light. On `<html>` itself, `data-theme="light"` changes nothing, since the light rule skips the root element. Token customizations for the light page keep working when a theme toggle sets `data-theme="light"` on `<html>`.
 
-## Overlays follow the page theme
+## Overlays take the theme of where they open
 
-[Modal](/docs/overlay-components/modal), `Popup`, and `Overlay` render through a portal at the end of `<body>`, so they resolve the theme set on `<html>` or `<body>`, not the theme of an inner wrapper. Subtree theming covers in-flow content. For overlays, `<html data-theme="dark">` is the primary supported mode.
+[Modal](/docs/overlay-components/modal), `Popup`, and `Overlay` render through a portal at the end of `<body>`. From `@vaneui/ui` 1.14.0, when they open they take from the place they were opened from (a Popup's anchor, the spot a Modal or Overlay is rendered in) what differs from `<body>`: the direction, `lang`, `data-theme`, the seed colors, the corner scales and the font stacks. A dialog opened from inside a `data-theme="dark"` wrapper is dark, and the overlay's own props win. Other tokens re-declared on a wrapper under a class of your own stay behind: declare them on a `data-theme` selector or on `:root`, or render the overlay in place with `portal={false}`. Before 1.14.0, overlays resolved only the theme set on `<html>` or `<body>`.
 
 ## Changing a color in both schemes
 

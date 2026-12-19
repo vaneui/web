@@ -111,9 +111,9 @@ Uncompiled, a pair declared once on `:root` would switch in every `data-theme` s
 
 Declaring the pair on every `data-theme` element gives each scheme root its own declaration, and the compiled form resolves again there. Write your own pairs the same way: the light value on `:root`, the pair on `:root[data-theme], [data-theme]:not(:root)`.
 
-## Portals read the theme of the page root
+## Portals take the theme of where they open
 
-[Modal](/docs/overlay-components/modal), Popup and Overlay render through a portal at the end of `<body>`, and so do Menu and Tooltip, which float in a Popup. Their tokens come from `<html>` and `<body>`, not from the wrapper around the button that opened them. A `data-theme="dark"` wrapper themes in-flow content, and a dialog opened from inside it stays light. For an app whose overlays must match the page, put the attribute on `<html>`.
+[Modal](/docs/overlay-components/modal), Popup and Overlay render through a portal at the end of `<body>`, and so do Menu and Tooltip, which float in a Popup. From `@vaneui/ui` 1.14.0, when they open they take from the place they were opened from what differs from `<body>`: the direction, `lang`, `data-theme`, the seed colors, the corner scales and the font stacks. A dialog opened from inside a `data-theme="dark"` wrapper is dark. Other tokens re-declared on a wrapper under a class of your own stay behind: declare them on a `data-theme` selector or on `:root`, or render the overlay in place with `portal={false}`. Before 1.14.0, put the attribute on `<html>` so overlays match the page.
 
 ## Browser support for light-dark()
 

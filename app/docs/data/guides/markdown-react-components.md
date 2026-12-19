@@ -164,11 +164,11 @@ export const registry = { ...defaultRegistry, PlanCard };
 
 `rendererTheme` holds one slot per renderer, and each slot takes VaneUI boolean props for that element only. Quotes and code blocks both render a [Card](/docs/layout-components/card), yet `mdBlockquote` and `mdFence` style them apart.
 
-The merge with the package defaults works per category. `mdBlockquote` defaults to `{ secondary: true, borderL: true }`:
+The merge with the package defaults works per category. `mdBlockquote` defaults to `{ secondary: true, borderStart: true }` (from `@vaneui/md` 1.7.0; before it was `borderL`), so the bar sits at the start edge, on the right in a right-to-left document:
 
 | Your slot | Result |
 |-----------|--------|
-| `{ primary: true }` | `primary`, `borderL`: the appearance is replaced, the left bar stays |
+| `{ primary: true }` | `primary`, `borderStart`: the appearance is replaced, the start bar stays |
 | `{ border: true }` | `secondary`, `border`: the border is replaced, the appearance stays |
 | `{ primary: true, border: true }` | both categories replaced |
 

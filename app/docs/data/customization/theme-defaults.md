@@ -321,8 +321,8 @@ VaneUI components come with sensible built-in defaults. Only set defaults that d
 - **Alert**: `md`, `primary` (a neutral strip), `outline`, `squircle`
 - **Table**: `sm`, `primary`, `outline`
 - **Link**: `md`, `underline`, `fontSans`, `cursorPointer`, `inheritSize`, `wFit`, `focusVisible` (link color by default; no appearance or variant default)
-- **NavLink**: `sm`, `primary`, `outline`, `squircle`, `wFull`, `textLeft`, `focusVisible`
-- **MenuItem**: `sm`, `primary`, `outline`, `squircle`, `wFull`, `textLeft`, `focusVisible`
+- **NavLink**: `sm`, `primary`, `outline`, `squircle`, `wFull`, `textStart`, `focusVisible`
+- **MenuItem**: `sm`, `primary`, `outline`, `squircle`, `wFull`, `textStart`, `focusVisible`
 - **Typography** (`Text`, `Title`, `SectionTitle`, `PageTitle`, `Blockquote`): `md`, `inheritAppearance` (not `primary`), `outline`
 - **Icon**: `md`, `inlineFlex`, `itemsCenter`, `justifyCenter`, `outline`, `squircle`, `noPadding`, `noBorder`, `noInsetRing`, `noShadow`, `noShrink`, `noTransition`, `wFit`
 - **Modal** content: `md`, `wFull`, `flex`, `column`, `squircle`, `shadow`, `primary`, `outline`
