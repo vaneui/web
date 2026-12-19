@@ -5303,7 +5303,7 @@ Labels default to `inheritAppearance`: they take their color from the surroundin
 
 ## Variants
 
-Label never paints a surface, so the variant only picks which colour of the appearance the text is painted in. `outline`, the default, uses the appearance's own colour. `filled` uses the "on this fill" colour, for a label sitting on a filled surface of the same appearance. For a filled pill beside a field, reach for `Badge` or `Chip` instead.
+Label never paints a surface, so the variant only picks which colour of the appearance the text is painted in. `outline`, the default, uses the appearance's own colour. `filled` uses the "on this fill" colour, for a label sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside a filled Card, Section or Alert an outline label takes the fill's text colour, so it reads there with no extra prop. For a filled pill beside a field, reach for `Badge` or `Chip` instead.
 
 ```tsx demo
 <Col>
@@ -5913,7 +5913,7 @@ The native arrow is replaced with a themed chevron that scales with the size pro
 
 Historically a native `<select>` hands its option list to the operating system, which draws a flat, square, unpadded menu that no page CSS can reach. Only the option's text and background colour land, because the options get no layout box at all.
 
-On engines that support `appearance: base-select` the list becomes real DOM instead, and VaneUI styles it to match a `Menu`: themed surface, border, radius, shadow, padded rows, a hover state, and a checkmark on the selected option. Everywhere else the OS picker still appears, with `option` and `optgroup` carrying the field's surface and text colours so the list at least stays on your palette in both light and dark mode.
+On engines that support both `appearance: base-select` and `overflow-clip-margin` (Chrome and Edge; Safari has the first but not the second, so it keeps the OS picker) the list becomes real DOM instead, and VaneUI styles it to match a `Menu`: themed surface, border, radius, shadow, padded rows, a hover state, and a checkmark on the selected option. Everywhere else the OS picker still appears, with `option` and `optgroup` carrying the field's surface and text colours so the list at least stays on your palette in both light and dark mode.
 
 The list opens below the field when all of it fits there, or at least 12rem of a long list, and above it otherwise (`@vaneui/ui` 1.13.0; before, a field near the bottom of the window opened a list one option tall below it). Browsers default to whichever side has more room, which sends the list upward for any field past the middle of the window even when there is space below it, so VaneUI keeps below first. From 1.13.0, `Escape` on an open list in a Modal closes the list only, and the next `Escape` closes the dialog.
 
@@ -6690,7 +6690,7 @@ The Switch takes its own size prop, which wins over the size inherited from the 
 
 ## States
 
-A `readOnly` switch keeps its value when clicked and dims like a read-only text field; `Checkbox` and `Radio` behave the same way.
+A `readOnly` switch keeps its value when clicked and keeps its colours, with the default cursor; `Checkbox` and `Radio` behave the same way. Before `@vaneui/ui` 1.14.0 they faded like a read-only text field, which now turns gray instead.
 
 ```tsx demo
 <Col>
@@ -6781,7 +6781,7 @@ Text supports explicit color appearances: `primary`, `accent`, `secondary`, `ter
 
 ## Variants
 
-Text never paints a background, so the variant does one thing here: it picks which colour of the appearance the text is painted in. `outline`, the default, uses the appearance's own colour, for text on a plain surface. `filled` uses the "on this fill" colour, for text sitting on a filled surface of the same appearance.
+Text never paints a background, so the variant does one thing here: it picks which colour of the appearance the text is painted in. `outline`, the default, uses the appearance's own colour, for text on a plain surface. `filled` uses the "on this fill" colour, for text sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside a filled Card, Section or Alert an outline text takes the fill's text colour, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>
@@ -7085,7 +7085,7 @@ By default, PageTitle uses the `inheritAppearance` appearance: it inherits color
 
 ## Variants
 
-Headings never paint a background, so the variant only picks which colour of the appearance the heading is painted in. `outline`, the default, uses the appearance's own colour. `filled` uses the "on this fill" colour, for a heading sitting on a filled surface of the same appearance.
+Headings never paint a background, so the variant only picks which colour of the appearance the heading is painted in. `outline`, the default, uses the appearance's own colour. `filled` uses the "on this fill" colour, for a heading sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside a filled Card, Section or Alert an outline heading takes the fill's text colour, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>
@@ -7301,7 +7301,7 @@ By default, SectionTitle uses the `inheritAppearance` appearance: it inherits co
 
 ## Variants
 
-Headings never paint a background, so the variant only picks which colour of the appearance the heading is painted in. `outline`, the default, uses the appearance's own colour. `filled` uses the "on this fill" colour, for a heading sitting on a filled surface of the same appearance.
+Headings never paint a background, so the variant only picks which colour of the appearance the heading is painted in. `outline`, the default, uses the appearance's own colour. `filled` uses the "on this fill" colour, for a heading sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside a filled Card, Section or Alert an outline heading takes the fill's text colour, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>
@@ -7531,7 +7531,7 @@ By default, Title uses the `inheritAppearance` appearance: it inherits color fro
 
 ## Variants
 
-Headings never paint a background, so the variant only picks which colour of the appearance the heading is painted in. `outline`, the default, uses the appearance's own colour. `filled` uses the "on this fill" colour, for a heading sitting on a filled surface of the same appearance.
+Headings never paint a background, so the variant only picks which colour of the appearance the heading is painted in. `outline`, the default, uses the appearance's own colour. `filled` uses the "on this fill" colour, for a heading sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside a filled Card, Section or Alert an outline heading takes the fill's text colour, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>
@@ -8006,7 +8006,7 @@ Lists use `inheritAppearance` appearance by default: they inherit color from the
 
 ## Variants
 
-List is `outline` and transparent by default, so an appearance colours the text and the list paints nothing behind it. List (like `ListItem`) is a typography component that still wires a background mapper, so clearing `transparent` lets `filled` paint the appearance's surface behind the whole list. Left alone, `filled` only switches the text to the "on this fill" colour, for a list sitting on a filled surface of the same appearance.
+List is `outline` and transparent by default, so an appearance colours the text and the list paints nothing behind it. List (like `ListItem`) is a typography component that still wires a background mapper, so clearing `transparent` lets `filled` paint the appearance's surface behind the whole list. Left alone, `filled` only switches the text to the "on this fill" colour, for a list sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside a filled Card, Section or Alert an outline list takes the fill's text colour, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>
@@ -8334,7 +8334,7 @@ Apply appearance props to color the blockquote. The default is `inheritAppearanc
 
 ## Variants
 
-Blockquote is `outline` by default: an accent border in the appearance's colour, and no background of its own. `filled` paints no surface either. It switches the quote to the "on this fill" colour and drops the accent border, for a quote sitting on a filled surface of the same appearance.
+Blockquote is `outline` by default: an accent border in the appearance's colour, and no background of its own. `filled` paints no surface either. It switches the quote to the "on this fill" colour and drops the accent border, for a quote sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside a filled Card, Section or Alert the text of an outline quote takes the fill's text colour, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>
@@ -10652,7 +10652,7 @@ Accordion takes the appearance props (`accent`, `success`, `danger` and the rest
 
 ## Height animation and find-in-page
 
-Where the browser supports `::details-content` (Chrome 131, Safari 26), the item animates its height as it opens and closes. Elsewhere, and with reduced motion, it opens at once. Because the content is real DOM inside a `<details>`, find-in-page opens a closed item that contains the match.
+Where the browser supports both `::details-content` and `interpolate-size` (Chrome 131 and later), the item animates its height as it opens and closes. Elsewhere (Safari and Firefox today), and with reduced motion, it opens at once. Because the content is real DOM inside a `<details>`, find-in-page opens a closed item that contains the match.
 
 ## Keep controls out of the title
 
