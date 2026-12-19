@@ -6,7 +6,8 @@
  * --only). Each check skips a page that has nothing for it. A page fails when:
  * - keyboard: Tab forward from the top and Shift+Tab back from the footer, at 1280 and 375px, puts
  *   a focused control entirely under a sticky bar (the site header, the docs menu bar), focuses a
- *   control that is still transparent (a block that has not faded in), or, at 1280px in light and
+ *   control that is still transparent (a block that has not faded in; a radio or checkbox hidden
+ *   inside the label that draws it counts at the label's opacity), or, at 1280px in light and
  *   dark, a focused control changes no pixels around it (a ring the color of its background), or
  *   Tab cannot get past a control;
  * - toc: Enter on an "On this page" link leaves the next Tab in the table of contents instead of the
@@ -47,6 +48,28 @@ const MAX_STOPS = 400;
 const RINGS_PER_KIND = 1;
 /** Device pixels that must change around a control when it takes focus */
 const MIN_RING_PIXELS = 40;
+/** Below this opacity a focused control counts as see-through (a block that has not faded in) */
+export const MIN_FOCUS_OPACITY = 0.5;
+
+/**
+ * The opacity a reader sees a focused control at: the product of the opacities of the element and
+ * its ancestors, so a control in a block that is still fading in counts as faded. A native radio or
+ * checkbox inside a <label> is drawn by that label, which shows its choice and its focus (a
+ * SegmentedControlItem keeps its radio at opacity 0 over the segment), so it is seen at the
+ * opacity of the label and the label's ancestors, not at its own. A text field is never drawn by
+ * its label, and a hidden toggle with no label around it is not drawn at all: both keep their own.
+ * @param {Array<{ tag: string, type?: string, opacity: number }>} layers the focused element
+ *   first, then its ancestors up to <html>
+ */
+export function seenOpacity(layers) {
+  let from = 0;
+  const [el] = layers;
+  if (el?.tag === 'INPUT' && /^(radio|checkbox)$/i.test(el.type ?? '')) {
+    const label = layers.findIndex((layer) => layer.tag === 'LABEL');
+    if (label > 0) from = label;
+  }
+  return layers.slice(from).reduce((product, layer) => product * layer.opacity, 1);
+}
 
 const settle = (page, ms = 0) => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
   .then(() => (ms ? page.waitForTimeout(ms) : undefined));
@@ -102,9 +125,10 @@ function focusState() {
   const inHeader = Boolean(el.closest('header'));
   if (el.tagName === 'IFRAME') return { name, iframe: true, inFooter, inHeader };
 
-  // The product of the opacities around it: a control in a block that is still fading in
-  let opacity = 1;
-  for (let p = el; p; p = p.parentElement) opacity *= Number(getComputedStyle(p).opacity);
+  // The opacities around it, read in Node by seenOpacity: a control in a block that is still
+  // fading in, or a hidden radio drawn by its label
+  const layers = [];
+  for (let p = el; p; p = p.parentElement) layers.push({ tag: p.tagName, type: p.type ?? '', opacity: Number(getComputedStyle(p).opacity) });
 
   // Bars that stay on screen while the page scrolls under them, other than the one holding focus
   // and the ones inside it (a sticky table head in a scroll box)
@@ -152,7 +176,7 @@ function focusState() {
   const own = getComputedStyle(el).backgroundColor;
   const component = [...el.classList].find((c) => /^vane-[a-z-]+$/.test(c) && !/^vane-(text-run|squircle|field-focus|indicator-.*)$/.test(c)) ?? el.getAttribute('role') ?? '';
   return {
-    name, opacity, obscured, editable, inFooter, inHeader, inOverlay, same,
+    name, layers, obscured, editable, inFooter, inHeader, inOverlay, same,
     kind: `${el.tagName} ${component} ${el.dataset.appearance ?? ''} ${el.dataset.variant ?? ''} ${painted(own) ? own : ''} on ${surface}`,
     top: Math.round(box.top), bottom: Math.round(box.bottom),
   };
@@ -247,7 +271,8 @@ async function walk(browser, base, path, { width, theme = 'light', backward = fa
       issues.push(`${tag}: keyboard: Tab does not get past ${at.name}`);
       break;
     }
-    if (at.opacity < 0.5) issues.push(`${tag}: keyboard: ${at.name} takes focus at opacity ${at.opacity.toFixed(2)}`);
+    const opacity = seenOpacity(at.layers);
+    if (opacity < MIN_FOCUS_OPACITY) issues.push(`${tag}: keyboard: ${at.name} takes focus at opacity ${opacity.toFixed(2)}`);
     if (at.obscured) {
       // A control that moves into view on focus (the skip link slides down) is measured where it stops
       await settle(page, 350);
