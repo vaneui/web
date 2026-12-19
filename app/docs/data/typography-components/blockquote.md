@@ -50,7 +50,7 @@ Apply appearance props to color the blockquote. The default is `inheritAppearanc
 
 ## Variants
 
-Blockquote is `outline` by default: an accent border in the appearance's colour, and no background of its own. `filled` paints no surface either. It switches the quote to the "on this fill" colour and drops the accent border, for a quote sitting on a filled surface of the same appearance.
+Blockquote is `outline` by default: an accent border in the appearance's colour, and no background of its own. `filled` paints no surface either. It switches the quote to the "on this fill" colour and drops the accent border, for a quote sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside a filled Card, Section or Alert the text of an outline quote takes the fill's text colour, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>

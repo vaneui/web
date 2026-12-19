@@ -136,7 +136,7 @@ Accordion takes the appearance props (`accent`, `success`, `danger` and the rest
 
 ## Height animation and find-in-page
 
-Where the browser supports `::details-content` (Chrome 131, Safari 26), the item animates its height as it opens and closes. Elsewhere, and with reduced motion, it opens at once. Because the content is real DOM inside a `<details>`, find-in-page opens a closed item that contains the match.
+Where the browser supports both `::details-content` and `interpolate-size` (Chrome 131 and later), the item animates its height as it opens and closes. Elsewhere (Safari and Firefox today), and with reduced motion, it opens at once. Because the content is real DOM inside a `<details>`, find-in-page opens a closed item that contains the match.
 
 ## Keep controls out of the title
 

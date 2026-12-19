@@ -48,7 +48,7 @@ Text supports explicit color appearances: `primary`, `accent`, `secondary`, `ter
 
 ## Variants
 
-Text never paints a background, so the variant does one thing here: it picks which colour of the appearance the text is painted in. `outline`, the default, uses the appearance's own colour, for text on a plain surface. `filled` uses the "on this fill" colour, for text sitting on a filled surface of the same appearance.
+Text never paints a background, so the variant does one thing here: it picks which colour of the appearance the text is painted in. `outline`, the default, uses the appearance's own colour, for text on a plain surface. `filled` uses the "on this fill" colour, for text sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside a filled Card, Section or Alert an outline text takes the fill's text colour, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>

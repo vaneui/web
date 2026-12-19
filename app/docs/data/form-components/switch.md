@@ -87,7 +87,7 @@ The Switch takes its own size prop, which wins over the size inherited from the 
 
 ## States
 
-A `readOnly` switch keeps its value when clicked and dims like a read-only text field; `Checkbox` and `Radio` behave the same way.
+A `readOnly` switch keeps its value when clicked and keeps its colours, with the default cursor; `Checkbox` and `Radio` behave the same way. Before `@vaneui/ui` 1.14.0 they faded like a read-only text field, which now turns gray instead.
 
 ```tsx demo
 <Col>
