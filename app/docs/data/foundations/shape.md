@@ -1,4 +1,4 @@
-Shape is the corner radius of a component, set by one of four props: `squircle`, `rounded`, `pill` and `sharp`. Each component has a default that matches its job, and the radius grows with the size prop. The main rule: pick one shape family for a product and let the defaults carry it, because mixed corners are noticed before any single corner is.
+Shape is the border radius of a component's corners, set by one of four props: `squircle`, `rounded`, `pill` and `sharp`. Each component has a default that matches its job, and the radius grows with the size prop. The main rule: pick one shape family for a product and let the defaults carry it, because mixed corners are noticed before any single corner is.
 
 ## The four shapes
 
@@ -32,7 +32,7 @@ Shape is the corner radius of a component, set by one of four props: `squircle`,
 
 Layout boxes are sharp because they hold content and draw nothing by default. Once one paints a surface, such as `<Section primary filled>`, give it a shape if the edge shows. `Chip` is a squircle by default, and `<Chip pill>` suits a tag list that sits beside badges.
 
-## Radius scales with size
+## Border radius scales with size
 
 A surface's radius is a per-size `--br-unit` times `--br-base` (the spacing unit, 4px): a `Card` or `Modal` runs 8, 10, 12, 14 and 16px from `xs` to `xl` at the rounded radius. Controls take a quarter of their own height, so a `Button` is 6, 8, 9, 10 and 12px from `xs` to `xl`. A squircle multiplies either value by 2.4 where `corner-shape` is supported.
 

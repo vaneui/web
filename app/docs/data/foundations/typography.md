@@ -1,4 +1,4 @@
-Type in VaneUI is set by size props and a small set of weights, never by pixel values. A size prop moves the font size, line height, padding and radius of a component together, so text and the box around it stay in proportion. This page lists the scale and the weights. Its main rule: hierarchy comes from weight and color before size.
+The VaneUI type scale is set by size props and a small set of font weights, never by pixel values. A size prop moves the font size, line height, padding and radius of a component together, so text and the box around it stay in proportion. This page lists the type scale and the weights. Its main rule: hierarchy comes from weight and color before size.
 
 ## Font stacks
 
@@ -12,7 +12,7 @@ Three CSS variables hold the font families. Components read them, so changing on
 
 Headings follow the body font until you set `--font-heading`. See [Changing the type scale](#changing-the-type-scale) for where to set it.
 
-## How sizes become pixels
+## Type scale: how sizes become pixels
 
 Each size prop sets a unitless `--fs-unit`. The computed font size is `--fs-unit` times `--fs-base`, and `--fs-base` is half of `--spacing` (0.25rem), so one unit is 2px. `<Text>` at `md` has `--fs-unit: 8`, which is 16px.
 

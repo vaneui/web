@@ -78,7 +78,7 @@ Four props tie an effect to scroll position instead of time, with no script. The
 
 `scrollProgress` renders `aria-hidden` with no role or value, so it is decoration. Do not use it as the only way to show progress through a form or a task.
 
-## Reduced motion behavior of each effect
+## Reduced motion: behavior of each effect
 
 **Under `prefers-reduced-motion: reduce`, every time-based VaneUI effect either stops or collapses to an instant change.** The library handles it, so you add no code for the components above.
 

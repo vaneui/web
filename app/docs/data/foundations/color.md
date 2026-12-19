@@ -1,4 +1,4 @@
-VaneUI color is neutral by default: gray text on a white or near-black surface, one accent for state, and status colors only when something has a status. Each color role is a token, so the same component reads correctly in light and dark mode. This page covers the eight appearances, the three variants, the tokens behind them and five rules for using color.
+The VaneUI color system is neutral by default: gray text on a white or near-black surface, one accent for state, and status colors only when something has a status. Each color role is a token, so the same component reads correctly in light and dark mode. This page covers the eight appearances, the three variants, the tokens behind them and five rules for using color.
 
 ## The eight appearances and what each is for
 
@@ -74,7 +74,7 @@ The `indicatorStart` or `indicatorBottom` mark of an active `NavLink`, a checked
 
 For a different blue, set a seed color (see "Seed colors for a brand color") instead of adding an appearance.
 
-## Tokens behind each role
+## Color system tokens behind each role
 
 Every appearance reads a family of tokens: text, background, hover, active, filled background, filled hover, filled active, border and focus. Form fields and toggles have their own. Values below are light and dark pairs.
 

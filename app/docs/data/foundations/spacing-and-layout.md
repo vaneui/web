@@ -1,6 +1,6 @@
-Space in VaneUI comes from one base unit and the size prop. `--spacing` is 0.25rem (4px), and gap, padding, margin and radius are multiples of it that grow with `xs`, `sm`, `md`, `lg` and `xl`. Layout components already space their children, so a screen rarely needs a spacing class. This page lists the steps and the defaults that apply them, then gives the rules for grouping, stacking and adapting to narrow screens.
+The VaneUI spacing scale comes from one base unit and the size prop. `--spacing` is 0.25rem (4px), and gap, padding, margin and radius are multiples of it that grow with `xs`, `sm`, `md`, `lg` and `xl`. Layout components already space their children, so a screen rarely needs a spacing class. This page lists the steps and the defaults that apply them, then gives the rules for grouping, stacking and adapting to narrow screens.
 
-## Spacing steps by size
+## Spacing scale: steps by size
 
 Layout components (`Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`) space their children on larger steps than the gap inside a control, such as the space between a `Button`'s icon and its label.
 

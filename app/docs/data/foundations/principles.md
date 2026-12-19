@@ -1,4 +1,4 @@
-These are the rules the VaneUI defaults encode. A bare `<Button>`, `<Card>` or `<Title>` already follows them, so use the components as they come and add props only to say something the defaults cannot. Each principle states a rule in bold, the reason for it, the props that support it and a Do/Don't pair. The linked pages go deeper.
+These design principles are the rules the VaneUI defaults encode. A bare `<Button>`, `<Card>` or `<Title>` already follows them, so use the components as they come and add props only to say something the defaults cannot. Each principle states a rule in bold, the reason for it, the props that support it and a Do/Don't pair. The linked pages go deeper.
 
 ## One focal point per region
 
@@ -213,7 +213,7 @@ Controls default to `sm` and titles to `md`, which suits an app. For a page that
 ```
 
 **Don't:** a marketing hero and a dense table on the same scale. Pick the size per page type, not per component.
-## Where each principle is documented in detail
+## Where each design principle is documented in detail
 
 Each principle has a page that lists the exact values and props.
 

@@ -1,6 +1,6 @@
 Elevation says what sits above what. In VaneUI, depth comes from four layers (flat in the flow, sticky, floating, modal), and each layer has one visual signal: a border, a scroll shadow, a shadow, a scrim. The main rule: content in the page stays flat, and shadows belong to what floats (see [principles](/docs/foundations/principles)). This page lists the surfaces, shadow tokens and defaults behind the layers, then the rules that keep them readable.
 
-## Surfaces and shadow tokens
+## Surfaces and box shadow tokens
 
 A surface is the background a component paints. A shadow marks a surface that sits above another one. The tokens below are the whole elevation vocabulary.
 
@@ -153,7 +153,7 @@ function Toasts({ children }: { children: ReactNode }) {
 }
 ```
 
-## Changing the shadow and layer tokens
+## Changing the shadow and z-index tokens
 
 Retune shadows by overriding `--shadow-alpha` and `--shadow-alpha-soft` (they apply to all ten shadow tokens at once), or set `--shadow-color` for a tinted shadow. Change the dark step with `--color-bg-raised` under your dark selector, and the scrim with `--overlay-bg` and `--overlay-blur`. To turn a shadow on or off for a component everywhere, set `shadow` or `noShadow` through `themeDefaults`. These pages cover the mechanics:
 

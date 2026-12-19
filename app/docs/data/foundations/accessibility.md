@@ -1,4 +1,4 @@
-VaneUI components handle the parts of accessibility that live in a component: focus indication, contrast of the default tokens, keyboard behavior, native elements and live regions. They cannot handle what depends on your content: what a control is called, which heading comes first, whether a link says where it goes. This page lists both halves, so you know what to leave alone and what to check on every screen. It targets WCAG 2.2 level AA.
+Accessibility in VaneUI is split in two. Components handle the parts that live in a component: focus indication, contrast of the default tokens, keyboard behavior, native elements and live regions. They cannot handle what depends on your content: what a control is called, which heading comes first, whether a link says where it goes. This page lists both halves, so you know what to leave alone and what to check on every screen. It targets WCAG 2.2 level AA.
 
 ## What VaneUI does for you
 
@@ -75,7 +75,7 @@ VaneUI components handle the parts of accessibility that live in a component: fo
 
 **Check with the keyboard and at 200% zoom.** Press Tab through the screen: focus moves in reading order, never disappears and never gets trapped outside a dialog. At 200% zoom and at 320px wide, nothing scrolls sideways or overlaps.
 
-## Checklist by component
+## Accessibility checklist by component
 
 | Component | What you add |
 |-----------|--------------|

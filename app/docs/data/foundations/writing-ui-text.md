@@ -1,4 +1,4 @@
-The words in an interface are part of the component: a button label sets what a click does, an error message decides whether a user recovers, and a tooltip decides whether a hint helps or gets in the way. The main rule: text says what will happen or what to do, in plain sentence case. These rules apply to the text you put inside VaneUI components. Each is short enough to check in review, and most also decide what a screen reader announces (see [accessibility](/docs/foundations/accessibility)).
+UX writing for UI text covers the words in an interface, which are part of the component: a button label sets what a click does, an error message decides whether a user recovers, and a tooltip decides whether a hint helps or gets in the way. The main rule: text says what will happen or what to do, in plain sentence case. These rules apply to the text you put inside VaneUI components. Each is short enough to check in review, and most also decide what a screen reader announces (see [accessibility](/docs/foundations/accessibility)).
 
 ## Sentence case everywhere
 
