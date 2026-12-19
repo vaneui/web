@@ -11,7 +11,7 @@
 - Index: https://vaneui.com/llms.txt
 - Contact: hello@vaneui.com
 
-Pages follow the site navigation: Getting Started, Basic Components, Form Components, Typography Components, Layout Components, Overlay Components, Customization, Guides, Reference.
+Pages follow the site navigation: Getting Started, Foundations, Basic Components, Form Components, Typography Components, Layout Components, Overlay Components, Customization, Guides, Reference.
 Each page is also available on its own as Markdown at its URL plus `.md`.
 Not included, to keep the file to the current API: Changelog (https://vaneui.com/docs/reference/changelog.md).
 
@@ -180,7 +180,7 @@ Source: https://vaneui.com/docs/getting-started/core-concepts
 
 Import: `import { Button, Card, Stack, ThemeProvider } from "@vaneui/ui"`
 
-VaneUI turns common design decisions into boolean props. Instead of memorizing property names and values, you compose intent: `primary`, `lg`, `outline`, `rounded`. This page covers the boolean props API, the three-layer component architecture, prop extraction priority, and the three-tier CSS variable system.
+VaneUI turns common design decisions into boolean props, and the defaults follow the [design principles](/docs/foundations/principles). Instead of memorizing property names and values, you compose intent: `primary`, `lg`, `outline`, `rounded`. This page covers the boolean props API, the three-layer component architecture, prop extraction priority, and the three-tier CSS variable system.
 
 ## Boolean props API
 
@@ -363,7 +363,7 @@ The examples on this page show the JSX only. Every component in them is a named 
 
 ### Size props
 
-Components support five sizes:
+Components support five sizes, and a size prop scales padding, gap and radius together (see [Spacing and layout](/docs/foundations/spacing-and-layout)):
 
 ```tsx demo
 <Stack>
@@ -379,7 +379,7 @@ Components support five sizes:
 
 ### Appearance props
 
-Control visual appearance with semantic props:
+Control visual appearance with semantic props. What each appearance is for is on the [Color](/docs/foundations/color) page:
 
 ```tsx demo
 <Row flexWrap>
@@ -1319,6 +1319,1454 @@ import { defaultRegistry } from '@vaneui/md/registry';
 
 Without the preset a fence still cannot run script: event handlers, `dangerouslySetInnerHTML`, `javascript:` URLs and elements such as `script` and `iframe` are dropped at every level. The package's [README](https://github.com/vaneui/md#readme) lists every prop, the sanitize policy fields and the include options.
 
+# Design Principles
+
+> Eight rules VaneUI components follow and your screens should too: one focal point, hierarchy by weight, color for meaning, size props and flat surfaces.
+
+Source: https://vaneui.com/docs/foundations/principles
+
+Import: `import { Badge, Button, Card, Col, Input, Menu, MenuItem, PageTitle, Row, Section, Table, Tbody, Td, Text, Th, Thead, Title, Tr } from "@vaneui/ui"`
+
+These design principles are the rules the VaneUI defaults encode. A bare `<Button>`, `<Card>` or `<Title>` already follows them, so use the components as they come and add props only to say something the defaults cannot. Each principle states a rule in bold, the reason for it, the props that support it and a Do/Don't pair. The linked pages go deeper.
+
+## One focal point per region
+
+**Each form, dialog or card has one filled Button, and every other action is outline or ghost.**
+
+A screen with several loud actions gives the reader no starting point. One filled Button marks the action the region exists for, and the quieter ones stay available without competing.
+
+`Button` is `outline` by default, so a plain `<Button>` is already the quiet choice. Add `filled` to one Button per region, and `ghost` for the lowest-emphasis actions such as Cancel or Skip. Details are on the [Color](/docs/foundations/color) page.
+
+**Do:** one filled action, the others quiet.
+
+```tsx demo
+<Row>
+  <Button ghost>Skip</Button>
+  <Button>Save draft</Button>
+  <Button filled>Publish</Button>
+</Row>
+```
+
+**Don't:** two filled actions that both ask for the first click.
+
+```tsx
+<Row>
+  <Button filled>Save draft</Button>
+  <Button filled success>Publish</Button>
+</Row>
+```
+
+## Hierarchy by weight and color before size
+
+**Separate levels of hierarchy with font weight and `secondary` text first, and add a size step only when weight and `secondary` are not enough.**
+
+Many sizes on one screen read as noise. Weight and gray carry hierarchy with no layout cost.
+
+`Title`, `SectionTitle` and `PageTitle` are 600 (semibold), `Button`, `Label` and `Badge` are 500 (medium), and body text is 400. Supporting text takes `secondary`. Sizes by component are on the [Typography](/docs/foundations/typography) page.
+
+**Do:** the default sizes, a heavier title and a gray description.
+
+```tsx demo
+<Card>
+  <Title>Invoice 1042</Title>
+  <Text secondary>Sent to Maya Okafor on 12 Dec</Text>
+</Card>
+```
+
+**Don't:** a new size for every line.
+
+```tsx
+<Card>
+  <Text xl>Invoice 1042</Text>
+  <Text sm>Sent to Maya Okafor</Text>
+  <Text xs>on 12 Dec</Text>
+</Card>
+```
+
+## Group with space, separate with lines, raise with surfaces
+
+**`gap` groups items, `Divider` or `divided` separates rows, and a `Card` holds one object. Do not nest a Card in a Card only to group.**
+
+Distance between items says what belongs together. A line is for rows that would otherwise run into each other. A surface is for something the reader treats as one thing.
+
+`Row`, `Col` and `Stack` have a `gap` that follows their size. `divided` on `Row`, `Col` and `Stack` draws a 1px line between children instead of the gap. See [Spacing and layout](/docs/foundations/spacing-and-layout).
+
+**Do:** one Card, rows separated by lines.
+
+```tsx
+<Card>
+  <Title>Plan</Title>
+  <Col divided>
+    <Row sm paddingY justifyBetween><Text>Seats</Text><Text secondary>12</Text></Row>
+    <Row sm paddingY justifyBetween><Text>Storage</Text><Text secondary>80GB</Text></Row>
+  </Col>
+</Card>
+```
+
+**Don't:** a bordered Card around every row.
+
+```tsx
+<Card>
+  <Card><Text>Seats: 12</Text></Card>
+  <Card><Text>Storage: 80GB</Text></Card>
+</Card>
+```
+
+## Size props, not pixels
+
+**Choose one size prop per component and let that size prop scale text, padding, gap and radius together. Keep `Button`, `Input` and other controls in one row on the same size.**
+
+A size prop changes four values through one variable set, so the proportions stay right. A pixel class changes one and leaves the others behind.
+
+`Input` and `Button` are both `sm` by default, so they share a height. When you change one (`<Input md>`), change the other (`<Button md>`). See [Spacing and layout](/docs/foundations/spacing-and-layout).
+
+**Do:** matching sizes.
+
+```tsx demo
+<Row>
+  <Input md placeholder="Email" />
+  <Button md filled>Subscribe</Button>
+</Row>
+```
+
+**Don't:** a field and a button that are different heights.
+
+```tsx
+<Row>
+  <Input lg placeholder="Email" />
+  <Button xs filled>Subscribe</Button>
+</Row>
+```
+
+## Color carries meaning
+
+**Keep color neutral by default, use `accent` for the current place and selected state, and use a status color (`success`, `danger`, `warning`, `info`) only for a status, always with a word or icon.**
+
+If every element has a color, color says nothing. A reader with color vision loss or a monochrome display must still get the status, so the word does the work and the color supports it.
+
+`primary`, `secondary` and `tertiary` are neutral grays. `accent` is blue. `success`, `danger`, `warning` and `info` are for state. See [Color](/docs/foundations/color).
+
+**Do:** a status color with its word.
+
+```tsx demo
+<Row>
+  <Badge success dot>Paid</Badge>
+  <Badge danger dot>Overdue</Badge>
+</Row>
+```
+
+**Don't:** color as the only signal, and color on neutral content.
+
+```tsx
+<Row>
+  <Badge success dot aria-label="Status" />
+  <Badge danger filled>Settings</Badge>
+</Row>
+```
+
+## Flat in the page, shadows for what floats
+
+**Content in the page flow, such as `Card` and `Button`, has no shadow. `Popup`, `Menu` and `Modal` float and carry the shadow. In dark mode, depth comes from a lighter gray surface.**
+
+A shadow says "this sits above the page". On content that does not, it says something false and adds weight to every row.
+
+`Card` and `Button` have no shadow by default, `Modal` has one, and a primary Card, Modal and Popup paint `--color-bg-raised` in dark mode. See [Elevation](/docs/foundations/elevation).
+
+**Do:** a flat Card, a Menu that floats.
+
+```tsx
+<Card>
+  <Title>Project</Title>
+  <Menu trigger={<Button>Actions</Button>}>
+    <MenuItem>Rename</MenuItem>
+  </Menu>
+</Card>
+```
+
+**Don't:** `shadow` on every Card in a list.
+
+```tsx
+<Col>
+  <Card shadow>Row one</Card>
+  <Card shadow>Row two</Card>
+</Col>
+```
+
+## Numbers line up
+
+**Use `tabularNums` for figures that change or sit in columns, align numeric columns to the end, and make a figure larger than its label.**
+
+Proportional digits make a column of amounts ragged and make a counter jitter as it changes. The figure is what the reader came for, so it leads.
+
+`tabularNums` works on the typography components, `Badge`, `Table` and the layout boxes, and it is inherited. See [Typography](/docs/foundations/typography).
+
+**Do:** equal-width digits, amounts right-aligned.
+
+```tsx demo
+<Table tabularNums>
+  <Thead><Tr><Th>Item</Th><Th textRight>Amount</Th></Tr></Thead>
+  <Tbody>
+    <Tr><Td>Seats</Td><Td textRight>$1,111.00</Td></Tr>
+    <Tr><Td>Storage</Td><Td textRight>$88.50</Td></Tr>
+  </Tbody>
+</Table>
+```
+
+**Don't:** left-aligned amounts in proportional digits.
+
+```tsx
+<Table>
+  <Tbody>
+    <Tr><Td>Seats</Td><Td>$1,111.00</Td></Tr>
+    <Tr><Td>Storage</Td><Td>$88.50</Td></Tr>
+  </Tbody>
+</Table>
+```
+
+## Dense where people work, roomy where they read
+
+**App screens keep `md` titles and `sm` controls. Marketing and reading pages set `lg` or `xl` titles and roomier sections.**
+
+A dashboard is scanned and operated, so it favors density. A landing page is read once, so it favors air and large headings.
+
+Controls default to `sm` and titles to `md`, which suits an app. For a page that persuades, set the size on the `Section` and the titles. See [Typography](/docs/foundations/typography).
+
+**Do:** size matched to the job of the page.
+
+```tsx
+<Section lg>
+  <PageTitle>Ship interfaces faster</PageTitle>
+  <Text lg secondary>Components that follow one set of rules.</Text>
+  <Button lg filled>Get started</Button>
+</Section>
+```
+
+**Don't:** a marketing hero and a dense table on the same scale. Pick the size per page type, not per component.
+## Where each design principle is documented in detail
+
+Each principle has a page that lists the exact values and props.
+
+| Principle | Page |
+|-----------|------|
+| One focal point per region | [Color](/docs/foundations/color) |
+| Hierarchy by weight and color | [Typography](/docs/foundations/typography) |
+| Group with space, separate with lines | [Spacing and layout](/docs/foundations/spacing-and-layout) |
+| Size props, not pixels | [Spacing and layout](/docs/foundations/spacing-and-layout) |
+| Color carries meaning | [Color](/docs/foundations/color) |
+| Flat in the page, shadows for what floats | [Elevation](/docs/foundations/elevation) |
+| Numbers line up | [Typography](/docs/foundations/typography) |
+| Dense where people work, roomy where they read | [Typography](/docs/foundations/typography) |
+
+Corner shape, motion, accessibility and wording follow the same approach on [Shape](/docs/foundations/shape), [Motion](/docs/foundations/motion), [Accessibility](/docs/foundations/accessibility) and [Writing UI text](/docs/foundations/writing-ui-text). To change a default instead of working within it, see [Theming overview](/docs/customization/theming-overview).
+
+# Color
+
+> The VaneUI color system: neutral grays, one accent for state, status colors with a word, contrast in light and dark, and the tokens behind each role.
+
+Source: https://vaneui.com/docs/foundations/color
+
+Import: `import { Badge, Button, Card, Row, Text, Title } from "@vaneui/ui"`
+
+The VaneUI color system is neutral by default: gray text on a white or near-black surface, one accent for state, and status colors only when something has a status. Each color role is a token, so the same component reads correctly in light and dark mode. This page covers the eight appearances, the three variants, the tokens behind them and five rules for using color.
+
+## The eight appearances and what each is for
+
+**Pick an appearance for its meaning, not its looks.** One appearance applies per component, set with a boolean prop.
+
+| Appearance | Hue | Use it for |
+|------------|-----|------------|
+| `primary` | neutral gray, chroma 0 | The default of most components. Ink on the page color. |
+| `secondary` | neutral gray, chroma 0 | Supporting text, quiet surfaces, tags. |
+| `tertiary` | neutral gray, chroma 0 | The lowest-emphasis neutral. |
+| `accent` | blue | The current place, a selected or checked state, the brand action. |
+| `success` | green | Completed, paid, healthy. |
+| `danger` | red | Errors, destructive actions, overdue. |
+| `warning` | amber | Needs attention, but not broken. |
+| `info` | cyan | Neutral news, tips, in-progress. |
+
+```tsx demo
+<Row flexWrap>
+  <Badge primary>primary</Badge>
+  <Badge>secondary</Badge>
+  <Badge tertiary>tertiary</Badge>
+  <Badge accent>accent</Badge>
+  <Badge success>success</Badge>
+  <Badge danger>danger</Badge>
+  <Badge warning>warning</Badge>
+  <Badge info>info</Badge>
+</Row>
+```
+
+The three neutrals have no hue, so a screen built from them has no color until you add one on purpose. Typography components default to `inheritAppearance`, so text takes the color of the surface around it.
+
+## Outline, filled and ghost variants
+
+**`outline` is the quiet default variant, `filled` marks the one primary action in a region, and `ghost` is for low-emphasis actions.**
+
+- `outline` (default): the appearance's text and border on the page color. Most controls.
+- `filled`: a solid background in the appearance color. One per region, as the focal point.
+- `ghost`: no background or border, and a tint on hover. Toolbars, Cancel, Skip, repeated row actions.
+
+```tsx demo
+<Row>
+  <Button ghost>Skip</Button>
+  <Button>Save draft</Button>
+  <Button filled>Publish</Button>
+</Row>
+```
+
+`Checkbox`, `Radio`, `Switch` and `Tooltip` default to `filled`, and `Link` has no variant default.
+
+## Status needs a word or an icon
+
+**Never show status by color alone.**
+
+A reader with color vision loss, a monochrome display or a screen reader gets nothing from a red dot. Pair every status color (`success`, `warning`, `danger`) with a word or an icon.
+
+**Do:** a status color together with its word.
+
+```tsx demo
+<Row>
+  <Badge success dot>Paid</Badge>
+  <Badge warning dot>Pending</Badge>
+  <Badge danger dot>Overdue</Badge>
+</Row>
+```
+
+**Don't:** use a status color on content that has no status, such as a navigation item or a heading.
+
+## One accent per screen
+
+**Use `accent` for the current place and for checked or selected state, and keep it to one meaning.**
+
+The `indicatorStart` or `indicatorBottom` mark of an active `NavLink`, a checked `Checkbox`, `Radio` or `Switch`, and the focus ring of the neutral appearances all use the accent blue, so the eye learns that blue means "here" or "on". A second brand color competes with it.
+
+For a different blue, set a seed color (see "Seed colors for a brand color") instead of adding an appearance.
+
+## Color system tokens behind each role
+
+Every appearance reads a family of tokens: text, background, hover, active, filled background, filled hover, filled active, border and focus. Form fields and toggles have their own. Values below are light and dark pairs.
+
+| Token | Light | Dark | Used by |
+|-------|-------|------|---------|
+| `--color-text-primary` | neutral-950 | neutral-50 | Body text, headings |
+| `--color-text-secondary` | neutral 52% | neutral-400 | Supporting text |
+| `--color-text-accent` | blue-700 | blue-400 | Accent text and outline controls |
+| `--color-text-link` | blue-600 | blue-400 | `Link` |
+| `--color-bg-primary` | white | neutral-950 | The page, primary surfaces |
+| `--color-bg-raised` | unset (page color) | neutral-900 | Card, Modal, Popup in dark mode |
+| `--color-bg-secondary` | neutral-50 | neutral-900 | Secondary surfaces |
+| `--color-bg-hover-primary` | neutral-100 | neutral-800 | Hover on primary controls |
+| `--color-bg-filled-primary` | neutral-900 | neutral-200 | Filled primary Button |
+| `--color-bg-filled-accent` | blue-600 | blue-600 | Filled accent controls |
+| `--color-border-primary` | neutral-200 | neutral 28% | Card and Divider edges |
+| `--color-border-form` | neutral 89% | neutral 32% | Input, Textarea, Select edges |
+| `--color-border-toggle` | neutral 62% | neutral 55% | Checkbox, Radio, Switch edges |
+| `--color-bg-form` | white | neutral 17% | Field background |
+| `--color-focus-primary` | blue-600 | blue-400 | Focus ring on neutral controls |
+
+The neutral appearances use the accent blue for focus, so focus reads as state. Text on a filled surface has its own tokens (`--color-text-filled-*`): near-white on the neutral fills, white on accent and danger, a light tint of the appearance on the rest. In dark mode a filled primary Button inverts to a light fill with dark text.
+
+## Link color
+
+`Link` is blue by default: `--color-text-link` is blue-600 in light mode and blue-400 in dark mode, and the link is underlined. A link is the one place where color alone is not trusted to say "clickable", which is why the underline stays.
+
+## What the defaults guarantee
+
+- **Text in every appearance and variant reaches 4.5:1** against its surface, on the light page, the dark page and a dark Card. The library's end-to-end contrast sweep asserts this.
+- **Checkbox, Radio and Switch edges reach 3:1** against the page and a raised Card (WCAG 1.4.11), because the edge is all that shows the control.
+- **Focus indicators on every component reach 3:1** against the page. In dark mode the focus tokens are 400-level colors, 6.8:1 or higher on the neutral-950 page.
+- **Text fields use a lighter hairline** (`--color-border-form`). Their label, placeholder and size identify them, and a focused field adds a line and a 3px halo.
+- **`prefers-contrast: more`** darkens secondary and tertiary text (neutral 40% and 45% in light mode) and moves borders and the off-Switch track to 3:1 or more against the page.
+
+Check your own pairings with the [contrast checker](/tools/contrast-checker). The [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) guide has the thresholds and the formula.
+
+## Dark mode as light-dark() pairs
+
+Each scheme token is a `light-dark()` pair, declared on every `data-theme` element. `data-theme="dark"` on `<html>` switches the whole page, and on a wrapper it switches a subtree. Dark mode is not an inversion: surfaces step lighter as they rise (page neutral-950, raised neutral-900), text accents move to 400-level colors, and the filled primary Button flips polarity. See [Dark mode](/docs/customization/dark-mode) for the mechanics and for changing a color in both schemes.
+
+## Seed colors for a brand color
+
+**To use your brand color, set a seed, not a hex value in `className`.**
+
+One seed derives the whole palette of an appearance in both schemes: the filled background is the seed, and the text, tints, hover steps, border and focus ring keep its hue.
+
+```css
+:root { --seed-accent: #7c3aed; }
+.billing { --seed-success: teal; }
+```
+
+Seeds exist for `--seed-accent`, `--seed-success`, `--seed-danger`, `--seed-warning` and `--seed-info`. The neutral appearances take no seed. A seed's text and the filled-surface text are chosen for contrast: filled text is white or black, whichever reads on the seed, so a pale seed gets black text. The fill itself is the seed, so check that a filled button or a checked toggle still stands out from the page. See [CSS variables](/docs/customization/css-variables) and [OKLCH color scales](/docs/guides/oklch-color-scales).
+
+## Color on a filled surface
+
+On a filled Card, Section or Alert, the fill decides the color of whatever has no surface of its own, so text stays readable.
+
+- **Keeps its own colors:** outline and filled `Button`, `Badge`, `Chip`, `Code`, `Kbd`, `Avatar`, fields, and the box of a checked toggle.
+- **Takes the fill's text color:** `Text`, `Title`, `Link` and `Label` with no appearance of their own, `Breadcrumb`, and a `ghost` `Button` or `IconButton` in a neutral appearance.
+
+```tsx demo
+<Card danger filled>
+  <Title>Delete this project</Title>
+  <Text>The text follows the fill.</Text>
+  <Row>
+    <Button ghost>Cancel</Button>
+    <Button>Delete</Button>
+  </Row>
+</Card>
+```
+
+Inside the Card, the ghost Cancel button takes the fill's text color, so its own appearance does not show. For a colored action on a fill, use an outline or filled Button, which keeps its colors.
+
+## Five rules for using color on a screen
+
+1. **One accent per screen,** with one meaning.
+2. **Never color alone for status.** Add a word or an icon.
+3. **One `filled` `Button` per region.**
+4. **Props, not hex.** Write `<Button danger filled>`, not `className="bg-red-500"`. A hard-coded color skips dark mode, hover, focus and contrast.
+5. **Neutral first.** Add a hue only when it tells the reader something.
+
+## Changing the color tokens
+
+To change a token for the whole app, see [CSS variables](/docs/customization/css-variables). To change one in both schemes, declare a `light-dark()` pair as described in [Dark mode](/docs/customization/dark-mode). To set defaults per component, such as filled Buttons everywhere, use [ThemeProvider defaults](/docs/customization/theme-defaults).
+
+# Typography
+
+> The VaneUI type scale: text and heading sizes by component, three weights, line heights, heading order, numbers in columns and long text in narrow boxes.
+
+Source: https://vaneui.com/docs/foundations/typography
+
+Import: `import { Avatar, Code, Col, Kbd, PageTitle, Row, SectionTitle, Text, Title } from "@vaneui/ui"`
+
+The VaneUI type scale is set by size props and a small set of font weights, never by pixel values. A size prop moves the font size, line height, padding and radius of a component together, so text and the box around it stay in proportion. This page lists the type scale and the weights. Its main rule: hierarchy comes from weight and color before size.
+
+## Font stacks
+
+Three CSS variables hold the font families. Components read them, so changing one variable changes every component that uses it.
+
+| Token | Default | Used by |
+|-------|---------|---------|
+| `--font-sans` | The system sans stack from the Tailwind theme | Text, Link, Button, Input, Avatar |
+| `--font-heading` | `var(--font-sans)` | Title, SectionTitle, PageTitle |
+| `--font-mono` | The system monospace stack from the Tailwind theme | `Code`, `fontMono` |
+
+Headings follow the body font until you set `--font-heading`. See [Changing the type scale](#changing-the-type-scale) for where to set it.
+
+## Type scale: how sizes become pixels
+
+Each size prop sets a unitless `--fs-unit`. The computed font size is `--fs-unit` times `--fs-base`, and `--fs-base` is half of `--spacing` (0.25rem), so one unit is 2px. `<Text>` at `md` has `--fs-unit: 8`, which is 16px.
+
+| Component | xs | sm | md | lg | xl |
+|-----------|----|----|----|----|----|
+| `Text` | 12px | 14px | 16px | 18px | 20px |
+| `Title` | 14px | 16px | 18px (16px on mobile) | 20px (18px on mobile) | 24px, 22px tablet, 20px mobile |
+| `SectionTitle` | 16px | 18px (16px on mobile) | 20px (18px on mobile) | 30px, 28px tablet, 24px mobile | 36px, 32px tablet, 28px mobile |
+| `PageTitle` | 20px (18px on mobile) | 24px, 22px tablet, 20px mobile | 30px, 28px tablet, 24px mobile | 48px, 40px tablet, 32px mobile | 60px, 48px tablet, 36px mobile |
+
+Tablet means below 1024px and mobile means below 768px. A cell with one value does not change across breakpoints.
+
+Controls are tighter than body text. `Button`, `IconButton`, `Input`, `Textarea` and `Select` use 12px at `xs`, 14px at `sm`, `md` and `lg`, and 16px at `xl`. Their size steps change height and padding, not the letters, so a `lg` button reads at the same text size as a `sm` one.
+
+| Control size | xs | sm (default) | md | lg | xl |
+|--------------|----|--------------|----|----|----|
+| Text | 12px | 14px | 14px | 14px | 16px |
+| Height (`Button`, `Input`, `Select`) | 24px | 32px | 36px | 40px | 48px |
+
+## Panel scale inside Card and Modal
+
+A `Card` or `Modal` reads one step smaller than the page. Inside the surface, its parts, or `Col`, `Stack`, `Row` and `Grid` wrappers there, a `Title` is 14, 16, 18, 20 and 24px from `xs` to `xl` at every width, and an unsized `Text`, `List` or `Blockquote` is 14px. A `Text` with `xs`, `sm`, `lg` or `xl` keeps its size; `md` is the default, so it is 14px there too. Wrap card copy in `Text` so it takes the panel line height.
+
+## Weights and line heights
+
+**Titles are semibold (600), buttons and labels are medium (500), body text is regular (400).** The weight steps carry hierarchy, so a body paragraph never needs `fontBold`.
+
+| Role | Weight | Components |
+|------|--------|------------|
+| Headings | 600 | `Title`, `SectionTitle`, `PageTitle` |
+| Buttons and labels | 500 | `Button`, `Label`, `Th` |
+| Body | 400 | `Text`, `List`, `Blockquote` |
+
+Line height follows size. UI text (14px) has 20px lines, body text at `md` has 24px lines (1.5), and headings tighten as they grow: `Title` at `md` is 28px over 18px, `PageTitle` at `lg` is 1.1 and at `xl` 1.05. `SectionTitle` also takes a slight negative tracking (-0.022em) and `PageTitle` a tighter one (-0.025em), at every size.
+
+## Heading order and levels
+
+**One `PageTitle` (h1) per page, then `SectionTitle` (h2), then `Title` (h3).**
+
+Screen reader users move through a page by heading level, so skip no levels. When the visual size and the outline level disagree, set the level with `tag` and keep the look:
+
+```tsx
+<Col>
+  <SectionTitle tag="h3">An h3 that looks like a section title</SectionTitle>
+  <Title tag="h2">An h2 that looks like a title</Title>
+</Col>
+```
+
+## Product screens and marketing pages
+
+**Keep `Title`, `SectionTitle` and `PageTitle` at `md` on app screens, and choose `lg` or `xl` on marketing pages.**
+
+A `PageTitle` at `lg` is 48px and at `xl` 60px on desktop, which suits a landing page and crowds a settings screen. Dense screens stay readable when the biggest text on them is 30px.
+
+**Do:** set a settings screen header at the default size.
+
+```tsx
+<Col>
+  <PageTitle>Settings</PageTitle>
+  <Text secondary>Manage your profile and notifications.</Text>
+</Col>
+```
+
+**Don't:** use a 48px title on a screen people use all day. It pushes the controls down and competes with the content.
+
+```tsx
+<Col>
+  <PageTitle lg>Settings</PageTitle>
+  <Text secondary>Manage your profile and notifications.</Text>
+</Col>
+```
+
+## Secondary text instead of smaller text
+
+**Mark supporting text with `secondary`, not with a smaller size.**
+
+`secondary` uses the muted text color and keeps the size, so help text stays at a readable 14px or more. `xs` text is already 12px, the smallest step in the scale.
+
+**Do:** keep the size and change the color.
+
+```tsx
+<Col noGap>
+  <Text fontMedium>Billing email</Text>
+  <Text secondary>Invoices are sent to this address.</Text>
+</Col>
+```
+
+**Don't:** shrink the label until it looks like a footnote.
+
+```tsx
+<Col noGap>
+  <Text fontMedium>Billing email</Text>
+  <Text xs>Invoices are sent to this address.</Text>
+</Col>
+```
+
+## Semibold titles and regular paragraphs
+
+**Do:** give a section a semibold `Title` and leave the paragraph at regular weight.
+
+```tsx
+<Col>
+  <Title>Team members</Title>
+  <Text>People with access to this workspace.</Text>
+</Col>
+```
+
+**Don't:** make the paragraph bold to get attention. When everything is bold, nothing is.
+
+```tsx
+<Col>
+  <Title fontNormal>Team members</Title>
+  <Text fontBold>People with access to this workspace.</Text>
+</Col>
+```
+
+## Numbers and balanced lines
+
+**Use `tabularNums` on figures that update or sit in columns.**
+
+Every digit then has the same width and columns line up. The prop is inherited, so one `Table tabularNums` reaches every cell, and it works on `Text`, `Title`, `Badge`, `Card` and the layout boxes. `proportionalNums` undoes it below an ancestor that set it.
+
+`textBalance` evens out the lines of a heading or short centered text. `textPretty` keeps a single word off the last line of a paragraph.
+
+```tsx
+<Col>
+  <Title textBalance>Check your email to finish signing in</Title>
+  <Text textPretty>We sent a link to the address you gave. It works for one hour.</Text>
+  <Text tabularNums fontSemibold>$12,480.00</Text>
+</Col>
+```
+
+## Long text in narrow boxes
+
+**Add `minW0` to the parent and `truncate` to the text so a long name shrinks instead of pushing the row wider.**
+
+A flex item does not shrink below its content, so a long name pushes a row wider. `minW0` on the parent lets it shrink, and `truncate` ends the text in an ellipsis. `lineClamp2` to `lineClamp5` on a `ListItem` cut it after that many lines, and `breakAll` breaks a long token such as a URL anywhere.
+
+```tsx
+<Row>
+  <Avatar name="Maya Okafor" />
+  <Col noGap minW0>
+    <Text truncate>Maya Okafor</Text>
+    <Text secondary truncate>maya.okafor.with.a.very.long.address@example.com</Text>
+  </Col>
+</Row>
+```
+
+## Inline code and keys follow the sentence
+
+`Code` and `Kbd` are sized in `em`, so they scale with the text around them: `Code` is 87.5% of the surrounding size and `Kbd` about 86% at `md`. They stay balanced inside a heading or a 14px card paragraph without a size prop.
+
+```tsx
+<Text>Press <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>, then run <Code>npm install @vaneui/ui</Code>.</Text>
+```
+
+## Changing the type scale
+
+Set `--font-sans`, `--font-heading` or `--font-mono` on `:root` to change the families, and `--fs-unit-xs` through `--fs-unit-xl` to move the body scale. See [CSS variables](/docs/customization/css-variables) for the full token list, [Theme defaults](/docs/customization/theme-defaults) to change a component's default size or weight, and [Customizing styles](/docs/customization/customizing-styles) for per-instance overrides. Related guidance: [Spacing and layout](/docs/foundations/spacing-and-layout), [Writing UI text](/docs/foundations/writing-ui-text) and [Principles](/docs/foundations/principles).
+
+# Spacing and Layout
+
+> The VaneUI spacing scale: size props that set padding and gap together, gaps inside Cards, desktop-first breakpoints, grids and density.
+
+Source: https://vaneui.com/docs/foundations/spacing-and-layout
+
+Import: `import { Badge, Button, Card, Col, Grid3, Input, NavLink, Row, Stack, Text, Title } from "@vaneui/ui"`
+
+The VaneUI spacing scale comes from one base unit and the size prop. `--spacing` is 0.25rem (4px), and gap, padding, margin and radius are multiples of it that grow with `xs`, `sm`, `md`, `lg` and `xl`. Layout components already space their children, so a screen rarely needs a spacing class. This page lists the steps and the defaults that apply them, then gives the rules for grouping, stacking and adapting to narrow screens.
+
+## Spacing scale: steps by size
+
+Layout components (`Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`) space their children on larger steps than the gap inside a control, such as the space between a `Button`'s icon and its label.
+
+| Size | Layout gap | `Stack` padding | `Card` padding | `Button` icon gap |
+|------|-----------|-----------------|----------------|-------------|
+| `xs` | 8px | 8px | 12px | 4px |
+| `sm` | 12px | 12px | 18px | 6px |
+| `md` | 16px | 16px | 24px | 6px |
+| `lg` | 24px | 24px | 36px | 8px |
+| `xl` | 32px | 32px | 48px | 8px |
+
+Padded surfaces step down on smaller screens without a prop. At `md`, a `Card` pads 24px, then 20px below 1024px and 16px below 768px; a `Stack` pads 16px, 12px and 8px; a `Section` pads 48px, 24px and 16px. Inside a `Card` or `Modal`, a `Row` at `md` gaps 8px and a `Col` 12px, tighter than on a page, unless the row or column holds cards.
+
+**Use size props, not pixel classes.** `gapXs` to `gapXl` fix a step at every width. `className="gap-4 p-4"` sets one number at every width (on a `Card`, `Stack` or `Section` it also replaces the tablet and mobile steps), and the spacing stops following the size prop.
+
+**Do:** pick a step.
+
+```tsx
+<Row gapSm>
+  <Badge>Draft</Badge>
+  <Badge success>Live</Badge>
+</Row>
+```
+
+**Don't:** hardcode a pixel gap and padding.
+
+```tsx
+<Row className="gap-4 p-4">
+  <Badge>Draft</Badge>
+  <Badge success>Live</Badge>
+</Row>
+```
+
+## Defaults that already space
+
+`Row`, `Col`, `Stack`, `Card` and the grids have a gap. `Row` and `Col` have no padding and no border, so they add nothing around their children. `Stack`, `Card` and `Section` pad. Writing `gap` on any of them, `padding` on `Stack`, `Card` or `Section`, or `column` on `Col`, `Stack` or `Card` repeats a default.
+
+**Group with space, separate with lines, raise with surfaces.** A smaller gap says "these belong together", a `Divider` or `divided` says "this is the next item", and a `Card` says "this is a unit of its own".
+
+## One inset per surface
+
+**Use `Col` inside a `Card`, not `Stack`.** A `Card` already pads, and a `Stack` pads too, so the content sits twice as far from the edge as it should.
+
+**Do:**
+
+```tsx
+<Card>
+  <Col>
+    <Title>Invoice 1042</Title>
+    <Text secondary>Due on 14 January</Text>
+  </Col>
+</Card>
+```
+
+**Don't:**
+
+```tsx
+<Card>
+  <Stack>
+    <Title>Invoice 1042</Title>
+    <Text secondary>Due on 14 January</Text>
+  </Stack>
+</Card>
+```
+
+The parts of a Card or Modal (`CardHeader`, `CardBody`, `CardFooter`, and the Modal versions) meet one inset apart: the body keeps its padding, the header drops its bottom padding and the footer its top padding. Add `borderB` to the header or `borderT` to the footer for a divider.
+
+## Grouping without nesting cards
+
+**Do not nest a Card in a Card to group content.** Each level adds a border, padding and a corner, and a page of boxes in boxes reads as noise. A `divided` `Col` puts a 1px line between its children in place of the gap.
+
+**Do:**
+
+```tsx
+<Card>
+  <Col divided>
+    <Row paddingY justifyBetween><Text>Plan</Text><Text secondary>Team</Text></Row>
+    <Row paddingY justifyBetween><Text>Seats</Text><Text secondary>12</Text></Row>
+  </Col>
+</Card>
+```
+
+**Don't:**
+
+```tsx
+<Card>
+  <Card><Text>Plan: Team</Text></Card>
+  <Card><Text>Seats: 12</Text></Card>
+</Card>
+```
+
+## Breakpoint props and the widths they apply below
+
+**Design layout components for desktop, then adapt downward with breakpoint props.** VaneUI is desktop-first: props apply below a width, and the boundary pixel belongs to the larger tier, so at exactly 768px the mobile props are off.
+
+| Breakpoint | Applies below | Props |
+|------------|---------------|-------|
+| `mobile` | 768px | `mobileStack`, `mobileHide`, `mobileShow`, `mobileWFull` |
+| `tablet` | 1024px | `tabletStack`, `tabletHide`, `tabletShow`, `tabletWFull` |
+| `desktop` | 1280px | `desktopStack`, `desktopHide`, `desktopShow`, `desktopWFull` |
+
+`*Stack` turns a `Row` into a column. `*Hide` hides below the width, `*Show` shows only below it, and `*WFull` makes a `Button` fill the line below it. In your own Tailwind build, import `@vaneui/ui/tokens` or these props emit no CSS. The [responsive sections guide](/docs/guides/responsive-sections) walks through a full page.
+
+## Grids and long content
+
+`Grid2` to `Grid6` drop columns by themselves: `Grid3` shows 3, then 2 below 1024px and 1 below 768px. `noCollapse` keeps the count at every width, which suits three short figures. `autoFit` fits as many columns as the grid's own width allows, each at least `--grid-min` (12rem), up to the count, so a grid in a sidebar adapts to the sidebar.
+
+```tsx
+<Grid3 autoFit>
+  <Card><Title>Reports</Title><Text secondary>18</Text></Card>
+  <Card><Title>Dashboards</Title><Text secondary>6</Text></Card>
+  <Card><Title>Comments</Title><Text secondary>142</Text></Card>
+</Grid3>
+```
+
+A flex item does not shrink below its content, so add `minW0` to the `Col` or `Card` that holds a long name, and `truncate` to the text. `Container` centers content at a maximum width and has no padding of its own: put a `Section` around it for the page inset.
+
+## Target size and density
+
+**Dense where people work, roomy where they read.** Controls default to `sm`, 32px tall, which suits a toolbar or a table. `md` is 36px and `lg` 40px. `xs` is 24px, the minimum target size in WCAG 2.2 (success criterion 2.5.8), so use it only for secondary actions with room around them. Marketing pages can step up to `md` or `lg` for the same controls.
+
+| Control size | xs | sm (default) | md | lg | xl |
+|--------------|----|--------------|----|----|----|
+| `Button`, `Input`, `Select` height | 24px | 32px | 36px | 40px | 48px |
+
+**Use one size per row of controls.** A `Button`, `Input`, `Textarea` and `Select` all default to `sm`, so they align with no size prop. Set the same size prop on all of them when you change one.
+
+**Do:**
+
+```tsx
+<Row>
+  <Input md placeholder="Email" />
+  <Button md filled>Subscribe</Button>
+</Row>
+```
+
+**Don't:** mix sizes, which gives uneven heights and corners in one line.
+
+```tsx
+<Row>
+  <Input xl placeholder="Email" />
+  <Button xs filled>Subscribe</Button>
+</Row>
+```
+
+## Spacing a column of NavLinks
+
+**Use `noGap` on a column of `NavLink`s.** Each link carries its own padding, so a gap would double the space between them:
+
+```tsx
+<Col noGap>
+  <NavLink active><Home /> Dashboard</NavLink>
+  <NavLink><Settings /> Settings</NavLink>
+  <NavLink><User /> Profile</NavLink>
+</Col>
+```
+
+## Changing the spacing scale
+
+Set `--spacing` to scale every step at once (type scales too, because `--fs-base` is half of it). To change the default size of one component for the whole app, use `themeDefaults`. See [CSS variables](/docs/customization/css-variables), [Theme defaults](/docs/customization/theme-defaults) and [Customizing styles](/docs/customization/customizing-styles). Related guidance: [Typography](/docs/foundations/typography), [Shape](/docs/foundations/shape) and [Principles](/docs/foundations/principles).
+
+# Shape
+
+> Border radius in VaneUI: squircle by default, pill for status and people, sharp for page structure, radius that scales with size, and nested corners.
+
+Source: https://vaneui.com/docs/foundations/shape
+
+Import: `import { Alert, Avatar, Badge, Button, Card, Col, Input, Row, Text, Title } from "@vaneui/ui"`
+
+Shape is the border radius of a component's corners, set by one of four props: `squircle`, `rounded`, `pill` and `sharp`. Each component has a default that matches its job, and the radius grows with the size prop. The main rule: pick one shape family for a product and let the defaults carry it, because mixed corners are noticed before any single corner is.
+
+## The four shapes
+
+| Prop | Corner | Notes |
+|------|--------|-------|
+| `squircle` | Smooth superellipse | The default of every component that is not a pill or sharp |
+| `rounded` | Circular arc | The plain radius for the size |
+| `pill` | Fully round ends | Semicircular ends at any height |
+| `sharp` | Square | No radius |
+
+`squircle` draws `corner-shape: squircle` at `--squircle-scale` (2.4) times the `rounded` radius, a softer curve that hugs the box. Browsers without `corner-shape` (Firefox, and Safari before 27.3) draw it exactly like `rounded`, so a design must hold up with either.
+
+```tsx
+<Row flexWrap>
+  <Button>Squircle</Button>
+  <Button rounded>Rounded</Button>
+  <Button pill>Pill</Button>
+  <Button sharp>Sharp</Button>
+</Row>
+```
+
+## Defaults by component
+
+**Page structure is sharp, status and people are pills, everything else is squircle.**
+
+| Default shape | Components |
+|---------------|------------|
+| `pill` | `Badge`, `Avatar`, `Progress`, `Radio`, `Switch` and its thumb |
+| `sharp` | `Row`, `Col`, `Stack`, `Section`, `Container`, `Grid2` to `Grid6`, `Field`, `Mark` |
+| `squircle` | `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Card`, `Modal`, `Popup`, `Alert`, `Chip`, `Kbd`, `Checkbox`, `NavLink`, `SegmentedControl`, `Accordion`, `Skeleton` |
+
+Layout boxes are sharp because they hold content and draw nothing by default. Once one paints a surface, such as `<Section primary filled>`, give it a shape if the edge shows. `Chip` is a squircle by default, and `<Chip pill>` suits a tag list that sits beside badges.
+
+## Border radius scales with size
+
+A surface's radius is a per-size `--br-unit` times `--br-base` (the spacing unit, 4px): a `Card` or `Modal` runs 8, 10, 12, 14 and 16px from `xs` to `xl` at the rounded radius. Controls take a quarter of their own height, so a `Button` is 6, 8, 9, 10 and 12px from `xs` to `xl`. A squircle multiplies either value by 2.4 where `corner-shape` is supported.
+
+**Let the size prop set the radius.** A bigger component with the same radius looks sharper than a small one, and a fixed `rounded-lg` class breaks that proportion.
+
+## One shape family per product
+
+**Do not mix pill buttons with squircle fields in one form.** The eye reads the repeated corner as a pattern, and a pill next to a squircle looks like two systems.
+
+**Do:** leave the controls on the default.
+
+```tsx
+<Row>
+  <Input placeholder="Email" />
+  <Button filled>Subscribe</Button>
+</Row>
+```
+
+**Don't:** change one control's shape and leave its neighbor.
+
+```tsx
+<Row>
+  <Input placeholder="Email" />
+  <Button filled pill>Subscribe</Button>
+</Row>
+```
+
+When a product wants rounder or squarer controls everywhere, set the shape once for the component through `themeDefaults` or scale every radius with `--br-scale` rather than adding a prop to each instance.
+
+## Pill for status and people, sharp for structure
+
+**Use `pill` for things that read as a tag or a person, and `sharp` for page structure.** `Badge`, `Avatar` and a toggle take `pill`. A sticky header `Row`, a sidebar or a full-width banner takes `sharp`, because a rounded corner against the viewport edge leaves a gap and looks unfinished.
+
+```tsx
+<Row>
+  <Avatar name="Ada Lovelace" />
+  <Badge success>Active</Badge>
+</Row>
+```
+
+## Concentric corners on nested surfaces
+
+**An inner corner equals the outer radius minus the distance between them.** A box inside a padded Card with the same radius as the Card pinches at the corners, because the curves are not parallel. VaneUI computes the inner radius for you where it nests parts: a `SegmentedControl` segment uses the control's radius minus its padding, a Menu item uses the popup's radius minus the popup padding and border, and an `Img` that opens a Card built from parts takes the Card's corner on that edge.
+
+**Do:** give an inner box a smaller radius, here a `rounded` box inside a `Card`.
+
+```tsx
+<Card>
+  <Col>
+    <Title>Release notes</Title>
+    <Alert rounded xs><Text>Version 2 changes the default size.</Text></Alert>
+  </Col>
+</Card>
+```
+
+**Don't:** nest two surfaces of the same size and shape and expect the corners to line up.
+
+```tsx
+<Card>
+  <Card>
+    <Text>Version 2 changes the default size.</Text>
+  </Card>
+</Card>
+```
+
+For your own nested surface, use a size one step below the outer one, or a `rounded` shape inside a `squircle` parent, so the inner radius is smaller.
+
+## How shape and --br-scale interact
+
+`--br-scale` is 1 by default and multiplies every radius. At 0 corners are square, at 2 they are twice as round. `pill` and `sharp` ignore it, so a pill stays a pill and a sharp box stays square. A shape prop picks the kind of corner and `--br-scale` its amount, so `<Card rounded>` under `--br-scale: 0.5` is a half-size arc.
+
+## Changing the shape of the library
+
+Set `--br-scale` on `:root` to sharpen or soften every component, `--squircle-scale` to tighten the squircle (1.8 reads as round as `rounded`), and `themeDefaults` to change one component's default shape. See [CSS variables](/docs/customization/css-variables), [Theme defaults](/docs/customization/theme-defaults) and [Customizing styles](/docs/customization/customizing-styles). Related guidance: [Spacing and layout](/docs/foundations/spacing-and-layout), [Elevation](/docs/foundations/elevation) and [Principles](/docs/foundations/principles).
+
+# Elevation
+
+> How VaneUI shows depth: flat surfaces in the page, box shadow only for what floats, raised surfaces in dark mode, the top layer and z-index tokens.
+
+Source: https://vaneui.com/docs/foundations/elevation
+
+Import: `import { Button, Card, Divider, Grid2, Menu, MenuItem, Row, Text, Title, useOverlayRegistration } from "@vaneui/ui"`
+
+Elevation says what sits above what. In VaneUI, depth comes from four layers (flat in the flow, sticky, floating, modal), and each layer has one visual signal: a border, a scroll shadow, a shadow, a scrim. The main rule: content in the page stays flat, and shadows belong to what floats (see [principles](/docs/foundations/principles)). This page lists the surfaces, shadow tokens and defaults behind the layers, then the rules that keep them readable.
+
+## Surfaces and box shadow tokens
+
+A surface is the background a component paints. A shadow marks a surface that sits above another one. The tokens below are the whole elevation vocabulary.
+
+| Token | Light value | Dark value | Used by |
+|-------|-------------|------------|---------|
+| `--color-bg-primary` | `#fff` | `oklch(14.5% 0 0)` (neutral-950) | The page and `<Section primary>` |
+| `--color-bg-raised` | unset, so raised surfaces fall back to `--color-bg-primary` | `oklch(20.5% 0 0)` (neutral-900) | Primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list, outline `Button` and `IconButton` |
+| `--shadow-color` | `0 0 0` | `0 0 0` | Every shadow token (RGB channels) |
+| `--shadow-alpha` | `0.1` | `0.4` | Main shadow layer |
+| `--shadow-alpha-soft` | `0.06` | `0.25` | Soft second shadow layer |
+| `--shadow-ui-xs` to `--shadow-ui-xl` | 1px to 4px offset | same, deeper alphas | `ui` components (`Button`, `Badge`, `Input`) |
+| `--shadow-layout-xs` to `--shadow-layout-xl` | 2px to 16px offset | same, deeper alphas | `layout` components (`Card`, `Modal`, `Popup`, `Tooltip`) |
+| `--overlay-bg` | `oklch(0 0 0 / 50%)` | `oklch(0 0 0 / 70%)` | The scrim behind a `Modal` or `Overlay` |
+| `--overlay-blur` | `4px` | `4px` | The `backdropBlur` prop on `Overlay` |
+
+The `shadow` prop turns the shadow on, `noShadow` turns it off, and `shadowXs` to `shadowXl` fix the step at every size. A shadow has defaults only where something floats: `Modal`, `Popup`, the Menu dropdown and `Tooltip` have `shadow` on, while `Card`, `Button` and `Section` do not. The dark scheme raises the two alphas, so the same shadow reads about four times as strong, yet a shadow on a near-black page stays faint. Dark mode relies on the lighter raised surface instead (see [dark mode](/docs/customization/dark-mode)).
+
+## Keep content in the flow flat
+
+**Content in the flow carries no shadow.** A `Card` has a border and padding by default, and that is enough to separate it from the page. A shadow says "this is above the page", which is false for a card in a grid, and a page of shadowed cards loses the signal for the things that really float.
+
+**Do:** separate flow content with a border, space and the default surface.
+
+```tsx demo
+<Grid2>
+  <Card>
+    <Title>Storage</Title>
+    <Text secondary>42GB of 100GB used</Text>
+  </Card>
+  <Card>
+    <Title>Members</Title>
+    <Text secondary>8 seats in use</Text>
+  </Card>
+</Grid2>
+```
+
+**Don't:** add `shadow` to every card in a grid. All cards claim to float, and nothing is left to mean "above".
+
+```tsx demo
+<Grid2>
+  <Card shadow>
+    <Title>Storage</Title>
+    <Text secondary>42GB of 100GB used</Text>
+  </Card>
+  <Card shadow>
+    <Title>Members</Title>
+    <Text secondary>8 seats in use</Text>
+  </Card>
+</Grid2>
+```
+
+## Group with space or a line, not a shadow
+
+**Group related content with space, separate groups with a line, and raise only with a surface.** A shadow around each group adds visual weight without saying how the groups relate. Use `gap` and the size props for grouping, `Divider`, `divided` or `borderB` for separation, and a surface (a `Card`, a `filled` or `secondary` panel) when a region needs its own background. See [spacing and layout](/docs/foundations/spacing-and-layout) for the space scale.
+
+## Never stack a card on a card
+
+**Do not nest a `Card` inside a `Card` to fake depth.** Two borders and two paddings inside a 16px to 24px inset starve the content, and the inner card claims a layer that does not exist. Inside a card, group with `Col`, `Divider` and headings.
+
+**Do:** use one card and divide the content inside it.
+
+```tsx demo
+<Card>
+  <Title>Billing</Title>
+  <Text secondary>Your plan renews on 1 March.</Text>
+  <Divider />
+  <Row justifyBetween>
+    <Text>Pro plan</Text>
+    <Text tabularNums>$24.00</Text>
+  </Row>
+</Card>
+```
+
+**Don't:** wrap the plan row in a second card.
+
+```tsx demo
+<Card>
+  <Title>Billing</Title>
+  <Text secondary>Your plan renews on 1 March.</Text>
+  <Card>
+    <Row justifyBetween>
+      <Text>Pro plan</Text>
+      <Text tabularNums>$24.00</Text>
+    </Row>
+  </Card>
+</Card>
+```
+
+## The four elevation layers and their signals
+
+**Each elevation layer has one visual signal and a fixed set of components.**
+
+| Layer | Components | Signal | Props and tokens |
+|-------|------------|--------|------------------|
+| In the flow | `Card`, `Section`, `Row`, `Col`, `Table` | Border and space, no shadow | `border`, `noShadow` |
+| Sticky | A `Row` or `Section` header that stays at the top | A shadow that fades in with the page scroll | `sticky`, `scrollShadow`, `--sticky-top`, `--scroll-shadow` |
+| Floating | `Popup`, Menu dropdown, `Tooltip`, open `Select` list | Shadow and a raised surface (a `Tooltip` is filled instead) | `shadow` (on by default), `shadowXs` to `shadowXl` |
+| Modal | `Modal` over an `Overlay` scrim | Shadow, raised surface and a dimmed page | `--overlay-bg`, `--overlay-blur`, `backdropBlur` |
+
+**Give a sticky header a surface and a scroll shadow.** `sticky` sticks a component to the top edge (set `--sticky-top` to clear a fixed bar above it), and a `primary` surface keeps content from showing through. `scrollShadow` fades `--scroll-shadow` (the md layout shadow by default) in over the first 32px of page scroll, so the header is flat at the top and lifted once content passes under it. It follows the page scroll, not the moment the component sticks, and it needs CSS scroll timelines (Chrome 115, Safari 26, Firefox 159). Without them the header keeps its own shadow.
+
+```tsx
+<Row sticky primary scrollShadow className="z-10">
+  <Title>Projects</Title>
+</Row>
+```
+
+**Open one floating layer (`Menu`, `Popup` or `Tooltip`) at a time.** A menu that opens a popup that opens a tooltip stacks three shadows and hides the page. Where you can, close the first layer before the next one opens, and keep a popup's content short. A `Menu` item that needs more input opens a `Modal` and closes the menu.
+
+**Do:** use a menu for a short list of actions. It floats, so it carries a shadow and a raised surface by default.
+
+```tsx demo
+<Menu trigger={<Button>Actions</Button>}>
+  <MenuItem>Rename</MenuItem>
+  <MenuItem>Duplicate</MenuItem>
+  <Divider />
+  <MenuItem danger>Delete</MenuItem>
+</Menu>
+```
+
+## Dark mode raises with a lighter surface
+
+**In the dark scheme, raise with a lighter surface, not a bigger shadow.** A black shadow on a neutral-950 page is hard to see even at alpha 0.4. A primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button` paint `--color-bg-raised`, one step above the page, so the step shows without a shadow. In the light scheme `--color-bg-raised` is unset and the same components paint the page color, with a border or a shadow carrying the edge. Do not raise `shadowXl` on a card because it "looks flat in dark": check that the card sits on `--color-bg-primary` and keeps its border.
+
+## Overlays and the top layer
+
+**An open `Modal`, `Overlay` or `Popup` sits in the browser's top layer, so `z-index` no longer decides what is on top.** VaneUI opens each one as a manual popover (`showPopover()`), and the latest one opened is above the others, including a popup opened from a dialog. An ancestor with `overflow: hidden` or a `transform` does not clip it, and no `z-index` war is needed. An `Overlay` rendered in place (`portal={false}`) that is `absolute`, such as a scrim over one card, stays in the page and keeps its `z-index`.
+
+Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack the overlays by `z-index` instead, using three tokens:
+
+| Token | Default | Used by |
+|-------|---------|---------|
+| `--z-overlay` | `200` | `Overlay` scrim |
+| `--z-modal` | `200` | `Modal` |
+| `--z-popup` | `300` | `Popup`, and the Menu dropdown and `Tooltip` built on it |
+
+**Mark your own floating UI so it stays usable above a modal.** An open modal makes the rest of the page inert and everything outside the top layer paints beneath it. A child of `<body>` (a toast region, or a container another library portals there) takes the `data-vane-overlay` attribute. An element rendered inside your app registers itself with the ref from `useOverlayRegistration()`. VaneUI then lifts it above the overlay while one is open and puts it back when the last one closes. A popover with its own `popover` attribute is left alone.
+
+```tsx
+import type { ReactNode } from 'react';
+import { useOverlayRegistration } from '@vaneui/ui';
+
+function Toasts({ children }: { children: ReactNode }) {
+  const ref = useOverlayRegistration();
+  return (
+    <div ref={ref} role="region" aria-label="Notifications">
+      {children}
+    </div>
+  );
+}
+```
+
+## Changing the shadow and z-index tokens
+
+Retune shadows by overriding `--shadow-alpha` and `--shadow-alpha-soft` (they apply to all ten shadow tokens at once), or set `--shadow-color` for a tinted shadow. Change the dark step with `--color-bg-raised` under your dark selector, and the scrim with `--overlay-bg` and `--overlay-blur`. To turn a shadow on or off for a component everywhere, set `shadow` or `noShadow` through `themeDefaults`. These pages cover the mechanics:
+
+- [CSS variables](/docs/customization/css-variables) for token overrides and seed colors.
+- [Theme defaults](/docs/customization/theme-defaults) for `shadow` and `noShadow` per component.
+- [Dark mode](/docs/customization/dark-mode) for `--color-bg-raised` and the deeper dark alphas.
+
+Related: [Modal](/docs/overlay-components/modal) and [Popup](/docs/overlay-components/popup) for the floating components, [color](/docs/foundations/color) for the surface palette, and [shape](/docs/foundations/shape) for the corners that go with each layer.
+
+# Motion
+
+> How VaneUI components move: one 200ms ease-out transition, what animates and why, reduced motion, and the rules for adding your own animation.
+
+Source: https://vaneui.com/docs/foundations/motion
+
+Import: `import { Alert, Button, Col, NavLink, Row, SegmentedControl, SegmentedControlItem, Text } from "@vaneui/ui"`
+
+Motion in VaneUI explains where something came from or went: a color that eases on hover, a pill that slides to the next link, a panel that opens. It runs on two tokens, a short duration and an ease-out curve, and every moving part honors `prefers-reduced-motion`. The main rule: animate only to explain a change. This page lists what moves by default and what each effect does under reduced motion, then gives the rules for your own animation. See [principles](/docs/foundations/principles) for how motion fits the rest of the system.
+
+## The two motion tokens
+
+| Token | Value | Used by |
+|-------|-------|---------|
+| `--transition-duration` | `200ms` | Every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height, the SegmentedControl and `glide` slides |
+| `--transition-timing` | `cubic-bezier(0.215, 0.61, 0.355, 1)` | The same places: an ease-out curve that starts fast and settles slowly |
+
+**Use `--transition-duration` and `--transition-timing` for every transition you add.** An ease-out curve fits interface motion because the response starts the moment the user acts and slows as it lands. One duration across the library keeps hover, open and slide effects in step, so a menu and the button that opened it do not move at different speeds. Retune both once in your CSS and every component follows (see the last section).
+
+## What transitions by default
+
+The `transition` prop applies `transition duration-(--transition-duration) ease-(--transition-timing)`, which eases colors, borders, shadows and transforms. The focus outline is left out and appears at once. `noTransition` turns it off.
+
+`transition` is on by default for `Button`, `IconButton`, `Badge`, `Chip`, `Code`, `Kbd`, `Mark`, `Input`, `Textarea`, `Select`, `NavLink`, `MenuItem`, `SegmentedControlItem`, `Switch` (input and thumb), `Progress` (track and fill), `BreadcrumbItem` and the Accordion summary. `Icon` defaults to `noTransition`. `Card`, `Row` and `Col` have no transition by default.
+
+**Do:** leave the default so hover and pressed colors ease in.
+
+```tsx demo
+<Row flexWrap>
+  <Button>Hover me</Button>
+  <Button filled>Hover me</Button>
+  <Button ghost>Hover me</Button>
+</Row>
+```
+
+**Don't:** switch `noTransition` on a control to make it "feel faster". It removes the cue that the control reacted, and the 200ms default is already short. Use `noTransition` where a color change must be exact, such as a swatch that reports a value.
+
+```tsx demo
+<Row flexWrap>
+  <Button noTransition>Instant</Button>
+  <Button filled noTransition>Instant</Button>
+</Row>
+```
+
+## What moves and why
+
+**Every moving VaneUI effect answers one question: what changed?** The table lists each effect with its trigger and its motion.
+
+| Effect | Trigger | What moves | Without support |
+|--------|---------|------------|-----------------|
+| Hover and pressed color | Pointer, press | Background, border and text color ease over 200ms | Not applicable |
+| `glide` on `Row` or `Col` | Pointer or focus on a `NavLink` | One pill slides to that link and rests on the current one | The links paint their own tints |
+| `SegmentedControl` | Picking a segment | The selected surface slides to the new segment | The selected segment paints its own surface |
+| Accordion | Opening an item | The height animates through `::details-content`, and the chevron turns | The item opens at once |
+| Modal, Popup, Overlay | Open and close | `Modal` and `Popup` fade and scale, `Overlay` fades, over 200ms | Not applicable |
+| `skeleton` | Loading | A 1.6s pulse on the placeholder | Not applicable |
+
+The slide on `glide` and `SegmentedControl` needs CSS anchor positioning. The Accordion height needs `::details-content` and `interpolate-size` (Chrome 131), and Safari and Firefox open the item at once.
+
+```tsx demo
+<Col tag="nav" aria-label="Settings sections" noGap glide>
+  <NavLink href="#what-moves-and-why" active>Profile</NavLink>
+  <NavLink href="#what-moves-and-why">Billing</NavLink>
+  <NavLink href="#what-moves-and-why">Security</NavLink>
+</Col>
+```
+
+```tsx demo
+<SegmentedControl aria-label="Time range" defaultValue="week">
+  <SegmentedControlItem value="day">Day</SegmentedControlItem>
+  <SegmentedControlItem value="week">Week</SegmentedControlItem>
+  <SegmentedControlItem value="month">Month</SegmentedControlItem>
+</SegmentedControl>
+```
+
+## Scroll effects
+
+Four props tie an effect to scroll position instead of time, with no script. They run on CSS scroll timelines (Chrome 115, Safari 26, Firefox 159), and a browser without them shows the component as it looks without the prop (a `scrollProgress` bar is hidden there).
+
+| Prop | On | Effect | Under reduced motion |
+|------|----|--------|----------------------|
+| `scrollHighlight` | `Mark` | The highlight sweeps in as the mark scrolls into view | The full highlight shows, as without the prop |
+| `scrollProgress` | `Progress` | The bar fills with the page scroll and needs no `value` | Keeps working, because it is a state of the scroll position |
+| `scrollShadow` | `Section`, `Container`, `Row`, `Col`, `Stack`, `Card` | A shadow fades in over the first 32px of scroll | Keeps working, for the same reason |
+| `scrollFade` | `Col`, `Stack`, `Row`, `Card`, `ModalBody`, `Popup` | The scroll box's edges fade where more content is out of view | Keeps working, for the same reason |
+
+`scrollProgress` renders `aria-hidden` with no role or value, so it is decoration. Do not use it as the only way to show progress through a form or a task.
+
+## Reduced motion: behavior of each effect
+
+**Under `prefers-reduced-motion: reduce`, every time-based VaneUI effect either stops or collapses to an instant change.** The library handles it, so you add no code for the components above.
+
+| Effect | Result under `reduce` |
+|--------|-----------------------|
+| `transition` on any component | Duration drops to `0.01ms`, so listeners for `transitionend` still fire |
+| Modal, Popup and Overlay enter and exit | Duration drops to `0.01ms`, one iteration |
+| `Spinner` | Duration drops to `0.01ms`, one iteration |
+| `Progress indeterminate` | The bar stops in the middle of the track |
+| `skeleton` pulse | No pulse, a still placeholder |
+| `glide` and `SegmentedControl` slide | The surface moves at once |
+| Accordion height | The item opens at once |
+| `scrollHighlight` | The full highlight shows |
+| `scrollProgress`, `scrollShadow`, `scrollFade` | Unchanged: they follow the scroll position and animate nothing on their own |
+
+## Rules for your own animation
+
+**Show where something came from or went.** A new row that fades in from its list, a toast that leaves the edge it entered, a panel that grows from its trigger: each explains a change. Motion that only decorates (a bouncing icon, a card that tilts) competes with the content.
+
+**Stay at or under 200ms, using the two tokens.** Write `transition: opacity var(--transition-duration) var(--transition-timing)` or give a Tailwind class `duration-(--transition-duration) ease-(--transition-timing)`. A longer duration is for a large element that travels far, never for a hover.
+
+**Animate opacity and transform, not layout.** `width`, `height`, `top` and `margin` force the page to reflow on every frame and stutter on a phone. Fade with `opacity`, move with `translate` or `scale`. The library makes two exceptions: the Accordion height, which falls back to an instant open where `interpolate-size` is missing, and the `glide` and SegmentedControl slides, which transition the inset of one absolutely positioned layer.
+
+**Never block input or delay a click.** A control that responds 300ms after the press, or an element that ignores the pointer until its entrance ends, feels broken. Let the user act during the animation, and never hold a navigation behind it.
+
+**Run nothing forever.** An endless animation pulls the eye away from the task. Where you must loop, as a loading cue, stop it under reduced motion: in your own Tailwind build use the `motion-safe:` variant (`motion-safe:animate-pulse`), or wrap the rule in `@media (prefers-reduced-motion: no-preference)`. The prebuilt `@vaneui/ui/css` stylesheet does not contain arbitrary utilities, so write that rule in your own CSS.
+
+**Never make motion the only cue of a change.** Someone with reduced motion, a slow device or a screen reader sees none of it. An item added to a list also needs a visible state or an announcement, and a saved form needs a message, not only a button that pulses. Motion follows the same rule as color: see [accessibility](/docs/foundations/accessibility).
+
+**Do:** let a component's own state carry the change, and add text.
+
+```tsx demo
+<Alert success>
+  <Text>Changes saved.</Text>
+</Alert>
+```
+
+**Don't:** rely on a flash, a shake or a bounce alone to report success or an error.
+
+## Changing the motion tokens
+
+Set `--transition-duration` and `--transition-timing` on `:root`, and every transition, overlay and slide follows. On a wrapper they change one region, but a portaled `Modal`, `Popup` or `Overlay` renders at the end of `<body>` and keeps the `:root` value. Use `noTransition` through `themeDefaults` to turn transitions off for one component everywhere. The mechanics are on these pages:
+
+- [CSS variables](/docs/customization/css-variables) for overriding tokens.
+- [Theme defaults](/docs/customization/theme-defaults) for `transition` and `noTransition` per component.
+- [Dark mode](/docs/customization/dark-mode) for the scheme rules that sit beside the motion rules.
+
+Related: [elevation](/docs/foundations/elevation) for the layers that overlays animate between, and [popup](/docs/overlay-components/popup) for a floating component that fades and scales in.
+
+# Accessibility
+
+> Accessibility in VaneUI: what components handle (focus, contrast, keyboard, reduced motion) and the checklist of names and labels each screen still needs.
+
+Source: https://vaneui.com/docs/foundations/accessibility
+
+Import: `import { Card, Col, Field, IconButton, Input, Progress, Row, Spinner, Text, Title } from "@vaneui/ui"`
+
+Accessibility in VaneUI is split in two. Components handle the parts that live in a component: focus indication, contrast of the default tokens, keyboard behavior, native elements and live regions. They cannot handle what depends on your content: what a control is called, which heading comes first, whether a link says where it goes. This page lists both halves, so you know what to leave alone and what to check on every screen. It targets WCAG 2.2 level AA.
+
+## What VaneUI does for you
+
+### Focus, contrast and input
+
+**Every interactive component shows a visible focus ring from the keyboard.** Components use `:focus-visible`, so a click on a button shows no ring, while a text field shows its focus on a click as well. The ring color is the focus token of the appearance (`--color-focus-*`), blue for the neutral appearances, and it reaches 3:1 against the page in light and dark. A focused `Input`, `Textarea` or `Select` draws a line along its edge and a 3px halo around it.
+
+**Text in the default tokens reaches 4.5:1** on the light page, the dark page and a dark Card. The edges of `Checkbox`, `Radio` and `Switch` reach 3:1, because the edge is all that shows the control. Text fields keep a lighter hairline and rely on their label, placeholder and size. The [Color](/docs/foundations/color) page lists the tokens and what is guaranteed.
+
+**The `prefers-contrast: more` layer** darkens secondary and tertiary text and moves borders and the off-Switch track to 3:1 or more, with no code on your side.
+
+**Toggles get a 24px target.** A `Checkbox`, `Radio` or `Switch` smaller than 24px takes the pointer in an invisible area around its box, up to 24px wide and up to 24px tall within the line it sits on (WCAG 2.5.8).
+
+### Keyboard, native elements and dialogs
+
+**Components use native elements where they exist.** `Button` renders `<button>`, and `<a>` with `href`. `Accordion` is native `<details>`, so the browser owns open state, Enter and Space, and find-in-page. Each segment of a `SegmentedControl` is a native radio, so the arrow keys move the selection and a form submits it. `Checkbox`, `Radio` and `Switch` are native inputs.
+
+**`Modal` traps focus, makes the page behind it inert and closes on Escape and on an outside click.** A `Popup` or `Menu` closes on Escape and outside click, and a Menu supports arrow-key navigation.
+
+**Triggers get the ARIA that fits them.** The trigger of a `Menu` or `PopupTrigger` that renders a Button, IconButton or link receives `aria-haspopup`, `aria-expanded` and, while open, `aria-controls`. A `Tooltip` describes its trigger and shows on keyboard focus as well as hover.
+
+### Live regions, busy state and hidden text
+
+- `Alert` is a live region: `role="alert"`, or `role="status"` with `polite`.
+- `Spinner` has `role="status"`.
+- `Progress` has `role="progressbar"` with `value` and `max`, or the indeterminate state.
+- `skeleton` sets `aria-busy="true"` and `inert` on the element, so a placeholder takes no focus and is hidden from screen readers. Announce the wait yourself, as shown below.
+- `srOnly` hides text visually and keeps it for assistive technology. On `Checkbox`, `Radio` and `Switch` it hides the control but keeps the input in the tab order.
+
+```tsx demo
+<Col>
+  <Text srOnly role="status">Loading profile</Text>
+  <Card skeleton>
+    <Title>Maya Okafor</Title>
+    <Text>Product designer</Text>
+  </Card>
+</Col>
+```
+
+### User preferences and writing direction
+
+- **Reduced motion:** transitions and animations on accordions, the segmented control, the NavLink glide and overlays stop or shorten under `prefers-reduced-motion: reduce`. See [Motion](/docs/foundations/motion).
+- **RTL:** list indents, the Blockquote accent border and icon margins use logical properties and flip under `dir="rtl"`. Use `textStart` and `textEnd` for alignment that follows the direction, and `textLeft` and `textRight` only when a side is meant physically.
+
+## What each screen needs from you
+
+**Give every `IconButton`, `Spinner`, `Progress` and option group an `aria-label`.** A control with only an icon, a bar or a group of options has no text for a screen reader.
+
+```tsx demo
+<Row>
+  <IconButton aria-label="Open settings"><Settings /></IconButton>
+  <Spinner aria-label="Saving" />
+  <Progress aria-label="Upload" value={60} />
+</Row>
+```
+
+**Label every field through `Field` or `Label`.** `Field` generates the id, points the label at the control and links help and error text with `aria-describedby`. A bare `Input` with only a placeholder has no label. An `error` on a Field also marks the control invalid (`aria-invalid`), and a screen reader reads the message with the control.
+
+```tsx demo
+<Field label="Email" description="We never share it." error="Enter an address like name@example.com">
+  <Input type="email" />
+</Field>
+```
+
+**Mark buttons that do not submit.** `Button` and `IconButton` set no `type`, so inside a `<form>` each is a submit button. Pass `type="button"` on Cancel, Add row and toggles, and `type="submit"` on the one that submits.
+
+**Describe images, or say they are decoration.** Give `Img` and `Avatar` an `alt` or `name`. Use `alt=""` when the image repeats nearby text.
+
+**Keep one `PageTitle` (the `<h1>`) per page and headings in order.** Go `PageTitle`, `SectionTitle`, `Title` without skipping a level. To change the look, change the size with a size prop and keep the level. See [Typography](/docs/foundations/typography).
+
+**Write link text that names the destination.** "Read the billing guide" works out of context. "Click here" does not. See [Writing UI text](/docs/foundations/writing-ui-text).
+
+**Never show status by color alone.** A `Badge danger dot` with no text is invisible to a screen reader unless it has an `aria-label`. Prefer a visible word.
+
+**Check with the keyboard and at 200% zoom.** Press Tab through the screen: focus moves in reading order, never disappears and never gets trapped outside a dialog. At 200% zoom and at 320px wide, nothing scrolls sideways or overlaps.
+
+## Accessibility checklist by component
+
+| Component | What you add |
+|-----------|--------------|
+| `IconButton`, `ModalCloseButton` | `aria-label` that names the action |
+| `Spinner`, `Progress` | `aria-label` that names the work |
+| `SegmentedControl`, `AvatarGroup` | `aria-label` that names the group |
+| `Input`, `Textarea`, `Select` | A `Field` or `Label`, or an `aria-label` |
+| `Checkbox`, `Radio`, `Switch` | Text inside a `Label`, or an `aria-label` |
+| `Button` in a form | `type="button"` or `type="submit"` |
+| `Img`, `Avatar` | `alt` or `name`, or `alt=""` for decoration |
+| `Badge` with `dot` and no text | `aria-label` |
+| `Modal` | A visible title, and a reachable way to close it |
+| `Menu`, `PopupTrigger` | A Button, IconButton or link as the trigger, not a `Badge` or `Card` |
+| `Tooltip` | A trigger that is focusable. Do not put required information only in a tooltip |
+| `skeleton` | A `role="status"` message that announces the wait |
+
+## Where components document their own checks
+
+Three component pages have an accessibility section with the details: [IconButton](/docs/basic-components/icon-button), [Tooltip](/docs/overlay-components/tooltip) and [Modal](/docs/overlay-components/modal). For the words on buttons, labels and errors, see [Writing UI text](/docs/foundations/writing-ui-text).
+
+## Changing the defaults that affect accessibility
+
+If you change tokens, check them again: text needs 4.5:1, control edges and focus indicators need 3:1, in both schemes. The [contrast checker](/tools/contrast-checker) measures a pair, and [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) explains the thresholds. To change a token, see [CSS variables](/docs/customization/css-variables) and [Dark mode](/docs/customization/dark-mode).
+
+# Writing UI Text
+
+> UX writing rules for interface text built with VaneUI: sentence case, verbs on buttons, labels and help text, error messages, empty states and links.
+
+Source: https://vaneui.com/docs/foundations/writing-ui-text
+
+Import: `import { Alert, Badge, Button, Card, Col, Field, Row, Text, Title } from "@vaneui/ui"`
+
+UX writing for UI text covers the words in an interface, which are part of the component: a button label sets what a click does, an error message decides whether a user recovers, and a tooltip decides whether a hint helps or gets in the way. The main rule: text says what will happen or what to do, in plain sentence case. These rules apply to the text you put inside VaneUI components. Each is short enough to check in review, and most also decide what a screen reader announces (see [accessibility](/docs/foundations/accessibility)).
+
+## Sentence case everywhere
+
+**Write buttons, labels, titles, menu items and badges in sentence case.** Capitalize the first word and proper nouns only. Title Case slows reading and makes a label look like a heading, and ALL CAPS is harder to scan, and some screen readers read a word typed in capitals as an abbreviation. Reserve `uppercase` for a short eyebrow above a title.
+
+**Do:** sentence case, and `uppercase` only on a short eyebrow.
+
+```tsx demo
+<Col>
+  <Text xs uppercase secondary fontSemibold>Account</Text>
+  <Title>Notification settings</Title>
+  <Row>
+    <Button>Cancel</Button>
+    <Button filled>Save changes</Button>
+  </Row>
+</Col>
+```
+
+**Don't:** use Title Case labels ("Save Changes") or capitals on a whole button ("CANCEL").
+
+## Buttons say what they do
+
+**A button label is a verb, or a verb and the thing it acts on.** "Save changes", "Invite member" and "Delete project" tell the user the outcome before the click. "OK", "Yes" and "Submit" force the user to read the surrounding text to learn what they confirm. Use the same verb in the title of the dialog the button opens or confirms, so the button and the dialog match.
+
+**A destructive action names what it destroys.** "Delete project" beats "Delete", and a confirm button in a dialog repeats it. Give the destructive button `danger`, and keep the safe choice ("Cancel", "Keep project") one clear step away. See [Modal](/docs/overlay-components/modal) for the dialog parts.
+
+**Do:** the dialog title and the confirm button share a verb and a noun.
+
+```tsx demo
+<Card>
+  <Title>Delete project</Title>
+  <Text>This removes "Apollo" and its 14 files. You cannot undo it.</Text>
+  <Row justifyEnd>
+    <Button secondary>Keep project</Button>
+    <Button danger filled>Delete project</Button>
+  </Row>
+</Card>
+```
+
+**Don't:** ask "Are you sure?" and answer with "Yes" and "No", or confirm with a bare "OK".
+
+## Labels, help text and placeholders
+
+**A label is a short noun above the field, and the help text under it says what to enter.** "Email", "Project name" and "Billing country" name the value. Help text adds the rule or an example: "Use the address you sign in with." A placeholder is an example of the value ("name@company.com"), never the label, because it disappears when the user types and fails contrast in many themes.
+
+**An error says what went wrong and how to fix it, next to the field, without blame.** Pass it to `Field` as `error`: it marks the control invalid (`aria-invalid`) and links the message with `aria-describedby`, so a screen reader reads it with the field. "Enter an email like name@company.com" beats "Invalid input", and "We could not find that address" beats "You entered a wrong address". See [Field](/docs/form-components/field).
+
+**Do:** a label, one line of help, and an error that gives the fix.
+
+```tsx demo
+<Col>
+  <Field label="Email" description="We send receipts to this address." type="email" />
+  <Field
+    label="Project name"
+    description="Letters, numbers and dashes."
+    error="Use 3 to 30 characters. Spaces are not allowed."
+    type="text"
+  />
+</Col>
+```
+
+**Don't:** put the label in the placeholder ("Enter your email"), or report an error as "Invalid input".
+
+## Empty states name the missing content
+
+**An empty state says what will appear here and how to add the first one.** A blank panel looks broken. One line on what the area holds and one button that creates the first item turns a dead end into the next step.
+
+**Do:** name the missing content and offer the action.
+
+```tsx demo
+<Card>
+  <Col itemsCenter>
+    <Inbox />
+    <Title>No invoices yet</Title>
+    <Text secondary textCenter>Invoices you send appear here with their payment status.</Text>
+    <Button filled>Create invoice</Button>
+  </Col>
+</Card>
+```
+
+**Don't:** show "No data", or leave the area blank.
+
+## Status words and messages
+
+**Use one or two words in a `Badge`, and do not rely on color alone.** "Active", "Past due" and "Draft" read without the color, which fails for color-blind users and in forced-color modes. Add `dot` only as a supplement to the word, and keep the same word for the same state on every screen.
+
+**An `Alert` has a short title and one sentence.** The title says what happened ("Payment failed"), the sentence says what to do ("Update your card to keep your plan."). A long paragraph in an alert goes unread. See [Alert](/docs/basic-components/alert).
+
+```tsx demo
+<Col>
+  <Row>
+    <Badge success dot>Active</Badge>
+    <Badge warning dot>Past due</Badge>
+    <Badge danger dot>Suspended</Badge>
+  </Row>
+  <Alert danger>
+    <Col noGap>
+      <Text fontSemibold>Payment failed</Text>
+      <Text>Update your card to keep your plan.</Text>
+    </Col>
+  </Alert>
+</Col>
+```
+
+## Link text names the destination
+
+**Link text says where the link goes.** Screen reader users often list every link on a page, and a list of "click here" and "read more" says nothing. "View invoice history" and "Read the migration guide" work in a list and in a sentence. Never use a URL as the link text unless the URL is the content.
+
+**Do:** `<Link href="/billing">View billing history</Link>`
+
+**Don't:** `<Link href="/billing">Click here</Link>`
+
+## Tooltips describe, and hold nothing required
+
+**A `Tooltip` is a short description of its trigger, and nothing a user needs to finish a task goes in the `Tooltip`.** A `Tooltip` shows on hover and keyboard focus, never on a tap, so a phone user does not see it. Keep it to a few words ("Copy link"), and put required rules and warnings in help text or the page itself. Do not repeat the visible label.
+
+**Keep text on controls, and give an icon-only control a name.** Use an icon without text only when the icon is universal (close, search, menu), and give the control an `aria-label` that names the action ("Close dialog", not "X"). A less familiar icon (an arrow, a bolt) needs the text.
+
+## Numbers, dates and consistent words
+
+**Show units, align figures and pick one format.** Write the unit next to every figure ("42GB", "3 seats"), keep one unit format across the product, and give numbers in columns the `tabularNums` prop so digits line up, with `textRight` on amount columns.
+
+**Format dates and times for the reader's locale.** Use `Intl.DateTimeFormat` or `toLocaleDateString` rather than a fixed pattern, because 03/04/2026 is two different dates depending on the reader. Say "Today" or "2 hours ago" only where the exact time does not matter.
+
+**Use one word for one thing.** If a screen says "project", another says "workspace" and a third says "space" for the same object, users wonder if they are different. Choose a word, use it in labels, buttons, errors and help text, and change all of them together.
+
+## Changing text defaults for a product
+
+Words live in your markup, apart from three built-in English names: "Close" on an icon-only `ModalCloseButton` and "Breadcrumb" on `Breadcrumb`, which your own `aria-label` replaces, and "N more" on the overflow avatar of an `AvatarGroup`. What you can set once is how text looks: `uppercase`, `fontSemibold` and other typography props through `themeDefaults`, and size and color tokens in CSS. See [typography](/docs/foundations/typography) for the scale, and these customization pages for the mechanics:
+
+- [Theme defaults](/docs/customization/theme-defaults) for typography defaults per component.
+- [CSS variables](/docs/customization/css-variables) for font and color tokens.
+- [Dark mode](/docs/customization/dark-mode) for text colors in the dark scheme.
+
 # Button
 
 > Button triggers an action or event when clicked. It can contain text, an icon, or both, and is a primary way for users to interact with the app.
@@ -1607,7 +3055,7 @@ Drop an icon directly inside the `IconButton`. Each `appearance` prop maps to a 
 
 ## Accessibility
 
-An icon-only button has no visible text, so assistive technology has nothing to announce. Give every `IconButton` an accessible name with `aria-label`. A development build logs a console warning for an IconButton that has no `aria-label`, `aria-labelledby` or `title`.
+An icon-only button has no visible text, so assistive technology has nothing to announce. Give every `IconButton` an accessible name with `aria-label`. A development build logs a console warning for an IconButton that has no `aria-label`, `aria-labelledby` or `title`. The wider rules are on the [Accessibility](/docs/foundations/accessibility) foundations page.
 
 ```tsx demo
 <Row flexWrap>
@@ -12495,7 +13943,7 @@ return (
 
 ## Accessibility and advanced props
 
-Modal ships accessibility features enabled by default. The dialog renders with `role="dialog"` and `aria-modal="true"`, and is automatically wired with `aria-labelledby` (when `ModalHeader` is used) and `aria-describedby` (when `ModalBody` is used).
+Modal ships accessibility features enabled by default (the [Accessibility](/docs/foundations/accessibility) page covers what you still add). The dialog renders with `role="dialog"` and `aria-modal="true"`, and is automatically wired with `aria-labelledby` (when `ModalHeader` is used) and `aria-describedby` (when `ModalBody` is used).
 
 A dialog needs an accessible name. A `ModalHeader` with title content provides it, and so does the `title` prop on a Modal without sub-components. A compound Modal does not render `title`, so put the title in its `ModalHeader`. A Modal with no visible title, like the bare examples on this page, takes `aria-label` or `aria-labelledby`. A development build logs a console warning when a Modal opens with none of these.
 
@@ -13509,7 +14957,7 @@ To change every tooltip in an app, set the default once on [`ThemeProvider`](/do
 
 A tooltip describes its trigger, so while it is open the trigger carries `aria-describedby` pointing at it. It never gets `aria-haspopup` or `aria-expanded`, because those describe a disclosure, not a description, and there is no `aria-haspopup` value for tooltips.
 
-Keep the content short and non-essential. Anything the user must read to complete a task belongs in the page, not behind a hover.
+Keep the content short and non-essential. Anything the user must read to complete a task belongs in the page, not behind a hover (see [Accessibility](/docs/foundations/accessibility)).
 
 ## Icon-only triggers
 
@@ -13582,7 +15030,7 @@ Source: https://vaneui.com/docs/customization/theming-overview
 
 Import: `import { Button, Card, ThemeProvider, useTheme } from "@vaneui/ui"`
 
-VaneUI uses a theme system based on `ComponentTheme` classes that define styling for each component. This page explains the theme architecture and how to customize it.
+VaneUI uses a theme system based on `ComponentTheme` classes that define styling for each component. This page explains the theme architecture and how to customize it. The rules the defaults follow are in [Design principles](/docs/foundations/principles).
 
 ## Theme architecture
 
@@ -14870,7 +16318,7 @@ Source: https://vaneui.com/docs/customization/css-variables
 
 Import: `import { Badge, Button, Row } from "@vaneui/ui"`
 
-VaneUI components use a three-tier CSS variable system. Override these variables to change colors globally or for any subtree. This page explains the variable architecture and how to customize it.
+VaneUI components use a three-tier CSS variable system. Override these variables to change colors globally or for any subtree (the roles behind them are described on the [Color](/docs/foundations/color) page). This page explains the variable architecture and how to customize it.
 
 ## Three-tier variable system
 
@@ -15110,7 +16558,7 @@ From `@vaneui/ui` 1.4.5, each scheme color is one [`light-dark()`](https://devel
 
 Tokens not in the list keep their `@theme` value in both schemes. Most of them are filled-variant colors, such as the 100-level text tints on filled `success` or `danger` surfaces. Because the tokens are CSS custom properties, any element under a `data-theme` ancestor reads the resolved values through the cascade.
 
-The dark scheme also deepens shadows: it raises `--shadow-alpha` from 0.1 to 0.4 and `--shadow-alpha-soft` from 0.06 to 0.25, and a light subtree resets both.
+The dark scheme also deepens shadows (see [Elevation](/docs/foundations/elevation) for how depth is shown): it raises `--shadow-alpha` from 0.1 to 0.4 and `--shadow-alpha-soft` from 0.06 to 0.25, and a light subtree resets both.
 
 ## Whole-page dark mode
 
@@ -15795,7 +17243,7 @@ Source: https://vaneui.com/docs/guides/oklch-color-scales
 
 Import: `import { Button, Card, Grid2, Row, Text } from "@vaneui/ui"`
 
-An OKLCH color scale is a ramp of 11 steps, 50 to 950, built in a color space whose lightness axis follows human perception. One table of lightness targets then works for every hue, and each step can map to a fixed role in a UI theme: text, tinted background, border, fill or focus ring. This guide builds such a ramp from one brand color, keeps it inside the sRGB gamut, and maps it onto VaneUI's accent tokens. The [OKLCH converter](/tools/oklch-converter) runs the conversions below on any color you paste.
+An OKLCH color scale is a ramp of 11 steps, 50 to 950, built in a color space whose lightness axis follows human perception. One table of lightness targets then works for every hue, and each step can map to a fixed role in a UI theme: text, tinted background, border, fill or focus ring. This guide builds such a ramp from one brand color, keeps it inside the sRGB gamut, and maps it onto VaneUI's accent tokens. The [OKLCH converter](/tools/oklch-converter) runs the conversions below on any color you paste. How each role is used on a screen is on the [Color](/docs/foundations/color) page.
 
 ## Why OKLCH lightness matches what people see
 
@@ -16012,7 +17460,7 @@ Source: https://vaneui.com/docs/guides/color-contrast-light-dark
 
 Import: `import { Button, Card, Grid2, Row } from "@vaneui/ui"`
 
-Color contrast is the ratio between the relative luminance of two colors, and WCAG sets the minimum ratio for text and controls. A theme with dark mode has two sets of colors, so every text and surface pairing needs two checks, one per scheme. This guide covers the WCAG 2.2 AA thresholds, the luminance formula behind them, how to check a `light-dark()` pair, and when a filled button needs dark text instead of white. The [contrast checker](/tools/contrast-checker) measures any two colors with the same formula.
+Color contrast is the ratio between the relative luminance of two colors, and WCAG sets the minimum ratio for text and controls. A theme with dark mode has two sets of colors, so every text and surface pairing needs two checks, one per scheme. This guide covers the WCAG 2.2 AA thresholds, the luminance formula behind them, how to check a `light-dark()` pair, and when a filled button needs dark text instead of white. The [contrast checker](/tools/contrast-checker) measures any two colors with the same formula. For the roles those colors play, see [Color](/docs/foundations/color) and [Accessibility](/docs/foundations/accessibility).
 
 ## WCAG 2.2 AA contrast thresholds
 
@@ -16386,7 +17834,7 @@ Source: https://vaneui.com/docs/guides/responsive-sections
 
 Import: `import { Badge, Button, Card, Col, List, ListItem, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui"`
 
-Responsive page sections in VaneUI need no breakpoint classes in your markup. Layout changes are boolean props such as `tabletStack` or `mobileHide`, and the padding, gaps and heading sizes of padded surfaces step down for tablets and phones without any prop. This guide covers the desktop-first props, the spacing that scales by itself, the CSS import the props depend on, and a pricing section built with both. The [blocks gallery](/blocks) has more complete sections written the same way.
+Responsive page sections in VaneUI need no breakpoint classes in your markup. Layout changes are boolean props such as `tabletStack` or `mobileHide`, and the padding, gaps and heading sizes of padded surfaces step down for tablets and phones without any prop. This guide covers the desktop-first props (the spacing rules behind them are in [Spacing and layout](/docs/foundations/spacing-and-layout)), the spacing that scales by itself, the CSS import the props depend on, and a pricing section built with both. The [blocks gallery](/blocks) has more complete sections written the same way.
 
 ## Desktop-first breakpoints
 

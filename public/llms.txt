@@ -31,6 +31,18 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [AI Assistants](https://vaneui.com/docs/getting-started/ai-assistants.md): Connect Claude Code, Cursor or VS Code to the VaneUI MCP server, or point any AI assistant at llms.txt and Markdown docs, so it writes correct React props.
 - [Markdown Rendering](https://vaneui.com/docs/getting-started/markdown.md): Render Markdown as VaneUI components with @vaneui/md: Md in server and client components, vaneui fences, a style per element, and untrusted content.
 
+## Foundations
+
+- [Design Principles](https://vaneui.com/docs/foundations/principles.md): Eight rules VaneUI components follow and your screens should too: one focal point, hierarchy by weight, color for meaning, size props and flat surfaces.
+- [Color](https://vaneui.com/docs/foundations/color.md): The VaneUI color system: neutral grays, one accent for state, status colors with a word, contrast in light and dark, and the tokens behind each role.
+- [Typography](https://vaneui.com/docs/foundations/typography.md): The VaneUI type scale: text and heading sizes by component, three weights, line heights, heading order, numbers in columns and long text in narrow boxes.
+- [Spacing and Layout](https://vaneui.com/docs/foundations/spacing-and-layout.md): The VaneUI spacing scale: size props that set padding and gap together, gaps inside Cards, desktop-first breakpoints, grids and density.
+- [Shape](https://vaneui.com/docs/foundations/shape.md): Border radius in VaneUI: squircle by default, pill for status and people, sharp for page structure, radius that scales with size, and nested corners.
+- [Elevation](https://vaneui.com/docs/foundations/elevation.md): How VaneUI shows depth: flat surfaces in the page, box shadow only for what floats, raised surfaces in dark mode, the top layer and z-index tokens.
+- [Motion](https://vaneui.com/docs/foundations/motion.md): How VaneUI components move: one 200ms ease-out transition, what animates and why, reduced motion, and the rules for adding your own animation.
+- [Accessibility](https://vaneui.com/docs/foundations/accessibility.md): Accessibility in VaneUI: what components handle (focus, contrast, keyboard, reduced motion) and the checklist of names and labels each screen still needs.
+- [Writing UI Text](https://vaneui.com/docs/foundations/writing-ui-text.md): UX writing rules for interface text built with VaneUI: sentence case, verbs on buttons, labels and help text, error messages, empty states and links.
+
 ## Basic Components
 
 - [Button](https://vaneui.com/docs/basic-components/button.md): Button triggers an action or event when clicked. It can contain text, an icon, or both, and is a primary way for users to interact with the app.
