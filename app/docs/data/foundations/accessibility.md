@@ -45,7 +45,7 @@ Accessibility in VaneUI is split in two. Components handle the parts that live i
 
 ## What each screen needs from you
 
-**Give every control a name.** A control with only an icon, a bar or a group of options has no text for a screen reader.
+**Give every `IconButton`, `Spinner`, `Progress` and option group an `aria-label`.** A control with only an icon, a bar or a group of options has no text for a screen reader.
 
 ```tsx demo
 <Row>

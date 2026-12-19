@@ -91,7 +91,7 @@ The `shadow` prop turns the shadow on, `noShadow` turns it off, and `shadowXs` t
 
 ## The four elevation layers and their signals
 
-**Each layer has one signal and a fixed set of components.**
+**Each elevation layer has one visual signal and a fixed set of components.**
 
 | Layer | Components | Signal | Props and tokens |
 |-------|------------|--------|------------------|
@@ -108,7 +108,7 @@ The `shadow` prop turns the shadow on, `noShadow` turns it off, and `shadowXs` t
 </Row>
 ```
 
-**Let one floating layer open at a time.** A menu that opens a popup that opens a tooltip stacks three shadows and hides the page. Where you can, close the first layer before the next one opens, and keep a popup's content short. A `Menu` item that needs more input opens a `Modal` and closes the menu.
+**Open one floating layer (`Menu`, `Popup` or `Tooltip`) at a time.** A menu that opens a popup that opens a tooltip stacks three shadows and hides the page. Where you can, close the first layer before the next one opens, and keep a popup's content short. A `Menu` item that needs more input opens a `Modal` and closes the menu.
 
 **Do:** use a menu for a short list of actions. It floats, so it carries a shadow and a raised surface by default.
 

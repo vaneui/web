@@ -7,7 +7,7 @@ Motion in VaneUI explains where something came from or went: a color that eases 
 | `--transition-duration` | `200ms` | Every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height, the SegmentedControl and `glide` slides |
 | `--transition-timing` | `cubic-bezier(0.215, 0.61, 0.355, 1)` | The same places: an ease-out curve that starts fast and settles slowly |
 
-**Use these two tokens for every transition you add.** An ease-out curve fits interface motion because the response starts the moment the user acts and slows as it lands. One duration across the library keeps hover, open and slide effects in step, so a menu and the button that opened it do not move at different speeds. Retune both once in your CSS and every component follows (see the last section).
+**Use `--transition-duration` and `--transition-timing` for every transition you add.** An ease-out curve fits interface motion because the response starts the moment the user acts and slows as it lands. One duration across the library keeps hover, open and slide effects in step, so a menu and the button that opened it do not move at different speeds. Retune both once in your CSS and every component follows (see the last section).
 
 ## What transitions by default
 
@@ -36,7 +36,7 @@ The `transition` prop applies `transition duration-(--transition-duration) ease-
 
 ## What moves and why
 
-**Every moving part answers one question: what changed?** The table lists each one with its cause and its motion.
+**Every moving VaneUI effect answers one question: what changed?** The table lists each effect with its trigger and its motion.
 
 | Effect | Trigger | What moves | Without support |
 |--------|---------|------------|-----------------|
@@ -106,7 +106,7 @@ Four props tie an effect to scroll position instead of time, with no script. The
 
 **Run nothing forever.** An endless animation pulls the eye away from the task. Where you must loop, as a loading cue, stop it under reduced motion: in your own Tailwind build use the `motion-safe:` variant (`motion-safe:animate-pulse`), or wrap the rule in `@media (prefers-reduced-motion: no-preference)`. The prebuilt `@vaneui/ui/css` stylesheet does not contain arbitrary utilities, so write that rule in your own CSS.
 
-**Never make motion the only cue of a change.** Someone with reduced motion, a slow device or a screen reader sees none of it. An item added to a list also needs a visible state or an announcement, and a saved form needs a message, not only a button that pulses. This follows the same rule as color: see [accessibility](/docs/foundations/accessibility).
+**Never make motion the only cue of a change.** Someone with reduced motion, a slow device or a screen reader sees none of it. An item added to a list also needs a visible state or an announcement, and a saved form needs a message, not only a button that pulses. Motion follows the same rule as color: see [accessibility](/docs/foundations/accessibility).
 
 **Do:** let a component's own state carry the change, and add text.
 

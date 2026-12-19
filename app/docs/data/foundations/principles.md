@@ -29,7 +29,7 @@ A screen with several loud actions gives the reader no starting point. One fille
 
 ## Hierarchy by weight and color before size
 
-**Separate levels with weight and `secondary` text first, and add a size step only when those are not enough.**
+**Separate levels of hierarchy with font weight and `secondary` text first, and add a size step only when weight and `secondary` are not enough.**
 
 Many sizes on one screen read as noise. Weight and gray carry hierarchy with no layout cost.
 
@@ -85,7 +85,7 @@ Distance between items says what belongs together. A line is for rows that would
 
 ## Size props, not pixels
 
-**Choose one size prop and let it scale text, padding, gap and radius together. Keep the controls in one row on the same size.**
+**Choose one size prop per component and let that size prop scale text, padding, gap and radius together. Keep `Button`, `Input` and other controls in one row on the same size.**
 
 A size prop changes four values through one variable set, so the proportions stay right. A pixel class changes one and leaves the others behind.
 
@@ -111,7 +111,7 @@ A size prop changes four values through one variable set, so the proportions sta
 
 ## Color carries meaning
 
-**Color is neutral by default, accent marks the current place and selected state, and a status color appears only for a status, always with a word or icon.**
+**Keep color neutral by default, use `accent` for the current place and selected state, and use a status color (`success`, `danger`, `warning`, `info`) only for a status, always with a word or icon.**
 
 If every element has a color, color says nothing. A reader with color vision loss or a monochrome display must still get the status, so the word does the work and the color supports it.
 
@@ -137,7 +137,7 @@ If every element has a color, color says nothing. A reader with color vision los
 
 ## Flat in the page, shadows for what floats
 
-**Content in the flow has no shadow. Popups, menus and modals float, and they carry the shadow. In dark mode, depth comes from a lighter gray.**
+**Content in the page flow, such as `Card` and `Button`, has no shadow. `Popup`, `Menu` and `Modal` float and carry the shadow. In dark mode, depth comes from a lighter gray surface.**
 
 A shadow says "this sits above the page". On content that does not, it says something false and adds weight to every row.
 

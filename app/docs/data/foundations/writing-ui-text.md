@@ -113,7 +113,7 @@ UX writing for UI text covers the words in an interface, which are part of the c
 
 ## Tooltips describe, and hold nothing required
 
-**A `Tooltip` is a short description of its trigger, and nothing a user needs to finish a task goes in it.** It shows on hover and keyboard focus, never on a tap, so a phone user does not see it. Keep it to a few words ("Copy link"), and put required rules and warnings in help text or the page itself. Do not repeat the visible label.
+**A `Tooltip` is a short description of its trigger, and nothing a user needs to finish a task goes in the `Tooltip`.** A `Tooltip` shows on hover and keyboard focus, never on a tap, so a phone user does not see it. Keep it to a few words ("Copy link"), and put required rules and warnings in help text or the page itself. Do not repeat the visible label.
 
 **Keep text on controls, and give an icon-only control a name.** Use an icon without text only when the icon is universal (close, search, menu), and give the control an `aria-label` that names the action ("Close dialog", not "X"). A less familiar icon (an arrow, a bolt) needs the text.
 

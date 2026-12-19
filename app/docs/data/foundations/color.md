@@ -32,7 +32,7 @@ The three neutrals have no hue, so a screen built from them has no color until y
 
 ## Outline, filled and ghost variants
 
-**Outline is the quiet default, filled marks the one primary action, ghost is for low-emphasis actions.**
+**`outline` is the quiet default variant, `filled` marks the one primary action in a region, and `ghost` is for low-emphasis actions.**
 
 - `outline` (default): the appearance's text and border on the page color. Most controls.
 - `filled`: a solid background in the appearance color. One per region, as the focal point.
@@ -104,9 +104,9 @@ The neutral appearances use the accent blue for focus, so focus reads as state. 
 
 ## What the defaults guarantee
 
-- **Text reaches 4.5:1** against its surface, for every appearance and variant that shows text, on the light page, the dark page and a dark Card. The library's end-to-end contrast sweep asserts this.
+- **Text in every appearance and variant reaches 4.5:1** against its surface, on the light page, the dark page and a dark Card. The library's end-to-end contrast sweep asserts this.
 - **Checkbox, Radio and Switch edges reach 3:1** against the page and a raised Card (WCAG 1.4.11), because the edge is all that shows the control.
-- **Focus indicators reach 3:1** against the page. In dark mode the focus tokens are 400-level colors, 6.8:1 or higher on the neutral-950 page.
+- **Focus indicators on every component reach 3:1** against the page. In dark mode the focus tokens are 400-level colors, 6.8:1 or higher on the neutral-950 page.
 - **Text fields use a lighter hairline** (`--color-border-form`). Their label, placeholder and size identify them, and a focused field adds a line and a 3px halo.
 - **`prefers-contrast: more`** darkens secondary and tertiary text (neutral 40% and 45% in light mode) and moves borders and the off-Switch track to 3:1 or more against the page.
 
@@ -153,7 +153,7 @@ Inside the Card, the ghost Cancel button takes the fill's text color, so its own
 
 1. **One accent per screen,** with one meaning.
 2. **Never color alone for status.** Add a word or an icon.
-3. **One filled action per region.**
+3. **One `filled` `Button` per region.**
 4. **Props, not hex.** Write `<Button danger filled>`, not `className="bg-red-500"`. A hard-coded color skips dark mode, hover, focus and contrast.
 5. **Neutral first.** Add a hue only when it tells the reader something.
 

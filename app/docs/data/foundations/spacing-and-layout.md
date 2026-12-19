@@ -94,7 +94,7 @@ The parts of a Card or Modal (`CardHeader`, `CardBody`, `CardFooter`, and the Mo
 
 ## Breakpoint props and the widths they apply below
 
-**Design for desktop, then adapt downward.** VaneUI is desktop-first: props apply below a width, and the boundary pixel belongs to the larger tier, so at exactly 768px the mobile props are off.
+**Design layout components for desktop, then adapt downward with breakpoint props.** VaneUI is desktop-first: props apply below a width, and the boundary pixel belongs to the larger tier, so at exactly 768px the mobile props are off.
 
 | Breakpoint | Applies below | Props |
 |------------|---------------|-------|

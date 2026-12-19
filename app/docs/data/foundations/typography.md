@@ -63,7 +63,7 @@ Screen reader users move through a page by heading level, so skip no levels. Whe
 
 ## Product screens and marketing pages
 
-**App screens keep `md` titles. Marketing pages choose `lg` or `xl`.**
+**Keep `Title`, `SectionTitle` and `PageTitle` at `md` on app screens, and choose `lg` or `xl` on marketing pages.**
 
 A `PageTitle` at `lg` is 48px and at `xl` 60px on desktop, which suits a landing page and crowds a settings screen. Dense screens stay readable when the biggest text on them is 30px.
 
@@ -131,7 +131,7 @@ A `PageTitle` at `lg` is 48px and at `xl` 60px on desktop, which suits a landing
 
 ## Numbers and balanced lines
 
-**Figures that update or sit in columns use `tabularNums`.**
+**Use `tabularNums` on figures that update or sit in columns.**
 
 Every digit then has the same width and columns line up. The prop is inherited, so one `Table tabularNums` reaches every cell, and it works on `Text`, `Title`, `Badge`, `Card` and the layout boxes. `proportionalNums` undoes it below an ancestor that set it.
 
@@ -147,7 +147,7 @@ Every digit then has the same width and columns line up. The prop is inherited, 
 
 ## Long text in narrow boxes
 
-**Let a long name shrink and truncate instead of pushing the row wider.**
+**Add `minW0` to the parent and `truncate` to the text so a long name shrinks instead of pushing the row wider.**
 
 A flex item does not shrink below its content, so a long name pushes a row wider. `minW0` on the parent lets it shrink, and `truncate` ends the text in an ellipsis. `lineClamp2` to `lineClamp5` on a `ListItem` cut it after that many lines, and `breakAll` breaks a long token such as a URL anywhere.
 
