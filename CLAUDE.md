@@ -52,6 +52,78 @@ The layout pass opens a page; the interaction pass (`scripts/interaction-audit.m
 
 A check asserts what a reader needs (focus visible, below the header, announced), never the current markup. Wait for React to hydrate a control before pressing a key on it (`untilHydrated`), or the test reads the server markup on a busy machine.
 
+## Three roles: tests, code, review
+
+A change to the site's code (`app/`, `lib/`, `scripts/`) is written by three agents
+(`.claude/agents/`), each in a fresh context with only the tools its job needs, because one agent that
+writes the code, its tests and its checklist shares its own blind spots with all three:
+
+1. **`test-writer`** writes the tests and audit checks first, from the ask and
+   `.claude/checklist.md`, and shows that each fails on the current site. It edits tests and the audit
+   scripts only (`__tests__/`, `*.test.*`, `scripts/audit-site.mjs`, `scripts/interaction-audit.mjs`).
+2. **`implementer`** makes them pass. It cannot edit a test or the audit (nor its `ALLOWED` list); a
+   check it thinks is wrong goes back to the test writer.
+3. **`reviewer`** reads the diff against `.claude/checklist.md` in a fresh context, runs the tests,
+   the build and the audit on the changed pages, and returns a verdict. It is read-only. A merge to
+   `main` waits for its `pass`, and its verdict goes in the pull request.
+
+`.claude/hooks/role-guard.mjs` holds each role to its files. As a `PreToolUse` hook in each agent's
+frontmatter it refuses the plain ways to write outside the role's files (the edit tools, redirects,
+`cp`, `mv`, `rm`, `sed -i`, `tar`, `rsync`, editors; a folder as a whole only when every file in it
+is the role's; a glob by the files it matches now; a path or a command named only when the command
+runs, and the files `xargs` adds), git commands that change history, `gh` and `curl` calls that
+change GitHub (also through `npx`, `npm exec`, `find -exec` and the other wrappers), package installs
+(`npm ci` and a bare `npm install` too), more writing commands (`sort -o`, `sponge`, compressors,
+archivers, `awk -i inplace`) and `--fix` runs. The test configuration belongs to the test writer, and no role edits the gate itself
+(everything under `.claude` but the rules, `.mcp.json`, `.github/`, the release check, `.npmrc`,
+any `.gitattributes`), nor `node_modules`. Start a role at the repository root: its
+hook runs `node .claude/hooks/role-guard.mjs` from there and refuses every call when it cannot run.
+
+A script can still write anywhere, so the main session checks each role's work with one copy of the
+guard, taken from `HEAD` before the first role, which no role can change, and commits that role's
+work on its own right after:
+
+```bash
+git fsck --no-dangling --no-progress  # must print nothing: a rewritten object changes what git show returns
+guard="$(mktemp -d)/role-guard.mjs"
+git --no-replace-objects show HEAD:.claude/hooks/role-guard.mjs > "$guard"
+[ "$(git hash-object "$guard")" = "$(git rev-parse HEAD:.claude/hooks/role-guard.mjs)" ] && sha256sum "$guard"
+node "$guard" snapshot                # before each role, with nothing uncommitted; prints a digest
+node "$guard" verify code <digest>    # after it (tests, code or review)
+```
+
+The copy sits in the temporary directory, where roles may write, so `sha256sum "$guard"` must print
+the first sum again before every `snapshot` and `verify`. `snapshot` refuses a tree with uncommitted
+changes or an object store that fails `git fsck`, and empties the caches the checks read
+(`*.tsbuildinfo`, `.eslintcache`, `.cache`, `.next/cache`, the caches in `node_modules`, and
+Jest's and tsx's caches in the temporary directory), so the next role and the reviewer run the checks without
+anything a role left there. It also refuses a shallow checkout, because `npm run build` fetches the
+rest of the history: run `git fetch --unshallow` before the first role.
+
+`verify` first compares, without running any program, what git runs or reads (the git program the
+snapshot found on `PATH`, and everything under `.git` but objects, refs and logs: config, hooks,
+info, a merge or rebase left in progress), the files outside the repository that git, npm, the shell
+and Claude Code read (git's and npm's global settings and the files they include, shell startup
+files, Claude settings, agents, skills, commands, hooks and `CLAUDE.md` files in the home folder and above
+the repository, the programs on `PATH`), the work tree and the root `node_modules`. Only when none of
+those changed does it run git, by that program's absolute path with fsmonitor and hooks off, for the
+index, every ref (replace refs too), `git fsck` and the git status of the checkouts next to this one.
+It hashes every file of the work tree, tracked, untracked and ignored alike, a `node_modules` below
+the root too, so neither git's stat cache, an index flag nor a `.gitignore` hides a change from it,
+and it lists a new file that git ignores. It compares the root `node_modules` package by package
+from the size, change time and mode of each file, and the `scripts` of `package.json`. It leaves out
+`.git`, log files and the caches. In what the checks write (`GENERATED` in the guard, the coverage and
+test reports) it hashes only the files a check loads from anywhere: a test or a mock there fails, and
+the rest are listed. It lists apart, for the main session to read: a file the build rewrites
+(`BUILD_OUTPUTS`, kept only when the change is meant), the files that steer the checks and the roles
+(`CLAUDE.md`, `package.json`, `package-lock.json`, `.claude/rules/`) and a change in the git status
+of the checkouts next to this one. It does not see other files outside the repository, a process a
+role left running or a push. The roles run with the session's credentials,
+so this is a guard against a role straying from its job, not a sandbox. The main session hands the
+work from one role to the next and does not write the code or the tests itself.
+`node --test .claude/hooks/role-guard.test.mjs` tests the guard. Docs pages go through the docs pipeline below and then the reviewer. The hourly
+package update (`update-vaneui.yml`) is gated by its own audit run.
+
 ## Stack
 
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript 5.9
@@ -239,6 +311,9 @@ When a task matches an agent's trigger below, you **MUST** delegate to that agen
 | SEO audit (titles, descriptions, headings, keyword placement) | `seo-optimizer` | Per-page audit against current sitemap / metadata pipeline |
 | AI-citation audit (ChatGPT, Perplexity, AI Overviews) | `ai-optimization` | SOAR framework: Structure, Originality, Authority, Recency |
 | Final pre-merge gate on docs changes | `quality-checker` | Single pass/fail summary across every check; BLOCKING if any fail |
+| Writing the tests and audit checks for a change to `app/`, `lib/` or `scripts/`, before its code | `test-writer` | Spec-first from the ask and `.claude/checklist.md`; edits tests and the audit only |
+| Writing the code that makes them pass | `implementer` | Cannot edit tests or the audit |
+| Gate before any merge to `main` | `reviewer` | Read-only, fresh context; runs the checks and the audit |
 
 **Exception:** Do not delegate tasks completable in 1-2 tool calls (reading a file, small inline edit).
 

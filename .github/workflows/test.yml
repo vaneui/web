@@ -36,6 +36,10 @@ jobs:
       - name: Test
         run: npm test
 
+      # the hook that holds the three agent roles to their files (.claude/agents)
+      - name: Test the Role Guard
+        run: node --test .claude/hooks/role-guard.test.mjs
+
       # Gates on check:examples, typecheck and lint before the Next.js build.
       - name: Build
         run: npm run build
