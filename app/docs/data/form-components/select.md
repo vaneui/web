@@ -21,6 +21,14 @@ Select renders a real `<select>`, so keyboard support, screen-reader semantics, 
 
 The native arrow is replaced with a themed chevron that scales with the size prop. The field reserves room for it, so a long option never runs underneath. The selected value stays on one line, and at the same size a Select is as tall as an `Input` or a `Button`. In a `Row`, `noShrink` keeps the Select at its natural width.
 
+## Select, Radio or Menu: picking from a list
+
+Select is for one value from a list too long to show in full, such as a country, a currency or a time zone. For other choices, use another control:
+
+- Two to about five options that should stay visible: a [Radio](/docs/form-components/radio) group, or [SegmentedControl](/docs/form-components/segmented-control) for short options side by side.
+- Commands such as "Duplicate" or "Delete": a [Menu](/docs/overlay-components/menu), since an option is a value, not an action.
+- Several values from a list: a group of [Checkbox](/docs/form-components/checkbox) controls, which shows every choice, instead of `multiple`, which needs Ctrl or Cmd to pick a second option.
+
 ## The dropdown list
 
 Historically a native `<select>` hands its option list to the operating system, which draws a flat, square, unpadded menu that no page CSS can reach. Only the option's text and background colour land, because the options get no layout box at all.
@@ -235,6 +243,35 @@ An `optgroup` labels a run of related options, and the placeholder stays above t
 ```
 
 A Select the user has left invalid (a `required` field with no choice) takes the danger border, ring and chevron through `:user-invalid` without the `invalid` prop, from `@vaneui/ui` 1.8.6. It sets no `aria-invalid`, so pass `invalid` or a Field `error` to announce it.
+
+## Select do and don't
+
+**Do:** start on a `placeholder` such as "Choose a region", with `required`, when the user must make a choice and no option is a safe default.
+
+**Don't:** start a required choice on its first real option, which a user can submit without looking at the list.
+
+**Do:** order the options the way readers look for them (countries by name, sizes from small to large), and group a long list with `optgroup`.
+
+**Don't:** list options in the order they were added to the database, which makes the user read the whole list.
+
+**Do:** apply the value when the user submits the form or moves on, or update only the content next to the Select.
+
+**Don't:** navigate to another page from `onChange`. On some platforms the arrow keys change the value of a closed Select one option at a time, so each key press would leave the page.
+
+## Select keyboard and screen reader support
+
+Select renders a native `<select>` in a wrapper that draws the chevron, which is decoration (`aria-hidden`). A screen reader reads the label, "combo box" or "pop-up button" depending on the platform, and the selected option.
+
+| Key | Action |
+|-----|--------|
+| Tab | Moves focus to the Select, and on to the next control |
+| Arrow keys | Move through the options; on some platforms they open the list first |
+| A letter | Jumps to the next option that starts with it |
+| Escape | Closes the open list; inside a Modal it closes the list only, and the next Escape closes the dialog |
+
+Which key opens the list (Space, Enter or Alt+Down Arrow) depends on the platform. A Select shows a focus ring from the keyboard. `readOnly`, on the Select or a Field around it, blocks opening and every key but Tab. The `placeholder` option is disabled and hidden from the list, and `invalid` or a Field's `error` sets `aria-invalid`.
+
+What you add: a visible label (Field or Label; the examples on this page use `aria-label` only to stay short), and `required` when a choice is needed. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
 
 ## Frequently asked questions
 

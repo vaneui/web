@@ -12,8 +12,17 @@ Use Link for inline links in running text, footers and help copy. When it opens 
 Link renders a styled anchor element for navigation. Unlike other typography components which default to `inheritAppearance`, Link renders its blue link color by default (no explicit appearance) with `underline` (a 1px line 0.2em below the text, at 45% opacity until hover), and ships with `focusVisible` on for a keyboard focus outline.
 
 ```tsx demo
-<Link href="#">Click here to learn more</Link>
+<Link href="/docs/getting-started/installation">Read the installation guide</Link>
 ```
+
+## Link, Button or NavLink: choosing the right one
+
+A Link takes the reader to another page or another place on this one, from inside a sentence, a footer or help text. When the element does something else, use another component:
+
+- An action that stays on the page, such as Save, Delete or opening a dialog, is a [Button](/docs/basic-components/button). Screen readers announce a link and a button differently, and users expect a link to go somewhere.
+- An item in a sidebar, header or tab bar is a [NavLink](/docs/basic-components/navlink), which marks the current page with `aria-current="page"`.
+- The main call to action of a region is a `Button` with `href`, which keeps the button shape and still renders an `<a>`.
+- A whole card that opens a record is a [Card](/docs/layout-components/card) with `href`, so the card is one link instead of a link inside a box.
 
 ## Appearances
 
@@ -49,10 +58,10 @@ Link defaults to `inheritSize: true` so a link inside a heading renders at the h
 
 ```tsx demo
 <Col>
-  <Text>Body text with a <Link href="#">link inline</Link>.</Text>
-  <Title>Subheading with a <Link href="#">link</Link> inside.</Title>
-  <SectionTitle>Section heading with a <Link href="#">link</Link>.</SectionTitle>
-  <PageTitle>Page title <Link href="#">link</Link></PageTitle>
+  <Text>Read the <Link href="#">release notes</Link> before you upgrade.</Text>
+  <Title>Changes in the <Link href="#">1.13 release</Link></Title>
+  <SectionTitle>Upgrading from <Link href="#">version 1.12</Link></SectionTitle>
+  <PageTitle><Link href="#">Release notes</Link> for VaneUI</PageTitle>
 </Col>
 ```
 
@@ -117,7 +126,7 @@ Pass the `external` prop and Link auto-applies `target="_blank"` and `rel="noope
 Setting `target="_blank"` directly also auto-applies `rel="noopener noreferrer"`. No need to spell it out.
 
 ```tsx demo
-<Link href="https://github.com/vaneui/vaneui" target="_blank">Open in a new tab</Link>
+<Link href="https://github.com/vaneui/vaneui/releases" target="_blank">VaneUI releases on GitHub</Link>
 ```
 
 ## Inline in Text
@@ -153,7 +162,7 @@ Combine links with icons using Row for visual navigation cues.
 <Col>
   <Row>
     <ExternalLink size={14} />
-    <Link href="#">Open in new window</Link>
+    <Link href="#">Package page on npm</Link>
   </Row>
   <Row>
     <FileText size={14} />
@@ -177,6 +186,49 @@ import { Link } from '@vaneui/ui';
 <Link href="/docs" tag={NextLink}>Documentation</Link>
 ```
 
+## Link do and don't
+
+**Do:** write link text that names the destination, so it makes sense when a screen reader lists the links of a page out of context.
+
+```tsx demo
+<Text>Before you name your buttons, read the <Link href="/docs/foundations/writing-ui-text">guide to writing UI text</Link>.</Text>
+```
+
+**Don't:** link "click here" or "read more", because a list of links then says nothing about where each one goes.
+
+```tsx
+<Text>To learn how to name your buttons, <Link href="/docs/foundations/writing-ui-text">click here</Link>.</Text>
+```
+
+**Do:** use a [Button](/docs/basic-components/button) for an action that does not navigate, such as Undo.
+
+**Don't:** give a Link an `onClick` and no `href`, because an `<a>` without `href` takes no keyboard focus and a screen reader does not call it a link.
+
+**Do:** keep the underline on a link inside running text.
+
+**Don't:** pass `noUnderline` to a link inside a paragraph, because color alone then tells it apart from the words around it. `noUnderline` suits a footer or a nav list, where the position already says "link".
+
+**Do:** open another site in a new tab with `external`, which adds `rel="noopener noreferrer"` and the hidden "(opens in new window)" note.
+
+**Don't:** open pages of your own site in a new tab, because the Back button then no longer returns the reader.
+
+## Link keyboard and screen reader support
+
+Link renders a native `<a>`, or the component `tag` names, such as a router link. The browser gives it its keys: Tab reaches it, and Enter follows it. A screen reader announces it as a link with its text as the name.
+
+VaneUI adds:
+
+- A keyboard focus ring (`focusVisible`, on by default).
+- With `external` or `target="_blank"`: `rel="noopener noreferrer"` and a visually hidden "(opens in new window)" after the text, left out when you set an `aria-label`.
+- With `disabled`: no `href`, `aria-disabled="true"` and `role="link"`. The link stays in the Tab order so it can be found, and a click, Enter and Space do nothing.
+
+What you add:
+
+- Text that names the destination. An `aria-label` should start with the visible text, so a voice-control user can say what they see, and it replaces the new-window note, so add that note to the label yourself.
+- An `aria-label` on a link that holds only an icon.
+
+The [Accessibility](/docs/foundations/accessibility) page lists the checks for every screen.
+
 ## Customizing
 
 Set app-wide Link defaults with `ThemeProvider`'s `themeDefaults`:
@@ -185,7 +237,7 @@ Set app-wide Link defaults with `ThemeProvider`'s `themeDefaults`:
 <ThemeProvider themeDefaults={{
   link: { info: true, noUnderline: true },
 }}>
-  <Link href="/docs">Read more</Link>
+  <Link href="/docs">Browse the documentation</Link>
 </ThemeProvider>
 ```
 

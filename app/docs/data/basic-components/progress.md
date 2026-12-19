@@ -5,7 +5,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/progress
 since: 1.4.5
 ---
 
-Progress shows how much of a task is done, such as a file upload, an import or step 3 of 8 in a setup flow. It renders a `role="progressbar"` track with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, and a fill that grows with `value`. When the length of the task is unknown, `indeterminate` slides a fill across the track instead. It takes no children, so a label or a percentage goes beside it. For a small busy mark inside a button or next to text, use [Spinner](/docs/basic-components/spinner). Progress needs `@vaneui/ui` 1.4.5 or later.
+Progress shows how much of a task is done, such as a file upload, an import or step 3 of 8 in a setup flow. It renders a `role="progressbar"` track with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, and a fill that grows with `value`. When the length of the task is unknown, `indeterminate` slides a fill across the track instead. It takes no children, so a label or a percentage goes beside it. Progress needs `@vaneui/ui` 1.4.5 or later.
 
 ## Basic usage
 
@@ -16,6 +16,14 @@ Progress shows how much of a task is done, such as a file upload, an import or s
 ```
 
 `md`, `pill`, `transition` and `wFull` are defaults, so a bare `<Progress value={40}/>` is a 6px pill bar across the full width of its parent, with a blue (`accent`) fill.
+
+## Progress, Spinner or skeleton: showing how far a task has gone
+
+Progress is for a task the user waits on whose end is known, or will be: an upload, an import, a step of a setup flow. Other cases take another component:
+
+- **A short wait with no count**, such as a panel that refreshes, or a small busy mark next to text: [Spinner](/docs/basic-components/spinner).
+- **Content loading into a known layout:** the `skeleton` prop ([Skeleton](/docs/basic-components/skeleton)).
+- **A level that is not a task**, such as storage used or the strength of a password: Progress can draw it, but pass `role="meter"`, since a `progressbar` tells a screen reader that work is under way. Your `role` replaces the default.
 
 ## Setting the range with max
 
@@ -124,7 +132,7 @@ return (
   <Card sm className="max-w-md">
     <Row justifyBetween>
       <Text sm fontSemibold>quarterly-report.pdf</Text>
-      <Text sm secondary noShrink>{sent} of {total}MB</Text>
+      <Text sm secondary noShrink tabularNums>{sent} of {total}MB</Text>
     </Row>
     <Progress sm success={done} value={sent} max={total} aria-label="Uploading quarterly-report.pdf"/>
     <Row justifyBetween>
@@ -145,11 +153,49 @@ When a visible label names the bar, point `aria-labelledby` at it instead of rep
 <Col>
   <Row justifyBetween>
     <Text sm id="import-label">Importing contacts</Text>
-    <Text sm secondary>3 of 8 files</Text>
+    <Text sm secondary tabularNums>3 of 8 files</Text>
   </Row>
   <Progress value={3} max={8} aria-labelledby="import-label" aria-valuetext="3 of 8 files"/>
 </Col>
 ```
+
+## Progress do and don't
+
+**Do:** name the work and show the figure as text beside the bar, because the length of a bar is hard to read exactly.
+
+```tsx demo
+<Col>
+  <Row justifyBetween>
+    <Text sm id="export-label">Exporting invoices</Text>
+    <Text sm secondary tabularNums>42%</Text>
+  </Row>
+  <Progress value={42} aria-labelledby="export-label"/>
+</Col>
+```
+
+**Don't:** show a bar with no name and no figure, because a screen reader announces an unnamed progress bar and a sighted reader has to guess the value.
+
+```tsx
+<Progress value={42}/>
+```
+
+**Do:** say in words when the task ends, as "Upload complete" does in the [upload example](#animating-the-progress-bar-to-a-new-value).
+
+**Don't:** turn the bar `success` as the only sign that the task finished, because color alone does not reach every reader (see [Color](/docs/foundations/color)).
+
+**Do:** show the steps of a form with `value`, `max` and a label such as "Step 3 of 8".
+
+**Don't:** use `scrollProgress` for it, because that bar is hidden from screen readers and from browsers without scroll timelines.
+
+## Progress keyboard and screen reader support
+
+Progress renders a `<div role="progressbar">` with `aria-valuemin="0"`, `aria-valuemax` set to `max` and `aria-valuenow` set to the clamped `value`. The fill inside is `aria-hidden`. The bar takes no focus and handles no keys.
+
+- **Indeterminate:** `aria-valuenow` is left out, which is how a screen reader tells a busy bar from one at 0.
+- **`scrollProgress`:** the bar is `aria-hidden`, with no role and no value.
+- **Updates:** VaneUI adds no live region, so do not count on a screen reader announcing each new value. Announce the end of the task yourself, for example with `<Alert success polite>`.
+
+What you add: a name through `aria-label` or `aria-labelledby`, and `aria-valuetext` when the value is a count (see [Visible labels and value text](#visible-labels-and-value-text)). See [Accessibility](/docs/foundations/accessibility).
 
 ## Customizing
 
@@ -159,6 +205,6 @@ Progress has two theme nodes for [themeDefaults](/docs/customization/theme-defau
 <ThemeProvider themeDefaults={{
   progress: { main: { sm: true }, fill: { success: true } },
 }}>
-  <Progress value={65} aria-label="Storage used"/>
+  <Progress value={65} aria-label="Import"/>
 </ThemeProvider>
 ```

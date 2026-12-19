@@ -5,7 +5,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/code/Cod
 since: 0.9.0
 ---
 
-Code sets apart the parts of a sentence that a reader would type or copy, such as a package name, a hook or a prop value. It renders a native `<code>` that wraps with the sentence around it, so it suits short snippets rather than multi-line listings. For keys the reader presses, use [Kbd](/docs/basic-components/kbd), and for a phrase that only needs emphasis, a [Mark](/docs/basic-components/mark) highlight.
+Code sets apart the parts of a sentence that a reader would type or copy, such as a package name, a hook or a prop value. It renders a native `<code>` that wraps with the sentence around it, so it suits short snippets rather than multi-line listings.
 
 ## Basic usage
 
@@ -17,6 +17,14 @@ Inline code snippets with default styling. `Code` aligns to the surrounding text
   <Text>Declare a constant with <Code>{"const x = 'value'"}</Code>.</Text>
 </Col>
 ```
+
+## Code, Kbd or Mark: choosing the right inline element
+
+Use Code for text the reader types, copies or looks for in source: a command, a prop name, a file path, a literal value. Choose another component when:
+
+- The reader presses keys: use a [Kbd](/docs/basic-components/kbd) for each key.
+- A phrase stands out because it matched a search or changed: use [Mark](/docs/basic-components/mark).
+- The listing runs over several lines: render a code block, as [How do I show a multi-line code block?](#how-do-i-show-a-multi-line-code-block) explains.
 
 ## Sizes
 
@@ -132,6 +140,28 @@ import { Code, Text } from '@vaneui/ui';
   Read the <Code href="/docs/getting-started" tag={Link}>getting started guide</Code> for setup steps.
 </Text>
 ```
+
+## Code do and don't
+
+**Do:** say in the sentence what the code is: "Set the `size` prop to `lg`", "Run the command `npm install`".
+
+**Don't:** let the monospace font carry the meaning, as in "Set `lg`." A screen reader reads Code as plain words, so the sentence has to make sense when heard.
+
+**Do:** write the exact text the reader types, with its case and punctuation: `npm install @vaneui/ui`.
+
+**Don't:** add a prompt sign or an ellipsis the reader has to delete after pasting, such as `$ npm install ...`.
+
+**Do:** keep inline Code to a name, a value or a one-line command. It wraps with the sentence, and each line keeps its padding and corners.
+
+**Don't:** paste a listing of several lines into Code. Its line breaks collapse into spaces, so the listing runs together into one paragraph.
+
+## Code keyboard and screen reader support
+
+Code renders the native `<code>` element, which takes no focus and handles no keys. A screen reader reads its text as part of the sentence, usually without saying it is code and, at its default settings, without some of the punctuation.
+
+With `href`, Code renders an `<a>`: Tab reaches it, Enter follows it, and a focus ring shows on keyboard focus (`noFocusVisible` removes it). A linked Code does not add the hidden "(opens in new window)" note that [Link](/docs/typography-components/link) adds for `target="_blank"`, so say it in the sentence when the link opens a new tab.
+
+What you add: a sentence that reads well aloud, and link text that names the destination, as for any link (see [Writing UI text](/docs/foundations/writing-ui-text#link-text-names-the-destination)). The checklist for every component is on the [Accessibility](/docs/foundations/accessibility) page.
 
 ## Frequently asked questions
 

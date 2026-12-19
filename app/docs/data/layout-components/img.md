@@ -21,6 +21,15 @@ Render an image with the `Img` component.
 <Img src={placeholderSrc} alt="Sample landscape photo" />
 ```
 
+## Img, Avatar or Icon: choosing an image component
+
+Img is a content image: a photo, a screenshot, a product shot, a diagram. It shows a file at the shape the props give it and nothing else. Reach for another component when the job is different:
+
+- A person or a team: [Avatar](/docs/basic-components/avatar), which crops to a circle and falls back to initials when the file fails.
+- A symbol in the interface, such as a search or a close mark: [Icon](/docs/basic-components/icon).
+- The room an image will fill while it loads: [Skeleton](/docs/basic-components/skeleton) with an aspect prop.
+- Words: render them as [Text](/docs/typography-components/text), never as a picture of text, which does not scale, wrap or translate.
+
 ## Alt text
 
 Always pass a descriptive `alt` attribute. Use an empty `alt=""` for decorative images so assistive technology can skip them.
@@ -156,14 +165,14 @@ For a media tile, put the `Img` first in a Card built from parts and the text in
   <Card className="w-[240px]">
     <Img wFull src={placeholderSrc} alt="Sunset over the harbor" className="h-[140px]" />
     <CardBody>
-      <Title sm>Harbor Sunset</Title>
+      <Title sm>Harbor sunset</Title>
       <Text sm secondary>Captured last weekend on a walk along the pier.</Text>
     </CardBody>
   </Card>
   <Card className="w-[240px]">
     <Img wFull src={placeholderSrc} alt="Forest trail at dawn" className="h-[140px]" />
     <CardBody>
-      <Title sm>Forest Trail</Title>
+      <Title sm>Forest trail</Title>
       <Text sm secondary>Early morning hike through the pine forest.</Text>
     </CardBody>
   </Card>
@@ -195,6 +204,32 @@ In a flex [Row](/docs/layout-components/row), an image is a flex item that can g
   decoding="async"
 />
 ```
+
+## Img do and don't
+
+**Do:** write an `alt` that says what the image shows and why it is there, such as "Team standing in front of the office building".
+
+**Don't:** write "image", "photo of" or a file name, because a screen reader already says it is an image.
+
+**Do:** give `alt=""` to an image that repeats nearby text, such as a logo next to the company's name.
+
+**Don't:** repeat the caption or the card title in `alt`, because a screen reader then reads the same words twice.
+
+**Do:** reserve the image's room with an aspect prop (`aspectVideo`) or `width` and `height`.
+
+**Don't:** leave an image in a list or a card without a size, because the text below it jumps when the file arrives.
+
+## Img keyboard and screen reader support
+
+Img renders a native `<img>`: it takes no focus and handles no keys, and a screen reader reads its `alt` as the image's name. VaneUI adds no `alt` of its own, and without one a screen reader may read the file name. `alt=""` marks the image as decorative, and screen readers skip it.
+
+What you add:
+
+- An `alt` on every Img, or `alt=""` for decoration.
+- In a link, such as a Card with `href`, an `alt` that adds to the link's name, or `alt=""` when the title already names the destination. An image that is the only content of a link needs an `alt` that names where the link goes.
+- A caption that names the figure: see [How do I add a caption to an image?](#how-do-i-add-a-caption-to-an-image).
+
+See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
 
 ## Frequently asked questions
 

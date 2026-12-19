@@ -15,18 +15,26 @@ Checkbox should be used inside a Label with matching `id`/`htmlFor`. `Label` def
 <Col>
   <Label row itemsCenter htmlFor="terms">
     <Checkbox id="terms"/>
-    <span>I agree to the <Link href="#">Terms of Service</Link> and <Link href="#">Privacy Policy</Link>.</span>
+    <span>I agree to the <Link href="#">terms of service</Link> and the <Link href="#">privacy policy</Link>.</span>
   </Label>
 
   <Label md row itemsCenter htmlFor="emails">
     <Checkbox defaultChecked id="emails"/>
     <Col noGap tag="span">
       <Text>Receive product updates</Text>
-      <Text xs secondary>Occasional emails about new features</Text>
+      <Text secondary>Occasional emails about new features</Text>
     </Col>
   </Label>
 </Col>
 ```
+
+## Checkbox, Switch or Radio: choosing the right toggle
+
+Checkbox is for a yes or no answer that is sent with a form, such as accepting terms, and for picking any number of options from a list. For other choices, use another control:
+
+- A setting that applies the moment it flips: [Switch](/docs/form-components/switch).
+- Exactly one option out of a set: a [Radio](/docs/form-components/radio) group, or [SegmentedControl](/docs/form-components/segmented-control) for a few short options side by side.
+- An action that runs at once, such as archiving the selected rows: a [Button](/docs/basic-components/button).
 
 ## Sizes
 
@@ -38,9 +46,9 @@ Checkboxes in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. A `Checkb
     <Checkbox id="size-xs" defaultChecked/>
     Size: xs
   </Label>
-  <Label row itemsCenter sm htmlFor="size-sm">
+  <Label row itemsCenter htmlFor="size-sm">
     <Checkbox id="size-sm" defaultChecked/>
-    Size: sm
+    Size: sm (default)
   </Label>
   <Label row itemsCenter md htmlFor="size-md">
     <Checkbox id="size-md" defaultChecked/>
@@ -257,6 +265,47 @@ Multiple labeled checkboxes working together.
   </Label>
 </Col>
 ```
+
+## Checkbox do and don't
+
+**Do:** put the Checkbox and its text in one Label, so a click on the text toggles the box and the text becomes its name.
+
+```tsx demo
+<Label row itemsCenter>
+  <Checkbox name="updates"/>
+  Email me product updates
+</Label>
+```
+
+**Don't:** set the text beside the box in a plain Text. The box has no name for a screen reader, and only the small box takes the click.
+
+```tsx
+<Row>
+  <Checkbox name="updates"/>
+  <Text>Email me product updates</Text>
+</Row>
+```
+
+**Do:** word the label as what checking does, in sentence case ("Email me product updates").
+
+**Don't:** word it as a negative ("Don't send me emails"), which makes checked mean off.
+
+**Do:** name a set of checkboxes with the question they answer, in a `<fieldset>` with a `<legend>`, or a `Col` with `role="group"` and `aria-labelledby` (see [Label](/docs/form-components/label#how-do-i-label-a-group-of-checkboxes)).
+
+**Don't:** leave the question in a Text above the set, which a screen reader does not read when Tab lands on the first box.
+
+## Checkbox keyboard and screen reader support
+
+Checkbox renders a native `<input type="checkbox">` under a styled box, and `ref` points at that input. The check mark and the indeterminate dash are decoration (`aria-hidden`), so a screen reader reads the input: its name, "checkbox" and checked, not checked or mixed.
+
+| Key | Action |
+|-----|--------|
+| Tab | Moves focus to the box, and on to the next control |
+| Space | Checks or unchecks it |
+
+The box shows a focus ring from the keyboard. `readOnly` cancels the click, so Space and a pointer leave the box as it is, and adds `aria-readonly`; `invalid`, or a Field's `error`, adds `aria-invalid`. A box smaller than 24px takes the pointer in an invisible area around it, up to 24px.
+
+What you add: the text inside a Label, or an `aria-label` when no text shows; a group name for a set; and `required` on a box the form cannot do without. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
 
 ## Customizing
 

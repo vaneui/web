@@ -49,6 +49,14 @@ const photo = "/puppy.webp";
 </Row>
 ```
 
+## Skeleton, Spinner or Progress: choosing a loading state
+
+The `skeleton` prop is for content whose layout you know before the data arrives: a profile card, a list, a table, a sidebar. Other waits take another cue:
+
+- **A short wait with no known layout**, such as a search that runs as the user types: [Spinner](/docs/basic-components/spinner).
+- **A task with a known end**, such as an upload or an import: [Progress](/docs/basic-components/progress).
+- **A button that waits on its own action:** `loading` on [Button](/docs/basic-components/button).
+
 ## Switch between loading and loaded
 
 Render the real components while the data loads and pass the loading state to `skeleton`. A text with no data yet draws one bar 8 to 16 characters long, so the components need no filler text. The placeholders take the size and lines of the finished content, so nothing moves when it arrives.
@@ -172,19 +180,6 @@ The prop works the same on any container, so a table or a sidebar keeps its rows
 
 For a component that VaneUI has, prefer the component with `skeleton` over a box of the same size: an `Avatar` keeps its exact size and shape, and the swap to the loaded content does not move the layout.
 
-## Focus, clicks and screen readers
-
-The element with `skeleton` gets `aria-busy="true"` and the `inert` attribute. Nothing inside it takes focus, clicks or text selection, so a placeholder button cannot be pressed. `inert` also hides the placeholder from screen readers, which is right for placeholder text, so tell them about the wait in a status message outside it:
-
-```tsx
-<Col>
-  <Text srOnly role="status">{loading ? 'Loading profile' : ''}</Text>
-  <Card skeleton={loading}>...</Card>
-</Col>
-```
-
-The `Skeleton` box is decorative and renders `aria-hidden="true"`.
-
 ## Pulse and reduced motion
 
 The placeholders pulse between two shades of the fill. The pulse runs on the outermost element with `skeleton`, so every placeholder inside it pulses in step, and the surface of the container stays still. With `prefers-reduced-motion: reduce`, the placeholders do not move.
@@ -198,6 +193,62 @@ The fill is a light shade of the secondary text color, mixed into the page surfa
   --skeleton-color: var(--color-text-info);
 }
 ```
+
+## Skeleton do and don't
+
+**Do:** put `skeleton` on the part that waits for data, so the controls around it stay usable.
+
+```tsx demo
+<Card className="w-80 max-w-full">
+  <Row justifyBetween>
+    <Title>Team</Title>
+    <Button>Invite member</Button>
+  </Row>
+  <Col skeleton>
+    <Row><Avatar/><Text/></Row>
+    <Row><Avatar/><Text/></Row>
+  </Col>
+</Card>
+```
+
+**Don't:** put it on the whole Card when only the list loads, because `inert` then blocks the Invite member button too.
+
+```tsx
+<Card skeleton={loading}>
+  <Row justifyBetween>
+    <Title>Team</Title>
+    <Button>Invite member</Button>
+  </Row>
+  <Col>{members}</Col>
+</Card>
+```
+
+**Do:** render the real components with `skeleton={loading}`, so the placeholders take the size of the loaded content.
+
+**Don't:** draw a second layout of `Skeleton` boxes, because it drifts from the real one and the page jumps when the data arrives (see [the question below](#do-i-need-a-separate-skeleton-layout-for-each-page)).
+
+**Do:** end the loading state with the content, an empty state that names what is missing, or an error with a way to try again.
+
+**Don't:** leave the placeholder pulsing when the request fails, because a placeholder that never ends reads as a page that hangs.
+
+## Skeleton keyboard and screen reader support
+
+The element with `skeleton` gets `aria-busy="true"` and the `inert` attribute. Nothing inside it takes focus, clicks or text selection, so Tab skips the whole area and a placeholder button cannot be pressed. It handles no keys. `inert` also hides the placeholder from screen readers, which is right for placeholder text, so tell them about the wait in a status message outside it:
+
+```tsx
+<Col>
+  <Text srOnly role="status">{loading ? 'Loading profile' : ''}</Text>
+  <Card skeleton={loading}>...</Card>
+</Col>
+```
+
+Keep that status element on the page from the first render and change only its text: a live region announces changes, so one that appears together with its message may not be read.
+
+- **The `Skeleton` box** is decorative and renders `aria-hidden="true"`.
+- **On a Modal or a Popup**, the attributes go to the content, not the dialog. The dialog gets only `aria-busy`, so it still takes focus and closes, and its initial focus runs again when `skeleton` turns off, unless the user has moved focus since.
+- **An `inert` or `aria-busy` you pass yourself** wins over the one `skeleton` adds.
+
+See [Accessibility](/docs/foundations/accessibility).
 
 ## Customizing
 

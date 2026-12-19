@@ -6,7 +6,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/avatar/A
 since: 1.8.0
 ---
 
-Avatar is a small picture of a person, a team or a workspace: in a comment thread, a member list, a header or next to an assignee. It renders a `<span>` of a fixed size that shows the image from `src`, the initials of `name` when there is no image or it fails to load, or a person icon when there is neither. AvatarGroup shows several avatars as one overlapping row. For a photo that is part of the content, use [Img](/docs/layout-components/img). Avatar needs `@vaneui/ui` 1.8.0 or later.
+Avatar is a small picture of a person, a team or a workspace: in a comment thread, a member list, a header or next to an assignee. It renders a `<span>` of a fixed size that shows the image from `src`, the initials of `name` when there is no image or it fails to load, or a person icon when there is neither. AvatarGroup shows several avatars as one overlapping row. Avatar needs `@vaneui/ui` 1.8.0 or later.
 
 ```tsx setup
 const photo = "/puppy.webp";
@@ -18,12 +18,21 @@ Pass the image in `src` and the person's name in `name`. The name becomes the im
 
 ```tsx demo
 <Row>
+  <Text secondary>Reviewer</Text>
   <Avatar src={photo} name="Biscuit"/>
-  <Text>Biscuit commented on your pull request.</Text>
 </Row>
 ```
 
 Pass `alt` when the text alternative should differ from the name. With neither `name` nor `alt`, the image is decorative and gets `alt=""`.
+
+## Avatar, Img or Icon: picturing a person
+
+Avatar is for a small picture that stands for a person, a team or a workspace, where it may be the only sign of who did something. Other pictures take another component:
+
+- **A photo that is part of the content**, such as a product shot or a picture in an article: [Img](/docs/layout-components/img).
+- **A symbol that stands for no one**, such as a file type or a status: [Icon](/docs/basic-components/icon).
+- **A count or a status about the person**, such as unread messages: a [Badge](/docs/basic-components/badge) beside the Avatar, with a number or a word.
+- **A picture that opens a profile or a menu:** the Avatar inside an [IconButton](/docs/basic-components/icon-button) with an `aria-label`, because Avatar itself takes no focus.
 
 ## Initials and the person icon
 
@@ -146,6 +155,50 @@ AvatarGroup lays avatars out in one row, each overlapping the one before it by a
 <Avatar src={photo} name="Biscuit" imgProps={{ loading: 'lazy', decoding: 'async' }}/>
 ```
 
+## Avatar do and don't
+
+**Do:** keep `name` and add `alt=""` when the name is written right beside the avatar, as in a member list, so the initials still show and a screen reader reads the name once.
+
+```tsx demo
+<Row>
+  <Avatar name="Ada Lovelace" alt=""/>
+  <Col noGap>
+    <Text>Ada Lovelace</Text>
+    <Text secondary>Owner</Text>
+  </Col>
+</Row>
+```
+
+**Don't:** leave the avatar named next to the same name, because a screen reader then reads "Ada Lovelace" twice.
+
+```tsx
+<Row>
+  <Avatar name="Ada Lovelace"/>
+  <Text>Ada Lovelace</Text>
+</Row>
+```
+
+**Do:** pass `name` with every `src`, so an image that fails to load falls back to the initials.
+
+**Don't:** pass `src` alone, because a broken image then shows the person icon and the avatar has no text alternative.
+
+**Do:** give an AvatarGroup an `aria-label` that says who is in it, such as "Editors" or "Reviewers".
+
+**Don't:** leave the group unnamed, because a screen reader then announces a group with no hint of what it holds.
+
+## Avatar keyboard and screen reader support
+
+Avatar renders a `<span>` and AvatarGroup a `<div role="group">`. Neither takes focus or handles keys.
+
+| What the avatar shows | What a screen reader gets |
+|---|---|
+| An image from `src` | The `<img>`, with `alt` as its text, else `name`, else `alt=""` (skipped) |
+| Initials, children or the "+N" avatar, with `name` or `alt` | `role="img"` with that text as `aria-label`, so the letters are not spelled out |
+| Anything, with `alt=""` | Nothing: the avatar is decorative |
+| The person icon, with no `name` or `alt` | Nothing |
+
+The "+N" avatar that `max` or `total` adds is named "N more" in English, and no prop changes it (see [Writing UI text](/docs/foundations/writing-ui-text#changing-text-defaults-for-a-product)). What you add: a `name` or `alt` on each avatar, an `aria-label` on each AvatarGroup, and a button or link around an avatar the user clicks (see [How do I make an avatar a link or a button?](#how-do-i-make-an-avatar-a-link-or-a-button)). See [Accessibility](/docs/foundations/accessibility).
+
 ## Customizing
 
 Set app-wide defaults with `ThemeProvider`'s `themeDefaults`. Avatar and AvatarGroup each have their own node.
@@ -170,7 +223,7 @@ The initials of `name`, the same as with no `src` at all. Avatar listens to the 
 
 ### Should I pass `name` or `alt`?
 
-Pass `name`. It gives the initials, and it is also the text alternative of the image, so one prop covers both. Use `alt` only when the image needs a different description, such as "Ada, profile photo". An avatar next to the person's name in text can drop both, since the image adds nothing to what the text already says.
+Pass `name`. It gives the initials, and it is also the text alternative of the image, so one prop covers both. Use `alt` only when the image needs a different description, such as "Ada, profile photo". An avatar next to the person's name in text keeps `name` and takes `alt=""`: the initials still show, and a screen reader skips the avatar instead of reading the name twice.
 
 ### How do I make an avatar a link or a button?
 

@@ -21,6 +21,14 @@ Radio selects exactly one option from a set. Wrap the options in a `RadioGroup` 
 
 `RadioGroup` renders `role="radiogroup"` and generates a shared `name` when you do not pass one, so radios are mutually exclusive without extra wiring.
 
+## Radio, SegmentedControl or Select: one choice from a set
+
+Radio is for one choice from two to about five options that should all stay visible, above all when an option needs a longer label or a line of description. For other choices, use another control:
+
+- A long list, or one that grows, such as countries: [Select](/docs/form-components/select).
+- A few short options side by side that change the view at once, such as a filter: [SegmentedControl](/docs/form-components/segmented-control).
+- More than one option on at a time, or a single yes or no: [Checkbox](/docs/form-components/checkbox), since a lone Radio cannot be turned off again.
+
 ## With a group label
 
 Inside a `Field`, the group is labelled by reference with `aria-labelledby`, because a radiogroup cannot be the target of `htmlFor`.
@@ -39,7 +47,7 @@ Inside a `Field`, the group is labelled by reference with `aria-labelledby`, bec
 ```tsx demo
 <Col>
   <Label row itemsCenter xs><Radio name="s-xs" defaultChecked/> Extra small</Label>
-  <Label row itemsCenter sm><Radio name="s-sm" defaultChecked/> Small</Label>
+  <Label row itemsCenter><Radio name="s-sm" defaultChecked/> Small (default)</Label>
   <Label row itemsCenter md><Radio name="s-md" defaultChecked/> Medium</Label>
   <Label row itemsCenter lg><Radio name="s-lg" defaultChecked/> Large</Label>
   <Label row itemsCenter xl><Radio name="s-xl" defaultChecked/> Extra large</Label>
@@ -141,6 +149,51 @@ The Radio takes its own size prop, which wins over the size inherited from the L
 ```
 
 Inside a [Field](/docs/form-components/field), the Field's own `disabled`, `readOnly`, `required` and `error` reach the group the same way.
+
+## Radio do and don't
+
+**Do:** wrap the options in a RadioGroup with a group label, such as a Field's `label`, so a screen reader reads the question with each option.
+
+```tsx demo
+<Field label="Delivery speed">
+  <RadioGroup name="delivery" defaultValue="standard">
+    <Label row itemsCenter><Radio value="standard"/> Standard, 3 to 5 days</Label>
+    <Label row itemsCenter><Radio value="express"/> Express, next working day</Label>
+  </RadioGroup>
+</Field>
+```
+
+**Don't:** set loose radios under a plain Text. A screen reader hears "Standard, radio button" with no question, and the set has no group to describe or mark invalid.
+
+```tsx
+<Col>
+  <Text>Delivery speed</Text>
+  <Label row itemsCenter><Radio name="delivery" value="standard"/> Standard</Label>
+  <Label row itemsCenter><Radio name="delivery" value="express"/> Express</Label>
+</Col>
+```
+
+**Do:** select a default when one option is the common or safe choice, and order the options in a way the reader expects, such as by speed or price.
+
+**Don't:** preselect an option that costs money or shares data, which a user can submit without noticing.
+
+**Do:** keep option labels short, parallel and in sentence case ("Monthly", "Yearly").
+
+**Don't:** mix a noun with a sentence ("Monthly", "I want to pay once a year"), which makes the options hard to compare.
+
+## Radio keyboard and screen reader support
+
+Each Radio is a native `<input type="radio">` under a styled box, and the dot is decoration (`aria-hidden`). RadioGroup renders `role="radiogroup"` and sets `aria-disabled`, `aria-readonly`, `aria-required` and `aria-invalid` on the group from its props or the Field around it. A screen reader announces the group's name, then each option's text, "radio button", its position and whether it is selected.
+
+| Key | Action |
+|-----|--------|
+| Tab | Moves focus to the selected option, or to the first one when none is selected, and on out of the group |
+| Arrow keys | Move to the next or previous option and select it, skipping disabled options |
+| Space | Selects the focused option |
+
+A Radio shows a focus ring from the keyboard. `readOnly` cancels the click that a pointer or an arrow key sends, so the selection stays. A Radio smaller than 24px takes the pointer in an invisible area around it, up to 24px.
+
+What you add: a group name (a Field label, or `aria-label` or `aria-labelledby` on the RadioGroup), a text inside each option's Label, and a `name` in a form that is submitted. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
 
 ## Frequently asked questions
 

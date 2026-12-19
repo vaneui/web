@@ -22,6 +22,15 @@ Give each `SegmentedControlItem` a `value`, and the control an `aria-label` or a
 
 The control renders `role="radiogroup"` on a neutral track. The selected segment is raised as a surface with a shadow, and a thin line separates two segments that are not selected.
 
+## SegmentedControl, Radio or NavLink: choosing for a few options
+
+SegmentedControl is for one choice out of two to about five short options that change what the screen shows at once. For other choices, use another control:
+
+- More options, or labels longer than a word or two: a [Radio](/docs/form-components/radio) group or a [Select](/docs/form-components/select).
+- Moving to another page: [NavLink](/docs/basic-components/navlink) with `indicatorBottom`, so the URL changes and Back works.
+- One setting that is on or off: [Switch](/docs/form-components/switch), not two segments named "On" and "Off".
+- Toggles that can be on together, such as bold and italic: [IconButton](/docs/basic-components/icon-button) controls with `aria-pressed`, since only one segment can be selected.
+
 ## Filter a list with a controlled value
 
 `value` and `onChange` work as on `RadioGroup`: `onChange` receives the change event of the radio, and `event.target.value` is the segment's `value`.
@@ -198,12 +207,6 @@ Inside a [Field](/docs/form-components/field), the control is labelled by the Fi
 </form>
 ```
 
-## Keyboard and screen readers
-
-Tab moves the focus to the selected segment, and the arrow keys move the selection to the previous or next segment, as in any radio group. The focus ring is drawn on the segment itself, inside the track. Screen readers announce the control as a radio group with its label, and each segment as a radio button with its text and its position, such as "Open, radio button, 2 of 3".
-
-A segment's `className` and `style` go to its `<label>`, so they change how the segment looks. `ref`, `aria-label`, `id` and the other attributes go to its radio.
-
 ## Loading placeholder
 
 `skeleton` on the control, or on a container around it, draws it as one solid shape of its own size until the data arrives. See [Skeleton](/docs/basic-components/skeleton).
@@ -215,6 +218,36 @@ A segment's `className` and `style` go to its `<label>`, so they change how the 
   <SegmentedControlItem value="closed">Closed</SegmentedControlItem>
 </SegmentedControl>
 ```
+
+## SegmentedControl do and don't
+
+**Do:** keep each label to one or two words of similar length ("List", "Board", "Calendar"), because on a phone a label without room ends in an ellipsis.
+
+**Don't:** write a sentence in a segment, or more segments than fit a 320px screen.
+
+**Do:** name the control with `aria-label` or a Field label that says what the options choose ("Status", "View").
+
+**Don't:** leave it unnamed. A screen reader then announces a radio group with no question, and the segments alone ("All", "Open") do not say what they filter.
+
+**Do:** keep every segment in the control's appearance, and give a segment its own appearance only when its option carries a meaning, as in the Passed and Failed example above.
+
+**Don't:** color segments for decoration, which reads as a status that is not there.
+
+## SegmentedControl keyboard and screen reader support
+
+Each segment is a native `<input type="radio">` inside a `<label>`, and the control renders `role="radiogroup"`. Screen readers announce the control as a radio group with its label, and each segment as a radio button with its text and its position, such as "Open, radio button, 2 of 3".
+
+| Key | Action |
+|-----|--------|
+| Tab | Moves focus to the selected segment, and on out of the control |
+| Arrow keys | Select the previous or next segment, skipping disabled ones |
+| Space | Selects the focused segment when none is selected |
+
+The focus ring is drawn on the segment itself, inside the track. The control sets `aria-disabled`, `aria-readonly`, `aria-required` and `aria-invalid` on the group from its props or the Field around it, and `readOnly` cancels the click that a pointer or an arrow key sends, so the selection stays.
+
+A segment's `className` and `style` go to its `<label>`, so they change how the segment looks. `ref`, `aria-label`, `id` and the other attributes go to its radio.
+
+What you add: a name for the control (`aria-label`, or a Field label), an `aria-label` on each segment that shows only an icon, and a `name` in a form that is submitted. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
 
 ## Customizing
 

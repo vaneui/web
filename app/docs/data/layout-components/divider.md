@@ -19,6 +19,14 @@ A horizontal divider.
 </Col>
 ```
 
+## Divider, divided or a border: choosing a separator
+
+A Divider is one line between two groups on one surface: the groups of a menu, the summary and the details in a Card, two blocks of a settings page. Space often groups well enough on its own, and a line marks the step to a new group. Reach for something else when the job is different:
+
+- A line between every row of a list: `divided` on a [Col](/docs/layout-components/col#lines-between-children-with-divided), `Row` or `Stack`, which needs no element per line.
+- A line under the header or above the footer of a Card: `borderB` on `CardHeader` or `borderT` on `CardFooter` ([Card with sub-components](/docs/layout-components/card#card-with-sub-components)).
+- A break between page bands with different backgrounds: [Section](/docs/layout-components/section).
+
 ## Sizes
 
 Sizes (`xs`, `sm`, `md`, `lg`, `xl`) drive the per-size vertical padding via `--py-unit`. The line itself stays one pixel; pass `padding` to make the surrounding spacing visible.
@@ -143,10 +151,10 @@ Pass `vertical` to render a vertical separator. Useful for inline navigation or 
 
 ## Separating list items
 
-Use `Divider` between items in a `Stack` or `Col` to group related rows.
+Use `Divider` between items in a `Stack` or `Col` to group related rows. For a line between every row, `divided` on the `Stack` or `Col` draws the same lines with no element per line (see [Col](/docs/layout-components/col#lines-between-children-with-divided)).
 
 ```tsx demo
-<Stack>
+<Stack tabularNums>
   <Row justifyBetween>
     <Text fontSemibold>Plan</Text>
     <Text>Pro</Text>
@@ -186,3 +194,23 @@ Dividers also work as section breaks between larger blocks of content.
   </div>
 </Col>
 ```
+
+## Divider do and don't
+
+**Do:** put a Divider between groups, and space between the items of a group.
+
+**Don't:** put a Divider after every row, because the lines stop marking groups and a screen reader can announce a separator for each one; use `divided` for row lines.
+
+**Do:** add `aria-hidden="true"` to a vertical Divider between links or Badges that already sit in a named group, such as a `nav`.
+
+**Don't:** leave the separator role on a purely visual line between links, because a screen reader can read "separator" between every link.
+
+**Do:** use `filled` on a filled surface, and the inherited color elsewhere.
+
+**Don't:** color a Divider with a status appearance for decoration, because a status color tells the reader something happened ([Color](/docs/foundations/color#status-needs-a-word-or-an-icon)).
+
+## Divider keyboard and screen reader support
+
+A Divider renders `<div role="separator">` with `aria-orientation="horizontal"`, or `"vertical"` when you pass `vertical`. It takes no focus and handles no keys: a separator that cannot be focused is a static boundary, which a screen reader announces as it reads past it. Props you pass win over these attributes, so `aria-hidden="true"` hides a decorative line from assistive technology.
+
+What you add: headings for structure a reader must find. A line marks where one group ends but names nothing, and screen reader users find the parts of a page by their headings. See [Accessibility](/docs/foundations/accessibility) for what every screen needs.

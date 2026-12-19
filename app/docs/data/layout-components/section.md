@@ -13,10 +13,19 @@ Use one Section for each band of a page, such as a hero, a feature list or a foo
 
 ```tsx demo
 <Section border>
-  <Title>Welcome Section</Title>
+  <Title>Welcome section</Title>
   <Text>Sections provide consistent vertical rhythm and full-width backgrounds.</Text>
 </Section>
 ```
+
+## Section, Container or Card: building a page band
+
+Section is one horizontal band of a page, such as a hero, a feature list, a pricing table or a footer. It owns the band's padding, its background and the space between bands, and it reaches the full width of its parent. Reach for another component when the job is different:
+
+- Content that needs a maximum width inside the band: put a [Container](/docs/layout-components/container) in the Section.
+- One item in its own bordered panel within the band: [Card](/docs/layout-components/card).
+- A group inside the band: [Col](/docs/layout-components/col), or [Stack](/docs/layout-components/stack) when the group needs its own padding.
+- A line between two parts of one surface: [Divider](/docs/layout-components/divider), not two Sections.
 
 ## Sizes
 
@@ -25,23 +34,23 @@ Sizes (`xs`, `sm`, `md` default, `lg`, `xl`) control padding and gap.
 ```tsx demo
 <Col>
   <Section xs border>
-    <Text fontSemibold>Extra Small Section</Text>
+    <Text fontSemibold>Extra small section</Text>
     <Text>Tightest padding</Text>
   </Section>
   <Section sm border>
-    <Text fontSemibold>Small Section</Text>
+    <Text fontSemibold>Small section</Text>
     <Text>Compact padding</Text>
   </Section>
   <Section border>
-    <Text fontSemibold>Medium Section (default)</Text>
+    <Text fontSemibold>Medium section (default)</Text>
     <Text>Standard padding</Text>
   </Section>
   <Section lg border>
-    <Text fontSemibold>Large Section</Text>
+    <Text fontSemibold>Large section</Text>
     <Text>Generous padding</Text>
   </Section>
   <Section xl border>
-    <Text fontSemibold>Extra Large Section</Text>
+    <Text fontSemibold>Extra large section</Text>
     <Text>Widest padding</Text>
   </Section>
 </Col>
@@ -58,15 +67,15 @@ Sections support color appearances: `primary`, `secondary`, `success`, `danger`,
     <Text>Subtle background to break up a long page.</Text>
   </Section>
   <Section primary>
-    <Text fontSemibold>Primary Section</Text>
+    <Text fontSemibold>Primary section</Text>
     <Text>Highlighted content area</Text>
   </Section>
   <Section success>
-    <Text fontSemibold>Success Section</Text>
+    <Text fontSemibold>Success section</Text>
     <Text>Positive feedback area</Text>
   </Section>
   <Section danger>
-    <Text fontSemibold>Danger Section</Text>
+    <Text fontSemibold>Danger section</Text>
     <Text>Warning or error area</Text>
   </Section>
 </Col>
@@ -74,21 +83,21 @@ Sections support color appearances: `primary`, `secondary`, `success`, `danger`,
 
 ## Variants
 
-Use `filled` for solid backgrounds (`outline` is the default), and `shadow` for elevation.
+Use `filled` for solid backgrounds (`outline` is the default). `shadow` adds a drop shadow, which belongs on a band that sticks above the page, not on one in the page flow (see [Elevation](/docs/foundations/elevation)).
 
 ```tsx demo
 <Col>
   <Section filled primary>
-    <Title filled primary>Filled Section</Title>
+    <Title filled primary>Filled section</Title>
     <Text filled primary>Solid background with primary color</Text>
   </Section>
   <Section secondary border>
-    <Title secondary>Outline Section (default)</Title>
+    <Title secondary>Outline section (default)</Title>
     <Text secondary>Border-only styling</Text>
   </Section>
   <Section shadow>
-    <Title>Shadow Section</Title>
-    <Text>Elevated with drop shadow</Text>
+    <Title>Shadow section</Title>
+    <Text>For a band that sticks above the page</Text>
   </Section>
 </Col>
 ```
@@ -112,12 +121,12 @@ Use `row` for horizontal layout. `gap` is already on by default; pair with `noPa
 ```tsx demo
 <Col>
   <Section row border flexWrap>
-    <Text fontSemibold>Row Layout</Text>
+    <Text fontSemibold>Row layout</Text>
     <Text>Content flows horizontally</Text>
     <Text>With gap between items</Text>
   </Section>
   <Section border>
-    <Text fontSemibold>Column Layout (default)</Text>
+    <Text fontSemibold>Column layout (default)</Text>
     <Text>Content flows vertically</Text>
     <Text>With gap between items</Text>
   </Section>
@@ -141,11 +150,11 @@ Use `mobileStack` or `tabletStack` to switch from row to column layout on smalle
 ```tsx demo
 <Section row tabletStack border>
   <Col>
-    <Title>Left Content</Title>
+    <Title>Left content</Title>
     <Text>Switches to stacked layout on tablets and below.</Text>
   </Col>
   <Col>
-    <Title>Right Content</Title>
+    <Title>Right content</Title>
     <Text>Resize your browser to see the responsive behavior.</Text>
   </Col>
 </Section>
@@ -192,7 +201,7 @@ The canonical full-bleed page band: a Section owns the outer padding and backgro
 ```tsx demo
 <Section secondary filled>
   <Container>
-    <PageTitle>Getting Started</PageTitle>
+    <PageTitle>Getting started</PageTitle>
     <Text>The Section handles the full-bleed background and outer padding. The Container constrains the inner content to a comfortable reading width.</Text>
   </Container>
 </Section>
@@ -211,6 +220,38 @@ The canonical full-bleed page band: a Section owns the outer padding and backgro
 ## Numbers and narrow sections
 
 `tabularNums` gives every digit the same width in the text inside the Section (the setting is inherited), and `minW0` lets a Section in a flex row shrink below its content. Both need `@vaneui/ui` 1.9.0 or later.
+
+## Section do and don't
+
+**Do:** alternate plain bands with a `secondary filled` band to break up a long page.
+
+**Don't:** color bands with `success`, `danger` or another status appearance for variety, because a status color tells the reader something happened ([Color](/docs/foundations/color#status-needs-a-word-or-an-icon)).
+
+**Do:** change a band's padding with a size prop (`<Section lg>`), which keeps the steps for tablet and phone.
+
+**Don't:** set one side with a class such as `pt-16`, because below 1024px the theme's padding returns on that side ([padding with a class](#how-do-i-change-a-section-s-padding-with-a-class)).
+
+**Do:** open each band with a heading (`SectionTitle`), in order under the page's one `PageTitle`.
+
+**Don't:** use `tag="section"` on bands that hold only layout, because a `<section>` with no heading to name it adds nothing for a screen reader.
+
+## Section keyboard and screen reader support
+
+Section renders a `<div>` and handles no keys: Tab moves through the links and controls inside it in markup order. A band becomes a landmark through `tag`, as [Should a Section render as a `<section>` element?](#should-a-section-render-as-a-section-element) explains: `tag="section"` with `aria-labelledby` pointing at the band's heading, or `tag="header"` and `tag="footer"` outside `<main>`.
+
+What you add:
+
+- An `id` on the band's heading for `aria-labelledby` to point at, as below.
+- `scroll-padding-top` on the page for a `sticky` band, so a control that takes focus is not hidden under it ([WCAG 2.4.11](/docs/foundations/accessibility#wcag-2-2-criteria-for-sticky-headers-targets-and-sign-in-forms)).
+- Markup in reading order: `row` with `tabletStack` keeps the order of the children, and Tab follows the markup whatever the layout.
+
+```tsx
+<Section tag="section" aria-labelledby="pricing-title">
+  <SectionTitle id="pricing-title">Pricing</SectionTitle>
+</Section>
+```
+
+See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
 
 ## Frequently asked questions
 

@@ -12,8 +12,16 @@ Title is the third level of the heading set, used for card headings, dialog titl
 Title renders an `<h3>` heading for subsection headings. It defaults to `fontSemibold` weight, `fontHeading` font family, and left-aligned text.
 
 ```tsx demo
-<Title>Subsection Heading</Title>
+<Title>Subsection heading</Title>
 ```
+
+## Title, another heading level or bold Text: choosing the right one
+
+Title is the `<h3>`: the heading of a card, a dialog or a group of rows inside a section. Pick a heading by the level it takes in the outline, then set its look with a size prop.
+
+- The name of the whole page is a [PageTitle](/docs/typography-components/page-title) (`<h1>`), and a heading that opens a major part of the page is a [SectionTitle](/docs/typography-components/section-title) (`<h2>`).
+- A bold lead-in or a label that opens no section is a [Text](/docs/typography-components/text) with `fontSemibold`, so the outline gets no heading with nothing under it.
+- The name of a form control is a [Label](/docs/form-components/label) or a [Field](/docs/form-components/field) `label`.
 
 ## Sizes
 
@@ -21,11 +29,11 @@ Titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On the page t
 
 ```tsx demo
 <Col>
-  <Title xs>Extra Small Title</Title>
-  <Title sm>Small Title</Title>
-  <Title>Medium Title (default)</Title>
-  <Title lg>Large Title</Title>
-  <Title xl>Extra Large Title</Title>
+  <Title xs>Extra small title</Title>
+  <Title sm>Small title</Title>
+  <Title>Medium title (default)</Title>
+  <Title lg>Large title</Title>
+  <Title xl>Extra large title</Title>
 </Col>
 ```
 
@@ -35,12 +43,12 @@ By default, Title uses the `inheritAppearance` appearance: it inherits color fro
 
 ```tsx demo
 <Col>
-  <Title primary>Primary Title</Title>
-  <Title secondary>Secondary Title</Title>
-  <Title success>Success Title</Title>
-  <Title warning>Warning Title</Title>
-  <Title danger>Danger Title</Title>
-  <Title info>Info Title</Title>
+  <Title primary>Primary title</Title>
+  <Title secondary>Secondary title</Title>
+  <Title success>Success title</Title>
+  <Title warning>Warning title</Title>
+  <Title danger>Danger title</Title>
+  <Title info>Info title</Title>
 </Col>
 ```
 
@@ -67,9 +75,9 @@ Three heading components for a clean semantic hierarchy. Use them together so th
 
 ```tsx demo
 <Col>
-  <PageTitle>Page Heading (h1)</PageTitle>
-  <SectionTitle>Section Heading (h2)</SectionTitle>
-  <Title>Subsection Heading (h3)</Title>
+  <PageTitle>Page heading (h1)</PageTitle>
+  <SectionTitle>Section heading (h2)</SectionTitle>
+  <Title>Subsection heading (h3)</Title>
 </Col>
 ```
 
@@ -79,12 +87,12 @@ Title is `fontSemibold` by default. Override with any weight prop: `fontThin`, `
 
 ```tsx demo
 <Col>
-  <Title fontLight>Light Title</Title>
-  <Title fontNormal>Normal Title</Title>
-  <Title fontMedium>Medium Title</Title>
-  <Title>Semibold Title (default)</Title>
-  <Title fontBold>Bold Title</Title>
-  <Title fontBlack>Black Title</Title>
+  <Title fontLight>Light title</Title>
+  <Title fontNormal>Normal title</Title>
+  <Title fontMedium>Medium title</Title>
+  <Title>Semibold title (default)</Title>
+  <Title fontBold>Bold title</Title>
+  <Title fontBlack>Black title</Title>
 </Col>
 ```
 
@@ -94,9 +102,9 @@ Switch between `fontSans`, `fontSerif`, and `fontMono` font families.
 
 ```tsx demo
 <Col>
-  <Title fontSans>Sans-serif Title</Title>
-  <Title fontSerif>Serif Title</Title>
-  <Title fontMono>Monospace Title</Title>
+  <Title fontSans>Sans-serif title</Title>
+  <Title fontSerif>Serif title</Title>
+  <Title fontMono>Monospace title</Title>
 </Col>
 ```
 
@@ -105,15 +113,15 @@ Switch between `fontSans`, `fontSerif`, and `fontMono` font families.
 Use the `italic` prop for italic emphasis.
 
 ```tsx demo
-<Title italic>Italic Title</Title>
+<Title italic>Italic title</Title>
 ```
 
 ## Uppercase
 
-Use the `uppercase` prop to render the title in all caps.
+Use the `uppercase` prop to render the title in all caps. Capitals are slower to read, so keep `uppercase` for a short eyebrow above a heading and type the text itself in sentence case, as [Writing UI text](/docs/foundations/writing-ui-text) describes.
 
 ```tsx demo
-<Title uppercase>Uppercase Title</Title>
+<Title uppercase>Uppercase title</Title>
 ```
 
 ## Text alignment
@@ -122,9 +130,9 @@ Title is left-aligned by default. Use `textCenter`, `textRight`, or `textJustify
 
 ```tsx demo
 <Card>
-  <Title wFull>Left Aligned (default)</Title>
-  <Title wFull textCenter>Center Aligned</Title>
-  <Title wFull textRight>Right Aligned</Title>
+  <Title wFull>Left aligned (default)</Title>
+  <Title wFull textCenter>Center aligned</Title>
+  <Title wFull textRight>Right aligned</Title>
 </Card>
 ```
 
@@ -147,7 +155,7 @@ Titles pair naturally with badges, chips, and other inline components.
 ```tsx demo
 <Col>
   <Row>
-    <Title>Release Notes</Title>
+    <Title>Release notes</Title>
     <Badge success>New</Badge>
   </Row>
   <Row>
@@ -163,7 +171,7 @@ Titles work well with other typography components in cards and sections.
 
 ```tsx demo
 <Card>
-  <Title lg primary fontBold>Product Features</Title>
+  <Title lg primary fontBold>Product features</Title>
   <Text secondary>Everything you need to build modern applications.</Text>
   <Title sm>Performance</Title>
   <Text>Optimized for speed and efficiency.</Text>
@@ -171,6 +179,48 @@ Titles work well with other typography components in cards and sections.
   <Text>Built with ARIA best practices.</Text>
 </Card>
 ```
+
+## Title do and don't
+
+**Do:** put each Title one level below the heading of its section, so the outline reads h2, then h3.
+
+```tsx demo
+<Col>
+  <SectionTitle>Billing</SectionTitle>
+  <Title>Payment method</Title>
+  <Text>Visa ending in 4242</Text>
+  <Title>Invoices</Title>
+  <Text>Sent on the first day of each month.</Text>
+</Col>
+```
+
+**Don't:** place a Title right under a PageTitle, because the outline then jumps from h1 to h3 and screen reader users wonder what they missed. Add a SectionTitle, or pass `tag="h2"` as the [FAQ](#why-does-my-page-outline-jump-from-h1-to-h3) shows.
+
+```tsx
+<Col>
+  <PageTitle>Billing</PageTitle>
+  <Title>Payment method</Title>
+</Col>
+```
+
+**Do:** write a short title in sentence case that names what follows ("Payment method"), with no period at the end.
+
+**Don't:** write "Payment Method" or set a heading in `uppercase`, because Title Case and capitals are slower to read and make every heading look equally loud.
+
+**Do:** use `<Text fontSemibold>` for a bold word or label that opens no section.
+
+**Don't:** use a Title to make a word stand out, because it adds a heading with no content to the list of headings screen reader users jump through.
+
+## Title keyboard and screen reader support
+
+Title renders an `<h3>`; `tag` changes the level, and `href` turns it into an `<a>` that is no longer a heading. It is not focusable and handles no keys. Screen reader users list the headings of a page and jump between them, most screen readers by level as well, so the level is how they find a card or a group.
+
+VaneUI renders a real heading element, and a Modal names its dialog after the Title in its `ModalHeader` or its `title` prop (`aria-labelledby`). What you add:
+
+- Keep the levels in order under one PageTitle, as above.
+- To link a heading, nest a [Link](/docs/typography-components/link) in the Title instead of passing `href`, so the heading stays in the outline.
+
+The [Accessibility](/docs/foundations/accessibility) page has the full heading rules.
 
 ## Frequently asked questions
 

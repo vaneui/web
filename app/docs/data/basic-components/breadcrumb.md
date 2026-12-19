@@ -6,7 +6,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/breadcru
 since: 1.8.0
 ---
 
-Breadcrumb shows where the current page sits in the site's hierarchy, as a trail of links from the top level down to the page itself. It renders a `<nav>` landmark labelled "Breadcrumb" around an ordered list, one `<li>` per BreadcrumbItem, with a chevron between items that assistive technology skips. For the main navigation of a site or a section, use [NavLink](/docs/basic-components/navlink) in a sidebar or tab bar. Breadcrumb needs `@vaneui/ui` 1.8.0 or later.
+Breadcrumb shows where the current page sits in the site's hierarchy, as a trail of links from the top level down to the page itself. It renders a `<nav>` landmark labelled "Breadcrumb" around an ordered list, one `<li>` per BreadcrumbItem, with a chevron between items that assistive technology skips. Breadcrumb needs `@vaneui/ui` 1.8.0 or later.
 
 ## Basic usage
 
@@ -22,6 +22,14 @@ Each BreadcrumbItem with `href` renders a link. An item without `href` renders t
 ```
 
 `sm`, `secondary` and `outline` are defaults, so a bare Breadcrumb has 14px text in the secondary text color, one step below body text.
+
+## Breadcrumb, NavLink or a back link: showing where a page sits
+
+Breadcrumb is for a page two or more levels deep in a hierarchy, such as the settings of one project or a product in a category, where the reader may want to go up a level. Other cases take another component:
+
+- **The main navigation of a site or a section:** [NavLink](/docs/basic-components/navlink) in a sidebar or a tab bar.
+- **The steps of a flow**, such as a checkout: a step is not a level of the site, so show "Step 2 of 3" in a [Text](/docs/typography-components/text) or a [Progress](/docs/basic-components/progress) with `max`.
+- **One way back to the page the reader came from:** a [Link](/docs/typography-components/link) that names it, such as "Back to invoices".
 
 ## Marking the current page
 
@@ -153,6 +161,43 @@ import Link from "next/link";
   <BreadcrumbItem>Button</BreadcrumbItem>
 </Breadcrumb>
 ```
+
+## Breadcrumb do and don't
+
+**Do:** name each item with the title of the page it opens, in sentence case, and end with the current page as plain text.
+
+```tsx demo
+<Breadcrumb>
+  <BreadcrumbItem href="#settings">Settings</BreadcrumbItem>
+  <BreadcrumbItem href="#billing">Billing</BreadcrumbItem>
+  <BreadcrumbItem>Invoices</BreadcrumbItem>
+</Breadcrumb>
+```
+
+**Don't:** put verbs or Title Case in the items, or link the current page, because the trail then reads like a row of buttons and its last link goes nowhere.
+
+```tsx
+<Breadcrumb>
+  <BreadcrumbItem href="/settings">Go To Settings</BreadcrumbItem>
+  <BreadcrumbItem href="/settings/billing">Billing</BreadcrumbItem>
+  <BreadcrumbItem href="/settings/billing/invoices">Invoices</BreadcrumbItem>
+</Breadcrumb>
+```
+
+**Do:** build the trail from where the page sits in the site, so it is the same however the reader arrived.
+
+**Don't:** build it from the pages the reader visited, because the browser's Back button already does that and the trail would change from visit to visit.
+
+## Breadcrumb keyboard and screen reader support
+
+Breadcrumb renders a `<nav>` landmark with `aria-label="Breadcrumb"` around an `<ol>`, with one `<li>` per item. It handles no keys of its own:
+
+- **Links:** an item with `href` is a native `<a>` (or the component you pass in `tag`), so Tab reaches it, Enter follows it, and it shows a focus ring from the keyboard.
+- **Text items:** an item without `href`, such as the current page, is a `<span>` and takes no focus.
+- **Current page:** the last item, or the one with `current`, gets `aria-current="page"`, which a screen reader reads with the item.
+- **Separators:** the chevron, or your `separator`, is `aria-hidden`, so a "/" is never read out.
+
+What you add: an `aria-label` in your product's language, and a label of its own on each `<nav>` when a page has two (see [How do I translate the "Breadcrumb" label?](#how-do-i-translate-the-breadcrumb-label)). See [Accessibility](/docs/foundations/accessibility).
 
 ## Customizing
 

@@ -30,7 +30,7 @@ return (
           autoComplete="new-password"
         />
       </Field>
-      <Button type="submit" md filled>Create account</Button>
+      <Button type="submit" filled>Create account</Button>
       {message && <Alert success polite>{message}</Alert>}
     </Col>
   </form>
@@ -101,7 +101,7 @@ return (
           onBlur={() => setError(check(email))}
         />
       </Field>
-      <Button type="submit" md filled>Send invite</Button>
+      <Button type="submit" filled>Send invite</Button>
       {sent && <Alert success polite>Invite sent to {email}.</Alert>}
     </Col>
   </form>
@@ -174,7 +174,7 @@ return (
         <Checkbox name="updates"/>
         Email me product updates
       </Label>
-      <Button type="submit" md filled>Save</Button>
+      <Button type="submit" filled>Save</Button>
       {entries && <Text tag="pre" sm fontMono>{entries}</Text>}
     </Col>
   </form>
@@ -254,7 +254,7 @@ return (
         <Checkbox name="auditLog" defaultChecked readOnly/>
         Audit log, required by your plan
       </Label>
-      <Button type="submit" md filled>Save</Button>
+      <Button type="submit" filled>Save</Button>
       {entries && <Text tag="pre" sm fontMono>{entries}</Text>}
     </Col>
   </form>
@@ -304,7 +304,6 @@ return (
           />
         </Field>
         <IconButton
-          md
           type="button"
           aria-label="Show password"
           aria-pressed={visible}
@@ -314,11 +313,10 @@ return (
         </IconButton>
       </Row>
       <Row flexWrap>
-        <Button type="submit" md filled loading={saving}>Save</Button>
-        <Button type="reset" md>Reset</Button>
+        <Button type="submit" filled loading={saving}>Save</Button>
+        <Button type="reset">Reset</Button>
         <Button
           type="button"
-          md
           secondary
           onClick={() => setStatus('Cancelled. Nothing was submitted.')}
         >
@@ -336,6 +334,46 @@ return (
 Pressing Enter in a text field activates the first submit button in the form. A button with no `type` counts as one, so an untyped button placed before the real submit button receives that click.
 
 `NavLink` without `href` and `ModalCloseButton` already render `type="button"`. A Button with `href` renders an `<a>`, which never submits.
+
+## Form do and don't
+
+**Do:** give a form one `filled` submit Button whose label names the result ("Create project", "Send invite"), and make Cancel a `secondary` Button with `type="button"`. One focal point shows how to finish, and the type keeps Cancel from submitting.
+
+```tsx demo
+<form onSubmit={(event) => event.preventDefault()}>
+  <Col>
+    <Field label="Project name" description="Letters, numbers and dashes.">
+      <Input name="project"/>
+    </Field>
+    <Row>
+      <Button type="button" secondary>Cancel</Button>
+      <Button type="submit" filled>Create project</Button>
+    </Row>
+  </Col>
+</form>
+```
+
+**Don't:** label the submit Button "Submit" or "OK", fill Cancel as well, or name a field only with its placeholder.
+
+```tsx
+<form>
+  <Input placeholder="Project name"/>
+  <Button filled>Cancel</Button>
+  <Button filled>Submit</Button>
+</form>
+```
+
+**Do:** put each error under its field with the fix, through the Field `error` prop, and move focus to the first invalid field after a failed submit. [Writing UI text](/docs/foundations/writing-ui-text) has the rules for labels, help text and errors.
+
+**Don't:** report errors only in a banner above the form, or only with a red border, which a screen reader does not announce.
+
+**Do:** ask only for what the task needs, in one column, and fill in what the user already gave ([3.3.7 Redundant Entry](/docs/foundations/accessibility#wcag-2-2-criteria-for-sticky-headers-targets-and-sign-in-forms)).
+
+**Don't:** ask for the same address twice, or split one value such as a phone number into several Inputs, which breaks paste and autofill.
+
+**Do:** keep every control in a form on one size, `sm` by default, so fields and buttons line up.
+
+**Don't:** mix a `md` Button with `sm` fields, which reads as two scales in one form.
 
 ## Frequently asked questions
 

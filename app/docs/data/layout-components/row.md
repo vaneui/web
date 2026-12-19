@@ -19,6 +19,15 @@ A horizontal flex container. `Row` defaults to `gap`, `itemsCenter`, `noPadding`
 </Row>
 ```
 
+## Row, Grid or Table: choosing a horizontal layout
+
+Row puts its children side by side at their own width and centers them on the cross axis: a toolbar, a title with its actions, a set of Badges, an icon beside its label. Reach for another component when the job is different:
+
+- Cells that should share equal widths, such as a set of cards: [Grid](/docs/layout-components/grid).
+- Values compared across rows and down columns, with headers: [Table](/docs/layout-components/table).
+- One choice out of a few options shown side by side: [SegmentedControl](/docs/form-components/segmented-control), which is a radio group to the keyboard and a screen reader.
+- Links that mark the current page, such as a tab bar: [NavLink](/docs/basic-components/navlink)s in a `Row` with `tag="nav"`.
+
 ## Spacing
 
 Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to control the gap amount, or `noGap` to disable. `gapXs` to `gapXl` fix the gap at one step for every size and screen width: `<Row gapSm>` always has a 12px gap. [Common Props](/docs/reference/common-props) lists each step.
@@ -71,37 +80,37 @@ Control horizontal distribution with `justifyStart`, `justifyEnd`, `justifyCente
 ```tsx demo
 <Col>
   <Text fontSemibold>justifyStart</Text>
-  <Row justifyStart className="border-2 border-dashed border-gray-300 p-2">
+  <Row justifyStart border padding>
     <Card xs>A</Card>
     <Card xs>B</Card>
     <Card xs>C</Card>
   </Row>
   <Text fontSemibold>justifyEnd</Text>
-  <Row justifyEnd className="border-2 border-dashed border-gray-300 p-2">
+  <Row justifyEnd border padding>
     <Card xs>A</Card>
     <Card xs>B</Card>
     <Card xs>C</Card>
   </Row>
   <Text fontSemibold>justifyCenter</Text>
-  <Row justifyCenter className="border-2 border-dashed border-gray-300 p-2">
+  <Row justifyCenter border padding>
     <Card xs>A</Card>
     <Card xs>B</Card>
     <Card xs>C</Card>
   </Row>
   <Text fontSemibold>justifyBetween</Text>
-  <Row justifyBetween className="border-2 border-dashed border-gray-300 p-2">
+  <Row justifyBetween border padding>
     <Card xs>A</Card>
     <Card xs>B</Card>
     <Card xs>C</Card>
   </Row>
   <Text fontSemibold>justifyAround</Text>
-  <Row justifyAround className="border-2 border-dashed border-gray-300 p-2">
+  <Row justifyAround border padding>
     <Card xs>A</Card>
     <Card xs>B</Card>
     <Card xs>C</Card>
   </Row>
   <Text fontSemibold>justifyEvenly</Text>
-  <Row justifyEvenly className="border-2 border-dashed border-gray-300 p-2">
+  <Row justifyEvenly border padding>
     <Card xs>A</Card>
     <Card xs>B</Card>
     <Card xs>C</Card>
@@ -116,31 +125,31 @@ Control vertical alignment with `itemsStart`, `itemsEnd`, `itemsCenter` (default
 ```tsx demo
 <Col>
   <Text fontSemibold>itemsStart</Text>
-  <Row itemsStart className="border-2 border-dashed border-gray-300 p-2 h-24">
+  <Row itemsStart border padding className="h-28">
     <Card xs>Small</Card>
     <Card>Tall</Card>
     <Card xs>Small</Card>
   </Row>
   <Text fontSemibold>itemsEnd</Text>
-  <Row itemsEnd className="border-2 border-dashed border-gray-300 p-2 h-24">
+  <Row itemsEnd border padding className="h-28">
     <Card xs>Small</Card>
     <Card>Tall</Card>
     <Card xs>Small</Card>
   </Row>
   <Text fontSemibold>itemsCenter (default)</Text>
-  <Row className="border-2 border-dashed border-gray-300 p-2 h-24">
+  <Row border padding className="h-28">
     <Card xs>Small</Card>
     <Card>Tall</Card>
     <Card xs>Small</Card>
   </Row>
   <Text fontSemibold>itemsBaseline</Text>
-  <Row itemsBaseline className="border-2 border-dashed border-gray-300 p-2 h-24">
+  <Row itemsBaseline border padding className="h-28">
     <Text sm>Small text</Text>
     <Text xl>Large text</Text>
     <Text>Default</Text>
   </Row>
   <Text fontSemibold>itemsStretch</Text>
-  <Row itemsStretch className="border-2 border-dashed border-gray-300 p-2 h-24">
+  <Row itemsStretch border padding className="h-28">
     <Card xs>A</Card>
     <Card xs>B</Card>
     <Card xs>C</Card>
@@ -153,7 +162,7 @@ Control vertical alignment with `itemsStart`, `itemsEnd`, `itemsCenter` (default
 Use `flexWrap` to allow items to wrap to the next line when they overflow.
 
 ```tsx demo
-<Row flexWrap className="max-w-md border-2 border-dashed border-gray-300 p-2">
+<Row flexWrap border padding className="max-w-md">
   <Card sm>Item 1</Card>
   <Card sm>Item 2</Card>
   <Card sm>Item 3</Card>
@@ -167,7 +176,7 @@ Use `flexWrap` to allow items to wrap to the next line when they overflow.
 Use `rowReverse` to reverse the visual order of children.
 
 ```tsx demo
-<Row rowReverse flexWrap className="border-2 border-dashed border-gray-300 p-2">
+<Row rowReverse flexWrap border padding>
   <Card sm>First in DOM</Card>
   <Card sm>Second</Card>
   <Card sm>Last in DOM</Card>
@@ -216,11 +225,11 @@ Use `filled` or `outline` with appearance props for styled rows. Row uses `sharp
 ```tsx demo
 <Col>
   <Row filled primary padding rounded flexWrap>
-    <Card sm>Filled Primary</Card>
+    <Card sm>Filled primary</Card>
     <Card sm>Item 2</Card>
   </Row>
   <Row border success padding rounded flexWrap>
-    <Card sm success>Outline Success</Card>
+    <Card sm success>Outline success</Card>
     <Card sm success>Item 2</Card>
   </Row>
 </Col>
@@ -232,13 +241,13 @@ Use `textCenter`, `textLeft`, `textRight`, or `textJustify` to control text alig
 
 ```tsx demo
 <Col>
-  <Row textLeft className="border-2 border-dashed border-gray-300 p-4">
+  <Row textLeft border padding>
     <Text>Left aligned content in a row.</Text>
   </Row>
-  <Row textCenter className="border-2 border-dashed border-gray-300 p-4">
+  <Row textCenter border padding>
     <Text>Center aligned content in a row.</Text>
   </Row>
-  <Row textRight className="border-2 border-dashed border-gray-300 p-4">
+  <Row textRight border padding>
     <Text>Right aligned content in a row.</Text>
   </Row>
 </Col>
@@ -343,7 +352,7 @@ A flex item does not shrink below its content's width, so a `Col` holding a long
 Add `href` to render the Row as an `<a>` tag, useful for clickable list rows. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`.
 
 ```tsx demo
-<Col>
+<Col tabularNums>
   <Row href="#as-link" justifyBetween padding border rounded>
     <Text fontSemibold>Inbox</Text>
     <Badge primary filled>12</Badge>
@@ -372,6 +381,32 @@ import { Row, Text, Badge } from '@vaneui/ui';
   <Badge primary filled>12</Badge>
 </Row>
 ```
+
+## Row do and don't
+
+**Do:** add `flexWrap` or `mobileStack` to a Row whose children can need more width than a phone has.
+
+**Don't:** leave a Row of fixed-width items with neither, because at 320px it runs past the screen and the page scrolls sideways.
+
+**Do:** keep one size on every control in a Row, such as `<Input md>` next to `<Button md>`.
+
+**Don't:** mix control sizes in one Row, because the heights and corners stop lining up ([Spacing and layout](/docs/foundations/spacing-and-layout#target-size-and-density)).
+
+**Do:** write the children in the order people read them, and let `mobileStack` stack them in that order.
+
+**Don't:** use `rowReverse` to move an action to the end, because Tab and screen readers still follow the markup, so focus runs against the direction the reader sees.
+
+## Row keyboard and screen reader support
+
+Row renders a `<div>` with no role and handles no keys: Tab moves through the links and controls inside it in markup order, and a screen reader reads its content as if the Row were not there. With `href`, the Row renders an `<a>`: Tab reaches it, Enter follows it, a focus ring shows from the keyboard, and a screen reader reads all the text inside as the link's name (see [As Link](#as-link)).
+
+What you add:
+
+- `tag="nav"` and an `aria-label` for a Row of navigation links, as in the [glide example](#sliding-pill-with-glide), or `tag="header"` for the top bar of a page.
+- Short text in a link Row: a label and one value, with no Button or field inside, so the link's name stays short.
+- `tabIndex={0}`, `role="region"` and an `aria-label` on a Row that scrolls sideways with nothing focusable inside, as under [Fading the edges of a scrolling row](#fading-the-edges-of-a-scrolling-row).
+
+See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
 
 ## Frequently asked questions
 

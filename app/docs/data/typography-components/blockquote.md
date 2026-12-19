@@ -18,6 +18,14 @@ Blockquote displays quoted content, shown here with an attribution line. The ele
 </Blockquote>
 ```
 
+## Blockquote, Alert or a Card: choosing the right one
+
+A Blockquote holds words that come from someone else: a customer, an author, a source document. Screen readers can announce it as a quotation, so it is the wrong element for words that are your own:
+
+- A status message after an action, such as an error or a saved confirmation, goes in an [Alert](/docs/basic-components/alert).
+- A tip or a note of your own beside the text goes in a [Card](/docs/layout-components/card) or a `secondary` [Text](/docs/typography-components/text).
+- A highlighted phrase inside a sentence is a [Mark](/docs/basic-components/mark).
+
 ## Sizes
 
 Blockquote supports five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
@@ -139,6 +147,41 @@ Use blockquotes with attribution for testimonials and customer quotes.
   </Card>
 </Col>
 ```
+
+## Blockquote do and don't
+
+**Do:** name who said it, with `cite` or a line after the quote, so the reader can judge the source.
+
+```tsx demo
+<Blockquote cite="Priya Raman, design lead at Halcyon Labs">
+  We moved our settings screens over in a week, and the forms finally match the rest of the product.
+</Blockquote>
+```
+
+**Don't:** show a testimonial with no name, or with "A happy customer", because an unnamed quote reads as invented.
+
+```tsx
+<Blockquote>
+  We moved our settings screens over in a week.
+</Blockquote>
+```
+
+**Do:** quote one to three sentences that make one point, in the words that were said, and cut with an ellipsis rather than rewriting them.
+
+**Don't:** quote a long passage, because the reader loses track of where the quote ends and the page goes on, and some screen readers do not say.
+
+## Blockquote keyboard and screen reader support
+
+Blockquote renders a `<blockquote>`. It is not focusable and handles no keys. Some screen readers announce where the quotation starts and ends; others read it as plain text, so the words and the source line carry the meaning on their own.
+
+VaneUI draws the accent border on the start edge, so it moves to the right under `dir="rtl"`, and `cite` renders a `<cite>` line inside the quote, read after the quoted words, and sets the native `cite` attribute.
+
+What you add:
+
+- Quotation marks, if the design wants them: Blockquote adds none (see the [FAQ](#does-blockquote-add-quotation-marks)).
+- The source, through `cite` or a line of Text, as above.
+
+The [Accessibility](/docs/foundations/accessibility) page lists the checks for every screen.
 
 ## Frequently asked questions
 

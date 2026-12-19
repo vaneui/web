@@ -17,13 +17,21 @@ const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Show Overlay</Button>
+    <Button onClick={() => setOpen(true)}>Show overlay</Button>
     <Overlay open={open} onClose={() => setOpen(false)}>
       <Text>Click the background to close</Text>
     </Overlay>
   </>
 );
 ```
+
+## Overlay, Modal or Popup: choosing the right one
+
+Overlay is the scrim under a layer you build yourself: a lightbox, the backdrop of a drawer, a shade over one card while it saves. It adds no role and does not move focus, so the content you put on it brings its own semantics. Use another component when:
+
+- The layer asks the user to read, answer or fill something in: a [Modal](/docs/overlay-components/modal), which is a named dialog that holds focus and makes the page behind it inert.
+- The content belongs to a trigger and the page stays usable: a [Popup](/docs/overlay-components/popup), which closes on an outside click without a scrim.
+- One area is loading: the `skeleton` prop or a [Spinner](/docs/basic-components/spinner) in place, which leaves the rest of the page usable instead of covering it.
 
 ## Overlay with content
 
@@ -34,7 +42,7 @@ const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Show Overlay</Button>
+    <Button onClick={() => setOpen(true)}>Show overlay</Button>
     <Overlay open={open} onClose={() => setOpen(false)}>
       <Card>
         <Text>Overlay content here</Text>
@@ -54,7 +62,7 @@ const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Show Blur Overlay</Button>
+    <Button onClick={() => setOpen(true)}>Show blurred overlay</Button>
     <Overlay open={open} onClose={() => setOpen(false)} backdropBlur>
       <Card>
         <Text>Blurred background</Text>
@@ -73,7 +81,7 @@ const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Show Tinted Overlay</Button>
+    <Button onClick={() => setOpen(true)}>Show tinted overlay</Button>
     <Overlay open={open} onClose={() => setOpen(false)} className="bg-red-500/40">
       <Card>
         <Text>Tinted overlay</Text>
@@ -90,7 +98,7 @@ const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Show Gradient Overlay</Button>
+    <Button onClick={() => setOpen(true)}>Show gradient overlay</Button>
     <Overlay
       open={open}
       onClose={() => setOpen(false)}
@@ -113,7 +121,7 @@ const [loading, setLoading] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setLoading(!loading)}>Toggle Loading</Button>
+    <Button onClick={() => setLoading(!loading)}>Toggle loading</Button>
     <Overlay open={loading} pointerEventsNone>
       <Text>Loading...</Text>
     </Overlay>
@@ -130,7 +138,7 @@ const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Show Transparent Overlay</Button>
+    <Button onClick={() => setOpen(true)}>Show transparent overlay</Button>
     <Overlay open={open} onClose={() => setOpen(false)} transparent>
       <Card>
         <Text>Content on a transparent overlay</Text>
@@ -188,7 +196,7 @@ const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Show Overlay</Button>
+    <Button onClick={() => setOpen(true)}>Show overlay</Button>
     <Overlay
       open={open}
       onClose={() => setOpen(false)}
@@ -248,7 +256,7 @@ const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Show Overlay</Button>
+    <Button onClick={() => setOpen(true)}>Show overlay</Button>
     <Overlay
       open={open}
       onClose={() => setOpen(false)}
@@ -261,6 +269,37 @@ return (
   </>
 );
 ```
+
+## Overlay do and don't
+
+**Do:** use a [Modal](/docs/overlay-components/modal) for a layer that asks for a decision or input.
+
+**Don't:** build a dialog from an Overlay and a Card, because it has no dialog role or name and Tab still reaches the page behind it (see the [FAQ](#does-overlay-trap-focus-or-lock-page-scrolling)).
+
+**Do:** name the wait on a loading shade with a [Spinner](/docs/basic-components/spinner) and an `aria-label` such as "Saving report", which has `role="status"`.
+
+**Don't:** cover the page with a scrim and an animation alone, because a screen reader user is not told that anything is happening.
+
+**Do:** use a [Popup](/docs/overlay-components/popup) for a dropdown or a panel tied to a trigger: it closes on an outside click and on Escape without a backdrop.
+
+**Don't:** put a `transparent` Overlay under your own dropdown to catch outside clicks, because the first click outside then closes it and never reaches what the user clicked.
+
+## Overlay keyboard and screen reader support
+
+Overlay renders a `<div>` with no role, portaled to the end of `<body>` and shown in the top layer. Its only key:
+
+| Key | Action |
+|-----|--------|
+| `Escape` | Calls `onClose` when it is set, on the topmost layer only. A portaled Overlay without `onClose` takes the key and stays open, so a dialog beneath it does not close instead |
+
+It does not move or trap focus, make the page inert or lock scrolling. VaneUI keeps a portaled Overlay usable while a Modal is open, and hides a closed one that stays mounted (`keepMounted`) with `aria-hidden`.
+
+What you add:
+
+- Semantics for the content: an `alt` on the image of a lightbox, a heading or a label on a panel.
+- A way to reach and close it from the keyboard. The content sits at the end of `<body>`, so Tab from the trigger reaches it last: give its close Button `autoFocus`, or use a Modal, which moves focus for you.
+
+The [Accessibility](/docs/foundations/accessibility) page lists the checks for every screen.
 
 ## Frequently asked questions
 
