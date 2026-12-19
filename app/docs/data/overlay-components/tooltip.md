@@ -146,7 +146,7 @@ To change every tooltip in an app, set the default once on [`ThemeProvider`](/do
 
 A tooltip describes its trigger, so while it is open the trigger carries `aria-describedby` pointing at it. It never gets `aria-haspopup` or `aria-expanded`, because those describe a disclosure, not a description, and there is no `aria-haspopup` value for tooltips.
 
-Keep the content short and non-essential. Anything the user must read to complete a task belongs in the page, not behind a hover.
+Keep the content short and non-essential. Anything the user must read to complete a task belongs in the page, not behind a hover (see [Accessibility](/docs/foundations/accessibility)).
 
 ## Icon-only triggers
 

@@ -12,7 +12,7 @@ From `@vaneui/ui` 1.4.5, each scheme color is one [`light-dark()`](https://devel
 
 Tokens not in the list keep their `@theme` value in both schemes. Most of them are filled-variant colors, such as the 100-level text tints on filled `success` or `danger` surfaces. Because the tokens are CSS custom properties, any element under a `data-theme` ancestor reads the resolved values through the cascade.
 
-The dark scheme also deepens shadows: it raises `--shadow-alpha` from 0.1 to 0.4 and `--shadow-alpha-soft` from 0.06 to 0.25, and a light subtree resets both.
+The dark scheme also deepens shadows (see [Elevation](/docs/foundations/elevation) for how depth is shown): it raises `--shadow-alpha` from 0.1 to 0.4 and `--shadow-alpha-soft` from 0.06 to 0.25, and a light subtree resets both.
 
 ## Whole-page dark mode
 

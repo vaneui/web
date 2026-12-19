@@ -1,4 +1,4 @@
-An OKLCH color scale is a ramp of 11 steps, 50 to 950, built in a color space whose lightness axis follows human perception. One table of lightness targets then works for every hue, and each step can map to a fixed role in a UI theme: text, tinted background, border, fill or focus ring. This guide builds such a ramp from one brand color, keeps it inside the sRGB gamut, and maps it onto VaneUI's accent tokens. The [OKLCH converter](/tools/oklch-converter) runs the conversions below on any color you paste.
+An OKLCH color scale is a ramp of 11 steps, 50 to 950, built in a color space whose lightness axis follows human perception. One table of lightness targets then works for every hue, and each step can map to a fixed role in a UI theme: text, tinted background, border, fill or focus ring. This guide builds such a ramp from one brand color, keeps it inside the sRGB gamut, and maps it onto VaneUI's accent tokens. The [OKLCH converter](/tools/oklch-converter) runs the conversions below on any color you paste. How each role is used on a screen is on the [Color](/docs/foundations/color) page.
 
 ## Why OKLCH lightness matches what people see
 

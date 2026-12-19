@@ -1,4 +1,4 @@
-VaneUI uses a theme system based on `ComponentTheme` classes that define styling for each component. This page explains the theme architecture and how to customize it.
+VaneUI uses a theme system based on `ComponentTheme` classes that define styling for each component. This page explains the theme architecture and how to customize it. The rules the defaults follow are in [Design principles](/docs/foundations/principles).
 
 ## Theme architecture
 
