@@ -1,0 +1,164 @@
+Elevation says what sits above what. In VaneUI, depth comes from four layers (flat in the flow, sticky, floating, modal), and each layer has one visual signal: a border, a scroll shadow, a shadow, a scrim. This page lists the surfaces, shadow tokens and defaults behind those layers, and the rules that keep them readable. It supports the principle that content in the page stays flat and shadows belong to what floats (see [principles](/docs/foundations/principles)).
+
+## Surfaces and shadow tokens
+
+A surface is the background a component paints. A shadow marks a surface that sits above another one. The tokens below are the whole elevation vocabulary.
+
+| Token | Light value | Dark value | Used by |
+|-------|-------------|------------|---------|
+| `--color-bg-primary` | `#fff` | `oklch(14.5% 0 0)` (neutral-950) | The page and `<Section primary>` |
+| `--color-bg-raised` | unset, so raised surfaces fall back to `--color-bg-primary` | `oklch(20.5% 0 0)` (neutral-900) | Primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list, outline `Button` and `IconButton` |
+| `--shadow-color` | `0 0 0` | `0 0 0` | Every shadow token (RGB channels) |
+| `--shadow-alpha` | `0.1` | `0.4` | Main shadow layer |
+| `--shadow-alpha-soft` | `0.06` | `0.25` | Soft second shadow layer |
+| `--shadow-ui-xs` to `--shadow-ui-xl` | 1px to 4px offset | same, deeper alphas | `ui` components (`Button`, `Badge`, `Input`) |
+| `--shadow-layout-xs` to `--shadow-layout-xl` | 2px to 16px offset | same, deeper alphas | `layout` components (`Card`, `Modal`, `Popup`, `Tooltip`) |
+| `--overlay-bg` | `oklch(0 0 0 / 50%)` | `oklch(0 0 0 / 70%)` | The scrim behind a `Modal` or `Overlay` |
+| `--overlay-blur` | `4px` | `4px` | The `backdropBlur` prop on `Overlay` |
+
+The `shadow` prop turns the shadow on, `noShadow` turns it off, and `shadowXs` to `shadowXl` fix the step at every size. A shadow has defaults only where something floats: `Modal`, `Popup`, the Menu dropdown and `Tooltip` have `shadow` on, while `Card`, `Button` and `Section` do not. The dark scheme raises the two alphas, so the same shadow reads about four times as strong, yet a shadow on a near-black page stays faint. Dark mode relies on the lighter raised surface instead (see [dark mode](/docs/customization/dark-mode)).
+
+## Keep content in the flow flat
+
+**Content in the flow carries no shadow.** A `Card` has a border and padding by default, and that is enough to separate it from the page. A shadow says "this is above the page", which is false for a card in a grid, and a page of shadowed cards loses the signal for the things that really float.
+
+**Do:** separate flow content with a border, space and the default surface.
+
+```tsx demo
+<Grid2>
+  <Card>
+    <Title>Storage</Title>
+    <Text secondary>42GB of 100GB used</Text>
+  </Card>
+  <Card>
+    <Title>Members</Title>
+    <Text secondary>8 seats in use</Text>
+  </Card>
+</Grid2>
+```
+
+**Don't:** add `shadow` to every card in a grid. All cards claim to float, and nothing is left to mean "above".
+
+```tsx demo
+<Grid2>
+  <Card shadow>
+    <Title>Storage</Title>
+    <Text secondary>42GB of 100GB used</Text>
+  </Card>
+  <Card shadow>
+    <Title>Members</Title>
+    <Text secondary>8 seats in use</Text>
+  </Card>
+</Grid2>
+```
+
+## Group with space or a line, not a shadow
+
+**Group related content with space, separate groups with a line, and raise only with a surface.** A shadow around each group adds visual weight without saying how the groups relate. Use `gap` and the size props for grouping, `Divider`, `divided` or `borderB` for separation, and a surface (a `Card`, a `filled` or `secondary` panel) when a region needs its own background. See [spacing and layout](/docs/foundations/spacing-and-layout) for the space scale.
+
+## Never stack a card on a card
+
+**Do not nest a `Card` inside a `Card` to fake depth.** Two borders and two paddings inside a 16px to 24px inset starve the content, and the inner card claims a layer that does not exist. Inside a card, group with `Col`, `Divider` and headings.
+
+**Do:** use one card and divide the content inside it.
+
+```tsx demo
+<Card>
+  <Title>Billing</Title>
+  <Text secondary>Your plan renews on 1 March.</Text>
+  <Divider />
+  <Row justifyBetween>
+    <Text>Pro plan</Text>
+    <Text tabularNums>$24.00</Text>
+  </Row>
+</Card>
+```
+
+**Don't:** wrap the plan row in a second card.
+
+```tsx demo
+<Card>
+  <Title>Billing</Title>
+  <Text secondary>Your plan renews on 1 March.</Text>
+  <Card>
+    <Row justifyBetween>
+      <Text>Pro plan</Text>
+      <Text tabularNums>$24.00</Text>
+    </Row>
+  </Card>
+</Card>
+```
+
+## The four layers
+
+Each layer has a fixed signal and a fixed set of components.
+
+| Layer | Components | Signal | Props and tokens |
+|-------|------------|--------|------------------|
+| In the flow | `Card`, `Section`, `Row`, `Col`, `Table` | Border and space, no shadow | `border`, `noShadow` |
+| Sticky | A `Row` or `Section` header that stays at the top | A shadow that fades in with the page scroll | `sticky`, `scrollShadow`, `--sticky-top`, `--scroll-shadow` |
+| Floating | `Popup`, Menu dropdown, `Tooltip`, open `Select` list | Shadow and a raised surface (a `Tooltip` is filled instead) | `shadow` (on by default), `shadowXs` to `shadowXl` |
+| Modal | `Modal` over an `Overlay` scrim | Shadow, raised surface and a dimmed page | `--overlay-bg`, `--overlay-blur`, `backdropBlur` |
+
+**Give a sticky header a surface and a scroll shadow.** `sticky` sticks a component to the top edge (set `--sticky-top` to clear a fixed bar above it), and a `primary` surface keeps content from showing through. `scrollShadow` fades `--scroll-shadow` (the md layout shadow by default) in over the first 32px of page scroll, so the header is flat at the top and lifted once content passes under it. It follows the page scroll, not the moment the component sticks, and it needs CSS scroll timelines (Chrome 115, Safari 26, Firefox 159). Without them the header keeps its own shadow.
+
+```tsx
+<Row sticky primary scrollShadow className="z-10">
+  <Title>Projects</Title>
+</Row>
+```
+
+**Let one floating layer open at a time.** A menu that opens a popup that opens a tooltip stacks three shadows and hides the page. Where you can, close the first layer before the next one opens, and keep a popup's content short. A `Menu` item that needs more input opens a `Modal` and closes the menu.
+
+**Do:** use a menu for a short list of actions. It floats, so it carries a shadow and a raised surface by default.
+
+```tsx demo
+<Menu trigger={<Button>Actions</Button>}>
+  <MenuItem>Rename</MenuItem>
+  <MenuItem>Duplicate</MenuItem>
+  <Divider />
+  <MenuItem danger>Delete</MenuItem>
+</Menu>
+```
+
+## Dark mode raises with a lighter surface
+
+**In the dark scheme, raise with a lighter surface, not a bigger shadow.** A black shadow on a neutral-950 page is hard to see even at alpha 0.4. A primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button` paint `--color-bg-raised`, one step above the page, so the step shows without a shadow. In the light scheme `--color-bg-raised` is unset and the same components paint the page color, with a border or a shadow carrying the edge. Do not raise `shadowXl` on a card because it "looks flat in dark": check that the card sits on `--color-bg-primary` and keeps its border.
+
+## Overlays and the top layer
+
+**An open `Modal`, `Overlay` or `Popup` sits in the browser's top layer, so `z-index` no longer decides what is on top.** VaneUI opens each one as a manual popover (`showPopover()`), and the latest one opened is above the others, including a popup opened from a dialog. An ancestor with `overflow: hidden` or a `transform` does not clip it, and no `z-index` war is needed. An `Overlay` rendered in place (`portal={false}`) that is `absolute`, such as a scrim over one card, stays in the page and keeps its `z-index`.
+
+Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack the overlays by `z-index` instead, using three tokens:
+
+| Token | Default | Used by |
+|-------|---------|---------|
+| `--z-overlay` | `200` | `Overlay` scrim |
+| `--z-modal` | `200` | `Modal` |
+| `--z-popup` | `300` | `Popup`, and the Menu dropdown and `Tooltip` built on it |
+
+**Mark your own floating UI so it stays usable above a modal.** An open modal makes the rest of the page inert and everything outside the top layer paints beneath it. A child of `<body>` (a toast region, or a container another library portals there) takes the `data-vane-overlay` attribute. An element rendered inside your app registers itself with the ref from `useOverlayRegistration()`. VaneUI then lifts it above the overlay while one is open and puts it back when the last one closes. A popover with its own `popover` attribute is left alone.
+
+```tsx
+import type { ReactNode } from 'react';
+import { useOverlayRegistration } from '@vaneui/ui';
+
+function Toasts({ children }: { children: ReactNode }) {
+  const ref = useOverlayRegistration();
+  return (
+    <div ref={ref} role="region" aria-label="Notifications">
+      {children}
+    </div>
+  );
+}
+```
+
+## Changing the shadow and layer tokens
+
+Retune shadows by overriding `--shadow-alpha` and `--shadow-alpha-soft` (they apply to all ten shadow tokens at once), or set `--shadow-color` for a tinted shadow. Change the dark step with `--color-bg-raised` under your dark selector, and the scrim with `--overlay-bg` and `--overlay-blur`. To turn a shadow on or off for a component everywhere, set `shadow` or `noShadow` through `themeDefaults`. These pages cover the mechanics:
+
+- [CSS variables](/docs/customization/css-variables) for token overrides and seed colors.
+- [Theme defaults](/docs/customization/theme-defaults) for `shadow` and `noShadow` per component.
+- [Dark mode](/docs/customization/dark-mode) for `--color-bg-raised` and the deeper dark alphas.
+
+Related: [Modal](/docs/overlay-components/modal) and [Popup](/docs/overlay-components/popup) for the floating components, [color](/docs/foundations/color) for the surface palette, and [shape](/docs/foundations/shape) for the corners that go with each layer.

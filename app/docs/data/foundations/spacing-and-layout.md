@@ -1,0 +1,163 @@
+Space in VaneUI comes from one base unit and the size prop. `--spacing` is 0.25rem (4px), and gap, padding, margin and radius are multiples of it that grow with `xs`, `sm`, `md`, `lg` and `xl`. Layout components already space their children, so a screen rarely needs a spacing class. This page lists the steps, the defaults that apply them and the rules for grouping, stacking and adapting to narrow screens.
+
+## The spacing steps
+
+Layout components (`Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`) space their children on larger steps than the gap inside a control, such as the space between a `Button`'s icon and its label.
+
+| Size | Layout gap | `Stack` padding | `Card` padding | `Button` icon gap |
+|------|-----------|-----------------|----------------|-------------|
+| `xs` | 8px | 8px | 12px | 4px |
+| `sm` | 12px | 12px | 18px | 6px |
+| `md` | 16px | 16px | 24px | 6px |
+| `lg` | 24px | 24px | 36px | 8px |
+| `xl` | 32px | 32px | 48px | 8px |
+
+Padded surfaces step down on smaller screens without a prop. At `md`, a `Card` pads 24px, then 20px below 1024px and 16px below 768px; a `Stack` pads 16px, 12px and 8px; a `Section` pads 48px, 24px and 16px. Inside a `Card` or `Modal`, a `Row` at `md` gaps 8px and a `Col` 12px, tighter than on a page, unless the row or column holds cards.
+
+**Use size props, not pixel classes.** `gapXs` to `gapXl` fix a step at every width. `className="gap-4 p-4"` sets one number at every width (on a `Card`, `Stack` or `Section` it also replaces the tablet and mobile steps), and the spacing stops following the size prop.
+
+**Do:** pick a step.
+
+```tsx
+<Row gapSm>
+  <Badge>Draft</Badge>
+  <Badge success>Live</Badge>
+</Row>
+```
+
+**Don't:** hardcode a pixel gap and padding.
+
+```tsx
+<Row className="gap-4 p-4">
+  <Badge>Draft</Badge>
+  <Badge success>Live</Badge>
+</Row>
+```
+
+## Defaults that already space
+
+`Row`, `Col`, `Stack`, `Card` and the grids have a gap. `Row` and `Col` have no padding and no border, so they add nothing around their children. `Stack`, `Card` and `Section` pad. Because of that, writing `gap` on any of them, `padding` on `Stack`, `Card` or `Section`, or `column` on `Col`, `Stack` or `Card` repeats a default.
+
+**Group with space, separate with lines, raise with surfaces.** A smaller gap says "these belong together", a `Divider` or `divided` says "this is the next item", and a `Card` says "this is a unit of its own".
+
+## One inset per surface
+
+**Use `Col` inside a `Card`, not `Stack`.** A `Card` already pads, and a `Stack` pads too, so the content sits twice as far from the edge as it should.
+
+**Do:**
+
+```tsx
+<Card>
+  <Col>
+    <Title>Invoice 1042</Title>
+    <Text secondary>Due on 14 January</Text>
+  </Col>
+</Card>
+```
+
+**Don't:**
+
+```tsx
+<Card>
+  <Stack>
+    <Title>Invoice 1042</Title>
+    <Text secondary>Due on 14 January</Text>
+  </Stack>
+</Card>
+```
+
+The parts of a Card or Modal (`CardHeader`, `CardBody`, `CardFooter`, and the Modal versions) meet one inset apart: the body keeps its padding, the header drops its bottom padding and the footer its top padding. Add `borderB` to the header or `borderT` to the footer for a divider.
+
+## Grouping without nesting cards
+
+**Do not nest a Card in a Card to group content.** Each level adds a border, padding and a corner, and a page of boxes in boxes reads as noise. A `divided` `Col` puts a 1px line between its children in place of the gap.
+
+**Do:**
+
+```tsx
+<Card>
+  <Col divided>
+    <Row paddingY justifyBetween><Text>Plan</Text><Text secondary>Team</Text></Row>
+    <Row paddingY justifyBetween><Text>Seats</Text><Text secondary>12</Text></Row>
+  </Col>
+</Card>
+```
+
+**Don't:**
+
+```tsx
+<Card>
+  <Card><Text>Plan: Team</Text></Card>
+  <Card><Text>Seats: 12</Text></Card>
+</Card>
+```
+
+## Breakpoints
+
+VaneUI is desktop-first. Props apply below a width, and the boundary pixel belongs to the larger tier: at exactly 768px the mobile props are off.
+
+| Breakpoint | Applies below | Props |
+|------------|---------------|-------|
+| `mobile` | 768px | `mobileStack`, `mobileHide`, `mobileShow`, `mobileWFull` |
+| `tablet` | 1024px | `tabletStack`, `tabletHide`, `tabletShow`, `tabletWFull` |
+| `desktop` | 1280px | `desktopStack`, `desktopHide`, `desktopShow`, `desktopWFull` |
+
+`*Stack` turns a `Row` into a column. `*Hide` hides below the width, `*Show` shows only below it, and `*WFull` makes a `Button` fill the line below it. In your own Tailwind build, import `@vaneui/ui/tokens` or these props emit no CSS. The [responsive sections guide](/docs/guides/responsive-sections) walks through a full page.
+
+## Grids and long content
+
+`Grid2` to `Grid6` drop columns by themselves: `Grid3` shows 3, then 2 below 1024px and 1 below 768px. `noCollapse` keeps the count at every width, which suits three short figures. `autoFit` fits as many columns as the grid's own width allows, each at least `--grid-min` (12rem), up to the count, so a grid in a sidebar adapts to the sidebar.
+
+```tsx
+<Grid3 autoFit>
+  <Card><Title>Reports</Title><Text secondary>18</Text></Card>
+  <Card><Title>Dashboards</Title><Text secondary>6</Text></Card>
+  <Card><Title>Comments</Title><Text secondary>142</Text></Card>
+</Grid3>
+```
+
+A flex item does not shrink below its content, so add `minW0` to the `Col` or `Card` that holds a long name, and `truncate` to the text. `Container` centers content at a maximum width and has no padding of its own: put a `Section` around it for the page inset.
+
+## Target size and density
+
+**Dense where people work, roomy where they read.** Controls default to `sm`, 32px tall, which suits a toolbar or a table. `md` is 36px and `lg` 40px. `xs` is 24px, the minimum target size in WCAG 2.2 (success criterion 2.5.8), so use it only for secondary actions with room around them. Marketing pages can step up to `md` or `lg` for the same controls.
+
+| Control size | xs | sm (default) | md | lg | xl |
+|--------------|----|--------------|----|----|----|
+| `Button`, `Input`, `Select` height | 24px | 32px | 36px | 40px | 48px |
+
+**Use one size per row of controls.** A `Button`, `Input`, `Textarea` and `Select` all default to `sm`, so they align with no size prop. Set the same size prop on all of them when you change one.
+
+**Do:**
+
+```tsx
+<Row>
+  <Input md placeholder="Email" />
+  <Button md filled>Subscribe</Button>
+</Row>
+```
+
+**Don't:** mix sizes, which gives uneven heights and corners in one line.
+
+```tsx
+<Row>
+  <Input xl placeholder="Email" />
+  <Button xs filled>Subscribe</Button>
+</Row>
+```
+
+## Navigation lists
+
+`NavLink` carries its own padding, so a column of links uses `noGap` and the links touch:
+
+```tsx
+<Col noGap>
+  <NavLink active><Home /> Dashboard</NavLink>
+  <NavLink><Settings /> Settings</NavLink>
+  <NavLink><User /> Profile</NavLink>
+</Col>
+```
+
+## Changing the spacing scale
+
+Set `--spacing` to scale every step at once (type scales too, because `--fs-base` is half of it). To change the default size of one component for the whole app, use `themeDefaults`. See [CSS variables](/docs/customization/css-variables), [Theme defaults](/docs/customization/theme-defaults) and [Customizing styles](/docs/customization/customizing-styles). Related guidance: [Typography](/docs/foundations/typography), [Shape](/docs/foundations/shape) and [Principles](/docs/foundations/principles).
