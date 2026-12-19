@@ -1,4 +1,4 @@
-The VaneUI type scale is set by size props and a small set of font weights, never by pixel values. A size prop moves the font size, line height, padding and radius of a component together, so text and the box around it stay in proportion. This page lists the type scale and the weights. Its main rule: hierarchy comes from weight and color before size.
+The VaneUI type scale is set by size props and a small set of font weights, never by pixel values. A size prop moves the height, padding, gap and radius of a component together. On `Text` and the titles it also moves the font size and line height, while the controls keep 14px text from `sm` to `lg`, so text and the component around it stay in proportion. This page lists the type scale and the weights. Its main rule: hierarchy comes from weight and color before size.
 
 ## Font stacks
 
@@ -25,7 +25,7 @@ Each size prop sets a unitless `--fs-unit`. The computed font size is `--fs-unit
 
 Tablet means below 1024px and mobile means below 768px. A cell with one value does not change across breakpoints.
 
-Controls are tighter than body text. `Button`, `IconButton`, `Input`, `Textarea` and `Select` use 12px at `xs`, 14px at `sm`, `md` and `lg`, and 16px at `xl`. Their size steps change height and padding, not the letters, so a `lg` button reads at the same text size as a `sm` one.
+Controls are tighter than body text. `Button`, `IconButton`, `Input`, `Textarea` and `Select` use 12px at `xs`, 14px at `sm`, `md` and `lg`, and 16px at `xl`. From `sm` to `lg` their size steps change height and padding, not the letters, so a `lg` button reads at the same text size as a `sm` one.
 
 | Control size | xs | sm (default) | md | lg | xl |
 |--------------|----|--------------|----|----|----|
@@ -34,7 +34,7 @@ Controls are tighter than body text. `Button`, `IconButton`, `Input`, `Textarea`
 
 ## Panel scale inside Card and Modal
 
-A `Card` or `Modal` reads one step smaller than the page. Inside the surface, its parts, or `Col`, `Stack`, `Row` and `Grid` wrappers there, a `Title` is 14, 16, 18, 20 and 24px from `xs` to `xl` at every width, and an unsized `Text`, `List` or `Blockquote` is 14px. A `Text` with `xs`, `sm`, `lg` or `xl` keeps its size; `md` is the default, so it is 14px there too. Wrap card copy in `Text` so it takes the panel line height.
+A `Card` or `Modal` reads one step smaller than the page. Inside the surface, its parts, or `Col`, `Stack`, `Row` and `Grid` wrappers there, a `Title` is 14, 16, 18, 20 and 24px from `xs` to `xl` at every width, on 20, 24, 26, 28 and 32px lines, and an unsized `Text`, `List` or `Blockquote` is 14px on a 20px line. A `Text` with `xs`, `sm`, `lg` or `xl` keeps its size; `md` is the default, so it is 14px there too. Wrap Card copy in `Text` so it follows this scale and takes the size props.
 
 ## Weights and line heights
 
@@ -43,21 +43,24 @@ A `Card` or `Modal` reads one step smaller than the page. Inside the surface, it
 | Role | Weight | Components |
 |------|--------|------------|
 | Headings | 600 | `Title`, `SectionTitle`, `PageTitle` |
-| Buttons and labels | 500 | `Button`, `Label`, `Th` |
+| Buttons and labels | 500 | `Button`, `Badge`, `Label`, `Th` |
 | Body | 400 | `Text`, `List`, `Blockquote` |
 
-Line height follows size. UI text (14px) has 20px lines, body text at `md` has 24px lines (1.5), and headings tighten as they grow: `Title` at `md` is 28px over 18px, `PageTitle` at `lg` is 1.1 and at `xl` 1.05. `SectionTitle` also takes a slight negative tracking (-0.022em) and `PageTitle` a tighter one (-0.025em), at every size.
+Line height follows size. UI text (14px) has 20px lines, body text at `md` has 24px lines (1.5), and headings tighten as they grow: `Title` at `md` is 18px on a 28px line on the page (26px inside a Card or Modal), and `PageTitle` at `lg` is 1.1 and at `xl` 1.05. `SectionTitle` also takes a slight negative tracking (-0.022em) and `PageTitle` a tighter one (-0.025em), at every size.
 
 ## Heading order and levels
 
-**One `PageTitle` (h1) per page, then `SectionTitle` (h2), then `Title` (h3).**
+**One `PageTitle` (h1) per page, then `SectionTitle` (h2), then `Title` (h3), with no level skipped.**
 
-Screen reader users move through a page by heading level, so skip no levels. When the visual size and the outline level disagree, set the level with `tag` and keep the look:
+Screen reader users move through a page by heading level, so the levels run in order. Pick the component by its level, and change how big it looks with a size prop (`<SectionTitle lg>`). When a heading needs another level than its component gives, change the level with `tag` and keep the look. Here the card titles follow the h1 directly, so they are h2s that look like a `Title`:
 
 ```tsx
 <Col>
-  <SectionTitle tag="h3">An h3 that looks like a section title</SectionTitle>
-  <Title tag="h2">An h2 that looks like a title</Title>
+  <PageTitle>Projects</PageTitle>
+  <Grid2>
+    <Card><Title tag="h2">Website redesign</Title></Card>
+    <Card><Title tag="h2">Mobile app</Title></Card>
+  </Grid2>
 </Col>
 ```
 
@@ -87,20 +90,21 @@ A `PageTitle` at `lg` is 48px and at `xl` 60px on desktop, which suits a landing
 
 ## Secondary text instead of smaller text
 
-**Mark supporting text with `secondary`, not with a smaller size.**
+**Mark descriptions and help text with `secondary`, not with a smaller size. Keep `xs` for meta text.**
 
-`secondary` uses the muted text color and keeps the size, so help text stays at a readable 14px or more. `xs` text is already 12px, the smallest step in the scale.
+`secondary` uses the muted text color and keeps the size, so help text stays at a readable 14px or more. `xs` is 12px, the smallest `Text` step. It suits meta text in `secondary`: timestamps, counts and captions. It does not suit body text or anything the reader must read to act, such as help text or an error.
 
-**Do:** keep the size and change the color.
+**Do:** keep the size and change the color, and use `xs` only for the timestamp.
 
 ```tsx
 <Col noGap>
   <Text fontMedium>Billing email</Text>
   <Text secondary>Invoices are sent to this address.</Text>
+  <Text xs secondary>Changed 2 days ago</Text>
 </Col>
 ```
 
-**Don't:** shrink the label until it looks like a footnote.
+**Don't:** shrink the help text until it looks like a footnote.
 
 ```tsx
 <Col noGap>
@@ -133,7 +137,7 @@ A `PageTitle` at `lg` is 48px and at `xl` 60px on desktop, which suits a landing
 
 **Use `tabularNums` on figures that update or sit in columns.**
 
-Every digit then has the same width and columns line up. The prop is inherited, so one `Table tabularNums` reaches every cell, and it works on `Text`, `Title`, `Badge`, `Card` and the layout boxes. `proportionalNums` undoes it below an ancestor that set it.
+Every digit then has the same width and columns line up. The prop is inherited, so one `Table tabularNums` reaches every cell, and it works on `Text`, `Title`, `Badge`, `Card` and the layout components. Align amount columns with `textRight`. `proportionalNums` undoes it below an ancestor that set it.
 
 `textBalance` evens out the lines of a heading or short centered text. `textPretty` keeps a single word off the last line of a paragraph.
 
@@ -144,6 +148,23 @@ Every digit then has the same width and columns line up. The prop is inherited, 
   <Text tabularNums fontSemibold>$12,480.00</Text>
 </Col>
 ```
+
+## Line length for reading text
+
+**Keep running text to about 45 to 75 characters per line.**
+
+On a long line the eye loses its place on the way back to the start of the next one, and a short one breaks the sentence too often. WCAG 1.4.8 (level AAA) asks for no more than 80 characters. VaneUI has no prop for a reading width, and a `Container` alone is wider than that: at its default `md` it is 64rem, room for more than 100 characters of 16px text. Set the width on the element that holds the prose, with `style={{ maxWidth: '65ch' }}` or a width class in your own Tailwind build (`max-w-prose` is 65ch).
+
+```tsx
+<Container>
+  <Col style={{ maxWidth: '65ch' }}>
+    <PageTitle>Release notes</PageTitle>
+    <Text>Version 2 changes the default size of every control and adds a size prop to the Card parts.</Text>
+  </Col>
+</Container>
+```
+
+Tables, dashboards and toolbars can use the full width; the limit is for paragraphs.
 
 ## Long text in narrow boxes
 

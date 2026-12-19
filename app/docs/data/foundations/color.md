@@ -1,4 +1,4 @@
-The VaneUI color system is neutral by default: gray text on a white or near-black surface, one accent for state, and status colors only when something has a status. Each color role is a token, so the same component reads correctly in light and dark mode. This page covers the eight appearances, the three variants, the tokens behind them and five rules for using color.
+The VaneUI color system is neutral by default: gray text on a white or near-black surface, one accent that marks state and place, and status colors only when something has a status. Each color role is a token, so the same component reads correctly in light and dark mode. This page covers the eight appearances, the three variants, the tokens behind them and five rules for using color.
 
 ## The eight appearances and what each is for
 
@@ -7,9 +7,9 @@ The VaneUI color system is neutral by default: gray text on a white or near-blac
 | Appearance | Hue | Use it for |
 |------------|-----|------------|
 | `primary` | neutral gray, chroma 0 | The default of most components. Ink on the page color. |
-| `secondary` | neutral gray, chroma 0 | Supporting text, quiet surfaces, tags. |
-| `tertiary` | neutral gray, chroma 0 | The lowest-emphasis neutral. |
-| `accent` | blue | The current place, a selected or checked state, the brand action. |
+| `secondary` | neutral gray, chroma 0 | Descriptions, help text, quiet surfaces, tags, secondary actions such as Cancel. |
+| `tertiary` | neutral gray, chroma 0 | A quieter neutral for surfaces and controls. For muted text, use `secondary`. |
+| `accent` | blue | Checked and selected controls, the `NavLink` indicator, `Progress`. |
 | `success` | green | Completed, paid, healthy. |
 | `danger` | red | Errors, destructive actions, overdue. |
 | `warning` | amber | Needs attention, but not broken. |
@@ -28,19 +28,21 @@ The VaneUI color system is neutral by default: gray text on a white or near-blac
 </Row>
 ```
 
-The three neutrals have no hue, so a screen built from them has no color until you add one on purpose. Typography components default to `inheritAppearance`, so text takes the color of the surface around it.
+The three neutrals have no hue, so a screen built from them has no color until you add one on purpose. `primary` is the neutral ink, not a brand color. Typography components default to `inheritAppearance`, so text takes the color of the surface around it.
 
 ## Outline, filled and ghost variants
 
 **`outline` is the quiet default variant, `filled` marks the one primary action in a region, and `ghost` is for low-emphasis actions.**
 
-- `outline` (default): the appearance's text and border on the page color. Most controls.
+- `outline` (default): the appearance's text and border on the page color. Most controls, and `<Button secondary>` for Cancel and other secondary actions.
 - `filled`: a solid background in the appearance color. One per region, as the focal point.
-- `ghost`: no background or border, and a tint on hover. Toolbars, Cancel, Skip, repeated row actions.
+- `ghost`: no background or border, and a tint on hover. Toolbars and repeated row actions.
+
+A region is a group the reader treats as one task: a Card, a dialog, a form or a toolbar (see [Principles](/docs/foundations/principles)).
 
 ```tsx demo
 <Row>
-  <Button ghost>Skip</Button>
+  <Button secondary>Cancel</Button>
   <Button>Save draft</Button>
   <Button filled>Publish</Button>
 </Row>
@@ -52,7 +54,7 @@ The three neutrals have no hue, so a screen built from them has no color until y
 
 **Never show status by color alone.**
 
-A reader with color vision loss, a monochrome display or a screen reader gets nothing from a red dot. Pair every status color (`success`, `warning`, `danger`) with a word or an icon.
+A reader with color vision loss, a monochrome display or a screen reader gets nothing from a red dot. Pair every status color (`success`, `warning`, `danger`, `info`) with a word or an icon. A `dot` next to the word is fine. A dot on its own needs an `aria-label`, and even then it shows the status by color only, so put the word next to it on screen.
 
 **Do:** a status color together with its word.
 
@@ -64,15 +66,17 @@ A reader with color vision loss, a monochrome display or a screen reader gets no
 </Row>
 ```
 
-**Don't:** use a status color on content that has no status, such as a navigation item or a heading.
+**Don't:** use a status color on content that has no status, such as a navigation item or a heading. `Mark` is the exception: its highlight uses the warning tint by convention.
 
 ## One accent per screen
 
-**Use `accent` for the current place and for checked or selected state, and keep it to one meaning.**
+**`accent` marks state and place: checked and selected controls, the `NavLink` indicator and `Progress`. It is not a second brand color for buttons.**
 
-The `indicatorStart` or `indicatorBottom` mark of an active `NavLink`, a checked `Checkbox`, `Radio` or `Switch`, and the focus ring of the neutral appearances all use the accent blue, so the eye learns that blue means "here" or "on". A second brand color competes with it.
+A checked `Checkbox`, `Radio` or `Switch`, the `indicatorStart` or `indicatorBottom` mark of an active `NavLink` and the `Progress` fill all take the accent, so the eye learns that the accent means "here" or "on". The main action of a region is a neutral `filled` Button, not an accent one. A second brand color competes with the accent.
 
-For a different blue, set a seed color (see "Seed colors for a brand color") instead of adding an appearance.
+Focus rings and links are blue by default too, but they read tokens of their own: `--color-focus-primary`, `--color-focus-secondary` and `--color-focus-tertiary` for the focus ring of the neutral appearances, and `--color-text-link` for `Link`.
+
+To use your brand hue, set `--seed-accent` (see "Seed colors for a brand color"). It recolors the accent appearance and the `NavLink` indicator. The neutral focus ring and the link color do not follow it, so set those tokens to your hue as well, as `light-dark()` pairs (see [Dark mode](/docs/customization/dark-mode)), or the screen shows two blues.
 
 ## Color system tokens behind each role
 
@@ -81,7 +85,7 @@ Every appearance reads a family of tokens: text, background, hover, active, fill
 | Token | Light | Dark | Used by |
 |-------|-------|------|---------|
 | `--color-text-primary` | neutral-950 | neutral-50 | Body text, headings |
-| `--color-text-secondary` | neutral 52% | neutral-400 | Supporting text |
+| `--color-text-secondary` | neutral 52% | neutral-400 | Descriptions and help text |
 | `--color-text-accent` | blue-700 | blue-400 | Accent text and outline controls |
 | `--color-text-link` | blue-600 | blue-400 | `Link` |
 | `--color-bg-primary` | white | neutral-950 | The page, primary surfaces |
@@ -96,38 +100,51 @@ Every appearance reads a family of tokens: text, background, hover, active, fill
 | `--color-bg-form` | white | neutral 17% | Field background |
 | `--color-focus-primary` | blue-600 | blue-400 | Focus ring on neutral controls |
 
-The neutral appearances use the accent blue for focus, so focus reads as state. Text on a filled surface has its own tokens (`--color-text-filled-*`): near-white on the neutral fills, white on accent and danger, a light tint of the appearance on the rest. In dark mode a filled primary Button inverts to a light fill with dark text.
+The neutral appearances draw their focus ring in blue-600 (blue-400 in dark), the same blue as the accent but from their own focus tokens. Text on a filled surface has its own tokens (`--color-text-filled-*`): near-white on the neutral fills, white on accent and danger, a light tint of the appearance on the rest. In dark mode a filled primary Button inverts to a light fill with dark text.
 
 ## Link color
 
-`Link` is blue by default: `--color-text-link` is blue-600 in light mode and blue-400 in dark mode, and the link is underlined. A link is the one place where color alone is not trusted to say "clickable", which is why the underline stays.
+`Link` is blue by default: `--color-text-link` is blue-600 in light mode and blue-400 in dark mode, and the link is underlined. A link is the one place where color alone is not trusted to say "clickable", which is why the underline stays. Keep it in running text; `noUnderline` suits navigation and footers, where the position already says "link".
 
 ## What the defaults guarantee
 
-- **Text in every appearance and variant reaches 4.5:1** against its surface, on the light page, the dark page and a dark Card. The library's end-to-end contrast sweep asserts this.
+- **Text in every appearance and variant reaches 4.5:1** against its surface at rest, on the light page, the dark page and a dark Card. The library's end-to-end contrast sweep asserts this.
 - **Checkbox, Radio and Switch edges reach 3:1** against the page and a raised Card (WCAG 1.4.11), because the edge is all that shows the control.
-- **Focus indicators on every component reach 3:1** against the page. In dark mode the focus tokens are 400-level colors, 6.8:1 or higher on the neutral-950 page.
-- **Text fields use a lighter hairline** (`--color-border-form`). Their label, placeholder and size identify them, and a focused field adds a line and a 3px halo.
+- **Focus rings reach 3:1** against the page. In dark mode the focus tokens are 400-level colors: the blue ring is 7.5:1 on the neutral-950 page and 6.8:1 on a raised Card.
 - **`prefers-contrast: more`** darkens secondary and tertiary text (neutral 40% and 45% in light mode) and moves borders and the off-Switch track to 3:1 or more against the page.
 
-Check your own pairings with the [contrast checker](/tools/contrast-checker). The [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) guide has the thresholds and the formula.
+Text fields draw a light hairline (`--color-border-form`), so give every field a visible label with `Field` or `Label`: the label identifies the field, and a placeholder does not.
+
+The ratios on these pages are WCAG 2 ratios, the measure WCAG 2.2 uses; the WCAG 3 draft has not settled on a contrast method. Check your own pairings with the [contrast checker](/tools/contrast-checker). The [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) guide has the thresholds and the formula.
 
 ## Dark mode as light-dark() pairs
 
-Each scheme token is a `light-dark()` pair, declared on every `data-theme` element. `data-theme="dark"` on `<html>` switches the whole page, and on a wrapper it switches a subtree. Dark mode is not an inversion: surfaces step lighter as they rise (page neutral-950, raised neutral-900), text accents move to 400-level colors, and the filled primary Button flips polarity. See [Dark mode](/docs/customization/dark-mode) for the mechanics and for changing a color in both schemes.
+Each scheme token is a `light-dark()` pair, declared on every `data-theme` element. `data-theme="dark"` on `<html>` switches the whole page, and on a wrapper it switches a subtree. Dark mode is not an inversion: surfaces step lighter as they rise (page neutral-950, raised neutral-900), text accents move to 400-level colors, and the filled primary Button flips polarity.
+
+VaneUI switches on `data-theme`, not on the system setting. To follow the system, set `data-theme` from `matchMedia('(prefers-color-scheme: dark)')` in an inline `<head>` script, so it runs before first paint and the page never flashes light:
+
+```html
+<script>
+  if (matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.dataset.theme = 'dark';
+  }
+</script>
+```
+
+When people can also pick a theme on your site, store their choice and let it win over the system setting. See [Dark mode](/docs/customization/dark-mode) for server rendering, subtrees and changing a color in both schemes.
 
 ## Seed colors for a brand color
 
 **To use your brand color, set a seed, not a hex value in `className`.**
 
-One seed derives the whole palette of an appearance in both schemes: the filled background is the seed, and the text, tints, hover steps, border and focus ring keep its hue.
+One seed derives the whole palette of an appearance in both schemes: the filled background is the seed, and the text, tints, hover steps, border and focus ring of that appearance keep its hue.
 
 ```css
 :root { --seed-accent: #7c3aed; }
 .billing { --seed-success: teal; }
 ```
 
-Seeds exist for `--seed-accent`, `--seed-success`, `--seed-danger`, `--seed-warning` and `--seed-info`. The neutral appearances take no seed. A seed's text and the filled-surface text are chosen for contrast: filled text is white or black, whichever reads on the seed, so a pale seed gets black text. The fill itself is the seed, so check that a filled button or a checked toggle still stands out from the page. See [CSS variables](/docs/customization/css-variables) and [OKLCH color scales](/docs/guides/oklch-color-scales).
+Seeds exist for `--seed-accent`, `--seed-success`, `--seed-danger`, `--seed-warning` and `--seed-info`. `--seed-accent` also colors the `NavLink` indicator. The neutral appearances take no seed, and neither do the neutral focus ring and the link color (see "One accent per screen"). A seed's text and the filled-surface text are chosen for contrast: filled text is white or black, whichever reads on the seed, so a pale seed gets black text. The fill itself is the seed, so pick one that is clearly dark or clearly light: on a mid-tone seed such as `#2277d3`, neither white nor black text gets far past 4.5:1. Check too that a filled button or a checked toggle still stands out from the page. See [CSS variables](/docs/customization/css-variables) and [OKLCH color scales](/docs/guides/oklch-color-scales).
 
 ## Color on a filled surface
 
@@ -141,17 +158,17 @@ On a filled Card, Section or Alert, the fill decides the color of whatever has n
   <Title>Delete this project</Title>
   <Text>The text follows the fill.</Text>
   <Row>
-    <Button ghost>Cancel</Button>
-    <Button>Delete</Button>
+    <Button ghost>Export data</Button>
+    <Button>Delete project</Button>
   </Row>
 </Card>
 ```
 
-Inside the Card, the ghost Cancel button takes the fill's text color, so its own appearance does not show. For a colored action on a fill, use an outline or filled Button, which keeps its colors.
+Inside the Card, the ghost Export button takes the fill's text color, so its own appearance does not show, while the outline Delete button keeps its colors. For a colored action on a fill, use an outline or filled Button.
 
 ## Five rules for using color on a screen
 
-1. **One accent per screen,** with one meaning.
+1. **Accent marks state and place,** not a second brand color for buttons.
 2. **Never color alone for status.** Add a word or an icon.
 3. **One `filled` `Button` per region.**
 4. **Props, not hex.** Write `<Button danger filled>`, not `className="bg-red-500"`. A hard-coded color skips dark mode, hover, focus and contrast.

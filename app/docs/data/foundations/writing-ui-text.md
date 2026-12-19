@@ -2,7 +2,7 @@ UX writing for UI text covers the words in an interface, which are part of the c
 
 ## Sentence case everywhere
 
-**Write buttons, labels, titles, menu items and badges in sentence case.** Capitalize the first word and proper nouns only. Title Case slows reading and makes a label look like a heading, and ALL CAPS is harder to scan, and some screen readers read a word typed in capitals as an abbreviation. Reserve `uppercase` for a short eyebrow above a title.
+**Write buttons, labels, titles, menu items and badges in sentence case.** Capitalize the first word and proper nouns only. Title Case slows reading and makes a label look like a heading, and ALL CAPS is harder to scan. Reserve `uppercase` for a short eyebrow above a title, and type the eyebrow itself in sentence case.
 
 **Do:** sentence case, and `uppercase` only on a short eyebrow.
 
@@ -11,7 +11,7 @@ UX writing for UI text covers the words in an interface, which are part of the c
   <Text xs uppercase secondary fontSemibold>Account</Text>
   <Title>Notification settings</Title>
   <Row>
-    <Button>Cancel</Button>
+    <Button secondary>Cancel</Button>
     <Button filled>Save changes</Button>
   </Row>
 </Col>
@@ -23,34 +23,48 @@ UX writing for UI text covers the words in an interface, which are part of the c
 
 **A button label is a verb, or a verb and the thing it acts on.** "Save changes", "Invite member" and "Delete project" tell the user the outcome before the click. "OK", "Yes" and "Submit" force the user to read the surrounding text to learn what they confirm. Use the same verb in the title of the dialog the button opens or confirms, so the button and the dialog match.
 
-**A destructive action names what it destroys.** "Delete project" beats "Delete", and a confirm button in a dialog repeats it. Give the destructive button `danger`, and keep the safe choice ("Cancel", "Keep project") one clear step away. See [Modal](/docs/overlay-components/modal) for the dialog parts.
+**A destructive confirmation names the action in its title and on its button, and focuses the safe choice.** "Delete project" beats "Delete", and the confirm button repeats the title's words. Give the destructive button `danger`, make the safe choice ("Keep project", "Cancel") a `secondary` Button, and point the `Modal`'s `initialFocus` at it, so a stray Enter does not destroy anything. See [Modal](/docs/overlay-components/modal) for the dialog parts.
 
-**Do:** the dialog title and the confirm button share a verb and a noun.
+**Do:** the title and the confirm button share a verb and a noun, and focus starts on the safe choice.
 
 ```tsx demo
-<Card>
-  <Title>Delete project</Title>
-  <Text>This removes "Apollo" and its 14 files. You cannot undo it.</Text>
-  <Row justifyEnd>
-    <Button secondary>Keep project</Button>
-    <Button danger filled>Delete project</Button>
-  </Row>
-</Card>
+const [open, setOpen] = useState(false);
+const keepRef = useRef<HTMLButtonElement>(null);
+
+return (
+  <>
+    <Button danger onClick={() => setOpen(true)}>Delete project</Button>
+    <Modal
+      open={open}
+      onClose={() => setOpen(false)}
+      initialFocus={keepRef}
+      title="Delete project"
+      footer={
+        <Row justifyEnd>
+          <Button ref={keepRef} secondary onClick={() => setOpen(false)}>Keep project</Button>
+          <Button danger filled onClick={() => setOpen(false)}>Delete project</Button>
+        </Row>
+      }
+    >
+      <Text>This removes "Apollo" and its 14 files. You cannot undo it.</Text>
+    </Modal>
+  </>
+);
 ```
 
 **Don't:** ask "Are you sure?" and answer with "Yes" and "No", or confirm with a bare "OK".
 
 ## Labels, help text and placeholders
 
-**A label is a short noun above the field, and the help text under it says what to enter.** "Email", "Project name" and "Billing country" name the value. Help text adds the rule or an example: "Use the address you sign in with." A placeholder is an example of the value ("name@company.com"), never the label, because it disappears when the user types and fails contrast in many themes.
+**A label is a short noun above the field, and the help text under it says what to enter.** Help text is the `description` prop of `Field`. "Email", "Project name" and "Billing country" name the value. Help text adds the rule or an example: "Use the address you sign in with." A placeholder only shows an example value ("name@company.com"), never the label, because it disappears when the user types, and a field identified only by it has nothing left to name it.
 
-**An error says what went wrong and how to fix it, next to the field, without blame.** Pass it to `Field` as `error`: it marks the control invalid (`aria-invalid`) and links the message with `aria-describedby`, so a screen reader reads it with the field. "Enter an email like name@company.com" beats "Invalid input", and "We could not find that address" beats "You entered a wrong address". See [Field](/docs/form-components/field).
+**An error says what went wrong and how to fix it, next to the field, without blame.** Pass it to `Field` as `error`: it marks the control invalid (`aria-invalid`) and links the message with `aria-describedby`, so a screen reader reads it with the field. Reuse the label's words. "Enter an email like name@company.com" beats "Invalid input", and "No account uses that address" beats "You entered a wrong address".
 
 **Do:** a label, one line of help, and an error that gives the fix.
 
 ```tsx demo
 <Col>
-  <Field label="Email" description="We send receipts to this address." type="email" />
+  <Field label="Email" description="Receipts go to this address." type="email" />
   <Field
     label="Project name"
     description="Letters, numbers and dashes."
@@ -64,7 +78,7 @@ UX writing for UI text covers the words in an interface, which are part of the c
 
 ## Empty states name the missing content
 
-**An empty state says what will appear here and how to add the first one.** A blank panel looks broken. One line on what the area holds and one button that creates the first item turns a dead end into the next step.
+**An empty state says what will appear here and how to add the first one.** A blank area looks broken. One line on what the area holds and one button that creates the first item turns a dead end into the next step.
 
 **Do:** name the missing content and offer the action.
 
@@ -83,9 +97,9 @@ UX writing for UI text covers the words in an interface, which are part of the c
 
 ## Status words and messages
 
-**Use one or two words in a `Badge`, and do not rely on color alone.** "Active", "Past due" and "Draft" read without the color, which fails for color-blind users and in forced-color modes. Add `dot` only as a supplement to the word, and keep the same word for the same state on every screen.
+**Use one or two words in a `Badge`, and do not rely on color alone.** "Active", "Past due" and "Draft" read without the color, which fails for color-blind users and in forced-color modes. A `dot` next to the word is fine. A dot alone needs an `aria-label` and still shows the status by color only on screen, so put the word next to it. Keep the same word for the same state on every screen.
 
-**An `Alert` has a short title and one sentence.** The title says what happened ("Payment failed"), the sentence says what to do ("Update your card to keep your plan."). A long paragraph in an alert goes unread. See [Alert](/docs/basic-components/alert).
+**An `Alert` has a short title and one sentence.** The title says what happened ("Payment failed"), the sentence says what to do ("Update your card to keep your plan."). A long paragraph in an alert goes unread. An `Alert` is `role="alert"` by default, which interrupts a screen reader: keep that for errors and time-critical news, and pass `polite` (`role="status"`) for a message that can wait, such as "Changes saved". See [Alert](/docs/basic-components/alert).
 
 ```tsx demo
 <Col>
@@ -99,6 +113,9 @@ UX writing for UI text covers the words in an interface, which are part of the c
       <Text fontSemibold>Payment failed</Text>
       <Text>Update your card to keep your plan.</Text>
     </Col>
+  </Alert>
+  <Alert success polite>
+    <Text>Changes saved.</Text>
   </Alert>
 </Col>
 ```
@@ -121,13 +138,22 @@ UX writing for UI text covers the words in an interface, which are part of the c
 
 **Show units, align figures and pick one format.** Write the unit next to every figure ("42GB", "3 seats"), keep one unit format across the product, and give numbers in columns the `tabularNums` prop so digits line up, with `textRight` on amount columns.
 
-**Format dates and times for the reader's locale.** Use `Intl.DateTimeFormat` or `toLocaleDateString` rather than a fixed pattern, because 03/04/2026 is two different dates depending on the reader. Say "Today" or "2 hours ago" only where the exact time does not matter.
+**Format dates and times for the reader's locale.** Use `Intl.DateTimeFormat` or `toLocaleDateString` rather than a fixed pattern, because 03/04/2026 is two different dates depending on the reader. Say "Today" or "2 hours ago" only where the exact time does not matter, and give an exact date for anything that expires.
 
 **Use one word for one thing.** If a screen says "project", another says "workspace" and a third says "space" for the same object, users wonder if they are different. Choose a word, use it in labels, buttons, errors and help text, and change all of them together.
 
 ## Changing text defaults for a product
 
-Words live in your markup, apart from three built-in English names: "Close" on an icon-only `ModalCloseButton` and "Breadcrumb" on `Breadcrumb`, which your own `aria-label` replaces, and "N more" on the overflow avatar of an `AvatarGroup`. What you can set once is how text looks: `uppercase`, `fontSemibold` and other typography props through `themeDefaults`, and size and color tokens in CSS. See [typography](/docs/foundations/typography) for the scale, and these customization pages for the mechanics:
+Words live in your markup, apart from four built-in English strings that only a screen reader hears. Replace each one where your product uses another language or another word:
+
+| String | Where it comes from | How to replace it |
+|--------|---------------------|-------------------|
+| "Close" | The name of an icon-only `ModalCloseButton` | Pass your own `aria-label`. The `Modal` `title` shortcut renders its own close button, so build the header from `ModalHeader` and `ModalCloseButton` to label it |
+| "Breadcrumb" | The `aria-label` of the `Breadcrumb` navigation | Pass your own `aria-label` |
+| "N more" | The name of the "+N" avatar that `max` or `total` adds to an `AvatarGroup` | No prop changes it. Leave out `max` and `total`, and render the last `Avatar` yourself with a `name` in your words |
+| "(opens in new window)" | Hidden text a `Link` adds when it opens a new tab (`external` or `target="_blank"`) | Give the `Link` an `aria-label` that starts with its visible text and ends with your note; the hidden text is then left out |
+
+If your product says "tab" where the library says "window", replace the `Link` note so one word names one thing. What you can set once is how text looks: `uppercase`, `fontSemibold` and other typography props through `themeDefaults`, and size and color tokens in CSS. See [typography](/docs/foundations/typography) for the scale, and these customization pages for the mechanics:
 
 - [Theme defaults](/docs/customization/theme-defaults) for typography defaults per component.
 - [CSS variables](/docs/customization/css-variables) for font and color tokens.

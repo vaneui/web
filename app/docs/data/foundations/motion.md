@@ -1,4 +1,4 @@
-Motion in VaneUI explains where something came from or went: a color that eases on hover, a pill that slides to the next link, a panel that opens. It runs on two tokens, a short duration and an ease-out curve, and every moving part honors `prefers-reduced-motion`. The main rule: animate only to explain a change. This page lists what moves by default and what each effect does under reduced motion, then gives the rules for your own animation. See [principles](/docs/foundations/principles) for how motion fits the rest of the system.
+Motion in VaneUI explains where something came from or went: a color that eases on hover, a pill that slides to the next link, a menu that opens. Every library transition reads two tokens, a 200ms duration and an ease-out curve, used alike for what enters and what leaves, and every moving part honors `prefers-reduced-motion`. The main rule: animate only to explain a change. This page lists what moves by default and what each effect does under reduced motion, then gives the rules for your own animation. See [principles](/docs/foundations/principles) for how motion fits the rest of the system.
 
 ## The two motion tokens
 
@@ -7,7 +7,7 @@ Motion in VaneUI explains where something came from or went: a color that eases 
 | `--transition-duration` | `200ms` | Every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height, the SegmentedControl and `glide` slides |
 | `--transition-timing` | `cubic-bezier(0.215, 0.61, 0.355, 1)` | The same places: an ease-out curve that starts fast and settles slowly |
 
-**Use `--transition-duration` and `--transition-timing` for every transition you add.** An ease-out curve fits interface motion because the response starts the moment the user acts and slows as it lands. One duration across the library keeps hover, open and slide effects in step, so a menu and the button that opened it do not move at different speeds. Retune both once in your CSS and every component follows (see the last section).
+**Start your own transitions from `--transition-duration` and `--transition-timing`.** An ease-out curve fits a response to the user, because it starts the moment the user acts and slows as it lands. The library uses this one duration and one curve for every effect, small or large, opening or closing. Your own animation can vary them by size and direction, as the [rules below](#rules-for-your-own-animation) describe, and retuning the two tokens moves every component with you (see the last section).
 
 ## What transitions by default
 
@@ -25,9 +25,9 @@ The `transition` prop applies `transition duration-(--transition-duration) ease-
 </Row>
 ```
 
-**Don't:** switch `noTransition` on a control to make it "feel faster". It removes the cue that the control reacted, and the 200ms default is already short. Use `noTransition` where a color change must be exact, such as a swatch that reports a value.
+**Don't:** switch `noTransition` on a control to make it "feel faster". It removes the cue that the control reacted. Use `noTransition` where a color change must be exact, such as a swatch that reports a value.
 
-```tsx demo
+```tsx
 <Row flexWrap>
   <Button noTransition>Instant</Button>
   <Button filled noTransition>Instant</Button>
@@ -40,11 +40,11 @@ The `transition` prop applies `transition duration-(--transition-duration) ease-
 
 | Effect | Trigger | What moves | Without support |
 |--------|---------|------------|-----------------|
-| Hover and pressed color | Pointer, press | Background, border and text color ease over 200ms | Not applicable |
+| Hover and pressed color | Pointer, press | Background, border and text color ease over 200ms, and a pressed `Button` or `IconButton` moves 1px down | Not applicable |
 | `glide` on `Row` or `Col` | Pointer or focus on a `NavLink` | One pill slides to that link and rests on the current one | The links paint their own tints |
 | `SegmentedControl` | Picking a segment | The selected surface slides to the new segment | The selected segment paints its own surface |
 | Accordion | Opening an item | The height animates through `::details-content`, and the chevron turns | The item opens at once |
-| Modal, Popup, Overlay | Open and close | `Modal` and `Popup` fade and scale, `Overlay` fades, over 200ms | Not applicable |
+| Modal, Popup, Overlay | Open and close | `Modal` and `Popup` fade and scale from 95%, `Overlay` fades, with the same 200ms ease-out curve in both directions | Not applicable |
 | `skeleton` | Loading | A 1.6s pulse on the placeholder | Not applicable |
 
 The slide on `glide` and `SegmentedControl` needs CSS anchor positioning. The Accordion height needs `::details-content` and `interpolate-size` (Chrome 131), and Safari and Firefox open the item at once.
@@ -74,19 +74,19 @@ Four props tie an effect to scroll position instead of time, with no script. The
 | `scrollHighlight` | `Mark` | The highlight sweeps in as the mark scrolls into view | The full highlight shows, as without the prop |
 | `scrollProgress` | `Progress` | The bar fills with the page scroll and needs no `value` | Keeps working, because it is a state of the scroll position |
 | `scrollShadow` | `Section`, `Container`, `Row`, `Col`, `Stack`, `Card` | A shadow fades in over the first 32px of scroll | Keeps working, for the same reason |
-| `scrollFade` | `Col`, `Stack`, `Row`, `Card`, `ModalBody`, `Popup` | The scroll box's edges fade where more content is out of view | Keeps working, for the same reason |
+| `scrollFade` | `Col`, `Stack`, `Row`, `Card`, `ModalBody`, `Popup` | The edges of the scrolling area fade where more content is out of view | Keeps working, for the same reason |
 
 `scrollProgress` renders `aria-hidden` with no role or value, so it is decoration. Do not use it as the only way to show progress through a form or a task.
 
 ## Reduced motion: behavior of each effect
 
-**Under `prefers-reduced-motion: reduce`, every time-based VaneUI effect either stops or collapses to an instant change.** The library handles it, so you add no code for the components above.
+**Under `prefers-reduced-motion: reduce`, every time-based VaneUI effect either stops or collapses to an instant change.** The library handles it, so you add no code for the components above. It removes the effects rather than replacing them with a fade: an overlay appears and disappears at once.
 
 | Effect | Result under `reduce` |
 |--------|-----------------------|
-| `transition` on any component | Duration drops to `0.01ms`, so listeners for `transitionend` still fire |
-| Modal, Popup and Overlay enter and exit | Duration drops to `0.01ms`, one iteration |
-| `Spinner` | Duration drops to `0.01ms`, one iteration |
+| `transition` on any component | Duration drops to `0.01ms`, so the change is instant and listeners for `transitionend` still fire |
+| Modal, Popup and Overlay enter and exit | Duration drops to `0.01ms`, one iteration: they appear and disappear at once, with no fade |
+| `Spinner` | Duration drops to `0.01ms`, one iteration: the ring stands still |
 | `Progress indeterminate` | The bar stops in the middle of the track |
 | `skeleton` pulse | No pulse, a still placeholder |
 | `glide` and `SegmentedControl` slide | The surface moves at once |
@@ -96,9 +96,36 @@ Four props tie an effect to scroll position instead of time, with no script. The
 
 ## Rules for your own animation
 
-**Show where something came from or went.** A new row that fades in from its list, a toast that leaves the edge it entered, a panel that grows from its trigger: each explains a change. Motion that only decorates (a bouncing icon, a card that tilts) competes with the content.
+**Show where something came from or went.** A new row that fades in from its list, a toast that leaves the edge it entered, a popup that grows from its trigger: each explains a change. Motion that only decorates (a bouncing icon, a card that tilts) competes with the content.
 
-**Stay at or under 200ms, using the two tokens.** Write `transition: opacity var(--transition-duration) var(--transition-timing)` or give a Tailwind class `duration-(--transition-duration) ease-(--transition-timing)`. A longer duration is for a large element that travels far, never for a hover.
+**Match the duration to the size and distance of the change.** Small, near and frequent changes are fastest: a hover, a toggle or a tooltip at 100 to 150ms. A menu or a popup takes about 200ms (`--transition-duration`). A dialog or a sheet that crosses the screen takes 250 to 300ms. Keep interface motion under about 300ms, and never slow a hover down.
+
+**Enter slower than you exit: ease out on enter, ease in on exit.** Something that arrives decelerates into place (`--transition-timing`), so the eye catches where it lands. Something that leaves accelerates away (an ease-in curve) and takes about 50 to 100ms less, because the user has already moved on. The library's own overlays use one duration and one curve in both directions; this rule is for the animation you write. In CSS, the transition on the new state runs, so put the exit timing on the closed state and the entry timing on the open one:
+
+```css
+/* closed: what leaving uses (shorter, ease-in) */
+.toast {
+  opacity: 0;
+  translate: 0 8px;
+  transition: opacity 150ms cubic-bezier(0.55, 0.055, 0.675, 0.19),
+    translate 150ms cubic-bezier(0.55, 0.055, 0.675, 0.19);
+}
+/* open: what entering uses (200ms, ease-out) */
+.toast[data-open] {
+  opacity: 1;
+  translate: 0 0;
+  transition-duration: var(--transition-duration);
+  transition-timing-function: var(--transition-timing);
+}
+```
+
+**Under reduced motion, replace movement with a short fade, and keep the feedback.** Removing an animation entirely can hide that something changed. Drop the travel, scale and spin, and keep an opacity change of 100 to 150ms, which does not count as motion. The same applies to `::view-transition-*` animations.
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  .toast { translate: none; transition-property: opacity; }
+}
+```
 
 **Animate opacity and transform, not layout.** `width`, `height`, `top` and `margin` force the page to reflow on every frame and stutter on a phone. Fade with `opacity`, move with `translate` or `scale`. The library makes two exceptions: the Accordion height, which falls back to an instant open where `interpolate-size` is missing, and the `glide` and SegmentedControl slides, which transition the inset of one absolutely positioned layer.
 
@@ -108,10 +135,10 @@ Four props tie an effect to scroll position instead of time, with no script. The
 
 **Never make motion the only cue of a change.** Someone with reduced motion, a slow device or a screen reader sees none of it. An item added to a list also needs a visible state or an announcement, and a saved form needs a message, not only a button that pulses. Motion follows the same rule as color: see [accessibility](/docs/foundations/accessibility).
 
-**Do:** let a component's own state carry the change, and add text.
+**Do:** let a component's own state carry the change, and add text. `polite` announces a routine message without interrupting (see [writing UI text](/docs/foundations/writing-ui-text)).
 
 ```tsx demo
-<Alert success>
+<Alert success polite>
   <Text>Changes saved.</Text>
 </Alert>
 ```
@@ -120,7 +147,7 @@ Four props tie an effect to scroll position instead of time, with no script. The
 
 ## Changing the motion tokens
 
-Set `--transition-duration` and `--transition-timing` on `:root`, and every transition, overlay and slide follows. On a wrapper they change one region, but a portaled `Modal`, `Popup` or `Overlay` renders at the end of `<body>` and keeps the `:root` value. Use `noTransition` through `themeDefaults` to turn transitions off for one component everywhere. The mechanics are on these pages:
+Set `--transition-duration` and `--transition-timing` on `:root`, and every transition, overlay and slide follows. On a wrapper they change only what is inside it, but a portaled `Modal`, `Popup` or `Overlay` renders at the end of `<body>` and keeps the `:root` value. Use `noTransition` through `themeDefaults` to turn transitions off for one component everywhere. The mechanics are on these pages:
 
 - [CSS variables](/docs/customization/css-variables) for overriding tokens.
 - [Theme defaults](/docs/customization/theme-defaults) for `transition` and `noTransition` per component.

@@ -1,4 +1,4 @@
-The VaneUI spacing scale comes from one base unit and the size prop. `--spacing` is 0.25rem (4px), and gap, padding, margin and radius are multiples of it that grow with `xs`, `sm`, `md`, `lg` and `xl`. Layout components already space their children, so a screen rarely needs a spacing class. This page lists the steps and the defaults that apply them, then gives the rules for grouping, stacking and adapting to narrow screens.
+The VaneUI spacing scale comes from one base unit and the size prop. `--spacing` is 0.25rem (4px), and each component sets its gap, padding, margin and radius as a factor of it that grows with `xs`, `sm`, `md`, `lg` and `xl`. Layout components already space their children, so a screen rarely needs a spacing class. This page lists the steps and the defaults that apply them, then gives the rules for grouping, stacking and adapting to narrow screens.
 
 ## Spacing scale: steps by size
 
@@ -11,6 +11,8 @@ Layout components (`Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`) space thei
 | `md` | 16px | 16px | 24px | 6px |
 | `lg` | 24px | 24px | 36px | 8px |
 | `xl` | 32px | 32px | 48px | 8px |
+
+The layout gaps and the `Stack` padding sit on 4px steps. Not every value does: a `Card` pads 18px at `sm` on a curve of its own that grows faster than the gap (12, 18, 24, 36 and 48px), and a `Button` at `md` pads 14px at the sides, because a control's side padding follows its height. Treat the scale as these steps per size, not as a 4px grid you can count on everywhere.
 
 Padded surfaces step down on smaller screens without a prop. At `md`, a `Card` pads 24px, then 20px below 1024px and 16px below 768px; a `Stack` pads 16px, 12px and 8px; a `Section` pads 48px, 24px and 16px. Inside a `Card` or `Modal`, a `Row` at `md` gaps 8px and a `Col` 12px, tighter than on a page, unless the row or column holds cards.
 
@@ -70,7 +72,9 @@ The parts of a Card or Modal (`CardHeader`, `CardBody`, `CardFooter`, and the Mo
 
 ## Grouping without nesting cards
 
-**Do not nest a Card in a Card to group content.** Each level adds a border, padding and a corner, and a page of boxes in boxes reads as noise. A `divided` `Col` puts a 1px line between its children in place of the gap.
+**Do not nest Cards only to group content; use space, `divided` or a `Divider`.** Each level adds a border, padding and a corner, and a page of surfaces inside surfaces reads as noise. A `divided` `Col` puts a 1px line between its children in place of the gap.
+
+A Card inside an app frame Card (a `<Card tag="main">` that holds the page's Cards), or a Card the reader picks from a list, is fine. Inside a Card, a `Row` or `Col` that holds Cards keeps the page gap, so the Cards in a frame sit as far apart as on a page.
 
 **Do:**
 
@@ -116,11 +120,11 @@ The parts of a Card or Modal (`CardHeader`, `CardBody`, `CardFooter`, and the Mo
 </Grid3>
 ```
 
-A flex item does not shrink below its content, so add `minW0` to the `Col` or `Card` that holds a long name, and `truncate` to the text. `Container` centers content at a maximum width and has no padding of its own: put a `Section` around it for the page inset.
+A flex item does not shrink below its content, so add `minW0` to the `Col` or `Card` that holds a long name, and `truncate` to the text. `Container` centers content at a maximum width (64rem at `md`) and has no padding of its own: put a `Section` around it for the page inset. That width suits a layout, not a paragraph: keep running text to about 45 to 75 characters a line (see [line length](/docs/foundations/typography#line-length-for-reading-text)).
 
 ## Target size and density
 
-**Dense where people work, roomy where they read.** Controls default to `sm`, 32px tall, which suits a toolbar or a table. `md` is 36px and `lg` 40px. `xs` is 24px, the minimum target size in WCAG 2.2 (success criterion 2.5.8), so use it only for secondary actions with room around them. Marketing pages can step up to `md` or `lg` for the same controls.
+**Dense where people work, roomy where they read.** Controls default to `sm`, 32px tall, which suits a toolbar or a table. `md` is 36px and `lg` 40px. `xs` is 24px, the minimum target size in WCAG 2.2 (success criterion 2.5.8), so use it only for secondary actions with room around them. Marketing pages can step up to `md` or `lg` for the same controls, and a screen made mainly for touch can take `lg` or `xl`, closer to the 44 to 48px targets that phone platforms recommend.
 
 | Control size | xs | sm (default) | md | lg | xl |
 |--------------|----|--------------|----|----|----|
@@ -128,11 +132,13 @@ A flex item does not shrink below its content, so add `minW0` to the `Col` or `C
 
 **Use one size per row of controls.** A `Button`, `Input`, `Textarea` and `Select` all default to `sm`, so they align with no size prop. Set the same size prop on all of them when you change one.
 
-**Do:**
+**Do:** the same size on the field and the button, with a visible label.
 
 ```tsx
-<Row>
-  <Input md placeholder="Email" />
+<Row itemsEnd>
+  <Field label="Email">
+    <Input md type="email" placeholder="you@company.com" />
+  </Field>
   <Button md filled>Subscribe</Button>
 </Row>
 ```
@@ -140,8 +146,10 @@ A flex item does not shrink below its content, so add `minW0` to the `Col` or `C
 **Don't:** mix sizes, which gives uneven heights and corners in one line.
 
 ```tsx
-<Row>
-  <Input xl placeholder="Email" />
+<Row itemsEnd>
+  <Field label="Email">
+    <Input xl type="email" placeholder="you@company.com" />
+  </Field>
   <Button xs filled>Subscribe</Button>
 </Row>
 ```
