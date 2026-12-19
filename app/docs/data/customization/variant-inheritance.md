@@ -22,7 +22,7 @@ VaneUI's color system has three layers:
 
 Every component with a concrete appearance default emits `data-appearance` and `data-variant`, so its own CSS rule fires. Where it paints a surface of its own, it keeps its colors on a page, a tinted Card and a filled one alike:
 
-**Button, Card, Badge, Chip, Code, Kbd, Mark, Input, Checkbox, IconButton, NavLink** (and any component you give an explicit appearance).
+**Button, IconButton, Card, Badge, Chip, Code, Kbd, Mark, Avatar, Input and the other fields, SegmentedControl** in their outline and filled variants, and the box or track of a checked Checkbox, Radio or Switch.
 
 A default `<Button>` inside a `<Card filled primary>` renders in its own primary-outline palette (dark text on white), not the Card's white-on-dark. A `<Mark>` inside a `<Card filled danger>` stays warning-yellow, and a `<Badge>` keeps its secondary colors. An outline or filled Button, IconButton, Badge, Chip, Code, Kbd, Mark, Avatar, field or SegmentedControl, a filled NavLink or MenuItem while it is current, selected or open, and the box of a checked toggle keep their colors this way. Set an explicit appearance to change them.
 
@@ -35,7 +35,7 @@ Two kinds of components emit no `data-appearance`, so they read colors from the 
 - **Inherit mode**: `Text`, `Title`, `SectionTitle`, `PageTitle`, `Blockquote`, `Label`, `List`, `Divider`, and `Spinner` default to `inheritAppearance`. This is how a `<Text>` inside a `<Card filled primary>` gets white text with no props.
 - **Icon**: has no appearance default at all, so it inherits `currentColor` from its surroundings. `ListItem` also has no appearance default and inherits its parent List's colors.
 
-## Explicit props always win
+## Explicit props win off a fill
 
 When you explicitly set an appearance or variant on a component, VaneUI emits data attributes and the component's own CSS rule fires, overriding any inherited values. That holds on the page and on a tinted surface such as the info Card below; on a filled surface, a component that paints no surface of its own takes the fill's text color instead:
 
@@ -50,7 +50,7 @@ When you explicitly set an appearance or variant on a component, VaneUI emits da
 </Card>
 ```
 
-Off a fill, an explicit appearance opts out of inheritance, so pick one that reads on the surface you are on. The status text colors suit the page and tinted surfaces such as the info Card above. From `@vaneui/ui` 1.14.0, on a `filled primary` Card, `<Text warning>`, `<Text success>` and `<Text primary outline>` all take the Card's text color, so they stay readable but no longer show their appearance. For a colored message on a fill, use a component with a surface of its own, such as a Badge or an outline Button, or set the appearance of what sits in a third nested fill yourself, since it does not take the fill's color.
+Off a fill, an explicit appearance opts out of inheritance, so pick one that reads on the surface you are on. The status text colors suit the page and tinted surfaces such as the info Card above. From `@vaneui/ui` 1.14.0, on a `filled primary` Card, `<Text warning>`, `<Text success>` and `<Text primary outline>` all take the Card's text color, so they stay readable but no longer show their appearance. For a colored message on a fill, use a component with a surface of its own, such as a Badge or an outline Button. A third nested fill does not hand its text color on, so what sits in it keeps its own appearance and can fall below 4.5:1: nest fills at most two deep, or give what sits in the innermost one an appearance that reads on it.
 
 ## Nested layouts
 

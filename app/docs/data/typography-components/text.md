@@ -142,7 +142,7 @@ Use `uppercase`, `lowercase`, `capitalize`.
 
 ## Text alignment
 
-Align text with `textStart` (default), `textCenter`, `textRight`, `textJustify`. From `@vaneui/ui` 1.14.0, `textStart` is the left in left-to-right pages and the right under `dir="rtl"`, while `textLeft` always means the physical left. Text defaults to `wFit`, so set `wFull` to see alignment effects across the container.
+Align text with `textStart` (the default from `@vaneui/ui` 1.14.0; before, `textLeft`), `textCenter`, `textRight`, `textJustify`. `textStart` is the left in left-to-right pages and the right under `dir="rtl"`, while `textLeft` always means the physical left. Text defaults to `wFit`, so set `wFull` to see alignment effects across the container.
 
 ```tsx demo
 <Col>
