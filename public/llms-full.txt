@@ -1,13 +1,13 @@
 # VaneUI Documentation
 
-> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.13.2),
+> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.14.0),
 > every doc page concatenated into one file. Each page starts with `# <page name>`, its URL and
 > one import line for the `@vaneui/ui` exports its examples use. Component pages end with
 > their props, grouped by category with defaults marked, generated from the installed package.
 
 - Repository: https://github.com/vaneui/vaneui
 - Documentation: https://vaneui.com
-- Package: `@vaneui/ui` 1.13.2
+- Package: `@vaneui/ui` 1.14.0
 - Index: https://vaneui.com/llms.txt
 - Contact: hello@vaneui.com
 
@@ -2067,7 +2067,7 @@ NavLink's theme has two parts, `root` for the link and `label` for its text span
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
-- Text Align: `textLeft` (default), `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
 - Text Decoration: `underline`, `lineThrough`, `noUnderline`, `overline`
 - Text Transform: `uppercase`, `lowercase`, `capitalize`, `normalCase`
 - Variant: `filled`, `outline` (default), `ghost`
@@ -7026,7 +7026,7 @@ Use [Link](/docs/typography-components/link). Text with `href` renders an `<a>` 
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 - Sr Only: `srOnly`
-- Text Align: `textLeft` (default), `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
 - Text Decoration: `underline`, `lineThrough`, `noUnderline`, `overline`
 - Text Transform: `uppercase`, `lowercase`, `capitalize`, `normalCase`
 - Text Wrap: `textBalance`, `textPretty`
@@ -7242,7 +7242,7 @@ Pass `responsiveSizing={false}`. `responsiveSizing` is on by default for the hea
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 - Sr Only: `srOnly`
-- Text Align: `textLeft` (default), `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
 - Text Decoration: `underline`, `lineThrough`, `noUnderline`, `overline`
 - Text Transform: `uppercase`, `lowercase`, `capitalize`, `normalCase`
 - Text Wrap: `textBalance`, `textPretty`
@@ -7472,7 +7472,7 @@ Put both in `<Row justifyBetween>`: the SectionTitle keeps its fit width, and th
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 - Sr Only: `srOnly`
-- Text Align: `textLeft` (default), `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
 - Text Decoration: `underline`, `lineThrough`, `noUnderline`, `overline`
 - Text Transform: `uppercase`, `lowercase`, `capitalize`, `normalCase`
 - Text Wrap: `textBalance`, `textPretty`
@@ -7687,7 +7687,7 @@ Set the defaults on the flat `title` node, for example `themeDefaults={{ title: 
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 - Sr Only: `srOnly`
-- Text Align: `textLeft` (default), `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
 - Text Decoration: `underline`, `lineThrough`, `noUnderline`, `overline`
 - Text Transform: `uppercase`, `lowercase`, `capitalize`, `normalCase`
 - Text Wrap: `textBalance`, `textPretty`
@@ -13330,7 +13330,7 @@ Layout and utility props (Align Self, Border, Clamp Height, Constrain Width, Dis
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
-- Text Align: `textLeft` (default), `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
 - Text Decoration: `underline`, `lineThrough`, `noUnderline`, `overline`
 - Text Transform: `uppercase`, `lowercase`, `capitalize`, `normalCase`
 - Variant: `filled`, `outline` (default), `ghost`
@@ -13352,7 +13352,7 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
-- Text Align: `textLeft` (default), `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
 - Text Decoration: `underline`, `lineThrough`, `noUnderline`, `overline`
 - Text Transform: `uppercase`, `lowercase`, `capitalize`, `normalCase`
 - Variant: `filled`, `outline` (default), `ghost`
