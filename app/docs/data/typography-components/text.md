@@ -56,7 +56,7 @@ Text supports explicit color appearances: `primary`, `accent`, `secondary`, `ter
 
 ## Variants
 
-Text never paints a background, so the variant does one thing here: it picks which colour of the appearance the text is painted in. `outline`, the default, uses the appearance's own colour, for text on a plain surface. `filled` uses the "on this fill" colour, for text sitting on a filled surface of the same appearance.
+Text never paints a background, so the variant does one thing here: it picks which colour of the appearance the text is painted in. `outline`, the default, uses the appearance's own colour, for text on a plain surface. `filled` uses the "on this fill" colour, for text sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside a filled Card, Section or Alert an outline text takes the fill's text colour, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>
@@ -95,7 +95,7 @@ Text defaults to the `inheritAppearance` appearance: it picks up its color from 
 </Row>
 ```
 
-An explicit appearance stops inheriting, so it has to read on the surface it lands on. Inside a filled Card, `<Text danger>` resolves to the outline danger colour, which is close in weight to the filled surface behind it.
+Off a fill, an explicit appearance stops inheriting, so it has to read on the surface it lands on. From `@vaneui/ui` 1.14.0, inside a filled Card, Section or Alert, `<Text danger>` takes the fill's text colour whatever its appearance, because Text paints no surface of its own. An outline Card or Alert inside the fill starts over, so the text in it keeps its own colour, and a fill inside that hands its colour on again. That holds two levels deep: a third fill below two outline surfaces (fill, outline Card, fill, outline Card, fill) does not hand its colour on, so do not nest fills more than two deep inside outline surfaces.
 
 ## Font weights
 
@@ -150,11 +150,11 @@ Use `uppercase`, `lowercase`, `capitalize`.
 
 ## Text alignment
 
-Align text with `textLeft` (default), `textCenter`, `textRight`, `textJustify`. Text defaults to `wFit`, so set `wFull` to see alignment effects across the container.
+Align text with `textStart` (the default from `@vaneui/ui` 1.14.0; before, `textLeft`), `textCenter`, `textRight`, `textJustify`. `textStart` is the left in left-to-right pages and the right under `dir="rtl"`, while `textLeft` always means the physical left. Text defaults to `wFit`, so set `wFull` to see alignment effects across the container.
 
 ```tsx demo
 <Col>
-  <Text wFull>Left aligned (default)</Text>
+  <Text wFull>Start aligned (default)</Text>
   <Text wFull textCenter>Center aligned</Text>
   <Text wFull textRight>Right aligned</Text>
   <Text wFull textJustify>Justified text spreads to fill the line, distributing extra space between words across the full container width.</Text>

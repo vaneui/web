@@ -127,7 +127,7 @@ A size on a `Th`, `Td`, or `Tr` overrides the table for that cell or row. Here a
 
 ## Column alignment
 
-Set `textLeft` (default), `textCenter`, or `textRight` per cell. Right-align numeric columns and give the Table `tabularNums`, so the digits line up by place value.
+Set `textStart` (default from `@vaneui/ui` 1.14.0, the left in left-to-right pages), `textCenter`, or `textRight` per cell. Right-align numeric columns and give the Table `tabularNums`, so the digits line up by place value.
 
 ```tsx demo
 <Table tabularNums>

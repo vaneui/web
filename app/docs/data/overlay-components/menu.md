@@ -10,7 +10,7 @@ Menu holds actions that apply to one object or view, such as edit, duplicate or 
 
 ## Basic usage
 
-A dropdown menu triggered by a button. Pass the trigger as a React element via the `trigger` prop; children are the menu contents. Includes full keyboard navigation (Arrow keys, Enter, Escape, Tab) and focus management with a keyboard-visible outline on each item. Focus returns to the trigger when the menu closes. Escape closes only the topmost layer: a submenu before its parent menu, and a menu inside a `Modal` before the dialog. Moving the pointer to another item closes a submenu that is open.
+A dropdown menu triggered by a button. Pass the trigger as a React element via the `trigger` prop; children are the menu contents. Includes full keyboard navigation (Arrow keys, Enter, Escape, Tab) and focus management with a keyboard-visible outline on each item. Focus returns to the trigger when the menu closes, unless it has moved on to another control (a press outside, or an item's action that focuses a field). `Tab` and `Shift+Tab` close an open menu and move focus to the control after the trigger (or the one before it), from a submenu too. Escape closes only the topmost layer: a submenu before its parent menu, and a menu inside a `Modal` before the dialog. Moving the pointer to another item closes a submenu that is open.
 
 The popup takes its accessible name from the trigger through `aria-labelledby`, and a trigger without an `id` gets a generated one. An `aria-label` or `aria-labelledby` you set on the menu is kept. The item focused last is the menu's one tab stop, and hovering an item focuses it. These need `@vaneui/ui` 1.6.0 or later.
 
@@ -266,7 +266,7 @@ A menu that is taller than the space on screen scrolls inside its popup. Add `cl
 
 From 1.8.6 a menu taller than the room on both sides of its trigger takes the roomier side and scrolls inside itself, placed by the browser, the same as any [Popup](/docs/overlay-components/popup#popups-taller-than-the-room). The `--popup-scroll-max-height` variable earlier releases wrote is gone. Browsers without anchor positioning (before Safari 26 and Firefox 147) get a small script that places the menu on open, on scroll and resize, and when it changes size. Menu dropdowns fade their scrolling edges by default (`scrollFade`, 1.8.6 or later, in browsers with scroll-driven animations).
 
-From `@vaneui/ui` 1.13.0 a Menu keeps the width of its longest item, up to half the screen, and opens past the other edge of its trigger, or above it, when the room on its own side is narrower or shorter. That needs `calc-size()` (Chrome 129); in other browsers the menu shrinks into the room.
+From `@vaneui/ui` 1.13.0 a Menu keeps the width of its longest item, up to half the screen, and opens past the other edge of its trigger, or above it, when the room on its own side is narrower or shorter. That needs `calc-size()` (Chrome 129); in other browsers the menu keeps at least the size's minimum width (`--popup-min-w`, 8rem at `md`) and opens past the other edge of its trigger when its own side is narrower.
 
 ```tsx demo
 <Menu clampHeight trigger={<Button>City</Button>}>
@@ -358,7 +358,7 @@ The dropdown is a Popup with `role="menu"` and `aria-orientation="vertical"`, na
 
 ### How do I add a submenu?
 
-Nest a `Menu` inside a Menu and give it a `MenuItem` as its `trigger`, as in `<Menu trigger={<MenuItem>Share</MenuItem>}>`. The submenu opens on hover, on click and with `ArrowRight`, and `ArrowLeft` or `Escape` closes only that level. It opens to the right of its item and flips when there is no room, and picking an item in it closes every level.
+Nest a `Menu` inside a Menu and give it a `MenuItem` as its `trigger`, as in `<Menu trigger={<MenuItem>Share</MenuItem>}>`. The submenu opens on hover, on click and with `ArrowRight`, and `ArrowLeft` or `Escape` closes only that level. It opens on the inline end of its item (the right) and flips when there is no room. On a right-to-left page, from `@vaneui/ui` 1.14.0, it opens on the left, `ArrowLeft` opens it and `ArrowRight` closes it. A `place*` prop on the submenu still wins. Picking an item in it closes every level.
 
 ### Why doesn't my own trigger component open the Menu?
 
