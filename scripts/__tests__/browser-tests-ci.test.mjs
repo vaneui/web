@@ -87,8 +87,9 @@ function loadedModules(source, fileName) {
 
 /**
  * Whether a source file loads a module whose name matches `pattern` itself. A module loaded by a
- * name computed at run time counts when the file holds a matching string (`import(new
- * URL('./chromium.mjs', import.meta.url).href)`): that over-detects a file that does both for
+ * name computed at run time counts when the file holds a matching string or a part of a template
+ * that matches (`import(new URL('./chromium.mjs', import.meta.url).href)`,
+ * ``import(`${import.meta.dirname}/chromium.mjs`)``): that over-detects a file that does both for
  * unrelated reasons, which then has to keep to the rule.
  * @param {string} source
  * @param {string} fileName
@@ -101,7 +102,10 @@ function loadsModule(source, fileName, pattern) {
   let named = false;
   /** @param {ts.Node} node */
   const visit = (node) => {
-    if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && pattern.test(node.text)) named = true;
+    // the text of a string, or of a template's head, middle or tail around its substitutions
+    const text = ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)
+      || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node) ? node.text : null;
+    if (text !== null && pattern.test(text)) named = true;
     ts.forEachChild(node, visit);
   };
   visit(parse(source, fileName));
@@ -187,6 +191,7 @@ const LOADS = {
   'require under another name': `import { createRequire } from 'node:module';\nconst load = createRequire(import.meta.url);\nconst { chromium } = load("playwright");`,
   'the function createRequire returns, called at once': `import module from 'node:module';\nconst { chromium } = module.createRequire(import.meta.url)('playwright');`,
   'a dynamic import of a computed name (over-detected on purpose)': `const name = 'playwright';\nconst pw = await import(name);`,
+  'a dynamic import of a subpath built in a template with a substitution': 'const sub = "test";\nconst pw = await import(`playwright/${sub}`);',
 };
 const LOADS_NOTHING = {
   'a line comment': `// run npx playwright install chromium first\nimport { test } from 'node:test';`,
@@ -198,6 +203,7 @@ const LOADS_NOTHING = {
   'a call of another function with the name': `const pkg = lookup('playwright');`,
   'a package with a name like it': `import { AxeBuilder } from '@axe-core/playwright';\nimport x from 'playwrights';`,
   'a dynamic import of a computed name in a file that never names Playwright': `const pw = await import(process.env.MODULE);`,
+  'a template with a substitution naming Playwright in a file that loads nothing by a computed name': 'const sub = "test";\nconst name = `playwright/${sub}`;\nimport { test } from "node:test";',
 };
 
 test('the browser test files are found', () => {
@@ -239,6 +245,7 @@ test('the rule names every file that loads Playwright or chromium.mjs outside a 
     'scripts/__tests__/helper-only.test.mjs': ['allowed, checked', `const { launchChromium } = await import("./chromium.mjs");`],
     'scripts/__tests__/other-path.test.mjs': ['allowed, checked', `import { launchChromium } from '../__tests__/chromium.mjs';`],
     'scripts/__tests__/subfolder-helper.test.mjs': ['allowed, checked', `import { open } from './helpers/pw.mjs';\nimport { launchChromium } from './chromium.mjs';`],
+    'scripts/__tests__/template.test.mjs': ['allowed, checked', 'const { launchChromium } = await import(`${import.meta.dirname}/chromium.mjs`);'],
     // named for Playwright: a test without the helper, helpers in any folder and with any extension, lib files
     'scripts/__tests__/no-helper.test.mjs': ['named, checked', `import {\n  chromium,\n} from "playwright";`],
     'scripts/__tests__/helpers/pw.mjs': ['named', `import { chromium } from 'playwright';\nexport const open = () => chromium.launch();`],
@@ -258,6 +265,11 @@ test('the rule names every file that loads Playwright or chromium.mjs outside a 
     'scripts/__tests__/page-helper.mjs': ['named', `import { launchChromium, skipWithoutChromium } from './chromium.mjs';\nexport const open = launchChromium;`],
     'scripts/__tests__/helpers/browser.mjs': ['named', `export const open = async () => (await import('../chromium.mjs?fresh')).launchChromium();`],
     'scripts/__tests__/helpers/url.mjs': ['named', `export const open = async () => (await import(new URL('../chromium.mjs', import.meta.url).href)).launchChromium();`],
+    // a path built in a template with substitutions: the name is in its head, a middle part or its tail
+    'scripts/__tests__/helpers/dirname.mjs': ['named', 'export const open = async () => (await import(`${import.meta.dirname}/chromium.mjs`)).launchChromium();'],
+    'scripts/__tests__/helpers/fresh.mjs': ['named', 'export const open = async () => (await import(`../chromium.mjs?t=${Date.now()}`)).launchChromium();'],
+    'scripts/__tests__/helpers/middle.mjs': ['named', 'const dir = import.meta.dirname;\nexport const open = async () => (await import(`${dir}/../chromium.mjs?t=${Date.now()}`)).launchChromium();'],
+    'lib/docs/__tests__/dirname.test.ts': ['named', 'const { launchChromium } = require(`${__dirname}/chromium.mjs`);\nexport const open = launchChromium;'],
     'lib/seo/__tests__/browser.test.ts': ['named', `import { launchChromium } from '../../../scripts/__tests__/chromium.mjs';`],
     // not named: either named only in a comment or a string, a look-alike, a package's own files, code under test
     'scripts/__tests__/helpers/headless.mjs': ['', `// see ../chromium.mjs\nimport { name } from './headless-chromium.mjs';\nexport const file = '../chromium.mjs';`],
