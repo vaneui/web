@@ -1,17 +1,19 @@
 // The browser tests in this folder skip on a machine without Chromium, but never in CI: there a
 // skip means they did not run, and the keyboard walk's tests skipped in every CI run while the
 // workflows installed Chromium after `npm test`. Each browser test file (a *.test.mjs here that
-// loads Playwright or imports ./chromium.mjs) runs here in a child process with a Chromium path
+// loads Playwright or chromium.mjs, by any path) runs here in a child process with a Chromium path
 // that does not exist, once as CI (GitHub Actions sets CI=true) and once as a local run.
 //
 // One rule keeps every browser test among those, and follows no import: under scripts/__tests__
-// and lib, subfolders included, Playwright is loaded only by ./chromium.mjs, whose skip fails in
-// CI, and by a *.test.mjs file of this folder that imports ./chromium.mjs itself. Any other source
-// file there that loads it (a helper in any folder, any lib file or lib test) fails here by name.
-// What a file loads is read from its syntax tree, so no spelling hides it (a static or multi-line
-// import in either quotes, `import()`, `require()`). Modules outside those folders are the code
-// under test and are not read: their exports take a browser and start none (audit-site.mjs loads
-// Playwright when imported, so audit-console.test.mjs does too, but it never starts a browser).
+// and lib, subfolders included, chromium.mjs (by any path) is loaded only by a *.test.mjs file of
+// this folder, and Playwright only by ./chromium.mjs, whose skip fails in CI, and by such a test
+// that loads chromium.mjs itself. Any other source file there that loads either (a helper in any
+// folder, any lib file or lib test) fails here by name: a test that starts the browser through a
+// helper would not be checked. What a file loads is read from its syntax tree, so no spelling
+// hides it (a static or multi-line import in either quotes, `import()`, `require()`). Modules
+// outside those folders are the code under test and are not read: their exports take a browser
+// and start none (audit-site.mjs loads Playwright when imported, so audit-console.test.mjs does
+// too, but it never starts a browser).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -28,6 +30,8 @@ const ROOT = path.resolve(here, '../..');
 
 /** Playwright's packages and their subpaths: playwright, playwright-core, @playwright/test, ... */
 const PLAYWRIGHT = /^(?:playwright(?:-(?:core|chromium|firefox|webkit))?|@playwright\/[^/]+)(?:\/.*)?$/;
+/** The browser helper by any path: ./chromium.mjs, ../__tests__/chromium.mjs, a file URL, ... */
+const HELPER = /(?:^|[/\\])chromium\.mjs(?:[?#].*)?$/;
 
 /**
  * The syntax tree of a module
@@ -82,35 +86,37 @@ function loadedModules(source, fileName) {
 }
 
 /**
- * Whether a source file loads Playwright itself. A module loaded by a name computed at run time
- * counts as Playwright when the file names a Playwright package in a string: that over-detects a
- * file that does both for unrelated reasons, which then has to load ./chromium.mjs.
+ * Whether a source file loads a module whose name matches `pattern` itself. A module loaded by a
+ * name computed at run time counts when the file holds a matching string (`import(new
+ * URL('./chromium.mjs', import.meta.url).href)`): that over-detects a file that does both for
+ * unrelated reasons, which then has to keep to the rule.
  * @param {string} source
  * @param {string} fileName
+ * @param {RegExp} pattern PLAYWRIGHT or HELPER
  */
-function loadsPlaywright(source, fileName) {
+function loadsModule(source, fileName, pattern) {
   const modules = loadedModules(source, fileName);
-  if (modules.some((name) => name !== null && PLAYWRIGHT.test(name))) return true;
+  if (modules.some((name) => name !== null && pattern.test(name))) return true;
   if (!modules.includes(null)) return false;
-  const sf = parse(source, fileName);
   let named = false;
   /** @param {ts.Node} node */
   const visit = (node) => {
-    if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && PLAYWRIGHT.test(node.text)) named = true;
+    if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && pattern.test(node.text)) named = true;
     ts.forEachChild(node, visit);
   };
-  visit(sf);
+  visit(parse(source, fileName));
   return named;
 }
 
 /**
  * The source files under scripts/__tests__ and lib (subfolders included, node_modules aside) that
- * load Playwright themselves, each with whether it may: only scripts/__tests__/chromium.mjs and a
- * scripts/__tests__/*.test.mjs file that imports ./chromium.mjs. No import is followed.
+ * load Playwright or chromium.mjs themselves, each with whether it may. Only a
+ * scripts/__tests__/*.test.mjs file may load chromium.mjs, and only scripts/__tests__/chromium.mjs
+ * and such a test that loads it may load Playwright. No import is followed.
  * @param {string} root the repository, or a tree laid out like it
  * @returns {{ file: string, allowed: boolean }[]} paths relative to root, sorted
  */
-function playwrightLoaders(root) {
+function browserLoaders(root) {
   /** @param {string} dir @returns {string[]} */
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const file = path.join(dir, entry.name);
@@ -119,27 +125,27 @@ function playwrightLoaders(root) {
   });
   return ['scripts/__tests__', 'lib'].flatMap((dir) => walk(path.join(root, dir))).flatMap((file) => {
     const source = fs.readFileSync(file, 'utf8');
-    if (!loadsPlaywright(source, file)) return [];
+    const helper = loadsModule(source, file, HELPER);
+    if (!helper && !loadsModule(source, file, PLAYWRIGHT)) return [];
     const name = path.relative(root, file).split(path.sep).join('/');
-    const allowed = name === 'scripts/__tests__/chromium.mjs'
-      || (/^scripts\/__tests__\/[^/]+\.test\.mjs$/.test(name) && loadedModules(source, file).includes('./chromium.mjs'));
-    return [{ file: name, allowed }];
+    const isTest = /^scripts\/__tests__\/[^/]+\.test\.mjs$/.test(name);
+    return [{ file: name, allowed: helper ? isTest : name === 'scripts/__tests__/chromium.mjs' }];
   }).sort((a, b) => (a.file < b.file ? -1 : 1));
 }
 
 /**
  * The test files of a folder (not of its subfolders, which `npm test` does not run) that drive a
- * browser: they load Playwright or import ./chromium.mjs
+ * browser: they load Playwright or chromium.mjs, by any path
  * @param {string} dir
  */
 function browserTests(dir) {
   return fs.readdirSync(dir).filter((name) => name.endsWith('.test.mjs')).sort().filter((name) => {
     const source = fs.readFileSync(path.join(dir, name), 'utf8');
-    return loadsPlaywright(source, name) || loadedModules(source, name).includes('./chromium.mjs');
+    return loadsModule(source, name, PLAYWRIGHT) || loadsModule(source, name, HELPER);
   });
 }
 
-/** This folder's browser tests; this file imports ./chromium.mjs for inCI only */
+/** This folder's browser tests; this file loads ./chromium.mjs for inCI only */
 const BROWSER_TESTS = browserTests(here).filter((name) => name !== SELF);
 
 /**
@@ -154,19 +160,10 @@ function runWithoutChromium(t, file, env) {
   // set by the test runner around this file; the child must run as a test runner of its own
   delete childEnv.NODE_TEST_CONTEXT;
   for (const [key, value] of Object.entries(childEnv)) if (value === undefined) delete childEnv[key];
-  const result = spawnSync(process.execPath, ['--test', '--test-reporter=tap', path.join(here, file)], {
-    env: childEnv,
-    encoding: 'utf8',
-    timeout: 120_000,
-  });
+  const result = spawnSync(process.execPath, ['--test', '--test-reporter=tap', path.join(here, file)], { env: childEnv, encoding: 'utf8', timeout: 120_000 });
   const count = (name) => Number(new RegExp(`^# ${name} (\\d+)$`, 'm').exec(result.stdout)?.[1]);
-  return {
-    status: result.status,
-    tests: count('tests'),
-    fail: count('fail'),
-    skipped: count('skipped'),
-    output: `${result.stdout}\n${result.stderr}`.slice(-4000),
-  };
+  const output = `${result.stdout}\n${result.stderr}`.slice(-4000);
+  return { status: result.status, tests: count('tests'), fail: count('fail'), skipped: count('skipped'), output };
 }
 
 // Each way a test can load Playwright, and look-alikes that load nothing
@@ -208,77 +205,75 @@ test('the browser test files are found', () => {
   assert.ok(BROWSER_TESTS.includes('sidebar-check.test.mjs'), BROWSER_TESTS.join(', '));
 });
 
-test('under scripts/__tests__ and lib only ./chromium.mjs and the *.test.mjs files here that import it load Playwright', () => {
-  const loaders = playwrightLoaders(ROOT);
+test('under scripts/__tests__ and lib only the *.test.mjs files here load chromium.mjs, and only it and those of them that load it load Playwright', () => {
+  const loaders = browserLoaders(ROOT);
   assert.ok(loaders.some((loader) => loader.file === 'scripts/__tests__/chromium.mjs'), loaders.map((loader) => loader.file).join(', '));
   const misplaced = loaders.filter((loader) => !loader.allowed).map((loader) => loader.file);
-  assert.deepEqual(misplaced, [], `these files load Playwright outside a browser test of scripts/__tests__, so a browser they start is not checked here and can skip in CI unnoticed: load Playwright only in the test file, and start the browser there with launchChromium and skipWithoutChromium from ./chromium.mjs\n${misplaced.join('\n')}`);
+  assert.deepEqual(misplaced, [], `these files load Playwright or chromium.mjs outside a browser test of scripts/__tests__, so a browser they start is not checked here and can skip in CI unnoticed: load both only in a *.test.mjs file of scripts/__tests__, and start the browser there with launchChromium and skipWithoutChromium from ./chromium.mjs\n${misplaced.join('\n')}`);
 });
 
 test('every way of loading Playwright is found', () => {
-  const missed = Object.entries(LOADS).filter(([, source]) => !loadsPlaywright(source, 'sample.test.mjs')).map(([form]) => form);
+  const missed = Object.entries(LOADS).filter(([, source]) => !loadsModule(source, 'sample.test.mjs', PLAYWRIGHT)).map(([form]) => form);
   assert.deepEqual(missed, []);
 });
 
 test('a test that only names Playwright in a comment, a string or a type does not load it', () => {
-  const found = Object.entries(LOADS_NOTHING).filter(([, source]) => loadsPlaywright(source, 'sample.test.mjs')).map(([form]) => form);
+  const found = Object.entries(LOADS_NOTHING).filter(([, source]) => loadsModule(source, 'sample.test.mjs', PLAYWRIGHT)).map(([form]) => form);
   assert.deepEqual(found, []);
   // `import type` is removed when TypeScript runs, so it loads nothing; a value import still does
-  assert.equal(loadsPlaywright(`import type { Browser } from 'playwright';\nexport type { Page } from 'playwright';`, 'sample.test.ts'), false);
-  assert.equal(loadsPlaywright(`import { chromium, type Browser } from 'playwright';`, 'sample.test.ts'), true);
+  assert.equal(loadsModule(`import type { Browser } from 'playwright';\nexport type { Page } from 'playwright';`, 'sample.test.ts', PLAYWRIGHT), false);
+  assert.equal(loadsModule(`import { chromium, type Browser } from 'playwright';`, 'sample.test.ts', PLAYWRIGHT), true);
   // and this file, which names Playwright in its samples only
-  assert.equal(loadsPlaywright(fs.readFileSync(path.join(here, SELF), 'utf8'), SELF), false);
+  assert.equal(loadsModule(fs.readFileSync(path.join(here, SELF), 'utf8'), SELF, PLAYWRIGHT), false);
 });
 
-test('the rule names every file that loads Playwright outside ./chromium.mjs and a browser test of this folder, whatever imports it', (t) => {
+test('the rule names every file that loads Playwright or chromium.mjs outside a browser test of this folder, whatever imports it, and checks every test here that loads either', (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'browser-tests-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  // each file: what the rule says of it, and its source. 'allowed' or 'named': it loads Playwright or
+  // chromium.mjs, and may or may not; 'checked': a test of the folder the child-process checks run on
   const files = {
-    // allowed: the helper and a test that loads it
-    'scripts/__tests__/chromium.mjs': `import { chromium } from 'playwright';\nexport const launchChromium = () => chromium.launch();`,
-    'scripts/__tests__/both.test.mjs': `import { chromium } from 'playwright';\nimport { launchChromium } from './chromium.mjs';`,
-    'scripts/__tests__/helper-only.test.mjs': `const { launchChromium } = await import("./chromium.mjs");`,
-    // reported: a test without the helper, helpers in any folder and with any extension, lib files
-    'scripts/__tests__/no-helper.test.mjs': `import {\n  chromium,\n} from "playwright";`,
-    'scripts/__tests__/subfolder-helper.test.mjs': `import { open } from './helpers/pw.mjs';\nimport { launchChromium } from './chromium.mjs';`,
-    'scripts/__tests__/helpers/pw.mjs': `import { chromium } from 'playwright';\nexport const open = () => chromium.launch();`,
-    'scripts/__tests__/helpers/chromium.mjs': `export { chromium } from 'playwright';`,
-    'scripts/__tests__/helpers/nested.test.mjs': `import { chromium } from 'playwright';\nimport { launchChromium } from '../chromium.mjs';`,
-    'scripts/__tests__/mts.test.mjs': `import { open } from './browser.mjs';`,
-    'scripts/__tests__/browser.mts': `import { chromium } from 'playwright';\nexport const open = (): Promise<unknown> => chromium.launch();`,
-    'scripts/__tests__/typescript.test.ts': `import { chromium } from 'playwright';\nimport { launchChromium } from './chromium.mjs';`,
-    'lib/docs/__tests__/pw-helper.test.ts': `import { open } from './pw.js';`,
-    'lib/docs/__tests__/pw.ts': `import { chromium } from 'playwright';\nexport const open = () => chromium.launch();`,
-    'lib/blocks/__tests__/render.test.tsx': `import { Page } from './page';\nconst page = <Page />;`,
-    'lib/blocks/__tests__/page.jsx': `export const Page = () => <div />;\nexport const open = async () => (await import('playwright')).chromium.launch();`,
-    'lib/docs/__tests__/direct.test.ts': `import { chromium, type Browser } from 'playwright';`,
-    'lib/docs/launch.cjs': `module.exports = () => require('playwright').chromium.launch();`,
-    // not reported: Playwright named only in a comment, a package's own files, code under test
-    'lib/docs/parse.ts': `// npx playwright install chromium\nexport const parse = (source: string): string => source;`,
-    'lib/node_modules/playwright/index.js': `module.exports = require('playwright-core');`,
-    'scripts/audit.mjs': `import { chromium } from 'playwright';\nexport const audit = (browser) => browser;`,
-    'scripts/__tests__/code-under-test.test.mjs': `import { audit } from '../audit.mjs';`,
+    // allowed: the helper, and the tests of the folder that load it by any path
+    'scripts/__tests__/chromium.mjs': ['allowed', `import { chromium } from 'playwright';\nexport const launchChromium = () => chromium.launch();`],
+    'scripts/__tests__/both.test.mjs': ['allowed, checked', `import { chromium } from 'playwright';\nimport { launchChromium } from './chromium.mjs';`],
+    'scripts/__tests__/helper-only.test.mjs': ['allowed, checked', `const { launchChromium } = await import("./chromium.mjs");`],
+    'scripts/__tests__/other-path.test.mjs': ['allowed, checked', `import { launchChromium } from '../__tests__/chromium.mjs';`],
+    'scripts/__tests__/subfolder-helper.test.mjs': ['allowed, checked', `import { open } from './helpers/pw.mjs';\nimport { launchChromium } from './chromium.mjs';`],
+    // named for Playwright: a test without the helper, helpers in any folder and with any extension, lib files
+    'scripts/__tests__/no-helper.test.mjs': ['named, checked', `import {\n  chromium,\n} from "playwright";`],
+    'scripts/__tests__/helpers/pw.mjs': ['named', `import { chromium } from 'playwright';\nexport const open = () => chromium.launch();`],
+    'scripts/__tests__/helpers/chromium.mjs': ['named', `export { chromium } from 'playwright';`],
+    'scripts/__tests__/helpers/nested.test.mjs': ['named', `import { chromium } from 'playwright';\nimport { launchChromium } from '../chromium.mjs';`],
+    'scripts/__tests__/mts.test.mjs': ['', `import { open } from './browser.mjs';`],
+    'scripts/__tests__/browser.mts': ['named', `import { chromium } from 'playwright';\nexport const open = (): Promise<unknown> => chromium.launch();`],
+    'scripts/__tests__/typescript.test.ts': ['named', `import { chromium } from 'playwright';\nimport { launchChromium } from './chromium.mjs';`],
+    'lib/docs/__tests__/pw-helper.test.ts': ['', `import { open } from './pw.js';`],
+    'lib/docs/__tests__/pw.ts': ['named', `import { chromium } from 'playwright';\nexport const open = () => chromium.launch();`],
+    'lib/blocks/__tests__/render.test.tsx': ['', `import { Page } from './page';\nconst page = <Page />;`],
+    'lib/blocks/__tests__/page.jsx': ['named', `export const Page = () => <div />;\nexport const open = async () => (await import('playwright')).chromium.launch();`],
+    'lib/docs/__tests__/direct.test.ts': ['named', `import { chromium, type Browser } from 'playwright';`],
+    'lib/docs/launch.cjs': ['named', `module.exports = () => require('playwright').chromium.launch();`],
+    // named for chromium.mjs alone, by any path: helpers here and in a subfolder that start the browser for a test that is not checked, a lib test
+    'scripts/__tests__/page.test.mjs': ['', `import { open } from './page-helper.mjs';`],
+    'scripts/__tests__/page-helper.mjs': ['named', `import { launchChromium, skipWithoutChromium } from './chromium.mjs';\nexport const open = launchChromium;`],
+    'scripts/__tests__/helpers/browser.mjs': ['named', `export const open = async () => (await import('../chromium.mjs?fresh')).launchChromium();`],
+    'scripts/__tests__/helpers/url.mjs': ['named', `export const open = async () => (await import(new URL('../chromium.mjs', import.meta.url).href)).launchChromium();`],
+    'lib/seo/__tests__/browser.test.ts': ['named', `import { launchChromium } from '../../../scripts/__tests__/chromium.mjs';`],
+    // not named: either named only in a comment or a string, a look-alike, a package's own files, code under test
+    'scripts/__tests__/helpers/headless.mjs': ['', `// see ../chromium.mjs\nimport { name } from './headless-chromium.mjs';\nexport const file = '../chromium.mjs';`],
+    'lib/docs/parse.ts': ['', `// npx playwright install chromium\nexport const parse = (source: string): string => source;`],
+    'lib/node_modules/playwright/index.js': ['', `module.exports = require('playwright-core');`],
+    'scripts/audit.mjs': ['', `import { chromium } from 'playwright';\nexport const audit = (browser) => browser;`],
+    'scripts/__tests__/code-under-test.test.mjs': ['', `import { audit } from '../audit.mjs';`],
   };
-  for (const [name, source] of Object.entries(files)) {
+  for (const [name, [, source]] of Object.entries(files)) {
     fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
     fs.writeFileSync(path.join(root, name), source);
   }
-  const loaders = playwrightLoaders(root);
-  assert.deepEqual(loaders.filter((loader) => loader.allowed).map((loader) => loader.file), ['scripts/__tests__/both.test.mjs', 'scripts/__tests__/chromium.mjs']);
-  assert.deepEqual(loaders.filter((loader) => !loader.allowed).map((loader) => loader.file), [
-    'lib/blocks/__tests__/page.jsx',
-    'lib/docs/__tests__/direct.test.ts',
-    'lib/docs/__tests__/pw.ts',
-    'lib/docs/launch.cjs',
-    'scripts/__tests__/browser.mts',
-    'scripts/__tests__/helpers/chromium.mjs',
-    'scripts/__tests__/helpers/nested.test.mjs',
-    'scripts/__tests__/helpers/pw.mjs',
-    'scripts/__tests__/no-helper.test.mjs',
-    'scripts/__tests__/typescript.test.ts',
-  ]);
-  // the child-process checks run on the tests of the folder itself that load Playwright or ./chromium.mjs
-  assert.deepEqual(browserTests(path.join(root, 'scripts', '__tests__')), ['both.test.mjs', 'helper-only.test.mjs', 'no-helper.test.mjs', 'subfolder-helper.test.mjs']);
+  const loaders = new Map(browserLoaders(root).map((loader) => [loader.file, loader.allowed ? 'allowed' : 'named']));
+  const checked = browserTests(path.join(root, 'scripts', '__tests__')).map((name) => `scripts/__tests__/${name}`);
+  const said = Object.keys(files).map((name) => [name, [loaders.get(name), checked.includes(name) && 'checked'].filter(Boolean).join(', ')]);
+  assert.deepEqual(Object.fromEntries(said), Object.fromEntries(Object.entries(files).map(([name, [expected]]) => [name, expected])));
 });
 
 test('CI is a CI variable set to anything but empty, 0 or false', () => {
