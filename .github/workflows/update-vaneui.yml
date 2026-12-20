@@ -63,6 +63,11 @@ jobs:
             echo "md=${after#* }" >> "$GITHUB_OUTPUT"
           fi
 
+      # before the tests: the keyboard audit's browser tests run in npm test and fail in CI without it
+      - name: Install Chromium
+        if: steps.diff.outputs.changed == 'true'
+        run: npx playwright install --with-deps chromium
+
       # Catches a library change the build alone would not, such as a new include error format.
       - name: Test
         if: steps.diff.outputs.changed == 'true'
@@ -72,10 +77,6 @@ jobs:
       - name: Build
         if: steps.diff.outputs.changed == 'true'
         run: npm run build
-
-      - name: Install Chromium
-        if: steps.diff.outputs.changed == 'true'
-        run: npx playwright install --with-deps chromium
 
       # A release that passes the build can still break a page in the browser (a label that no
       # longer fits a phone, a color that fails in dark): the update is not pushed then.
