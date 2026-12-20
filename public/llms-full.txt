@@ -17146,8 +17146,8 @@ The Tooltip can also wrap the `Menu` or `PopupTrigger` itself. It then moves ont
   <Tooltip content="Shortcut: Ctrl+S">
     <Button>Save</Button>
   </Tooltip>
-  <Tooltip content="Copy link">
-    <IconButton aria-label="Copy link"><Copy /></IconButton>
+  <Tooltip content="Share">
+    <IconButton aria-label="Share"><Share2 /></IconButton>
   </Tooltip>
 </Row>
 ```
