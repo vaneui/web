@@ -111,6 +111,8 @@ The neutral appearances draw their focus ring in blue-600 (blue-400 in dark), th
 - **Text in every appearance and variant reaches 4.5:1** against its surface at rest, on the light page, the dark page and a dark Card. The library's end-to-end contrast sweep asserts this.
 - **Checkbox, Radio and Switch edges reach 3:1** against the page and a raised Card (WCAG 1.4.11), because the edge is all that shows the control.
 - **Focus rings reach 3:1** against the page. In dark mode the focus tokens are 400-level colors: the blue ring is 7.5:1 on the neutral-950 page and 6.8:1 on a raised Card.
+- **Text and ghost components on a fill reach 4.5:1, and focus rings reach 3:1.** They take the fill's text color (and, for ghost components, its hover and pressed steps) instead of their own.
+- **A read-only field is not faded.** It paints a muted gray with its value and edge at full strength, so a colored value stays readable.
 - **`prefers-contrast: more`** darkens secondary and tertiary text (neutral 40% and 45% in light mode) and moves borders and the off-Switch track to 3:1 or more against the page.
 
 Text fields draw a light hairline (`--color-border-form`), so give every field a visible label with `Field` or `Label`: the label identifies the field, and a placeholder does not.
@@ -148,10 +150,12 @@ Seeds exist for `--seed-accent`, `--seed-success`, `--seed-danger`, `--seed-warn
 
 ## Color on a filled surface
 
-On a filled Card, Section or Alert, the fill decides the color of whatever has no surface of its own, so text stays readable.
+On a filled Card, Section or Alert, the fill decides the color of whatever paints no surface of its own, so text stays readable.
 
-- **Keeps its own colors:** outline and filled `Button`, `Badge`, `Chip`, `Code`, `Kbd`, `Avatar`, fields, and the box of a checked toggle.
-- **Takes the fill's text color:** `Text`, `Title`, `Link` and `Label` with no appearance of their own, `Breadcrumb`, and a `ghost` `Button` or `IconButton` in a neutral appearance.
+- **Keeps its own colors** (it paints a surface of its own): outline and filled `Button`, `IconButton`, `Badge` and its dot, `Chip`, `Code`, `Kbd`, `Mark`, `Avatar`, `SegmentedControl`, `Accordion` and fields. Also a filled `NavLink` or `MenuItem` while current, selected or open, filled typography, the box or track of a checked toggle and the open list of a `Select`.
+- **Takes the fill's text color, whatever its appearance:** `Text`, `Title`, `Link`, `Label`, a `Field`'s messages, `Breadcrumb`, `MenuLabel` and a `Table` that is not filled. Before 1.14.0 only the neutral appearances did.
+- **Takes the fill's text, hover and pressed colors:** every `ghost` component but a toggle, and an outline `NavLink` or `MenuItem`.
+- **Rings and marks:** focus rings, `strongBorder`, toggle edges and the `Progress` value follow the fill's text color too.
 
 ```tsx demo
 <Card danger filled>
@@ -159,12 +163,15 @@ On a filled Card, Section or Alert, the fill decides the color of whatever has n
   <Text>The text follows the fill.</Text>
   <Row>
     <Button ghost>Export data</Button>
+    <Button ghost danger>Archive</Button>
     <Button>Delete project</Button>
   </Row>
 </Card>
 ```
 
-Inside the Card, the ghost Export button takes the fill's text color, so its own appearance does not show, while the outline Delete button keeps its colors. For a colored action on a fill, use an outline or filled Button.
+Inside the Card, the two ghost buttons look the same at rest, hovered, pressed and focused, because both take the fill's colors. The outline Delete button keeps its own. For a destructive or colored action on a fill, use an outline or filled Button.
+
+A surface that paints its own background inside the fill (an outline Card or Alert) starts over, and what sits in it keeps its own colors. That holds two levels deep. A third fill does not hand its text color on, so do not nest fills more than two deep inside outline surfaces.
 
 ## Five rules for using color on a screen
 

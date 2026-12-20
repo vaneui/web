@@ -4,7 +4,7 @@ Accessibility in VaneUI is split in two. Components handle the parts that live i
 
 ### Focus, contrast and input
 
-**Every interactive component shows a visible focus ring from the keyboard.** Components use `:focus-visible`, so a click on a button shows no ring, while a text field shows its focus on a click as well. The ring color is the focus token of the appearance (`--color-focus-*`), blue for the neutral appearances, and it reaches 3:1 against the page in light and dark. A focused `Input`, `Textarea` or `Select` draws a line along its edge and a 3px halo around it.
+**Every interactive component shows a visible focus ring from the keyboard.** Components use `:focus-visible`, so a click on a button shows no ring, while a text field shows its focus on a click as well. The ring color is the focus token of the appearance (`--color-focus-*`), blue for the neutral appearances, and it reaches 3:1 against the page in light and dark. A focused `Input`, `Textarea` or `Select` draws a line along its edge and a 3px halo around it. A ghost field draws both in the color of a ring around a control (the fill's text color on a fill). A filled field draws its line in its own text color. An invalid field keeps its danger line and shows focus by a full-strength halo. A read-only field is not faded: it paints a muted gray, and its value and edge stay at full strength.
 
 **Text in the default tokens reaches 4.5:1** on the light page, the dark page and a dark Card. The edges of `Checkbox`, `Radio` and `Switch` reach 3:1, because the edge is all that shows the control. The default border of a text field (`Input`, `Textarea`, `Select`) is lighter than 3:1 against the page, so keep a visible label (`Field` or `Label`) on every field, and do not use a bare `Input` identified only by a placeholder. The [Color](/docs/foundations/color) page lists the tokens and what is guaranteed.
 
@@ -17,6 +17,8 @@ Accessibility in VaneUI is split in two. Components handle the parts that live i
 **Components use native elements where they exist.** `Button` renders `<button>`, and `<a>` with `href`. `Accordion` is native `<details>`, so the browser owns open state, Enter and Space, and find-in-page. Each segment of a `SegmentedControl` is a native radio, so the arrow keys move the selection and a form submits it. `Checkbox`, `Radio` and `Switch` are native inputs.
 
 **`Modal` traps focus, makes the page behind it inert and closes on Escape and on an outside click.** Focus returns to the control that opened it, and `initialFocus` picks the control that takes focus first. A `Popup` or `Menu` closes on Escape and outside click, and a Menu supports arrow-key navigation.
+
+**An open popup follows its trigger in the Tab order.** Its content renders at the end of `<body>`, but Tab from the trigger goes into it, and Tab from the last control of the popup goes on to the control after the trigger (Shift+Tab walks back the same way). A `Menu` closes on Tab and moves on from its trigger. Focus returns to the trigger when a popup closes only if it was inside the popup, so pointing at a trigger and away never moves focus.
 
 **Triggers get the ARIA that fits them.** The trigger of a `Menu` or `PopupTrigger` that renders a Button, IconButton or link receives `aria-haspopup`, `aria-expanded` and, while open, `aria-controls`. A `Tooltip` describes its trigger and shows on keyboard focus as well as hover.
 
@@ -41,7 +43,11 @@ Accessibility in VaneUI is split in two. Components handle the parts that live i
 ### User preferences and writing direction
 
 - **Reduced motion:** transitions and animations on accordions, the segmented control, the NavLink glide and overlays stop under `prefers-reduced-motion: reduce`, and the change happens at once. See [Motion](/docs/foundations/motion).
-- **RTL:** list indents, the Blockquote accent border and icon margins use logical properties and flip under `dir="rtl"`. Use `textStart` and `textEnd` for alignment that follows the direction, and `textLeft` and `textRight` only when a side is meant physically. In `@vaneui/ui` 1.13.2, `Text`, the titles, `NavLink`, `MenuItem`, `Th` and `Td` default to `textLeft`, so on a right-to-left page pass `textStart` where their text must follow the direction.
+- **RTL:** list indents, the Blockquote accent border and icon margins use logical properties and flip under `dir="rtl"`. `Text`, the titles, `NavLink`, `MenuItem`, `MenuLabel`, `Th`, `Td`, `Caption` and a `Field`'s messages default to `textStart` (since 1.14.0), so their text follows the direction without a prop. Use `textStart` and `textEnd` elsewhere for alignment that follows the direction, and `textLeft` and `textRight` only when a side is meant physically.
+- **RTL overlays and menus:** a portaled `Modal`, `Popup`, `Menu`, `Tooltip` or `Overlay` takes the direction, `lang` and `data-theme` of the place it opens from. A submenu opens toward the inline end, and the arrow keys follow. `Code` and `Kbd` read in their own direction inside right-to-left text, so `Ctrl+/` keeps its order.
+- **Forced colors** (a Windows contrast theme): edges draw in `ButtonBorder`, a field's focus in `Highlight`, and a selected, current or pressed item in `Highlight` with `HighlightText`. Marks take the text color and skeletons `GrayText`.
+- **Print:** a dark page or region prints in the light scheme. Checked toggles, `Progress`, the selected segment, the `Badge` dot, `Divider` and filled components print their backgrounds.
+- **Reflow:** a long token such as a URL or a key breaks inside `Link`, `Label`, `Alert`, `Tooltip`, `MenuItem` and `MenuLabel` text, so a phone page does not scroll sideways.
 
 ## What each screen needs from you
 
