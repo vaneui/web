@@ -2464,16 +2464,16 @@ Source: https://vaneui.com/docs/foundations/motion
 
 Import: `import { Alert, Button, Col, NavLink, Row, SegmentedControl, SegmentedControlItem, Text } from "@vaneui/ui"`
 
-Motion in VaneUI explains where something came from or went: a color that eases on hover, a pill that slides to the next link, a menu that opens. Library transitions read two tokens, a 200ms duration and an ease-out curve, used alike for what enters and what leaves (the `glide` slide runs at twice the duration), and every moving part honors `prefers-reduced-motion`. The main rule: animate only to explain a change. This page lists what moves by default and what each effect does under reduced motion, then gives the rules for your own animation. See [principles](/docs/foundations/principles) for how motion fits the rest of the system.
+Motion in VaneUI explains where something came from or went: a color that eases on hover, a pill that slides to the next link, a menu that opens. Library transitions read two tokens, a 200ms duration and an ease-out curve, used alike for what enters and what leaves, and every moving part honors `prefers-reduced-motion`. The main rule: animate only to explain a change. This page lists what moves by default and what each effect does under reduced motion, then gives the rules for your own animation. See [principles](/docs/foundations/principles) for how motion fits the rest of the system.
 
 ## The two motion tokens
 
 | Token | Value | Used by |
 |-------|-------|---------|
-| `--transition-duration` | `200ms` | Every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height and the SegmentedControl slide. The `glide` slide runs at twice the value (400ms by default) |
+| `--transition-duration` | `200ms` | Every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height, the SegmentedControl and `glide` slides |
 | `--transition-timing` | `cubic-bezier(0.215, 0.61, 0.355, 1)` | The same places: an ease-out curve that starts fast and settles slowly |
 
-**Start your own transitions from `--transition-duration` and `--transition-timing`.** An ease-out curve fits a response to the user, because it starts the moment the user acts and slows as it lands. The library uses this one curve for every effect, small or large, opening or closing, and this one duration for all of them but the `glide` slide. Your own animation can vary them by size and direction, as the [rules below](#rules-for-your-own-animation) describe, and retuning the two tokens moves every component with you (see the last section).
+**Start your own transitions from `--transition-duration` and `--transition-timing`.** An ease-out curve fits a response to the user, because it starts the moment the user acts and slows as it lands. The library uses this one duration and one curve for every effect, small or large, opening or closing. Your own animation can vary them by size and direction, as the [rules below](#rules-for-your-own-animation) describe, and retuning the two tokens moves every component with you (see the last section).
 
 ## What transitions by default
 
@@ -2507,7 +2507,7 @@ The `transition` prop applies `transition duration-(--transition-duration) ease-
 | Effect | Trigger | What moves | Without support |
 |--------|---------|------------|-----------------|
 | Hover and pressed color | Pointer, press | Background, border and text color ease over 200ms, and a pressed `Button` or `IconButton` moves 1px down | Not applicable |
-| `glide` on `Row` or `Col` | Pointer or focus on a `NavLink` | One pill slides to that link and rests on the current one | The links paint their own tints |
+| `glide` on `Row` or `Col` | Pointer or focus on a `NavLink` | One pill slides to that link and rests on the current one; with no link to rest on, it fades out where it is | The links paint their own tints |
 | `SegmentedControl` | Picking a segment | The selected surface slides to the new segment | The selected segment paints its own surface |
 | Accordion | Opening an item | The height animates through `::details-content`, and the chevron turns | The item opens at once |
 | Modal, Popup, Overlay | Open and close | `Modal` and `Popup` fade and scale from 95%, `Overlay` fades, with the same 200ms ease-out curve in both directions | Not applicable |
@@ -2564,7 +2564,7 @@ Four props tie an effect to scroll position instead of time, with no script. The
 
 **Show where something came from or went.** A new row that fades in from its list, a toast that leaves the edge it entered, a popup that grows from its trigger: each explains a change. Motion that only decorates (a bouncing icon, a card that tilts) competes with the content.
 
-**Match the duration to the size and distance of the change.** Small, near and frequent changes are fastest: a hover, a toggle or a tooltip at 100 to 150ms. A menu or a popup takes about 200ms (`--transition-duration`). A dialog or a sheet that crosses the screen takes 250 to 300ms. Keep interface motion under about 300ms, and never slow a hover down. The `glide` slide is the one longer library default, at 400ms.
+**Match the duration to the size and distance of the change.** Small, near and frequent changes are fastest: a hover, a toggle or a tooltip at 100 to 150ms. A menu or a popup takes about 200ms (`--transition-duration`). A dialog or a sheet that crosses the screen takes 250 to 300ms. Keep interface motion under about 300ms, and never slow a hover down.
 
 **Enter slower than you exit: ease out on enter, ease in on exit.** Something that arrives decelerates into place (`--transition-timing`), so the eye catches where it lands. Something that leaves accelerates away (an ease-in curve) and takes about 50 to 100ms less, because the user has already moved on. The library's own overlays use one duration and one curve in both directions; this rule is for the animation you write. In CSS, the transition on the new state runs, so put the exit timing on the closed state and the entry timing on the open one:
 
