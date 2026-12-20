@@ -152,7 +152,7 @@ To change every tooltip in an app, set the default once on [`ThemeProvider`](/do
 
 ## Icon-only triggers
 
-A common use is showing the name of a control that has no visible label. The `aria-label` names the button for screen readers, and the tooltip shows the same words on hover and focus. A warning such as "the old key stops working" belongs in the page, where a tap reaches it.
+A common use is showing the name of a control that has no visible label. The `aria-label` names the button for screen readers, and the tooltip shows the same words on hover and focus. This is the exception to the rule below against repeating a label: the button has no visible name, so the tooltip is the only place a sighted user sees it, and a screen reader may read the words twice, as the name and as the description. A warning such as "the old key stops working" belongs in the page, where a tap reaches it.
 
 ```tsx demo
 <Row>
@@ -192,7 +192,7 @@ The Tooltip can also wrap the `Menu` or `PopupTrigger` itself. It then moves ont
 </Row>
 ```
 
-**Don't:** repeat the visible label, because a screen reader then reads the same word twice, once as the name and once as the description.
+**Don't:** repeat a visible label, because a sighted user already sees it and a screen reader reads the same word twice, once as the name and once as the description. An icon-only button is the exception, since it has no visible name.
 
 ```tsx
 <Tooltip content="Save">
@@ -206,13 +206,13 @@ The Tooltip can also wrap the `Menu` or `PopupTrigger` itself. It then moves ont
 
 ## Tooltip keyboard and screen reader support
 
-Tooltip renders a Popup with `role="tooltip"` at the end of `<body>`. Focus stays on the trigger, and nothing inside the tooltip takes focus.
+Tooltip renders a Popup with `role="tooltip"` at the end of `<body>`. Focus stays on the trigger, and a tooltip of text takes no focus. From `@vaneui/ui` 1.14.0 a link inside a tooltip comes right after the trigger in the Tab order (the FAQ below advises against putting one there).
 
 | Key | Action |
 |-----|--------|
 | `Tab` to the trigger | Opens the tooltip at once, without the open delay |
 | `Escape` | Hides the tooltip; focus stays on the trigger |
-| `Tab` away from the trigger | Closes the tooltip |
+| `Tab` past the tooltip's content | Closes the tooltip (with no content to enter, `Tab` away from the trigger) |
 
 With a pointer, the tooltip opens `openDelay` (300ms) after the pointer enters the trigger and closes `closeDelay` (100ms) after it leaves the trigger and the tooltip. A tap does not open it.
 

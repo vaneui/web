@@ -372,7 +372,7 @@ return (
 
 ## Popup keyboard and screen reader support
 
-Popup renders a `<div>` with `role="dialog"`, or the `role` you pass, through a portal at the end of `<body>`. Its scroll box is a tab stop, so a keyboard can scroll long content, except under a menu, listbox, tooltip or other composite role, which handles its own keys.
+Popup renders a `<div>` with `role="dialog"`, or the `role` you pass, through a portal at the end of `<body>`. Its scroll box is a tab stop only while its content overflows and holds no control of its own, so a keyboard can scroll long content, and it is not one under a menu, listbox, tooltip or other composite role, which handles its own keys.
 
 | Key | Action |
 |-----|--------|

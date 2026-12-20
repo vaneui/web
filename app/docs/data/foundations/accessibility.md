@@ -1,6 +1,6 @@
 Accessibility in VaneUI is split in two. Components handle the parts that live in a component: focus indication, contrast of the default tokens, keyboard behavior, native elements and live regions. They cannot handle what depends on your content: what a control is called, which heading comes first, whether a link says where it goes. This page lists both halves, so you know what to leave alone and what to check on every screen. It targets WCAG 2.2 level AA.
 
-## What VaneUI does for you
+## Accessibility the components handle for you
 
 ### Focus, contrast and input
 
@@ -49,7 +49,7 @@ Accessibility in VaneUI is split in two. Components handle the parts that live i
 - **Print:** a dark page or region prints in the light scheme. Checked toggles, `Progress`, the selected segment, the `Badge` dot, `Divider` and filled components print their backgrounds.
 - **Reflow:** a long token such as a URL or a key breaks inside `Link`, `Label`, `Alert`, `Tooltip`, `MenuItem` and `MenuLabel` text, so a phone page does not scroll sideways.
 
-## What each screen needs from you
+## Accessibility checks each screen needs from you
 
 **Give every `IconButton`, `Spinner`, `Progress` and option group an `aria-label`.** A control with only an icon, a bar or a group of options has no text for a screen reader.
 
@@ -97,7 +97,8 @@ html { scroll-padding-top: 4rem; } /* the sticky header's height */
 
 | Component | Height `xs` / `sm` / `md` / `lg` / `xl` | Meets 24px |
 |-----------|-------------------------------------------|------------|
-| `Button`, `IconButton` (square), `Input`, `Select`, `Textarea` | 24 / 32 / 36 / 40 / 48px | At every size |
+| `Button`, `IconButton` (square), `Input`, `Select` | 24 / 32 / 36 / 40 / 48px | At every size |
+| `Textarea` | Three lines of text plus padding, or its `rows` | At every size |
 | `NavLink`, `MenuItem` | 24 / 32 / 36 / 46 / 53px | At every size |
 | `Checkbox`, `Radio`, `Switch` | 14 to 26px | At every size, through the 24px pointer area |
 | A segment of a `SegmentedControl` | 20 / 26 / 30 / 32 / 40px | From `sm`; at `xs` through the spacing rule, while each segment is at least 24px wide |

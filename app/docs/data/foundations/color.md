@@ -106,7 +106,7 @@ The neutral appearances draw their focus ring in blue-600 (blue-400 in dark), th
 
 `Link` is blue by default: `--color-text-link` is blue-600 in light mode and blue-400 in dark mode, and the link is underlined. A link is the one place where color alone is not trusted to say "clickable", which is why the underline stays. Keep it in running text; `noUnderline` suits navigation and footers, where the position already says "link".
 
-## What the defaults guarantee
+## Contrast the color defaults guarantee
 
 - **Text in every appearance and variant reaches 4.5:1** against its surface at rest, on the light page, the dark page and a dark Card. The library's end-to-end contrast sweep asserts this.
 - **Checkbox, Radio and Switch edges reach 3:1** against the page and a raised Card (WCAG 1.4.11), because the edge is all that shows the control.

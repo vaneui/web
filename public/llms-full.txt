@@ -1688,7 +1688,7 @@ The neutral appearances draw their focus ring in blue-600 (blue-400 in dark), th
 
 `Link` is blue by default: `--color-text-link` is blue-600 in light mode and blue-400 in dark mode, and the link is underlined. A link is the one place where color alone is not trusted to say "clickable", which is why the underline stays. Keep it in running text; `noUnderline` suits navigation and footers, where the position already says "link".
 
-## What the defaults guarantee
+## Contrast the color defaults guarantee
 
 - **Text in every appearance and variant reaches 4.5:1** against its surface at rest, on the light page, the dark page and a dark Card. The library's end-to-end contrast sweep asserts this.
 - **Checkbox, Radio and Switch edges reach 3:1** against the page and a raised Card (WCAG 1.4.11), because the edge is all that shows the control.
@@ -2464,16 +2464,16 @@ Source: https://vaneui.com/docs/foundations/motion
 
 Import: `import { Alert, Button, Col, NavLink, Row, SegmentedControl, SegmentedControlItem, Text } from "@vaneui/ui"`
 
-Motion in VaneUI explains where something came from or went: a color that eases on hover, a pill that slides to the next link, a menu that opens. Every library transition reads two tokens, a 200ms duration and an ease-out curve, used alike for what enters and what leaves, and every moving part honors `prefers-reduced-motion`. The main rule: animate only to explain a change. This page lists what moves by default and what each effect does under reduced motion, then gives the rules for your own animation. See [principles](/docs/foundations/principles) for how motion fits the rest of the system.
+Motion in VaneUI explains where something came from or went: a color that eases on hover, a pill that slides to the next link, a menu that opens. Library transitions read two tokens, a 200ms duration and an ease-out curve, used alike for what enters and what leaves (the `glide` slide runs at twice the duration), and every moving part honors `prefers-reduced-motion`. The main rule: animate only to explain a change. This page lists what moves by default and what each effect does under reduced motion, then gives the rules for your own animation. See [principles](/docs/foundations/principles) for how motion fits the rest of the system.
 
 ## The two motion tokens
 
 | Token | Value | Used by |
 |-------|-------|---------|
-| `--transition-duration` | `200ms` | Every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height, the SegmentedControl and `glide` slides |
+| `--transition-duration` | `200ms` | Every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height and the SegmentedControl slide. The `glide` slide runs at twice the value (400ms by default) |
 | `--transition-timing` | `cubic-bezier(0.215, 0.61, 0.355, 1)` | The same places: an ease-out curve that starts fast and settles slowly |
 
-**Start your own transitions from `--transition-duration` and `--transition-timing`.** An ease-out curve fits a response to the user, because it starts the moment the user acts and slows as it lands. The library uses this one duration and one curve for every effect, small or large, opening or closing. Your own animation can vary them by size and direction, as the [rules below](#rules-for-your-own-animation) describe, and retuning the two tokens moves every component with you (see the last section).
+**Start your own transitions from `--transition-duration` and `--transition-timing`.** An ease-out curve fits a response to the user, because it starts the moment the user acts and slows as it lands. The library uses this one curve for every effect, small or large, opening or closing, and this one duration for all of them but the `glide` slide. Your own animation can vary them by size and direction, as the [rules below](#rules-for-your-own-animation) describe, and retuning the two tokens moves every component with you (see the last section).
 
 ## What transitions by default
 
@@ -2564,7 +2564,7 @@ Four props tie an effect to scroll position instead of time, with no script. The
 
 **Show where something came from or went.** A new row that fades in from its list, a toast that leaves the edge it entered, a popup that grows from its trigger: each explains a change. Motion that only decorates (a bouncing icon, a card that tilts) competes with the content.
 
-**Match the duration to the size and distance of the change.** Small, near and frequent changes are fastest: a hover, a toggle or a tooltip at 100 to 150ms. A menu or a popup takes about 200ms (`--transition-duration`). A dialog or a sheet that crosses the screen takes 250 to 300ms. Keep interface motion under about 300ms, and never slow a hover down.
+**Match the duration to the size and distance of the change.** Small, near and frequent changes are fastest: a hover, a toggle or a tooltip at 100 to 150ms. A menu or a popup takes about 200ms (`--transition-duration`). A dialog or a sheet that crosses the screen takes 250 to 300ms. Keep interface motion under about 300ms, and never slow a hover down. The `glide` slide is the one longer library default, at 400ms.
 
 **Enter slower than you exit: ease out on enter, ease in on exit.** Something that arrives decelerates into place (`--transition-timing`), so the eye catches where it lands. Something that leaves accelerates away (an ease-in curve) and takes about 50 to 100ms less, because the user has already moved on. The library's own overlays use one duration and one curve in both directions; this rule is for the animation you write. In CSS, the transition on the new state runs, so put the exit timing on the closed state and the entry timing on the open one:
 
@@ -2631,7 +2631,7 @@ Import: `import { Card, Col, Field, IconButton, Input, Progress, Row, Spinner, T
 
 Accessibility in VaneUI is split in two. Components handle the parts that live in a component: focus indication, contrast of the default tokens, keyboard behavior, native elements and live regions. They cannot handle what depends on your content: what a control is called, which heading comes first, whether a link says where it goes. This page lists both halves, so you know what to leave alone and what to check on every screen. It targets WCAG 2.2 level AA.
 
-## What VaneUI does for you
+## Accessibility the components handle for you
 
 ### Focus, contrast and input
 
@@ -2680,7 +2680,7 @@ Accessibility in VaneUI is split in two. Components handle the parts that live i
 - **Print:** a dark page or region prints in the light scheme. Checked toggles, `Progress`, the selected segment, the `Badge` dot, `Divider` and filled components print their backgrounds.
 - **Reflow:** a long token such as a URL or a key breaks inside `Link`, `Label`, `Alert`, `Tooltip`, `MenuItem` and `MenuLabel` text, so a phone page does not scroll sideways.
 
-## What each screen needs from you
+## Accessibility checks each screen needs from you
 
 **Give every `IconButton`, `Spinner`, `Progress` and option group an `aria-label`.** A control with only an icon, a bar or a group of options has no text for a screen reader.
 
@@ -2728,7 +2728,8 @@ html { scroll-padding-top: 4rem; } /* the sticky header's height */
 
 | Component | Height `xs` / `sm` / `md` / `lg` / `xl` | Meets 24px |
 |-----------|-------------------------------------------|------------|
-| `Button`, `IconButton` (square), `Input`, `Select`, `Textarea` | 24 / 32 / 36 / 40 / 48px | At every size |
+| `Button`, `IconButton` (square), `Input`, `Select` | 24 / 32 / 36 / 40 / 48px | At every size |
+| `Textarea` | Three lines of text plus padding, or its `rows` | At every size |
 | `NavLink`, `MenuItem` | 24 / 32 / 36 / 46 / 53px | At every size |
 | `Checkbox`, `Radio`, `Switch` | 14 to 26px | At every size, through the 24px pointer area |
 | A segment of a `SegmentedControl` | 20 / 26 / 30 / 32 / 40px | From `sm`; at `xs` through the spacing rule, while each segment is at least 24px wide |
@@ -16483,7 +16484,7 @@ return (
 
 ## Popup keyboard and screen reader support
 
-Popup renders a `<div>` with `role="dialog"`, or the `role` you pass, through a portal at the end of `<body>`. Its scroll box is a tab stop, so a keyboard can scroll long content, except under a menu, listbox, tooltip or other composite role, which handles its own keys.
+Popup renders a `<div>` with `role="dialog"`, or the `role` you pass, through a portal at the end of `<body>`. Its scroll box is a tab stop only while its content overflows and holds no control of its own, so a keyboard can scroll long content, and it is not one under a menu, listbox, tooltip or other composite role, which handles its own keys.
 
 | Key | Action |
 |-----|--------|
@@ -17125,7 +17126,7 @@ To change every tooltip in an app, set the default once on [`ThemeProvider`](/do
 
 ## Icon-only triggers
 
-A common use is showing the name of a control that has no visible label. The `aria-label` names the button for screen readers, and the tooltip shows the same words on hover and focus. A warning such as "the old key stops working" belongs in the page, where a tap reaches it.
+A common use is showing the name of a control that has no visible label. The `aria-label` names the button for screen readers, and the tooltip shows the same words on hover and focus. This is the exception to the rule below against repeating a label: the button has no visible name, so the tooltip is the only place a sighted user sees it, and a screen reader may read the words twice, as the name and as the description. A warning such as "the old key stops working" belongs in the page, where a tap reaches it.
 
 ```tsx demo
 <Row>
@@ -17165,7 +17166,7 @@ The Tooltip can also wrap the `Menu` or `PopupTrigger` itself. It then moves ont
 </Row>
 ```
 
-**Don't:** repeat the visible label, because a screen reader then reads the same word twice, once as the name and once as the description.
+**Don't:** repeat a visible label, because a sighted user already sees it and a screen reader reads the same word twice, once as the name and once as the description. An icon-only button is the exception, since it has no visible name.
 
 ```tsx
 <Tooltip content="Save">
@@ -17179,13 +17180,13 @@ The Tooltip can also wrap the `Menu` or `PopupTrigger` itself. It then moves ont
 
 ## Tooltip keyboard and screen reader support
 
-Tooltip renders a Popup with `role="tooltip"` at the end of `<body>`. Focus stays on the trigger, and nothing inside the tooltip takes focus.
+Tooltip renders a Popup with `role="tooltip"` at the end of `<body>`. Focus stays on the trigger, and a tooltip of text takes no focus. From `@vaneui/ui` 1.14.0 a link inside a tooltip comes right after the trigger in the Tab order (the FAQ below advises against putting one there).
 
 | Key | Action |
 |-----|--------|
 | `Tab` to the trigger | Opens the tooltip at once, without the open delay |
 | `Escape` | Hides the tooltip; focus stays on the trigger |
-| `Tab` away from the trigger | Closes the tooltip |
+| `Tab` past the tooltip's content | Closes the tooltip (with no content to enter, `Tab` away from the trigger) |
 
 With a pointer, the tooltip opens `openDelay` (300ms) after the pointer enters the trigger and closes `closeDelay` (100ms) after it leaves the trigger and the tooltip. A tap does not open it.
 
