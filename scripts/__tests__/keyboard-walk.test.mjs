@@ -1,12 +1,13 @@
 // The keyboard walk of the interaction audit (scripts/interaction-audit.mjs) in a real Chromium, on
 // small pages served here, so it runs without a build of the site. Needs Playwright's Chromium
-// (`npx playwright install chromium`), or CHROMIUM_PATH pointing at another Chromium binary; the
-// tests are skipped, with the reason, when no Chromium starts.
+// (`npx playwright install chromium`), or CHROMIUM_PATH pointing at another Chromium binary
+// (./chromium.mjs); the tests are skipped, with the reason, when no Chromium starts, except in CI,
+// where they fail.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { chromium } from 'playwright';
 import { auditInteractions } from '../interaction-audit.mjs';
+import { launchChromium, skipWithoutChromium } from './chromium.mjs';
 
 const page = (body, script = '') => `<!doctype html>
 <html lang="en">
@@ -53,11 +54,7 @@ before(async () => {
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   base = `http://127.0.0.1:${server.address().port}`;
-  try {
-    browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
-  } catch (error) {
-    unavailable = `Chromium did not start (${String(error).split('\n')[0].slice(0, 200)}); run npx playwright install chromium or set CHROMIUM_PATH`;
-  }
+  ({ browser, unavailable } = await launchChromium());
 });
 
 after(async () => {
@@ -72,7 +69,7 @@ const stuck = (issues) => issues.filter((issue) => /keyboard: Tab does not get p
 const WALKS = ['1280px', '1280px dark', '1280px Shift+Tab', '375px', '375px Shift+Tab'];
 
 test('Tab through date, time, datetime-local, month and week inputs is not reported as caught', { timeout: 180_000 }, async (t) => {
-  if (unavailable) return t.skip(unavailable);
+  if (skipWithoutChromium(t, unavailable)) return;
   const issues = await auditInteractions(browser, base, '/dates');
   assert.deepEqual(stuck(issues), []);
   // and nothing else in the audit misreads them (a check that could not run is an issue too)
@@ -80,13 +77,13 @@ test('Tab through date, time, datetime-local, month and week inputs is not repor
 });
 
 test('a text input that cancels Tab is still reported in every walk', { timeout: 180_000 }, async (t) => {
-  if (unavailable) return t.skip(unavailable);
+  if (skipWithoutChromium(t, unavailable)) return;
   const issues = stuck(await auditInteractions(browser, base, '/text-trap'));
   assert.deepEqual(issues, WALKS.map((walk) => `${walk}: keyboard: Tab does not get past input "Trap"`));
 });
 
 test('a date input that cancels Tab is still reported in every walk, past its segments', { timeout: 180_000 }, async (t) => {
-  if (unavailable) return t.skip(unavailable);
+  if (skipWithoutChromium(t, unavailable)) return;
   const issues = stuck(await auditInteractions(browser, base, '/date-trap'));
   assert.deepEqual(issues, WALKS.map((walk) => `${walk}: keyboard: Tab does not get past input "Trap date"`));
 });

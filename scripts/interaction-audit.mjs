@@ -18,7 +18,7 @@
  * - editor: Tab stays in a code editor and nothing says how to leave it, or the way it names fails;
  * - phone-menu: at 375px the header menu does not mark the current section with aria-current;
  * - sidebar: the docs sidebar (1280px) or the phone docs menu (375px) opens with the current page
- *   out of view;
+ *   out of view, or at 375px the sidebar is hidden and no "Menu" button opens it;
  * - gallery-filter: a category chosen in the blocks gallery is not in the URL, or Back from a block
  *   does not bring it back;
  * - no-js: with JavaScript off, a block page's preview is not a visible, loaded frame.
@@ -130,9 +130,12 @@ async function open(browser, base, path, { width = 1280, height = 800, theme = '
 /**
  * Waits until React has hydrated the control (it carries a __reactProps$ key from then on), and
  * the effects that run after hydration have run: a key pressed or a place measured before that
- * tests the server markup, not the page.
+ * tests the server markup, not the page. A locator that matches no element, or several, is a wrong
+ * selector, and is reported as that, not as a control React did not hydrate.
  */
-async function untilHydrated(locator, timeout = 30_000) {
+export async function untilHydrated(locator, timeout = 30_000) {
+  const count = await locator.count();
+  if (count !== 1) throw new Error(`${count ? `${count} elements match` : 'no element matches'} ${locator}, not one control`);
   try {
     await locator.evaluate((el, ms) => new Promise((resolve, reject) => {
       const start = performance.now();
@@ -502,8 +505,15 @@ async function sidebar(browser, base, path) {
   if (!desk) return issues;
 
   page = await open(browser, base, path, { width: 375 });
-  const menu = page.getByRole('button', { name: 'Menu', exact: true });
-  if (await menu.count()) {
+  // The phone docs menu: the button named "Menu" that opens a dialog, in the bar above the page's
+  // content. A demo in the content can have a button named "Menu" too (the Menu page's trigger,
+  // which opens a menu), and one that opens a demo dialog comes after the bar.
+  const menu = page.getByRole('button', { name: 'Menu', exact: true }).and(page.locator('[aria-haspopup=dialog]')).first();
+  if (!(await menu.count())) {
+    if (!(await page.locator('nav[aria-label=Documentation]').first().isVisible())) {
+      issues.push('sidebar: 375px: the docs sidebar is hidden and no button named "Menu" opens it in a dialog (aria-haspopup="dialog")');
+    }
+  } else {
     await untilHydrated(menu);
     await menu.click();
     await page.locator('[role=dialog] nav [aria-current]').first().waitFor({ timeout: 15_000 });

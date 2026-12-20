@@ -12,9 +12,10 @@ import path from 'node:path';
 
 const workflow = fs.readFileSync(new URL('../../.github/workflows/update-vaneui.yml', import.meta.url), 'utf8');
 
-/** The steps of the workflow's job: the `if` and `run` lines of each */
+/** The steps of the workflow's job: the `id`, `if` and `run` lines of each */
 function steps(text) {
   return text.split(/\n(?= {6}- name: )/).slice(1).map((step) => ({
+    id: /\n {8}id: (.*)/.exec(step)?.[1],
     if: /\n {8}if: (.*)/.exec(step)?.[1],
     run: /\n {8}run: (.*)/.exec(step)?.[1],
   }));
@@ -28,6 +29,22 @@ test('the update workflow runs the unit tests before it builds and pushes an upd
   assert.notEqual(tests, -1, 'no `npm test` step');
   assert.ok(tests < build, '`npm test` runs after the build');
   assert.equal(list[tests].if, list[build].if);
+});
+
+// The browser tests in `npm test` (scripts/__tests__/chromium.mjs) fail in CI without Chromium;
+// before, they were skipped, so an update was tested without them.
+test('the update workflow installs Chromium before the unit tests, under the same condition', () => {
+  const list = steps(workflow);
+  const update = list.findIndex((step) => step.id === 'diff');
+  const chromium = list.findIndex((step) => step.run === 'npx playwright install --with-deps chromium');
+  const tests = list.findIndex((step) => step.run === 'npm test');
+  assert.notEqual(update, -1, 'no step with `id: diff`');
+  assert.notEqual(chromium, -1, 'no `npx playwright install --with-deps chromium` step');
+  assert.notEqual(tests, -1, 'no `npm test` step');
+  assert.ok(chromium < tests, 'Chromium is installed after `npm test`');
+  // its condition reads the update step's output, which a step before it does not have yet
+  assert.ok(update < chromium, 'Chromium is installed before the update step');
+  assert.equal(list[chromium].if, list[tests].if);
 });
 
 test('the update workflow audits the built pages before it pushes an update', () => {
