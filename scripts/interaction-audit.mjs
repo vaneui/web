@@ -9,7 +9,8 @@
  *   control that is still transparent (a block that has not faded in; a radio or checkbox hidden
  *   inside the label that draws it counts at the label's opacity), or, at 1280px in light and
  *   dark, a focused control changes no pixels around it (a ring the color of its background), or
- *   Tab cannot get past a control;
+ *   Tab cannot get past a control (a native date or time input keeps it for each of its segments,
+ *   which is not counted);
  * - toc: Enter on an "On this page" link leaves the next Tab in the table of contents instead of the
  *   section it jumped to;
  * - copy: a copy button announces nothing to a screen reader, or drops focus to the page;
@@ -69,6 +70,38 @@ export function seenOpacity(layers) {
     if (label > 0) from = label;
   }
   return layers.slice(from).reduce((product, layer) => product * layer.opacity, 1);
+}
+
+/**
+ * The most Tab stops a native input whose value is typed in segments takes in Chromium: Tab moves
+ * through its segments and then its picker button before it leaves the input, so focus stays on the
+ * one element for that many presses. Measured in Chromium 158, forward and backward, empty and
+ * filled, in en-US, de-DE, ja-JP and ar-EG. `time` and `datetime-local` gain a seconds segment with
+ * step="1" and a milliseconds one with step="0.001"; a read-only input has no picker button.
+ */
+export const SEGMENTED_INPUT_STOPS = {
+  date: 4, // month, day, year, picker
+  time: 6, // hour, minute, second, millisecond, AM/PM, picker
+  'datetime-local': 9, // month, day, year, hour, minute, second, millisecond, AM/PM, picker
+  month: 3, // month, year, picker
+  week: 3, // week, year, picker
+};
+/** Tab stops in a row a segmented input may hold focus for: the most measured, and room for two more */
+const SEGMENTED_STOPS_ALLOWED = Math.max(...Object.values(SEGMENTED_INPUT_STOPS)) + 2;
+/** Tab presses in a row that may leave focus on any other control before Tab counts as caught there */
+const SAME_PRESSES_ALLOWED = 2;
+
+/**
+ * Whether Tab is caught on the focused control: it stayed on that control for `presses` Tab presses
+ * in a row (presses after which focus was still on the element it was on before). A control Tab
+ * stops at N times holds focus for N - 1 presses after Tab first reaches it, so a native date,
+ * time, datetime-local, month or week input may hold it for each of its segments.
+ * @param {{ tag: string, type?: string }} control the element's tagName and, for an input, its type
+ * @param {number} presses
+ */
+export function keepsTab({ tag, type }, presses) {
+  const segmented = /^input$/i.test(tag ?? '') && Object.hasOwn(SEGMENTED_INPUT_STOPS, String(type ?? '').toLowerCase());
+  return presses > (segmented ? SEGMENTED_STOPS_ALLOWED - 1 : SAME_PRESSES_ALLOWED);
 }
 
 const settle = (page, ms = 0) => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
@@ -177,6 +210,8 @@ function focusState() {
   const component = [...el.classList].find((c) => /^vane-[a-z-]+$/.test(c) && !/^vane-(text-run|squircle|field-focus|indicator-.*)$/.test(c)) ?? el.getAttribute('role') ?? '';
   return {
     name, layers, obscured, editable, inFooter, inHeader, inOverlay, same,
+    // What keepsTab reads: a native date or time input takes one Tab stop per segment
+    tag: el.tagName, type: typeof el.type === 'string' ? el.type : '',
     kind: `${el.tagName} ${component} ${el.dataset.appearance ?? ''} ${el.dataset.variant ?? ''} ${painted(own) ? own : ''} on ${surface}`,
     top: Math.round(box.top), bottom: Math.round(box.bottom),
   };
@@ -267,7 +302,7 @@ async function walk(browser, base, path, { width, theme = 'light', backward = fa
     if (at.iframe) continue;
 
     stuck = at.same ? stuck + 1 : 0;
-    if (stuck >= 3) {
+    if (keepsTab(at, stuck)) {
       issues.push(`${tag}: keyboard: Tab does not get past ${at.name}`);
       break;
     }
