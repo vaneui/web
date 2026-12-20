@@ -2473,7 +2473,7 @@ Motion in VaneUI explains where something came from or went: a color that eases 
 | `--transition-duration` | `200ms` | Every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height, the SegmentedControl and `glide` slides |
 | `--transition-timing` | `cubic-bezier(0.215, 0.61, 0.355, 1)` | The same places: an ease-out curve that starts fast and settles slowly |
 
-**Start your own transitions from `--transition-duration` and `--transition-timing`.** An ease-out curve fits a response to the user, because it starts the moment the user acts and slows as it lands. The library uses this one duration and one curve for every effect, small or large, opening or closing. Your own animation can vary them by size and direction, as the [rules below](#rules-for-your-own-animation) describe, and retuning the two tokens moves every component with you (see the last section).
+**Start your own transitions from `--transition-duration` and `--transition-timing`.** An ease-out curve fits a response to the user, because it starts the moment the user acts and slows as it lands. The library uses this one duration and one curve for every transition, small or large, opening or closing; only the looping animations (the Spinner, the skeleton pulse and an indeterminate Progress) keep their own timing. Your own animation can vary them by size and direction, as the [rules below](#rules-for-your-own-animation) describe, and retuning the two tokens moves every component with you (see the last section).
 
 ## What transitions by default
 
