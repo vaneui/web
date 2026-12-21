@@ -134,7 +134,7 @@ Your own value wins at the root. The library declares these names in the `theme`
 
 - **Text in every appearance and variant reaches 4.5:1** against its surface at rest, on the light page, the dark page and a dark Card. The library's end-to-end contrast sweep asserts this.
 - **Checkbox, Radio and Switch edges reach 3:1** against the page and a raised Card (WCAG 1.4.11), because the edge is all that shows the control.
-- **Focus rings reach 3:1** against the page. In dark mode the focus tokens are 400-level colors: the blue ring is 7.5:1 on the neutral-950 page and 6.8:1 on a raised Card.
+- **Focus rings reach 3:1** against the page. In dark mode the focus tokens are 400-level colors: the blue ring is 7.50:1 on the neutral-950 page and 6.79:1 on a raised Card.
 - **Text and ghost components on a fill reach 4.5:1, and focus rings reach 3:1.** They take the fill's text color (and, for ghost components, its hover and pressed steps) instead of their own.
 - **Text under the pointer and when pressed keeps 4.5:1** on the step painted under it, in every appearance and variant. Pressing an item paints a step of its own, beyond its hover step, on every pressable item (`Button`, `NavLink`, `MenuItem`, a linked `Card`, `Chip` or `Badge`, the `Accordion` row, an option of the open `Select` list, ghost and filled fields).
 - **An outline `Input`, `Textarea` or `Select` draws its edge at 3:1** against the page, a Card and its own background, from `@vaneui/ui` 1.15.0. A filled field and an invalid field show their edge at 3:1 too, and a `ghost` field paints no edge, so use it for inline editing and keep outline or filled fields in forms.

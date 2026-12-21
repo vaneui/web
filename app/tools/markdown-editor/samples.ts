@@ -55,10 +55,16 @@ contrast, not color.
 ## Pick tokens, not colors
 
 Every component reads a token such as \`--color-text-accent\`. The token holds a
-\`light-dark()\` pair, so one stylesheet serves both schemes:
+\`light-dark()\` pair on the \`data-theme\` elements, so one stylesheet serves both schemes:
 
 \`\`\`css
+/* After the VaneUI stylesheet */
 :root {
+  --color-text-accent: #6d28d9;
+}
+
+:root[data-theme],
+[data-theme]:not(:root) {
   --color-text-accent: light-dark(#6d28d9, #a78bfa);
 }
 \`\`\`

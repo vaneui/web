@@ -227,7 +227,7 @@ To customize sizing globally, override the computed variables in your CSS:
 /* styles/globals.css, after the VaneUI stylesheet */
 :root {
   /* Customize info colors for pages without data-theme */
-  --color-text-info: #8b5cf6;
+  --color-text-info: #6d28d9;
   --color-bg-info: #f3e8ff;
   --color-border-info: #c4b5fd;
 }
@@ -235,7 +235,7 @@ To customize sizing globally, override the computed variables in your CSS:
 :root[data-theme],
 [data-theme]:not(:root) {
   /* The same colors as light-dark(light, dark) pairs */
-  --color-text-info: light-dark(#8b5cf6, #c4b5fd);
+  --color-text-info: light-dark(#6d28d9, #c4b5fd);
   --color-bg-info: light-dark(#f3e8ff, #2e1065);
   --color-border-info: light-dark(#c4b5fd, #6d28d9);
 }
@@ -245,13 +245,15 @@ A value on `:root` alone does not switch with the color scheme and does not reac
 
 ## Scoped override (specific section)
 ```css
-/* Only affects components inside .marketing */
+/* Only affects components inside .marketing, as pairs so it switches with the scheme */
 .marketing {
-  --color-text-primary: #059669;
-  --color-bg-primary: #ecfdf5;
-  --color-border-primary: #6ee7b7;
+  --color-text-primary: light-dark(#047857, #34d399);
+  --color-bg-primary: light-dark(#ecfdf5, #022c22);
+  --color-border-primary: light-dark(#6ee7b7, #065f46);
 }
 ```
+
+A scoped value needs a `light-dark()` pair to switch with the color scheme, and `light-dark()` needs `color-scheme`, which the `data-theme` attribute sets. A page without `data-theme` takes the light side.
 
 ## Notes and tips
 - Use the semantic names above; avoid inventing new variable names.

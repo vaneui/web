@@ -305,13 +305,14 @@ User-provided `className` takes precedence over theme classes for the same prope
 ### CSS variables
 Override colors globally or for any subtree. A `:root` rule sets the light value; a pair on the `data-theme` elements, after the VaneUI stylesheet, covers pages and subtrees that set `data-theme` (the Next.js and Vite setups use `system`):
 ```css
+/* After the VaneUI stylesheet */
 :root {
-  --color-text-primary: #8b5cf6;
+  --color-text-primary: #6d28d9;
 }
 
 :root[data-theme],
 [data-theme]:not(:root) {
-  --color-text-primary: light-dark(#8b5cf6, #c4b5fd);
+  --color-text-primary: light-dark(#6d28d9, #c4b5fd);
 }
 ```
 See [Changing a color in both schemes](/docs/customization/dark-mode#changing-a-color-in-both-schemes) for why the pair is needed.
@@ -1722,7 +1723,7 @@ Your own value wins at the root. The library declares these names in the `theme`
 
 - **Text in every appearance and variant reaches 4.5:1** against its surface at rest, on the light page, the dark page and a dark Card. The library's end-to-end contrast sweep asserts this.
 - **Checkbox, Radio and Switch edges reach 3:1** against the page and a raised Card (WCAG 1.4.11), because the edge is all that shows the control.
-- **Focus rings reach 3:1** against the page. In dark mode the focus tokens are 400-level colors: the blue ring is 7.5:1 on the neutral-950 page and 6.8:1 on a raised Card.
+- **Focus rings reach 3:1** against the page. In dark mode the focus tokens are 400-level colors: the blue ring is 7.50:1 on the neutral-950 page and 6.79:1 on a raised Card.
 - **Text and ghost components on a fill reach 4.5:1, and focus rings reach 3:1.** They take the fill's text color (and, for ghost components, its hover and pressed steps) instead of their own.
 - **Text under the pointer and when pressed keeps 4.5:1** on the step painted under it, in every appearance and variant. Pressing an item paints a step of its own, beyond its hover step, on every pressable item (`Button`, `NavLink`, `MenuItem`, a linked `Card`, `Chip` or `Badge`, the `Accordion` row, an option of the open `Select` list, ghost and filled fields).
 - **An outline `Input`, `Textarea` or `Select` draws its edge at 3:1** against the page, a Card and its own background, from `@vaneui/ui` 1.15.0. A filled field and an invalid field show their edge at 3:1 too, and a `ghost` field paints no edge, so use it for inline editing and keep outline or filled fields in forms.
@@ -17776,7 +17777,7 @@ VaneUI uses CSS variables for colors. Override them globally or for specific sec
 ```css
 /* Global color override, after the VaneUI stylesheet */
 :root {
-  --color-text-primary: #8b5cf6;
+  --color-text-primary: #6d28d9;
   --color-bg-primary: #f3e8ff;
   --color-border-primary: #c4b5fd;
 }
@@ -17784,17 +17785,19 @@ VaneUI uses CSS variables for colors. Override them globally or for specific sec
 /* The same colors as pairs, for pages and subtrees with data-theme */
 :root[data-theme],
 [data-theme]:not(:root) {
-  --color-text-primary: light-dark(#8b5cf6, #c4b5fd);
+  --color-text-primary: light-dark(#6d28d9, #c4b5fd);
   --color-bg-primary: light-dark(#f3e8ff, #2e1065);
   --color-border-primary: light-dark(#c4b5fd, #6d28d9);
 }
 
-/* Scoped color override */
+/* Scoped color override, as pairs so it switches with the scheme */
 .marketing-section {
-  --color-text-info: #6366f1;
-  --color-bg-info: #eef2ff;
+  --color-text-info: light-dark(#4f46e5, #a5b4fc);
+  --color-bg-info: light-dark(#eef2ff, #1e1b4b);
 }
 ```
+
+A scoped value needs a `light-dark()` pair to switch with the color scheme, and `light-dark()` needs `color-scheme`, which the `data-theme` attribute sets. A page without `data-theme` takes the light side.
 
 ```tsx
 function App() {
@@ -18845,7 +18848,7 @@ To customize sizing globally, override the computed variables in your CSS:
 /* styles/globals.css, after the VaneUI stylesheet */
 :root {
   /* Customize info colors for pages without data-theme */
-  --color-text-info: #8b5cf6;
+  --color-text-info: #6d28d9;
   --color-bg-info: #f3e8ff;
   --color-border-info: #c4b5fd;
 }
@@ -18853,7 +18856,7 @@ To customize sizing globally, override the computed variables in your CSS:
 :root[data-theme],
 [data-theme]:not(:root) {
   /* The same colors as light-dark(light, dark) pairs */
-  --color-text-info: light-dark(#8b5cf6, #c4b5fd);
+  --color-text-info: light-dark(#6d28d9, #c4b5fd);
   --color-bg-info: light-dark(#f3e8ff, #2e1065);
   --color-border-info: light-dark(#c4b5fd, #6d28d9);
 }
@@ -18863,13 +18866,15 @@ A value on `:root` alone does not switch with the color scheme and does not reac
 
 ## Scoped override (specific section)
 ```css
-/* Only affects components inside .marketing */
+/* Only affects components inside .marketing, as pairs so it switches with the scheme */
 .marketing {
-  --color-text-primary: #059669;
-  --color-bg-primary: #ecfdf5;
-  --color-border-primary: #6ee7b7;
+  --color-text-primary: light-dark(#047857, #34d399);
+  --color-bg-primary: light-dark(#ecfdf5, #022c22);
+  --color-border-primary: light-dark(#6ee7b7, #065f46);
 }
 ```
+
+A scoped value needs a `light-dark()` pair to switch with the color scheme, and `light-dark()` needs `color-scheme`, which the `data-theme` attribute sets. A page without `data-theme` takes the light side.
 
 ## Notes and tips
 - Use the semantic names above; avoid inventing new variable names.
