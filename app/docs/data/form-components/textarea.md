@@ -54,7 +54,7 @@ Textarea is `outline` by default. Use `filled` for a solid background, and the a
 </Grid3>
 ```
 
-A filled field's placeholder is lighter than a value (from `@vaneui/ui` 1.13.0). On the primary and secondary fills it is the text color mixed 35% and 15% toward the fill, which reaches 4.5:1. A status or tertiary fill has text of 4.51 to 5.24:1, so its placeholder is the text color mixed 20% toward the fill, about 3.5 to 4:1; the dark danger fill is the exception, with text at 6.42:1 and a placeholder at 4.70:1. A seeded fill (a `--seed-*` color) is the seed with white or black text and the same 20% placeholder, so its ratio follows the seed (`#7c3aed`: text 5.69:1, placeholder 4.28:1). The label tells the user what the field asks for. Prefer `outline` fields where an empty field should look empty.
+A filled field's placeholder is lighter than a value (from `@vaneui/ui` 1.13.0). On the primary and secondary fills it is the text color mixed 35% and 15% toward the fill, which reaches 4.5:1. A status or tertiary fill has text of 4.51 to 5.24:1, so its placeholder is the text color mixed 20% toward the fill, about 3.5 to 4:1; the dark danger fill is the exception, with text at 6.42:1 and a placeholder at 4.70:1. A seeded fill (a `--seed-*` color) is the seed with white or black text and the same 20% placeholder, so its ratio follows the seed (`#7c3aed`: text 5.69:1, placeholder 4.28:1). From `@vaneui/ui` 1.15.1, an outline or ghost field of an appearance other than `primary` shows its placeholder in a tone of its own text color, and a read-only field's placeholder reaches 4.5:1 on the read-only gray. The label tells the user what the field asks for. Prefer `outline` fields where an empty field should look empty.
 
 ## Shapes
 

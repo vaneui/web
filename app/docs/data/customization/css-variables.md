@@ -100,7 +100,7 @@ From `@vaneui/ui` 1.15.0, both stylesheets declare tokens for a page's own eleme
 | `--color-surface` | The page, a primary `Section` |
 | `--color-surface-raised`, `--color-surface-overlay` | A primary `Card`; a `Popup`, Menu dropdown or `Modal` (one step lighter than the page in dark mode) |
 | `--color-ink`, `--color-ink-secondary`, `--color-ink-tertiary` | Primary, secondary and tertiary text |
-| `--color-ink-placeholder` | A field's placeholder |
+| `--color-ink-placeholder` | The placeholder of an outline or read-only `primary` field (the default `Input`), and of a ghost one off a fill. Other fields mix their own text color a step toward their surface |
 | `--color-line`, `--color-line-strong` | A `Divider`; the 3:1 edge of an unchecked `Checkbox`, `Radio` or `Switch` |
 | `--color-selected`, `--color-on-selected` | A checked accent `Checkbox` and its mark |
 | `--color-chart-1` to `--color-chart-8` | A copy of the series colors of `@vaneui/charts`, light and dark. A chart reads its own tokens, so setting one recolors no chart |
