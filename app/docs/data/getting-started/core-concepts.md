@@ -1,4 +1,4 @@
-VaneUI turns common design decisions into boolean props. Instead of memorizing property names and values, you compose intent: `primary`, `lg`, `outline`, `rounded`. This page covers the boolean props API, the three-layer component architecture, prop extraction priority, and the three-tier CSS variable system.
+VaneUI turns common design decisions into boolean props, and the defaults follow the [design principles](/docs/foundations/principles). Instead of memorizing property names and values, you compose intent: `primary`, `lg`, `outline`, `rounded`. This page covers the boolean props API, the three-layer component architecture, prop extraction priority, and the three-tier CSS variable system.
 
 ## Boolean props API
 
@@ -121,14 +121,19 @@ User-provided `className` takes precedence over theme classes for the same prope
 ## Customization options
 
 ### CSS variables
-Override colors globally or for any subtree:
+Override colors globally or for any subtree. A `:root` rule sets the light value; a pair on the `data-theme` elements, after the VaneUI stylesheet, covers pages and subtrees that set `data-theme` (the Next.js and Vite setups use `system`):
 ```css
+/* After the VaneUI stylesheet */
 :root {
-  --color-text-primary: #8b5cf6;
-  --color-bg-primary: #f3e8ff;
-  --color-border-primary: #c4b5fd;
+  --color-text-primary: #6d28d9;
+}
+
+:root[data-theme],
+[data-theme]:not(:root) {
+  --color-text-primary: light-dark(#6d28d9, #c4b5fd);
 }
 ```
+See [Changing a color in both schemes](/docs/customization/dark-mode#changing-a-color-in-both-schemes) for why the pair is needed.
 
 ### ThemeProvider defaults
 [Set default prop values](/docs/customization/theme-defaults) for all components, including overlay components (Overlay, Modal, Popup):

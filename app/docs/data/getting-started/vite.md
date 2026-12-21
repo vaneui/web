@@ -96,19 +96,19 @@ export default function App() {
 
 ## Dark mode without a flash
 
-VaneUI switches to dark colors when `<html>` has `data-theme="dark"`. A Vite app has no server render, so set the attribute with a script in the `<head>` of `index.html`. It runs before the first paint:
+VaneUI switches to dark colors when `<html>` has `data-theme="dark"`. To follow the system setting with no script, write `<html data-theme="system">` in `index.html`: the page is dark while the system prefers dark, with no flash.
+
+When visitors can also pick a theme, set the attribute with a script in the `<head>` of `index.html`. It runs before the first paint and falls back to `system`:
 
 ```html
 <script>
   try {
-    var theme = localStorage.getItem('theme') ||
-      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.theme = localStorage.getItem('theme') || 'system';
   } catch (e) {}
 </script>
 ```
 
-To switch themes, a toggle sets `document.documentElement.dataset.theme` and saves the choice to `localStorage` under `theme`, the key the script reads. [Dark Mode](/docs/customization/dark-mode) covers the color tokens.
+To switch themes, a toggle sets `document.documentElement.dataset.theme` to `dark`, `light` or `system` and saves the choice to `localStorage` under `theme`, the key the script reads. [Dark Mode](/docs/customization/dark-mode) covers the color tokens.
 
 ## Client-side links with React Router
 

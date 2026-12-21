@@ -5,31 +5,40 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/navLink/
 since: 0.9.0
 ---
 
-NavLink is one entry in a sidebar or a tab bar and points at one destination. For a link inside a sentence, use [Link](/docs/typography-components/link); for a list of actions that opens from a trigger, use [Menu](/docs/overlay-components/menu). In its `<button>` form (no `href`), NavLink defaults to `type="button"`, so a click inside a `<form>` does not submit the form.
+NavLink is one entry in a sidebar or a tab bar and points at one destination. In its `<button>` form (no `href`), NavLink defaults to `type="button"`, so a click inside a `<form>` does not submit the form.
 
 ## Basic usage
 
 NavLink renders as an `<a>` when `href` is provided. Defaults to `sm` size, `primary` appearance, `outline` variant, `wFull` and `textStart` layout (from `@vaneui/ui` 1.14.0; start is the left in left-to-right pages and the right under `dir="rtl"`), ideal for stacking inside a sidebar `Col`.
 
 ```tsx demo
-<Col className="w-64 max-w-full">
+<Col noGap className="w-64 max-w-full">
   <NavLink href="#">Home</NavLink>
   <NavLink href="#">Dashboard</NavLink>
   <NavLink href="#">Settings</NavLink>
 </Col>
 ```
 
+## NavLink, Link or Menu: choosing the right one
+
+Use NavLink for the entries of a sidebar, a tab bar or a table of contents: each one leads to a page or a section, and `active` marks the one the reader is on. Choose another component when:
+
+- The link sits inside a sentence: use [Link](/docs/typography-components/link), which keeps the underline that marks a link in running text.
+- A list of actions opens from one trigger: use [Menu](/docs/overlay-components/menu), whose items the arrow keys move through.
+- The tabs switch a view in place and have no address of their own: use [SegmentedControl](/docs/form-components/segmented-control), a group of radios that the arrow keys move between.
+- The control runs an action outside a navigation list, such as "Export": use a [Button](/docs/basic-components/button).
+
 ## Sizes
 
 NavLink supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. At every size the label is centered by the height of its capital letters: NavLink trims its label span (`vane-nav-link-label`) the way [Button trims its text](/docs/basic-components/button#how-button-centers-its-label).
 
 ```tsx demo
-<Col className="w-72 max-w-full">
-  <NavLink xs href="#"><Home size={12} /> XS NavLink</NavLink>
-  <NavLink href="#"><Home size={14} /> SM NavLink</NavLink>
-  <NavLink md href="#"><Home size={16} /> MD NavLink</NavLink>
-  <NavLink lg href="#"><Home size={18} /> LG NavLink</NavLink>
-  <NavLink xl href="#"><Home size={20} /> XL NavLink</NavLink>
+<Col noGap className="w-72 max-w-full">
+  <NavLink xs href="#"><Home size={12} /> xs</NavLink>
+  <NavLink href="#"><Home size={14} /> sm</NavLink>
+  <NavLink md href="#"><Home size={16} /> md</NavLink>
+  <NavLink lg href="#"><Home size={18} /> lg</NavLink>
+  <NavLink xl href="#"><Home size={20} /> xl</NavLink>
 </Col>
 ```
 
@@ -38,7 +47,7 @@ NavLink supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives
 Use the `active` prop to indicate the current page. Active NavLinks get a `data-active` attribute for styling; the `href` (anchor) form also gets `aria-current="page"` (the no-href button form omits it).
 
 ```tsx demo
-<Col className="w-64 max-w-full">
+<Col noGap className="w-64 max-w-full">
   <NavLink href="#">Home</NavLink>
   <NavLink href="#" active>Dashboard</NavLink>
   <NavLink href="#">Settings</NavLink>
@@ -51,7 +60,7 @@ Use the `active` prop to indicate the current page. Active NavLinks get a `data-
 Drop an icon directly inside the NavLink. `gap` is on by default, so spacing is automatic. React elements rendered before any text become the leading icon; text is auto-wrapped in a label span with truncation; elements after text become trailing accessories.
 
 ```tsx demo
-<Col className="w-64 max-w-full">
+<Col noGap className="w-64 max-w-full">
   <NavLink href="#"><Home size={16} /> Home</NavLink>
   <NavLink href="#" active><FileText size={16} /> Documents</NavLink>
   <NavLink href="#"><Users size={16} /> Team</NavLink>
@@ -87,7 +96,7 @@ NavLinks default to `primary outline`. Use `filled` for solid backgrounds. Activ
 NavLink is `squircle` by default (`rounded` draws plain round corners). `sharp` fits a full-bleed sidebar where the item runs to the panel edge; `pill` suits a horizontal nav.
 
 ```tsx demo
-<Col className="w-72 max-w-full">
+<Col noGap className="w-72 max-w-full">
   <NavLink href="#">Squircle, the default</NavLink>
   <NavLink sharp href="#">Sharp</NavLink>
   <NavLink pill href="#">Pill</NavLink>
@@ -99,10 +108,10 @@ NavLink is `squircle` by default (`rounded` draws plain round corners). `sharp` 
 Use `disabled` to prevent interaction. When `disabled` is combined with `href`, the `href` is dropped and it renders as a non-navigable anchor (`role="link"`, `aria-disabled="true"`) that stays focusable but cannot be followed.
 
 ```tsx demo
-<Col className="w-64 max-w-full">
-  <NavLink href="#"><Home size={16} /> Active Link</NavLink>
-  <NavLink href="#" disabled><Lock size={16} /> Disabled Link</NavLink>
-  <NavLink href="#" active><Settings size={16} /> Current Page</NavLink>
+<Col noGap className="w-64 max-w-full">
+  <NavLink href="#"><Home size={16} /> Enabled link</NavLink>
+  <NavLink href="#" disabled><Lock size={16} /> Disabled link</NavLink>
+  <NavLink href="#" active><Settings size={16} /> Current page</NavLink>
   <NavLink href="#" disabled><Users size={16} /> Restricted</NavLink>
 </Col>
 ```
@@ -112,7 +121,7 @@ Use `disabled` to prevent interaction. When `disabled` is combined with `href`, 
 Without `href`, NavLink renders as a `<button>`, useful for menu items that trigger actions instead of navigating.
 
 ```tsx demo
-<Col className="w-64 max-w-full">
+<Col noGap className="w-64 max-w-full">
   <NavLink onClick={() => alert('Profile')}><User size={16} /> Profile</NavLink>
   <NavLink onClick={() => alert('Sign out')}><LogOut size={16} /> Sign out</NavLink>
 </Col>
@@ -128,8 +137,8 @@ A real-world sidebar pattern with icons, active state, dividers, and trailing ba
   <Divider />
   <NavLink href="#"><Home /> Home</NavLink>
   <NavLink href="#" active><FileText /> Documents</NavLink>
-  <NavLink href="#"><Mail /> Messages <Badge xs info>3</Badge></NavLink>
-  <NavLink href="#"><Bell /> Notifications <Badge xs danger>12</Badge></NavLink>
+  <NavLink href="#"><Mail /> Messages <Badge xs info tabularNums>3</Badge></NavLink>
+  <NavLink href="#"><Bell /> Notifications <Badge xs danger tabularNums>12</Badge></NavLink>
   <NavLink href="#"><Star /> Favorites</NavLink>
   <Divider />
   <NavLink href="#"><Users /> Team</NavLink>
@@ -199,10 +208,6 @@ A NavLink with `aria-selected="true"` takes the hover fill, so the highlighted o
 
 In a search box built as a combobox, keyboard focus stays in the input, and `aria-activedescendant` on the input names the selected option's `id`. `MenuItem` takes the same fill for `aria-selected="true"`, but its default `role="menuitem"` has no selected state, so use NavLink for options.
 
-## Keyboard focus
-
-NavLink renders a keyboard focus-visible outline by default so keyboard users can see where they are. Opt out with `noFocusVisible`.
-
 ## Next.js Link integration
 
 Use the `tag` prop to render NavLink as a Next.js `Link` for client-side navigation.
@@ -215,6 +220,59 @@ import { NavLink } from '@vaneui/ui';
   Documentation
 </NavLink>
 ```
+
+## NavLink do and don't
+
+**Do:** mark the current page with `active`. The link gets `aria-current="page"`, so a screen reader says "current page", and it turns semibold on a tint, so it does not rely on color alone.
+
+```tsx demo
+<Col noGap className="w-56 max-w-full">
+  <NavLink href="#">Profile</NavLink>
+  <NavLink href="#" active>Billing</NavLink>
+  <NavLink href="#">Notifications</NavLink>
+</Col>
+```
+
+**Don't:** draw the current item with classes of your own. Sighted readers see it, but a screen reader hears one more ordinary link.
+
+```tsx
+<Col noGap>
+  <NavLink href="/profile">Profile</NavLink>
+  <NavLink href="/billing" className="bg-gray-100 font-semibold">Billing</NavLink>
+</Col>
+```
+
+**Do:** keep each label to one to three words in sentence case: "Billing", "Team members".
+
+**Don't:** write long labels: NavLink cuts its label to one line with an ellipsis, so the end of a long one never shows.
+
+**Do:** keep links neutral and let `indicatorStart` or `indicatorBottom` mark the current one in the accent.
+
+**Don't:** give navigation items a status appearance such as `danger` or `success`: the color promises a status the item does not have (see [Color](/docs/foundations/color#status-needs-a-word-or-an-icon)).
+
+## NavLink keyboard and screen reader support
+
+NavLink renders an `<a>` with `href` and a `<button type="button">` without it, so the browser supplies the role and the keys:
+
+| Key | Action |
+|-----|--------|
+| Tab | Moves to the next NavLink, in the order of the markup |
+| Enter | Follows the link, or activates the button form |
+| Space | Activates the button form |
+
+What VaneUI does for you:
+
+- A focus ring shows on keyboard focus. `noFocusVisible` removes it; keep it unless you draw your own.
+- `active` adds `aria-current="page"` to the link form only, so an action in the button form is not announced as the current page. An `aria-current` you pass wins, such as `"location"` for an entry in a table of contents.
+- A disabled link stays in the tab order with `aria-disabled="true"`, as [Disabled state](#disabled-state) shows. A disabled button form sets the native attribute and leaves the tab order.
+
+What you add:
+
+- A named navigation landmark around the links, so a screen reader can jump to it: `<Col tag="nav" aria-label="Settings" noGap>`.
+- Arrow keys, if you need them. NavLink handles none: Tab is the expected key in a sidebar, but links you give `role="tab"` or `role="option"` need the arrow-key handling of that pattern from your code.
+- Words for a bare count. A trailing Badge is read as part of the name ("Messages 3"), so give the link an `aria-label` that starts with its visible text, such as "Messages, 3 unread".
+
+See [Accessibility](/docs/foundations/accessibility) for the checks every screen needs.
 
 ## Customizing
 

@@ -28,6 +28,15 @@ The items of an Accordion share a generated `name`, so opening one closes the ot
 
 `name` on the Accordion sets the group name yourself, for two Accordions that should share one open item.
 
+## Accordion, Card or SegmentedControl: when to hide content behind a row
+
+Accordion fits content that some readers need and others skip, such as FAQ answers, advanced settings or the details of an order line. The titles stay in view, so the reader scans them and opens only what applies. Reach for another component when the job is different:
+
+- Content every reader needs: show it in a [Card](/docs/layout-components/card) or on the page, since a closed row costs a click and hides the text from a skim.
+- A switch between views of the same data: [SegmentedControl](/docs/form-components/segmented-control).
+- A short hint about one control: [Tooltip](/docs/overlay-components/tooltip).
+- Links to other pages: [NavLink](/docs/basic-components/navlink)s in a `Col` with `tag="nav"`.
+
 ## Several items open with multiple
 
 `multiple` drops the shared name, so every item opens and closes on its own.
@@ -67,7 +76,7 @@ return (
 
 ## Disabled items
 
-`disabled` on an item keeps it closed and out of reach of the pointer and the keyboard.
+`disabled` on an item keeps it closed and out of reach of the keyboard. The row keeps the pointer and shows `not-allowed` (from `@vaneui/ui` 1.15.0), and a click does nothing.
 
 ```tsx demo
 <Accordion>
@@ -153,3 +162,35 @@ The whole row is the toggle, so a button or link inside `title` would trigger bo
   </AccordionItem>
 </Accordion>
 ```
+
+## Accordion do and don't
+
+**Do:** write titles of a few words in sentence case that name what opens, such as "Can I theme it?" or "Shipping".
+
+**Don't:** write Title Case or a full sentence of instructions as the title, because a screen reader reads the whole title each time focus lands on the row ([Writing UI text](/docs/foundations/writing-ui-text#sentence-case-everywhere)).
+
+**Do:** add `multiple` when readers compare items or work through several of them, such as settings groups.
+
+**Don't:** keep one item open at a time there, because opening the next item closes the one the reader was using.
+
+**Do:** keep a required step, a warning or a price in the open page, or open its item with `defaultOpen`.
+
+**Don't:** hide information every reader needs in a closed item, because a reader who skims the titles never opens it.
+
+## Accordion keyboard and screen reader support
+
+Each `AccordionItem` renders a native `<details>` element with a `<summary>` row, so the browser supplies the keyboard behavior and the semantics; the Accordion around the items is a `<div>`.
+
+| Key | Action |
+|-----|--------|
+| Tab, Shift+Tab | Move to the next or previous row, or to a link or control in an open item |
+| Enter, Space | Open or close the focused row |
+
+The arrow keys do not move between rows. A row shows a focus ring from the keyboard and none on a click; the ring reaches 3:1 in light, in dark and on a fill (from `@vaneui/ui` 1.15.0). Screen readers announce the row by its title, with its expanded or collapsed state; the chevron is hidden from them (`aria-hidden`). A `disabled` item gets `aria-disabled="true"` on its row and leaves the Tab order, and neither a click nor a key opens it.
+
+What you add:
+
+- A heading above the Accordion (`SectionTitle` or `Title`). The rows are not headings, so a screen reader's list of headings skips them.
+- Content wrapped in `Text` and other components, with buttons and links in the content, never in `title` (see [Keep controls out of the title](#keep-controls-out-of-the-title)).
+
+See [Accessibility](/docs/foundations/accessibility) for what every screen needs.

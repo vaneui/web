@@ -13,7 +13,7 @@ Compose a table from `Table`, `Thead`, `Tbody`, `Tr`, `Th`, and `Td`. Header cel
 
 ```tsx demo
 <Col overflowXAuto relative>
-  <Table>
+  <Table tabularNums>
     <Thead>
       <Tr>
         <Th scope="col">Service</Th>
@@ -36,6 +36,15 @@ Compose a table from `Table`, `Thead`, `Tbody`, `Tr`, `Th`, and `Td`. Header cel
   </Table>
 </Col>
 ```
+
+## Table, Grid or a divided Col: when data needs columns
+
+A Table is for data the reader compares across rows and down columns, under headers that name each column. A screen reader reads it as a table, with the header of each cell. Reach for another component when the job is different:
+
+- Cards or tiles laid out in columns: [Grid](/docs/layout-components/grid).
+- Label and value pairs for one object, such as a plan summary: a `Col` with `divided` and a `Row` per pair ([Col](/docs/layout-components/col#lines-between-children-with-divided)), which reads more directly than a two-column table.
+- One run of items, one per line: [List](/docs/typography-components/list).
+- The layout of a page or a form: never a Table, because a screen reader announces rows and columns that mean nothing.
 
 ## Sizes
 
@@ -91,7 +100,7 @@ An appearance on `Table` cascades to its rows and cells. `outline` (the default)
 `striped` tints every other body row, which helps the eye follow a wide row across the table. `hoverable` tints the row under the pointer. Both tints are a mix of the row's own text color, so they read on any appearance, in both color schemes, and a row or cell with its own fill keeps it. On a fill, a filled Table or a Table in a filled Card, the rows take the fill's hover and pressed colors instead, the colors of a filled Button. These props need `@vaneui/ui` 1.8.0 or later; the colors on a filled Card need 1.8.4.
 
 ```tsx demo
-<Table striped hoverable>
+<Table striped hoverable tabularNums>
   <Thead><Tr><Th scope="col">Region</Th><Th scope="col" textRight>Latency</Th></Tr></Thead>
   <Tbody>
     <Tr><Td>Europe</Td><Td textRight>24ms</Td></Tr>
@@ -118,10 +127,10 @@ A size on a `Th`, `Td`, or `Tr` overrides the table for that cell or row. Here a
 
 ## Column alignment
 
-Set `textStart` (default from `@vaneui/ui` 1.14.0, the left in left-to-right pages), `textCenter`, or `textRight` per cell. Right-align numeric columns so the digits line up.
+Set `textStart` (default from `@vaneui/ui` 1.14.0, the left in left-to-right pages), `textCenter`, or `textRight` per cell. Right-align numeric columns and give the Table `tabularNums`, so the digits line up by place value.
 
 ```tsx demo
-<Table>
+<Table tabularNums>
   <Thead>
     <Tr>
       <Th scope="col">Plan</Th>
@@ -140,7 +149,7 @@ Set `textStart` (default from `@vaneui/ui` 1.14.0, the left in left-to-right pag
 A `Text` inside a right-aligned cell is its own fit-width box, so give it `wFull textRight` to line up with the column.
 
 ```tsx demo
-<Table>
+<Table tabularNums>
   <Tbody>
     <Tr><Td>Trail Runner 2</Td><Td textRight><Text wFull textRight>$89.00</Text></Td></Tr>
     <Tr><Td>Merino socks (3 pairs)</Td><Td textRight><Text wFull textRight>$48.00</Text></Td></Tr>
@@ -156,7 +165,7 @@ Cells sit at the top of their row (`alignTop`, the default). A row with an avata
 
 ```tsx demo
 <Col overflowXAuto relative>
-  <Table alignMiddle>
+  <Table alignMiddle tabularNums>
     <Thead>
       <Tr><Th scope="col">Customer</Th><Th scope="col">Plan</Th><Th scope="col" textRight>Seats</Th></Tr>
     </Thead>
@@ -216,7 +225,7 @@ A single cell can override the table: `<Td alignBottom>` sits at the bottom edge
 Add a `Tfoot` for totals or summary rows. Header cells (`Th`) carry the medium-weight treatment, so they read well for a total.
 
 ```tsx demo
-<Table>
+<Table tabularNums>
   <Thead>
     <Tr><Th scope="col">Item</Th><Th scope="col" textRight>Amount</Th></Tr>
   </Thead>
@@ -235,7 +244,7 @@ Add a `Tfoot` for totals or summary rows. Header cells (`Th`) carry the medium-w
 `Caption` renders a `<caption>` element that titles the table for screen readers. Its text follows the table size and accepts its own size to override.
 
 ```tsx demo
-<Table>
+<Table tabularNums>
   <Caption>Monthly active users by region</Caption>
   <Thead>
     <Tr><Th scope="col">Region</Th><Th scope="col" textRight>Users</Th></Tr>
@@ -297,7 +306,7 @@ Cells accept any VaneUI component. Drop a `Badge` into a status column.
 Cells render in the sans font (`fontSans`, the default), whatever font the page around them uses. Pass `fontMono` for machine output such as ids and hashes, or `fontSerif` / `fontHeading`.
 
 ```tsx demo
-<Table fontMono>
+<Table fontMono tabularNums>
   <Thead><Tr><Th scope="col">Commit</Th><Th scope="col">Message</Th></Tr></Thead>
   <Tbody>
     <Tr><Td>6aba224</Td><Td>fix: make components consistent</Td></Tr>
@@ -312,12 +321,43 @@ A table never shrinks below its content. Wrap a wide one in `<Col overflowXAuto 
 
 ```tsx demo
 <Col overflowXAuto relative>
-  <Table>
+  <Table tabularNums>
     <Thead><Tr><Th scope="col">Service</Th><Th scope="col">Region</Th><Th scope="col">Owner</Th><Th scope="col" textRight>p95 latency</Th></Tr></Thead>
     <Tbody><Tr><Td>api-gateway</Td><Td>europe-west</Td><Td>platform-team</Td><Td textRight>42ms</Td></Tr></Tbody>
   </Table>
 </Col>
 ```
+
+## Table do and don't
+
+**Do:** give the Table `tabularNums`, and `textRight` to number columns and their headers.
+
+**Don't:** leave amounts in proportional digits or aligned to the left, because the place values stop lining up and the column is hard to scan ([Principles](/docs/foundations/principles#numbers-line-up)).
+
+**Do:** name the table with a `Caption` or a heading right above it.
+
+**Don't:** leave a table unnamed, because a screen reader user who moves from table to table hears only its size.
+
+**Do:** use `Th` with `scope="col"` for column headers and `scope="row"` for a row header, such as a total.
+
+**Don't:** style a `Td` bold to look like a header, because a screen reader does not read it with the cells it labels.
+
+**Do:** put a word in a status column ("Healthy", "Down"), with the color in support.
+
+**Don't:** show a status by a colored dot alone, because readers who do not see the color get nothing ([Color](/docs/foundations/color#status-needs-a-word-or-an-icon)).
+
+## Table keyboard and screen reader support
+
+Table renders the native elements: `<table>`, `<caption>`, `<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th>` and `<td>`. Screen readers offer their table commands on it: they announce how many rows and columns it has and read the header with each cell as the reader moves. Table takes no focus and handles no keys: Tab moves through the links and controls in the cells, row by row. It is not an interactive data grid, so the arrow keys do not move from cell to cell.
+
+What you add:
+
+- `scope` on every `Th`. Th sets none: `scope="col"` for column headers, `scope="row"` for row headers.
+- A `Caption`, or `aria-labelledby` pointing at the heading above the table.
+- A scroll box that a keyboard can scroll: when a wide table in `<Col overflowXAuto relative>` holds no link or control, give the Col `tabIndex={0}`, `role="region"` and an `aria-label`.
+- For sorting and row links, the patterns in the [questions below](#can-a-table-sort-or-paginate-its-rows).
+
+See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
 
 ## Customizing
 
@@ -325,7 +365,7 @@ Set table defaults with `ThemeProvider`'s `themeDefaults`. The `table` node has 
 
 ```tsx demo
 <ThemeProvider themeDefaults={{
-  table: { main: { sm: true } },
+  table: { main: { xs: true } },
 }}>
   <Table>
     <Thead><Tr><Th scope="col">Compact by default</Th></Tr></Thead>

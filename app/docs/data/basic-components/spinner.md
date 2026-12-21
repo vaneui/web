@@ -5,7 +5,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/spinner/
 since: 1.1.0
 ---
 
-Spinner stands in for content that is not there yet, while data loads or a job runs. It renders an inline-block `<span>` and takes no padding, border or shape props. For a button waiting on its own action, set `loading` on [Button](/docs/basic-components/button) instead of placing a Spinner inside it by hand. For a full-screen loading state, place the Spinner on an [Overlay](/docs/overlay-components/overlay).
+Spinner stands in for content that is not there yet, while data loads or a job runs. It renders an inline-block `<span>` and takes no padding, border or shape props.
 
 ## Basic usage
 
@@ -15,7 +15,16 @@ Spinner indicates that something is in progress. Give it an `aria-label` so the 
 <Spinner aria-label="Loading"/>
 ```
 
-It renders `role="status"`, so assistive technology announces the label when the spinner appears.
+It renders `role="status"` with the `aria-label` as its name. [Spinner keyboard and screen reader support](#spinner-keyboard-and-screen-reader-support) explains when a screen reader reads it.
+
+## Spinner, Progress or skeleton: picking a loading cue
+
+Spinner is for a short wait of unknown length in a small space: a panel that refreshes, a list that loads its next page, a check that runs as the user types. Other waits have a better cue:
+
+- **The total is known**, such as an upload or an import of 8 files: [Progress](/docs/basic-components/progress), which shows how far the work has gone.
+- **The layout of the content is known**, such as a profile card or a table: the `skeleton` prop ([Skeleton](/docs/basic-components/skeleton)), so the page does not jump when the data arrives.
+- **A button waits on its own action:** `loading` on [Button](/docs/basic-components/button), which keeps the button's size and name and blocks a second click.
+- **The whole screen waits:** a Spinner on an [Overlay](/docs/overlay-components/overlay).
 
 ## Sizes
 
@@ -99,3 +108,35 @@ Because the ring is sized in em, it matches the surrounding text without any man
   <Text sm secondary>Checking availability…</Text>
 </Row>
 ```
+
+## Spinner do and don't
+
+**Do:** name the work in `aria-label`, such as "Loading invoices" or "Saving draft", because the label is all a screen reader gets.
+
+**Don't:** label every Spinner on a screen "Loading", because the reader cannot tell them apart.
+
+**Do:** set `loading` on the Button that started the work.
+
+```tsx demo
+<Button filled loading>Save changes</Button>
+```
+
+**Don't:** put a Spinner inside the Button by hand, because the button stays clickable and grows when the Spinner appears.
+
+```tsx
+<Button filled><Spinner sm aria-label="Saving"/> Save changes</Button>
+```
+
+**Do:** add a line of text when the wait can last more than a moment, as "Checking availability…" does above.
+
+**Don't:** leave a Spinner alone in a large empty area, because nothing tells the reader what is loading or whether it stalled.
+
+## Spinner keyboard and screen reader support
+
+Spinner renders a `<span role="status">` with no text of its own. It takes no focus and handles no keys.
+
+- **Name:** the `aria-label` is the status's name. Without it, a screen reader that reaches the Spinner finds a status with nothing to read.
+- **Announcement:** a live region announces changes to its text, and a Spinner has none, so a screen reader may say nothing when one appears. For a wait the user must hear about, keep a `role="status"` text on the page and change its words, as on the [Skeleton](/docs/basic-components/skeleton#skeleton-keyboard-and-screen-reader-support) page.
+- **In a Button:** with `loading`, the Button renders the Spinner with no role and hidden from assistive technology, and sets `aria-busy="true"` and `disabled` on itself, so the button keeps its own label as its name.
+
+See [Accessibility](/docs/foundations/accessibility).

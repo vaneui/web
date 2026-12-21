@@ -8,7 +8,7 @@ The examples on this page show the JSX only. Every component in them is a named 
 
 ### Size props
 
-Components support five sizes:
+Components support five sizes, and a size prop scales padding, gap and radius together (see [Spacing and layout](/docs/foundations/spacing-and-layout)):
 
 ```tsx demo
 <Stack>
@@ -24,7 +24,7 @@ Components support five sizes:
 
 ### Appearance props
 
-Control visual appearance with semantic props:
+Control visual appearance with semantic props. What each appearance is for is on the [Color](/docs/foundations/color) page:
 
 ```tsx demo
 <Row flexWrap>

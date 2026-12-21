@@ -5,11 +5,11 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/badge/Ba
 since: 0.9.0
 ---
 
-Badge adds a short label, such as an unread count, "Live" or "Pro", next to a title or inside a [NavLink](/docs/basic-components/navlink). It renders a `<span>` whose text stays on one line, and switches to `<a>` when `href` is set. For a tag or filter token, use a [Chip](/docs/basic-components/chip), and when clicking the label should run an action, use a [Button](/docs/basic-components/button).
+Badge adds a short label, such as an unread count, "Live" or "Pro", next to a title or inside a [NavLink](/docs/basic-components/navlink). It renders a `<span>` whose text stays on one line, and switches to `<a>` when `href` is set.
 
 ## Basic usage
 
-Badge highlights a short piece of information such as a count or status, and each `appearance` prop maps to a semantic color from the active theme. Badge defaults to `sm`, `secondary`, `outline`, `pill`, and `fontMedium` in normal case. A `secondary` outline Badge is ink text on a gray fill with no ring, and a status outline Badge is a tint with its text. Add `uppercase` for a status-chip look.
+Badge highlights a short piece of information such as a count or status, and each `appearance` prop maps to a semantic color from the active theme. Badge defaults to `sm`, `secondary`, `outline`, `pill`, and `fontMedium` in normal case. A `secondary` outline Badge is ink text on a gray fill with no ring, and a status outline Badge is a tint with its text.
 
 ```tsx demo
 <Row flexWrap>
@@ -24,6 +24,15 @@ Badge highlights a short piece of information such as a count or status, and eac
   <Badge inheritAppearance>inheritAppearance</Badge>
 </Row>
 ```
+
+## When a Badge fits and when a Chip does
+
+Use Badge for a short status or count that the reader reads and does not act on: "Paid", "Past due", "Beta", "12". Choose another component when:
+
+- The token is one of a set of values the reader scans or filters by, such as the tags on an article: use a [Chip](/docs/basic-components/chip).
+- A click on it runs an action: use a [Button](/docs/basic-components/button), or a [clickable Chip](/docs/basic-components/chip#clickable-chips).
+- The message needs a sentence, or asks the reader to act: use an [Alert](/docs/basic-components/alert).
+- The words are a match or a change inside running text: use [Mark](/docs/basic-components/mark).
 
 ## Sizes
 
@@ -90,15 +99,13 @@ Badges support different font weights.
 
 ## Status dot
 
-`dot` draws a small dot before the text, in the text color, for a status such as online, away or failing. With no text, the badge itself becomes the dot: an outline or ghost dot takes the text color and a filled one keeps its fill. Give a dot without text an `aria-label`, and it gets `role="img"`, so a screen reader reads the status. `dot` needs `@vaneui/ui` 1.8.0 or later.
+`dot` draws a small dot before the text, in the text color, for a status such as online, away or failing. With no text, the badge itself becomes the dot: an outline or ghost dot takes the text color and a filled one keeps its fill. A dot without text gets `role="img"` when you give it an `aria-label`, so a screen reader reads the status, but on screen it still shows the status by color alone. Keep the word with the dot, as below. `dot` needs `@vaneui/ui` 1.8.0 or later.
 
 ```tsx demo
 <Row flexWrap>
   <Badge success dot>Online</Badge>
   <Badge warning dot>Away</Badge>
   <Badge danger filled dot>Failing</Badge>
-  <Badge success dot aria-label="Online"/>
-  <Badge danger filled dot aria-label="Failing"/>
 </Row>
 ```
 
@@ -139,13 +146,51 @@ Badges work well as status indicators inside cards and other layout components.
 </Card>
 ```
 
+## Badge do and don't
+
+**Do:** write one or two words in sentence case, and use the same word for the same state on every screen: "Past due" everywhere, not "Late" on one page.
+
+**Don't:** set a status in capitals with `uppercase`, or write a sentence in a Badge. Capitals are slower to read, and a Badge keeps its text on one line, so a long label pushes past a narrow column.
+
+**Do:** keep the neutral default for a label that is not a status, such as "Beta" or "Pro", and save `success`, `warning`, `danger` and `info` for a real status.
+
+```tsx demo
+<Row>
+  <Title>Usage reports</Title>
+  <Badge>Beta</Badge>
+</Row>
+```
+
+**Don't:** color a label that has no status. A red "Beta" reads as an error.
+
+```tsx
+<Row>
+  <Title>Usage reports</Title>
+  <Badge danger filled>Beta</Badge>
+</Row>
+```
+
+**Do:** pair a status color with its word: `<Badge danger dot>Overdue</Badge>`.
+
+**Don't:** show a dot alone (`<Badge danger dot aria-label="Overdue" />`): the label names it for a screen reader, but a sighted reader still gets the status from its color alone (see [Color](/docs/foundations/color#status-needs-a-word-or-an-icon)).
+
+## Badge keyboard and screen reader support
+
+Badge renders a `<span>`, which has no role, takes no focus and handles no keys. A screen reader reads its text as part of the line around it and says nothing about its color, so the word carries the status.
+
+- The `dot` is drawn in CSS and is not read. A dot-only Badge with an `aria-label` or `aria-labelledby` gets `role="img"`; without one it says nothing.
+- With `href`, Badge renders an `<a>`: Tab reaches it, Enter follows it, and a focus ring shows on keyboard focus. At the default `sm` it is 20px tall, under the 24px target size, so keep space around it or use `md`.
+- With only `onClick`, it stays a `<span>` that the keyboard cannot reach, as [Can I make a Badge clickable?](#can-i-make-a-badge-clickable) explains.
+
+What you add: the status word; an `aria-label` on a dot-only Badge; and an announcement when a Badge changes while the reader is on the screen, such as a deploy that turns from "Building" to "Live". A Badge is not a live region, so say the change in a `polite` [Alert](/docs/basic-components/alert). The checklist for every component is on the [Accessibility](/docs/foundations/accessibility#accessibility-checklist-by-component) page.
+
 ## Customizing
 
 Set app-wide Badge defaults with `ThemeProvider`'s `themeDefaults`:
 
 ```tsx demo
 <ThemeProvider themeDefaults={{
-  badge: { success: true, uppercase: true },
+  badge: { success: true, filled: true },
 }}>
   <Badge>Live</Badge>
 </ThemeProvider>

@@ -19,6 +19,15 @@ Stack holds a group of items and keeps them clear of its own edges: unlike [Col]
 </Stack>
 ```
 
+## Stack, Card or Col: choosing a padded group
+
+Stack is a padded group with no border or background of its own: the outer column of a form, a sidebar or a panel that sits on the page. Reach for another component when the job is different:
+
+- A group inside a surface that already pads, such as a Card or a Section: [Col](/docs/layout-components/col), so the insets do not add up.
+- A group that reads as one object, with a border and rounded corners: [Card](/docs/layout-components/card).
+- One line of items that should not wrap: [Row](/docs/layout-components/row).
+- Tiles of equal width: [Grid](/docs/layout-components/grid).
+
 ## Stack vs Col
 
 `Stack` and `Col` are both vertical flex columns. The difference is opinion:
@@ -32,14 +41,14 @@ Use `Stack` when the column owns its own breathing room. Use `Col` when an outer
 <Row itemsStart>
   <Col flex1>
     <Text fontSemibold>Stack (padded by default)</Text>
-    <Stack className="border-2 border-dashed border-gray-300">
+    <Stack border>
       <Card xs>Item 1</Card>
       <Card xs>Item 2</Card>
     </Stack>
   </Col>
   <Col flex1>
     <Text fontSemibold>Col (no padding)</Text>
-    <Col className="border-2 border-dashed border-gray-300">
+    <Col border>
       <Card xs>Item 1</Card>
       <Card xs>Item 2</Card>
     </Col>
@@ -55,14 +64,14 @@ Use `row` for horizontal layout. Default is `column` (vertical).
 <Row itemsStart>
   <Col flex1>
     <Text fontSemibold>column (default)</Text>
-    <Stack className="border-2 border-dashed border-gray-300">
+    <Stack border>
       <Card xs>Item 1</Card>
       <Card xs>Item 2</Card>
     </Stack>
   </Col>
   <Col flex1>
     <Text fontSemibold>row</Text>
-    <Stack row className="border-2 border-dashed border-gray-300">
+    <Stack row border>
       <Card xs>Item 1</Card>
       <Card xs>Item 2</Card>
     </Stack>
@@ -76,27 +85,27 @@ Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to scale gap and padding together,
 
 ```tsx demo
 <Row sm itemsStart flexWrap>
-  <Stack xs className="border-2 border-dashed border-gray-300">
+  <Stack xs border>
     <Text fontSemibold>xs</Text>
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
   </Stack>
-  <Stack sm className="border-2 border-dashed border-gray-300">
+  <Stack sm border>
     <Text fontSemibold>sm</Text>
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
   </Stack>
-  <Stack className="border-2 border-dashed border-gray-300">
+  <Stack border>
     <Text fontSemibold>md (default)</Text>
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
   </Stack>
-  <Stack lg className="border-2 border-dashed border-gray-300">
+  <Stack lg border>
     <Text fontSemibold>lg</Text>
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
   </Stack>
-  <Stack xl className="border-2 border-dashed border-gray-300">
+  <Stack xl border>
     <Text fontSemibold>xl</Text>
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
@@ -143,22 +152,22 @@ Stack has no `items` default, so children stretch to fill the width. Override wi
 
 ```tsx demo
 <Row itemsStart flexWrap>
-  <Stack flex1 className="min-w-32 border-2 border-dashed border-gray-300">
+  <Stack flex1 border className="min-w-32">
     <Text fontSemibold>default (stretch)</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack itemsStart flex1 className="min-w-32 border-2 border-dashed border-gray-300">
+  <Stack itemsStart flex1 border className="min-w-32">
     <Text fontSemibold>itemsStart</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack itemsCenter flex1 className="min-w-32 border-2 border-dashed border-gray-300">
+  <Stack itemsCenter flex1 border className="min-w-32">
     <Text fontSemibold>itemsCenter</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack itemsEnd flex1 className="min-w-32 border-2 border-dashed border-gray-300">
+  <Stack itemsEnd flex1 border className="min-w-32">
     <Text fontSemibold>itemsEnd</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
@@ -172,32 +181,32 @@ Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`
 
 ```tsx demo
 <Row itemsStart flexWrap>
-  <Stack justifyStart flexNoWrap flex1 className="min-w-44 h-56 border-2 border-dashed border-gray-300">
+  <Stack justifyStart flexNoWrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyStart</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack justifyCenter flexNoWrap flex1 className="min-w-44 h-56 border-2 border-dashed border-gray-300">
+  <Stack justifyCenter flexNoWrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyCenter</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack justifyEnd flexNoWrap flex1 className="min-w-44 h-56 border-2 border-dashed border-gray-300">
+  <Stack justifyEnd flexNoWrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyEnd</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack justifyBetween flexNoWrap flex1 className="min-w-44 h-56 border-2 border-dashed border-gray-300">
+  <Stack justifyBetween flexNoWrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyBetween</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack justifyAround flexNoWrap flex1 className="min-w-44 h-56 border-2 border-dashed border-gray-300">
+  <Stack justifyAround flexNoWrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyAround</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack justifyEvenly flexNoWrap flex1 className="min-w-44 h-56 border-2 border-dashed border-gray-300">
+  <Stack justifyEvenly flexNoWrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyEvenly</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
@@ -212,7 +221,7 @@ Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`
 ```tsx demo
 <Col>
   <Text fontSemibold>flexWrap (default): items wrap when they overflow</Text>
-  <Stack row className="max-w-xs border-2 border-dashed border-gray-300">
+  <Stack row border className="max-w-xs">
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
     <Card xs>Item 3</Card>
@@ -220,7 +229,7 @@ Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`
     <Card xs>Item 5</Card>
   </Stack>
   <Text fontSemibold>flexNoWrap: items shrink to fit one line</Text>
-  <Stack row flexNoWrap overflowXAuto tabIndex={0} role="region" aria-label="Items on one line" className="max-w-xs border-2 border-dashed border-gray-300">
+  <Stack row flexNoWrap overflowXAuto tabIndex={0} role="region" aria-label="Items on one line" border className="max-w-xs">
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
     <Card xs>Item 3</Card>
@@ -237,11 +246,11 @@ Use `filled` or `outline` with appearance props for styled containers. Stack def
 ```tsx demo
 <Row itemsStart flexWrap>
   <Stack filled primary rounded flex1 className="min-w-40">
-    <Card sm>Filled Primary</Card>
+    <Card sm>Filled primary</Card>
     <Card sm>Item 2</Card>
   </Stack>
   <Stack border success rounded flex1 className="min-w-40">
-    <Card sm success>Outline Success</Card>
+    <Card sm success>Outline success</Card>
     <Card sm success>Item 2</Card>
   </Stack>
 </Row>
@@ -253,16 +262,16 @@ Use `textLeft`, `textCenter`, `textRight`, or `textJustify` to control text alig
 
 ```tsx demo
 <Row itemsStart flexWrap>
-  <Stack textLeft flex1 className="min-w-40 border-2 border-dashed border-gray-300">
-    <Text fontSemibold>Left Aligned</Text>
+  <Stack textLeft flex1 border className="min-w-40">
+    <Text fontSemibold>Left aligned</Text>
     <Text>Content aligned to the left.</Text>
   </Stack>
-  <Stack textCenter flex1 className="min-w-40 border-2 border-dashed border-gray-300">
-    <Text fontSemibold>Center Aligned</Text>
+  <Stack textCenter flex1 border className="min-w-40">
+    <Text fontSemibold>Center aligned</Text>
     <Text>Content centered within the stack.</Text>
   </Stack>
-  <Stack textRight flex1 className="min-w-40 border-2 border-dashed border-gray-300">
-    <Text fontSemibold>Right Aligned</Text>
+  <Stack textRight flex1 border className="min-w-40">
+    <Text fontSemibold>Right aligned</Text>
     <Text>Content aligned to the right.</Text>
   </Stack>
 </Row>
@@ -373,6 +382,32 @@ import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
   <Text>Item 8</Text>
 </Stack>
 ```
+
+## Stack do and don't
+
+**Do:** use one Stack as the outer padded group and Cols inside it.
+
+**Don't:** nest a Stack in a Stack or in a Card, because each level adds its padding and the content drifts away from the edge ([Spacing and layout](/docs/foundations/spacing-and-layout#one-inset-per-surface)).
+
+**Do:** give every field in a Stack form a visible label through `Label` or `Field`, as in the [form example](#as-a-form-container).
+
+**Don't:** use a placeholder as the only label, because it disappears as the user types ([Writing UI text](/docs/foundations/writing-ui-text#labels-help-text-and-placeholders)).
+
+**Do:** add `flexNoWrap` to a Stack with a fixed height, a scroll box or `divided` lines.
+
+**Don't:** keep the default wrap there, because the items that do not fit move into a second column, and `divided` draws a line at the start of each new one.
+
+## Stack keyboard and screen reader support
+
+Stack renders a `<div>` with no role and handles no keys: Tab moves through the links and controls inside it in markup order. With `href`, the Stack renders an `<a>`: Tab reaches it, Enter follows it, a focus ring shows from the keyboard, and a screen reader reads all the text inside as the link's name, so keep a link Stack to a title and a line (see [As Link](#as-link)).
+
+What you add:
+
+- `tag="form"` on a Stack that holds a form, so Enter in a field submits it, with `type="button"` on every Button that does not submit: a `Button` sets no `type`, so in a form it submits.
+- `tabIndex={0}`, `role="region"` and an `aria-label` on a Stack that scrolls with nothing focusable inside, as under [Scroll shadow and edge fade](#scroll-shadow-and-edge-fade).
+- Markup in reading order: `row` with `tabletStack` keeps the order of the children.
+
+See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
 
 ## Frequently asked questions
 

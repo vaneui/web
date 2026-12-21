@@ -90,6 +90,76 @@ export const docsSectionsMeta: DocSectionMeta[] = [
     ]
   },
   {
+    name: 'Foundations',
+    slug: 'foundations',
+    description: 'The design rules behind VaneUI components: principles, color, typography, spacing, shape, elevation, motion, accessibility and UI text.',
+    pages: [
+      {
+        slug: 'principles',
+        name: 'Design Principles',
+        seoTitle: 'Design Principles for React Interfaces | VaneUI',
+        description: 'Eight rules VaneUI components follow and your screens should too: one focal point, hierarchy by weight, color for meaning, size props and flat surfaces.',
+        mdPath: 'principles.md',
+      },
+      {
+        slug: 'color',
+        name: 'Color',
+        seoTitle: 'Color System: Grays, Accent and Status Colors | VaneUI',
+        description: 'The VaneUI color system: neutral grays, one accent for state, status colors with a word, contrast in light and dark, and the tokens behind each role.',
+        mdPath: 'color.md',
+      },
+      {
+        slug: 'typography',
+        name: 'Typography',
+        seoTitle: 'Type Scale and Font Weights for React UI | VaneUI',
+        description: 'The VaneUI type scale: text and heading sizes by component, three weights, line heights, heading order, numbers in columns and long text in narrow boxes.',
+        mdPath: 'typography.md',
+      },
+      {
+        slug: 'spacing-and-layout',
+        name: 'Spacing and Layout',
+        seoTitle: 'Spacing Scale and Layout Rules for React UI | VaneUI',
+        description: 'The VaneUI spacing scale: size props that set padding and gap together, gaps inside Cards, desktop-first breakpoints, grids and density.',
+        mdPath: 'spacing-and-layout.md',
+      },
+      {
+        slug: 'shape',
+        name: 'Shape',
+        seoTitle: 'Border Radius and Corner Shapes: Squircle, Pill | VaneUI',
+        description: 'Border radius in VaneUI: squircle by default, pill for status and people, sharp for page structure, radius that scales with size, and nested corners.',
+        mdPath: 'shape.md',
+      },
+      {
+        slug: 'elevation',
+        name: 'Elevation',
+        seoTitle: 'Box Shadow, Elevation and Z-Index in React UI | VaneUI',
+        description: 'How VaneUI shows depth: flat surfaces in the page, box shadow only for what floats, raised surfaces in dark mode, the top layer and z-index tokens.',
+        mdPath: 'elevation.md',
+      },
+      {
+        slug: 'motion',
+        name: 'Motion',
+        seoTitle: 'Reduced Motion and Transitions in React UI | VaneUI',
+        description: 'How VaneUI components move: one 200ms ease-out transition, what animates and why, reduced motion, and the rules for adding your own animation.',
+        mdPath: 'motion.md',
+      },
+      {
+        slug: 'accessibility',
+        name: 'Accessibility',
+        seoTitle: 'Accessibility Checklist for React UI | VaneUI',
+        description: 'Accessibility in VaneUI: what components handle (focus, contrast, keyboard, reduced motion) and the checklist of names and labels each screen still needs.',
+        mdPath: 'accessibility.md',
+      },
+      {
+        slug: 'writing-ui-text',
+        name: 'Writing UI Text',
+        seoTitle: 'UX Writing for UI Text: Buttons, Labels, Errors | VaneUI',
+        description: 'UX writing rules for interface text built with VaneUI: sentence case, verbs on buttons, labels and help text, error messages, empty states and links.',
+        mdPath: 'writing-ui-text.md',
+      },
+    ]
+  },
+  {
     name: 'Basic Components',
     slug: 'basic-components',
     description: 'A collection of fundamental and interactive components for building user interfaces.',

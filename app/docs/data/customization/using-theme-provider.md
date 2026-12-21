@@ -186,19 +186,29 @@ function CustomComponent() {
 VaneUI uses CSS variables for colors. Override them globally or for specific sections:
 
 ```css
-/* Global color override */
+/* Global color override, after the VaneUI stylesheet */
 :root {
-  --color-text-primary: #8b5cf6;
-  --color-bg-primary: #f3e8ff;
+  --color-text-primary: #6d28d9;
+  --color-bg-primary: #f5f3ff;
   --color-border-primary: #c4b5fd;
 }
 
-/* Scoped color override */
+/* The same colors as pairs, for pages and subtrees with data-theme */
+:root[data-theme],
+[data-theme]:not(:root) {
+  --color-text-primary: light-dark(#6d28d9, #c4b5fd);
+  --color-bg-primary: light-dark(#f5f3ff, #2e1065);
+  --color-border-primary: light-dark(#c4b5fd, #6d28d9);
+}
+
+/* Scoped color override, as pairs so it switches with the scheme */
 .marketing-section {
-  --color-text-info: #6366f1;
-  --color-bg-info: #eef2ff;
+  --color-text-info: light-dark(#4f46e5, #c7d2fe);
+  --color-bg-info: light-dark(#eef2ff, #1e1b4b);
 }
 ```
+
+A scoped value needs a `light-dark()` pair to switch with the color scheme, and `light-dark()` needs `color-scheme`, which the `data-theme` attribute sets. A page without `data-theme` takes the light side. Components that tint under the pointer paint `--color-bg-hover-info` and `--color-bg-active-info` (a light outline `Button` rests on the hover token), which keep the library's values unless you set them too.
 
 ```tsx
 function App() {

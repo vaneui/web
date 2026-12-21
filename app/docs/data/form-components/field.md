@@ -17,6 +17,14 @@ Field wires a control to its label, help text and error message. It generates on
 </Field>
 ```
 
+## Field, Label or Alert: where a field's text goes
+
+Field is for one control with a label and help text, an error message or both, and for a group of radios or segments that needs one name. For other cases, use another component:
+
+- A control that needs a visible name and nothing else: [Label](/docs/form-components/label).
+- Several controls under one question, such as a set of checkboxes: a [Label](/docs/form-components/label#how-do-i-label-a-group-of-checkboxes) around each Checkbox and a `<fieldset>` with a `<legend>` around the set, since a Field publishes one id for one control.
+- A message about the whole form, such as a failed save: an [Alert](/docs/basic-components/alert) above the form, with `invalid` on the Fields it concerns.
+
 ## Rendering the control
 
 Field can render the control itself instead of wrapping one passed as a child. Pass `type` (a control kind such as `select`, or a native input type such as `email` or `date`) or one of six booleans: `textInput`, `textarea`, `select`, `checkbox`, `switch`, `radiogroup`. Naming none of them keeps the children mode above unchanged.
@@ -234,6 +242,44 @@ If the control already carries an `id`, Field adopts it rather than generating o
   <Input id="coupon" defaultValue="LAUNCH25"/>
 </Field>
 ```
+
+## Field do and don't
+
+**Do:** put a rule the user must follow in `description`, before they type ("At least 12 characters"), so they do not learn it from an error.
+
+**Don't:** keep the rule back until the error message, which makes the user fail once to find it.
+
+**Do:** write an error that says how to fix the value, reusing the label's words, and show it after the user leaves the field or submits.
+
+```tsx demo
+<Field label="Email" error="Enter an email address like name@company.com.">
+  <Input type="email" defaultValue="maya.okafor"/>
+</Field>
+```
+
+**Don't:** write "Invalid input" or blame the user, or show the error while they are still typing the first characters.
+
+```tsx
+<Field label="Email" error="Invalid input">
+  <Input type="email" defaultValue="maya.okafor"/>
+</Field>
+```
+
+**Do:** keep help text to one short sentence that adds what the label does not say.
+
+**Don't:** repeat the label in the help text ("Email: your email"), which a screen reader then reads twice.
+
+## Field keyboard and screen reader support
+
+Field renders a `<div>` with a `<label>`, the control, and `<p>` elements for the help text and the error. It takes no focus and handles no keys; the control inside keeps its own.
+
+What Field does for you:
+
+- It points the label at the control with `htmlFor`, or names a RadioGroup or SegmentedControl with `aria-labelledby`, since a group is not a labelable element.
+- It links the help text and the error to the control with `aria-describedby`, in that order, so a screen reader reads the label, the control, then both messages.
+- An `error` or `invalid` sets `aria-invalid="true"` on the control, and `disabled`, `required` and `readOnly` reach it.
+
+The error is not a live region, so a screen reader reads it when focus is on the control: after a failed submit, move focus to the first invalid control, as [Why isn't the error message read out when it appears?](#why-isn-t-the-error-message-read-out-when-it-appears) shows. What you add: a `label` on every Field, and `useFieldControlProps` on a control VaneUI does not ship. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
 
 ## Frequently asked questions
 

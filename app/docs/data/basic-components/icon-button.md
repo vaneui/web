@@ -5,7 +5,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/iconButt
 since: 0.9.0
 ---
 
-IconButton is for a toolbar action or a dismiss control that has no room for a text label. It renders a `<button>` with the same `sm` default size as [Button](/docs/basic-components/button), so it lines up with a Button placed beside it. When the action needs visible text, use Button; for a glyph that does nothing on click, use [Icon](/docs/basic-components/icon). Like Button, IconButton sets no `type`, so inside a `<form>` it submits the form unless it has `type="button"` (see [Forms](/docs/form-components/forms)).
+IconButton is for a toolbar action or a dismiss control that has no room for a text label. It renders a `<button>` with the same `sm` default size as [Button](/docs/basic-components/button), so it lines up with a Button placed beside it. Like Button, IconButton sets no `type`, so inside a `<form>` it submits the form unless it has `type="button"` (see [Forms](/docs/form-components/forms)).
 
 ## Basic usage
 
@@ -22,17 +22,13 @@ Drop an icon directly inside the `IconButton`. Each `appearance` prop maps to a 
 </Row>
 ```
 
-## Accessibility
+## When an IconButton fits and when a Button with text does
 
-An icon-only button has no visible text, so assistive technology has nothing to announce. Give every `IconButton` an accessible name with `aria-label`. A development build logs a console warning for an IconButton that has no `aria-label`, `aria-labelledby` or `title`.
+Use IconButton for an action whose icon readers know without a label: close, search, menu, more actions, and the edit and delete actions repeated on every row of a table. Choose another component when:
 
-```tsx demo
-<Row flexWrap>
-  <IconButton aria-label="Add to favorites"><Star /></IconButton>
-  <IconButton secondary aria-label="Like"><Heart /></IconButton>
-  <IconButton danger aria-label="Delete"><Trash2 /></IconButton>
-</Row>
-```
+- The icon is not one readers know (an arrow, a bolt, a glyph of your own), or the action is the main one of its region: use a [Button](/docs/basic-components/button) with text, and keep the icon beside the text if it helps.
+- The icon only illustrates and does nothing on click: use [Icon](/docs/basic-components/icon).
+- The icon opens a list of actions: make the IconButton the trigger of a [Menu](/docs/overlay-components/menu), which gives it `aria-haspopup` and `aria-expanded`.
 
 ## Sizes
 
@@ -122,7 +118,7 @@ Pass `href` to render the IconButton as an `<a>` for navigation. Use `disabled` 
   >
     <ExternalLink />
   </IconButton>
-  <IconButton filled success href="#" aria-label="Open link">
+  <IconButton filled success href="#" aria-label="Open the changelog">
     <ExternalLink />
   </IconButton>
   <IconButton disabled aria-label="Favorite"><Star /></IconButton>
@@ -165,6 +161,37 @@ return (
   </IconButton>
 );
 ```
+
+## IconButton do and don't
+
+**Do:** name the action, and its object when a row has several: `aria-label="Delete invoice"`. A screen reader reads only the label, so it must say what a click does, in sentence case like a visible label.
+
+**Don't:** name the icon (`aria-label="Trash"`) or leave the label out. The reader hears "Trash, button" with no hint of the outcome, or only "button".
+
+**Do:** keep the `aria-label` and add a [Tooltip](/docs/overlay-components/tooltip) with the same words for sighted readers, since it shows on hover and on keyboard focus.
+
+**Don't:** rely on `title` alone. It counts as a name, but the browser shows it only after a pause on hover, never on keyboard focus or a tap.
+
+## IconButton keyboard and screen reader support
+
+IconButton renders a native `<button>`, or an `<a>` with `href`, so the browser supplies the role and the keys: Enter and Space activate the button, and Enter follows the link. A focus ring shows on keyboard focus, and `disabled` and `loading` behave as on [Button](/docs/basic-components/button#button-keyboard-and-screen-reader-support).
+
+An icon-only button has no visible text, so assistive technology has nothing to announce. Give every `IconButton` an accessible name with `aria-label`. A development build logs a console warning for an IconButton that has no `aria-label`, `aria-labelledby` or `title`.
+
+```tsx demo
+<Row flexWrap>
+  <IconButton aria-label="Add to favorites"><Star /></IconButton>
+  <IconButton secondary aria-label="Like"><Heart /></IconButton>
+  <IconButton danger aria-label="Delete"><Trash2 /></IconButton>
+</Row>
+```
+
+What you add besides the label:
+
+- `type="button"` on an IconButton inside a `<form>`, such as the remove control of a row, or the click submits the form.
+- `aria-pressed` on an IconButton that toggles a setting, such as bold in a text toolbar, together with a visible change such as `filled`. VaneUI sets neither for you, and the label stays the same in both states.
+
+The wider rules are on the [Accessibility](/docs/foundations/accessibility) foundations page.
 
 ## Customizing
 

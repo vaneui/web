@@ -24,6 +24,15 @@ The trigger should be a button: a `Button`, an `IconButton`, a `NavLink` without
 </Menu>
 ```
 
+## Menu, Select, NavLink or Buttons: choosing the right one
+
+A Menu holds actions on one object or view that do not need to stay in sight: rename, duplicate, share, delete.
+
+- A value a form submits is a [Select](/docs/form-components/select).
+- Navigation that stays in view in a sidebar or header is a [NavLink](/docs/basic-components/navlink). A phone header that folds its links into a menu button is the exception, covered in [the current page in a navigation menu](#the-current-page-in-a-navigation-menu).
+- Two or three actions used often are [Buttons](/docs/basic-components/button) in a [Row](/docs/layout-components/row): a menu hides them behind an extra click.
+- A panel with fields, text or a preview is a [Popup](/docs/overlay-components/popup).
+
 ## Labels and dividers
 
 Use `MenuLabel` for section headings and `Divider` for visual separators between groups. `Divider` automatically picks up the Menu's size via the menu-divider sub-theme.
@@ -295,6 +304,55 @@ Menu supports additional configuration for fine-tuning behavior:
 | `disabled` | `false` | Prevent interaction |
 | `focusVisible` | `true` | Render a keyboard focus-visible outline |
 | `noFocusVisible` |   | Disable the keyboard focus-visible outline |
+
+## Menu do and don't
+
+**Do:** start each item with a verb in sentence case, and put a destructive item last after a `Divider`, because readers scan the first word and a separated item is harder to hit by mistake.
+
+```tsx demo
+<Menu trigger={<Button>Manage file</Button>}>
+  <MenuItem>Rename file</MenuItem>
+  <MenuItem>Move to folder</MenuItem>
+  <Divider />
+  <MenuItem danger>Delete file</MenuItem>
+</Menu>
+```
+
+**Don't:** mix Title Case nouns and lead with the destructive item, because the label no longer says what happens and the first item is the one a stray `Enter` picks.
+
+```tsx
+<Menu trigger={<Button>Options</Button>}>
+  <MenuItem danger>Delete File</MenuItem>
+  <MenuItem>File Name</MenuItem>
+  <MenuItem>Folder</MenuItem>
+</Menu>
+```
+
+**Do:** let an item that deletes data or needs more input open a [Modal](/docs/overlay-components/modal) that names the action, because the menu closes as soon as the item runs. **Don't:** delete permanently from the item itself, since one stray click does it.
+
+**Do:** give an icon-only trigger an `aria-label` that names what the menu is for ("Actions for invoice 1042"), because the trigger is all a screen reader hears before it opens. **Don't:** leave a bare icon with no name.
+
+## Menu keyboard and screen reader support
+
+The dropdown is a Popup with `role="menu"` and `aria-orientation="vertical"`, named after its trigger. Each `MenuItem` is a `<button>` (an `<a>` with `href`) with `role="menuitem"`, and `MenuLabel` has `role="presentation"`. Only one item is a tab stop at a time.
+
+| Key | Action |
+|-----|--------|
+| `Enter`, `Space` on the trigger | Opens the menu on its first item |
+| `ArrowDown`, `ArrowUp` on the trigger | Opens the menu on its first or last item |
+| `ArrowDown`, `ArrowUp` | Next or previous item, looping (`loop`) |
+| `Home`, `End` | First or last item |
+| A letter | Next item whose label starts with the letters typed |
+| `Enter`, `Space` on an item | Runs it and closes the menu, unless `closeMenuOnClick={false}` |
+| `ArrowRight`, `ArrowLeft` | Opens a submenu from its item, or closes it back to that item |
+| `Escape` | Closes the topmost level and returns focus to its trigger |
+| `Tab` | Closes the menu |
+
+- **Focus.** Opening the menu focuses an item, and hovering an item focuses it. When the menu closes while focus was inside it or lost, focus goes back to the trigger.
+- **What VaneUI adds.** `aria-haspopup="menu"`, `aria-expanded` and `aria-controls` on a button trigger, and `aria-disabled` on a disabled item, which the arrow keys and typeahead skip.
+- **What you add.** A name for an icon-only trigger, `aria-current="page"` on the current item of a navigation menu, and `role="menuitemcheckbox"` or `role="menuitemradio"` with `aria-checked` for a checkable item.
+
+[Accessibility](/docs/foundations/accessibility) covers focus and triggers across the library.
 
 ## Frequently asked questions
 

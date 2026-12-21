@@ -6,9 +6,11 @@
  * --only). Each check skips a page that has nothing for it. A page fails when:
  * - keyboard: Tab forward from the top and Shift+Tab back from the footer, at 1280 and 375px, puts
  *   a focused control entirely under a sticky bar (the site header, the docs menu bar), focuses a
- *   control that is still transparent (a block that has not faded in), or, at 1280px in light and
+ *   control that is still transparent (a block that has not faded in; a radio or checkbox hidden
+ *   inside the label that draws it counts at the label's opacity), or, at 1280px in light and
  *   dark, a focused control changes no pixels around it (a ring the color of its background), or
- *   Tab cannot get past a control;
+ *   Tab cannot get past a control (a native date or time input keeps it for each of its segments,
+ *   which is not counted);
  * - toc: Enter on an "On this page" link leaves the next Tab in the table of contents instead of the
  *   section it jumped to;
  * - copy: a copy button announces nothing to a screen reader, or drops focus to the page;
@@ -16,7 +18,7 @@
  * - editor: Tab stays in a code editor and nothing says how to leave it, or the way it names fails;
  * - phone-menu: at 375px the header menu does not mark the current section with aria-current;
  * - sidebar: the docs sidebar (1280px) or the phone docs menu (375px) opens with the current page
- *   out of view;
+ *   out of view, or at 375px the sidebar is hidden and no "Menu" button opens it;
  * - gallery-filter: a category chosen in the blocks gallery is not in the URL, or Back from a block
  *   does not bring it back;
  * - no-js: with JavaScript off, a block page's preview is not a visible, loaded frame.
@@ -47,6 +49,60 @@ const MAX_STOPS = 400;
 const RINGS_PER_KIND = 1;
 /** Device pixels that must change around a control when it takes focus */
 const MIN_RING_PIXELS = 40;
+/** Below this opacity a focused control counts as see-through (a block that has not faded in) */
+export const MIN_FOCUS_OPACITY = 0.5;
+
+/**
+ * The opacity a reader sees a focused control at: the product of the opacities of the element and
+ * its ancestors, so a control in a block that is still fading in counts as faded. A native radio or
+ * checkbox inside a <label> is drawn by that label, which shows its choice and its focus (a
+ * SegmentedControlItem keeps its radio at opacity 0 over the segment), so it is seen at the
+ * opacity of the label and the label's ancestors, not at its own. A text field is never drawn by
+ * its label, and a hidden toggle with no label around it is not drawn at all: both keep their own.
+ * @param {Array<{ tag: string, type?: string, opacity: number }>} layers the focused element
+ *   first, then its ancestors up to <html>
+ */
+export function seenOpacity(layers) {
+  let from = 0;
+  const [el] = layers;
+  if (el?.tag === 'INPUT' && /^(radio|checkbox)$/i.test(el.type ?? '')) {
+    const label = layers.findIndex((layer) => layer.tag === 'LABEL');
+    if (label > 0) from = label;
+  }
+  return layers.slice(from).reduce((product, layer) => product * layer.opacity, 1);
+}
+
+/**
+ * The most Tab stops a native input whose value is typed in segments takes in Chromium: Tab moves
+ * through its segments and then its picker button before it leaves the input, so focus stays on the
+ * one element for that many presses. Measured in Chromium 158, forward and backward, empty and
+ * filled, in en-US, de-DE, ja-JP and ar-EG. `time` and `datetime-local` gain a seconds segment with
+ * step="1" and a milliseconds one with step="0.001"; a read-only input has no picker button.
+ */
+export const SEGMENTED_INPUT_STOPS = {
+  date: 4, // month, day, year, picker
+  time: 6, // hour, minute, second, millisecond, AM/PM, picker
+  'datetime-local': 9, // month, day, year, hour, minute, second, millisecond, AM/PM, picker
+  month: 3, // month, year, picker
+  week: 3, // week, year, picker
+};
+/** Tab stops in a row a segmented input may hold focus for: the most measured, and room for two more */
+const SEGMENTED_STOPS_ALLOWED = Math.max(...Object.values(SEGMENTED_INPUT_STOPS)) + 2;
+/** Tab presses in a row that may leave focus on any other control before Tab counts as caught there */
+const SAME_PRESSES_ALLOWED = 2;
+
+/**
+ * Whether Tab is caught on the focused control: it stayed on that control for `presses` Tab presses
+ * in a row (presses after which focus was still on the element it was on before). A control Tab
+ * stops at N times holds focus for N - 1 presses after Tab first reaches it, so a native date,
+ * time, datetime-local, month or week input may hold it for each of its segments.
+ * @param {{ tag: string, type?: string }} control the element's tagName and, for an input, its type
+ * @param {number} presses
+ */
+export function keepsTab({ tag, type }, presses) {
+  const segmented = /^input$/i.test(tag ?? '') && Object.hasOwn(SEGMENTED_INPUT_STOPS, String(type ?? '').toLowerCase());
+  return presses > (segmented ? SEGMENTED_STOPS_ALLOWED - 1 : SAME_PRESSES_ALLOWED);
+}
 
 const settle = (page, ms = 0) => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
   .then(() => (ms ? page.waitForTimeout(ms) : undefined));
@@ -74,9 +130,12 @@ async function open(browser, base, path, { width = 1280, height = 800, theme = '
 /**
  * Waits until React has hydrated the control (it carries a __reactProps$ key from then on), and
  * the effects that run after hydration have run: a key pressed or a place measured before that
- * tests the server markup, not the page.
+ * tests the server markup, not the page. A locator that matches no element, or several, is a wrong
+ * selector, and is reported as that, not as a control React did not hydrate.
  */
-async function untilHydrated(locator, timeout = 30_000) {
+export async function untilHydrated(locator, timeout = 30_000) {
+  const count = await locator.count();
+  if (count !== 1) throw new Error(`${count ? `${count} elements match` : 'no element matches'} ${locator}, not one control`);
   try {
     await locator.evaluate((el, ms) => new Promise((resolve, reject) => {
       const start = performance.now();
@@ -102,9 +161,10 @@ function focusState() {
   const inHeader = Boolean(el.closest('header'));
   if (el.tagName === 'IFRAME') return { name, iframe: true, inFooter, inHeader };
 
-  // The product of the opacities around it: a control in a block that is still fading in
-  let opacity = 1;
-  for (let p = el; p; p = p.parentElement) opacity *= Number(getComputedStyle(p).opacity);
+  // The opacities around it, read in Node by seenOpacity: a control in a block that is still
+  // fading in, or a hidden radio drawn by its label
+  const layers = [];
+  for (let p = el; p; p = p.parentElement) layers.push({ tag: p.tagName, type: p.type ?? '', opacity: Number(getComputedStyle(p).opacity) });
 
   // Bars that stay on screen while the page scrolls under them, other than the one holding focus
   // and the ones inside it (a sticky table head in a scroll box)
@@ -152,7 +212,9 @@ function focusState() {
   const own = getComputedStyle(el).backgroundColor;
   const component = [...el.classList].find((c) => /^vane-[a-z-]+$/.test(c) && !/^vane-(text-run|squircle|field-focus|indicator-.*)$/.test(c)) ?? el.getAttribute('role') ?? '';
   return {
-    name, opacity, obscured, editable, inFooter, inHeader, inOverlay, same,
+    name, layers, obscured, editable, inFooter, inHeader, inOverlay, same,
+    // What keepsTab reads: a native date or time input takes one Tab stop per segment
+    tag: el.tagName, type: typeof el.type === 'string' ? el.type : '',
     kind: `${el.tagName} ${component} ${el.dataset.appearance ?? ''} ${el.dataset.variant ?? ''} ${painted(own) ? own : ''} on ${surface}`,
     top: Math.round(box.top), bottom: Math.round(box.bottom),
   };
@@ -243,11 +305,12 @@ async function walk(browser, base, path, { width, theme = 'light', backward = fa
     if (at.iframe) continue;
 
     stuck = at.same ? stuck + 1 : 0;
-    if (stuck >= 3) {
+    if (keepsTab(at, stuck)) {
       issues.push(`${tag}: keyboard: Tab does not get past ${at.name}`);
       break;
     }
-    if (at.opacity < 0.5) issues.push(`${tag}: keyboard: ${at.name} takes focus at opacity ${at.opacity.toFixed(2)}`);
+    const opacity = seenOpacity(at.layers);
+    if (opacity < MIN_FOCUS_OPACITY) issues.push(`${tag}: keyboard: ${at.name} takes focus at opacity ${opacity.toFixed(2)}`);
     if (at.obscured) {
       // A control that moves into view on focus (the skip link slides down) is measured where it stops
       await settle(page, 350);
@@ -442,8 +505,15 @@ async function sidebar(browser, base, path) {
   if (!desk) return issues;
 
   page = await open(browser, base, path, { width: 375 });
-  const menu = page.getByRole('button', { name: 'Menu', exact: true });
-  if (await menu.count()) {
+  // The phone docs menu: the button named "Menu" that opens a dialog, in the bar above the page's
+  // content. A demo in the content can have a button named "Menu" too (the Menu page's trigger,
+  // which opens a menu), and one that opens a demo dialog comes after the bar.
+  const menu = page.getByRole('button', { name: 'Menu', exact: true }).and(page.locator('[aria-haspopup=dialog]')).first();
+  if (!(await menu.count())) {
+    if (!(await page.locator('nav[aria-label=Documentation]').first().isVisible())) {
+      issues.push('sidebar: 375px: the docs sidebar is hidden and no button named "Menu" opens it in a dialog (aria-haspopup="dialog")');
+    }
+  } else {
     await untilHydrated(menu);
     await menu.click();
     await page.locator('[role=dialog] nav [aria-current]').first().waitFor({ timeout: 15_000 });

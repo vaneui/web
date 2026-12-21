@@ -5,7 +5,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/alert/Al
 since: 1.1.0
 ---
 
-Alert shows messages such as a save confirmation, a failed payment or an upload error. It renders a full-width `<div>` laid out as a flex row, in the `primary` appearance (a neutral bordered strip) unless another is set. A status appearance colors its leading icon and its title, the first `Text` of the message block (a `Col` or `Stack`, also one nested inside a `Row` or `Col` of the message), and the `Text` after the title is secondary. A plain message with neither takes the status color itself. A note that is part of the page from the first render fits a [Card](/docs/layout-components/card), and an error about one input fits the `error` prop of [Field](/docs/form-components/field). A message the user must answer before continuing belongs in a [Modal](/docs/overlay-components/modal).
+Alert shows messages such as a save confirmation, a failed payment or an upload error. It renders a full-width `<div>` laid out as a flex row, in the `primary` appearance (a neutral bordered strip) unless another is set. A status appearance colors its leading icon and its title, the first `Text` of the message block (a `Col` or `Stack`, also one nested inside a `Row` or `Col` of the message), and the `Text` after the title is secondary. A plain message with neither takes the status color itself.
 
 ## Basic usage
 
@@ -22,6 +22,15 @@ By default it renders `role="alert"`, which interrupts. For a message that can w
 ```
 
 Render an Alert only when the message appears. An Alert present on first paint is not announced, because a live region announces changes, not initial content.
+
+## Alert, Card, Field error or Modal: where a message belongs
+
+Alert is for a message about something that just happened, often as a result of what the user did: a failed payment, a finished import, a lost connection. Other messages take another component:
+
+- **A note that is part of the page from the first render**, such as an explanation above a form: a [Card](/docs/layout-components/card) or a [Text](/docs/typography-components/text).
+- **An error about one input:** the `error` prop of [Field](/docs/form-components/field), which sits next to the field and is read with it.
+- **A choice the user must make before continuing:** a [Modal](/docs/overlay-components/modal).
+- **A status word on an item in a list**, such as "Paid" or "Overdue": a [Badge](/docs/basic-components/badge).
 
 ## Appearances
 
@@ -128,6 +137,43 @@ A `Text` that carries the message, on its own or in a `Col`, `Stack` or `Row` of
   <Alert xl>Extra large</Alert>
 </Col>
 ```
+
+## Alert do and don't
+
+**Do:** pass `polite` for a routine message such as "Changes saved", because it waits until the screen reader pauses.
+
+**Don't:** leave a routine message on the default `role="alert"`, because it interrupts whatever the screen reader is reading. Keep the default for errors and time-critical news.
+
+**Do:** write a short title that says what happened and one sentence that says what to do next.
+
+```tsx demo
+<Alert danger>
+  <Col noGap>
+    <Text fontSemibold>Export failed</Text>
+    <Text>The file is over 50MB. Pick a shorter date range and export again.</Text>
+  </Col>
+</Alert>
+```
+
+**Don't:** open with "Error" or write a paragraph, because the reader learns neither what failed nor how to fix it.
+
+```tsx
+<Alert danger>Error! Something went wrong while processing your request. Please try again later.</Alert>
+```
+
+**Do:** give an Alert at most one `filled` Button, for its main action, and make the others `ghost` or `secondary`.
+
+**Don't:** put two filled Buttons in one Alert, because an Alert is one region and two loud actions give it no starting point.
+
+## Alert keyboard and screen reader support
+
+Alert renders a `<div>` with `role="alert"`, or `role="status"` with `polite`. The appearance changes only the colors: a `danger` Alert is no more urgent to a screen reader than a `success` one, and `polite` alone picks the role.
+
+- **Keys and focus:** Alert handles no keys and does not move focus. The reader stays where they were, and the Buttons and links inside it are ordinary Tab stops in reading order.
+- **Announcements:** the screen reader reads the Alert's text when the Alert is added or its text changes, at once with `role="alert"` and at the next pause with `role="status"`. Text present on first paint is not read out (see [Basic usage](#basic-usage)).
+- **Icon and color:** a leading icon and the status color carry no words, so the message itself says what happened.
+
+What you add: render the Alert at the moment its message appears, do not remove an Alert that holds an action on a timer, since a keyboard user may not reach the action in time, and give a dismiss `IconButton` an `aria-label`, plus `type="button"` inside a form (see [How do I make an Alert dismissible?](#how-do-i-make-an-alert-dismissible)). See [Accessibility](/docs/foundations/accessibility).
 
 ## Frequently asked questions
 

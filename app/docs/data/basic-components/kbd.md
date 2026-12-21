@@ -5,7 +5,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/kbd/Kbd.
 since: 0.9.0
 ---
 
-Use Kbd for the keys a reader presses and [Code](/docs/basic-components/code) for inline source or literal values. Kbd renders the native `<kbd>` element, with a font one step smaller than Code at the same size. It is a flat gray key with no border.
+Kbd shows a key the reader presses, on its own or as part of a shortcut. It renders the native `<kbd>` element, with a font one step smaller than Code at the same size. It is a flat gray key with no border.
 
 ## Basic usage
 
@@ -20,6 +20,13 @@ Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key 
   <Kbd>Tab</Kbd>
 </Row>
 ```
+
+## When Kbd fits and when Code does
+
+Use Kbd for each key the reader presses, in an instruction ("Press Esc to close") or in a list of shortcuts. Choose another component when:
+
+- The reader types the text as a whole, such as a command or a value: use [Code](/docs/basic-components/code).
+- The text names a control on the screen, such as a button or a menu item: write its label as plain text, because a Kbd tells the reader to press a key.
 
 ## Sizes
 
@@ -124,7 +131,7 @@ Kbd uses an em-based geometry pipeline: its font-size, padding, and border-radiu
   <Text>Press <Kbd>Ctrl</Kbd> + <Kbd>S</Kbd> to save.</Text>
   <Title>Subheading: hit <Kbd>Esc</Kbd> to close.</Title>
   <SectionTitle>Section: use <Kbd>Tab</Kbd> to focus</SectionTitle>
-  <PageTitle><Kbd>⌘</Kbd> + <Kbd>K</Kbd></PageTitle>
+  <PageTitle><Kbd>Cmd</Kbd> + <Kbd>K</Kbd></PageTitle>
 </Col>
 ```
 
@@ -141,3 +148,28 @@ Display a set of keyboard shortcuts in a structured layout.
   <Row justifyBetween><Text>Select all</Text><Text><Kbd>Ctrl</Kbd> + <Kbd>A</Kbd></Text></Row>
 </Col>
 ```
+
+## Kbd do and don't
+
+**Do:** use one Kbd per key, joined by " + " in the text: `<Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>`.
+
+**Don't:** put a whole shortcut in one Kbd, such as `<Kbd>Ctrl + Shift + P</Kbd>`. Kbd keeps its text on one line, so a long shortcut cannot wrap on a narrow screen, and the keys no longer read as separate keys.
+
+**Do:** name the keys as they are printed, for the reader's system: "Ctrl" and "Alt" on Windows and Linux, "Cmd" and "Option" on macOS.
+
+**Don't:** show symbols alone, such as ⌘, ⌥ and ⇧. Readers who do not use a Mac may not know them, and a screen reader may read a symbol by its character name or skip it.
+
+**Do:** offer a shortcut as a second way to run an action that also has a visible control.
+
+**Don't:** make the shortcut the only way. People on a phone, on a screen reader or new to the product may never find it.
+
+## Kbd keyboard and screen reader support
+
+Kbd renders the native `<kbd>` element. It takes no focus, handles no keys and has no role of its own, so it needs nothing from the keyboard. A screen reader reads the key name as text in the sentence, usually without saying it is a key, so write the sentence around it to read well aloud: "Press Ctrl + K to search".
+
+What you add belongs on the control the shortcut runs, not on the Kbd:
+
+- `aria-keyshortcuts` on that control (`aria-keyshortcuts="Control+K"`), so assistive technology can tell the user about the shortcut.
+- A way to turn off or change a shortcut that is a single letter, number or symbol key with no modifier, or to limit it to when its control has focus. WCAG 2.1.4 requires one of the three, so that speech input does not set it off by accident.
+
+The checklist for every component is on the [Accessibility](/docs/foundations/accessibility) page.

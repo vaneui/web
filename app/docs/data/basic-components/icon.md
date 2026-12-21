@@ -21,6 +21,15 @@ Wrap any SVG inside `Icon` to apply consistent sizing and color inheritance.
 </Row>
 ```
 
+## Icon, IconButton or Img: choosing the right one
+
+Icon is for a glyph the reader looks at but does not press: a mark beside a line of text, a check in a feature table, or a padded icon tile next to a summary. Other cases take another component:
+
+- **The user clicks it:** an [IconButton](/docs/basic-components/icon-button) with an `aria-label`. Icon takes no focus and handles no keys.
+- **It sits inside a Button, NavLink or Alert:** pass the SVG straight in, as on [Button](/docs/basic-components/button). Those components size it from their own size prop.
+- **It is a picture file, a logo or an illustration:** [Img](/docs/layout-components/img), which takes `alt`.
+- **It stands for a person or a team:** [Avatar](/docs/basic-components/avatar), which falls back to initials.
+
 ## Sizes
 
 Icons support five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. The glyph is 12, 16, 20, 24 and 32px, so the default sits next to body text. For a larger glyph, give the SVG a `size-*` class.
@@ -214,6 +223,44 @@ Icons work naturally alongside text and inside buttons.
   </Row>
 </Col>
 ```
+
+## Icon do and don't
+
+**Do:** give an icon that carries meaning on its own an `aria-label`, such as a check in a feature table, because an Icon with no name is hidden from screen readers.
+
+```tsx demo
+<Table>
+  <Thead><Tr><Th>Feature</Th><Th>Team plan</Th></Tr></Thead>
+  <Tbody>
+    <Tr><Td>Audit log</Td><Td><Icon success aria-label="Included"><Check /></Icon></Td></Tr>
+    <Tr><Td>Single sign-on</Td><Td><Icon secondary aria-label="Not included"><X /></Icon></Td></Tr>
+  </Tbody>
+</Table>
+```
+
+**Don't:** leave that icon unnamed, because a screen reader then reads the row as "Audit log" with no answer.
+
+```tsx
+<Td><Icon success><Check /></Icon></Td>
+```
+
+**Do:** leave an icon unnamed when the word beside it says the same thing, as with an alert icon before "Payment failed".
+
+**Don't:** add an `aria-label` that repeats the word next to it, because the screen reader then reads it twice.
+
+**Do:** keep a decorative icon in the color of its text, which it inherits by default.
+
+**Don't:** give a decorative icon `accent` or a status color, because color marks state and status (see [Color](/docs/foundations/color)).
+
+## Icon keyboard and screen reader support
+
+Icon renders a `<span>` around the SVG. It takes no focus and handles no keys, so it is never a control on its own.
+
+- **No name** (no `aria-label`, `aria-labelledby` or `title`): the span gets `aria-hidden="true"`, and a screen reader skips it and its SVG. Inside a Button with a text label, that is what you want.
+- **A name:** the span gets `role="img"` and is read as one image with that name.
+- **Your own `role` or `aria-hidden`** replaces both defaults.
+
+What you add: a name on any icon that carries meaning with no word beside it, and an [IconButton](/docs/basic-components/icon-button) instead of an `onClick` on Icon, which a keyboard cannot reach. See [Accessibility](/docs/foundations/accessibility).
 
 ## Frequently asked questions
 

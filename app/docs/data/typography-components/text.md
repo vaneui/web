@@ -15,6 +15,14 @@ Text renders paragraph text with default styling.
 <Text>Compose interfaces with VaneUI components. Text provides consistent typography across your application.</Text>
 ```
 
+## Text, a heading, a Label or an Alert: choosing the right one
+
+Text holds copy the reader reads in place: paragraphs, descriptions, captions and the lines of a Card or a list row. Some text needs a component that tells assistive technology what it is:
+
+- A line that names a section, a card or a dialog is a heading: [Title](/docs/typography-components/title), [SectionTitle](/docs/typography-components/section-title) or [PageTitle](/docs/typography-components/page-title), so it joins the page outline.
+- The name of a form control goes in [Field](/docs/form-components/field) or [Label](/docs/form-components/label), which point it at the control.
+- A message about something that just happened, such as an error or "Changes saved", goes in an [Alert](/docs/basic-components/alert), which a screen reader announces.
+
 ## Sizes
 
 Text comes in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`: 12, 14, 16, 18 and 20px. Inside a Card or a Modal an unsized Text is 14px (see [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card)).
@@ -28,6 +36,27 @@ Text comes in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`: 12, 14, 1
   <Text xl>Extra large text</Text>
 </Col>
 ```
+
+## Text roles
+
+From `@vaneui/ui` 1.15.0, Text takes a role for the four common uses of body text, in place of the props each stands for:
+
+| Role | Same as | For |
+|------|---------|-----|
+| `lead` | `lg secondary` | The paragraph that opens a page or section |
+| `label` | `sm fontMedium` | The name above a value, a small heading in a panel |
+| `caption` | `xs secondary` | A timestamp, a note under a figure |
+| `metric` | `xl fontSemibold tabularNums` | A KPI figure |
+
+```tsx demo
+<Card>
+  <Text label>Monthly revenue</Text>
+  <Text metric>$48,210.00</Text>
+  <Text caption>Updated 3 minutes ago</Text>
+</Card>
+```
+
+A role renders like the props it stands for, on the page and in a Card. A prop of the same kind next to a role wins with no warning: `<Text caption danger>` is `xs danger`, and `<Text metric fontBold>` is bold. Pass one role per Text: with two, the first of `lead`, `label`, `caption`, `metric` wins and a development warning names both. To set a role for every Text below a ThemeProvider, use `themeDefaults={{ text: { caption: true } }}`, and add classes per role with `extraClasses={{ text: { lead: '...' } }}`.
 
 ## Appearances
 
@@ -72,11 +101,11 @@ Text defaults to the `inheritAppearance` appearance: it picks up its color from 
 ```tsx demo
 <Row flexWrap itemsStretch>
   <Card primary filled>
-    <Text fontBold>Inherited Primary</Text>
+    <Text fontBold>Inherited primary</Text>
     <Text>This text inherits primary from the Card.</Text>
   </Card>
   <Card success filled>
-    <Text fontBold>Inherited Success</Text>
+    <Text fontBold>Inherited success</Text>
     <Text>Inherits success color automatically.</Text>
   </Card>
   <Card border secondary>
@@ -225,7 +254,7 @@ Control letter spacing with `trackingTighter`, `trackingTight`, `trackingNormal`
 
 ## Hidden text for screen readers
 
-`srOnly` hides the text from view and keeps it for screen readers, for a label that the layout already shows with an icon or a position, such as the name of an icon-only control or the "(opens in a new tab)" note after a link. It needs `@vaneui/ui` 1.8.0 or later, and the other typography components and [Label](/docs/form-components/label) take it too.
+`srOnly` hides the text from view and keeps it for screen readers, for a label that the layout already shows with an icon or a position, such as the name of an icon-only control or the "(opens in new window)" note that [Link](/docs/typography-components/link) adds after an external link. It needs `@vaneui/ui` 1.8.0 or later, and the other typography components and [Label](/docs/form-components/label) take it too.
 
 ```tsx demo
 <Button secondary>
@@ -255,13 +284,55 @@ Combining text properties for real-world use cases.
 ```tsx demo
 <Col>
   <Card>
-    <Text lg fontBold>Product Title</Text>
-    <Text secondary>Category • 4.5 ★ (128 reviews)</Text>
-    <Text>High-quality component library for building modern web applications with React and TypeScript.</Text>
-    <Text sm primary fontSemibold>$99.00</Text>
+    <Text lg fontBold>Dashboard template</Text>
+    <Text secondary>Templates, rated 4.5 out of 5 in 128 reviews</Text>
+    <Text>Sixteen screens built with VaneUI components, ready to adapt for a React and TypeScript project.</Text>
+    <Text sm primary fontSemibold tabularNums>$99.00</Text>
   </Card>
 </Col>
 ```
+
+## Text do and don't
+
+**Do:** mark help text and descriptions with `secondary` at their default size, so they stay readable at 14px or more.
+
+```tsx demo
+<Col noGap>
+  <Text fontMedium>Billing email</Text>
+  <Text secondary>Invoices are sent to this address.</Text>
+  <Text xs secondary>Changed 2 days ago</Text>
+</Col>
+```
+
+**Don't:** shrink help text to `xs`, because 12px suits metadata such as a timestamp or a count, not a line the reader needs in order to act.
+
+```tsx
+<Col noGap>
+  <Text fontMedium>Billing email</Text>
+  <Text xs>Invoices are sent to this address.</Text>
+</Col>
+```
+
+**Do:** give a Text a status appearance only when it reports a status, and say the status in words: `<Text danger>Payment failed</Text>`.
+
+**Don't:** color a sentence `success` or `accent` for emphasis, because readers look for a meaning the color does not have. Use `fontSemibold` on the words that matter.
+
+**Do:** write in sentence case and keep one idea per paragraph, with `textPretty` to keep a single word off the last line.
+
+**Don't:** set a whole paragraph in `uppercase` or `fontBold`, because capitals slow reading and, when everything is bold, nothing stands out. See [Writing UI text](/docs/foundations/writing-ui-text).
+
+## Text keyboard and screen reader support
+
+Text renders a `<p>`, or the element `tag` names (`span` inside a Button or a Label). It is not focusable and handles no keys, and a screen reader reads it in document order as plain text.
+
+VaneUI keeps text for screen readers only with `srOnly` (see [Hidden text for screen readers](#hidden-text-for-screen-readers)), and a `skeleton` placeholder Text is hidden from them (`aria-busy` and `inert`).
+
+What you add:
+
+- For a message that changes in place, such as a result count or "Saved", keep a `<Text role="status">` on the page and change its text. A screen reader announces the new text without moving focus; a status element added with its text already in it is often not announced.
+- Do not give Text an `onClick`: a `<p>` takes no focus, so a keyboard cannot reach it. Use a [Button](/docs/basic-components/button) for an action and a [Link](/docs/typography-components/link) to go somewhere.
+
+The [Accessibility](/docs/foundations/accessibility) page lists what every screen needs.
 
 ## Frequently asked questions
 

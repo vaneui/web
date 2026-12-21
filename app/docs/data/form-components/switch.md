@@ -18,6 +18,14 @@ Switch toggles a setting that takes effect immediately. It renders a real checkb
 </Label>
 ```
 
+## Switch or Checkbox: when the change applies
+
+Switch turns one setting on or off, and the setting takes effect the moment it flips, such as notifications or a compact layout. For other choices, use another control:
+
+- A choice that waits for a Save or Submit button, such as accepting terms: [Checkbox](/docs/form-components/checkbox).
+- Several items picked from a list: a group of [Checkbox](/docs/form-components/checkbox) controls.
+- Two named options that are not on and off, such as monthly or yearly billing: [SegmentedControl](/docs/form-components/segmented-control) or a [Radio](/docs/form-components/radio) group.
+
 ## Sizes
 
 A Switch inside a Label inherits the Label's size, so set it once.
@@ -25,7 +33,7 @@ A Switch inside a Label inherits the Label's size, so set it once.
 ```tsx demo
 <Col>
   <Label row itemsCenter xs><Switch defaultChecked/> Extra small</Label>
-  <Label row itemsCenter sm><Switch defaultChecked/> Small</Label>
+  <Label row itemsCenter><Switch defaultChecked/> Small (default)</Label>
   <Label row itemsCenter md><Switch defaultChecked/> Medium</Label>
   <Label row itemsCenter lg><Switch defaultChecked/> Large</Label>
   <Label row itemsCenter xl><Switch defaultChecked/> Extra large</Label>
@@ -98,6 +106,33 @@ A `readOnly` switch keeps its value when clicked and keeps its colours, with the
   <Label row itemsCenter><Switch readOnly defaultChecked/> Read-only</Label>
 </Col>
 ```
+
+## Switch do and don't
+
+**Do:** apply the change as soon as the Switch flips, and show the result on the screen, because a Switch reads as "on now".
+
+**Don't:** put a Switch in a form that saves only on submit. A user who flips it and leaves expects the setting to stay; use a Checkbox there.
+
+**Do:** name the setting in the label, in sentence case ("Email notifications"), so the label reads the same in both states.
+
+**Don't:** write "On" or "Off" in the label, or change the label with the state ("Turn off notifications"). A screen reader already says on or off, and a label that flips leaves the user unsure which state is shown.
+
+**Do:** when the change can fail, show the new state at once, and if the request fails, turn the Switch back and say why in an [Alert](/docs/basic-components/alert) next to it.
+
+**Don't:** disable the Switch while the request runs, which takes it out of the Tab order and moves keyboard focus away.
+
+## Switch keyboard and screen reader support
+
+Switch renders a native `<input type="checkbox">` with `role="switch"`, under a styled track. The knob is decoration (`aria-hidden`). A screen reader announces the name, "switch" and on or off.
+
+| Key | Action |
+|-----|--------|
+| Tab | Moves focus to the Switch, and on to the next control |
+| Space | Turns it on or off |
+
+A Switch shows a focus ring from the keyboard. `readOnly` cancels the click, so Space and a pointer leave it as it is, and adds `aria-readonly`; `invalid` adds `aria-invalid`. A Switch smaller than 24px takes the pointer in an invisible area around the track, up to 24px.
+
+What you add: the setting name as text inside a Label, or an `aria-label` (see the questions below), and a visible message when the change does something elsewhere on the screen. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
 
 ## Frequently asked questions
 

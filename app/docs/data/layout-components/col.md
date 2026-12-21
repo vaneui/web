@@ -19,6 +19,15 @@ Col stacks content inside a surface that already supplies spacing, such as a Car
 </Col>
 ```
 
+## Col, Stack or List: choosing a vertical layout
+
+Col stacks its children with a gap between them and adds no padding, border or background, so it fits inside a surface that already pads, such as a Card, a Section or a Modal. Reach for another component when the job is different:
+
+- A column that needs its own padding: [Stack](/docs/layout-components/stack).
+- Cells of equal width across several columns: [Grid](/docs/layout-components/grid), with no Col around each cell.
+- Items that read as a list, with bullets or numbers: [List](/docs/typography-components/list), which a screen reader announces with its length.
+- Rows that need a line between them: keep the Col and add `divided` (see [Lines between children with divided](#lines-between-children-with-divided)), not a Card around each row.
+
 ## Spacing
 
 Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to control the gap, or `noGap` to disable.
@@ -70,22 +79,22 @@ Col has no `items` default, so children stretch to fill the width. Use `itemsSta
 
 ```tsx demo
 <Row itemsStart flexWrap>
-  <Col flex1 className="min-w-28 border-2 border-dashed border-gray-300 p-2">
+  <Col flex1 border padding className="min-w-28">
     <Text fontSemibold>default (stretch)</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Col>
-  <Col itemsStart flex1 className="min-w-28 border-2 border-dashed border-gray-300 p-2">
+  <Col itemsStart flex1 border padding className="min-w-28">
     <Text fontSemibold>itemsStart</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Col>
-  <Col itemsCenter flex1 className="min-w-28 border-2 border-dashed border-gray-300 p-2">
+  <Col itemsCenter flex1 border padding className="min-w-28">
     <Text fontSemibold>itemsCenter</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Col>
-  <Col itemsEnd flex1 className="min-w-28 border-2 border-dashed border-gray-300 p-2">
+  <Col itemsEnd flex1 border padding className="min-w-28">
     <Text fontSemibold>itemsEnd</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
@@ -99,32 +108,32 @@ Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`
 
 ```tsx demo
 <Row itemsStart flexWrap>
-  <Col justifyStart flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
+  <Col justifyStart flex1 border padding className="min-w-36 h-48">
     <Text fontSemibold>justifyStart</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Col>
-  <Col justifyCenter flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
+  <Col justifyCenter flex1 border padding className="min-w-36 h-48">
     <Text fontSemibold>justifyCenter</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Col>
-  <Col justifyEnd flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
+  <Col justifyEnd flex1 border padding className="min-w-36 h-48">
     <Text fontSemibold>justifyEnd</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Col>
-  <Col justifyBetween flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
+  <Col justifyBetween flex1 border padding className="min-w-36 h-48">
     <Text fontSemibold>justifyBetween</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Col>
-  <Col justifyAround flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
+  <Col justifyAround flex1 border padding className="min-w-36 h-48">
     <Text fontSemibold>justifyAround</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Col>
-  <Col justifyEvenly flex1 className="min-w-36 h-48 border-2 border-dashed border-gray-300 p-2">
+  <Col justifyEvenly flex1 border padding className="min-w-36 h-48">
     <Text fontSemibold>justifyEvenly</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
@@ -137,7 +146,7 @@ Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`
 Use `columnReverse` to reverse the visual order of children.
 
 ```tsx demo
-<Col columnReverse className="border-2 border-dashed border-gray-300 p-2">
+<Col columnReverse border padding>
   <Card xs>First in DOM</Card>
   <Card xs>Second</Card>
   <Card xs>Last in DOM</Card>
@@ -151,11 +160,11 @@ Use `filled` with an appearance prop for a filled background. Col defaults to `s
 ```tsx demo
 <Row itemsStart flexWrap>
   <Col filled primary padding rounded flex1 className="min-w-40">
-    <Card sm>Filled Primary</Card>
+    <Card sm>Filled primary</Card>
     <Card sm>Item 2</Card>
   </Col>
   <Col border success padding rounded flex1 className="min-w-40">
-    <Card sm success>Outline Success</Card>
+    <Card sm success>Outline success</Card>
     <Card sm success>Item 2</Card>
   </Col>
 </Row>
@@ -167,16 +176,16 @@ Use `textLeft`, `textCenter`, `textRight`, or `textJustify` to control text alig
 
 ```tsx demo
 <Row itemsStart flexWrap>
-  <Col textLeft flex1 className="min-w-40 border-2 border-dashed border-gray-300 p-4">
-    <Text fontSemibold>Left Aligned</Text>
+  <Col textLeft flex1 border padding className="min-w-40">
+    <Text fontSemibold>Left aligned</Text>
     <Text>Content aligned to the left.</Text>
   </Col>
-  <Col textCenter flex1 className="min-w-40 border-2 border-dashed border-gray-300 p-4">
-    <Text fontSemibold>Center Aligned</Text>
+  <Col textCenter flex1 border padding className="min-w-40">
+    <Text fontSemibold>Center aligned</Text>
     <Text>Content centered within the column.</Text>
   </Col>
-  <Col textRight flex1 className="min-w-40 border-2 border-dashed border-gray-300 p-4">
-    <Text fontSemibold>Right Aligned</Text>
+  <Col textRight flex1 border padding className="min-w-40">
+    <Text fontSemibold>Right aligned</Text>
     <Text>Content aligned to the right.</Text>
   </Col>
 </Row>
@@ -216,7 +225,7 @@ Col composes naturally inside a Card to lay out a vertical cluster: labelled fie
 ```tsx demo
 <Card>
   <Title>Account</Title>
-  <Col>
+  <Col tabularNums>
     <Row justifyBetween>
       <Text secondary>Plan</Text>
       <Badge success>Pro</Badge>
@@ -239,10 +248,10 @@ Col composes naturally inside a Card to lay out a vertical cluster: labelled fie
 
 ## As a navigation column
 
-Col is a natural container for a vertical stack of `NavLink`s in a sidebar.
+Col is a natural container for a vertical stack of `NavLink`s in a sidebar. Give it `noGap`, since each NavLink carries its own padding, and `tag="nav"` with an `aria-label`, which makes the column a navigation landmark.
 
 ```tsx demo
-<Col className="w-56 max-w-full border-2 border-dashed border-gray-300 p-3">
+<Col tag="nav" aria-label="Workspace" noGap border padding className="w-56 max-w-full">
   <NavLink href="#" active>Dashboard</NavLink>
   <NavLink href="#">Projects</NavLink>
   <NavLink href="#">Team</NavLink>
@@ -373,6 +382,32 @@ import { Col, Title, Text } from '@vaneui/ui';
   <Text secondary>Browse guides and API reference.</Text>
 </Col>
 ```
+
+## Col do and don't
+
+**Do:** use a Col inside a Card, which already pads its content.
+
+**Don't:** put a Stack inside a Card, because the two insets add up and the content sits twice as far from the edge ([Spacing and layout](/docs/foundations/spacing-and-layout#one-inset-per-surface)).
+
+**Do:** give a column of NavLinks `noGap`.
+
+**Don't:** keep the gap there, because each NavLink pads itself and the gap doubles the space between the links ([Spacing a column of NavLinks](/docs/foundations/spacing-and-layout#spacing-a-column-of-navlinks)).
+
+**Do:** render a feed newest first in the markup when it should show newest first.
+
+**Don't:** use `columnReverse` to put the newest item on top, because Tab and screen readers still start at the oldest item.
+
+## Col keyboard and screen reader support
+
+Col renders a `<div>` with no role and handles no keys: Tab moves through the links and controls inside it in markup order, and a screen reader reads its content as if the Col were not there. With `href`, the Col renders an `<a>`: Tab reaches it, Enter follows it, a focus ring shows from the keyboard, and a screen reader reads all the text inside as the link's name (see [As Link](#as-link)).
+
+What you add:
+
+- `tag="nav"` and an `aria-label` for a sidebar of links, `tag="aside"` for a column of related content beside the main one.
+- `tabIndex={0}`, `role="region"` and an `aria-label` on a Col that scrolls with nothing focusable inside, as under [Fading the edges of a scrolling column](#fading-the-edges-of-a-scrolling-column).
+- A heading at the top of a column that a reader should find on its own, such as a sidebar section.
+
+See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
 
 ## Frequently asked questions
 

@@ -5,7 +5,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/button/B
 since: 0.9.0
 ---
 
-Use Button for actions, [Link](/docs/typography-components/link) for an in-prose hyperlink, and [NavLink](/docs/basic-components/navlink) for a sidebar or navigation item. An action shown only as an icon goes in an [IconButton](/docs/basic-components/icon-button). Button renders a native `<button>`, or an `<a>` when `href` is set. It sets no `type`, so a Button inside a `<form>` submits the form: pass `type="button"` on every button that does anything else, as the [Forms](/docs/form-components/forms) guide shows. A `disabled` or `loading` Button with an `href` drops the `href` but stays focusable, marked with `aria-disabled`.
+Button runs an action, such as saving a form, sending an invite or deleting a project. It renders a native `<button>`, or an `<a>` when `href` is set. It sets no `type`, so a Button inside a `<form>` submits the form: pass `type="button"` on every button that does anything else, as the [Forms](/docs/form-components/forms) guide shows. A `disabled` or `loading` Button with an `href` drops the `href` but stays focusable, marked with `aria-disabled`.
 
 ## Basic usage
 
@@ -24,6 +24,15 @@ Button triggers an action when the user clicks it; each `appearance` prop maps t
   <Button inheritAppearance>inheritAppearance</Button>
 </Row>
 ```
+
+## Button, Link or NavLink: choosing the right one
+
+Use Button for an action the reader starts. A Button with `href` suits a call to action that leads to another page, such as "Get started". Choose another component when:
+
+- The link sits inside a sentence: use [Link](/docs/typography-components/link), which keeps the underline that marks a link in running text.
+- The item is one entry in a sidebar or a tab bar: use [NavLink](/docs/basic-components/navlink), which marks the current page.
+- The action has no room for a text label: use [IconButton](/docs/basic-components/icon-button) with an `aria-label`.
+- The reader picks one of a few options, or turns a setting on and off: use [SegmentedControl](/docs/form-components/segmented-control) or [Switch](/docs/form-components/switch), which keep their state and tell a screen reader what it is.
 
 ## Sizes
 
@@ -94,11 +103,11 @@ The same size matrix paired with an inline icon.
 
 ```tsx demo
 <Row flexWrap>
-  <Button xs><Star/> Extra Small</Button>
+  <Button xs><Star/> Extra small</Button>
   <Button sm><Star/> Small</Button>
   <Button md><Star/> Medium</Button>
   <Button lg><Star/> Large</Button>
-  <Button xl><Star/> Extra Large</Button>
+  <Button xl><Star/> Extra large</Button>
 </Row>
 ```
 
@@ -126,10 +135,10 @@ Pass `href` to render the button as an `<a>` for navigation. Use `disabled` to p
 
 ```tsx demo
 <Row flexWrap>
-  <Button href="#">Link Button</Button>
-  <Button success filled href="#">Success Link</Button>
+  <Button href="#">Link button</Button>
+  <Button success filled href="#">Success link</Button>
   <Button disabled>Disabled</Button>
-  <Button danger filled disabled>Disabled Danger</Button>
+  <Button danger filled disabled>Disabled danger</Button>
 </Row>
 ```
 
@@ -191,6 +200,58 @@ A browser centers the line box of a font, and that box is rarely even around the
 - Text passed as an element (a translation component, a fragment, a `<span>` of your own) is not wrapped and renders where the line box of the font puts it. Give your own span `className="vane-text-run"` to center it the same way.
 - The trim needs the CSS `text-box` property: Chrome and Edge 133, Safari 18.2 or Firefox 154. An older browser renders the span without the trim, so the text stays where it was before 1.7.0.
 
+## Button do and don't
+
+**Do:** label a Button with a verb and the thing it acts on, in sentence case and a few words: "Save changes", "Invite member". The reader knows the outcome before the click, and a screen reader announces the same words.
+
+**Don't:** label it "OK", "Submit" or "Save Changes". A bare "OK" sends the reader looking for what it confirms, Title Case reads like a heading, and a long label runs past a phone screen because a Button keeps its label on one line.
+
+**Do:** fill one Button in a region and keep the others outline or `secondary`, so the eye finds the main action first (see [Principles](/docs/foundations/principles#one-focal-point-per-region)).
+
+```tsx demo
+<Row>
+  <Button secondary>Cancel</Button>
+  <Button filled>Save changes</Button>
+</Row>
+```
+
+**Don't:** fill two Buttons side by side, which gives the reader two places to start.
+
+```tsx
+<Row>
+  <Button filled>Save draft</Button>
+  <Button filled>Publish</Button>
+</Row>
+```
+
+**Do:** pass `href` when the Button opens another page. It renders an `<a>`, so the reader can open it in a new tab and a screen reader announces a link.
+
+**Don't:** navigate from `onClick` with `router.push()`. The Button stays a `<button>`, so "Open in new tab" does nothing and a screen reader announces a button for what is a link.
+
+## Button keyboard and screen reader support
+
+Button renders a native `<button>`, or an `<a>` with `href`, so the browser supplies the role, the tab stop and the keys:
+
+| Key | Action |
+|-----|--------|
+| Tab | Moves focus to the Button |
+| Enter | Activates a `<button>`, or follows the link of a Button with `href` |
+| Space | Activates a `<button>` |
+
+What VaneUI does for you:
+
+- A 2px focus ring shows on keyboard focus (`:focus-visible`), and not after a mouse click.
+- `disabled` sets the native attribute, so the Button leaves the tab order. A disabled Button with `href` instead renders an `<a>` without `href`, with `role="link"` and `aria-disabled="true"`: it stays in the tab order and ignores clicks, Enter and Space. From `@vaneui/ui` 1.15.0 a disabled or loading Button keeps the pointer and shows `not-allowed` instead of letting it through to the page, so a [Tooltip](/docs/overlay-components/tooltip) around it opens on hover and can say why.
+- `loading` disables the Button and sets `aria-busy="true"`, and the label stays the accessible name (see [Loading state](#loading-state)).
+
+What you add:
+
+- `type="button"` on every Button in a `<form>` that does not submit it, and `type="submit"` on the one that does.
+- A message when a slow action finishes. Not every screen reader announces `aria-busy`, so say "Changes saved" in a `polite` [Alert](/docs/basic-components/alert).
+- The reason a Button is disabled, in text next to it. A disabled `<button>` takes no focus, so a keyboard user never lands on it to find out why.
+
+The rules every screen shares are on the [Accessibility](/docs/foundations/accessibility) page.
+
 ## Customizing
 
 Set app-wide Button defaults with `ThemeProvider`'s `themeDefaults`:
@@ -214,7 +275,7 @@ Add prop-conditional classes with `extraClasses`, applied whenever the matching 
     },
   },
 }}>
-  <Button primary>Glowing Primary</Button>
+  <Button primary>Glowing primary</Button>
 </ThemeProvider>
 ```
 

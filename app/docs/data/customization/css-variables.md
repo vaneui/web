@@ -1,4 +1,4 @@
-VaneUI components use a three-tier CSS variable system. Override these variables to change colors globally or for any subtree. This page explains the variable architecture and how to customize it.
+VaneUI components use a three-tier CSS variable system. Override these variables to change colors globally or for any subtree (the roles behind them are described on the [Color](/docs/foundations/color) page). This page explains the variable architecture and how to customize it.
 
 ## Three-tier variable system
 
@@ -79,17 +79,51 @@ Replace `{appearance}` in variable names with one of:
 - `--color-bg-filled-{appearance}` - background for filled variant
 - `--color-bg-filled-hover-{appearance}` - filled hover state
 - `--color-bg-filled-active-{appearance}` - filled active state
-- `--color-bg-raised` - the [dark-scheme surface](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) of a primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button`: neutral-900, one step above the neutral-950 page. It is set on `data-theme="dark"` elements only. Elsewhere these components take `--color-bg-primary`, so a light override of the page color still reaches them. Needs `@vaneui/ui` 1.8.2 or later.
+- `--color-bg-raised` - the [dark-scheme surface](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) of a primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button`: neutral-900, one step above the neutral-950 page. It is set in the dark scheme only (`data-theme="dark"`, or `"system"` while the system prefers dark). Elsewhere these components take `--color-bg-primary`, so a light override of the page color still reaches them. Needs `@vaneui/ui` 1.8.2 or later.
 - `--color-bg-toggle` - the track of a filled `Switch` that is off: neutral 62% in light, 52% in dark, 3:1 against the page and a raised Card. Needs `@vaneui/ui` 1.13.0 or later.
 - `--color-bg-toggle-knob` - the knob of that Switch. Needs `@vaneui/ui` 1.13.0 or later.
 
 ### Border colors
 - `--color-border-{appearance}` - border color for outline variant
-- `--color-border-form` - border color for text fields (`Input`, `Textarea`, `Select`). One step darker than the layout border so a field stays distinct on light surfaces. Kept off the appearance system, so secondary or tertiary `Card`, `Button`, and `Chip` keep their lighter border.
+- `--color-border-form` - border color for text fields (`Input`, `Textarea`, `Select`): neutral 63% in light, 58% in dark, so an outline field's line reaches 3:1 against the page, a Card and its own background. Kept off the appearance system, so secondary or tertiary `Card`, `Button`, and `Chip` keep their lighter border. Before `@vaneui/ui` 1.15.0 it was neutral 89% in light and 32% in dark. The short line between two unselected segments of a `SegmentedControl` keeps its lighter shade in `--color-divider-segment`.
 - `--color-border-toggle` - the edge of an unchecked `Checkbox` or `Radio` and of a `Switch` that is off (and the knob of an outline or ghost Switch): neutral 62% in light, 55% in dark, 3:1 against the page and a raised Card (WCAG 1.4.11). Needs `@vaneui/ui` 1.13.0 or later; earlier releases drew these edges in `--color-border-form`.
 
 ### Focus ring colors
 - `--color-focus-{appearance}` - focus-visible outline color (used by all variants)
+
+## Role, elevation and motion tokens for your own elements
+
+From `@vaneui/ui` 1.15.0, both stylesheets declare tokens for a page's own elements to match the components. **No component reads them, so setting one restyles nothing of VaneUI's:** change the `--color-*` token it names instead. Each color resolves in the scheme around it (a dark subtree, a `"system"` region) and under `prefers-contrast: more`.
+
+| Token | What it is |
+|-------|-----------|
+| `--color-surface` | The page, a primary `Section` |
+| `--color-surface-raised`, `--color-surface-overlay` | A primary `Card`; a `Popup`, Menu dropdown or `Modal` (one step lighter than the page in dark mode) |
+| `--color-ink`, `--color-ink-secondary`, `--color-ink-tertiary` | Primary, secondary and tertiary text |
+| `--color-ink-placeholder` | A field's placeholder |
+| `--color-line`, `--color-line-strong` | A `Divider`; the 3:1 edge of an unchecked `Checkbox`, `Radio` or `Switch` |
+| `--color-selected`, `--color-on-selected` | A checked accent `Checkbox` and its mark |
+| `--color-chart-1` to `--color-chart-8` | A copy of the series colors of `@vaneui/charts`, light and dark. A chart reads its own tokens, so setting one recolors no chart |
+| `--shadow-raised`, `--shadow-overlay`, `--shadow-dialog` | The shadows of a `<Card shadow>`, of a `Popup` or Menu dropdown and of a `Modal`, with the alphas of the scheme around them |
+| `--transition-duration-fast`, `--transition-duration-slow` | 100ms, and 300ms for a panel or a sheet |
+| `--transition-timing-enter`, `--transition-timing-exit` | The components' ease-out, for something coming in, and an ease-in for something leaving |
+
+In a Tailwind v4 build they are utilities too: `bg-surface-raised`, `text-ink-secondary`, `border-line`, `bg-chart-3`, `shadow-raised`.
+
+`--color-selected`, `--color-on-selected` and `--color-chart-1` follow a `--seed-accent` set on `:root` or on a `data-theme` element. A seed on a plain wrapper or on a component recolors the components inside it, not these tokens.
+
+The components read `--transition-duration` (200ms) and `--transition-timing` (the ease-out), which are declared as they were before 1.15.0. A value of your own for them on `:root`, outside any layer and after the VaneUI stylesheet, times the components with either stylesheet. In a cascade layer or a Tailwind `@theme` it does not reach them under `@vaneui/ui/vars`, which declares them outside any layer.
+
+### Your own value wins, at the root
+
+The library declares the role, chart, elevation and motion names above in the `theme` cascade layer with no specificity, so your declaration on `:root` applies when it is outside any layer, in the `theme` layer, in a layer after it, or in a Tailwind `@theme`. Two limits:
+
+- A declaration in a layer that comes before `theme` loses. With the prebuilt stylesheet that is a layer you name before `@vaneui/ui/css` loads (`@layer app, theme;`). Declare the value outside any layer or in a layer after `theme`.
+- The library also declares the colors and shadows on every `data-theme` element, so inside a `data-theme` subtree its value applies, in the subtree's scheme, and your `:root` value does not reach there. To reach every subtree, declare it on `:root[data-theme], [data-theme]:not(:root)` too. The motion names are declared on the root only, so your root value of them reaches every subtree.
+
+### Design tokens file
+
+`@vaneui/ui/tokens.json` holds the same tokens in the Design Tokens (DTCG) format, for design tools and token pipelines: `light.color.*` and `dark.color.*` (every color token with the value the stylesheet gives it in that scheme, the role tokens as aliases of the colors they name), `light.shadow.*` and `dark.shadow.*`, `transition.*` and `breakpoint.*` (`mobile`, `tablet` and `desktop`). The build writes it from `tokens.css`.
 
 ## Seed colors
 
@@ -119,7 +153,7 @@ Replace `{appearance}` in variable names with one of:
 </Row>
 ```
 
-The filled background is the seed itself. The text, the tints with their hover and pressed steps, the border and the focus ring are built from it in OKLCH, and the dark tints sit above a Card's raised surface. Text on the page and on the tints keeps its contrast: it is at most 0.5 OKLCH lightness in light and at least 0.78 in dark. Filled text is white or black by `contrast-color()` (Chrome 147, Firefox 146, Safari 26), or by a luminance check that picks the same where it is missing, and the filled hover and pressed shades keep that text at 4.5:1. The invalid cue of a field follows `--seed-danger`, and the `NavLink` indicator follows `--seed-accent`.
+The filled background is the seed itself. The text, the tints with their hover and pressed steps, the border and the focus ring are built from it in OKLCH, and the dark tints sit above a Card's raised surface. Text on the page and on the tints keeps its contrast: it is at most 0.5 OKLCH lightness and luminance 0.101 in light, and at least 0.78 lightness and luminance 0.45 in dark. Whatever the seed, value text keeps 4.5:1 at rest, under the pointer and pressed (from `@vaneui/ui` 1.15.0); a filled field's placeholder is mixed 20% toward the seed and follows it. Filled text is white or black by `contrast-color()` (Chrome 147, Firefox 146, Safari 26), or by a luminance check that picks the same where it is missing, and the filled hover and pressed shades keep that text at 4.5:1; a filled seed under dark text that is close to its limit, and a near-black seed, lighten on hover and press instead of darkening. The invalid cue of a field follows `--seed-danger`, and the `NavLink` indicator follows `--seed-accent`.
 
 A seed wins over the appearance's `--color-*` tokens. Without a seed, or in a browser without relative color syntax, every color is the token it was. `primary`, `secondary` and `tertiary` are the neutral grays and take no seed: change their `--color-*` tokens instead. [Dark mode](/docs/customization/dark-mode#seed-colors-in-both-schemes) shows a seed in both schemes.
 
@@ -190,24 +224,36 @@ To customize sizing globally, override the computed variables in your CSS:
 
 ## Global override (site-wide)
 ```css
-/* styles/globals.css */
+/* styles/globals.css, after the VaneUI stylesheet */
 :root {
-  /* Customize info colors */
-  --color-text-info: #8b5cf6;
-  --color-bg-info: #f3e8ff;
+  /* Customize info colors for pages without data-theme */
+  --color-text-info: #6d28d9;
+  --color-bg-info: #f5f3ff;
   --color-border-info: #c4b5fd;
+}
+
+:root[data-theme],
+[data-theme]:not(:root) {
+  /* The same colors as light-dark(light, dark) pairs */
+  --color-text-info: light-dark(#6d28d9, #c4b5fd);
+  --color-bg-info: light-dark(#f5f3ff, #2e1065);
+  --color-border-info: light-dark(#c4b5fd, #6d28d9);
 }
 ```
 
+A value on `:root` alone does not switch with the color scheme and does not reach `data-theme` subtrees, which declare the tokens again. With `@vaneui/ui/vars` (a Tailwind build) it does not apply on a dark or `system` page at all, because the library's unlayered rules win there. The pair rule covers every case, and `:root` keeps the light value for pages without the attribute. See [Dark Mode](/docs/customization/dark-mode) for the selectors.
+
 ## Scoped override (specific section)
 ```css
-/* Only affects components inside .marketing */
+/* Only affects components inside .marketing, as pairs so it switches with the scheme */
 .marketing {
-  --color-text-primary: #059669;
-  --color-bg-primary: #ecfdf5;
-  --color-border-primary: #6ee7b7;
+  --color-text-primary: light-dark(#047857, #34d399);
+  --color-bg-primary: light-dark(#ecfdf5, #022c22);
+  --color-border-primary: light-dark(#6ee7b7, #065f46);
 }
 ```
+
+A scoped value needs a `light-dark()` pair to switch with the color scheme, and `light-dark()` needs `color-scheme`, which the `data-theme` attribute sets. A page without `data-theme` takes the light side.
 
 ## Notes and tips
 - Use the semantic names above; avoid inventing new variable names.

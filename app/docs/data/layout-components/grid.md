@@ -28,6 +28,15 @@ The Grid family renders equal-width column layouts: `Grid2` through `Grid6` for 
 </Grid3>
 ```
 
+## Grid, Row or Table: choosing a column layout
+
+A Grid gives every cell the same width and every cell in a row the same height, so a set of cards, a feature list or a strip of figures lines up, and it drops columns by itself on smaller screens. Reach for another component when the job is different:
+
+- Items that keep their own width on one line, such as a toolbar: [Row](/docs/layout-components/row).
+- Values compared across rows and down columns, with headers: [Table](/docs/layout-components/table), which a screen reader can read cell by cell.
+- A sidebar beside the content: a `Row` with a fixed-width `Col` and a `flex1` Col, since Grid columns are equal.
+- One column of items: [Col](/docs/layout-components/col), or [List](/docs/typography-components/list) for bullets.
+
 ## Column counts
 
 Pick the component for the number of columns you need, from `Grid2` to `Grid6`. They share the same API and differ only in the column count.
@@ -83,7 +92,7 @@ Before `@vaneui/ui` 1.12.0 a `Grid4` showed three columns below 1024px, which le
 `noCollapse` keeps the grid's column count at every width. Use it for cells that stay readable when narrow: a strip of short figures, color swatches, a row of thumbnails or of small checkboxes.
 
 ```tsx demo
-<Grid3 noCollapse divided>
+<Grid3 noCollapse divided tabularNums>
   <Col itemsCenter paddingY noGap>
     <Title>18</Title>
     <Text sm secondary>Reports</Text>
@@ -265,6 +274,31 @@ Grid supports color appearances. Pair with `filled` or `border` to make the surf
 ```
 
 A divided grid owns its 1px gap, so `gap`, `noGap` and the size props no longer change the spacing between cells. The lines take the grid's divider color, which follows its appearance. `Row`, `Col` and `Stack` take `divided` from `@vaneui/ui` 1.9.0, as a line between the children only. From the same release the Grids also take `tabularNums` (equal-width digits, inherited by the cells) and `minW0` (a grid inside a flex row can shrink below its content).
+
+## Grid do and don't
+
+**Do:** pick the count for desktop and let the Grid drop columns on smaller screens, or use `autoFit` in a sidebar or a dialog.
+
+**Don't:** put `noCollapse` on a grid of cards with text, because at 320px a three-column grid leaves each card under 100px wide.
+
+**Do:** use `divided` and `tabularNums` for a strip of figures that reads as one block.
+
+**Don't:** wrap each figure of the strip in its own Card, because the borders and padding add up and the strip stops reading as one group.
+
+**Do:** write the cells in reading order.
+
+**Don't:** move cells with a class such as `order-first` or `col-start-2`, because it moves a cell on screen only, while Tab and screen readers follow the markup.
+
+## Grid keyboard and screen reader support
+
+A Grid renders a `<div>` with no role and handles no keys. It is a layout grid, not the interactive ARIA `grid` widget: the arrow keys do not move between cells, and Tab moves through the links and controls inside the cells in markup order, which is the order the cells fill the rows.
+
+What you add:
+
+- A heading in each card cell, so screen reader users can move from cell to cell by heading.
+- List semantics for a set of items the reader counts, such as products or plans: `tag="ul"` and `role="list"` on the Grid and `tag="li"` on each cell, so a screen reader announces how many there are. The `role` keeps the list in Safari, which drops it from a list without bullets.
+
+See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
 
 ## Customizing
 

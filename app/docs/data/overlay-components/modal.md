@@ -18,20 +18,29 @@ const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Open Modal</Button>
-    <Modal open={open} onClose={() => setOpen(false)} aria-label="Confirm action">
+    <Button onClick={() => setOpen(true)}>Archive project</Button>
+    <Modal open={open} onClose={() => setOpen(false)} aria-label="Archive project">
       <Stack>
-        <Text fontBold>Confirm Action</Text>
-        <Text>Are you sure?</Text>
+        <Text fontBold>Archive project</Text>
+        <Text>Archived projects leave your list. You can restore them later.</Text>
         <Row justifyEnd>
-          <Button onClick={() => setOpen(false)}>Cancel</Button>
-          <Button filled onClick={() => setOpen(false)}>Confirm</Button>
+          <Button secondary onClick={() => setOpen(false)}>Cancel</Button>
+          <Button filled onClick={() => setOpen(false)}>Archive project</Button>
         </Row>
       </Stack>
     </Modal>
   </>
 );
 ```
+
+## Modal, Popup, Alert or a page: choosing the right one
+
+A Modal is for a short task the user must finish or cancel before going on: confirming a destructive action, entering a few fields, reading a detail that would lose its place on the page. It interrupts, so keep it for moments that earn the interruption.
+
+- A panel tied to a button, such as filters or a share box, is a [Popup](/docs/overlay-components/popup), and a list of actions is a [Menu](/docs/overlay-components/menu). Both leave the page usable.
+- A message that needs no answer (saved, failed, offline) is an [Alert](/docs/basic-components/alert) in the page.
+- A long form or a task of several steps is a page of its own: a dialog cannot be bookmarked, and a reader who closes it by accident loses the work.
+- An action that can be undone needs no confirmation. Run it, and offer Undo in an [Alert](/docs/basic-components/alert) with `polite`.
 
 ## Compound Modal
 
@@ -55,23 +64,25 @@ const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Edit Profile</Button>
+    <Button onClick={() => setOpen(true)}>Edit profile</Button>
     <Modal open={open} onClose={() => setOpen(false)}>
       <ModalHeader>
-        <Title>Edit Profile</Title>
+        <Title>Edit profile</Title>
         <ModalCloseButton />
       </ModalHeader>
       <ModalBody>
         <Col>
-          <Label>Name</Label>
-          <Input placeholder="Enter your name" />
-          <Label>Email</Label>
-          <Input placeholder="Enter your email" />
+          <Field label="Name">
+            <Input />
+          </Field>
+          <Field label="Email">
+            <Input type="email" placeholder="you@example.com" />
+          </Field>
         </Col>
       </ModalBody>
       <ModalFooter>
-        <Button onClick={() => setOpen(false)}>Cancel</Button>
-        <Button filled onClick={() => setOpen(false)}>Save</Button>
+        <Button secondary onClick={() => setOpen(false)}>Cancel</Button>
+        <Button filled onClick={() => setOpen(false)}>Save profile</Button>
       </ModalFooter>
     </Modal>
   </>
@@ -94,7 +105,9 @@ return (
         <ModalCloseButton lg />
       </ModalHeader>
       <ModalBody>
-        <Input placeholder="Project name" />
+        <Field label="Project name">
+          <Input />
+        </Field>
       </ModalBody>
       <ModalFooter>
         <ModalCloseButton>Cancel</ModalCloseButton>
@@ -124,19 +137,19 @@ const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Open Confirmation</Button>
+    <Button onClick={() => setOpen(true)}>Publish post</Button>
     <Modal
       open={open}
       onClose={() => setOpen(false)}
-      title="Quick Confirmation"
+      title="Publish post"
       footer={
         <Row justifyEnd>
-          <Button onClick={() => setOpen(false)}>Cancel</Button>
-          <Button filled onClick={() => setOpen(false)}>Confirm</Button>
+          <Button secondary onClick={() => setOpen(false)}>Cancel</Button>
+          <Button filled onClick={() => setOpen(false)}>Publish post</Button>
         </Row>
       }
     >
-      <Text>Are you sure you want to proceed?</Text>
+      <Text>Readers see the post on your blog right away.</Text>
     </Modal>
   </>
 );
@@ -144,27 +157,29 @@ return (
 
 ## Confirmation dialog
 
-A common pattern is a destructive action that requires explicit confirmation. Disable `closeOnOverlayClick` so users can't dismiss accidentally by clicking outside.
+A common pattern is a destructive action that requires explicit confirmation. Disable `closeOnOverlayClick` so users can't dismiss accidentally by clicking outside. The title and the confirm button name the same action, and `initialFocus` puts focus on the safe choice, so a stray Enter keeps the account.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
+const keepRef = useRef<HTMLButtonElement>(null);
 
 return (
   <>
-    <Button danger filled onClick={() => setOpen(true)}>Delete Account</Button>
+    <Button danger onClick={() => setOpen(true)}>Delete account</Button>
     <Modal
       open={open}
       onClose={() => setOpen(false)}
       closeOnOverlayClick={false}
-      title="Delete account?"
+      initialFocus={keepRef}
+      title="Delete account"
       footer={
         <Row justifyEnd>
-          <Button onClick={() => setOpen(false)}>Cancel</Button>
-          <Button danger filled onClick={() => setOpen(false)}>Delete</Button>
+          <Button ref={keepRef} secondary onClick={() => setOpen(false)}>Keep account</Button>
+          <Button danger filled onClick={() => setOpen(false)}>Delete account</Button>
         </Row>
       }
     >
-      <Text>This action is permanent and cannot be undone.</Text>
+      <Text>This deletes your projects, files and invoices. You cannot undo it.</Text>
     </Modal>
   </>
 );
@@ -180,24 +195,26 @@ const nameRef = useRef(null);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Edit Profile</Button>
+    <Button onClick={() => setOpen(true)}>Edit profile</Button>
     <Modal
       open={open}
       onClose={() => setOpen(false)}
       initialFocus={nameRef}
-      title="Edit Profile"
+      title="Edit profile"
       footer={
         <Row justifyEnd>
-          <Button onClick={() => setOpen(false)}>Cancel</Button>
-          <Button filled onClick={() => setOpen(false)}>Save</Button>
+          <Button secondary onClick={() => setOpen(false)}>Cancel</Button>
+          <Button filled onClick={() => setOpen(false)}>Save profile</Button>
         </Row>
       }
     >
       <Stack>
-        <Label>Name</Label>
-        <Input ref={nameRef} placeholder="Enter your name" />
-        <Label>Email</Label>
-        <Input type="email" placeholder="you@example.com" />
+        <Field label="Name">
+          <Input ref={nameRef} />
+        </Field>
+        <Field label="Email">
+          <Input type="email" placeholder="you@example.com" />
+        </Field>
         <Label row><Checkbox />Send me email updates</Label>
       </Stack>
     </Modal>
@@ -340,7 +357,7 @@ const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Open Modal</Button>
+    <Button onClick={() => setOpen(true)}>Open modal</Button>
     <Modal
       open={open}
       onClose={() => setOpen(false)}
@@ -362,7 +379,7 @@ const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Open Modal</Button>
+    <Button onClick={() => setOpen(true)}>Open modal</Button>
     <Modal
       open={open}
       onClose={() => setOpen(false)}
@@ -386,10 +403,10 @@ const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Open Full Screen</Button>
+    <Button onClick={() => setOpen(true)}>Open full screen</Button>
     <Modal open={open} onClose={() => setOpen(false)} fullScreen>
       <ModalHeader>
-        <Title>Full Screen View</Title>
+        <Title>Full-screen view</Title>
         <ModalCloseButton />
       </ModalHeader>
       <ModalBody>
@@ -398,36 +415,6 @@ return (
     </Modal>
   </>
 );
-```
-
-## Accessibility and advanced props
-
-Modal ships accessibility features enabled by default. The dialog renders with `role="dialog"` and `aria-modal="true"`, and is automatically wired with `aria-labelledby` (when `ModalHeader` is used) and `aria-describedby` (when `ModalBody` is used).
-
-A dialog needs an accessible name. A `ModalHeader` with title content provides it, and so does the `title` prop on a Modal without sub-components. A compound Modal does not render `title`, so put the title in its `ModalHeader`. A Modal with no visible title, like the bare examples on this page, takes `aria-label` or `aria-labelledby`. A development build logs a console warning when a Modal opens with none of these.
-
-| Prop | Default | Description |
-|------|---------|-------------|
-| `scrollLock` | `true` | Lock body scroll when modal is open |
-| `focusTrap` | `true` | Trap `Tab` / `Shift+Tab` focus inside the modal |
-| `inertBackground` | `true` | Make the rest of the page inert while the modal is open |
-| `returnFocus` | `true` | Return focus to the trigger element on close |
-| `initialFocus` |   | Ref to the element that should receive focus on open |
-| `portal` | `true` | Render via portal into `document.body` |
-| `keepMounted` | `false` | Keep DOM node mounted when closed |
-| `noAnimation` | `false` | Disable enter/exit transitions |
-| `transitionDuration` | `200` | Animation duration in ms |
-
-```tsx
-{/* Custom focus target */}
-<Modal open={open} onClose={onClose} aria-label="Search" initialFocus={inputRef}>
-  <Input ref={inputRef} placeholder="Auto-focused" />
-</Modal>
-
-{/* Keep mounted for animation or state preservation */}
-<Modal open={open} onClose={onClose} aria-label="Details" keepMounted transitionDuration={300}>
-  <Text>Stays in DOM when closed</Text>
-</Modal>
 ```
 
 ## Content outside the dialog that stays usable
@@ -461,6 +448,63 @@ Because everything outside the top layer paints under an open overlay, an elemen
 
 Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack the overlays by `z-index`, as earlier releases did. The `--z-index` stacking variable and the `zIndex` style an overlay accepts still apply there.
 
+## Modal do and don't
+
+**Do:** name a destructive action in the title and on the confirm button, make the safe choice a `secondary` Button and give it focus with `initialFocus`, as in [Confirmation dialog](#confirmation-dialog).
+
+**Don't:** ask "Are you sure?" and answer with "Yes" and "No", because the buttons then do not say what they do, and the user has to read the body to learn what "Yes" deletes.
+
+**Do:** give the footer one `filled` Button, labelled with the verb of the title ("Edit profile" saves with "Save profile"), and make Cancel `secondary`.
+
+**Don't:** put two `filled` Buttons or a bare "OK" in the footer, because the user cannot see which button finishes the task.
+
+**Do:** keep a way out: `Escape`, the close button and a Cancel button, unless the user has to decide before going on.
+
+**Don't:** turn off `closeOnEscape` and the close button on a dialog that only informs, because a keyboard user is then held in it until they find the one button that closes it.
+
+## Modal keyboard and screen reader support
+
+Modal renders a scrim `<div>` and, inside it, the dialog: a `<div>` with `role="dialog"` and `aria-modal="true"`, portaled to the end of `<body>` and shown in the top layer. `aria-labelledby` points at the title in a `ModalHeader`, and `aria-describedby` at the `ModalBody`, so a screen reader announces the title and the body when the dialog opens.
+
+| Key | Action |
+|-----|--------|
+| `Tab`, `Shift+Tab` | Move through the dialog's controls, wrapping from the last to the first and back (`focusTrap`) |
+| `Escape` | Closes the topmost layer: a Menu or Popup open in the dialog first, then the dialog (`closeOnEscape`) |
+| `Enter`, `Space` | Press the focused button, as the browser does for any `<button>` |
+
+On open, focus goes to the `initialFocus` element, else to a field that set `autoFocus`, else to the first control (the close button of a Modal with a `title`), else to the dialog itself. On close it returns to the element that opened the dialog (`returnFocus`), or to the menu's trigger when that was a MenuItem. While the dialog is open, the rest of the page gets `inert` and `aria-hidden` and stops scrolling; [Content outside the dialog that stays usable](#content-outside-the-dialog-that-stays-usable) covers the exceptions.
+
+What you add:
+
+- A name. A `ModalHeader` with title content provides it, and so does the `title` prop on a Modal without sub-components. A compound Modal does not render `title`, so put the title in its `ModalHeader`. A Modal with no visible title, like the bare examples on this page, takes `aria-label` or `aria-labelledby`. A development build logs a console warning when a Modal opens with none of these.
+- `initialFocus` on the safe choice of a destructive confirmation, a visible label on every field (`Field`), and `type="button"` on the buttons of a form that do not submit (see the [FAQ](#why-does-the-cancel-button-in-my-form-modal-submit-the-form)).
+
+These props change the focus and page behavior. The [Accessibility](/docs/foundations/accessibility) page lists the checks for every screen.
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `scrollLock` | `true` | Lock body scroll when modal is open |
+| `focusTrap` | `true` | Trap `Tab` / `Shift+Tab` focus inside the modal |
+| `inertBackground` | `true` | Make the rest of the page inert while the modal is open |
+| `returnFocus` | `true` | Return focus to the trigger element on close |
+| `initialFocus` |   | Ref to the element that should receive focus on open |
+| `portal` | `true` | Render via portal into `document.body` |
+| `keepMounted` | `false` | Keep DOM node mounted when closed |
+| `noAnimation` | `false` | Disable enter/exit transitions |
+| `transitionDuration` | `200` | Animation duration in ms |
+
+```tsx
+{/* Custom focus target */}
+<Modal open={open} onClose={onClose} aria-label="Search" initialFocus={inputRef}>
+  <Input ref={inputRef} aria-label="Search projects" />
+</Modal>
+
+{/* Keep mounted for animation or state preservation */}
+<Modal open={open} onClose={onClose} aria-label="Details" keepMounted transitionDuration={300}>
+  <Text>Stays in DOM when closed</Text>
+</Modal>
+```
+
 ## Customizing
 
 Set app-wide Modal defaults with `ThemeProvider`'s `themeDefaults`:
@@ -472,7 +516,7 @@ return (
   <ThemeProvider themeDefaults={{
     modal: { content: { lg: true, border: true } },
   }}>
-    <Button onClick={() => setOpen(true)}>Open Modal</Button>
+    <Button onClick={() => setOpen(true)}>Open modal</Button>
     <Modal open={open} onClose={() => setOpen(false)} aria-label="Themed modal">
       Content
     </Modal>

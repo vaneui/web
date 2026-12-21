@@ -1,4 +1,4 @@
-Color contrast is the ratio between the relative luminance of two colors, and WCAG sets the minimum ratio for text and controls. A theme with dark mode has two sets of colors, so every text and surface pairing needs two checks, one per scheme. This guide covers the WCAG 2.2 AA thresholds, the luminance formula behind them, how to check a `light-dark()` pair, and when a filled button needs dark text instead of white. The [contrast checker](/tools/contrast-checker) measures any two colors with the same formula.
+Color contrast is the ratio between the relative luminance of two colors, and WCAG sets the minimum ratio for text and controls. A theme with dark mode has two sets of colors, so every text and surface pairing needs two checks, one per scheme. This guide covers the WCAG 2.2 AA thresholds, the luminance formula behind them, how to check a `light-dark()` pair, and when a filled button needs dark text instead of white. The [contrast checker](/tools/contrast-checker) measures any two colors with the same formula. For the roles those colors play, see [Color](/docs/foundations/color) and [Accessibility](/docs/foundations/accessibility).
 
 ## WCAG 2.2 AA contrast thresholds
 
@@ -45,14 +45,14 @@ OKLCH lightness is not WCAG luminance. The 600 steps of three ramps built with t
 
 ## Why each color scheme needs its own check
 
-A `light-dark()` token holds two colors, and in dark mode the text and the surface under it both change. A pairing that passes in one scheme says nothing about the other. Blue-700 text measures 6.83:1 on white, but on VaneUI's neutral-950 dark page it measures 2.89:1. That is why `--color-text-accent` moves to blue-400 in dark mode.
+A `light-dark()` token holds two colors, and in dark mode the text and the surface under it both change. A pairing that passes in one scheme says nothing about the other. As an example, blue-700 text measures 6.83:1 on white, but on VaneUI's neutral-950 dark page it measures 2.89:1. That is why `--color-text-accent` moves from blue at 47.8% lightness (from 1.15.0) in light mode to blue-400 in dark mode.
 
 VaneUI's accent pairs, checked per scheme:
 
 | Pairing | Light | Dark |
 |---------|-------|------|
-| `--color-text-accent` on `--color-bg-primary` | 6.83:1 (blue-700 on white) | 7.50:1 (blue-400 on neutral-950) |
-| `--color-text-accent` on `--color-bg-accent` | 6.27:1 (blue-700 on blue-50) | 5.60:1 (blue-400 on blue-950) |
+| `--color-text-accent` on `--color-bg-primary` | 7.17:1 (blue at 47.8% lightness on white) | 7.50:1 (blue-400 on neutral-950) |
+| `--color-text-accent` on `--color-bg-accent` | 6.59:1 (blue at 47.8% lightness on blue-50) | 5.60:1 (blue-400 on blue-950) |
 | `--color-text-filled-accent` on `--color-bg-filled-accent` | 5.24:1 (white on blue-600) | 5.24:1 (white on blue-600, the same fill in both schemes) |
 | `--color-focus-accent` against `--color-bg-primary` | 5.24:1 (blue-600 on white) | 7.50:1 (blue-400 on neutral-950) |
 

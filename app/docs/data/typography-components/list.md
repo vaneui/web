@@ -19,6 +19,14 @@ List renders an unordered list with bullet points by default. Each entry is a `L
 </List>
 ```
 
+## List, Table, Menu or Chip: choosing the right one
+
+A List groups items of the same kind that the reader takes in one after another: features, steps, requirements. Screen readers announce it as a list with its number of items, so the reader knows how long it is before starting. It is the wrong choice for:
+
+- Rows that compare values across columns, such as plans or invoices: a [Table](/docs/layout-components/table), whose cells a screen reader reads with their column header.
+- Actions in a dropdown: a [Menu](/docs/overlay-components/menu), which moves focus with the arrow keys.
+- Short tags or filters that sit side by side: [Chip](/docs/basic-components/chip) or [Badge](/docs/basic-components/badge) in a Row.
+
 ## Sizes
 
 Lists come in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Font size, line height, padding, and the gap between items all scale together via the CSS-variable pipeline. `ListItem` has no size default of its own. It inherits from the parent `List`, so `<List xl>` propagates to every item without repeating the prop.
@@ -237,7 +245,7 @@ Lists apply a size-driven `gap` by default: a sibling margin between items that 
 
 ## Custom item icons
 
-Pass an `icon` node to a `ListItem` to replace the native marker on that item only. The icon wrapper is sized to match the text font size (1em) and scales with the list size, so checkmarks, arrows, or any custom SVG align cleanly with the text. The icon sits in the marker gutter, so icon items and plain items share one text column. For decorative glyphs, include `aria-hidden="true"` on the icon node.
+Pass an `icon` node to a `ListItem` to replace the native marker on that item only. The icon wrapper is sized to match the text font size (1em) and scales with the list size, so checkmarks, arrows, or any custom SVG align cleanly with the text. The icon sits in the marker gutter, so icon items and plain items share one text column. The wrapper has `aria-hidden="true"`, so screen readers skip the icon: put any meaning it carries in the item's text.
 
 ```tsx demo
 <List>
@@ -299,3 +307,50 @@ Use `truncate` for a single clipped line, or `lineClamp2` through `lineClamp5` t
   <ListItem>A short item.</ListItem>
 </List>
 ```
+
+## List do and don't
+
+**Do:** put a group of items in a List, so a screen reader announces the list and how many items it holds.
+
+```tsx demo
+<List>
+  <ListItem>Unlimited projects</ListItem>
+  <ListItem>Priority support</ListItem>
+  <ListItem>Single sign-on</ListItem>
+</List>
+```
+
+**Don't:** type bullets or numbers into lines of Text, because a screen reader then reads separate paragraphs, with no list and no item count.
+
+```tsx
+<Col noGap>
+  <Text>• Unlimited projects</Text>
+  <Text>• Priority support</Text>
+  <Text>• Single sign-on</Text>
+</Col>
+```
+
+**Do:** use `listDecimal` for steps the reader follows in order, which renders an `<ol>`.
+
+**Don't:** number items that have no order, such as a list of features, because numbers tell the reader to follow a sequence.
+
+**Do:** write the items in the same form, in sentence case, and end them with a period only when each one is a full sentence.
+
+**Don't:** mix fragments and sentences, or start some items with a verb and others with a noun, because the reader has to re-read to compare them.
+
+**Do:** say a state in words, such as "Done" or "To do", when the items have one.
+
+**Don't:** let an `icon` alone tell done items from open ones, because the icon is hidden from screen readers.
+
+## List keyboard and screen reader support
+
+List renders a `<ul>`, or an `<ol>` with `listDecimal`, `listLowerAlpha` or `listLowerRoman`, and each ListItem renders an `<li>`. Lists are not focusable and handle no keys. Screen readers announce the list and its number of items, and let the reader skip past it; a nested List is announced as a list of its own inside the item.
+
+VaneUI hides the `icon` of a ListItem from screen readers (its wrapper has `aria-hidden="true"`), and a `truncate` or `lineClamp2` item keeps its marker and its whole text for screen readers while it cuts the text on screen.
+
+What you add:
+
+- ListItems as the direct children of a List. Put a Link or a Button inside a ListItem rather than in place of it.
+- The full text of a truncated item somewhere a sighted reader can reach it, such as the page it links to.
+
+The [Accessibility](/docs/foundations/accessibility) page lists the checks for every screen.

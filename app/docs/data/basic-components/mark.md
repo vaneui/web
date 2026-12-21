@@ -5,7 +5,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/mark/Mar
 since: 0.9.0
 ---
 
-Mark picks out a search match or a changed value in running text. It renders the native `<mark>` element with no padding and `sharp` corners, so the tint sits flush around the glyphs. In the default `outline` variant, the text keeps the body text color whatever the appearance. For literal values and identifiers, use [Code](/docs/basic-components/code); for a short standalone status label, use a [Badge](/docs/basic-components/badge).
+Mark picks out a search match or a changed value in running text. It renders the native `<mark>` element with no padding and `sharp` corners, so the tint sits flush around the glyphs. In the default `outline` variant, the text keeps the body text color whatever the appearance.
 
 ## Basic usage
 
@@ -18,6 +18,14 @@ Highlight text with the `Mark` component. Defaults to `warning` (yellow) appeara
   <Mark>Key term</Mark>
 </Row>
 ```
+
+## Mark, Code or Badge: choosing the right one
+
+Use Mark for the words that matter to what the reader is doing right now: the matches of a search, the value that changed since the last version, the phrase a comment refers to. Choose another component when:
+
+- The text is a literal value or an identifier: use [Code](/docs/basic-components/code).
+- The text is a status on its own, such as "Paid": use a [Badge](/docs/basic-components/badge).
+- The words only need emphasis: make them bold or italic, and keep Mark for a highlight with a reason the reader can name.
 
 ## Appearances
 
@@ -122,3 +130,28 @@ Use Mark to highlight search matches within text content.
   <Text>Use <Mark>React</Mark> hooks like useState with VaneUI form components.</Text>
 </Col>
 ```
+
+## Mark do and don't
+
+**Do:** mark only the words that matched or changed, a few per paragraph.
+
+**Don't:** highlight whole sentences to make them look important. When much of a page is marked, the highlight stops pointing at anything.
+
+**Do:** say in text what the highlight means, as the line above the results in the [search highlight pattern](#search-highlight-pattern) does.
+
+**Don't:** rely on the highlight alone to show what matched or changed. Most screen readers do not announce a `<mark>`, and a reader who cannot see the tint misses it.
+
+**Do:** keep the default `warning` tint for a highlight. It is the convention for a highlight, and the [Color](/docs/foundations/color#status-needs-a-word-or-an-icon) page exempts it from the rule that status colors mark a status only.
+
+**Don't:** color a passage `danger` or `success` to say it is wrong or right. The color then carries a status with no word to say it.
+
+## Mark keyboard and screen reader support
+
+Mark renders the native `<mark>` element. It takes no focus and handles no keys. Most screen readers read its text with the sentence and, at their default settings, do not say that it is highlighted.
+
+What you add:
+
+- The meaning in words: a result count above search results, or "changed" next to a value in a comparison.
+- A `role="status"` line for a count that updates as the reader types, such as `<Text role="status">3 results for "React"</Text>`, so a screen reader announces it.
+
+`scrollHighlight` needs nothing from you: with reduced motion, or in a browser without scroll-driven animations, the highlight shows in full. The checklist for every component is on the [Accessibility](/docs/foundations/accessibility) page.

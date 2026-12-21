@@ -5,7 +5,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/chip/Chi
 since: 0.9.0
 ---
 
-Chip is for values a reader scans as a group, such as the tags on an article or the filters applied to a list. It renders a `<span>`, or an `<a>` when `href` is set, and its label does not wrap. For a count or status indicator, use a [Badge](/docs/basic-components/badge). When clicking the token should run an action rather than follow a link, use a [Button](/docs/basic-components/button), which renders a native `<button>`.
+Chip is for values a reader scans as a group, such as the tags on an article or the filters applied to a list. It renders a `<span>`, or an `<a>` when `href` is set, and its label does not wrap.
 
 ## Basic usage
 
@@ -24,6 +24,15 @@ Chip is a compact token for tags or attributes, and each `appearance` prop maps 
   <Chip inheritAppearance>inheritAppearance</Chip>
 </Row>
 ```
+
+## Chip, Badge or Button: choosing the right one
+
+Use Chip for a set of values: the tags on an article, the filters applied to a list, the attributes of a product. A Chip can be a link to everything with that value (`href`) or a filter the reader turns on and off (`onClick` with `aria-pressed`). Choose another component when:
+
+- It shows a status or a count: use a [Badge](/docs/basic-components/badge).
+- A click runs a one-off action, such as "Export": use a [Button](/docs/basic-components/button), which renders a native `<button>`.
+- The reader picks exactly one of a few options: use a [SegmentedControl](/docs/form-components/segmented-control), whose radios the arrow keys move between and a form submits.
+- The choices belong to a form the reader submits: use a [Checkbox](/docs/form-components/checkbox) for each, which the form submits with no script.
 
 ## Sizes
 
@@ -175,6 +184,39 @@ return (
   </Row>
 );
 ```
+
+## Chip do and don't
+
+**Do:** keep a Chip to one value of a few words, written as the data has it: "typescript", "Size M", "In stock".
+
+**Don't:** write a sentence in a Chip. It keeps its label on one line, so a long one widens the chip past a phone screen.
+
+**Do:** show a selected filter by more than color: the [clickable chips](#clickable-chips) above switch from outline to `filled` and set `aria-pressed`, so a screen reader hears that the chip is pressed.
+
+**Don't:** mark the selected chip with an appearance change alone, such as `accent` for on and the gray default for off. The difference is a hue, and a screen reader hears no state at all.
+
+**Do:** put the remove control in its own IconButton, with a label that names the value: `aria-label="Remove typescript"`.
+
+**Don't:** give the Chip an `onClick` or `href` and an IconButton inside it as well. A button inside a `role="button"` loses its own role for screen readers, and HTML does not allow a button inside a link.
+
+## Chip keyboard and screen reader support
+
+A plain Chip renders a `<span>`: a screen reader reads its text in line, and it takes no focus. With `href` it renders an `<a>`, and with `onClick` (and no `href`) a `<span>` with `role="button"` and a tab stop. A linked or clickable Chip shows a focus ring on keyboard focus.
+
+| Key | Action |
+|-----|--------|
+| Tab | Moves to a linked or clickable Chip |
+| Enter | Follows the link, or activates a clickable Chip |
+| Space | Activates a clickable Chip when the key is released, without scrolling the page |
+
+What you add:
+
+- `aria-pressed` on a Chip that toggles a filter, as the [clickable chips](#clickable-chips) demo does. VaneUI does not set it.
+- A name for a row of filter chips, so a screen reader says what they filter: `<Row role="group" aria-label="Filter by topic">`.
+- `type="button"` on a Chip with `tag="button"`, and on a remove IconButton, inside a `<form>` (see [Why does removing a Chip submit my form?](#why-does-removing-a-chip-submit-my-form)).
+- Space around a linked or clickable Chip: at the default `md` it is 22px tall, under the 24px target size.
+
+See [Accessibility](/docs/foundations/accessibility) for the checks every screen needs.
 
 ## Customizing
 

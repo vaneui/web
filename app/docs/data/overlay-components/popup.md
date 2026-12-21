@@ -11,7 +11,7 @@ Popup holds content that floats beside the element that opened it, and Menu and 
 
 ## Basic usage
 
-A controlled floating element anchored to a button. Closes on outside click or `Escape`. Pass an `anchorRef` pointing at the trigger element.
+A controlled floating element anchored to a button. Closes on outside click or `Escape`. Pass an `anchorRef` pointing at the trigger element, and an `aria-label`: a Popup used on its own is a dialog, and a dialog needs a name.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
@@ -20,12 +20,21 @@ const anchorRef = useRef<HTMLButtonElement>(null);
 return (
   <>
     <Button ref={anchorRef} onClick={() => setOpen(!open)}>Toggle</Button>
-    <Popup open={open} onClose={() => setOpen(false)} anchorRef={anchorRef}>
+    <Popup open={open} onClose={() => setOpen(false)} anchorRef={anchorRef} aria-label="Popup content">
       <Text>Popup content</Text>
     </Popup>
   </>
 );
 ```
+
+## Popup, Menu, Tooltip or Modal: choosing the right one
+
+A Popup holds content or controls tied to one trigger while the page stays usable: a filter panel, a share box, a hover card, suggestions under a search field.
+
+- A list of actions is a [Menu](/docs/overlay-components/menu): it adds the menu role, arrow keys and typeahead.
+- A short hint that names or explains a control is a [Tooltip](/docs/overlay-components/tooltip).
+- One choice out of a list in a form is a [Select](/docs/form-components/select), a native `<select>` with the browser's own keys and phone picker.
+- A task the user must finish or cancel before going on is a [Modal](/docs/overlay-components/modal).
 
 ## Uncontrolled with `defaultOpen`
 
@@ -50,7 +59,7 @@ return (
 
 ```tsx demo
 <PopupTrigger popup={<Text sm>Click-triggered popup</Text>}>
-  <Button>Click Me</Button>
+  <Button>Click me</Button>
 </PopupTrigger>
 ```
 
@@ -64,7 +73,7 @@ Set `triggerOnHover` to show on mouse enter and hide on mouse leave. `openDelay`
   openDelay={200}
   popup={<Text sm>Tooltip text</Text>}
 >
-  <Button>Hover Me</Button>
+  <Button>Hover me</Button>
 </PopupTrigger>
 ```
 
@@ -77,7 +86,7 @@ Set `triggerOnFocus` to show on focus and hide on blur. Useful for search autoco
   triggerOnFocus
   popup={<Text sm>Search suggestions...</Text>}
 >
-  <Input placeholder="Search..." />
+  <Input aria-label="Search components" placeholder="Search components" />
 </PopupTrigger>
 ```
 
@@ -97,7 +106,7 @@ return (
 
     {/* Above the anchor, aligned to the anchor's left edge */}
     <Popup placeTopStart open={open} onClose={() => setOpen(false)} anchorRef={ref}>
-      <Text>Top Start</Text>
+      <Text>Top start</Text>
     </Popup>
 
     {/* Centered to the right of the anchor */}
@@ -107,7 +116,7 @@ return (
 
     {/* Below the anchor, aligned to the anchor's right edge */}
     <Popup placeBottomEnd open={open} onClose={() => setOpen(false)} anchorRef={ref}>
-      <Text>Bottom End</Text>
+      <Text>Bottom end</Text>
     </Popup>
   </>
 );
@@ -187,11 +196,11 @@ const anchorRef = useRef<HTMLButtonElement>(null);
 return (
   <>
     <Button ref={anchorRef} onClick={() => setOpen(!open)}>Account</Button>
-    <Popup open={open} onClose={() => setOpen(false)} anchorRef={anchorRef}>
-      <Text fontBold>User Menu</Text>
+    <Popup open={open} onClose={() => setOpen(false)} anchorRef={anchorRef} aria-label="Account">
+      <Text fontBold>Your account</Text>
       <Divider />
       <Button>Profile</Button>
-      <Button danger>Sign Out</Button>
+      <Button danger>Sign out</Button>
     </Popup>
   </>
 );
@@ -239,7 +248,7 @@ const anchorRef = useRef<HTMLButtonElement>(null);
 
 return (
   <>
-    <Button ref={anchorRef} onClick={() => setOpen(!open)}>Toggle Arrow Popup</Button>
+    <Button ref={anchorRef} onClick={() => setOpen(!open)}>Toggle arrow popup</Button>
     <Popup arrow open={open} onClose={() => setOpen(false)} anchorRef={anchorRef}>
       <Text sm>Arrow points at the anchor.</Text>
     </Popup>
@@ -257,13 +266,14 @@ const anchorRef = useRef<HTMLButtonElement>(null);
 
 return (
   <>
-    <Button ref={anchorRef} onClick={() => setOpen(true)}>Open Sticky Popup</Button>
+    <Button ref={anchorRef} onClick={() => setOpen(true)}>Open sticky popup</Button>
     <Popup
       open={open}
       onClose={() => setOpen(false)}
       anchorRef={anchorRef}
       closeOnClickOutside={false}
       closeOnEscape={false}
+      aria-label="Sticky popup"
     >
       <Text>Stays open until dismissed.</Text>
       <Button onClick={() => setOpen(false)}>Close</Button>
@@ -321,7 +331,7 @@ const anchorRef = useRef<HTMLButtonElement>(null);
 
 return (
   <>
-    <Button ref={anchorRef} onClick={() => setOpen(!open)}>Custom Config</Button>
+    <Button ref={anchorRef} onClick={() => setOpen(!open)}>Custom config</Button>
     <Popup
       open={open}
       onClose={() => setOpen(false)}
@@ -335,6 +345,47 @@ return (
   </>
 );
 ```
+
+## Popup do and don't
+
+**Do:** open a Popup from a `Button` or `IconButton`, because only a button or link gets `aria-haspopup` and `aria-expanded` and takes keyboard focus.
+
+```tsx demo
+<PopupTrigger popup={<Text sm>Three filters applied: status, owner and date.</Text>}>
+  <Button>Filters</Button>
+</PopupTrigger>
+```
+
+**Don't:** put the trigger on a `Badge`, `Avatar` or `Card`, because a keyboard cannot reach it; PopupTrigger warns in development. Wrap it in an `IconButton` instead.
+
+```tsx
+<PopupTrigger popup={<Text sm>Three filters applied</Text>}>
+  <Badge>Filters</Badge>
+</PopupTrigger>
+```
+
+**Do:** use `PopupTrigger` in click mode for a panel with controls, because it moves focus into the popup and back to the trigger on close. **Don't:** open a standalone Popup with controls and no `autoFocus`, because it renders at the end of `<body>` and `Tab` from the trigger never reaches it (see [the focus question below](#does-focus-move-into-a-popup-when-it-opens)).
+
+**Do:** give a standalone Popup an `aria-label` or `aria-labelledby`, because a screen reader announces a dialog by its name. **Don't:** leave it unnamed; PopupTrigger names its popup after the trigger, but a Popup on its own cannot.
+
+**Do:** keep a close button inside a popup that turns off both `closeOnClickOutside` and `closeOnEscape`. **Don't:** leave it with no way out but the trigger, which a keyboard user may have left behind.
+
+## Popup keyboard and screen reader support
+
+Popup renders a `<div>` with `role="dialog"`, or the `role` you pass, through a portal at the end of `<body>`. Its scroll box is a tab stop only while its content overflows and holds no control of its own, so a keyboard can scroll long content, and it is not one under a menu, listbox, tooltip or other composite role, which handles its own keys.
+
+| Key | Action |
+|-----|--------|
+| `Escape` | Closes the topmost open popup (`closeOnEscape`, on by default) |
+| `Tab` | With `modal`, stays inside the popup and wraps; otherwise moves through the page as usual |
+| `Enter`, `Space` | On a button trigger, the native click toggles a click-mode PopupTrigger |
+
+- **Focus in.** A click-mode PopupTrigger moves focus to the first focusable element inside, or to the popup itself. Hover and focus modes leave it on the trigger, and moving focus between the trigger and the popup keeps the popup open. A standalone Popup moves focus only with `autoFocus` or `modal`.
+- **Focus back.** When a PopupTrigger popup closes while focus was inside it or lost, focus goes back to the trigger. `modal` returns focus on close for a standalone Popup; without it, that is up to you.
+- **What VaneUI adds.** The trigger's `aria-haspopup`, `aria-expanded` and `aria-controls` follow the element it renders (see [PopupTrigger (focus)](#popuptrigger-focus)), and PopupTrigger names the popup after its trigger. A click outside closes it.
+- **What you add.** A name for a standalone Popup, `role="combobox"` on an `Input` that opens suggestions, and a close button when both dismiss options are off.
+
+[Accessibility](/docs/foundations/accessibility) covers focus and naming across the library.
 
 ## Frequently asked questions
 

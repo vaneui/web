@@ -18,6 +18,15 @@ A card container with default styling. `md`, `primary`, `outline`, `squircle`, `
 </Card>
 ```
 
+## Card, Alert or Accordion: when content needs its own surface
+
+A Card is a surface for one object the reader treats as a unit: a product, a profile, a plan, a group of settings. Its border and padding set it apart from the page, and a Grid of Cards lines several up. Reach for another component when the job is different:
+
+- Rows inside one card that need separating: `divided` on a [Col](/docs/layout-components/col), or a [Divider](/docs/layout-components/divider), not a Card around each row (see [Cards inside a Card](#cards-inside-a-card-app-frames-and-option-cards)).
+- A message about the page or a task, such as an error or a saved state: [Alert](/docs/basic-components/alert), which is a live region a screen reader announces.
+- Content the reader opens on demand: [Accordion](/docs/layout-components/accordion).
+- A task that must be finished or dismissed before the page goes on: [Modal](/docs/overlay-components/modal).
+
 ## Sizes
 
 Cards come in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size also scales padding, gap, and border-radius.
@@ -25,23 +34,23 @@ Cards come in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size also
 ```tsx demo
 <Row flexWrap itemsStart>
   <Card xs>
-    <Title xs>Extra Small</Title>
+    <Title xs>Extra small</Title>
     <Text xs>Tight content</Text>
   </Card>
   <Card sm>
-    <Title sm>Small Card</Title>
+    <Title sm>Small card</Title>
     <Text sm>Compact content</Text>
   </Card>
   <Card>
-    <Title>Medium Card</Title>
+    <Title>Medium card</Title>
     <Text>Default size</Text>
   </Card>
   <Card lg>
-    <Title lg>Large Card</Title>
+    <Title lg>Large card</Title>
     <Text lg>More spacious</Text>
   </Card>
   <Card xl>
-    <Title xl>Extra Large</Title>
+    <Title xl>Extra large</Title>
     <Text xl>Maximum room</Text>
   </Card>
 </Row>
@@ -99,7 +108,7 @@ Cards support color appearances: `primary` (default), `accent`, `secondary`, `te
 
 ## Variants
 
-`outline` is the default. Use `filled` for solid backgrounds. Add `shadow` for elevation.
+`outline` is the default. Use `filled` for solid backgrounds. `shadow` adds a drop shadow, which belongs on a card that floats or sticks above the page, such as one being dragged. A card in the page flow stays flat and keeps its border ([Elevation](/docs/foundations/elevation#keep-content-in-the-flow-flat)).
 
 ```tsx demo
 <Row flexWrap>
@@ -113,7 +122,7 @@ Cards support color appearances: `primary` (default), `accent`, `secondary`, `te
   </Card>
   <Card shadow>
     <Title>Shadow</Title>
-    <Text>Elevated appearance</Text>
+    <Text>Only for a card above the page</Text>
   </Card>
 </Row>
 ```
@@ -211,34 +220,38 @@ Use `row` for horizontal layout and `mobileStack` or `tabletStack` to switch to 
 ```tsx demo
 <Card row tabletStack>
   <Col>
-    <Title>Product Image</Title>
+    <Title>Product image</Title>
     <Text secondary>Visual content area</Text>
   </Col>
   <Col>
-    <Title>Product Details</Title>
+    <Title>Product details</Title>
     <Text>This layout switches to column on tablets and below. Resize to see the effect.</Text>
   </Col>
 </Card>
 ```
 
-## Nested cards
+## Cards inside a Card: app frames and option cards
 
-Cards can be nested. Pair a `secondary` or `tertiary` inner card with the default `primary` outer card to create clear visual hierarchy.
+Do not put a bordered Card inside a Card to group rows. Each level adds a border, padding and a corner, and the inner card claims a layer of its own that the reader does not need. Separate the rows of one card with `divided` on a `Col`, a [Divider](/docs/layout-components/divider) or a heading:
 
 ```tsx demo
 <Card>
   <Title>Account</Title>
   <Text>Manage the resources tied to your workspace.</Text>
-  <Card secondary>
-    <Title sm>Storage</Title>
-    <Text sm>4.2GB of 10GB used</Text>
-  </Card>
-  <Card secondary>
-    <Title sm>Members</Title>
-    <Text sm>3 active collaborators</Text>
-  </Card>
+  <Col divided tabularNums>
+    <Row paddingY justifyBetween>
+      <Text>Storage</Text>
+      <Text secondary>4.2GB of 10GB used</Text>
+    </Row>
+    <Row paddingY justifyBetween>
+      <Text>Members</Text>
+      <Text secondary>3 active collaborators</Text>
+    </Row>
+  </Col>
 </Card>
 ```
+
+A Card may hold Cards in two cases. The first is the app frame: a `<Card tag="main">` that holds the page's cards. The second is a set of objects the reader picks or opens, such as option cards or a quoted message, where each inner Card is a thing of its own (the plans under [Strong border for a selected card](#strong-border-for-a-selected-card) show such a set). Inside a Card, a `Row` or `Col` that holds Cards keeps the page gap, so the cards of a frame sit as far apart as on a page. See [Spacing and layout](/docs/foundations/spacing-and-layout#grouping-without-nesting-cards).
 
 ## As Link
 
@@ -250,15 +263,15 @@ The whole card becomes one link, so don't put a `Button`, `Link` or field inside
 <Row flexWrap>
   <Card href="#as-link" filled>
     <Title filled>Services</Title>
-    <Text filled>Click to navigate</Text>
+    <Text filled>What the team builds for clients</Text>
   </Card>
   <Card href="#as-link" secondary filled>
     <Title secondary filled>Pricing</Title>
     <Text secondary filled>View our plans</Text>
   </Card>
   <Card href="https://github.com" target="_blank" rel="noopener noreferrer">
-    <Title>External Link</Title>
-    <Text>Opens in new tab</Text>
+    <Title>Source on GitHub</Title>
+    <Text>Opens in a new tab</Text>
   </Card>
 </Row>
 ```
@@ -305,15 +318,42 @@ import { Card, Title, Text } from '@vaneui/ui';
 </Card>
 ```
 
+## Card do and don't
+
+**Do:** pass `href` when the whole card goes to one place, so it renders an `<a>`.
+
+**Don't:** put `onClick` on a Card to navigate, because a `<div>` takes no keyboard focus, does nothing on Enter and is not announced as a link.
+
+**Do:** keep cards in the page flow flat, set apart by their border and the gap.
+
+**Don't:** add `shadow` to every card in a grid, because a shadow says the card floats, and nothing is left to mean "above".
+
+**Do:** use a `Col` around content inside a Card, and one `filled` Button per Card, since the Card is one region.
+
+**Don't:** put a `Stack` in a Card, which doubles the inset, or two `filled` Buttons in one card footer, which gives the reader two starting points ([Principles](/docs/foundations/principles#one-focal-point-per-region)).
+
+## Card keyboard and screen reader support
+
+A Card renders a `<div>` with no role and handles no keys, so Tab moves through the links and controls inside it in markup order. With `href` it renders an `<a>`: Tab reaches it, Enter follows it, a focus ring shows from the keyboard, and a screen reader reads all the text inside as the link's name. In a development build, VaneUI warns when a Card with `href` holds a button, a link, a field or another focusable element.
+
+What you add:
+
+- A heading in each Card (`Title`), so screen reader users can move from card to card by heading.
+- A short link card: a title and one line, since every word in it becomes part of the link's name.
+- `tag="article"` for a card that stands on its own, such as a post or a comment, and `tag="main"` for an app frame card.
+- `tabIndex={0}`, `role="region"` and an `aria-label` on a Card that scrolls with nothing focusable inside, as under [Scroll shadow and edge fade](#scroll-shadow-and-edge-fade).
+
+See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
+
 ## Customizing
 
 Set app-wide Card defaults with `ThemeProvider`'s `themeDefaults`:
 
 ```tsx demo
 <ThemeProvider themeDefaults={{
-  card: { main: { shadow: true } },
+  card: { main: { sm: true } },
 }}>
-  <Card>Content</Card>
+  <Card>Every Card in this provider is sm</Card>
 </ThemeProvider>
 ```
 
