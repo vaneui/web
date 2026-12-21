@@ -1721,7 +1721,7 @@ Your own value wins at the root. The library declares these names in the `theme`
 
 ## Contrast the color defaults guarantee
 
-- **Text in every appearance and variant reaches 4.5:1** against its surface at rest, on the light page, the dark page and a dark Card. The library's end-to-end contrast sweep asserts this.
+- **Text in every appearance and variant reaches 4.5:1** against its surface at rest, on the light page, the dark page and a dark Card, except the placeholder of a filled field on a status or tertiary fill, which the library keeps lighter than the value at about 3.5 to 4:1 (see the [Input](/docs/form-components/input) page). The library's end-to-end contrast sweep asserts this.
 - **Checkbox, Radio and Switch edges reach 3:1** against the page and a raised Card (WCAG 1.4.11), because the edge is all that shows the control.
 - **Focus rings reach 3:1** against the page. In dark mode the focus tokens are 400-level colors: the blue ring is 7.50:1 on the neutral-950 page and 6.79:1 on a raised Card.
 - **Text and ghost components on a fill reach 4.5:1, and focus rings reach 3:1.** They take the fill's text color (and, for ghost components, its hover and pressed steps) instead of their own.
@@ -2692,7 +2692,7 @@ Accessibility in VaneUI is split in two. Components handle the parts that live i
 
 **Every interactive component shows a visible focus ring from the keyboard.** Components use `:focus-visible`, so a click on a button shows no ring, while a text field shows its focus on a click as well. The ring color is the focus token of the appearance (`--color-focus-*`), blue for the neutral appearances, and it reaches 3:1 against the page in light and dark. A focused `Input`, `Textarea` or `Select` draws a line along its edge and a 3px halo around it. A ghost field draws both in the color of a ring around a control (the fill's text color on a fill). A filled field draws its line in its own text color. An invalid field keeps its danger line and shows focus by a full-strength halo. A read-only field is not faded: it paints a muted gray, and its value and edge stay at full strength.
 
-**Text in the default tokens reaches 4.5:1** on the light page, the dark page and a dark Card. The edges of `Checkbox`, `Radio` and `Switch` reach 3:1, because the edge is all that shows the control. From `@vaneui/ui` 1.15.0 the line of an outline text field (`Input`, `Textarea`, `Select`) reaches 3:1 against the page, a Card and the field's own background. Still keep a visible label (`Field` or `Label`) on every field: the label identifies the field, and a placeholder does not. The [Color](/docs/foundations/color) page lists the tokens and what is guaranteed.
+**Text in the default tokens reaches 4.5:1** on the light page, the dark page and a dark Card, except the placeholder of a filled field on a status or tertiary fill, which the library keeps lighter than the value at about 3.5 to 4:1. The edges of `Checkbox`, `Radio` and `Switch` reach 3:1, because the edge is all that shows the control. From `@vaneui/ui` 1.15.0 the line of an outline text field (`Input`, `Textarea`, `Select`) reaches 3:1 against the page, a Card and the field's own background. Still keep a visible label (`Field` or `Label`) on every field: the label identifies the field, and a placeholder does not. The [Color](/docs/foundations/color) page lists the tokens and what is guaranteed.
 
 **The `prefers-contrast: more` layer** darkens secondary and tertiary text and moves borders and the off-Switch track to 3:1 or more, with no code on your side.
 
@@ -7160,7 +7160,7 @@ Inputs are `outline` by default. Use `filled` for solid backgrounds.
 </Grid3>
 ```
 
-A filled field's placeholder is lighter than a value (from `@vaneui/ui` 1.13.0). On the primary and secondary fills it is the text color mixed 35% and 15% toward the fill, which reaches 4.5:1. A status, tertiary or seeded fill has text of only 4.51 to 5.24:1, so its placeholder is the text color mixed 20% toward the fill, about 3.5 to 4:1 (3.49:1 on warning to 3.99:1 on accent in light), and the label tells the user what the field asks for. Prefer `outline` fields where an empty field should look empty.
+A filled field's placeholder is lighter than a value (from `@vaneui/ui` 1.13.0). On the primary and secondary fills it is the text color mixed 35% and 15% toward the fill, which reaches 4.5:1. A status or tertiary fill has text of 4.51 to 5.24:1, so its placeholder is the text color mixed 20% toward the fill, about 3.5 to 4:1; the dark danger fill is the exception, with text at 6.42:1 and a placeholder at 4.70:1. A seeded fill (a `--seed-*` color) is the seed with white or black text and the same 20% placeholder, so its ratio follows the seed (`#7c3aed`: text 5.69:1, placeholder 4.28:1). The label tells the user what the field asks for. Prefer `outline` fields where an empty field should look empty.
 
 ## Shapes
 
@@ -8350,7 +8350,7 @@ Textarea is `outline` by default. Use `filled` for a solid background, and the a
 </Grid3>
 ```
 
-A filled field's placeholder is lighter than a value (from `@vaneui/ui` 1.13.0). On the primary and secondary fills it is the text color mixed 35% and 15% toward the fill, which reaches 4.5:1. A status, tertiary or seeded fill has text of only 4.51 to 5.24:1, so its placeholder is the text color mixed 20% toward the fill, about 3.5 to 4:1 (3.49:1 on warning to 3.99:1 on accent in light), and the label tells the user what the field asks for. Prefer `outline` fields where an empty field should look empty.
+A filled field's placeholder is lighter than a value (from `@vaneui/ui` 1.13.0). On the primary and secondary fills it is the text color mixed 35% and 15% toward the fill, which reaches 4.5:1. A status or tertiary fill has text of 4.51 to 5.24:1, so its placeholder is the text color mixed 20% toward the fill, about 3.5 to 4:1; the dark danger fill is the exception, with text at 6.42:1 and a placeholder at 4.70:1. A seeded fill (a `--seed-*` color) is the seed with white or black text and the same 20% placeholder, so its ratio follows the seed (`#7c3aed`: text 5.69:1, placeholder 4.28:1). The label tells the user what the field asks for. Prefer `outline` fields where an empty field should look empty.
 
 ## Shapes
 
@@ -19031,7 +19031,7 @@ The dark scheme is one instance of a general pattern: re-declare any `--color-*`
 }
 ```
 
-Apply it with `data-theme="ocean"` on any element, and the subtree reads the overridden tokens. These are single values, so they stay light: inside a dark page the `ocean` subtree keeps its light info text, which measures 2.89:1 on the dark page. To follow the scheme, write each value as a `light-dark()` pair, such as `light-dark(oklch(45% 0.12 220), oklch(75% 0.1 220))`. The theme then follows the `color-scheme` around it.
+Apply it with `data-theme="ocean"` on any element, and the subtree reads the overridden tokens. These are single values, so they stay light: inside a dark page the `ocean` subtree keeps its light info text, which falls under 3:1 on the dark page. To follow the scheme, write each value as a `light-dark()` pair, such as `light-dark(oklch(45% 0.12 220), oklch(80% 0.1 220))`. The theme then follows the `color-scheme` around it.
 
 # Customizing Styles
 
@@ -19801,7 +19801,7 @@ To apply the generated blue ramp, write the light steps on `:root` and the pairs
 }
 ```
 
-In the dark pairs the tint steps rise from 27% (rest) to 32% (hover) and 34% (pressed), so a press goes on from the hover step instead of back to the resting tint. The light pressed step is 91% lightness, a little lighter than step 200, because a pressed outline Button paints the pressed token mixed with 6% of its text color, and the ratio is measured on that paint, not on the token alone. At 91% the text measures 4.60:1 on what the pressed item paints and the token stays 1.06:1 from the 93% hover (the library's default accent measures 4.67:1 on the same paint). In dark, the 71% text measures 5.01:1 on the 32% hover and 4.65:1 on the 34% pressed step. With this ramp, accent text measures 6.52:1 on white and 7.61:1 on VaneUI's neutral-950 dark page, and white text measures 4.84:1 on the light fill and 6.52:1 on the dark one. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
+In the dark pairs the tint steps rise from 27% (rest) to 32% (hover) and 34% (pressed), so a press goes on from the hover step instead of back to the resting tint. The light pressed step is 91% lightness, a little lighter than step 200, because a pressed outline Button paints the pressed token mixed with 6% of its text color, and the ratio is measured on that paint, not on the token alone. At 91% the text measures 4.61:1 on what the pressed item paints and the token stays 1.06:1 from the 93% hover (the library's default accent measures 4.67:1 on the same paint). In dark, the 71% text measures 5.01:1 on the 32% hover and 4.65:1 on the 34% pressed step. With this ramp, accent text measures 6.52:1 on white and 7.61:1 on VaneUI's neutral-950 dark page, and white text measures 4.84:1 on the light fill and 6.52:1 on the dark one. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
 
 ## Convert a hex brand color to OKLCH
 

@@ -132,7 +132,7 @@ Your own value wins at the root. The library declares these names in the `theme`
 
 ## Contrast the color defaults guarantee
 
-- **Text in every appearance and variant reaches 4.5:1** against its surface at rest, on the light page, the dark page and a dark Card. The library's end-to-end contrast sweep asserts this.
+- **Text in every appearance and variant reaches 4.5:1** against its surface at rest, on the light page, the dark page and a dark Card, except the placeholder of a filled field on a status or tertiary fill, which the library keeps lighter than the value at about 3.5 to 4:1 (see the [Input](/docs/form-components/input) page). The library's end-to-end contrast sweep asserts this.
 - **Checkbox, Radio and Switch edges reach 3:1** against the page and a raised Card (WCAG 1.4.11), because the edge is all that shows the control.
 - **Focus rings reach 3:1** against the page. In dark mode the focus tokens are 400-level colors: the blue ring is 7.50:1 on the neutral-950 page and 6.79:1 on a raised Card.
 - **Text and ghost components on a fill reach 4.5:1, and focus rings reach 3:1.** They take the fill's text color (and, for ghost components, its hover and pressed steps) instead of their own.
