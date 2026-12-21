@@ -101,12 +101,12 @@ A token re-declared on `:root` alone reaches pages without `data-theme`. On a da
 ```css
 /* after @import "@vaneui/ui/vars", or after the prebuilt @vaneui/ui/css */
 :root {
-  --color-text-accent: oklch(48.8% 0.243 264.376); /* blue-700 */
+  --color-text-accent: oklch(47.8% 0.243 264.376); /* the 1.15.0 default, a little darker than blue-700 */
 }
 
 :root[data-theme],
 [data-theme]:not(:root) {
-  --color-text-accent: light-dark(oklch(48.8% 0.243 264.376), oklch(70.7% 0.165 254.624)); /* blue-700 / blue-400 */
+  --color-text-accent: light-dark(oklch(47.8% 0.243 264.376), oklch(70.7% 0.165 254.624)); /* 1.15.0 default / blue-400 */
 }
 ```
 

@@ -65,7 +65,7 @@ Every component reads a token such as \`--color-text-accent\`. The token holds a
 
 :root[data-theme],
 [data-theme]:not(:root) {
-  --color-text-accent: light-dark(#6d28d9, #a78bfa);
+  --color-text-accent: light-dark(#6d28d9, #c4b5fd);
 }
 \`\`\`
 

@@ -54,7 +54,7 @@ Textarea is `outline` by default. Use `filled` for a solid background, and the a
 </Grid3>
 ```
 
-A filled field's placeholder reaches 4.5:1 on its fill (from `@vaneui/ui` 1.13.0). On the neutral fills it is lighter than a value; a status fill leaves no room for that (its text is 4.5 to 5.3:1), so the placeholder takes the text color, and the label tells the user what the field asks for. Prefer `outline` fields where an empty field should look empty.
+A filled field's placeholder is lighter than a value (from `@vaneui/ui` 1.13.0). On the primary and secondary fills it is the text color mixed 35% and 15% toward the fill, which reaches 4.5:1. A status, tertiary or seeded fill has text of only 4.51 to 5.24:1, so its placeholder is the text color mixed 20% toward the fill, about 3.5 to 4:1 (3.49:1 on warning to 3.99:1 on accent in light), and the label tells the user what the field asks for. Prefer `outline` fields where an empty field should look empty.
 
 ## Shapes
 

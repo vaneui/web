@@ -228,7 +228,7 @@ To customize sizing globally, override the computed variables in your CSS:
 :root {
   /* Customize info colors for pages without data-theme */
   --color-text-info: #6d28d9;
-  --color-bg-info: #f3e8ff;
+  --color-bg-info: #f5f3ff;
   --color-border-info: #c4b5fd;
 }
 
@@ -236,7 +236,7 @@ To customize sizing globally, override the computed variables in your CSS:
 [data-theme]:not(:root) {
   /* The same colors as light-dark(light, dark) pairs */
   --color-text-info: light-dark(#6d28d9, #c4b5fd);
-  --color-bg-info: light-dark(#f3e8ff, #2e1065);
+  --color-bg-info: light-dark(#f5f3ff, #2e1065);
   --color-border-info: light-dark(#c4b5fd, #6d28d9);
 }
 ```

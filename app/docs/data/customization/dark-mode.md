@@ -138,4 +138,4 @@ The dark scheme is one instance of a general pattern: re-declare any `--color-*`
 }
 ```
 
-Apply it with `data-theme="ocean"` on any element, and the subtree reads the overridden tokens.
+Apply it with `data-theme="ocean"` on any element, and the subtree reads the overridden tokens. These are single values, so they stay light: inside a dark page the `ocean` subtree keeps its light info text, which measures 2.89:1 on the dark page. To follow the scheme, write each value as a `light-dark()` pair, such as `light-dark(oklch(45% 0.12 220), oklch(75% 0.1 220))`. The theme then follows the `color-scheme` around it.

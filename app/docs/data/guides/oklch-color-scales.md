@@ -161,7 +161,7 @@ To apply the generated blue ramp, write the light steps on `:root` and the pairs
   --color-text-accent: oklch(49% 0.193 262.9);
   --color-bg-accent: oklch(97% 0.014 262.9);
   --color-bg-hover-accent: oklch(93% 0.033 262.9);
-  --color-bg-active-accent: oklch(89% 0.053 262.9);
+  --color-bg-active-accent: oklch(91% 0.043 262.9);
   --color-bg-filled-accent: oklch(56% 0.215 262.9);
   --color-bg-filled-hover-accent: oklch(49% 0.193 262.9);
   --color-bg-filled-active-accent: oklch(43% 0.167 262.9);
@@ -174,7 +174,7 @@ To apply the generated blue ramp, write the light steps on `:root` and the pairs
   --color-text-accent: light-dark(oklch(49% 0.193 262.9), oklch(71% 0.150 262.9));
   --color-bg-accent: light-dark(oklch(97% 0.014 262.9), oklch(27% 0.107 262.9));
   --color-bg-hover-accent: light-dark(oklch(93% 0.033 262.9), oklch(32% 0.123 262.9));
-  --color-bg-active-accent: light-dark(oklch(89% 0.053 262.9), oklch(34% 0.129 262.9));
+  --color-bg-active-accent: light-dark(oklch(91% 0.043 262.9), oklch(34% 0.129 262.9));
   --color-bg-filled-accent: light-dark(oklch(56% 0.215 262.9), oklch(49% 0.193 262.9));
   --color-bg-filled-hover-accent: light-dark(oklch(49% 0.193 262.9), oklch(43% 0.167 262.9));
   --color-bg-filled-active-accent: light-dark(oklch(43% 0.167 262.9), oklch(37% 0.139 262.9));
@@ -183,7 +183,7 @@ To apply the generated blue ramp, write the light steps on `:root` and the pairs
 }
 ```
 
-In the dark pairs the tint steps rise from 27% (rest) to 32% (hover) and 34% (pressed), so a press goes on from the hover step instead of back to the resting tint. The light pressed step is 89% lightness, a little lighter than step 200, because the 87% step gives the light accent text only 4.40:1; at 89% the text measures 4.66:1 and the step stays 1.13:1 from the 93% hover. In dark, the 71% text measures 5.01:1 on the 32% hover and 4.65:1 on the 34% pressed step. With this ramp, accent text measures 6.52:1 on white and 7.61:1 on VaneUI's neutral-950 dark page, and white text measures 4.84:1 on the light fill and 6.52:1 on the dark one. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
+In the dark pairs the tint steps rise from 27% (rest) to 32% (hover) and 34% (pressed), so a press goes on from the hover step instead of back to the resting tint. The light pressed step is 91% lightness, a little lighter than step 200, because a pressed outline Button paints the pressed token mixed with 6% of its text color, and the ratio is measured on that paint, not on the token alone. At 91% the text measures 4.60:1 on what the pressed item paints and the token stays 1.06:1 from the 93% hover (the library's default accent measures 4.67:1 on the same paint). In dark, the 71% text measures 5.01:1 on the 32% hover and 4.65:1 on the 34% pressed step. With this ramp, accent text measures 6.52:1 on white and 7.61:1 on VaneUI's neutral-950 dark page, and white text measures 4.84:1 on the light fill and 6.52:1 on the dark one. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
 
 ## Convert a hex brand color to OKLCH
 
