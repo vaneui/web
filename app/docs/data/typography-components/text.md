@@ -37,6 +37,27 @@ Text comes in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`: 12, 14, 1
 </Col>
 ```
 
+## Text roles
+
+From `@vaneui/ui` 1.15.0, Text takes a role for the four common uses of body text, in place of the props each stands for:
+
+| Role | Same as | For |
+|------|---------|-----|
+| `lead` | `lg secondary` | The paragraph that opens a page or section |
+| `label` | `sm fontMedium` | The name above a value, a small heading in a panel |
+| `caption` | `xs secondary` | A timestamp, a note under a figure |
+| `metric` | `xl fontSemibold tabularNums` | A KPI figure |
+
+```tsx demo
+<Card>
+  <Text label>Monthly revenue</Text>
+  <Text metric>$48,210.00</Text>
+  <Text caption>Updated 3 minutes ago</Text>
+</Card>
+```
+
+A role renders like the props it stands for, on the page and in a Card. A prop of the same kind next to a role wins with no warning: `<Text caption danger>` is `xs danger`, and `<Text metric fontBold>` is bold. Pass one role per Text: with two, the first of `lead`, `label`, `caption`, `metric` wins and a development warning names both. To set a role for every Text below a ThemeProvider, use `themeDefaults={{ text: { caption: true } }}`, and add classes per role with `extraClasses={{ text: { lead: '...' } }}`.
+
 ## Appearances
 
 Text supports explicit color appearances: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`. Use these to override the default `inheritAppearance` behavior.

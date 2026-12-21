@@ -241,7 +241,7 @@ Button renders a native `<button>`, or an `<a>` with `href`, so the browser supp
 What VaneUI does for you:
 
 - A 2px focus ring shows on keyboard focus (`:focus-visible`), and not after a mouse click.
-- `disabled` sets the native attribute, so the Button leaves the tab order. A disabled Button with `href` instead renders an `<a>` without `href`, with `role="link"` and `aria-disabled="true"`: it stays in the tab order and ignores clicks, Enter and Space.
+- `disabled` sets the native attribute, so the Button leaves the tab order. A disabled Button with `href` instead renders an `<a>` without `href`, with `role="link"` and `aria-disabled="true"`: it stays in the tab order and ignores clicks, Enter and Space. From `@vaneui/ui` 1.15.0 a disabled or loading Button keeps the pointer and shows `not-allowed` instead of letting it through to the page, so a [Tooltip](/docs/overlay-components/tooltip) around it opens on hover and can say why.
 - `loading` disables the Button and sets `aria-busy="true"`, and the label stays the accessible name (see [Loading state](#loading-state)).
 
 What you add:

@@ -85,8 +85,8 @@ Every appearance reads a family of tokens: text, background, hover, active, fill
 | Token | Light | Dark | Used by |
 |-------|-------|------|---------|
 | `--color-text-primary` | neutral-950 | neutral-50 | Body text, headings |
-| `--color-text-secondary` | neutral 52% | neutral-400 | Descriptions and help text |
-| `--color-text-accent` | blue-700 | blue-400 | Accent text and outline controls |
+| `--color-text-secondary` | neutral 51% | neutral-400 | Descriptions and help text |
+| `--color-text-accent` | blue, lightness 47.8% | blue-400 | Accent text and outline controls |
 | `--color-text-link` | blue-600 | blue-400 | `Link` |
 | `--color-bg-primary` | white | neutral-950 | The page, primary surfaces |
 | `--color-bg-raised` | unset (page color) | neutral-900 | Card, Modal, Popup in dark mode |
@@ -95,12 +95,36 @@ Every appearance reads a family of tokens: text, background, hover, active, fill
 | `--color-bg-filled-primary` | neutral-900 | neutral-200 | Filled primary Button |
 | `--color-bg-filled-accent` | blue-600 | blue-600 | Filled accent controls |
 | `--color-border-primary` | neutral-200 | neutral 28% | Card and Divider edges |
-| `--color-border-form` | neutral 89% | neutral 32% | Input, Textarea, Select edges |
+| `--color-border-form` | neutral 63% | neutral 58% | Input, Textarea, Select edges |
 | `--color-border-toggle` | neutral 62% | neutral 55% | Checkbox, Radio, Switch edges |
 | `--color-bg-form` | white | neutral 17% | Field background |
 | `--color-focus-primary` | blue-600 | blue-400 | Focus ring on neutral controls |
 
 The neutral appearances draw their focus ring in blue-600 (blue-400 in dark), the same blue as the accent but from their own focus tokens. Text on a filled surface has its own tokens (`--color-text-filled-*`): near-white on the neutral fills, white on accent and danger, a light tint of the appearance on the rest. In dark mode a filled primary Button inverts to a light fill with dark text.
+
+## Role tokens for your own elements
+
+From `@vaneui/ui` 1.15.0, a page's own elements can read the colors the components paint by what they are, not by appearance. Each resolves in the scheme around it (a dark subtree, a `"system"` region) and under `prefers-contrast: more`.
+
+| Token | What it is |
+|-------|-----------|
+| `--color-surface` | The page, a primary `Section` |
+| `--color-surface-raised`, `--color-surface-overlay` | A primary `Card`; a `Popup`, Menu dropdown or `Modal` (one step lighter than the page in dark mode) |
+| `--color-ink`, `--color-ink-secondary`, `--color-ink-tertiary` | Primary, secondary and tertiary text |
+| `--color-ink-placeholder` | A field's placeholder |
+| `--color-line`, `--color-line-strong` | A `Divider`; the 3:1 edge of an unchecked `Checkbox`, `Radio` or `Switch` |
+| `--color-selected`, `--color-on-selected` | A checked accent `Checkbox` and its mark |
+| `--color-chart-1` to `--color-chart-8` | A copy of the series colors of `@vaneui/charts`, light and dark |
+
+In a Tailwind v4 build they are utilities too: `bg-surface-raised`, `text-ink-secondary`, `border-line`, `bg-chart-3`.
+
+```tsx
+<aside className="bg-surface-raised text-ink-secondary border border-line">...</aside>
+```
+
+No component reads these tokens, so setting one restyles nothing of VaneUI's: change the `--color-*` token it names instead. A chart reads its own tokens, so setting a `--color-chart-*` token recolors no chart. `--color-selected`, `--color-on-selected` and `--color-chart-1` follow a `--seed-accent` set on `:root` or on a `data-theme` element. A seed on a plain wrapper or a component recolors the components inside it, not these tokens.
+
+Your own value wins at the root. The library declares these names in the `theme` cascade layer with no specificity, so your declaration on `:root` applies when it is outside any layer, in the `theme` layer, in a layer after it, or in a Tailwind `@theme`. Two limits: a declaration in a layer that comes before `theme` loses, and inside a `data-theme` subtree the library's value applies in that subtree's scheme, so declare yours on `:root[data-theme], [data-theme]:not(:root)` too.
 
 ## Link color
 
@@ -112,10 +136,13 @@ The neutral appearances draw their focus ring in blue-600 (blue-400 in dark), th
 - **Checkbox, Radio and Switch edges reach 3:1** against the page and a raised Card (WCAG 1.4.11), because the edge is all that shows the control.
 - **Focus rings reach 3:1** against the page. In dark mode the focus tokens are 400-level colors: the blue ring is 7.5:1 on the neutral-950 page and 6.8:1 on a raised Card.
 - **Text and ghost components on a fill reach 4.5:1, and focus rings reach 3:1.** They take the fill's text color (and, for ghost components, its hover and pressed steps) instead of their own.
+- **Text under the pointer and when pressed keeps 4.5:1** on the step painted under it, in every appearance and variant. Pressing an item paints a step of its own, beyond its hover step, on every pressable item (`Button`, `NavLink`, `MenuItem`, a linked `Card`, `Chip` or `Badge`, the `Accordion` row, an option of the open `Select` list, ghost and filled fields).
+- **An outline `Input`, `Textarea` or `Select` draws its edge at 3:1** against the page, a Card and its own background, from `@vaneui/ui` 1.15.0. A filled field and an invalid field show their edge at 3:1 too, and a `ghost` field paints no edge, so use it for inline editing and keep outline or filled fields in forms.
 - **A read-only field is not faded.** It paints a muted gray with its value and edge at full strength, so a colored value stays readable.
+- **Seeded colors keep 4.5:1** at rest, under the pointer and pressed, for any seed.
 - **`prefers-contrast: more`** darkens secondary and tertiary text (neutral 40% and 45% in light mode) and moves borders and the off-Switch track to 3:1 or more against the page.
 
-Text fields draw a light hairline (`--color-border-form`), so give every field a visible label with `Field` or `Label`: the label identifies the field, and a placeholder does not.
+An outline text field draws its edge in `--color-border-form` (the status appearances use their focus color, and a field on a fill uses the fill's text color), so a field is visible without its label. Still give every field a visible label with `Field` or `Label`: the label identifies the field, and a placeholder does not.
 
 The ratios on these pages are WCAG 2 ratios, the measure WCAG 2.2 uses; the WCAG 3 draft has not settled on a contrast method. Check your own pairings with the [contrast checker](/tools/contrast-checker). The [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) guide has the thresholds and the formula.
 
@@ -123,17 +150,13 @@ The ratios on these pages are WCAG 2 ratios, the measure WCAG 2.2 uses; the WCAG
 
 Each scheme token is a `light-dark()` pair, declared on every `data-theme` element. `data-theme="dark"` on `<html>` switches the whole page, and on a wrapper it switches a subtree. Dark mode is not an inversion: surfaces step lighter as they rise (page neutral-950, raised neutral-900), text accents move to 400-level colors, and the filled primary Button flips polarity.
 
-VaneUI switches on `data-theme`, not on the system setting. To follow the system, set `data-theme` from `matchMedia('(prefers-color-scheme: dark)')` in an inline `<head>` script, so it runs before first paint and the page never flashes light:
+VaneUI switches on `data-theme`. To follow the system setting, set `data-theme="system"` on `<html>`. From `@vaneui/ui` 1.15.0 the page is dark while the operating system prefers dark and light otherwise, and it switches when the system does, with no script and no flash on load:
 
 ```html
-<script>
-  if (matchMedia('(prefers-color-scheme: dark)').matches) {
-    document.documentElement.dataset.theme = 'dark';
-  }
-</script>
+<html data-theme="system">
 ```
 
-When people can also pick a theme on your site, store their choice and let it win over the system setting. See [Dark mode](/docs/customization/dark-mode) for server rendering, subtrees and changing a color in both schemes.
+When people can also pick a theme on your site, store their choice and set `data-theme` to `"dark"` or `"light"` from an inline `<head>` script that runs before first paint, so their choice wins over the system setting. See [Dark mode](/docs/customization/dark-mode) for server rendering, subtrees and changing a color in both schemes.
 
 ## Seed colors for a brand color
 
@@ -183,4 +206,4 @@ A surface that paints its own background inside the fill (an outline Card or Ale
 
 ## Changing the color tokens
 
-To change a token for the whole app, see [CSS variables](/docs/customization/css-variables). To change one in both schemes, declare a `light-dark()` pair as described in [Dark mode](/docs/customization/dark-mode). To set defaults per component, such as filled Buttons everywhere, use [ThemeProvider defaults](/docs/customization/theme-defaults).
+To change a token for the whole app, see [CSS variables](/docs/customization/css-variables). To change one in both schemes, declare a `light-dark()` pair as described in [Dark mode](/docs/customization/dark-mode). To set defaults per component, such as filled Buttons everywhere, use [ThemeProvider defaults](/docs/customization/theme-defaults). For design tools and token pipelines, `@vaneui/ui/tokens.json` holds the colors of both schemes in the Design Tokens (DTCG) format (see [CSS variables](/docs/customization/css-variables#design-tokens-file)).

@@ -113,6 +113,18 @@ A `PageTitle` at `lg` is 48px and at `xl` 60px on desktop, which suits a landing
 </Col>
 ```
 
+## Text roles for common body text
+
+From `@vaneui/ui` 1.15.0, `Text` names four common uses of body text as roles, each standing for props you would otherwise repeat: `lead` is `lg secondary` (the paragraph that opens a page or section), `label` is `sm fontMedium` (the name above a value), `caption` is `xs secondary` (a timestamp or a note under a figure) and `metric` is `xl fontSemibold tabularNums` (a KPI figure). A prop of the same kind next to a role wins, and one role goes on each `Text`. See [Text](/docs/typography-components/text#text-roles).
+
+```tsx
+<Col noGap>
+  <Text label>Billing email</Text>
+  <Text secondary>Invoices are sent to this address.</Text>
+  <Text caption>Changed 2 days ago</Text>
+</Col>
+```
+
 ## Semibold titles and regular paragraphs
 
 **Do:** give a section a semibold `Title` and leave the paragraph at regular weight.

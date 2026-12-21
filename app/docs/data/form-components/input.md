@@ -196,7 +196,7 @@ The `<input>` stays the same node when a section appears or goes away, so the fi
 </Field>
 ```
 
-**Don't:** put the label in the placeholder. It disappears with the first keystroke, and the field's light border alone does not show what it asks for.
+**Don't:** put the label in the placeholder. It disappears with the first keystroke, and the field's border alone does not show what it asks for.
 
 ```tsx
 <Input type="email" placeholder="Enter your work email" />

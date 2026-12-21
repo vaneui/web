@@ -216,6 +216,14 @@ Tooltip renders a Popup with `role="tooltip"` at the end of `<body>`. Focus stay
 
 With a pointer, the tooltip opens `openDelay` (300ms) after the pointer enters the trigger and closes `closeDelay` (100ms) after it leaves the trigger and the tooltip. A tap does not open it.
 
+From `@vaneui/ui` 1.15.0, a Tooltip around a disabled or loading control opens on hover too, so it can say why the action is off. The control keeps the pointer and shows `not-allowed`, a click does nothing, and `onPointerDown` and `onPointerEnter` handlers on a disabled `Button` run while `onClick` does not, so do not hang an action on them. The same holds for a disabled `Checkbox`, `Radio` or `Switch`.
+
+```tsx demo
+<Tooltip content="Add a payment method first">
+  <Button filled disabled>Upgrade</Button>
+</Tooltip>
+```
+
 While it is open, the trigger carries `aria-describedby` pointing at it, so a screen reader reads the hint after the trigger's name. It never gets `aria-haspopup` or `aria-expanded`, because those describe a disclosure, not a description, and there is no `aria-haspopup` value for tooltips.
 
 What you add: an `aria-label` on an icon-only trigger, since the tooltip describes the control but does not name it, and short content that nobody needs to finish a task (see [Accessibility](/docs/foundations/accessibility)).

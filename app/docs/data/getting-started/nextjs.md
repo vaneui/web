@@ -70,19 +70,21 @@ export function AppThemeProvider({
 
 ## Dark mode without a flash
 
-VaneUI switches to dark colors when `<html>` has `data-theme="dark"`. Set it before the page paints with a script in the root layout's `<head>`, so a dark-mode visitor never sees a white flash:
+VaneUI switches to dark colors when `<html>` has `data-theme="dark"`. To follow the system setting with no script, render `<html data-theme="system">`: the page is dark while the system prefers dark, and the server markup already carries the attribute, so there is no flash.
+
+When visitors can also pick a theme, set the attribute before the page paints with a script in the root layout's `<head>`. It reads the saved choice and falls back to `system`:
 
 ```tsx
 <head>
   <script
     dangerouslySetInnerHTML={{
-      __html: `try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}`,
+      __html: `try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'system'}catch(e){}`,
     }}
   />
 </head>
 ```
 
-`suppressHydrationWarning` on `<html>` stops React from warning about the attribute the script adds. To switch themes, a toggle sets `document.documentElement.dataset.theme` and saves the choice to `localStorage` under `theme`, the key the script reads. [Dark Mode](/docs/customization/dark-mode) covers the color tokens.
+`suppressHydrationWarning` on `<html>` stops React from warning about the attribute the script adds. To switch themes, a toggle sets `document.documentElement.dataset.theme` to `dark`, `light` or `system` and saves the choice to `localStorage` under `theme`, the key the script reads. [Dark Mode](/docs/customization/dark-mode) covers the color tokens.
 
 ## Client-side links with `next/link`
 

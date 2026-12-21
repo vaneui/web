@@ -7,6 +7,17 @@ Motion in VaneUI explains where something came from or went: a color that eases 
 | `--transition-duration` | `200ms` | Every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height, the SegmentedControl and `glide` slides |
 | `--transition-timing` | `cubic-bezier(0.215, 0.61, 0.355, 1)` | The same places: an ease-out curve that starts fast and settles slowly |
 
+Four more tokens, from `@vaneui/ui` 1.15.0, are for a page's own animation. No component reads them:
+
+| Token | Value | For |
+|-------|-------|-----|
+| `--transition-duration-fast` | `100ms` | A hover, a toggle or a tooltip |
+| `--transition-duration-slow` | `300ms` | A panel or a sheet that crosses the screen |
+| `--transition-timing-enter` | the same ease-out as `--transition-timing` | Something coming in |
+| `--transition-timing-exit` | `cubic-bezier(0.4, 0, 1, 1)`, an ease-in | Something leaving |
+
+Both stylesheets declare them on the root.
+
 **Start your own transitions from `--transition-duration` and `--transition-timing`.** An ease-out curve fits a response to the user, because it starts the moment the user acts and slows as it lands. The library uses this one duration and one curve for every transition, small or large, opening or closing; only the looping animations (the Spinner, the skeleton pulse and an indeterminate Progress) keep their own timing. Your own animation can vary them by size and direction, as the [rules below](#rules-for-your-own-animation) describe, and retuning the two tokens moves every component with you (see the last section).
 
 ## What transitions by default
@@ -107,15 +118,15 @@ Four props tie an effect to scroll position instead of time, with no script. The
 .toast {
   opacity: 0;
   translate: 0 8px;
-  transition: opacity 150ms cubic-bezier(0.55, 0.055, 0.675, 0.19),
-    translate 150ms cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  transition: opacity var(--transition-duration-fast) var(--transition-timing-exit),
+    translate var(--transition-duration-fast) var(--transition-timing-exit);
 }
 /* open: what entering uses (200ms, ease-out) */
 .toast[data-open] {
   opacity: 1;
   translate: 0 0;
   transition-duration: var(--transition-duration);
-  transition-timing-function: var(--transition-timing);
+  transition-timing-function: var(--transition-timing-enter);
 }
 ```
 
@@ -147,7 +158,7 @@ Four props tie an effect to scroll position instead of time, with no script. The
 
 ## Changing the motion tokens
 
-Set `--transition-duration` and `--transition-timing` on `:root`, and every transition, overlay and slide follows. On a wrapper they change only what is inside it, but a portaled `Modal`, `Popup` or `Overlay` renders at the end of `<body>` and keeps the `:root` value. Use `noTransition` through `themeDefaults` to turn transitions off for one component everywhere. The mechanics are on these pages:
+Set `--transition-duration` and `--transition-timing` on `:root`, outside any cascade layer and after the VaneUI stylesheet, and every transition, overlay and slide follows. With `@vaneui/ui/vars`, a value in a cascade layer or a Tailwind `@theme` does not reach the components, because that stylesheet declares these two outside any layer. On a wrapper they change only what is inside it, but a portaled `Modal`, `Popup` or `Overlay` renders at the end of `<body>` and keeps the `:root` value. The four tokens above change nothing of the components: your own value of one wins at the root, as [CSS variables](/docs/customization/css-variables) describes. Use `noTransition` through `themeDefaults` to turn transitions off for one component everywhere. The mechanics are on these pages:
 
 - [CSS variables](/docs/customization/css-variables) for overriding tokens.
 - [Theme defaults](/docs/customization/theme-defaults) for `transition` and `noTransition` per component.

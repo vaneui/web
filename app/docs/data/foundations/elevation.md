@@ -16,6 +16,8 @@ A surface is a component that paints its own background: a `Card`, `Modal`, `Pop
 | `--overlay-bg` | `oklch(0 0 0 / 50%)` | `oklch(0 0 0 / 70%)` | The scrim behind a `Modal` or `Overlay` |
 | `--overlay-blur` | `4px` | `4px` | The `backdropBlur` prop on `Overlay` |
 
+From `@vaneui/ui` 1.15.0, three more tokens give a page's own elements the shadows of the components, with the alphas of the scheme around them: `--shadow-raised` is the shadow of a `<Card shadow>`, `--shadow-overlay` of a `Popup` or Menu dropdown and `--shadow-dialog` of a `Modal`. In a Tailwind v4 build they are utilities too (`shadow-raised`). No component reads them, so setting one restyles nothing of VaneUI's.
+
 The `shadow` prop turns the shadow on and `noShadow` turns it off. **The strength of a shadow follows the component's size step, not its layer:** a `ui` component takes the `--shadow-ui-*` token of its size and a `layout` component the `--shadow-layout-*` token of its size, so `<Card lg shadow>` casts a deeper shadow than an `md` `Modal`, and a `Modal` and a `Popup` of one size cast the same one. `shadowXs` to `shadowXl` fix the step whatever the size.
 
 Among surfaces, `shadow` is on by default only where something floats: `Modal`, `Popup`, the Menu dropdown and `Tooltip`. `Card`, `Section` and `Alert` have none, and neither does `Button`. Two controls carry a small shadow by design, because each has a raised part that shows how it is set: the selected segment of a `SegmentedControl` (outline or filled) and the thumb of a `Switch`. The rule "no shadow in the flow" is about surfaces, not those parts.
@@ -165,7 +167,7 @@ function Toasts({ children }: { children: ReactNode }) {
 
 ## Changing the shadow and z-index tokens
 
-Retune shadows by overriding `--shadow-alpha` and `--shadow-alpha-soft` (they apply to all ten shadow tokens at once), or set `--shadow-color` for a tinted shadow. Change the dark step with `--color-bg-raised` under your dark selector, and the scrim with `--overlay-bg` and `--overlay-blur`. To turn a shadow on or off for a component everywhere, set `shadow` or `noShadow` through `themeDefaults`, and to give one floating component the same shadow at every size, set a fixed step such as `shadowMd`. These pages cover the mechanics:
+Retune shadows by overriding `--shadow-alpha` and `--shadow-alpha-soft` (they apply to all ten shadow tokens at once), or set `--shadow-color` for a tinted shadow. Change the dark step with `--color-bg-raised` under both dark selectors, `data-theme="dark"` and `data-theme="system"` under a dark system preference (the snippet is on the [Dark mode](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) page), and the scrim with `--overlay-bg` and `--overlay-blur`. To turn a shadow on or off for a component everywhere, set `shadow` or `noShadow` through `themeDefaults`, and to give one floating component the same shadow at every size, set a fixed step such as `shadowMd`. These pages cover the mechanics:
 
 - [CSS variables](/docs/customization/css-variables) for token overrides and seed colors.
 - [Theme defaults](/docs/customization/theme-defaults) for `shadow` and `noShadow` per component.

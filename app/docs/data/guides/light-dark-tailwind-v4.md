@@ -29,7 +29,6 @@ Inside a custom property, the browser keeps `light-dark(a, b)` as written and re
 
 ```css
 @theme {
-  --color-text-accent: var(--color-blue-700);
   --color-bg-primary: var(--color-white);
 }
 ```
@@ -40,7 +39,6 @@ Two rules set the scheme. `data-theme="dark"` sets `color-scheme: dark` and rais
 :root[data-theme="dark"],
 [data-theme="dark"],
 [data-theme="light"]:not(:root) {
-  --color-text-accent: light-dark(oklch(48.8% 0.243 264.376), oklch(70.7% 0.165 254.624)); /* blue-700 / blue-400 */
   --color-bg-primary: light-dark(#fff, oklch(14.5% 0 0)); /* white / neutral-950 */
 }
 ```
@@ -55,8 +53,9 @@ The result for a page:
 | `<html data-theme="dark">` | every pair resolves to its dark side, portals included |
 | `<div data-theme="dark">` | the wrapper's subtree turns dark |
 | `<div data-theme="light">` inside a dark page | that subtree turns light again |
+| `<html data-theme="system">` | `color-scheme: light dark`: every pair follows the operating system preference |
 
-The [Dark Mode](/docs/customization/dark-mode) page covers whole-page and subtree theming in detail. To follow the operating system preference, set `data-theme` from `matchMedia('(prefers-color-scheme: dark)')` in a `<head>` script, as the [Next.js setup](/docs/getting-started/nextjs) does.
+The [Dark Mode](/docs/customization/dark-mode) page covers whole-page and subtree theming in detail. To follow the operating system preference, set `data-theme="system"` (from `@vaneui/ui` 1.15.0); it needs no script. A theme toggle sets `dark`, `light` or `system` from a `<head>` script, as the [Next.js setup](/docs/getting-started/nextjs) does.
 
 The default `info` surface in each scheme, with a light and a dark wrapper:
 

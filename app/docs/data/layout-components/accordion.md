@@ -76,7 +76,7 @@ return (
 
 ## Disabled items
 
-`disabled` on an item keeps it closed and out of reach of the pointer and the keyboard.
+`disabled` on an item keeps it closed and out of reach of the keyboard. The row keeps the pointer and shows `not-allowed` (from `@vaneui/ui` 1.15.0), and a click does nothing.
 
 ```tsx demo
 <Accordion>
@@ -186,7 +186,7 @@ Each `AccordionItem` renders a native `<details>` element with a `<summary>` row
 | Tab, Shift+Tab | Move to the next or previous row, or to a link or control in an open item |
 | Enter, Space | Open or close the focused row |
 
-The arrow keys do not move between rows. A row shows a focus ring from the keyboard and none on a click. Screen readers announce the row by its title, with its expanded or collapsed state; the chevron is hidden from them (`aria-hidden`). A `disabled` item gets `aria-disabled="true"` on its row and leaves the Tab order, and neither a click nor a key opens it.
+The arrow keys do not move between rows. A row shows a focus ring from the keyboard and none on a click; the ring reaches 3:1 in light, in dark and on a fill (from `@vaneui/ui` 1.15.0). Screen readers announce the row by its title, with its expanded or collapsed state; the chevron is hidden from them (`aria-hidden`). A `disabled` item gets `aria-disabled="true"` on its row and leaves the Tab order, and neither a click nor a key opens it.
 
 What you add:
 
