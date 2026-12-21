@@ -1,13 +1,13 @@
 # VaneUI Documentation
 
-> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.14.0),
+> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.15.0),
 > every doc page concatenated into one file. Each page starts with `# <page name>`, its URL and
 > one import line for the `@vaneui/ui` exports its examples use. Component pages end with
 > their props, grouped by category with defaults marked, generated from the installed package.
 
 - Repository: https://github.com/vaneui/vaneui
 - Documentation: https://vaneui.com
-- Package: `@vaneui/ui` 1.14.0
+- Package: `@vaneui/ui` 1.15.0
 - Index: https://vaneui.com/llms.txt
 - Contact: hello@vaneui.com
 
@@ -832,19 +832,21 @@ export function AppThemeProvider({
 
 ## Dark mode without a flash
 
-VaneUI switches to dark colors when `<html>` has `data-theme="dark"`. Set it before the page paints with a script in the root layout's `<head>`, so a dark-mode visitor never sees a white flash:
+VaneUI switches to dark colors when `<html>` has `data-theme="dark"`. To follow the system setting with no script, render `<html data-theme="system">`: the page is dark while the system prefers dark, and the server markup already carries the attribute, so there is no flash.
+
+When visitors can also pick a theme, set the attribute before the page paints with a script in the root layout's `<head>`. It reads the saved choice and falls back to `system`:
 
 ```tsx
 <head>
   <script
     dangerouslySetInnerHTML={{
-      __html: `try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}`,
+      __html: `try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'system'}catch(e){}`,
     }}
   />
 </head>
 ```
 
-`suppressHydrationWarning` on `<html>` stops React from warning about the attribute the script adds. To switch themes, a toggle sets `document.documentElement.dataset.theme` and saves the choice to `localStorage` under `theme`, the key the script reads. [Dark Mode](/docs/customization/dark-mode) covers the color tokens.
+`suppressHydrationWarning` on `<html>` stops React from warning about the attribute the script adds. To switch themes, a toggle sets `document.documentElement.dataset.theme` to `dark`, `light` or `system` and saves the choice to `localStorage` under `theme`, the key the script reads. [Dark Mode](/docs/customization/dark-mode) covers the color tokens.
 
 ## Client-side links with `next/link`
 
@@ -963,19 +965,19 @@ export default function App() {
 
 ## Dark mode without a flash
 
-VaneUI switches to dark colors when `<html>` has `data-theme="dark"`. A Vite app has no server render, so set the attribute with a script in the `<head>` of `index.html`. It runs before the first paint:
+VaneUI switches to dark colors when `<html>` has `data-theme="dark"`. To follow the system setting with no script, write `<html data-theme="system">` in `index.html`: the page is dark while the system prefers dark, with no flash.
+
+When visitors can also pick a theme, set the attribute with a script in the `<head>` of `index.html`. It runs before the first paint and falls back to `system`:
 
 ```html
 <script>
   try {
-    var theme = localStorage.getItem('theme') ||
-      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.theme = localStorage.getItem('theme') || 'system';
   } catch (e) {}
 </script>
 ```
 
-To switch themes, a toggle sets `document.documentElement.dataset.theme` and saves the choice to `localStorage` under `theme`, the key the script reads. [Dark Mode](/docs/customization/dark-mode) covers the color tokens.
+To switch themes, a toggle sets `document.documentElement.dataset.theme` to `dark`, `light` or `system` and saves the choice to `localStorage` under `theme`, the key the script reads. [Dark Mode](/docs/customization/dark-mode) covers the color tokens.
 
 ## Client-side links with React Router
 
@@ -1667,8 +1669,8 @@ Every appearance reads a family of tokens: text, background, hover, active, fill
 | Token | Light | Dark | Used by |
 |-------|-------|------|---------|
 | `--color-text-primary` | neutral-950 | neutral-50 | Body text, headings |
-| `--color-text-secondary` | neutral 52% | neutral-400 | Descriptions and help text |
-| `--color-text-accent` | blue-700 | blue-400 | Accent text and outline controls |
+| `--color-text-secondary` | neutral 51% | neutral-400 | Descriptions and help text |
+| `--color-text-accent` | blue, lightness 47.8% | blue-400 | Accent text and outline controls |
 | `--color-text-link` | blue-600 | blue-400 | `Link` |
 | `--color-bg-primary` | white | neutral-950 | The page, primary surfaces |
 | `--color-bg-raised` | unset (page color) | neutral-900 | Card, Modal, Popup in dark mode |
@@ -1677,12 +1679,36 @@ Every appearance reads a family of tokens: text, background, hover, active, fill
 | `--color-bg-filled-primary` | neutral-900 | neutral-200 | Filled primary Button |
 | `--color-bg-filled-accent` | blue-600 | blue-600 | Filled accent controls |
 | `--color-border-primary` | neutral-200 | neutral 28% | Card and Divider edges |
-| `--color-border-form` | neutral 89% | neutral 32% | Input, Textarea, Select edges |
+| `--color-border-form` | neutral 63% | neutral 58% | Input, Textarea, Select edges |
 | `--color-border-toggle` | neutral 62% | neutral 55% | Checkbox, Radio, Switch edges |
 | `--color-bg-form` | white | neutral 17% | Field background |
 | `--color-focus-primary` | blue-600 | blue-400 | Focus ring on neutral controls |
 
 The neutral appearances draw their focus ring in blue-600 (blue-400 in dark), the same blue as the accent but from their own focus tokens. Text on a filled surface has its own tokens (`--color-text-filled-*`): near-white on the neutral fills, white on accent and danger, a light tint of the appearance on the rest. In dark mode a filled primary Button inverts to a light fill with dark text.
+
+## Role tokens for your own elements
+
+From `@vaneui/ui` 1.15.0, a page's own elements can read the colors the components paint by what they are, not by appearance. Each resolves in the scheme around it (a dark subtree, a `"system"` region) and under `prefers-contrast: more`.
+
+| Token | What it is |
+|-------|-----------|
+| `--color-surface` | The page, a primary `Section` |
+| `--color-surface-raised`, `--color-surface-overlay` | A primary `Card`; a `Popup`, Menu dropdown or `Modal` (one step lighter than the page in dark mode) |
+| `--color-ink`, `--color-ink-secondary`, `--color-ink-tertiary` | Primary, secondary and tertiary text |
+| `--color-ink-placeholder` | A field's placeholder |
+| `--color-line`, `--color-line-strong` | A `Divider`; the 3:1 edge of an unchecked `Checkbox`, `Radio` or `Switch` |
+| `--color-selected`, `--color-on-selected` | A checked accent `Checkbox` and its mark |
+| `--color-chart-1` to `--color-chart-8` | A copy of the series colors of `@vaneui/charts`, light and dark |
+
+In a Tailwind v4 build they are utilities too: `bg-surface-raised`, `text-ink-secondary`, `border-line`, `bg-chart-3`.
+
+```tsx
+<aside className="bg-surface-raised text-ink-secondary border border-line">...</aside>
+```
+
+No component reads these tokens, so setting one restyles nothing of VaneUI's: change the `--color-*` token it names instead. A chart reads its own tokens, so setting a `--color-chart-*` token recolors no chart. `--color-selected`, `--color-on-selected` and `--color-chart-1` follow a `--seed-accent` set on `:root` or on a `data-theme` element. A seed on a plain wrapper or a component recolors the components inside it, not these tokens.
+
+Your own value wins at the root. The library declares these names in the `theme` cascade layer with no specificity, so your declaration on `:root` applies when it is outside any layer, in the `theme` layer, in a layer after it, or in a Tailwind `@theme`. Two limits: a declaration in a layer that comes before `theme` loses, and inside a `data-theme` subtree the library's value applies in that subtree's scheme, so declare yours on `:root[data-theme], [data-theme]:not(:root)` too.
 
 ## Link color
 
@@ -1694,10 +1720,13 @@ The neutral appearances draw their focus ring in blue-600 (blue-400 in dark), th
 - **Checkbox, Radio and Switch edges reach 3:1** against the page and a raised Card (WCAG 1.4.11), because the edge is all that shows the control.
 - **Focus rings reach 3:1** against the page. In dark mode the focus tokens are 400-level colors: the blue ring is 7.5:1 on the neutral-950 page and 6.8:1 on a raised Card.
 - **Text and ghost components on a fill reach 4.5:1, and focus rings reach 3:1.** They take the fill's text color (and, for ghost components, its hover and pressed steps) instead of their own.
+- **Text under the pointer and when pressed keeps 4.5:1** on the step painted under it, in every appearance and variant. Pressing an item paints a step of its own, beyond its hover step, on every pressable item (`Button`, `NavLink`, `MenuItem`, a linked `Card`, `Chip` or `Badge`, the `Accordion` row, an option of the open `Select` list, ghost and filled fields).
+- **An outline `Input`, `Textarea` or `Select` draws its edge at 3:1** against the page, a Card and its own background, from `@vaneui/ui` 1.15.0. A filled field and an invalid field show their edge at 3:1 too, and a `ghost` field paints no edge, so use it for inline editing and keep outline or filled fields in forms.
 - **A read-only field is not faded.** It paints a muted gray with its value and edge at full strength, so a colored value stays readable.
+- **Seeded colors keep 4.5:1** at rest, under the pointer and pressed, for any seed.
 - **`prefers-contrast: more`** darkens secondary and tertiary text (neutral 40% and 45% in light mode) and moves borders and the off-Switch track to 3:1 or more against the page.
 
-Text fields draw a light hairline (`--color-border-form`), so give every field a visible label with `Field` or `Label`: the label identifies the field, and a placeholder does not.
+An outline text field draws its edge in `--color-border-form` (the status appearances use their focus color, and a field on a fill uses the fill's text color), so a field is visible without its label. Still give every field a visible label with `Field` or `Label`: the label identifies the field, and a placeholder does not.
 
 The ratios on these pages are WCAG 2 ratios, the measure WCAG 2.2 uses; the WCAG 3 draft has not settled on a contrast method. Check your own pairings with the [contrast checker](/tools/contrast-checker). The [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) guide has the thresholds and the formula.
 
@@ -1705,17 +1734,13 @@ The ratios on these pages are WCAG 2 ratios, the measure WCAG 2.2 uses; the WCAG
 
 Each scheme token is a `light-dark()` pair, declared on every `data-theme` element. `data-theme="dark"` on `<html>` switches the whole page, and on a wrapper it switches a subtree. Dark mode is not an inversion: surfaces step lighter as they rise (page neutral-950, raised neutral-900), text accents move to 400-level colors, and the filled primary Button flips polarity.
 
-VaneUI switches on `data-theme`, not on the system setting. To follow the system, set `data-theme` from `matchMedia('(prefers-color-scheme: dark)')` in an inline `<head>` script, so it runs before first paint and the page never flashes light:
+VaneUI switches on `data-theme`. To follow the system setting, set `data-theme="system"` on `<html>`. From `@vaneui/ui` 1.15.0 the page is dark while the operating system prefers dark and light otherwise, and it switches when the system does, with no script and no flash on load:
 
 ```html
-<script>
-  if (matchMedia('(prefers-color-scheme: dark)').matches) {
-    document.documentElement.dataset.theme = 'dark';
-  }
-</script>
+<html data-theme="system">
 ```
 
-When people can also pick a theme on your site, store their choice and let it win over the system setting. See [Dark mode](/docs/customization/dark-mode) for server rendering, subtrees and changing a color in both schemes.
+When people can also pick a theme on your site, store their choice and set `data-theme` to `"dark"` or `"light"` from an inline `<head>` script that runs before first paint, so their choice wins over the system setting. See [Dark mode](/docs/customization/dark-mode) for server rendering, subtrees and changing a color in both schemes.
 
 ## Seed colors for a brand color
 
@@ -1765,7 +1790,7 @@ A surface that paints its own background inside the fill (an outline Card or Ale
 
 ## Changing the color tokens
 
-To change a token for the whole app, see [CSS variables](/docs/customization/css-variables). To change one in both schemes, declare a `light-dark()` pair as described in [Dark mode](/docs/customization/dark-mode). To set defaults per component, such as filled Buttons everywhere, use [ThemeProvider defaults](/docs/customization/theme-defaults).
+To change a token for the whole app, see [CSS variables](/docs/customization/css-variables). To change one in both schemes, declare a `light-dark()` pair as described in [Dark mode](/docs/customization/dark-mode). To set defaults per component, such as filled Buttons everywhere, use [ThemeProvider defaults](/docs/customization/theme-defaults). For design tools and token pipelines, `@vaneui/ui/tokens.json` holds the colors of both schemes in the Design Tokens (DTCG) format (see [CSS variables](/docs/customization/css-variables#design-tokens-file)).
 
 # Typography
 
@@ -1887,6 +1912,18 @@ A `PageTitle` at `lg` is 48px and at `xl` 60px on desktop, which suits a landing
 <Col noGap>
   <Text fontMedium>Billing email</Text>
   <Text xs>Invoices are sent to this address.</Text>
+</Col>
+```
+
+## Text roles for common body text
+
+From `@vaneui/ui` 1.15.0, `Text` names four common uses of body text as roles, each standing for props you would otherwise repeat: `lead` is `lg secondary` (the paragraph that opens a page or section), `label` is `sm fontMedium` (the name above a value), `caption` is `xs secondary` (a timestamp or a note under a figure) and `metric` is `xl fontSemibold tabularNums` (a KPI figure). A prop of the same kind next to a role wins, and one role goes on each `Text`. See [Text](/docs/typography-components/text#text-roles).
+
+```tsx
+<Col noGap>
+  <Text label>Billing email</Text>
+  <Text secondary>Invoices are sent to this address.</Text>
+  <Text caption>Changed 2 days ago</Text>
 </Col>
 ```
 
@@ -2299,6 +2336,8 @@ A surface is a component that paints its own background: a `Card`, `Modal`, `Pop
 | `--overlay-bg` | `oklch(0 0 0 / 50%)` | `oklch(0 0 0 / 70%)` | The scrim behind a `Modal` or `Overlay` |
 | `--overlay-blur` | `4px` | `4px` | The `backdropBlur` prop on `Overlay` |
 
+From `@vaneui/ui` 1.15.0, three more tokens give a page's own elements the shadows of the components, with the alphas of the scheme around them: `--shadow-raised` is the shadow of a `<Card shadow>`, `--shadow-overlay` of a `Popup` or Menu dropdown and `--shadow-dialog` of a `Modal`. In a Tailwind v4 build they are utilities too (`shadow-raised`). No component reads them, so setting one restyles nothing of VaneUI's.
+
 The `shadow` prop turns the shadow on and `noShadow` turns it off. **The strength of a shadow follows the component's size step, not its layer:** a `ui` component takes the `--shadow-ui-*` token of its size and a `layout` component the `--shadow-layout-*` token of its size, so `<Card lg shadow>` casts a deeper shadow than an `md` `Modal`, and a `Modal` and a `Popup` of one size cast the same one. `shadowXs` to `shadowXl` fix the step whatever the size.
 
 Among surfaces, `shadow` is on by default only where something floats: `Modal`, `Popup`, the Menu dropdown and `Tooltip`. `Card`, `Section` and `Alert` have none, and neither does `Button`. Two controls carry a small shadow by design, because each has a raised part that shows how it is set: the selected segment of a `SegmentedControl` (outline or filled) and the thumb of a `Switch`. The rule "no shadow in the flow" is about surfaces, not those parts.
@@ -2448,7 +2487,7 @@ function Toasts({ children }: { children: ReactNode }) {
 
 ## Changing the shadow and z-index tokens
 
-Retune shadows by overriding `--shadow-alpha` and `--shadow-alpha-soft` (they apply to all ten shadow tokens at once), or set `--shadow-color` for a tinted shadow. Change the dark step with `--color-bg-raised` under your dark selector, and the scrim with `--overlay-bg` and `--overlay-blur`. To turn a shadow on or off for a component everywhere, set `shadow` or `noShadow` through `themeDefaults`, and to give one floating component the same shadow at every size, set a fixed step such as `shadowMd`. These pages cover the mechanics:
+Retune shadows by overriding `--shadow-alpha` and `--shadow-alpha-soft` (they apply to all ten shadow tokens at once), or set `--shadow-color` for a tinted shadow. Change the dark step with `--color-bg-raised` under both dark selectors, `data-theme="dark"` and `data-theme="system"` under a dark system preference (the snippet is on the [Dark mode](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) page), and the scrim with `--overlay-bg` and `--overlay-blur`. To turn a shadow on or off for a component everywhere, set `shadow` or `noShadow` through `themeDefaults`, and to give one floating component the same shadow at every size, set a fixed step such as `shadowMd`. These pages cover the mechanics:
 
 - [CSS variables](/docs/customization/css-variables) for token overrides and seed colors.
 - [Theme defaults](/docs/customization/theme-defaults) for `shadow` and `noShadow` per component.
@@ -2472,6 +2511,17 @@ Motion in VaneUI explains where something came from or went: a color that eases 
 |-------|-------|---------|
 | `--transition-duration` | `200ms` | Every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height, the SegmentedControl and `glide` slides |
 | `--transition-timing` | `cubic-bezier(0.215, 0.61, 0.355, 1)` | The same places: an ease-out curve that starts fast and settles slowly |
+
+Four more tokens, from `@vaneui/ui` 1.15.0, are for a page's own animation. No component reads them:
+
+| Token | Value | For |
+|-------|-------|-----|
+| `--transition-duration-fast` | `100ms` | A hover, a toggle or a tooltip |
+| `--transition-duration-slow` | `300ms` | A panel or a sheet that crosses the screen |
+| `--transition-timing-enter` | the same ease-out as `--transition-timing` | Something coming in |
+| `--transition-timing-exit` | `cubic-bezier(0.4, 0, 1, 1)`, an ease-in | Something leaving |
+
+Both stylesheets declare them on the root.
 
 **Start your own transitions from `--transition-duration` and `--transition-timing`.** An ease-out curve fits a response to the user, because it starts the moment the user acts and slows as it lands. The library uses this one duration and one curve for every transition, small or large, opening or closing; only the looping animations (the Spinner, the skeleton pulse and an indeterminate Progress) keep their own timing. Your own animation can vary them by size and direction, as the [rules below](#rules-for-your-own-animation) describe, and retuning the two tokens moves every component with you (see the last section).
 
@@ -2573,15 +2623,15 @@ Four props tie an effect to scroll position instead of time, with no script. The
 .toast {
   opacity: 0;
   translate: 0 8px;
-  transition: opacity 150ms cubic-bezier(0.55, 0.055, 0.675, 0.19),
-    translate 150ms cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  transition: opacity var(--transition-duration-fast) var(--transition-timing-exit),
+    translate var(--transition-duration-fast) var(--transition-timing-exit);
 }
 /* open: what entering uses (200ms, ease-out) */
 .toast[data-open] {
   opacity: 1;
   translate: 0 0;
   transition-duration: var(--transition-duration);
-  transition-timing-function: var(--transition-timing);
+  transition-timing-function: var(--transition-timing-enter);
 }
 ```
 
@@ -2613,7 +2663,7 @@ Four props tie an effect to scroll position instead of time, with no script. The
 
 ## Changing the motion tokens
 
-Set `--transition-duration` and `--transition-timing` on `:root`, and every transition, overlay and slide follows. On a wrapper they change only what is inside it, but a portaled `Modal`, `Popup` or `Overlay` renders at the end of `<body>` and keeps the `:root` value. Use `noTransition` through `themeDefaults` to turn transitions off for one component everywhere. The mechanics are on these pages:
+Set `--transition-duration` and `--transition-timing` on `:root`, outside any cascade layer and after the VaneUI stylesheet, and every transition, overlay and slide follows. With `@vaneui/ui/vars`, a value in a cascade layer or a Tailwind `@theme` does not reach the components, because that stylesheet declares these two outside any layer. On a wrapper they change only what is inside it, but a portaled `Modal`, `Popup` or `Overlay` renders at the end of `<body>` and keeps the `:root` value. The four tokens above change nothing of the components: your own value of one wins at the root, as [CSS variables](/docs/customization/css-variables) describes. Use `noTransition` through `themeDefaults` to turn transitions off for one component everywhere. The mechanics are on these pages:
 
 - [CSS variables](/docs/customization/css-variables) for overriding tokens.
 - [Theme defaults](/docs/customization/theme-defaults) for `transition` and `noTransition` per component.
@@ -3197,7 +3247,7 @@ Button renders a native `<button>`, or an `<a>` with `href`, so the browser supp
 What VaneUI does for you:
 
 - A 2px focus ring shows on keyboard focus (`:focus-visible`), and not after a mouse click.
-- `disabled` sets the native attribute, so the Button leaves the tab order. A disabled Button with `href` instead renders an `<a>` without `href`, with `role="link"` and `aria-disabled="true"`: it stays in the tab order and ignores clicks, Enter and Space.
+- `disabled` sets the native attribute, so the Button leaves the tab order. A disabled Button with `href` instead renders an `<a>` without `href`, with `role="link"` and `aria-disabled="true"`: it stays in the tab order and ignores clicks, Enter and Space. From `@vaneui/ui` 1.15.0 a disabled or loading Button keeps the pointer and shows `not-allowed` instead of letting it through to the page, so a [Tooltip](/docs/overlay-components/tooltip) around it opens on hover and can say why.
 - `loading` disables the Button and sets `aria-busy="true"`, and the label stays the accessible name (see [Loading state](#loading-state)).
 
 What you add:
@@ -7236,7 +7286,7 @@ The `<input>` stays the same node when a section appears or goes away, so the fi
 </Field>
 ```
 
-**Don't:** put the label in the placeholder. It disappears with the first keystroke, and the field's light border alone does not show what it asks for.
+**Don't:** put the label in the placeholder. It disappears with the first keystroke, and the field's border alone does not show what it asks for.
 
 ```tsx
 <Input type="email" placeholder="Enter your work email" />
@@ -9467,6 +9517,27 @@ Text comes in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`: 12, 14, 1
 </Col>
 ```
 
+## Text roles
+
+From `@vaneui/ui` 1.15.0, Text takes a role for the four common uses of body text, in place of the props each stands for:
+
+| Role | Same as | For |
+|------|---------|-----|
+| `lead` | `lg secondary` | The paragraph that opens a page or section |
+| `label` | `sm fontMedium` | The name above a value, a small heading in a panel |
+| `caption` | `xs secondary` | A timestamp, a note under a figure |
+| `metric` | `xl fontSemibold tabularNums` | A KPI figure |
+
+```tsx demo
+<Card>
+  <Text label>Monthly revenue</Text>
+  <Text metric>$48,210.00</Text>
+  <Text caption>Updated 3 minutes ago</Text>
+</Card>
+```
+
+A role renders like the props it stands for, on the page and in a Card. A prop of the same kind next to a role wins with no warning: `<Text caption danger>` is `xs danger`, and `<Text metric fontBold>` is bold. Pass one role per Text: with two, the first of `lead`, `label`, `caption`, `metric` wins and a development warning names both. To set a role for every Text below a ThemeProvider, use `themeDefaults={{ text: { caption: true } }}`, and add classes per role with `extraClasses={{ text: { lead: '...' } }}`.
+
 ## Appearances
 
 Text supports explicit color appearances: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`. Use these to override the default `inheritAppearance` behavior.
@@ -9775,6 +9846,7 @@ Use [Link](/docs/typography-components/link). Text with `href` renders an `<a>` 
 - Sr Only: `srOnly`
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
 - Text Decoration: `underline`, `lineThrough`, `noUnderline`, `overline`
+- Text Role: `lead`, `label`, `caption`, `metric`
 - Text Transform: `uppercase`, `lowercase`, `capitalize`, `normalCase`
 - Text Wrap: `textBalance`, `textPretty`
 - Truncate: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
@@ -13833,7 +13905,7 @@ return (
 
 ## Disabled items
 
-`disabled` on an item keeps it closed and out of reach of the pointer and the keyboard.
+`disabled` on an item keeps it closed and out of reach of the keyboard. The row keeps the pointer and shows `not-allowed` (from `@vaneui/ui` 1.15.0), and a click does nothing.
 
 ```tsx demo
 <Accordion>
@@ -13943,7 +14015,7 @@ Each `AccordionItem` renders a native `<details>` element with a `<summary>` row
 | Tab, Shift+Tab | Move to the next or previous row, or to a link or control in an open item |
 | Enter, Space | Open or close the focused row |
 
-The arrow keys do not move between rows. A row shows a focus ring from the keyboard and none on a click. Screen readers announce the row by its title, with its expanded or collapsed state; the chevron is hidden from them (`aria-hidden`). A `disabled` item gets `aria-disabled="true"` on its row and leaves the Tab order, and neither a click nor a key opens it.
+The arrow keys do not move between rows. A row shows a focus ring from the keyboard and none on a click; the ring reaches 3:1 in light, in dark and on a fill (from `@vaneui/ui` 1.15.0). Screen readers announce the row by its title, with its expanded or collapsed state; the chevron is hidden from them (`aria-hidden`). A `disabled` item gets `aria-disabled="true"` on its row and leaves the Tab order, and neither a click nor a key opens it.
 
 What you add:
 
@@ -17190,6 +17262,14 @@ Tooltip renders a Popup with `role="tooltip"` at the end of `<body>`. Focus stay
 
 With a pointer, the tooltip opens `openDelay` (300ms) after the pointer enters the trigger and closes `closeDelay` (100ms) after it leaves the trigger and the tooltip. A tap does not open it.
 
+From `@vaneui/ui` 1.15.0, a Tooltip around a disabled or loading control opens on hover too, so it can say why the action is off. The control keeps the pointer and shows `not-allowed`, a click does nothing, and `onPointerDown` and `onPointerEnter` handlers on a disabled `Button` run while `onClick` does not, so do not hang an action on them. The same holds for a disabled `Checkbox`, `Radio` or `Switch`.
+
+```tsx demo
+<Tooltip content="Add a payment method first">
+  <Button filled disabled>Upgrade</Button>
+</Tooltip>
+```
+
 While it is open, the trigger carries `aria-describedby` pointing at it, so a screen reader reads the hint after the trigger's name. It never gets `aria-haspopup` or `aria-expanded`, because those describe a disclosure, not a description, and there is no `aria-haspopup` value for tooltips.
 
 What you add: an `aria-label` on an icon-only trigger, since the tooltip describes the control but does not name it, and short content that nobody needs to finish a task (see [Accessibility](/docs/foundations/accessibility)).
@@ -18605,17 +18685,51 @@ Replace `{appearance}` in variable names with one of:
 - `--color-bg-filled-{appearance}` - background for filled variant
 - `--color-bg-filled-hover-{appearance}` - filled hover state
 - `--color-bg-filled-active-{appearance}` - filled active state
-- `--color-bg-raised` - the [dark-scheme surface](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) of a primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button`: neutral-900, one step above the neutral-950 page. It is set on `data-theme="dark"` elements only. Elsewhere these components take `--color-bg-primary`, so a light override of the page color still reaches them. Needs `@vaneui/ui` 1.8.2 or later.
+- `--color-bg-raised` - the [dark-scheme surface](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) of a primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button`: neutral-900, one step above the neutral-950 page. It is set in the dark scheme only (`data-theme="dark"`, or `"system"` while the system prefers dark). Elsewhere these components take `--color-bg-primary`, so a light override of the page color still reaches them. Needs `@vaneui/ui` 1.8.2 or later.
 - `--color-bg-toggle` - the track of a filled `Switch` that is off: neutral 62% in light, 52% in dark, 3:1 against the page and a raised Card. Needs `@vaneui/ui` 1.13.0 or later.
 - `--color-bg-toggle-knob` - the knob of that Switch. Needs `@vaneui/ui` 1.13.0 or later.
 
 ### Border colors
 - `--color-border-{appearance}` - border color for outline variant
-- `--color-border-form` - border color for text fields (`Input`, `Textarea`, `Select`). One step darker than the layout border so a field stays distinct on light surfaces. Kept off the appearance system, so secondary or tertiary `Card`, `Button`, and `Chip` keep their lighter border.
+- `--color-border-form` - border color for text fields (`Input`, `Textarea`, `Select`): neutral 63% in light, 58% in dark, so an outline field's line reaches 3:1 against the page, a Card and its own background. Kept off the appearance system, so secondary or tertiary `Card`, `Button`, and `Chip` keep their lighter border. Before `@vaneui/ui` 1.15.0 it was neutral 89% in light and 32% in dark. The short line between two unselected segments of a `SegmentedControl` keeps its lighter shade in `--color-divider-segment`.
 - `--color-border-toggle` - the edge of an unchecked `Checkbox` or `Radio` and of a `Switch` that is off (and the knob of an outline or ghost Switch): neutral 62% in light, 55% in dark, 3:1 against the page and a raised Card (WCAG 1.4.11). Needs `@vaneui/ui` 1.13.0 or later; earlier releases drew these edges in `--color-border-form`.
 
 ### Focus ring colors
 - `--color-focus-{appearance}` - focus-visible outline color (used by all variants)
+
+## Role, elevation and motion tokens for your own elements
+
+From `@vaneui/ui` 1.15.0, both stylesheets declare tokens for a page's own elements to match the components. **No component reads them, so setting one restyles nothing of VaneUI's:** change the `--color-*` token it names instead. Each color resolves in the scheme around it (a dark subtree, a `"system"` region) and under `prefers-contrast: more`.
+
+| Token | What it is |
+|-------|-----------|
+| `--color-surface` | The page, a primary `Section` |
+| `--color-surface-raised`, `--color-surface-overlay` | A primary `Card`; a `Popup`, Menu dropdown or `Modal` (one step lighter than the page in dark mode) |
+| `--color-ink`, `--color-ink-secondary`, `--color-ink-tertiary` | Primary, secondary and tertiary text |
+| `--color-ink-placeholder` | A field's placeholder |
+| `--color-line`, `--color-line-strong` | A `Divider`; the 3:1 edge of an unchecked `Checkbox`, `Radio` or `Switch` |
+| `--color-selected`, `--color-on-selected` | A checked accent `Checkbox` and its mark |
+| `--color-chart-1` to `--color-chart-8` | A copy of the series colors of `@vaneui/charts`, light and dark. A chart reads its own tokens, so setting one recolors no chart |
+| `--shadow-raised`, `--shadow-overlay`, `--shadow-dialog` | The shadows of a `<Card shadow>`, of a `Popup` or Menu dropdown and of a `Modal`, with the alphas of the scheme around them |
+| `--transition-duration-fast`, `--transition-duration-slow` | 100ms, and 300ms for a panel or a sheet |
+| `--transition-timing-enter`, `--transition-timing-exit` | The components' ease-out, for something coming in, and an ease-in for something leaving |
+
+In a Tailwind v4 build they are utilities too: `bg-surface-raised`, `text-ink-secondary`, `border-line`, `bg-chart-3`, `shadow-raised`.
+
+`--color-selected`, `--color-on-selected` and `--color-chart-1` follow a `--seed-accent` set on `:root` or on a `data-theme` element. A seed on a plain wrapper or on a component recolors the components inside it, not these tokens.
+
+The components read `--transition-duration` (200ms) and `--transition-timing` (the ease-out), which are declared as they were before 1.15.0. A value of your own for them on `:root`, outside any layer and after the VaneUI stylesheet, times the components with either stylesheet. In a cascade layer or a Tailwind `@theme` it does not reach them under `@vaneui/ui/vars`, which declares them outside any layer.
+
+### Your own value wins, at the root
+
+The library declares the role, chart, elevation and motion names above in the `theme` cascade layer with no specificity, so your declaration on `:root` applies when it is outside any layer, in the `theme` layer, in a layer after it, or in a Tailwind `@theme`. Two limits:
+
+- A declaration in a layer that comes before `theme` loses. With the prebuilt stylesheet that is a layer you name before `@vaneui/ui/css` loads (`@layer app, theme;`). Declare the value outside any layer or in a layer after `theme`.
+- The library also declares the colors and shadows on every `data-theme` element, so inside a `data-theme` subtree its value applies, in the subtree's scheme, and your `:root` value does not reach there. To reach every subtree, declare it on `:root[data-theme], [data-theme]:not(:root)` too. The motion names are declared on the root only, so your root value of them reaches every subtree.
+
+### Design tokens file
+
+`@vaneui/ui/tokens.json` holds the same tokens in the Design Tokens (DTCG) format, for design tools and token pipelines: `light.color.*` and `dark.color.*` (every color token with the value the stylesheet gives it in that scheme, the role tokens as aliases of the colors they name), `light.shadow.*` and `dark.shadow.*`, `transition.*` and `breakpoint.*` (`mobile`, `tablet` and `desktop`). The build writes it from `tokens.css`.
 
 ## Seed colors
 
@@ -18645,7 +18759,7 @@ Replace `{appearance}` in variable names with one of:
 </Row>
 ```
 
-The filled background is the seed itself. The text, the tints with their hover and pressed steps, the border and the focus ring are built from it in OKLCH, and the dark tints sit above a Card's raised surface. Text on the page and on the tints keeps its contrast: it is at most 0.5 OKLCH lightness in light and at least 0.78 in dark. Filled text is white or black by `contrast-color()` (Chrome 147, Firefox 146, Safari 26), or by a luminance check that picks the same where it is missing, and the filled hover and pressed shades keep that text at 4.5:1. The invalid cue of a field follows `--seed-danger`, and the `NavLink` indicator follows `--seed-accent`.
+The filled background is the seed itself. The text, the tints with their hover and pressed steps, the border and the focus ring are built from it in OKLCH, and the dark tints sit above a Card's raised surface. Text on the page and on the tints keeps its contrast: it is at most 0.5 OKLCH lightness and luminance 0.101 in light, and at least 0.78 lightness and luminance 0.45 in dark. Whatever the seed, the text keeps 4.5:1 at rest, under the pointer and pressed (from `@vaneui/ui` 1.15.0). Filled text is white or black by `contrast-color()` (Chrome 147, Firefox 146, Safari 26), or by a luminance check that picks the same where it is missing, and the filled hover and pressed shades keep that text at 4.5:1; a filled seed under dark text that is close to its limit, and a near-black seed, lighten on hover and press instead of darkening. The invalid cue of a field follows `--seed-danger`, and the `NavLink` indicator follows `--seed-accent`.
 
 A seed wins over the appearance's `--color-*` tokens. Without a seed, or in a browser without relative color syntax, every color is the token it was. `primary`, `secondary` and `tertiary` are the neutral grays and take no seed: change their `--color-*` tokens instead. [Dark mode](/docs/customization/dark-mode#seed-colors-in-both-schemes) shows a seed in both schemes.
 
@@ -18750,16 +18864,17 @@ Source: https://vaneui.com/docs/customization/dark-mode
 
 Import: `import { Button, Card, Row, Text } from "@vaneui/ui"`
 
-`data-theme="dark"` is the official dark-mode extension point. Set it on `<html>` or on a wrapping element, and every VaneUI component inside switches to its dark colors with no component code changes. `data-theme="light"` makes a subtree light again inside a dark page. A page with no `data-theme` attribute keeps the `@theme` values and is unaffected by the dark-mode rules.
+`data-theme` is the official dark-mode extension point: `"system"`, `"dark"` or `"light"`. Set it on `<html>` or on a wrapping element, and every VaneUI component inside switches with no component code changes. `data-theme="dark"` is dark, `data-theme="light"` makes a subtree light again inside a dark page, and `data-theme="system"` follows the operating system. A page with no `data-theme` attribute keeps the `@theme` values and is unaffected by the dark-mode rules.
 
 ## How the light-dark() color pairs resolve
 
-From `@vaneui/ui` 1.4.5, each scheme color is one [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark) pair of a light and a dark value, such as `--color-bg-primary: light-dark(#fff, oklch(14.5% 0 0))` (white and neutral-950). The full list of pairs, covering text, background, hover, active, border, focus ring and overlay colors, is declared on every `data-theme="dark"` element and on every `data-theme="light"` element below `<html>`. The same rules set `color-scheme`, which picks the side of each pair:
+From `@vaneui/ui` 1.4.5, each scheme color is one [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark) pair of a light and a dark value, such as `--color-bg-primary: light-dark(#fff, oklch(14.5% 0 0))` (white and neutral-950). The full list of pairs, covering text, background, hover, active, border, focus ring and overlay colors, is declared on every `data-theme` element (`"dark"`, `"light"` below `<html>` and `"system"`). The same rules set `color-scheme`, which picks the side of each pair:
 
 | Attribute | `color-scheme` | Each pair resolves to |
 |-----------|----------------|-----------------------|
 | `data-theme="dark"` | `dark` | its dark value |
 | `data-theme="light"` below `<html>` | `light` | its light value |
+| `data-theme="system"` | `light dark` | its dark value while the system prefers dark, else its light value |
 | none | not set | no pairs apply; the `@theme` values do |
 
 Tokens not in the list keep their `@theme` value in both schemes. Most of them are filled-variant colors, such as the 100-level text tints on filled `success` or `danger` surfaces. Because the tokens are CSS custom properties, any element under a `data-theme` ancestor reads the resolved values through the cascade.
@@ -18784,6 +18899,16 @@ Under server-side rendering, the attribute must already be present in the server
 </script>
 ```
 
+## Following the system setting
+
+From `@vaneui/ui` 1.15.0, `data-theme="system"` makes the page or subtree dark while the operating system prefers dark (`prefers-color-scheme: dark`) and light otherwise. It sets `color-scheme: light dark`, so it needs no script, does not flash on load and switches when the system does:
+
+```html
+<html data-theme="system">
+```
+
+The colors, shadows, seed colors, raised surfaces, more contrast and print follow it. A `"dark"` or `"light"` island inside keeps its own scheme, a system region inside a dark page follows the system, and a Modal, Popup or Overlay opened from it opens in the system scheme. Bundlers that compile `light-dark()` for older browsers key it to the same media query. Use `"dark"` and `"light"` for a toggle that overrides the system.
+
 ## Theming one subtree
 
 To darken a region of an otherwise light page, set `data-theme="dark"` on a wrapping element. The dark token values inherit through that subtree:
@@ -18800,14 +18925,18 @@ The wrapper `<div>` paints nothing on its own. Give the subtree a surface: a [Ca
 
 In the dark scheme a primary [Card](/docs/layout-components/card), [Modal](/docs/overlay-components/modal), `Popup`, Menu dropdown, open [Select](/docs/form-components/select) list and outline [Button](/docs/basic-components/button) paint `--color-bg-raised`: neutral-900, one step lighter than the neutral-950 page that `<Section primary>` paints. On a `secondary` panel, which is neutral-900 too, they sit level with the panel and their border sets them apart. Fields keep `--color-bg-form`, the page color. The primary hover and pressed colors sit above the raised step, so a hover shows on a Card and in a menu. Before 1.8.2 these surfaces painted the page color, and on a gray panel they looked sunken.
 
-`--color-bg-raised` is declared on `data-theme="dark"` elements only. In the light scheme and in a `data-theme="light"` subtree it is unset, and the same components take `--color-bg-primary`, so a light override of the page color, a scoped one too, still reaches them. To change the dark step, declare it after the `@vaneui/ui` stylesheet:
+`--color-bg-raised` is set only in the dark scheme. In the light scheme and in a `data-theme="light"` subtree it is unset, and the same components take `--color-bg-primary`, so a light override of the page color, a scoped one too, still reaches them. To change the dark step, set it for both ways a region turns dark, `data-theme="dark"` and `data-theme="system"` under a dark system preference, after the `@vaneui/ui` stylesheet:
 
 ```css
-:root[data-theme="dark"],
-[data-theme="dark"] {
-  --color-bg-raised: oklch(24% 0.03 264);
+@media screen {
+  :root[data-theme="dark"], [data-theme="dark"]:not(:root) { --color-bg-raised: oklch(24% 0 0); }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root[data-theme="system"], [data-theme="system"]:not(:root) { --color-bg-raised: oklch(24% 0 0); }
 }
 ```
+
+A rule under `[data-theme="dark"]` alone does not reach a `"system"` page that is dark. `screen` keeps print light, where the library unsets the step again.
 
 ## Light regions inside a dark page
 
@@ -19351,7 +19480,6 @@ Inside a custom property, the browser keeps `light-dark(a, b)` as written and re
 
 ```css
 @theme {
-  --color-text-accent: var(--color-blue-700);
   --color-bg-primary: var(--color-white);
 }
 ```
@@ -19362,7 +19490,6 @@ Two rules set the scheme. `data-theme="dark"` sets `color-scheme: dark` and rais
 :root[data-theme="dark"],
 [data-theme="dark"],
 [data-theme="light"]:not(:root) {
-  --color-text-accent: light-dark(oklch(48.8% 0.243 264.376), oklch(70.7% 0.165 254.624)); /* blue-700 / blue-400 */
   --color-bg-primary: light-dark(#fff, oklch(14.5% 0 0)); /* white / neutral-950 */
 }
 ```
@@ -19377,8 +19504,9 @@ The result for a page:
 | `<html data-theme="dark">` | every pair resolves to its dark side, portals included |
 | `<div data-theme="dark">` | the wrapper's subtree turns dark |
 | `<div data-theme="light">` inside a dark page | that subtree turns light again |
+| `<html data-theme="system">` | `color-scheme: light dark`: every pair follows the operating system preference |
 
-The [Dark Mode](/docs/customization/dark-mode) page covers whole-page and subtree theming in detail. To follow the operating system preference, set `data-theme` from `matchMedia('(prefers-color-scheme: dark)')` in a `<head>` script, as the [Next.js setup](/docs/getting-started/nextjs) does.
+The [Dark Mode](/docs/customization/dark-mode) page covers whole-page and subtree theming in detail. To follow the operating system preference, set `data-theme="system"` (from `@vaneui/ui` 1.15.0); it needs no script. A theme toggle sets `dark`, `light` or `system` from a `<head>` script, as the [Next.js setup](/docs/getting-started/nextjs) does.
 
 The default `info` surface in each scheme, with a light and a dark wrapper:
 
@@ -19721,8 +19849,8 @@ VaneUI's accent pairs, checked per scheme:
 
 | Pairing | Light | Dark |
 |---------|-------|------|
-| `--color-text-accent` on `--color-bg-primary` | 6.83:1 (blue-700 on white) | 7.50:1 (blue-400 on neutral-950) |
-| `--color-text-accent` on `--color-bg-accent` | 6.27:1 (blue-700 on blue-50) | 5.60:1 (blue-400 on blue-950) |
+| `--color-text-accent` on `--color-bg-primary` | at least 4.5:1 (blue at 47.8% lightness on white, from 1.15.0) | 7.50:1 (blue-400 on neutral-950) |
+| `--color-text-accent` on `--color-bg-accent` | at least 4.5:1 (blue at 47.8% lightness on blue-50, from 1.15.0) | 5.60:1 (blue-400 on blue-950) |
 | `--color-text-filled-accent` on `--color-bg-filled-accent` | 5.24:1 (white on blue-600) | 5.24:1 (white on blue-600, the same fill in both schemes) |
 | `--color-focus-accent` against `--color-bg-primary` | 5.24:1 (blue-600 on white) | 7.50:1 (blue-400 on neutral-950) |
 
