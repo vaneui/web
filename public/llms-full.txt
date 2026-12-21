@@ -1,13 +1,13 @@
 # VaneUI Documentation
 
-> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.14.0),
+> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.15.0),
 > every doc page concatenated into one file. Each page starts with `# <page name>`, its URL and
 > one import line for the `@vaneui/ui` exports its examples use. Component pages end with
 > their props, grouped by category with defaults marked, generated from the installed package.
 
 - Repository: https://github.com/vaneui/vaneui
 - Documentation: https://vaneui.com
-- Package: `@vaneui/ui` 1.14.0
+- Package: `@vaneui/ui` 1.15.0
 - Index: https://vaneui.com/llms.txt
 - Contact: hello@vaneui.com
 
@@ -7028,6 +7028,7 @@ Use [Link](/docs/typography-components/link). Text with `href` renders an `<a>` 
 - Sr Only: `srOnly`
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
 - Text Decoration: `underline`, `lineThrough`, `noUnderline`, `overline`
+- Text Role: `lead`, `label`, `caption`, `metric`
 - Text Transform: `uppercase`, `lowercase`, `capitalize`, `normalCase`
 - Text Wrap: `textBalance`, `textPretty`
 - Truncate: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
