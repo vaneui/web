@@ -303,14 +303,18 @@ User-provided `className` takes precedence over theme classes for the same prope
 ## Customization options
 
 ### CSS variables
-Override colors globally or for any subtree:
+Override colors globally or for any subtree. A `:root` rule sets the light value; a pair on the `data-theme` elements, after the VaneUI stylesheet, covers pages and subtrees that set `data-theme` (the Next.js and Vite setups use `system`):
 ```css
 :root {
   --color-text-primary: #8b5cf6;
-  --color-bg-primary: #f3e8ff;
-  --color-border-primary: #c4b5fd;
+}
+
+:root[data-theme],
+[data-theme]:not(:root) {
+  --color-text-primary: light-dark(#8b5cf6, #c4b5fd);
 }
 ```
+See [Changing a color in both schemes](/docs/customization/dark-mode#changing-a-color-in-both-schemes) for why the pair is needed.
 
 ### ThemeProvider defaults
 [Set default prop values](/docs/customization/theme-defaults) for all components, including overlay components (Overlay, Modal, Popup):
@@ -2742,7 +2746,7 @@ Accessibility in VaneUI is split in two. Components handle the parts that live i
 </Row>
 ```
 
-**Give every field a visible label through `Field` or `Label`.** `Field` generates the id, points the label at the control and links the help text (its `description` prop) and the error with `aria-describedby`. A bare `Input` with only a placeholder has no label: the field's 3:1 edge shows where it is, but nothing tells a screen reader or a returning visitor what it is for. An `error` on a Field also marks the control invalid (`aria-invalid`), and a screen reader reads the message with the control.
+**Give every field a visible label through `Field` or `Label`.** `Field` generates the id, points the label at the control and links the help text (its `description` prop) and the error with `aria-describedby`. A bare `Input` with only a placeholder has no label: browsers use the placeholder as the field's name only as a last fallback, it is gray text, and it disappears once the field has a value, so the visitor loses what the field is for. The field's 3:1 edge shows where it is, but not what it asks for. An `error` on a Field also marks the control invalid (`aria-invalid`), and a screen reader reads the message with the control.
 
 ```tsx demo
 <Field label="Email" description="Used only for sign-in and receipts." error="Enter an address like name@example.com">
@@ -17282,7 +17286,7 @@ Use Tooltip. It is a PopupTrigger with the tooltip settings already made: `role=
 
 ### How do I use my own component as a Tooltip trigger?
 
-Forward the ref to the component's DOM element and spread the rest of its props onto that element. Tooltip passes a `ref`, `onMouseEnter`, `onMouseLeave`, `onFocus`, `onBlur` and `aria-describedby` to its child, and a component that drops them never opens the hint. In React 19 a function component can take `ref` as a regular prop and pass it on.
+Forward the ref to the component's DOM element and spread the rest of its props onto that element. Tooltip passes a `ref`, `aria-describedby` and its pointer, mouse and focus handlers (`onPointerEnter`, `onPointerLeave`, `onPointerDown`, `onMouseEnter`, `onMouseLeave`, `onFocus`, `onBlur`) to its child. A component that drops them never opens the hint, opens it on a tap, or stays closed over a disabled control. In React 19 a function component can take `ref` as a regular prop and pass it on.
 
 ### Can a Tooltip contain a link or a button?
 
@@ -17770,11 +17774,19 @@ function CustomComponent() {
 VaneUI uses CSS variables for colors. Override them globally or for specific sections:
 
 ```css
-/* Global color override */
+/* Global color override, after the VaneUI stylesheet */
 :root {
   --color-text-primary: #8b5cf6;
   --color-bg-primary: #f3e8ff;
   --color-border-primary: #c4b5fd;
+}
+
+/* The same colors as pairs, for pages and subtrees with data-theme */
+:root[data-theme],
+[data-theme]:not(:root) {
+  --color-text-primary: light-dark(#8b5cf6, #c4b5fd);
+  --color-bg-primary: light-dark(#f3e8ff, #2e1065);
+  --color-border-primary: light-dark(#c4b5fd, #6d28d9);
 }
 
 /* Scoped color override */
@@ -18847,7 +18859,7 @@ To customize sizing globally, override the computed variables in your CSS:
 }
 ```
 
-Pages with `data-theme` (`system` included) declare the tokens again on the `data-theme` element, so a value on `:root` alone does not reach them. The pair rule covers them in both schemes, and `:root` keeps the light value for pages without the attribute. See [Dark Mode](/docs/customization/dark-mode) for the selectors.
+A value on `:root` alone does not switch with the color scheme and does not reach `data-theme` subtrees, which declare the tokens again. With `@vaneui/ui/vars` (a Tailwind build) it does not apply on a dark or `system` page at all, because the library's unlayered rules win there. The pair rule covers every case, and `:root` keeps the light value for pages without the attribute. See [Dark Mode](/docs/customization/dark-mode) for the selectors.
 
 ## Scoped override (specific section)
 ```css
@@ -18977,7 +18989,7 @@ The demo renders the same in both site themes: the outer wrapper is always dark 
 
 ## Changing a color in both schemes
 
-A token you re-declare on `:root` alone (as in the [CSS variables global override](/docs/customization/css-variables)) reaches pages without `data-theme`, but the scheme rules declare it again on dark elements and light subtrees, so the change does not show on a dark page, on a `data-theme="system"` page (in light and dark alike) or in a light region. To change a color in both schemes, declare it as a `light-dark()` pair on the `data-theme` elements, and keep the light value on `:root` for pages without `data-theme`:
+A token you re-declare on `:root` alone (as in the [CSS variables global override](/docs/customization/css-variables)) reaches pages without `data-theme` or with `data-theme="light"` on `<html>`, but it does not switch with the scheme and does not reach `data-theme` subtrees (a dark wrapper or a light region), which declare the tokens again. With `@vaneui/ui/vars` (a Tailwind build) it does not apply on a dark or `system` page at all; with the prebuilt `@vaneui/ui/css` it applies there but keeps its light color in the dark scheme. To change a color in both schemes, declare it as a `light-dark()` pair on the `data-theme` elements, and keep the light value on `:root` for pages without `data-theme`:
 
 ```css
 /* after the @vaneui/ui stylesheet */
@@ -19494,7 +19506,7 @@ Inside a custom property, the browser keeps `light-dark(a, b)` as written and re
 }
 ```
 
-Three rules set the scheme. `data-theme="dark"` sets `color-scheme: dark` and raises the shadow alphas; `data-theme="light"` on an element below `<html>` sets `color-scheme: light` and resets them; `data-theme="system"` (from `@vaneui/ui` 1.15.0) sets `color-scheme: light dark`, and the same alphas follow `prefers-color-scheme: dark`. A fourth rule declares every scheme color as a pair on the same elements, `system` included, so a `system` page resolves its pairs to the dark side under a dark operating system preference (shortened here; the shipped rule also lists the `[data-theme="system"]` selectors and `:host()` forms for shadow DOM):
+Three rules set the scheme. `data-theme="dark"` sets `color-scheme: dark` and raises the shadow alphas; `data-theme="light"` on an element below `<html>` sets `color-scheme: light` and resets them; `data-theme="system"` (from `@vaneui/ui` 1.15.0) sets `color-scheme: light dark`, and the same alphas follow `prefers-color-scheme: dark`. A fourth rule declares every scheme color as a pair on the same elements, `system` included, so a `system` page resolves its pairs to the dark side under a dark operating system preference (shortened here; the shipped rule also lists `:root[data-theme="system"]` and the `:host()` forms for shadow DOM):
 
 ```css
 :root[data-theme="dark"],
@@ -19553,11 +19565,11 @@ Tailwind CSS v4's `dark:` variant follows `prefers-color-scheme` by default, so 
 }
 ```
 
-The second block covers `data-theme="system"`: on a dark operating system the VaneUI tokens turn dark there, so a variant that only matched `data-theme="dark"` would leave `dark:` utilities light. A `dark:bg-*` class on your own markup then switches together with the VaneUI tokens. A `data-theme="light"` region inside a dark page still matches the `dark` selector, so a page with light regions adds a `:not()` that excludes them.
+The second block covers `data-theme="system"`: on a dark operating system the VaneUI tokens turn dark there, so a variant that only matched `data-theme="dark"` would leave `dark:` utilities light. A `dark:bg-*` class on your own markup then switches together with the VaneUI tokens. A `data-theme="light"` region inside a dark page still matches the `dark` selector, and so does a `data-theme="system"` region, which is light under a light operating system preference. `dark:` utilities turn dark in both, so a page with such regions adds a `:not()` that excludes them.
 
 ## Override a dark mode token in both schemes
 
-A token re-declared on `:root` alone reaches pages without `data-theme`. On a dark page the pair rule declares the token again on the `data-theme` element, so the change does not show there. To change a color in both schemes, keep the light value on `:root` and declare the pair on the `data-theme` elements:
+A token re-declared on `:root` alone reaches pages without `data-theme`. On a dark page and on a `system` page (in light and dark alike) the pair rule declares the token again on the `data-theme` element, so in this Tailwind build the change does not show there. To change a color in both schemes, keep the light value on `:root` and declare the pair on the `data-theme` elements:
 
 ```css
 /* after @import "@vaneui/ui/vars", or after the prebuilt @vaneui/ui/css */
@@ -19627,14 +19639,14 @@ Each step gets a fixed lightness and a share of the brand color's chroma:
 |------|-----------|--------------|--------------|
 | 50 | 97% | 0.12 | tinted surface |
 | 100 | 93% | 0.25 | hover tint |
-| 200 | 87% | 0.45 | pressed tint |
+| 200 | 87% | 0.45 | light border, tint near the pressed step |
 | 300 | 80% | 0.70 | border |
 | 400 | 71% | 0.90 | text on dark surfaces |
 | 500 | 63% | 1.00 | accents, icons |
 | 600 | 56% | 1.00 | fill under white text |
 | 700 | 49% | 0.90 | text on light surfaces |
 | 800 | 43% | 0.78 | pressed fill |
-| 900 | 37% | 0.65 | dark hover tint |
+| 900 | 37% | 0.65 | deep tint (dark hover and pressed steps sit between 950 and 900) |
 | 950 | 27% | 0.50 | dark tinted surface |
 
 The light end moves in smaller lightness steps than the middle: near white, a few points of lightness already separate two tints. Chroma peaks at 500 and 600 and tapers toward both ends: a tint with full chroma looks neon, and a dark step with full chroma glows against a dark page.
@@ -19726,7 +19738,7 @@ A theme does not use steps directly. It assigns each role a step per color schem
 | Focus ring | `--color-focus-accent` | 600 | 400 |
 | Text on the fill | `--color-text-filled-accent` | white | white |
 
-The dark column mirrors the light one around the middle of the ramp, with adjustments for contrast. Three cells are off-ramp values. The light accent text is `oklch(47.8% 0.243 264.376)`, a little darker than step 700 (48.8% lightness). The dark hover and pressed backgrounds are blue at 32% and 34% lightness, and the pressed one sits one step past hover. The filled steps stay the same in both schemes, and white text keeps 4.5:1 on all three. Every pressed step goes on from the hover step in the same direction, at least 1.06:1 from it, because a press that went back toward the resting tint showed nothing. In dark mode the hover step sits below 900 (32% lightness), so the 400 text keeps 4.5:1 on hover (4.92:1) and on pressed (4.57:1). [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) covers how to measure each pair.
+The dark column mirrors the light one around the middle of the ramp, with adjustments for contrast. Three cells are off-ramp values. The light accent text is `oklch(47.8% 0.243 264.376)`, a little darker than step 700 (48.8% lightness). The dark hover and pressed backgrounds are blue at 32% and 34% lightness, and the pressed one sits one step past hover. The filled steps stay the same in both schemes, and white text keeps 4.5:1 on all three. Every pressed step goes on from the hover step in the same direction, at least 1.06:1 from it, because a press that went back toward the resting tint showed nothing. In dark mode the hover step sits below 900 (32% lightness), so the 400 text keeps 4.5:1 on hover (4.93:1) and on pressed (4.59:1). [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) covers how to measure each pair.
 
 VaneUI's default accent with both schemes side by side:
 
@@ -19762,7 +19774,7 @@ To apply the generated blue ramp, write the light steps on `:root` and the pairs
   --color-text-accent: oklch(49% 0.193 262.9);
   --color-bg-accent: oklch(97% 0.014 262.9);
   --color-bg-hover-accent: oklch(93% 0.033 262.9);
-  --color-bg-active-accent: oklch(87% 0.063 262.9);
+  --color-bg-active-accent: oklch(89% 0.053 262.9);
   --color-bg-filled-accent: oklch(56% 0.215 262.9);
   --color-bg-filled-hover-accent: oklch(49% 0.193 262.9);
   --color-bg-filled-active-accent: oklch(43% 0.167 262.9);
@@ -19775,7 +19787,7 @@ To apply the generated blue ramp, write the light steps on `:root` and the pairs
   --color-text-accent: light-dark(oklch(49% 0.193 262.9), oklch(71% 0.150 262.9));
   --color-bg-accent: light-dark(oklch(97% 0.014 262.9), oklch(27% 0.107 262.9));
   --color-bg-hover-accent: light-dark(oklch(93% 0.033 262.9), oklch(32% 0.123 262.9));
-  --color-bg-active-accent: light-dark(oklch(87% 0.063 262.9), oklch(34% 0.129 262.9));
+  --color-bg-active-accent: light-dark(oklch(89% 0.053 262.9), oklch(34% 0.129 262.9));
   --color-bg-filled-accent: light-dark(oklch(56% 0.215 262.9), oklch(49% 0.193 262.9));
   --color-bg-filled-hover-accent: light-dark(oklch(49% 0.193 262.9), oklch(43% 0.167 262.9));
   --color-bg-filled-active-accent: light-dark(oklch(43% 0.167 262.9), oklch(37% 0.139 262.9));
@@ -19784,7 +19796,7 @@ To apply the generated blue ramp, write the light steps on `:root` and the pairs
 }
 ```
 
-In the dark pairs the tint steps rise from 27% (rest) to 32% (hover) and 34% (pressed), so a press goes on from the hover step instead of back to the resting tint. With this ramp, accent text measures 6.52:1 on white and 7.61:1 on VaneUI's neutral-950 dark page, and white text measures 4.84:1 on the light fill and 6.52:1 on the dark one. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
+In the dark pairs the tint steps rise from 27% (rest) to 32% (hover) and 34% (pressed), so a press goes on from the hover step instead of back to the resting tint. The light pressed step is 89% lightness, a little lighter than step 200, because the 87% step gives the light accent text only 4.40:1; at 89% the text measures 4.66:1 and the step stays 1.13:1 from the 93% hover. In dark, the 71% text measures 5.01:1 on the 32% hover and 4.65:1 on the 34% pressed step. With this ramp, accent text measures 6.52:1 on white and 7.61:1 on VaneUI's neutral-950 dark page, and white text measures 4.84:1 on the light fill and 6.52:1 on the dark one. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
 
 ## Convert a hex brand color to OKLCH
 
@@ -19869,8 +19881,8 @@ VaneUI's accent pairs, checked per scheme:
 
 | Pairing | Light | Dark |
 |---------|-------|------|
-| `--color-text-accent` on `--color-bg-primary` | 7.13:1 (blue at 47.8% lightness on white) | 7.50:1 (blue-400 on neutral-950) |
-| `--color-text-accent` on `--color-bg-accent` | 6.55:1 (blue at 47.8% lightness on blue-50) | 5.60:1 (blue-400 on blue-950) |
+| `--color-text-accent` on `--color-bg-primary` | 7.17:1 (blue at 47.8% lightness on white) | 7.50:1 (blue-400 on neutral-950) |
+| `--color-text-accent` on `--color-bg-accent` | 6.59:1 (blue at 47.8% lightness on blue-50) | 5.60:1 (blue-400 on blue-950) |
 | `--color-text-filled-accent` on `--color-bg-filled-accent` | 5.24:1 (white on blue-600) | 5.24:1 (white on blue-600, the same fill in both schemes) |
 | `--color-focus-accent` against `--color-bg-primary` | 5.24:1 (blue-600 on white) | 7.50:1 (blue-400 on neutral-950) |
 

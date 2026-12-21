@@ -121,14 +121,18 @@ User-provided `className` takes precedence over theme classes for the same prope
 ## Customization options
 
 ### CSS variables
-Override colors globally or for any subtree:
+Override colors globally or for any subtree. A `:root` rule sets the light value; a pair on the `data-theme` elements, after the VaneUI stylesheet, covers pages and subtrees that set `data-theme` (the Next.js and Vite setups use `system`):
 ```css
 :root {
   --color-text-primary: #8b5cf6;
-  --color-bg-primary: #f3e8ff;
-  --color-border-primary: #c4b5fd;
+}
+
+:root[data-theme],
+[data-theme]:not(:root) {
+  --color-text-primary: light-dark(#8b5cf6, #c4b5fd);
 }
 ```
+See [Changing a color in both schemes](/docs/customization/dark-mode#changing-a-color-in-both-schemes) for why the pair is needed.
 
 ### ThemeProvider defaults
 [Set default prop values](/docs/customization/theme-defaults) for all components, including overlay components (Overlay, Modal, Popup):

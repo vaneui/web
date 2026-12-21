@@ -186,11 +186,19 @@ function CustomComponent() {
 VaneUI uses CSS variables for colors. Override them globally or for specific sections:
 
 ```css
-/* Global color override */
+/* Global color override, after the VaneUI stylesheet */
 :root {
   --color-text-primary: #8b5cf6;
   --color-bg-primary: #f3e8ff;
   --color-border-primary: #c4b5fd;
+}
+
+/* The same colors as pairs, for pages and subtrees with data-theme */
+:root[data-theme],
+[data-theme]:not(:root) {
+  --color-text-primary: light-dark(#8b5cf6, #c4b5fd);
+  --color-bg-primary: light-dark(#f3e8ff, #2e1065);
+  --color-border-primary: light-dark(#c4b5fd, #6d28d9);
 }
 
 /* Scoped color override */

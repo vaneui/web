@@ -61,7 +61,7 @@ Accessibility in VaneUI is split in two. Components handle the parts that live i
 </Row>
 ```
 
-**Give every field a visible label through `Field` or `Label`.** `Field` generates the id, points the label at the control and links the help text (its `description` prop) and the error with `aria-describedby`. A bare `Input` with only a placeholder has no label: the field's 3:1 edge shows where it is, but nothing tells a screen reader or a returning visitor what it is for. An `error` on a Field also marks the control invalid (`aria-invalid`), and a screen reader reads the message with the control.
+**Give every field a visible label through `Field` or `Label`.** `Field` generates the id, points the label at the control and links the help text (its `description` prop) and the error with `aria-describedby`. A bare `Input` with only a placeholder has no label: browsers use the placeholder as the field's name only as a last fallback, it is gray text, and it disappears once the field has a value, so the visitor loses what the field is for. The field's 3:1 edge shows where it is, but not what it asks for. An `error` on a Field also marks the control invalid (`aria-invalid`), and a screen reader reads the message with the control.
 
 ```tsx demo
 <Field label="Email" description="Used only for sign-in and receipts." error="Enter an address like name@example.com">

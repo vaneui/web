@@ -33,7 +33,7 @@ Inside a custom property, the browser keeps `light-dark(a, b)` as written and re
 }
 ```
 
-Three rules set the scheme. `data-theme="dark"` sets `color-scheme: dark` and raises the shadow alphas; `data-theme="light"` on an element below `<html>` sets `color-scheme: light` and resets them; `data-theme="system"` (from `@vaneui/ui` 1.15.0) sets `color-scheme: light dark`, and the same alphas follow `prefers-color-scheme: dark`. A fourth rule declares every scheme color as a pair on the same elements, `system` included, so a `system` page resolves its pairs to the dark side under a dark operating system preference (shortened here; the shipped rule also lists the `[data-theme="system"]` selectors and `:host()` forms for shadow DOM):
+Three rules set the scheme. `data-theme="dark"` sets `color-scheme: dark` and raises the shadow alphas; `data-theme="light"` on an element below `<html>` sets `color-scheme: light` and resets them; `data-theme="system"` (from `@vaneui/ui` 1.15.0) sets `color-scheme: light dark`, and the same alphas follow `prefers-color-scheme: dark`. A fourth rule declares every scheme color as a pair on the same elements, `system` included, so a `system` page resolves its pairs to the dark side under a dark operating system preference (shortened here; the shipped rule also lists `:root[data-theme="system"]` and the `:host()` forms for shadow DOM):
 
 ```css
 :root[data-theme="dark"],
@@ -92,11 +92,11 @@ Tailwind CSS v4's `dark:` variant follows `prefers-color-scheme` by default, so 
 }
 ```
 
-The second block covers `data-theme="system"`: on a dark operating system the VaneUI tokens turn dark there, so a variant that only matched `data-theme="dark"` would leave `dark:` utilities light. A `dark:bg-*` class on your own markup then switches together with the VaneUI tokens. A `data-theme="light"` region inside a dark page still matches the `dark` selector, so a page with light regions adds a `:not()` that excludes them.
+The second block covers `data-theme="system"`: on a dark operating system the VaneUI tokens turn dark there, so a variant that only matched `data-theme="dark"` would leave `dark:` utilities light. A `dark:bg-*` class on your own markup then switches together with the VaneUI tokens. A `data-theme="light"` region inside a dark page still matches the `dark` selector, and so does a `data-theme="system"` region, which is light under a light operating system preference. `dark:` utilities turn dark in both, so a page with such regions adds a `:not()` that excludes them.
 
 ## Override a dark mode token in both schemes
 
-A token re-declared on `:root` alone reaches pages without `data-theme`. On a dark page the pair rule declares the token again on the `data-theme` element, so the change does not show there. To change a color in both schemes, keep the light value on `:root` and declare the pair on the `data-theme` elements:
+A token re-declared on `:root` alone reaches pages without `data-theme`. On a dark page and on a `system` page (in light and dark alike) the pair rule declares the token again on the `data-theme` element, so in this Tailwind build the change does not show there. To change a color in both schemes, keep the light value on `:root` and declare the pair on the `data-theme` elements:
 
 ```css
 /* after @import "@vaneui/ui/vars", or after the prebuilt @vaneui/ui/css */

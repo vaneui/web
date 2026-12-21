@@ -236,7 +236,7 @@ Use Tooltip. It is a PopupTrigger with the tooltip settings already made: `role=
 
 ### How do I use my own component as a Tooltip trigger?
 
-Forward the ref to the component's DOM element and spread the rest of its props onto that element. Tooltip passes a `ref`, `onMouseEnter`, `onMouseLeave`, `onFocus`, `onBlur` and `aria-describedby` to its child, and a component that drops them never opens the hint. In React 19 a function component can take `ref` as a regular prop and pass it on.
+Forward the ref to the component's DOM element and spread the rest of its props onto that element. Tooltip passes a `ref`, `aria-describedby` and its pointer, mouse and focus handlers (`onPointerEnter`, `onPointerLeave`, `onPointerDown`, `onMouseEnter`, `onMouseLeave`, `onFocus`, `onBlur`) to its child. A component that drops them never opens the hint, opens it on a tap, or stays closed over a disabled control. In React 19 a function component can take `ref` as a regular prop and pass it on.
 
 ### Can a Tooltip contain a link or a button?
 

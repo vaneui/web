@@ -51,8 +51,8 @@ VaneUI's accent pairs, checked per scheme:
 
 | Pairing | Light | Dark |
 |---------|-------|------|
-| `--color-text-accent` on `--color-bg-primary` | 7.13:1 (blue at 47.8% lightness on white) | 7.50:1 (blue-400 on neutral-950) |
-| `--color-text-accent` on `--color-bg-accent` | 6.55:1 (blue at 47.8% lightness on blue-50) | 5.60:1 (blue-400 on blue-950) |
+| `--color-text-accent` on `--color-bg-primary` | 7.17:1 (blue at 47.8% lightness on white) | 7.50:1 (blue-400 on neutral-950) |
+| `--color-text-accent` on `--color-bg-accent` | 6.59:1 (blue at 47.8% lightness on blue-50) | 5.60:1 (blue-400 on blue-950) |
 | `--color-text-filled-accent` on `--color-bg-filled-accent` | 5.24:1 (white on blue-600) | 5.24:1 (white on blue-600, the same fill in both schemes) |
 | `--color-focus-accent` against `--color-bg-primary` | 5.24:1 (blue-600 on white) | 7.50:1 (blue-400 on neutral-950) |
 

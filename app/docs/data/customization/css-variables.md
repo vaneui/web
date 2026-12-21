@@ -241,7 +241,7 @@ To customize sizing globally, override the computed variables in your CSS:
 }
 ```
 
-Pages with `data-theme` (`system` included) declare the tokens again on the `data-theme` element, so a value on `:root` alone does not reach them. The pair rule covers them in both schemes, and `:root` keeps the light value for pages without the attribute. See [Dark Mode](/docs/customization/dark-mode) for the selectors.
+A value on `:root` alone does not switch with the color scheme and does not reach `data-theme` subtrees, which declare the tokens again. With `@vaneui/ui/vars` (a Tailwind build) it does not apply on a dark or `system` page at all, because the library's unlayered rules win there. The pair rule covers every case, and `:root` keeps the light value for pages without the attribute. See [Dark Mode](/docs/customization/dark-mode) for the selectors.
 
 ## Scoped override (specific section)
 ```css

@@ -101,7 +101,7 @@ The demo renders the same in both site themes: the outer wrapper is always dark 
 
 ## Changing a color in both schemes
 
-A token you re-declare on `:root` alone (as in the [CSS variables global override](/docs/customization/css-variables)) reaches pages without `data-theme`, but the scheme rules declare it again on dark elements and light subtrees, so the change does not show on a dark page, on a `data-theme="system"` page (in light and dark alike) or in a light region. To change a color in both schemes, declare it as a `light-dark()` pair on the `data-theme` elements, and keep the light value on `:root` for pages without `data-theme`:
+A token you re-declare on `:root` alone (as in the [CSS variables global override](/docs/customization/css-variables)) reaches pages without `data-theme` or with `data-theme="light"` on `<html>`, but it does not switch with the scheme and does not reach `data-theme` subtrees (a dark wrapper or a light region), which declare the tokens again. With `@vaneui/ui/vars` (a Tailwind build) it does not apply on a dark or `system` page at all; with the prebuilt `@vaneui/ui/css` it applies there but keeps its light color in the dark scheme. To change a color in both schemes, declare it as a `light-dark()` pair on the `data-theme` elements, and keep the light value on `:root` for pages without `data-theme`:
 
 ```css
 /* after the @vaneui/ui stylesheet */
