@@ -6,7 +6,7 @@ Accessibility in VaneUI is split in two. Components handle the parts that live i
 
 **Every interactive component shows a visible focus ring from the keyboard.** Components use `:focus-visible`, so a click on a button shows no ring, while a text field shows its focus on a click as well. The ring color is the focus token of the appearance (`--color-focus-*`), blue for the neutral appearances, and it reaches 3:1 against the page in light and dark. A focused `Input`, `Textarea` or `Select` draws a line along its edge and a 3px halo around it. A ghost field draws both in the color of a ring around a control (the fill's text color on a fill). A filled field draws its line in its own text color. An invalid field keeps its danger line and shows focus by a full-strength halo. A read-only field is not faded: it paints a muted gray, and its value and edge stay at full strength.
 
-**Text in the default tokens reaches 4.5:1** on the light page, the dark page and a dark Card. The edges of `Checkbox`, `Radio` and `Switch` reach 3:1, because the edge is all that shows the control. The default border of a text field (`Input`, `Textarea`, `Select`) is lighter than 3:1 against the page, so keep a visible label (`Field` or `Label`) on every field, and do not use a bare `Input` identified only by a placeholder. The [Color](/docs/foundations/color) page lists the tokens and what is guaranteed.
+**Text in the default tokens reaches 4.5:1** on the light page, the dark page and a dark Card. The edges of `Checkbox`, `Radio` and `Switch` reach 3:1, because the edge is all that shows the control. From `@vaneui/ui` 1.15.0 the line of an outline text field (`Input`, `Textarea`, `Select`) reaches 3:1 against the page, a Card and the field's own background. Still keep a visible label (`Field` or `Label`) on every field: the label identifies the field, and a placeholder does not. The [Color](/docs/foundations/color) page lists the tokens and what is guaranteed.
 
 **The `prefers-contrast: more` layer** darkens secondary and tertiary text and moves borders and the off-Switch track to 3:1 or more, with no code on your side.
 
@@ -61,7 +61,7 @@ Accessibility in VaneUI is split in two. Components handle the parts that live i
 </Row>
 ```
 
-**Give every field a visible label through `Field` or `Label`.** `Field` generates the id, points the label at the control and links the help text (its `description` prop) and the error with `aria-describedby`. A bare `Input` with only a placeholder has no label, and its faint border alone does not show where the field is. An `error` on a Field also marks the control invalid (`aria-invalid`), and a screen reader reads the message with the control.
+**Give every field a visible label through `Field` or `Label`.** `Field` generates the id, points the label at the control and links the help text (its `description` prop) and the error with `aria-describedby`. A bare `Input` with only a placeholder has no label: the field's 3:1 edge shows where it is, but nothing tells a screen reader or a returning visitor what it is for. An `error` on a Field also marks the control invalid (`aria-invalid`), and a screen reader reads the message with the control.
 
 ```tsx demo
 <Field label="Email" description="Used only for sign-in and receipts." error="Enter an address like name@example.com">

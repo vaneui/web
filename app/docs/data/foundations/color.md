@@ -142,7 +142,7 @@ Your own value wins at the root. The library declares these names in the `theme`
 - **Seeded colors keep 4.5:1** at rest, under the pointer and pressed, for any seed.
 - **`prefers-contrast: more`** darkens secondary and tertiary text (neutral 40% and 45% in light mode) and moves borders and the off-Switch track to 3:1 or more against the page.
 
-An outline text field draws its edge in `--color-border-form` (the status appearances use their focus color, and a field on a fill uses the fill's text color), so a field is visible without its label. Still give every field a visible label with `Field` or `Label`: the label identifies the field, and a placeholder does not.
+An outline text field draws its edge in `--color-border-form` (the status appearances use their focus color; on a fill, a read-only field, a filled field and an outline field in the dark scheme draw the fill's text color instead), so a field is visible without its label. Still give every field a visible label with `Field` or `Label`: the label identifies the field, and a placeholder does not.
 
 The ratios on these pages are WCAG 2 ratios, the measure WCAG 2.2 uses; the WCAG 3 draft has not settled on a contrast method. Check your own pairings with the [contrast checker](/tools/contrast-checker). The [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) guide has the thresholds and the formula.
 

@@ -224,14 +224,24 @@ To customize sizing globally, override the computed variables in your CSS:
 
 ## Global override (site-wide)
 ```css
-/* styles/globals.css */
+/* styles/globals.css, after the VaneUI stylesheet */
 :root {
-  /* Customize info colors */
+  /* Customize info colors for pages without data-theme */
   --color-text-info: #8b5cf6;
   --color-bg-info: #f3e8ff;
   --color-border-info: #c4b5fd;
 }
+
+:root[data-theme],
+[data-theme]:not(:root) {
+  /* The same colors as light-dark(light, dark) pairs */
+  --color-text-info: light-dark(#8b5cf6, #c4b5fd);
+  --color-bg-info: light-dark(#f3e8ff, #2e1065);
+  --color-border-info: light-dark(#c4b5fd, #6d28d9);
+}
 ```
+
+Pages with `data-theme` (`system` included) declare the tokens again on the `data-theme` element, so a value on `:root` alone does not reach them. The pair rule covers them in both schemes, and `:root` keeps the light value for pages without the attribute. See [Dark Mode](/docs/customization/dark-mode) for the selectors.
 
 ## Scoped override (specific section)
 ```css

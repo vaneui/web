@@ -216,7 +216,7 @@ Tooltip renders a Popup with `role="tooltip"` at the end of `<body>`. Focus stay
 
 With a pointer, the tooltip opens `openDelay` (300ms) after the pointer enters the trigger and closes `closeDelay` (100ms) after it leaves the trigger and the tooltip. A tap does not open it.
 
-From `@vaneui/ui` 1.15.0, a Tooltip around a disabled or loading control opens on hover too, so it can say why the action is off. The control keeps the pointer and shows `not-allowed`, a click does nothing, and `onPointerDown` and `onPointerEnter` handlers on a disabled `Button` run while `onClick` does not, so do not hang an action on them. The same holds for a disabled `Checkbox`, `Radio` or `Switch`.
+From `@vaneui/ui` 1.15.0, a Tooltip around a disabled or loading control opens on hover too, so it can say why the action is off. The control keeps the pointer and shows `not-allowed`, and a click does nothing. The same holds for a disabled `Checkbox`, `Radio` or `Switch`: the input keeps the pointer, shows `not-allowed` and opens the Tooltip on hover. `onClick` does not run on a disabled `Button`, but `onPointerDown` and `onPointerEnter` handlers on a disabled `<button>` do (checked in Chrome 148 and Chromium 158; other engines were not checked and may run them too), so do not hang an action on them.
 
 ```tsx demo
 <Tooltip content="Add a payment method first">

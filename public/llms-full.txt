@@ -1726,7 +1726,7 @@ Your own value wins at the root. The library declares these names in the `theme`
 - **Seeded colors keep 4.5:1** at rest, under the pointer and pressed, for any seed.
 - **`prefers-contrast: more`** darkens secondary and tertiary text (neutral 40% and 45% in light mode) and moves borders and the off-Switch track to 3:1 or more against the page.
 
-An outline text field draws its edge in `--color-border-form` (the status appearances use their focus color, and a field on a fill uses the fill's text color), so a field is visible without its label. Still give every field a visible label with `Field` or `Label`: the label identifies the field, and a placeholder does not.
+An outline text field draws its edge in `--color-border-form` (the status appearances use their focus color; on a fill, a read-only field, a filled field and an outline field in the dark scheme draw the fill's text color instead), so a field is visible without its label. Still give every field a visible label with `Field` or `Label`: the label identifies the field, and a placeholder does not.
 
 The ratios on these pages are WCAG 2 ratios, the measure WCAG 2.2 uses; the WCAG 3 draft has not settled on a contrast method. Check your own pairings with the [contrast checker](/tools/contrast-checker). The [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) guide has the thresholds and the formula.
 
@@ -2687,7 +2687,7 @@ Accessibility in VaneUI is split in two. Components handle the parts that live i
 
 **Every interactive component shows a visible focus ring from the keyboard.** Components use `:focus-visible`, so a click on a button shows no ring, while a text field shows its focus on a click as well. The ring color is the focus token of the appearance (`--color-focus-*`), blue for the neutral appearances, and it reaches 3:1 against the page in light and dark. A focused `Input`, `Textarea` or `Select` draws a line along its edge and a 3px halo around it. A ghost field draws both in the color of a ring around a control (the fill's text color on a fill). A filled field draws its line in its own text color. An invalid field keeps its danger line and shows focus by a full-strength halo. A read-only field is not faded: it paints a muted gray, and its value and edge stay at full strength.
 
-**Text in the default tokens reaches 4.5:1** on the light page, the dark page and a dark Card. The edges of `Checkbox`, `Radio` and `Switch` reach 3:1, because the edge is all that shows the control. The default border of a text field (`Input`, `Textarea`, `Select`) is lighter than 3:1 against the page, so keep a visible label (`Field` or `Label`) on every field, and do not use a bare `Input` identified only by a placeholder. The [Color](/docs/foundations/color) page lists the tokens and what is guaranteed.
+**Text in the default tokens reaches 4.5:1** on the light page, the dark page and a dark Card. The edges of `Checkbox`, `Radio` and `Switch` reach 3:1, because the edge is all that shows the control. From `@vaneui/ui` 1.15.0 the line of an outline text field (`Input`, `Textarea`, `Select`) reaches 3:1 against the page, a Card and the field's own background. Still keep a visible label (`Field` or `Label`) on every field: the label identifies the field, and a placeholder does not. The [Color](/docs/foundations/color) page lists the tokens and what is guaranteed.
 
 **The `prefers-contrast: more` layer** darkens secondary and tertiary text and moves borders and the off-Switch track to 3:1 or more, with no code on your side.
 
@@ -2742,7 +2742,7 @@ Accessibility in VaneUI is split in two. Components handle the parts that live i
 </Row>
 ```
 
-**Give every field a visible label through `Field` or `Label`.** `Field` generates the id, points the label at the control and links the help text (its `description` prop) and the error with `aria-describedby`. A bare `Input` with only a placeholder has no label, and its faint border alone does not show where the field is. An `error` on a Field also marks the control invalid (`aria-invalid`), and a screen reader reads the message with the control.
+**Give every field a visible label through `Field` or `Label`.** `Field` generates the id, points the label at the control and links the help text (its `description` prop) and the error with `aria-describedby`. A bare `Input` with only a placeholder has no label: the field's 3:1 edge shows where it is, but nothing tells a screen reader or a returning visitor what it is for. An `error` on a Field also marks the control invalid (`aria-invalid`), and a screen reader reads the message with the control.
 
 ```tsx demo
 <Field label="Email" description="Used only for sign-in and receipts." error="Enter an address like name@example.com">
@@ -17262,7 +17262,7 @@ Tooltip renders a Popup with `role="tooltip"` at the end of `<body>`. Focus stay
 
 With a pointer, the tooltip opens `openDelay` (300ms) after the pointer enters the trigger and closes `closeDelay` (100ms) after it leaves the trigger and the tooltip. A tap does not open it.
 
-From `@vaneui/ui` 1.15.0, a Tooltip around a disabled or loading control opens on hover too, so it can say why the action is off. The control keeps the pointer and shows `not-allowed`, a click does nothing, and `onPointerDown` and `onPointerEnter` handlers on a disabled `Button` run while `onClick` does not, so do not hang an action on them. The same holds for a disabled `Checkbox`, `Radio` or `Switch`.
+From `@vaneui/ui` 1.15.0, a Tooltip around a disabled or loading control opens on hover too, so it can say why the action is off. The control keeps the pointer and shows `not-allowed`, and a click does nothing. The same holds for a disabled `Checkbox`, `Radio` or `Switch`: the input keeps the pointer, shows `not-allowed` and opens the Tooltip on hover. `onClick` does not run on a disabled `Button`, but `onPointerDown` and `onPointerEnter` handlers on a disabled `<button>` do (checked in Chrome 148 and Chromium 158; other engines were not checked and may run them too), so do not hang an action on them.
 
 ```tsx demo
 <Tooltip content="Add a payment method first">
@@ -18830,14 +18830,24 @@ To customize sizing globally, override the computed variables in your CSS:
 
 ## Global override (site-wide)
 ```css
-/* styles/globals.css */
+/* styles/globals.css, after the VaneUI stylesheet */
 :root {
-  /* Customize info colors */
+  /* Customize info colors for pages without data-theme */
   --color-text-info: #8b5cf6;
   --color-bg-info: #f3e8ff;
   --color-border-info: #c4b5fd;
 }
+
+:root[data-theme],
+[data-theme]:not(:root) {
+  /* The same colors as light-dark(light, dark) pairs */
+  --color-text-info: light-dark(#8b5cf6, #c4b5fd);
+  --color-bg-info: light-dark(#f3e8ff, #2e1065);
+  --color-border-info: light-dark(#c4b5fd, #6d28d9);
+}
 ```
+
+Pages with `data-theme` (`system` included) declare the tokens again on the `data-theme` element, so a value on `:root` alone does not reach them. The pair rule covers them in both schemes, and `:root` keeps the light value for pages without the attribute. See [Dark Mode](/docs/customization/dark-mode) for the selectors.
 
 ## Scoped override (specific section)
 ```css
@@ -18967,7 +18977,7 @@ The demo renders the same in both site themes: the outer wrapper is always dark 
 
 ## Changing a color in both schemes
 
-A token you re-declare on `:root` alone (as in the [CSS variables global override](/docs/customization/css-variables)) reaches pages without `data-theme`, but the scheme rules declare it again on dark elements and light subtrees, so the change does not show on a dark page or in a light region. To change a color in both schemes, declare it as a `light-dark()` pair on the `data-theme` elements, and keep the light value on `:root` for pages without `data-theme`:
+A token you re-declare on `:root` alone (as in the [CSS variables global override](/docs/customization/css-variables)) reaches pages without `data-theme`, but the scheme rules declare it again on dark elements and light subtrees, so the change does not show on a dark page, on a `data-theme="system"` page (in light and dark alike) or in a light region. To change a color in both schemes, declare it as a `light-dark()` pair on the `data-theme` elements, and keep the light value on `:root` for pages without `data-theme`:
 
 ```css
 /* after the @vaneui/ui stylesheet */
@@ -19484,12 +19494,13 @@ Inside a custom property, the browser keeps `light-dark(a, b)` as written and re
 }
 ```
 
-Two rules set the scheme. `data-theme="dark"` sets `color-scheme: dark` and raises the shadow alphas; `data-theme="light"` on an element below `<html>` sets `color-scheme: light` and resets them. A third rule declares every scheme color as a pair on the same elements (shortened here; the shipped rule also lists `:host()` forms for shadow DOM):
+Three rules set the scheme. `data-theme="dark"` sets `color-scheme: dark` and raises the shadow alphas; `data-theme="light"` on an element below `<html>` sets `color-scheme: light` and resets them; `data-theme="system"` (from `@vaneui/ui` 1.15.0) sets `color-scheme: light dark`, and the same alphas follow `prefers-color-scheme: dark`. A fourth rule declares every scheme color as a pair on the same elements, `system` included, so a `system` page resolves its pairs to the dark side under a dark operating system preference (shortened here; the shipped rule also lists the `[data-theme="system"]` selectors and `:host()` forms for shadow DOM):
 
 ```css
 :root[data-theme="dark"],
 [data-theme="dark"],
-[data-theme="light"]:not(:root) {
+[data-theme="light"]:not(:root),
+[data-theme="system"] {
   --color-bg-primary: light-dark(#fff, oklch(14.5% 0 0)); /* white / neutral-950 */
 }
 ```
@@ -19530,10 +19541,19 @@ The default `info` surface in each scheme, with a light and a dark wrapper:
 Tailwind CSS v4's `dark:` variant follows `prefers-color-scheme` by default, so a `dark:` utility next to a VaneUI component can disagree with the tokens around it. Point the variant at the same attribute in your CSS entry:
 
 ```css
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where([data-theme="system"], [data-theme="system"] *) {
+      @slot;
+    }
+  }
+}
 ```
 
-A `dark:bg-*` class on your own markup then switches together with the VaneUI tokens. A `data-theme="light"` region inside a dark page still matches this selector, so a page with light regions adds a `:not()` that excludes them.
+The second block covers `data-theme="system"`: on a dark operating system the VaneUI tokens turn dark there, so a variant that only matched `data-theme="dark"` would leave `dark:` utilities light. A `dark:bg-*` class on your own markup then switches together with the VaneUI tokens. A `data-theme="light"` region inside a dark page still matches the `dark` selector, so a page with light regions adds a `:not()` that excludes them.
 
 ## Override a dark mode token in both schemes
 
@@ -19691,22 +19711,22 @@ function buildRamp(brandHex: string): Record<number, string> {
 
 ## Map ramp steps to roles: VaneUI's accent tokens
 
-A theme does not use steps directly. It assigns each role a step per color scheme, and each assignment is a `light-dark()` pair. VaneUI's accent appearance in `@vaneui/ui` 1.7.2 assigns these:
+A theme does not use steps directly. It assigns each role a step per color scheme, and each assignment is a `light-dark()` pair. VaneUI's accent appearance in `@vaneui/ui` 1.15.0 assigns these:
 
 | Role | Token | Light | Dark |
 |------|-------|-------|------|
-| Text | `--color-text-accent` | 700 | 400 |
+| Text | `--color-text-accent` | just past 700 (47.8% lightness) | 400 |
 | Background | `--color-bg-accent` | 50 | 950 |
-| Hover background | `--color-bg-hover-accent` | 100 | 900 |
-| Pressed background | `--color-bg-active-accent` | 200 | 950 |
-| Filled background | `--color-bg-filled-accent` | 600 | 700 |
-| Filled hover | `--color-bg-filled-hover-accent` | 700 | 800 |
-| Filled pressed | `--color-bg-filled-active-accent` | 800 | 900 |
+| Hover background | `--color-bg-hover-accent` | 100 | below 900 (32% lightness) |
+| Pressed background | `--color-bg-active-accent` | 200 | 34% lightness |
+| Filled background | `--color-bg-filled-accent` | 600 | 600 (no dark pair) |
+| Filled hover | `--color-bg-filled-hover-accent` | 700 | 700 (no dark pair) |
+| Filled pressed | `--color-bg-filled-active-accent` | 800 | 800 (no dark pair) |
 | Border | `--color-border-accent` | 300 | 700 |
 | Focus ring | `--color-focus-accent` | 600 | 400 |
 | Text on the fill | `--color-text-filled-accent` | white | white |
 
-The dark column mirrors the light one around the middle of the ramp, with two adjustments for contrast. The filled background moves one step darker in dark mode (600 to 700), which keeps white text well above 4.5:1. The pressed background returns to 950 instead of going lighter than the hover step: a pressed tint at 800 would put the 400 text at 2.76:1, below 3:1. [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) covers how to measure each pair.
+The dark column mirrors the light one around the middle of the ramp, with adjustments for contrast. Three cells are off-ramp values. The light accent text is `oklch(47.8% 0.243 264.376)`, a little darker than step 700 (48.8% lightness). The dark hover and pressed backgrounds are blue at 32% and 34% lightness, and the pressed one sits one step past hover. The filled steps stay the same in both schemes, and white text keeps 4.5:1 on all three. Every pressed step goes on from the hover step in the same direction, at least 1.06:1 from it, because a press that went back toward the resting tint showed nothing. In dark mode the hover step sits below 900 (32% lightness), so the 400 text keeps 4.5:1 on hover (4.92:1) and on pressed (4.57:1). [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) covers how to measure each pair.
 
 VaneUI's default accent with both schemes side by side:
 
@@ -19714,7 +19734,7 @@ VaneUI's default accent with both schemes side by side:
 <Grid2>
   <div data-theme="light">
     <Card accent>
-      <Text>Light: text 700 on background 50, border 300</Text>
+      <Text>Light: accent text on its 50 background, border 300</Text>
       <Row flexWrap>
         <Button accent>Outline</Button>
         <Button accent filled>Filled 600</Button>
@@ -19726,7 +19746,7 @@ VaneUI's default accent with both schemes side by side:
       <Text>Dark: text 400 on background 950, border 700</Text>
       <Row flexWrap>
         <Button accent>Outline</Button>
-        <Button accent filled>Filled 700</Button>
+        <Button accent filled>Filled 600</Button>
       </Row>
     </Card>
   </div>
@@ -19754,8 +19774,8 @@ To apply the generated blue ramp, write the light steps on `:root` and the pairs
 [data-theme]:not(:root) {
   --color-text-accent: light-dark(oklch(49% 0.193 262.9), oklch(71% 0.150 262.9));
   --color-bg-accent: light-dark(oklch(97% 0.014 262.9), oklch(27% 0.107 262.9));
-  --color-bg-hover-accent: light-dark(oklch(93% 0.033 262.9), oklch(37% 0.139 262.9));
-  --color-bg-active-accent: light-dark(oklch(87% 0.063 262.9), oklch(27% 0.107 262.9));
+  --color-bg-hover-accent: light-dark(oklch(93% 0.033 262.9), oklch(32% 0.123 262.9));
+  --color-bg-active-accent: light-dark(oklch(87% 0.063 262.9), oklch(34% 0.129 262.9));
   --color-bg-filled-accent: light-dark(oklch(56% 0.215 262.9), oklch(49% 0.193 262.9));
   --color-bg-filled-hover-accent: light-dark(oklch(49% 0.193 262.9), oklch(43% 0.167 262.9));
   --color-bg-filled-active-accent: light-dark(oklch(43% 0.167 262.9), oklch(37% 0.139 262.9));
@@ -19764,7 +19784,7 @@ To apply the generated blue ramp, write the light steps on `:root` and the pairs
 }
 ```
 
-With this ramp, accent text measures 6.52:1 on white and 7.61:1 on VaneUI's neutral-950 dark page, and white text measures 4.84:1 on the light fill and 6.52:1 on the dark one. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
+In the dark pairs the tint steps rise from 27% (rest) to 32% (hover) and 34% (pressed), so a press goes on from the hover step instead of back to the resting tint. With this ramp, accent text measures 6.52:1 on white and 7.61:1 on VaneUI's neutral-950 dark page, and white text measures 4.84:1 on the light fill and 6.52:1 on the dark one. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
 
 ## Convert a hex brand color to OKLCH
 
@@ -19843,14 +19863,14 @@ OKLCH lightness is not WCAG luminance. The 600 steps of three ramps built with t
 
 ## Why each color scheme needs its own check
 
-A `light-dark()` token holds two colors, and in dark mode the text and the surface under it both change. A pairing that passes in one scheme says nothing about the other. Blue-700 text measures 6.83:1 on white, but on VaneUI's neutral-950 dark page it measures 2.89:1. That is why `--color-text-accent` moves to blue-400 in dark mode.
+A `light-dark()` token holds two colors, and in dark mode the text and the surface under it both change. A pairing that passes in one scheme says nothing about the other. As an example, blue-700 text measures 6.83:1 on white, but on VaneUI's neutral-950 dark page it measures 2.89:1. That is why `--color-text-accent` moves from blue at 47.8% lightness (from 1.15.0) in light mode to blue-400 in dark mode.
 
 VaneUI's accent pairs, checked per scheme:
 
 | Pairing | Light | Dark |
 |---------|-------|------|
-| `--color-text-accent` on `--color-bg-primary` | at least 4.5:1 (blue at 47.8% lightness on white, from 1.15.0) | 7.50:1 (blue-400 on neutral-950) |
-| `--color-text-accent` on `--color-bg-accent` | at least 4.5:1 (blue at 47.8% lightness on blue-50, from 1.15.0) | 5.60:1 (blue-400 on blue-950) |
+| `--color-text-accent` on `--color-bg-primary` | 7.13:1 (blue at 47.8% lightness on white) | 7.50:1 (blue-400 on neutral-950) |
+| `--color-text-accent` on `--color-bg-accent` | 6.55:1 (blue at 47.8% lightness on blue-50) | 5.60:1 (blue-400 on blue-950) |
 | `--color-text-filled-accent` on `--color-bg-filled-accent` | 5.24:1 (white on blue-600) | 5.24:1 (white on blue-600, the same fill in both schemes) |
 | `--color-focus-accent` against `--color-bg-primary` | 5.24:1 (blue-600 on white) | 7.50:1 (blue-400 on neutral-950) |
 
