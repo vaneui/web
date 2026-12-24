@@ -1,5 +1,5 @@
 import { Card, Col, Text, type CardProps } from "@vaneui/ui";
-import { ArrowUp, ChartLine, FileText, type LucideIcon, TrendingDown } from "lucide-react";
+import { ArrowUp, FileText, type LucideIcon, TrendingDown, TrendingUp } from "lucide-react";
 
 type Prompt = { title: string; text: string; icon: LucideIcon };
 
@@ -7,7 +7,7 @@ export const prompts: Prompt[] = [
   { title: "Explain this month's churn", text: "Which accounts left, how much MRR they took and what they said.",
     icon: TrendingDown },
   { title: "Forecast Q1 revenue", text: "Three scenarios from the last twelve months of growth and churn.",
-    icon: ChartLine },
+    icon: TrendingUp },
   { title: "Find accounts ready to upgrade", text: "Teams close to their seat or event limits on Starter and Pro.",
     icon: ArrowUp },
   { title: "Draft the board update", text: "MRR, NRR and the top movers, written up as a one-page memo.",

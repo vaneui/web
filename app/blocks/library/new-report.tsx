@@ -1,10 +1,10 @@
 import { useRef, useState } from "react";
 import { Button, Card, Col, Field, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Radio, Text, Title } from "@vaneui/ui";
-import { ChartColumn, File, type LucideIcon, TrendingDown } from "lucide-react";
+import { File, FileText, type LucideIcon, TrendingDown } from "lucide-react";
 
 const templates: { id: string; name: string; text: string; icon: LucideIcon }[] = [
   { id: "blank", name: "Blank", text: "An empty page to add charts and tables to.", icon: File },
-  { id: "board", name: "Board pack", text: "MRR, churn, cohorts and the forecast, one page each.", icon: ChartColumn },
+  { id: "board", name: "Board pack", text: "MRR, churn, cohorts and the forecast, one page each.", icon: FileText },
   { id: "churn", name: "Churn review", text: "Accounts that left or shrank, with the reasons they gave.", icon: TrendingDown },
 ];
 
