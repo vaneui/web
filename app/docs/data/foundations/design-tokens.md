@@ -487,7 +487,7 @@ The code behind [Elevation](/docs/foundations/elevation): layers, surface and sh
 | Floating | `Popup`, Menu dropdown, `Tooltip`, open `Select` list | `shadow` (on by default), `shadowXs` to `shadowXl` |
 | Modal | `Modal` over an `Overlay` scrim | `backdropBlur` on `Overlay` |
 
-A `Tooltip` is filled with ink instead of a raised surface. The selected segment of an outline or filled `SegmentedControl` and the thumb of a `Switch` carry a small shadow of their own.
+A `Tooltip` is filled with ink instead of a raised surface. The selected segment of an outline or filled `SegmentedControl` and the thumb of a filled `Switch` (the default) carry a small shadow of their own.
 
 ### Surface and scrim tokens
 
@@ -602,7 +602,7 @@ How VaneUI components move, the tokens that time them and the code for your own 
 
 | Token | Value | Used by |
 |-------|-------|---------|
-| `--transition-duration` | `200ms` | Every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height and chevron, the `SegmentedControl` and `glide` slides |
+| `--transition-duration` | `200ms` | Every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height and chevron, the `SegmentedControl` slide, and the `glide` slide (at twice this duration) |
 | `--transition-timing` | `cubic-bezier(0.215, 0.61, 0.355, 1)` (ease-out) | The same places |
 
 The library uses this one duration and curve for what opens and what closes. The `Spinner`, the skeleton pulse and an indeterminate `Progress` loop with their own timing.

@@ -98,7 +98,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         slug: 'principles',
         name: 'Design Principles',
         seoTitle: 'Design Principles for React Interfaces | VaneUI',
-        description: 'Eight rules VaneUI components follow and your screens should too: one focal point, hierarchy by weight, color for meaning, size props and flat surfaces.',
+        description: 'Seven rules VaneUI components follow and your screens should too: one focal point, hierarchy by weight, color for meaning, size props and flat surfaces.',
         mdPath: 'principles.md',
       },
       {
@@ -112,14 +112,14 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         slug: 'typography',
         name: 'Typography',
         seoTitle: 'Type Scale and Font Weights for React UI | VaneUI',
-        description: 'The VaneUI type scale: text and heading sizes by component, three weights, line heights, heading order, numbers in columns and long text in narrow boxes.',
+        description: 'The VaneUI type scale on real text: hierarchy by weight and color, secondary text, heading order, the panel scale in cards, line length and numbers in columns.',
         mdPath: 'typography.md',
       },
       {
         slug: 'spacing-and-layout',
         name: 'Spacing and Layout',
         seoTitle: 'Spacing Scale and Layout Rules for React UI | VaneUI',
-        description: 'The VaneUI spacing scale: size props that set padding and gap together, gaps inside Cards, desktop-first breakpoints, grids and density.',
+        description: 'The VaneUI spacing scale: size props that set padding and gap together, one inset per surface, grouping without nested cards, target size and phone layouts.',
         mdPath: 'spacing-and-layout.md',
       },
       {
@@ -133,7 +133,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         slug: 'elevation',
         name: 'Elevation',
         seoTitle: 'Box Shadow, Elevation and Z-Index in React UI | VaneUI',
-        description: 'How VaneUI shows depth: flat surfaces in the page, box shadow only for what floats, raised surfaces in dark mode, the top layer and z-index tokens.',
+        description: 'How VaneUI shows depth: four layers from page to dialog, flat content in the page, box shadow only for what floats and lighter surfaces in dark mode.',
         mdPath: 'elevation.md',
       },
       {

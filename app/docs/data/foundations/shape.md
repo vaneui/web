@@ -2,7 +2,7 @@ Shape is how round a component's corners are. VaneUI gives each component a fitt
 
 ## The four shapes
 
-Every component takes one of four shape props: `squircle`, `rounded`, `pill` or `sharp`. A squircle is a soft, smooth corner, and `rounded` is a plain circular one. `pill` makes the ends fully round, and `sharp` makes them square.
+Components with corners take one of four shape props: `squircle`, `rounded`, `pill` or `sharp`. A squircle is a soft, smooth corner, and `rounded` is a plain circular one. `pill` makes the ends fully round, and `sharp` makes them square.
 
 ```tsx preview
 <Grid4>
@@ -29,7 +29,7 @@ Every component takes one of four shape props: `squircle`, `rounded`, `pill` or 
 </Grid4>
 ```
 
-You rarely need these props. Buttons, fields and cards are squircles. Badges, avatars, radios, switches and progress bars are pills. Rows, columns and sections, which only arrange content, are sharp. Some browsers, such as Firefox and older versions of Safari, draw it the same as `rounded`, so check that your design works with either.
+You rarely need these props. Buttons, fields and cards are squircles. Badges, avatars, radios, switches and progress bars are pills. Rows, columns and sections, which only arrange content, are sharp. Some browsers, such as Firefox and older versions of Safari, draw a squircle the same as `rounded`, so check that your design works with either.
 
 ## One shape family per product
 
@@ -62,7 +62,7 @@ People notice a repeated corner as a pattern. A pill button beside a squircle fi
     </Card>
     <Row itemsStart>
       <Badge danger>Don&apos;t</Badge>
-      <Text sm>Round off one button and leave the field beside it as it was.</Text>
+      <Text sm>Round off one button and leave the field above it as it was.</Text>
     </Row>
   </Col>
 </Grid2>
@@ -228,4 +228,4 @@ You can make every component sharper or rounder with one setting, without adding
 
 ## Shape tokens and code
 
-The [Shape section of Design Tokens](/docs/foundations/design-tokens#shape) lists the default shape and radius of each component, with the code to change them. See also [CSS variables](/docs/customization/css-variables#corner-radius-for-the-whole-library) and [theming with ThemeProvider](/docs/customization/using-theme-provider).
+The [Shape section of Design Tokens](/docs/foundations/design-tokens#shape) lists each component's default shape and the radius at each size, with the code to change them. See also [CSS variables](/docs/customization/css-variables#corner-radius-for-the-whole-library) and [theming with ThemeProvider](/docs/customization/using-theme-provider).

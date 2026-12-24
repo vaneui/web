@@ -27,7 +27,7 @@ Press Tab through this form. Every control shows where you are, the arrow keys c
 ## What the components handle for you
 
 - **Focus:** keyboard users see a focus ring or a highlighted field edge.
-- **Contrast:** text and control edges in the default colors are readable in light and dark. Placeholders are fainter on purpose ([details](/docs/form-components/input#variants)).
+- **Contrast:** text and control edges in the default colors are readable in light and dark. Placeholders are fainter on purpose (see [placeholder colors](/docs/form-components/input#variants)).
 - **Keyboard:** buttons, checkboxes, switches, segments and accordions are native elements.
 - **Overlays:** a `Modal` keeps focus inside, closes on Escape and hands focus back. Menus and popups close on Escape too.
 - **Messages:** `Alert`, `Spinner` and `Progress` tell screen readers what they are.
@@ -67,12 +67,12 @@ The two buttons below look the same. The difference is what a screen reader says
     <Card>
       <Row>
         <IconButton aria-label="Button"><Trash2 /></IconButton>
-        <Text sm secondary>Read aloud: &quot;button&quot;</Text>
+        <Text sm secondary>Read aloud: &quot;Button, button&quot;</Text>
       </Row>
     </Card>
     <Row itemsStart>
       <Badge danger>Don&apos;t</Badge>
-      <Text sm>Leave out the name, so nobody listening knows what will happen.</Text>
+      <Text sm>Use a name that says nothing, or none at all, so nobody listening knows what will happen.</Text>
     </Row>
   </Col>
 </Grid2>
@@ -187,16 +187,17 @@ Screen reader users often move from link to link and hear each one out of its se
 
 | Component | What you add |
 |-----------|--------------|
-| [IconButton](/docs/basic-components/icon-button), `ModalCloseButton` | `aria-label` that names the action |
+| [IconButton](/docs/basic-components/icon-button) | `aria-label` that names the action |
 | `Spinner`, `Progress` | `aria-label` that names the work |
-| `SegmentedControl`, `RadioGroup`, `AvatarGroup` | `aria-label` or a `Field` label that names the group |
+| `SegmentedControl`, `RadioGroup` | `aria-label` or a `Field` label that names the group |
+| `AvatarGroup` | `aria-label` that names the group |
 | `Input`, `Textarea`, `Select` | A visible label through `Field` or `Label` |
 | `Checkbox`, `Radio`, `Switch` | Text inside a `Label`, or an `aria-label` |
 | `Img`, `Avatar` | `alt` or `name`, or `alt=""` for decoration |
 | `Badge` with `dot` | The status word; a dot alone also needs an `aria-label` |
 | `Alert` | `polite` unless the message is urgent |
-| [Modal](/docs/overlay-components/modal) | A visible title and a way to close it |
-| `Menu`, `PopupTrigger` | A button or link as the trigger, not a `Badge` or `Card` |
+| [Modal](/docs/overlay-components/modal) | A title, or an `aria-label`, and a way to close it (its close button is already named "Close") |
+| `Menu`, `PopupTrigger` | A button or link as the trigger (or a field for `PopupTrigger`), not a `Badge` or `Card` |
 | [Tooltip](/docs/overlay-components/tooltip) | A focusable trigger, and nothing required only in the tooltip |
 
 ## WCAG 2.2 criteria for sticky headers, targets and sign-in forms

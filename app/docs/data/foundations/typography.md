@@ -47,7 +47,7 @@ Titles are semibold, buttons and labels are medium, and body text is regular. Th
     </Card>
     <Row itemsStart>
       <Badge danger>Don&apos;t</Badge>
-      <Text sm>Make the description bold, so that it fights the title.</Text>
+      <Text sm>Thin the title and bold the description, which turns the order around.</Text>
     </Row>
   </Col>
 </Grid2>
@@ -125,7 +125,7 @@ When a heading needs a different level from the one its component gives, set it 
 
 ## Product screens and marketing pages
 
-On an app screen, leave the three headings at their default size. `lg` and `xl` are hero sizes for landing pages. On a screen people use all day, they push the controls down and compete with the content.
+On an app screen, leave the three headings at their default size. On `PageTitle` and `SectionTitle`, `lg` and `xl` are hero sizes for landing pages. On a screen people use all day, they push the controls down and compete with the content.
 
 ```tsx preview
 <Grid2>
@@ -163,19 +163,19 @@ A panel has less room than a page, so its text is set smaller for you. In a `Car
   <Col>
     <Text xs secondary>On the page</Text>
     <Title tag="div">Storage</Title>
-    <Text>You have used 6 of 10 GB. Old exports take up most of it.</Text>
+    <Text>You have used 6 of 10GB. Old exports take up most of it.</Text>
   </Col>
   <Col>
     <Text xs secondary>In a card</Text>
     <Card>
       <Title tag="div">Storage</Title>
-      <Text>You have used 6 of 10 GB. Old exports take up most of it.</Text>
+      <Text>You have used 6 of 10GB. Old exports take up most of it.</Text>
     </Card>
   </Col>
 </Grid2>
 ```
 
-Put the words in a panel inside `Text`, so they follow this scale and take size props.
+Wrap the words in a panel in `Text`, so they get the right line height and take size props.
 
 ## Line length for reading text
 

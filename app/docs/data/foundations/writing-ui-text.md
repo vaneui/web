@@ -18,7 +18,7 @@ A title, a field with help text and two buttons that say what happens.
 
 ## Sentence case everywhere
 
-Write buttons, labels, titles, menu items and badges in sentence case: capitalize the first word and proper nouns only. It reads faster than Title Case and is easier to scan than all capitals. Keep `uppercase` for a short eyebrow, the small line above a title.
+Write buttons, labels, titles, menu items and badges in sentence case: capitalize the first word and proper nouns only. People scan it faster than Title Case or all capitals. Keep `uppercase` for a short eyebrow, the small line above a title.
 
 ```tsx preview
 <Grid2>
@@ -256,9 +256,9 @@ A few built-in English strings reach only screen reader users. Change them when 
 
 | Built-in text | Where it appears | How to change it |
 |---------------|------------------|------------------|
-| "Close" | An icon-only `ModalCloseButton` | Pass your own `aria-label`. The `Modal` `title` prop adds its own close button, so build that header with `ModalHeader` and `ModalCloseButton` instead |
+| "Close" | An icon-only `ModalCloseButton` | Pass your own `aria-label`. A `Modal` written without `ModalHeader`, `ModalBody` or `ModalFooter` adds its own close button, so to rename that one, build the dialog from those parts and add `ModalCloseButton` yourself |
 | "Breadcrumb" | The name of the `Breadcrumb` navigation | Pass your own `aria-label` |
-| "N more" | The "+N" avatar of an `AvatarGroup` | No prop changes it. Leave out `max` and `total`, and add the last `Avatar` yourself with your own `name` |
+| "N more" | The "+N" avatar of an `AvatarGroup` | No prop changes it. Leave out `max` and `total`, and add the last `Avatar` yourself, with "+3" as its content and your own `name` |
 | "(opens in new window)" | A `Link` that opens a new tab | Give the `Link` an `aria-label` with its visible text followed by your note, which replaces the built-in one |
 
 To change how text looks across the app, such as its weight, use [theme defaults](/docs/customization/theme-defaults).

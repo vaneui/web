@@ -31,7 +31,7 @@ The size prop, from `xs` to `xl`, sets the room inside a component and the gap b
 
 `Row`, `Col`, `Stack`, `Card` and the grids already have a gap. `Card`, `Stack` and `Section` also have padding, while `Row` and `Col` have none. Padded surfaces tighten on tablets and phones without any prop.
 
-When you need another step, use a size prop, or `gapXs` to `gapXl` for the gap alone. A pixel class sets one number that ignores the component size.
+When you need another step, use a size prop, or `gapXs` to `gapXl` for the gap alone. A spacing class of your own sets one number that ignores the component size.
 
 ## Grouping without nesting cards
 
@@ -84,7 +84,7 @@ To separate rows inside one card, use `divided` on a `Col` or add a `Divider`. A
 
 ## One inset per surface
 
-A `Card` already pads its content. A `Stack` pads too, so a `Stack` inside a `Card` pushes the content twice as far from the edge. Use `Col` there.
+A `Card` already pads its content. A `Stack` pads too, so a `Stack` inside a `Card` adds a second inset and pushes the content further from the edge. Use `Col` there.
 
 ```tsx preview
 <Grid2>
@@ -119,7 +119,7 @@ To give a card a header or footer with its own line, use the [card parts](/docs/
 
 ## Spacing a column of NavLinks
 
-Each `NavLink` carries its own padding. Set `noGap` on the column, or the gap adds to that padding and the list falls apart.
+Each `NavLink` carries its own padding. Set `noGap` on the column, or the gap adds to that padding and the links drift apart.
 
 ```tsx preview
 <Grid2>
@@ -133,7 +133,7 @@ Each `NavLink` carries its own padding. Set `noGap` on the column, or the gap ad
     </Card>
     <Row itemsStart>
       <Badge success>Do</Badge>
-      <Text sm>Stack the links with no gap, so they read as one menu.</Text>
+      <Text sm>Set the links with no gap, so they read as one menu.</Text>
     </Row>
   </Col>
   <Col>
@@ -146,7 +146,7 @@ Each `NavLink` carries its own padding. Set `noGap` on the column, or the gap ad
     </Card>
     <Row itemsStart>
       <Badge danger>Don&apos;t</Badge>
-      <Text sm>Keep the default gap and scatter the links.</Text>
+      <Text sm>Keep the default gap, which loosens the menu.</Text>
     </Row>
   </Col>
 </Grid2>
@@ -154,19 +154,19 @@ Each `NavLink` carries its own padding. Set `noGap` on the column, or the gap ad
 
 ## Target size and density
 
-Keep screens dense where people work and roomy where they read. Controls default to `sm`, which suits toolbars and tables. Step up to `md` or `lg` on marketing pages.
+Keep screens dense where people work and roomy where they read. Buttons and fields default to `sm`, which suits toolbars and tables. Step up to `md` or `lg` on marketing pages.
 
 ```tsx preview
 <Row flexWrap>
   <Button xs>xs</Button>
-  <Button sm>sm</Button>
+  <Button>sm</Button>
   <Button md>md</Button>
   <Button lg>lg</Button>
   <Button xl>xl</Button>
 </Row>
 ```
 
-Controls are 24 to 48px tall. On a screen made mainly for touch, `lg` is 40px and `xl` is 48px, so a 44px target means `xl`. Keep `xs`, the smallest target that WCAG 2.2 allows, for secondary actions with room around them.
+Controls are 24 to 48px tall. On a screen made mainly for touch, `lg` is 40px and `xl` is 48px, so a 44px target means `xl`. `xs` is 24px, the minimum target size in WCAG 2.2, so keep it for secondary actions with room around them.
 
 Give the controls in one row the same size. Fields and buttons share a default, so they line up until you change only one of them.
 

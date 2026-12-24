@@ -95,7 +95,7 @@ To show that one line matters less than another, make it gray with `secondary` b
 
 ## Space groups, lines separate, cards hold
 
-Put related things close together and let space part the groups. Add a line, with `Divider` or `divided`, when rows would otherwise run into each other. Use a `Card` for something the reader treats as one object, such as a plan or a person, not just to group content. [Spacing and Layout](/docs/foundations/spacing-and-layout) has the steps.
+Put related things close together and let space part the groups. Add a line, with `Divider` or `divided`, when rows would otherwise run into each other. Use a `Card` for something the reader treats as one object, such as a plan or a person, not only to group content. [Spacing and Layout](/docs/foundations/spacing-and-layout) has the steps.
 
 ```tsx preview
 <Grid2>
@@ -174,7 +174,7 @@ Most of a screen stays gray. The accent marks what is checked or current, and th
     </Card>
     <Row itemsStart>
       <Badge success>Do</Badge>
-      <Text sm>Color only the project that needs attention, and say why.</Text>
+      <Text sm>Color only the project that needs attention, and name its status.</Text>
     </Row>
   </Col>
   <Col>
@@ -211,7 +211,7 @@ Cards and buttons sit flat in the page. Menus, popups and dialogs sit above it a
     </Card>
     <Row itemsStart>
       <Badge success>Do</Badge>
-      <Text sm>Keep cards flat and let an open menu float over them.</Text>
+      <Text sm>Keep cards flat. Open the menu to see it float over them.</Text>
     </Row>
   </Col>
   <Col>

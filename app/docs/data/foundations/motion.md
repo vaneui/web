@@ -2,7 +2,7 @@ Motion in VaneUI shows what changed: a color eases in under the pointer, a panel
 
 ## Where the built-in motion appears
 
-Hover and press these. Colors ease, the selected surface slides to the segment you pick, and the accordion opens.
+Hover and press these. Button colors ease, the selected surface slides to the segment you pick, and the accordion opens. A table row tints at once.
 
 ```tsx preview
 <Col>
@@ -117,7 +117,7 @@ The short color change under the pointer tells the reader that a control reacted
 
 ## Keep it short and never in the way
 
-Interface motion should be over before the reader thinks about it. Keep your own under 300ms. Small, frequent changes such as a hover are the quickest, and a panel that crosses the screen can take a little longer. What leaves can go faster than what arrives, because the reader has moved on.
+Interface motion should be over before the reader thinks about it. Keep your own to 300ms at most. Small, frequent changes such as a hover are the quickest, and a panel that crosses the screen can take a little longer. What leaves can go faster than what arrives, because the reader has moved on.
 
 Let people click and type while something is still moving. Never hold a page change or a button back until an animation ends.
 
@@ -163,7 +163,7 @@ Four props tie an effect to the reader's scrolling instead of a timer:
 
 - [`scrollHighlight`](/docs/basic-components/mark#sweeping-the-highlight-in-on-scroll) sweeps a highlight across a `Mark` as it comes into view.
 - [`scrollProgress`](/docs/basic-components/progress#page-scroll-position-with-scrollprogress) fills a bar as the page scrolls.
-- [`scrollShadow`](/docs/layout-components/row#shadow-when-the-page-scrolls) lifts a sticky header once content passes under it.
+- [`scrollShadow`](/docs/layout-components/row#shadow-when-the-page-scrolls) fades in a shadow under a sticky header as the page scrolls.
 - [`scrollFade`](/docs/layout-components/col#fading-the-edges-of-a-scrolling-column) fades the edge of a scrolling box where there is more to see.
 
 ```tsx preview
