@@ -125,7 +125,7 @@ Use breakpoint props to change layout on different screen sizes:
 Available breakpoint props:
 - `mobileStack`: Column on mobile and below (below 48rem)
 - `tabletStack`: Column on tablet and below (below 64rem)
-- `desktopStack`: Column on desktop and below (below 80rem)
+- `laptopStack`: Column on a laptop and smaller (below 80rem)
 
 ## Typography
 
@@ -277,7 +277,7 @@ Hide components below a breakpoint, or show them only below one:
   <Text>Always visible</Text>
   <Text mobileHide>Hidden on mobile (below 48rem)</Text>
   <Text tabletHide>Hidden on tablet (below 64rem)</Text>
-  <Text laptopHide>Hidden on desktop (below 80rem)</Text>
+  <Text laptopHide>Hidden on a laptop and smaller (below 80rem)</Text>
   <Text mobileShow>Shown only on mobile (below 48rem)</Text>
   <Text tabletShow>Shown only below tablet width (64rem)</Text>
 </Stack>

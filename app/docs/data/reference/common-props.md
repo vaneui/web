@@ -493,3 +493,22 @@ Horizontal or vertical layout direction for certain components.
 |------|-------------|
 | `horizontal` | Display as a horizontal line (default) |
 | `vertical` | Display as a vertical line instead of horizontal |
+
+## Old prop names and their new names
+
+Older code may use the old names below. They still work on a component and in a `ThemeProvider`, TypeScript marks them as deprecated, and the new name wins when both are given. The `desktop*` props are now `laptop*` because they act below 1280px, on laptops and smaller screens, not on a desktop.
+
+For tools, `@vaneui/ui` exports `DeprecatedKeys`, which maps each old on/off prop to its new name.
+
+| Old name | New name | Where |
+|----------|----------|-------|
+| `tag` | `as` | Every component that takes an element |
+| `startSection` | `prefix` | `Input`, `Field`, `Select` |
+| `endSection` | `suffix` | `Input`, `Field` |
+| `popup` | `content` | `PopupTrigger` |
+| `desktopHide` | `laptopHide` | Everywhere |
+| `desktopShow` | `laptopShow` | Everywhere |
+| `desktopStack` | `laptopStack` | Everywhere |
+| `desktopWFull` | `laptopWFull` | Everywhere |
+| `flexNoWrap` | `flexNowrap` | Everywhere |
+| `radiogroup`, `type="radiogroup"` | `radioGroup`, `type="radioGroup"` | `Field` |
