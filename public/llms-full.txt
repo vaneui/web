@@ -1332,7 +1332,7 @@ Without the preset a fence still cannot run script: event handlers, `dangerously
 
 Source: https://vaneui.com/docs/foundations/principles
 
-Import: `import { Badge, Button, Card, Col, Field, Grid2, Input, Menu, MenuItem, Row, Table, Tbody, Td, Text, Th, Thead, Title, Tr } from "@vaneui/ui"`
+Import: `import { Badge, Button, Card, Col, Field, Grid2, Input, Menu, MenuItem, Row, Section, Table, Tbody, Td, Text, Th, Thead, Title, Tr } from "@vaneui/ui"`
 
 VaneUI's defaults follow a few design principles, so a bare `<Card>`, `<Title>` or `<Button>` already gets you most of the way. This page shows each principle as a picture, to help you decide what to add to a screen and what to leave alone.
 
@@ -1520,7 +1520,7 @@ Most of a screen stays gray. The accent marks what is checked or current, and th
     </Card>
     <Row itemsStart>
       <Badge danger>Don&apos;t</Badge>
-      <Text sm>Decorate team names with status colors.</Text>
+      <Text sm>Give every stage a status color, so nothing stands out.</Text>
     </Row>
   </Col>
 </Grid2>
@@ -1530,39 +1530,43 @@ Most of a screen stays gray. The accent marks what is checked or current, and th
 
 Cards and buttons sit flat in the page. Menus, popups and dialogs sit above it and bring their own shadow. A shadow on flat content claims a height it does not have and adds weight to every row. [Elevation](/docs/foundations/elevation) shows the layers, also in dark mode.
 
+These two pictures stay light in both themes, because a shadow barely shows in dark mode.
+
 ```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Row justifyBetween>
-        <Text>Website redesign</Text>
-        <Menu trigger={<Button>Actions</Button>}>
-          <MenuItem>Rename</MenuItem>
-          <MenuItem>Duplicate</MenuItem>
-        </Menu>
+<Section sm primary rounded itemsStretch data-theme="light">
+  <Grid2>
+    <Col>
+      <Card>
+        <Row justifyBetween>
+          <Text>Website redesign</Text>
+          <Menu trigger={<Button>Actions</Button>}>
+            <MenuItem>Rename</MenuItem>
+            <MenuItem>Duplicate</MenuItem>
+          </Menu>
+        </Row>
+      </Card>
+      <Card>
+        <Text>Mobile app</Text>
+      </Card>
+      <Row itemsStart>
+        <Badge success>Do</Badge>
+        <Text sm>Keep cards flat. Open the menu to see it float over them.</Text>
       </Row>
-    </Card>
-    <Card>
-      <Text>Mobile app</Text>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Keep cards flat. Open the menu to see it float over them.</Text>
-    </Row>
-  </Col>
-  <Col>
-    <Card shadow>
-      <Text>Website redesign</Text>
-    </Card>
-    <Card shadow>
-      <Text>Mobile app</Text>
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Add a shadow to every card in a list.</Text>
-    </Row>
-  </Col>
-</Grid2>
+    </Col>
+    <Col>
+      <Card shadow>
+        <Text>Website redesign</Text>
+      </Card>
+      <Card shadow>
+        <Text>Mobile app</Text>
+      </Card>
+      <Row itemsStart>
+        <Badge danger>Don&apos;t</Badge>
+        <Text sm>Add a shadow to every card in a list.</Text>
+      </Row>
+    </Col>
+  </Grid2>
+</Section>
 ```
 
 ## Numbers line up
@@ -2187,13 +2191,13 @@ VaneUI has no prop for a reading width, and a `Container` is much wider than a c
 
 ```tsx preview
 <Col>
-  <Text sm style={{ maxWidth: '26rem' }}>Version 2 changes the default size of every control. Check your forms and toolbars before you upgrade, and give yourself time to compare each screen side by side with the old one.</Text>
+  <Text sm style={{ maxWidth: '26rem' }}>Your new invoice is ready to review. Check the seats and storage on it before the payment date, and give yourself time to compare each charge with the matching one from May.</Text>
   <Row itemsStart>
     <Badge success>Do</Badge>
     <Text sm>Hold a paragraph to about 60 characters a line.</Text>
   </Row>
   <Divider />
-  <Text sm>Version 2 changes the default size of every control. Check your forms and toolbars before you upgrade, and give yourself time to compare each screen side by side with the old one.</Text>
+  <Text sm>Your new invoice is ready to review. Check the seats and storage on it before the payment date, and give yourself time to compare each charge with the matching one from May.</Text>
   <Row itemsStart>
     <Badge danger>Don&apos;t</Badge>
     <Text sm>Let a paragraph run the full width of a wide screen.</Text>
@@ -2636,7 +2640,7 @@ A pill reads as a tag or a person. That is why `Badge` and `Avatar` are pills wi
     <Card>
       <Row justifyBetween>
         <Row>
-          <Avatar rounded name="Ada Lovelace" />
+          <Avatar name="Ada Lovelace" />
           <Badge squircle success>Active</Badge>
         </Row>
         <Button>Edit</Button>
@@ -2694,7 +2698,7 @@ When one surface sits inside another, the inner corner should be tighter than th
   <Col>
     <Card lg>
       <Alert sm polite>
-        <Text>Version 2 is ready.</Text>
+        <Text>Your export is ready.</Text>
       </Alert>
     </Card>
     <Row itemsStart>
@@ -2705,7 +2709,7 @@ When one surface sits inside another, the inner corner should be tighter than th
   <Col>
     <Card sm>
       <Alert lg polite>
-        <Text>Version 2 is ready.</Text>
+        <Text>Your export is ready.</Text>
       </Alert>
     </Card>
     <Row itemsStart>
@@ -2787,38 +2791,42 @@ Elevation shows what sits above what. VaneUI keeps the page flat and saves shado
 
 Each layer adds one signal to the one below it. The page uses space and lines. A card adds a border and its own surface. A menu or popup adds a shadow. A dialog also dims everything behind it.
 
+The shadow pictures on this page stay light in both themes, because a shadow barely shows in dark mode.
+
 ```tsx preview
-<Grid4>
-  <Col>
-    <Text fontSemibold>Page</Text>
-    <Text sm>Invoices</Text>
-    <Divider />
-    <Text sm secondary>12 this month</Text>
-  </Col>
-  <Col>
-    <Text fontSemibold>Card</Text>
-    <Card sm>
-      <Text sm>Invoice 104</Text>
-      <Text sm secondary>Due Friday</Text>
-    </Card>
-  </Col>
-  <Col>
-    <Text fontSemibold>Menu or popup</Text>
-    <Card sm shadow>
-      <Text sm>Rename</Text>
-      <Text sm>Duplicate</Text>
-    </Card>
-  </Col>
-  <Col>
-    <Text fontSemibold>Dialog</Text>
-    <Col padding rounded style={{ background: 'var(--overlay-bg)' }}>
-      <Card sm shadow>
-        <Text sm>Delete file?</Text>
-        <Button xs filled>Delete</Button>
+<Section sm primary rounded itemsStretch data-theme="light">
+  <Grid4>
+    <Col>
+      <Text fontSemibold>Page</Text>
+      <Text sm>Invoices</Text>
+      <Divider />
+      <Text sm secondary>12 this month</Text>
+    </Col>
+    <Col>
+      <Text fontSemibold>Card</Text>
+      <Card sm>
+        <Text sm>Invoice 104</Text>
+        <Text sm secondary>Due Friday</Text>
       </Card>
     </Col>
-  </Col>
-</Grid4>
+    <Col>
+      <Text fontSemibold>Menu or popup</Text>
+      <Card sm shadow>
+        <Text sm>Rename</Text>
+        <Text sm>Duplicate</Text>
+      </Card>
+    </Col>
+    <Col>
+      <Text fontSemibold>Dialog</Text>
+      <Col padding rounded style={{ background: 'var(--overlay-bg)' }}>
+        <Card sm shadow>
+          <Text sm>Delete file?</Text>
+          <Button xs filled>Delete</Button>
+        </Card>
+      </Col>
+    </Col>
+  </Grid4>
+</Section>
 ```
 
 You rarely set any of this yourself. `Modal`, `Popup`, `Menu` and `Tooltip` come with a shadow, while `Card`, `Section`, `Alert` and `Button` come without one.
@@ -2828,40 +2836,42 @@ You rarely set any of this yourself. `Modal`, `Popup`, `Menu` and `Tooltip` come
 A shadow says "this is above the page". That is false for a card in a grid, and once every card has one, the menu that really floats no longer stands out. A border and space are enough. Keep `shadow` for a card that is lifted, such as one being dragged.
 
 ```tsx preview
-<Grid2>
-  <Col>
+<Section sm primary rounded itemsStretch data-theme="light">
+  <Grid2>
     <Col>
-      <Card sm>
-        <Text fontSemibold>Storage</Text>
-        <Text sm secondary>42GB of 100GB used</Text>
-      </Card>
-      <Card sm>
-        <Text fontSemibold>Members</Text>
-        <Text sm secondary>8 seats in use</Text>
-      </Card>
+      <Col>
+        <Card sm>
+          <Text fontSemibold>Storage</Text>
+          <Text sm secondary>42GB of 100GB used</Text>
+        </Card>
+        <Card sm>
+          <Text fontSemibold>Members</Text>
+          <Text sm secondary>8 seats in use</Text>
+        </Card>
+      </Col>
+      <Row itemsStart>
+        <Badge success>Do</Badge>
+        <Text sm>Separate cards with their borders and the space between them.</Text>
+      </Row>
     </Col>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Separate cards with their borders and the space between them.</Text>
-    </Row>
-  </Col>
-  <Col>
     <Col>
-      <Card sm shadow>
-        <Text fontSemibold>Storage</Text>
-        <Text sm secondary>42GB of 100GB used</Text>
-      </Card>
-      <Card sm shadow>
-        <Text fontSemibold>Members</Text>
-        <Text sm secondary>8 seats in use</Text>
-      </Card>
+      <Col>
+        <Card sm shadow>
+          <Text fontSemibold>Storage</Text>
+          <Text sm secondary>42GB of 100GB used</Text>
+        </Card>
+        <Card sm shadow>
+          <Text fontSemibold>Members</Text>
+          <Text sm secondary>8 seats in use</Text>
+        </Card>
+      </Col>
+      <Row itemsStart>
+        <Badge danger>Don&apos;t</Badge>
+        <Text sm>Shadow every card, so that all of them claim to float.</Text>
+      </Row>
     </Col>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Shadow every card, so that all of them claim to float.</Text>
-    </Row>
-  </Col>
-</Grid2>
+  </Grid2>
+</Section>
 ```
 
 ## Group with space or a line, not a shadow
@@ -2869,41 +2879,43 @@ A shadow says "this is above the page". That is false for a card in a grid, and 
 Put related things close together and leave more room between groups. Where space is not enough, draw a line. A shadow around each group adds weight without saying how the groups relate.
 
 ```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Col noGap>
-        <Text fontSemibold>Profile</Text>
-        <Text sm secondary>Name and photo</Text>
-      </Col>
-      <Divider />
-      <Col noGap>
-        <Text fontSemibold>Security</Text>
-        <Text sm secondary>Password and sign-in</Text>
-      </Col>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Divide the groups with a line.</Text>
-    </Row>
-  </Col>
-  <Col>
+<Section sm primary rounded itemsStretch data-theme="light">
+  <Grid2>
     <Col>
-      <Card sm shadow>
-        <Text fontSemibold>Profile</Text>
-        <Text sm secondary>Name and photo</Text>
+      <Card>
+        <Col noGap>
+          <Text fontSemibold>Profile</Text>
+          <Text sm secondary>Name and photo</Text>
+        </Col>
+        <Divider />
+        <Col noGap>
+          <Text fontSemibold>Security</Text>
+          <Text sm secondary>Password and sign-in</Text>
+        </Col>
       </Card>
-      <Card sm shadow>
-        <Text fontSemibold>Security</Text>
-        <Text sm secondary>Password and sign-in</Text>
-      </Card>
+      <Row itemsStart>
+        <Badge success>Do</Badge>
+        <Text sm>Divide the groups with a line.</Text>
+      </Row>
     </Col>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Lift each group onto its own shadow.</Text>
-    </Row>
-  </Col>
-</Grid2>
+    <Col>
+      <Col>
+        <Card sm shadow>
+          <Text fontSemibold>Profile</Text>
+          <Text sm secondary>Name and photo</Text>
+        </Card>
+        <Card sm shadow>
+          <Text fontSemibold>Security</Text>
+          <Text sm secondary>Password and sign-in</Text>
+        </Card>
+      </Col>
+      <Row itemsStart>
+        <Badge danger>Don&apos;t</Badge>
+        <Text sm>Lift each group onto its own shadow.</Text>
+      </Row>
+    </Col>
+  </Grid2>
+</Section>
 ```
 
 ## Don't nest a card in a card to group content
@@ -3100,9 +3112,9 @@ On a navigation list, `glide` slides one highlight from link to link, so the eye
   <Col>
     <Card>
       <Row>
-        <Spinner aria-label="Decoration" />
+        <Spinner aria-hidden="true" />
         <Title>Report</Title>
-        <Spinner aria-label="Decoration" />
+        <Spinner aria-hidden="true" />
       </Row>
       <Text>Ready to read.</Text>
     </Card>
@@ -3994,7 +4006,7 @@ A prop of the same kind next to a role wins. Use one role on each `Text`. See [T
 
 ### Changing the type scale
 
-Set the variables on `:root`. `--fs-unit-xs` to `--fs-unit-xl` move the body scale used by `Text`, `List` and table cells, not the headings or controls.
+Set the variables on `:root`. `--fs-unit-xs` to `--fs-unit-xl` move the text scale shared by `Text`, links, labels, navigation items, table cells and other components, but not the headings, `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Badge` or `Chip`.
 
 ```css
 :root {

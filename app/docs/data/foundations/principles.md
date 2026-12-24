@@ -184,7 +184,7 @@ Most of a screen stays gray. The accent marks what is checked or current, and th
     </Card>
     <Row itemsStart>
       <Badge danger>Don&apos;t</Badge>
-      <Text sm>Decorate team names with status colors.</Text>
+      <Text sm>Give every stage a status color, so nothing stands out.</Text>
     </Row>
   </Col>
 </Grid2>
@@ -194,39 +194,43 @@ Most of a screen stays gray. The accent marks what is checked or current, and th
 
 Cards and buttons sit flat in the page. Menus, popups and dialogs sit above it and bring their own shadow. A shadow on flat content claims a height it does not have and adds weight to every row. [Elevation](/docs/foundations/elevation) shows the layers, also in dark mode.
 
+These two pictures stay light in both themes, because a shadow barely shows in dark mode.
+
 ```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Row justifyBetween>
-        <Text>Website redesign</Text>
-        <Menu trigger={<Button>Actions</Button>}>
-          <MenuItem>Rename</MenuItem>
-          <MenuItem>Duplicate</MenuItem>
-        </Menu>
+<Section sm primary rounded itemsStretch data-theme="light">
+  <Grid2>
+    <Col>
+      <Card>
+        <Row justifyBetween>
+          <Text>Website redesign</Text>
+          <Menu trigger={<Button>Actions</Button>}>
+            <MenuItem>Rename</MenuItem>
+            <MenuItem>Duplicate</MenuItem>
+          </Menu>
+        </Row>
+      </Card>
+      <Card>
+        <Text>Mobile app</Text>
+      </Card>
+      <Row itemsStart>
+        <Badge success>Do</Badge>
+        <Text sm>Keep cards flat. Open the menu to see it float over them.</Text>
       </Row>
-    </Card>
-    <Card>
-      <Text>Mobile app</Text>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Keep cards flat. Open the menu to see it float over them.</Text>
-    </Row>
-  </Col>
-  <Col>
-    <Card shadow>
-      <Text>Website redesign</Text>
-    </Card>
-    <Card shadow>
-      <Text>Mobile app</Text>
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Add a shadow to every card in a list.</Text>
-    </Row>
-  </Col>
-</Grid2>
+    </Col>
+    <Col>
+      <Card shadow>
+        <Text>Website redesign</Text>
+      </Card>
+      <Card shadow>
+        <Text>Mobile app</Text>
+      </Card>
+      <Row itemsStart>
+        <Badge danger>Don&apos;t</Badge>
+        <Text sm>Add a shadow to every card in a list.</Text>
+      </Row>
+    </Col>
+  </Grid2>
+</Section>
 ```
 
 ## Numbers line up

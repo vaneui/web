@@ -93,7 +93,7 @@ A pill reads as a tag or a person. That is why `Badge` and `Avatar` are pills wi
     <Card>
       <Row justifyBetween>
         <Row>
-          <Avatar rounded name="Ada Lovelace" />
+          <Avatar name="Ada Lovelace" />
           <Badge squircle success>Active</Badge>
         </Row>
         <Button>Edit</Button>
@@ -151,7 +151,7 @@ When one surface sits inside another, the inner corner should be tighter than th
   <Col>
     <Card lg>
       <Alert sm polite>
-        <Text>Version 2 is ready.</Text>
+        <Text>Your export is ready.</Text>
       </Alert>
     </Card>
     <Row itemsStart>
@@ -162,7 +162,7 @@ When one surface sits inside another, the inner corner should be tighter than th
   <Col>
     <Card sm>
       <Alert lg polite>
-        <Text>Version 2 is ready.</Text>
+        <Text>Your export is ready.</Text>
       </Alert>
     </Card>
     <Row itemsStart>

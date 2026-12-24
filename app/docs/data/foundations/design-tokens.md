@@ -263,7 +263,7 @@ A prop of the same kind next to a role wins. Use one role on each `Text`. See [T
 
 ### Changing the type scale
 
-Set the variables on `:root`. `--fs-unit-xs` to `--fs-unit-xl` move the body scale used by `Text`, `List` and table cells, not the headings or controls.
+Set the variables on `:root`. `--fs-unit-xs` to `--fs-unit-xl` move the text scale shared by `Text`, links, labels, navigation items, table cells and other components, but not the headings, `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Badge` or `Chip`.
 
 ```css
 :root {

@@ -4,38 +4,42 @@ Elevation shows what sits above what. VaneUI keeps the page flat and saves shado
 
 Each layer adds one signal to the one below it. The page uses space and lines. A card adds a border and its own surface. A menu or popup adds a shadow. A dialog also dims everything behind it.
 
+The shadow pictures on this page stay light in both themes, because a shadow barely shows in dark mode.
+
 ```tsx preview
-<Grid4>
-  <Col>
-    <Text fontSemibold>Page</Text>
-    <Text sm>Invoices</Text>
-    <Divider />
-    <Text sm secondary>12 this month</Text>
-  </Col>
-  <Col>
-    <Text fontSemibold>Card</Text>
-    <Card sm>
-      <Text sm>Invoice 104</Text>
-      <Text sm secondary>Due Friday</Text>
-    </Card>
-  </Col>
-  <Col>
-    <Text fontSemibold>Menu or popup</Text>
-    <Card sm shadow>
-      <Text sm>Rename</Text>
-      <Text sm>Duplicate</Text>
-    </Card>
-  </Col>
-  <Col>
-    <Text fontSemibold>Dialog</Text>
-    <Col padding rounded style={{ background: 'var(--overlay-bg)' }}>
-      <Card sm shadow>
-        <Text sm>Delete file?</Text>
-        <Button xs filled>Delete</Button>
+<Section sm primary rounded itemsStretch data-theme="light">
+  <Grid4>
+    <Col>
+      <Text fontSemibold>Page</Text>
+      <Text sm>Invoices</Text>
+      <Divider />
+      <Text sm secondary>12 this month</Text>
+    </Col>
+    <Col>
+      <Text fontSemibold>Card</Text>
+      <Card sm>
+        <Text sm>Invoice 104</Text>
+        <Text sm secondary>Due Friday</Text>
       </Card>
     </Col>
-  </Col>
-</Grid4>
+    <Col>
+      <Text fontSemibold>Menu or popup</Text>
+      <Card sm shadow>
+        <Text sm>Rename</Text>
+        <Text sm>Duplicate</Text>
+      </Card>
+    </Col>
+    <Col>
+      <Text fontSemibold>Dialog</Text>
+      <Col padding rounded style={{ background: 'var(--overlay-bg)' }}>
+        <Card sm shadow>
+          <Text sm>Delete file?</Text>
+          <Button xs filled>Delete</Button>
+        </Card>
+      </Col>
+    </Col>
+  </Grid4>
+</Section>
 ```
 
 You rarely set any of this yourself. `Modal`, `Popup`, `Menu` and `Tooltip` come with a shadow, while `Card`, `Section`, `Alert` and `Button` come without one.
@@ -45,40 +49,42 @@ You rarely set any of this yourself. `Modal`, `Popup`, `Menu` and `Tooltip` come
 A shadow says "this is above the page". That is false for a card in a grid, and once every card has one, the menu that really floats no longer stands out. A border and space are enough. Keep `shadow` for a card that is lifted, such as one being dragged.
 
 ```tsx preview
-<Grid2>
-  <Col>
+<Section sm primary rounded itemsStretch data-theme="light">
+  <Grid2>
     <Col>
-      <Card sm>
-        <Text fontSemibold>Storage</Text>
-        <Text sm secondary>42GB of 100GB used</Text>
-      </Card>
-      <Card sm>
-        <Text fontSemibold>Members</Text>
-        <Text sm secondary>8 seats in use</Text>
-      </Card>
+      <Col>
+        <Card sm>
+          <Text fontSemibold>Storage</Text>
+          <Text sm secondary>42GB of 100GB used</Text>
+        </Card>
+        <Card sm>
+          <Text fontSemibold>Members</Text>
+          <Text sm secondary>8 seats in use</Text>
+        </Card>
+      </Col>
+      <Row itemsStart>
+        <Badge success>Do</Badge>
+        <Text sm>Separate cards with their borders and the space between them.</Text>
+      </Row>
     </Col>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Separate cards with their borders and the space between them.</Text>
-    </Row>
-  </Col>
-  <Col>
     <Col>
-      <Card sm shadow>
-        <Text fontSemibold>Storage</Text>
-        <Text sm secondary>42GB of 100GB used</Text>
-      </Card>
-      <Card sm shadow>
-        <Text fontSemibold>Members</Text>
-        <Text sm secondary>8 seats in use</Text>
-      </Card>
+      <Col>
+        <Card sm shadow>
+          <Text fontSemibold>Storage</Text>
+          <Text sm secondary>42GB of 100GB used</Text>
+        </Card>
+        <Card sm shadow>
+          <Text fontSemibold>Members</Text>
+          <Text sm secondary>8 seats in use</Text>
+        </Card>
+      </Col>
+      <Row itemsStart>
+        <Badge danger>Don&apos;t</Badge>
+        <Text sm>Shadow every card, so that all of them claim to float.</Text>
+      </Row>
     </Col>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Shadow every card, so that all of them claim to float.</Text>
-    </Row>
-  </Col>
-</Grid2>
+  </Grid2>
+</Section>
 ```
 
 ## Group with space or a line, not a shadow
@@ -86,41 +92,43 @@ A shadow says "this is above the page". That is false for a card in a grid, and 
 Put related things close together and leave more room between groups. Where space is not enough, draw a line. A shadow around each group adds weight without saying how the groups relate.
 
 ```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Col noGap>
-        <Text fontSemibold>Profile</Text>
-        <Text sm secondary>Name and photo</Text>
-      </Col>
-      <Divider />
-      <Col noGap>
-        <Text fontSemibold>Security</Text>
-        <Text sm secondary>Password and sign-in</Text>
-      </Col>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Divide the groups with a line.</Text>
-    </Row>
-  </Col>
-  <Col>
+<Section sm primary rounded itemsStretch data-theme="light">
+  <Grid2>
     <Col>
-      <Card sm shadow>
-        <Text fontSemibold>Profile</Text>
-        <Text sm secondary>Name and photo</Text>
+      <Card>
+        <Col noGap>
+          <Text fontSemibold>Profile</Text>
+          <Text sm secondary>Name and photo</Text>
+        </Col>
+        <Divider />
+        <Col noGap>
+          <Text fontSemibold>Security</Text>
+          <Text sm secondary>Password and sign-in</Text>
+        </Col>
       </Card>
-      <Card sm shadow>
-        <Text fontSemibold>Security</Text>
-        <Text sm secondary>Password and sign-in</Text>
-      </Card>
+      <Row itemsStart>
+        <Badge success>Do</Badge>
+        <Text sm>Divide the groups with a line.</Text>
+      </Row>
     </Col>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Lift each group onto its own shadow.</Text>
-    </Row>
-  </Col>
-</Grid2>
+    <Col>
+      <Col>
+        <Card sm shadow>
+          <Text fontSemibold>Profile</Text>
+          <Text sm secondary>Name and photo</Text>
+        </Card>
+        <Card sm shadow>
+          <Text fontSemibold>Security</Text>
+          <Text sm secondary>Password and sign-in</Text>
+        </Card>
+      </Col>
+      <Row itemsStart>
+        <Badge danger>Don&apos;t</Badge>
+        <Text sm>Lift each group onto its own shadow.</Text>
+      </Row>
+    </Col>
+  </Grid2>
+</Section>
 ```
 
 ## Don't nest a card in a card to group content

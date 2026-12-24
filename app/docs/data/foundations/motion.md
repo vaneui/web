@@ -72,9 +72,9 @@ On a navigation list, `glide` slides one highlight from link to link, so the eye
   <Col>
     <Card>
       <Row>
-        <Spinner aria-label="Decoration" />
+        <Spinner aria-hidden="true" />
         <Title>Report</Title>
-        <Spinner aria-label="Decoration" />
+        <Spinner aria-hidden="true" />
       </Row>
       <Text>Ready to read.</Text>
     </Card>
