@@ -1,14 +1,20 @@
 'use client'
 
-import React, { useState } from 'react';
+import React, { useId, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Button, Col, Row, Stack, Text } from '@vaneui/ui';
 import Image from "next/image";
-import { Check, Copy, Terminal } from "react-feather";
+import { Check, ChevronDown, ChevronUp, Copy, Terminal } from "react-feather";
 import { Highlight, Language } from 'prism-react-renderer';
 import { darkTheme, lightTheme } from './themes';
 import './prismJsx';
 import './prismLanguages';
 import { useIsDark } from '../utils/useIsDark';
+
+/** With `collapseLong`, code of more lines than this starts collapsed */
+export const COLLAPSE_OVER_LINES = 40;
+/** The lines collapsed code shows */
+export const COLLAPSED_LINES = 20;
 
 export interface HighlightRange {
   start: number;
@@ -26,6 +32,8 @@ interface CodeBlockProps {
   showHeader?: boolean;
   /** Joined to the box above it: no own frame or corners, only a top hairline */
   attached?: boolean;
+  /** Long code starts with its first lines only, over a button that opens the rest */
+  collapseLong?: boolean;
 }
 
 // Decorative: empty alt, so screen readers skip it instead of announcing "react-icon, image" before each block
@@ -51,9 +59,51 @@ export function CodeBlock({
                             showHeader = true,
                             cursorPosition,
                             attached = false,
+                            collapseLong = false,
                           }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
   const isDark = useIsDark();
+
+  const lineCount = code.trim().split('\n').length;
+  const collapsible = collapseLong && lineCount > COLLAPSE_OVER_LINES;
+  const [open, setOpen] = useState(false);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const restRef = useRef<HTMLDivElement>(null);
+  const restId = useId();
+
+  // Collapsed lines stay findable with Ctrl+F. Set by script: React writes `hidden` without its value,
+  // which would hide them from the search too
+  useLayoutEffect(() => {
+    const rest = restRef.current;
+    if (!rest || open) return;
+    // The browser scrolls to the line it found right after this event, so the lines must show by then
+    const showFound = () => flushSync(() => setOpen(true));
+    rest.setAttribute('hidden', 'until-found');
+    rest.addEventListener('beforematch', showFound);
+    return () => {
+      rest.removeAttribute('hidden');
+      rest.removeEventListener('beforematch', showFound);
+    };
+  }, [open, collapsible]);
+
+  const toggle = () => {
+    flushSync(() => setOpen(!open));
+    // Closed from the middle, the page would stay at whatever comes after the code
+    if (open) frameRef.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  };
+
+  /** All the lines, with the ones after the first 20 in a box of their own when the code collapses */
+  const fold = (lines: React.ReactNode[]) => collapsible ? (
+    <>
+      <div className={open ? undefined : 'not-noscript:mask-b-from-80%'}>
+        {lines.slice(0, COLLAPSED_LINES)}
+      </div>
+      {/* The class hides the lines until the effect above sets `hidden`, and never without JavaScript */}
+      <div ref={restRef} id={restId} className={open ? undefined : 'not-noscript:not-[[hidden]]:hidden'}>
+        {lines.slice(COLLAPSED_LINES)}
+      </div>
+    </>
+  ) : lines;
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(code).then(() => {
@@ -66,8 +116,10 @@ export function CodeBlock({
   const currentTheme = theme === 'dark' || isDark ? darkTheme : lightTheme;
 
   return (
-    <Col xs primary noGap overflowHidden wFull rounded={!attached} border={!attached} borderT={attached}
-         className={className}>
+    // Clipped, not hidden, around the sticky toggle: a hidden overflow is a scroll box, which the toggle
+    // would stick to instead of the screen
+    <Col ref={frameRef} xs primary noGap overflowHidden={!collapsible} overflowClip={collapsible} wFull
+         rounded={!attached} border={!attached} borderT={attached} className={className}>
       <Stack primary xs row justifyBetween hidden={!showHeader} borderB>
         <Row xs>
           <span className="w-5 h-5 grayscale">
@@ -104,7 +156,7 @@ export function CodeBlock({
                 tabIndex={0}
               >
                 <code className="mono text-sm">
-                  {tokens.map((line, lineIndex) => {
+                  {fold(tokens.map((line, lineIndex) => {
                     // Lines are plain blocks and tokens stay inline: a flex line turns every token into a
                     // block of its own, so copying a selection put each token on a line of its own
                     const lineResult = (
@@ -170,13 +222,21 @@ export function CodeBlock({
                     }
 
                     return lineResult;
-                  })}
+                  }))}
                 </code>
               </pre>
             );
           }}
         </Highlight>
       </Stack>
+      {collapsible && (
+        <Stack primary xs row justifyCenter borderT sticky={open} className="bottom-0 noscript:hidden">
+          <Button xs ghost secondary aria-expanded={open} aria-controls={restId} onClick={toggle}>
+            {open ? <ChevronUp className="size-4" aria-hidden="true"/> : <ChevronDown className="size-4" aria-hidden="true"/>}
+            {open ? 'Show less' : `Show all ${lineCount} lines`}
+          </Button>
+        </Stack>
+      )}
     </Col>
   );
 }
