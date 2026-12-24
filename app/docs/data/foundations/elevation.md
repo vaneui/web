@@ -174,34 +174,36 @@ A card inside a card adds a second border and more padding, which squeezes the c
 A menu that opens a popup that shows a tooltip piles up shadows and hides the page. Close one layer before the next opens. When a menu item needs more input, close the menu and open a `Modal`.
 
 ```tsx preview
-<Grid2>
-  <Col>
-    <Card sm shadow>
-      <Text sm>Rename</Text>
-      <Text sm>Share</Text>
-      <Text sm>Delete</Text>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Show one short list above the page.</Text>
-    </Row>
-  </Col>
-  <Col>
-    <Card sm shadow>
-      <Text sm>Share</Text>
+<Section sm primary rounded itemsStretch data-theme="light">
+  <Grid2>
+    <Col>
       <Card sm shadow>
-        <Text sm>Invite people</Text>
-        <Card xs shadow>
-          <Text sm>Copy link</Text>
+        <Text sm>Rename</Text>
+        <Text sm>Share</Text>
+        <Text sm>Delete</Text>
+      </Card>
+      <Row itemsStart>
+        <Badge success>Do</Badge>
+        <Text sm>Show one short list above the page.</Text>
+      </Row>
+    </Col>
+    <Col>
+      <Card sm shadow>
+        <Text sm>Share</Text>
+        <Card sm shadow>
+          <Text sm>Invite people</Text>
+          <Card xs shadow>
+            <Text sm>Copy link</Text>
+          </Card>
         </Card>
       </Card>
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Stack one floating surface on another.</Text>
-    </Row>
-  </Col>
-</Grid2>
+      <Row itemsStart>
+        <Badge danger>Don&apos;t</Badge>
+        <Text sm>Stack one floating surface on another.</Text>
+      </Row>
+    </Col>
+  </Grid2>
+</Section>
 ```
 
 You never need `z-index` for this. An open menu, popup or dialog sits above the page, and the one opened last is on top.

@@ -2961,34 +2961,36 @@ A card inside a card adds a second border and more padding, which squeezes the c
 A menu that opens a popup that shows a tooltip piles up shadows and hides the page. Close one layer before the next opens. When a menu item needs more input, close the menu and open a `Modal`.
 
 ```tsx preview
-<Grid2>
-  <Col>
-    <Card sm shadow>
-      <Text sm>Rename</Text>
-      <Text sm>Share</Text>
-      <Text sm>Delete</Text>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Show one short list above the page.</Text>
-    </Row>
-  </Col>
-  <Col>
-    <Card sm shadow>
-      <Text sm>Share</Text>
+<Section sm primary rounded itemsStretch data-theme="light">
+  <Grid2>
+    <Col>
       <Card sm shadow>
-        <Text sm>Invite people</Text>
-        <Card xs shadow>
-          <Text sm>Copy link</Text>
+        <Text sm>Rename</Text>
+        <Text sm>Share</Text>
+        <Text sm>Delete</Text>
+      </Card>
+      <Row itemsStart>
+        <Badge success>Do</Badge>
+        <Text sm>Show one short list above the page.</Text>
+      </Row>
+    </Col>
+    <Col>
+      <Card sm shadow>
+        <Text sm>Share</Text>
+        <Card sm shadow>
+          <Text sm>Invite people</Text>
+          <Card xs shadow>
+            <Text sm>Copy link</Text>
+          </Card>
         </Card>
       </Card>
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Stack one floating surface on another.</Text>
-    </Row>
-  </Col>
-</Grid2>
+      <Row itemsStart>
+        <Badge danger>Don&apos;t</Badge>
+        <Text sm>Stack one floating surface on another.</Text>
+      </Row>
+    </Col>
+  </Grid2>
+</Section>
 ```
 
 You never need `z-index` for this. An open menu, popup or dialog sits above the page, and the one opened last is on top.
@@ -3087,9 +3089,9 @@ On a navigation list, `glide` slides one highlight from link to link, so the eye
 ```tsx preview
 <Card>
   <Col tag="nav" aria-label="Settings" noGap glide>
-    <NavLink active>Profile</NavLink>
-    <NavLink>Billing</NavLink>
-    <NavLink>Security</NavLink>
+    <NavLink href="#move-only-to-explain-a-change" active>Profile</NavLink>
+    <NavLink href="#move-only-to-explain-a-change">Billing</NavLink>
+    <NavLink href="#move-only-to-explain-a-change">Security</NavLink>
   </Col>
 </Card>
 ```
@@ -4006,7 +4008,7 @@ A prop of the same kind next to a role wins. Use one role on each `Text`. See [T
 
 ### Changing the type scale
 
-Set the variables on `:root`. `--fs-unit-xs` to `--fs-unit-xl` move the text scale shared by `Text`, links, labels, navigation items, table cells and other components, but not the headings, `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Badge` or `Chip`.
+Set the variables on `:root`. `--fs-unit-xs` to `--fs-unit-xl` move the text scale shared by `Text`, links, labels, navigation items, table cells and other components, but not the headings or the components that size their own text, such as `Button`, `IconButton`, the text fields, `Badge`, `Chip`, `SegmentedControl` and `Tooltip`.
 
 ```css
 :root {
