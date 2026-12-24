@@ -102,7 +102,7 @@ Every appearance reads a family of tokens: text, background, hover, active, fill
 
 The neutral appearances draw their focus ring in blue-600 (blue-400 in dark), the same blue as the accent but from their own focus tokens. Text on a filled surface has its own tokens (`--color-text-filled-*`): near-white on the neutral fills, white on accent and danger, a light tint of the appearance on the rest. In dark mode a filled primary Button inverts to a light fill with dark text.
 
-From `@vaneui/ui` 1.16.0, the hover and active tokens set the hue and direction of a tint: in a browser with relative colors a pressable part moves one OKLCH lightness step from what it paints at rest (0.045 hovered and 0.08 pressed in the light scheme, 0.08 and 0.14 in the dark). In the light scheme an outline `Button`, `IconButton`, `Badge` or `Chip` in the accent or a status appearance rests on the hover token, and a browser without relative colors paints the tokens themselves, so keep both at 4.5:1 against the appearance's text.
+From `@vaneui/ui` 1.16.0, most pressable parts take only the hue and direction of their hover and pressed colors from the hover and active tokens and step from their own resting color, so the pressed step goes on from the hover step. A few components still paint the tokens as written, so keep them at 4.5:1 against the text on them: [CSS variables](/docs/customization/css-variables#where-the-hover-and-pressed-tokens-are-painted) lists where.
 
 The outline `primary` `Input`, `Textarea` and `Select` paint `--color-bg-form`, and so do the `Checkbox` and `Radio` box and the outline or ghost `Switch` track. An app that sets `--color-bg-primary` to recolor those fields sets `--color-bg-form` too.
 
