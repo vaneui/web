@@ -188,7 +188,9 @@ app/
     data/                 # Theming demo data (themes.ts, balanced.ts, playful.ts, strict.ts)
 
   blueprint/              # Blueprint drawings: a real component enlarged, with its sizes marked
-    pages.tsx             # Which docs pages open with a drawing: the component and its marks, by slug (server module)
+    pages.tsx             # Which docs pages open with a drawing, and the sizes marked on it, by slug
+    _drawings/            # The component of each drawing, one client module per slug
+    registry.tsx          # Loads the module of a page's own drawing (next/dynamic)
     StillDrawing.tsx, SizeLadder.tsx, ZoomDrawing.tsx  # Component pages, Spacing and Layout, landing
     marks.ts              # Reads every size from the rendered component
 
@@ -229,10 +231,13 @@ Two types of docs pages, configured in `docsMetadata.ts`:
 
 A component page opens with a drawing of its component: the real component enlarged, with up to six of its sizes marked. Spacing and Layout opens with the five Button sizes on a ruler, and the landing has a card the camera zooms into.
 
-- `app/blueprint/pages.tsx` holds one entry per page slug: the component at its default size and its `marks` (the word on the label, what is measured, on which part, on which side). Never type a size: `marks.ts` measures it in the browser, so the numbers follow the installed `@vaneui/ui`.
-- A new component page gets an entry there, and its slug goes in `DRAWN` in `lib/blueprint/__tests__/pages.test.ts` and in `BLUEPRINTS` in `scripts/audit-site.mjs`. A page that has nothing to measure goes in `LEFT_OUT` in that test instead; the test fails until a page is on one of the two lists.
+- `app/blueprint/pages.tsx` is data: one entry per page slug with its `marks` (the word on the label, what is measured, on which part, on which side). Never type a size: `marks.ts` measures it in the browser, so the numbers follow the installed `@vaneui/ui`.
+- `app/blueprint/_drawings/<slug>.tsx` holds the component of that drawing at its default size, and `registry.tsx` loads it on its own page only. Do not import a component of a drawing anywhere else: every docs page would download it.
+- A new component page needs all five: the entry in `pages.tsx`, the module in `_drawings/`, its line in `registry.tsx`, and its slug in `DRAWN` (`lib/blueprint/__tests__/pages.test.ts`) and in `BLUEPRINTS` (`scripts/audit-site.mjs`). A page that has nothing to measure goes in `LEFT_OUT` in that test instead; the test fails until a page is on one of the two lists.
+- Mark only what the component sets. The width of a grid or the height of a textarea is a choice of the example, not a size of the component.
+- A label uses one of the words in `WORD_MEASURES` in the audit script; a new word is added there with the measure it stands for. A size the page's own text names (`PAGE_SAYS`) must match the drawing.
 - Label a corner with its plain radius: a squircle is drawn at `--squircle-scale` times it (`plainRadius` in `lib/blueprint/geometry.ts`).
-- The audit measures each drawing again on its own and fails on a wrong number, a label that is cut off, covered or too faint, and a drawing that changes its height.
+- The audit measures each drawing again on its own and fails on a wrong number, a label that is cut off, covered or too faint, and a drawing that changes its height. It also opens each drawing without JavaScript, in print and with 24px browser text, and a sample of them when a script is lost and in a browser that does not know the `scripting` media feature. A page that downloads the drawing of another page fails too.
 
 ### Changelog pages
 
