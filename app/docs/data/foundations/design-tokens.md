@@ -251,7 +251,7 @@ A prop of the same kind next to a role wins. Use one role on each `Text`. See [T
 - `lineClamp2` to `lineClamp5` on a `ListItem` cut it after that many lines.
 - `breakAll` breaks a long token, such as a URL, anywhere.
 - `tabularNums` is inherited, and `proportionalNums` undoes it below an ancestor that set it.
-- Reading width has no prop. Use `style={{ maxWidth: '65ch' }}`, or `max-w-prose` in your own Tailwind build. A `Container` at `md` is 64rem wide, which fits more than 100 characters of 16px text.
+- Reading width has no prop. Give the element that holds the prose `style={{ maxWidth: '34rem' }}` (`max-w-[34rem]` in your own Tailwind build), which holds 16px text to about 70 characters in most UI fonts. A `ch` width depends on the width of the font's digits, so `65ch` can fit far more than 65 letters. A `Container` at `md` is 64rem wide, which fits more than 100 characters of 16px text.
 
 ### Inline code and keys
 

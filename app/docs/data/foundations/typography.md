@@ -185,16 +185,16 @@ VaneUI has no prop for a reading width, and a `Container` is much wider than a c
 
 ```tsx preview
 <Col>
+  <Text sm style={{ maxWidth: '26rem' }}>Version 2 changes the default size of every control. Check your forms and toolbars before you upgrade, and give yourself time to compare each screen side by side with the old one.</Text>
   <Row itemsStart>
     <Badge success>Do</Badge>
-    <Col style={{ maxWidth: '45ch' }}>
-      <Text>Version 2 changes the default size of every control. Check your forms and toolbars before you upgrade, and give yourself time to compare each screen.</Text>
-    </Col>
+    <Text sm>Hold a paragraph to about 60 characters a line.</Text>
   </Row>
   <Divider />
+  <Text sm>Version 2 changes the default size of every control. Check your forms and toolbars before you upgrade, and give yourself time to compare each screen side by side with the old one.</Text>
   <Row itemsStart>
     <Badge danger>Don&apos;t</Badge>
-    <Text>Version 2 changes the default size of every control. Check your forms and toolbars before you upgrade, and give yourself time to compare each screen.</Text>
+    <Text sm>Let a paragraph run the full width of a wide screen.</Text>
   </Row>
 </Col>
 ```
