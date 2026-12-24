@@ -57,7 +57,7 @@ Labels default to `inheritAppearance`: they take their color from the surroundin
 
 ## Variants
 
-Label never paints a surface, so the variant only picks which colour of the appearance the text is painted in. `outline`, the default, uses the appearance's own colour. `filled` uses the "on this fill" colour, for a label sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside a filled Card, Section or Alert an outline label takes the fill's text colour, so it reads there with no extra prop. For a filled pill beside a field, reach for `Badge` or `Chip` instead.
+Label never paints a surface, so the variant only picks which colour of the appearance the text is painted in. `outline`, the default, uses the appearance's own colour. `filled` uses the "on this fill" colour, for a label sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline label takes the fill's text colour, so it reads there with no extra prop. For a filled pill beside a field, reach for `Badge` or `Chip` instead.
 
 ```tsx demo
 <Col>

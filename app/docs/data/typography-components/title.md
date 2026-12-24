@@ -25,7 +25,7 @@ Title is the `<h3>`: the heading of a card, a dialog or a group of rows inside a
 
 ## Sizes
 
-Titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On the page they run 14, 16, 18, 20 and 24px on desktop (18px at `md`), and from `md` up they step down on phones (`xl` on tablets too). Inside a Card or a Modal a Title runs 14, 16, 18, 20 and 24px at every width (see [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card)).
+Titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On the page they run 14, 16, 18, 20 and 24px on desktop (18px at `md`), and from `md` up they step down on phones (`xl` on tablets too). Inside a Card, a Modal, a Popup or an Accordion's content a Title runs 14, 16, 18, 20 and 24px at every width (see [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card)).
 
 ```tsx demo
 <Col>
@@ -54,7 +54,7 @@ By default, Title uses the `inheritAppearance` appearance: it inherits color fro
 
 ## Variants
 
-Headings never paint a background, so the variant only picks which colour of the appearance the heading is painted in. `outline`, the default, uses the appearance's own colour. `filled` uses the "on this fill" colour, for a heading sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside a filled Card, Section or Alert an outline heading takes the fill's text colour, so it reads there with no extra prop.
+Headings never paint a background, so the variant only picks which colour of the appearance the heading is painted in. `outline`, the default, uses the appearance's own colour. `filled` uses the "on this fill" colour, for a heading sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline heading takes the fill's text colour, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>

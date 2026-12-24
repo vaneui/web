@@ -34,7 +34,7 @@ Layout components are sharp because they hold content and draw nothing by defaul
 
 ## Border radius scales with size
 
-A surface's radius is a per-size `--br-unit` times `--br-base` (the spacing unit, 4px): a `Card` or `Modal` runs 8, 10, 12, 14 and 16px from `xs` to `xl` at the rounded radius. Controls take a quarter of their own height, so a `Button` is 6, 8, 9, 10 and 12px from `xs` to `xl`. A squircle multiplies either value by 2.4 where `corner-shape` is supported.
+A surface's radius is a per-size `--br-unit` times `--br-base` (the spacing unit, 4px): a `Card`, `Modal`, `Popup`, Menu dropdown, `Alert`, `Accordion`, `Img` or open `Select` list runs 8, 10, 12, 14 and 16px from `xs` to `xl` at the rounded radius (`Tooltip` keeps a radius of its own). A control's radius is a quarter of its own height, so a `Button` has 6, 8, 9, 10 and 12px corners from `xs` to `xl`. A squircle multiplies either value by 2.4 where `corner-shape` is supported.
 
 **Let the size prop set the radius.** A bigger component with the same radius looks sharper than a small one, and a fixed `rounded-lg` class breaks that proportion.
 
