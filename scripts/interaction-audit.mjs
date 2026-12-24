@@ -648,7 +648,8 @@ const WATCH_ZOOM = {
 
 /**
  * The landing's zoom drawing: it plays by itself while it is on the screen and only then, Pause stops
- * it and Play starts it again, a stop button goes to its stop and ends the loop, the current stop is
+ * it (in the middle of a move at once, at the stop it was on its way to) and Play starts it again, a
+ * stop button goes to its stop and ends the loop, the current stop is
  * marked, a pressed button keeps focus and shows its ring, and under reduced motion nothing moves by
  * itself and a stop is reached in one jump. Skips a page without the drawing (the landing must have
  * one). It watches in real time, for about half a minute.
@@ -741,10 +742,47 @@ export async function zoomDrawing(browser, base, path, { move = 1500, hold = 260
     if (!(await changes(page, paused.current, watch + 2_000))) say('Play does not start it again');
     if (!/^(play|pause)\b/i.test((await state(page)).focus)) say('the Pause button does not keep focus');
 
+    // In the middle of a move: 100ms after Pause the camera stands at the stop it was on its way to.
+    // Timed in the page, for a press from here comes at no known moment of the move
+    const halt = await page.evaluate(([stops, rest, move, limit]) => new Promise((resolve) => {
+      const get = window.__auditZoom;
+      const wait = (ms) => new Promise((done) => { setTimeout(done, ms); });
+      const started = performance.now();
+      let camera = null;
+      const timer = setInterval(async () => {
+        const now = get(stops);
+        if (now.drawn) rest = now.current;
+        const moves = !now.drawn && camera !== null && now.camera !== camera;
+        camera = now.camera;
+        if (!moves && performance.now() - started < limit) return;
+        clearInterval(timer);
+        // one that never moves is reported below
+        if (!moves) return void resolve(null);
+        await wait(move * 0.3);
+        [...document.querySelectorAll('[data-blueprint-controls] button')].find((el) => /^pause\b/i.test((el.getAttribute('aria-label') ?? el.textContent).trim()))?.click();
+        await wait(100);
+        const soon = get(stops);
+        await wait(move + 200);
+        resolve({ to: stops[(stops.indexOf(rest) + 1) % stops.length], soon, later: get(stops) });
+      }, 40);
+    }), [ZOOM_STOPS, paused.current, move, 2 * watch]);
+    /** Where Pause left the camera, by the stop it should be at */
+    const halted = new Map();
+    if (halt) {
+      const { to, soon, later } = halt;
+      const after = 'after Pause in the middle of a move';
+      if (soon.camera !== later.camera) say(`${after} the camera is still on its way`);
+      else if (!soon.drawn) say(`${after} the camera stands without lines`);
+      else if (soon.current !== to) say(`${after} it marks ${soon.current ? `"${soon.current}"` : 'no stop'} as current, not "${to}"`);
+      else halted.set(to, soon.camera);
+      await page.keyboard.press('Enter');
+    }
+
     // Each stop is a place of its own, and the camera travels there
     const places = new Set();
     for (const stop of ZOOM_STOPS) {
       const at = await follow(page, stop);
+      if (halted.has(stop) && halted.get(stop) !== at.places.at(-1)) say(`after Pause in the middle of a move the camera is not at the stop "${stop}"`);
       if (at.current !== stop) say(`pressing "${stop}" marks ${at.current ? `"${at.current}"` : 'no stop'} as current`);
       else if (!at.arrived) say(`"${stop}" is not drawn after the camera moved there`);
       if (at.places.length === 2) say(`"${stop}" is reached in one jump`);

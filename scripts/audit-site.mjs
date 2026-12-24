@@ -11,11 +11,15 @@
  * - the page throws, logs a warning or an error to the console (a preload warning only when the
  *   page never uses the file), or a request to the site fails,
  * - it is one of BLUEPRINTS and has no blueprint drawing, or a drawing (`<figure data-blueprint>`,
- *   on any page) says a size the component in it does not measure, has a label that is cut off,
- *   covered, too small, too faint or more than the sixth, lets focus or a screen reader into the
- *   component, has no caption with the sizes, or, with JavaScript off, does not show the component
- *   or has another height (readBlueprints and blueprintIssues list the rules). Drawings are checked
- *   at 1024px too.
+ *   on any page) says a size the component in it does not measure or its example sets, has a line
+ *   beside what it measures, has a label that is cut off, covered, too small, too faint or more than
+ *   the sixth, lets focus or a screen reader into the component, or has no caption with the sizes
+ *   (readBlueprints and blueprintIssues list the rules). Drawings are checked at 1024px too.
+ * A page with a drawing is also opened once, in the first theme, as other readers get it: with
+ * JavaScript off, printed (auditPrinted) and with 24px as the browser's font size (auditLargeText).
+ * A sample of pages is opened in a browser that does not know the `scripting` media feature
+ * (auditUnknownScripting) and with scripts that never load (auditLostScripts), and another sample is
+ * watched for the drawings and components it downloads and does not show (auditDownloads).
  * The unit tests and the build cannot see any of these; they are what a phone or a dark page shows.
  *
  * Then the interaction pass (scripts/interaction-audit.mjs) presses keys on a sample of pages, one
@@ -208,7 +212,10 @@ export const BLUEPRINTS = new Map([
 /** What the two drawings that are not on a component's own page draw; the others draw the page's component */
 const DRAWN_COMPONENT = { zoom: 'Card', sizes: 'Button' };
 const SIZE_NAMES = ['xs', 'sm', 'md', 'lg', 'xl'];
-/** What a plain word on a label must measure; any other word may measure what it names */
+/**
+ * What a word on a label must measure. A word that is not here fails, so a new one is added on purpose,
+ * with the measure it stands for. The size ladder's xs to xl are the heights of the Buttons of that size.
+ */
 const WORD_MEASURES = {
   Height: /^height$/,
   Width: /^width$/,
@@ -218,6 +225,29 @@ const WORD_MEASURES = {
   'Line height': /^line-height$/,
   Text: /^font-size$/,
   Title: /^font-size$/,
+  // An icon is a square: the size must also be the drawn icon's in the other direction
+  Icon: /^(width|height)$/,
+  Row: /^height$/,
+  Segment: /^height$/,
+  Bar: /^border-(left|right)-width$/,
+  Line: /^border-(top|right|bottom|left)-width$/,
+  Indent: /^padding-(left|right)$/,
+};
+/** Labels are rounded to a tenth of a pixel, so a number further off is another number */
+const ROUNDING = 0.06;
+/** How far a line of the drawing may lie from the edge it measures, in px of the screen */
+const LINE_SLACK = 2;
+/** How far from the middle of the paper a component without lines may stand: room for the caption under it */
+const MIDDLE = 16;
+/**
+ * Sizes the text of a drawing's own page gives, which the drawing must show too. `says` finds the number
+ * in one paragraph of the page (lib/blueprint/__tests__/pages.test.ts checks that it still does). A
+ * percentage is of that paragraph's text. The label is `needed`, or may be left out.
+ * @type {Record<string, { word: string, says: string, needed?: boolean }[]>}
+ */
+export const PAGE_SAYS = {
+  kbd: [{ word: 'Text', says: 'key with (\\d+)px text', needed: true }, { word: 'Height', says: 'it is a (\\d+)px key' }],
+  code: [{ word: 'Text', says: '([\\d.]+)% of the surrounding text', needed: true }],
 };
 /** Smallest text of a label, in px as painted */
 const MIN_LABEL_FONT = 12;
@@ -304,6 +334,146 @@ export function readBlueprints() {
     };
   };
 
+  /** The shapes of the drawing itself */
+  const shapesOf = (figure) => [...figure.querySelectorAll('svg :is(path, line, polyline, polygon, rect, circle, ellipse)')]
+    .filter((el) => !el.closest('[data-blueprint-subject], [data-blueprint-map], defs') && Math.max(el.getBoundingClientRect().width, el.getBoundingClientRect().height) > 1);
+  /** The straight strokes of the drawing across and down, and the box of each shape, as painted */
+  const strokesOf = (figure) => {
+    const strokes = { across: [], down: [], boxes: [] };
+    const extent = (points, axis) => [Math.min(...points.map((p) => p[axis])), Math.max(...points.map((p) => p[axis]))];
+    for (const el of shapesOf(figure)) {
+      const matrix = el.getScreenCTM();
+      const paint = (x, y) => new DOMPoint(x, y).matrixTransform(matrix);
+      const stroke = (x1, y1, x2, y2) => {
+        const ends = [paint(x1, y1), paint(x2, y2)];
+        if (Math.abs(ends[0].y - ends[1].y) < 0.5) strokes.across.push(extent(ends, 'x'));
+        else if (Math.abs(ends[0].x - ends[1].x) < 0.5) strokes.down.push(extent(ends, 'y'));
+      };
+      const { x, y, width, height } = el.getBBox();
+      const corners = [[x, y], [x + width, y], [x + width, y + height], [x, y + height]];
+      const painted = corners.map(([x, y]) => paint(x, y));
+      const [[left, right], [top, bottom]] = [extent(painted, 'x'), extent(painted, 'y')];
+      strokes.boxes.push({ left, top, right, bottom, width: right - left, height: bottom - top });
+      if (el instanceof SVGLineElement) stroke(el.x1.baseVal.value, el.y1.baseVal.value, el.x2.baseVal.value, el.y2.baseVal.value);
+      if (el instanceof SVGRectElement) corners.forEach(([x, y], i) => stroke(x, y, ...corners[(i + 1) % 4]));
+      if (el instanceof SVGPolylineElement || el instanceof SVGPolygonElement) [...el.points].forEach((p, i, all) => { if (i) stroke(all[i - 1].x, all[i - 1].y, p.x, p.y); });
+      if (!(el instanceof SVGPathElement)) continue;
+      // How many numbers each command of a path takes; the last two are where it ends, but for H and V
+      const TAKES = { M: 2, L: 2, T: 2, H: 1, V: 1, S: 4, Q: 4, C: 6, A: 7, Z: 0 };
+      let [px, py, startX, startY] = [0, 0, 0, 0];
+      for (const [, command, rest] of (el.getAttribute('d') ?? '').matchAll(/([a-z])([^a-z]*)/gi)) {
+        const kind = command.toUpperCase();
+        const numbers = (rest.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi) ?? []).map(Number);
+        if (kind === 'Z') {
+          stroke(px, py, startX, startY);
+          [px, py] = [startX, startY];
+        }
+        for (let i = 0; TAKES[kind] && i + TAKES[kind] <= numbers.length; i += TAKES[kind]) {
+          const part = numbers.slice(i, i + TAKES[kind]);
+          const from = command === kind ? [0, 0] : [px, py];
+          const to = kind === 'H' ? [from[0] + part[0], py] : kind === 'V' ? [px, from[1] + part[0]] : [from[0] + part.at(-2), from[1] + part.at(-1)];
+          if (kind === 'M' && i === 0) [startX, startY] = to;
+          else if ('MLHV'.includes(kind)) stroke(px, py, ...to);
+          [px, py] = to;
+        }
+      }
+    }
+    return strokes;
+  };
+
+  /** Every line of text in an element, as painted */
+  const textLines = (el) => {
+    const lines = [];
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const parent = node.parentElement;
+      // text for screen readers only sits in a box of a pixel
+      if (!node.data.trim() || !shown(parent) || parent.offsetWidth === 1 || parent.closest('select')) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const rect of range.getClientRects()) if (rect.width > 0.5) lines.push({ text: node.data.trim(), parent, rect });
+    }
+    return lines;
+  };
+  /** The element whose font a part's text is set in: the one that holds its first text */
+  const holderOf = (el) => (el.matches('input, select, textarea') ? el : textLines(el)[0]?.parent ?? el);
+  const px = (value) => parseFloat(value) || 0;
+  const widthOfText = (value, style) => {
+    canvas.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    return canvas.measureText(value);
+  };
+
+  /** What of the component a reader does not get whole: a text its box cuts, a part that sticks out of the box around it */
+  const cutsOf = (root, scale) => {
+    const cuts = new Set();
+    const slack = scale + 0.5;
+    const out = (part, around) => Math.max(around.left - part.left, part.right - around.right) > slack;
+    const short = (value) => `"${value.replace(/\s+/g, ' ').trim().slice(0, 30)}"`;
+    const boxes = [root, ...root.querySelectorAll('[class*="vane-"]')].filter((el) => shown(el) && !(el instanceof SVGElement) && el.offsetWidth > 1);
+    const around = (el) => boxes.filter((b) => b !== el && b.contains(el));
+    for (const el of boxes) {
+      const style = getComputedStyle(el);
+      if (el.matches('input:not([type=checkbox], [type=radio]), select')) {
+        const value = el instanceof HTMLSelectElement ? el.selectedOptions[0]?.text ?? '' : el.value || el.placeholder;
+        if (widthOfText(value, style).width > el.clientWidth - px(style.paddingLeft) - px(style.paddingRight) + 1) cuts.add(`${short(value)} is cut off by its field`);
+      } else if (el instanceof HTMLTextAreaElement) {
+        if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) cuts.add(`${short(el.value)} is cut off by its field`);
+      } else if (/hidden|clip/.test(style.overflowX) && el.textContent.trim() && el.scrollWidth > el.clientWidth + 1) cuts.add(`${short(el.textContent)} is cut off by its box`);
+      // the fill of a progress bar is moved out of a box that hides the rest of it
+      if (!el.textContent.trim() && around(el).some((box) => /hidden|clip/.test(getComputedStyle(box).overflowX))) continue;
+      const [part, whole] = [el.getBoundingClientRect(), root.getBoundingClientRect()];
+      if (around(el).some((box) => out(part, box.getBoundingClientRect())) || part.bottom - whole.bottom > slack || whole.top - part.top > slack) cuts.add(`${nameOf(el)} sticks out of the box around it`);
+    }
+    for (const { text, parent, rect } of textLines(root)) {
+      if (boxes.some((box) => box.contains(parent) && out(rect, box.getBoundingClientRect()))) cuts.add(`${short(text)} sticks out of the box around it`);
+    }
+    return [...cuts];
+  };
+
+  /** Whether the example sets a size itself: it is another one without what is written on it, or with more room */
+  const setByExample = (subject, el, what) => {
+    if (!(el instanceof HTMLElement)) return false; // an icon's own width and height give way to its component's
+    const size = () => (what === 'width' ? el.offsetWidth : el.offsetHeight);
+    const before = size();
+    const changed = [];
+    const swap = (target, css, attributes = []) => {
+      changed.push([target, ['style', ...attributes].map((name) => [name, target.getAttribute(name)])]);
+      for (const [name, value] of Object.entries(css)) target.style.setProperty(name, value, 'important');
+      for (const name of attributes) target.removeAttribute(name);
+    };
+    const still = document.createElement('style');
+    still.textContent = '[data-blueprint-subject], [data-blueprint-subject] * { transition: none !important; }';
+    document.head.append(still);
+    const bare = () => {
+      for (let p = el; p !== subject; p = p.parentElement) {
+        // On a component any style may set it (a Textarea counts its rows in a variable); one around it may set its text size
+        if (p === el || /(^| )vane-/.test(p.className)) swap(p, {}, ['style']);
+        else swap(p, { width: 'auto', height: 'auto' });
+      }
+      swap(el, {}, ['width', 'height', 'rows', 'cols', 'size'].filter((name) => el.hasAttribute(name)));
+    };
+    const roomy = () => {
+      for (let p = subject.querySelector('[class*="vane-"]')?.parentElement; p && p !== subject.parentElement; p = p.parentElement) {
+        swap(p, { width: `${p.offsetWidth * 1.5}px`, 'max-width': 'none' });
+      }
+    };
+    const differs = [bare, roomy].some((change) => {
+      change();
+      const other = size();
+      for (const [target, attributes] of changed.splice(0).reverse()) {
+        for (const [name, value] of attributes) {
+          if (value === null) target.removeAttribute(name);
+          else target.setAttribute(name, value);
+        }
+      }
+      return Math.abs(other - before) > 1;
+    });
+    size();
+    still.remove();
+    return differs;
+  };
+
   return [...document.querySelectorAll('[data-blueprint]')].map((figure) => {
     const subjects = [...figure.querySelectorAll('[data-blueprint-subject]')];
     const caption = figure.querySelector('figcaption');
@@ -323,8 +493,7 @@ export function readBlueprints() {
         // a caption for screen readers only is a pixel in size
         box: shown(caption) && caption.offsetWidth > 2 && caption.offsetHeight > 2 ? box(caption) : null,
       },
-      lines: [...figure.querySelectorAll('svg :is(path, line, polyline, polygon, rect, circle, ellipse)')]
-        .filter((el) => !el.closest('[data-blueprint-subject], [data-blueprint-map], defs') && Math.max(el.getBoundingClientRect().width, el.getBoundingClientRect().height) > 1).length,
+      lines: shapesOf(figure).length,
     };
     if (subjects.length !== 1) return reading;
 
@@ -371,14 +540,79 @@ export function readBlueprints() {
         const squircle = shape === 'squircle' || shape === 'superellipse(2)';
         return Math.min(drawn / (squircle ? parseFloat(s.getPropertyValue('--squircle-scale')) || 1 : 1), shorter / 2);
       }
-      const value = s.getPropertyValue(what);
+      const value = getComputedStyle(/^(font|line)/.test(what) ? holderOf(of) : of).getPropertyValue(what);
       return value.endsWith('px') ? parseFloat(value) : null;
+    };
+    /** Where a size starts and ends on the screen, across or down; a line height does on every line of the text */
+    const spansOf = (what, of, to, measured) => {
+      const s = getComputedStyle(of);
+      const r = of.getBoundingClientRect();
+      const size = measured * scale;
+      const border = (side) => px(s.getPropertyValue(`border-${side}-width`)) * scale;
+      if (what === 'height') return [['down', r.top, r.bottom]];
+      if (what === 'width') return [['across', r.left, r.right]];
+      if (what === 'gap') {
+        const t = to.getBoundingClientRect();
+        const [across, down] = [Math.max(t.left - r.right, r.left - t.right), Math.max(t.top - r.bottom, r.top - t.bottom)];
+        return [across > down ? ['across', Math.min(r.right, t.right), Math.max(r.left, t.left)] : ['down', Math.min(r.bottom, t.bottom), Math.max(r.top, t.top)]];
+      }
+      if (what === 'line-height') {
+        // From the top of the text down, line by line; and around the letters of a line, for a text trimmed to them
+        const [first, last] = [r.top + border('top') + px(s.paddingTop) * scale, r.bottom - border('bottom') - px(s.paddingBottom) * scale];
+        const middles = Array.from({ length: Math.max(1, Math.round((last - first) / size)) }, (_, i) => first + (i + 0.5) * size);
+        if (of.matches('input, select')) middles.push((r.top + r.bottom) / 2);
+        middles.push(...textLines(of).map(({ rect }) => (rect.top + rect.bottom) / 2));
+        return middles.map((middle) => ['down', middle - size / 2, middle + size / 2]);
+      }
+      const [kind, side] = what.split('-');
+      // a padding starts inside the border, a margin outside the box
+      const inset = kind === 'padding' ? border(side) : kind === 'margin' ? -size : 0;
+      if (side === 'left' || side === 'top') return [[side === 'left' ? 'across' : 'down', r[side] + inset, r[side] + inset + size]];
+      return [[side === 'right' ? 'across' : 'down', r[side] - inset - size, r[side] - inset]];
+    };
+    const strokes = strokesOf(figure);
+    /** How far the lines of the drawing are from the edges a label measures; null for a size of text, which has no edges */
+    const offOf = (what, of, to, measured) => {
+      const r = of.getBoundingClientRect();
+      const apart = (box, left, top, right, bottom) => Math.max(Math.abs(box.left - left), Math.abs(box.top - top), Math.abs(box.right - right), Math.abs(box.bottom - bottom));
+      if (what === 'font-size') return null;
+      // The size ladder outlines its Buttons
+      if (figure.getAttribute('data-blueprint') === 'sizes') return Math.min(...strokes.boxes.map((box) => apart(box, r.left, r.top, r.right, r.bottom)));
+      if (what !== 'radius') {
+        return Math.min(...spansOf(what, of, to, measured).flatMap(([way, from, to]) => strokes[way].map(([start, end]) => Math.max(Math.abs(start - from), Math.abs(end - to)))));
+      }
+      // The whole circle of the plain round corner, in one of the part's corners
+      const d = 2 * measured * scale;
+      return Math.min(...[[r.left, r.top], [r.right - d, r.top], [r.left, r.bottom - d], [r.right - d, r.bottom - d]]
+        .flatMap(([left, top]) => strokes.boxes.map((box) => apart(box, left, top, left + d, top + d))));
+    };
+    const hatches = shapesOf(figure).filter((el) => el instanceof SVGGeometryElement && getComputedStyle(el).fill.startsWith('url('));
+    /** Whether a corner circle of this size lies on a hatched strip, in each corner of the part */
+    const hatchedCorners = (of, measured) => {
+      const r = of.getBoundingClientRect();
+      const radius = measured * scale;
+      const steps = [-0.8, -0.4, 0, 0.4, 0.8];
+      const disc = steps.flatMap((x) => steps.map((y) => [x, y])).filter(([x, y]) => Math.hypot(x, y) < 0.95);
+      return [[r.left + radius, r.top + radius], [r.right - radius, r.top + radius], [r.left + radius, r.bottom - radius], [r.right - radius, r.bottom - radius]].map(([cx, cy]) => ({
+        circle: strokes.boxes.some((b) => Math.abs(b.width - 2 * radius) < 2 && Math.abs(b.height - 2 * radius) < 2 && Math.hypot(b.left + radius - cx, b.top + radius - cy) < 3),
+        hatched: hatches.some((el) => disc.filter(([x, y]) => el.isPointInFill(new DOMPoint(cx + x * radius, cy + y * radius).matrixTransform(el.getScreenCTM().inverse()))).length > disc.length / 10),
+      }));
     };
 
     reading.scale = scale;
     reading.component = component ? { box: box(component), shown: shown(component) } : null;
     reading.exposed = !hiddenFromReaders(subject);
     reading.focusable = focusable;
+    reading.cuts = component ? cutsOf(component, scale) : [];
+    // Lines of text the edge of the drawing cuts through. A letter is not as tall as its line
+    reading.halves = textLines(subject).filter(({ text, parent, rect }) => {
+      const ink = widthOfText(text, getComputedStyle(parent));
+      const baseline = (rect.top + rect.bottom + (ink.fontBoundingBoxAscent - ink.fontBoundingBoxDescent) * scale) / 2;
+      const painted = { left: rect.left, right: rect.right, top: baseline - ink.actualBoundingBoxAscent * scale, bottom: baseline + ink.actualBoundingBoxDescent * scale };
+      const { left, top, right, bottom } = reading.box;
+      const seen = Math.min(painted.right, right) - Math.max(painted.left, left) > 1 && Math.min(painted.bottom, bottom) - Math.max(painted.top, top) > 1;
+      return seen && (painted.left < left - 1 || painted.right > right + 1 || painted.top < top - 1 || painted.bottom > bottom + 1);
+    }).map(({ text }) => text);
     reading.sizes = [...new Set([...subject.querySelectorAll('[data-size]')].map((el) => el.getAttribute('data-size')))];
     reading.labels = [...figure.querySelectorAll('[data-blueprint-label]')].filter(shown).map((el) => {
       const [what, ofSelector, toSelector] = ['data-measure', 'data-of', 'data-to'].map((name) => el.getAttribute(name));
@@ -392,6 +626,16 @@ export function readBlueprints() {
       else {
         label.measured = measure(what, of, to);
         label.part = box(of);
+        label.size = of.getAttribute('data-size');
+        label.byExample = (what === 'width' || what === 'height') && setByExample(subject, of, what);
+        if (label.measured !== null) label.off = offOf(what, of, to, label.measured);
+        if (what === 'radius') label.corners = hatchedCorners(of, label.measured);
+        if (of instanceof SVGSVGElement) {
+          // The picture in an svg keeps its shape: its box may be larger than what is drawn
+          const { width, height } = of.viewBox.baseVal;
+          const fit = width && height ? Math.min(label.part.width / width, label.part.height / height) / scale : 0;
+          label.drawing = [width * fit, height * fit];
+        }
       }
       return label;
     });
@@ -403,16 +647,18 @@ export function readBlueprints() {
 /**
  * What is wrong with one drawing, from the facts readBlueprints returns.
  * @param {any} r a reading
- * @param {{ width?: number, whole?: boolean }} [options] `width`: the screen's. `whole`: the drawing
- *   shows the component as a whole (every drawing but the landing's close-ups)
+ * @param {{ width?: number, whole?: boolean, large?: boolean }} [options] `width`: the screen's.
+ *   `whole`: the drawing shows the component as a whole (every drawing but the landing's close-ups).
+ *   `large`: the reader's text is larger than usual, and the component with it
  * @returns {string[]}
  */
-export function blueprintIssues(r, { width = 0, whole = true } = {}) {
+export function blueprintIssues(r, { width = 0, whole = true, large = false } = {}) {
   const issues = [];
   const say = (issue) => issues.push(`blueprint ${r.name}: ${issue}`);
   const within = (a, b, slack) => a.left >= b.left - slack && a.right <= b.right + slack && a.top >= b.top - slack && a.bottom <= b.bottom + slack;
   const cover = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5;
   const round = (n) => Math.round(n * 100) / 100;
+  const still = r.name !== 'zoom';
 
   if (r.tag !== 'figure') say(`it is a <${r.tag}>, not a <figure>`);
   if (r.subjects !== 1) {
@@ -424,12 +670,16 @@ export function blueprintIssues(r, { width = 0, whole = true } = {}) {
     return issues;
   }
   if (!r.lines) say('it has no lines');
-  if (r.name !== 'zoom' && !r.place) say('it is not between the page title and the content');
+  if (still && !r.place) say('it is not between the page title and the content');
   if (r.exposed) say('the component in it is not a picture: a screen reader reads it (inert or aria-hidden)');
   if (r.focusable.length) say(`the component in it takes focus: ${r.focusable.join(', ')}`);
   if (whole && !within(r.component.box, r.box, 1)) say('the component runs out of the drawing');
-  if (whole && width >= 1280 && !(r.scale > 1)) say(`the component is not enlarged (${round(r.scale)} times its size)`);
-  if (r.name === 'zoom' && !(r.map && within(r.map, r.box, 1))) say('its small map does not show in the drawing');
+  if (whole && !large && width >= 1280 && !(r.scale > 1)) say(`the component is not enlarged (${round(r.scale)} times its size)`);
+  if (r.name === 'sizes' && !large && width >= 375 && r.scale < 0.995) say(`the Buttons are drawn at ${round(r.scale)} times their size, smaller than they are`);
+  for (const cut of r.cuts) say(`the component is not whole: ${cut}`);
+  if (whole && r.map && cover(r.component.box, r.map)) say('its small map covers the component');
+  if (whole && r.caption?.box && cover(r.component.box, r.caption.box)) say('its caption covers the component');
+  if (!still && !(r.map && within(r.map, r.box, 1))) say('its small map does not show in the drawing');
 
   const component = DRAWN_COMPONENT[r.name] ?? r.page;
   const caption = r.caption?.text ?? '';
@@ -438,6 +688,9 @@ export function blueprintIssues(r, { width = 0, whole = true } = {}) {
     if (!r.caption.read) say('its caption is hidden from screen readers');
     if (component && !caption.includes(component)) say(`its caption does not name the component, ${component}: "${caption.slice(0, 80)}"`);
     if (!r.sizes.some((size) => new RegExp(`\\b${size}\\b`).test(caption))) say(`its caption does not name the size (${r.sizes.join(', ')}): "${caption.slice(0, 80)}"`);
+    issues.push(...enlargementIssues(caption, r.scale, still).map((issue) => `blueprint ${r.name}: ${issue}`));
+    const said = caption.split(/[,.;:]\s+/).map((part) => part.replace(/\.$/, '')).filter((part) => /^\D+ [\d.]+px$/.test(part));
+    for (const twice of new Set(said.filter((part, i) => said.indexOf(part) !== i))) say(`its caption says "${twice}" twice`);
   }
 
   const numbered = r.labels.filter((label) => label.value !== null);
@@ -469,23 +722,48 @@ export function blueprintIssues(r, { width = 0, whole = true } = {}) {
     else if (!rest || !label.word.toLowerCase().includes(rest.toLowerCase())) say(`${id} shows "${label.text}": the word, or a shorter form of it, and the number without a unit`);
     if (label.problem) say(`${id}: ${label.problem}`);
     if (label.value === null || label.problem) continue;
-    if (WORD_MEASURES[label.word]?.test(label.measure) === false) say(`${id} measures ${label.measure}`);
     const value = Number(label.value);
-    if (label.measured === null || !Number.isFinite(value) || Math.abs(value - label.measured) > 0.1) {
+    if (r.name === 'sizes' && SIZE_NAMES.includes(label.word)) {
+      if (label.measure !== 'height' || label.size !== label.word) say(`${id} measures the ${label.measure} of a Button ${label.size}`);
+    } else if (!Object.hasOwn(WORD_MEASURES, label.word)) say(`${id}: no measure is known for the word (WORD_MEASURES in scripts/audit-site.mjs)`);
+    else if (!WORD_MEASURES[label.word].test(label.measure)) say(`${id} measures ${label.measure}`);
+    if (label.measured === null || !Number.isFinite(value) || Math.abs(value - label.measured) > ROUNDING) {
       say(`${id} says ${label.value}, the component measures ${label.measured === null ? 'nothing' : round(label.measured)}`);
+    } else if (still && !large && width >= 1280 && value % 0.5) {
+      // At another text size, or on a phone, a font may well come out at a fraction
+      say(`${id} says ${label.value}, not a whole or a half number: leave it out, or draw the component at a size that gives one`);
     }
+    const drawing = label.drawing ?? [label.part.width / r.scale, label.part.height / r.scale];
+    if (label.word === 'Icon' && drawing.some((side) => Math.abs(side - value) > ROUNDING)) say(`${id} says ${label.value}, the icon is drawn ${drawing.map(round).join(' by ')}`);
+    if (label.byExample) say(`${id} is a size the example sets, not one of the component`);
+    if (r.lines && label.off > LINE_SLACK) say(`no line lies along what ${id} measures${Number.isFinite(label.off) ? `: the nearest is ${round(label.off)}px off` : ''}`);
+    const corner = label.corners?.findIndex((at) => at.circle && at.hatched) ?? -1;
+    if (corner >= 0 && label.corners.some((at) => !at.hatched)) say(`the circle of ${id} lies on the hatching, and another corner is free of it`);
     if (whole ? !within(label.part, r.box, 1) : !cover(label.part, r.box)) say(`what ${id} measures is out of the drawing`);
     if (r.caption && !new RegExp(`${label.word} ${label.value.replaceAll('.', '\\.')}px(?![\\w.]*\\d)`).test(caption)) {
       say(`its caption does not say "${label.word} ${label.value}px"`);
     }
   }
 
-  if (r.name === 'sizes') issues.push(...rulerIssues(r).map((issue) => `blueprint ${r.name}: ${issue}`));
+  if (r.name === 'sizes') issues.push(...rulerIssues(r, large).map((issue) => `blueprint ${r.name}: ${issue}`));
   return issues;
 }
 
+/** The enlargement a caption gives: the one the drawing has, and "at its real size" for none */
+function enlargementIssues(caption, scale, still) {
+  const issues = [];
+  const said = [...caption.matchAll(/(?<![\d.])(\d+(?:\.\d+)?)\s*(?:×|x\b|times\b)/g)];
+  const plain = Math.abs(scale - 1) < 0.05;
+  for (const [words, times] of said) {
+    if (Number(times) === 1) issues.push(`its caption says "${words}" for no enlargement`);
+    else if (Math.abs(Number(times) - scale) > 0.06) issues.push(`its caption says "${words}", the component is drawn at ${Math.round(scale * 100) / 100} times its size`);
+  }
+  if (still && /\breal size\b/.test(caption) !== plain) issues.push(plain ? 'its caption does not say that the component is drawn at its real size' : `its caption says "real size", the component is drawn at ${Math.round(scale * 100) / 100} times its size`);
+  return [...new Set(issues)];
+}
+
 /** The size ladder: the five sizes in order on one base line, next to a ruler that starts there */
-function rulerIssues(r) {
+function rulerIssues(r, large) {
   const steps = r.labels.filter((label) => label.part);
   const words = steps.map((label) => label.word);
   if (words.join() !== SIZE_NAMES.join()) return [`it shows the sizes ${words.join(', ') || 'none'}, not ${SIZE_NAMES.join(', ')}`];
@@ -494,7 +772,7 @@ function rulerIssues(r) {
   const base = steps[0].part.bottom;
   if (steps.some((step) => Math.abs(step.part.bottom - base) > 1)) issues.push('the sizes do not stand on one base line');
   if (steps.some((step, i) => i && step.part.left < steps[i - 1].part.right)) issues.push('the sizes do not stand side by side');
-  for (const number of ['0', '48']) if (!r.ticks.some((tick) => tick.value === number && tick.text === number)) issues.push(`the ruler has no ${number}`);
+  for (const number of large ? ['0'] : ['0', '48']) if (!r.ticks.some((tick) => tick.value === number && tick.text === number)) issues.push(`the ruler has no ${number}`);
   for (const tick of r.ticks) {
     const off = middle(tick.box) - (base - Number(tick.value) * r.scale);
     if (!(Math.abs(off) <= 2)) issues.push(`the ruler's ${tick.value} is ${Math.round(Math.abs(off))}px off`);
@@ -513,10 +791,20 @@ export function unscriptedIssues(plain, drawn) {
   const say = (issue) => issues.push(`blueprint ${plain.name}: without JavaScript ${issue}`);
   if (plain.drawn) say('it says it is drawn');
   if (Math.abs(plain.box.height - drawn.box.height) > 1) say(`the drawing is ${Math.round(plain.box.height)}px tall and with it ${Math.round(drawn.box.height)}px, so the page jumps`);
-  const c = plain.component?.box;
-  const inside = c ? Math.max(0, Math.min(c.right, plain.box.right) - Math.max(c.left, plain.box.left)) * Math.max(0, Math.min(c.bottom, plain.box.bottom) - Math.max(c.top, plain.box.top)) : 0;
-  if (!plain.component?.shown || inside < (c.width * c.height) / 2) say('the component does not show in its box');
-  return issues;
+  return [...issues, ...aloneIssues(plain).map((issue) => `blueprint ${plain.name}: without JavaScript ${issue}`)];
+}
+
+/**
+ * A drawing that is only its component: shown at its own size in the middle of the paper.
+ * @param {any} r a reading
+ * @returns {string[]}
+ */
+export function aloneIssues(r) {
+  const c = r.component?.box;
+  if (!r.component?.shown || c.left < r.box.left - 1 || c.right > r.box.right + 1 || c.top < r.box.top - 1 || c.bottom > r.box.bottom + 1) return ['the component does not show in its box'];
+  if (Math.abs(r.scale - 1) > 0.01) return [`the component is ${Math.round(r.scale * 100) / 100} times its size`];
+  const off = [c.left + c.right - r.box.left - r.box.right, c.top + c.bottom - r.box.top - r.box.bottom].map((twice) => Math.round(Math.abs(twice / 2)));
+  return Math.max(...off) > MIDDLE ? [`the component is ${off[0]}px across and ${off[1]}px down from the middle of its box`] : [];
 }
 
 /**
@@ -536,15 +824,43 @@ async function settledBlueprints(page, options, { drawTimeout = DRAW_TIMEOUT, re
   }
 }
 
+/** What one stop of the landing's drawing must show, or must not */
+function stopIssues(reading, stop) {
+  if (stop === ZOOM_STOPS[0]) {
+    // two sizes no other stop has, and none that only comes from the width of this card
+    const words = reading.labels.filter((label) => label.value !== null).map((label) => label.word).toSorted();
+    return words.join() === 'Gap,Title' ? [] : [`at ${stop} it shows ${words.join(', ') || 'no size'}, not Title and Gap`];
+  }
+  return stop === 'Corner' ? reading.halves.map((text) => `at ${stop} its edge cuts through the text "${text.slice(0, 30)}"`) : [];
+}
+
+/** Whether a drawing shows the sizes the text of its page gives (PAGE_SAYS) */
+async function claimIssues(page, reading) {
+  const issues = [];
+  for (const { word, says, needed } of PAGE_SAYS[reading.name] ?? []) {
+    const said = await page.evaluate((says) => {
+      for (const p of document.querySelectorAll('main p:not([data-blueprint] *)')) {
+        const found = new RegExp(says).exec(p.textContent);
+        if (found) return found[0].includes('%') ? parseFloat(getComputedStyle(p).fontSize) * Number(found[1]) / 100 : Number(found[1]);
+      }
+      return null;
+    }, says);
+    if (said === null) continue;
+    const label = reading.labels.find((label) => label.word === word);
+    if (label ? Number(label.value) !== said : needed) issues.push(`blueprint ${reading.name}: ${label ? `the label "${word}" says ${label.value}` : `it has no label "${word}"`}, the page says ${said}px`);
+  }
+  return issues;
+}
+
 /**
  * Checks the drawings of the open page at its current width: on a page that has none nothing, unless
  * one is `expected`. The landing's drawing is checked at each of its stops, which reduced motion
  * makes it jump to; its box keeps its height at all of them.
  * @param {import('playwright').Page} page
- * @param {{ expected?: string, width?: number, drawTimeout?: number, redrawTimeout?: number }} [options]
+ * @param {{ expected?: string, width?: number, large?: boolean, drawTimeout?: number, redrawTimeout?: number }} [options]
  * @returns {Promise<{ readings: any[], issues: string[] }>}
  */
-export async function auditBlueprints(page, { expected, width = 0, ...timeouts } = {}) {
+export async function auditBlueprints(page, { expected, width = 0, large = false, ...timeouts } = {}) {
   const names = await page.evaluate(() => [...document.querySelectorAll('[data-blueprint]')].map((el) => el.getAttribute('data-blueprint')));
   const issues = [];
   if (expected && names.filter((name) => name === expected).length !== 1) issues.push(`blueprint ${expected}: ${names.length ? `the page draws ${names.join(', ')}` : 'the page has no drawing'}`);
@@ -553,11 +869,13 @@ export async function auditBlueprints(page, { expected, width = 0, ...timeouts }
   // A drawing may wait until it is on the screen
   await page.evaluate(() => document.querySelector('[data-blueprint]').scrollIntoView({ block: 'center', behavior: 'instant' }));
   // the zoom may still stand at a close-up from the width before; each of its stops comes next
-  const { readings, issues: found } = await settledBlueprints(page, { whole: !names.includes('zoom'), width }, timeouts);
+  const { readings, issues: found } = await settledBlueprints(page, { whole: !names.includes('zoom'), width, large }, timeouts);
   issues.push(...found);
+  if (width >= 1280 && !large) for (const reading of readings) issues.push(...await claimIssues(page, reading));
   const zoom = readings.find((r) => r.name === 'zoom');
   if (zoom) {
     const controls = page.locator('[data-blueprint-controls]');
+    const scales = new Map();
     for (const stop of ZOOM_STOPS) {
       const button = controls.getByRole('button', { name: stop, exact: true });
       if ((await button.count()) !== 1) {
@@ -568,18 +886,199 @@ export async function auditBlueprints(page, { expected, width = 0, ...timeouts }
       await button.click();
       await page.waitForFunction((stop) => [...document.querySelectorAll('[data-blueprint-controls] button')]
         .some((el) => (el.getAttribute('aria-label') ?? el.textContent).trim() === stop && /true|step/.test(`${el.getAttribute('aria-current')} ${el.getAttribute('aria-pressed')}`)), stop, { timeout: 2_000 }).catch(() => {});
-      const at = await settledBlueprints(page, { whole: stop === ZOOM_STOPS[0], width }, timeouts);
-      issues.push(...at.issues.map((issue) => `${issue} (at ${stop})`));
-      const height = at.readings.find((r) => r.name === 'zoom').box.height;
+      const at = await settledBlueprints(page, { whole: stop === ZOOM_STOPS[0], width, large }, timeouts);
+      issues.push(...at.issues.filter((issue) => !issues.includes(issue)).map((issue) => `${issue} (at ${stop})`));
+      const reading = at.readings.find((r) => r.name === 'zoom');
+      const { box: { height }, scale } = reading;
+      issues.push(...stopIssues(reading, stop).map((issue) => `blueprint zoom: ${issue}`));
+      scales.set(stop, scale);
       if (Math.abs(height - zoom.box.height) > 1) issues.push(`blueprint zoom: the drawing is ${Math.round(height)}px tall at ${stop}, ${Math.round(zoom.box.height)}px before`);
     }
+    // On a phone the whole card already fills the drawing: the last stop must still come clearly closer
+    const closer = scales.get('Button') / scales.get(ZOOM_STOPS[0]);
+    if (width < PHONE && !large && closer < 2) issues.push(`blueprint zoom: at Button the card is only ${Math.round(closer * 100) / 100} times as large as at ${ZOOM_STOPS[0]}`);
   }
   await page.evaluate(() => { document.activeElement?.blur(); scrollTo({ top: 0, behavior: 'instant' }); });
   return { readings, issues: [...new Set(issues)] };
 }
 
+/**
+ * Runs in the page while it is shown as print: a printer lays the page out for its paper after the last
+ * script ran, so each drawing is made narrower and read before any script can answer.
+ */
+function readPrinted() {
+  const visible = (el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && el.getBoundingClientRect().width > 1;
+  return [...document.querySelectorAll('[data-blueprint]')].map((figure) => {
+    const [style, width] = [figure.getAttribute('style'), figure.offsetWidth];
+    figure.style.setProperty('width', `${Math.max(420, Math.round(width * 0.7))}px`, 'important');
+    const subject = figure.querySelector('[data-blueprint-subject]');
+    const component = [...(subject?.querySelectorAll('*') ?? [])].find((el) => [...el.classList].some((c) => c.startsWith('vane-')));
+    const probe = document.createElement('div');
+    probe.style.cssText = 'all: initial; position: absolute; left: 0; top: 0; width: 100px; height: 0;';
+    subject?.append(probe);
+    const box = (el) => el && (({ left, top, right, bottom }) => ({ left, top, right, bottom }))(el.getBoundingClientRect());
+    let kept = false;
+    for (let p = figure; p; p = p.parentElement) kept ||= /^avoid/.test(getComputedStyle(p).breakInside);
+    const caption = document.createTreeWalker(figure.querySelector('figcaption') ?? probe, NodeFilter.SHOW_TEXT);
+    let words = '';
+    while (caption.nextNode()) if (visible(caption.currentNode.parentElement) && caption.currentNode.parentElement.offsetHeight > 2) words += ` ${caption.currentNode.data}`;
+    const reading = {
+      name: figure.getAttribute('data-blueprint'),
+      box: box(figure),
+      scale: probe.getBoundingClientRect().width / 100,
+      component: component ? { box: box(component), shown: visible(component) } : null,
+      kept,
+      caption: words.replace(/\s+/g, ' ').trim(),
+      extras: {
+        lines: [...figure.querySelectorAll('svg :is(path, line, polyline, polygon, rect, circle, ellipse)')].filter((el) => !el.closest('[data-blueprint-subject], [data-blueprint-map], defs') && visible(el)).length,
+        labels: [...figure.querySelectorAll('[data-blueprint-label], [data-blueprint-tick]')].filter(visible).length,
+        'small map': [...figure.querySelectorAll('[data-blueprint-map]')].filter(visible).length,
+      },
+    };
+    probe.remove();
+    if (style === null) figure.removeAttribute('style');
+    else figure.setAttribute('style', style);
+    return reading;
+  });
+}
+
+/**
+ * Prints the open page, on paper narrower than the window its lines were drawn for: each drawing is the
+ * component alone, at its own size in the middle, and is not broken across two pages.
+ * @param {import('playwright').Page} page
+ * @returns {Promise<string[]>}
+ */
+export async function auditPrinted(page) {
+  await page.emulateMedia({ media: 'print' });
+  const readings = await page.evaluate(readPrinted);
+  await page.emulateMedia({ media: 'screen' });
+  return readings.flatMap((r) => {
+    const issues = aloneIssues(r);
+    for (const [what, count] of Object.entries(r.extras)) if (count) issues.push(`the ${what} still show${what.endsWith('s') ? '' : 's'}`);
+    if (/\d\s*(×|x\b|times)/.test(r.caption)) issues.push(`its caption still gives the enlargement: "${r.caption}"`);
+    if (!r.kept) issues.push('it can break across two pages (break-inside)');
+    return issues.map((issue) => `blueprint ${r.name}: in print ${issue}`);
+  });
+}
+
+/** The text size of a reader who set their browser to a larger one: 24px in place of 16px */
+const LARGE_TEXT = 24;
+
+/**
+ * Opens a page in a browser whose own font size is LARGE_TEXT, as a reader sets it in the browser's
+ * settings (rem and em follow it, a zoom or a style on the page is not the same), and checks its
+ * drawings there. The labels must be larger than at the usual size.
+ * @param {Map<number, any[]>} drawnByWidth the drawings at the usual text size, by the screen's width
+ */
+export async function auditLargeText(browser, url, drawnByWidth, timeouts = {}) {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const session = await context.newCDPSession(page);
+  await session.send('Page.setFontSizes', { fontSizes: { standard: LARGE_TEXT } });
+  const issues = [];
+  const widths = [...drawnByWidth.keys()].filter((width) => width === 1280 || width === 375);
+  for (const [i, width] of widths.entries()) {
+    await page.setViewportSize({ width, height: 900 });
+    if (i === 0) await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
+    else await page.waitForTimeout(150);
+    const { readings, issues: found } = await auditBlueprints(page, { width, large: true, ...timeouts });
+    issues.push(...found);
+    const smallest = (reading) => Math.min(...[...reading.labels, ...reading.ticks].map((label) => label.font));
+    for (const usual of drawnByWidth.get(width)) {
+      const [before, now] = [usual, readings.find((r) => r.name === usual.name)].map((r) => (r?.labels?.length ? smallest(r) : null));
+      if (before !== null && now !== null && now < before + 1) issues.push(`blueprint ${usual.name}: its labels stay at ${Math.round(now * 10) / 10}px`);
+    }
+    issues.push(...issues.splice(0).map((issue) => (/^\d+px: /.test(issue) ? issue : `${width}px: with ${LARGE_TEXT}px text ${issue}`)));
+  }
+  await context.close();
+  return issues;
+}
+
+/**
+ * Checks the drawings in a browser that does not know the `scripting` media feature, which came to
+ * Chrome and Edge 120 and Safari 17: every query for it is unknown there, so false.
+ */
+export async function auditUnknownScripting(browser, url, { width = 1280, ...timeouts } = {}) {
+  const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+  await context.route('**/*', async (route) => {
+    if (!['stylesheet', 'document'].includes(route.request().resourceType())) return route.fallback();
+    const response = await route.fetch();
+    return route.fulfill({ response, body: (await response.text()).replace(/\(\s*scripting\b/g, '(x-scripting') });
+  });
+  const page = await context.newPage();
+  await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
+  const { issues } = await auditBlueprints(page, { width, ...timeouts });
+  await context.close();
+  return issues.map((issue) => `${width}px: in a browser without the scripting media feature ${issue}`);
+}
+
+/** A component may wait this long for a script that does not come */
+const LOST_SCRIPT_TIMEOUT = 5_000;
+
+/** Opens a page whose scripts never load: the component shows after all, in the middle at its own size */
+export async function auditLostScripts(browser, url, { width = 1280 } = {}) {
+  const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+  await context.route('**/*', (route) => (route.request().resourceType() === 'script' ? route.abort() : route.fallback()));
+  const page = await context.newPage();
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+  const started = Date.now();
+  let issues;
+  do {
+    await page.waitForTimeout(200);
+    issues = (await page.evaluate(readBlueprints)).flatMap((r) => aloneIssues(r).map((issue) => `blueprint ${r.name}: ${issue}`));
+  } while (issues.length && Date.now() - started < LOST_SCRIPT_TIMEOUT);
+  await context.close();
+  return issues.map((issue) => `${width}px: when the page's scripts do not load ${issue}`);
+}
+
+/**
+ * Components a docs page loads only when it shows them: nothing in the header, the sidebar, the search
+ * or the Markdown renderer uses them, and no other component of the library is built from them. On a
+ * page that shows none of them, one that is loaded comes from another page's drawing.
+ */
+const ONLY_SHOWN = ['Accordion', 'Alert', 'Avatar', 'Blockquote', 'Breadcrumb', 'Chip', 'Progress', 'SegmentedControl'];
+
+/**
+ * What a docs page downloads. The library names each component in its code (`displayName`), and the code
+ * that draws a label holds the name of its attribute, whatever file the build puts them in: so this
+ * finds the components and the drawing code in the scripts the browser loaded, without the size or the
+ * name of any file. What Next.js loads ahead for the links of the page is left out.
+ */
+export async function auditDownloads(browser, url) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  await context.route(/[?&]_rsc=/, (route) => route.abort());
+  const page = await context.newPage();
+  const scripts = [];
+  page.on('response', (response) => {
+    if (response.request().resourceType() === 'script' && response.ok()) scripts.push(response.text().catch(() => ''));
+  });
+  await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
+  await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {});
+  const drawing = await page.locator('[data-blueprint]').count() > 0;
+  if (drawing) await page.waitForSelector('[data-blueprint][data-drawn]', { timeout: DRAW_TIMEOUT }).catch(() => {});
+  const shown = await page.evaluate((names) => names.filter((name) => document.querySelector(`.vane-${name.replace(/(?<!^)[A-Z]/g, '-$&').toLowerCase()}`)), ONLY_SHOWN);
+  const code = (await Promise.all(scripts)).join('\n');
+  await context.close();
+  const loaded = ONLY_SHOWN.filter((name) => new RegExp(`displayName\\s*=\\s*["'\`]${name}["'\`]`).test(code));
+  const issues = [];
+  const draws = code.includes('data-blueprint-label');
+  if (draws && !drawing) issues.push('it has no drawing and downloads the drawing code');
+  if (loaded.some((name) => !shown.includes(name))) issues.push(`it downloads components it does not show: ${loaded.filter((name) => !shown.includes(name)).join(', ')}`);
+  // So this check does not go blind when a component or the drawing code is named another way
+  if (!draws && drawing) issues.push('its drawing code is not found in what it downloads (data-blueprint-label): this check no longer sees it');
+  if (shown.some((name) => !loaded.includes(name))) issues.push(`${shown.filter((name) => !loaded.includes(name)).join(', ')} is not found in what it downloads (displayName): this check no longer sees it`);
+  return issues.map((issue) => `downloads: ${issue}`);
+}
+
+/** Pages of different shapes for the two checks of a browser that lacks something: they share one stylesheet and one script */
+const SCRIPTING_SAMPLE = ['/', '/docs/foundations/spacing-and-layout', '/docs/basic-components/button', '/docs/basic-components/code', '/docs/layout-components/card'];
+/** A guide and a component page without a drawing, and two pages with one */
+const DOWNLOAD_SAMPLE = ['/docs/getting-started/installation', '/docs/basic-components/mark', '/docs/basic-components/button', '/docs/layout-components/accordion'];
+/** Under this width a screen is a phone's */
+const PHONE = 768;
+
 /** Opens a page without JavaScript and compares its drawings with the drawn ones, at each width */
-async function auditUnscripted(browser, url, drawnByWidth) {
+export async function auditUnscripted(browser, url, drawnByWidth) {
   const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' });
   const page = await context.newPage();
   const issues = [];
@@ -619,7 +1118,7 @@ async function startServer() {
   return { base: `http://127.0.0.1:${port}`, stop: () => { try { process.kill(-server.pid); } catch { /* already gone */ } } };
 }
 
-async function auditTarget(browser, base, target, theme, widths, unscripted) {
+async function auditTarget(browser, base, target, theme, widths, first) {
   const themed = target.path.includes('{theme}');
   const context = await browser.newContext({ viewport: { width: widths[0], height: 900 }, reducedMotion: 'reduce', colorScheme: theme === 'dark' ? 'dark' : 'light' });
   // the site's own head script reads the stored theme before the first paint
@@ -678,6 +1177,7 @@ async function auditTarget(browser, base, target, theme, widths, unscripted) {
         }
       }
       await checkDrawings(width, i === 0 ? BLUEPRINTS.get(path) : undefined);
+      if (first && i === 0 && drawnByWidth.size) issues.push(...(await auditPrinted(page)).map((issue) => `${width}px: ${issue}`));
     }
     if (drawnByWidth.size && !drawnByWidth.has(SIDEBAR_WIDTH)) {
       await resize(SIDEBAR_WIDTH);
@@ -686,8 +1186,17 @@ async function auditTarget(browser, base, target, theme, widths, unscripted) {
     // Late warnings (an unused preload) arrive a few seconds after the load event
     await page.waitForTimeout(Math.max(0, CONSOLE_SETTLE_MS - (Date.now() - loaded)));
     for (const url of await page.evaluate(stillUnused, preloads)) issues.push(`console warning: ${url} is preloaded but the page never uses it`);
-    // The box and the component do not depend on the theme, so one theme is enough
-    if (unscripted && drawnByWidth.size) issues.push(...await auditUnscripted(browser, base + path, drawnByWidth));
+    // None of these depends on the theme, so one theme is enough
+    if (first) {
+      const url = base + path;
+      issues.push(...(await Promise.all([
+        drawnByWidth.size ? auditUnscripted(browser, url, drawnByWidth) : [],
+        drawnByWidth.size ? auditLargeText(browser, url, drawnByWidth) : [],
+        SCRIPTING_SAMPLE.includes(path) ? auditUnknownScripting(browser, url) : [],
+        SCRIPTING_SAMPLE.includes(path) ? auditLostScripts(browser, url) : [],
+        DOWNLOAD_SAMPLE.includes(path) ? auditDownloads(browser, url) : [],
+      ])).flat());
+    }
   } catch (error) {
     issues.push(`the page does not load: ${String(error).split('\n')[0].slice(0, 160)}`);
   }
