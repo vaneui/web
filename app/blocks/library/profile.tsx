@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Avatar, Button, Card, Col, Container, Field, Grid2, PageTitle, Row, Section, SegmentedControl, SegmentedControlItem,
   Text } from "@vaneui/ui";
 import { MapPin, Upload } from "lucide-react";
-import { face } from "./_shared";
 import { ProfileCard, statuses, type Status } from "./profile-card";
 
 export function Profile() {
@@ -26,7 +25,7 @@ export function Profile() {
           <Row itemsStart xl tabletStack>
             <Card tag="form" lg flex1 minW0 tabletWFull onSubmit={(e) => e.preventDefault()}>
               <Row lg>
-                <Avatar xl src={face("Ana Diaz")} name={name} alt="" />
+                <Avatar xl src="/images/avatars/ana-diaz.svg" name={name} alt="" />
                 <Col sm>
                   <Row sm flexWrap>
                     <Button type="button"><Upload size={14} /> Upload a photo</Button>

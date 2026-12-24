@@ -1,6 +1,6 @@
 import { Avatar, Badge, Button, Card, Col, Grid3, Row, Text, Title, type CardProps } from "@vaneui/ui";
 import { Clock, MapPin } from "lucide-react";
-import { SURFACE, face, tint } from "./_shared";
+import { SURFACE, tint } from "./_shared";
 
 
 /** The banner of the profile card: a soft wash of the accent with a rising line */
@@ -40,7 +40,7 @@ export function ProfileCard({
       </Col>
       <Col padding>
         <Row className="-mt-12">
-          <Avatar xl src={face("Ana Diaz")} name={name} alt=""
+          <Avatar xl src="/images/avatars/ana-diaz.svg" name={name} alt=""
                   style={{ boxShadow: `0 0 0 4px ${SURFACE}` }} />
         </Row>
         <Col xs noGap>

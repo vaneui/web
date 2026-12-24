@@ -234,7 +234,7 @@ Every interface icon is imported by name from `lucide-react`, under its current 
 
 ### Pictures in the blocks
 
-A library file addresses a picture as `/images/...`, so the previews load it from the page's own host, and `lib/blocks/flatten.ts` writes the full `https://vaneui.com/images/...` in the copy, so it shows in any project. People are found by name: `face(person.name)` from `_shared.tsx`, never a file name in the sample data, and `noPhoto` marks someone who shows initials.
+A library file addresses a picture as `/images/...`, so the previews load it from the page's own host, and `lib/blocks/flatten.ts` writes the full `https://vaneui.com/images/...` in the copy, so it shows in any project. A person written into the markup has the picture's address there: `<Avatar src="/images/avatars/ana-diaz.svg" name="Ana Diaz" />`. People in sample data are found by name, with `face(person.name)` from `_shared.tsx`: the data never holds a file name, and `noPhoto` marks someone who shows initials. A block that finds people this way may use `face("Ana Diaz")` for a person in its markup too, because its copy holds the helper anyway.
 
 ### Adding a New Component Example Page
 

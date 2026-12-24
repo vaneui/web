@@ -3,7 +3,6 @@ import {
   Text, Title,
 } from "@vaneui/ui";
 import { Calendar, Ellipsis, Globe, Mail, MapPin, Plus } from "lucide-react";
-import { face } from "./_shared";
 
 // The customer's own logo; it takes the text color, so it follows light and dark
 function HalcyonMark() {
@@ -59,7 +58,7 @@ export function RecordHeader({ current = "/customers/halcyon-labs" }: { current?
                     </Row>
                   ))}
                   <Row xs>
-                    <Avatar xs src={face("Sofia Rossi")} name="Sofia Rossi" alt="" />
+                    <Avatar xs src="/images/avatars/sofia-rossi.svg" name="Sofia Rossi" alt="" />
                     <Text sm secondary>Owned by Sofia Rossi</Text>
                   </Row>
                 </Row>

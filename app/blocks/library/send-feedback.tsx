@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Avatar, Button, Checkbox, Col, Field, Label, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader,
   SegmentedControl, SegmentedControlItem, Text, Title } from "@vaneui/ui";
-import { face } from "./_shared";
 
 const moods = ["Bad", "Okay", "Good", "Great"];
 
@@ -16,7 +15,7 @@ export function SendFeedbackDialog({ open, onClose }: { open: boolean; onClose: 
     <Modal lg open={open} onClose={close}>
       {sent ? (
         <ModalBody itemsCenter>
-          <Avatar lg src={face("Noah Becker")} name="Noah Becker" alt="" />
+          <Avatar lg src="/images/avatars/noah-becker.svg" name="Noah Becker" alt="" />
           <Col xs noGap itemsCenter>
             <Title>Thanks, Ana</Title>
             <Text sm secondary wFull textCenter>

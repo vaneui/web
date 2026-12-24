@@ -1,7 +1,6 @@
 import { Avatar, Badge, Breadcrumb, BreadcrumbItem, Col, Container, IconButton, Img, PageTitle, Row, Section, Text } from "@vaneui/ui";
 import { Md } from "@vaneui/md";
 import { LinkIcon, Share } from "lucide-react";
-import { face } from "./_shared";
 
 
 // The post body is Markdown: @vaneui/md renders it with VaneUI components
@@ -68,7 +67,7 @@ export function Article() {
             </Col>
             <Row justifyBetween paddingY borderT borderB>
               <Row sm>
-                <Avatar src={face("Ana Diaz")} name="Ana Diaz" />
+                <Avatar src="/images/avatars/ana-diaz.svg" name="Ana Diaz" />
                 <Col noGap>
                   <Text sm fontMedium>Ana Diaz</Text>
                   <Text xs secondary>Revenue analyst, Dec 2, 2026</Text>

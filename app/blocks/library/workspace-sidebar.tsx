@@ -4,7 +4,7 @@ import {
 import {
   Building, ChartColumn, CircleQuestionMark, Ellipsis, Inbox, LogOut, MenuIcon, Plus, Search, Target, TrendingUp,
 } from "lucide-react";
-import { face, tint } from "./_shared";
+import { tint } from "./_shared";
 
 const spaces = [
   { href: "/w/growth", name: "Growth team" },
@@ -69,7 +69,7 @@ export function WorkspaceSidebar({ current = "/inbox", menuButton = true }: { cu
         </Col>
         <Col sm itemsCenter>
           <IconButton ghost secondary aria-label="Help"><CircleQuestionMark size={16} /></IconButton>
-          <Avatar sm src={face("Ana Diaz")} name="Ana Diaz" />
+          <Avatar sm src="/images/avatars/ana-diaz.svg" name="Ana Diaz" />
         </Col>
       </Col>
 

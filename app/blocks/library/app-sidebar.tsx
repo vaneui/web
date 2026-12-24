@@ -5,7 +5,7 @@ import {
   Blocks, Building, ChartColumn, ChevronsUpDown, CreditCard, Folder, House, LayoutDashboard, LifeBuoy, ListChecks, LogOut,
   ReceiptText, Search, Settings, Users,
 } from "lucide-react";
-import { Logo, face } from "./_shared";
+import { Logo } from "./_shared";
 
 export const nav = [
   { href: "/", label: "Home", icon: House },
@@ -68,7 +68,7 @@ export function AppSidebar({ current = "/dashboard", ...props }: { current?: str
         </Card>
         <Divider />
         <Row sm paddingX>
-          <Avatar sm src={face("Ana Diaz")} name="Ana Diaz" />
+          <Avatar sm src="/images/avatars/ana-diaz.svg" name="Ana Diaz" />
           <Col noGap flex1 minW0>
             <Text sm fontMedium truncate>Ana Diaz</Text>
             <Text xs tertiary truncate>ana@fieldnote.app</Text>

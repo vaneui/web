@@ -1,6 +1,6 @@
 import { Avatar, Button, Card, Chip, Col, Container, IconButton, Row, Section, Text, type SectionProps } from "@vaneui/ui";
 import { Bookmark, ChartColumn, Copy, RotateCw, ThumbsUp, Ticket } from "lucide-react";
-import { Logo, face } from "./_shared";
+import { Logo } from "./_shared";
 import { MrrByPlan } from "./mrr-by-plan";
 import { LostAccounts } from "./lost-accounts";
 
@@ -16,7 +16,7 @@ export function ChatThread(props: SectionProps) {
             <Card sm secondary className="max-w-lg">
               <Text>Why did MRR drop in November? Break it down by plan.</Text>
             </Card>
-            <Avatar sm src={face("Ana Diaz")} name="Ana Diaz" alt="" />
+            <Avatar sm src="/images/avatars/ana-diaz.svg" name="Ana Diaz" alt="" />
           </Row>
 
           {/* The answer: a short read, a chart, the accounts behind it and where it came from */}

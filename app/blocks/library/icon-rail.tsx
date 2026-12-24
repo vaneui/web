@@ -1,6 +1,6 @@
 import { Avatar, Col, IconButton, Tooltip, type ColProps } from "@vaneui/ui";
 import { Building, ChartColumn, CreditCard, RotateCcw, Settings, TrendingUp } from "lucide-react";
-import { Logo, face } from "./_shared";
+import { Logo } from "./_shared";
 
 export const railNav = [
   { href: "/revenue", label: "Revenue", icon: CreditCard },
@@ -30,7 +30,7 @@ export function IconRail({ current = "/retention", ...props }: { current?: strin
         <Tooltip content="Settings" placeRight>
           <IconButton href="/settings" ghost secondary aria-label="Settings"><Settings size={18} /></IconButton>
         </Tooltip>
-        <Avatar sm src={face("Ana Diaz")} name="Ana Diaz" />
+        <Avatar sm src="/images/avatars/ana-diaz.svg" name="Ana Diaz" />
       </Col>
     </Col>
   );
