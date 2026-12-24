@@ -4,4 +4,3 @@
 // Product shots of the shop's pieces: public-domain museum photographs (The Met, Cleveland Museum of Art)
 export const shot = (file: string) => `/images/blocks/store/${file}.jpg`;
 export const money = (n: number) => `$${n.toFixed(2)}`;
-

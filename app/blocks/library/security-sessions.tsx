@@ -11,7 +11,6 @@ const initial: Session[] = [
   { id: "s4", device: "laptop", name: "Edge on Windows", place: "Madrid, Spain", active: "Nov 21" },
 ];
 
-
 /** Account security: two-step sign-in status with backup codes, then every signed-in device with a sign-out button each */
 export function SecuritySessions(props: CardProps) {
   const [sessions, setSessions] = useState(initial);

@@ -1,7 +1,6 @@
 import { Button, Card, Col, Progress, Row, Text, Title, type CardProps } from "@vaneui/ui";
 import { GaugeIcon } from "lucide-react";
 
-
 /** A plan limit about to run out: how much is used, when it runs out at this pace, and the upgrade */
 export function UsageLimit({ used = 460200, limit = 500000, ...props }: { used?: number; limit?: number } & CardProps) {
   const pct = Math.round((used / limit) * 100);

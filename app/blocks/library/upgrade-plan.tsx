@@ -13,7 +13,6 @@ const credit = 64;
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
 type Cycle = keyof typeof prices;
 
-
 /** Upgrades the plan: what Scale adds, monthly or yearly, the prorated total and the card it is charged to */
 export function UpgradePlanDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [cycle, setCycle] = useState<Cycle>("monthly");

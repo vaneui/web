@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Breadcrumb, BreadcrumbItem, Button, Card, Col, Container, Link, List, ListItem, NavLink, PageTitle, Row, Section, Text, Title } from "@vaneui/ui";
 import { Download } from "lucide-react";
 
-
 const documents = [
   { href: "/legal/terms", label: "Terms of service" },
   { href: "/legal/privacy", label: "Privacy policy" },

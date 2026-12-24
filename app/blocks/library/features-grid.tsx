@@ -1,11 +1,11 @@
 import { Button, Col, Container, Grid3, Icon, Link, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
-import { Bell, ChartColumn, ChartPie, FileText, Grid3x3, TrendingUp } from "lucide-react";
+import { Bell, ChartPie, FileText, Grid3x3, LayoutDashboard, TrendingUp } from "lucide-react";
 
 const features = [
   {
     title: "Revenue dashboards",
     text: "MRR, ARR, churn and net retention, rebuilt from your billing data every hour.",
-    icon: ChartColumn,
+    icon: LayoutDashboard,
   },
   {
     title: "Churn alerts",

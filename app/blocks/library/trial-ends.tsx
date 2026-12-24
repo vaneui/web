@@ -7,7 +7,6 @@ const built = [
   { value: "9", label: "readers" },
 ];
 
-
 /** The end of a free trial: days left as a bar, what the team built so far, and the plan buttons */
 export function TrialEnds({ daysLeft = 3, ...props }: { daysLeft?: number } & CardProps) {
   const total = 14;

@@ -3,7 +3,6 @@ import { Button, Col, Field, Text } from "@vaneui/ui";
 import { Key, Mail } from "lucide-react";
 import { AuthFrame, AuthHead, BackToSignIn } from "./_auth";
 
-
 /** Forgot password: one email field, then a check-your-inbox view with the address and a resend button */
 export function ForgotPassword() {
   const [sentTo, setSentTo] = useState<string | null>(null);

@@ -2,7 +2,6 @@ import { useState, type CSSProperties } from "react";
 import { Button, Card, Col, Field, Grid2, Link, Row, Text, Title, type CardProps } from "@vaneui/ui";
 import { Send } from "lucide-react";
 
-
 /** A sales form: name, work email, company, revenue band and a message. Sending it shows a thank-you in its place. */
 export function ContactForm(props: CardProps) {
   const [sentTo, setSentTo] = useState("");

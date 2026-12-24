@@ -7,7 +7,6 @@ import { Heart, Minus, Plus, Sparkles, Star, Truck, Undo2 } from "lucide-react";
 const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
 const shot = (file: string) => `/images/blocks/store/${file}.jpg`;
 
-
 function Stars() {
   return (
     <Row xs noGap>

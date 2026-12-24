@@ -2,7 +2,6 @@ import { Badge, Button, Card, Col, Row, Text, Title, type CardProps } from "@van
 import { Check, Lock } from "lucide-react";
 import { ACCENT, tint } from "./_shared";
 
-
 // A picture of the forecast: the measured line, then a dashed likely line inside a band that widens
 function ForecastPreview() {
   return (

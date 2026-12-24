@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Badge, Card, Chip, Col, Container, Link, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
 import { ArrowRight, MapPin } from "lucide-react";
 
-
 const roles = [
   { team: "Engineering", title: "Senior backend engineer, billing sync", place: "Lisbon or remote in the EU", type: "Full time", pay: "€75k to €95k", isNew: true },
   { team: "Engineering", title: "Frontend engineer, charts", place: "Porto or remote in the EU", type: "Full time", pay: "€60k to €80k" },

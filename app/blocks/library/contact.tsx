@@ -2,7 +2,6 @@ import { Col, Container, Divider, Link, Row, Section, SectionTitle, Text, Title 
 import { Clock, LifeBuoy, Mail, MapPin, Newspaper } from "lucide-react";
 import { ContactForm } from "./contact-form";
 
-
 const channels = [
   { icon: Mail, title: "Sales", text: "Plans, trials, invoices and custom contracts.", email: "sales@fieldnote.app" },
   { icon: LifeBuoy, title: "Support", text: "Within 4 hours on Scale, within a working day on the other plans.", email: "help@fieldnote.app" },

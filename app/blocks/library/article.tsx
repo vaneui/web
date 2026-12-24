@@ -2,7 +2,6 @@ import { Avatar, Badge, Breadcrumb, BreadcrumbItem, Col, Container, IconButton, 
 import { Md } from "@vaneui/md";
 import { LinkIcon, Share } from "lucide-react";
 
-
 // The post body is Markdown: @vaneui/md renders it with VaneUI components
 const body = `
 In a slow year, the companies that grew did not sign more customers than the rest. They kept more of the ones they had,

@@ -23,7 +23,6 @@ const look: Record<Kind, { label: string; tone: { success?: boolean; info?: bool
   access: { label: "Access", tone: { warning: true } },
 };
 
-
 /** A workspace audit log: filters and export over a table of who did what, to what, when and from where, with pages */
 export function AuditLog(props: CardProps) {
   return (

@@ -4,7 +4,6 @@ import { Logo } from "./_shared";
 import { MrrByPlan } from "./mrr-by-plan";
 import { LostAccounts } from "./lost-accounts";
 
-
 /** A question and the assistant's answer: a short read, a chart, the accounts behind it, sources and what to ask next */
 export function ChatThread(props: SectionProps) {
   return (

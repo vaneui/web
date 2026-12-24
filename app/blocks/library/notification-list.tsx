@@ -1,10 +1,10 @@
 import { Avatar, Card, Col, Row, Text } from "@vaneui/ui";
-import { FileText, TrendingUp, TriangleExclamationPoint } from "lucide-react";
+import { CreditCardX, FileText, TrendingUp } from "lucide-react";
 import { ACCENT, face } from "./_shared";
 
 const inbox = [
   { who: "Maya Okafor", text: "commented on Q4 churn review", quote: "Can we split this by plan before Friday's board call?", time: "12 min", unread: true },
-  { who: "Payment failed", icon: TriangleExclamationPoint, tone: "danger", text: "Orbital Freight, $1,900 of MRR at risk", time: "1 h", unread: true },
+  { who: "Payment failed", icon: CreditCardX, tone: "danger", text: "Orbital Freight, $1,900 of MRR at risk", time: "1 h", unread: true },
   { who: "Kenji Sato", text: "shared Board pack, December with you", time: "3 h" },
   { who: "Upgrade", icon: TrendingUp, tone: "success", text: "Brightwave moved to Business, +$700 MRR", time: "Yesterday" },
   { who: "Weekly summary", icon: FileText, tone: "accent", text: "is ready: MRR up 3.0%, churn down 0.4 pts", time: "Mon" },

@@ -5,7 +5,6 @@ import { money, shot } from "./_store";
 import { FREE_SHIPPING, FreeShipping } from "./free-shipping";
 import { CartSummary } from "./cart-summary";
 
-
 const initialItems = [
   { id: "mug", name: "Morning mug", options: "Terracotta, 350 ml", img: "mug-terracotta", price: 34, qty: 2, stock: "In stock" },
   { id: "bowl", name: "Ramen bowl", options: "Tenmoku, 1 l", img: "bowl-tenmoku", price: 42, qty: 1, stock: "In stock" },

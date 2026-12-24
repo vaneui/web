@@ -8,7 +8,6 @@ const mrr = MONTHS.map((month, i) => ({ month, mrr: MRR[i] }));
 
 const perks = ["14-day trial", "No credit card", "Set up in 10 minutes"];
 
-
 /** The product picture, made of real components: a revenue card with an alert and a retention card over its corners */
 function ProductCollage() {
   return (

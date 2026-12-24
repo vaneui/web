@@ -4,7 +4,6 @@ import { Logo } from "./_shared";
 import { ChatThread } from "./chat-thread";
 import { PromptBox } from "./prompt-box";
 
-
 export function AiChat() {
   return (
     <Col noGap minHDvh>

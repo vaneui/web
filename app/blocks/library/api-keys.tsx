@@ -11,7 +11,6 @@ const initial: ApiKey[] = [
   { id: "k4", name: "Old staging key", prefix: "fn_test_1b07", scope: "Read", created: "Mar 3, 2026", used: "Never", stale: true },
 ];
 
-
 /** API keys in a settings card: name, masked key, access and last use per key, a menu to roll or revoke, and a new key shown once */
 export function ApiKeys(props: CardProps) {
   const [keys, setKeys] = useState(initial);

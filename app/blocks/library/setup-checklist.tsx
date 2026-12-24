@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Badge, Button, Card, Checkbox, Col, IconButton, Label, Progress, Row, Text, Title, type CardProps } from "@vaneui/ui";
 import { ArrowRight, X } from "lucide-react";
 
-
 const tasks = [
   { id: "stripe", title: "Connect Stripe", minutes: 2, action: "Connect Stripe", href: "/integrations/stripe",
     text: "Import subscriptions, invoices and refunds. Fieldnote reads your history back to the first invoice." },

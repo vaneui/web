@@ -5,7 +5,6 @@ import { CreditCard, Lock } from "lucide-react";
 import { money } from "./_store";
 import { GIFT_WRAP, OrderReview, SUBTOTAL } from "./order-review";
 
-
 /** The shop's mark: a small pot and the name */
 function StoreLogo() {
   return (

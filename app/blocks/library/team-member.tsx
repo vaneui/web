@@ -2,7 +2,6 @@ import { Avatar, Card, Col, Divider, IconButton, Row, Text, Title, type CardProp
 import { Mail, User } from "lucide-react";
 import { face } from "./_shared";
 
-
 export type Member = { name: string; role: string; bio: string; city: string; email: string };
 
 export const team: Member[] = [

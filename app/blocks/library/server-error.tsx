@@ -3,7 +3,6 @@ import { Badge, Button, Card, Code, Col, Link, PageTitle, Row, Section, Spinner,
 import { Copy, RotateCw } from "lucide-react";
 import { Logo } from "./_shared";
 
-
 const errorId = "7f3c-91ab-2e04";
 
 const services = [

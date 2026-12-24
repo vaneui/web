@@ -3,7 +3,6 @@ import { File } from "lucide-react";
 import { ReplyBox } from "./reply-box";
 import { face } from "./_shared";
 
-
 type Message =
   | { kind: "customer" | "team"; who: string; time: string; text: string; file?: string }
   | { kind: "note"; who: string; time: string; text: string }

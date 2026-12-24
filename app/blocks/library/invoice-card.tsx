@@ -9,7 +9,6 @@ const lines = [
 ];
 const usd = (n: number) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-
 /** One invoice: who sent it and to whom, line items, tax and total, its status and the actions */
 export function InvoiceCard(props: CardProps) {
   const subtotal = lines.reduce((s, l) => s + l.amount, 0);

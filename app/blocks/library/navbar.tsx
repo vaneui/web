@@ -1,10 +1,9 @@
 import { Button, Col, Container, Divider, IconButton, Kbd, Link, Menu, MenuItem, MenuLabel, NavLink, Row, Section, Text } from "@vaneui/ui";
-import { Bell, ChartColumn, ChevronDown, FileText, MenuIcon, Search, TrendingUp } from "lucide-react";
+import { Bell, ChevronDown, FileText, LayoutDashboard, MenuIcon, Search, TrendingUp } from "lucide-react";
 import { Logo } from "./_shared";
 
-
 const product = [
-  { href: "/product/dashboards", title: "Dashboards", text: "MRR, churn and retention, updated every hour", icon: ChartColumn },
+  { href: "/product/dashboards", title: "Dashboards", text: "MRR, churn and retention, updated every hour", icon: LayoutDashboard },
   { href: "/product/alerts", title: "Churn alerts", text: "A message when an account starts to slip", icon: Bell },
   { href: "/product/forecasts", title: "Forecasts", text: "Next quarter's revenue from today's data", icon: TrendingUp },
   { href: "/product/reports", title: "Board reports", text: "The monthly numbers, ready to send", icon: FileText },

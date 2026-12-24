@@ -5,7 +5,6 @@ import { Logo } from "./_shared";
 import { prompts, StarterPrompt } from "./starter-prompt";
 import { WhatMoved } from "./what-moved";
 
-
 const sources = ["Stripe", "Support tickets", "CRM notes"];
 
 const recent = [

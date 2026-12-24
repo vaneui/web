@@ -1,7 +1,6 @@
 import { Badge, Button, Col, Container, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
 import { Rss } from "lucide-react";
 
-
 type Kind = "New" | "Improved" | "Fixed";
 const look: Record<Kind, { accent?: boolean; success?: boolean; secondary?: boolean }> = {
   New: { accent: true }, Improved: { success: true }, Fixed: { secondary: true },

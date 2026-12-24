@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Card, Chip, IconButton, Kbd, Row, Text, Textarea, type CardProps } from "@vaneui/ui";
 import { ArrowUp, Paperclip, Ticket } from "lucide-react";
 
-
 /** A chat prompt box: a field that grows with its text, attach, a source toggle and Send */
 export function PromptBox(props: CardProps) {
   const [tickets, setTickets] = useState(true);

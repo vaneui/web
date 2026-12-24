@@ -2,7 +2,6 @@ import { Avatar, Badge, Button, Card, Col, Grid3, Row, Text, Title, type CardPro
 import { Clock, MapPin } from "lucide-react";
 import { SURFACE, tint } from "./_shared";
 
-
 /** The banner of the profile card: a soft wash of the accent with a rising line */
 function Cover() {
   return (
