@@ -18732,7 +18732,7 @@ In a browser with relative colors, most pressable parts take only the hue and di
 
 - In the light scheme, an outline `Button`, `IconButton`, `Badge` or `Chip` in the accent or a status appearance rests on the hover token.
 - An outline `Mark` paints the pressed token under primary text, in both schemes.
-- A filled `NavLink` or `MenuItem` that is not current, selected or open paints the filled hover token under the pointer, and the filled pressed token or the fill itself when pressed.
+- A filled `NavLink` or `MenuItem` that is not current, selected or open paints the filled hover token under the pointer, and the filled pressed token or the fill itself when pressed. On a filled `Card`, `Section` or `Alert` it paints the fill's own steps instead.
 - A browser without relative colors paints the hover token under the pointer and the pressed token when pressed. There the light outline controls of the first item hover on the pressed token and, pressed, paint it mixed with 6% of their text color.
 
 So keep every hover and pressed token at 4.5:1 against the text on it, and measure the light pressed token of the accent and status appearances on that 6% mix, which is darker than the token alone.
