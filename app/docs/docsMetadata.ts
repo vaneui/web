@@ -109,13 +109,6 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         mdPath: 'color.md',
       },
       {
-        slug: 'color-tokens',
-        name: 'Color Tokens',
-        seoTitle: 'Color Tokens and CSS Variables for React UI | VaneUI',
-        description: 'The VaneUI color tokens in code: the CSS variables behind each role, role tokens for your own elements, seeds, light and dark pairs and contrast.',
-        mdPath: 'color-tokens.md',
-      },
-      {
         slug: 'typography',
         name: 'Typography',
         seoTitle: 'Type Scale and Font Weights for React UI | VaneUI',
@@ -163,6 +156,13 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         seoTitle: 'UX Writing for UI Text: Buttons, Labels, Errors | VaneUI',
         description: 'UX writing rules for interface text built with VaneUI: sentence case, verbs on buttons, labels and help text, error messages, empty states and links.',
         mdPath: 'writing-ui-text.md',
+      },
+      {
+        slug: 'design-tokens',
+        name: 'Design Tokens',
+        seoTitle: 'Design Tokens and CSS Variables for React UI | VaneUI',
+        description: 'The VaneUI design tokens in code: the CSS variables behind color, type, spacing, shape, elevation and motion, and how to change them.',
+        mdPath: 'design-tokens.md',
       },
     ]
   },

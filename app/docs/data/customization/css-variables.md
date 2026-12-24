@@ -1,4 +1,4 @@
-VaneUI components use a three-tier CSS variable system. Override these variables to change colors globally or for any subtree (the roles behind them are described on the [Color Tokens](/docs/foundations/color-tokens) page). This page explains the variable architecture and how to customize it.
+VaneUI components use a three-tier CSS variable system. Override these variables to change colors globally or for any subtree (the roles behind them are described on the [Design Tokens](/docs/foundations/design-tokens#color) page). This page explains the variable architecture and how to customize it.
 
 ## Three-tier variable system
 
