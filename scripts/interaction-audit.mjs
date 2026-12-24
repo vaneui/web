@@ -28,7 +28,12 @@
  *   a click, says so (aria-expanded), keeps focus, stays on the screen while the code is, and reads
  *   at 4.5:1; opening does not move the first line, and closing leaves the reader at the code. Copy
  *   takes the whole file either way, a search in the browser opens the collapsed lines, and the page
- *   never scrolls sideways while the code box does;
+ *   never scrolls sideways while the code box does. Printed, collapsed or open (also until the page's
+ *   scripts run), it gives paper what a page without JavaScript shows: every line once and none faded
+ *   out, no button and no empty bar where the button was; after printing the screen is as it was.
+ *   Shorter code is only printed, at 1280px. What the check does not see on paper: a line longer than
+ *   the sheet is wide, which ends at its edge, and the site's sticky header, which lies over a few
+ *   lines when the page is printed from further down;
  * - no-js: with JavaScript off, a block page's preview is not a visible, loaded frame, or its long
  *   code does not show every line, or shows the button or the fade that would do nothing there.
  *
@@ -613,8 +618,8 @@ const REACTS_WITHIN = 4_000;
 const TOGGLE_NAME = /^show (all\b.*\blines|less)$/i;
 
 /**
- * Runs in the page: the code of a block page and the button that opens it, as they are right now.
- * null on a page without a code sample.
+ * Runs in the page: the code of a block page and the button that opens it, as they are right now, on
+ * the screen or, with the print styles on, on paper. null on a page without a code sample.
  */
 function codeState() {
   const collapsedLines = 20; // COLLAPSED_LINES, which the page does not have
@@ -642,8 +647,13 @@ function codeState() {
   const onScreen = read.filter((i) => rects[i].height >= 1 && rects[i].top >= top - 1 && rects[i].bottom <= innerHeight + 1);
 
   const nameOf = (el) => (el.getAttribute('aria-label') ?? el.textContent).trim().replace(/\s+/g, ' ');
-  const button = [...document.querySelectorAll('main button, main [role=button]')]
-    .find((el) => /^show (all\b.*\blines|less)$/i.test(nameOf(el)) && el.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
+  const isDrawn = (el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+  const buttons = [...document.querySelectorAll('main button, main [role=button]')].filter((el) => /^show (all\b.*\blines|less)$/i.test(nameOf(el)));
+  const button = buttons.find(isDrawn);
+  // The biggest box that holds the button and nothing else. It lies over the code while that is open,
+  // so it must not stay behind where the button is not drawn.
+  let bar = button ?? buttons[0];
+  while (bar && bar.parentElement.textContent.trim() === bar.textContent.trim()) bar = bar.parentElement;
   let toggle = null;
   if (button) {
     const r = button.getBoundingClientRect();
@@ -665,6 +675,9 @@ function codeState() {
   return {
     text: lines.map((line) => line.textContent.replace(/\n$/, '')),
     total: lines.length, read, cut, toggle,
+    // Lines of code drawn outside the code box: a copy of the file, since a block page has one sample
+    elsewhere: [...document.querySelectorAll('main .token-line')].filter((line) => !code.contains(line) && isDrawn(line)).length,
+    bar: bar && isDrawn(bar) ? Math.round(bar.getBoundingClientRect().height) : 0,
     firstTop: rects[0]?.top ?? 0,
     codeOnScreen: onScreen.length > 0,
     sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -756,6 +769,41 @@ async function fadedLines(page, scratch, numbers) {
   return faded;
 }
 
+/**
+ * Prints the page as it is and returns what is wrong with its code on paper. As in a browser's own
+ * print, beforeprint fires while the page still has its screen styles and afterprint once it has
+ * them back. The page takes its print styles, but no PDF is made: `page.pdf()` runs in headless
+ * Chromium only, and the text of a PDF takes a parser of its own to read. What a PDF would add is the
+ * page breaks. Chromium can cut a line off at one (the print classes of the frame in CodeBlock.tsx keep
+ * it whole), and this check does not see that.
+ */
+async function printedCode(page, scratch) {
+  const y = await page.evaluate(() => {
+    dispatchEvent(new Event('beforeprint'));
+    return scrollY;
+  });
+  await page.emulateMedia({ media: 'print' });
+  await settle(page);
+  const paper = await page.evaluate(codeState);
+  const issues = [];
+  const shown = paper.read.length - paper.cut + paper.elsewhere;
+  if (shown !== paper.total) issues.push(`paper gets ${shown} lines of code, not the ${paper.total} of the file once each`);
+  if (paper.toggle) issues.push(`"${paper.toggle.name}" is on paper, where nobody can press it`);
+  else if (paper.bar) issues.push(`the empty bar of the button is on paper, ${paper.bar}px tall`);
+  // The last line that is always there and the last of all: a fade lies over the end of either part
+  const ends = [Math.min(COLLAPSED_LINES, paper.total), paper.total].filter((line, i, all) => paper.read.includes(line - 1) && all.indexOf(line) === i);
+  if (!paper.cut) for (const line of await fadedLines(page, scratch, ends)) issues.push(`line ${line} is faded out on paper`);
+  await page.emulateMedia({ media: null });
+  await settle(page);
+  // A browser's own print does not scroll the page; the pictures above did
+  await page.evaluate((top) => {
+    scrollTo({ top, behavior: 'instant' });
+    dispatchEvent(new Event('afterprint'));
+  }, y);
+  await settle(page);
+  return issues;
+}
+
 /** The contrast of the toggle's label with what is painted behind it */
 async function toggleContrast(page, scratch) {
   await page.mouse.move(0, 0);
@@ -776,9 +824,10 @@ async function toggleContrast(page, scratch) {
 }
 
 /**
- * The code box of a block page whose code is long: how it starts, and opening and closing it. The
- * layout pass opens the block's preview in place of this page, so this is where the code box is
- * seen on a phone and in dark. A page whose code is short has no toggle and is skipped.
+ * The code box of a block page whose code is long: how it starts, opening and closing it, and what
+ * paper gets of it. The layout pass opens the block's preview in place of this page, so this is where
+ * the code box is seen on a phone and in dark. A page whose code is short has no toggle: it is only
+ * printed.
  */
 export async function longCode(browser, base, path) {
   if (!isBlockPage(path)) return [];
@@ -793,6 +842,7 @@ export async function longCode(browser, base, path) {
     let found = [];
     if (!start) found = ['the block page shows no code'];
     else if (long) found = await exerciseLongCode(page, scratch, start);
+    else found = (await printedCode(page, scratch)).map((issue) => `printed, ${issue}`);
     await page.context().close();
     issues.push(...[...found, ...problems].map((issue) => `${width}px${theme === 'dark' ? ' dark' : ''}: code: ${issue}`));
     collapses = long && Boolean(start.toggle);
@@ -806,6 +856,8 @@ export async function longCode(browser, base, path) {
     const early = await page.evaluate(codeState);
     const shown = early ? early.read.length - early.cut : 0;
     if (shown !== COLLAPSED_LINES) issues.push(`1280px: code: until the page's scripts run, ${shown} of ${early?.total ?? 0} lines show, not the first ${COLLAPSED_LINES}`);
+    // A script that failed to load must not cost the reader the printed file either
+    if (early) for (const issue of await printedCode(page, scratch)) issues.push(`1280px: code: printed before the page's scripts run, ${issue}`);
     await page.context().close();
   }
   await scratch.context().close();
@@ -924,6 +976,19 @@ async function exerciseLongCode(page, scratch, start) {
     if (ratio < MIN_TEXT_CONTRAST) report(when, `the button's label has a contrast of ${ratio.toFixed(2)}:1`);
   };
 
+  /** Prints the code as it is; false when the screen is not as it was after that. Focus is left out: a
+   *  button that the print styles hide loses it here, but keeps it in a print of the browser's own. */
+  const print = async (open) => {
+    const how = open ? 'open' : 'collapsed';
+    const before = await state();
+    for (const issue of await printedCode(page, scratch)) report(`printed ${how}`, issue);
+    const now = await state();
+    checkState(now, open, `after printing it ${how}`);
+    const moved = Math.round(now.firstTop - before.firstTop);
+    if (moved) report(`after printing it ${how}`, `the first line is ${moved}px from where it was`);
+    return !moved && now.read.length === before.read.length && now.toggle?.name === before.toggle?.name;
+  };
+
   /** Ctrl+F and a link to a text on the page both use the browser's own search, which a text
    *  fragment runs without a find bar. The word it looks for is one that only a hidden line has. */
   const checkSearch = async () => {
@@ -973,7 +1038,7 @@ async function exerciseLongCode(page, scratch, start) {
 
     // Open it, read on to the middle and close it there; then from its last line; then right away
     await scrollToLine(page, COLLAPSED_LINES);
-    let works = await press('Enter', true);
+    let works = await print(false) && await press('Enter', true);
     if (works) {
       await checkCopy('open');
       await checkSideways('open');
@@ -981,7 +1046,8 @@ async function exerciseLongCode(page, scratch, start) {
       for (const line of await fadedLines(page, scratch, [COLLAPSED_LINES, total])) report('open', `line ${line} is faded out`);
       const middle = Math.round(total / 2);
       await scrollToLine(page, middle);
-      if ((await state()).toggle?.onScreen) works = await press('Space', false, ` at line ${middle}`);
+      if (!(await print(true))) works = false;
+      else if ((await state()).toggle?.onScreen) works = await press('Space', false, ` at line ${middle}`);
       else {
         report('open', `the button is not on the screen at line ${middle}, so closing it takes a scroll to the end`);
         works = false;

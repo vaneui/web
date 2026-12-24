@@ -1,7 +1,7 @@
 // The code check of the interaction audit (scripts/interaction-audit.mjs) in a real Chromium, on
 // small block pages served here, so it runs without a build of the site: a page whose long code
-// opens and closes as a reader needs passes, and each way it can go wrong is reported. The page
-// below is written without the site's markup or classes, so the check cannot lean on either: it
+// opens, closes and prints as a reader needs passes, and each way it can go wrong is reported. The
+// page below is written without the site's markup or classes, so the check cannot lean on either: it
 // shares only `.token-line`, the class the highlighter gives a line of code. Needs Chromium
 // (./chromium.mjs): skipped without one, except in CI.
 import { after, before, describe, test } from 'node:test';
@@ -21,8 +21,8 @@ const codeLines = (count) => Array.from({ length: count }, (_, i) => {
 
 const drawn = (lines) => lines.map((line) => `<div class="token-line"><span>${line || '\n'}</span></div>`).join('');
 
-// Collapsed by the stylesheet until the script has run, open without JavaScript. The code is dark in
-// both schemes, as on the site; the bar with the button follows the scheme.
+// Collapsed by the stylesheet until the script has run, open without JavaScript and on paper. The
+// code is dark in both schemes, as on the site; the bar with the button follows the scheme.
 const CSS = `
   body { margin: 0; font: 16px/1.5 sans-serif; background: #fff; color: #111; }
   header { position: sticky; top: 0; z-index: 2; height: 56px; background: #eee; }
@@ -47,6 +47,11 @@ const WITHOUT_JS = `
     .bar { display: none; }
     .frame:not([data-open=true]) pre { mask-image: none; }
   }`;
+// `!important`: the script sets the display of the hidden lines on the element itself
+const ALL_ON_PAPER = '.rest { display: block !important; content-visibility: visible !important; }';
+const NO_BAR_ON_PAPER = '.bar { display: none; }';
+const NO_FADE_ON_PAPER = '.frame:not([data-open=true]) pre { mask-image: none; }';
+const ON_PAPER = [ALL_ON_PAPER, NO_BAR_ON_PAPER, NO_FADE_ON_PAPER];
 
 // Served as a file, so the check can hold it back as it holds back the site's. `wrong` names what
 // this page does wrong.
@@ -56,7 +61,7 @@ const SCRIPT = `(() => {
   const wrong = window.WRONG;
   const rest = document.querySelector('.rest');
   const toggle = document.querySelector('.bar button');
-  const lines = () => [...document.querySelectorAll('.token-line')];
+  const lines = () => [...document.querySelectorAll('.frame .token-line')];
   let open = false;
   const show = (next) => {
     open = next;
@@ -98,11 +103,13 @@ const SCRIPT = `(() => {
  * @param {string} [options.wrong] what the script does wrong (SCRIPT)
  * @param {string} [options.css] rules after the page's own
  * @param {boolean} [options.withoutJs] whether the stylesheet opens the code without JavaScript
+ * @param {string[]} [options.onPaper] the print rules, which open the code on paper unless given
  * @param {boolean} [options.toggle] whether the code has the button (and is collapsed)
  * @param {boolean} [options.barInside] the button's bar inside the box that scrolls sideways
  * @param {string} [options.inline] an inline script
+ * @param {string} [options.after] markup after the code box
  */
-const blockPage = ({ count = 120, wrong = '', css = '', withoutJs = true, toggle = true, barInside = false, inline = '' } = {}) => {
+const blockPage = ({ count = 120, wrong = '', css = '', withoutJs = true, onPaper = ON_PAPER, toggle = true, barInside = false, inline = '', after = '' } = {}) => {
   const lines = codeLines(count);
   const bar = toggle ? `<div class="bar"><button type="button" aria-expanded="false" aria-controls="rest">Show all ${wrong === 'miscounts' ? 100 : count} lines</button></div>` : '';
   const code = toggle ? `${drawn(lines.slice(0, 20))}<div class="rest" id="rest">${drawn(lines.slice(20))}</div>` : drawn(lines);
@@ -113,7 +120,8 @@ const blockPage = ({ count = 120, wrong = '', css = '', withoutJs = true, toggle
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Code check</title>
 <link rel="icon" href="data:,">
-<style>${CSS}${toggle ? '' : '.frame:not([data-open=true]) pre { mask-image: none; }'}${withoutJs ? WITHOUT_JS : ''}${css}</style>
+<style>${CSS}${toggle ? '' : '.frame:not([data-open=true]) pre { mask-image: none; }'}${withoutJs ? WITHOUT_JS : ''}
+  @media print { ${onPaper.join(' ')} }${css}</style>
 </head>
 <body>
 <header><a href="/">Home</a></header>
@@ -123,7 +131,7 @@ const blockPage = ({ count = 120, wrong = '', css = '', withoutJs = true, toggle
 <button type="button" class="copy">Copy</button> <span role="status"></span>
 <div class="sideways"><pre tabindex="0"><code>${code}</code></pre>${barInside ? bar : ''}</div>
 ${barInside ? '' : bar}
-</div>
+</div>${after}
 <div class="tall"><a href="#next">Next block</a></div>
 </main>
 <footer><a href="#end">Footer</a></footer>
@@ -210,7 +218,11 @@ const WRONG = [
     name: 'lines that are only cut off, so a screen reader reads all of them',
     path: '/blocks/clipped',
     page: { css: '.rest { display: block !important; content-visibility: visible !important; } .frame:not([data-open=true]) .sideways { max-height: 420px; overflow-y: hidden; }' },
-    issues: everyWidth(/at the start, 2\d lines show and a screen reader reads 120, not the first 20 of 120/),
+    issues: [
+      ...everyWidth(/at the start, 2\d lines show and a screen reader reads 120, not the first 20 of 120/),
+      // cut off on paper as well
+      "1280px: code: printed before the page's scripts run, paper gets 20 lines of code, not the 120 of the file once each",
+    ],
   },
   {
     name: 'hidden lines that leave a hole as tall as they are',
@@ -257,7 +269,7 @@ const WRONG = [
     name: 'a fade that stays over the open code',
     path: '/blocks/stays-faded',
     page: { css: '.frame[data-open=true] pre { mask-image: linear-gradient(to top, transparent, black 80px); }' },
-    issues: everyWidth('open, line 120 is faded out'),
+    issues: everyWidth('open, line 120 is faded out', 'printed open, line 120 is faded out on paper'),
   },
   {
     name: 'a label that cannot be read in dark',
@@ -314,13 +326,106 @@ const WRONG_WITHOUT_JS = [
   },
 ];
 
+/** The issue in each state the check prints from; until the page's scripts run, at 1280px only */
+const COLLAPSED = 'printed collapsed';
+const OPEN = 'printed open';
+const EARLY = "1280px: code: printed before the page's scripts run";
+
+/** What goes wrong on paper while the page works on the screen, as in WRONG */
+const WRONG_ON_PAPER = [
+  {
+    name: 'code that prints as it is on the screen, collapsed or with a button over it',
+    path: '/blocks/prints-the-screen',
+    page: { onPaper: [] },
+    issues: [
+      ...everyWidth(
+        `${COLLAPSED}, paper gets 20 lines of code, not the 120 of the file once each`,
+        `${COLLAPSED}, "Show all 120 lines" is on paper, where nobody can press it`,
+        `${COLLAPSED}, line 20 is faded out on paper`,
+        `${OPEN}, "Show less" is on paper, where nobody can press it`,
+      ),
+      `${EARLY}, paper gets 20 lines of code, not the 120 of the file once each`,
+      `${EARLY}, "Show all 120 lines" is on paper, where nobody can press it`,
+      `${EARLY}, line 20 is faded out on paper`,
+    ],
+  },
+  {
+    name: 'a button that is left out only while the code is collapsed',
+    path: '/blocks/prints-show-less',
+    page: { onPaper: [ALL_ON_PAPER, NO_FADE_ON_PAPER, '.frame:not([data-open=true]) .bar { display: none; }'] },
+    issues: everyWidth(`${OPEN}, "Show less" is on paper, where nobody can press it`),
+  },
+  {
+    name: 'an empty bar over the code where the button was',
+    path: '/blocks/prints-empty-bar',
+    page: { onPaper: [ALL_ON_PAPER, NO_FADE_ON_PAPER, '.bar button { visibility: hidden; }'] },
+    issues: [
+      ...everyWidth(new RegExp(`${COLLAPSED}, the empty bar of the button is on paper, \\d\\dpx tall`)),
+      new RegExp(`^${EARLY}, the empty bar of the button is on paper, \\d\\dpx tall$`),
+    ],
+  },
+  {
+    name: 'a fade in the middle of the printed file',
+    path: '/blocks/prints-the-fade',
+    page: { onPaper: [ALL_ON_PAPER, NO_BAR_ON_PAPER, NO_FADE_ON_PAPER, '.frame:not([data-open=true]) .token-line:nth-child(20) { mask-image: linear-gradient(to top, transparent, black); }'] },
+    issues: [...everyWidth(`${COLLAPSED}, line 20 is faded out on paper`), `${EARLY}, line 20 is faded out on paper`],
+  },
+  {
+    name: 'hidden lines that get their room on paper and stay blank',
+    path: '/blocks/prints-blank',
+    // hidden="until-found" is content-visibility: hidden, which `display` does not undo
+    page: { onPaper: ['.rest { display: block; }', NO_BAR_ON_PAPER, NO_FADE_ON_PAPER], css: '@media print { .rest[hidden] { min-height: 2000px; } }' },
+    issues: everyWidth(`${COLLAPSED}, paper gets 20 lines of code, not the 120 of the file once each`),
+  },
+  {
+    name: 'hidden lines that print only once the script has run',
+    path: '/blocks/prints-late',
+    page: { onPaper: ['.rest { content-visibility: visible !important; }', NO_BAR_ON_PAPER, NO_FADE_ON_PAPER] },
+    issues: [`${EARLY}, paper gets 20 lines of code, not the 120 of the file once each`],
+  },
+  {
+    name: 'code cut off at the height of a screen',
+    path: '/blocks/prints-one-screen',
+    page: { css: '@media print { .sideways { max-height: 616px; overflow-y: hidden; } }' },
+    issues: [
+      ...everyWidth(`${COLLAPSED}, paper gets 30 lines of code, not the 120 of the file once each`),
+      `${EARLY}, paper gets 30 lines of code, not the 120 of the file once each`,
+    ],
+  },
+  {
+    name: 'a copy of the file for paper next to the code itself',
+    path: '/blocks/prints-twice',
+    page: { css: '.copy-for-paper { display: none; } @media print { .copy-for-paper { display: block; } }', after: `<div class="copy-for-paper">${drawn(codeLines(120))}</div>` },
+    issues: [
+      ...everyWidth(`${COLLAPSED}, paper gets 240 lines of code, not the 120 of the file once each`),
+      `${EARLY}, paper gets 240 lines of code, not the 120 of the file once each`,
+    ],
+  },
+  {
+    name: 'code that opens to be printed and stays open',
+    path: '/blocks/stays-open',
+    page: { inline: 'addEventListener("beforeprint", () => { const b = document.querySelector(".bar button"); if (b.getAttribute("aria-expanded") === "false") b.click(); });' },
+    issues: everyWidth(
+      'after printing it collapsed, 120 lines show and a screen reader reads 120, not the first 20 of 120',
+      'after printing it collapsed, the button says "Show less", not "Show all 120 lines"',
+      "after printing it collapsed, the button's aria-expanded is true",
+    ),
+  },
+  {
+    name: 'short code cut off on paper',
+    path: '/blocks/prints-short-code',
+    page: { count: 30, toggle: false, css: '@media print { .sideways { max-height: 216px; overflow-y: hidden; } }' },
+    issues: ['1280px: code: printed, paper gets 10 lines of code, not the 30 of the file once each'],
+  },
+];
+
 const PAGES = {
   '/preview': '<!doctype html><html lang="en"><title>Preview</title><div data-block-root>A block</div></html>',
   '/blocks/right': blockPage(),
   '/blocks/just-long': blockPage({ count: 41 }),
   '/blocks/wrong-twice': blockPage({ wrong: 'miscounts', withoutJs: false, css: '@media (scripting: none) { .bar { display: none; } .frame:not([data-open=true]) pre { mask-image: none; } }' }),
   '/blocks/short': blockPage({ count: 40, toggle: false }),
-  ...Object.fromEntries([...WRONG, ...WRONG_WITHOUT_JS].map(({ path, page }) => [path, blockPage(page)])),
+  ...Object.fromEntries([...WRONG, ...WRONG_ON_PAPER, ...WRONG_WITHOUT_JS].map(({ path, page }) => [path, blockPage(page)])),
 };
 
 let server;
@@ -352,7 +457,7 @@ function assertIssues(issues, expected) {
   issues.forEach((issue, i) => (expected[i] instanceof RegExp ? assert.match(issue, expected[i]) : assert.equal(issue, expected[i])));
 }
 
-test('long code that opens and closes as a reader needs passes every check of the audit', { timeout: 180_000 }, async (t) => {
+test('long code that opens, closes and prints as a reader needs passes every check of the audit', { timeout: 180_000 }, async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
   assert.deepEqual(await auditInteractions(browser, base, '/blocks/right'), []);
 });
@@ -365,7 +470,7 @@ test('the audit runs both checks, with and without JavaScript', { timeout: 180_0
   ]);
 });
 
-test('41 lines, one more than stays open, pass; 40 lines have no toggle and are skipped', { timeout: 60_000 }, async (t) => {
+test('41 lines, one more than stays open, pass; 40 lines have no toggle and are only printed', { timeout: 60_000 }, async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
   assert.deepEqual(await longCode(browser, base, '/blocks/just-long'), []);
   assert.deepEqual(await longCode(browser, base, '/blocks/short'), []);
@@ -374,6 +479,15 @@ test('41 lines, one more than stays open, pass; 40 lines have no toggle and are 
 
 describe('a page is reported for', { concurrency: 4 }, () => {
   for (const { name, path, issues } of WRONG) {
+    test(name, { timeout: 120_000 }, async (t) => {
+      if (skipWithoutChromium(t, unavailable)) return;
+      assertIssues(await longCode(browser, base, path), issues);
+    });
+  }
+});
+
+describe('on paper a page is reported for', { concurrency: 4 }, () => {
+  for (const { name, path, issues } of WRONG_ON_PAPER) {
     test(name, { timeout: 120_000 }, async (t) => {
       if (skipWithoutChromium(t, unavailable)) return;
       assertIssues(await longCode(browser, base, path), issues);

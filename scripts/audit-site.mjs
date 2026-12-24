@@ -15,9 +15,9 @@
  * Then the interaction pass (scripts/interaction-audit.mjs) presses keys on a sample of pages, one
  * of each template (INTERACTION_PAGES), or on the pages given with --only: focus under the sticky
  * header, focus rings that do not show, the table of contents, copy buttons, the code editor, the
- * current page in the menus, the gallery filter after Back, a block page's long code opening and
- * closing (also at 375 and 320px and in dark, since the layout pass opens the block's preview in
- * place of that page), and a block page without JavaScript.
+ * current page in the menus, the gallery filter after Back, a block page's long code opening,
+ * closing and printed (also at 375 and 320px and in dark, since the layout pass opens the block's
+ * preview in place of that page), and a block page without JavaScript.
  *
  * Usage:
  *   node scripts/audit-site.mjs --start                    # starts `next start` on the build, audits, stops it
