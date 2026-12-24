@@ -18,7 +18,8 @@ import {
   vaneuiNamesInExamples,
 } from '../renderPageMarkdown';
 import { getPropTableRows } from '../../../app/docs/propTableRows';
-import type { DocPageMeta, DocSectionMeta } from '../../../app/docs/docsMetadata';
+import { docsSectionsMeta, type DocPageMeta, type DocSectionMeta } from '../../../app/docs/docsMetadata';
+import { RENAMED } from './oldPropNames';
 
 const repoRoot = path.resolve(__dirname, '../../..');
 
@@ -229,4 +230,25 @@ test('real pages: Menu prints the popup props as its own and the MenuItem props 
     assert.ok(item.includes(tableRow(row)), `MenuItem: ${row.prop}`);
   }
   assert.doesNotMatch(item, /\| `placeTop` \|/);
+});
+
+test('real pages: the props of the .md route and of llms-full.txt list a renamed prop once, under its new name', () => {
+  const old = Object.keys(RENAMED);
+  const pages = docsSectionsMeta.flatMap((s) => s.pages.map((page) => ({ section: s, page })));
+  for (const props of ['table', 'list'] as const) {
+    const found: string[] = [];
+    const seen = new Set<string>();
+    for (const { section: s, page } of pages) {
+      const md = renderPageMarkdown(repoRoot, s, page, { props });
+      // The props sections come last: `## Props`, then one per part, `## MenuItem props`
+      const start = md.search(/^## (?:Props|\w+ props)$/m);
+      if (start === -1) continue;
+      const names = [...md.slice(start).matchAll(props === 'table' ? /^\| `(\w+)` \|/gm : /`(\w+)`/g)].map((m) => m[1]);
+      names.forEach((name) => seen.add(name));
+      found.push(...names.filter((name) => old.includes(name)).map((name) => `${s.slug}/${page.slug}: ${name}`));
+    }
+    assert.deepEqual(found, [], `props as a ${props}`);
+    // Row's breakpoint props and the control Field renders print in full; the layout props are on Common Props
+    for (const name of ['laptopStack', 'tabletStack', 'radioGroup']) assert.ok(seen.has(name), `${name} in a ${props}`);
+  }
 });

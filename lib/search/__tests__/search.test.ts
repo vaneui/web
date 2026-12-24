@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { resolve } from 'path';
 
 import { buildSearchIndex, inlineToText, splitMarkdown } from '../buildIndex';
+import { RENAMED } from '../../docs/__tests__/oldPropNames';
 import { groupHits, highlight, prepareIndex, search, snippet } from '../query';
 import type { SearchIndex } from '../types';
 
@@ -145,6 +146,29 @@ test('the built index has one entry per props table, each under its own heading'
   // A page with a secondary component keeps both tables
   const list = built.entries.filter((e) => e.url.startsWith('/docs/typography-components/list#') && e.path[0]?.endsWith(' Props'));
   assert.deepEqual(list.map((e) => e.path[0]), ['List Props', 'ListItem Props']);
+});
+
+test('the props tables in the built index list a renamed prop under its new name only', () => {
+  const tables = buildSearchIndex(ROOT).entries.filter((e) => e.path.length === 1 && e.path[0].endsWith(' Props'));
+  const old = new Set(Object.keys(RENAMED));
+  const found = tables.flatMap((e) => e.text.split(' ').filter((prop) => old.has(prop)).map((prop) => `${e.url}: ${prop}`));
+  assert.deepEqual(found, []);
+  const propsOf = (page: string) => tables.find((e) => e.url === page)?.text.split(' ') ?? [];
+  assert.ok(propsOf('/docs/layout-components/row#row-props').includes('laptopStack'));
+  assert.ok(propsOf('/docs/form-components/field#field-props').includes('radioGroup'));
+});
+
+test('an old prop name typed in the search box finds the list that gives its new name first', () => {
+  const built = prepareIndex(buildSearchIndex(ROOT));
+  // `tag`, `popup` and `radiogroup` are ordinary words, which many pages use, and the search does
+  // not tell `flexNoWrap` from `flexNowrap`
+  const names = Object.keys(RENAMED).filter((n) => /[A-Z]/.test(n) && n.toLowerCase() !== RENAMED[n].toLowerCase());
+  assert.ok(names.includes('desktopHide') && names.includes('startSection'));
+  for (const name of names) {
+    const [first] = search(built, name);
+    assert.ok(first?.entry.url.startsWith('/docs/reference/common-props#'), `${name}: ${first?.entry.url}`);
+    assert.match(first.entry.text, new RegExp(`\\b${RENAMED[name]}\\b`), name);
+  }
 });
 
 test('the built index lists the free tools and the UI blocks', () => {

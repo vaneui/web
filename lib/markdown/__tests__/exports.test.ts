@@ -8,6 +8,8 @@ import ts from 'typescript';
 
 import { markdownToHtml, markdownToHtmlDocument, markdownToJsx, textStats } from '../exports';
 import { SAMPLES } from '../../../app/tools/markdown-editor/samples';
+import { oldNamesInCode } from '../../docs/__tests__/oldPropNames';
+import { DEMO_PROPS, propsSnippet } from '../../playground/propsSnippet';
 
 const SAMPLE = [
   '# Title',
@@ -39,11 +41,11 @@ const SAMPLE = [
 test('markdownToJsx names the components Md renders with', () => {
   const jsx = markdownToJsx(SAMPLE);
   assert.match(jsx, /^import \{ Card, Code, Col, Divider, Link, List, ListItem, Table, Tbody, Td, Text, Th, Thead, Title, Tr \} from '@vaneui\/ui';/);
-  assert.ok(jsx.includes('<Title xl tag="h1">Title</Title>'));
-  assert.ok(jsx.includes('<Title lg tag="h2">List</Title>'));
-  assert.ok(jsx.includes('<Text tag="strong" fontBold>bold</Text>'));
-  assert.ok(jsx.includes('<Text tag="em" italic>em</Text>'));
-  assert.ok(jsx.includes('<Text tag="s" lineThrough>gone</Text>'));
+  assert.ok(jsx.includes('<Title xl as="h1">Title</Title>'));
+  assert.ok(jsx.includes('<Title lg as="h2">List</Title>'));
+  assert.ok(jsx.includes('<Text as="strong" fontBold>bold</Text>'));
+  assert.ok(jsx.includes('<Text as="em" italic>em</Text>'));
+  assert.ok(jsx.includes('<Text as="s" lineThrough>gone</Text>'));
   assert.ok(jsx.includes('<Code secondary>code</Code>'));
   assert.ok(jsx.includes('<Link href="https://vaneui.com" title="Home">link</Link>'));
   assert.ok(jsx.includes('<List listDisc>'));
@@ -54,6 +56,24 @@ test('markdownToJsx names the components Md renders with', () => {
   assert.ok(jsx.includes('<Td textRight>2</Td>'));
   // Backticks and ${ stay literal inside the template string
   assert.ok(jsx.includes('{`const a = \\`x \\${y}\\`;`}'));
+});
+
+test('every heading level exports the element it renders as `as`', () => {
+  const jsx = markdownToJsx('# 1\n\n## 2\n\n### 3\n\n#### 4\n\n##### 5\n\n###### 6\n');
+  assert.deepEqual(jsx.match(/<Title.*<\/Title>/g), [
+    '<Title xl as="h1">1</Title>', '<Title lg as="h2">2</Title>', '<Title>3</Title>',
+    '<Title sm as="h4">4</Title>', '<Title xs as="h5">5</Title>', '<Title xs as="h6">6</Title>',
+  ]);
+});
+
+test('no export writes the old name of a prop: the Markdown editor\'s JSX and the playground\'s Button', () => {
+  for (const [name, code] of [
+    ['the sample above', markdownToJsx(SAMPLE)],
+    ...SAMPLES.map((s) => [s.id, markdownToJsx(s.body, { parseYaml })]),
+    ['the playground', propsSnippet(DEMO_PROPS)],
+  ]) {
+    assert.deepEqual(oldNamesInCode(code, { ambient: true }), [], `${name}:\n${code}`);
+  }
 });
 
 test('markdownToJsx escapes JSX syntax in text', () => {
@@ -89,7 +109,7 @@ test('textStats counts words without the frontmatter', () => {
 test('frontmatter variables resolve like they do in Md', () => {
   const md = '---\ntitle: Hello\n---\n# {% $markdoc.frontmatter.title %}\n\nBy {% $markdoc.frontmatter.missing %}.\n';
   const jsx = markdownToJsx(md, { parseYaml });
-  assert.ok(jsx.includes('<Title xl tag="h1">Hello</Title>'));
+  assert.ok(jsx.includes('<Title xl as="h1">Hello</Title>'));
   assert.ok(jsx.includes('By {/* $markdoc.frontmatter.missing */}.'));
   assert.ok(markdownToHtml(md, { parseYaml }).startsWith('<h1>Hello</h1>'));
 });
@@ -98,14 +118,14 @@ test('an include keeps the content after it, and a tag exports its content like 
   // GitBook-style include, never closed: the content after it used to be lost
   const include = markdownToJsx('# A\n\n{% include "x.md" %}\n\n# After include\n\ntext after\n');
   assert.ok(include.includes('{/* Markdoc tag "include" left out */}'));
-  assert.ok(include.includes('<Title xl tag="h1">After include</Title>'));
+  assert.ok(include.includes('<Title xl as="h1">After include</Title>'));
   assert.ok(include.includes('<Text>text after</Text>'));
   assert.ok(markdownToHtml('{% include "x.md" %}\n\n# After\n').includes('<h1>After</h1>'));
 
   // A tag left open inside a paragraph ends with it instead of swallowing the heading
   const open = markdownToJsx('para {% if true %} unclosed\n\n# After\n\nmore\n');
   assert.ok(open.includes('<Text>para  unclosed</Text>'), open);
-  assert.ok(open.includes('<Title xl tag="h1">After</Title>'));
+  assert.ok(open.includes('<Title xl as="h1">After</Title>'));
   const html = markdownToHtml('para {% if true %} unclosed\n\n# After\n');
   assert.ok(!/<p>[^]*<p>/.test(html.split('\n')[0]), html);
   assert.ok(html.includes('<h1>After</h1>'));
@@ -117,7 +137,7 @@ test('an include keeps the content after it, and a tag exports its content like 
   const jsx = markdownToJsx(md, { parseYaml });
   assert.ok(jsx.includes('<Text>Beta on</Text>'));
   assert.ok(!jsx.includes('Beta off'));
-  assert.ok(jsx.includes('<Text>Inline shown and <Text tag="strong" fontBold>kept</Text>.</Text>'), jsx);
+  assert.ok(jsx.includes('<Text>Inline shown and <Text as="strong" fontBold>kept</Text>.</Text>'), jsx);
   assert.ok(jsx.includes('<Text>Inside a callout</Text>'));
   assert.ok(!jsx.includes('left out'));
   assert.ok(markdownToHtml(md, { parseYaml }).includes('<p>Beta on</p>'));

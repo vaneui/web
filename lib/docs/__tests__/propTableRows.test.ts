@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { ComponentCategories, ComponentKeys, defaultTheme } from '@vaneui/ui';
+import { ComponentCategories, ComponentKeys, defaultTheme, DeprecatedKeys } from '@vaneui/ui';
 import { getPropTableRows, resolveThemeNode, type ThemeNode } from '../../../app/docs/propTableRows';
 
 const theme = defaultTheme as unknown as Record<string, Record<string, ThemeNode> & ThemeNode>;
@@ -90,6 +90,37 @@ test('a description names no default of its own: the table marks the node\'s def
       assert.doesNotMatch(r.description, /\((the )?default\)/i, `${key}.${r.prop}: ${r.description}`);
     }
   }
+});
+
+/** The path of every theme node: `badge`, `button.main`, `menu.item` */
+function nodePaths(value: unknown = theme, path: string[] = []): string[] {
+  if (!value || typeof value !== 'object') return [];
+  const { defaults, categories } = value as Partial<ThemeNode>;
+  if (defaults && Array.isArray(categories)) return [path.join('.')];
+  return Object.entries(value).flatMap(([key, child]) => nodePaths(child, [...path, key]));
+}
+
+test('a renamed prop has one row, under its new name', () => {
+  const old = Object.keys(DeprecatedKeys);
+  const paths = nodePaths();
+  assert.ok(paths.includes('field.main') || paths.includes('field'), paths.join(' '));
+  assert.ok(paths.length > 60, `${paths.length} theme nodes`);
+  const found = paths.flatMap((path) => getPropTableRows(path).filter((r) => old.includes(r.prop) || /^Deprecated\b/.test(r.description))
+    .map((r) => `${path}: ${r.prop}`));
+  assert.deepEqual([...new Set(found.map((row) => row.split(': ')[1]))], [], `${found.length} rows document an old name`);
+  for (const path of paths) {
+    const rows = getPropTableRows(path);
+    const keys = resolveThemeNode(path).categories.flatMap((category) => (ComponentKeys as Record<string, readonly string[]>)[category] ?? []);
+    // Every other prop of the node keeps its row, in the library's order, the new names among them
+    assert.deepEqual(rows.map((r) => r.prop), keys.filter((prop) => !old.includes(prop)), path);
+  }
+});
+
+test('the row of a renamed prop says what the prop does', () => {
+  const renamed = new Set<string>(Object.values(DeprecatedKeys));
+  const rows = nodePaths().flatMap((path) => getPropTableRows(path)).filter((r) => renamed.has(r.prop));
+  assert.deepEqual([...new Set(rows.map((r) => r.prop))].sort(), [...renamed].sort());
+  for (const row of rows) assert.ok(row.description.length > 10, `${row.prop}: "${row.description}"`);
 });
 
 test('a path that names no theme node throws and names the path', () => {
