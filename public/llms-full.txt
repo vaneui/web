@@ -1691,7 +1691,7 @@ Every appearance reads a family of tokens: text, background, hover, active, fill
 
 The neutral appearances draw their focus ring in blue-600 (blue-400 in dark), the same blue as the accent but from their own focus tokens. Text on a filled surface has its own tokens (`--color-text-filled-*`): near-white on the neutral fills, white on accent and danger, a light tint of the appearance on the rest. In dark mode a filled primary Button inverts to a light fill with dark text.
 
-From `@vaneui/ui` 1.16.0, the hover and active tokens set the hue and direction of a tint, not the color painted: a pressable part moves one OKLCH lightness step from what it paints at rest (0.045 hovered and 0.08 pressed in the light scheme, 0.08 and 0.14 in the dark). A browser without relative colors paints the tokens themselves.
+From `@vaneui/ui` 1.16.0, the hover and active tokens set the hue and direction of a tint: in a browser with relative colors a pressable part moves one OKLCH lightness step from what it paints at rest (0.045 hovered and 0.08 pressed in the light scheme, 0.08 and 0.14 in the dark). In the light scheme an outline `Button`, `IconButton`, `Badge` or `Chip` in the accent or a status appearance rests on the hover token, and a browser without relative colors paints the tokens themselves, so keep both at 4.5:1 against the appearance's text.
 
 The outline `primary` `Input`, `Textarea` and `Select` paint `--color-bg-form`, and so do the `Checkbox` and `Radio` box and the outline or ghost `Switch` track. An app that sets `--color-bg-primary` to recolor those fields sets `--color-bg-form` too.
 
@@ -18686,7 +18686,7 @@ Set by `data-variant` + `data-appearance` attribute combinations:
 ```
 
 ### Icon sizing: decoupled from font size
-Components that render icons (`Button`, `IconButton`, `Icon`, `Badge`, `Chip`, `Menu`, `NavLink`, `Link`, `ListItem`) size icons via `--icon-size`, not `--fs`. For most components this is `var(--fs)` (the element's own font-size). `Icon` sets it per size as `calc(var(--spacing) * N)`, and `Button`, `IconButton`, `NavLink`, `MenuItem` and `MenuLabel` give their icons a Button's sizes (14, 16, 16, 16 and 20px from `xs` to `xl`) whatever their text size. An `<Icon md>` is 5 × `--spacing` (20px) regardless of any inherited font-size:
+Components that render icons (`Button`, `IconButton`, `Icon`, `Badge`, `Chip`, `Menu`, `NavLink`, `Link`, `ListItem`) size icons via `--icon-size`, not `--fs`. `Icon` sets it per size as `calc(var(--spacing) * N)`. `Button`, `IconButton`, `NavLink`, `MenuItem` and `MenuLabel` give their icons a Button's sizes (14, 16, 16, 16 and 20px from `xs` to `xl`) whatever their text size. `Badge`, `Chip` and `ListItem` use `var(--fs)`, the element's own font-size, and `Link` uses `1em`. An `<Icon md>` is 5 × `--spacing` (20px) regardless of any inherited font-size:
 
 ```css
 .vane-icon[data-size="md"] { --icon-size: calc(var(--spacing) * 5); }
@@ -18716,12 +18716,12 @@ Replace `{appearance}` in variable names with one of:
 
 ### Background colors
 - `--color-bg-{appearance}` - background for outline variant
-- `--color-bg-hover-{appearance}` - hover tint. From `@vaneui/ui` 1.16.0 it sets the hue and direction of the hover color, not the color painted: a pressable part moves one OKLCH lightness step from what it paints at rest (0.045 in the light scheme, 0.08 in the dark). A browser without relative colors paints the token.
-- `--color-bg-active-{appearance}` - pressed tint, read the same way, with a step of 0.08 in the light scheme and 0.14 in the dark
+- `--color-bg-hover-{appearance}` - hover tint. From `@vaneui/ui` 1.16.0 it sets the hue and direction of the hover color: in a browser with relative colors a pressable part moves one OKLCH lightness step from what it paints at rest (0.045 in the light scheme, 0.08 in the dark). In the light scheme an outline `Button`, `IconButton`, `Badge` or `Chip` in the accent or a status appearance rests on this token, and a browser without relative colors paints it, so keep it at 4.5:1 against the appearance's text.
+- `--color-bg-active-{appearance}` - pressed tint. It sets the hue and direction of the pressed color, a step of 0.08 in the light scheme and 0.14 in the dark. A browser without relative colors paints it, so keep it at 4.5:1 against the appearance's text too.
 - `--color-bg-form` - the fill of the outline `primary` `Input`, `Textarea` and `Select`, the `Checkbox` and `Radio` box and the outline or ghost `Switch` track: white in light, neutral-950 (the page color) in dark. It is separate from `--color-bg-primary`, so an app that recolors those fields sets `--color-bg-form`.
 - `--color-bg-filled-{appearance}` - background for filled variant
-- `--color-bg-filled-hover-{appearance}` - filled hover tint, read like `--color-bg-hover-{appearance}`
-- `--color-bg-filled-active-{appearance}` - filled pressed tint, read like `--color-bg-active-{appearance}`
+- `--color-bg-filled-hover-{appearance}` - filled hover tint. It sets the hue and direction of a filled part's hover color, and a browser without relative colors paints it, so keep it at 4.5:1 against the filled text.
+- `--color-bg-filled-active-{appearance}` - filled pressed tint, read like `--color-bg-filled-hover-{appearance}`.
 - `--color-bg-raised` - the [dark-scheme surface](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) of a primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button`: neutral-900, one step above the neutral-950 page. It is set in the dark scheme only (`data-theme="dark"`, or `"system"` while the system prefers dark). Elsewhere these components take `--color-bg-primary`, so a light override of the page color still reaches them. Needs `@vaneui/ui` 1.8.2 or later.
 - `--color-bg-toggle` - the track of a filled `Switch` that is off: neutral 62% in light, 52% in dark, 3:1 against the page and a raised Card. Needs `@vaneui/ui` 1.13.0 or later.
 - `--color-bg-toggle-knob` - the knob of that Switch. Needs `@vaneui/ui` 1.13.0 or later.
@@ -19765,7 +19765,7 @@ A theme does not use steps directly. It assigns each role a step per color schem
 | Focus ring | `--color-focus-accent` | 600 | 400 |
 | Text on the fill | `--color-text-filled-accent` | white | white |
 
-From `@vaneui/ui` 1.16.0, the four hover and pressed tokens (the tints and the filled ones) set the hue and direction of a component's hover and pressed colors, not the colors painted: the component moves a fixed OKLCH lightness step from its resting color (0.045 and 0.08 in light, 0.08 and 0.14 in dark).
+From `@vaneui/ui` 1.16.0, the four hover and pressed tokens (the tints and the filled ones) set the hue and direction of a component's hover and pressed colors: in a browser with relative colors the component moves a fixed OKLCH lightness step from its resting color (0.045 and 0.08 in light, 0.08 and 0.14 in dark). Some rows are still painted as written, so they still need 4.5:1 against their text (the end of this section lists them).
 
 The dark column mirrors the light one around the middle of the ramp, with adjustments for contrast. Three cells are off-ramp values. The light accent text is `oklch(47.8% 0.243 264.376)`, a little darker than step 700 (48.8% lightness). The dark hover and pressed tokens are blue at 32% and 34% lightness. The filled tokens stay the same in both schemes, and white text keeps 4.5:1 on all three. Every pressed color goes on from the hover color in the same direction, at least 1.06:1 from it, because a press that went back toward the resting tint showed nothing. Where a step would take the text under 4.5:1, the text moves away from the background just enough. [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) covers how to measure each pair.
 
@@ -19825,7 +19825,7 @@ To apply the generated blue ramp, write the light steps on `:root` and the pairs
 }
 ```
 
-In the dark pairs the tint tokens rise from 27% (rest) to 32% (hover) and 34% (pressed), so the pressed step goes on in the same direction as the hover step. These tokens, and the filled hover and pressed tokens, set the hue and the direction of a component's steps, not the colors it paints. Under the pointer a component moves its resting color 0.045 lightness in light and 0.08 in dark, and 0.08 and 0.14 when pressed. Where a step would take its text under 4.5:1, the text moves away from it just enough. So in a browser with relative colors the hover and pressed rows of a ramp need only the right hue and direction. A browser without relative colors paints the hover and pressed tokens as written and leaves the text as it is, so check those rows against their text at 4.5:1 as well. With this ramp, accent text measures 6.52:1 on white and 7.61:1 on VaneUI's neutral-950 dark page, and white text measures 4.84:1 on the light fill and 6.52:1 on the dark one. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
+In the dark pairs the tint tokens rise from 27% (rest) to 32% (hover) and 34% (pressed), so the pressed step goes on in the same direction as the hover step. These tokens, and the filled hover and pressed tokens, set the hue and the direction of a component's steps. In a browser with relative colors, a component under the pointer moves its resting color 0.045 lightness in light and 0.08 in dark, and 0.08 and 0.14 when pressed, and where a step would take its text under 4.5:1, the text moves away from it just enough. Two cases paint the tokens as written, so check those rows against their text at 4.5:1. In the light scheme an outline `Button`, `IconButton`, `Badge` or `Chip` in the accent or a status appearance rests on the hover token, in every browser. A browser without relative colors paints the hover and pressed tokens and leaves the text as it is; there those light outline controls hover on the pressed token and, pressed, paint it mixed with 6% of their text color. With this ramp, accent text measures 6.52:1 on white and 7.61:1 on VaneUI's neutral-950 dark page, and white text measures 4.84:1 on the light fill and 6.52:1 on the dark one. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
 
 ## Convert a hex brand color to OKLCH
 
