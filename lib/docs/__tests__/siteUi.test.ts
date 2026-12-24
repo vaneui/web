@@ -1,13 +1,16 @@
-// Rendered markup of the site's own UI: the docs page parts, the code sample, the 404 page and
-// the landing page's install box.
+// Rendered markup of the site's own UI: the docs page parts, the code sample, the block pages' long
+// code, the 404 page and the landing page's install box.
 // What only a browser shows (page width, copied text, focus rings) is checked by hand with
-// Playwright; these tests pin the markup those checks depend on.
+// Playwright; these tests pin the markup those checks depend on. Opening and closing a block page's
+// long code is checked in a browser by the audit (the "code" check of scripts/interaction-audit.mjs).
 // Run with:
 //   npx tsx --test lib/docs/__tests__/siteUi.test.ts
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import Module from 'node:module';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { AppRouterContext, type AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime';
@@ -15,7 +18,7 @@ import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.share
 import { NavLink } from '@vaneui/ui';
 
 import { DocsMarkdown } from '../../../app/docs/DocsMarkdown';
-import { CodeBlock } from '../../../app/components/CodeBlock';
+import { CodeBlock, COLLAPSED_LINES, COLLAPSE_OVER_LINES } from '../../../app/components/CodeBlock';
 import { MetaStrip } from '../../../app/docs/MetaStrip';
 import { DocsPropsTable } from '../../../app/docs/DocsPropsTable';
 import { LivePreview } from '../../../app/docs/LivePreview';
@@ -63,6 +66,124 @@ test('a code sample is block lines of inline tokens, so a copied selection keeps
   assert.ok(!/class="[^"]*\b(inline-)?flex\b/.test(inner), 'no line or token is a flex container');
   const text = lines.map((l) => l.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/^\n$/, ''));
   assert.deepEqual(text, ['<Row flexWrap>', '  <Button accent>accent</Button>', '', '</Row>']);
+});
+
+/** `count` different lines of code, some of them blank */
+const linesOfCode = (count: number) => Array.from({ length: count }, (_, i) =>
+  (i % 7 === 3 && i < count - 1 ? '' : `const line${i + 1} = <Text sm>{"${i + 1} & more"}</Text>;`));
+
+const plainText = (html: string) => html.replace(/<[^>]+>/g, '')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
+
+const LINE = /<div\b[^>]*class="[^"]*\btoken-line\b[^"]*"[^>]*>(.*?)<\/div>/gs;
+
+/** The text of every line of code in the markup, in order */
+const codeLines = (html: string) => [...html.matchAll(LINE)].map((m) => plainText(m[1]).replace(/^\n$/, ''));
+
+/** The one code sample in the markup: what is inside its `<code>` */
+function codeOf(html: string): string {
+  const pres = [...html.matchAll(/<pre\b[^>]*>(.*?)<\/pre>/gs)].map((m) => m[1]);
+  assert.equal(pres.length, 1, 'one <pre>');
+  const codes = [...pres[0].matchAll(/<code\b[^>]*>(.*?)<\/code>/gs)].map((m) => m[1]);
+  assert.equal(codes.length, 1, 'the whole file is inside one <code>');
+  return codes[0];
+}
+
+/** The buttons that open or close long code: the opening tag and the label of each */
+const toggles = (html: string) => [...html.matchAll(/(<button\b[^>]*>)(.*?)<\/button>/gs)]
+  .map((m) => ({ tag: m[1], label: plainText(m[2]).trim() }))
+  .filter((button) => /^show\b/i.test(button.label));
+
+/** What is inside the element with that id */
+function innerOf(html: string, id: string): string {
+  const at = html.indexOf(` id="${id}"`);
+  assert.ok(at !== -1, `no element has the id ${id}`);
+  const start = html.lastIndexOf('<', at);
+  const tag = html.slice(start).match(/^<([a-z0-9]+)/)![1];
+  const from = html.indexOf('>', at) + 1;
+  let depth = 1;
+  for (const m of html.slice(from).matchAll(new RegExp(`<(/?)${tag}\\b[^>]*>`, 'g'))) {
+    depth += m[1] ? -1 : 1;
+    if (depth === 0) return html.slice(from, from + m.index);
+  }
+  assert.fail(`the element with the id ${id} does not end`);
+}
+
+test('code of more than 40 lines collapses to its first 20', () => {
+  // The audit's "code" check (scripts/interaction-audit.mjs) counts the same lines in the browser
+  assert.deepEqual({ COLLAPSE_OVER_LINES, COLLAPSED_LINES }, { COLLAPSE_OVER_LINES: 40, COLLAPSED_LINES: 20 });
+});
+
+for (const count of [41, 340]) {
+  test(`${count} lines with collapseLong: a "Show all ${count} lines" button, and every line once, in order, in the one <code>`, () => {
+    const source = linesOfCode(count);
+    const html = renderToStaticMarkup(createElement(CodeBlock, { code: `${source.join('\n')}\n`, language: 'tsx', collapseLong: true }));
+
+    const code = codeOf(html);
+    assert.deepEqual(codeLines(code), source, 'the lines in the <code>');
+    // A second copy (a short version next to the whole file) would be read twice by a search engine
+    assert.equal(codeLines(html).length, count, 'no line is outside the <code>, or there twice');
+
+    const [toggle, ...others] = toggles(html);
+    assert.ok(toggle, `no "Show all ${count} lines" button`);
+    assert.equal(others.length, 0, 'one button opens the code');
+    assert.equal(toggle.label, `Show all ${count} lines`);
+    assert.equal(attr(toggle.tag, 'aria-expanded'), 'false');
+    const controls = attr(toggle.tag, 'aria-controls');
+    assert.ok(controls, 'the button names what it opens (aria-controls)');
+    assert.deepEqual(codeLines(innerOf(code, controls)), source.slice(20), 'aria-controls names the element with the lines after the 20th');
+    // `hidden` is display: none !important in the site's stylesheet, so in the server's markup it
+    // would keep the lines from a reader without JavaScript for good
+    const attributes = code.replace(/\shidden="until-found"/g, '').replace(/="[^"]*"/g, '=""');
+    assert.doesNotMatch(attributes, /<[^>]*\shidden[\s=>]/, 'the server markup has no bare hidden attribute');
+  });
+}
+
+for (const [what, code] of [
+  ['1 line', linesOfCode(1).join('\n')],
+  ['19 lines', linesOfCode(19).join('\n')],
+  ['exactly 40 lines', linesOfCode(40).join('\n')],
+  ['40 lines between blank ones, which are trimmed off', `\n\n${linesOfCode(40).join('\n')}\n\n\n`],
+]) {
+  test(`${what} with collapseLong: the same markup as without it, and no toggle`, () => {
+    const html = renderToStaticMarkup(createElement(CodeBlock, { code, language: 'tsx', collapseLong: true }));
+    assert.equal(html, renderToStaticMarkup(createElement(CodeBlock, { code, language: 'tsx' })));
+    assert.deepEqual(toggles(html), []);
+    assert.doesNotMatch(html, /aria-expanded|collapselong/i);
+  });
+}
+
+test('long code without collapseLong (docs, landing, tools) stays open, with no toggle', () => {
+  const source = linesOfCode(340);
+  for (const html of [
+    renderToStaticMarkup(createElement(CodeBlock, { code: source.join('\n'), language: 'tsx' })),
+    renderToStaticMarkup(createElement(DocsMarkdown, { md: `\`\`\`tsx\n${source.join('\n')}\n\`\`\`\n` })),
+  ]) {
+    const code = codeOf(html);
+    assert.deepEqual(codeLines(code), source);
+    assert.equal(code.replace(LINE, ''), '', 'the <code> holds its lines and nothing around them');
+    assert.deepEqual(toggles(html), []);
+    assert.doesNotMatch(html, /aria-expanded/);
+  }
+});
+
+test('every block page with more than 40 lines of code collapses it, and has the whole file in its HTML', async () => {
+  const { default: BlockPage } = await import('../../../app/blocks/[slug]/page');
+  const { BLOCKS } = await import('../../../app/blocks/blocks');
+  const wrong: string[] = [];
+  let long = 0;
+  for (const { slug } of BLOCKS) {
+    // The file the page shows, written from app/blocks/library by `npm run build:blocks`
+    const source = readFileSync(path.join(process.cwd(), 'app/blocks/.generated', `${slug}.tsx`), 'utf8').trim().split('\n');
+    const html = renderAt(await BlockPage({ params: Promise.resolve({ slug }) }), `/blocks/${slug}`);
+    assert.deepEqual(codeLines(codeOf(html)), source, `${slug}: the lines of its code`);
+    const labels = toggles(html).map((toggle) => toggle.label).join(', ');
+    const expected = source.length > 40 ? `Show all ${source.length} lines` : '';
+    if (source.length > 40) long++;
+    if (labels !== expected) wrong.push(`${slug} (${source.length} lines): ${labels || 'no toggle'}`);
+  }
+  assert.ok(long > 0 && long < BLOCKS.length, `${long} of ${BLOCKS.length} blocks have long code`);
+  assert.deepEqual(wrong, []);
 });
 
 test('the docs sidebar does not wrap, so its links stay inside the 16rem column', async () => {
