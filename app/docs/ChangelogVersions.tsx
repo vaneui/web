@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Col, Divider, Grid2, Row, SectionTitle, Text, Title } from '@vaneui/ui';
+import { Col, Divider, Grid2, Row, Text, Title } from '@vaneui/ui';
 import { ArrowRight } from 'lucide-react';
 import { Eyebrow } from '../landing/frame';
 import { DocsTile } from './DocsTile';
@@ -14,10 +14,11 @@ const titleClasses = "after:content-['#'] after:invisible hover:after:visible af
 /** The changelog page's list of the older minor versions, each a link to its own page */
 export function ChangelogEarlierVersions({ id, title, versions }: { id: string; title: string; versions: ChangelogMinorLink[] }) {
   return (
-    <Col wFull>
-      <SectionTitle className={titleClasses}>
+    <Col wFull marginT>
+      {/* The size and the space above of the release headings it follows */}
+      <Title xl tag="h2" marginT className={titleClasses}>
         <Link href={`#${id}`} id={id}>{title}</Link>
-      </SectionTitle>
+      </Title>
       <Col noGap>
         {versions.map(v => (
           <Row key={v.minor} href={v.href} tag={Link} justifyBetween paddingY borderT>
