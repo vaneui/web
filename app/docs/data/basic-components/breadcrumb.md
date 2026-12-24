@@ -70,7 +70,7 @@ When the current page is not the last item, for example in a trail that ends wit
 
 ## Sizes
 
-The size prop on Breadcrumb sets the text, the separator and the gap between items for the whole trail. The text runs 12, 14, 16, 18 and 20px from `xs` to `xl`, and the default `sm` is 14px, the text size of a default Button. Before `@vaneui/ui` 1.8.3 the text stayed at 16px at every size.
+The size prop on Breadcrumb sets the text, the separator and the gap between items for the whole trail. The text runs 12, 14, 16, 18 and 20px from `xs` to `xl`, and the default `sm` is 14px, the text size of a default Button. Before `@vaneui/ui` 1.8.3 the text stayed at 16px at every size. From `@vaneui/ui` 1.16.0, a linked item also tints its background under the pointer and when pressed.
 
 ```tsx demo
 <Col>

@@ -112,7 +112,15 @@ The variant goes on the Accordion. `outline` (default) draws the border and the 
 
 ## Sizes
 
-Accordion comes in `xs`, `sm`, `md` (default), `lg` and `xl`. The items follow the size of the Accordion, so you set it once.
+Accordion comes in `xs`, `sm`, `md` (default), `lg` and `xl`. The items follow the size of the Accordion, so you set it once. Text in an item runs on the [panel scale](/docs/foundations/typography#panel-scale-inside-cards-dialogs-and-popups): an unsized `Text` is 14px.
+
+From `@vaneui/ui` 1.16.0, a row and its content take the inline padding of a `Card` of the same size: 12, 16, 24, 32 and 40px from `xs` to `xl`, stepping down to 12, 16, 20, 24 and 32px below 1024px and 8, 12, 16, 20 and 24px below 768px. To keep the desktop value at every width, turn `responsiveSizing` off on both parts:
+
+```tsx
+<ThemeProvider themeDefaults={{ accordion: { summary: { responsiveSizing: false }, content: { responsiveSizing: false } } }}>
+  <App />
+</ThemeProvider>
+```
 
 ```tsx demo
 <Col>

@@ -32,9 +32,9 @@ Controls are tighter than body text. `Button`, `IconButton`, `Input`, `Textarea`
 | Text | 12px | 14px | 14px | 14px | 16px |
 | Height (`Button`, `Input`, `Select`) | 24px | 32px | 36px | 40px | 48px |
 
-## Panel scale inside Card and Modal
+## Panel scale inside cards, dialogs and popups
 
-A `Card` or `Modal` reads one step smaller than the page. Inside the surface, its parts, or `Col`, `Stack`, `Row` and `Grid` wrappers there, a `Title` is 14, 16, 18, 20 and 24px from `xs` to `xl` at every width, on 20, 24, 26, 28 and 32px lines, and an unsized `Text`, `List` or `Blockquote` is 14px on a 20px line. A `Text` with `xs`, `sm`, `lg` or `xl` keeps its size; `md` is the default, so it is 14px there too. Wrap Card copy in `Text` so it follows this scale and takes the size props.
+A `Card` or `Modal` reads one step smaller than the page, and from `@vaneui/ui` 1.16.0 so do a `Popup` (not a `Tooltip`) and the content of an `Accordion`. Inside the surface, its parts, or `Col`, `Stack`, `Row` and `Grid` wrappers there, a `Title` is 14, 16, 18, 20 and 24px from `xs` to `xl` at every width, on 20, 24, 26, 28 and 32px lines, and an unsized `Text`, `List` or `Blockquote` is 14px on a 20px line. A `Text` with `xs`, `sm`, `lg` or `xl` keeps its size; `md` is the default, so it is 14px there too. Wrap Card copy in `Text` so it follows this scale and takes the size props.
 
 ## Weights and line heights
 
@@ -43,10 +43,10 @@ A `Card` or `Modal` reads one step smaller than the page. Inside the surface, it
 | Role | Weight | Components |
 |------|--------|------------|
 | Headings | 600 | `Title`, `SectionTitle`, `PageTitle` |
-| Buttons and labels | 500 | `Button`, `Badge`, `Label`, `Th` |
+| Buttons and labels | 500 | `Button`, `IconButton`, `Badge`, `Chip`, `Label`, `MenuLabel`, `Th` |
 | Body | 400 | `Text`, `List`, `Blockquote` |
 
-Line height follows size. UI text (14px) has 20px lines, body text at `md` has 24px lines (1.5), and headings tighten as they grow: `Title` at `md` is 18px on a 28px line on the page (26px inside a Card or Modal), and `PageTitle` at `lg` is 1.1 and at `xl` 1.05. `SectionTitle` also takes a slight negative tracking (-0.022em) and `PageTitle` a tighter one (-0.025em), at every size.
+Line height follows size. UI text (14px) has 20px lines, body text at `md` has 24px lines (1.5), and headings tighten as they grow: `Title` at `md` is 18px on a 28px line on the page (26px on the panel scale above), and `PageTitle` at `lg` is 1.1 and at `xl` 1.05. `SectionTitle` also takes a slight negative tracking (-0.022em) and `PageTitle` a tighter one (-0.025em), at every size.
 
 ## Heading order and levels
 

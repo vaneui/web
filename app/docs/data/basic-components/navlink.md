@@ -30,7 +30,7 @@ Use NavLink for the entries of a sidebar, a tab bar or a table of contents: each
 
 ## Sizes
 
-NavLink supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. At every size the label is centered by the height of its capital letters: NavLink trims its label span (`vane-nav-link-label`) the way [Button trims its text](/docs/basic-components/button#how-button-centers-its-label).
+NavLink supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. A NavLink is as tall as a `Button` of its size (24, 32, 36, 40 and 48px from `xs` to `xl`) and sets the same text size. At every size the label is centered by the height of its capital letters: NavLink trims its label span (`vane-nav-link-label`) the way [Button trims its text](/docs/basic-components/button#how-button-centers-its-label).
 
 ```tsx demo
 <Col noGap className="w-72 max-w-full">

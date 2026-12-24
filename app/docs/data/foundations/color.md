@@ -97,10 +97,14 @@ Every appearance reads a family of tokens: text, background, hover, active, fill
 | `--color-border-primary` | neutral-200 | neutral 28% | Card and Divider edges |
 | `--color-border-form` | neutral 63% | neutral 58% | Input, Textarea, Select edges |
 | `--color-border-toggle` | neutral 62% | neutral 55% | Checkbox, Radio, Switch edges |
-| `--color-bg-form` | white | neutral 17% | Field background |
+| `--color-bg-form` | white | neutral-950 (page color) | Default fields and toggles |
 | `--color-focus-primary` | blue-600 | blue-400 | Focus ring on neutral controls |
 
 The neutral appearances draw their focus ring in blue-600 (blue-400 in dark), the same blue as the accent but from their own focus tokens. Text on a filled surface has its own tokens (`--color-text-filled-*`): near-white on the neutral fills, white on accent and danger, a light tint of the appearance on the rest. In dark mode a filled primary Button inverts to a light fill with dark text.
+
+From `@vaneui/ui` 1.16.0, most pressable parts take only the hue and direction of their hover and pressed colors from the hover and active tokens and step from their own resting color, so the pressed step goes on from the hover step. A few components still paint the tokens as written, so keep them at 4.5:1 against the text on them: [CSS variables](/docs/customization/css-variables#where-the-hover-and-pressed-tokens-are-painted) lists where.
+
+The outline `primary` `Input`, `Textarea` and `Select` paint `--color-bg-form`, and so do the `Checkbox` and `Radio` box and the outline or ghost `Switch` track. An app that sets `--color-bg-primary` to recolor those fields sets `--color-bg-form` too.
 
 ## Role tokens for your own elements
 
@@ -133,11 +137,11 @@ Your own value wins at the root. The library declares these names in the `theme`
 ## Contrast the color defaults guarantee
 
 - **Value text in every appearance and variant reaches 4.5:1** (a field's value, labels, body text) against its surface at rest, on the light page, the dark page and a dark Card. Placeholders are the exception, listed below and on the [Input](/docs/form-components/input) page. The library's end-to-end contrast sweep asserts this.
-- **A placeholder is lighter than the value on purpose.** From `@vaneui/ui` 1.15.1 it is the field's own text color mixed a step toward the surface the field shows at rest (an outline, read-only or ghost `primary` field off a fill keeps the secondary text color). On an outline field and on the primary and secondary fills it reaches 4.5:1 at rest. On a status or tertiary fill it is about 3.5 to 4:1 (the dark danger fill is the exception at 4.70:1), and on a seeded fill it follows the seed (`#7c3aed`: 4.28:1). A filled tertiary field stays under 4.5:1 at rest (3.52:1) and under the pointer (4.47:1), and reaches it only when pressed (5.54:1). A `ghost` field on a filled Card, Alert or Section takes the placeholder of a filled field of the fill's appearance. Under the pointer or pressed, a `ghost` field of any appearance but `primary` off a fill keeps 3.9:1 or more, and a filled primary field in dark goes down to 3.87:1 pressed. A read-only field's placeholder keeps 4.54:1 or more on the read-only gray. A field always needs a visible label (`Field` or `Label`).
+- **A placeholder is lighter than the value on purpose.** From `@vaneui/ui` 1.15.1 it is the field's own text color mixed a step toward the surface the field shows at rest (an outline, read-only or ghost `primary` field off a fill keeps the secondary text color). On an outline field and on the primary and secondary fills it reaches 4.5:1 at rest. On a status or tertiary fill it is about 3.5 to 4:1 (the dark danger fill is the exception at 4.70:1), and on a seeded fill it follows the seed (`#7c3aed`: 4.28:1). A filled tertiary field stays under 4.5:1 at rest (3.52:1). A `ghost` field on any filled component (a filled Card, Alert, Section, Row, Col or any other) takes the placeholder of a filled field of the fill's appearance. Under the pointer or pressed, a placeholder keeps 3.4:1 or more. A read-only field's placeholder keeps 4.54:1 or more on the read-only gray. A field always needs a visible label (`Field` or `Label`).
 - **Checkbox, Radio and Switch edges reach 3:1** against the page and a raised Card (WCAG 1.4.11), because the edge is all that shows the control.
 - **Focus rings reach 3:1** against the page. In dark mode the focus tokens are 400-level colors: the blue ring is 7.50:1 on the neutral-950 page and 6.79:1 on a raised Card.
-- **Value text on a fill, a ghost component's too, reaches 4.5:1, and focus rings reach 3:1.** They take the fill's text color (and, for ghost components, its hover and pressed steps) instead of their own.
-- **Value text under the pointer and when pressed keeps 4.5:1** on the step painted under it, in every appearance and variant. Pressing an item paints a step of its own, beyond its hover step, on every pressable item (`Button`, `NavLink`, `MenuItem`, a linked `Card`, `Chip` or `Badge`, the `Accordion` row, an option of the open `Select` list, ghost and filled fields).
+- **Value text on a fill (a ghost component's too) reaches 4.5:1, and focus rings reach 3:1.** They take the fill's text color (and, for ghost components, its hover and pressed steps) instead of their own.
+- **Value text under the pointer and when pressed keeps 4.5:1** on the step painted under it, in every appearance and variant. Every pressable item paints its own pressed step, beyond its hover step: `Button`, `IconButton`, `NavLink`, `MenuItem`, a linked `Card`, `Chip`, `Badge` or `BreadcrumbItem`, an unselected segment, the `Accordion` row, an option of the open `Select` list, `ModalCloseButton`, and ghost and filled fields. Where a step would take the text under 4.5:1, the text moves away from the background just enough.
 - **An outline `Input`, `Textarea` or `Select` draws its edge at 3:1** against the page, a Card and its own background, from `@vaneui/ui` 1.15.0. A filled field and an invalid field show their edge at 3:1 too, and a `ghost` field paints no edge, so use it for inline editing and keep outline or filled fields in forms.
 - **A read-only field is not faded.** It paints a muted gray with its value and edge at full strength, so a colored value stays readable.
 - **Seeded colors keep 4.5:1 for value text** at rest, under the pointer and pressed, for any seed.
@@ -174,7 +178,7 @@ Seeds exist for `--seed-accent`, `--seed-success`, `--seed-danger`, `--seed-warn
 
 ## Color on a filled surface
 
-On a filled Card, Section or Alert, the fill decides the color of whatever paints no surface of its own, so text stays readable.
+On a filled surface (a filled Card, Section, Alert, Row, Col or any other filled component), the fill decides the color of whatever paints no surface of its own, so text stays readable.
 
 - **Keeps its own colors** (it paints a surface of its own): outline and filled `Button`, `IconButton`, `Badge` and its dot, `Chip`, `Code`, `Kbd`, `Mark`, `Avatar`, `SegmentedControl`, `Accordion` and fields. Also a filled `NavLink` or `MenuItem` while current, selected or open, filled typography, the box or track of a checked toggle and the open list of a `Select`.
 - **Takes the fill's text color, whatever its appearance:** `Text`, `Title`, `Link`, `Label`, a `Field`'s messages, `Breadcrumb`, `MenuLabel` and a `Table` that is not filled. Before 1.14.0 only the neutral appearances did.

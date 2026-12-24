@@ -208,7 +208,7 @@ VaneUI uses CSS variables for colors. Override them globally or for specific sec
 }
 ```
 
-A scoped value needs a `light-dark()` pair to switch with the color scheme, and `light-dark()` needs `color-scheme`, which the `data-theme` attribute sets. A page without `data-theme` takes the light side. Components that tint under the pointer paint `--color-bg-hover-info` and `--color-bg-active-info` (a light outline `Button` rests on the hover token), which keep the library's values unless you set them too.
+A scoped value needs a `light-dark()` pair to switch with the color scheme, and `light-dark()` needs `color-scheme`, which the `data-theme` attribute sets. A page without `data-theme` takes the light side. Components that tint under the pointer take the hue of their hover and pressed colors from `--color-bg-hover-info` and `--color-bg-active-info` (a light outline `Button` also rests on the hover token), which keep the library's values unless you set them too. The default fields and toggles paint `--color-bg-form`, not `--color-bg-primary`, so set that token as well to recolor them.
 
 ```tsx
 function App() {

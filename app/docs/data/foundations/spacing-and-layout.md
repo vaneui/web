@@ -7,14 +7,14 @@ Layout components (`Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`) space thei
 | Size | Layout gap | `Stack` padding | `Card` padding | `Button` icon gap |
 |------|-----------|-----------------|----------------|-------------|
 | `xs` | 8px | 8px | 12px | 4px |
-| `sm` | 12px | 12px | 18px | 6px |
+| `sm` | 12px | 12px | 16px | 6px |
 | `md` | 16px | 16px | 24px | 6px |
-| `lg` | 24px | 24px | 36px | 8px |
-| `xl` | 32px | 32px | 48px | 8px |
+| `lg` | 24px | 24px | 32px | 8px |
+| `xl` | 32px | 32px | 40px | 8px |
 
-The layout gaps and the `Stack` padding sit on 4px steps. Not every value does: a `Card` pads 18px at `sm` on a curve of its own that grows faster than the gap (12, 18, 24, 36 and 48px), and a `Button` at `md` pads 14px at the sides, because a control's side padding follows its height. Treat the scale as these steps per size, not as a 4px grid you can count on everywhere.
+The layout gaps, the `Stack` padding and the `Card` padding sit on 4px steps. A `Modal` and the parts of both pad on the `Card` curve, and from `@vaneui/ui` 1.16.0 an `Accordion` row takes the same inline padding. Not every value sits on a 4px step: a `Button` at `md` pads 14px at the sides, because a control's side padding follows its height. Treat the scale as these steps per size, not as a 4px grid you can count on everywhere.
 
-Padded surfaces step down on smaller screens without a prop. At `md`, a `Card` pads 24px, then 20px below 1024px and 16px below 768px; a `Stack` pads 16px, 12px and 8px; a `Section` pads 48px, 24px and 16px. Inside a `Card` or `Modal`, a `Row` at `md` gaps 8px and a `Col` 12px, tighter than on a page, unless the row or column holds cards.
+Padded surfaces step down on smaller screens without a prop. At `md`, a `Card` pads 24px, then 20px below 1024px and 16px below 768px; a `Stack` pads 16px, 12px and 8px; a `Section` pads 48px, 24px and 16px. Inside a `Card` or `Modal`, the gap at `md` is tighter than on a page (8px in a `Row`, 12px in a `Col`), unless the row or column holds cards.
 
 **Use size props, not pixel classes.** `gapXs` to `gapXl` fix a step at every width. `className="gap-4 p-4"` sets one number at every width (on a `Card`, `Stack` or `Section` it also replaces the tablet and mobile steps), and the spacing stops following the size prop.
 
