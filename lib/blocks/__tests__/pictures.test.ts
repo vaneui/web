@@ -1,5 +1,5 @@
 // The pictures of the blocks: a copied file loads them from vaneui.com, so they show in any project, and
-// an avatar finds its picture by the person's name. Run with:
+// an avatar finds its picture by the person's name, or has the address where the markup names one. Run with:
 //   npx tsx --test lib/blocks/__tests__/pictures.test.ts
 
 import test from 'node:test';
@@ -129,7 +129,13 @@ test('the blocks name people, not picture files, and one helper finds the pictur
     const source = parse(file, readFileSync(join(LIBRARY, file), 'utf8'));
     for (const { node, text, line } of strings(source)) {
       const at = `${file}:${line}`;
-      if (files.has(text.replace(/^.*\//, '').replace(/\.svg$/, ''))) wrong.push(`${at} "${text}" is a file name`);
+      const name = text.replace(/^.*\//, '').replace(/\.svg$/, '');
+      // A person written into the markup, not into the data, has the address there: <Avatar src="/images/avatars/ana-diaz.svg" />
+      if (ts.isJsxAttribute(node.parent) && node.parent.name.getText() === 'src' && files.has(name) && text === `/images/avatars/${name}.svg`) {
+        // The right one also in a view that opens after a click, which the test of the avatars does not see
+        const person = node.parent.parent.getText().match(/\bname="([^"]+)"/)?.[1];
+        if (person && text !== pictureOf(person)) wrong.push(`${at} ${person} has the picture ${text}`);
+      } else if (files.has(name)) wrong.push(`${at} "${text}" is a file name`);
       else if (text.includes('/images/avatars/') && file !== '_shared.tsx') wrong.push(`${at} writes out the address: use face(name)`);
       // The previews load from the page's own host
       if (text.startsWith(`${SITE_URL}/images/`)) wrong.push(`${at} "${text}" needs vaneui.com`);
@@ -143,7 +149,7 @@ test('the blocks name people, not picture files, and one helper finds the pictur
     };
     visit(source);
   }
-  assert.equal(wrong.length, 0, `${wrong.length} places that do not go through face(name):\n${wrong.join('\n')}`);
+  assert.equal(wrong.length, 0, `${wrong.length} places that do not name a person:\n${wrong.join('\n')}`);
   assert.equal(face('Ana Diaz'), '/images/avatars/ana-diaz.svg');
   assert.equal(face('Lucía Fernández'), '/images/avatars/lucia-fernandez.svg');
 });
@@ -155,4 +161,24 @@ test('the copied helper is one line, under a comment that says whose faces these
   assert.match(helper, /[;}]$/, 'the helper runs on to a second line');
   // Free to use, where they load from, and that a reader brings their own
   for (const said of [/\bCC0\b/, /\bvaneui\.com\b/, /\bphotos?\b/]) assert.match(comment, said);
+});
+
+test('a copied file holds the face helper only when it finds a face from data', () => {
+  const wrong = copies.filter(({ slug, code }) => {
+    let helper = false;
+    let fromData = false;
+    const visit = (node: ts.Node) => {
+      if (ts.isIdentifier(node) && node.text === 'face') {
+        const { parent } = node;
+        if (ts.isVariableDeclaration(parent) || ts.isFunctionDeclaration(parent)) helper = true;
+        // face("Sofia Rossi") needs no helper: her address fits in the markup
+        else if (ts.isCallExpression(parent) && ts.isStringLiteralLike(parent.arguments[0])) helper = true;
+        else fromData = true;
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(parse(`${slug}.tsx`, code));
+    return helper && !fromData;
+  });
+  assert.deepEqual(wrong.map(({ slug }) => slug), [], 'their people are all written into the markup, so the address goes there: src="/images/avatars/sofia-rossi.svg"');
 });
