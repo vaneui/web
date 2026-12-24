@@ -1,8 +1,8 @@
 // Rendered markup of the site's own UI: the docs page parts, the code sample, the block pages' long
 // code, the 404 page and the landing page's install box.
 // What only a browser shows (page width, copied text, focus rings) is checked by hand with
-// Playwright; these tests pin the markup those checks depend on. Opening and closing a block page's
-// long code is checked in a browser by the audit (the "code" check of scripts/interaction-audit.mjs).
+// Playwright; these tests pin the markup those checks depend on. Opening, closing and printing a block
+// page's long code is checked in a browser by the audit (the "code" check of scripts/interaction-audit.mjs).
 // Run with:
 //   npx tsx --test lib/docs/__tests__/siteUi.test.ts
 
