@@ -1,13 +1,13 @@
 # VaneUI Documentation
 
-> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.15.1),
+> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.16.1),
 > every doc page concatenated into one file. Each page starts with `# <page name>`, its URL and
 > one import line for the `@vaneui/ui` exports its examples use. Component pages end with
 > their props, grouped by category with defaults marked, generated from the installed package.
 
 - Repository: https://github.com/vaneui/vaneui
 - Documentation: https://vaneui.com
-- Package: `@vaneui/ui` 1.15.1
+- Package: `@vaneui/ui` 1.16.1
 - Index: https://vaneui.com/llms.txt
 - Contact: hello@vaneui.com
 
@@ -3564,7 +3564,7 @@ Yes. IconButton takes the same three variants as Button: `outline` (the default)
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Family: `fontSans`, `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
-- Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
+- Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
@@ -4415,7 +4415,7 @@ Pass `whitespaceNormal`. Chip defaults to `whitespaceNowrap`, so its label stays
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
-- Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
+- Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
@@ -17034,7 +17034,7 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
-- Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
+- Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
