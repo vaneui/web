@@ -178,7 +178,7 @@ Seeds exist for `--seed-accent`, `--seed-success`, `--seed-danger`, `--seed-warn
 
 ## Color on a filled surface
 
-On a filled Card, Section or Alert, the fill decides the color of whatever paints no surface of its own, so text stays readable.
+On a filled surface (a filled Card, Section, Alert, Row, Col or any other filled component), the fill decides the color of whatever paints no surface of its own, so text stays readable.
 
 - **Keeps its own colors** (it paints a surface of its own): outline and filled `Button`, `IconButton`, `Badge` and its dot, `Chip`, `Code`, `Kbd`, `Mark`, `Avatar`, `SegmentedControl`, `Accordion` and fields. Also a filled `NavLink` or `MenuItem` while current, selected or open, filled typography, the box or track of a checked toggle and the open list of a `Select`.
 - **Takes the fill's text color, whatever its appearance:** `Text`, `Title`, `Link`, `Label`, a `Field`'s messages, `Breadcrumb`, `MenuLabel` and a `Table` that is not filled. Before 1.14.0 only the neutral appearances did.
