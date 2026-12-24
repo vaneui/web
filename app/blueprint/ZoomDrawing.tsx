@@ -6,7 +6,7 @@ import { Pause, Play } from 'react-feather';
 import { cameraBetween, type Camera } from '../../lib/blueprint/geometry';
 import { usePrefersReducedMotion } from '../landing/Reveal';
 import { Figure, inWords, placed } from './Figure';
-import { ReportCard } from './specimens';
+import { ReportCard } from './ReportCard';
 import { useRedraw } from './useRedraw';
 import { placeOf, planZoom, STOPS, viewOf, type Zoom } from './zoom';
 
@@ -104,12 +104,14 @@ export function ZoomDrawing() {
   };
   const playPause = () => {
     setUserPaused(!paused);
+    // Pause in the middle of a move ends it at the stop it was on its way to
+    if (!paused) setMoving(false);
     setSaid(paused ? 'Playing' : 'Paused');
   };
 
   return (
     <>
-      <Figure ref={figure} name="zoom" className="bp-figure--zoom" width={[320, 280]} sheet={zoom && !moving ? zoom.stops[at].sheet : null}
+      <Figure ref={figure} name="zoom" className="bp-figure--zoom" width={[20, 17.5]} sheet={zoom && !moving ? zoom.stops[at].sheet : null}
               component={<ReportCard/>}>
         {zoom && (
           <svg data-blueprint-map aria-hidden="true" className="bp-map" viewBox={`-5 -5 ${zoom.map.card.width + 10} ${zoom.map.card.height + 10}`}>

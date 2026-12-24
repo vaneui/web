@@ -13,8 +13,6 @@ export interface Still extends Sheet {
 
 /** Most a small control is enlarged */
 const MAX_SCALE = 6;
-/** Room under the drawing for the caption in its lower right corner */
-const CAPTION = 28;
 /** From the labels above and below the component to the edge of the drawing, and between two labels */
 const MARGIN = 10;
 const GAP = 6;
@@ -28,6 +26,8 @@ export function layOut(figure: HTMLElement, subject: HTMLElement, marks: Mark[],
   const [width, height] = [figure.clientWidth, figure.clientHeight];
   const pen = penOf(width);
   const family = familyOf(figure);
+  // Nothing lies beside the caption in the lower right corner
+  const floor = height - (figure.querySelector('figcaption')?.offsetHeight ?? 0);
   const toBox = boxesIn(subject);
   // The component's own box: the line an inline one (a Code, a Spinner) stands on is taller than it
   const own = toBox((subject.firstElementChild ?? subject).getBoundingClientRect());
@@ -61,13 +61,12 @@ export function layOut(figure: HTMLElement, subject: HTMLElement, marks: Mark[],
     const deep = Math.max(...labels.map(item => (upright(side) ? item.size.width : item.size.height)));
     return [side, depth(side) + pen.reach + deep + (upright(side) ? pen.edge : MARGIN)];
   })) as Record<Side, number>;
-  const floor = height - CAPTION;
   const fits = Math.min((width - room.left - room.right) / own.width, (floor - room.top - room.bottom) / own.height, MAX_SCALE);
   const scale = fits > 1 ? Math.floor(fits * 10) / 10 : fits;
   const middle = (all: number, size: number, before: number, after: number) => Math.round(clamp((all - size) / 2, before, all - after - size));
   const at: Place = {
     x: middle(width, own.width * scale, room.left, room.right) - own.x * scale,
-    y: middle(height, own.height * scale, room.top, room.bottom + CAPTION) - own.y * scale,
+    y: middle(height, own.height * scale, room.top, room.bottom + height - floor) - own.y * scale,
     scale,
   };
   const root = onPaper(own, at);
@@ -96,8 +95,9 @@ export function layOut(figure: HTMLElement, subject: HTMLElement, marks: Mark[],
       const region = onPaper(item.region, at);
       const part = onPaper(item.part, at);
       const clip = boxOutline(part, drawn(item.corner));
-      if (/^(padding|border)/.test(mark.measure)) zones.push(item.hole ? zone(part, clip, onPaper(item.hole, at)) : zone(region, clip));
-      if (/^(gap|margin)/.test(mark.measure)) zones.push(zone(region));
+      // A border is a line the component draws itself, so nothing lies over it
+      if (/^padding/.test(mark.measure)) zones.push(item.hole ? zone(part, clip, onPaper(item.hole, at)) : zone(region, clip));
+      if (/^(gap|margin)/.test(mark.measure)) zones.push(...[item.region, ...item.repeats ?? []].map(box => zone(onPaper(box, at))));
 
       const middleOf = middles[i];
       labels.push({ word: mark.word, shown, value, mark, stands: side, stacked, ...(along ? { x: labelAt, y: middleOf } : { x: middleOf, y: labelAt }) });

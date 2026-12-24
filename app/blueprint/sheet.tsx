@@ -40,13 +40,19 @@ export interface Sheet {
 /** Where the component's upper left corner lies on the paper, in px of the drawing, and how much it is enlarged */
 export interface Place { x: number; y: number; scale: number }
 
-/** Narrower than this, a drawing has the room of a phone: smaller text, closer lines, fewer labels */
-export const NARROW = 560;
+/** Narrower than this in rem, a drawing has the room of a phone: smaller text, closer lines, fewer labels */
+const NARROW = 35;
+/** How much larger the labels get with a reader's larger text, at most: the component grows with it as well */
+const MOST = 1.3;
 
-/** The measures of the drawing itself */
-export const penOf = (width: number) => (width < NARROW
-  ? { narrow: true, font: 13, gutter: 12, reach: 4, edge: 6, tick: 4 }
-  : { narrow: false, font: 14, gutter: 26, reach: 6, edge: 20, tick: 5 });
+/** The measures of a drawing of this width, in px */
+export function penOf(width: number) {
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const larger = Math.max(1, Math.min(MOST, rem / 16));
+  return width < NARROW * rem
+    ? { narrow: true, font: 13 * larger, gutter: 12, reach: 4, edge: 6, tick: 4 }
+    : { narrow: false, font: 14 * larger, gutter: 26, reach: 6, edge: 20, tick: 5 };
+}
 export type Pen = ReturnType<typeof penOf>;
 
 /* ---------- lines ---------- */

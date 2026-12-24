@@ -50,6 +50,8 @@ export interface Reading {
   across: boolean;
   /** What a padding marked `around` leaves for the content: the hatch runs around it */
   hole?: Box;
+  /** The same gap again, between the other parts next to these two */
+  repeats?: Box[];
 }
 
 const px = (value: string) => parseFloat(value) || 0;
@@ -79,11 +81,18 @@ export function cornerOf(el: Element): Corner {
 }
 
 let canvas: CanvasRenderingContext2D | null = null;
-/** How wide a text is in a CSS `font` */
-export function textWidth(text: string, font: string): number {
+/** The measures of a text in a CSS `font` */
+function measureText(text: string, font: string): TextMetrics {
   canvas ??= document.createElement('canvas').getContext('2d')!;
   canvas.font = font;
-  return canvas.measureText(text).width;
+  return canvas.measureText(text);
+}
+export const textWidth = (text: string, font: string) => measureText(text, font).width;
+
+/** The top of the letters in a part's first line, which is taller than they are */
+export function inkTop(el: Element, { y, height }: Box): number {
+  const { actualBoundingBoxAscent, fontBoundingBoxAscent, fontBoundingBoxDescent } = measureText(el.textContent, getComputedStyle(el).font);
+  return y + (height + fontBoundingBoxAscent - fontBoundingBoxDescent) / 2 - actualBoundingBoxAscent;
 }
 
 /** The first line of a part's text, as tall as its line height */
@@ -128,14 +137,14 @@ const SIDES: Side[] = ['top', 'right', 'bottom', 'left'];
 const sizesOf = (style: CSSStyleDeclaration, name: (side: Side) => string) => SIDES.map(side => px(style.getPropertyValue(name(side))));
 
 /** Between two parts: across when they stand side by side, else down; as deep as the box that holds them */
-function between(a: Box, b: Box, room: Box): { region: Box; across: boolean } {
+function between(a: Box, b: Box, room: Box): { region: Box; across: boolean; size: number } {
   const [left, right] = a.x <= b.x ? [a, b] : [b, a];
   const across = right.x - left.x - left.width;
   const [upper, lower] = a.y <= b.y ? [a, b] : [b, a];
   const down = lower.y - upper.y - upper.height;
   return across >= down
-    ? { across: true, region: { x: left.x + left.width, y: room.y, width: across, height: room.height } }
-    : { across: false, region: { x: room.x, y: upper.y + upper.height, width: room.width, height: down } };
+    ? { across: true, size: across, region: { x: left.x + left.width, y: room.y, width: across, height: room.height } }
+    : { across: false, size: down, region: { x: room.x, y: upper.y + upper.height, width: room.width, height: down } };
 }
 
 /** Measures the marks on the rendered component; a mark whose part is not there, or is 0, is left out */
@@ -148,9 +157,9 @@ export function readMarks(subject: Element, marks: Mark[]): Reading[] {
     const style = getComputedStyle(el);
     const part = toBox(el.getBoundingClientRect());
     const corner = cornerOf(el);
-    const read = (value: number, region: Box, across = false, hole?: Box): Reading[] => {
+    const read = (value: number, region: Box, across = false, more: Pick<Reading, 'hole' | 'repeats'> = {}): Reading[] => {
       const rounded = Math.round(value * 10) / 10;
-      return rounded > 0 ? [{ mark, value: rounded, region, part, corner, across, hole }] : [];
+      return rounded > 0 ? [{ mark, value: rounded, region, part, corner, across, ...more }] : [];
     };
     switch (mark.measure) {
       case 'width': return read(part.width, part, true);
@@ -162,8 +171,14 @@ export function readMarks(subject: Element, marks: Mark[]): Reading[] {
         const holder = el.parentElement!;
         const held = getComputedStyle(holder);
         const room = inner(toBox(holder.getBoundingClientRect()), sizesOf(held, side => `padding-${side}`));
-        const { region, across } = between(part, toBox(to!.getBoundingClientRect()), room);
-        return read(across ? region.width : region.height, region, across);
+        const { region, across, size } = between(part, toBox(to!.getBoundingClientRect()), room);
+        const parts = [...holder.children];
+        const repeats = parts.slice(1).flatMap((next, i) => {
+          if (parts[i] === el && next === to) return [];
+          const other = between(toBox(parts[i].getBoundingClientRect()), toBox(next.getBoundingClientRect()), room);
+          return other.across === across && Math.abs(other.size - size) < 0.1 ? [other.region] : [];
+        });
+        return read(size, region, across, { repeats });
       }
       default: {
         const [, kind, side] = mark.measure.match(/^(padding|margin|border)-(\w+)/) as [string, string, Side];
@@ -173,7 +188,7 @@ export function readMarks(subject: Element, marks: Mark[]): Reading[] {
         if (kind === 'margin') return read(size, strip(part, side, size, -size), across);
         if (kind === 'border') return read(size, strip(part, side, size), across);
         const within = inner(part, borders);
-        return read(size, strip(within, side, size), across, mark.around ? inner(within, sizesOf(style, s => `padding-${s}`)) : undefined);
+        return read(size, strip(within, side, size), across, mark.around ? { hole: inner(within, sizesOf(style, s => `padding-${s}`)) } : {});
       }
     }
   });

@@ -1,8 +1,7 @@
 // The stops of the landing's drawing: where the camera looks at each one, what is drawn there, and the
 // small map of the card. All sizes are read from the rendered card, as in the still drawings.
 import { boxOutline, isSquircle, plainRadius, type Box, type Camera, type Corner } from '../../lib/blueprint/geometry';
-import { spread } from '../../lib/blueprint/labels';
-import { boxesIn, cornerOf, firstLine, readMarks, type Mark, type Reading } from './marks';
+import { boxesIn, cornerOf, firstLine, inkTop, readMarks, type Mark, type Reading } from './marks';
 import { dimension, extensions, familyOf, labelSize, line, onPaper, penOf, roundCorner, zone, type Label, type Place, type Shape, type Sheet } from './sheet';
 
 export const STOPS = ['Whole card', 'Corner', 'Padding', 'Text', 'Button'] as const;
@@ -33,7 +32,10 @@ export function viewOf({ x, y, scale }: Camera, { width, height, map: { card } }
 
 const [SEND, EDIT] = ['.vane-button', '.vane-button + .vane-button'];
 const MARKS: Mark[][] = [
-  [{ word: 'Width', measure: 'width', of: '.vane-card', side: 'top' }],
+  [
+    { word: 'Title', measure: 'font-size', of: '.vane-title', side: 'right' },
+    { word: 'Gap', measure: 'gap', of: '.vane-text', to: '.vane-row', side: 'left' },
+  ],
   [{ word: 'Corner', measure: 'radius', of: '.vane-card', side: 'top' }],
   [
     { word: 'Padding', measure: 'padding-left', of: '.vane-card', side: 'bottom', around: true },
@@ -44,16 +46,17 @@ const MARKS: Mark[][] = [
     { word: 'Text', measure: 'font-size', of: '.vane-text', side: 'top' },
   ],
   [
-    { word: 'Height', measure: 'height', of: SEND, side: 'left' },
-    { word: 'Gap', measure: 'gap', of: SEND, to: EDIT, side: 'bottom' },
+    // Both buttons are as high; a phone shows only this one
+    { word: 'Height', measure: 'height', of: EDIT, side: 'left' },
     { word: 'Padding', measure: 'padding-right', of: EDIT, side: 'top' },
+    { word: 'Gap', measure: 'gap', of: SEND, to: EDIT, side: 'bottom', wide: true },
   ],
 ];
 
 export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
   const [width, height] = [figure.clientWidth, figure.clientHeight];
   const pen = penOf(width);
-  const { narrow, font, tick } = pen;
+  const { narrow, font, edge, tick } = pen;
   const family = familyOf(figure);
   const toBox = boxesIn(subject);
   const boxOf = (el: Element) => toBox(el.getBoundingClientRect());
@@ -62,9 +65,10 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
   const text = boxOf(subject.querySelector('.vane-text')!);
   const buttons = [...subject.querySelectorAll('.vane-button')].map(el => ({ box: boxOf(el), corner: cornerOf(el) }));
   const [send, edit] = buttons.map(({ box }) => box);
-  const title = firstLine(subject.querySelector('.vane-title')!, toBox);
+  const titleEl = subject.querySelector('.vane-title')!;
+  const title = firstLine(titleEl, toBox);
   const firstOfText = firstLine(subject.querySelector('.vane-text')!, toBox);
-  const sizes = MARKS.map(marks => readMarks(subject, marks));
+  const sizes = MARKS.map(marks => readMarks(subject, narrow ? marks.filter(mark => !mark.wide) : marks));
 
   /** The largest enlargement that still shows this much of the card, at most `most` */
   const fit = (wide: number, high: number, most: number) => Math.min(width / wide, height / high, most);
@@ -79,16 +83,21 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
     return half + breaks.reduce((best, top) => (Math.abs(top - y + half) < Math.abs(best - y + half) ? top : best));
   };
 
-  // How close the camera comes to the text and the buttons, and the room left of them for their height
-  const [textRoom, buttonRoom, beyond] = narrow ? [62, 66, 14] : [170, 190, 60];
+  // The corner is as close as its whole circle fits, with its label over it and the title still out of sight
+  const [r, letters] = [plainRadius(corner, card), inkTop(titleEl, title)];
+  const cornerScale = Math.min((width - 2 * edge) / (2 * r), (height - 44) / (letters - card.y), 16);
+  // How close the camera comes to the text and the buttons, and the room beside them for their height.
+  // A phone shows one button, as close as it fits
+  const [textRoom, buttonRoom, beyond] = (narrow ? [4.8, 5.2, 1.5] : [12, 13.5, 4.3]).map(ems => ems * font);
   const textScale = narrow ? 3.4 : fit(190, 66, 7);
-  const buttonScale = Math.min((width - buttonRoom - beyond) / (edit.x + edit.width - send.x), height / 78, 6.5);
+  const [first, buttonsWide] = narrow ? [edit.x, edit.width] : [send.x, edit.x + edit.width - send.x];
+  const buttonScale = Math.min((width - buttonRoom - beyond) / buttonsWide, height / 78, 6.5);
   const cameras: Camera[] = [
     { x: card.x + card.width / 2, y: card.y + card.height / 2, scale: fit(card.width + (narrow ? 40 : 180), card.height + 90, 2.1) },
-    { x: card.x + (narrow ? 14 : 20), y: card.y + 11, scale: fit(36, 30, 16) },
+    { x: card.x + (narrow ? r : 20), y: Math.min(card.y + 11, letters - height / 2 / cornerScale), scale: cornerScale },
     { x: card.x + (narrow ? 30 : 44), y: card.y + (narrow ? 24 : 30), scale: fit(narrow ? 70 : 100, narrow ? 58 : 68, 9) },
     { x: middleFrom(text.x, textRoom, textScale), y: middleAt(text.y + firstOfText.height, textScale), scale: textScale },
-    { x: middleFrom(send.x, buttonRoom, buttonScale), y: middleAt(send.y + send.height / 2, buttonScale), scale: buttonScale },
+    { x: middleFrom(first, narrow ? beyond : buttonRoom, buttonScale), y: middleAt(send.y + send.height / 2, buttonScale), scale: buttonScale },
   ];
 
   const stops = cameras.map((camera, i): Stop => {
@@ -96,41 +105,51 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
     const shapes: Shape[] = [];
     const labels: Label[] = [];
     const outline = (box: Box, { radius, ...rest }: Corner) => boxOutline(onPaper(box, at), { ...rest, radius: radius * at.scale });
-    const wideOf = ({ mark, value }: Reading) => labelSize({ shown: mark.word, value }, font, family).width;
+    const put = (label: Omit<Label, 'x' | 'y' | 'stands'>, x: number, y: number, stands: Label['stands']) => {
+      // It keeps clear of the drawing's sides
+      const half = labelSize(label, font, family).width / 2;
+      const inside = stands === 'left' || stands === 'right' ? x : Math.max(edge + half, Math.min(width - edge - half, x));
+      labels.push({ ...label, x: inside, y, stands });
+    };
     const label = (mark: number, x: number, y: number, stands: Label['stands'], stacked = false) => {
       const reading = sizes[i][mark];
       if (!reading) return;
       const { word, short } = reading.mark;
-      const shown = narrow && short ? short : word;
-      // It keeps clear of the drawing's sides
-      const wide = labelSize({ shown, value: reading.value, stacked }, font, family).width;
-      const inside = stands === 'left' || stands === 'right' ? x : Math.max(pen.edge + wide / 2, Math.min(width - pen.edge - wide / 2, x));
-      labels.push({ word, shown, value: reading.value, mark: reading.mark, x: inside, y, stands, stacked });
+      put({ word, shown: narrow && short ? short : word, value: reading.value, mark: reading.mark, stacked }, x, y, stands);
     };
     const surface = onPaper(card, at);
     const [right, low] = [surface.x + surface.width, surface.y + surface.height];
-    const edge: Shape = { look: 'edge', d: outline(card, corner) };
+    const border: Shape = { look: 'edge', d: outline(card, corner) };
 
     switch (STOPS[i]) {
       case 'Whole card': {
-        const above = surface.y - pen.gutter;
-        shapes.push(edge, extensions(surface.x, right, surface.y, above, true), dimension(surface.x, right, above, true, tick));
-        label(0, surface.x + surface.width / 2, above, 'middle');
+        // Beside the card; on a phone, where the card is as wide as the drawing, in it
+        const { x: from, y, width: wide, height: high } = onPaper(title, at);
+        const gap = onPaper(sizes[i][1].region, at);
+        const named = narrow ? from + wide + 1.5 * pen.gutter : right + pen.gutter;
+        const beside = narrow ? gap.x + gap.width / 2 : surface.x - pen.gutter;
+        shapes.push(zone(gap), border, line(from + wide + pen.reach, y + high / 2, named, y + high / 2), dimension(gap.y, gap.y + gap.height, beside, false, tick));
+        if (!narrow) shapes.push(extensions(gap.y, gap.y + gap.height, gap.x, beside, false));
+        label(0, named, y + high / 2, 'right');
+        label(1, beside + (narrow ? 2 : -1) * pen.reach, gap.y + gap.height / 2, narrow ? 'right' : 'left');
         break;
       }
       case 'Corner': {
-        const r = plainRadius(corner, card) * at.scale;
+        const drawn = r * at.scale;
         const above = surface.y - 30;
-        const [cx, cy] = [surface.x + r, surface.y + r];
-        const curve = surface.x + 1.9 * r;
-        shapes.push(edge, ...roundCorner(cx, cy, r, false, false, tick),
+        const [cx, cy] = [surface.x + drawn, surface.y + drawn];
+        const curve = surface.x + 1.9 * drawn;
+        shapes.push(border, ...roundCorner(cx, cy, drawn, false, false, tick),
           line(surface.x, cy, surface.x, above), line(cx, cy, cx, above), dimension(surface.x, cx, above, true, tick));
-        label(0, surface.x + r / 2, above, 'middle');
+        label(0, surface.x + drawn / 2, above, 'middle');
         // A browser without `corner-shape` draws the card with the plain round corner: one curve, nothing to tell apart
         if (!isSquircle(corner.shape)) break;
         shapes.push(line(curve, surface.y, curve, above));
-        labels.push({ word: 'Our softer curve', shown: 'Our softer curve', x: curve, y: above, stands: narrow ? 'middle' : 'right' });
-        labels.push({ word: 'Plain round corner', shown: 'Plain round corner', ...(narrow ? { x: cx, y: cy + r / 2, stands: 'middle' } : { x: cx + r + 14, y: cy, stands: 'right' }) });
+        const name = (word: string, ...place: [x: number, y: number, stands: Label['stands']]) => put({ word, shown: word }, ...place);
+        name('Our softer curve', curve, above, narrow ? 'middle' : 'right');
+        // On a phone in the circle, clear of the map
+        if (narrow) name('Plain round corner', cx - drawn / 6, cy + drawn / 2, 'middle');
+        else name('Plain round corner', cx + drawn + 14, cy, 'right');
         break;
       }
       case 'Padding': {
@@ -139,7 +158,7 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
         const strips = [0, 1].map(mark => onPaper(sizes[i][mark].region, at));
         const middle = onPaper(title, at).y + (title.height * at.scale) / 2;
         const across = inner.x + (narrow ? 60 : 200);
-        shapes.push(zone(surface, edge.d, inner), edge,
+        shapes.push(zone(surface, border.d, inner), border,
           { look: 'faint', d: `M${right} ${inner.y}H${inner.x}V${low}` },
           dimension(strips[0].x, inner.x, middle, true, tick), dimension(strips[1].y, inner.y, across, false, tick));
         label(0, (surface.x + inner.x) / 2, middle + 12, 'bottom');
@@ -161,21 +180,21 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
       }
       case 'Button': {
         const [a, z] = [onPaper(send, at), onPaper(edit, at)];
-        const gap = onPaper(sizes[i][1].region, at);
-        const pad = onPaper(sizes[i][2].region, at);
-        const [beside, above, under] = [a.x - (narrow ? 10 : 22), a.y - 20, a.y + a.height + 20];
-        // On a phone the text is right above the buttons, so both sizes lie below
-        const [end, by, stands]: [number, number, 'top' | 'bottom'] = narrow ? [z.y + z.height, under, 'bottom'] : [z.y, above, 'top'];
-        const middles = [gap, pad].map(({ x, width }) => x + width / 2);
-        const outlines = buttons.map(({ box, corner }) => outline(box, corner));
-        shapes.push(zone(gap), zone(pad, outlines[1]), ...outlines.map((d): Shape => ({ look: 'edge', d })),
-          extensions(a.y, a.y + a.height, a.x, beside, false), dimension(a.y, a.y + a.height, beside, false, tick),
-          extensions(gap.x, gap.x + gap.width, gap.y + gap.height, under, true), dimension(gap.x, gap.x + gap.width, under, true, tick),
+        const [, padding, between] = sizes[i];
+        const pad = onPaper(padding.region, at);
+        const under = a.y + a.height + 20;
+        // On a phone the height stands on the right, and the padding below: the text is right above the button
+        const [side, beside, out] = narrow ? [z.x + z.width, z.x + z.width + 12, 1] : [a.x, a.x - 22, -1];
+        const [end, by] = narrow ? [z.y + z.height, under] : [z.y, z.y - 20];
+        shapes.push(zone(pad, outline(buttons[1].box, buttons[1].corner)), ...buttons.map(({ box, corner }): Shape => ({ look: 'edge', d: outline(box, corner) })),
+          extensions(a.y, a.y + a.height, side, beside, false), dimension(a.y, a.y + a.height, beside, false, tick),
           extensions(pad.x, pad.x + pad.width, end, by, true), dimension(pad.x, pad.x + pad.width, by, true, tick));
-        label(0, beside - pen.reach, a.y + a.height / 2, 'left', narrow);
-        const [gapAt, padAt] = narrow ? spread(middles.map((at, n) => ({ at, size: wideOf(sizes[i][n + 1]) })), { from: pen.edge, to: width - pen.edge, gap: 4 }) : middles;
-        label(1, gapAt, under + pen.reach, 'bottom');
-        label(2, padAt, by + (narrow ? pen.reach : -pen.reach), stands);
+        label(0, beside + out * pen.reach, a.y + a.height / 2, narrow ? 'right' : 'left', narrow);
+        label(1, pad.x + pad.width / 2, by + out * pen.reach, narrow ? 'bottom' : 'top');
+        if (!between) break;
+        const gap = onPaper(between.region, at);
+        shapes.push(zone(gap), extensions(gap.x, gap.x + gap.width, gap.y + gap.height, under, true), dimension(gap.x, gap.x + gap.width, under, true, tick));
+        label(2, gap.x + gap.width / 2, under + pen.reach, 'bottom');
         break;
       }
     }
