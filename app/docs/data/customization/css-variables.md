@@ -44,7 +44,7 @@ Set by `data-variant` + `data-appearance` attribute combinations:
 ```
 
 ### Icon sizing: decoupled from font size
-Components that render icons (`Button`, `IconButton`, `Icon`, `Badge`, `Chip`, `Menu`, `NavLink`, `Link`, `ListItem`) size icons via `--icon-size`, not `--fs`. For most components this is `var(--fs)` (the element's own font-size), but `Icon` sets it independently per size as `calc(var(--spacing) * N)`. An `<Icon md>` is 5 × `--spacing` (20px) regardless of any inherited font-size:
+Components that render icons (`Button`, `IconButton`, `Icon`, `Badge`, `Chip`, `Menu`, `NavLink`, `Link`, `ListItem`) size icons via `--icon-size`, not `--fs`. `Icon` sets it per size as `calc(var(--spacing) * N)`. `Button`, `IconButton`, `NavLink`, `MenuItem` and `MenuLabel` give their icons a Button's sizes (14, 16, 16, 16 and 20px from `xs` to `xl`) whatever their text size. `Badge`, `Chip` and `ListItem` use `var(--fs)`, the element's own font-size, and `Link` uses `1em`. An `<Icon md>` is 5 × `--spacing` (20px) regardless of any inherited font-size:
 
 ```css
 .vane-icon[data-size="md"] { --icon-size: calc(var(--spacing) * 5); }
@@ -74,14 +74,26 @@ Replace `{appearance}` in variable names with one of:
 
 ### Background colors
 - `--color-bg-{appearance}` - background for outline variant
-- `--color-bg-hover-{appearance}` - hover state background
-- `--color-bg-active-{appearance}` - active state background
+- `--color-bg-hover-{appearance}` - hover tint (see [where the hover and pressed tokens are painted](#where-the-hover-and-pressed-tokens-are-painted))
+- `--color-bg-active-{appearance}` - pressed tint
+- `--color-bg-form` - the fill of the outline `primary` `Input`, `Textarea` and `Select`, the `Checkbox` and `Radio` box and the outline or ghost `Switch` track: white in light, neutral-950 (the page color) in dark. It is separate from `--color-bg-primary`, so an app that recolors those fields sets `--color-bg-form`.
 - `--color-bg-filled-{appearance}` - background for filled variant
-- `--color-bg-filled-hover-{appearance}` - filled hover state
-- `--color-bg-filled-active-{appearance}` - filled active state
+- `--color-bg-filled-hover-{appearance}` - filled hover tint
+- `--color-bg-filled-active-{appearance}` - filled pressed tint
 - `--color-bg-raised` - the [dark-scheme surface](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) of a primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button`: neutral-900, one step above the neutral-950 page. It is set in the dark scheme only (`data-theme="dark"`, or `"system"` while the system prefers dark). Elsewhere these components take `--color-bg-primary`, so a light override of the page color still reaches them. Needs `@vaneui/ui` 1.8.2 or later.
 - `--color-bg-toggle` - the track of a filled `Switch` that is off: neutral 62% in light, 52% in dark, 3:1 against the page and a raised Card. Needs `@vaneui/ui` 1.13.0 or later.
 - `--color-bg-toggle-knob` - the knob of that Switch. Needs `@vaneui/ui` 1.13.0 or later.
+
+#### Where the hover and pressed tokens are painted
+
+In a browser with relative colors, most pressable parts take only the hue and direction from the four hover and pressed tokens. Under the pointer they move their own resting color one OKLCH lightness step (0.045 hovered and 0.08 pressed in the light scheme, 0.08 and 0.14 in the dark), and where a step would take the text under 4.5:1, the text moves away from it just enough. A few places paint the tokens as written:
+
+- In the light scheme, an outline `Button`, `IconButton`, `Badge` or `Chip` in the accent or a status appearance rests on the hover token.
+- An outline `Mark` paints the pressed token under primary text, in both schemes.
+- A filled `NavLink` or `MenuItem` that is not current, selected or open paints the filled hover token under the pointer, and the filled pressed token or the fill itself when pressed. Inside any filled component (a filled `Card`, `Section`, `Alert`, `Row`, `Col`, `Modal` or Menu dropdown, for example) it paints that fill's own steps instead.
+- A browser without relative colors paints the hover token under the pointer and the pressed token when pressed. There the light outline controls of the first item hover on the pressed token and, pressed, paint it mixed with 6% of their text color.
+
+So keep every hover and pressed token at 4.5:1 against the text on it, and measure the light pressed token of the accent and status appearances on that 6% mix, which is darker than the token alone.
 
 ### Border colors
 - `--color-border-{appearance}` - border color for outline variant
@@ -186,7 +198,7 @@ Every corner radius in VaneUI is multiplied by `--br-scale`: the controls (Butto
 }
 ```
 
-At the default scale, surfaces run 8, 10, 12, 14 and 16px from `xs` to `xl`, so a `md` Card has about 1.5 times the corners of the `sm` Button inside it. `--br-base` still moves the surfaces alone. `--br-scale` and these surface corners need `@vaneui/ui` 1.8.0 or later; earlier releases had 12 to 28px surfaces.
+At the default scale, surfaces run 8, 10, 12, 14 and 16px from `xs` to `xl`, so a `md` Card has about 1.5 times the corners of the `sm` Button inside it. `--br-base` still moves the surfaces alone. `--br-scale` and these surface corners need `@vaneui/ui` 1.8.0 or later; earlier releases had 12 to 28px surfaces. `Popup`, the Menu dropdown and `Alert` share the curve from 1.16.0.
 
 ### Font size unit scale
 These variables define the font size multipliers for each size. At Tailwind's default `--spacing: 0.25rem`, `--fs-base` = 0.125rem:

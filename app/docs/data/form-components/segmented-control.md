@@ -77,7 +77,7 @@ The control is `sm` by default, as are Button and Input, and at every size it is
 
 ## Colors and variants of the selected segment
 
-The appearance and the variant color the selected segment, and the track stays neutral. `outline`, the default, raises a segment in the page color with a border in the appearance color; `filled` fills it with the appearance color; `ghost` drops the track and tints the selected segment.
+The appearance and the variant color the selected segment, and the track stays neutral. `outline`, the default, raises a segment in the page color with a border in the appearance color; `filled` fills it with the appearance color; `ghost` drops the track and tints the selected segment. From `@vaneui/ui` 1.16.0, a segment that is not selected tints its background under the pointer and when pressed.
 
 ```tsx demo
 <Col>

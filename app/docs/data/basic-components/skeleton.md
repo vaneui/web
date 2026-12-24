@@ -163,7 +163,7 @@ The prop works the same on any container, so a table or a sidebar keeps its rows
 
 ## The Skeleton box for areas with no component
 
-`Skeleton` is a plain box. It is full width and one line of text tall at its size, from 18px at `xs` to 30px at `xl`, with corners that follow the size. Aspect props, a height or a class set its shape. Use it for a chart, a map, an embed or any block you draw yourself.
+`Skeleton` is a plain box. It is full width and as tall as one line of `Text` at the same size (16, 20, 24, 28 and 28px from `xs` to `xl`), with corners that follow the size. Aspect props, a height or a class set its shape. Use it for a chart, a map, an embed or any block you draw yourself.
 
 ```tsx demo
 <Row itemsStart flexWrap>

@@ -36,7 +36,7 @@ Use Chip for a set of values: the tags on an article, the filters applied to a l
 
 ## Sizes
 
-Chips come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. At every size the text is centered by the height of its capital letters. It sits in a `<span class="vane-text-run">`, which [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+Chips come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. A Chip is as tall as a `Badge` of its size: 16, 20, 24, 28 and 32px from `xs` to `xl`. At every size the text is centered by the height of its capital letters. It sits in a `<span class="vane-text-run">`, which [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
 
 ```tsx demo
 <Row flexWrap>
@@ -87,7 +87,7 @@ Chips support four shapes: `squircle` (default), `rounded`, `pill`, and `sharp`.
 
 ## Font family
 
-Chips default to `fontSans`. Override with `fontMono` for code-adjacent tokens or `fontSerif` when the surrounding copy calls for it.
+Chips default to `fontSans` at weight 500 (`fontMedium`). Override the family with `fontMono` for code-adjacent tokens or `fontSerif` when the surrounding copy calls for it.
 
 ```tsx demo
 <Row flexWrap>
@@ -214,7 +214,7 @@ What you add:
 - `aria-pressed` on a Chip that toggles a filter, as the [clickable chips](#clickable-chips) demo does. VaneUI does not set it.
 - A name for a row of filter chips, so a screen reader says what they filter: `<Row role="group" aria-label="Filter by topic">`.
 - `type="button"` on a Chip with `tag="button"`, and on a remove IconButton, inside a `<form>` (see [Why does removing a Chip submit my form?](#why-does-removing-a-chip-submit-my-form)).
-- Space around a linked or clickable Chip: at the default `md` it is 22px tall, under the 24px target size.
+- Space around a linked or clickable Chip: at `xs` and `sm` it is 16 and 20px tall, under the 24px target size. The default `md` is 24px tall.
 
 See [Accessibility](/docs/foundations/accessibility) for the checks every screen needs.
 

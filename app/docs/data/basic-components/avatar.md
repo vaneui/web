@@ -51,7 +51,7 @@ Initials get `role="img"` and the name as their `aria-label`, so the letters are
 
 ## Sizes
 
-Size sets the box, the corner radius and the initials together: 20, 24, 32, 40 and 48px from `xs` to `xl`, with `md` (32px) as the default.
+Size sets the box, the corner radius and the initials together: 24, 32, 36, 40 and 48px from `xs` to `xl`, with `md` (36px) as the default. An Avatar is as tall as a `Button` of its size.
 
 ```tsx demo
 <Row>

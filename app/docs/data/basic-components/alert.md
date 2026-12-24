@@ -85,7 +85,7 @@ For a message of several lines, or more than one button, put the buttons in the 
 
 ## With an icon
 
-A leading icon spans one text line, so it centres on the first line of the message. The Alert sets its width from the size prop: 16px at `md`. An icon with a `size-*` class keeps that size.
+A leading icon spans one text line, so it centers on the first line of the message. The Alert sets the icon's width from the size prop: 16px at `md`. An icon with a `size-*` class keeps that size.
 
 ```tsx demo
 <Alert info>
@@ -96,7 +96,7 @@ A leading icon spans one text line, so it centres on the first line of the messa
 
 ## Font family
 
-Alert text renders in the sans font (`fontSans`, the default) with body line-height, even when the page uses another font. Pass `fontMono` for a machine-style message.
+Alert text renders in the sans font (`fontSans`, the default) on its own line height (16, 20, 20, 24 and 28px lines from `xs` to `xl`), even when the page uses another font. Pass `fontMono` for a machine-style message.
 
 ```tsx demo
 <Alert danger fontMono>Error 503: upstream connect error</Alert>
@@ -116,17 +116,19 @@ Alert is `squircle` by default (`rounded` draws plain round corners). `sharp` su
 
 ## Sizes
 
-The size prop sets the text, radius, padding, gap and icon together. Alert text runs one step below body text, so `md` renders 14px text, and the radius matches an Input of the same size. Text placed directly in the Alert is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+The size prop sets the text, radius, padding, gap and icon together. Alert text runs one step below body text, so `md` renders 14px text, and the corners match a Card of the same size. Text placed directly in the Alert is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
 
 A `Text` that carries the message, on its own or in a `Col`, `Stack` or `Row` of the message (at any depth: a `Col` of title and description above a `Row` of buttons counts), follows the Alert's size too: an unsized `Text` takes the Alert's text size, and `<Text sm>` sits one step below it (12px at `md`, too small for a description). Give the title and the description the same size and set the title apart with `fontSemibold`, as in the examples above. This needs `@vaneui/ui` 1.7.2 or later. Before it, such a `Text` stayed at 16px at every Alert size. From `@vaneui/ui` 1.13.0 the wrappers count at any depth; before it only a `Text` one wrapper deep took the Alert's size, title color and secondary description. Browsers without `@scope` (Firefox before 146) keep the one-wrapper rule.
 
 | Size | Text | Radius | Padding | Gap | Icon |
 |------|------|--------|---------|-----|------|
-| `xs` | 12px | 6px | 8px | 6px | 14px |
-| `sm` | 13px | 8px | 10px | 6px | 15px |
-| `md` | 14px | 9px | 12px | 8px | 16px |
-| `lg` | 16px | 10px | 16px | 12px | 18px |
-| `xl` | 18px | 12px | 20px | 16px | 21px |
+| `xs` | 12px | 8px | 8px | 6px | 14px |
+| `sm` | 14px | 10px | 12px | 6px | 16px |
+| `md` | 14px | 12px | 16px | 8px | 16px |
+| `lg` | 16px | 14px | 20px | 12px | 18px |
+| `xl` | 18px | 16px | 24px | 16px | 20px |
+
+The Padding column shows the desktop value, the same as a `Popup`'s. It steps down to 8, 10, 12, 16 and 20px below 1024px and to 6, 8, 10, 12 and 16px below 768px (from `xs` to `xl`).
 
 ```tsx demo
 <Col>

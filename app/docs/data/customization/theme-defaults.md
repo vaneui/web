@@ -24,7 +24,7 @@ Most components take props directly. **[Components with sub-themes](/docs/custom
 
 ### Basic defaults
 
-Set default boolean props for specific component types. `IconButton` has its own node (`iconButton`), so `button.main` defaults do not reach it; set both when they should match. `ModalCloseButton` keeps its own variant and size, so a filled `button.main` default leaves the close button readable.
+Set default boolean props for specific component types. `IconButton` has its own node (`iconButton`), so `button.main` defaults do not reach it; set both when they should match. `ModalCloseButton` keeps its own variant and takes its size from the `Modal`, so a filled `button.main` default leaves the close button readable.
 
 ```tsx
 import { ThemeProvider, Button, Badge, Card } from '@vaneui/ui';
@@ -316,7 +316,7 @@ VaneUI components come with sensible built-in defaults. Only set defaults that d
 - **Input**: `sm`, `wFull`, `primary`, `outline`, `squircle`, `padding`, `insetRing`, `focusVisible`
 - **Label**: `sm`, `flex`, `column`, `itemsStart`, `gap`, `inheritAppearance` (not `primary`), `fontMedium` (stacked label above field; use `<Label row itemsCenter>` for inline controls like `Checkbox`)
 - **Badge**: `sm`, `secondary` (not `primary`), `outline`, `pill`, `fontMedium`
-- **Chip**: `md`, `secondary` (not `primary`), `outline`, `squircle`, `fontSans`
+- **Chip**: `md`, `secondary` (not `primary`), `outline`, `squircle`, `fontSans`, `fontMedium`
 - **Checkbox**, **Radio**, **Switch**, **Progress** fill: `accent` (checked controls are blue, buttons stay ink)
 - **Alert**: `md`, `primary` (a neutral strip), `outline`, `squircle`
 - **Table**: `sm`, `primary`, `outline`
