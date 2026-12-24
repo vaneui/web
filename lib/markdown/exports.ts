@@ -3,6 +3,7 @@
 // renders the document with.
 import Markdoc, { type Node } from '@markdoc/markdoc';
 import { expandShorthand } from '@vaneui/md';
+import { DeprecatedKeys } from '@vaneui/ui';
 import { parseMarkdown } from './parse';
 
 type YamlParser = (raw: string) => unknown;
@@ -16,6 +17,14 @@ const HEADING: Record<number, string> = {
 
 /** Props that never make sense in exported source: handlers, refs and raw HTML */
 const DROPPED_PROP = /^(on[A-Z].*|ref|key|dangerouslySetInnerHTML)$/;
+
+/** Renamed props, old name to new: `DeprecatedKeys` holds the on/off ones only */
+const NEW_NAMES = new Map<string, string>([
+  ...Object.entries(DeprecatedKeys), ['tag', 'as'], ['startSection', 'prefix'], ['endSection', 'suffix'],
+]);
+
+const newName = (component: string, prop: string) =>
+  component === 'PopupTrigger' && prop === 'popup' ? 'content' : NEW_NAMES.get(prop) ?? prop;
 
 class Writer {
   lines: string[] = [];
@@ -166,7 +175,11 @@ function specToJsx(spec: unknown, depth: number, w: Writer): void {
   const { component, text, children, id, ...rest } = spec as SpecNode;
   if (!/^[A-Z][A-Za-z0-9]*$/.test(component)) return;
   void id;
-  const props = Object.entries(rest).map(([k, v]) => attr(k, v)).filter(Boolean).join(' ');
+  // An old name is left out when the new one is given too, as in the library
+  const props = Object.entries(rest)
+    .map(([k, v]) => [k, newName(component, k), v] as const)
+    .filter(([k, now]) => k === now || !Object.hasOwn(rest, now))
+    .map(([, now, v]) => attr(now, v)).filter(Boolean).join(' ');
   const name = w.use(component);
   const kids = children ?? text;
   if (kids == null || kids === '') {
