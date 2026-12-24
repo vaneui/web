@@ -74,8 +74,9 @@ Replace `{appearance}` in variable names with one of:
 
 ### Background colors
 - `--color-bg-{appearance}` - background for outline variant
-- `--color-bg-hover-{appearance}` - hover state background
-- `--color-bg-active-{appearance}` - active state background
+- `--color-bg-hover-{appearance}` - hover tint. From `@vaneui/ui` 1.16.0 it sets the hue and direction of the hover color, not the color painted: a pressable part moves one OKLCH lightness step from what it paints at rest (0.045 in the light scheme, 0.08 in the dark). A browser without relative colors paints the token.
+- `--color-bg-active-{appearance}` - pressed tint, read the same way, with a step of 0.08 in the light scheme and 0.14 in the dark
+- `--color-bg-form` - the fill of the outline `primary` `Input`, `Textarea` and `Select`, the `Checkbox` and `Radio` box and the outline or ghost `Switch` track: white in light, neutral-950 (the page color) in dark. It is separate from `--color-bg-primary`, so an app that recolors those fields sets `--color-bg-form`.
 - `--color-bg-filled-{appearance}` - background for filled variant
 - `--color-bg-filled-hover-{appearance}` - filled hover state
 - `--color-bg-filled-active-{appearance}` - filled active state
@@ -186,7 +187,7 @@ Every corner radius in VaneUI is multiplied by `--br-scale`: the controls (Butto
 }
 ```
 
-At the default scale, surfaces run 8, 10, 12, 14 and 16px from `xs` to `xl`, so a `md` Card has about 1.5 times the corners of the `sm` Button inside it. `--br-base` still moves the surfaces alone. `--br-scale` and these surface corners need `@vaneui/ui` 1.8.0 or later; earlier releases had 12 to 28px surfaces.
+At the default scale, surfaces run 8, 10, 12, 14 and 16px from `xs` to `xl`, so a `md` Card has about 1.5 times the corners of the `sm` Button inside it. `--br-base` still moves the surfaces alone. `--br-scale` and these surface corners need `@vaneui/ui` 1.8.0 or later; earlier releases had 12 to 28px surfaces. `Popup`, the Menu dropdown and `Alert` share the curve from 1.16.0.
 
 ### Font size unit scale
 These variables define the font size multipliers for each size. At Tailwind's default `--spacing: 0.25rem`, `--fs-base` = 0.125rem:

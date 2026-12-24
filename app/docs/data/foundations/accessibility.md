@@ -99,11 +99,11 @@ html { scroll-padding-top: 4rem; } /* the sticky header's height */
 |-----------|-------------------------------------------|------------|
 | `Button`, `IconButton` (square), `Input`, `Select` | 24 / 32 / 36 / 40 / 48px | At every size |
 | `Textarea` | Three lines of text plus padding, or its `rows` | At every size |
-| `NavLink`, `MenuItem` | 24 / 32 / 36 / 46 / 53px | At every size |
+| `NavLink`, `MenuItem` | 24 / 32 / 36 / 40 / 48px | At every size |
 | `Checkbox`, `Radio`, `Switch` | 14 to 26px | At every size, through the 24px pointer area |
 | A segment of a `SegmentedControl` | 20 / 26 / 30 / 32 / 40px | From `sm`; at `xs` through the spacing rule, while each segment is at least 24px wide |
 | `Badge` with `href` | 16 / 20 / 24 / 28 / 32px | From `md`; at the default `sm`, keep space around it |
-| `Chip` with `href` | 14 / 18 / 22 / 27 / 31px | From `lg`; at the default `md`, keep space around it |
+| `Chip` with `href` | 16 / 20 / 24 / 28 / 32px | From `md`, the default; at `xs` and `sm`, keep space around it |
 
 **Do not ask for the same information twice ([3.3.7 Redundant Entry](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html)).** In a checkout or a multi-step form, fill in what the user already gave, or offer it as a choice: a "Same as shipping address" `Checkbox` instead of a second address form.
 

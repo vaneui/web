@@ -228,6 +228,8 @@ What you add: a visible label (Field or Label), or an `aria-label` where the des
 
 ## Customizing
 
+The default outline `primary` field paints `--color-bg-form`, as `Textarea`, `Select` and the toggles do. From `@vaneui/ui` 1.16.0, `--color-bg-primary` does not recolor it, so set `--color-bg-form`.
+
 Set app-wide Input defaults with `ThemeProvider`'s `themeDefaults` and set the focus colour (the border and halo of a focused field) with `extraClasses`:
 
 ```tsx demo
