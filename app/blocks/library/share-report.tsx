@@ -37,19 +37,19 @@ export function ShareReportDialog({ open, onClose }: { open: boolean; onClose: (
         <ModalCloseButton />
       </ModalHeader>
       <ModalBody>
-        <Row tag="form" sm itemsStretch onSubmit={(e) => e.preventDefault()}>
+        <Row as="form" sm itemsStretch onSubmit={(e) => e.preventDefault()}>
           <Input ref={emailField} md type="email" aria-label="Add people by email" placeholder="Add people by email" />
           <Button md type="submit" filled noShrink>Invite</Button>
         </Row>
 
         <Col sm>
           <Text sm fontMedium>People with access</Text>
-          <Col tag="ul" noGap>
+          <Col as="ul" noGap>
             {people.map((p) => (
-              <Row key={p.email} tag="li" sm paddingY>
+              <Row key={p.email} as="li" sm paddingY>
                 <Avatar src={face(p.avatar)} name={p.name} alt="" />
                 <Col xs flex1 minW0>
-                  <Text sm fontMedium truncate>{p.name}{p.role === "owner" && <Text tag="span" inheritSize secondary fontNormal> (you)</Text>}</Text>
+                  <Text sm fontMedium truncate>{p.name}{p.role === "owner" && <Text as="span" inheritSize secondary fontNormal> (you)</Text>}</Text>
                   <Text xs secondary truncate>{p.email}</Text>
                 </Col>
                 {p.role === "owner"

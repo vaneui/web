@@ -8,7 +8,7 @@ export function AnnouncementBar() {
   if (!open) return null;
 
   return (
-    <Section tag="aside" aria-label="Announcement" xs accent paddingX>
+    <Section as="aside" aria-label="Announcement" xs accent paddingX>
       <Container>
         <Row xs wFull paddingY justifyBetween>
           {/* An empty box as wide as the close button keeps the message in the middle */}

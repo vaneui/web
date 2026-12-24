@@ -149,7 +149,7 @@ return (
 
 ## As Link
 
-Pass `href` to render the chip as an `<a>`, useful for clickable tag listings. When `href` is set, the chip gains a keyboard focus-visible outline by default, and so does a chip with `onClick` or `tag="button"`. Opt out with `noFocusVisible`. A linked chip tints on hover.
+Pass `href` to render the chip as an `<a>`, useful for clickable tag listings. When `href` is set, the chip gains a keyboard focus-visible outline by default, and so does a chip with `onClick` or `as="button"`. Opt out with `noFocusVisible`. A linked chip tints on hover.
 
 ```tsx demo
 <Row flexWrap>
@@ -213,7 +213,7 @@ What you add:
 
 - `aria-pressed` on a Chip that toggles a filter, as the [clickable chips](#clickable-chips) demo does. VaneUI does not set it.
 - A name for a row of filter chips, so a screen reader says what they filter: `<Row role="group" aria-label="Filter by topic">`.
-- `type="button"` on a Chip with `tag="button"`, and on a remove IconButton, inside a `<form>` (see [Why does removing a Chip submit my form?](#why-does-removing-a-chip-submit-my-form)).
+- `type="button"` on a Chip with `as="button"`, and on a remove IconButton, inside a `<form>` (see [Why does removing a Chip submit my form?](#why-does-removing-a-chip-submit-my-form)).
 - Space around a linked or clickable Chip: at the default `md` it is 22px tall, under the 24px target size.
 
 See [Accessibility](/docs/foundations/accessibility) for the checks every screen needs.
@@ -251,7 +251,7 @@ Chip defaults to the `secondary` appearance, while Button, Card and the form con
 
 ### Why does removing a Chip submit my form?
 
-The remove control in [removable chips](#removable-chips) is an `IconButton`, and IconButton sets no `type`. Inside a `<form>`, the browser treats a button with no `type` as a submit button, so a click on it submits the form. Pass `type="button"` to the IconButton. A Chip with `tag="button"` also renders a `<button>` with no `type` and needs the same fix.
+The remove control in [removable chips](#removable-chips) is an `IconButton`, and IconButton sets no `type`. Inside a `<form>`, the browser treats a button with no `type` as a submit button, so a click on it submits the form. Pass `type="button"` to the IconButton. A Chip with `as="button"` also renders a `<button>` with no `type` and needs the same fix.
 
 ### How do I let a long Chip label wrap?
 

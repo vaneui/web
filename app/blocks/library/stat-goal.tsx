@@ -6,7 +6,7 @@ export function StatGoalCard() {
     <Card tabularNums>
       <Text sm secondary>New customers</Text>
       <Row xs itemsBaseline>
-        <Title tag="p" xl whitespaceNowrap>86</Title>
+        <Title as="p" xl whitespaceNowrap>86</Title>
         <Text sm secondary>of 120 goal</Text>
       </Row>
       <Progress sm accent value={72} aria-label="New customers, 72% of the goal" />

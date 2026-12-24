@@ -128,7 +128,7 @@ export function Hero() {
       <Img sm sharp src={dog.image} alt="" width={188} height={188} fetchPriority="high" mobileWFull data-anno="img"/>
       <Stack sm>
         <Row justifyBetween>
-          <Title tag="p">{dog.name}</Title>
+          <Title as="p">{dog.name}</Title>
           <Chip sm fontBold data-anno="chip">{dog.gender}</Chip>
         </Row>
         <Divider />
@@ -144,11 +144,11 @@ export function Hero() {
     <>
       {/* Headline block */}
       <FrameRow top={false} label="Introduction">
-        <Stack lg flexNoWrap itemsCenter className="pt-16 pb-14 max-tablet:pt-14 max-mobile:pt-12 max-mobile:pb-12">
+        <Stack lg flexNowrap itemsCenter className="pt-16 pb-14 max-tablet:pt-14 max-mobile:pt-12 max-mobile:pb-12">
           <Reveal>
-            <Button pill fontNormal tag={Link} href={ANNOUNCEMENT.href} className="pl-1.5 max-w-full">
+            <Button pill fontNormal as={Link} href={ANNOUNCEMENT.href} className="pl-1.5 max-w-full">
               <Badge xs accent>{ANNOUNCEMENT.tag}</Badge>
-              <Text tag="span" inheritSize truncate>{ANNOUNCEMENT.text}</Text>
+              <Text as="span" inheritSize truncate>{ANNOUNCEMENT.text}</Text>
               <ArrowRight aria-hidden="true"/>
             </Button>
           </Reveal>
@@ -162,7 +162,7 @@ export function Hero() {
           </Reveal>
           <Reveal delay={180} className="max-mobile:w-full">
             <Row mobileStack itemsStretch>
-              <Button md filled pill tag={Link} href="/docs/getting-started/installation" mobileWFull>
+              <Button md filled pill as={Link} href="/docs/getting-started/installation" mobileWFull>
                 Get started <ArrowRight aria-hidden="true"/>
               </Button>
               <InstallBox command={INSTALL}/>
@@ -185,10 +185,10 @@ export function Hero() {
             </Row>
             <Label xs row itemsCenter tabletHide>
               <Switch checked={redlines} onChange={e => setRedlines(e.target.checked)}/>
-              <Text tag="span" fontMono inheritSize>Redlines</Text>
+              <Text as="span" fontMono inheritSize>Redlines</Text>
             </Label>
           </Row>
-          <Stack xl flexNoWrap itemsCenter relative className="pt-20 pb-16 max-tablet:pt-16 max-mobile:pt-14 max-mobile:pb-10">
+          <Stack xl flexNowrap itemsCenter relative className="pt-20 pb-16 max-tablet:pt-16 max-mobile:pt-14 max-mobile:pb-10">
             <div ref={cardRef} className="relative z-20 w-[36rem] max-w-full max-mobile:max-w-80">
               <div className="lp-card-shadow">
                 <ThemeProvider mergeStrategy="replace">

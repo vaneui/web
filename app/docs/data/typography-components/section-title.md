@@ -138,13 +138,13 @@ SectionTitle is left-aligned by default. Use `textCenter`, `textRight`, or `text
 
 ## Custom HTML tag
 
-Override the rendered tag with the `tag` prop when the visual style of SectionTitle is wanted but a different semantic level is required. Keep one `<h1>` per page, the one [PageTitle](/docs/typography-components/page-title) renders.
+Override the rendered tag with the `as` prop when the visual style of SectionTitle is wanted but a different semantic level is required. Keep one `<h1>` per page, the one [PageTitle](/docs/typography-components/page-title) renders.
 
 ```tsx demo
 <Col>
   <SectionTitle>Rendered as h2 (default)</SectionTitle>
-  <SectionTitle tag="h3">Rendered as h3</SectionTitle>
-  <SectionTitle tag="h4">Rendered as h4</SectionTitle>
+  <SectionTitle as="h3">Rendered as h3</SectionTitle>
+  <SectionTitle as="h4">Rendered as h4</SectionTitle>
 </Col>
 ```
 
@@ -211,7 +211,7 @@ Combine SectionTitle with Divider and content for a structured section.
 
 ## SectionTitle keyboard and screen reader support
 
-SectionTitle renders an `<h2>`; `tag` changes the level, and `href` turns it into an `<a>` that is no longer a heading. It is not focusable and handles no keys. Screen reader users move through a page by its headings, and the h2s are the table of contents they hear.
+SectionTitle renders an `<h2>`; `as` changes the level, and `href` turns it into an `<a>` that is no longer a heading. It is not focusable and handles no keys. Screen reader users move through a page by its headings, and the h2s are the table of contents they hear.
 
 What you add:
 

@@ -42,7 +42,7 @@ export function FrameRow({ children, id, label, top = true, tag, className }: {
   className?: string;
 }) {
   return (
-    <Section noPadding noGap relative borderT={top} tag={tag} id={id} aria-label={label} className={className}>
+    <Section noPadding noGap relative borderT={top} as={tag} id={id} aria-label={label} className={className}>
       <Container xl noGap borderX relative itemsStretch className={FRAME}>
         {top && <Crosshairs/>}
         {children}
@@ -54,7 +54,7 @@ export function FrameRow({ children, id, label, top = true, tag, className }: {
 /** A 48px decorative band between sections: hatched gutters, or a hatched frame with `full` */
 export function Band({ full = false }: { full?: boolean }) {
   return (
-    <Section tag="div" aria-hidden="true" noPadding noGap relative borderT className="lp-hatch h-12">
+    <Section as="div" aria-hidden="true" noPadding noGap relative borderT className="lp-hatch h-12">
       <Container xl noGap borderX relative hFull primary={!full} className={FRAME}>
         <Crosshairs/>
       </Container>
@@ -77,8 +77,8 @@ export function Eyebrow({ index, tight = false, tag, children }: {
         // As a heading, the index sits beside it, so the heading's text is only the name.
         // The no-break space keeps the gap of the plain label's space.
         <Row noGap>
-          <Text tag="span" aria-hidden="true" {...text}>[{index}]{'\u00a0'}</Text>
-          <Text tag={tag} {...text}>{children}</Text>
+          <Text as="span" aria-hidden="true" {...text}>[{index}]{'\u00a0'}</Text>
+          <Text as={tag} {...text}>{children}</Text>
         </Row>
       ) : (
         <Text {...text}>[{index}] {children}</Text>
@@ -96,7 +96,7 @@ export function SectionHead({ index, eyebrow, title, children }: {
 }) {
   return (
     <Grid2 noGap itemsEnd>
-      <Stack xl flexNoWrap className="pt-20 pb-12 max-tablet:pt-14 max-tablet:pb-8 max-mobile:pt-12">
+      <Stack xl flexNowrap className="pt-20 pb-12 max-tablet:pt-14 max-tablet:pb-8 max-mobile:pt-12">
         <Reveal>
           <Col lg>
             <Eyebrow index={index}>{eyebrow}</Eyebrow>
@@ -104,7 +104,7 @@ export function SectionHead({ index, eyebrow, title, children }: {
           </Col>
         </Reveal>
       </Stack>
-      <Stack xl flexNoWrap className="pt-20 pb-12 max-tablet:pt-14 max-tablet:pb-8 max-mobile:pt-0 max-mobile:pb-10">
+      <Stack xl flexNowrap className="pt-20 pb-12 max-tablet:pt-14 max-tablet:pb-8 max-mobile:pt-0 max-mobile:pb-10">
         <Reveal delay={80}>
           <Text tertiary className="max-w-[46ch]">{children}</Text>
         </Reveal>
@@ -146,7 +146,7 @@ export function InstallBox({ command }: { command: string }) {
   return (
     <Row xs pill insetRing primary justifyBetween className="pl-4">
       <Text sm fontMono whitespaceNowrap>
-        <Text tag="span" fontMono tertiary inheritSize>{'$\u00a0'}</Text>{command}
+        <Text as="span" fontMono tertiary inheritSize>{'$\u00a0'}</Text>{command}
       </Text>
       <CopyButton md value={command} label="Copy install command"/>
     </Row>

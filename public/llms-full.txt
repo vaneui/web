@@ -605,10 +605,10 @@ return (
 
 ### PopupTrigger
 
-Use `PopupTrigger` as a convenience wrapper that manages open/close state for `Popup` automatically. Pass the popup content via the `popup` prop and the trigger element as children:
+Use `PopupTrigger` as a convenience wrapper that manages open/close state for `Popup` automatically. Pass the popup content via the `content` prop and the trigger element as children:
 
 ```tsx demo
-<PopupTrigger popup={<Card sm shadow><Text sm>Popup content</Text></Card>}>
+<PopupTrigger content={<Card sm shadow><Text sm>Popup content</Text></Card>}>
   <Button>Toggle Popup</Button>
 </PopupTrigger>
 ```
@@ -619,7 +619,7 @@ Use `PopupTrigger` as a convenience wrapper that manages open/close state for `P
 
 ```tsx demo
 <PopupTrigger
-  popup={<Text sm>Anchored below, aligned to the start edge</Text>}
+  content={<Text sm>Anchored below, aligned to the start edge</Text>}
   popupProps={{ placeBottomStart: true }}
 >
   <Button>Open below start</Button>
@@ -637,7 +637,7 @@ Hide components below a breakpoint, or show them only below one:
   <Text>Always visible</Text>
   <Text mobileHide>Hidden on mobile (below 48rem)</Text>
   <Text tabletHide>Hidden on tablet (below 64rem)</Text>
-  <Text desktopHide>Hidden on desktop (below 80rem)</Text>
+  <Text laptopHide>Hidden on desktop (below 80rem)</Text>
   <Text mobileShow>Shown only on mobile (below 48rem)</Text>
   <Text tabletShow>Shown only below tablet width (64rem)</Text>
 </Stack>
@@ -654,13 +654,13 @@ Make a component full width below a breakpoint while it keeps its own width abov
 
 ## Custom HTML tags
 
-Use the `tag` prop to render different HTML elements:
+Use the `as` prop to render different HTML elements:
 
 ```tsx hide
 <div>
-  <Text tag="h1">Heading rendered as h1</Text>
-  <Text tag="span">Text rendered as span</Text>
-  <Button tag="a" href="/link">Button rendered as anchor</Button>
+  <Text as="h1">Heading rendered as h1</Text>
+  <Text as="span">Text rendered as span</Text>
+  <Button as="a" href="/link">Button rendered as anchor</Button>
 </div>
 ```
 
@@ -855,13 +855,13 @@ When visitors can also pick a theme, set the attribute before the page paints wi
 
 ## Client-side links with `next/link`
 
-Button, Card, NavLink and Badge render an `<a>` when you pass `href`. Pass `tag={Link}` to route them through Next.js:
+Button, Card, NavLink and Badge render an `<a>` when you pass `href`. Pass `as={Link}` to route them through Next.js:
 
 ```tsx
 import Link from 'next/link';
 import { Button } from '@vaneui/ui';
 
-<Button href="/docs" tag={Link}>Documentation</Button>
+<Button href="/docs" as={Link}>Documentation</Button>
 ```
 
 # Vite
@@ -986,7 +986,7 @@ To switch themes, a toggle sets `document.documentElement.dataset.theme` to `dar
 
 ## Client-side links with React Router
 
-Button, Card and NavLink render an `<a>` when you pass `href`, and the `tag` prop swaps that element for a router link. React Router's `Link` takes `to` where VaneUI passes `href`, so wrap it once after `npm install react-router`:
+Button, Card and NavLink render an `<a>` when you pass `href`, and the `as` prop swaps that element for a router link. React Router's `Link` takes `to` where VaneUI passes `href`, so wrap it once after `npm install react-router`:
 
 ```tsx
 // src/RouterLink.tsx
@@ -1000,7 +1000,7 @@ export const RouterLink = forwardRef<HTMLAnchorElement, RouterLinkProps>(
 )
 ```
 
-Pass the wrapper as `tag`. The component keeps its VaneUI styling and navigates without a page load:
+Pass the wrapper to `as`. The component keeps its VaneUI styling and navigates without a page load:
 
 ```tsx
 import { useLocation } from 'react-router'
@@ -1012,10 +1012,10 @@ export function Nav() {
 
   return (
     <>
-      <NavLink href="/profile" tag={RouterLink} active={pathname === '/profile'}>
+      <NavLink href="/profile" as={RouterLink} active={pathname === '/profile'}>
         Profile
       </NavLink>
-      <Button href="/settings" tag={RouterLink}>Settings</Button>
+      <Button href="/settings" as={RouterLink}>Settings</Button>
     </>
   )
 }
@@ -1860,14 +1860,14 @@ Line height follows size. UI text (14px) has 20px lines, body text at `md` has 2
 
 **One `PageTitle` (h1) per page, then `SectionTitle` (h2), then `Title` (h3), with no level skipped.**
 
-Screen reader users move through a page by heading level, so the levels run in order. Pick the component by its level, and change how big it looks with a size prop (`<SectionTitle lg>`). When a heading needs another level than its component gives, change the level with `tag` and keep the look. Here the card titles follow the h1 directly, so they are h2s that look like a `Title`:
+Screen reader users move through a page by heading level, so the levels run in order. Pick the component by its level, and change how big it looks with a size prop (`<SectionTitle lg>`). When a heading needs another level than its component gives, change the level with `as` and keep the look. Here the card titles follow the h1 directly, so they are h2s that look like a `Title`:
 
 ```tsx
 <Col>
   <PageTitle>Projects</PageTitle>
   <Grid2>
-    <Card><Title tag="h2">Website redesign</Title></Card>
-    <Card><Title tag="h2">Mobile app</Title></Card>
+    <Card><Title as="h2">Website redesign</Title></Card>
+    <Card><Title as="h2">Mobile app</Title></Card>
   </Grid2>
 </Col>
 ```
@@ -2098,7 +2098,7 @@ The parts of a Card or Modal (`CardHeader`, `CardBody`, `CardFooter`, and the Mo
 
 **Do not nest Cards only to group content; use space, `divided` or a `Divider`.** Each level adds a border, padding and a corner, and a page of surfaces inside surfaces reads as noise. A `divided` `Col` puts a 1px line between its children in place of the gap.
 
-A Card inside an app frame Card (a `<Card tag="main">` that holds the page's Cards), or a Card the reader picks from a list, is fine. Inside a Card, a `Row` or `Col` that holds Cards keeps the page gap, so the Cards in a frame sit as far apart as on a page.
+A Card inside an app frame Card (a `<Card as="main">` that holds the page's Cards), or a Card the reader picks from a list, is fine. Inside a Card, a `Row` or `Col` that holds Cards keeps the page gap, so the Cards in a frame sit as far apart as on a page.
 
 **Do:**
 
@@ -2128,9 +2128,9 @@ A Card inside an app frame Card (a `<Card tag="main">` that holds the page's Car
 |------------|---------------|-------|
 | `mobile` | 768px | `mobileStack`, `mobileHide`, `mobileShow`, `mobileWFull` |
 | `tablet` | 1024px | `tabletStack`, `tabletHide`, `tabletShow`, `tabletWFull` |
-| `desktop` | 1280px | `desktopStack`, `desktopHide`, `desktopShow`, `desktopWFull` |
+| `desktop` | 1280px | `laptopStack`, `laptopHide`, `laptopShow`, `laptopWFull` |
 
-`*Stack` turns a `Row` into a column. `*Hide` hides below the width, `*Show` shows only below it, and `*WFull` makes a `Button` fill the line below it. In your own Tailwind build, import `@vaneui/ui/tokens` or these props emit no CSS. The [responsive sections guide](/docs/guides/responsive-sections) walks through a full page.
+The `laptop*` props are named after the widest screen they reach, and the `desktop` breakpoint after the screens that start there. `*Stack` turns a `Row` into a column. `*Hide` hides below the width, `*Show` shows only below it, and `*WFull` makes a `Button` fill the line below it. In your own Tailwind build, import `@vaneui/ui/tokens` or these props emit no CSS. The [responsive sections guide](/docs/guides/responsive-sections) walks through a full page.
 
 ## Grids and long content
 
@@ -2572,7 +2572,7 @@ The `transition` prop applies `transition duration-(--transition-duration) ease-
 The slide on `glide` and `SegmentedControl` needs CSS anchor positioning. The Accordion height needs `::details-content` and `interpolate-size` (Chrome 131), and Safari and Firefox open the item at once.
 
 ```tsx demo
-<Col tag="nav" aria-label="Settings sections" noGap glide>
+<Col as="nav" aria-label="Settings sections" noGap glide>
   <NavLink href="#what-moves-and-why" active>Profile</NavLink>
   <NavLink href="#what-moves-and-why">Billing</NavLink>
   <NavLink href="#what-moves-and-why">Security</NavLink>
@@ -2760,7 +2760,7 @@ Accessibility in VaneUI is split in two. Components handle the parts that live i
 
 **Describe images, or say they are decoration.** Give `Img` and `Avatar` an `alt` or `name`. Use `alt=""` when the image repeats nearby text.
 
-**Keep one `PageTitle` (the `<h1>`) per page and heading levels in order.** Go `PageTitle`, `SectionTitle`, `Title` without skipping a level. `tag` changes the level (`<Title tag="h2">`), and a size prop changes the look, so pick the level the outline needs and the size the design needs. See [Typography](/docs/foundations/typography).
+**Keep one `PageTitle` (the `<h1>`) per page and heading levels in order.** Go `PageTitle`, `SectionTitle`, `Title` without skipping a level. `as` changes the level (`<Title as="h2">`), and a size prop changes the look, so pick the level the outline needs and the size the design needs. See [Typography](/docs/foundations/typography).
 
 **Write link text that names the destination.** "Read the billing guide" works out of context. "Click here" does not. See [Writing UI text](/docs/foundations/writing-ui-text).
 
@@ -3182,13 +3182,13 @@ return (
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the button as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render the button as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { Button } from '@vaneui/ui';
 
-<Button href="/docs" tag={Link}>Documentation</Button>
+<Button href="/docs" as={Link}>Documentation</Button>
 ```
 
 ## How Button centers its label
@@ -3307,7 +3307,7 @@ Give both the same size prop. `Button`, `IconButton`, `Input` and `Select` all d
 
 ### Can I wrap a Button in a Next.js Link?
 
-No. A `<button>` inside an `<a>` nests two interactive elements, which HTML does not allow and which confuses keyboard and screen reader users. Pass `href` and `tag={Link}` to the Button instead, so it renders a single anchor through Next.js `Link`, as [Next.js Link integration](#next-js-link-integration) shows. A Button that only runs code takes `onClick` and no `href`.
+No. A `<button>` inside an `<a>` nests two interactive elements, which HTML does not allow and which confuses keyboard and screen reader users. Pass `href` and `as={Link}` to the Button instead, so it renders a single anchor through Next.js `Link`, as [Next.js Link integration](#next-js-link-integration) shows. A Button that only runs code takes `onClick` and no `href`.
 
 ## Props
 
@@ -3462,14 +3462,14 @@ Pass `href` to render the IconButton as an `<a>` for navigation. Use `disabled` 
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the IconButton as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render the IconButton as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { IconButton } from '@vaneui/ui';
 import { Settings } from 'react-feather';
 
-<IconButton href="/settings" tag={Link} aria-label="Settings"><Settings /></IconButton>
+<IconButton href="/settings" as={Link} aria-label="Settings"><Settings /></IconButton>
 ```
 
 ## Loading state
@@ -3792,13 +3792,13 @@ In a search box built as a combobox, keyboard focus stays in the input, and `ari
 
 ## Next.js Link integration
 
-Use the `tag` prop to render NavLink as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render NavLink as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { NavLink } from '@vaneui/ui';
 
-<NavLink href="/docs" tag={Link} active={pathname === '/docs'}>
+<NavLink href="/docs" as={Link} active={pathname === '/docs'}>
   Documentation
 </NavLink>
 ```
@@ -3850,7 +3850,7 @@ What VaneUI does for you:
 
 What you add:
 
-- A named navigation landmark around the links, so a screen reader can jump to it: `<Col tag="nav" aria-label="Settings" noGap>`.
+- A named navigation landmark around the links, so a screen reader can jump to it: `<Col as="nav" aria-label="Settings" noGap>`.
 - Arrow keys, if you need them. NavLink handles none: Tab is the expected key in a sidebar, but links you give `role="tab"` or `role="option"` need the arrow-key handling of that pattern from your code.
 - Words for a bare count. A trailing Badge is read as part of the name ("Messages 3"), so give the link an `aria-label` that starts with its visible text, such as "Messages, 3 unread".
 
@@ -3878,7 +3878,7 @@ Set app-wide NavLink defaults with `ThemeProvider`'s `themeDefaults`. Style the 
 
 ### How do I set `active` from the current route in Next.js?
 
-Read the path with `usePathname()` in a client component and compare it with the link's `href`: `active={pathname === '/docs'}`. For an item whose section has child pages, `pathname.startsWith('/docs/')` keeps it active on those pages too. The active link gets `aria-current="page"` and a `data-active` attribute, and `tag={Link}` keeps the navigation on the client.
+Read the path with `usePathname()` in a client component and compare it with the link's `href`: `active={pathname === '/docs'}`. For an item whose section has child pages, `pathname.startsWith('/docs/')` keeps it active on those pages too. The active link gets `aria-current="page"` and a `data-active` attribute, and `as={Link}` keeps the navigation on the client.
 
 ### Should a sidebar item be a NavLink or a Button?
 
@@ -4300,7 +4300,7 @@ return (
 
 ## As Link
 
-Pass `href` to render the chip as an `<a>`, useful for clickable tag listings. When `href` is set, the chip gains a keyboard focus-visible outline by default, and so does a chip with `onClick` or `tag="button"`. Opt out with `noFocusVisible`. A linked chip tints on hover.
+Pass `href` to render the chip as an `<a>`, useful for clickable tag listings. When `href` is set, the chip gains a keyboard focus-visible outline by default, and so does a chip with `onClick` or `as="button"`. Opt out with `noFocusVisible`. A linked chip tints on hover.
 
 ```tsx demo
 <Row flexWrap>
@@ -4364,7 +4364,7 @@ What you add:
 
 - `aria-pressed` on a Chip that toggles a filter, as the [clickable chips](#clickable-chips) demo does. VaneUI does not set it.
 - A name for a row of filter chips, so a screen reader says what they filter: `<Row role="group" aria-label="Filter by topic">`.
-- `type="button"` on a Chip with `tag="button"`, and on a remove IconButton, inside a `<form>` (see [Why does removing a Chip submit my form?](#why-does-removing-a-chip-submit-my-form)).
+- `type="button"` on a Chip with `as="button"`, and on a remove IconButton, inside a `<form>` (see [Why does removing a Chip submit my form?](#why-does-removing-a-chip-submit-my-form)).
 - Space around a linked or clickable Chip: at the default `md` it is 22px tall, under the 24px target size.
 
 See [Accessibility](/docs/foundations/accessibility) for the checks every screen needs.
@@ -4402,7 +4402,7 @@ Chip defaults to the `secondary` appearance, while Button, Card and the form con
 
 ### Why does removing a Chip submit my form?
 
-The remove control in [removable chips](#removable-chips) is an `IconButton`, and IconButton sets no `type`. Inside a `<form>`, the browser treats a button with no `type` as a submit button, so a click on it submits the form. Pass `type="button"` to the IconButton. A Chip with `tag="button"` also renders a `<button>` with no `type` and needs the same fix.
+The remove control in [removable chips](#removable-chips) is an `IconButton`, and IconButton sets no `type`. Inside a `<form>`, the browser treats a button with no `type` as a submit button, so a click on it submits the form. Pass `type="button"` to the IconButton. A Chip with `as="button"` also renders a `<button>` with no `type` and needs the same fix.
 
 ### How do I let a long Chip label wrap?
 
@@ -4563,14 +4563,14 @@ Add `href` to render the `Code` element as an `<a>` tag. A keyboard focus-visibl
 
 ## Next.js Link integration
 
-Use the `tag` prop to render `Code` as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render `Code` as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { Code, Text } from '@vaneui/ui';
 
 <Text>
-  Read the <Code href="/docs/getting-started" tag={Link}>getting started guide</Code> for setup steps.
+  Read the <Code href="/docs/getting-started" as={Link}>getting started guide</Code> for setup steps.
 </Text>
 ```
 
@@ -4600,7 +4600,7 @@ What you add: a sentence that reads well aloud, and link text that names the des
 
 ### How do I show a multi-line code block?
 
-Code is for inline snippets: it renders an inline `<code>`. For a listing of several lines, render a `<pre>` through your own syntax highlighter, or a `Text` with `tag="pre"` and `fontMono` for plain output such as a log. With [@vaneui/md](/docs/getting-started/markdown), a fenced code block in Markdown renders as a code block on its own.
+Code is for inline snippets: it renders an inline `<code>`. For a listing of several lines, render a `<pre>` through your own syntax highlighter, or a `Text` with `as="pre"` and `fontMono` for plain output such as a log. With [@vaneui/md](/docs/getting-started/markdown), a fenced code block in Markdown renders as a code block on its own.
 
 ### Why does inline code overflow its container on a phone?
 
@@ -5501,7 +5501,7 @@ Alert is an inline message: it renders in the page flow where you place it, and 
 ## Props
 
 - Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
-- Breakpoint: `desktopStack`, `tabletStack`, `mobileStack`
+- Breakpoint: `laptopStack`, `tabletStack`, `mobileStack`
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
@@ -6122,7 +6122,7 @@ Pass `name`. It gives the initials, and it is also the text alternative of the i
 
 ### How do I make an avatar a link or a button?
 
-Wrap it in a [Link](/docs/typography-components/link) or a [Button](/docs/basic-components/button) with an accessible name, or pass `tag` to render another element. Avatar itself has no `href` and no button semantics, so an `onClick` on it is not reachable from the keyboard.
+Wrap it in a [Link](/docs/typography-components/link) or a [Button](/docs/basic-components/button) with an accessible name, or pass `as` to render another element. Avatar itself has no `href` and no button semantics, so an `onClick` on it is not reachable from the keyboard.
 
 ## Props
 
@@ -6297,14 +6297,14 @@ Put the Breadcrumb above the page title, so the trail reads first and the title 
 
 ## Next.js Link integration
 
-Pass the router's link component through `tag`, like on [Button](/docs/basic-components/button) and [NavLink](/docs/basic-components/navlink). The item keeps its styles and `aria-current`, and the router handles the click:
+Pass the router's link component through `as`, like on [Button](/docs/basic-components/button) and [NavLink](/docs/basic-components/navlink). The item keeps its styles and `aria-current`, and the router handles the click:
 
 ```tsx
 import Link from "next/link";
 
 <Breadcrumb>
-  <BreadcrumbItem tag={Link} href="/">Home</BreadcrumbItem>
-  <BreadcrumbItem tag={Link} href="/docs">Docs</BreadcrumbItem>
+  <BreadcrumbItem as={Link} href="/">Home</BreadcrumbItem>
+  <BreadcrumbItem as={Link} href="/docs">Docs</BreadcrumbItem>
   <BreadcrumbItem>Button</BreadcrumbItem>
 </Breadcrumb>
 ```
@@ -6339,7 +6339,7 @@ import Link from "next/link";
 
 Breadcrumb renders a `<nav>` landmark with `aria-label="Breadcrumb"` around an `<ol>`, with one `<li>` per item. It handles no keys of its own:
 
-- **Links:** an item with `href` is a native `<a>` (or the component you pass in `tag`), so Tab reaches it, Enter follows it, and it shows a focus ring from the keyboard.
+- **Links:** an item with `href` is a native `<a>` (or the component you pass in `as`), so Tab reaches it, Enter follows it, and it shows a focus ring from the keyboard.
 - **Text items:** an item without `href`, such as the current page, is a `<span>` and takes no focus.
 - **Current page:** the last item, or the one with `current`, gets `aria-current="page"`, which a screen reader reads with the item.
 - **Separators:** the chevron, or your `separator`, is `aria-hidden`, so a "/" is never read out.
@@ -6871,7 +6871,7 @@ return (
         Email me product updates
       </Label>
       <Button type="submit" filled>Save</Button>
-      {entries && <Text tag="pre" sm fontMono>{entries}</Text>}
+      {entries && <Text as="pre" sm fontMono>{entries}</Text>}
     </Col>
   </form>
 );
@@ -6951,7 +6951,7 @@ return (
         Audit log, required by your plan
       </Label>
       <Button type="submit" filled>Save</Button>
-      {entries && <Text tag="pre" sm fontMono>{entries}</Text>}
+      {entries && <Text as="pre" sm fontMono>{entries}</Text>}
     </Col>
   </form>
 );
@@ -7239,19 +7239,19 @@ Without the `invalid` prop, an Input the user has left invalid takes the same da
 
 ## Icons, prefixes and units inside the field
 
-`startSection` and `endSection` put content inside the field, at its start and end: a search icon, a prefix such as `https://`, a unit, a keyboard hint or a button. The field reserves the measured width of each section, so a long prefix pushes the text as far as it needs, and the section takes the field's size. Sections need `@vaneui/ui` 1.8.0 or later.
+`prefix` and `suffix` put content inside the field, in a section at its start and at its end: a search icon, a text such as `https://`, a unit, a keyboard hint or a button. The field reserves the measured width of each section, so a long prefix pushes the text as far as it needs, and the section takes the field's size. Sections need `@vaneui/ui` 1.8.0 or later.
 
 ```tsx demo
 <Col className="max-w-sm">
-  <Input aria-label="Search" placeholder="Search docs" startSection={
+  <Input aria-label="Search" placeholder="Search docs" prefix={
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
       <circle cx="11" cy="11" r="7"/>
       <path d="M20 20l-3.5-3.5"/>
     </svg>
   }/>
-  <Input aria-label="Website" startSection="https://" placeholder="vaneui.com"/>
-  <Input aria-label="Weight" type="number" defaultValue="72" endSection="kg"/>
-  <Input lg aria-label="Command" placeholder="Run a command" endSection={<Kbd>⌘K</Kbd>}/>
+  <Input aria-label="Website" prefix="https://" placeholder="vaneui.com"/>
+  <Input aria-label="Weight" type="number" defaultValue="72" suffix="kg"/>
+  <Input lg aria-label="Command" placeholder="Run a command" suffix={<Kbd>⌘K</Kbd>}/>
 </Col>
 ```
 
@@ -7273,14 +7273,14 @@ return (
     placeholder="Type to search"
     value={query}
     onChange={event => setQuery(event.target.value)}
-    endSection={query ? (
+    suffix={query ? (
       <Button type="button" xs ghost secondary onClick={clear}>Clear</Button>
     ) : null}
   />
 );
 ```
 
-The `<input>` stays the same node when a section appears or goes away, so the field keeps focus and its text. A button that removes itself, like Clear here, takes the focus with it, so its click handler moves focus back to the field. With a section, the wrapper becomes the box the sections sit in: `className`, `wFit` and the other width props, the flex props (`flex1`, `flexAuto`, `flexNone`, `noShrink`), the `alignSelf*` props (since 1.12.1), and the sizing part of `style` (width, margin, flex) go to the wrapper, and `ref` and the other attributes stay on the `<input>`. So `<Input flex1 startSection={...}>` in a `Row` grows like a plain field; before `@vaneui/ui` 1.11.0 the flex props stayed on the `<input>` and the field kept its width. An invalid field shows the alert icon just inside an end section. [Field](/docs/form-components/field) passes `startSection` and `endSection` to the Input it renders.
+The `<input>` stays the same node when a section appears or goes away, so the field keeps focus and its text. A button that removes itself, like Clear here, takes the focus with it, so its click handler moves focus back to the field. With a section, the wrapper becomes the box the sections sit in: `className`, `wFit` and the other width props, the flex props (`flex1`, `flexAuto`, `flexNone`, `noShrink`), the `alignSelf*` props (since 1.12.1), and the sizing part of `style` (width, margin, flex) go to the wrapper, and `ref` and the other attributes stay on the `<input>`. So `<Input flex1 prefix={...}>` in a `Row` grows like a plain field; before `@vaneui/ui` 1.11.0 the flex props stayed on the `<input>` and the field kept its width. An invalid field shows the alert icon just inside a suffix. [Field](/docs/form-components/field) passes `prefix` and `suffix` to the Input it renders.
 
 ## Input do and don't
 
@@ -7308,7 +7308,7 @@ The `<input>` stays the same node when a section appears or goes away, so the fi
 
 **Do:** repeat a unit or prefix from a section in the label or help text ("Weight in kg").
 
-**Don't:** rely on the `endSection` alone, because a section is not part of the field's name and a screen reader does not read it when the field takes focus.
+**Don't:** rely on the `suffix` alone, because it is not part of the field's name and a screen reader does not read it when the field takes focus.
 
 ## Input keyboard and screen reader support
 
@@ -7318,7 +7318,7 @@ What VaneUI does for you:
 
 - `invalid`, or an `error` on the Field around the Input, sets `aria-invalid="true"`. The alert icon is decoration (`aria-hidden`), so the reason comes from the Field's `error`, which the Field links with `aria-describedby`.
 - A Field points its label at the Input with `htmlFor`, so a click on the label focuses the field.
-- `startSection` and `endSection` render plain text or your elements next to the `<input>`. A button in a section is a tab stop of its own, in the order it is written.
+- `prefix` and `suffix` render plain text or your elements next to the `<input>`. A button in a section is a tab stop of its own, in the order it is written.
 
 What you add: a visible label (Field or Label), or an `aria-label` where the design leaves no room for one, such as a search field with a search icon; `type="button"` and an `aria-label` on an icon button in a section; and `autoComplete` on personal data and sign-in fields. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
 
@@ -7350,7 +7350,7 @@ Each control has its own theme node. `themeDefaults={{ input: { md: true } }}` s
 
 ### How do I put an icon or a button inside an Input?
 
-Pass it in `startSection` or `endSection`, as [Icons, prefixes and units inside the field](#icons-prefixes-and-units-inside-the-field) shows. The field reserves room for it, and an invalid field puts the alert icon next to an end section. Give a button there `type="button"` so it does not submit the form, and an `aria-label` when it has no text. Before `@vaneui/ui` 1.8.0, place the icon or an [IconButton](/docs/basic-components/icon-button) next to the Input in a `Row` instead.
+Pass it in `prefix` or `suffix`, as [Icons, prefixes and units inside the field](#icons-prefixes-and-units-inside-the-field) shows. The field reserves room for it, and an invalid field puts the alert icon next to a suffix. Give a button there `type="button"` so it does not submit the form, and an `aria-label` when it has no text. Before `@vaneui/ui` 1.8.0, place the icon or an [IconButton](/docs/basic-components/icon-button) next to the Input in a `Row` instead.
 
 ## Props
 
@@ -7399,7 +7399,7 @@ Checkbox should be used inside a Label with matching `id`/`htmlFor`. `Label` def
 
   <Label md row itemsCenter htmlFor="emails">
     <Checkbox defaultChecked id="emails"/>
-    <Col noGap tag="span">
+    <Col noGap as="span">
       <Text>Receive product updates</Text>
       <Text secondary>Occasional emails about new features</Text>
     </Col>
@@ -7912,7 +7912,7 @@ Use appearances to indicate field status: `danger` for errors, `success` for val
 
 ```tsx demo
 <Col>
-  <Field label={<>Username <Text tag="span" danger inheritSize aria-hidden>*</Text></>}>
+  <Field label={<>Username <Text as="span" danger inheritSize aria-hidden>*</Text></>}>
     <Input placeholder="Choose a username" required />
   </Field>
   <Label success fontSemibold>
@@ -8009,7 +8009,7 @@ Field is for one control with a label and help text, an error message or both, a
 
 ## Rendering the control
 
-Field can render the control itself instead of wrapping one passed as a child. Pass `type` (a control kind such as `select`, or a native input type such as `email` or `date`) or one of six booleans: `textInput`, `textarea`, `select`, `checkbox`, `switch`, `radiogroup`. Naming none of them keeps the children mode above unchanged.
+Field can render the control itself instead of wrapping one passed as a child. Pass `type` (a control kind such as `select`, or a native input type such as `email` or `date`) or one of six booleans: `textInput`, `textarea`, `select`, `checkbox`, `switch`, `radioGroup`. Naming none of them keeps the children mode above unchanged.
 
 ```tsx demo
 <Col>
@@ -8022,7 +8022,7 @@ Field can render the control itself instead of wrapping one passed as a child. P
 </Col>
 ```
 
-Children still reach the rendered control, so an `<option>` works with `select` and a `<Radio>` works with `radiogroup`, the same way they do when passed to a standalone `Select` or `RadioGroup`.
+Children still reach the rendered control, so an `<option>` works with `select` and a `<Radio>` works with `radioGroup`, the same way they do when passed to a standalone `Select` or `RadioGroup`.
 
 In this self-rendering mode, surface props (`appearance`, `variant`, `shape`, `border`, `ring`, `shadow`, `transparent`) route to the control rather than the wrapper, and native attributes such as `placeholder` or `defaultValue` go to the control too. Layout props and `className` stay on the wrapper, and `ref` points at the control. Field's own size still becomes the control's default, the same as in children mode.
 
@@ -8041,7 +8041,7 @@ Three details are worth knowing before you reach for them.
 
 `ref` points at the rendered control for every kind. Before `@vaneui/ui` 1.6.0, the ref of a `checkbox` kind landed on the element wrapping the box, where a form library that reads `.checked` off the ref did not find it.
 
-`className` stays on the wrapper, but `style` goes to the control, since only `className` and `tag` are treated as wrapper props. Use `className` to size or place the whole field block.
+`className` stays on the wrapper, but `style` goes to the control, since only `className` and `as` are treated as wrapper props. Use `className` to size or place the whole field block.
 
 ## Checkbox and switch
 
@@ -8147,7 +8147,7 @@ A `radiogroup` is not a labelable element, so Field labels it by reference with 
 </Field>
 ```
 
-State set on the Field reaches every radio in the group, whether the group is a child or rendered with `radiogroup`: `disabled`, `readOnly` and `required` pass through, and an `error` or `invalid` marks each radio invalid. `RadioGroup` takes the same props itself (see [Radio](/docs/form-components/radio)).
+State set on the Field reaches every radio in the group, whether the group is a child or rendered with `radioGroup`: `disabled`, `readOnly` and `required` pass through, and an `error` or `invalid` marks each radio invalid. `RadioGroup` takes the same props itself (see [Radio](/docs/form-components/radio)).
 
 ```tsx demo
 <Field disabled label="Billing period" description="Locked by your plan.">
@@ -8267,7 +8267,7 @@ The error is not a live region, so a screen reader reads it when focus is on the
 
 ### How do I mark a field as required with an asterisk?
 
-Field draws no required marker of its own. Put the asterisk in the `label`, for example `label={<>Email <Text tag="span" danger inheritSize aria-hidden>*</Text></>}`, as on the [Label](/docs/form-components/label#required-and-status) page. `aria-hidden` keeps screen readers from reading the symbol, since `required` on the Field already makes the control announce itself as required.
+Field draws no required marker of its own. Put the asterisk in the `label`, for example `label={<>Email <Text as="span" danger inheritSize aria-hidden>*</Text></>}`, as on the [Label](/docs/form-components/label#required-and-status) page. `aria-hidden` keeps screen readers from reading the symbol, since `required` on the Field already makes the control announce itself as required.
 
 ### Can one Field hold two controls?
 
@@ -8280,8 +8280,8 @@ The message is a `<p>` linked to the control with `aria-describedby`, not a live
 ## Props
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
-- Breakpoint: `desktopStack`, `tabletStack`, `mobileStack`
-- Control: `textInput`, `textarea`, `select`, `checkbox`, `switch`, `radiogroup`
+- Breakpoint: `laptopStack`, `tabletStack`, `mobileStack`
+- Control: `textInput`, `textarea`, `select`, `checkbox`, `switch`, `radioGroup`
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
@@ -8695,10 +8695,10 @@ An `optgroup` labels a run of related options, and the placeholder stays above t
 
 ## Icon or prefix at the start
 
-`startSection` puts an icon or a short prefix inside the field, before the selected option. The field reserves the measured width of the section, and the section takes the field's size. The end of a Select holds its chevron, so it takes no `endSection`. Sections need `@vaneui/ui` 1.8.0 or later.
+`prefix` puts an icon or a short text in a section inside the field, before the selected option. The field reserves the measured width of the section, and the section takes the field's size. The end of a Select holds its chevron, so it takes no `suffix`. Sections need `@vaneui/ui` 1.8.0 or later.
 
 ```tsx demo
-<Select aria-label="Region" className="max-w-xs" startSection={
+<Select aria-label="Region" className="max-w-xs" prefix={
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
     <circle cx="12" cy="12" r="9"/>
     <path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>
@@ -9004,7 +9004,7 @@ Give the group a way back, because a native radio cannot be unchecked by clickin
 
 ### How do I build a colour picker from radios?
 
-Pass `srOnly` to each Radio and put it inside the label that draws the swatch, such as `<Col tag="label" cursorPointer>`. `srOnly` hides the whole control and keeps its input in the tab order, so the arrow keys still move the choice. Give the label an outline on `:has(:checked)` and `:has(:focus-visible)` so the choice and the keyboard focus still show. Checkbox and Switch take `srOnly` the same way (from `@vaneui/ui` 1.12.1).
+Pass `srOnly` to each Radio and put it inside the label that draws the swatch, such as `<Col as="label" cursorPointer>`. `srOnly` hides the whole control and keeps its input in the tab order, so the arrow keys still move the choice. Give the label an outline on `:has(:checked)` and `:has(:focus-visible)` so the choice and the keyboard focus still show. Checkbox and Switch take `srOnly` the same way (from `@vaneui/ui` 1.12.1).
 
 ### Can I use Radio without a RadioGroup?
 
@@ -9459,7 +9459,7 @@ What you add: the setting name as text inside a Label, or an `aria-label` (see t
 
 ### How do I put the Switch at the end of a settings row?
 
-Put the text first and the Switch last in `<Label row itemsCenter justifyBetween wFull>`. The row fills its container and pushes the Switch to the end edge, and a click anywhere on the text still toggles it. For a description under the setting name, wrap the two lines in `<Col noGap tag="span">` and give each line `<Text tag="span">`, since a label holds no `<p>` or `<div>`.
+Put the text first and the Switch last in `<Label row itemsCenter justifyBetween wFull>`. The row fills its container and pushes the Switch to the end edge, and a click anywhere on the text still toggles it. For a description under the setting name, wrap the two lines in `<Col noGap as="span">` and give each line `<Text as="span">`, since a label holds no `<p>` or `<div>`.
 
 ### How do I name a Switch that has no visible text?
 
@@ -9747,7 +9747,7 @@ Control letter spacing with `trackingTighter`, `trackingTight`, `trackingNormal`
   <svg viewBox="0 0 24 24" width={16} height={16} fill="currentColor" aria-hidden="true">
     <path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.6l-5.9 3.1 1.13-6.58-4.78-4.66 6.6-.96L12 2.5z"/>
   </svg>
-  <Text tag="span" srOnly>Add to favorites</Text>
+  <Text as="span" srOnly>Add to favorites</Text>
 </Button>
 ```
 
@@ -9809,7 +9809,7 @@ Combining text properties for real-world use cases.
 
 ## Text keyboard and screen reader support
 
-Text renders a `<p>`, or the element `tag` names (`span` inside a Button or a Label). It is not focusable and handles no keys, and a screen reader reads it in document order as plain text.
+Text renders a `<p>`, or the element `as` names (`span` inside a Button or a Label). It is not focusable and handles no keys, and a screen reader reads it in document order as plain text.
 
 VaneUI keeps text for screen readers only with `srOnly` (see [Hidden text for screen readers](#hidden-text-for-screen-readers)), and a `skeleton` placeholder Text is hidden from them (`aria-busy` and `inert`).
 
@@ -9824,11 +9824,11 @@ The [Accessibility](/docs/foundations/accessibility) page lists what every scree
 
 ### Why does React warn about a `<p>` inside a `<p>`?
 
-Text renders a `<p>`, and a paragraph cannot hold another paragraph or a block element such as a `<div>`, so a Text inside a Text, or a Col inside a Text, is invalid HTML. The browser closes the outer paragraph early, and React reports a hydration error on a server-rendered page. Give the inner Text `tag="span"`, as you would for a Text inside a Button or a Label.
+Text renders a `<p>`, and a paragraph cannot hold another paragraph or a block element such as a `<div>`, so a Text inside a Text, or a Col inside a Text, is invalid HTML. The browser closes the outer paragraph early, and React reports a hydration error on a server-rendered page. Give the inner Text `as="span"`, as you would for a Text inside a Button or a Label.
 
 ### Why doesn't `truncate` cut off my text?
 
-Text is `wFit` by default, so its box grows with the text. From `@vaneui/ui` 1.9.0, `truncate` also caps the Text at the width of its parent, as in [Truncate and line clamp](#truncate-and-line-clamp), so no `wFull` is needed; with `wScreen` the cap does not apply. Before 1.9.0, add `wFull`. Inside a Row, the flex item that holds the Text, such as a Col, also needs `minW0`, because a flex item does not shrink below its content otherwise. A Stack wraps its children by default (`flexWrap`), and a wrapping column sizes each child to its content instead of to the Stack's width, so a Text inside it, or inside a Col in it, never gets narrower than its text. Use a Col in place of the Stack, or add `flexNoWrap` to the Stack.
+Text is `wFit` by default, so its box grows with the text. From `@vaneui/ui` 1.9.0, `truncate` also caps the Text at the width of its parent, as in [Truncate and line clamp](#truncate-and-line-clamp), so no `wFull` is needed; with `wScreen` the cap does not apply. Before 1.9.0, add `wFull`. Inside a Row, the flex item that holds the Text, such as a Col, also needs `minW0`, because a flex item does not shrink below its content otherwise. A Stack wraps its children by default (`flexWrap`), and a wrapping column sizes each child to its content instead of to the Stack's width, so a Text inside it, or inside a Col in it, never gets narrower than its text. Use a Col in place of the Stack, or add `flexNowrap` to the Stack.
 
 ### Should I give Text an `href` or use Link?
 
@@ -9994,14 +9994,14 @@ PageTitle is left-aligned by default. Use `textCenter`, `textRight`, or `textJus
 
 ## Custom HTML tag
 
-Override the rendered tag with the `tag` prop when the visual style of PageTitle is wanted but a different semantic level is required.
+Override the rendered tag with the `as` prop when the visual style of PageTitle is wanted but a different semantic level is required.
 
 ```tsx demo
 <Col>
   <PageTitle>Rendered as h1 (default)</PageTitle>
-  <PageTitle tag="h2">Rendered as h2</PageTitle>
-  <PageTitle tag="h3">Rendered as h3</PageTitle>
-  <PageTitle tag="div">Rendered as div</PageTitle>
+  <PageTitle as="h2">Rendered as h2</PageTitle>
+  <PageTitle as="h3">Rendered as h3</PageTitle>
+  <PageTitle as="div">Rendered as div</PageTitle>
 </Col>
 ```
 
@@ -10071,7 +10071,7 @@ Combine an `xl` PageTitle with a large subtitle and a call to action for a marke
 
 ## PageTitle keyboard and screen reader support
 
-PageTitle renders an `<h1>`; `tag` changes the level, and `href` turns it into an `<a>` that is no longer a heading. It is not focusable and handles no keys. Screen reader users often jump to the `<h1>` first to learn which page they are on, which is why a page has exactly one.
+PageTitle renders an `<h1>`; `as` changes the level, and `href` turns it into an `<a>` that is no longer a heading. It is not focusable and handles no keys. Screen reader users often jump to the `<h1>` first to learn which page they are on, which is why a page has exactly one.
 
 What you add:
 
@@ -10084,7 +10084,7 @@ The [Accessibility](/docs/foundations/accessibility) page has the full heading r
 
 ### Can a page have more than one PageTitle?
 
-Use one. PageTitle renders an `<h1>`, and a page reads best with a single top-level heading that names it, which screen reader users often jump to first. For a large heading further down, use a SectionTitle with a size prop such as `xl`, or `<PageTitle tag="h2">`, which keeps the look and renders an `<h2>`.
+Use one. PageTitle renders an `<h1>`, and a page reads best with a single top-level heading that names it, which screen reader users often jump to first. For a large heading further down, use a SectionTitle with a size prop such as `xl`, or `<PageTitle as="h2">`, which keeps the look and renders an `<h2>`.
 
 ### Does PageTitle set the title in the browser tab?
 
@@ -10261,13 +10261,13 @@ SectionTitle is left-aligned by default. Use `textCenter`, `textRight`, or `text
 
 ## Custom HTML tag
 
-Override the rendered tag with the `tag` prop when the visual style of SectionTitle is wanted but a different semantic level is required. Keep one `<h1>` per page, the one [PageTitle](/docs/typography-components/page-title) renders.
+Override the rendered tag with the `as` prop when the visual style of SectionTitle is wanted but a different semantic level is required. Keep one `<h1>` per page, the one [PageTitle](/docs/typography-components/page-title) renders.
 
 ```tsx demo
 <Col>
   <SectionTitle>Rendered as h2 (default)</SectionTitle>
-  <SectionTitle tag="h3">Rendered as h3</SectionTitle>
-  <SectionTitle tag="h4">Rendered as h4</SectionTitle>
+  <SectionTitle as="h3">Rendered as h3</SectionTitle>
+  <SectionTitle as="h4">Rendered as h4</SectionTitle>
 </Col>
 ```
 
@@ -10334,7 +10334,7 @@ Combine SectionTitle with Divider and content for a structured section.
 
 ## SectionTitle keyboard and screen reader support
 
-SectionTitle renders an `<h2>`; `tag` changes the level, and `href` turns it into an `<a>` that is no longer a heading. It is not focusable and handles no keys. Screen reader users move through a page by its headings, and the h2s are the table of contents they hear.
+SectionTitle renders an `<h2>`; `as` changes the level, and `href` turns it into an `<a>` that is no longer a heading. It is not focusable and handles no keys. Screen reader users move through a page by its headings, and the h2s are the table of contents they hear.
 
 What you add:
 
@@ -10524,13 +10524,13 @@ Title is left-aligned by default. Use `textCenter`, `textRight`, or `textJustify
 
 ## Custom HTML tag
 
-Override the rendered tag with the `tag` prop when the visual style of Title is wanted but a different semantic level is required. Keep one `<h1>` per page, the one [PageTitle](/docs/typography-components/page-title) renders.
+Override the rendered tag with the `as` prop when the visual style of Title is wanted but a different semantic level is required. Keep one `<h1>` per page, the one [PageTitle](/docs/typography-components/page-title) renders.
 
 ```tsx demo
 <Col>
-  <Title tag="h2">Rendered as h2</Title>
+  <Title as="h2">Rendered as h2</Title>
   <Title>Rendered as h3 (default)</Title>
-  <Title tag="h4">Rendered as h4</Title>
+  <Title as="h4">Rendered as h4</Title>
 </Col>
 ```
 
@@ -10580,7 +10580,7 @@ Titles work well with other typography components in cards and sections.
 </Col>
 ```
 
-**Don't:** place a Title right under a PageTitle, because the outline then jumps from h1 to h3 and screen reader users wonder what they missed. Add a SectionTitle, or pass `tag="h2"` as the [FAQ](#why-does-my-page-outline-jump-from-h1-to-h3) shows.
+**Don't:** place a Title right under a PageTitle, because the outline then jumps from h1 to h3 and screen reader users wonder what they missed. Add a SectionTitle, or pass `as="h2"` as the [FAQ](#why-does-my-page-outline-jump-from-h1-to-h3) shows.
 
 ```tsx
 <Col>
@@ -10599,7 +10599,7 @@ Titles work well with other typography components in cards and sections.
 
 ## Title keyboard and screen reader support
 
-Title renders an `<h3>`; `tag` changes the level, and `href` turns it into an `<a>` that is no longer a heading. It is not focusable and handles no keys. Screen reader users list the headings of a page and jump between them, most screen readers by level as well, so the level is how they find a card or a group.
+Title renders an `<h3>`; `as` changes the level, and `href` turns it into an `<a>` that is no longer a heading. It is not focusable and handles no keys. Screen reader users list the headings of a page and jump between them, most screen readers by level as well, so the level is how they find a card or a group.
 
 VaneUI renders a real heading element, and a Modal names its dialog after the Title in its `ModalHeader` or its `title` prop (`aria-labelledby`). What you add:
 
@@ -10616,7 +10616,7 @@ Re-declare the `--font-heading` token, which `Title`, `SectionTitle` and `PageTi
 
 ### Why does my page outline jump from h1 to h3?
 
-Title renders an `<h3>`, so a page with a PageTitle and Titles but no SectionTitle skips the second level, which screen reader users notice when they move from heading to heading. Use a SectionTitle for the `<h2>` level, or keep the look of a Title and pass `tag="h2"`, as under [Custom HTML tag](#custom-html-tag). Each heading should be one level below the heading of its section.
+Title renders an `<h3>`, so a page with a PageTitle and Titles but no SectionTitle skips the second level, which screen reader users notice when they move from heading to heading. Use a SectionTitle for the `<h2>` level, or keep the look of a Title and pass `as="h2"`, as under [Custom HTML tag](#custom-html-tag). Each heading should be one level below the heading of its section.
 
 ### How do I change every Title at once?
 
@@ -10828,13 +10828,13 @@ Combine links with icons using Row for visual navigation cues.
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the VaneUI Link as a Next.js `Link` for client-side navigation. Alias the Next.js import so it doesn't shadow `Link` from `@vaneui/ui`.
+Use the `as` prop to render the VaneUI Link as a Next.js `Link` for client-side navigation. Alias the Next.js import so it doesn't shadow `Link` from `@vaneui/ui`.
 
 ```tsx
 import NextLink from 'next/link';
 import { Link } from '@vaneui/ui';
 
-<Link href="/docs" tag={NextLink}>Documentation</Link>
+<Link href="/docs" as={NextLink}>Documentation</Link>
 ```
 
 ## Link do and don't
@@ -10865,7 +10865,7 @@ import { Link } from '@vaneui/ui';
 
 ## Link keyboard and screen reader support
 
-Link renders a native `<a>`, or the component `tag` names, such as a router link. The browser gives it its keys: Tab reaches it, and Enter follows it. A screen reader announces it as a link with its text as the name.
+Link renders a native `<a>`, or the component `as` names, such as a router link. The browser gives it its keys: Tab reaches it, and Enter follows it. A screen reader announces it as a link with its text as the name.
 
 VaneUI adds:
 
@@ -11752,10 +11752,10 @@ The canonical page layout: a Section owns vertical padding and full-width backgr
 
 ## Container keyboard and screen reader support
 
-Container renders a `<div>` with no role and handles no keys, so a screen reader reads straight through it and Tab moves to the links and controls inside it in markup order. VaneUI adds no landmark; the `tag` prop adds one where the page needs it:
+Container renders a `<div>` with no role and handles no keys, so a screen reader reads straight through it and Tab moves to the links and controls inside it in markup order. VaneUI adds no landmark; the `as` prop adds one where the page needs it:
 
-- `tag="main"` on the Container, or on the Section around it, that holds the page's main content, once per page, so screen reader users can jump to it.
-- `tag="nav"` with an `aria-label` on a Container that holds navigation links. The label tells two navigations on one page apart, such as "Main" and "Footer".
+- `as="main"` on the Container, or on the Section around it, that holds the page's main content, once per page, so screen reader users can jump to it.
+- `as="nav"` with an `aria-label` on a Container that holds navigation links. The label tells two navigations on one page apart, such as "Main" and "Footer".
 
 Keep the markup in the order the content is read. A reversed direction or a class that reorders items changes only what is seen, so the Tab order and what a screen reader reads stop matching the screen. See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
 
@@ -11776,7 +11776,7 @@ Pass your own max-width class, such as `className="max-w-[68rem]"`: it replaces 
 ## Props
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
-- Breakpoint: `desktopStack`, `tabletStack`, `mobileStack`
+- Breakpoint: `laptopStack`, `tabletStack`, `mobileStack`
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
@@ -11796,7 +11796,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 
 # Section
 
-> Groups related content and owns the outer padding and background of a page band. Renders as a plain wrapper by default; pass tag="section" for a landmark.
+> Groups related content and owns the outer padding and background of a page band. Renders as a plain wrapper by default; pass as="section" for a landmark.
 
 Source: https://vaneui.com/docs/layout-components/section
 
@@ -11976,15 +11976,15 @@ Use `mobileStack` or `tabletStack` to switch from row to column layout on smalle
 
 ## Semantic tag
 
-Section renders as `<div>` by default. Pass `tag="section"` for a semantic `<section>` element, or `tag="header"` / `tag="footer"` / `tag="aside"` for other landmarks.
+Section renders as `<div>` by default. Pass `as="section"` for a semantic `<section>` element, or `as="header"` / `as="footer"` / `as="aside"` for other landmarks.
 
 ```tsx demo
 <Col>
-  <Section tag="section" border>
+  <Section as="section" border>
     <Title>Semantic section</Title>
     <Text>Renders as &lt;section&gt; in the DOM.</Text>
   </Section>
-  <Section tag="header" secondary filled>
+  <Section as="header" secondary filled>
     <Title>Page header</Title>
     <Text>Renders as &lt;header&gt;.</Text>
   </Section>
@@ -12030,11 +12030,11 @@ The canonical full-bleed page band: a Section owns the outer padding and backgro
 
 **Do:** open each band with a heading (`SectionTitle`), in order under the page's one `PageTitle`.
 
-**Don't:** use `tag="section"` on bands that hold only layout, because a `<section>` with no heading to name it adds nothing for a screen reader.
+**Don't:** use `as="section"` on bands that hold only layout, because a `<section>` with no heading to name it adds nothing for a screen reader.
 
 ## Section keyboard and screen reader support
 
-Section renders a `<div>` and handles no keys: Tab moves through the links and controls inside it in markup order. A band becomes a landmark through `tag`, as [Should a Section render as a `<section>` element?](#should-a-section-render-as-a-section-element) explains: `tag="section"` with `aria-labelledby` pointing at the band's heading, or `tag="header"` and `tag="footer"` outside `<main>`.
+Section renders a `<div>` and handles no keys: Tab moves through the links and controls inside it in markup order. A band becomes a landmark through `as`, as [Should a Section render as a `<section>` element?](#should-a-section-render-as-a-section-element) explains: `as="section"` with `aria-labelledby` pointing at the band's heading, or `as="header"` and `as="footer"` outside `<main>`.
 
 What you add:
 
@@ -12043,7 +12043,7 @@ What you add:
 - Markup in reading order: `row` with `tabletStack` keeps the order of the children, and Tab follows the markup whatever the layout.
 
 ```tsx
-<Section tag="section" aria-labelledby="pricing-title">
+<Section as="section" aria-labelledby="pricing-title">
   <SectionTitle id="pricing-title">Pricing</SectionTitle>
 </Section>
 ```
@@ -12062,12 +12062,12 @@ Pass a class that sets the whole value, such as `py-16`, `px-8` or `p-12`. The t
 
 ### Should a Section render as a `<section>` element?
 
-Use `tag="section"` when the band has its own heading, and point `aria-labelledby` at that heading's `id`: a `<section>` with an accessible name is exposed as a region landmark, while one without a name is no different from a `<div>`. Bands that only hold layout can stay `<div>`. For the site header and footer outside `<main>`, `tag="header"` and `tag="footer"` give the banner and contentinfo landmarks.
+Use `as="section"` when the band has its own heading, and point `aria-labelledby` at that heading's `id`: a `<section>` with an accessible name is exposed as a region landmark, while one without a name is no different from a `<div>`. Bands that only hold layout can stay `<div>`. For the site header and footer outside `<main>`, `as="header"` and `as="footer"` give the banner and contentinfo landmarks.
 
 ## Props
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
-- Breakpoint: `desktopStack`, `tabletStack`, `mobileStack`
+- Breakpoint: `laptopStack`, `tabletStack`, `mobileStack`
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
@@ -12114,7 +12114,7 @@ Row puts its children side by side at their own width and centers them on the cr
 - Cells that should share equal widths, such as a set of cards: [Grid](/docs/layout-components/grid).
 - Values compared across rows and down columns, with headers: [Table](/docs/layout-components/table).
 - One choice out of a few options shown side by side: [SegmentedControl](/docs/form-components/segmented-control), which is a radio group to the keyboard and a screen reader.
-- Links that mark the current page, such as a tab bar: [NavLink](/docs/basic-components/navlink)s in a `Row` with `tag="nav"`.
+- Links that mark the current page, such as a tab bar: [NavLink](/docs/basic-components/navlink)s in a `Row` with `as="nav"`.
 
 ## Spacing
 
@@ -12302,7 +12302,7 @@ Use `mobileStack` to stack on mobile, or `tabletStack` to stack on tablet and be
 </Col>
 ```
 
-Breakpoints are desktop-first and exclusive: `mobileStack` collapses to a column below 768px, `tabletStack` below 1024px, `desktopStack` below 1280px. The boundary pixel itself stays in the row layout. Combining several stack props resolves to the widest, so `mobileStack tabletStack` stacks below 1024px. `*Stack` only affects row-direction components: it emits `flex-col`, so it is a no-op on `Col`, `Stack`, `Container`, and `Section`, which are already columns.
+Breakpoints are desktop-first and exclusive: `mobileStack` collapses to a column below 768px, `tabletStack` below 1024px, `laptopStack` below 1280px. The boundary pixel itself stays in the row layout. Combining several stack props resolves to the widest, so `mobileStack tabletStack` stacks below 1024px. `*Stack` only affects row-direction components: it emits `flex-col`, so it is a no-op on `Col`, `Stack`, `Container`, and `Section`, which are already columns.
 
 A stacked `Row` keeps its default `itemsCenter`, so stacked children shrink to content width. Add `itemsStretch` for full-width stacked cards.
 
@@ -12361,7 +12361,7 @@ Row composes naturally inside a Card to lay out header actions, button groups, o
 
 ## Lines between children with divided
 
-`divided` draws a 1px line in the divider color between the children, on the inline start of every child after the first, in place of the gap. The children bring their own padding. With `mobileStack`, `tabletStack` or `desktopStack` the lines turn horizontal below that width. The line goes on every child after the first in the markup, so a hidden first child leaves a line at the top, and a wrapping Row draws one at the start of each new line. `tabularNums` keeps the figures the same width. Needs `@vaneui/ui` 1.9.0 or later, and `Col`, `Stack` and the Grids take `divided` too.
+`divided` draws a 1px line in the divider color between the children, on the inline start of every child after the first, in place of the gap. The children bring their own padding. With `mobileStack`, `tabletStack` or `laptopStack` the lines turn horizontal below that width. The line goes on every child after the first in the markup, so a hidden first child leaves a line at the top, and a wrapping Row draws one at the start of each new line. `tabularNums` keeps the figures the same width. Needs `@vaneui/ui` 1.9.0 or later, and `Col`, `Stack` and the Grids take `divided` too.
 
 ```tsx demo
 <Row divided mobileStack itemsStretch tabularNums>
@@ -12401,7 +12401,7 @@ A flex item does not shrink below its content's width, so a `Col` holding a long
 `glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Row. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.8.6 or later, and `Col` takes it too.
 
 ```tsx demo
-<Row tag="nav" aria-label="Sections" glide flexWrap>
+<Row as="nav" aria-label="Sections" glide flexWrap>
   <NavLink href="#glide" active wFit>Overview</NavLink>
   <NavLink href="#glide" wFit>Reviews</NavLink>
   <NavLink href="#glide" wFit>Shipping</NavLink>
@@ -12458,13 +12458,13 @@ Add `href` to render the Row as an `<a>` tag, useful for clickable list rows. A 
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the Row as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render the Row as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { Row, Text, Badge } from '@vaneui/ui';
 
-<Row href="/inbox" tag={Link} justifyBetween padding border rounded>
+<Row href="/inbox" as={Link} justifyBetween padding border rounded>
   <Text fontSemibold>Inbox</Text>
   <Badge primary filled>12</Badge>
 </Row>
@@ -12490,7 +12490,7 @@ Row renders a `<div>` with no role and handles no keys: Tab moves through the li
 
 What you add:
 
-- `tag="nav"` and an `aria-label` for a Row of navigation links, as in the [glide example](#sliding-pill-with-glide), or `tag="header"` for the top bar of a page.
+- `as="nav"` and an `aria-label` for a Row of navigation links, as in the [glide example](#sliding-pill-with-glide), or `as="header"` for the top bar of a page.
 - Short text in a link Row: a label and one value, with no Button or field inside, so the link's name stays short.
 - `tabIndex={0}`, `role="region"` and an `aria-label` on a Row that scrolls sideways with nothing focusable inside, as under [Fading the edges of a scrolling row](#fading-the-edges-of-a-scrolling-row).
 
@@ -12514,7 +12514,7 @@ A Row keeps its children on one line, so when they need more width than the scre
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Aspect: `aspectSquare`, `aspectVideo`, `aspectAuto`
-- Breakpoint: `desktopStack`, `tabletStack`, `mobileStack`
+- Breakpoint: `laptopStack`, `tabletStack`, `mobileStack`
 - Divided: `divided`
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Variant Numeric: `tabularNums`, `proportionalNums`
@@ -12786,10 +12786,10 @@ Col composes naturally inside a Card to lay out a vertical cluster: labelled fie
 
 ## As a navigation column
 
-Col is a natural container for a vertical stack of `NavLink`s in a sidebar. Give it `noGap`, since each NavLink carries its own padding, and `tag="nav"` with an `aria-label`, which makes the column a navigation landmark.
+Col is a natural container for a vertical stack of `NavLink`s in a sidebar. Give it `noGap`, since each NavLink carries its own padding, and `as="nav"` with an `aria-label`, which makes the column a navigation landmark.
 
 ```tsx demo
-<Col tag="nav" aria-label="Workspace" noGap border padding className="w-56 max-w-full">
+<Col as="nav" aria-label="Workspace" noGap border padding className="w-56 max-w-full">
   <NavLink href="#" active>Dashboard</NavLink>
   <NavLink href="#">Projects</NavLink>
   <NavLink href="#">Team</NavLink>
@@ -12848,7 +12848,7 @@ A Col that holds a long name or email, inside a [Row](/docs/layout-components/ro
 `glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Col. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.8.6 or later, and `Row` takes it too.
 
 ```tsx demo
-<Col tag="nav" aria-label="Settings" noGap glide className="w-56 max-w-full">
+<Col as="nav" aria-label="Settings" noGap glide className="w-56 max-w-full">
   <NavLink href="#glide" active>Profile</NavLink>
   <NavLink href="#glide">Billing</NavLink>
   <NavLink href="#glide">Notifications</NavLink>
@@ -12909,13 +12909,13 @@ Add `href` to render the Col as an `<a>` tag, useful for clickable feature tiles
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the Col as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render the Col as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { Col, Title, Text } from '@vaneui/ui';
 
-<Col href="/docs" tag={Link} padding border rounded>
+<Col href="/docs" as={Link} padding border rounded>
   <Title>Documentation</Title>
   <Text secondary>Browse guides and API reference.</Text>
 </Col>
@@ -12941,7 +12941,7 @@ Col renders a `<div>` with no role and handles no keys: Tab moves through the li
 
 What you add:
 
-- `tag="nav"` and an `aria-label` for a sidebar of links, `tag="aside"` for a column of related content beside the main one.
+- `as="nav"` and an `aria-label` for a sidebar of links, `as="aside"` for a column of related content beside the main one.
 - `tabIndex={0}`, `role="region"` and an `aria-label` on a Col that scrolls with nothing focusable inside, as under [Fading the edges of a scrolling column](#fading-the-edges-of-a-scrolling-column).
 - A heading at the top of a column that a reader should find on its own, such as a sidebar section.
 
@@ -12965,7 +12965,7 @@ A Col is already a column, and `mobileStack` only turns a row into a column, so 
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Aspect: `aspectSquare`, `aspectVideo`, `aspectAuto`
-- Breakpoint: `desktopStack`, `tabletStack`, `mobileStack`
+- Breakpoint: `laptopStack`, `tabletStack`, `mobileStack`
 - Divided: `divided`
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Variant Numeric: `tabularNums`, `proportionalNums`
@@ -13166,36 +13166,36 @@ Stack has no `items` default, so children stretch to fill the width. Override wi
 
 ## Justify (main axis)
 
-Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, or `justifyEvenly`. The Stack needs a fixed height for these to have any effect, and `flexNoWrap`: a Stack wraps by default, so a child that does not fit the height moves into a second column.
+Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, or `justifyEvenly`. The Stack needs a fixed height for these to have any effect, and `flexNowrap`: a Stack wraps by default, so a child that does not fit the height moves into a second column.
 
 ```tsx demo
 <Row itemsStart flexWrap>
-  <Stack justifyStart flexNoWrap flex1 border className="min-w-44 h-56">
+  <Stack justifyStart flexNowrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyStart</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack justifyCenter flexNoWrap flex1 border className="min-w-44 h-56">
+  <Stack justifyCenter flexNowrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyCenter</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack justifyEnd flexNoWrap flex1 border className="min-w-44 h-56">
+  <Stack justifyEnd flexNowrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyEnd</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack justifyBetween flexNoWrap flex1 border className="min-w-44 h-56">
+  <Stack justifyBetween flexNowrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyBetween</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack justifyAround flexNoWrap flex1 border className="min-w-44 h-56">
+  <Stack justifyAround flexNowrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyAround</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack justifyEvenly flexNoWrap flex1 border className="min-w-44 h-56">
+  <Stack justifyEvenly flexNowrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyEvenly</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
@@ -13205,7 +13205,7 @@ Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`
 
 ## Wrap behavior
 
-`flexWrap` is on by default. In a horizontal Stack, items wrap to the next line when they would overflow the container. Use `flexNoWrap` to force everything onto a single line: the items shrink as far as their content allows, and `overflowXAuto` scrolls the rest.
+`flexWrap` is on by default. In a horizontal Stack, items wrap to the next line when they would overflow the container. Use `flexNowrap` to force everything onto a single line: the items shrink as far as their content allows, and `overflowXAuto` scrolls the rest.
 
 ```tsx demo
 <Col>
@@ -13217,8 +13217,8 @@ Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`
     <Card xs>Item 4</Card>
     <Card xs>Item 5</Card>
   </Stack>
-  <Text fontSemibold>flexNoWrap: items shrink to fit one line</Text>
-  <Stack row flexNoWrap overflowXAuto tabIndex={0} role="region" aria-label="Items on one line" border className="max-w-xs">
+  <Text fontSemibold>flexNowrap: items shrink to fit one line</Text>
+  <Stack row flexNowrap overflowXAuto tabIndex={0} role="region" aria-label="Items on one line" border className="max-w-xs">
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
     <Card xs>Item 3</Card>
@@ -13308,38 +13308,38 @@ Stack's built-in padding makes it a natural container for a form: each `Label` s
 
 ## As Link
 
-Add `href` to render the Stack as an `<a>` tag, useful for hero cards and large clickable surfaces. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`. A button-styled label inside the link takes `tag="span"`: a `<button>` inside an `<a>` is invalid HTML, and the inner control cannot be reached.
+Add `href` to render the Stack as an `<a>` tag, useful for hero cards and large clickable surfaces. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`. A button-styled label inside the link takes `as="span"`: a `<button>` inside an `<a>` is invalid HTML, and the inner control cannot be reached.
 
 ```tsx demo
 <Stack href="/docs/getting-started/installation" border rounded itemsStart className="max-w-md">
   <Zap size={28} />
   <PageTitle>Get started in minutes</PageTitle>
   <Text>Install the package, drop in ThemeProvider, and start shipping.</Text>
-  <Button tag="span" filled>Read the guide</Button>
+  <Button as="span" filled>Read the guide</Button>
 </Stack>
 ```
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the Stack as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render the Stack as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 
-<Stack href="/docs/getting-started" tag={Link} border rounded itemsStart>
+<Stack href="/docs/getting-started" as={Link} border rounded itemsStart>
   <PageTitle>Get started in minutes</PageTitle>
   <Text>Install the package, drop in ThemeProvider, and start shipping.</Text>
-  <Button tag="span" filled>Read the guide</Button>
+  <Button as="span" filled>Read the guide</Button>
 </Stack>
 ```
 
 ## Lines between children with divided
 
-`divided` draws a 1px line in the divider color between the children in place of the gap, and the children bring their own padding. Add `noPadding` to the Stack so only the lines separate the rows. A Stack wraps by default, and a wrapping Stack draws a line at the start of each new line, so give it `flexNoWrap` when its items may wrap. Needs `@vaneui/ui` 1.9.0 or later, and `Row`, `Col` and the Grids take `divided` too.
+`divided` draws a 1px line in the divider color between the children in place of the gap, and the children bring their own padding. Add `noPadding` to the Stack so only the lines separate the rows. A Stack wraps by default, and a wrapping Stack draws a line at the start of each new line, so give it `flexNowrap` when its items may wrap. Needs `@vaneui/ui` 1.9.0 or later, and `Row`, `Col` and the Grids take `divided` too.
 
 ```tsx demo
-<Stack divided noPadding flexNoWrap>
+<Stack divided noPadding flexNowrap>
   <Row paddingY justifyBetween flexWrap>
     <Text>Invoices</Text>
     <Badge success>Paid</Badge>
@@ -13357,10 +13357,10 @@ import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 
 ## Scroll shadow and edge fade
 
-`scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky Stack with a surface such as `primary`. `scrollFade` masks the edges of a scrolling Stack where more content is scrolled away. The Stack needs a height, `overflowYAuto` and `flexNoWrap`, because a Stack wraps by default. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Stack as without the props. Both need `@vaneui/ui` 1.8.6 or later. A scroll box with no link or control inside takes `tabIndex={0}`, so a keyboard can scroll it, with `role="region"` and an `aria-label` that name it.
+`scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky Stack with a surface such as `primary`. `scrollFade` masks the edges of a scrolling Stack where more content is scrolled away. The Stack needs a height, `overflowYAuto` and `flexNowrap`, because a Stack wraps by default. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Stack as without the props. Both need `@vaneui/ui` 1.8.6 or later. A scroll box with no link or control inside takes `tabIndex={0}`, so a keyboard can scroll it, with `role="region"` and an `aria-label` that name it.
 
 ```tsx demo
-<Stack scrollFade overflowYAuto flexNoWrap noPadding tabIndex={0} role="region" aria-label="Items" className="h-40 w-56 max-w-full">
+<Stack scrollFade overflowYAuto flexNowrap noPadding tabIndex={0} role="region" aria-label="Items" className="h-40 w-56 max-w-full">
   <Text>Item 1</Text>
   <Text>Item 2</Text>
   <Text>Item 3</Text>
@@ -13382,7 +13382,7 @@ import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 
 **Don't:** use a placeholder as the only label, because it disappears as the user types ([Writing UI text](/docs/foundations/writing-ui-text#labels-help-text-and-placeholders)).
 
-**Do:** add `flexNoWrap` to a Stack with a fixed height, a scroll box or `divided` lines.
+**Do:** add `flexNowrap` to a Stack with a fixed height, a scroll box or `divided` lines.
 
 **Don't:** keep the default wrap there, because the items that do not fit move into a second column, and `divided` draws a line at the start of each new one.
 
@@ -13392,7 +13392,7 @@ Stack renders a `<div>` with no role and handles no keys: Tab moves through the 
 
 What you add:
 
-- `tag="form"` on a Stack that holds a form, so Enter in a field submits it, with `type="button"` on every Button that does not submit: a `Button` sets no `type`, so in a form it submits.
+- `as="form"` on a Stack that holds a form, so Enter in a field submits it, with `type="button"` on every Button that does not submit: a `Button` sets no `type`, so in a form it submits.
 - `tabIndex={0}`, `role="region"` and an `aria-label` on a Stack that scrolls with nothing focusable inside, as under [Scroll shadow and edge fade](#scroll-shadow-and-edge-fade).
 - Markup in reading order: `row` with `tabletStack` keeps the order of the children.
 
@@ -13406,7 +13406,7 @@ See [Accessibility](/docs/foundations/accessibility) for what every screen needs
 
 ### Why do the items of my Stack sit in two columns?
 
-`flexWrap` is a Stack default, so when the Stack has a fixed or maximum height and its children need more, the extra items wrap into a second column. Pass `flexNoWrap` to keep one column, and add `overflowYAuto` to scroll the overflow instead. Without a height limit the Stack grows with its content and never wraps.
+`flexWrap` is a Stack default, so when the Stack has a fixed or maximum height and its children need more, the extra items wrap into a second column. Pass `flexNowrap` to keep one column, and add `overflowYAuto` to scroll the overflow instead. Without a height limit the Stack grows with its content and never wraps.
 
 ### How do I pad only the sides or only the top and bottom of a Stack?
 
@@ -13416,7 +13416,7 @@ Use `paddingX` for the left and right sides or `paddingY` for the top and bottom
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Aspect: `aspectSquare`, `aspectVideo`, `aspectAuto`
-- Breakpoint: `desktopStack`, `tabletStack`, `mobileStack`
+- Breakpoint: `laptopStack`, `tabletStack`, `mobileStack`
 - Divided: `divided`
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Variant Numeric: `tabularNums`, `proportionalNums`
@@ -13690,7 +13690,7 @@ Do not put a bordered Card inside a Card to group rows. Each level adds a border
 </Card>
 ```
 
-A Card may hold Cards in two cases. The first is the app frame: a `<Card tag="main">` that holds the page's cards. The second is a set of objects the reader picks or opens, such as option cards or a quoted message, where each inner Card is a thing of its own (the plans under [Strong border for a selected card](#strong-border-for-a-selected-card) show such a set). Inside a Card, a `Row` or `Col` that holds Cards keeps the page gap, so the cards of a frame sit as far apart as on a page. See [Spacing and layout](/docs/foundations/spacing-and-layout#grouping-without-nesting-cards).
+A Card may hold Cards in two cases. The first is the app frame: a `<Card as="main">` that holds the page's cards. The second is a set of objects the reader picks or opens, such as option cards or a quoted message, where each inner Card is a thing of its own (the plans under [Strong border for a selected card](#strong-border-for-a-selected-card) show such a set). Inside a Card, a `Row` or `Col` that holds Cards keeps the page gap, so the cards of a frame sit as far apart as on a page. See [Spacing and layout](/docs/foundations/spacing-and-layout#grouping-without-nesting-cards).
 
 ## As Link
 
@@ -13717,13 +13717,13 @@ The whole card becomes one link, so don't put a `Button`, `Link` or field inside
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the card as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render the card as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { Card, Title, Text } from '@vaneui/ui';
 
-<Card href="/docs" tag={Link}>
+<Card href="/docs" as={Link}>
   <Title>Documentation</Title>
   <Text>Browse component guides and API reference.</Text>
 </Card>
@@ -13779,7 +13779,7 @@ What you add:
 
 - A heading in each Card (`Title`), so screen reader users can move from card to card by heading.
 - A short link card: a title and one line, since every word in it becomes part of the link's name.
-- `tag="article"` for a card that stands on its own, such as a post or a comment, and `tag="main"` for an app frame card.
+- `as="article"` for a card that stands on its own, such as a post or a comment, and `as="main"` for an app frame card.
 - `tabIndex={0}`, `role="region"` and an `aria-label` on a Card that scrolls with nothing focusable inside, as under [Scroll shadow and edge fade](#scroll-shadow-and-edge-fade).
 
 See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
@@ -13814,7 +13814,7 @@ Button paints its own colors: its default `primary` `outline` palette stays the 
 
 - Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Aspect: `aspectSquare`, `aspectVideo`, `aspectAuto`
-- Breakpoint: `desktopStack`, `tabletStack`, `mobileStack`
+- Breakpoint: `laptopStack`, `tabletStack`, `mobileStack`
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
@@ -13870,7 +13870,7 @@ Accordion fits content that some readers need and others skip, such as FAQ answe
 - Content every reader needs: show it in a [Card](/docs/layout-components/card) or on the page, since a closed row costs a click and hides the text from a skim.
 - A switch between views of the same data: [SegmentedControl](/docs/form-components/segmented-control).
 - A short hint about one control: [Tooltip](/docs/overlay-components/tooltip).
-- Links to other pages: [NavLink](/docs/basic-components/navlink)s in a `Col` with `tag="nav"`.
+- Links to other pages: [NavLink](/docs/basic-components/navlink)s in a `Col` with `as="nav"`.
 
 ## Several items open with multiple
 
@@ -14350,7 +14350,7 @@ A Grid renders a `<div>` with no role and handles no keys. It is a layout grid, 
 What you add:
 
 - A heading in each card cell, so screen reader users can move from cell to cell by heading.
-- List semantics for a set of items the reader counts, such as products or plans: `tag="ul"` and `role="list"` on the Grid and `tag="li"` on each cell, so a screen reader announces how many there are. The `role` keeps the list in Safari, which drops it from a list without bullets.
+- List semantics for a set of items the reader counts, such as products or plans: `as="ul"` and `role="list"` on the Grid and `as="li"` on each cell, so a screen reader announces how many there are. The `role` keeps the list in Safari, which drops it from a list without bullets.
 
 See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
 
@@ -14876,11 +14876,11 @@ Use [Avatar](/docs/basic-components/avatar). It sizes the circle with the size p
 
 ### How do I add a caption to an image?
 
-Wrap the Img and its caption in `<Col tag="figure">`, and render the caption with `<Text tag="figcaption" sm secondary>`. The caption then names the figure for assistive technology. Keep the `alt` text as well: it describes what the image shows, while the caption adds context such as a credit, a date or a place.
+Wrap the Img and its caption in `<Col as="figure">`, and render the caption with `<Text as="figcaption" sm secondary>`. The caption then names the figure for assistive technology. Keep the `alt` text as well: it describes what the image shows, while the caption adds context such as a credit, a date or a place.
 
 ### Can I use Img with the Next.js Image component?
 
-Yes: pass it as the `tag`, as in `<Img tag={Image} src="/team.jpg" alt="The team" width={600} height={400}/>` with `Image` imported from `next/image`. Img then renders that component with its own classes, so the shape, border and object-fit props still apply, while Next.js resizes and lazy-loads the file. Next.js still requires `width` and `height`, or `fill`.
+Yes: pass it to `as`, for example `<Img as={Image} src="/team.jpg" alt="The team" width={600} height={400}/>` with `Image` imported from `next/image`. Img then renders that component with its own classes, so the shape, border and object-fit props still apply, while Next.js resizes and lazy-loads the file. Next.js still requires `width` and `height`, or `fill`.
 
 ## Props
 
@@ -15720,7 +15720,7 @@ return (
 
 ## Customizing the close button
 
-`ModalCloseButton` takes the props of [Button](/docs/basic-components/button) except `href`, `tag` and `loading`. A prop you pass wins over its defaults, so `<ModalCloseButton lg />` or `<ModalCloseButton danger />` changes the × button. With children it renders a labelled button with Button's own look, such as a Cancel button in the footer. This needs `@vaneui/ui` 1.5.0 or later.
+`ModalCloseButton` takes the props of [Button](/docs/basic-components/button) except `href`, `as` and `loading`. A prop you pass wins over its defaults, so `<ModalCloseButton lg />` or `<ModalCloseButton danger />` changes the × button. With children it renders a labelled button with Button's own look, such as a Cancel button in the footer. This needs `@vaneui/ui` 1.5.0 or later.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
@@ -16245,10 +16245,10 @@ return (
 
 ## PopupTrigger (click)
 
-`PopupTrigger` is a convenience wrapper that manages open/close state and ref wiring automatically. No `useState` or `useRef` needed: wrap the trigger element and provide popup content via the `popup` prop. Default trigger mode is `"click"`.
+`PopupTrigger` is a convenience wrapper that manages open/close state and ref wiring automatically. No `useState` or `useRef` needed: wrap the trigger element and provide popup content via the `content` prop. Default trigger mode is `"click"`.
 
 ```tsx demo
-<PopupTrigger popup={<Text sm>Click-triggered popup</Text>}>
+<PopupTrigger content={<Text sm>Click-triggered popup</Text>}>
   <Button>Click me</Button>
 </PopupTrigger>
 ```
@@ -16261,7 +16261,7 @@ Set `triggerOnHover` to show on mouse enter and hide on mouse leave. `openDelay`
 <PopupTrigger
   triggerOnHover
   openDelay={200}
-  popup={<Text sm>Tooltip text</Text>}
+  content={<Text sm>Tooltip text</Text>}
 >
   <Button>Hover me</Button>
 </PopupTrigger>
@@ -16274,7 +16274,7 @@ Set `triggerOnFocus` to show on focus and hide on blur. Useful for search autoco
 ```tsx demo
 <PopupTrigger
   triggerOnFocus
-  popup={<Text sm>Search suggestions...</Text>}
+  content={<Text sm>Search suggestions...</Text>}
 >
   <Input aria-label="Search components" placeholder="Search components" />
 </PopupTrigger>
@@ -16405,7 +16405,7 @@ Pair `triggerOnHover` with `arrow` for a classic tooltip. The arrow auto-rotates
   triggerOnHover
   openDelay={300}
   popupProps={{ placeTop: true, arrow: true, role: "tooltip", sm: true }}
-  popup={<Text sm>Save your changes to the server</Text>}
+  content={<Text sm>Save your changes to the server</Text>}
 >
   <Button>Save</Button>
 </PopupTrigger>
@@ -16416,7 +16416,7 @@ Pair `triggerOnHover` with `arrow` for a classic tooltip. The arrow auto-rotates
 Popup is a low-level primitive. For action menus with keyboard navigation, focus management, and item semantics, prefer the dedicated [`Menu`](./menu) component. It wraps Popup and adds `MenuItem`/`MenuLabel` with full arrow-key navigation. Reach for raw `Popup` only when you need a non-menu surface (filter panels, custom autocompletes, info cards).
 
 ```tsx demo
-<PopupTrigger popup={
+<PopupTrigger content={
   <>
     <Button transparent justifyStart>Edit</Button>
     <Button transparent justifyStart>Duplicate</Button>
@@ -16477,7 +16477,7 @@ return (
 Set `disabled` on `Popup` (or `PopupTrigger`) to suppress opening regardless of `open` state. Useful for conditional UI where the trigger remains rendered but inactive.
 
 ```tsx demo
-<PopupTrigger disabled popup={<Text>Hidden</Text>}>
+<PopupTrigger disabled content={<Text>Hidden</Text>}>
   <Button disabled>Cannot open</Button>
 </PopupTrigger>
 ```
@@ -16541,7 +16541,7 @@ return (
 **Do:** open a Popup from a `Button` or `IconButton`, because only a button or link gets `aria-haspopup` and `aria-expanded` and takes keyboard focus.
 
 ```tsx demo
-<PopupTrigger popup={<Text sm>Three filters applied: status, owner and date.</Text>}>
+<PopupTrigger content={<Text sm>Three filters applied: status, owner and date.</Text>}>
   <Button>Filters</Button>
 </PopupTrigger>
 ```
@@ -16549,7 +16549,7 @@ return (
 **Don't:** put the trigger on a `Badge`, `Avatar` or `Card`, because a keyboard cannot reach it; PopupTrigger warns in development. Wrap it in an `IconButton` instead.
 
 ```tsx
-<PopupTrigger popup={<Text sm>Three filters applied</Text>}>
+<PopupTrigger content={<Text sm>Three filters applied</Text>}>
   <Badge>Filters</Badge>
 </PopupTrigger>
 ```
@@ -16721,7 +16721,7 @@ Set `disabled` on a `MenuItem` to prevent interaction. Disabled items are skippe
 
 ## Items as links
 
-Pass `href` to render a `MenuItem` as an anchor tag. For client-side navigation in a Next.js app, also pass `tag={Link}`.
+Pass `href` to render a `MenuItem` as an anchor tag. For client-side navigation in a Next.js app, also pass `as={Link}`.
 
 ```tsx demo
 <Menu trigger={<Button>Navigate</Button>}>
@@ -17222,7 +17222,7 @@ A Tooltip can be the trigger of a [Menu](/docs/overlay-components/menu) or a `Po
 The Tooltip can also wrap the `Menu` or `PopupTrigger` itself. It then moves onto their trigger, so the result is the same. This needs `@vaneui/ui` 1.13.2 or later; before it, the tooltip landed on the menu's dropdown or was dropped, and never showed.
 
 ```tsx demo
-<PopupTrigger popup={<Text sm>Display settings</Text>}>
+<PopupTrigger content={<Text sm>Display settings</Text>}>
   <Tooltip content="Settings">
     <IconButton aria-label="Settings"><Settings /></IconButton>
   </Tooltip>
@@ -18101,7 +18101,7 @@ function ConsistentThemeApp() {
 - `row`, `column`, `rowReverse`, `columnReverse`
 - `itemsStart`, `itemsCenter`, `itemsEnd`, `itemsStretch`, `itemsBaseline`
 - `justifyStart`, `justifyCenter`, `justifyEnd`, `justifyBetween`, `justifyAround`, `justifyEvenly`
-- `flexWrap`, `flexNoWrap`
+- `flexWrap`, `flexNowrap`
 - `gap`, `noGap`, `padding`, `noPadding`
 - `border`, `noBorder`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`
 - `insetRing`, `noInsetRing`, `shadow`, `noShadow`, `transparent`
@@ -18123,10 +18123,10 @@ function ConsistentThemeApp() {
 - `relative`, `absolute`, `fixed`, `sticky`, `static`
 
 ### Responsive props (layout)
-- `mobileStack`, `tabletStack`, `desktopStack`
-- `mobileHide`, `tabletHide`, `desktopHide`
-- `mobileShow`, `tabletShow`, `desktopShow`
-- `mobileWFull`, `tabletWFull`, `desktopWFull`
+- `mobileStack`, `tabletStack`, `laptopStack`
+- `mobileHide`, `tabletHide`, `laptopHide`
+- `mobileShow`, `tabletShow`, `laptopShow`
+- `mobileWFull`, `tabletWFull`, `laptopWFull`
 
 ### Misc
 - `transition`, `noTransition`, `focusVisible`, `noFocusVisible`
@@ -20218,13 +20218,13 @@ VaneUI styles the desktop layout first and adapts it below three widths. Each re
 |------------|---------------|--------------|---------------|
 | `mobile` | 768px (48rem) | `mobileStack` | `max-mobile:flex-col` |
 | `tablet` | 1024px (64rem) | `tabletHide` | `max-tablet:hidden` |
-| `desktop` | 1280px (80rem) | `desktopWFull` | `max-desktop:w-full` |
+| `desktop` | 1280px (80rem) | `laptopWFull` | `max-desktop:w-full` |
 
-At exactly 768, 1024 or 1280px the larger tier applies. The widths match Tailwind's `md`, `lg` and `xl`, so `<Row mobileStack>` behaves like `flex flex-col md:flex-row`, written from the other end.
+At exactly 768, 1024 or 1280px the larger tier applies. The props of the 1280px step are named `laptop*`, after the widest screen they reach, while the breakpoint is named `desktop`, after the screens that start there. The widths match Tailwind's `md`, `lg` and `xl`, so `<Row mobileStack>` behaves like `flex flex-col md:flex-row`, written from the other end.
 
 ## Stack a Row below a width
 
-`mobileStack`, `tabletStack` and `desktopStack` turn a [Row](/docs/layout-components/row) into a column below their width. They only affect row-direction components: Col, Stack, Section and Container are already columns, so the prop does nothing there. Set several on one Row and the widest applies.
+`mobileStack`, `tabletStack` and `laptopStack` turn a [Row](/docs/layout-components/row) into a column below their width. They only affect row-direction components: Col, Stack, Section and Container are already columns, so the prop does nothing there. Set several on one Row and the widest applies.
 
 A stacked Row keeps its default `itemsCenter`, so each child shrinks to its content width and centers. Cards in a stacked row usually should fill it, which `itemsStretch` does: in the row it gives the children equal height, and in the column it gives them full width.
 
@@ -20239,7 +20239,7 @@ Grids collapse without a prop: Grid3 shows three columns, two below 1024px and o
 
 ## Hide and show by width
 
-`mobileHide`, `tabletHide` and `desktopHide` hide an element below their width and keep its own display above it. The `*Show` props do the reverse: `mobileShow` shows an element only below 768px. Hide and show are separate categories, so `mobileHide tabletShow` shows an element only between 768 and 1024px.
+`mobileHide`, `tabletHide` and `laptopHide` hide an element below their width and keep its own display above it. The `*Show` props do the reverse: `mobileShow` shows an element only below 768px. Hide and show are separate categories, so `mobileHide tabletShow` shows an element only between 768 and 1024px.
 
 ```tsx
 <Text mobileHide>Every plan starts with a 14-day trial of the features above it.</Text>
@@ -20250,7 +20250,7 @@ A hidden element gets `display: none`, so screen readers skip it too. Two versio
 
 ## Full-width buttons on phones
 
-Button and IconButton are `wFit`: as wide as their label. `mobileWFull` makes one full width below 768px and keeps the fit width above, and `tabletWFull` and `desktopWFull` do the same at their widths. In a stacked Row, give fit-width children such as Button and Badge `mobileWFull` to fill the column, since `itemsStretch` does not widen a child that sets its own width.
+Button and IconButton are `wFit`: as wide as their label. `mobileWFull` makes one full width below 768px and keeps the fit width above, and `tabletWFull` and `laptopWFull` do the same at their widths. In a stacked Row, give fit-width children such as Button and Badge `mobileWFull` to fill the column, since `itemsStretch` does not widen a child that sets its own width.
 
 ## Padding that steps down with the viewport
 
@@ -20351,7 +20351,7 @@ Hide elements at specific breakpoint sizes for responsive layouts.
 |------|-------------|
 | `mobileHide` | Hide below 768px (48rem); the 768px boundary itself stays visible |
 | `tabletHide` | Hide below 1024px (64rem); the 1024px boundary itself stays visible |
-| `desktopHide` | Hide below 1280px (80rem); the 1280px boundary itself stays visible |
+| `laptopHide` | Hide below 1280px (80rem); the 1280px boundary itself stays visible |
 
 Breakpoints are exclusive (width `<` the boundary). Combining several `*Hide` props resolves to the widest, so `mobileHide tabletHide` hides below 1024px.
 
@@ -20363,7 +20363,7 @@ Show elements only below a breakpoint, the reverse of the hide props.
 |------|-------------|
 | `mobileShow` | Show only below 768px (48rem); hidden from 768px up |
 | `tabletShow` | Show only below 1024px (64rem); hidden from 1024px up |
-| `desktopShow` | Show only below 1280px (80rem); hidden from 1280px up |
+| `laptopShow` | Show only below 1280px (80rem); hidden from 1280px up |
 
 Show and hide are separate categories, so they combine: `mobileHide tabletShow` shows an element only from 768 to 1024px. A mobile menu button that disappears once the full navigation fits is `<IconButton tabletShow aria-label="Menu">`.
 
@@ -20480,7 +20480,7 @@ Flex item wrapping behavior for multiline layouts.
 | Prop | Description |
 |------|-------------|
 | `flexWrap` | Allow flex items to wrap to new lines when container is too narrow |
-| `flexNoWrap` | Force flex items to stay on single line (may overflow) |
+| `flexNowrap` | Force flex items to stay on single line (may overflow) |
 | `flexWrapReverse` | Wrap flex items in reverse order (last items wrap first) |
 
 ## Gap
@@ -20657,7 +20657,7 @@ Full width below a breakpoint, on top of the component's base width.
 |------|-------------|
 | `mobileWFull` | Full width below 768px (48rem); base width from 768px up |
 | `tabletWFull` | Full width below 1024px (64rem); base width from 1024px up |
-| `desktopWFull` | Full width below 1280px (80rem); base width from 1280px up |
+| `laptopWFull` | Full width below 1280px (80rem); base width from 1280px up |
 
 `<Button mobileWFull>` fills a row that `mobileStack` turns into a column on a phone, and keeps its fit width on wider screens.
 
@@ -20687,7 +20687,7 @@ On `Text`, `Title`, `SectionTitle`, `PageTitle`, `Link`, `List`, `ListItem`, `Bl
 |------|-------------|
 | `divided` | A 1px line in the divider color between the children, in place of the gap |
 
-On `Row`, `Col` and `Stack`, and on `Grid2` to `Grid6`, where it also draws lines around the cells. The children bring their own padding. A `Row` with `mobileStack`, `tabletStack` or `desktopStack` turns its lines horizontal below that width. The line goes on every child after the first in the markup. `Row`, `Col` and `Stack` need `@vaneui/ui` 1.9.0 or later. See [Row](/docs/layout-components/row#lines-between-children-with-divided), [Col](/docs/layout-components/col#lines-between-children-with-divided) and [Grid](/docs/layout-components/grid#divided-grid-with-1px-lines).
+On `Row`, `Col` and `Stack`, and on `Grid2` to `Grid6`, where it also draws lines around the cells. The children bring their own padding. A `Row` with `mobileStack`, `tabletStack` or `laptopStack` turns its lines horizontal below that width. The line goes on every child after the first in the markup. `Row`, `Col` and `Stack` need `@vaneui/ui` 1.9.0 or later. See [Row](/docs/layout-components/row#lines-between-children-with-divided), [Col](/docs/layout-components/col#lines-between-children-with-divided) and [Grid](/docs/layout-components/grid#divided-grid-with-1px-lines).
 
 ## Cell alignment
 
@@ -20937,7 +20937,7 @@ Row is a flex row by default, and Col, Stack, Card and Section are flex columns,
 | `justify-self-center` | `justifySelfCenter` |
 | `justify-self-stretch` | `justifySelfStretch` |
 | `flex-wrap` | `flexWrap` |
-| `flex-nowrap` | `flexNoWrap` |
+| `flex-nowrap` | `flexNowrap` |
 | `flex-wrap-reverse` | `flexWrapReverse` |
 | `flex-1` | `flex1` |
 | `flex-auto` | `flexAuto` |
@@ -21162,16 +21162,16 @@ VaneUI's `mobile`, `tablet` and `desktop` breakpoints sit at 48rem, 64rem and 80
 |----------------------|-------------|
 | `max-md:flex-col`, or `flex-col md:flex-row` | `mobileStack` |
 | `max-lg:flex-col`, or `flex-col lg:flex-row` | `tabletStack` |
-| `max-xl:flex-col`, or `flex-col xl:flex-row` | `desktopStack` |
+| `max-xl:flex-col`, or `flex-col xl:flex-row` | `laptopStack` |
 | `max-md:hidden` | `mobileHide` |
 | `max-lg:hidden` | `tabletHide` |
-| `max-xl:hidden` | `desktopHide` |
+| `max-xl:hidden` | `laptopHide` |
 | `md:hidden` | `mobileShow` |
 | `lg:hidden` | `tabletShow` |
-| `xl:hidden` | `desktopShow` |
+| `xl:hidden` | `laptopShow` |
 | `max-md:w-full` | `mobileWFull` |
 | `max-lg:w-full` | `tabletWFull` |
-| `max-xl:w-full` | `desktopWFull` |
+| `max-xl:w-full` | `laptopWFull` |
 | `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3` | `Grid3`, with no prop |
 | `grid grid-cols-3` at every width | `Grid3 noCollapse` (1.12.0) |
 | `grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]` | `Grid4 autoFit`, at most 4 columns; `--grid-min` sets the 12rem (1.12.0) |

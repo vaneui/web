@@ -16,7 +16,7 @@ export function RevenueTarget(props: CardProps) {
         <Col xs noGap>
           <Text sm secondary>MRR against target, 2026</Text>
           <Row sm flexWrap>
-            <Title tag="p" xl>$104.4k</Title>
+            <Title as="p" xl>$104.4k</Title>
             <Badge success><UpIcon /> In range</Badge>
           </Row>
         </Col>

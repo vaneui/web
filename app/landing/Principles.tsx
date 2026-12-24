@@ -77,16 +77,16 @@ function PropDemo() {
       {/* The code that produces it */}
       <Row borderT className="px-8 py-4 max-tablet:px-6 max-mobile:px-4">
         <Text sm fontMono aria-live={paused ? 'polite' : 'off'} whitespaceNowrap>
-          <Text tag="span" fontMono tertiary inheritSize>&lt;</Text>Button
+          <Text as="span" fontMono tertiary inheritSize>&lt;</Text>Button
           {current.props.map(p => (
             <React.Fragment key={p}>
               {' '}
               {p === current.changed
                 ? <Mark accent key={`${p}-${own ? `own${own.n}` : step}`} className="lp-swap px-1">{p}</Mark>
-                : <Text tag="span" fontMono inheritSize>{p}</Text>}
+                : <Text as="span" fontMono inheritSize>{p}</Text>}
             </React.Fragment>
           ))}
-          <Text tag="span" fontMono tertiary inheritSize>&gt;</Text>
+          <Text as="span" fontMono tertiary inheritSize>&gt;</Text>
         </Text>
       </Row>
       {/* The props to toggle, lit while they are on */}
@@ -111,7 +111,7 @@ function PropDemo() {
                 aria-label={paused ? 'Play prop demo' : 'Pause prop demo'}>
           {paused ? <Play aria-hidden="true"/> : <Pause aria-hidden="true"/>}
         </Button>
-        <Button xs ghost pill tag={Link} href={propsHref(current.props)}>
+        <Button xs ghost pill as={Link} href={propsHref(current.props)}>
           Open in playground <ArrowRight aria-hidden="true"/>
         </Button>
       </Row>
@@ -128,7 +128,7 @@ function MiniCard({ notify, onNotify, mirror = false }: { notify: boolean; onNot
         <Row sm>
           <Img xs pill src={dog.image} alt="" width={40} height={40}/>
           <Col noGap>
-            <Title xs tag="p">{dog.name}</Title>
+            <Title xs as="p">{dog.name}</Title>
             <Text xs tertiary>Adoption profile</Text>
           </Col>
         </Row>
@@ -239,7 +239,7 @@ function DarkSplit() {
 
 function Tile({ n, feature, delay = 0 }: { n: string; feature: typeof FEATURES[number]; delay?: number }) {
   return (
-    <Stack xl flexNoWrap justifyBetween primary relative>
+    <Stack xl flexNowrap justifyBetween primary relative>
       <Reveal delay={delay}>
         <Col>
           <Index n={n}/>
@@ -267,7 +267,7 @@ export function Principles() {
       <Grid3 divided borderT>
         {/* Wide: props, with the running demo. Its inner line lands on the column line below. */}
         <Grid2 divided className="col-span-2 max-tablet:grid-cols-1 max-mobile:col-span-1">
-          <Stack xl flexNoWrap justifyBetween primary relative>
+          <Stack xl flexNowrap justifyBetween primary relative>
             <Reveal>
               <Col>
                 <Index n="02.1"/>
@@ -287,7 +287,7 @@ export function Principles() {
         </Grid2>
 
         {/* Tall: dark mode, split light and dark */}
-        <Stack xl flexNoWrap justifyBetween primary relative className="row-span-2 max-tablet:row-span-1">
+        <Stack xl flexNowrap justifyBetween primary relative className="row-span-2 max-tablet:row-span-1">
           <Reveal delay={50}>
             <Col>
               <Index n="02.2"/>
@@ -305,7 +305,7 @@ export function Principles() {
         <Tile n="02.4" feature={f.theme} delay={150}/>
         <Tile n="02.5" feature={f.a11y} delay={200}/>
         {/* Wide: Tailwind CSS, the two ways to load the styles side by side in one cell */}
-        <Stack xl flexNoWrap primary relative className="col-span-2 max-mobile:col-span-1">
+        <Stack xl flexNowrap primary relative className="col-span-2 max-mobile:col-span-1">
           <Row xl itemsStart tabletStack>
             <Reveal delay={250} className="flex-1 min-w-0">
               <Col>

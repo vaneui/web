@@ -184,10 +184,10 @@ The canonical page layout: a Section owns vertical padding and full-width backgr
 
 ## Container keyboard and screen reader support
 
-Container renders a `<div>` with no role and handles no keys, so a screen reader reads straight through it and Tab moves to the links and controls inside it in markup order. VaneUI adds no landmark; the `tag` prop adds one where the page needs it:
+Container renders a `<div>` with no role and handles no keys, so a screen reader reads straight through it and Tab moves to the links and controls inside it in markup order. VaneUI adds no landmark; the `as` prop adds one where the page needs it:
 
-- `tag="main"` on the Container, or on the Section around it, that holds the page's main content, once per page, so screen reader users can jump to it.
-- `tag="nav"` with an `aria-label` on a Container that holds navigation links. The label tells two navigations on one page apart, such as "Main" and "Footer".
+- `as="main"` on the Container, or on the Section around it, that holds the page's main content, once per page, so screen reader users can jump to it.
+- `as="nav"` with an `aria-label` on a Container that holds navigation links. The label tells two navigations on one page apart, such as "Main" and "Footer".
 
 Keep the markup in the order the content is read. A reversed direction or a class that reorders items changes only what is seen, so the Tab order and what a screen reader reads stop matching the screen. See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
 

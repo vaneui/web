@@ -157,12 +157,12 @@ export function ThemeGenerator() {
         {/* Controls */}
         <Col noShrink tabletWFull className="w-80">
           <Card>
-            <Title sm tag="h2">Brand color</Title>
+            <Title sm as="h2">Brand color</Title>
             <ColorField label="Color" value={brand} onChange={setBrand}
                         description="Any CSS color: hex, rgb(), hsl() or oklch()."/>
             <Row xs flexWrap role="group" aria-label="Presets">
               {PRESETS.map(p => (
-                <Chip key={p.name} sm tag="button" type="button" onClick={() => setBrand(parseColor(p.hex)!.oklch)}>
+                <Chip key={p.name} sm as="button" type="button" onClick={() => setBrand(parseColor(p.hex)!.oklch)}>
                   <span aria-hidden="true" className="size-3 rounded-full" style={{ background: p.hex }}/>
                   {p.name}
                 </Chip>
@@ -170,7 +170,7 @@ export function ThemeGenerator() {
             </Row>
           </Card>
           <Card>
-            <Title sm tag="h2">Fill</Title>
+            <Title sm as="h2">Fill</Title>
             <Segmented label="Fill mode" options={MODES} value={mode} onChange={setMode}/>
             <Text sm secondary>
               {mode === 'accessible'
@@ -184,7 +184,7 @@ export function ThemeGenerator() {
           </Card>
           <Card>
             <Row justifyBetween>
-              <Title sm tag="h2">Scale</Title>
+              <Title sm as="h2">Scale</Title>
               <Segmented label="Color format" options={FORMATS} value={format} onChange={setFormat}/>
             </Row>
             <Row noGap overflowHidden rounded aria-hidden="true">
@@ -205,7 +205,7 @@ export function ThemeGenerator() {
         {/* Preview, checks, export */}
         <Col lg flex1 tabletWFull minW0 id="preview">
           <Row justifyBetween flexWrap>
-            <Title sm tag="h2">Preview on VaneUI components</Title>
+            <Title sm as="h2">Preview on VaneUI components</Title>
             <Segmented label="Preview" options={VIEWS} value={view} onChange={setView}/>
           </Row>
           <Row itemsStretch mobileStack>
@@ -214,7 +214,7 @@ export function ThemeGenerator() {
 
           <Card>
             <Row justifyBetween flexWrap>
-              <Title sm tag="h2">Contrast (WCAG 2.2 AA)</Title>
+              <Title sm as="h2">Contrast (WCAG 2.2 AA)</Title>
               <Badge success={failing === 0} warning={failing > 0}>
                 {failing === 0 ? 'All checks pass' : `${failing} below the minimum`}
               </Badge>
@@ -226,7 +226,7 @@ export function ThemeGenerator() {
           </Card>
 
           <Card>
-            <Title sm tag="h2">Export</Title>
+            <Title sm as="h2">Export</Title>
             <Text sm secondary>
               VaneUI CSS sets the accent color for every component. Load it after the VaneUI stylesheet.
               The other formats give you the same scale for any codebase.

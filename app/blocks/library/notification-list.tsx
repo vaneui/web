@@ -24,7 +24,7 @@ export function NotificationListCard() {
               </Col>
             )}
             <Col xs noGap flex1 minW0>
-              <Text sm><Text tag="span" inheritSize fontMedium>{n.who}</Text> {n.text}</Text>
+              <Text sm><Text as="span" inheritSize fontMedium>{n.who}</Text> {n.text}</Text>
               {"quote" in n ? <Text sm secondary>&ldquo;{n.quote}&rdquo;</Text> : null}
             </Col>
             <Row xs noShrink>

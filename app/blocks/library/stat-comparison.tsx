@@ -7,7 +7,7 @@ export function StatComparisonCard() {
     <Card tabularNums>
       <Text sm secondary>Revenue per account</Text>
       <Row sm itemsEnd flexWrap>
-        <Title tag="p" xl whitespaceNowrap>$100.02</Title>
+        <Title as="p" xl whitespaceNowrap>$100.02</Title>
         <Badge danger><DownIcon /> 1.1%</Badge>
       </Row>
       <Col xs>

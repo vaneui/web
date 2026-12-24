@@ -8,7 +8,7 @@ export function PostPage() {
   return (
     <Col noGap>
       <Navbar current="/notes" />
-      <Col noGap tag="main">
+      <Col noGap as="main">
         <Article />
         <Newsletter />
       </Col>

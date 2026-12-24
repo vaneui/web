@@ -25,7 +25,7 @@ const quotes = [
 function HalcyonLogo() {
   return (
     <Row xs role="img" aria-label="Halcyon Labs">
-      <Text tag="span" inheritSize>
+      <Text as="span" inheritSize>
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3 12a9 9 0 0 1 18 0z" fill="currentColor" />
           <path d="M3 15.5h18M6 19h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -59,16 +59,16 @@ export function Testimonial() {
           </Col>
 
           <Grid3>
-            <Card tag="figure" lg justifyBetween className="col-span-2 row-span-2 max-tablet:col-span-2 max-mobile:col-span-1">
+            <Card as="figure" lg justifyBetween className="col-span-2 row-span-2 max-tablet:col-span-2 max-mobile:col-span-1">
               <Col lg>
                 <HalcyonLogo />
-                <Text tag="blockquote" xl textBalance>&ldquo;{featured.quote}&rdquo;</Text>
+                <Text as="blockquote" xl textBalance>&ldquo;{featured.quote}&rdquo;</Text>
               </Col>
               <Col lg>
                 <Row xl flexWrap>
                   {featured.results.map((r) => (
                     <Col key={r.label} noGap>
-                      <SectionTitle tag="p" lg tabularNums>{r.value}</SectionTitle>
+                      <SectionTitle as="p" lg tabularNums>{r.value}</SectionTitle>
                       <Text sm secondary>{r.label}</Text>
                     </Col>
                   ))}
@@ -80,8 +80,8 @@ export function Testimonial() {
             </Card>
 
             {quotes.map((q) => (
-              <Card key={q.name} tag="figure" justifyBetween>
-                <Text tag="blockquote">&ldquo;{q.quote}&rdquo;</Text>
+              <Card key={q.name} as="figure" justifyBetween>
+                <Text as="blockquote">&ldquo;{q.quote}&rdquo;</Text>
                 <figcaption>
                   <Person name={q.name} role={q.role} file={q.file} />
                 </figcaption>

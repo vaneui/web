@@ -7,11 +7,11 @@ import { Svg } from "./_shared";
 export function Billing() {
   return (
     <Col noGap secondary minHDvh>
-      <Container tag="main" primary transparent itemsStretch>
-        <Stack lg flexNoWrap>
+      <Container as="main" primary transparent itemsStretch>
+        <Stack lg flexNowrap>
           <Row justifyBetween itemsEnd flexWrap>
             <Col xs noGap>
-              <Title tag="h1" xl>Billing</Title>
+              <Title as="h1" xl>Billing</Title>
               <Text secondary>The plan, usage and invoices of the Growth team workspace.</Text>
             </Col>
             <Button secondary><Svg size={15}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></Svg> Download all invoices</Button>

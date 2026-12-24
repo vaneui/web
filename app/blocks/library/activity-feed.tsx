@@ -6,11 +6,11 @@ import { WeekSummaryCard } from "./week-summary";
 export function ActivityFeed() {
   return (
     <Col noGap secondary minHDvh>
-      <Container tag="main" primary transparent itemsStretch>
-        <Stack lg flexNoWrap>
+      <Container as="main" primary transparent itemsStretch>
+        <Stack lg flexNowrap>
           <Row justifyBetween itemsEnd flexWrap>
             <Col xs noGap>
-              <Title tag="h1" xl>Activity</Title>
+              <Title as="h1" xl>Activity</Title>
               <Text secondary>Everything that moved revenue or the team in the last 3 days.</Text>
             </Col>
             <SegmentedControl aria-label="Show" defaultValue="all">

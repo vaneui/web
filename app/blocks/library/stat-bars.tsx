@@ -15,7 +15,7 @@ export function StatBarsCard() {
         <Text sm secondary>Trials started</Text>
         <Badge success><UpIcon /> 12%</Badge>
       </Row>
-      <Title tag="p" xl whitespaceNowrap>214</Title>
+      <Title as="p" xl whitespaceNowrap>214</Title>
       <BarChart sm data={days} x="day" highlight={days.length - 1} noYAxis noGrid height={48} aria-label="Trials started per day, last 7 days" />
     </Card>
   );

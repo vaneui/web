@@ -87,7 +87,7 @@ function PairCard({ scheme, pair, onChange }: { scheme: Scheme; pair: Pair; onCh
   return (
     <Card minW0 flex1>
       <Row justifyBetween>
-        <Title sm tag="h2">{name} mode</Title>
+        <Title sm as="h2">{name} mode</Title>
         <IconButton xs ghost secondary type="button" aria-label={`Swap ${name.toLowerCase()} text and background`}
                     onClick={() => onChange({ fg: pair.bg, bg: pair.fg, fgAlpha: pair.bgAlpha, bgAlpha: pair.fgAlpha })}>
           <RefreshCw aria-hidden="true"/>
@@ -108,8 +108,8 @@ function PairCard({ scheme, pair, onChange }: { scheme: Scheme; pair: Pair; onCh
 
       <Card sm style={{ background: bg, color: fg, '--text-color': fg } as React.CSSProperties}>
         <Row justifyBetween itemsEnd>
-          <SectionTitle tag="p" aria-hidden="true">Aa</SectionTitle>
-          <SectionTitle tag="p">{formatRatio(ratio)}</SectionTitle>
+          <SectionTitle as="p" aria-hidden="true">Aa</SectionTitle>
+          <SectionTitle as="p">{formatRatio(ratio)}</SectionTitle>
         </Row>
         <Text lg fontSemibold>Large text reads at 3:1.</Text>
         <Text sm>Body text at 14 to 16px needs 4.5:1 to pass WCAG AA.</Text>
@@ -125,7 +125,7 @@ function PairCard({ scheme, pair, onChange }: { scheme: Scheme; pair: Pair; onCh
           return (
             <Row key={l.label + l.level + l.note} justifyBetween borderB className="py-1.5 last:border-b-0">
               <Col noGap minW0>
-                <Text sm>{l.label} <Text tag="span" sm tertiary>{l.level}</Text></Text>
+                <Text sm>{l.label} <Text as="span" sm tertiary>{l.level}</Text></Text>
                 <Text xs tertiary truncate>{l.note}</Text>
               </Col>
               <Badge xs success={pass} danger={!pass}>{pass ? `Pass ${l.min}:1` : `Below ${l.min}:1`}</Badge>
@@ -140,7 +140,7 @@ function PairCard({ scheme, pair, onChange }: { scheme: Scheme; pair: Pair; onCh
             <span aria-hidden="true" className="size-5 shrink-0 rounded border border-(--color-border-primary)"
                   style={{ background: hexOf(fixed) }}/>
             <Text sm>
-              Nearest text color that passes AA: <Text tag="span" sm fontMono>{hexOf(fixed)}</Text>{' '}
+              Nearest text color that passes AA: <Text as="span" sm fontMono>{hexOf(fixed)}</Text>{' '}
               ({formatRatio(contrastRatio(toRgb8(oklchToRgb(fixed)), bgRgb))})
             </Text>
           </Row>
@@ -236,7 +236,7 @@ export function ContrastChecker() {
       </Row>
       <Card>
         <Row justifyBetween flexWrap>
-          <Title sm tag="h2">Copy as CSS</Title>
+          <Title sm as="h2">Copy as CSS</Title>
           <Segmented label="Color format" options={FORMATS} value={format} onChange={setFormat}/>
         </Row>
         <CodeTabs label="CSS format" tabs={tabs}/>

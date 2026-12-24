@@ -5,9 +5,9 @@ import { face } from "./_shared";
 // One term and its value; the list is a <dl>, so screen readers announce the pairs
 function Item({ term, children }: { term: string; children: ReactNode }) {
   return (
-    <Row tag="div" justifyBetween paddingY itemsStart>
-      <Text tag="dt" sm secondary whitespaceNowrap>{term}</Text>
-      <Col tag="dd" xs noGap itemsEnd minW0>{children}</Col>
+    <Row as="div" justifyBetween paddingY itemsStart>
+      <Text as="dt" sm secondary whitespaceNowrap>{term}</Text>
+      <Col as="dd" xs noGap itemsEnd minW0>{children}</Col>
     </Row>
   );
 }
@@ -24,14 +24,14 @@ export function DetailsPanel(props: CardProps) {
             <path d="M9 23h18M12 26.5h12" stroke="white" strokeWidth="2" strokeLinecap="round" />
           </svg>
           <Col noGap minW0>
-            <Title tag="h2" truncate>Halcyon Labs</Title>
+            <Title as="h2" truncate>Halcyon Labs</Title>
             <Text xs secondary>halcyonlabs.com</Text>
           </Col>
         </Row>
         <Badge success dot>Active</Badge>
       </Row>
 
-      <Col tag="dl" noGap divided>
+      <Col as="dl" noGap divided>
         <Item term="Plan"><Text sm fontMedium>Scale, yearly</Text></Item>
         <Item term="MRR">
           <Text sm fontMedium>$12,480</Text>

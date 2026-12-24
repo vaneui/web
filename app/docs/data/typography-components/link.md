@@ -177,13 +177,13 @@ Combine links with icons using Row for visual navigation cues.
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the VaneUI Link as a Next.js `Link` for client-side navigation. Alias the Next.js import so it doesn't shadow `Link` from `@vaneui/ui`.
+Use the `as` prop to render the VaneUI Link as a Next.js `Link` for client-side navigation. Alias the Next.js import so it doesn't shadow `Link` from `@vaneui/ui`.
 
 ```tsx
 import NextLink from 'next/link';
 import { Link } from '@vaneui/ui';
 
-<Link href="/docs" tag={NextLink}>Documentation</Link>
+<Link href="/docs" as={NextLink}>Documentation</Link>
 ```
 
 ## Link do and don't
@@ -214,7 +214,7 @@ import { Link } from '@vaneui/ui';
 
 ## Link keyboard and screen reader support
 
-Link renders a native `<a>`, or the component `tag` names, such as a router link. The browser gives it its keys: Tab reaches it, and Enter follows it. A screen reader announces it as a link with its text as the name.
+Link renders a native `<a>`, or the component `as` names, such as a router link. The browser gives it its keys: Tab reaches it, and Enter follows it. A screen reader announces it as a link with its text as the name.
 
 VaneUI adds:
 

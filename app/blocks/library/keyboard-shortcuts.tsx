@@ -27,21 +27,21 @@ export function KeyboardShortcutsDialog({ open, onClose }: { open: boolean; onCl
         <ModalCloseButton />
       </ModalHeader>
       <ModalBody>
-        <Input ref={filterField} md type="search" aria-label="Filter shortcuts" placeholder="Filter shortcuts" startSection={<SearchIcon />}
+        <Input ref={filterField} md type="search" aria-label="Filter shortcuts" placeholder="Filter shortcuts" prefix={<SearchIcon />}
                value={query} onChange={(e) => setQuery(e.target.value)} />
         {shown.length === 0 && <Text sm secondary>No shortcut matches &ldquo;{query}&rdquo;.</Text>}
         <Grid2 lg>
           {shown.map((g) => (
             <Col key={g.name} sm>
-              <Text tag="h3" xs fontMedium uppercase secondary>{g.name}</Text>
-              <Col tag="dl" noGap divided>
+              <Text as="h3" xs fontMedium uppercase secondary>{g.name}</Text>
+              <Col as="dl" noGap divided>
                 {g.keys.map(([label, keys]) => (
                   <Row key={label} sm justifyBetween paddingY>
-                    <Text tag="dt" sm>{label}</Text>
-                    <Row tag="dd" xs>
+                    <Text as="dt" sm>{label}</Text>
+                    <Row as="dd" xs>
                       {keys.map((k, i) => (
                         <Row key={k} xs>
-                          {i > 0 && g.sequence && <Text tag="span" xs tertiary>then</Text>}
+                          {i > 0 && g.sequence && <Text as="span" xs tertiary>then</Text>}
                           <Kbd>{k}</Kbd>
                         </Row>
                       ))}

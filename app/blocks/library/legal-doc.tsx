@@ -103,7 +103,7 @@ export function LegalDoc() {
               </Col>
               <Button href="/legal/terms.pdf" secondary noShrink><DownloadIcon /> Download PDF</Button>
             </Row>
-            <Row tag="nav" aria-label="Legal documents" noGap borderB overflowXAuto>
+            <Row as="nav" aria-label="Legal documents" noGap borderB overflowXAuto>
               {documents.map((d, i) => (
                 <NavLink key={d.href} href={d.href} indicatorBottom ghost sharp wFit whitespaceNowrap
                          active={i === 0} secondary={i !== 0}>{d.label}</NavLink>
@@ -112,9 +112,9 @@ export function LegalDoc() {
           </Col>
 
           <Row xl itemsStart tabletStack>
-            <Col tag="nav" aria-label="On this page" sm sticky noShrink tabletWFull className="top-6 w-60 max-tablet:static">
+            <Col as="nav" aria-label="On this page" sm sticky noShrink tabletWFull className="top-6 w-60 max-tablet:static">
               <Text xs secondary uppercase fontSemibold>On this page</Text>
-              <Col tag="ol" noGap tabularNums>
+              <Col as="ol" noGap tabularNums>
                 {sections.map((s, i) => (
                   <li key={s.id}>
                     <NavLink href={`#${s.id}`} indicatorStart ghost sharp
@@ -128,7 +128,7 @@ export function LegalDoc() {
 
             <Col xl flex1 minW0 className="max-w-2xl max-tablet:max-w-none">
               <Card secondary>
-                <Title tag="h2" primary>The short version</Title>
+                <Title as="h2" primary>The short version</Title>
                 <List primary>
                   {summary.map((s) => <ListItem key={s}>{s}</ListItem>)}
                 </List>
@@ -136,8 +136,8 @@ export function LegalDoc() {
               </Card>
 
               {sections.map((s, i) => (
-                <Col key={s.id} tag="section" id={s.id} aria-labelledby={`${s.id}-title`} className="scroll-mt-6">
-                  <Title id={`${s.id}-title`} tag="h2" lg tabularNums>{i + 1}. {s.title}</Title>
+                <Col key={s.id} as="section" id={s.id} aria-labelledby={`${s.id}-title`} className="scroll-mt-6">
+                  <Title id={`${s.id}-title`} as="h2" lg tabularNums>{i + 1}. {s.title}</Title>
                   {s.text.map((p) => <Text key={p}>{p}</Text>)}
                 </Col>
               ))}

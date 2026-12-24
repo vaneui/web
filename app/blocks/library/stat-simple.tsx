@@ -9,7 +9,7 @@ export function StatSimpleCard({ stat = retention }: { stat?: Stat }) {
   return (
     <Card tabularNums>
       <Text sm secondary>{stat.label}</Text>
-      <Title tag="p" xl>{stat.value}</Title>
+      <Title as="p" xl>{stat.value}</Title>
       <Row xs flexWrap>
         <Badge success={stat.good} warning={!stat.good}>{stat.change}</Badge>
         <Text xs tertiary>{stat.note}</Text>

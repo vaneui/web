@@ -14,12 +14,12 @@ const MORE = [
 
 function ToolCard({ href, name, category, summary }: { href: string; name: string; category: string; summary: string }) {
   return (
-    <Card tag={NextLink} href={href}>
+    <Card as={NextLink} href={href}>
       <Row justifyBetween>
         <Chip sm>{category}</Chip>
         <ArrowUpRight aria-hidden="true" className="lp-nudge size-4 shrink-0 opacity-50"/>
       </Row>
-      <Title tag="h2">{name}</Title>
+      <Title as="h2">{name}</Title>
       <Text secondary>{summary}</Text>
     </Card>
   );
@@ -45,7 +45,7 @@ export function ToolsHub() {
       </Grid2>
       <Text sm secondary className="max-w-[64ch]">
         Every tool is built with VaneUI, the React component library this site documents. Its previews use
-        the same components you get from <Link tag={NextLink} href="/docs/getting-started/installation">npm install @vaneui/ui</Link>.
+        the same components you get from <Link as={NextLink} href="/docs/getting-started/installation">npm install @vaneui/ui</Link>.
       </Text>
     </ToolsFrame>
   );

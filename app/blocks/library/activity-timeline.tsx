@@ -24,7 +24,7 @@ function Mark({ avatar, name, icon, tone }: { avatar?: string; name?: string; ic
 
 function Item({ mark, time, last = false, extra, children }: { mark: ReactNode; time: string; last?: boolean; extra?: ReactNode; children: ReactNode }) {
   return (
-    <Row tag="li" itemsStretch>
+    <Row as="li" itemsStretch>
       <Col noGap itemsCenter noShrink>
         {mark}
         {last ? null : <Divider vertical flex1 className="my-1" />}
@@ -41,7 +41,7 @@ function Item({ mark, time, last = false, extra, children }: { mark: ReactNode; 
 }
 
 // Text for names and objects in an event line
-const B = ({ children }: { children: ReactNode }) => <Text tag="span" inheritSize fontMedium>{children}</Text>;
+const B = ({ children }: { children: ReactNode }) => <Text as="span" inheritSize fontMedium>{children}</Text>;
 
 /** A comment box over a timeline grouped by day: people and event icons, a quoted comment, a plan change and a failed payment */
 export function ActivityTimelineCard(props: CardProps) {
@@ -55,7 +55,7 @@ export function ActivityTimelineCard(props: CardProps) {
 
       <Col sm>
         <Text xs tertiary fontMedium>Today</Text>
-        <Col tag="ol" noGap>
+        <Col as="ol" noGap>
           <Item mark={<Mark avatar="maya-okafor" name="Maya Okafor" />} time="9:12" extra={
             <Card sm secondary>
               <Text sm primary>Can we split this by plan before Friday&apos;s board call? The board asks about Enterprise first.</Text>
@@ -66,7 +66,7 @@ export function ActivityTimelineCard(props: CardProps) {
           <Item mark={<Mark icon={icons.upgrade} tone="success" />} time="8:40" extra={
             <Row xs tabularNums>
               <Badge>Pro</Badge>
-              <Text tag="span" tertiary inheritSize><Svg size={14}><path d="M5 12h14M13 6l6 6-6 6" /></Svg></Text>
+              <Text as="span" tertiary inheritSize><Svg size={14}><path d="M5 12h14M13 6l6 6-6 6" /></Svg></Text>
               <Badge accent>Business</Badge>
               <Text xs success fontMedium>+$700 MRR</Text>
             </Row>
@@ -89,7 +89,7 @@ export function ActivityTimelineCard(props: CardProps) {
 
       <Col sm>
         <Text xs tertiary fontMedium>Yesterday</Text>
-        <Col tag="ol" noGap>
+        <Col as="ol" noGap>
           <Item mark={<Mark icon={icons.customers} tone="accent" />} time="16:20" extra={
             <Row sm>
               <AvatarGroup xs aria-label="New customers">
@@ -113,7 +113,7 @@ export function ActivityTimelineCard(props: CardProps) {
 
       <Col sm>
         <Text xs tertiary fontMedium>Monday, Dec 8</Text>
-        <Col tag="ol" noGap>
+        <Col as="ol" noGap>
           <Item mark={<Mark icon={icons.cancel} tone="warning" />} time="11:30" last>
             <B>Lumen Studio</B> will cancel at the end of the term, <B>-$1,250 MRR</B> from Jan 1
           </Item>

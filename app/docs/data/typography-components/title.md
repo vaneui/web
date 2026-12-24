@@ -138,13 +138,13 @@ Title is left-aligned by default. Use `textCenter`, `textRight`, or `textJustify
 
 ## Custom HTML tag
 
-Override the rendered tag with the `tag` prop when the visual style of Title is wanted but a different semantic level is required. Keep one `<h1>` per page, the one [PageTitle](/docs/typography-components/page-title) renders.
+Override the rendered tag with the `as` prop when the visual style of Title is wanted but a different semantic level is required. Keep one `<h1>` per page, the one [PageTitle](/docs/typography-components/page-title) renders.
 
 ```tsx demo
 <Col>
-  <Title tag="h2">Rendered as h2</Title>
+  <Title as="h2">Rendered as h2</Title>
   <Title>Rendered as h3 (default)</Title>
-  <Title tag="h4">Rendered as h4</Title>
+  <Title as="h4">Rendered as h4</Title>
 </Col>
 ```
 
@@ -194,7 +194,7 @@ Titles work well with other typography components in cards and sections.
 </Col>
 ```
 
-**Don't:** place a Title right under a PageTitle, because the outline then jumps from h1 to h3 and screen reader users wonder what they missed. Add a SectionTitle, or pass `tag="h2"` as the [FAQ](#why-does-my-page-outline-jump-from-h1-to-h3) shows.
+**Don't:** place a Title right under a PageTitle, because the outline then jumps from h1 to h3 and screen reader users wonder what they missed. Add a SectionTitle, or pass `as="h2"` as the [FAQ](#why-does-my-page-outline-jump-from-h1-to-h3) shows.
 
 ```tsx
 <Col>
@@ -213,7 +213,7 @@ Titles work well with other typography components in cards and sections.
 
 ## Title keyboard and screen reader support
 
-Title renders an `<h3>`; `tag` changes the level, and `href` turns it into an `<a>` that is no longer a heading. It is not focusable and handles no keys. Screen reader users list the headings of a page and jump between them, most screen readers by level as well, so the level is how they find a card or a group.
+Title renders an `<h3>`; `as` changes the level, and `href` turns it into an `<a>` that is no longer a heading. It is not focusable and handles no keys. Screen reader users list the headings of a page and jump between them, most screen readers by level as well, so the level is how they find a card or a group.
 
 VaneUI renders a real heading element, and a Modal names its dialog after the Title in its `ModalHeader` or its `title` prop (`aria-labelledby`). What you add:
 
@@ -230,7 +230,7 @@ Re-declare the `--font-heading` token, which `Title`, `SectionTitle` and `PageTi
 
 ### Why does my page outline jump from h1 to h3?
 
-Title renders an `<h3>`, so a page with a PageTitle and Titles but no SectionTitle skips the second level, which screen reader users notice when they move from heading to heading. Use a SectionTitle for the `<h2>` level, or keep the look of a Title and pass `tag="h2"`, as under [Custom HTML tag](#custom-html-tag). Each heading should be one level below the heading of its section.
+Title renders an `<h3>`, so a page with a PageTitle and Titles but no SectionTitle skips the second level, which screen reader users notice when they move from heading to heading. Use a SectionTitle for the `<h2>` level, or keep the look of a Title and pass `as="h2"`, as under [Custom HTML tag](#custom-html-tag). Each heading should be one level below the heading of its section.
 
 ### How do I change every Title at once?
 

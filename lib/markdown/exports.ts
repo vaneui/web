@@ -11,7 +11,7 @@ const INDENT = '  ';
 
 /** Heading level to the Title props MdHeading sets */
 const HEADING: Record<number, string> = {
-  1: 'xl tag="h1"', 2: 'lg tag="h2"', 3: '', 4: 'sm tag="h4"', 5: 'xs tag="h5"', 6: 'xs tag="h6"',
+  1: 'xl as="h1"', 2: 'lg as="h2"', 3: '', 4: 'sm as="h4"', 5: 'xs as="h5"', 6: 'xs as="h6"',
 };
 
 /** Props that never make sense in exported source: handlers, refs and raw HTML */
@@ -124,11 +124,11 @@ function inlineNode(n: Node, w: Writer): string {
     case 'hardbreak':
       return '<br/>';
     case 'strong':
-      return `${open(w.use('Text'), 'tag="strong" fontBold')}${kids()}</Text>`;
+      return `${open(w.use('Text'), 'as="strong" fontBold')}${kids()}</Text>`;
     case 'em':
-      return `${open(w.use('Text'), 'tag="em" italic')}${kids()}</Text>`;
+      return `${open(w.use('Text'), 'as="em" italic')}${kids()}</Text>`;
     case 's':
-      return `${open(w.use('Text'), 'tag="s" lineThrough')}${kids()}</Text>`;
+      return `${open(w.use('Text'), 'as="s" lineThrough')}${kids()}</Text>`;
     case 'code':
       return `${open(w.use('Code'), 'secondary')}${jsxText(String(n.attributes.content ?? ''))}</Code>`;
     case 'link': {

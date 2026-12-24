@@ -38,7 +38,7 @@ export const workspace = [
 /** The app's sidebar: the workspace, search, the main and workspace links, plan usage and the signed-in user */
 export function AppSidebar({ current = "/dashboard", ...props }: { current?: string } & ColProps) {
   return (
-    <Col tag="aside" noShrink justifyBetween sticky sm padding hDvh className="w-64" {...props}>
+    <Col as="aside" noShrink justifyBetween sticky sm padding hDvh className="w-64" {...props}>
       <Col lg>
         <Row sm paddingX>
           <Logo />
@@ -46,10 +46,10 @@ export function AppSidebar({ current = "/dashboard", ...props }: { current?: str
             <Text sm fontSemibold>Fieldnote</Text>
             <Text xs tertiary>Growth team</Text>
           </Col>
-          <Text tag="span" tertiary inheritSize><ChevronsIcon /></Text>
+          <Text as="span" tertiary inheritSize><ChevronsIcon /></Text>
         </Row>
-        <Input aria-label="Search" placeholder="Search" startSection={<SearchIcon />} endSection={<Kbd xs>⌘K</Kbd>} />
-        <Col noGap glide tag="nav" aria-label="Main">
+        <Input aria-label="Search" placeholder="Search" prefix={<SearchIcon />} suffix={<Kbd xs>⌘K</Kbd>} />
+        <Col noGap glide as="nav" aria-label="Main">
           {nav.map((item) => (
             <NavLink key={item.href} href={item.href} indicatorStart active={item.href === current} secondary={item.href !== current}>
               <Svg>{item.icon}</Svg> {item.label}
@@ -59,7 +59,7 @@ export function AppSidebar({ current = "/dashboard", ...props }: { current?: str
         </Col>
         <Col sm>
           <Row sm paddingX><Text xs tertiary fontMedium>Workspace</Text></Row>
-          <Col noGap glide tag="nav" aria-label="Workspace">
+          <Col noGap glide as="nav" aria-label="Workspace">
             {workspace.map((item) => (
               <NavLink key={item.href} href={item.href} secondary><Svg>{item.icon}</Svg> {item.label}</NavLink>
             ))}

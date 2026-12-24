@@ -10,10 +10,10 @@ export function FreeShipping({ subtotal = 138, ...props }: { subtotal?: number }
   return (
     <Card sm {...props}>
       <Row sm>
-        <Text tag="span" secondary><TruckIcon /></Text>
+        <Text as="span" secondary><TruckIcon /></Text>
         <Text sm aria-live="polite">
           {left > 0
-            ? <>Add <Text tag="span" sm fontSemibold tabularNums>{money(left)}</Text> more for free shipping.</>
+            ? <>Add <Text as="span" sm fontSemibold tabularNums>{money(left)}</Text> more for free shipping.</>
             : <>Your order ships free.</>}
         </Text>
       </Row>

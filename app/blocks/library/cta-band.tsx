@@ -30,7 +30,7 @@ export function CtaBand() {
               </Row>
               <Row flexWrap>
                 {perks.map((p) => (
-                  <Row key={p} xs><Text tag="span" success inheritSize><Check /></Text><Text sm secondary>{p}</Text></Row>
+                  <Row key={p} xs><Text as="span" success inheritSize><Check /></Text><Text sm secondary>{p}</Text></Row>
                 ))}
               </Row>
             </Col>

@@ -5,9 +5,9 @@ import { face } from "./_shared";
 /** A profile form: photo upload, name, email, role, time zone, currency and an about field, with save and cancel */
 export function ProfileSettingsCard() {
   return (
-    <Card tag="form" lg>
+    <Card as="form" lg>
       <Col xs noGap>
-        <Title tag="h2">Profile</Title>
+        <Title as="h2">Profile</Title>
         <Text secondary>How you appear on shared reports and comments.</Text>
       </Col>
       <Row lg flexWrap>

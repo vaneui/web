@@ -54,9 +54,9 @@ export function InviteMembersDialog({ open, onClose }: { open: boolean; onClose:
           Email addresses
           <Col sm wFull>
             {emails.length > 0 && (
-              <Row xs flexWrap tag="ul" aria-label="People to invite">
+              <Row xs flexWrap as="ul" aria-label="People to invite">
                 {emails.map((email) => (
-                  <Chip key={email} tag="li" sm>
+                  <Chip key={email} as="li" sm>
                     {email}
                     <IconButton xs ghost secondary aria-label={`Remove ${email}`} onClick={() => setEmails(emails.filter((e) => e !== email))}>
                       <CloseIcon />

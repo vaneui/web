@@ -6,27 +6,27 @@ export function PageHeader({ current = "/customers/halcyon-labs" }: { current?: 
     <Col noGap secondary minHDvh>
       <RecordHeader current={current} />
 
-      <Container tag="main" primary transparent itemsStretch>
-        <Stack lg gapMd flexNoWrap>
+      <Container as="main" primary transparent itemsStretch>
+        <Stack lg gapMd flexNowrap>
           <Grid4 tabularNums>
             <Card>
               <Text sm secondary>Recurring revenue</Text>
-              <Title tag="p" xl>$4,800</Title>
+              <Title as="p" xl>$4,800</Title>
               <Row xs flexWrap><Badge success>+$600</Badge><Text xs tertiary flex1 className="min-w-28">since the upgrade in Oct</Text></Row>
             </Card>
             <Card>
               <Text sm secondary>Seats in use</Text>
-              <Title tag="p" xl>82 of 100</Title>
+              <Title as="p" xl>82 of 100</Title>
               <Progress xs accent value={82} aria-label="Seats in use" />
             </Card>
             <Card>
               <Text sm secondary>Health score</Text>
-              <Title tag="p" xl>92</Title>
+              <Title as="p" xl>92</Title>
               <Row xs flexWrap><Badge success dot>Healthy</Badge><Text xs tertiary flex1 className="min-w-20">up 4 this month</Text></Row>
             </Card>
             <Card>
               <Text sm secondary>Renews</Text>
-              <Title tag="p" xl>Mar 14</Title>
+              <Title as="p" xl>Mar 14</Title>
               <Text xs tertiary>Annual plan, invoice sent 30 days before</Text>
             </Card>
           </Grid4>

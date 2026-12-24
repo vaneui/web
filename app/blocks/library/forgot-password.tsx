@@ -15,7 +15,7 @@ export function ForgotPassword() {
       {sentTo ? (
         <Col lg role="status">
           <AuthHead icon={<MailIcon />} title="Check your inbox">
-            We sent a reset link to <Text tag="span" inheritSize primary fontMedium>{sentTo}</Text>. It works for the next 30 minutes.
+            We sent a reset link to <Text as="span" inheritSize primary fontMedium>{sentTo}</Text>. It works for the next 30 minutes.
           </AuthHead>
           <Button href="mailto:" filled md wFull>Open your email</Button>
           <Text sm secondary textCenter wFull>
@@ -27,7 +27,7 @@ export function ForgotPassword() {
           <BackToSignIn />
         </Col>
       ) : (
-        <Col tag="form" lg onSubmit={(e) => {
+        <Col as="form" lg onSubmit={(e) => {
           e.preventDefault();
           setSentTo(e.currentTarget.querySelector<HTMLInputElement>("input[name=email]")?.value || "your email");
         }}>

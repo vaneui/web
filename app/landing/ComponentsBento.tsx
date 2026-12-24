@@ -33,7 +33,7 @@ export function ComponentsBento() {
           return (
             <Col key={tile.name} noGap primary relative className={l.cell || undefined}>
               <Brackets/>
-              <Stack xl flexNoWrap flex1 itemsCenter justifyCenter relative className="py-10 max-mobile:py-8">
+              <Stack xl flexNowrap flex1 itemsCenter justifyCenter relative className="py-10 max-mobile:py-8">
                 {l.canvas && <div aria-hidden="true" className="lp-dots"/>}
                 <Reveal delay={i * 50} className={`relative w-full ${l.demo}`}>
                   {tile.demo}
@@ -47,12 +47,12 @@ export function ComponentsBento() {
                     {tile.parts.map((part, j) => (
                       <React.Fragment key={part.name}>
                         {j > 0 && ', '}
-                        <VaneLink tertiary noUnderline tag={Link} href={part.href}>{part.name}</VaneLink>
+                        <VaneLink tertiary noUnderline as={Link} href={part.href}>{part.name}</VaneLink>
                       </React.Fragment>
                     ))}
                   </Text>
                 </Col>
-                <IconButton xs ghost secondary tag={Link} href={tile.href} aria-label={`${tile.name} docs`}>
+                <IconButton xs ghost secondary as={Link} href={tile.href} aria-label={`${tile.name} docs`}>
                   <ArrowUpRight aria-hidden="true" className="lp-nudge"/>
                 </IconButton>
               </Row>
@@ -61,7 +61,7 @@ export function ComponentsBento() {
         })}
 
         {/* The count cell links to the full list */}
-        <Stack xl flexNoWrap justifyBetween primary relative tag={Link} href="/docs" className="col-span-2 max-mobile:col-span-1 min-h-56">
+        <Stack xl flexNowrap justifyBetween primary relative as={Link} href="/docs" className="col-span-2 max-mobile:col-span-1 min-h-56">
           <Brackets/>
           <Row justifyBetween itemsStart>
             <Text xs fontMono uppercase trackingWider tertiary>Catalog</Text>
@@ -69,7 +69,7 @@ export function ComponentsBento() {
           </Row>
           <Reveal delay={tiles.length * 50}>
             <Row lg itemsEnd justifyBetween mobileStack className="max-mobile:items-start">
-              <PageTitle tag="p" xl trackingTighter>40+</PageTitle>
+              <PageTitle as="p" xl trackingTighter>40+</PageTitle>
               <Col xs className="max-w-[30ch]">
                 <Text sm fontMedium>Browse every component</Text>
                 <Text sm tertiary>Buttons, inputs, overlays, tables and layout, each with live examples and a props table.</Text>

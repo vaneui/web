@@ -8,7 +8,7 @@ import { Logo, face } from "./_shared";
 export function SettingsPage({ current = "/settings/profile" }: { current?: string }) {
   return (
     <Col noGap secondary minHDvh>
-      <Row tag="header" paddingX justifyBetween primary borderB className="h-14">
+      <Row as="header" paddingX justifyBetween primary borderB className="h-14">
         <Row sm>
           <Logo />
           <Text fontSemibold>Fieldnote</Text>
@@ -18,10 +18,10 @@ export function SettingsPage({ current = "/settings/profile" }: { current?: stri
         <Avatar sm src={face("ana-diaz")} name="Ana Diaz" />
       </Row>
 
-      <Container tag="main" primary transparent itemsStretch>
-        <Stack lg flexNoWrap>
+      <Container as="main" primary transparent itemsStretch>
+        <Stack lg flexNowrap>
           <Col xs noGap>
-            <Title tag="h1" xl>Settings</Title>
+            <Title as="h1" xl>Settings</Title>
             <Text secondary>Your profile, your alerts and the Growth team workspace.</Text>
           </Col>
 

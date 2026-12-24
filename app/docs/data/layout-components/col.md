@@ -248,10 +248,10 @@ Col composes naturally inside a Card to lay out a vertical cluster: labelled fie
 
 ## As a navigation column
 
-Col is a natural container for a vertical stack of `NavLink`s in a sidebar. Give it `noGap`, since each NavLink carries its own padding, and `tag="nav"` with an `aria-label`, which makes the column a navigation landmark.
+Col is a natural container for a vertical stack of `NavLink`s in a sidebar. Give it `noGap`, since each NavLink carries its own padding, and `as="nav"` with an `aria-label`, which makes the column a navigation landmark.
 
 ```tsx demo
-<Col tag="nav" aria-label="Workspace" noGap border padding className="w-56 max-w-full">
+<Col as="nav" aria-label="Workspace" noGap border padding className="w-56 max-w-full">
   <NavLink href="#" active>Dashboard</NavLink>
   <NavLink href="#">Projects</NavLink>
   <NavLink href="#">Team</NavLink>
@@ -310,7 +310,7 @@ A Col that holds a long name or email, inside a [Row](/docs/layout-components/ro
 `glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Col. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.8.6 or later, and `Row` takes it too.
 
 ```tsx demo
-<Col tag="nav" aria-label="Settings" noGap glide className="w-56 max-w-full">
+<Col as="nav" aria-label="Settings" noGap glide className="w-56 max-w-full">
   <NavLink href="#glide" active>Profile</NavLink>
   <NavLink href="#glide">Billing</NavLink>
   <NavLink href="#glide">Notifications</NavLink>
@@ -371,13 +371,13 @@ Add `href` to render the Col as an `<a>` tag, useful for clickable feature tiles
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the Col as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render the Col as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { Col, Title, Text } from '@vaneui/ui';
 
-<Col href="/docs" tag={Link} padding border rounded>
+<Col href="/docs" as={Link} padding border rounded>
   <Title>Documentation</Title>
   <Text secondary>Browse guides and API reference.</Text>
 </Col>
@@ -403,7 +403,7 @@ Col renders a `<div>` with no role and handles no keys: Tab moves through the li
 
 What you add:
 
-- `tag="nav"` and an `aria-label` for a sidebar of links, `tag="aside"` for a column of related content beside the main one.
+- `as="nav"` and an `aria-label` for a sidebar of links, `as="aside"` for a column of related content beside the main one.
 - `tabIndex={0}`, `role="region"` and an `aria-label` on a Col that scrolls with nothing focusable inside, as under [Fading the edges of a scrolling column](#fading-the-edges-of-a-scrolling-column).
 - A heading at the top of a column that a reader should find on its own, such as a sidebar section.
 

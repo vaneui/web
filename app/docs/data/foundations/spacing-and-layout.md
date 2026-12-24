@@ -74,7 +74,7 @@ The parts of a Card or Modal (`CardHeader`, `CardBody`, `CardFooter`, and the Mo
 
 **Do not nest Cards only to group content; use space, `divided` or a `Divider`.** Each level adds a border, padding and a corner, and a page of surfaces inside surfaces reads as noise. A `divided` `Col` puts a 1px line between its children in place of the gap.
 
-A Card inside an app frame Card (a `<Card tag="main">` that holds the page's Cards), or a Card the reader picks from a list, is fine. Inside a Card, a `Row` or `Col` that holds Cards keeps the page gap, so the Cards in a frame sit as far apart as on a page.
+A Card inside an app frame Card (a `<Card as="main">` that holds the page's Cards), or a Card the reader picks from a list, is fine. Inside a Card, a `Row` or `Col` that holds Cards keeps the page gap, so the Cards in a frame sit as far apart as on a page.
 
 **Do:**
 
@@ -104,9 +104,9 @@ A Card inside an app frame Card (a `<Card tag="main">` that holds the page's Car
 |------------|---------------|-------|
 | `mobile` | 768px | `mobileStack`, `mobileHide`, `mobileShow`, `mobileWFull` |
 | `tablet` | 1024px | `tabletStack`, `tabletHide`, `tabletShow`, `tabletWFull` |
-| `desktop` | 1280px | `desktopStack`, `desktopHide`, `desktopShow`, `desktopWFull` |
+| `desktop` | 1280px | `laptopStack`, `laptopHide`, `laptopShow`, `laptopWFull` |
 
-`*Stack` turns a `Row` into a column. `*Hide` hides below the width, `*Show` shows only below it, and `*WFull` makes a `Button` fill the line below it. In your own Tailwind build, import `@vaneui/ui/tokens` or these props emit no CSS. The [responsive sections guide](/docs/guides/responsive-sections) walks through a full page.
+The `laptop*` props are named after the widest screen they reach, and the `desktop` breakpoint after the screens that start there. `*Stack` turns a `Row` into a column. `*Hide` hides below the width, `*Show` shows only below it, and `*WFull` makes a `Button` fill the line below it. In your own Tailwind build, import `@vaneui/ui/tokens` or these props emit no CSS. The [responsive sections guide](/docs/guides/responsive-sections) walks through a full page.
 
 ## Grids and long content
 

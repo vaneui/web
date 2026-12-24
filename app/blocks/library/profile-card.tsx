@@ -31,7 +31,7 @@ export function ProfileCard({
   bio = "I keep the MRR numbers honest. Ask me about cohorts, refunds and why March looks odd.", status = "available", ...props
 }: Person & CardProps) {
   return (
-    <Card tag="article" noPadding noGap overflowHidden {...props}>
+    <Card as="article" noPadding noGap overflowHidden {...props}>
       {/* The status sits on the cover's bottom edge, centred on it, at the body's inset */}
       <Col noGap relative>
         <Cover />
@@ -45,12 +45,12 @@ export function ProfileCard({
                   style={{ boxShadow: `0 0 0 4px ${SURFACE}` }} />
         </Row>
         <Col xs noGap>
-          <Title tag="h2" lg>{name}</Title>
+          <Title as="h2" lg>{name}</Title>
           <Text sm secondary>{[jobTitle, team].filter(Boolean).join(", ")}</Text>
         </Col>
         <Row sm flexWrap>
-          {location && <Row xs><Text tag="span" xs tertiary><PinIcon /></Text><Text xs secondary>{location}</Text></Row>}
-          <Row xs><Text tag="span" xs tertiary><ClockIcon /></Text><Text xs secondary tabularNums>4:12 PM local time</Text></Row>
+          {location && <Row xs><Text as="span" xs tertiary><PinIcon /></Text><Text xs secondary>{location}</Text></Row>}
+          <Row xs><Text as="span" xs tertiary><ClockIcon /></Text><Text xs secondary tabularNums>4:12 PM local time</Text></Row>
         </Row>
         {bio && <Text sm>{bio}</Text>}
         <Grid3 divided noCollapse>

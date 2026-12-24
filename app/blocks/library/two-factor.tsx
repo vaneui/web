@@ -30,13 +30,13 @@ export function TwoFactor() {
 
   return (
     <AuthFrame>
-      <Col tag="form" lg onSubmit={(e) => e.preventDefault()}>
+      <Col as="form" lg onSubmit={(e) => e.preventDefault()}>
         <AuthHead icon={<PhoneIcon />} title="Enter your code">
           Open your authenticator app and type the six digits it shows for Fieldnote.
         </AuthHead>
 
-        <Col tag="fieldset" sm minW0>
-          <Text tag="legend" srOnly>Six-digit code</Text>
+        <Col as="fieldset" sm minW0>
+          <Text as="legend" srOnly>Six-digit code</Text>
           {/* The boxes share the row, up to 48px each, so all six fit a phone; no side padding, so a digit fits a narrow box */}
           <Row sm justifyCenter>
             {digits.map((d, i) => (

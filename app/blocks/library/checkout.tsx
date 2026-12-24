@@ -36,7 +36,7 @@ export function Checkout() {
     <Section>
       <Container itemsStretch>
         <Row tabletStack itemsStart xl>
-          <Col tag="form" xl flex1 minW0 tabletWFull onSubmit={(e) => e.preventDefault()}>
+          <Col as="form" xl flex1 minW0 tabletWFull onSubmit={(e) => e.preventDefault()}>
             <Col>
               <StoreLogo />
               <Breadcrumb>
@@ -46,9 +46,9 @@ export function Checkout() {
               </Breadcrumb>
             </Col>
 
-            <Col tag="fieldset" minW0 aria-labelledby="contact-title">
+            <Col as="fieldset" minW0 aria-labelledby="contact-title">
               <Row justifyBetween>
-                <Title id="contact-title" tag="h2">Contact</Title>
+                <Title id="contact-title" as="h2">Contact</Title>
                 <Text sm secondary>Have an account? <Link href="/signin">Sign in</Link></Text>
               </Row>
               <Field type="email" label="Email" name="email" autoComplete="email" placeholder="you@example.com"
@@ -59,8 +59,8 @@ export function Checkout() {
               </Label>
             </Col>
 
-            <Col tag="fieldset" minW0 aria-labelledby="address-title">
-              <Title id="address-title" tag="h2">Shipping address</Title>
+            <Col as="fieldset" minW0 aria-labelledby="address-title">
+              <Title id="address-title" as="h2">Shipping address</Title>
               <Grid2>
                 <Field type="text" label="First name" name="firstName" autoComplete="given-name" required />
                 <Field type="text" label="Last name" name="lastName" autoComplete="family-name" required />
@@ -79,11 +79,11 @@ export function Checkout() {
               </Field>
             </Col>
 
-            <Col tag="fieldset" minW0 aria-labelledby="delivery-title">
-              <Title id="delivery-title" tag="h2">Delivery</Title>
+            <Col as="fieldset" minW0 aria-labelledby="delivery-title">
+              <Title id="delivery-title" as="h2">Delivery</Title>
               <RadioGroup name="delivery" value={delivery} onChange={(e) => setDelivery(e.target.value)} aria-labelledby="delivery-title" sm>
                 {deliveries.map((d) => (
-                  <Card key={d.value} tag="label" sm row justifyBetween itemsCenter cursorPointer strongBorder={d.value === delivery}>
+                  <Card key={d.value} as="label" sm row justifyBetween itemsCenter cursorPointer strongBorder={d.value === delivery}>
                     <Row sm>
                       <Radio value={d.value} />
                       <Col noGap>
@@ -97,16 +97,16 @@ export function Checkout() {
               </RadioGroup>
             </Col>
 
-            <Col tag="fieldset" minW0 aria-labelledby="payment-title">
+            <Col as="fieldset" minW0 aria-labelledby="payment-title">
               <Row justifyBetween>
-                <Title id="payment-title" tag="h2">Payment</Title>
+                <Title id="payment-title" as="h2">Payment</Title>
                 <Row xs>
-                  <Text tag="span" xs tertiary><LockIcon /></Text>
+                  <Text as="span" xs tertiary><LockIcon /></Text>
                   <Text xs tertiary>Encrypted, never stored</Text>
                 </Row>
               </Row>
               <Field type="text" label="Card number" name="cardNumber" inputMode="numeric" autoComplete="cc-number"
-                     placeholder="1234 1234 1234 1234" startSection={<CardIcon />} required />
+                     placeholder="1234 1234 1234 1234" prefix={<CardIcon />} required />
               <Grid2>
                 <Field type="text" label="Expiry date" name="expiry" autoComplete="cc-exp" placeholder="MM / YY" required />
                 <Field type="text" label="Security code" name="cvc" inputMode="numeric" autoComplete="cc-csc" placeholder="3 digits" required />

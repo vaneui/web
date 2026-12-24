@@ -106,7 +106,7 @@ function ConsistentThemeApp() {
 - `row`, `column`, `rowReverse`, `columnReverse`
 - `itemsStart`, `itemsCenter`, `itemsEnd`, `itemsStretch`, `itemsBaseline`
 - `justifyStart`, `justifyCenter`, `justifyEnd`, `justifyBetween`, `justifyAround`, `justifyEvenly`
-- `flexWrap`, `flexNoWrap`
+- `flexWrap`, `flexNowrap`
 - `gap`, `noGap`, `padding`, `noPadding`
 - `border`, `noBorder`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`
 - `insetRing`, `noInsetRing`, `shadow`, `noShadow`, `transparent`
@@ -128,10 +128,10 @@ function ConsistentThemeApp() {
 - `relative`, `absolute`, `fixed`, `sticky`, `static`
 
 ### Responsive props (layout)
-- `mobileStack`, `tabletStack`, `desktopStack`
-- `mobileHide`, `tabletHide`, `desktopHide`
-- `mobileShow`, `tabletShow`, `desktopShow`
-- `mobileWFull`, `tabletWFull`, `desktopWFull`
+- `mobileStack`, `tabletStack`, `laptopStack`
+- `mobileHide`, `tabletHide`, `laptopHide`
+- `mobileShow`, `tabletShow`, `laptopShow`
+- `mobileWFull`, `tabletWFull`, `laptopWFull`
 
 ### Misc
 - `transition`, `noTransition`, `focusVisible`, `noFocusVisible`

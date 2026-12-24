@@ -28,7 +28,7 @@ export function ForecastChartCard(props: CardProps) {
       <Row justifyBetween itemsStart flexWrap>
         <Col xs noGap>
           <Text sm secondary>MRR in June 2027</Text>
-          <Title tag="p" xl>$152k to $171k</Title>
+          <Title as="p" xl>$152k to $171k</Title>
           <Text xs tertiary>Most likely $161k, from renewals, pipeline and the last 12 months of churn</Text>
         </Col>
       </Row>

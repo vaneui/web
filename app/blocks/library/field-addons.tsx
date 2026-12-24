@@ -39,26 +39,26 @@ export function FieldAddons() {
               <PageTitle>Alerts and API</PageTitle>
               <Text secondary>When Fieldnote should speak up, and how other tools reach it.</Text>
             </Col>
-            <Input type="search" aria-label="Search settings" placeholder="Search settings" startSection={<SearchIcon />}
-                   endSection={<Kbd xs>⌘K</Kbd>} alignSelfCenter className="w-64" mobileWFull />
+            <Input type="search" aria-label="Search settings" placeholder="Search settings" prefix={<SearchIcon />}
+                   suffix={<Kbd xs>⌘K</Kbd>} alignSelfCenter className="w-64" mobileWFull />
           </Row>
 
-          <Row itemsStart lg desktopStack>
-            <Col tag="form" lg flex1 minW0 desktopWFull onSubmit={(e) => e.preventDefault()}>
-              <Card tag="section" aria-labelledby="alerts-title" lg>
+          <Row itemsStart lg laptopStack>
+            <Col as="form" lg flex1 minW0 laptopWFull onSubmit={(e) => e.preventDefault()}>
+              <Card as="section" aria-labelledby="alerts-title" lg>
                 <Col xs noGap>
-                  <Title id="alerts-title" tag="h2">Revenue alerts</Title>
+                  <Title id="alerts-title" as="h2">Revenue alerts</Title>
                   <Text sm secondary>Checked every hour against the last 30 days.</Text>
                 </Col>
                 <Grid2>
-                  <Field type="number" label="Alert when MRR drops by" name="drop" endSection="%" min={1} max={50}
+                  <Field type="number" label="Alert when MRR drops by" name="drop" suffix="%" min={1} max={50}
                          value={drop} onChange={(e) => setDrop(e.target.value)} />
-                  <Field type="number" label="Flag a lost account above" name="lost" startSection="$" endSection="MRR" defaultValue="500" min={0} />
-                  <Field type="text" label="Post to Slack" name="channel" startSection="#" value={channel}
+                  <Field type="number" label="Flag a lost account above" name="lost" prefix="$" suffix="MRR" defaultValue="500" min={0} />
+                  <Field type="text" label="Post to Slack" name="channel" prefix="#" value={channel}
                          onChange={(e) => setChannel(e.target.value.replace(/^#/, ""))} />
-                  <Field type="email" label="Also email" name="email" startSection={<MailIcon />} defaultValue="finance@fieldnote.app" />
+                  <Field type="email" label="Also email" name="email" prefix={<MailIcon />} defaultValue="finance@fieldnote.app" />
                 </Grid2>
-                <Field select label="Quiet hours" name="quiet" startSection={<ClockIcon />} defaultValue="night"
+                <Field select label="Quiet hours" name="quiet" prefix={<ClockIcon />} defaultValue="night"
                        description="Alerts that fire in quiet hours wait for the morning digest.">
                   <option value="none">None, alert at any time</option>
                   <option value="night">10 PM to 7 AM, Lisbon time</option>
@@ -66,17 +66,17 @@ export function FieldAddons() {
                 </Field>
               </Card>
 
-              <Card tag="section" aria-labelledby="api-title" lg>
+              <Card as="section" aria-labelledby="api-title" lg>
                 <Row justifyBetween itemsStart>
                   <Col xs noGap>
-                    <Title id="api-title" tag="h2">API and webhooks</Title>
+                    <Title id="api-title" as="h2">API and webhooks</Title>
                     <Text sm secondary>Read your numbers from scripts, BI tools and your own app.</Text>
                   </Col>
                   <Badge success dot>Live</Badge>
                 </Row>
                 <Field type={showKey ? "text" : "password"} label="Secret key" name="apiKey" defaultValue={key} readOnly
                        description="Full read access to this workspace. Keep it out of code you share."
-                       endSection={
+                       suffix={
                          <Row xs noGap>
                            <IconButton type="button" xs ghost secondary aria-label="Show the key" aria-pressed={showKey}
                                        onClick={() => setShowKey((s) => !s)}><EyeIcon off={showKey} /></IconButton>
@@ -84,7 +84,7 @@ export function FieldAddons() {
                                        onClick={copy}>{copied ? <CheckIcon /> : <CopyIcon />}</IconButton>
                          </Row>
                        } />
-                <Field type="text" label="Webhook URL" name="webhook" startSection="https://" defaultValue="ops.fieldnote.app/hooks/revenue"
+                <Field type="text" label="Webhook URL" name="webhook" prefix="https://" defaultValue="ops.fieldnote.app/hooks/revenue"
                        description="We send a signed POST for every new, upgraded and cancelled subscription." />
                 <Row justifyBetween flexWrap>
                   <Text xs tertiary>Key last used 2 hours ago from Lisbon</Text>
@@ -99,7 +99,7 @@ export function FieldAddons() {
             </Col>
 
             {/* What the alert looks like in Slack, with the values above */}
-            <SlackAlert sticky desktopWFull className="w-80" channel={channel} drop={drop} />
+            <SlackAlert sticky laptopWFull className="w-80" channel={channel} drop={drop} />
           </Row>
         </Col>
       </Container>

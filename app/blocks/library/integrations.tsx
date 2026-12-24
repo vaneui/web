@@ -27,13 +27,13 @@ export function Integrations() {
           <Row justifyBetween flexWrap>
             <Row sm flexWrap role="group" aria-label="Category">
               {categories.map((c) => (
-                <Chip key={c} tag="button" cursorPointer focusVisible primary={category === c} filled={category === c}
+                <Chip key={c} as="button" cursorPointer focusVisible primary={category === c} filled={category === c}
                       aria-pressed={category === c} onClick={() => setCategory(c)}>
                   {c}
                 </Chip>
               ))}
             </Row>
-            <Input aria-label="Search integrations" placeholder="Search integrations" startSection={<SearchIcon />}
+            <Input aria-label="Search integrations" placeholder="Search integrations" prefix={<SearchIcon />}
                    value={query} onChange={(e) => setQuery(e.target.value)} className="w-64" mobileWFull />
           </Row>
 

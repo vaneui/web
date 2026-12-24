@@ -20,7 +20,7 @@ export function InvoiceCard(props: CardProps) {
         <Row sm>
           <Logo />
           <Col noGap>
-            <Title tag="h2">Invoice INV-2026-0142</Title>
+            <Title as="h2">Invoice INV-2026-0142</Title>
             <Text xs secondary>Issued Dec 4, 2026</Text>
           </Col>
         </Row>

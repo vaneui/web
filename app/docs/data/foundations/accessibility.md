@@ -73,7 +73,7 @@ Accessibility in VaneUI is split in two. Components handle the parts that live i
 
 **Describe images, or say they are decoration.** Give `Img` and `Avatar` an `alt` or `name`. Use `alt=""` when the image repeats nearby text.
 
-**Keep one `PageTitle` (the `<h1>`) per page and heading levels in order.** Go `PageTitle`, `SectionTitle`, `Title` without skipping a level. `tag` changes the level (`<Title tag="h2">`), and a size prop changes the look, so pick the level the outline needs and the size the design needs. See [Typography](/docs/foundations/typography).
+**Keep one `PageTitle` (the `<h1>`) per page and heading levels in order.** Go `PageTitle`, `SectionTitle`, `Title` without skipping a level. `as` changes the level (`<Title as="h2">`), and a size prop changes the look, so pick the level the outline needs and the size the design needs. See [Typography](/docs/foundations/typography).
 
 **Write link text that names the destination.** "Read the billing guide" works out of context. "Click here" does not. See [Writing UI text](/docs/foundations/writing-ui-text).
 

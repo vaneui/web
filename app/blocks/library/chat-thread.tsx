@@ -12,7 +12,7 @@ const SaveIcon = () => <Svg size={14}><path d="M6 3h12v18l-6-4-6 4z" /></Svg>;
 /** A question and the assistant's answer: a short read, a chart, the accounts behind it, sources and what to ask next */
 export function ChatThread(props: SectionProps) {
   return (
-    <Section tag="main" {...props}>
+    <Section as="main" {...props}>
       <Container>
         <Col xl wFull className="max-w-3xl">
           {/* The question */}
@@ -28,7 +28,7 @@ export function ChatThread(props: SectionProps) {
             <Logo size={32} />
             <Col flex1 minW0>
               <Text>
-                MRR fell by <Text tag="span" fontSemibold tabularNums>$6,480 (6.2%)</Text> in November. Starter and Pro grew, but three Business
+                MRR fell by <Text as="span" fontSemibold tabularNums>$6,480 (6.2%)</Text> in November. Starter and Pro grew, but three Business
                 accounts cancelled in the same week and took $9,820 with them.
               </Text>
 
@@ -60,8 +60,8 @@ export function ChatThread(props: SectionProps) {
               <Col sm>
                 <Text xs secondary>Ask next</Text>
                 <Row sm flexWrap>
-                  <Chip tag="button" cursorPointer focusVisible>Which accounts look at risk now?</Chip>
-                  <Chip tag="button" cursorPointer focusVisible>Compare with November last year</Chip>
+                  <Chip as="button" cursorPointer focusVisible>Which accounts look at risk now?</Chip>
+                  <Chip as="button" cursorPointer focusVisible>Compare with November last year</Chip>
                 </Row>
               </Col>
             </Col>

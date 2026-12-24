@@ -5,7 +5,7 @@ import { Logo, Svg } from "./_shared";
 /** The frame of a one-step auth page: logo on top, one card in the middle, the small print at the bottom */
 export function AuthFrame({ children }: { children: ReactNode }) {
   return (
-    <Section tag="main" lg itemsCenter justifyBetween minHDvh>
+    <Section as="main" lg itemsCenter justifyBetween minHDvh>
       <Row sm>
         <Logo />
         <Text lg fontSemibold>Fieldnote</Text>
@@ -26,7 +26,7 @@ export function AuthHead({ icon, title, children }: { icon: ReactNode; title: st
     <Col itemsCenter textCenter>
       <Col accent rounded itemsCenter justifyCenter noShrink className="size-12">{icon}</Col>
       <Col xs itemsCenter>
-        <Title tag="h1" xl textCenter>{title}</Title>
+        <Title as="h1" xl textCenter>{title}</Title>
         <Text secondary textCenter>{children}</Text>
       </Col>
     </Col>
@@ -38,7 +38,7 @@ export function BackToSignIn() {
   return (
     <Row justifyCenter>
       <Link href="/signin" sm secondary noUnderline>
-        <Row tag="span" xs>
+        <Row as="span" xs>
           <Svg size={14}><path d="M19 12H5M11 6l-6 6 6 6" /></Svg>
           Back to sign in
         </Row>

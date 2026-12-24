@@ -21,7 +21,7 @@ export function BarChartCard(props: CardProps) {
         <Col xs noGap>
           <Text sm secondary>New MRR, 2026</Text>
           <Row sm>
-            <Title tag="p" xl>{money(total)}</Title>
+            <Title as="p" xl>{money(total)}</Title>
             <Badge success><UpIcon /> 38% on 2025</Badge>
           </Row>
         </Col>

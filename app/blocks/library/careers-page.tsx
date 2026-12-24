@@ -15,7 +15,7 @@ export function CareersPage() {
   return (
     <Col noGap>
       <Navbar current="/careers" />
-      <Col noGap tag="main">
+      <Col noGap as="main">
         <PageIntro
           page="Careers"
           title="Build the numbers finance teams trust"

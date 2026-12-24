@@ -34,7 +34,7 @@ export function PageIntro({
           <Grid4>
             {facts.map((f) => (
               <Col key={f.label} xs noGap paddingY borderT>
-                <SectionTitle tag="p" lg tabularNums>{f.value}</SectionTitle>
+                <SectionTitle as="p" lg tabularNums>{f.value}</SectionTitle>
                 <Text sm secondary>{f.label}</Text>
               </Col>
             ))}

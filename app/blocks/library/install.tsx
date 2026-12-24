@@ -25,12 +25,12 @@ export function Install() {
                 Billing data covers most of it. For trials, usage and anything your billing system never sees, one call does the rest.
               </Text>
             </Col>
-            <Col tag="ol" lg>
+            <Col as="ol" lg>
               {steps.map((s, i) => (
-                <Row key={s.title} tag="li" itemsStart>
+                <Row key={s.title} as="li" itemsStart>
                   <Badge accent tabularNums>{i + 1}</Badge>
                   <Col xs noGap>
-                    <Title sm tag="h3">{s.title}</Title>
+                    <Title sm as="h3">{s.title}</Title>
                     <Text secondary>{s.text}</Text>
                   </Col>
                 </Row>

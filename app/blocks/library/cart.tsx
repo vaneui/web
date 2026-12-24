@@ -41,14 +41,14 @@ export function Cart() {
             <Col lg flex1 minW0 tabletWFull>
               <FreeShipping subtotal={subtotal} />
 
-              <Col tag="ul" noGap aria-label="Items in your cart">
+              <Col as="ul" noGap aria-label="Items in your cart">
                 {items.map((it, i) => (
-                  <Row key={it.id} tag="li" itemsStart lg paddingY borderT={i > 0}>
+                  <Row key={it.id} as="li" itemsStart lg paddingY borderT={i > 0}>
                     <Img src={shot(it.img)} width={800} height={800} aspectSquare noShrink alt="" className="w-28 max-mobile:w-20" />
                     <Col sm flex1 minW0>
                       <Row justifyBetween itemsStart>
                         <Col noGap minW0>
-                          <Title tag="h2">{it.name}</Title>
+                          <Title as="h2">{it.name}</Title>
                           <Text sm secondary>{it.options}</Text>
                         </Col>
                         <Text fontSemibold tabularNums>{money(it.price * it.qty)}</Text>
@@ -59,7 +59,7 @@ export function Cart() {
                           <IconButton ghost secondary aria-label="One less" disabled={it.qty <= 1} onClick={() => change(it.id, -1)}>
                             <MinusIcon />
                           </IconButton>
-                          <Text tag="output" sm textCenter tabularNums className="w-7">{it.qty}</Text>
+                          <Text as="output" sm textCenter tabularNums className="w-7">{it.qty}</Text>
                           <IconButton ghost secondary aria-label="One more" onClick={() => change(it.id, 1)}><PlusIcon /></IconButton>
                         </Card>
                         <Button ghost secondary aria-label={`Remove ${it.name}`} onClick={() => remove(it.id)}>Remove</Button>
@@ -68,14 +68,14 @@ export function Cart() {
                   </Row>
                 ))}
                 {items.length === 0 && (
-                  <Text tag="li" secondary>Your cart is empty. <Link href="/shop">Find something you like</Link>.</Text>
+                  <Text as="li" secondary>Your cart is empty. <Link href="/shop">Find something you like</Link>.</Text>
                 )}
               </Col>
 
               <Card sm>
                 <Label row>
                   <Checkbox name="gift" />
-                  <Text tag="span" secondary><GiftIcon /></Text>
+                  <Text as="span" secondary><GiftIcon /></Text>
                   It&apos;s a gift: hide the prices and add a handwritten note
                 </Label>
               </Card>

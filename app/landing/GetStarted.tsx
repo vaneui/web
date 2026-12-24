@@ -12,14 +12,14 @@ import { Eyebrow, FrameRow, GitHubMark, InstallBox } from './frame';
 export function GetStarted() {
   return (
     <FrameRow label="Get started" className="lp-hatch">
-      <Stack xl flexNoWrap itemsCenter className="py-28 max-tablet:py-20 max-mobile:py-16">
+      <Stack xl flexNowrap itemsCenter className="py-28 max-tablet:py-20 max-mobile:py-16">
         <Reveal>
           <Eyebrow index="05">Get started</Eyebrow>
         </Reveal>
         <Reveal delay={60}>
-          <PageTitle lg tag="h2" textCenter trackingTighter>
+          <PageTitle lg as="h2" textCenter trackingTighter>
             Build your next interface{' '}
-            <Text tag="span" block wFull secondary inheritSize textCenter>with VaneUI</Text>
+            <Text as="span" block wFull secondary inheritSize textCenter>with VaneUI</Text>
           </PageTitle>
         </Reveal>
         <Reveal delay={120}>
@@ -31,11 +31,11 @@ export function GetStarted() {
           <Col itemsCenter>
             <InstallBox command={INSTALL}/>
             <Row sm mobileStack justifyCenter wFull>
-              <Button md filled pill tag={Link} href="/docs/getting-started/installation" mobileWFull>
+              <Button md filled pill as={Link} href="/docs/getting-started/installation" mobileWFull>
                 Read the docs <ArrowRight aria-hidden="true"/>
               </Button>
-              <Button md pill tag={Link} href="/playground" mobileWFull>Open the playground</Button>
-              <Button md pill tag="a" href={PRODUCT.githubUrl} target="_blank" rel="noopener noreferrer"
+              <Button md pill as={Link} href="/playground" mobileWFull>Open the playground</Button>
+              <Button md pill as="a" href={PRODUCT.githubUrl} target="_blank" rel="noopener noreferrer"
                       aria-label="View VaneUI on GitHub (opens in a new tab)" mobileWFull>
                 <GitHubMark/> GitHub
               </Button>

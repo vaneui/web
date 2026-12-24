@@ -17,7 +17,7 @@ export function StatSparkCard({ kpi = recurringRevenue }: { kpi?: Kpi }) {
         <IconButton xs ghost secondary mobileHide aria-label={`More about ${kpi.label}`}><MoreIcon /></IconButton>
       </Row>
       <Row justifyBetween itemsEnd>
-        <Title tag="p" xl whitespaceNowrap>{kpi.value}</Title>
+        <Title as="p" xl whitespaceNowrap>{kpi.value}</Title>
         <Col noGap mobileHide className="w-21"><Sparkline area data={kpi.spark} aria-label={`${kpi.label}, last 8 periods`} /></Col>
       </Row>
       <Row xs flexWrap>

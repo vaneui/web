@@ -74,7 +74,7 @@ export function OklchConverter() {
         <Col lg flex1 tabletWFull minW0>
           <Card>
             <Row justifyBetween flexWrap>
-              <Title sm tag="h2">Values</Title>
+              <Title sm as="h2">Values</Title>
               <Badge success={fits} warning={!fits}>{fits ? 'Inside sRGB' : 'Outside sRGB'}</Badge>
             </Row>
             <Col noGap>
@@ -88,7 +88,7 @@ export function OklchConverter() {
               <Row sm padding rounded border warning justifyBetween flexWrap>
                 <Text sm flex1 className="min-w-0">
                   Screens limited to sRGB can&apos;t show this chroma. HEX, RGB and HSL above use the nearest
-                  sRGB color, <Text tag="span" sm fontMono>{toOklchString(mapped)}</Text>, which keeps the
+                  sRGB color, <Text as="span" sm fontMono>{toOklchString(mapped)}</Text>, which keeps the
                   lightness and hue.
                 </Text>
                 <Button type="button" warning filled onClick={() => setColor(mapped)}>Use the sRGB color</Button>
@@ -97,7 +97,7 @@ export function OklchConverter() {
           </Card>
 
           <Card>
-            <Title sm tag="h2">Contrast</Title>
+            <Title sm as="h2">Contrast</Title>
             <Row mobileStack itemsStretch>
               {[{ name: 'On white', bg: WHITE, fg: '#ffffff' }, { name: 'On black', bg: BLACK, fg: '#000000' }].map(s => {
                 // As the screen shows the color (its hex), so white reads 21:1 on black, not 20.99:1
@@ -114,14 +114,14 @@ export function OklchConverter() {
             </Row>
             <Text sm secondary>
               Check this color against your own background in the{' '}
-              <Link tag={NextLink} href={`/tools/contrast-checker?fg=${hex.slice(1)}`}>contrast checker</Link>.
+              <Link as={NextLink} href={`/tools/contrast-checker?fg=${hex.slice(1)}`}>contrast checker</Link>.
             </Text>
           </Card>
 
           <Card>
             <Row justifyBetween flexWrap>
-              <Title sm tag="h2">The same hue, 50 to 950</Title>
-              <Button secondary tag={NextLink} href={`/tools/theme-generator?${colorParams(mapped)}`}>
+              <Title sm as="h2">The same hue, 50 to 950</Title>
+              <Button secondary as={NextLink} href={`/tools/theme-generator?${colorParams(mapped)}`}>
                 Make a theme from it
               </Button>
             </Row>
@@ -140,23 +140,23 @@ export function OklchConverter() {
         </Col>
       </Row>
 
-      <Grid3 tag="section" aria-label="What the numbers mean">
+      <Grid3 as="section" aria-label="What the numbers mean">
         <Col sm>
-          <Title sm tag="h2">L: lightness</Title>
+          <Title sm as="h2">L: lightness</Title>
           <Text sm secondary>
             From 0% (black) to 100% (white), and close to how light the color looks. Two colors with the same L
             look equally light, which HSL lightness does not promise.
           </Text>
         </Col>
         <Col sm>
-          <Title sm tag="h2">C: chroma</Title>
+          <Title sm as="h2">C: chroma</Title>
           <Text sm secondary>
             How colorful it is, from 0 (gray) up. sRGB screens reach about 0.32 at most and only for some hues;
             higher values need a wide-gamut screen.
           </Text>
         </Col>
         <Col sm>
-          <Title sm tag="h2">H: hue</Title>
+          <Title sm as="h2">H: hue</Title>
           <Text sm secondary>
             The angle on the color wheel in degrees: about 30 is red, 110 yellow, 145 green, 265 blue and 330 pink.
             Changing L or C keeps the hue.

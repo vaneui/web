@@ -18,7 +18,7 @@ function Spark() {
 /** What a revenue alert looks like in a Slack channel: the message, a mini chart and two actions */
 export function SlackAlert({ channel = "revenue-alerts", drop = "5", ...props }: { channel?: string; drop?: string } & CardProps) {
   return (
-    <Card tag="aside" aria-label="Alert preview" {...props}>
+    <Card as="aside" aria-label="Alert preview" {...props}>
       <Text xs secondary>Preview in #{channel || "channel"}</Text>
       <Row itemsStart sm>
         <Logo size={36} />
@@ -29,7 +29,7 @@ export function SlackAlert({ channel = "revenue-alerts", drop = "5", ...props }:
             <Text xs tertiary>9:41 AM</Text>
           </Row>
           <Text sm>
-            <Text tag="span" sm fontSemibold>MRR dropped 6.2% today</Text>, past your {drop || 0}% limit.
+            <Text as="span" sm fontSemibold>MRR dropped 6.2% today</Text>, past your {drop || 0}% limit.
             Three accounts cancelled: Brightwave, Tidewell and Quarry Supply.
           </Text>
           <Card sm noGap>

@@ -187,7 +187,7 @@ export function FeaturesBento() {
               <Grid3 sm noCollapse>
                 {sources.map((s) => (
                   <Col key={s.name} xs itemsCenter>
-                    <Card sm itemsCenter justifyCenter><Text tag="span" accent inheritSize><Svg size={20}>{s.icon}</Svg></Text></Card>
+                    <Card sm itemsCenter justifyCenter><Text as="span" accent inheritSize><Svg size={20}>{s.icon}</Svg></Text></Card>
                     <Text xs secondary textCenter whitespaceNowrap>{s.name}</Text>
                   </Col>
                 ))}
@@ -222,7 +222,7 @@ export function FeaturesBento() {
                 <Row sm itemsStart>
                   <Avatar xs src={face("kenji-sato")} name="Kenji Sato" />
                   <Text sm secondary>
-                    <Text tag="span" sm fontMedium>Kenji:</Text> Net retention is up 3 points. Is that the Enterprise price change?
+                    <Text as="span" sm fontMedium>Kenji:</Text> Net retention is up 3 points. Is that the Enterprise price change?
                   </Text>
                 </Row>
               </Card>

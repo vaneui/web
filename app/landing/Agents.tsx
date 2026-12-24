@@ -17,7 +17,7 @@ export function Agents() {
 
       <Grid2 divided borderT className="max-tablet:grid-cols-1">
         {/* Terminal */}
-        <Stack xl flexNoWrap justifyBetween primary relative>
+        <Stack xl flexNowrap justifyBetween primary relative>
           <Reveal>
             <Col>
               <Text xs fontMono uppercase trackingWider tertiary>Add it with one command</Text>
@@ -34,14 +34,14 @@ export function Agents() {
                   </Row>
                   <Row justifyBetween itemsStart className="px-4 pt-5 pb-2">
                     <Text sm fontMono className="min-w-0">
-                      <Text tag="span" fontMono accent inheritSize>{'$\u00a0'}</Text>{MCP_COMMAND}
+                      <Text as="span" fontMono accent inheritSize>{'$\u00a0'}</Text>{MCP_COMMAND}
                     </Text>
                     <CopyButton value={MCP_COMMAND} label="Copy MCP command"/>
                   </Row>
                   <Col xs className="px-4 pb-5">
                     <Text sm fontMono tertiary># then ask your agent</Text>
                     <Text sm fontMono>
-                      <Text tag="span" fontMono accent inheritSize>{'>\u00a0'}</Text>Build a sign-in form with Field and Button
+                      <Text as="span" fontMono accent inheritSize>{'>\u00a0'}</Text>Build a sign-in form with Field and Button
                     </Text>
                   </Col>
                 </Card>
@@ -57,14 +57,14 @@ export function Agents() {
 
         {/* Clients */}
         <Col noGap primary relative>
-          <Stack xl flexNoWrap className="pb-6">
+          <Stack xl flexNowrap className="pb-6">
             <Reveal delay={80}>
               <Text xs fontMono uppercase trackingWider tertiary>Works with</Text>
             </Reveal>
           </Stack>
           <Grid3 divided borderT flex1 noCollapse>
             {AI_CLIENTS.map((client, i) => (
-              <Stack key={client.name} xl flexNoWrap itemsCenter justifyCenter primary relative className="min-h-40 max-mobile:min-h-0">
+              <Stack key={client.name} xl flexNowrap itemsCenter justifyCenter primary relative className="min-h-40 max-mobile:min-h-0">
                 <Reveal delay={120 + i * 50}>
                   <Col sm itemsCenter>
                     <BrandMark path={client.path} size={28}/>
@@ -74,7 +74,7 @@ export function Agents() {
               </Stack>
             ))}
           </Grid3>
-          <Stack xl flexNoWrap borderT>
+          <Stack xl flexNowrap borderT>
             <Text sm tertiary>Also VS Code and any other client that runs a stdio MCP server.</Text>
           </Stack>
         </Col>

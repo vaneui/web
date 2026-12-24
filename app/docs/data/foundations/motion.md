@@ -61,7 +61,7 @@ The `transition` prop applies `transition duration-(--transition-duration) ease-
 The slide on `glide` and `SegmentedControl` needs CSS anchor positioning. The Accordion height needs `::details-content` and `interpolate-size` (Chrome 131), and Safari and Firefox open the item at once.
 
 ```tsx demo
-<Col tag="nav" aria-label="Settings sections" noGap glide>
+<Col as="nav" aria-label="Settings sections" noGap glide>
   <NavLink href="#what-moves-and-why" active>Profile</NavLink>
   <NavLink href="#what-moves-and-why">Billing</NavLink>
   <NavLink href="#what-moves-and-why">Security</NavLink>

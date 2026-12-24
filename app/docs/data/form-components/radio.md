@@ -207,7 +207,7 @@ Give the group a way back, because a native radio cannot be unchecked by clickin
 
 ### How do I build a colour picker from radios?
 
-Pass `srOnly` to each Radio and put it inside the label that draws the swatch, such as `<Col tag="label" cursorPointer>`. `srOnly` hides the whole control and keeps its input in the tab order, so the arrow keys still move the choice. Give the label an outline on `:has(:checked)` and `:has(:focus-visible)` so the choice and the keyboard focus still show. Checkbox and Switch take `srOnly` the same way (from `@vaneui/ui` 1.12.1).
+Pass `srOnly` to each Radio and put it inside the label that draws the swatch, such as `<Col as="label" cursorPointer>`. `srOnly` hides the whole control and keeps its input in the tab order, so the arrow keys still move the choice. Give the label an outline on `:has(:checked)` and `:has(:focus-visible)` so the choice and the keyboard focus still show. Checkbox and Switch take `srOnly` the same way (from `@vaneui/ui` 1.12.1).
 
 ### Can I use Radio without a RadioGroup?
 

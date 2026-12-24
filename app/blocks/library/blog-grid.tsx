@@ -11,10 +11,10 @@ export function BlogGrid({ titleTag = "h2" }: { titleTag?: "h1" | "h2" }) {
         <Col xl>
           <Row justifyBetween itemsEnd flexWrap>
             <Col className="max-w-2xl">
-              <SectionTitle tag={titleTag} xl>Notes on subscription revenue</SectionTitle>
+              <SectionTitle as={titleTag} xl>Notes on subscription revenue</SectionTitle>
               <Text lg secondary>Research, guides and product news from the Fieldnote team.</Text>
             </Col>
-            <Row tag="nav" aria-label="Topics" xs flexWrap>
+            <Row as="nav" aria-label="Topics" xs flexWrap>
               {topics.map((t, i) => (
                 <Button key={t} href={`/blog/${t === "All posts" ? "" : t.toLowerCase()}`} pill filled={i === 0} secondary={i !== 0}>{t}</Button>
               ))}

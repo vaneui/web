@@ -9,7 +9,7 @@ const HistoryIcon = () => <Svg><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5
 export function AiChat() {
   return (
     <Col noGap minHDvh>
-      <Row tag="header" justifyBetween borderB padding>
+      <Row as="header" justifyBetween borderB padding>
         <Row sm>
           <Logo />
           <Text fontSemibold>Ask Fieldnote</Text>

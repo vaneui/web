@@ -11,7 +11,7 @@ export function PendingInvitesCard() {
   return (
     <Card>
       <Row justifyBetween>
-        <Title tag="h2">Pending invites</Title>
+        <Title as="h2">Pending invites</Title>
         <Badge>{invites.length}</Badge>
       </Row>
       <Col noGap divided>

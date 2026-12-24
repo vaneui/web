@@ -17,7 +17,7 @@ export function TrialEnds({ daysLeft = 3, ...props }: { daysLeft?: number } & Ca
       <Row itemsStart>
         <Col accent rounded itemsCenter justifyCenter noShrink className="size-10"><ClockIcon /></Col>
         <Col xs>
-          <Title tag="h2">Your trial ends in {daysLeft} days</Title>
+          <Title as="h2">Your trial ends in {daysLeft} days</Title>
           <Text sm secondary>Pick a plan by Dec 17 to keep your reports, alerts and the history Fieldnote rebuilt.</Text>
         </Col>
       </Row>

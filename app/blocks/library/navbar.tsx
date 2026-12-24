@@ -23,7 +23,7 @@ function ProductItem({ item }: { item: (typeof product)[number] }) {
   return (
     <MenuItem href={item.href}>
       <Row sm itemsStart>
-        <Text tag="span" accent inheritSize><Svg size={18}>{item.icon}</Svg></Text>
+        <Text as="span" accent inheritSize><Svg size={18}>{item.icon}</Svg></Text>
         <Col noGap>
           <Text sm fontMedium>{item.title}</Text>
           <Text xs secondary>{item.text}</Text>
@@ -35,7 +35,7 @@ function ProductItem({ item }: { item: (typeof product)[number] }) {
 
 export function Navbar({ current = "/pricing" }: { current?: string }) {
   return (
-    <Col noGap tag="header">
+    <Col noGap as="header">
       {/* The announcement bar: one line, one link, gone on a phone */}
       <Row sm paddingY justifyCenter primary filled mobileHide>
         <Text sm>Forecasts are here: see next quarter&apos;s revenue from today&apos;s data.</Text>
@@ -50,7 +50,7 @@ export function Navbar({ current = "/pricing" }: { current?: string }) {
                 <Logo />
                 <Text lg fontSemibold>Fieldnote</Text>
               </Row>
-              <Row tag="nav" aria-label="Main" noGap tabletHide>
+              <Row as="nav" aria-label="Main" noGap tabletHide>
                 <Menu trigger={<NavLink secondary wFit>Product <ChevronDown /></NavLink>}>
                   {product.map((item) => <ProductItem key={item.href} item={item} />)}
                   <Divider />
@@ -62,7 +62,7 @@ export function Navbar({ current = "/pricing" }: { current?: string }) {
               </Row>
             </Row>
             <Row sm>
-              <Button href="/search" ghost secondary desktopHide>
+              <Button href="/search" ghost secondary laptopHide>
                 <SearchIcon /> Search <Kbd>⌘K</Kbd>
               </Button>
               <Button href="/signin" ghost secondary tabletHide>Sign in</Button>

@@ -25,7 +25,7 @@ export function MembersTable() {
           <SegmentedControlItem value="admins">Admins 2</SegmentedControlItem>
           <SegmentedControlItem value="viewers">Viewers 2</SegmentedControlItem>
         </SegmentedControl>
-        <Input aria-label="Search members" placeholder="Search members" startSection={<SearchIcon />} mobileWFull className="w-60" />
+        <Input aria-label="Search members" placeholder="Search members" prefix={<SearchIcon />} mobileWFull className="w-60" />
       </Row>
       <Col noGap relative overflowXAuto borderT>
         <Table hoverable alignMiddle>
@@ -33,7 +33,7 @@ export function MembersTable() {
             <Tr>
               <Th secondary>Member</Th>
               <Th secondary>Role</Th>
-              <Th secondary><Text tag="span" inheritSize inheritColor whitespaceNowrap>Two-step</Text></Th>
+              <Th secondary><Text as="span" inheritSize inheritColor whitespaceNowrap>Two-step</Text></Th>
               <Th secondary>Last active</Th>
               <Th className="w-12"><Text srOnly>Actions</Text></Th>
             </Tr>

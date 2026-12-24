@@ -47,17 +47,17 @@ export default function DocsLayout({children}: DocsLayoutProps) {
       <Row noGap justifyCenter itemsStretch flex1>
         <Container xl row noGap borderX itemsStretch relative className={FRAME}>
           {/* Sidebar: a full-height railed column; the list inside sticks below the header. A wrapping
-              column sizes itself to its widest link, so flexNoWrap keeps the links (and their ellipsis)
+              column sizes itself to its widest link, so flexNowrap keeps the links (and their ellipsis)
               inside the 16rem column */}
           <Col noGap noShrink borderR tabletHide className="w-64">
-            <Stack sticky overflowYAuto flexNoWrap tag="nav" aria-label="Documentation"
+            <Stack sticky overflowYAuto flexNowrap as="nav" aria-label="Documentation"
                    className="styled-scrollbar top-14 max-h-[calc(100dvh-3.5rem)] px-4 py-8">
               <DocsNav currentPath={pathname}/>
             </Stack>
           </Col>
 
           {/* The skip link's target: focusable from script only, and no ring around the whole region */}
-          <Col noGap flex1 tag="main" id={MAIN_CONTENT_ID} tabIndex={-1} minW0 className="outline-none">
+          <Col noGap flex1 as="main" id={MAIN_CONTENT_ID} tabIndex={-1} minW0 className="outline-none">
             {/* Below 1024px the sidebar is hidden, so a bar under the header opens it; lp-docs-bar
                 makes room for it when the page scrolls something into view (landing.css) */}
             <Row sm sticky primary borderB justifyBetween tabletShow className="lp-docs-bar top-14 z-30 px-2 py-1.5">
@@ -96,8 +96,8 @@ export default function DocsLayout({children}: DocsLayoutProps) {
             </IconButton>
           </Row>
         </Row>
-        <ModalBody noPadding noGap tag="nav" aria-label="Documentation" className="styled-scrollbar">
-          <Stack xl flexNoWrap>
+        <ModalBody noPadding noGap as="nav" aria-label="Documentation" className="styled-scrollbar">
+          <Stack xl flexNowrap>
             <DocsNav currentPath={pathname} onMenuItemClickAction={closeMenu}/>
           </Stack>
         </ModalBody>

@@ -15,11 +15,11 @@ export const conversations = [
 /** A support inbox list: title with the open count, a filter, search and conversations with unread dots and tags */
 export function ConversationList({ selectedId, ...props }: { selectedId?: string } & ColProps) {
   return (
-    <Col tag="nav" aria-label="Conversations" noGap borderR noShrink tabletWFull className="w-96" {...props}>
+    <Col as="nav" aria-label="Conversations" noGap borderR noShrink tabletWFull className="w-96" {...props}>
       <Col padding gapSm borderB>
         <Row justifyBetween>
           <Row sm>
-            <Title tag="h1">Support</Title>
+            <Title as="h1">Support</Title>
             <Badge accent>12 open</Badge>
           </Row>
           <IconButton ghost secondary aria-label="New conversation"><Svg><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></Svg></IconButton>
@@ -29,7 +29,7 @@ export function ConversationList({ selectedId, ...props }: { selectedId?: string
           <SegmentedControlItem value="mine">Mine</SegmentedControlItem>
           <SegmentedControlItem value="closed">Closed</SegmentedControlItem>
         </SegmentedControl>
-        <Input type="search" aria-label="Search conversations" placeholder="Search conversations" startSection={<Svg size={14}><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></Svg>} />
+        <Input type="search" aria-label="Search conversations" placeholder="Search conversations" prefix={<Svg size={14}><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></Svg>} />
       </Col>
       <Col noGap divided overflowYAuto>
         {conversations.map((c) => (

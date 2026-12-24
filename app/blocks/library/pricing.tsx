@@ -41,7 +41,7 @@ export function Pricing() {
           <Row lg flexWrap justifyCenter>
             {always.map((a) => (
               <Row key={a} xs>
-                <Text tag="span" success inheritSize><Check /></Text>
+                <Text as="span" success inheritSize><Check /></Text>
                 <Text sm secondary>{a}</Text>
               </Row>
             ))}

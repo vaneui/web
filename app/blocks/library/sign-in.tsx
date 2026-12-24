@@ -47,7 +47,7 @@ const DASHBOARD_ALT = "The Fieldnote revenue dashboard: four stat cards, a reven
 
 export function SignIn() {
   return (
-    <Row tag="main" noGap itemsStretch minHDvh>
+    <Row as="main" noGap itemsStretch minHDvh>
       {/* The form side: logo on top, the form in the middle, the small print at the bottom */}
       <Section flex1 itemsStretch justifyBetween lg>
         <Row sm>
@@ -55,9 +55,9 @@ export function SignIn() {
           <Text lg fontSemibold>Fieldnote</Text>
         </Row>
 
-        <Col tag="form" lg wFull className="max-w-sm mx-auto" onSubmit={(e) => e.preventDefault()}>
+        <Col as="form" lg wFull className="max-w-sm mx-auto" onSubmit={(e) => e.preventDefault()}>
           <Col xs>
-            <Title tag="h1" xl>Welcome back</Title>
+            <Title as="h1" xl>Welcome back</Title>
             <Text secondary>Sign in to see this week&apos;s revenue.</Text>
           </Col>
           <Row sm>

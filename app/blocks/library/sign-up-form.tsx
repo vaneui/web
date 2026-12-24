@@ -34,9 +34,9 @@ export function SignUpForm(props: CardProps) {
   const score = strength(password);
 
   return (
-    <Card tag="form" lg shadow onSubmit={(e) => e.preventDefault()} {...props}>
+    <Card as="form" lg shadow onSubmit={(e) => e.preventDefault()} {...props}>
       <Col xs>
-        <Title tag="h1" lg>Create your account</Title>
+        <Title as="h1" lg>Create your account</Title>
         <Text sm secondary>Already have one? <Link href="/signin">Sign in</Link></Text>
       </Col>
       <Row sm>

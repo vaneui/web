@@ -27,7 +27,7 @@ Field is for one control with a label and help text, an error message or both, a
 
 ## Rendering the control
 
-Field can render the control itself instead of wrapping one passed as a child. Pass `type` (a control kind such as `select`, or a native input type such as `email` or `date`) or one of six booleans: `textInput`, `textarea`, `select`, `checkbox`, `switch`, `radiogroup`. Naming none of them keeps the children mode above unchanged.
+Field can render the control itself instead of wrapping one passed as a child. Pass `type` (a control kind such as `select`, or a native input type such as `email` or `date`) or one of six booleans: `textInput`, `textarea`, `select`, `checkbox`, `switch`, `radioGroup`. Naming none of them keeps the children mode above unchanged.
 
 ```tsx demo
 <Col>
@@ -40,7 +40,7 @@ Field can render the control itself instead of wrapping one passed as a child. P
 </Col>
 ```
 
-Children still reach the rendered control, so an `<option>` works with `select` and a `<Radio>` works with `radiogroup`, the same way they do when passed to a standalone `Select` or `RadioGroup`.
+Children still reach the rendered control, so an `<option>` works with `select` and a `<Radio>` works with `radioGroup`, the same way they do when passed to a standalone `Select` or `RadioGroup`.
 
 In this self-rendering mode, surface props (`appearance`, `variant`, `shape`, `border`, `ring`, `shadow`, `transparent`) route to the control rather than the wrapper, and native attributes such as `placeholder` or `defaultValue` go to the control too. Layout props and `className` stay on the wrapper, and `ref` points at the control. Field's own size still becomes the control's default, the same as in children mode.
 
@@ -59,7 +59,7 @@ Three details are worth knowing before you reach for them.
 
 `ref` points at the rendered control for every kind. Before `@vaneui/ui` 1.6.0, the ref of a `checkbox` kind landed on the element wrapping the box, where a form library that reads `.checked` off the ref did not find it.
 
-`className` stays on the wrapper, but `style` goes to the control, since only `className` and `tag` are treated as wrapper props. Use `className` to size or place the whole field block.
+`className` stays on the wrapper, but `style` goes to the control, since only `className` and `as` are treated as wrapper props. Use `className` to size or place the whole field block.
 
 ## Checkbox and switch
 
@@ -165,7 +165,7 @@ A `radiogroup` is not a labelable element, so Field labels it by reference with 
 </Field>
 ```
 
-State set on the Field reaches every radio in the group, whether the group is a child or rendered with `radiogroup`: `disabled`, `readOnly` and `required` pass through, and an `error` or `invalid` marks each radio invalid. `RadioGroup` takes the same props itself (see [Radio](/docs/form-components/radio)).
+State set on the Field reaches every radio in the group, whether the group is a child or rendered with `radioGroup`: `disabled`, `readOnly` and `required` pass through, and an `error` or `invalid` marks each radio invalid. `RadioGroup` takes the same props itself (see [Radio](/docs/form-components/radio)).
 
 ```tsx demo
 <Field disabled label="Billing period" description="Locked by your plan.">
@@ -285,7 +285,7 @@ The error is not a live region, so a screen reader reads it when focus is on the
 
 ### How do I mark a field as required with an asterisk?
 
-Field draws no required marker of its own. Put the asterisk in the `label`, for example `label={<>Email <Text tag="span" danger inheritSize aria-hidden>*</Text></>}`, as on the [Label](/docs/form-components/label#required-and-status) page. `aria-hidden` keeps screen readers from reading the symbol, since `required` on the Field already makes the control announce itself as required.
+Field draws no required marker of its own. Put the asterisk in the `label`, for example `label={<>Email <Text as="span" danger inheritSize aria-hidden>*</Text></>}`, as on the [Label](/docs/form-components/label#required-and-status) page. `aria-hidden` keeps screen readers from reading the symbol, since `required` on the Field already makes the control announce itself as required.
 
 ### Can one Field hold two controls?
 

@@ -37,15 +37,15 @@ export function AppearanceSettings(props: CardProps) {
   return (
     <Card lg style={{ "--seed-accent": accent } as CSSProperties} {...props}>
       <Col xs noGap>
-        <Title tag="h2">Appearance</Title>
+        <Title as="h2">Appearance</Title>
         <Text sm secondary>How Fieldnote looks on this device. Reports you share keep the reader&apos;s own settings.</Text>
       </Col>
 
-      <Col tag="fieldset" sm minW0>
-        <Text tag="legend" sm fontMedium marginB>Theme</Text>
+      <Col as="fieldset" sm minW0>
+        <Text as="legend" sm fontMedium marginB>Theme</Text>
         <Grid3 sm autoFit style={{ "--grid-min": "4.5rem" } as CSSProperties}>
           {themes.map((t) => (
-            <Card key={t.value} tag="label" sm noPadding noGap overflowHidden cursorPointer
+            <Card key={t.value} as="label" sm noPadding noGap overflowHidden cursorPointer
                   className="has-checked:outline-2 has-checked:-outline-offset-1 has-checked:outline-(--seed-accent)">
               <Row noGap itemsStretch borderB>
                 {t.value === "system" ? <><Window theme="light" /><Window theme="dark" /></> : <Window theme={t.value as "light" | "dark"} />}
@@ -60,16 +60,16 @@ export function AppearanceSettings(props: CardProps) {
         </Grid3>
       </Col>
 
-      <Col tag="fieldset" sm minW0>
-        <Text tag="legend" sm fontMedium marginB>Accent color</Text>
+      <Col as="fieldset" sm minW0>
+        <Text as="legend" sm fontMedium marginB>Accent color</Text>
         <Row sm flexWrap className="py-1">
           {accents.map((a) => (
             // The swatch is the label: its radio is hidden but keeps the keyboard, and the outline shows checked and focus (py-1 on the row gives it room)
-            <Col key={a.value} tag="label" noGap pill noShrink
+            <Col key={a.value} as="label" noGap pill noShrink
                  cursorPointer className="size-8 outline-offset-2 has-checked:outline-2 has-checked:outline-current has-focus-visible:outline-2 has-focus-visible:outline-current"
                  style={{ background: a.value, color: a.value }}>
               <Radio name="accent" value={a.value} checked={accent === a.value} onChange={() => setAccent(a.value)} srOnly />
-              <Text tag="span" srOnly>{a.label}</Text>
+              <Text as="span" srOnly>{a.label}</Text>
             </Col>
           ))}
         </Row>

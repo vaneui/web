@@ -51,7 +51,7 @@ export function WorkspaceSidebar({ current = "/inbox", menuButton = true }: { cu
       )}
 
       {/* First level: the workspaces */}
-      <Col tag="nav" aria-label="Workspaces" noShrink itemsCenter justifyBetween sticky tabletHide sm paddingY hDvh className="w-16">
+      <Col as="nav" aria-label="Workspaces" noShrink itemsCenter justifyBetween sticky tabletHide sm paddingY hDvh className="w-16">
         <Col sm itemsCenter>
           {spaces.map((s, i) => (
             <Tooltip key={s.href} content={s.name} placeRight>
@@ -71,7 +71,7 @@ export function WorkspaceSidebar({ current = "/inbox", menuButton = true }: { cu
       </Col>
 
       {/* Second level: the current workspace */}
-      <Col tag="aside" primary noShrink justifyBetween sticky tabletHide sm padding hDvh className="w-64">
+      <Col as="aside" primary noShrink justifyBetween sticky tabletHide sm padding hDvh className="w-64">
         <Col lg>
           <Row sm paddingX justifyBetween>
             <Col noGap minW0>
@@ -85,8 +85,8 @@ export function WorkspaceSidebar({ current = "/inbox", menuButton = true }: { cu
               <MenuItem href="/w/growth/billing">Billing</MenuItem>
             </Menu>
           </Row>
-          <Input aria-label="Search" placeholder="Search" startSection={<Svg size={14}><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></Svg>} endSection={<Kbd xs>⌘K</Kbd>} />
-          <Col noGap glide tag="nav" aria-label="Main">
+          <Input aria-label="Search" placeholder="Search" prefix={<Svg size={14}><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></Svg>} suffix={<Kbd xs>⌘K</Kbd>} />
+          <Col noGap glide as="nav" aria-label="Main">
             {workspaceLinks.map((item) => (
               <NavLink key={item.href} href={item.href} active={item.href === current} secondary={item.href !== current}>
                 <Svg>{item.icon}</Svg> {item.label}
@@ -99,11 +99,11 @@ export function WorkspaceSidebar({ current = "/inbox", menuButton = true }: { cu
               <Text xs tertiary fontMedium>Favorites</Text>
               <IconButton xs ghost secondary aria-label="Add a favorite"><Svg size={14}><path d="M12 5v14M5 12h14" /></Svg></IconButton>
             </Row>
-            <Col noGap glide tag="nav" aria-label="Favorites">
+            <Col noGap glide as="nav" aria-label="Favorites">
               {favorites.map((f) => (
                 <NavLink key={f.href} href={f.href} secondary>
                   <svg width="16" height="16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="3" style={{ fill: tint(f.tone) }} /></svg>
-                  <Text tag="span" inheritSize truncate>{f.label}</Text>
+                  <Text as="span" inheritSize truncate>{f.label}</Text>
                 </NavLink>
               ))}
             </Col>

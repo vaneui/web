@@ -15,7 +15,7 @@ const readers = ["maya-okafor", "jonas-lindqvist", "hannah-weiss", "ravi-menon",
 
 export function SignUp() {
   return (
-    <Section tag="main" justifyCenter lg minHDvh>
+    <Section as="main" justifyCenter lg minHDvh>
       <Container itemsStretch>
         <Row xl tabletStack>
           {/* Why sign up: what the trial gives, and who uses it */}
@@ -29,9 +29,9 @@ export function SignUp() {
               <PageTitle lg>Know your revenue by Monday morning</PageTitle>
               <Text lg secondary className="max-w-lg">Connect your billing and see where growth comes from, and where it leaks, in ten minutes.</Text>
             </Col>
-            <Col lg tag="ul">
+            <Col lg as="ul">
               {perks.map((p) => (
-                <Row key={p.title} tag="li" itemsStart>
+                <Row key={p.title} as="li" itemsStart>
                   <Col accent pill itemsCenter justifyCenter noShrink className="size-9">{p.icon}</Col>
                   <Col xs noGap className="max-w-md">
                     <Text fontSemibold>{p.title}</Text>

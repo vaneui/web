@@ -12,19 +12,19 @@ Read that file for the complete API. The rules below are vaneui-web-specific add
 
 ## Next.js Link Integration
 
-Use the `tag` prop to render VaneUI components as Next.js `Link` for client-side navigation:
+Use the `as` prop to render VaneUI components as Next.js `Link` for client-side navigation:
 
 ```tsx
 import Link from 'next/link';
 
 // Internal navigation buttons
-<Button href="/docs" tag={Link}>Documentation</Button>
+<Button href="/docs" as={Link}>Documentation</Button>
 
 // Sidebar/header navigation
-<NavLink href="/settings" tag={Link} active={isActive}>Settings</NavLink>
+<NavLink href="/settings" as={Link} active={isActive}>Settings</NavLink>
 
-// External links — use tag="a", not Next.js Link
-<Button href="https://github.com" tag="a" target="_blank" rel="noopener noreferrer">GitHub</Button>
+// External links — use as="a", not Next.js Link
+<Button href="https://github.com" as="a" target="_blank" rel="noopener noreferrer">GitHub</Button>
 <Link href="https://github.com" external>GitHub</Link>
 ```
 
@@ -37,8 +37,8 @@ import Link from 'next/link';
 import Link from 'next/link';
 <Link href="/docs"><Button>Docs</Button></Link>
 
-// RIGHT - use tag prop
-<Button href="/docs" tag={Link}>Docs</Button>
+// RIGHT - use the as prop
+<Button href="/docs" as={Link}>Docs</Button>
 ```
 
 ### Don't use raw HTML/Tailwind for navigation
@@ -50,7 +50,7 @@ import Link from 'next/link';
 </a>
 
 // RIGHT
-<NavLink href="/settings" tag={Link} active={isActive}>
+<NavLink href="/settings" as={Link} active={isActive}>
   <Settings size={16} /> Settings
 </NavLink>
 ```
@@ -71,8 +71,8 @@ import Link from 'next/link';
 
 | UI Element | Component | Example |
 |-----------|-----------|---------|
-| Sidebar nav item | `NavLink` with `tag={Link}` | `DocsNav.tsx` |
-| Header nav button | `Button` with `tag={Link}` | `LandingHeader.tsx` |
+| Sidebar nav item | `NavLink` with `as={Link}` | `DocsNav.tsx` |
+| Header nav button | `Button` with `as={Link}` | `LandingHeader.tsx` |
 | Footer link | `Link` (VaneUI) with `secondary noUnderline` | `LandingFooter.tsx` |
 | On-this-page link | `NavLink` with `active` prop | `OnThisPage.tsx` |
 | Page layout | `Section` > `Container` > content | Landing sections |

@@ -177,36 +177,36 @@ Stack has no `items` default, so children stretch to fill the width. Override wi
 
 ## Justify (main axis)
 
-Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, or `justifyEvenly`. The Stack needs a fixed height for these to have any effect, and `flexNoWrap`: a Stack wraps by default, so a child that does not fit the height moves into a second column.
+Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, or `justifyEvenly`. The Stack needs a fixed height for these to have any effect, and `flexNowrap`: a Stack wraps by default, so a child that does not fit the height moves into a second column.
 
 ```tsx demo
 <Row itemsStart flexWrap>
-  <Stack justifyStart flexNoWrap flex1 border className="min-w-44 h-56">
+  <Stack justifyStart flexNowrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyStart</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack justifyCenter flexNoWrap flex1 border className="min-w-44 h-56">
+  <Stack justifyCenter flexNowrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyCenter</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack justifyEnd flexNoWrap flex1 border className="min-w-44 h-56">
+  <Stack justifyEnd flexNowrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyEnd</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack justifyBetween flexNoWrap flex1 border className="min-w-44 h-56">
+  <Stack justifyBetween flexNowrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyBetween</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack justifyAround flexNoWrap flex1 border className="min-w-44 h-56">
+  <Stack justifyAround flexNowrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyAround</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
   </Stack>
-  <Stack justifyEvenly flexNoWrap flex1 border className="min-w-44 h-56">
+  <Stack justifyEvenly flexNowrap flex1 border className="min-w-44 h-56">
     <Text fontSemibold>justifyEvenly</Text>
     <Card xs>A</Card>
     <Card xs>B</Card>
@@ -216,7 +216,7 @@ Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`
 
 ## Wrap behavior
 
-`flexWrap` is on by default. In a horizontal Stack, items wrap to the next line when they would overflow the container. Use `flexNoWrap` to force everything onto a single line: the items shrink as far as their content allows, and `overflowXAuto` scrolls the rest.
+`flexWrap` is on by default. In a horizontal Stack, items wrap to the next line when they would overflow the container. Use `flexNowrap` to force everything onto a single line: the items shrink as far as their content allows, and `overflowXAuto` scrolls the rest.
 
 ```tsx demo
 <Col>
@@ -228,8 +228,8 @@ Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`
     <Card xs>Item 4</Card>
     <Card xs>Item 5</Card>
   </Stack>
-  <Text fontSemibold>flexNoWrap: items shrink to fit one line</Text>
-  <Stack row flexNoWrap overflowXAuto tabIndex={0} role="region" aria-label="Items on one line" border className="max-w-xs">
+  <Text fontSemibold>flexNowrap: items shrink to fit one line</Text>
+  <Stack row flexNowrap overflowXAuto tabIndex={0} role="region" aria-label="Items on one line" border className="max-w-xs">
     <Card xs>Item 1</Card>
     <Card xs>Item 2</Card>
     <Card xs>Item 3</Card>
@@ -319,38 +319,38 @@ Stack's built-in padding makes it a natural container for a form: each `Label` s
 
 ## As Link
 
-Add `href` to render the Stack as an `<a>` tag, useful for hero cards and large clickable surfaces. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`. A button-styled label inside the link takes `tag="span"`: a `<button>` inside an `<a>` is invalid HTML, and the inner control cannot be reached.
+Add `href` to render the Stack as an `<a>` tag, useful for hero cards and large clickable surfaces. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`. A button-styled label inside the link takes `as="span"`: a `<button>` inside an `<a>` is invalid HTML, and the inner control cannot be reached.
 
 ```tsx demo
 <Stack href="/docs/getting-started/installation" border rounded itemsStart className="max-w-md">
   <Zap size={28} />
   <PageTitle>Get started in minutes</PageTitle>
   <Text>Install the package, drop in ThemeProvider, and start shipping.</Text>
-  <Button tag="span" filled>Read the guide</Button>
+  <Button as="span" filled>Read the guide</Button>
 </Stack>
 ```
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the Stack as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render the Stack as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 
-<Stack href="/docs/getting-started" tag={Link} border rounded itemsStart>
+<Stack href="/docs/getting-started" as={Link} border rounded itemsStart>
   <PageTitle>Get started in minutes</PageTitle>
   <Text>Install the package, drop in ThemeProvider, and start shipping.</Text>
-  <Button tag="span" filled>Read the guide</Button>
+  <Button as="span" filled>Read the guide</Button>
 </Stack>
 ```
 
 ## Lines between children with divided
 
-`divided` draws a 1px line in the divider color between the children in place of the gap, and the children bring their own padding. Add `noPadding` to the Stack so only the lines separate the rows. A Stack wraps by default, and a wrapping Stack draws a line at the start of each new line, so give it `flexNoWrap` when its items may wrap. Needs `@vaneui/ui` 1.9.0 or later, and `Row`, `Col` and the Grids take `divided` too.
+`divided` draws a 1px line in the divider color between the children in place of the gap, and the children bring their own padding. Add `noPadding` to the Stack so only the lines separate the rows. A Stack wraps by default, and a wrapping Stack draws a line at the start of each new line, so give it `flexNowrap` when its items may wrap. Needs `@vaneui/ui` 1.9.0 or later, and `Row`, `Col` and the Grids take `divided` too.
 
 ```tsx demo
-<Stack divided noPadding flexNoWrap>
+<Stack divided noPadding flexNowrap>
   <Row paddingY justifyBetween flexWrap>
     <Text>Invoices</Text>
     <Badge success>Paid</Badge>
@@ -368,10 +368,10 @@ import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 
 ## Scroll shadow and edge fade
 
-`scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky Stack with a surface such as `primary`. `scrollFade` masks the edges of a scrolling Stack where more content is scrolled away. The Stack needs a height, `overflowYAuto` and `flexNoWrap`, because a Stack wraps by default. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Stack as without the props. Both need `@vaneui/ui` 1.8.6 or later. A scroll box with no link or control inside takes `tabIndex={0}`, so a keyboard can scroll it, with `role="region"` and an `aria-label` that name it.
+`scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky Stack with a surface such as `primary`. `scrollFade` masks the edges of a scrolling Stack where more content is scrolled away. The Stack needs a height, `overflowYAuto` and `flexNowrap`, because a Stack wraps by default. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Stack as without the props. Both need `@vaneui/ui` 1.8.6 or later. A scroll box with no link or control inside takes `tabIndex={0}`, so a keyboard can scroll it, with `role="region"` and an `aria-label` that name it.
 
 ```tsx demo
-<Stack scrollFade overflowYAuto flexNoWrap noPadding tabIndex={0} role="region" aria-label="Items" className="h-40 w-56 max-w-full">
+<Stack scrollFade overflowYAuto flexNowrap noPadding tabIndex={0} role="region" aria-label="Items" className="h-40 w-56 max-w-full">
   <Text>Item 1</Text>
   <Text>Item 2</Text>
   <Text>Item 3</Text>
@@ -393,7 +393,7 @@ import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 
 **Don't:** use a placeholder as the only label, because it disappears as the user types ([Writing UI text](/docs/foundations/writing-ui-text#labels-help-text-and-placeholders)).
 
-**Do:** add `flexNoWrap` to a Stack with a fixed height, a scroll box or `divided` lines.
+**Do:** add `flexNowrap` to a Stack with a fixed height, a scroll box or `divided` lines.
 
 **Don't:** keep the default wrap there, because the items that do not fit move into a second column, and `divided` draws a line at the start of each new one.
 
@@ -403,7 +403,7 @@ Stack renders a `<div>` with no role and handles no keys: Tab moves through the 
 
 What you add:
 
-- `tag="form"` on a Stack that holds a form, so Enter in a field submits it, with `type="button"` on every Button that does not submit: a `Button` sets no `type`, so in a form it submits.
+- `as="form"` on a Stack that holds a form, so Enter in a field submits it, with `type="button"` on every Button that does not submit: a `Button` sets no `type`, so in a form it submits.
 - `tabIndex={0}`, `role="region"` and an `aria-label` on a Stack that scrolls with nothing focusable inside, as under [Scroll shadow and edge fade](#scroll-shadow-and-edge-fade).
 - Markup in reading order: `row` with `tabletStack` keeps the order of the children.
 
@@ -417,7 +417,7 @@ See [Accessibility](/docs/foundations/accessibility) for what every screen needs
 
 ### Why do the items of my Stack sit in two columns?
 
-`flexWrap` is a Stack default, so when the Stack has a fixed or maximum height and its children need more, the extra items wrap into a second column. Pass `flexNoWrap` to keep one column, and add `overflowYAuto` to scroll the overflow instead. Without a height limit the Stack grows with its content and never wraps.
+`flexWrap` is a Stack default, so when the Stack has a fixed or maximum height and its children need more, the extra items wrap into a second column. Pass `flexNowrap` to keep one column, and add `overflowYAuto` to scroll the overflow instead. Without a height limit the Stack grows with its content and never wraps.
 
 ### How do I pad only the sides or only the top and bottom of a Stack?
 

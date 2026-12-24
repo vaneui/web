@@ -179,15 +179,15 @@ Use `mobileStack` or `tabletStack` to switch from row to column layout on smalle
 
 ## Semantic tag
 
-Section renders as `<div>` by default. Pass `tag="section"` for a semantic `<section>` element, or `tag="header"` / `tag="footer"` / `tag="aside"` for other landmarks.
+Section renders as `<div>` by default. Pass `as="section"` for a semantic `<section>` element, or `as="header"` / `as="footer"` / `as="aside"` for other landmarks.
 
 ```tsx demo
 <Col>
-  <Section tag="section" border>
+  <Section as="section" border>
     <Title>Semantic section</Title>
     <Text>Renders as &lt;section&gt; in the DOM.</Text>
   </Section>
-  <Section tag="header" secondary filled>
+  <Section as="header" secondary filled>
     <Title>Page header</Title>
     <Text>Renders as &lt;header&gt;.</Text>
   </Section>
@@ -233,11 +233,11 @@ The canonical full-bleed page band: a Section owns the outer padding and backgro
 
 **Do:** open each band with a heading (`SectionTitle`), in order under the page's one `PageTitle`.
 
-**Don't:** use `tag="section"` on bands that hold only layout, because a `<section>` with no heading to name it adds nothing for a screen reader.
+**Don't:** use `as="section"` on bands that hold only layout, because a `<section>` with no heading to name it adds nothing for a screen reader.
 
 ## Section keyboard and screen reader support
 
-Section renders a `<div>` and handles no keys: Tab moves through the links and controls inside it in markup order. A band becomes a landmark through `tag`, as [Should a Section render as a `<section>` element?](#should-a-section-render-as-a-section-element) explains: `tag="section"` with `aria-labelledby` pointing at the band's heading, or `tag="header"` and `tag="footer"` outside `<main>`.
+Section renders a `<div>` and handles no keys: Tab moves through the links and controls inside it in markup order. A band becomes a landmark through `as`, as [Should a Section render as a `<section>` element?](#should-a-section-render-as-a-section-element) explains: `as="section"` with `aria-labelledby` pointing at the band's heading, or `as="header"` and `as="footer"` outside `<main>`.
 
 What you add:
 
@@ -246,7 +246,7 @@ What you add:
 - Markup in reading order: `row` with `tabletStack` keeps the order of the children, and Tab follows the markup whatever the layout.
 
 ```tsx
-<Section tag="section" aria-labelledby="pricing-title">
+<Section as="section" aria-labelledby="pricing-title">
   <SectionTitle id="pricing-title">Pricing</SectionTitle>
 </Section>
 ```
@@ -265,4 +265,4 @@ Pass a class that sets the whole value, such as `py-16`, `px-8` or `p-12`. The t
 
 ### Should a Section render as a `<section>` element?
 
-Use `tag="section"` when the band has its own heading, and point `aria-labelledby` at that heading's `id`: a `<section>` with an accessible name is exposed as a region landmark, while one without a name is no different from a `<div>`. Bands that only hold layout can stay `<div>`. For the site header and footer outside `<main>`, `tag="header"` and `tag="footer"` give the banner and contentinfo landmarks.
+Use `as="section"` when the band has its own heading, and point `aria-labelledby` at that heading's `id`: a `<section>` with an accessible name is exposed as a region landmark, while one without a name is no different from a `<div>`. Bands that only hold layout can stay `<div>`. For the site header and footer outside `<main>`, `as="header"` and `as="footer"` give the banner and contentinfo landmarks.

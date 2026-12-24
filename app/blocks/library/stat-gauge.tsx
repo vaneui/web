@@ -11,7 +11,7 @@ export function StatGaugeCard() {
         <Gauge xs value={93} noLabels format={{ style: "unit", unit: "percent" }} aria-label="Progress to 120% net revenue retention" />
         <Col xs noGap>
           <Text sm secondary>Net revenue retention</Text>
-          <Title tag="p" xl>112%</Title>
+          <Title as="p" xl>112%</Title>
           <Text xs tertiary>93% of the way to 120% by June</Text>
         </Col>
       </Row>

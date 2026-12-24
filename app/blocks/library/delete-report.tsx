@@ -27,12 +27,12 @@ export function DeleteReportDialog({ open, onClose }: { open: boolean; onClose: 
         <ModalCloseButton />
       </ModalHeader>
       <ModalBody>
-        <Col tag="ul" xs secondary padding rounded>
-          <Text tag="li" sm primary>{report.shares} shared links stop working</Text>
-          <Text tag="li" sm primary>The email {report.schedule} stops</Text>
-          <Text tag="li" sm primary>Its {report.views} views leave the usage page</Text>
+        <Col as="ul" xs secondary padding rounded>
+          <Text as="li" sm primary>{report.shares} shared links stop working</Text>
+          <Text as="li" sm primary>The email {report.schedule} stops</Text>
+          <Text as="li" sm primary>Its {report.views} views leave the usage page</Text>
         </Col>
-        <Field ref={confirmField} md type="text" label={<>Type <Text tag="span" inheritSize fontSemibold>{report.name}</Text> to confirm</>}
+        <Field ref={confirmField} md type="text" label={<>Type <Text as="span" inheritSize fontSemibold>{report.name}</Text> to confirm</>}
                value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" spellCheck={false} />
       </ModalBody>
       <ModalFooter>

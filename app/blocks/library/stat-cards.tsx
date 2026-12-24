@@ -11,10 +11,10 @@ import { StatTrendCard } from "./stat-trend";
 export function StatCards() {
   return (
     <Col noGap secondary minHDvh>
-      <Stack lg flexNoWrap primary transparent tabularNums>
+      <Stack lg flexNowrap primary transparent tabularNums>
         <Row justifyBetween itemsEnd flexWrap>
           <Col xs noGap>
-            <Title tag="h1" xl>Overview</Title>
+            <Title as="h1" xl>Overview</Title>
             <Text secondary>December 1 to 10, compared with the same days in November.</Text>
           </Col>
           <SegmentedControl aria-label="Period" defaultValue="month">

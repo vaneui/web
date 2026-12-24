@@ -16,7 +16,7 @@ export const FOCUS_VISIBLE_COMPONENTS = ['Button', 'IconButton', 'NavLink', 'Men
 /** The form controls, which show the outline by default too */
 export const FORM_CONTROLS = ['Input', 'Textarea', 'Select', 'Checkbox', 'Radio', 'Switch'] as const;
 
-/** Add the outline when given `href`; Chip also when it has `onClick` or `tag="button"` */
+/** Add the outline when given `href`; Chip also when it has `onClick` or `as="button"` */
 export const FOCUS_VISIBLE_WITH_HREF = ['Badge', 'Chip', 'Code', 'Card', 'Row', 'Col', 'Stack'] as const;
 
 /** `A, B and C` */
@@ -30,7 +30,7 @@ export function linkAndFocusParagraph(): string {
   return [
     `${listNames(HREF_COMPONENTS)} render an \`<a>\` when given \`href\`; Link always does.`,
     `${listNames([...FOCUS_VISIBLE_COMPONENTS, 'the form controls'])} show a keyboard focus-visible outline by default.`,
-    `${listNames(withHref)} add it when given \`href\`, and Chip also when it has \`onClick\` or \`tag="button"\`.`,
+    `${listNames(withHref)} add it when given \`href\`, and Chip also when it has \`onClick\` or \`as="button"\`.`,
     '`noFocusVisible` opts out.',
   ].join(' ');
 }

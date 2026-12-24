@@ -52,7 +52,7 @@ export function ProductCard({ product = products[2], ...props }: { product?: Pro
         <Row justifyBetween itemsStart sm>
           <Text sm fontMedium>{p.name}</Text>
           <Row xs noShrink>
-            {p.was && <Text tag="s" sm tertiary tabularNums>${p.was}</Text>}
+            {p.was && <Text as="s" sm tertiary tabularNums>${p.was}</Text>}
             <Text sm fontSemibold tabularNums danger={!!p.was}>${p.price}</Text>
           </Row>
         </Row>

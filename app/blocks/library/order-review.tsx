@@ -12,11 +12,11 @@ export const GIFT_WRAP = 9;
 /** The order at checkout: a picture of each piece with its quantity, a discount code and the totals */
 export function OrderReview({ shipping = 0, ...props }: { shipping?: number } & CardProps) {
   return (
-    <Card tag="section" aria-labelledby="order-title" lg {...props}>
-      <Title id="order-title" tag="h2">Your order</Title>
-      <Col tag="ul">
+    <Card as="section" aria-labelledby="order-title" lg {...props}>
+      <Title id="order-title" as="h2">Your order</Title>
+      <Col as="ul">
         {items.map((it) => (
-          <Row key={it.name} tag="li">
+          <Row key={it.name} as="li">
             <Col relative noGap noShrink>
               <Img src={shot(it.img)} width={800} height={800} aspectSquare alt="" className="w-16" />
               <Badge xs filled absolute className="-top-2 -right-2" aria-label={`Quantity ${it.qty}`}>{it.qty}</Badge>

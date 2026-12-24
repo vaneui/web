@@ -52,14 +52,14 @@ Line height follows size. UI text (14px) has 20px lines, body text at `md` has 2
 
 **One `PageTitle` (h1) per page, then `SectionTitle` (h2), then `Title` (h3), with no level skipped.**
 
-Screen reader users move through a page by heading level, so the levels run in order. Pick the component by its level, and change how big it looks with a size prop (`<SectionTitle lg>`). When a heading needs another level than its component gives, change the level with `tag` and keep the look. Here the card titles follow the h1 directly, so they are h2s that look like a `Title`:
+Screen reader users move through a page by heading level, so the levels run in order. Pick the component by its level, and change how big it looks with a size prop (`<SectionTitle lg>`). When a heading needs another level than its component gives, change the level with `as` and keep the look. Here the card titles follow the h1 directly, so they are h2s that look like a `Title`:
 
 ```tsx
 <Col>
   <PageTitle>Projects</PageTitle>
   <Grid2>
-    <Card><Title tag="h2">Website redesign</Title></Card>
-    <Card><Title tag="h2">Mobile app</Title></Card>
+    <Card><Title as="h2">Website redesign</Title></Card>
+    <Card><Title as="h2">Mobile app</Title></Card>
   </Grid2>
 </Col>
 ```

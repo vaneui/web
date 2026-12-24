@@ -12,7 +12,7 @@ export function AcceptInvite() {
         <Col itemsCenter textCenter>
           <Avatar lg src={face("kenji-sato")} name="Kenji Sato" />
           <Col xs itemsCenter>
-            <Title tag="h1" xl textCenter>Kenji invited you to Fieldnote Finance</Title>
+            <Title as="h1" xl textCenter>Kenji invited you to Fieldnote Finance</Title>
             <Text secondary textCenter>Join to read the revenue reports your team shares every Monday.</Text>
           </Col>
         </Col>
@@ -32,7 +32,7 @@ export function AcceptInvite() {
           </Row>
         </Card>
 
-        <Col tag="form" onSubmit={(e) => e.preventDefault()}>
+        <Col as="form" onSubmit={(e) => e.preventDefault()}>
           <Field md type="email" label="Email" name="email" value="ana@fieldnote.app" readOnly description="Invitations go to one address. Ask Kenji to invite another one." />
           <Field md type="text" label="Your name" name="name" autoComplete="name" placeholder="Ana Diaz" required />
           <Field md type="password" label="Password" name="password" autoComplete="new-password" required description="At least 10 characters." />

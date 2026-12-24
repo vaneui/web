@@ -128,14 +128,14 @@ Pass `href` to render the IconButton as an `<a>` for navigation. Use `disabled` 
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the IconButton as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render the IconButton as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { IconButton } from '@vaneui/ui';
 import { Settings } from 'react-feather';
 
-<IconButton href="/settings" tag={Link} aria-label="Settings"><Settings /></IconButton>
+<IconButton href="/settings" as={Link} aria-label="Settings"><Settings /></IconButton>
 ```
 
 ## Loading state

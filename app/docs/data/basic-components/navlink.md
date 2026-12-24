@@ -210,13 +210,13 @@ In a search box built as a combobox, keyboard focus stays in the input, and `ari
 
 ## Next.js Link integration
 
-Use the `tag` prop to render NavLink as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render NavLink as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { NavLink } from '@vaneui/ui';
 
-<NavLink href="/docs" tag={Link} active={pathname === '/docs'}>
+<NavLink href="/docs" as={Link} active={pathname === '/docs'}>
   Documentation
 </NavLink>
 ```
@@ -268,7 +268,7 @@ What VaneUI does for you:
 
 What you add:
 
-- A named navigation landmark around the links, so a screen reader can jump to it: `<Col tag="nav" aria-label="Settings" noGap>`.
+- A named navigation landmark around the links, so a screen reader can jump to it: `<Col as="nav" aria-label="Settings" noGap>`.
 - Arrow keys, if you need them. NavLink handles none: Tab is the expected key in a sidebar, but links you give `role="tab"` or `role="option"` need the arrow-key handling of that pattern from your code.
 - Words for a bare count. A trailing Badge is read as part of the name ("Messages 3"), so give the link an `aria-label` that starts with its visible text, such as "Messages, 3 unread".
 
@@ -296,7 +296,7 @@ Set app-wide NavLink defaults with `ThemeProvider`'s `themeDefaults`. Style the 
 
 ### How do I set `active` from the current route in Next.js?
 
-Read the path with `usePathname()` in a client component and compare it with the link's `href`: `active={pathname === '/docs'}`. For an item whose section has child pages, `pathname.startsWith('/docs/')` keeps it active on those pages too. The active link gets `aria-current="page"` and a `data-active` attribute, and `tag={Link}` keeps the navigation on the client.
+Read the path with `usePathname()` in a client component and compare it with the link's `href`: `active={pathname === '/docs'}`. For an item whose section has child pages, `pathname.startsWith('/docs/')` keeps it active on those pages too. The active link gets `aria-current="page"` and a `data-active` attribute, and `as={Link}` keeps the navigation on the client.
 
 ### Should a sidebar item be a NavLink or a Button?
 

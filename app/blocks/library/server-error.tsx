@@ -37,7 +37,7 @@ export function ServerError() {
   };
 
   return (
-    <Section tag="main" lg itemsCenter justifyBetween minHDvh>
+    <Section as="main" lg itemsCenter justifyBetween minHDvh>
       <Row sm>
         <Logo />
         <Text lg fontSemibold>Fieldnote</Text>
@@ -62,12 +62,12 @@ export function ServerError() {
 
         <Card wFull>
           <Row justifyBetween>
-            <Title tag="h2" sm>Fieldnote status</Title>
+            <Title as="h2" sm>Fieldnote status</Title>
             <Text xs secondary>Updated 2 minutes ago</Text>
           </Row>
-          <Col tag="ul" noGap divided>
+          <Col as="ul" noGap divided>
             {services.map((s) => (
-              <Row key={s.name} tag="li" sm paddingY justifyBetween>
+              <Row key={s.name} as="li" sm paddingY justifyBetween>
                 <Text sm>{s.name}</Text>
                 <Badge dot success={s.ok} warning={!s.ok}>{s.status}</Badge>
               </Row>

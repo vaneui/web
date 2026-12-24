@@ -86,10 +86,10 @@ export function Playground() {
       {/* The editor and preview sit in the same railed 80rem frame as every other page */}
       <Row noGap justifyCenter itemsStretch flex1 overflowHidden>
         {/* The skip link's target: focusable from script only, and no ring around the whole region */}
-        <Container xl noGap borderX itemsStretch relative tag="main" id={MAIN_CONTENT_ID} tabIndex={-1}
+        <Container xl noGap borderX itemsStretch relative as="main" id={MAIN_CONTENT_ID} tabIndex={-1}
                    className={`${FRAME} outline-none`}>
           <Row justifyBetween borderB noShrink className="px-4 py-2">
-            <Title sm tag="h1">Playground</Title>
+            <Title sm as="h1">Playground</Title>
             <Button secondary onClick={reset}>Reset</Button>
           </Row>
           <Row noGap flex1 overflowHidden wFull mobileStack itemsStretch>

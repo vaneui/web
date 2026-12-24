@@ -38,7 +38,7 @@ export default function NotFound() {
       <LandingHeader/>
       <Row noGap justifyCenter itemsStretch flex1>
         {/* The skip link's target: focusable from script only, and no ring around the whole region */}
-        <Container xl noGap borderX justifyCenter relative tag="main" id={MAIN_CONTENT_ID} tabIndex={-1}
+        <Container xl noGap borderX justifyCenter relative as="main" id={MAIN_CONTENT_ID} tabIndex={-1}
                    className={`${FRAME} outline-none`}>
           <Section xl itemsCenter>
             <Col xl itemsCenter>

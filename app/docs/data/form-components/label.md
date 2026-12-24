@@ -179,7 +179,7 @@ Use appearances to indicate field status: `danger` for errors, `success` for val
 
 ```tsx demo
 <Col>
-  <Field label={<>Username <Text tag="span" danger inheritSize aria-hidden>*</Text></>}>
+  <Field label={<>Username <Text as="span" danger inheritSize aria-hidden>*</Text></>}>
     <Input placeholder="Choose a username" required />
   </Field>
   <Label success fontSemibold>

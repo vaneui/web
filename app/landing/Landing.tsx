@@ -20,7 +20,7 @@ export function Landing() {
     <Col noGap primary className="landing lp-motion min-h-screen">
       <LandingHeader/>
       {/* The skip link's target: focusable from script only, and no ring around the whole region */}
-      <Col noGap tag="main" id={MAIN_CONTENT_ID} tabIndex={-1} className="outline-none">
+      <Col noGap as="main" id={MAIN_CONTENT_ID} tabIndex={-1} className="outline-none">
         <Hero/>
         <WorksWith/>
         <Band/>

@@ -134,7 +134,7 @@ export function OnThisPage({sections}: OnThisPageProps) {
             <NavLink
               key={index}
               href={`#${section.id}`}
-              tag={TocAnchor}
+              as={TocAnchor}
               active={isActive}
               xs ghost sharp noPadding secondary={!isActive} indicatorStart
               className={`py-1.5 ${

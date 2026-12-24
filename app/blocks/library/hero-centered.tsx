@@ -27,7 +27,7 @@ function PlayIcon() {
 
 function Stars() {
   return (
-    <Text tag="span" warning inheritSize>
+    <Text as="span" warning inheritSize>
       <svg width="88" height="16" viewBox="0 0 88 16" aria-hidden="true">
         {[0, 18, 36, 54, 72].map((x) => (
           <path key={x} transform={`translate(${x} 0)`} fill="currentColor"

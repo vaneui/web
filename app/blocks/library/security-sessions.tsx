@@ -23,7 +23,7 @@ export function SecuritySessions(props: CardProps) {
   return (
     <Card lg {...props}>
       <Col xs noGap>
-        <Title tag="h2">Security</Title>
+        <Title as="h2">Security</Title>
         <Text sm secondary>How you sign in, and where you are signed in now.</Text>
       </Col>
 
@@ -48,11 +48,11 @@ export function SecuritySessions(props: CardProps) {
           <Text sm fontMedium>Signed-in devices</Text>
           <Text sm secondary aria-live="polite" tabularNums>{sessions.length} devices</Text>
         </Row>
-        <Col tag="ul" noGap divided>
+        <Col as="ul" noGap divided>
           {sessions.map((s) => (
-            <Row tag="li" key={s.id} sm paddingY justifyBetween>
+            <Row as="li" key={s.id} sm paddingY justifyBetween>
               <Row sm minW0>
-                <Text tag="span" secondary inlineFlex>{s.device === "phone" ? <PhoneIcon /> : <LaptopIcon />}</Text>
+                <Text as="span" secondary inlineFlex>{s.device === "phone" ? <PhoneIcon /> : <LaptopIcon />}</Text>
                 <Col xs minW0>
                   <Row xs flexWrap>
                     <Text sm>{s.name}</Text>

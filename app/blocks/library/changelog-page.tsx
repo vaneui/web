@@ -8,7 +8,7 @@ export function ChangelogPage() {
   return (
     <Col noGap>
       <Navbar current="/changelog" />
-      <Col noGap tag="main">
+      <Col noGap as="main">
         <Changelog titleTag="h1" />
         <Newsletter />
       </Col>

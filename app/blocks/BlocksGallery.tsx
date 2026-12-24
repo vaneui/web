@@ -48,14 +48,14 @@ function chooseCategory(category: BlockCategory | null) {
 /** One gallery cell: the live thumbnail, then the name (a link that covers the whole cell) */
 function BlockCard({ block }: { block: BlockMeta }) {
   return (
-    <Stack xl flexNoWrap primary relative>
+    <Stack xl flexNowrap primary relative>
       <Brackets/>
       <BlockThumb block={block}/>
       <Col xs>
         <Row justifyBetween itemsBaseline>
-          <Title sm tag="h2">
+          <Title sm as="h2">
             {/* The ::after stretches the link over the cell, so the thumbnail opens the page too */}
-            <Link tag={NextLink} href={blockHref(block.slug)} primary noUnderline
+            <Link as={NextLink} href={blockHref(block.slug)} primary noUnderline
                   className="after:absolute after:inset-0 after:content-['']">
               {block.name}
             </Link>
@@ -81,11 +81,11 @@ function KindNav({ kind }: { kind?: BlockKind }) {
     })),
   ];
   return (
-    <Row noGap borderB flexWrap tag="nav" aria-label="Kinds of blocks">
+    <Row noGap borderB flexWrap as="nav" aria-label="Kinds of blocks">
       {items.map(item => (
-        <NavLink key={item.href} md tag={NextLink} href={item.href} active={item.active} indicatorBottom ghost sharp
+        <NavLink key={item.href} md as={NextLink} href={item.href} active={item.active} indicatorBottom ghost sharp
                  secondary={!item.active} wFit>
-          {item.label} <Text tag="span" xs fontMono inheritColor>{item.count}</Text>
+          {item.label} <Text as="span" xs fontMono inheritColor>{item.count}</Text>
         </NavLink>
       ))}
     </Row>
@@ -110,9 +110,9 @@ export function BlocksGallery({ kind }: { kind?: BlockKind }) {
         {filters.map(f => {
           const active = f === filter;
           return (
-            <Chip key={f} tag="button" cursorPointer aria-pressed={active} primary={active} filled={active}
+            <Chip key={f} as="button" cursorPointer aria-pressed={active} primary={active} filled={active}
                   onClick={() => chooseCategory(f === 'All' ? null : f)}>
-              {f} <Text tag="span" xs fontMono inheritColor>{count(f)}</Text>
+              {f} <Text as="span" xs fontMono inheritColor>{count(f)}</Text>
             </Chip>
           );
         })}

@@ -10,7 +10,7 @@ function Svg({ size = 16, children }: { size?: number; children: ReactNode }) {
   );
 }
 
-const Check = () => <Text tag="span" success inheritSize><Svg size={14}><path d="m5 12 5 5 9-10" /></Svg></Text>;
+const Check = () => <Text as="span" success inheritSize><Svg size={14}><path d="m5 12 5 5 9-10" /></Svg></Text>;
 const UpIcon = () => <Svg size={12}><path d="m3 17 6-6 4 4 8-8M15 7h6v6" /></Svg>;
 const BellIcon = () => <Svg size={14}><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0" /></Svg>;
 
@@ -44,12 +44,12 @@ function ProductCollage() {
         <Row sm itemsStart>
           <Avatar sm src="/images/avatars/jonas-lindqvist.svg" name="Jonas Lindqvist" />
           <Col xs noGap minW0>
-            <Row xs><Text tag="span" danger inheritSize><BellIcon /></Text><Text sm fontMedium>Brightwave moved to Pro</Text></Row>
+            <Row xs><Text as="span" danger inheritSize><BellIcon /></Text><Text sm fontMedium>Brightwave moved to Pro</Text></Row>
             <Text sm secondary>MRR down $640. Seats used fell 41% over 30 days.</Text>
           </Col>
         </Row>
       </Card>
-      <Card sm shadow absolute desktopHide className="right-0 -top-10 w-48">
+      <Card sm shadow absolute laptopHide className="right-0 -top-10 w-48">
         <Text sm secondary>Net retention</Text>
         <Row sm>
           <Text xl fontSemibold tabularNums>112%</Text>

@@ -170,13 +170,13 @@ return (
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the button as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render the button as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { Button } from '@vaneui/ui';
 
-<Button href="/docs" tag={Link}>Documentation</Button>
+<Button href="/docs" as={Link}>Documentation</Button>
 ```
 
 ## How Button centers its label
@@ -295,4 +295,4 @@ Give both the same size prop. `Button`, `IconButton`, `Input` and `Select` all d
 
 ### Can I wrap a Button in a Next.js Link?
 
-No. A `<button>` inside an `<a>` nests two interactive elements, which HTML does not allow and which confuses keyboard and screen reader users. Pass `href` and `tag={Link}` to the Button instead, so it renders a single anchor through Next.js `Link`, as [Next.js Link integration](#next-js-link-integration) shows. A Button that only runs code takes `onClick` and no `href`.
+No. A `<button>` inside an `<a>` nests two interactive elements, which HTML does not allow and which confuses keyboard and screen reader users. Pass `href` and `as={Link}` to the Button instead, so it renders a single anchor through Next.js `Link`, as [Next.js Link integration](#next-js-link-integration) shows. A Button that only runs code takes `onClick` and no `href`.

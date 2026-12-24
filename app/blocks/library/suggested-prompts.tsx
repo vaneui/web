@@ -21,7 +21,7 @@ export function SuggestedPrompts() {
   const toggle = (s: string) => setOn((list) => (list.includes(s) ? list.filter((x) => x !== s) : [...list, s]));
 
   return (
-    <Section tag="main" justifyCenter minHDvh>
+    <Section as="main" justifyCenter minHDvh>
       <Container>
         <Col xl wFull className="max-w-3xl">
           <Col itemsCenter>
@@ -35,14 +35,14 @@ export function SuggestedPrompts() {
           {/* Three numbers that changed, so the first question has a starting point */}
           <WhatMoved />
 
-          <Card tag="form" onSubmit={(e) => e.preventDefault()} shadow>
+          <Card as="form" onSubmit={(e) => e.preventDefault()} shadow>
             <Textarea autosize rows={2} noBorder noInsetRing transparent aria-label="Message"
                       placeholder="Ask about revenue, customers or churn" />
             <Row justifyBetween itemsEnd>
               <Row xs flexWrap role="group" aria-label="Sources to search">
                 <IconButton type="button" ghost secondary aria-label="Attach a file"><ClipIcon /></IconButton>
                 {sources.map((s) => (
-                  <Chip key={s} tag="button" type="button" sm cursorPointer focusVisible accent={on.includes(s)} aria-pressed={on.includes(s)}
+                  <Chip key={s} as="button" type="button" sm cursorPointer focusVisible accent={on.includes(s)} aria-pressed={on.includes(s)}
                         onClick={() => toggle(s)}>{s}</Chip>
                 ))}
               </Row>
@@ -56,14 +56,14 @@ export function SuggestedPrompts() {
 
           <Col sm>
             <Row justifyBetween>
-              <Title tag="h2" sm>Recent chats</Title>
+              <Title as="h2" sm>Recent chats</Title>
               <Link href="/ask/history" sm>See all</Link>
             </Row>
-            <Col tag="ul" noGap>
+            <Col as="ul" noGap>
               {recent.map((r) => (
-                <Row key={r.title} tag="li" justifyBetween paddingY borderT>
+                <Row key={r.title} as="li" justifyBetween paddingY borderT>
                   <Row sm minW0>
-                    <Text tag="span" tertiary><ChatIcon /></Text>
+                    <Text as="span" tertiary><ChatIcon /></Text>
                     <Link href="/ask/chat" sm primary noUnderline truncate>{r.title}</Link>
                   </Row>
                   <Text xs tertiary whitespaceNowrap>{r.when}</Text>

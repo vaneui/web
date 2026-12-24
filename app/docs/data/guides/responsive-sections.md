@@ -8,13 +8,13 @@ VaneUI styles the desktop layout first and adapts it below three widths. Each re
 |------------|---------------|--------------|---------------|
 | `mobile` | 768px (48rem) | `mobileStack` | `max-mobile:flex-col` |
 | `tablet` | 1024px (64rem) | `tabletHide` | `max-tablet:hidden` |
-| `desktop` | 1280px (80rem) | `desktopWFull` | `max-desktop:w-full` |
+| `desktop` | 1280px (80rem) | `laptopWFull` | `max-desktop:w-full` |
 
-At exactly 768, 1024 or 1280px the larger tier applies. The widths match Tailwind's `md`, `lg` and `xl`, so `<Row mobileStack>` behaves like `flex flex-col md:flex-row`, written from the other end.
+At exactly 768, 1024 or 1280px the larger tier applies. The props of the 1280px step are named `laptop*`, after the widest screen they reach, while the breakpoint is named `desktop`, after the screens that start there. The widths match Tailwind's `md`, `lg` and `xl`, so `<Row mobileStack>` behaves like `flex flex-col md:flex-row`, written from the other end.
 
 ## Stack a Row below a width
 
-`mobileStack`, `tabletStack` and `desktopStack` turn a [Row](/docs/layout-components/row) into a column below their width. They only affect row-direction components: Col, Stack, Section and Container are already columns, so the prop does nothing there. Set several on one Row and the widest applies.
+`mobileStack`, `tabletStack` and `laptopStack` turn a [Row](/docs/layout-components/row) into a column below their width. They only affect row-direction components: Col, Stack, Section and Container are already columns, so the prop does nothing there. Set several on one Row and the widest applies.
 
 A stacked Row keeps its default `itemsCenter`, so each child shrinks to its content width and centers. Cards in a stacked row usually should fill it, which `itemsStretch` does: in the row it gives the children equal height, and in the column it gives them full width.
 
@@ -29,7 +29,7 @@ Grids collapse without a prop: Grid3 shows three columns, two below 1024px and o
 
 ## Hide and show by width
 
-`mobileHide`, `tabletHide` and `desktopHide` hide an element below their width and keep its own display above it. The `*Show` props do the reverse: `mobileShow` shows an element only below 768px. Hide and show are separate categories, so `mobileHide tabletShow` shows an element only between 768 and 1024px.
+`mobileHide`, `tabletHide` and `laptopHide` hide an element below their width and keep its own display above it. The `*Show` props do the reverse: `mobileShow` shows an element only below 768px. Hide and show are separate categories, so `mobileHide tabletShow` shows an element only between 768 and 1024px.
 
 ```tsx
 <Text mobileHide>Every plan starts with a 14-day trial of the features above it.</Text>
@@ -40,7 +40,7 @@ A hidden element gets `display: none`, so screen readers skip it too. Two versio
 
 ## Full-width buttons on phones
 
-Button and IconButton are `wFit`: as wide as their label. `mobileWFull` makes one full width below 768px and keeps the fit width above, and `tabletWFull` and `desktopWFull` do the same at their widths. In a stacked Row, give fit-width children such as Button and Badge `mobileWFull` to fill the column, since `itemsStretch` does not widen a child that sets its own width.
+Button and IconButton are `wFit`: as wide as their label. `mobileWFull` makes one full width below 768px and keeps the fit width above, and `tabletWFull` and `laptopWFull` do the same at their widths. In a stacked Row, give fit-width children such as Button and Badge `mobileWFull` to fill the column, since `itemsStretch` does not widen a child that sets its own width.
 
 ## Padding that steps down with the viewport
 
