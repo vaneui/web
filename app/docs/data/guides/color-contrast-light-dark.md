@@ -137,6 +137,6 @@ A light brand color reverses the choice. A yellow fill, `#facc15`, gives white t
 }
 ```
 
-Gray-900 text keeps 9.25:1 on the hover step and 6.04:1 on the pressed step. `--color-text-filled-accent` needs only the `:root` rule, because VaneUI keeps it out of the dark scheme pairs. The focus ring needs its own pair: the yellow measures 1.53:1 against a white page, under the 3:1 a focus indicator needs, while `#a16207` measures 4.92:1. On VaneUI's neutral-950 dark page the yellow itself measures 12.92:1. The props a filled [Button](/docs/basic-components/button) takes are listed on its page.
+The two filled hover and pressed tokens set the hue and direction of the steps: under the pointer the Button moves its yellow 0.045 OKLCH lightness in light and 0.08 in dark (0.08 and 0.14 when pressed), and its text keeps 4.5:1 on each step. A browser without relative colors paints the tokens as written. `--color-text-filled-accent` needs only the `:root` rule, because VaneUI keeps it out of the dark scheme pairs. The focus ring needs its own pair: the yellow measures 1.53:1 against a white page, under the 3:1 a focus indicator needs, while `#a16207` measures 4.92:1. On VaneUI's neutral-950 dark page the yellow itself measures 12.92:1. The props a filled [Button](/docs/basic-components/button) takes are listed on its page.
 
 Paste any of the pairs above into the [contrast checker](/tools/contrast-checker) to read both schemes at once, and change a step there until both sides pass.

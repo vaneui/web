@@ -78,8 +78,8 @@ Replace `{appearance}` in variable names with one of:
 - `--color-bg-active-{appearance}` - pressed tint, read the same way, with a step of 0.08 in the light scheme and 0.14 in the dark
 - `--color-bg-form` - the fill of the outline `primary` `Input`, `Textarea` and `Select`, the `Checkbox` and `Radio` box and the outline or ghost `Switch` track: white in light, neutral-950 (the page color) in dark. It is separate from `--color-bg-primary`, so an app that recolors those fields sets `--color-bg-form`.
 - `--color-bg-filled-{appearance}` - background for filled variant
-- `--color-bg-filled-hover-{appearance}` - filled hover state
-- `--color-bg-filled-active-{appearance}` - filled active state
+- `--color-bg-filled-hover-{appearance}` - filled hover tint, read like `--color-bg-hover-{appearance}`
+- `--color-bg-filled-active-{appearance}` - filled pressed tint, read like `--color-bg-active-{appearance}`
 - `--color-bg-raised` - the [dark-scheme surface](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) of a primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button`: neutral-900, one step above the neutral-950 page. It is set in the dark scheme only (`data-theme="dark"`, or `"system"` while the system prefers dark). Elsewhere these components take `--color-bg-primary`, so a light override of the page color still reaches them. Needs `@vaneui/ui` 1.8.2 or later.
 - `--color-bg-toggle` - the track of a filled `Switch` that is off: neutral 62% in light, 52% in dark, 3:1 against the page and a raised Card. Needs `@vaneui/ui` 1.13.0 or later.
 - `--color-bg-toggle-knob` - the knob of that Switch. Needs `@vaneui/ui` 1.13.0 or later.
