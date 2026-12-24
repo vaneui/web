@@ -149,3 +149,118 @@ test('every tsx demo fence Markdoc renders finds its extractor entry, as DocsMar
   // In a list item, under an indented include, nested and with a tab in the partial
   assert.deepEqual(demos.map((d) => d.paired?.id), ['0', 'outer', '2', 'inner', 'step']);
 });
+
+// A page with `preview` fences (a live example shown without its code): written in the page, in a
+// list item, through an include and through a nested include under a list item, between demos
+write('_partials/nested/preview-inner.md', [
+  '```tsx preview',
+  '<Row>',
+  '  <Badge>Inner preview</Badge>',
+  '</Row>',
+  '```',
+  '',
+]);
+write('_partials/preview-outer.md', [
+  '---',
+  'title: Not a page',
+  '---',
+  '',
+  '## Outer pictures',
+  '',
+  '```tsx preview id="outer-picture"',
+  '<Badge>Outer preview</Badge>',
+  '```',
+  '',
+  '- In a list item',
+  '',
+  '  {% include "./nested/preview-inner.md" %}',
+  '',
+]);
+const pictures = write('guide/pictures.md', [
+  '---',
+  'componentKey: badge',
+  '---',
+  '',
+  '## Pictures',
+  '',
+  '```tsx preview',
+  '<Badge>Own preview</Badge>',
+  '```',
+  '',
+  '```tsx demo',
+  '<Button>Own demo</Button>',
+  '```',
+  '',
+  '{% include "../_partials/preview-outer.md" %}',
+  '',
+  '```jsx preview id="do"',
+  '<Badge success>Do</Badge>',
+  '```',
+  '',
+  '1. Step one',
+  '',
+  '   ```tsx preview',
+  '   <Stack>',
+  '     <Badge>Listed</Badge>',
+  '   </Stack>',
+  '   ```',
+  '',
+  '```tsx hide',
+  '<Button>Hidden</Button>',
+  '```',
+  '',
+]);
+
+test('the page route and the examples build extract the same preview fences, ids shared with demos and hide fences', () => {
+  const raw = readFileSync(pictures, 'utf8');
+  const { body } = parseFrontmatter(expandDocIncludes(raw, pictures, { dataDir }));
+  const pageFences = extractFences(body).fences.map((f) => [f.id, f.kind, f.body]);
+  const buildFences = extractBuildFences(expandPage(raw, pictures, dataDir).source).fences.map((f) => [f.id, f.kind, f.body]);
+
+  assert.deepEqual(pageFences, buildFences);
+  assert.deepEqual(pageFences, [
+    ['0', 'preview', '<Badge>Own preview</Badge>'],
+    // A preview before a demo takes an index the way a demo does, so default ids never collide
+    ['1', 'demo', '<Button>Own demo</Button>'],
+    ['outer-picture', 'preview', '<Badge>Outer preview</Badge>'],
+    // Without the indentation of the list item the partial is included in, as Markdoc renders it
+    ['3', 'preview', '<Row>\n  <Badge>Inner preview</Badge>\n</Row>'],
+    ['do', 'preview', '<Badge success>Do</Badge>'],
+    ['5', 'preview', '<Stack>\n  <Badge>Listed</Badge>\n</Stack>'],
+    ['6', 'hide', '<Button>Hidden</Button>'],
+  ]);
+});
+
+test('every tsx/jsx preview fence Markdoc renders finds its preview entry, as DocsMarkdown pairs them', () => {
+  const { body } = parseFrontmatter(expandDocIncludes(readFileSync(pictures, 'utf8'), pictures, { dataDir }));
+
+  const queues = new Map<string, ExtractedFence[]>();
+  for (const fence of extractFences(body).fences) {
+    const key = fenceKey(fence.body);
+    queues.set(key, [...(queues.get(key) ?? []), fence]);
+  }
+
+  const lines = body.split('\n');
+  const live: Array<{ opener: string; flag: string; paired: ExtractedFence | undefined }> = [];
+  for (const node of Markdoc.parse(body).walk()) {
+    if (node.type !== 'fence') continue;
+    const { content, language } = node.attributes as { content: string; language: string };
+    if (language !== 'tsx' && language !== 'jsx') continue;
+    const paired = queues.get(fenceKey(content))?.shift();
+    const opener = lines[node.lines[0]].trim();
+    const flag = opener.split(/\s+/).find((token) => token === 'preview' || token === 'demo');
+    if (flag) live.push({ opener, flag, paired });
+    else assert.ok(paired, `no extractor entry for the fence at line ${node.lines[0] + 1}`);
+  }
+
+  for (const { opener, flag, paired } of live) assert.equal(paired?.kind, flag, `${opener} found no ${flag} entry`);
+  // In the page, through an include, nested under a list item, with jsx and in a list item of the page
+  assert.deepEqual(live.map((d) => [d.flag, d.paired?.id]), [
+    ['preview', '0'],
+    ['demo', '1'],
+    ['preview', 'outer-picture'],
+    ['preview', '3'],
+    ['preview', 'do'],
+    ['preview', '5'],
+  ]);
+});
