@@ -8,7 +8,7 @@ import ts from 'typescript';
 
 import { markdownToHtml, markdownToHtmlDocument, markdownToJsx, textStats } from '../exports';
 import { SAMPLES } from '../../../app/tools/markdown-editor/samples';
-import { oldNamesInCode } from '../../docs/__tests__/oldPropNames';
+import { oldNamesInCode, RENAMED } from '../../docs/__tests__/oldPropNames';
 import { DEMO_PROPS, propsSnippet } from '../../playground/propsSnippet';
 
 const SAMPLE = [
@@ -90,6 +90,42 @@ test('a vaneui fence exports as the components it describes', () => {
   assert.ok(!jsx.includes('onClick'));
   // Without a parser it stays a code block
   assert.ok(markdownToJsx(md).includes('<pre><code>'));
+});
+
+/** The JSX lines a `vaneui` fence exports, without the indentation and the component around them */
+function fenceJsx(...yaml: string[]): string[] {
+  const lines = markdownToJsx(['```vaneui', ...yaml, '```', ''].join('\n'), { parseYaml }).split('\n').map(l => l.trim());
+  return lines.slice(lines.indexOf('<Col>') + 1, lines.lastIndexOf('</Col>'));
+}
+
+/** A component that takes the prop: only PopupTrigger has `popup` */
+const componentWith = (old: string) => (old === 'popup' ? 'PopupTrigger' : 'Field');
+
+test('a vaneui fence that uses the old name of a prop exports the new one, on nested components too', () => {
+  for (const [old, now] of Object.entries(RENAMED)) {
+    const name = componentWith(old);
+    assert.deepEqual(
+      fenceJsx(`${name}:`, `  ${old}: x`, '  children:', `    - ${name} ${old}: Text`),
+      [`<${name} ${now}="x">`, `<${name} ${now}>Text</${name}>`, `</${name}>`],
+      `${old}, write ${now}`,
+    );
+  }
+});
+
+test('a vaneui fence with both names of a prop exports it once, with the value of the new name', () => {
+  for (const [old, now] of Object.entries(RENAMED)) {
+    const name = componentWith(old);
+    const once = [`<${name} ${now}="new"/>`];
+    assert.deepEqual(fenceJsx(`${name}:`, `  ${old}: old`, `  ${now}: new`), once, `${old}, then ${now}`);
+    assert.deepEqual(fenceJsx(`${name}:`, `  ${now}: new`, `  ${old}: old`), once, `${now}, then ${old}`);
+  }
+  // The new name wins when it turns the prop off, as in the library
+  assert.deepEqual(fenceJsx('Row desktopHide:', '  laptopHide: false'), ['<Row laptopHide={false}/>']);
+  // Every other prop is written as it was: `popup` off PopupTrigger, a name every object inherits
+  assert.deepEqual(
+    fenceJsx('Card primary:', '  popup: x', '  constructor: y', '  title: tag', '  href: /a'),
+    ['<Card primary popup="x" constructor="y" title="tag" href="/a"/>'],
+  );
 });
 
 test('markdownToHtml writes plain HTML, one block per line', () => {
