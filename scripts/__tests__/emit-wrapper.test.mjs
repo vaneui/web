@@ -1,13 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DEMO_HEADINGS, emitWrapper } from '../lib/emit-wrapper.mjs';
+import { loadSymbolTables } from '../lib/load-symbol-tables.mjs';
 
 // Stand-in symbol tables sufficient for these unit tests. The real loader is
 // covered by load-symbol-tables.test.mjs; here we just need predictable
 // resolution buckets.
 const symbolTables = {
   '@vaneui/ui': new Set(['Button', 'Row', 'Foo']),
-  'react-feather': new Set(['GitHub', 'ExternalLink']),
+  'lucide-react': new Set(['House', 'ExternalLink']),
   react: new Set(['useState', 'useEffect', 'Fragment']),
 };
 
@@ -31,34 +32,48 @@ test('1. simple JSX expression — wraps in return and emits @vaneui/ui import',
   assert.match(out, /\);\n\}/);
 });
 
-test('2. JSX with react-feather icon — both packages imported in correct order', () => {
+test('2. JSX with a lucide-react icon: both packages imported in correct order', () => {
   const out = emitWrapper({
     slug: 'row-icon',
     idx: 0,
-    body: '<Row><GitHub size={16}/></Row>',
-    identifiers: ['Row', 'GitHub'],
+    body: '<Row><House size={16}/></Row>',
+    identifiers: ['Row', 'House'],
     symbolTables,
     mdSourcePath: 'app/docs/data/layout-components/row.md',
     mdLine: 5,
   });
 
   // Both imports present.
-  assert.match(out, /import \{ GitHub \} from 'react-feather';/);
+  assert.match(out, /import \{ House \} from 'lucide-react';/);
   assert.match(out, /import \{ Row \} from '@vaneui\/ui';/);
 
-  // react-feather must appear before @vaneui/ui.
-  const featherIdx = out.indexOf("from 'react-feather'");
+  // lucide-react must appear before @vaneui/ui.
+  const iconsIdx = out.indexOf("from 'lucide-react'");
   const vaneuiIdx = out.indexOf("from '@vaneui/ui'");
-  assert.ok(featherIdx > -1 && vaneuiIdx > -1);
+  assert.ok(iconsIdx > -1 && vaneuiIdx > -1);
   assert.ok(
-    featherIdx < vaneuiIdx,
-    `react-feather (${featherIdx}) must appear before @vaneui/ui (${vaneuiIdx})`,
+    iconsIdx < vaneuiIdx,
+    `lucide-react (${iconsIdx}) must appear before @vaneui/ui (${vaneuiIdx})`,
   );
 
   // React namespace must precede both named imports.
   const reactIdx = out.indexOf("import * as React from 'react'");
   assert.ok(reactIdx > -1);
-  assert.ok(reactIdx < featherIdx);
+  assert.ok(reactIdx < iconsIdx);
+});
+
+test("2b. a name VaneUI and Lucide both have is VaneUI's component, and the icon has its suffixed name", () => {
+  const out = emitWrapper({
+    slug: 'menu-icon',
+    idx: 0,
+    body: '<Menu trigger={<Button><MenuIcon/></Button>}><Link href="/"><LinkIcon/></Link></Menu>',
+    identifiers: ['Menu', 'Button', 'MenuIcon', 'Link', 'LinkIcon'],
+    symbolTables: loadSymbolTables(),
+    mdSourcePath: 'app/docs/data/overlay-components/menu.md',
+    mdLine: 1,
+  });
+  assert.match(out, /import \{ LinkIcon, MenuIcon \} from 'lucide-react';/);
+  assert.match(out, /import \{ Button, Link, Menu \} from '@vaneui\/ui';/);
 });
 
 test('3. multi-statement body with useState — emitted verbatim, no return wrapper', () => {
@@ -171,7 +186,7 @@ test('7. identifier not in any symbol table — dropped silently', () => {
     // Empty tables — Foo is not anywhere.
     symbolTables: {
       '@vaneui/ui': new Set(),
-      'react-feather': new Set(),
+      'lucide-react': new Set(),
       react: new Set(),
     },
     mdSourcePath: 'app/docs/data/misc/unknown.md',
@@ -232,7 +247,7 @@ test('10. React identifier itself — never emitted as a named import', () => {
     identifiers: ['Button', 'React'],
     symbolTables: {
       '@vaneui/ui': new Set(['Button']),
-      'react-feather': new Set(),
+      'lucide-react': new Set(),
       react: new Set(['React']),
     },
     mdSourcePath: 'app/docs/data/misc/react-ref.md',
@@ -272,7 +287,7 @@ test('12. VaneUI headings come from the demo heading specimens, the body is unch
     identifiers: ['Card', 'PageTitle', 'Title', 'Button'],
     symbolTables: {
       '@vaneui/ui': new Set(['Button', 'Card', 'PageTitle', 'SectionTitle', 'Title']),
-      'react-feather': new Set(),
+      'lucide-react': new Set(),
       react: new Set(),
     },
     mdSourcePath: 'app/docs/data/misc/headings.md',

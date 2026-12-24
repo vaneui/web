@@ -74,6 +74,59 @@ export function MyCard() {
   assert.doesNotMatch(out, /Row/);
 });
 
+const ICON_SHARED = `import { Row } from "@vaneui/ui";
+import { ArrowRight, LinkIcon, Mail } from "lucide-react";
+
+export const NextRow = () => <Row>Next <ArrowRight size={16} /></Row>;
+export const MailRow = () => <Row>Mail <Mail size={16} /> <LinkIcon size={16} /></Row>;
+`;
+
+test('the icons of a page and its parts are one import, with only the icons the file uses', () => {
+  const dir = library({
+    '_shared.tsx': ICON_SHARED,
+    'part-a.tsx': `import { Card } from "@vaneui/ui";
+import { Search, Bell } from "lucide-react";
+import { NextRow } from "./_shared";
+
+const nav = [{ label: "Search", icon: Search }, { label: "Alerts", icon: Bell }];
+
+export function PartA() {
+  return <Card>{nav.map(item => <item.icon key={item.label} size={18} />)}<NextRow /></Card>;
+}
+`,
+    'page.tsx': `import { Menu } from "@vaneui/ui";
+import { Bell, MenuIcon } from "lucide-react";
+import { PartA } from "./part-a";
+
+export default function Page() {
+  return <><Menu trigger={<MenuIcon size={16} />}><Bell size={16} /></Menu><PartA /></>;
+}
+`,
+  });
+  const out = flattenBlock(join(dir, 'page.tsx'));
+  assert.deepEqual(out.match(/^import .*lucide-react.*$/gm), ['import { ArrowRight, Bell, MenuIcon, Search } from "lucide-react";']);
+  assert.match(out, /^import \{ Card, Menu, Row \} from "@vaneui\/ui";$/m);
+});
+
+test('an icon that only a shared helper imports stays out when the block has its own part of that name', () => {
+  const dir = library({
+    '_shared.tsx': ICON_SHARED,
+    'card.tsx': `import { Card } from "@vaneui/ui";
+import { NextRow } from "./_shared";
+
+const Mail = () => <p>One new message</p>;
+
+export function MyCard() {
+  return <Card><Mail /><NextRow /></Card>;
+}
+`,
+  });
+  const out = flattenBlock(join(dir, 'card.tsx'));
+  // `import { Mail }` next to `const Mail` does not compile
+  assert.deepEqual(out.match(/^import .*lucide-react.*$/gm), ['import { ArrowRight } from "lucide-react";']);
+  assert.match(out, /^const Mail = /m);
+});
+
 test('a page inlines its parts without their exports and merges the imports', () => {
   const dir = library({
     '_shared.tsx': SHARED,

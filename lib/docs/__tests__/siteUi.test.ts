@@ -186,6 +186,35 @@ test('every block page with more than 40 lines of code collapses it, and has the
   assert.deepEqual(wrong, []);
 });
 
+test('a block page says to install lucide-react when the code it shows has icons, and only then', async () => {
+  const { default: BlockPage } = await import('../../../app/blocks/[slug]/page');
+  const { BLOCKS } = await import('../../../app/blocks/blocks');
+  const wrong: string[] = [];
+  let withIcons = 0;
+  for (const { slug } of BLOCKS) {
+    const html = renderAt(await BlockPage({ params: Promise.resolve({ slug }) }), `/blocks/${slug}`);
+    const hasIcons = codeLines(codeOf(html)).some((line) => line.includes('from "lucide-react"'));
+    if (hasIcons) withIcons++;
+    // The page around the code, with inline code marked, so the package name has to be set as code
+    const page = plainText(html.replace(/<pre\b.*?<\/pre>/gs, '').replace(/<code\b[^>]*>(.*?)<\/code>/gs, '`$1`')).replace(/\s+/g, ' ');
+    const note = /Its icons come from `lucide-react`: install it\b/.test(page);
+    if (hasIcons ? !note : page.includes('lucide-react')) wrong.push(`${slug}: ${hasIcons ? 'icons and no note' : 'a note and no icons'}`);
+  }
+  assert.ok(withIcons > 0 && withIcons < BLOCKS.length, `${withIcons} of ${BLOCKS.length} blocks show code with lucide-react icons`);
+  assert.deepEqual(wrong, []);
+});
+
+test('the GitHub mark on a docs page is the one the landing draws', async () => {
+  const { GitHubMark } = await import('../../../app/landing/frame');
+  const path = (html: string) => html.match(/<path\b[^>]*\sd="([^"]+)"/)?.[1];
+  const html = renderToStaticMarkup(createElement(MetaStrip, {
+    frontmatter: { componentKey: 'table' }, slug: 'table', category: 'layout-components',
+  } as never));
+  const link = html.match(/<a\b[^>]*aria-label="View source on GitHub"[^>]*>.*?<\/a>/s)?.[0];
+  assert.ok(link, 'the page links to the source on GitHub');
+  assert.equal(path(link), path(renderToStaticMarkup(createElement(GitHubMark))));
+});
+
 test('the docs sidebar does not wrap, so its links stay inside the 16rem column', async () => {
   const { default: DocsLayout } = await import('../../../app/docs/layout');
   const html = renderAt(createElement(DocsLayout, null, 'page'), '/docs/guides/color-contrast-light-dark');
