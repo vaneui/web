@@ -506,9 +506,9 @@ For tools, `@vaneui/ui` exports `DeprecatedKeys`, which maps each old on/off pro
 | `startSection` | `prefix` | `Input`, `Field`, `Select` |
 | `endSection` | `suffix` | `Input`, `Field` |
 | `popup` | `content` | `PopupTrigger` |
-| `desktopHide` | `laptopHide` | Everywhere |
-| `desktopShow` | `laptopShow` | Everywhere |
-| `desktopStack` | `laptopStack` | Everywhere |
-| `desktopWFull` | `laptopWFull` | Everywhere |
-| `flexNoWrap` | `flexNowrap` | Everywhere |
+| `desktopHide` | `laptopHide` | Every component that took `desktopHide` |
+| `desktopShow` | `laptopShow` | Every component that took `desktopShow` |
+| `desktopStack` | `laptopStack` | Every component that took `desktopStack` |
+| `desktopWFull` | `laptopWFull` | Every component that took `desktopWFull` |
+| `flexNoWrap` | `flexNowrap` | Every component that took `flexNoWrap` |
 | `radiogroup`, `type="radiogroup"` | `radioGroup`, `type="radioGroup"` | `Field` |
