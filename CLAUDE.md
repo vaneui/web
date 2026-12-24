@@ -27,7 +27,7 @@ npm run audit        # Every built page in Chromium (needs `npm run build` and `
 node scripts/audit-site.mjs --start --only /docs/basic-components/button,/blocks/pricing-plan
 ```
 
-`scripts/audit-site.mjs` starts `next start` on the build and opens every page of the sitemap, with each block page swapped for its preview, in light and dark at 1280, 768, 375 and 320px. It fails on a page that scrolls sideways, an element past the screen's edge, an overlay off the screen, a page error, a console warning or error, an animation that runs forever under reduced motion, a failed request to the site, and axe's serious and critical violations (color contrast included, at 1280px). Then its interaction pass (`scripts/interaction-audit.mjs`) presses keys on one page of each template (`INTERACTION_PAGES`, or the `--only` pages): Tab and Shift+Tab at 1280 and 375px (focus never under the sticky header, never on a see-through control, a visible ring in light and dark), the table of contents, copy buttons and the theme button (announced, focus kept), the code editor's way out, the current page in the phone menu and the docs sidebar, the gallery filter after Back, and a block preview without JavaScript. `--checks layout` or `--checks interaction` runs one pass. The hourly package update runs it too and does not push a release that fails it. A finding that is fine on purpose goes in `ALLOWED` in the script, with its reason.
+`scripts/audit-site.mjs` starts `next start` on the build and opens every page of the sitemap, with each block page swapped for its preview, in light and dark at 1280, 768, 375 and 320px. It fails on a page that scrolls sideways, an element past the screen's edge, an overlay off the screen, a page error, a console warning or error, an animation that runs forever under reduced motion, a failed request to the site, and axe's serious and critical violations (color contrast included, at 1280px). On a page with a blueprint drawing it also measures the drawing again (below, at 1024px too). Then its interaction pass (`scripts/interaction-audit.mjs`) presses keys on one page of each template (`INTERACTION_PAGES`, or the `--only` pages): Tab and Shift+Tab at 1280 and 375px (focus never under the sticky header, never on a see-through control, a visible ring in light and dark), the table of contents, copy buttons and the theme button (announced, focus kept), the code editor's way out, the current page in the phone menu and the docs sidebar, the gallery filter after Back, and a block preview without JavaScript. `--checks layout` or `--checks interaction` runs one pass. The hourly package update runs it too and does not push a release that fails it. A finding that is fine on purpose goes in `ALLOWED` in the script, with its reason.
 
 ## Done means checked on a phone and in dark
 
@@ -178,7 +178,7 @@ app/
   landing/                # Landing page (blueprint frame design, blue accent)
     Landing.tsx           # Client root: assembles the sections, imports landing.css
     LandingHeader.tsx, LandingFooter.tsx  # Site header and footer, shared by landing, docs and playground (one 80rem frame)
-    Hero.tsx, WorksWith.tsx, ComponentsBento.tsx, Principles.tsx
+    Hero.tsx, WorksWith.tsx, ComponentsBento.tsx, Principles.tsx, Details.tsx
     Theming.tsx, Agents.tsx, GetStarted.tsx
     frame.tsx             # Shared frame primitives: FrameRow, Band, SectionHead, Eyebrow, InstallBox
     content.ts            # Landing copy and data (features, frameworks, AI clients, nav)
@@ -186,6 +186,11 @@ app/
     Reveal.tsx            # Scroll-in reveal wrapper, usePrefersReducedMotion
     landing.css           # Accent tokens, frame decoration and motion (lp- prefix); `lp-site` reuses the frame on docs without touching VaneUI tokens
     data/                 # Theming demo data (themes.ts, balanced.ts, playful.ts, strict.ts)
+
+  blueprint/              # Blueprint drawings: a real component enlarged, with its sizes marked
+    pages.tsx             # Which docs pages open with a drawing: the component and its marks, by slug (server module)
+    StillDrawing.tsx, SizeLadder.tsx, ZoomDrawing.tsx  # Component pages, Spacing and Layout, landing
+    marks.ts              # Reads every size from the rendered component
 
   utils/
     stringUtils.ts        # toHtmlId(), createHeadingSlugger(), extractMarkdownHeadings()
@@ -219,6 +224,15 @@ Two types of docs pages, configured in `docsMetadata.ts`:
 - `lib/docs/includes.mjs` is the one include helper (plain ESM with JSDoc types, so the Next.js code, `tsx` scripts and the plain-node examples build all import it). Every reader of a page's raw Markdown (page route and its table of contents, raw `.md` route, search, `llms.txt`, `build-examples.mjs` through `scripts/lib/doc-pages.mjs`) expands includes through it. A new reader must go through the helper too, or it sees the bare tag. `lib/docs/__tests__/fenceParity.test.ts` checks that the page route and the examples build extract the same fences, and that every `tsx demo` fence Markdoc renders finds its entry. `DocsMarkdown.tsx` pairs them by `fenceKey` (`lib/docs/fenceBody.mjs`), which ignores the indentation of a list item or an indented include.
 - A missing, cyclic or out-of-root include throws an `IncludeError` whose message starts with the file and line from the repo root (`app/docs/data/basic-components/badge.md:28: Include "x.md" not found`), which fails `check:examples`, `npm run llms` and the build.
 - A page's modified date (sitemap, article metadata) is the latest git date among the page and the files it includes (`lastModifiedDate` in `lib/docs/gitDate.ts`).
+
+### Blueprint drawings
+
+A component page opens with a drawing of its component: the real component enlarged, with up to six of its sizes marked. Spacing and Layout opens with the five Button sizes on a ruler, and the landing has a card the camera zooms into.
+
+- `app/blueprint/pages.tsx` holds one entry per page slug: the component at its default size and its `marks` (the word on the label, what is measured, on which part, on which side). Never type a size: `marks.ts` measures it in the browser, so the numbers follow the installed `@vaneui/ui`.
+- A new component page gets an entry there, and its slug goes in `DRAWN` in `lib/blueprint/__tests__/pages.test.ts` and in `BLUEPRINTS` in `scripts/audit-site.mjs`. A page that has nothing to measure goes in `LEFT_OUT` in that test instead; the test fails until a page is on one of the two lists.
+- Label a corner with its plain radius: a squircle is drawn at `--squircle-scale` times it (`plainRadius` in `lib/blueprint/geometry.ts`).
+- The audit measures each drawing again on its own and fails on a wrong number, a label that is cut off, covered or too faint, and a drawing that changes its height.
 
 ### Changelog pages
 
