@@ -25,7 +25,7 @@ Text holds copy the reader reads in place: paragraphs, descriptions, captions an
 
 ## Sizes
 
-Text comes in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`: 12, 14, 16, 18 and 20px. Inside a Card, a Modal, a Popup or an Accordion's content an unsized Text is 14px (see [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card)).
+Text comes in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl` (12, 14, 16, 18 and 20px). Inside a Card, a Modal, a Popup or an Accordion's content an unsized Text is 14px (see [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card)).
 
 ```tsx demo
 <Col>

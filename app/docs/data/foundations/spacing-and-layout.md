@@ -14,7 +14,7 @@ Layout components (`Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`) space thei
 
 The layout gaps, the `Stack` padding and the `Card` padding sit on 4px steps. A `Modal` and the parts of both pad on the `Card` curve, and from `@vaneui/ui` 1.16.0 an `Accordion` row takes the same inline padding. Not every value sits on a 4px step: a `Button` at `md` pads 14px at the sides, because a control's side padding follows its height. Treat the scale as these steps per size, not as a 4px grid you can count on everywhere.
 
-Padded surfaces step down on smaller screens without a prop. At `md`, a `Card` pads 24px, then 20px below 1024px and 16px below 768px; a `Stack` pads 16px, 12px and 8px; a `Section` pads 48px, 24px and 16px. Inside a `Card` or `Modal`, a `Row` at `md` gaps 8px and a `Col` 12px, tighter than on a page, unless the row or column holds cards.
+Padded surfaces step down on smaller screens without a prop. At `md`, a `Card` pads 24px, then 20px below 1024px and 16px below 768px; a `Stack` pads 16px, 12px and 8px; a `Section` pads 48px, 24px and 16px. Inside a `Card` or `Modal`, the gap at `md` is tighter than on a page (8px in a `Row`, 12px in a `Col`), unless the row or column holds cards.
 
 **Use size props, not pixel classes.** `gapXs` to `gapXl` fix a step at every width. `className="gap-4 p-4"` sets one number at every width (on a `Card`, `Stack` or `Section` it also replaces the tablet and mobile steps), and the spacing stops following the size prop.
 

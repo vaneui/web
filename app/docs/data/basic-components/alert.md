@@ -85,7 +85,7 @@ For a message of several lines, or more than one button, put the buttons in the 
 
 ## With an icon
 
-A leading icon spans one text line, so it centres on the first line of the message. The Alert sets its width from the size prop: 16px at `md`. An icon with a `size-*` class keeps that size.
+A leading icon spans one text line, so it centers on the first line of the message. The Alert sets the icon's width from the size prop: 16px at `md`. An icon with a `size-*` class keeps that size.
 
 ```tsx demo
 <Alert info>
@@ -128,7 +128,7 @@ A `Text` that carries the message, on its own or in a `Col`, `Stack` or `Row` of
 | `lg` | 16px | 14px | 20px | 12px | 18px |
 | `xl` | 18px | 16px | 24px | 16px | 20px |
 
-The padding is the desktop value, the same as a `Popup`'s. It steps down to 8, 10, 12, 16 and 20px below 1024px and to 6, 8, 10, 12 and 16px below 768px (from `xs` to `xl`).
+The Padding column shows the desktop value, the same as a `Popup`'s. It steps down to 8, 10, 12, 16 and 20px below 1024px and to 6, 8, 10, 12 and 16px below 768px (from `xs` to `xl`).
 
 ```tsx demo
 <Col>

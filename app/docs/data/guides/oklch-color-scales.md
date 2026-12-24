@@ -125,7 +125,7 @@ A theme does not use steps directly. It assigns each role a step per color schem
 | Focus ring | `--color-focus-accent` | 600 | 400 |
 | Text on the fill | `--color-text-filled-accent` | white | white |
 
-From `@vaneui/ui` 1.16.0, the two background tints (hover and pressed) give a component the hue and direction of its step, not the color painted: it moves a fixed OKLCH lightness step from its resting color (0.045 and 0.08 in light, 0.08 and 0.14 in dark).
+From `@vaneui/ui` 1.16.0, the two background tints (hover and pressed) set the hue and direction of a component's hover and pressed colors, not the colors painted: the component moves a fixed OKLCH lightness step from its resting color (0.045 and 0.08 in light, 0.08 and 0.14 in dark).
 
 The dark column mirrors the light one around the middle of the ramp, with adjustments for contrast. Three cells are off-ramp values. The light accent text is `oklch(47.8% 0.243 264.376)`, a little darker than step 700 (48.8% lightness). The dark hover and pressed tokens are blue at 32% and 34% lightness. The filled tokens stay the same in both schemes, and white text keeps 4.5:1 on all three. Every pressed color goes on from the hover color in the same direction, at least 1.06:1 from it, because a press that went back toward the resting tint showed nothing. Where a step would take the text under 4.5:1, the text moves away from the background just enough. [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) covers how to measure each pair.
 
