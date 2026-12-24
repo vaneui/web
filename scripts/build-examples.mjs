@@ -2,9 +2,9 @@
 // Orchestrator that composes Tasks 2-5 (extract-fences, extract-identifiers,
 // load-symbol-tables, emit-wrapper) into a runnable build step.
 //
-// Walks app/docs/data/**/*.md, extracts every demo/hide fence, emits a
-// per-fence wrapper TSX into app/docs/.generated/examples/, one module per
-// page that bundles that page's wrappers (_pages/<slug>.tsx), and a registry
+// Walks app/docs/data/**/*.md, extracts every demo, preview and hide fence,
+// emits a per-fence wrapper TSX into app/docs/.generated/examples/, one module
+// per page that bundles that page's wrappers (_pages/<slug>.tsx), and a registry
 // that loads each page's module with next/dynamic (scripts/lib/emit-registry.mjs),
 // so a docs page downloads its own demos only.
 //
@@ -13,9 +13,10 @@
 // wrappers keyed by the including page, matching what DocsMarkdown pairs at
 // runtime. Partials (`_`-prefixed files and directories) are not pages and are
 // skipped; one that no page includes gets a warning, since its demos are never
-// type-checked. A `tsx setup` fence in an included file, a tsx/jsx demo, hide
-// or setup fence inside a blockquote (fence extraction skips blockquotes) and
-// two fences with the same wrapper key fail the build, naming the files and lines.
+// type-checked. A `tsx setup` fence in an included file, a tsx/jsx demo,
+// preview, hide or setup fence inside a blockquote (fence extraction skips
+// blockquotes) and two fences with the same wrapper key fail the build, naming
+// the files and lines.
 //
 // The .generated/ directory is gitignored — every run wipes and rebuilds it.
 
@@ -83,7 +84,7 @@ async function main() {
     for (const file of includes) included.add(file);
     // The setup comes from the expanded page, so only the page may hold one.
     rejectPartialSetup(includes);
-    // A demo fence in a blockquote (say, from `> {% include %}`) is never extracted.
+    // A demo or preview fence in a blockquote (say, from `> {% include %}`) is never extracted.
     rejectQuotedFences({ path: mdAbs, source: rawSource }, mdSource, DATA_DIR);
     const { setup, fences } = extractFences(mdSource);
     if (fences.length === 0) continue;
@@ -92,8 +93,8 @@ async function main() {
     const slug = safeSlug(path.basename(mdAbs, '.md'));
 
     // Inline fences (illustrative-only) are tracked by extractFences for
-    // runtime fence-index pairing, but skipped here — only `demo`/`hide` get
-    // wrappers and registry entries.
+    // runtime fence-index pairing, but skipped here — only `demo`, `preview`
+    // and `hide` get wrappers and registry entries.
     const extractable = fences.filter((f) => f.kind !== 'inline');
     // Fence lines in the expanded text are off once a page includes a file, so
     // locate each fence in the page or partial that holds it.
@@ -110,7 +111,7 @@ async function main() {
       const origin = origins[i];
       const fenceId = safeSlug(fence.id);
       const fileSlug = `${slug}-${fenceId}`;
-      claimKey(fileSlug, describeOrigin(origin, mdAbs));
+      claimKey(fileSlug, describeOrigin(origin, mdAbs), fence.kind);
 
       const wrapper = emitWrapper({
         slug,

@@ -76,7 +76,7 @@ export async function findPartialFiles(dir) {
 
 /**
  * The partials no page includes, directly or through another partial. Their
- * demos never reach a wrapper, so they are never type-checked.
+ * demos and previews never reach a wrapper, so they are never type-checked.
  *
  * @param {string[]} partials  absolute paths, from findPartialFiles
  * @param {Iterable<string>} included  absolute paths of every file the pages include
@@ -274,10 +274,11 @@ export function locateFences(page, fences, dataDir) {
 }
 
 /**
- * Throw when the expanded page has a tsx/jsx demo, hide or setup fence inside a
- * blockquote. Fence extraction skips blockquotes, so such a fence would get no
- * wrapper, type check or live preview, and nothing would say so. The message
- * names the page line: the fence's own, or the include tag that brings it in.
+ * Throw when the expanded page has a tsx/jsx demo, preview, hide or setup fence
+ * inside a blockquote. Fence extraction skips blockquotes, so such a fence would
+ * get no wrapper, type check or live preview, and nothing would say so. The
+ * message names the page line: the fence's own, or the include tag that brings
+ * it in.
  *
  * @param {{ path: string, source: string }} page  the page file and its raw text
  * @param {string} expanded  the page's text with includes expanded (expandPage)
@@ -321,23 +322,25 @@ export function describeOrigin(origin, pagePath) {
 /**
  * Track wrapper keys (`${slug}-${id}`) across every page. Two fences with the
  * same key would write the same wrapper twice (a partial with an explicit
- * `id="..."` included twice, or sharing an id with its page), so the returned
- * function throws naming the key and both fences.
+ * `id="..."` included twice, or sharing an id with its page, or a demo and a
+ * preview given the same id), so the returned function throws naming the key
+ * and both fences, by kind (`demo` when the caller gives none).
  *
- * @returns {(key: string, location: string) => void}
+ * @returns {(key: string, location: string, kind?: string) => void}
  */
 export function wrapperKeyChecker() {
-  /** @type {Map<string, string>} */
+  /** @type {Map<string, { location: string, kind: string }>} */
   const seen = new Map();
-  return (key, location) => {
+  return (key, location, kind = 'demo') => {
     const first = seen.get(key);
     if (first !== undefined) {
+      const fences = first.kind === kind ? `Two ${kind} fences share` : `A ${first.kind} fence and a ${kind} fence share`;
       throw new Error(
-        `Two demo fences share the wrapper key "${key}": ${first} and ${location}. ` +
+        `${fences} the wrapper key "${key}": ${first.location} and ${location}. ` +
           'Give them different id="..." values, or drop the explicit id: an included fence takes its id from ' +
           'the partial, so a partial included twice cannot give its copies different ones.',
       );
     }
-    seen.set(key, location);
+    seen.set(key, { location, kind });
   };
 }
