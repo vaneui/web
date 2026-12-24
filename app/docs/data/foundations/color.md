@@ -1,4 +1,4 @@
-VaneUI screens are neutral by default, so a color stands out and tells the reader something. This page shows the eight appearances and how to use them well in light mode, dark mode and your own brand color.
+VaneUI screens are neutral by default, so a color stands out and tells the reader something. This page shows the eight appearances and how to use them well in light mode, dark mode and with your own brand color.
 
 ## Eight appearances, one for each job
 
@@ -20,7 +20,7 @@ An appearance is a color with a job. You pick one with a prop such as `success`,
   </Card>
   <Card accent filled sm>
     <Text fontSemibold>accent</Text>
-    <Text>Checked, selected, current</Text>
+    <Text>Checked, on, current</Text>
   </Card>
   <Card success filled sm>
     <Text fontSemibold>success</Text>
@@ -84,7 +84,7 @@ Status colors (`success`, `danger`, `warning` and `info`) are for things that ha
 
 ## Outline, filled and ghost set how loud a color is
 
-Each appearance comes in three strengths. `outline` is the usual choice and needs no prop. `filled` is a solid block of color that pulls the eye first. `ghost` has no border or background until the pointer is over it, which suits toolbars and actions repeated on every row.
+Each appearance comes in three strengths. `outline` is the usual choice, and most components need no prop for it. `filled` is a solid block of color that pulls the eye first. `ghost` has no border or background, only a tint under the pointer, which suits toolbars and actions repeated on every row.
 
 ```tsx preview
 <Row flexWrap>
@@ -183,9 +183,9 @@ Some people cannot tell red from green, and a screen reader does not announce a 
 </Grid2>
 ```
 
-## The accent shows what is selected or on
+## The accent shows what is checked or on
 
-The accent is blue unless you change it. Checked boxes, radios, switches, progress bars and the marker on the current navigation link use it, so readers learn that it means "here" or "on".
+The accent is blue unless you change it. Checked boxes, radios, switches, progress bars and the line that can mark the current navigation link use it, so readers learn that it means "here" or "on".
 
 ```tsx preview
 <Card>
@@ -208,7 +208,7 @@ The accent is blue unless you change it. Checked boxes, radios, switches, progre
 </Card>
 ```
 
-Keep one accent on a screen, and do not treat it as a second brand color for buttons. The main action stays a gray `filled` button.
+Keep to one accent color on a screen, and do not treat it as a second brand color for buttons. The main action stays a neutral `filled` button.
 
 ```tsx preview
 <Grid2>
@@ -250,7 +250,7 @@ Keep one accent on a screen, and do not treat it as a second brand color for but
 
 ## Dark mode needs no extra work
 
-Every appearance has a light and a dark version built in. Set `data-theme` to `"dark"` on your page, or to `"system"` to follow the device setting, and no component needs a change. The default colors keep text readable in both modes, at rest, under the pointer and when pressed.
+Every appearance has a light and a dark version built in. Set `data-theme` to `"dark"` on the `<html>` element, or to `"system"` to follow the device setting, and no component needs a change. The default colors keep text readable in both modes, at rest, under the pointer and when pressed.
 
 ```tsx preview
 <Grid2>
@@ -283,7 +283,7 @@ Every appearance has a light and a dark version built in. Set `data-theme` to `"
 
 Give VaneUI a single color, called a seed, and it builds the accent's fills, text, tints, borders and focus ring from it, for light and dark alike. The status colors can each take a seed too. The grays do not.
 
-Pick a seed that is clearly dark or clearly light, so the text on top of it stays easy to read. Links and the focus ring around gray controls stay blue until you change them as well, which the [Color Tokens](/docs/foundations/color-tokens#seed-colors-in-css) page explains.
+The filled background is your color itself, and the rest of the palette keeps its hue. Any seed stays readable: text holds its contrast at rest, under the pointer and when pressed, on the page and on a card, in light and dark mode. Links and the focus ring around gray controls stay blue until you change them as well, which the [Color Tokens](/docs/foundations/color-tokens#seed-colors-in-css) page explains.
 
 ```tsx preview
 <Grid3>
@@ -325,7 +325,7 @@ Pick a seed that is clearly dark or clearly light, so the text on top of it stay
 
 ## A filled surface takes over the color of its text
 
-On a filled card, section or alert, text, links and `ghost` buttons switch to colors that read on the fill, whatever appearance you gave them. Outline and filled buttons have a background of their own, so they keep their colors. Use one of those for an action that has to look dangerous.
+On any filled component, such as a card, section or alert, text, links and `ghost` buttons switch to colors that read on the fill, whatever appearance you gave them. Outline and filled buttons have a background of their own, so they keep their colors. Use one of those for an action that has to look dangerous.
 
 ```tsx preview
 <Grid2>
@@ -362,4 +362,4 @@ On a filled card, section or alert, text, links and `ghost` buttons switch to co
 
 ## Color tokens and code
 
-The [Color Tokens](/docs/foundations/color-tokens) page lists the values behind each appearance and how to change them. For more depth, see [CSS variables](/docs/customization/css-variables), [dark mode](/docs/customization/dark-mode) and [theming](/docs/customization/theming-overview).
+The [Color Tokens](/docs/foundations/color-tokens) page lists the tokens behind the appearances and how to change them. For more depth, see [CSS variables](/docs/customization/css-variables), [dark mode](/docs/customization/dark-mode) and [theming](/docs/customization/theming-overview).

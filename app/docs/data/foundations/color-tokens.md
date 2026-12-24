@@ -91,7 +91,7 @@ One seed derives the whole palette of an appearance in both schemes. The filled 
 
 Seeds exist for `--seed-accent`, `--seed-success`, `--seed-danger`, `--seed-warning` and `--seed-info`. `--seed-accent` also colors the `NavLink` indicator. The neutral appearances take no seed.
 
-Filled text is white or black, whichever reads on the seed, so a pale seed gets black text. Pick a seed that is clearly dark or clearly light, because on a mid-tone neither has much contrast to spare. Check too that a filled button or a checked toggle still stands out from the page.
+Filled text is white or black, whichever reads on the seed, so a pale seed gets black text. Whatever the seed, text keeps 4.5:1 at rest, under the pointer and when pressed, on the page and on a Card, in both schemes. Check that a filled button or a checked toggle still stands out from the page.
 
 The neutral focus ring and the link color do not follow a seed. Set those tokens to your hue as well, as pairs for both schemes, or the screen shows two blues. Declare them after the VaneUI stylesheet:
 
@@ -116,7 +116,7 @@ See [CSS variables](/docs/customization/css-variables#seed-colors) for the full 
 
 ## Color on a filled surface
 
-On a filled `Card`, `Section` or `Alert`, the fill decides the color of whatever paints no surface of its own.
+On any filled component, such as a `Card`, `Section` or `Alert`, the fill decides the color of whatever paints no surface of its own.
 
 - **Keeps its own colors:** outline and filled `Button`, `IconButton`, `Badge` and its dot, `Chip`, `Code`, `Kbd`, `Mark`, `Avatar`, `SegmentedControl`, `Accordion` and fields. Also a filled `NavLink` or `MenuItem` while current, selected or open, filled typography, the box or track of a checked toggle and the open list of a `Select`.
 - **Takes the fill's text color, whatever its appearance:** `Text`, `Title`, `Link`, `Label`, a `Field`'s messages, `Breadcrumb`, `MenuLabel` and a `Table` that is not filled.

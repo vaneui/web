@@ -23,8 +23,9 @@ Each file has frontmatter, then one `##` section per example. Each section has:
 - `## Heading`: Section heading
 - A brief markdown description (supports backtick code)
 - A `tsx demo` fence: live JSX demo
+- Or, on a guide page, a `tsx preview` fence: a live picture with no code under it (swatches, a do/don't pair)
 
-`scripts/build-examples.mjs` turns each `tsx demo` fence into a live preview, and `npm run check:examples` type-checks it. Props documentation is auto-generated from `@vaneui/ui` exports.
+`scripts/build-examples.mjs` turns each `tsx demo` and `tsx preview` fence into a live preview, and `npm run check:examples` type-checks it. Props documentation is auto-generated from `@vaneui/ui` exports.
 
 Example pattern (from `app/docs/data/basic-components/badge.md`):
 
