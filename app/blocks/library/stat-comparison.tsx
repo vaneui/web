@@ -1,5 +1,6 @@
 import { Badge, Card, Col, Row, Text, Title } from "@vaneui/ui";
-import { ACCENT, DownIcon, tint } from "./_shared";
+import { TrendingDown } from "lucide-react";
+import { ACCENT, tint } from "./_shared";
 
 /** This month against the last one, as two bars */
 export function StatComparisonCard() {
@@ -8,7 +9,7 @@ export function StatComparisonCard() {
       <Text sm secondary>Revenue per account</Text>
       <Row sm itemsEnd flexWrap>
         <Title tag="p" xl whitespaceNowrap>$100.02</Title>
-        <Badge danger><DownIcon /> 1.1%</Badge>
+        <Badge danger><TrendingDown size={12} /> 1.1%</Badge>
       </Row>
       <Col xs>
         <Row sm>

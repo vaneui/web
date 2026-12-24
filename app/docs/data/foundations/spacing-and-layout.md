@@ -160,7 +160,7 @@ A flex item does not shrink below its content, so add `minW0` to the `Col` or `C
 
 ```tsx
 <Col noGap>
-  <NavLink active><Home /> Dashboard</NavLink>
+  <NavLink active><House /> Dashboard</NavLink>
   <NavLink><Settings /> Settings</NavLink>
   <NavLink><User /> Profile</NavLink>
 </Col>

@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { Badge, Button, Card, Code, Col, Link, PageTitle, Row, Section, Spinner, Text, Title } from "@vaneui/ui";
-import { Logo, Svg } from "./_shared";
+import { Copy, RotateCw } from "lucide-react";
+import { Logo } from "./_shared";
 
-const RetryIcon = () => <Svg size={14}><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" /></Svg>;
-const CopyIcon = () => <Svg size={14}><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" /></Svg>;
 
 const errorId = "7f3c-91ab-2e04";
 
@@ -54,7 +53,7 @@ export function ServerError() {
 
         <Row justifyCenter mobileStack itemsStretch wFull>
           <Button md filled mobileWFull disabled={retrying} onClick={() => setRetrying(true)}>
-            {retrying ? <Spinner xs aria-label="Trying again" /> : <RetryIcon />}
+            {retrying ? <Spinner xs aria-label="Trying again" /> : <RotateCw size={14} />}
             {retrying ? "Trying again" : "Try again"}
           </Button>
           <Button md mobileWFull href="/status">See the status page</Button>
@@ -81,7 +80,7 @@ export function ServerError() {
         <Row sm justifyCenter flexWrap>
           <Text sm secondary>Error ID <Code>{errorId}</Code></Text>
           <Button xs ghost secondary onClick={copy}>
-            <CopyIcon /> {copied ? "Copied" : "Copy"}
+            <Copy size={14} /> {copied ? "Copied" : "Copy"}
           </Button>
         </Row>
       </Col>

@@ -1,20 +1,11 @@
-import type { ReactNode } from "react";
 import { Avatar, AvatarGroup, Badge, Button, Card, Col, Container, Grid3, Grid4, PageTitle, Row, Section, SegmentedControl,
   SegmentedControlItem, Skeleton, Text, Title } from "@vaneui/ui";
+import { Plus } from "lucide-react";
 
 // One accent hue for the charts: the library's accent fill, or your --seed-accent.
 const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
 const tint = (pct: number) => `color-mix(in oklab, ${ACCENT} ${pct}%, transparent)`;
 const face = (file: string) => `/images/avatars/${file}.svg`;
-
-function Svg({ size = 16, children }: { size?: number; children: ReactNode }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {children}
-    </svg>
-  );
-}
-const PlusIcon = () => <Svg size={14}><path d="M12 5v14M5 12h14" /></Svg>;
 
 const kpis = [
   { label: "Monthly recurring revenue", value: "$104,200", delta: "+6.3%" },
@@ -61,7 +52,7 @@ export function ProjectsLoading({ loading = true }: { loading?: boolean }) {
                 <SegmentedControlItem value="all">All</SegmentedControlItem>
                 <SegmentedControlItem value="mine">Mine</SegmentedControlItem>
               </SegmentedControl>
-              <Button filled><PlusIcon /> New report</Button>
+              <Button filled><Plus size={14} /> New report</Button>
             </Row>
           </Row>
 

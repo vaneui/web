@@ -1,7 +1,7 @@
 import { Avatar, Card, Col, Divider, IconButton, Row, Text, Title, type CardProps } from "@vaneui/ui";
-import { MailIcon, Svg, face } from "./_shared";
+import { Mail, User } from "lucide-react";
+import { face } from "./_shared";
 
-const ProfileIcon = () => <Svg><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" /></Svg>;
 
 export type Member = { name: string; role: string; file: string; bio: string; city: string; email: string };
 
@@ -41,8 +41,8 @@ export function TeamMember({ member = team[1], ...props }: { member?: Member } &
       <Row justifyBetween wFull>
         <Text xs tertiary>{m.city}</Text>
         <Row xs>
-          <IconButton xs ghost secondary href={`mailto:${m.email}`} aria-label={`Email ${m.name}`}><MailIcon /></IconButton>
-          <IconButton xs ghost secondary href={`/team/${m.file}`} aria-label={`${m.name}'s profile`}><ProfileIcon /></IconButton>
+          <IconButton xs ghost secondary href={`mailto:${m.email}`} aria-label={`Email ${m.name}`}><Mail size={16} /></IconButton>
+          <IconButton xs ghost secondary href={`/team/${m.file}`} aria-label={`${m.name}'s profile`}><User size={16} /></IconButton>
         </Row>
       </Row>
     </Card>

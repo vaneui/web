@@ -1,15 +1,13 @@
 import { Button, Col, Container, Divider, IconButton, Kbd, Link, Menu, MenuItem, MenuLabel, NavLink, Row, Section, Text } from "@vaneui/ui";
-import { Logo, Svg } from "./_shared";
+import { Bell, ChartColumn, ChevronDown, FileText, MenuIcon, Search, TrendingUp } from "lucide-react";
+import { Logo } from "./_shared";
 
-const ChevronDown = () => <Svg size={14}><path d="m6 9 6 6 6-6" /></Svg>;
-const MenuIcon = () => <Svg size={18}><path d="M4 6h16M4 12h16M4 18h16" /></Svg>;
-const SearchIcon = () => <Svg size={14}><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></Svg>;
 
 const product = [
-  { href: "/product/dashboards", title: "Dashboards", text: "MRR, churn and retention, updated every hour", icon: <path d="M3 20h18M6 16v-5M11 16V6M16 16v-8" /> },
-  { href: "/product/alerts", title: "Churn alerts", text: "A message when an account starts to slip", icon: <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0" /> },
-  { href: "/product/forecasts", title: "Forecasts", text: "Next quarter's revenue from today's data", icon: <path d="m3 17 6-6 4 4 8-8M15 7h6v6" /> },
-  { href: "/product/reports", title: "Board reports", text: "The monthly numbers, ready to send", icon: <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5" /> },
+  { href: "/product/dashboards", title: "Dashboards", text: "MRR, churn and retention, updated every hour", icon: ChartColumn },
+  { href: "/product/alerts", title: "Churn alerts", text: "A message when an account starts to slip", icon: Bell },
+  { href: "/product/forecasts", title: "Forecasts", text: "Next quarter's revenue from today's data", icon: TrendingUp },
+  { href: "/product/reports", title: "Board reports", text: "The monthly numbers, ready to send", icon: FileText },
 ];
 
 const links = [
@@ -23,7 +21,7 @@ function ProductItem({ item }: { item: (typeof product)[number] }) {
   return (
     <MenuItem href={item.href}>
       <Row sm itemsStart>
-        <Text tag="span" accent inheritSize><Svg size={18}>{item.icon}</Svg></Text>
+        <Text tag="span" accent inheritSize><item.icon size={18} /></Text>
         <Col noGap>
           <Text sm fontMedium>{item.title}</Text>
           <Text xs secondary>{item.text}</Text>
@@ -51,7 +49,7 @@ export function Navbar({ current = "/pricing" }: { current?: string }) {
                 <Text lg fontSemibold>Fieldnote</Text>
               </Row>
               <Row tag="nav" aria-label="Main" noGap tabletHide>
-                <Menu trigger={<NavLink secondary wFit>Product <ChevronDown /></NavLink>}>
+                <Menu trigger={<NavLink secondary wFit>Product <ChevronDown size={14} /></NavLink>}>
                   {product.map((item) => <ProductItem key={item.href} item={item} />)}
                   <Divider />
                   <MenuItem href="/integrations">See all 40 integrations</MenuItem>
@@ -63,11 +61,11 @@ export function Navbar({ current = "/pricing" }: { current?: string }) {
             </Row>
             <Row sm>
               <Button href="/search" ghost secondary desktopHide>
-                <SearchIcon /> Search <Kbd>⌘K</Kbd>
+                <Search size={14} /> Search <Kbd>⌘K</Kbd>
               </Button>
               <Button href="/signin" ghost secondary tabletHide>Sign in</Button>
               <Button href="/signup" filled>Start free trial</Button>
-              <Menu trigger={<IconButton tabletShow ghost secondary aria-label="Open navigation"><MenuIcon /></IconButton>}>
+              <Menu trigger={<IconButton tabletShow ghost secondary aria-label="Open navigation"><MenuIcon size={18} /></IconButton>}>
                 <MenuLabel>Product</MenuLabel>
                 {product.map((item) => <MenuItem key={item.href} href={item.href}>{item.title}</MenuItem>)}
                 <Divider />

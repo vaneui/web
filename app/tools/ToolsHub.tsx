@@ -2,7 +2,7 @@
 
 import React from 'react';
 import NextLink from 'next/link';
-import { ArrowUpRight } from 'react-feather';
+import { ArrowUpRight } from 'lucide-react';
 import { Card, Chip, Col, Grid2, Link, PageTitle, Row, Text, Title } from '@vaneui/ui';
 import { ToolsFrame } from './ToolShell';
 import { TOOLS, toolHref } from './tools';

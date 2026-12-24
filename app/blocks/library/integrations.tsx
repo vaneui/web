@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Chip, Col, Container, Grid3, Input, Link, Row, Section, SectionTitle, Text } from "@vaneui/ui";
-import { SearchIcon } from "./_shared";
+import { Search } from "lucide-react";
 import { IntegrationCard, integrations } from "./integration-card";
 
 const categories = ["All", ...Array.from(new Set(integrations.map((i) => i.category)))];
@@ -33,7 +33,7 @@ export function Integrations() {
                 </Chip>
               ))}
             </Row>
-            <Input aria-label="Search integrations" placeholder="Search integrations" startSection={<SearchIcon />}
+            <Input aria-label="Search integrations" placeholder="Search integrations" startSection={<Search size={14} />}
                    value={query} onChange={(e) => setQuery(e.target.value)} className="w-64" mobileWFull />
           </Row>
 

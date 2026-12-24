@@ -1,4 +1,5 @@
 import { Avatar, Card, Col, Mark, Row, Text, type CardProps } from "@vaneui/ui";
+import { Star } from "lucide-react";
 import { face } from "./_shared";
 
 export type Quote = {
@@ -23,14 +24,6 @@ export const quotes: Quote[] = [
   { text: "Support answered a question about prorations in eleven minutes, with a link to the exact invoice.", name: "Kwame Asante", role: "Founder, Quarry Supply", rating: 5 },
 ];
 
-function Star({ on }: { on: boolean }) {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round">
-      <path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" />
-    </svg>
-  );
-}
-
 // Splits "plain [highlighted] plain" into text and Mark runs
 function Highlighted({ text }: { text: string }) {
   return text.split(/(\[[^\]]+\])/).map((part, i) =>
@@ -44,7 +37,7 @@ export function QuoteCard({ quote = quotes[2], ...props }: { quote?: Quote } & C
     <Card tag="figure" {...props}>
       {quote.rating ? (
         <Text tag="span" warning inlineFlex role="img" aria-label={`${quote.rating} out of 5 stars`}>
-          {[1, 2, 3, 4, 5].map((n) => <Star key={n} on={n <= quote.rating!} />)}
+          {[1, 2, 3, 4, 5].map((n) => <Star key={n} size={14} strokeWidth={1.75} fill={n <= quote.rating! ? "currentColor" : "none"} />)}
         </Text>
       ) : null}
       <Text tag="blockquote">&ldquo;<Highlighted text={quote.text} />&rdquo;</Text>

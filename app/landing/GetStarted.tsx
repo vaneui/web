@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Col, Row, Stack, Text, PageTitle, Button } from '@vaneui/ui';
-import { ArrowRight } from 'react-feather';
+import { ArrowRight } from 'lucide-react';
 import { INSTALL, PRODUCT } from './content';
 import { Reveal } from './Reveal';
 import { Eyebrow, FrameRow, GitHubMark, InstallBox } from './frame';

@@ -1,5 +1,6 @@
 import { Avatar, Badge, Button, Card, Col, Input, Row, Select, Table, Tbody, Td, Text, Th, Thead, Title, Tr, type CardProps } from "@vaneui/ui";
-import { SearchIcon, Svg, face } from "./_shared";
+import { Download, Search } from "lucide-react";
+import { face } from "./_shared";
 
 type Kind = "created" | "changed" | "deleted" | "access";
 type Entry = { id: string; time: string; date: string; who: [string, string | null]; kind: Kind; action: string; target: string; where: string };
@@ -22,7 +23,6 @@ const look: Record<Kind, { label: string; tone: { success?: boolean; info?: bool
   access: { label: "Access", tone: { warning: true } },
 };
 
-const DownloadIcon = () => <Svg size={14}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></Svg>;
 
 /** A workspace audit log: filters and export over a table of who did what, to what, when and from where, with pages */
 export function AuditLog(props: CardProps) {
@@ -35,7 +35,7 @@ export function AuditLog(props: CardProps) {
         </Col>
         <Row sm justifyBetween flexWrap>
           <Row sm flexWrap mobileWFull>
-            <Input aria-label="Search the log" placeholder="Search people or items" startSection={<SearchIcon />} className="w-64" mobileWFull />
+            <Input aria-label="Search the log" placeholder="Search people or items" startSection={<Search size={14} />} className="w-64" mobileWFull />
             <Select aria-label="Kind of change" defaultValue="all" autosize>
               <option value="all">All changes</option>
               <option value="created">Created</option>
@@ -44,7 +44,7 @@ export function AuditLog(props: CardProps) {
               <option value="access">Access</option>
             </Select>
           </Row>
-          <Button secondary><DownloadIcon /> Export CSV</Button>
+          <Button secondary><Download size={14} /> Export CSV</Button>
         </Row>
       </Col>
 

@@ -1,18 +1,11 @@
 import type { ReactNode } from "react";
 import { Avatar, AvatarGroup, Badge, Card, Col, Container, Grid3, Progress, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
+import { CreditCard, Database, MessageSquare, Sheet, Users, Webhook } from "lucide-react";
 
 // One accent hue for every picture: the library's accent fill, or your --seed-accent.
 const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
 const tint = (pct: number) => `color-mix(in oklab, ${ACCENT} ${pct}%, transparent)`;
 const face = (file: string) => `/images/avatars/${file}.svg`;
-
-function Svg({ size = 16, children }: { size?: number; children: ReactNode }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {children}
-    </svg>
-  );
-}
 
 /** MRR movements for the month: new and expansion add, contraction and churn take away */
 function Waterfall() {
@@ -111,12 +104,12 @@ const readers = [
 ];
 
 const sources = [
-  { name: "Billing", icon: <><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 10h18M16 15h2" /></> },
-  { name: "CRM", icon: <><circle cx="9" cy="8" r="4" /><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4a4 4 0 0 1 0 8" /></> },
-  { name: "Warehouse", icon: <><ellipse cx="12" cy="6" rx="8" ry="3" /><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></> },
-  { name: "Team chat", icon: <path d="M4 5h16v11H9l-5 4z" /> },
-  { name: "Sheets", icon: <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M3 15h18M9 3v18" /></> },
-  { name: "Webhooks", icon: <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /> },
+  { name: "Billing", icon: CreditCard },
+  { name: "CRM", icon: Users },
+  { name: "Warehouse", icon: Database },
+  { name: "Team chat", icon: MessageSquare },
+  { name: "Sheets", icon: Sheet },
+  { name: "Webhooks", icon: Webhook },
 ];
 
 function Tile({ title, text, children, wide = false }: { title: string; text: string; children: ReactNode; wide?: boolean }) {
@@ -187,7 +180,7 @@ export function FeaturesBento() {
               <Grid3 sm noCollapse>
                 {sources.map((s) => (
                   <Col key={s.name} xs itemsCenter>
-                    <Card sm itemsCenter justifyCenter><Text tag="span" accent inheritSize><Svg size={20}>{s.icon}</Svg></Text></Card>
+                    <Card sm itemsCenter justifyCenter><Text tag="span" accent inheritSize><s.icon size={20} /></Text></Card>
                     <Text xs secondary textCenter whitespaceNowrap>{s.name}</Text>
                   </Col>
                 ))}

@@ -1,7 +1,8 @@
 import {
   Avatar, Badge, Button, Card, Checkbox, Col, IconButton, Input, Progress, Row, Table, Tbody, Td, Text, Th, Thead, Title, Tr,
 } from "@vaneui/ui";
-import { MoreIcon, SearchIcon, face } from "./_shared";
+import { Ellipsis, Search } from "lucide-react";
+import { face } from "./_shared";
 
 const customers = [
   { company: "Halcyon Labs", owner: "Maya Okafor", avatar: "maya-okafor", email: "maya@halcyonlabs.io", plan: "Enterprise", status: "Active", mrr: "$4,800", usage: 82, joined: "Dec 7, 2026" },
@@ -29,7 +30,7 @@ export function CustomerTable() {
           <Text sm secondary>Accounts that joined or changed plan in the last 7 days</Text>
         </Col>
         <Row sm flexWrap>
-          <Input aria-label="Search customers" placeholder="Search customers" startSection={<SearchIcon />} className="w-56" mobileHide />
+          <Input aria-label="Search customers" placeholder="Search customers" startSection={<Search size={14} />} className="w-56" mobileHide />
           <Button secondary>View all</Button>
         </Row>
       </Row>
@@ -70,7 +71,7 @@ export function CustomerTable() {
                   </Row>
                 </Td>
                 <Td><Text sm secondary whitespaceNowrap>{c.joined}</Text></Td>
-                <Td><IconButton xs ghost secondary aria-label={`Actions for ${c.company}`}><MoreIcon /></IconButton></Td>
+                <Td><IconButton xs ghost secondary aria-label={`Actions for ${c.company}`}><Ellipsis size={14} /></IconButton></Td>
               </Tr>
             ))}
           </Tbody>

@@ -3,7 +3,7 @@
 // Small controls shared by the free tools: a color field, a segmented switch, a copyable value
 // and a tabbed code panel.
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { Check, Link2 } from 'react-feather';
+import { Check, LinkIcon } from 'lucide-react';
 import { Button, Col, Field, Input, Label, Row, Text } from '@vaneui/ui';
 import { CodeBlock } from '../../components/CodeBlock';
 import { CopyButton } from '../../landing/frame';
@@ -139,7 +139,7 @@ export function CopyLinkButton({ query, label = 'Copy link' }: { query: URLSearc
   return (
     <>
       <Button type="button" secondary={!copied} success={copied} onClick={copy}>
-        {copied ? <Check aria-hidden="true"/> : <Link2 aria-hidden="true"/>}
+        {copied ? <Check aria-hidden="true"/> : <LinkIcon aria-hidden="true"/>}
         {copied ? 'Link copied' : label}
       </Button>
       <span role="status" className="sr-only">{copied ? 'Link copied' : ''}</span>

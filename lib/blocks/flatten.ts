@@ -125,10 +125,14 @@ export function flattenBlock(entry: string): string {
   const ordered = [...order.filter(isSharedModule), ...order.filter(f => !isSharedModule(f))];
 
   const packages = new Map<string, PackageImport>();
+  /** File → the names it imports from packages */
+  const importedIn = new Map<string, Set<string>>();
   const chunks: Chunk[] = [];
 
   for (const file of ordered) {
     const source = sources.get(file)!;
+    const imported = new Set<string>();
+    importedIn.set(file, imported);
     for (const statement of source.statements) {
       if (ts.isImportDeclaration(statement)) {
         const specifier = (statement.moduleSpecifier as ts.StringLiteral).text;
@@ -142,10 +146,11 @@ export function flattenBlock(entry: string): string {
         if (bindings && ts.isNamespaceImport(bindings)) entryImport.namespaceName = bindings.name.text;
         if (bindings && ts.isNamedImports(bindings)) {
           for (const el of bindings.elements) {
-            const imported = (el.propertyName ?? el.name).text;
-            const known = entryImport.named.get(imported);
+            const name = (el.propertyName ?? el.name).text;
+            const known = entryImport.named.get(name);
             const type = clause.isTypeOnly || el.isTypeOnly;
-            entryImport.named.set(imported, { local: el.name.text, type: known ? known.type && type : type });
+            entryImport.named.set(name, { local: el.name.text, type: known ? known.type && type : type });
+            imported.add(el.name.text);
           }
         }
         packages.set(specifier, entryImport);
@@ -196,13 +201,21 @@ export function flattenBlock(entry: string): string {
       declaredIn.set(name, chunk.file);
     }
   }
+  // An icon in one part and a component of the same name in another would silently become one
+  for (const chunk of body) {
+    for (const name of chunk.mentions) {
+      const other = importedIn.get(chunk.file)!.has(name) ? declaredIn.get(name) : undefined;
+      if (other) throw new Error(`"${name}" is imported in ${path.basename(chunk.file)} and declared in ${path.basename(other)}`);
+    }
+  }
 
   const used = new Set<string>();
   body.forEach(c => c.mentions.forEach(n => used.add(n)));
 
   const importLines: string[] = [];
   for (const [specifier, imp] of packages) {
-    const named = [...imp.named].filter(([, v]) => used.has(v.local));
+    // A name the file declares is its own: only a shared helper that stays out imports the package's
+    const named = [...imp.named].filter(([, v]) => used.has(v.local) && !declaredIn.has(v.local));
     const defaultName = imp.defaultName && used.has(imp.defaultName) ? imp.defaultName : undefined;
     const namespaceName = imp.namespaceName && used.has(imp.namespaceName) ? imp.namespaceName : undefined;
     if (!named.length && !defaultName && !namespaceName) continue;

@@ -2,7 +2,8 @@ import {
   Avatar, Badge, Card, Col, Divider, IconButton, Input, Menu, MenuItem, Row, SegmentedControl, SegmentedControlItem, Select,
   Table, Tbody, Td, Text, Th, Thead, Tr,
 } from "@vaneui/ui";
-import { MoreIcon, SearchIcon, face } from "./_shared";
+import { Ellipsis, Search } from "lucide-react";
+import { face } from "./_shared";
 
 type Role = "owner" | "admin" | "member" | "viewer";
 const members: { name: string; avatar: string; email: string; role: Role; active: string; twoStep: boolean; you?: boolean }[] = [
@@ -25,7 +26,7 @@ export function MembersTable() {
           <SegmentedControlItem value="admins">Admins 2</SegmentedControlItem>
           <SegmentedControlItem value="viewers">Viewers 2</SegmentedControlItem>
         </SegmentedControl>
-        <Input aria-label="Search members" placeholder="Search members" startSection={<SearchIcon />} mobileWFull className="w-60" />
+        <Input aria-label="Search members" placeholder="Search members" startSection={<Search size={14} />} mobileWFull className="w-60" />
       </Row>
       <Col noGap relative overflowXAuto borderT>
         <Table hoverable alignMiddle>
@@ -67,7 +68,7 @@ export function MembersTable() {
                 <Td>{m.twoStep ? <Badge success dot>On</Badge> : <Badge warning dot>Off</Badge>}</Td>
                 <Td><Text sm secondary whitespaceNowrap>{m.active}</Text></Td>
                 <Td>
-                  <Menu trigger={<IconButton xs ghost secondary aria-label={`Actions for ${m.name}`}><MoreIcon /></IconButton>}>
+                  <Menu trigger={<IconButton xs ghost secondary aria-label={`Actions for ${m.name}`}><Ellipsis size={14} /></IconButton>}>
                     <MenuItem>View activity</MenuItem>
                     {m.twoStep ? null : <MenuItem>Remind about two-step</MenuItem>}
                     <MenuItem>Transfer reports</MenuItem>

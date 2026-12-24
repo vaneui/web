@@ -92,7 +92,7 @@ Drop an icon directly inside the button. `gap` is on by default, so spacing is a
 <Row flexWrap>
   <Button><Download/> Download</Button>
   <Button success filled><Check/> Saved</Button>
-  <Button danger><Trash2/> Delete</Button>
+  <Button danger><Trash/> Delete</Button>
   <Button secondary>Next <ArrowRight/></Button>
 </Row>
 ```

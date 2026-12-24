@@ -1,5 +1,6 @@
 import { Badge, Button, Card, Col, Divider, Row, Table, Tbody, Td, Text, Th, Thead, Title, Tr, type CardProps } from "@vaneui/ui";
-import { Logo, Svg } from "./_shared";
+import { Download } from "lucide-react";
+import { Logo } from "./_shared";
 
 const lines = [
   { item: "Growth plan, yearly", detail: "Jan 4, 2027 to Jan 3, 2028", amount: 1488 },
@@ -8,7 +9,6 @@ const lines = [
 ];
 const usd = (n: number) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-const DownloadIcon = () => <Svg size={14}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></Svg>;
 
 /** One invoice: who sent it and to whom, line items, tax and total, its status and the actions */
 export function InvoiceCard(props: CardProps) {
@@ -69,7 +69,7 @@ export function InvoiceCard(props: CardProps) {
       </Col>
 
       <Row sm flexWrap>
-        <Button secondary><DownloadIcon /> Download PDF</Button>
+        <Button secondary><Download size={14} /> Download PDF</Button>
         <Button ghost secondary>Send to accounts</Button>
       </Row>
     </Card>

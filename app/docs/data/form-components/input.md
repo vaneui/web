@@ -147,12 +147,7 @@ Without the `invalid` prop, an Input the user has left invalid takes the same da
 
 ```tsx demo
 <Col className="max-w-sm">
-  <Input aria-label="Search" placeholder="Search docs" startSection={
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-      <circle cx="11" cy="11" r="7"/>
-      <path d="M20 20l-3.5-3.5"/>
-    </svg>
-  }/>
+  <Input aria-label="Search" placeholder="Search docs" startSection={<Search/>}/>
   <Input aria-label="Website" startSection="https://" placeholder="vaneui.com"/>
   <Input aria-label="Weight" type="number" defaultValue="72" endSection="kg"/>
   <Input lg aria-label="Command" placeholder="Run a command" endSection={<Kbd>⌘K</Kbd>}/>

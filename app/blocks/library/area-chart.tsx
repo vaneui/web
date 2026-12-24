@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Badge, Card, Col, Row, SegmentedControl, SegmentedControlItem, Text, Title, type CardProps } from "@vaneui/ui";
 import { AreaChart } from "@vaneui/charts";
-import { UpIcon } from "./_shared";
+import { TrendingUp } from "lucide-react";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const CUSTOMERS = [940, 985, 1030, 1068, 1102, 1131, 1150, 1178, 1203, 1232, 1251, 1284];
@@ -23,7 +23,7 @@ export function AreaChartCard(props: CardProps) {
           <Text sm secondary>Active customers</Text>
           <Row sm>
             <Title tag="p" xl>{last.toLocaleString("en-US")}</Title>
-            <Badge success><UpIcon /> {change.toFixed(1)}%</Badge>
+            <Badge success><TrendingUp size={12} /> {change.toFixed(1)}%</Badge>
           </Row>
           <Text xs tertiary>Since {data[0].month} 1, 2026</Text>
         </Col>

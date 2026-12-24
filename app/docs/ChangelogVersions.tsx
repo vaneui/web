@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Col, Divider, Grid2, Row, SectionTitle, Text, Title } from '@vaneui/ui';
-import { ArrowRight } from 'react-feather';
+import { ArrowRight } from 'lucide-react';
 import { Eyebrow } from '../landing/frame';
 import { DocsTile } from './DocsTile';
 import type { ChangelogMinorLink } from '../../lib/docs/changelog';

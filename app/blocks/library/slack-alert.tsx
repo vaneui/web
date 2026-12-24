@@ -1,7 +1,7 @@
 import { Badge, Button, Card, Col, Row, Text, type CardProps } from "@vaneui/ui";
-import { ACCENT, Logo, Svg } from "./_shared";
+import { TrendingDown } from "lucide-react";
+import { ACCENT, Logo } from "./_shared";
 
-const DownIcon = () => <Svg size={12}><path d="m3 7 6 6 4-4 8 8M21 11v6h-6" /></Svg>;
 
 /** The last two weeks of MRR, in thousands, ending in the drop the alert reports */
 const DAYS = [101.2, 101.8, 102.4, 102.1, 103.0, 103.6, 103.9, 104.2, 104.0, 104.6, 104.9, 104.6, 98.1];
@@ -35,7 +35,7 @@ export function SlackAlert({ channel = "revenue-alerts", drop = "5", ...props }:
           <Card sm noGap>
             <Row justifyBetween>
               <Text sm fontSemibold tabularNums>$98,120</Text>
-              <Badge danger><DownIcon /> $6,480</Badge>
+              <Badge danger><TrendingDown size={12} /> $6,480</Badge>
             </Row>
             <Spark />
           </Card>

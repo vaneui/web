@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { Badge, Button, Card, Checkbox, Col, IconButton, Label, Progress, Row, Text, Title, type CardProps } from "@vaneui/ui";
-import { Svg } from "./_shared";
+import { ArrowRight, X } from "lucide-react";
 
-const DismissIcon = () => <Svg><path d="M6 6l12 12M18 6 6 18" /></Svg>;
-const ArrowIcon = () => <Svg size={14}><path d="M5 12h14M13 6l6 6-6 6" /></Svg>;
 
 const tasks = [
   { id: "stripe", title: "Connect Stripe", minutes: 2, action: "Connect Stripe", href: "/integrations/stripe",
@@ -42,7 +40,7 @@ export function SetupChecklist({ onDismiss, ...props }: { onDismiss?: () => void
             {done.length} of {tasks.length} done{minutesLeft > 0 ? `, about ${minutesLeft} minutes left` : ". You are all set."}
           </Text>
         </Col>
-        <IconButton ghost secondary aria-label="Dismiss the setup guide" onClick={dismiss}><DismissIcon /></IconButton>
+        <IconButton ghost secondary aria-label="Dismiss the setup guide" onClick={dismiss}><X size={16} /></IconButton>
       </Row>
       <Progress sm accent value={done.length} max={tasks.length} aria-label="Setup progress" />
 
@@ -68,7 +66,7 @@ export function SetupChecklist({ onDismiss, ...props }: { onDismiss?: () => void
                 {isNext && <Text sm secondary>{t.text}</Text>}
                 {isNext && (
                   <Row sm flexWrap>
-                    <Button href={t.href} filled whitespaceNormal>{t.action} <ArrowIcon /></Button>
+                    <Button href={t.href} filled whitespaceNormal>{t.action} <ArrowRight size={14} /></Button>
                     <Text xs tertiary>About {t.minutes} min</Text>
                   </Row>
                 )}

@@ -3,12 +3,13 @@ import {
   Avatar, AvatarGroup, Breadcrumb, BreadcrumbItem, Button, Card, Col, Divider, Grid4, IconButton, Menu, MenuItem, Row,
   SegmentedControl, SegmentedControlItem, Stack, Text, Title,
 } from "@vaneui/ui";
+import { Bell, Calendar, Download, MenuIcon, PanelLeft, Plus, SlidersHorizontal } from "lucide-react";
 import { AppSidebar, nav, workspace } from "./app-sidebar";
 import { CustomerTable } from "./customer-table";
 import { PlanBreakdownCard } from "./plan-breakdown";
 import { RevenueChartCard } from "./revenue-chart";
 import { StatSparkCard } from "./stat-spark";
-import { Svg, face } from "./_shared";
+import { face } from "./_shared";
 
 const kpis = [
   { label: "Recurring revenue", value: "$128,430", change: "3.0%", up: true, note: "vs last month", spark: [88, 94, 98, 105, 112, 118, 124.6, 128.4] },
@@ -24,12 +25,12 @@ export function RevenueDashboard({ current = "/dashboard" }: { current?: string 
       <Card tag="main" flex1 noPadding noGap minW0 className="m-2 ml-0 max-desktop:ml-2">
         <Row paddingX justifyBetween borderB className="h-14">
           <Row sm minW0>
-            <Menu trigger={<IconButton desktopShow ghost secondary aria-label="Open navigation"><Svg><path d="M4 6h16M4 12h16M4 18h16" /></Svg></IconButton>}>
+            <Menu trigger={<IconButton desktopShow ghost secondary aria-label="Open navigation"><MenuIcon size={16} /></IconButton>}>
               {[...nav, ...workspace].map((item) => (
                 <MenuItem key={item.href} href={item.href} aria-current={item.href === current ? "page" : undefined}>{item.label}</MenuItem>
               ))}
             </Menu>
-            <IconButton desktopHide ghost secondary aria-label="Collapse sidebar"><Svg><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" /></Svg></IconButton>
+            <IconButton desktopHide ghost secondary aria-label="Collapse sidebar"><PanelLeft size={16} /></IconButton>
             <Divider vertical mobileHide className="h-4" />
             <Breadcrumb mobileHide>
               <BreadcrumbItem href="/">Fieldnote</BreadcrumbItem>
@@ -44,7 +45,7 @@ export function RevenueDashboard({ current = "/dashboard" }: { current?: string 
               <Avatar src={face("kenji-sato")} name="Kenji Sato" />
             </AvatarGroup>
             <Button ghost secondary>Share</Button>
-            <IconButton ghost secondary aria-label="Notifications"><Svg><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" /></Svg></IconButton>
+            <IconButton ghost secondary aria-label="Notifications"><Bell size={16} /></IconButton>
           </Row>
         </Row>
 
@@ -55,8 +56,8 @@ export function RevenueDashboard({ current = "/dashboard" }: { current?: string 
               <Text secondary>Good morning, Ana. Here is how Fieldnote did over the last 12 months.</Text>
             </Col>
             <Row sm>
-              <Button secondary><Svg size={15}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></Svg> Export</Button>
-              <Button filled><Svg size={15}><path d="M12 5v14M5 12h14" /></Svg> New report</Button>
+              <Button secondary><Download size={15} /> Export</Button>
+              <Button filled><Plus size={15} /> New report</Button>
             </Row>
           </Row>
 
@@ -68,8 +69,8 @@ export function RevenueDashboard({ current = "/dashboard" }: { current?: string 
               <SegmentedControlItem value="24h">Day</SegmentedControlItem>
             </SegmentedControl>
             <Row sm flexWrap>
-              <Button secondary><Svg size={15}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></Svg> Dec 8, 2025 - Dec 8, 2026</Button>
-              <Button secondary><Svg size={15}><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" /><circle cx="15" cy="6" r="2" /><circle cx="9" cy="12" r="2" /><circle cx="17" cy="18" r="2" /></Svg> Filters</Button>
+              <Button secondary><Calendar size={15} /> Dec 8, 2025 - Dec 8, 2026</Button>
+              <Button secondary><SlidersHorizontal size={15} /> Filters</Button>
             </Row>
           </Row>
 

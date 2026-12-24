@@ -1,6 +1,5 @@
 import { Card, Col, Img, Row, Text, type CardProps } from "@vaneui/ui";
-
-const PlayIcon = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>;
+import { Play } from "lucide-react";
 
 const TOUR_ALT = "The Fieldnote revenue dashboard, the first screen of the product tour";
 
@@ -12,7 +11,7 @@ export function ProductTour(props: CardProps) {
         <Img src="/images/blocks/fieldnote-dashboard-light.webp" width={1920} height={1200} wFull sharp alt={TOUR_ALT} className="dark:hidden" />
         <Img src="/images/blocks/fieldnote-dashboard-dark.webp" width={1920} height={1200} wFull sharp alt={TOUR_ALT} hidden className="dark:block" />
         <Row absolute justifyCenter className="inset-0">
-          <Col primary filled pill shadow itemsCenter justifyCenter className="size-12"><PlayIcon /></Col>
+          <Col primary filled pill shadow itemsCenter justifyCenter className="size-12"><Play size={18} fill="currentColor" strokeWidth={0} /></Col>
         </Row>
       </Col>
       <Col xs noGap padding>

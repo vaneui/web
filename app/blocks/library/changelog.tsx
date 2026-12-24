@@ -1,7 +1,6 @@
 import { Badge, Button, Col, Container, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
-import { Svg } from "./_shared";
+import { Rss } from "lucide-react";
 
-const RssIcon = () => <Svg size={14}><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14M6 19h.01" /></Svg>;
 
 type Kind = "New" | "Improved" | "Fixed";
 const look: Record<Kind, { accent?: boolean; success?: boolean; secondary?: boolean }> = {
@@ -42,7 +41,7 @@ export function Changelog({ titleTag = "h2" }: { titleTag?: "h1" | "h2" }) {
               <SectionTitle tag={titleTag} xl>What changed in Fieldnote</SectionTitle>
               <Text lg secondary>New features and fixes, every other Wednesday.</Text>
             </Col>
-            <Button href="/changelog/rss.xml" secondary><RssIcon /> Subscribe</Button>
+            <Button href="/changelog/rss.xml" secondary><Rss size={14} /> Subscribe</Button>
           </Row>
 
           <Col noGap divided>

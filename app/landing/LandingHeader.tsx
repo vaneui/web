@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Row, Container, Button, IconButton, Text, Menu, MenuItem, NavLink } from '@vaneui/ui';
-import { Menu as MenuIcon } from 'react-feather';
+import { MenuIcon } from 'lucide-react';
 import { Logo } from '../components/Logo';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { DocsSearch } from '../components/search/DocsSearch';

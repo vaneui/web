@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Badge, Button, Card, Col, Container, Divider, Grid3, Progress, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
-import { Logo, UpIcon } from "./_shared";
+import { TrendingUp } from "lucide-react";
+import { Logo } from "./_shared";
 
 // A lettered mark in the source's own color, like the integration cards
 function Source({ letter, color, name, children }: { letter: string; color: string; name: string; children: ReactNode }) {
@@ -59,7 +60,7 @@ function EmailPanel() {
         <Text sm secondary>MRR</Text>
         <Row xs>
           <Text sm fontMedium>$482,310</Text>
-          <Text tag="span" xs success inlineFlex><UpIcon /></Text>
+          <Text tag="span" xs success inlineFlex><TrendingUp size={12} /></Text>
         </Row>
       </Row>
       <Row justifyBetween>

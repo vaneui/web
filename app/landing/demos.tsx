@@ -7,7 +7,7 @@ import {
   Table, Thead, Tbody, Tr, Th, Td, RadioGroup, Radio, Menu, MenuItem, Divider, Tooltip, Modal,
   ModalBody, ModalFooter, ModalCloseButton, Title, Text, NavLink, Img, Chip, ThemeProvider, type ThemeDefaults,
 } from '@vaneui/ui';
-import { AlertCircle, BarChart2, CheckCircle, Home, Settings, Users } from 'react-feather';
+import { ChartColumn, CircleCheck, CircleExclamationPoint, House, Settings, Users } from 'lucide-react';
 
 // A solid round close button, readable on top of the photo
 const CLOSE_ON_PHOTO: ThemeDefaults = { modal: { closeButton: { pill: true, primary: true, transparent: false, shadow: true } } };
@@ -114,8 +114,8 @@ export const GALLERY_TILES: { name: string; parts: { name: string; href: string 
     href: DOCS.alert,
     demo: (
       <Col>
-        <Alert polite success><CheckCircle/><Text>Your changes were saved.</Text></Alert>
-        <Alert polite danger><AlertCircle/><Text>The payment failed. Check your card.</Text></Alert>
+        <Alert polite success><CircleCheck/><Text>Your changes were saved.</Text></Alert>
+        <Alert polite danger><CircleExclamationPoint/><Text>The payment failed. Check your card.</Text></Alert>
         <OverlaysDemo/>
       </Col>
     ),
@@ -156,8 +156,8 @@ export const GALLERY_TILES: { name: string; parts: { name: string; href: string 
     href: DOCS.navLink,
     demo: (
       <Col noGap>
-        <NavLink active><Home aria-hidden="true"/> Overview</NavLink>
-        <NavLink><BarChart2 aria-hidden="true"/> Analytics <Badge info>New</Badge></NavLink>
+        <NavLink active><House aria-hidden="true"/> Overview</NavLink>
+        <NavLink><ChartColumn aria-hidden="true"/> Analytics <Badge info>New</Badge></NavLink>
         <NavLink><Users aria-hidden="true"/> Team</NavLink>
         <NavLink><Settings aria-hidden="true"/> Settings</NavLink>
       </Col>

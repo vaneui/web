@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Avatar, Badge, Button, Card, Checkbox, Col, Label, Progress, Row, Text, Title, type CardProps } from "@vaneui/ui";
-import { PlusIcon, face } from "./_shared";
+import { Plus } from "lucide-react";
+import { face } from "./_shared";
 
 type Task = { id: string; account: string; reason: string; tone: "danger" | "warning" | "info"; due: string; owner: [string, string]; done?: boolean };
 
@@ -25,7 +26,7 @@ export function OpenTasks(props: CardProps) {
           <Title tag="h2">Accounts to call this week</Title>
           <Text sm secondary aria-live="polite" tabularNums>{done} of {tasks.length} done</Text>
         </Col>
-        <Button secondary><PlusIcon /> Add</Button>
+        <Button secondary><Plus size={14} /> Add</Button>
       </Row>
       <Progress xs success value={(done / tasks.length) * 100} aria-label="Calls done this week" />
 

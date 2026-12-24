@@ -1,7 +1,8 @@
 import {
   Avatar, Button, Col, Divider, IconButton, Input, Kbd, Menu, MenuItem, MenuLabel, NavLink, Row, Text,
 } from "@vaneui/ui";
-import { Logo, Svg, face } from "./_shared";
+import { Bell, ChevronsUpDown, Search } from "lucide-react";
+import { Logo, face } from "./_shared";
 
 export const appTabs = [
   { href: "/", label: "Overview" },
@@ -25,7 +26,7 @@ export function AppHeader({ current = "/reports" }: { current?: string }) {
           <Menu trigger={
             <Button ghost secondary className="min-w-0">
               <span className="vane-text-run truncate">Growth team</span>
-              <Svg size={14}><path d="m8 9 4-4 4 4M8 15l4 4 4-4" /></Svg>
+              <ChevronsUpDown size={14} />
             </Button>
           }>
             <MenuLabel>Workspaces</MenuLabel>
@@ -37,9 +38,9 @@ export function AppHeader({ current = "/reports" }: { current?: string }) {
           </Menu>
         </Row>
         <Row sm>
-          <Input aria-label="Search" placeholder="Search reports" tabletHide startSection={<Svg size={14}><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></Svg>} endSection={<Kbd xs>⌘K</Kbd>} className="w-64" />
-          <IconButton tabletShow ghost secondary aria-label="Search"><Svg><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></Svg></IconButton>
-          <IconButton ghost secondary aria-label="Notifications, 3 unread"><Svg><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" /></Svg></IconButton>
+          <Input aria-label="Search" placeholder="Search reports" tabletHide startSection={<Search size={14} />} endSection={<Kbd xs>⌘K</Kbd>} className="w-64" />
+          <IconButton tabletShow ghost secondary aria-label="Search"><Search size={16} /></IconButton>
+          <IconButton ghost secondary aria-label="Notifications, 3 unread"><Bell size={16} /></IconButton>
           <Menu trigger={<Button ghost secondary aria-label="Ana Diaz, account"><Avatar xs src={face("ana-diaz")} name="Ana Diaz" alt="" /><Text tag="span" inheritSize mobileHide>Ana</Text></Button>}>
             <MenuLabel>ana@fieldnote.app</MenuLabel>
             <MenuItem href="/account">Account</MenuItem>

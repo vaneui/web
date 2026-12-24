@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Button, Checkbox, Col, Field, Grid2, Label, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Progress, Row,
   SegmentedControl, SegmentedControlItem, Text, Title } from "@vaneui/ui";
-import { Svg } from "./_shared";
+import { Check, Download } from "lucide-react";
 
 const columns = ["Customer", "Plan", "MRR", "Status", "Started", "Renews", "Owner", "Country"];
 const formats = { csv: "CSV", xlsx: "Excel", json: "JSON" };
@@ -70,7 +70,7 @@ export function ExportDataDialog({ open, onClose }: { open: boolean; onClose: ()
         <ModalBody>
           <Row itemsStart>
             <Col success={done} secondary={!done} pill itemsCenter justifyCenter noShrink className="size-10">
-              {done ? <Svg><path d="M20 6 9 17l-5-5" /></Svg> : <Svg><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></Svg>}
+              {done ? <Check size={16} /> : <Download size={16} />}
             </Col>
             <Col xs noGap flex1 minW0>
               <Text fontMedium truncate>{file}</Text>

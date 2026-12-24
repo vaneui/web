@@ -1,5 +1,6 @@
 import { Avatar, Badge, Button, Card, Col, Container, IconButton, Row, Section, SectionTitle, Text } from "@vaneui/ui";
-import { PlusIcon, face } from "./_shared";
+import { Plus } from "lucide-react";
+import { face } from "./_shared";
 
 type Deal = { account: string; mrr: string; due: string; owner: [string, string]; risk?: "High" | "Medium"; note?: string };
 type Stage = { name: string; tone: "secondary" | "info" | "accent" | "success"; deals: Deal[] };
@@ -62,7 +63,7 @@ export function KanbanBoard() {
               <SectionTitle>Renewals this quarter</SectionTitle>
               <Text secondary>9 accounts worth $44,340 a month renew before March.</Text>
             </Col>
-            <Button filled noShrink><PlusIcon /> Add renewal</Button>
+            <Button filled noShrink><Plus size={14} /> Add renewal</Button>
           </Row>
 
           {/* Columns share the width down to 15rem each; below that the board scrolls sideways */}
@@ -74,7 +75,7 @@ export function KanbanBoard() {
                     <Badge dot success={s.tone === "success"} info={s.tone === "info"} accent={s.tone === "accent"}>{s.name}</Badge>
                     <Text sm secondary tabularNums>{s.deals.length}</Text>
                   </Row>
-                  <IconButton xs ghost secondary aria-label={`Add to ${s.name}`}><PlusIcon /></IconButton>
+                  <IconButton xs ghost secondary aria-label={`Add to ${s.name}`}><Plus size={14} /></IconButton>
                 </Row>
                 <Col tag="ul" sm>
                   {s.deals.map((d) => <DealCard key={d.account} deal={d} />)}

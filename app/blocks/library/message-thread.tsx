@@ -1,8 +1,8 @@
 import { Avatar, Badge, Card, Col, Divider, Row, Stack, Text } from "@vaneui/ui";
+import { File } from "lucide-react";
 import { ReplyBox } from "./reply-box";
-import { Svg, face } from "./_shared";
+import { face } from "./_shared";
 
-const FileIcon = () => <Svg><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5" /></Svg>;
 
 type Message =
   | { kind: "customer" | "team"; who: string; avatar: string; time: string; text: string; file?: string }
@@ -22,7 +22,7 @@ function Attachment({ file }: { file: string }) {
   return (
     <Card sm noShrink wFit href={`/files/${name}`}>
       <Row sm>
-        <Text tag="span" inheritSize danger><FileIcon /></Text>
+        <Text tag="span" inheritSize danger><File size={16} /></Text>
         <Col noGap>
           <Text sm fontMedium primary>{name}</Text>
           <Text xs tertiary>{size}</Text>

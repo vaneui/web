@@ -192,14 +192,14 @@ Display images with VaneUI styling using the [Img](/docs/layout-components/img) 
 
 ## Icons
 
-Wrap any SVG with the [Icon](/docs/basic-components/icon) component to inherit the parent's font color and scale with the size system. The icons in these examples (`Star`, `AlertCircle`, `Heart`, `Check`) are SVG components from the `react-feather` package:
+Wrap any SVG with the [Icon](/docs/basic-components/icon) component to inherit the parent's font color and scale with the size system. The icons in these examples (`Star`, `CircleExclamationPoint`, `Heart`, `Check`) are SVG components from the `lucide-react` package. Where VaneUI has a component of the same name, use the icon by its suffixed name: `MenuIcon` next to `Menu`, `LinkIcon` next to `Link`.
 
 ```tsx demo
 <Row>
   <Icon sm><Star /></Icon>
   <Icon><Star /></Icon>
   <Icon lg success><Star /></Icon>
-  <Text danger><Icon><AlertCircle /></Icon> Inline with text</Text>
+  <Text danger><Icon><CircleExclamationPoint /></Icon> Inline with text</Text>
 </Row>
 ```
 
@@ -211,7 +211,7 @@ By default `Icon` renders as a bare glyph that inherits color from its parent. A
 <Row>
   <Icon padding pill primary filled><Heart /></Icon>
   <Icon padding pill success border><Check /></Icon>
-  <Icon padding danger filled insetRing><AlertCircle /></Icon>
+  <Icon padding danger filled insetRing><CircleExclamationPoint /></Icon>
 </Row>
 ```
 

@@ -1,7 +1,6 @@
 import { Button, Card, Col, Progress, Row, Text, Title, type CardProps } from "@vaneui/ui";
-import { Svg } from "./_shared";
+import { GaugeIcon } from "lucide-react";
 
-const GaugeIcon = () => <Svg size={20}><path d="M4 18a8 8 0 1 1 16 0" /><path d="m12 18 4-5" /></Svg>;
 
 /** A plan limit about to run out: how much is used, when it runs out at this pace, and the upgrade */
 export function UsageLimit({ used = 460200, limit = 500000, ...props }: { used?: number; limit?: number } & CardProps) {
@@ -10,7 +9,7 @@ export function UsageLimit({ used = 460200, limit = 500000, ...props }: { used?:
   return (
     <Card lg warning {...props}>
       <Row itemsStart>
-        <Col warning filled rounded itemsCenter justifyCenter noShrink className="size-10"><GaugeIcon /></Col>
+        <Col warning filled rounded itemsCenter justifyCenter noShrink className="size-10"><GaugeIcon size={20} /></Col>
         <Col xs>
           <Title tag="h2" primary>You have used {pct}% of your plan</Title>
           <Text sm primary>

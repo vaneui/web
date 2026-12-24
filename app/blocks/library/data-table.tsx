@@ -1,23 +1,13 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import {
   Avatar, Badge, Button, Card, Checkbox, Col, IconButton, Input, Menu, MenuItem, NavLink, Progress, Row, Stack, Table, Tbody,
   Td, Text, Th, Thead, Title, Tr,
 } from "@vaneui/ui";
+import { ChevronsUpDown, Columns3, Download, Ellipsis, ListFilter, Plus, Search, User } from "lucide-react";
 
 // Illustrated avatars (CC0). Without the files, Avatar shows the initials.
 const face = (file: string) => `/images/avatars/${file}.svg`;
 
-function Svg({ size = 16, children }: { size?: number; children: ReactNode }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {children}
-    </svg>
-  );
-}
-
-const SearchIcon = () => <Svg size={14}><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></Svg>;
-const MoreIcon = () => <Svg size={14}><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></Svg>;
-const SortIcon = () => <Svg size={12}><path d="m7 15 5 5 5-5M7 9l5-5 5 5" /></Svg>;
 
 type Status = "Active" | "Trial" | "Past due" | "Canceled";
 const rows: { id: string; company: string; domain: string; contact: string; avatar?: string; plan: string; status: Status; mrr: string; seats: [number, number]; health: number; renews: string; owner: string }[] = [
@@ -69,8 +59,8 @@ export function Subscriptions() {
             <Text secondary>Every paying account, its plan and how healthy it is.</Text>
           </Col>
           <Row sm>
-            <Button secondary><Svg size={15}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></Svg> Export</Button>
-            <Button filled><Svg size={15}><path d="M12 5v14M5 12h14" /></Svg> Add customer</Button>
+            <Button secondary><Download size={15} /> Export</Button>
+            <Button filled><Plus size={15} /> Add customer</Button>
           </Row>
         </Row>
 
@@ -92,12 +82,12 @@ export function Subscriptions() {
                 <Button secondary mobileHide>Send reminder</Button>
               </Row>
             ) : (
-              <Input aria-label="Search subscriptions" placeholder="Search company, contact or domain" startSection={<SearchIcon />} mobileWFull className="w-80" />
+              <Input aria-label="Search subscriptions" placeholder="Search company, contact or domain" startSection={<Search size={14} />} mobileWFull className="w-80" />
             )}
             <Row sm>
-              <Button secondary><Svg size={15}><path d="M4 6h16M7 12h10M10 18h4" /></Svg> Plan</Button>
-              <Button secondary mobileHide><Svg size={15}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></Svg> Owner</Button>
-              <IconButton secondary aria-label="Choose columns"><Svg size={15}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16M15 4v16" /></Svg></IconButton>
+              <Button secondary><ListFilter size={15} /> Plan</Button>
+              <Button secondary mobileHide><User size={15} /> Owner</Button>
+              <IconButton secondary aria-label="Choose columns"><Columns3 size={15} /></IconButton>
             </Row>
           </Row>
 
@@ -112,7 +102,7 @@ export function Subscriptions() {
                   <Th secondary>Customer</Th>
                   <Th secondary>Plan</Th>
                   <Th secondary>Status</Th>
-                  <Th secondary textRight aria-sort="descending"><Row xs justifyEnd>MRR <SortIcon /></Row></Th>
+                  <Th secondary textRight aria-sort="descending"><Row xs justifyEnd>MRR <ChevronsUpDown size={12} /></Row></Th>
                   <Th secondary>Seats</Th>
                   <Th secondary>Health</Th>
                   <Th secondary>Renews</Th>
@@ -141,7 +131,7 @@ export function Subscriptions() {
                     <Td><Text sm secondary whitespaceNowrap>{r.renews}</Text></Td>
                     <Td><Text sm primary whitespaceNowrap>{r.owner}</Text></Td>
                     <Td>
-                      <Menu trigger={<IconButton xs ghost secondary aria-label={`Actions for ${r.company}`}><MoreIcon /></IconButton>}>
+                      <Menu trigger={<IconButton xs ghost secondary aria-label={`Actions for ${r.company}`}><Ellipsis size={14} /></IconButton>}>
                         <MenuItem href={`/customers/${r.id}`}>Open customer</MenuItem>
                         <MenuItem>Change plan</MenuItem>
                         <MenuItem>Email {r.contact.split(" ")[0]}</MenuItem>

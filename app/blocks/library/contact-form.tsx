@@ -1,8 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import { Button, Card, Col, Field, Grid2, Link, Row, Text, Title, type CardProps } from "@vaneui/ui";
-import { Svg } from "./_shared";
+import { Send } from "lucide-react";
 
-const SentIcon = () => <Svg size={20}><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z" /></Svg>;
 
 /** A sales form: name, work email, company, revenue band and a message. Sending it shows a thank-you in its place. */
 export function ContactForm(props: CardProps) {
@@ -12,7 +11,7 @@ export function ContactForm(props: CardProps) {
     return (
       <Card lg itemsCenter justifyCenter {...props}>
         <Col itemsCenter textCenter className="max-w-sm">
-          <Col success pill itemsCenter justifyCenter noShrink className="size-12"><SentIcon /></Col>
+          <Col success pill itemsCenter justifyCenter noShrink className="size-12"><Send size={20} /></Col>
           <Col xs noGap itemsCenter role="status">
             <Title tag="h2" lg>Thanks, we have it</Title>
             <Text secondary>Sofia from our sales team will write to {sentTo} within one working day.</Text>

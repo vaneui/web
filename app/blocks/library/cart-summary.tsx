@@ -1,5 +1,6 @@
 import { Button, Card, Col, Divider, Input, Row, Text, Title, type CardProps } from "@vaneui/ui";
-import { LockIcon, money } from "./_store";
+import { Lock } from "lucide-react";
+import { money } from "./_store";
 
 /** The cart's totals, a discount code and the button to check out; VAT is included in the prices */
 export function CartSummary({ subtotal = 138, shipping = 9, ...props }: { subtotal?: number; shipping?: number } & CardProps) {
@@ -24,7 +25,7 @@ export function CartSummary({ subtotal = 138, shipping = 9, ...props }: { subtot
       </Row>
       <Button href="/checkout" filled md wFull>Check out</Button>
       <Row xs justifyCenter>
-        <Text tag="span" xs tertiary><LockIcon /></Text>
+        <Text tag="span" xs tertiary><Lock size={14} /></Text>
         <Text xs tertiary>Secure checkout. Free returns within 30 days.</Text>
       </Row>
     </Card>

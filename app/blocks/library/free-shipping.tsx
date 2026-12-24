@@ -1,5 +1,6 @@
 import { Card, Progress, Row, Text, type CardProps } from "@vaneui/ui";
-import { TruckIcon, money } from "./_store";
+import { Truck } from "lucide-react";
+import { money } from "./_store";
 
 /** Orders from this amount ship free */
 export const FREE_SHIPPING = 150;
@@ -10,7 +11,7 @@ export function FreeShipping({ subtotal = 138, ...props }: { subtotal?: number }
   return (
     <Card sm {...props}>
       <Row sm>
-        <Text tag="span" secondary><TruckIcon /></Text>
+        <Text tag="span" secondary><Truck size={16} /></Text>
         <Text sm aria-live="polite">
           {left > 0
             ? <>Add <Text tag="span" sm fontSemibold tabularNums>{money(left)}</Text> more for free shipping.</>

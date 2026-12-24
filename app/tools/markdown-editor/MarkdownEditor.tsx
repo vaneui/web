@@ -2,8 +2,8 @@
 
 import React, { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
-  Bold, Code as CodeIcon, Download, Hash, Italic, Link as LinkIcon, List as ListIcon, MessageSquare, Table as TableIcon,
-} from 'react-feather';
+  CodeIcon, Download, Hash, Italic, LetterB, LinkIcon, ListIcon, MessageSquare, TableIcon,
+} from 'lucide-react';
 import { Md, strictSanitizePolicy } from '@vaneui/md';
 import { parseYamlFrontmatter } from '@vaneui/md/yaml';
 import { defaultRegistry } from '@vaneui/md/registry';
@@ -74,7 +74,7 @@ const insertBlock = (block: string) => ({ value, start }: Selection): Selection 
 const TABLE = '| Column | Column |\n|:--|:--|\n| Cell | Cell |';
 
 const ACTIONS = [
-  { label: 'Bold', key: 'b', icon: Bold, run: wrap('**', '**', 'bold text') },
+  { label: 'Bold', key: 'b', icon: LetterB, run: wrap('**', '**', 'bold text') },
   { label: 'Italic', key: 'i', icon: Italic, run: wrap('*', '*', 'italic text') },
   { label: 'Inline code', icon: CodeIcon, run: wrap('`', '`', 'code') },
   { label: 'Link', key: 'k', icon: LinkIcon, run: wrap('[', '](https://)', 'link text') },

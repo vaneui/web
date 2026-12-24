@@ -1,7 +1,8 @@
 import {
   Avatar, Badge, Col, IconButton, Input, NavLink, Row, SegmentedControl, SegmentedControlItem, Text, Title, type ColProps,
 } from "@vaneui/ui";
-import { ACCENT, Svg, face } from "./_shared";
+import { PenLine, Search } from "lucide-react";
+import { ACCENT, face } from "./_shared";
 
 export const conversations = [
   { id: "m1", name: "Maya Okafor", avatar: "maya-okafor", company: "Halcyon Labs", subject: "Board pack shows last month's churn", preview: "Perfect, thank you! Can we make it refresh on its own before each board meeting?", time: "9:40", tag: "Bug", unread: true },
@@ -22,14 +23,14 @@ export function ConversationList({ selectedId, ...props }: { selectedId?: string
             <Title tag="h1">Support</Title>
             <Badge accent>12 open</Badge>
           </Row>
-          <IconButton ghost secondary aria-label="New conversation"><Svg><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></Svg></IconButton>
+          <IconButton ghost secondary aria-label="New conversation"><PenLine size={16} /></IconButton>
         </Row>
         <SegmentedControl aria-label="Show" defaultValue="open" wFull>
           <SegmentedControlItem value="open">Open</SegmentedControlItem>
           <SegmentedControlItem value="mine">Mine</SegmentedControlItem>
           <SegmentedControlItem value="closed">Closed</SegmentedControlItem>
         </SegmentedControl>
-        <Input type="search" aria-label="Search conversations" placeholder="Search conversations" startSection={<Svg size={14}><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></Svg>} />
+        <Input type="search" aria-label="Search conversations" placeholder="Search conversations" startSection={<Search size={14} />} />
       </Col>
       <Col noGap divided overflowYAuto>
         {conversations.map((c) => (
