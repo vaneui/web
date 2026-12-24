@@ -18686,7 +18686,7 @@ Set by `data-variant` + `data-appearance` attribute combinations:
 ```
 
 ### Icon sizing: decoupled from font size
-Components that render icons (`Button`, `IconButton`, `Icon`, `Badge`, `Chip`, `Menu`, `NavLink`, `Link`, `ListItem`) size icons via `--icon-size`, not `--fs`. For most components this is `var(--fs)` (the element's own font-size), but `Icon` sets it independently per size as `calc(var(--spacing) * N)`. An `<Icon md>` is 5 × `--spacing` (20px) regardless of any inherited font-size:
+Components that render icons (`Button`, `IconButton`, `Icon`, `Badge`, `Chip`, `Menu`, `NavLink`, `Link`, `ListItem`) size icons via `--icon-size`, not `--fs`. For most components this is `var(--fs)` (the element's own font-size). `Icon` sets it per size as `calc(var(--spacing) * N)`, and `Button`, `IconButton`, `NavLink`, `MenuItem` and `MenuLabel` give their icons a Button's sizes (14, 16, 16, 16 and 20px from `xs` to `xl`) whatever their text size. An `<Icon md>` is 5 × `--spacing` (20px) regardless of any inherited font-size:
 
 ```css
 .vane-icon[data-size="md"] { --icon-size: calc(var(--spacing) * 5); }
@@ -19825,7 +19825,7 @@ To apply the generated blue ramp, write the light steps on `:root` and the pairs
 }
 ```
 
-In the dark pairs the tint tokens rise from 27% (rest) to 32% (hover) and 34% (pressed), so the pressed step goes on in the same direction as the hover step. These tokens, and the filled hover and pressed tokens, set the hue and the direction of a component's steps, not the colors it paints. Under the pointer a component moves its resting color 0.045 lightness in light and 0.08 in dark, and 0.08 and 0.14 when pressed. Where a step would take its text under 4.5:1, the text moves away from it just enough. So the hover and pressed rows of a ramp need the right hue and direction, not a contrast check of their own. With this ramp, accent text measures 6.52:1 on white and 7.61:1 on VaneUI's neutral-950 dark page, and white text measures 4.84:1 on the light fill and 6.52:1 on the dark one. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
+In the dark pairs the tint tokens rise from 27% (rest) to 32% (hover) and 34% (pressed), so the pressed step goes on in the same direction as the hover step. These tokens, and the filled hover and pressed tokens, set the hue and the direction of a component's steps, not the colors it paints. Under the pointer a component moves its resting color 0.045 lightness in light and 0.08 in dark, and 0.08 and 0.14 when pressed. Where a step would take its text under 4.5:1, the text moves away from it just enough. So in a browser with relative colors the hover and pressed rows of a ramp need only the right hue and direction. A browser without relative colors paints the hover and pressed tokens as written and leaves the text as it is, so check those rows against their text at 4.5:1 as well. With this ramp, accent text measures 6.52:1 on white and 7.61:1 on VaneUI's neutral-950 dark page, and white text measures 4.84:1 on the light fill and 6.52:1 on the dark one. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
 
 ## Convert a hex brand color to OKLCH
 
