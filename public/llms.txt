@@ -34,7 +34,8 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 ## Foundations
 
 - [Design Principles](https://vaneui.com/docs/foundations/principles.md): Eight rules VaneUI components follow and your screens should too: one focal point, hierarchy by weight, color for meaning, size props and flat surfaces.
-- [Color](https://vaneui.com/docs/foundations/color.md): The VaneUI color system: neutral grays, one accent for state, status colors with a word, contrast in light and dark, and the tokens behind each role.
+- [Color](https://vaneui.com/docs/foundations/color.md): How to use color in VaneUI: what each appearance means, outline, filled and ghost, status with a word, one accent, dark mode and brand colors.
+- [Color Tokens](https://vaneui.com/docs/foundations/color-tokens.md): The VaneUI color tokens in code: the CSS variables behind each role, role tokens for your own elements, seeds, light and dark pairs and contrast.
 - [Typography](https://vaneui.com/docs/foundations/typography.md): The VaneUI type scale: text and heading sizes by component, three weights, line heights, heading order, numbers in columns and long text in narrow boxes.
 - [Spacing and Layout](https://vaneui.com/docs/foundations/spacing-and-layout.md): The VaneUI spacing scale: size props that set padding and gap together, gaps inside Cards, desktop-first breakpoints, grids and density.
 - [Shape](https://vaneui.com/docs/foundations/shape.md): Border radius in VaneUI: squircle by default, pill for status and people, sharp for page structure, radius that scales with size, and nested corners.
