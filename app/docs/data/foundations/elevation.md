@@ -173,4 +173,4 @@ Retune shadows by overriding `--shadow-alpha` and `--shadow-alpha-soft` (they ap
 - [Theme defaults](/docs/customization/theme-defaults) for `shadow` and `noShadow` per component.
 - [Dark mode](/docs/customization/dark-mode) for `--color-bg-raised` and the deeper dark alphas.
 
-Related: [Modal](/docs/overlay-components/modal) and [Popup](/docs/overlay-components/popup) for the floating components, [color](/docs/foundations/color) for the surface palette, and [shape](/docs/foundations/shape) for the corners that go with each layer.
+Related: [Modal](/docs/overlay-components/modal) and [Popup](/docs/overlay-components/popup) for the floating components, [color tokens](/docs/foundations/color-tokens#role-tokens-for-your-own-elements) for the surface palette, and [shape](/docs/foundations/shape) for the corners that go with each layer.

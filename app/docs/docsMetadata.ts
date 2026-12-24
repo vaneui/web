@@ -105,8 +105,15 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         slug: 'color',
         name: 'Color',
         seoTitle: 'Color System: Grays, Accent and Status Colors | VaneUI',
-        description: 'The VaneUI color system: neutral grays, one accent for state, status colors with a word, contrast in light and dark, and the tokens behind each role.',
+        description: 'How to use color in VaneUI: what each appearance means, outline, filled and ghost, status with a word, one accent, dark mode and brand colors.',
         mdPath: 'color.md',
+      },
+      {
+        slug: 'color-tokens',
+        name: 'Color Tokens',
+        seoTitle: 'Color Tokens and CSS Variables for React UI | VaneUI',
+        description: 'The VaneUI color tokens in code: the CSS variables behind each role, role tokens for your own elements, seeds, light and dark pairs and contrast.',
+        mdPath: 'color-tokens.md',
       },
       {
         slug: 'typography',

@@ -225,7 +225,7 @@ The canonical full-bleed page band: a Section owns the outer padding and backgro
 
 **Do:** alternate plain bands with a `secondary filled` band to break up a long page.
 
-**Don't:** color bands with `success`, `danger` or another status appearance for variety, because a status color tells the reader something happened ([Color](/docs/foundations/color#status-needs-a-word-or-an-icon)).
+**Don't:** color bands with `success`, `danger` or another status appearance for variety, because a status color tells the reader something happened ([Color](/docs/foundations/color#pick-an-appearance-for-what-it-means)).
 
 **Do:** change a band's padding with a size prop (`<Section lg>`), which keeps the steps for tablet and phone.
 
