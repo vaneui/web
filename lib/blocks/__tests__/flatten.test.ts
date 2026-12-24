@@ -7,6 +7,7 @@ import { mkdtempSync, writeFileSync, readFileSync, existsSync, readdirSync } fro
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import { directParts, flattenBlock } from '../flatten';
+import { SITE_URL } from '../../seo/structuredData';
 import { BLOCKS, BLOCK_KIND_SLUGS, usedIn } from '../../../app/blocks/blocks';
 
 function library(files: Record<string, string>): string {
@@ -171,6 +172,41 @@ test('two parts that declare the same name fail with both files named', () => {
     'page.tsx': `import { A } from "./a";\nimport { B } from "./b";\nexport function Page() { return <><A /><B /></>; }\n`,
   });
   assert.throws(() => flattenBlock(join(dir, 'page.tsx')), /"data" is declared in both a\.tsx and b\.tsx/);
+});
+
+test('a picture of this site has its full address in the copy, and nothing else that holds /images/ changes', () => {
+  const dir = library({
+    '_shared.tsx': `export const face = (name: string) => \`/images/avatars/\${name}.svg\`;\n`,
+    'card.tsx': `import { Avatar, Card, Img, Text } from "@vaneui/ui";
+import { face } from "./_shared";
+
+const post = { cover: "/images/blog/cohorts.svg", badge: \`/images/blog/new.svg\` };
+const cdn = "https://cdn.example.com";
+const others = ["https://cdn.example.com/images/a.png", "/assets/images/b.png", \`\${cdn}/images/c.png\`, "${SITE_URL}/images/d.png"];
+
+export function MyCard() {
+  return (
+    <Card style={{ backgroundImage: "url(/images/blog/paper.webp)" }}>
+      <Img src="/images/blog/hero.webp" alt="" />
+      <Avatar src={face("ana")} name="Ana" />
+      {[post.cover, post.badge, ...others].map((src) => <Img key={src} src={src} alt="" />)}
+      <Text>Put your own pictures in /images/ first</Text>
+    </Card>
+  );
+}
+`,
+  });
+  const out = flattenBlock(join(dir, 'card.tsx'));
+  for (const full of [
+    `face = (name: string) => \`${SITE_URL}/images/avatars/\${name}.svg\``,
+    `cover: "${SITE_URL}/images/blog/cohorts.svg"`,
+    `badge: \`${SITE_URL}/images/blog/new.svg\``,
+    `"url(${SITE_URL}/images/blog/paper.webp)"`,
+    `<Img src="${SITE_URL}/images/blog/hero.webp" alt="" />`,
+    // As they were
+    `["https://cdn.example.com/images/a.png", "/assets/images/b.png", \`\${cdn}/images/c.png\`, "${SITE_URL}/images/d.png"]`,
+    '<Text>Put your own pictures in /images/ first</Text>',
+  ]) assert.ok(out.includes(full), `the copy has no ${full}\n\n${out}`);
 });
 
 const ROOT = resolve(__dirname, '../../..');
