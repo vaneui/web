@@ -69,7 +69,7 @@ export function WorkspaceSidebar({ current = "/inbox", menuButton = true }: { cu
         </Col>
         <Col sm itemsCenter>
           <IconButton ghost secondary aria-label="Help"><CircleQuestionMark size={16} /></IconButton>
-          <Avatar sm src={face("ana-diaz")} name="Ana Diaz" />
+          <Avatar sm src={face("Ana Diaz")} name="Ana Diaz" />
         </Col>
       </Col>
 

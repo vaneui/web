@@ -2,9 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Avatar, Badge, Breadcrumb, BreadcrumbItem, Button, Card, Checkbox, Col, Container, Field, Grid2, IconButton, Input, Label,
   PageTitle, Row, Section, SegmentedControl, SegmentedControlItem, Select, Text, Title } from "@vaneui/ui";
 import { Check, X } from "lucide-react";
-
-const face = (file: string) => `/images/avatars/${file}.svg`;
-
+import { face } from "./_shared";
 
 /** One part of the form: its title and a line about it beside a card with the fields */
 function FormSection({ id, title, text, children }: { id: string; title: string; text: string; children: ReactNode }) {
@@ -27,9 +25,9 @@ const metrics = [
 ];
 
 const initialPeople = [
-  { file: "kenji-sato", name: "Kenji Sato", email: "kenji@fieldnote.app", role: "edit" },
-  { file: "sofia-rossi", name: "Sofia Rossi", email: "sofia@fieldnote.app", role: "view" },
-  { file: "omar-haddad", name: "Omar Haddad", email: "omar@fieldnote.app", role: "view" },
+  { name: "Kenji Sato", email: "kenji@fieldnote.app", role: "edit" },
+  { name: "Sofia Rossi", email: "sofia@fieldnote.app", role: "view" },
+  { name: "Omar Haddad", email: "omar@fieldnote.app", role: "view" },
 ];
 
 export function FormSections() {
@@ -115,7 +113,7 @@ export function FormSections() {
             <Col tag="ul" noGap aria-label="People who get the report">
               {people.map((p) => (
                 <Row key={p.email} tag="li" paddingY borderT>
-                  <Avatar sm src={face(p.file)} name={p.name} alt="" />
+                  <Avatar sm src={face(p.name)} name={p.name} alt="" />
                   <Col noGap flex1 minW0>
                     <Text sm fontMedium truncate>{p.name}</Text>
                     <Text xs secondary truncate>{p.email}</Text>

@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import { Avatar, AvatarGroup, Badge, Card, Col, Container, Grid3, Progress, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
 import { CreditCard, Database, MessageSquare, Sheet, Users, Webhook } from "lucide-react";
+import { face } from "./_shared";
 
 // One accent hue for every picture: the library's accent fill, or your --seed-accent.
 const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
 const tint = (pct: number) => `color-mix(in oklab, ${ACCENT} ${pct}%, transparent)`;
-const face = (file: string) => `/images/avatars/${file}.svg`;
 
 /** MRR movements for the month: new and expansion add, contraction and churn take away */
 function Waterfall() {
@@ -41,9 +41,9 @@ function Waterfall() {
 }
 
 const alerts = [
-  { company: "Brightwave", person: "jonas-lindqvist", owner: "Jonas Lindqvist", text: "Seats used down 41%", badge: <Badge danger dot>High risk</Badge> },
-  { company: "Kettle & Co", person: "ravi-menon", owner: "Ravi Menon", text: "Card declined twice", badge: <Badge warning dot>Payment</Badge> },
-  { company: "Lumen Studio", person: "hannah-weiss", owner: "Hannah Weiss", text: "No logins in 21 days", badge: <Badge warning dot>Watch</Badge> },
+  { company: "Brightwave", owner: "Jonas Lindqvist", text: "Seats used down 41%", badge: <Badge danger dot>High risk</Badge> },
+  { company: "Kettle & Co", owner: "Ravi Menon", text: "Card declined twice", badge: <Badge warning dot>Payment</Badge> },
+  { company: "Lumen Studio", owner: "Hannah Weiss", text: "No logins in 21 days", badge: <Badge warning dot>Watch</Badge> },
 ];
 
 /** Share of each month's new customers still paying, month by month */
@@ -96,12 +96,7 @@ function Forecast() {
   );
 }
 
-const readers = [
-  { file: "ana-diaz", name: "Ana Diaz" },
-  { file: "maya-okafor", name: "Maya Okafor" },
-  { file: "kenji-sato", name: "Kenji Sato" },
-  { file: "lucia-fernandez", name: "Lucía Fernández" },
-];
+const readers = ["Ana Diaz", "Maya Okafor", "Kenji Sato", "Lucía Fernández"];
 
 const sources = [
   { name: "Billing", icon: CreditCard },
@@ -150,7 +145,7 @@ export function FeaturesBento() {
               <Col noGap divided>
                 {alerts.map((a) => (
                   <Row key={a.company} sm paddingY>
-                    <Avatar sm src={face(a.person)} name={a.owner} />
+                    <Avatar sm src={face(a.owner)} name={a.owner} />
                     <Col noGap flex1 minW0>
                       <Text sm fontMedium truncate>{a.company}</Text>
                       <Text xs secondary truncate>{a.text}</Text>
@@ -209,11 +204,11 @@ export function FeaturesBento() {
                     <Text xs secondary>12 charts · shared with 6 people</Text>
                   </Col>
                   <AvatarGroup sm aria-label="Shared with">
-                    {readers.map((r) => <Avatar key={r.file} src={face(r.file)} name={r.name} />)}
+                    {readers.map((name) => <Avatar key={name} src={face(name)} name={name} />)}
                   </AvatarGroup>
                 </Row>
                 <Row sm itemsStart>
-                  <Avatar xs src={face("kenji-sato")} name="Kenji Sato" />
+                  <Avatar xs src={face("Kenji Sato")} name="Kenji Sato" />
                   <Text sm secondary>
                     <Text tag="span" sm fontMedium>Kenji:</Text> Net retention is up 3 points. Is that the Enterprise price change?
                   </Text>

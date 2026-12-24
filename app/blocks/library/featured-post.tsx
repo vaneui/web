@@ -8,7 +8,6 @@ export const featured: Post = {
   title: "Why net retention beats new revenue in a slow year",
   excerpt: "We looked at 2,400 subscription companies through 2026. The ones that grew did it with the customers they already had, and the signs showed up in their seat counts first.",
   author: "Ana Diaz",
-  file: "ana-diaz",
   date: "Dec 2, 2026",
   minutes: 8,
 };

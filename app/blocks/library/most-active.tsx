@@ -7,9 +7,9 @@ export function MostActiveCard() {
     <Card>
       <Title tag="h2">Most active</Title>
       <Col>
-        {[["sofia-rossi", "Sofia Rossi", "14 replies"], ["kenji-sato", "Kenji Sato", "9 reports shared"], ["ana-diaz", "Ana Diaz", "6 comments"]].map(([file, name, note]) => (
+        {[["Sofia Rossi", "14 replies"], ["Kenji Sato", "9 reports shared"], ["Ana Diaz", "6 comments"]].map(([name, note]) => (
           <Row key={name} sm>
-            <Avatar sm src={face(file)} name={name} />
+            <Avatar sm src={face(name)} name={name} />
             <Col noGap>
               <Text sm fontMedium>{name}</Text>
               <Text xs tertiary>{note}</Text>

@@ -24,7 +24,7 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
                 </Col>
               </Row>
               <Row sm>
-                <Avatar xs src={face("sofia-rossi")} name="Sofia Rossi" mobileHide />
+                <Avatar xs src={face("Sofia Rossi")} name="Sofia Rossi" mobileHide />
                 <Button secondary mobileHide><Clock size={15} /> Snooze</Button>
                 <Button filled><Check size={15} /> Close</Button>
               </Row>
@@ -35,7 +35,7 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
               {/* The customer, from 1280px */}
               <Col tag="aside" aria-label="Customer" lg padding gapMd noShrink borderL desktopHide className="w-72">
                 <Col sm itemsCenter textCenter>
-                  <Avatar xl src={face(selected.avatar)} name={selected.name} />
+                  <Avatar xl src={face(selected.name)} name={selected.name} />
                   <Col noGap itemsCenter>
                     <Text fontMedium>{selected.name}</Text>
                     <Text sm secondary>VP Finance, {selected.company}</Text>

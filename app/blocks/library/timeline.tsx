@@ -1,13 +1,13 @@
 import { Avatar, AvatarGroup, Badge, Col, Container, Divider, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
 import { face } from "./_shared";
 
-type Milestone = { year: string; month: string; title: string; text: string; people?: [string, string][]; now?: boolean };
+type Milestone = { year: string; month: string; title: string; text: string; people?: string[]; now?: boolean };
 
 const milestones: Milestone[] = [
   {
     year: "2021", month: "Mar", title: "Two analysts and one spreadsheet",
     text: "Kenji and Mei rebuilt revenue reporting for a Lisbon startup every month. They wrote a script so they would never do it by hand again.",
-    people: [["Kenji Sato", "kenji-sato"], ["Mei Chen", "mei-chen"]],
+    people: ["Kenji Sato", "Mei Chen"],
   },
   {
     year: "2021", month: "Nov", title: "The script becomes Fieldnote",
@@ -16,7 +16,7 @@ const milestones: Milestone[] = [
   {
     year: "2023", month: "May", title: "Forecasts, and an office in Porto",
     text: "Customers asked what next quarter would look like. Elena and Tomas built forecasts from the Porto office, ten people strong by the end of the year.",
-    people: [["Elena Petrova", "elena-petrova"], ["Tomas Novak", "tomas-novak"]],
+    people: ["Elena Petrova", "Tomas Novak"],
   },
   {
     year: "2024", month: "Sep", title: "1,000 companies",
@@ -63,9 +63,9 @@ export function Timeline() {
                     {m.people ? (
                       <Row sm>
                         <AvatarGroup sm aria-hidden="true">
-                          {m.people.map(([n, f]) => <Avatar key={n} src={face(f)} name={n} alt="" />)}
+                          {m.people.map((name) => <Avatar key={name} src={face(name)} name={name} alt="" />)}
                         </AvatarGroup>
-                        <Text sm secondary>{m.people.map(([n]) => n).join(" and ")}</Text>
+                        <Text sm secondary>{m.people.join(" and ")}</Text>
                       </Row>
                     ) : null}
                   </Col>

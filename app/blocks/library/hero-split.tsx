@@ -1,7 +1,7 @@
 import { Avatar, Badge, Button, Card, Col, Container, Input, Label, PageTitle, Row, Section, Text } from "@vaneui/ui";
 import { AreaChart } from "@vaneui/charts";
 import { Bell, Check, TrendingUp } from "lucide-react";
-
+import { face } from "./_shared";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MRR = [61000, 64000, 63000, 69000, 72000, 71000, 78000, 84000, 83000, 91000, 98000, 104200];
@@ -31,7 +31,7 @@ function ProductCollage() {
       {/* Below 1024px the alert sits under the chart instead of over its corner, and the retention card hides below 1280px */}
       <Card sm shadow absolute tabletHide className="left-0 -bottom-10 w-72">
         <Row sm itemsStart>
-          <Avatar sm src="/images/avatars/jonas-lindqvist.svg" name="Jonas Lindqvist" />
+          <Avatar sm src={face("Jonas Lindqvist")} name="Jonas Lindqvist" />
           <Col xs noGap minW0>
             <Row xs><Text tag="span" danger inheritSize><Bell size={14} /></Text><Text sm fontMedium>Brightwave moved to Pro</Text></Row>
             <Text sm secondary>MRR down $640. Seats used fell 41% over 30 days.</Text>
@@ -47,7 +47,7 @@ function ProductCollage() {
       </Card>
       <Card sm tabletShow>
         <Row sm itemsStart>
-          <Avatar sm src="/images/avatars/jonas-lindqvist.svg" name="Jonas Lindqvist" />
+          <Avatar sm src={face("Jonas Lindqvist")} name="Jonas Lindqvist" />
           <Col xs noGap minW0>
             <Text sm fontMedium>Brightwave moved to Pro</Text>
             <Text sm secondary>MRR down $640 this month.</Text>

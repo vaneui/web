@@ -5,9 +5,9 @@ import { Globe, LinkIcon, Lock } from "lucide-react";
 import { face } from "./_shared";
 
 const people = [
-  { name: "Ana Diaz", email: "ana@fieldnote.app", avatar: "ana-diaz", role: "owner" },
-  { name: "Kenji Sato", email: "kenji@fieldnote.app", avatar: "kenji-sato", role: "edit" },
-  { name: "Maya Okafor", email: "maya@halcyonlabs.io", avatar: "maya-okafor", role: "view" },
+  { name: "Ana Diaz", email: "ana@fieldnote.app", role: "owner" },
+  { name: "Kenji Sato", email: "kenji@fieldnote.app", role: "edit" },
+  { name: "Maya Okafor", email: "maya@halcyonlabs.io", role: "view" },
 ];
 
 const access = {
@@ -48,7 +48,7 @@ export function ShareReportDialog({ open, onClose }: { open: boolean; onClose: (
           <Col tag="ul" noGap>
             {people.map((p) => (
               <Row key={p.email} tag="li" sm paddingY>
-                <Avatar src={face(p.avatar)} name={p.name} alt="" />
+                <Avatar src={face(p.name)} name={p.name} alt="" />
                 <Col xs flex1 minW0>
                   <Text sm fontMedium truncate>{p.name}{p.role === "owner" && <Text tag="span" inheritSize secondary fontNormal> (you)</Text>}</Text>
                   <Text xs secondary truncate>{p.email}</Text>

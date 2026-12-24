@@ -16,7 +16,7 @@ export function SendFeedbackDialog({ open, onClose }: { open: boolean; onClose: 
     <Modal lg open={open} onClose={close}>
       {sent ? (
         <ModalBody itemsCenter>
-          <Avatar lg src={face("noah-becker")} name="Noah Becker" alt="" />
+          <Avatar lg src={face("Noah Becker")} name="Noah Becker" alt="" />
           <Col xs noGap itemsCenter>
             <Title>Thanks, Ana</Title>
             <Text sm secondary wFull textCenter>

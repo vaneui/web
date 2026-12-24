@@ -9,8 +9,8 @@ export const tint = (pct: number) => `color-mix(in oklab, ${ACCENT} ${pct}%, tra
 // The surface a card paints, and the text color at a lower strength, for drawings on a card
 export const SURFACE = "var(--color-bg-raised, var(--color-bg-primary))";
 export const ink = (pct: number) => `color-mix(in oklab, currentColor ${pct}%, transparent)`;
-// Illustrated avatars (CC0). Without the files, Avatar shows the initials.
-export const face = (file: string) => `/images/avatars/${file}.svg`;
+// Sample faces, free to use (CC0) and served by vaneui.com: replace them with your users' photos
+export const face = (name: string) => `/images/avatars/${name.toLowerCase().normalize("NFD").replace(/[^a-z ]/g, "").replace(" ", "-")}.svg`;
 
 /** The Fieldnote mark: a rounded square in the accent with a white trend line */
 export function Logo({ size = 28 }: { size?: number }) {

@@ -1,5 +1,6 @@
 import { Avatar, Button, Checkbox, Col, Divider, Field, Img, Label, Link, Row, Section, Text, Title } from "@vaneui/ui";
 import { Star } from "lucide-react";
+import { face } from "./_shared";
 
 // One accent hue: the library's accent fill, or your --seed-accent.
 const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
@@ -98,7 +99,7 @@ export function SignIn() {
             &ldquo;Fieldnote replaced three spreadsheets and our Monday numbers meeting. A churn question now takes a minute, not a week.&rdquo;
           </Text>
           <Row>
-            <Avatar src="/images/avatars/maya-okafor.svg" name="Maya Okafor" />
+            <Avatar src={face("Maya Okafor")} name="Maya Okafor" />
             <Col noGap>
               <Text sm fontSemibold primary>Maya Okafor</Text>
               <Text sm>VP Finance, Halcyon Labs</Text>

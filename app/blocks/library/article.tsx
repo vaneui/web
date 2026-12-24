@@ -68,7 +68,7 @@ export function Article() {
             </Col>
             <Row justifyBetween paddingY borderT borderB>
               <Row sm>
-                <Avatar src={face("ana-diaz")} name="Ana Diaz" />
+                <Avatar src={face("Ana Diaz")} name="Ana Diaz" />
                 <Col noGap>
                   <Text sm fontMedium>Ana Diaz</Text>
                   <Text xs secondary>Revenue analyst, Dec 2, 2026</Text>

@@ -1,5 +1,6 @@
 import { Avatar, Button, Card, Col, Container, Grid3, PageTitle, Row, Section, Text, Title } from "@vaneui/ui";
 import { Check } from "lucide-react";
+import { face } from "./_shared";
 import { PricingPlan, plans } from "./pricing-plan";
 
 const always = ["Unlimited seats", "14-day trial, no card", "Your data exported any time", "Cancel in one click"];
@@ -23,7 +24,7 @@ export function Pricing() {
           <Card lg>
             <Row justifyBetween tabletStack itemsStretch>
               <Row lg itemsStart mobileStack>
-                <Avatar lg src="/images/avatars/kenji-sato.svg" name="Kenji Sato" />
+                <Avatar lg src={face("Kenji Sato")} name="Kenji Sato" />
                 <Col xs>
                   <Title>Enterprise</Title>
                   <Text secondary className="max-w-xl">

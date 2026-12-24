@@ -2,33 +2,33 @@ import { Avatar, Badge, Button, Card, Col, Container, IconButton, Row, Section, 
 import { Plus } from "lucide-react";
 import { face } from "./_shared";
 
-type Deal = { account: string; mrr: string; due: string; owner: [string, string]; risk?: "High" | "Medium"; note?: string };
+type Deal = { account: string; mrr: string; due: string; owner: string; risk?: "High" | "Medium"; note?: string };
 type Stage = { name: string; tone: "secondary" | "info" | "accent" | "success"; deals: Deal[] };
 
 const stages: Stage[] = [
   {
     name: "To review", tone: "secondary", deals: [
-      { account: "Northpeak", mrr: "$3,120", due: "Jan 12", owner: ["Omar Haddad", "omar-haddad"], risk: "High", note: "Seats down 30% since October" },
-      { account: "Quarry Supply", mrr: "$890", due: "Jan 20", owner: ["Lee Park", "lee-park"] },
-      { account: "Tidewell", mrr: "$1,460", due: "Feb 2", owner: ["Omar Haddad", "omar-haddad"], risk: "Medium", note: "No logins in 21 days" },
+      { account: "Northpeak", mrr: "$3,120", due: "Jan 12", owner: "Omar Haddad", risk: "High", note: "Seats down 30% since October" },
+      { account: "Quarry Supply", mrr: "$890", due: "Jan 20", owner: "Lee Park" },
+      { account: "Tidewell", mrr: "$1,460", due: "Feb 2", owner: "Omar Haddad", risk: "Medium", note: "No logins in 21 days" },
     ],
   },
   {
     name: "Talking", tone: "info", deals: [
-      { account: "Kettle & Co", mrr: "$4,800", due: "Jan 8", owner: ["Sofia Rossi", "sofia-rossi"], note: "Asked for a two-year price" },
-      { account: "Lumen Studio", mrr: "$2,240", due: "Jan 15", owner: ["Lee Park", "lee-park"], note: "Wants to move to Scale" },
+      { account: "Kettle & Co", mrr: "$4,800", due: "Jan 8", owner: "Sofia Rossi", note: "Asked for a two-year price" },
+      { account: "Lumen Studio", mrr: "$2,240", due: "Jan 15", owner: "Lee Park", note: "Wants to move to Scale" },
     ],
   },
   {
     name: "Committed", tone: "accent", deals: [
-      { account: "Halcyon Labs", mrr: "$12,480", due: "Mar 1", owner: ["Sofia Rossi", "sofia-rossi"], note: "Order form signed, PO next" },
-      { account: "Orbital Freight", mrr: "$6,300", due: "Jan 30", owner: ["Sofia Rossi", "sofia-rossi"] },
+      { account: "Halcyon Labs", mrr: "$12,480", due: "Mar 1", owner: "Sofia Rossi", note: "Order form signed, PO next" },
+      { account: "Orbital Freight", mrr: "$6,300", due: "Jan 30", owner: "Sofia Rossi" },
     ],
   },
   {
     name: "Renewed", tone: "success", deals: [
-      { account: "Brightwave", mrr: "$5,100", due: "Dec 4", owner: ["Lee Park", "lee-park"] },
-      { account: "Pinecrest Health", mrr: "$7,950", due: "Dec 1", owner: ["Omar Haddad", "omar-haddad"] },
+      { account: "Brightwave", mrr: "$5,100", due: "Dec 4", owner: "Lee Park" },
+      { account: "Pinecrest Health", mrr: "$7,950", due: "Dec 1", owner: "Omar Haddad" },
     ],
   },
 ];
@@ -45,7 +45,7 @@ function DealCard({ deal }: { deal: Deal }) {
         <Text sm fontMedium whitespaceNowrap>{deal.mrr}<Text tag="span" inheritSize secondary fontNormal>/mo</Text></Text>
         <Row xs>
           <Text xs secondary whitespaceNowrap>Due {deal.due}</Text>
-          <Avatar xs src={face(deal.owner[1])} name={deal.owner[0]} />
+          <Avatar xs src={face(deal.owner)} name={deal.owner} />
         </Row>
       </Row>
     </Card>

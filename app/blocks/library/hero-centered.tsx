@@ -1,14 +1,8 @@
 import { Avatar, AvatarGroup, Badge, Button, Card, Col, Container, Img, PageTitle, Row, Section, Text } from "@vaneui/ui";
 import { ArrowRight, Play, Star } from "lucide-react";
+import { face } from "./_shared";
 
-// Illustrated avatars (CC0). Without the files, Avatar shows the initials.
-const readers = [
-  { name: "Maya Okafor", file: "maya-okafor" },
-  { name: "Jonas Lindqvist", file: "jonas-lindqvist" },
-  { name: "Lucía Fernández", file: "lucia-fernandez" },
-  { name: "Kenji Sato", file: "kenji-sato" },
-  { name: "Hannah Weiss", file: "hannah-weiss" },
-];
+const readers = ["Maya Okafor", "Jonas Lindqvist", "Lucía Fernández", "Kenji Sato", "Hannah Weiss"];
 
 function Stars() {
   return (
@@ -38,7 +32,7 @@ export function HeroCentered() {
             </Row>
             <Row sm flexWrap justifyCenter>
               <AvatarGroup sm aria-label="Some of our customers">
-                {readers.map((r) => <Avatar key={r.name} src={`/images/avatars/${r.file}.svg`} name={r.name} />)}
+                {readers.map((name) => <Avatar key={name} src={face(name)} name={name} />)}
               </AvatarGroup>
               <Col noGap>
                 <Stars />

@@ -59,7 +59,7 @@ export function RecordHeader({ current = "/customers/halcyon-labs" }: { current?
                     </Row>
                   ))}
                   <Row xs>
-                    <Avatar xs src={face("sofia-rossi")} name="Sofia Rossi" alt="" />
+                    <Avatar xs src={face("Sofia Rossi")} name="Sofia Rossi" alt="" />
                     <Text sm secondary>Owned by Sofia Rossi</Text>
                   </Row>
                 </Row>

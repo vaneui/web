@@ -232,6 +232,10 @@ A block page passes `collapseLong` to `CodeBlock`: code of more than 40 lines st
 
 Every interface icon is imported by name from `lucide-react`, under its current name; a block never draws one as an `<svg>`. Company marks and the marks of the blocks' made-up customers stay drawn, and an icon that shares its name with a component of `@vaneui/ui` or `@vaneui/charts` goes by its suffixed name (`MenuIcon`, `LinkIcon`). Only `app/playground/scope.ts` loads the whole set.
 
+### Pictures in the blocks
+
+A library file addresses a picture as `/images/...`, so the previews load it from the page's own host, and `lib/blocks/flatten.ts` writes the full `https://vaneui.com/images/...` in the copy, so it shows in any project. People are found by name: `face(person.name)` from `_shared.tsx`, never a file name in the sample data, and `noPhoto` marks someone who shows initials.
+
 ### Adding a New Component Example Page
 
 1. Create `app/docs/data/{category}/{component}.md`

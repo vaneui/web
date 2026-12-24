@@ -40,9 +40,9 @@ export function RevenueDashboard({ current = "/dashboard" }: { current?: string 
           </Row>
           <Row sm>
             <AvatarGroup xs mobileHide aria-label="People with access">
-              <Avatar src={face("maya-okafor")} name="Maya Okafor" />
-              <Avatar src={face("ravi-menon")} name="Ravi Menon" />
-              <Avatar src={face("kenji-sato")} name="Kenji Sato" />
+              <Avatar src={face("Maya Okafor")} name="Maya Okafor" />
+              <Avatar src={face("Ravi Menon")} name="Ravi Menon" />
+              <Avatar src={face("Kenji Sato")} name="Kenji Sato" />
             </AvatarGroup>
             <Button ghost secondary>Share</Button>
             <IconButton ghost secondary aria-label="Notifications"><Bell size={16} /></IconButton>

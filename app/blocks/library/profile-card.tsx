@@ -40,7 +40,7 @@ export function ProfileCard({
       </Col>
       <Col padding>
         <Row className="-mt-12">
-          <Avatar xl src={face("ana-diaz")} name={name} alt=""
+          <Avatar xl src={face("Ana Diaz")} name={name} alt=""
                   style={{ boxShadow: `0 0 0 4px ${SURFACE}` }} />
         </Row>
         <Col xs noGap>

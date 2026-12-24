@@ -4,21 +4,18 @@ import {
   Td, Text, Th, Thead, Title, Tr,
 } from "@vaneui/ui";
 import { ChevronsUpDown, Columns3, Download, Ellipsis, ListFilter, Plus, Search, User } from "lucide-react";
-
-// Illustrated avatars (CC0). Without the files, Avatar shows the initials.
-const face = (file: string) => `/images/avatars/${file}.svg`;
-
+import { face } from "./_shared";
 
 type Status = "Active" | "Trial" | "Past due" | "Canceled";
-const rows: { id: string; company: string; domain: string; contact: string; avatar?: string; plan: string; status: Status; mrr: string; seats: [number, number]; health: number; renews: string; owner: string }[] = [
-  { id: "halcyon", company: "Halcyon Labs", domain: "halcyonlabs.io", contact: "Maya Okafor", avatar: "maya-okafor", plan: "Enterprise", status: "Active", mrr: "$4,800", seats: [82, 100], health: 92, renews: "Mar 14, 2027", owner: "Sofia Rossi" },
-  { id: "pinecrest", company: "Pinecrest Health", domain: "pinecrest.health", contact: "Amara Nwosu", avatar: "amara-nwosu", plan: "Enterprise", status: "Active", mrr: "$6,200", seats: [47, 120], health: 64, renews: "Dec 31, 2026", owner: "Kenji Sato" },
-  { id: "brightwave", company: "Brightwave", domain: "brightwave.se", contact: "Jonas Lindqvist", avatar: "jonas-lindqvist", plan: "Business", status: "Trial", mrr: "$1,150", seats: [9, 15], health: 71, renews: "Trial ends Dec 19", owner: "Kenji Sato" },
-  { id: "orbital", company: "Orbital Freight", domain: "orbitalfreight.com", contact: "Lucía Fernández", avatar: "lucia-fernandez", plan: "Business", status: "Past due", mrr: "$1,900", seats: [23, 25], health: 38, renews: "Jan 3, 2027", owner: "Sofia Rossi" },
-  { id: "kettle", company: "Kettle & Co", domain: "kettle.co", contact: "Ravi Menon", avatar: "ravi-menon", plan: "Pro", status: "Active", mrr: "$480", seats: [6, 10], health: 55, renews: "Feb 2, 2027", owner: "Kenji Sato" },
-  { id: "northpeak", company: "Northpeak Analytics", domain: "northpeak.io", contact: "Tomas Novak", avatar: "tomas-novak", plan: "Business", status: "Active", mrr: "$2,300", seats: [31, 40], health: 88, renews: "Apr 9, 2027", owner: "Ana Diaz" },
-  { id: "tidewell", company: "Tidewell", domain: "tidewell.app", contact: "Mei Chen", avatar: "mei-chen", plan: "Pro", status: "Active", mrr: "$640", seats: [8, 10], health: 81, renews: "Jan 21, 2027", owner: "Ana Diaz" },
-  { id: "lumen", company: "Lumen Studio", domain: "lumen.studio", contact: "Hannah Weiss", avatar: "hannah-weiss", plan: "Starter", status: "Canceled", mrr: "$0", seats: [2, 3], health: 12, renews: "Ends Jan 1, 2027", owner: "Sofia Rossi" },
+const rows: { id: string; company: string; domain: string; contact: string; plan: string; status: Status; mrr: string; seats: [number, number]; health: number; renews: string; owner: string }[] = [
+  { id: "halcyon", company: "Halcyon Labs", domain: "halcyonlabs.io", contact: "Maya Okafor", plan: "Enterprise", status: "Active", mrr: "$4,800", seats: [82, 100], health: 92, renews: "Mar 14, 2027", owner: "Sofia Rossi" },
+  { id: "pinecrest", company: "Pinecrest Health", domain: "pinecrest.health", contact: "Amara Nwosu", plan: "Enterprise", status: "Active", mrr: "$6,200", seats: [47, 120], health: 64, renews: "Dec 31, 2026", owner: "Kenji Sato" },
+  { id: "brightwave", company: "Brightwave", domain: "brightwave.se", contact: "Jonas Lindqvist", plan: "Business", status: "Trial", mrr: "$1,150", seats: [9, 15], health: 71, renews: "Trial ends Dec 19", owner: "Kenji Sato" },
+  { id: "orbital", company: "Orbital Freight", domain: "orbitalfreight.com", contact: "Lucía Fernández", plan: "Business", status: "Past due", mrr: "$1,900", seats: [23, 25], health: 38, renews: "Jan 3, 2027", owner: "Sofia Rossi" },
+  { id: "kettle", company: "Kettle & Co", domain: "kettle.co", contact: "Ravi Menon", plan: "Pro", status: "Active", mrr: "$480", seats: [6, 10], health: 55, renews: "Feb 2, 2027", owner: "Kenji Sato" },
+  { id: "northpeak", company: "Northpeak Analytics", domain: "northpeak.io", contact: "Tomas Novak", plan: "Business", status: "Active", mrr: "$2,300", seats: [31, 40], health: 88, renews: "Apr 9, 2027", owner: "Ana Diaz" },
+  { id: "tidewell", company: "Tidewell", domain: "tidewell.app", contact: "Mei Chen", plan: "Pro", status: "Active", mrr: "$640", seats: [8, 10], health: 81, renews: "Jan 21, 2027", owner: "Ana Diaz" },
+  { id: "lumen", company: "Lumen Studio", domain: "lumen.studio", contact: "Hannah Weiss", plan: "Starter", status: "Canceled", mrr: "$0", seats: [2, 3], health: 12, renews: "Ends Jan 1, 2027", owner: "Sofia Rossi" },
 ];
 
 function StatusBadge({ status }: { status: Status }) {
@@ -116,7 +113,7 @@ export function Subscriptions() {
                     <Td><Checkbox aria-label={`Select ${r.company}`} checked={selected.includes(r.id)} onChange={() => toggle(r.id)} /></Td>
                     <Td>
                       <Row sm>
-                        <Avatar sm src={r.avatar && face(r.avatar)} name={r.contact} />
+                        <Avatar sm src={face(r.contact)} name={r.contact} />
                         <Col noGap>
                           <Text sm fontMedium primary whitespaceNowrap>{r.company}</Text>
                           <Text xs tertiary whitespaceNowrap>{r.contact}, {r.domain}</Text>
@@ -151,7 +148,7 @@ export function Subscriptions() {
                 <Col sm flex1 minW0>
                   <Row justifyBetween itemsStart>
                     <Row sm minW0>
-                      <Avatar sm src={r.avatar && face(r.avatar)} name={r.contact} />
+                      <Avatar sm src={face(r.contact)} name={r.contact} />
                       <Col noGap minW0>
                         <Text sm fontMedium truncate>{r.company}</Text>
                         <Text xs tertiary truncate>{r.plan}, renews {r.renews.replace(/^(Trial ends|Ends) /, "")}</Text>

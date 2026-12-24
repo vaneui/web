@@ -30,7 +30,7 @@ export function IconRail({ current = "/retention", ...props }: { current?: strin
         <Tooltip content="Settings" placeRight>
           <IconButton href="/settings" ghost secondary aria-label="Settings"><Settings size={18} /></IconButton>
         </Tooltip>
-        <Avatar sm src={face("ana-diaz")} name="Ana Diaz" />
+        <Avatar sm src={face("Ana Diaz")} name="Ana Diaz" />
       </Col>
     </Col>
   );

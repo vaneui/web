@@ -15,7 +15,7 @@ export function SettingsPage({ current = "/settings/profile" }: { current?: stri
           <Text tertiary aria-hidden="true">/</Text>
           <Text secondary>Settings</Text>
         </Row>
-        <Avatar sm src={face("ana-diaz")} name="Ana Diaz" />
+        <Avatar sm src={face("Ana Diaz")} name="Ana Diaz" />
       </Row>
 
       <Container tag="main" primary transparent itemsStretch>

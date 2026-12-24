@@ -2,7 +2,7 @@ import { Avatar, Badge, Card, Col, Row, Text, Title } from "@vaneui/ui";
 import { ACCENT, face, tint } from "./_shared";
 
 type PreviewKind = "line" | "cohort" | "bars" | "stacked" | "funnel" | "regions";
-type Report = { href: string; title: string; note: string; kind: PreviewKind; owner: string; avatar: string; updated: string; pinned?: boolean };
+type Report = { href: string; title: string; note: string; kind: PreviewKind; owner: string; updated: string; pinned?: boolean };
 
 // Small report previews: the shapes take the accent and the text color, so they follow light and dark
 function Preview({ kind }: { kind: PreviewKind }) {
@@ -79,7 +79,7 @@ function Preview({ kind }: { kind: PreviewKind }) {
 }
 
 const mrrReport: Report = {
-  href: "/reports/mrr", title: "Monthly recurring revenue", note: "$128,430, up 3.0% this month", kind: "line", owner: "Ana Diaz", avatar: "ana-diaz", updated: "12 min ago", pinned: true,
+  href: "/reports/mrr", title: "Monthly recurring revenue", note: "$128,430, up 3.0% this month", kind: "line", owner: "Ana Diaz", updated: "12 min ago", pinned: true,
 };
 
 /** A saved report as a link card: a small chart preview on a tinted band, the title, a note, a pinned badge and the owner */
@@ -98,7 +98,7 @@ export function ReportCard({ report = mrrReport }: { report?: Report }) {
           {report.pinned ? <Badge xs accent>Pinned</Badge> : null}
         </Row>
         <Row sm>
-          <Avatar xs src={face(report.avatar)} name={report.owner} />
+          <Avatar xs src={face(report.owner)} name={report.owner} />
           <Text xs secondary>{report.owner}, updated {report.updated}</Text>
         </Row>
       </Col>

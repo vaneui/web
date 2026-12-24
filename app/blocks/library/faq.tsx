@@ -1,4 +1,5 @@
 import { Accordion, AccordionItem, Avatar, Button, Card, Col, Container, Row, Section, SectionTitle, Text } from "@vaneui/ui";
+import { face } from "./_shared";
 
 const faqs = [
   { q: "Which billing systems does Fieldnote read from?", a: "The common subscription billing systems, plus CSV files and a REST API for anything else. Most teams connect in under ten minutes with read-only access." },
@@ -21,7 +22,7 @@ export function Faq() {
             </Col>
             <Card>
               <Row sm>
-                <Avatar src="/images/avatars/sofia-rossi.svg" name="Sofia Rossi" />
+                <Avatar src={face("Sofia Rossi")} name="Sofia Rossi" />
                 <Col noGap>
                   <Text sm fontMedium>Sofia Rossi</Text>
                   <Text sm secondary>Customer success</Text>

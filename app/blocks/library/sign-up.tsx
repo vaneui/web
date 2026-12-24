@@ -12,7 +12,7 @@ const perks = [
     icon: Users },
 ];
 
-const readers = ["maya-okafor", "jonas-lindqvist", "hannah-weiss", "ravi-menon", "amara-nwosu"];
+const readers = ["Maya Okafor", "Jonas Lindqvist", "Hannah Weiss", "Ravi Menon", "Amara Nwosu"];
 
 export function SignUp() {
   return (
@@ -43,7 +43,7 @@ export function SignUp() {
             </Col>
             <Row flexWrap>
               <AvatarGroup sm aria-label="Some of our customers">
-                {readers.map((r) => <Avatar key={r} src={face(r)} name={r.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ")} />)}
+                {readers.map((name) => <Avatar key={name} src={face(name)} name={name} />)}
               </AvatarGroup>
               <Text sm secondary>Used by 1,200 finance and growth teams</Text>
             </Row>

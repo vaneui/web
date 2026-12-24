@@ -44,7 +44,7 @@ export function DetailsPanel(props: CardProps) {
         </Item>
         <Item term="Owner">
           <Row xs>
-            <Avatar xs src={face("sofia-rossi")} name="Sofia Rossi" alt="" />
+            <Avatar xs src={face("Sofia Rossi")} name="Sofia Rossi" alt="" />
             <Text sm>Sofia Rossi</Text>
           </Row>
         </Item>

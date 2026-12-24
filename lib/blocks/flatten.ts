@@ -2,10 +2,12 @@
 // cards it is built from, and every block imports helpers and sample data from the shared modules
 // (`_shared.tsx`, `_data.ts`). The copy is a single file anyway: the local modules are inlined in
 // dependency order, the shared modules contribute only the declarations the block uses, and the
-// package imports are merged and trimmed to the names the file still uses.
+// package imports are merged and trimmed to the names the file still uses. The site's own pictures
+// get their full address, so the copy shows them in any project.
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
+import { SITE_URL } from '../seo/structuredData';
 
 /** A module whose name starts with `_` holds helpers or data, not a block */
 const isSharedModule = (file: string) => path.basename(file).startsWith('_');
@@ -40,8 +42,28 @@ function resolveLocal(fromFile: string, specifier: string): string {
   throw new Error(`${path.basename(fromFile)}: cannot find the module "${specifier}"`);
 }
 
-function parse(file: string): ts.SourceFile {
-  return ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+function parse(file: string, text = fs.readFileSync(file, 'utf8')): ts.SourceFile {
+  return ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+}
+
+/**
+ * The same file with the site's address before every `/images/` that starts an address in a string or a
+ * template: at its start, or after a `(`, a quote, a comma or a space (`url(...)`, a `srcSet`). JSX text,
+ * and a path that goes on from another host or folder, stay as they are.
+ */
+function withFullAddresses(source: ts.SourceFile): ts.SourceFile {
+  let text = '';
+  let end = 0;
+  const visit = (node: ts.Node) => {
+    if (ts.isStringLiteral(node) || ts.isTemplateLiteralToken(node)) {
+      text += source.text.slice(end, node.getStart(source));
+      text += node.getText(source).replace(/(["'`(,\s])(?=\/images\/)/g, `$1${SITE_URL}`);
+      end = node.getEnd();
+    }
+    node.forEachChild(visit);
+  };
+  visit(source);
+  return parse(source.fileName, text + source.text.slice(end));
 }
 
 function declaredNames(statement: ts.Statement): string[] {
@@ -108,7 +130,7 @@ export function flattenBlock(entry: string): string {
     if (sources.has(file)) return;
     if (visiting.has(file)) throw new Error(`Import cycle through ${path.basename(file)}`);
     visiting.add(file);
-    const source = parse(file);
+    const source = withFullAddresses(parse(file));
     for (const statement of source.statements) {
       if (ts.isImportDeclaration(statement) && ts.isStringLiteral(statement.moduleSpecifier)
         && statement.moduleSpecifier.text.startsWith('.')) {
