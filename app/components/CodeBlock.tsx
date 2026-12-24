@@ -92,14 +92,17 @@ export function CodeBlock({
     if (open) frameRef.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   };
 
-  /** All the lines, with the ones after the first 20 in a box of their own when the code collapses */
+  /** All the lines, with the ones after the first 20 in a box of their own when the code collapses.
+   *  Paper, like a page without JavaScript, gets every line, no fade and no button. */
   const fold = (lines: React.ReactNode[]) => collapsible ? (
     <>
-      <div className={open ? undefined : 'not-noscript:mask-b-from-80%'}>
+      <div className={open ? undefined : 'not-noscript:not-print:mask-b-from-80%'}>
         {lines.slice(0, COLLAPSED_LINES)}
       </div>
-      {/* The class hides the lines until the effect above sets `hidden`, and never without JavaScript */}
-      <div ref={restRef} id={restId} className={open ? undefined : 'not-noscript:not-[[hidden]]:hidden'}>
+      {/* The first class hides the lines until the effect above sets `hidden`. The print ones undo
+          `hidden="until-found"`: content-visibility, or display in a browser that does not know the value */}
+      <div ref={restRef} id={restId} className={open ? undefined
+        : 'not-noscript:not-print:not-[[hidden]]:hidden print:block print:[content-visibility:visible]'}>
         {lines.slice(COLLAPSED_LINES)}
       </div>
     </>
@@ -117,9 +120,11 @@ export function CodeBlock({
 
   return (
     // Clipped, not hidden, around the sticky toggle: a hidden overflow is a scroll box, which the toggle
-    // would stick to instead of the screen
+    // would stick to instead of the screen. On paper it is a block, and the box inside it has no height
+    // of its own: Chromium does not let a flex item grow at a page break, which cut off the last line
     <Col ref={frameRef} xs primary noGap overflowHidden={!collapsible} overflowClip={collapsible} wFull
-         rounded={!attached} border={!attached} borderT={attached} className={className}>
+         rounded={!attached} border={!attached} borderT={attached}
+         className={collapsible ? `${className} print:block` : className}>
       <Stack primary xs row justifyBetween hidden={!showHeader} borderB>
         <Row xs>
           <span className="w-5 h-5 grayscale">
@@ -134,7 +139,7 @@ export function CodeBlock({
         {/* Screen readers do not announce a focused button's new name, so the status line says it */}
         <Text srOnly tag="span" role="status">{copied ? 'Code copied' : ''}</Text>
       </Stack>
-      <Stack xs primary noPadding overflowXAuto hFull>
+      <Stack xs primary noPadding overflowXAuto hFull className={collapsible ? 'print:h-auto' : undefined}>
         <Highlight
           theme={currentTheme}
           code={code.trim()}
@@ -230,7 +235,7 @@ export function CodeBlock({
         </Highlight>
       </Stack>
       {collapsible && (
-        <Stack primary xs row justifyCenter borderT sticky={open} className="bottom-0 noscript:hidden">
+        <Stack primary xs row justifyCenter borderT sticky={open} className="bottom-0 noscript:hidden print:hidden">
           <Button xs ghost secondary aria-expanded={open} aria-controls={restId} onClick={toggle}>
             {open ? <ChevronUp className="size-4" aria-hidden="true"/> : <ChevronDown className="size-4" aria-hidden="true"/>}
             {open ? 'Show less' : `Show all ${lineCount} lines`}
