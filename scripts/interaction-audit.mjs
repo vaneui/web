@@ -774,7 +774,8 @@ async function fadedLines(page, scratch, numbers) {
  * print, beforeprint fires while the page still has its screen styles and afterprint once it has
  * them back. The page takes its print styles, but no PDF is made: `page.pdf()` runs in headless
  * Chromium only, and the text of a PDF takes a parser of its own to read. What a PDF would add is the
- * page breaks, and a line of code or a button that is drawn is on some sheet wherever those fall.
+ * page breaks. Chromium can cut a line off at one (the print classes of the frame in CodeBlock.tsx keep
+ * it whole), and this check does not see that.
  */
 async function printedCode(page, scratch) {
   const y = await page.evaluate(() => {
