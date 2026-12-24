@@ -4,6 +4,9 @@ import './globals.css';
 // Next.js preloads the stylesheet of the root not-found page (which shows the site header) on every
 // page, so a block preview, which has no site header, preloaded it and never used it.
 import './landing/landing.css';
+// The blueprint drawings' styles, here for the same reason: pages that link to the landing or the
+// docs preloaded them and never used them.
+import './blueprint/blueprint.css';
 import React from 'react';
 import ThemeWrapper from "./themeWrapper";
 import { SiteAnalytics } from "./components/SiteAnalytics";

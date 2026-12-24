@@ -1,0 +1,180 @@
+// What a drawing marks, and how it is read from the rendered component. Every number a drawing shows
+// comes from readMarks; nothing here or in the data file (pages.tsx) holds a size.
+import { plainRadius, type Box, type Corner } from '../../lib/blueprint/geometry';
+
+export type Side = 'top' | 'right' | 'bottom' | 'left';
+
+export type Measure =
+  | 'height' | 'width'
+  /** The distance seen between two parts, `of` and `to` */
+  | 'gap'
+  /** The plain corner radius: a squircle is drawn wider than the radius it is called by */
+  | 'radius'
+  | 'font-size' | 'line-height'
+  | `padding-${Side}` | `margin-${Side}` | `border-${Side}-width`;
+
+/** One size of the component: what is measured, on which part, and on which side its label stands */
+export interface Mark {
+  /** The plain word on the label */
+  word: string;
+  /** A shorter part of the word for a phone */
+  short?: string;
+  measure: Measure;
+  /** Selector of the measured part in the component, the first match */
+  of: string;
+  /** The second part of a `gap` */
+  to?: string;
+  /** A size across (width, a side padding, a gap in a row) stands above or below, one down stands left or right */
+  side: Side;
+  /** Hatches the padding on all four sides, not only on the measured one */
+  around?: boolean;
+  /** Which corner a `radius` shows; the upper left one if not given */
+  corner?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+  /** Where along its line of text a leader starts, 0 to 1; the middle if not given */
+  along?: number;
+  /** Left out where the drawing is narrow, as on a phone */
+  wide?: boolean;
+}
+
+/** One measured mark. Boxes are in the component's own pixels, whatever the enlargement it is shown at */
+export interface Reading {
+  mark: Mark;
+  /** The size in px, to a tenth */
+  value: number;
+  /** What the size spans: the whole part, the strip of a padding or a gap, a line of text */
+  region: Box;
+  /** The outline of the measured part, which cuts the strip of a padding at its corners */
+  part: Box;
+  corner: Corner;
+  /** Whether it runs across the drawing, so its dimension line lies above or below */
+  across: boolean;
+  /** What a padding marked `around` leaves for the content: the hatch runs around it */
+  hole?: Box;
+}
+
+const px = (value: string) => parseFloat(value) || 0;
+
+/** The enlargement an element is painted at */
+export const scaleOf = (el: Element) => new DOMMatrixReadOnly(getComputedStyle(el).transform).a || 1;
+
+/** Boxes of elements inside `subject`, in its own pixels */
+export function boxesIn(subject: Element) {
+  const origin = subject.getBoundingClientRect();
+  const scale = scaleOf(subject);
+  return (rect: DOMRect): Box => ({
+    x: (rect.left - origin.left) / scale,
+    y: (rect.top - origin.top) / scale,
+    width: rect.width / scale,
+    height: rect.height / scale,
+  });
+}
+
+export function cornerOf(el: Element): Corner {
+  const style = getComputedStyle(el);
+  return {
+    radius: px(style.borderTopLeftRadius),
+    shape: style.getPropertyValue('corner-top-left-shape'),
+    squircleScale: px(style.getPropertyValue('--squircle-scale')) || 1,
+  };
+}
+
+let canvas: CanvasRenderingContext2D | null = null;
+/** How wide a text is in a CSS `font` */
+export function textWidth(text: string, font: string): number {
+  canvas ??= document.createElement('canvas').getContext('2d')!;
+  canvas.font = font;
+  return canvas.measureText(text).width;
+}
+
+/** The first line of a part's text, as tall as its line height */
+export function firstLine(el: Element, toBox: (rect: DOMRect) => Box): Box {
+  const style = getComputedStyle(el);
+  const height = px(style.lineHeight);
+  if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) {
+    // A field's text is no node of the page: it starts at the padding, on the first line or in the middle
+    const box = toBox(el.getBoundingClientRect());
+    const text = el instanceof HTMLSelectElement ? el.selectedOptions[0]?.text ?? '' : el.value || el.placeholder;
+    return {
+      x: box.x + px(style.borderLeftWidth) + px(style.paddingLeft),
+      y: box.y + (el instanceof HTMLTextAreaElement ? px(style.borderTopWidth) + px(style.paddingTop) : (box.height - height) / 2),
+      width: textWidth(text.split('\n')[0], style.font),
+      height,
+    };
+  }
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const rects = [...range.getClientRects()].filter(rect => rect.width > 0).map(toBox);
+  const first = rects[0] ?? toBox(el.getBoundingClientRect());
+  const middle = first.y + first.height / 2;
+  const line = rects.filter(rect => Math.abs(rect.y + rect.height / 2 - middle) < height / 2);
+  const right = Math.max(first.x + first.width, ...line.map(rect => rect.x + rect.width));
+  return { x: first.x, y: middle - height / 2, width: right - first.x, height };
+}
+
+/** The strip along one side of a box, `size` deep, inside it from `inset`, or outside it (a margin) */
+function strip(box: Box, side: Side, size: number, inset = 0): Box {
+  switch (side) {
+    case 'left': return { ...box, x: box.x + inset, width: size };
+    case 'right': return { ...box, x: box.x + box.width - inset - size, width: size };
+    case 'top': return { ...box, y: box.y + inset, height: size };
+    case 'bottom': return { ...box, y: box.y + box.height - inset - size, height: size };
+  }
+}
+
+const inner = (box: Box, [top, right, bottom, left]: number[]): Box =>
+  ({ x: box.x + left, y: box.y + top, width: box.width - left - right, height: box.height - top - bottom });
+
+const SIDES: Side[] = ['top', 'right', 'bottom', 'left'];
+const sizesOf = (style: CSSStyleDeclaration, name: (side: Side) => string) => SIDES.map(side => px(style.getPropertyValue(name(side))));
+
+/** Between two parts: across when they stand side by side, else down; as deep as the box that holds them */
+function between(a: Box, b: Box, room: Box): { region: Box; across: boolean } {
+  const [left, right] = a.x <= b.x ? [a, b] : [b, a];
+  const across = right.x - left.x - left.width;
+  const [upper, lower] = a.y <= b.y ? [a, b] : [b, a];
+  const down = lower.y - upper.y - upper.height;
+  return across >= down
+    ? { across: true, region: { x: left.x + left.width, y: room.y, width: across, height: room.height } }
+    : { across: false, region: { x: room.x, y: upper.y + upper.height, width: room.width, height: down } };
+}
+
+/** Measures the marks on the rendered component; a mark whose part is not there, or is 0, is left out */
+export function readMarks(subject: Element, marks: Mark[]): Reading[] {
+  const toBox = boxesIn(subject);
+  return marks.flatMap((mark): Reading[] => {
+    const el = subject.querySelector(mark.of);
+    const to = mark.to ? subject.querySelector(mark.to) : null;
+    if (!el || (mark.measure === 'gap' && !to)) return [];
+    const style = getComputedStyle(el);
+    const part = toBox(el.getBoundingClientRect());
+    const corner = cornerOf(el);
+    const read = (value: number, region: Box, across = false, hole?: Box): Reading[] => {
+      const rounded = Math.round(value * 10) / 10;
+      return rounded > 0 ? [{ mark, value: rounded, region, part, corner, across, hole }] : [];
+    };
+    switch (mark.measure) {
+      case 'width': return read(part.width, part, true);
+      case 'height': return read(part.height, part);
+      case 'radius': return read(plainRadius(corner, part), part);
+      case 'font-size': return read(px(style.fontSize), firstLine(el, toBox));
+      case 'line-height': return read(px(style.lineHeight), firstLine(el, toBox));
+      case 'gap': {
+        const holder = el.parentElement!;
+        const held = getComputedStyle(holder);
+        const room = inner(toBox(holder.getBoundingClientRect()), sizesOf(held, side => `padding-${side}`));
+        const { region, across } = between(part, toBox(to!.getBoundingClientRect()), room);
+        return read(across ? region.width : region.height, region, across);
+      }
+      default: {
+        const [, kind, side] = mark.measure.match(/^(padding|margin|border)-(\w+)/) as [string, string, Side];
+        const size = px(style.getPropertyValue(mark.measure));
+        const across = side === 'left' || side === 'right';
+        const borders = sizesOf(style, s => `border-${s}-width`);
+        if (kind === 'margin') return read(size, strip(part, side, size, -size), across);
+        if (kind === 'border') return read(size, strip(part, side, size), across);
+        const within = inner(part, borders);
+        return read(size, strip(within, side, size), across, mark.around ? inner(within, sizesOf(style, s => `padding-${s}`)) : undefined);
+      }
+    }
+  });
+}
