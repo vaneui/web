@@ -37,6 +37,7 @@
     "@vaneui/ui": "^1.15.1",
     "@vercel/analytics": "^1.6.1",
     "autoprefixer": "^10.4.19",
+    "lucide-react": "^1.96.0",
     "next": "16.4.6",
     "postcss": "^8.4.35",
     "prism-react-renderer": "^2.4.1",
