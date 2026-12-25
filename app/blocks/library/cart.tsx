@@ -25,13 +25,13 @@ export function Cart() {
     <Section>
       <Container itemsStretch>
         <Col lg>
-          <Row justifyBetween flexWrap className="items-baseline-last">
-            <Col xs noGap>
-              <PageTitle>Your cart</PageTitle>
+          <Col xs noGap>
+            <PageTitle>Your cart</PageTitle>
+            <Row justifyBetween itemsBaseline flexWrap>
               <Text secondary tabularNums>{count} {count === 1 ? "piece" : "pieces"}, ships from Porto</Text>
-            </Col>
-            <Link href="/shop" sm>Keep shopping</Link>
-          </Row>
+              <Link href="/shop" sm>Keep shopping</Link>
+            </Row>
+          </Col>
 
           <Row tabletStack itemsStart xl>
             <Col lg flex1 minW0 tabletWFull>
