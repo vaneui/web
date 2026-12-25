@@ -12,7 +12,7 @@ export function InvitePeopleCard() {
       {/* The field keeps at least 12rem. Without room for all three, the role and the button wrap
           together onto a line of their own, at the end */}
       <Row flexWrap justifyEnd>
-        <Input type="email" multiple aria-label="Email addresses" placeholder="name@company.com" startSection={<Mail size={16} />} flex1 className="min-w-48" />
+        <Input type="email" multiple aria-label="Email addresses" placeholder="name@company.com" prefix={<Mail size={16} />} flex1 className="min-w-48" />
         <Row>
           <Select aria-label="Role" defaultValue="member" autosize>
             <option value="member">Member</option>

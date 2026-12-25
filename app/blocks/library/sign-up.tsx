@@ -32,7 +32,7 @@ export function SignUp() {
             </Col>
             <Col lg as="ul">
               {perks.map((p) => (
-                <Row key={p.title} tag="li" itemsStart>
+                <Row key={p.title} as="li" itemsStart>
                   <Col accent pill itemsCenter justifyCenter noShrink className="size-9"><p.icon size={16} /></Col>
                   <Col xs noGap className="max-w-md">
                     <Text fontSemibold>{p.title}</Text>

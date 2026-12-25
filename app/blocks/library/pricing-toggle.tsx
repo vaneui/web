@@ -50,14 +50,14 @@ const groups: { name: string; rows: [string, (boolean | string)[]][] }[] = [
 function Mark({ value }: { value: boolean | string }) {
   if (typeof value === "string") return <Text sm>{value}</Text>;
   return value ? (
-    <Text tag="span" accent inheritSize>
+    <Text as="span" accent inheritSize>
       <Check size={18} />
-      <Text tag="span" srOnly>Included</Text>
+      <Text as="span" srOnly>Included</Text>
     </Text>
   ) : (
-    <Text tag="span" tertiary inheritSize>
+    <Text as="span" tertiary inheritSize>
       <Minus size={18} />
-      <Text tag="span" srOnly>Not included</Text>
+      <Text as="span" srOnly>Not included</Text>
     </Text>
   );
 }

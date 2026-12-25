@@ -48,7 +48,7 @@ export function ActivityTimelineCard(props: CardProps) {
 
       <Col sm>
         <Text xs tertiary fontMedium>Today</Text>
-        <Col tag="ol" noGap>
+        <Col as="ol" noGap>
           <Item mark={<Mark name="Maya Okafor" />} time="9:12" extra={
             <Card sm secondary>
               <Text sm primary>Can we split this by plan before Friday&apos;s board call? The board asks about Enterprise first.</Text>
@@ -59,7 +59,7 @@ export function ActivityTimelineCard(props: CardProps) {
           <Item mark={<Mark icon={TrendingUp} tone="success" />} time="8:40" extra={
             <Row xs tabularNums>
               <Badge>Pro</Badge>
-              <Text tag="span" tertiary inheritSize><ArrowRight size={14} /></Text>
+              <Text as="span" tertiary inheritSize><ArrowRight size={14} /></Text>
               <Badge accent>Business</Badge>
               <Text xs success fontMedium>+$700 MRR</Text>
             </Row>
@@ -82,7 +82,7 @@ export function ActivityTimelineCard(props: CardProps) {
 
       <Col sm>
         <Text xs tertiary fontMedium>Yesterday</Text>
-        <Col tag="ol" noGap>
+        <Col as="ol" noGap>
           <Item mark={<Mark icon={UserPlus} tone="accent" />} time="16:20" extra={
             <Row sm>
               <AvatarGroup xs aria-label="New customers">
@@ -106,7 +106,7 @@ export function ActivityTimelineCard(props: CardProps) {
 
       <Col sm>
         <Text xs tertiary fontMedium>Monday, Dec 8</Text>
-        <Col tag="ol" noGap>
+        <Col as="ol" noGap>
           <Item mark={<Mark icon={CircleMinus} tone="warning" />} time="11:30" last>
             <B>Lumen Studio</B> will cancel at the end of the term, <B>-$1,250 MRR</B> from Jan 1
           </Item>

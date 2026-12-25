@@ -47,7 +47,7 @@ export function ShareReportDialog({ open, onClose }: { open: boolean; onClose: (
           <Text sm fontMedium>People with access</Text>
           <Col as="ul" noGap>
             {people.map((p) => (
-              <Row key={p.email} tag="li" sm paddingY>
+              <Row key={p.email} as="li" sm paddingY>
                 <Avatar src={face(p.name)} name={p.name} alt="" />
                 <Col xs flex1 minW0>
                   <Text sm fontMedium truncate>{p.name}{p.role === "owner" && <Text as="span" inheritSize secondary fontNormal> (you)</Text>}</Text>

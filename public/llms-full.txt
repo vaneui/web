@@ -8704,10 +8704,10 @@ Without the `invalid` prop, an Input the user has left invalid takes the same da
 
 ```tsx demo
 <Col className="max-w-sm">
-  <Input aria-label="Search" placeholder="Search docs" startSection={<Search/>}/>
-  <Input aria-label="Website" startSection="https://" placeholder="vaneui.com"/>
-  <Input aria-label="Weight" type="number" defaultValue="72" endSection="kg"/>
-  <Input lg aria-label="Command" placeholder="Run a command" endSection={<Kbd>⌘K</Kbd>}/>
+  <Input aria-label="Search" placeholder="Search docs" prefix={<Search/>}/>
+  <Input aria-label="Website" prefix="https://" placeholder="vaneui.com"/>
+  <Input aria-label="Weight" type="number" defaultValue="72" suffix="kg"/>
+  <Input lg aria-label="Command" placeholder="Run a command" suffix={<Kbd>⌘K</Kbd>}/>
 </Col>
 ```
 
@@ -10156,7 +10156,7 @@ An `optgroup` labels a run of related options, and the placeholder stays above t
 `prefix` puts an icon or a short text in a section inside the field, before the selected option. The field reserves the measured width of the section, and the section takes the field's size. The end of a Select holds its chevron, so it takes no `suffix`. `prefix` needs `@vaneui/ui` 1.17.0 or later.
 
 ```tsx demo
-<Select aria-label="Region" className="max-w-xs" startSection={<Globe/>}>
+<Select aria-label="Region" className="max-w-xs" prefix={<Globe/>}>
   <option>Europe</option>
   <option>North America</option>
   <option>Asia Pacific</option>
@@ -11198,7 +11198,7 @@ Control letter spacing with `trackingTighter`, `trackingTight`, `trackingNormal`
 ```tsx demo
 <Button secondary>
   <Star/>
-  <Text tag="span" srOnly>Add to favorites</Text>
+  <Text as="span" srOnly>Add to favorites</Text>
 </Button>
 ```
 

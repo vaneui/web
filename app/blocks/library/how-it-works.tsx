@@ -60,7 +60,7 @@ function EmailPanel() {
         <Text sm secondary>MRR</Text>
         <Row xs>
           <Text sm fontMedium>$482,310</Text>
-          <Text tag="span" xs success inlineFlex><TrendingUp size={12} /></Text>
+          <Text as="span" xs success inlineFlex><TrendingUp size={12} /></Text>
         </Row>
       </Row>
       <Row justifyBetween>

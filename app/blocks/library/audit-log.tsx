@@ -34,7 +34,7 @@ export function AuditLog(props: CardProps) {
         </Col>
         <Row sm justifyBetween flexWrap>
           <Row sm flexWrap mobileWFull>
-            <Input aria-label="Search the log" placeholder="Search people or items" startSection={<Search size={14} />} className="w-64" mobileWFull />
+            <Input aria-label="Search the log" placeholder="Search people or items" prefix={<Search size={14} />} className="w-64" mobileWFull />
             <Select aria-label="Kind of change" defaultValue="all" autosize>
               <option value="all">All changes</option>
               <option value="created">Created</option>

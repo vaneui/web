@@ -26,7 +26,7 @@ export function MembersTable() {
           <SegmentedControlItem value="admins">Admins 2</SegmentedControlItem>
           <SegmentedControlItem value="viewers">Viewers 2</SegmentedControlItem>
         </SegmentedControl>
-        <Input aria-label="Search members" placeholder="Search members" startSection={<Search size={14} />} mobileWFull className="w-60" />
+        <Input aria-label="Search members" placeholder="Search members" prefix={<Search size={14} />} mobileWFull className="w-60" />
       </Row>
       <Col noGap relative overflowXAuto borderT>
         <Table hoverable alignMiddle>

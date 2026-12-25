@@ -79,7 +79,7 @@ export function Subscriptions() {
                 <Button secondary mobileHide>Send reminder</Button>
               </Row>
             ) : (
-              <Input aria-label="Search subscriptions" placeholder="Search company, contact or domain" startSection={<Search size={14} />} mobileWFull className="w-80" />
+              <Input aria-label="Search subscriptions" placeholder="Search company, contact or domain" prefix={<Search size={14} />} mobileWFull className="w-80" />
             )}
             <Row sm>
               <Button secondary><ListFilter size={15} /> Plan</Button>

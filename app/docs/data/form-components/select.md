@@ -215,7 +215,7 @@ An `optgroup` labels a run of related options, and the placeholder stays above t
 `prefix` puts an icon or a short text in a section inside the field, before the selected option. The field reserves the measured width of the section, and the section takes the field's size. The end of a Select holds its chevron, so it takes no `suffix`. `prefix` needs `@vaneui/ui` 1.17.0 or later.
 
 ```tsx demo
-<Select aria-label="Region" className="max-w-xs" startSection={<Globe/>}>
+<Select aria-label="Region" className="max-w-xs" prefix={<Globe/>}>
   <option>Europe</option>
   <option>North America</option>
   <option>Asia Pacific</option>

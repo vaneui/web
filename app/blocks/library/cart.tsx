@@ -55,7 +55,7 @@ export function Cart() {
                           <IconButton ghost secondary aria-label="One less" disabled={it.qty <= 1} onClick={() => change(it.id, -1)}>
                             <Minus size={14} />
                           </IconButton>
-                          <Text tag="output" sm textCenter tabularNums className="w-7">{it.qty}</Text>
+                          <Text as="output" sm textCenter tabularNums className="w-7">{it.qty}</Text>
                           <IconButton ghost secondary aria-label="One more" onClick={() => change(it.id, 1)}><Plus size={14} /></IconButton>
                         </Card>
                         <Button ghost secondary aria-label={`Remove ${it.name}`} onClick={() => remove(it.id)}>Remove</Button>
@@ -71,7 +71,7 @@ export function Cart() {
               <Card sm>
                 <Label row>
                   <Checkbox name="gift" />
-                  <Text tag="span" secondary><Gift size={16} /></Text>
+                  <Text as="span" secondary><Gift size={16} /></Text>
                   It&apos;s a gift: hide the prices and add a handwritten note
                 </Label>
               </Card>

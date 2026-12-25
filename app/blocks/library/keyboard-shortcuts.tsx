@@ -27,7 +27,7 @@ export function KeyboardShortcutsDialog({ open, onClose }: { open: boolean; onCl
         <ModalCloseButton />
       </ModalHeader>
       <ModalBody>
-        <Input ref={filterField} md type="search" aria-label="Filter shortcuts" placeholder="Filter shortcuts" startSection={<Search size={14} />}
+        <Input ref={filterField} md type="search" aria-label="Filter shortcuts" placeholder="Filter shortcuts" prefix={<Search size={14} />}
                value={query} onChange={(e) => setQuery(e.target.value)} />
         {shown.length === 0 && <Text sm secondary>No shortcut matches &ldquo;{query}&rdquo;.</Text>}
         <Grid2 lg>

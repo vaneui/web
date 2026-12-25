@@ -14,7 +14,7 @@ export function PromptBox(props: CardProps) {
       <Row sm itemsEnd>
         <Row sm flex1 minW0 flexWrapReverse>
           <IconButton type="button" ghost secondary aria-label="Attach a file"><Paperclip size={16} /></IconButton>
-          <Chip tag="button" type="button" sm cursorPointer focusVisible accent={tickets} aria-pressed={tickets}
+          <Chip as="button" type="button" sm cursorPointer focusVisible accent={tickets} aria-pressed={tickets}
                 onClick={() => setTickets((on) => !on)}><Ticket size={14} /> Include support tickets</Chip>
           <Text xs tertiary flex1 textEnd whitespaceNowrap><Kbd>Enter</Kbd> to send</Text>
         </Row>

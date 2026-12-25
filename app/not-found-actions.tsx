@@ -28,7 +28,7 @@ export function NotFoundActions() {
         <ArrowLeft className="size-5" />
         Go Back
       </Button>
-      <Button href="/" tag={Link}>
+      <Button href="/" as={Link}>
         <House className="size-5" />
         Go Home
       </Button>

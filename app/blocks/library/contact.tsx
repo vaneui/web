@@ -22,7 +22,7 @@ export function Contact({ titleTag = "h2" }: { titleTag?: "h1" | "h2" }) {
 
             <Col lg as="ul" aria-label="Ways to reach us">
               {channels.map((c) => (
-                <Row key={c.title} tag="li" itemsStart>
+                <Row key={c.title} as="li" itemsStart>
                   <Col accent rounded itemsCenter justifyCenter noShrink className="size-10"><c.icon size={16} /></Col>
                   <Col xs noGap minW0>
                     <Title sm as="h3">{c.title}</Title>
@@ -38,11 +38,11 @@ export function Contact({ titleTag = "h2" }: { titleTag?: "h1" | "h2" }) {
             <Col sm>
               <Title sm as="h3">Lisbon office</Title>
               <Row xs itemsStart>
-                <Text tag="span" secondary><MapPin size={14} /></Text>
+                <Text as="span" secondary><MapPin size={14} /></Text>
                 <Text sm secondary>Rua da Prata 80, 3rd floor, 1100-420 Lisboa, Portugal</Text>
               </Row>
               <Row xs itemsStart>
-                <Text tag="span" secondary><Clock size={14} /></Text>
+                <Text as="span" secondary><Clock size={14} /></Text>
                 <Text sm secondary>Monday to Friday, 9:00 to 18:00 Lisbon time</Text>
               </Row>
             </Col>

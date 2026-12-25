@@ -26,8 +26,8 @@ export function EmptySearch() {
     <EmptyState art={<SearchArt />} title="No customers match"
                 text="Nobody on the Enterprise plan is based in Japan yet. Remove a filter to see more.">
       <Row xs flexWrap justifyCenter>
-        <Chip tag="button" cursorPointer focusVisible aria-label="Remove the filter Plan: Enterprise">Plan: Enterprise <X size={12} /></Chip>
-        <Chip tag="button" cursorPointer focusVisible aria-label="Remove the filter Country: Japan">Country: Japan <X size={12} /></Chip>
+        <Chip as="button" cursorPointer focusVisible aria-label="Remove the filter Plan: Enterprise">Plan: Enterprise <X size={12} /></Chip>
+        <Chip as="button" cursorPointer focusVisible aria-label="Remove the filter Country: Japan">Country: Japan <X size={12} /></Chip>
       </Row>
       <Button ghost>Clear all filters</Button>
     </EmptyState>

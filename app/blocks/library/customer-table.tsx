@@ -30,7 +30,7 @@ export function CustomerTable() {
           <Text sm secondary>Accounts that joined or changed plan in the last 7 days</Text>
         </Col>
         <Row sm flexWrap>
-          <Input aria-label="Search customers" placeholder="Search customers" startSection={<Search size={14} />} className="w-56" mobileHide />
+          <Input aria-label="Search customers" placeholder="Search customers" prefix={<Search size={14} />} className="w-56" mobileHide />
           <Button secondary>View all</Button>
         </Row>
       </Row>

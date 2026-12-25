@@ -27,7 +27,7 @@ export const team: Member[] = [
 export function TeamMember({ member = team[1], ...props }: { member?: Member } & CardProps) {
   const m = member;
   return (
-    <Card tag="article" itemsCenter textCenter {...props}>
+    <Card as="article" itemsCenter textCenter {...props}>
       <Avatar xl src={face(m.name)} name={m.name} alt="" />
       <Col xs noGap itemsCenter>
         <Title as="h3">{m.name}</Title>

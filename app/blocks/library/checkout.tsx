@@ -99,12 +99,12 @@ export function Checkout() {
               <Row justifyBetween>
                 <Title id="payment-title" as="h2">Payment</Title>
                 <Row xs>
-                  <Text tag="span" xs tertiary><Lock size={14} /></Text>
+                  <Text as="span" xs tertiary><Lock size={14} /></Text>
                   <Text xs tertiary>Encrypted, never stored</Text>
                 </Row>
               </Row>
               <Field type="text" label="Card number" name="cardNumber" inputMode="numeric" autoComplete="cc-number"
-                     placeholder="1234 1234 1234 1234" startSection={<CreditCard size={16} />} required />
+                     placeholder="1234 1234 1234 1234" prefix={<CreditCard size={16} />} required />
               <Grid2>
                 <Field type="text" label="Expiry date" name="expiry" autoComplete="cc-exp" placeholder="MM / YY" required />
                 <Field type="text" label="Security code" name="cvc" inputMode="numeric" autoComplete="cc-csc" placeholder="3 digits" required />

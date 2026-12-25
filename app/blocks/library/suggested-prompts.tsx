@@ -60,7 +60,7 @@ export function SuggestedPrompts() {
               {recent.map((r) => (
                 <Row key={r.title} as="li" justifyBetween paddingY borderT>
                   <Row sm minW0>
-                    <Text tag="span" tertiary><MessageSquare size={14} /></Text>
+                    <Text as="span" tertiary><MessageSquare size={14} /></Text>
                     <Link href="/ask/chat" sm primary noUnderline truncate>{r.title}</Link>
                   </Row>
                   <Text xs tertiary whitespaceNowrap>{r.when}</Text>

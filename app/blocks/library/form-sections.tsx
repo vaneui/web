@@ -112,7 +112,7 @@ export function FormSections() {
             </Row>
             <Col as="ul" noGap aria-label="People who get the report">
               {people.map((p) => (
-                <Row key={p.email} tag="li" paddingY borderT>
+                <Row key={p.email} as="li" paddingY borderT>
                   <Avatar sm src={face(p.name)} name={p.name} alt="" />
                   <Col noGap flex1 minW0>
                     <Text sm fontMedium truncate>{p.name}</Text>

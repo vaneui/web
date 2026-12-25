@@ -30,7 +30,7 @@ export function ConversationList({ selectedId, ...props }: { selectedId?: string
           <SegmentedControlItem value="mine">Mine</SegmentedControlItem>
           <SegmentedControlItem value="closed">Closed</SegmentedControlItem>
         </SegmentedControl>
-        <Input type="search" aria-label="Search conversations" placeholder="Search conversations" startSection={<Search size={14} />} />
+        <Input type="search" aria-label="Search conversations" placeholder="Search conversations" prefix={<Search size={14} />} />
       </Col>
       <Col noGap divided overflowYAuto>
         {conversations.map((c) => (

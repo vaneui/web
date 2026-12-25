@@ -43,9 +43,9 @@ export function UpgradePlanDialog({ open, onClose }: { open: boolean; onClose: (
           <Text sm fontMedium primary>What Scale adds to Growth</Text>
           <Col as="ul" xs>
             {gains.map((g) => (
-              <Row key={g} tag="li" xs>
-                <Text tag="span" sm accent><Check size={14} /></Text>
-                <Text tag="span" sm primary>{g}</Text>
+              <Row key={g} as="li" xs>
+                <Text as="span" sm accent><Check size={14} /></Text>
+                <Text as="span" sm primary>{g}</Text>
               </Row>
             ))}
           </Col>

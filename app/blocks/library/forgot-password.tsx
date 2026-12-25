@@ -13,7 +13,7 @@ export function ForgotPassword() {
       {sentTo ? (
         <Col lg role="status">
           <AuthHead icon={<Mail size={16} />} title="Check your inbox">
-            We sent a reset link to <Text tag="span" inheritSize primary fontMedium>{sentTo}</Text>. It works for the next 30 minutes.
+            We sent a reset link to <Text as="span" inheritSize primary fontMedium>{sentTo}</Text>. It works for the next 30 minutes.
           </AuthHead>
           <Button href="mailto:" filled md wFull>Open your email</Button>
           <Text sm secondary textCenter wFull>

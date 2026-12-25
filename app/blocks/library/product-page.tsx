@@ -113,7 +113,7 @@ export function ProductPage() {
                 <Card sm noPadding row itemsCenter noGap noShrink role="group" aria-label="Quantity">
                   <IconButton type="button" md ghost secondary aria-label="One less" disabled={qty <= 1}
                               onClick={() => setQty((q) => Math.max(1, q - 1))}><Minus size={16} /></IconButton>
-                  <Text tag="output" textCenter tabularNums aria-live="polite" className="w-8">{qty}</Text>
+                  <Text as="output" textCenter tabularNums aria-live="polite" className="w-8">{qty}</Text>
                   <IconButton type="button" md ghost secondary aria-label="One more" onClick={() => setQty((q) => q + 1)}><Plus size={16} /></IconButton>
                 </Card>
                 <Button type="submit" filled md flex1>Add to cart, ${34 * qty}</Button>
@@ -121,12 +121,12 @@ export function ProductPage() {
                             onClick={() => setSaved((s) => !s)}><Heart size={18} /></IconButton>
               </Row>
 
-              <Col tag="ul" sm>
+              <Col as="ul" sm>
                 {[[<Truck key="t" size={16} />, "Ships in 2 to 3 days, wrapped in recycled paper"],
                   [<Undo2 key="r" size={16} />, "Free returns within 30 days"],
                   [<Sparkles key="s" size={16} />, "Every piece is thrown by hand, so yours is one of a kind"]].map(([icon, text]) => (
-                  <Row key={String(text)} tag="li" sm>
-                    <Text tag="span" secondary>{icon}</Text>
+                  <Row key={String(text)} as="li" sm>
+                    <Text as="span" secondary>{icon}</Text>
                     <Text sm>{text}</Text>
                   </Row>
                 ))}

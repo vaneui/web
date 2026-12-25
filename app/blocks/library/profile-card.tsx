@@ -47,8 +47,8 @@ export function ProfileCard({
           <Text sm secondary>{[jobTitle, team].filter(Boolean).join(", ")}</Text>
         </Col>
         <Row sm flexWrap>
-          {location && <Row xs><Text tag="span" xs tertiary><MapPin size={14} /></Text><Text xs secondary>{location}</Text></Row>}
-          <Row xs><Text tag="span" xs tertiary><Clock size={14} /></Text><Text xs secondary tabularNums>4:12 PM local time</Text></Row>
+          {location && <Row xs><Text as="span" xs tertiary><MapPin size={14} /></Text><Text xs secondary>{location}</Text></Row>}
+          <Row xs><Text as="span" xs tertiary><Clock size={14} /></Text><Text xs secondary tabularNums>4:12 PM local time</Text></Row>
         </Row>
         {bio && <Text sm>{bio}</Text>}
         <Grid3 divided noCollapse>

@@ -53,7 +53,7 @@ export function RecordHeader({ current = "/customers/halcyon-labs" }: { current?
                 <Row flexWrap className="gap-y-1">
                   {meta.map((m) => (
                     <Row key={m.text} xs>
-                      <Text tag="span" tertiary inheritSize><m.icon size={14} /></Text>
+                      <Text as="span" tertiary inheritSize><m.icon size={14} /></Text>
                       <Text sm secondary>{m.text}</Text>
                     </Row>
                   ))}

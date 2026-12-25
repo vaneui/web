@@ -33,7 +33,7 @@ export function Integrations() {
                 </Chip>
               ))}
             </Row>
-            <Input aria-label="Search integrations" placeholder="Search integrations" startSection={<Search size={14} />}
+            <Input aria-label="Search integrations" placeholder="Search integrations" prefix={<Search size={14} />}
                    value={query} onChange={(e) => setQuery(e.target.value)} className="w-64" mobileWFull />
           </Row>
 

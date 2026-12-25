@@ -259,7 +259,7 @@ Control letter spacing with `trackingTighter`, `trackingTight`, `trackingNormal`
 ```tsx demo
 <Button secondary>
   <Star/>
-  <Text tag="span" srOnly>Add to favorites</Text>
+  <Text as="span" srOnly>Add to favorites</Text>
 </Button>
 ```
 

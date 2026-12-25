@@ -25,8 +25,8 @@ export function FieldAddons() {
               <PageTitle>Alerts and API</PageTitle>
               <Text secondary>When Fieldnote should speak up, and how other tools reach it.</Text>
             </Col>
-            <Input type="search" aria-label="Search settings" placeholder="Search settings" startSection={<Search size={16} />}
-                   endSection={<Kbd xs>⌘K</Kbd>} alignSelfCenter className="w-64" mobileWFull />
+            <Input type="search" aria-label="Search settings" placeholder="Search settings" prefix={<Search size={16} />}
+                   suffix={<Kbd xs>⌘K</Kbd>} alignSelfCenter className="w-64" mobileWFull />
           </Row>
 
           <Row itemsStart lg laptopStack>
@@ -42,9 +42,9 @@ export function FieldAddons() {
                   <Field type="number" label="Flag a lost account above" name="lost" prefix="$" suffix="MRR" defaultValue="500" min={0} />
                   <Field type="text" label="Post to Slack" name="channel" prefix="#" value={channel}
                          onChange={(e) => setChannel(e.target.value.replace(/^#/, ""))} />
-                  <Field type="email" label="Also email" name="email" startSection={<Mail size={16} />} defaultValue="finance@fieldnote.app" />
+                  <Field type="email" label="Also email" name="email" prefix={<Mail size={16} />} defaultValue="finance@fieldnote.app" />
                 </Grid2>
-                <Field select label="Quiet hours" name="quiet" startSection={<Clock size={16} />} defaultValue="night"
+                <Field select label="Quiet hours" name="quiet" prefix={<Clock size={16} />} defaultValue="night"
                        description="Alerts that fire in quiet hours wait for the morning digest.">
                   <option value="none">None, alert at any time</option>
                   <option value="night">10 PM to 7 AM, Lisbon time</option>

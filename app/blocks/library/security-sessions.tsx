@@ -48,7 +48,7 @@ export function SecuritySessions(props: CardProps) {
           {sessions.map((s) => (
             <Row as="li" key={s.id} sm paddingY justifyBetween>
               <Row sm minW0>
-                <Text tag="span" secondary inlineFlex>{s.device === "phone" ? <Smartphone size={16} /> : <Laptop size={16} />}</Text>
+                <Text as="span" secondary inlineFlex>{s.device === "phone" ? <Smartphone size={16} /> : <Laptop size={16} />}</Text>
                 <Col xs minW0>
                   <Row xs flexWrap>
                     <Text sm>{s.name}</Text>

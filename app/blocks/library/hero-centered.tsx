@@ -6,7 +6,7 @@ const readers = ["Maya Okafor", "Jonas Lindqvist", "Lucía Fernández", "Kenji S
 
 function Stars() {
   return (
-    <Text tag="span" warning inlineFlex itemsCenter className="h-6 gap-0.5">
+    <Text as="span" warning inlineFlex itemsCenter className="h-6 gap-0.5">
       {[0, 1, 2, 3, 4].map((i) => <Star key={i} size={16} fill="currentColor" strokeWidth={0} />)}
     </Text>
   );

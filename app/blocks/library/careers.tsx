@@ -60,13 +60,13 @@ export function Careers() {
                           {r.isNew && <Badge accent>New</Badge>}
                         </Row>
                         <Row sm flexWrap>
-                          <Row xs><Text tag="span" tertiary><MapPin size={14} /></Text><Text sm secondary>{r.place}</Text></Row>
+                          <Row xs><Text as="span" tertiary><MapPin size={14} /></Text><Text sm secondary>{r.place}</Text></Row>
                           <Text sm secondary>{r.type}</Text>
                         </Row>
                       </Col>
                       <Row sm noShrink justifyBetween>
                         <Text sm tabularNums>{r.pay}</Text>
-                        <Text tag="span" tertiary><ArrowRight size={14} /></Text>
+                        <Text as="span" tertiary><ArrowRight size={14} /></Text>
                       </Row>
                     </Row>
                   ))}

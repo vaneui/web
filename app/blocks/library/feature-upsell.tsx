@@ -35,7 +35,7 @@ export function FeatureUpsell(props: CardProps) {
       <Col sm>
         {gets.map((g) => (
           <Row key={g} xs itemsStart>
-            <Text tag="span" accent inheritSize><Check size={16} /></Text>
+            <Text as="span" accent inheritSize><Check size={16} /></Text>
             <Text sm>{g}</Text>
           </Row>
         ))}

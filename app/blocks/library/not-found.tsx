@@ -25,8 +25,8 @@ export function NotFound() {
                   The link may be old, or the address has a typo. Search for what you need, or start from one of the pages below.
                 </Text>
               </Col>
-              <Row tag="form" role="search" mobileStack itemsStretch wFull className="max-w-md" onSubmit={(e) => e.preventDefault()}>
-                <Input md type="search" name="q" aria-label="Search Fieldnote" placeholder="Search docs and pages" startSection={<Search size={14} />} />
+              <Row as="form" role="search" mobileStack itemsStretch wFull className="max-w-md" onSubmit={(e) => e.preventDefault()}>
+                <Input md type="search" name="q" aria-label="Search Fieldnote" placeholder="Search docs and pages" prefix={<Search size={14} />} />
                 <Button md filled type="submit" noShrink mobileWFull>Search</Button>
               </Row>
             </Col>

@@ -14,7 +14,7 @@ export function RevenueChartCard(props: CardProps) {
       <Col xs noGap>
         <Text sm secondary>Revenue, last 12 months</Text>
         <Row sm>
-          <Title tag="p" xl>$1,178,000</Title>
+          <Title as="p" xl>$1,178,000</Title>
           <Badge success><TrendingUp size={12} /> 29.7%</Badge>
         </Row>
       </Col>

@@ -21,7 +21,7 @@ function Attachment({ file }: { file: string }) {
   return (
     <Card sm noShrink wFit href={`/files/${name}`}>
       <Row sm>
-        <Text tag="span" inheritSize danger><File size={16} /></Text>
+        <Text as="span" inheritSize danger><File size={16} /></Text>
         <Col noGap>
           <Text sm fontMedium primary>{name}</Text>
           <Text xs tertiary>{size}</Text>

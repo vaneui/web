@@ -25,7 +25,7 @@ export function CartSummary({ subtotal = 138, shipping = 9, ...props }: { subtot
       </Row>
       <Button href="/checkout" filled md wFull>Check out</Button>
       <Row xs justifyCenter>
-        <Text tag="span" xs tertiary><Lock size={14} /></Text>
+        <Text as="span" xs tertiary><Lock size={14} /></Text>
         <Text xs tertiary>Secure checkout. Free returns within 30 days.</Text>
       </Row>
     </Card>

@@ -39,7 +39,7 @@ export function BackToSignIn() {
   return (
     <Row justifyCenter>
       <Link href="/signin" sm secondary noUnderline>
-        <Row tag="span" xs>
+        <Row as="span" xs>
           <ArrowLeft size={14} />
           Back to sign in
         </Row>

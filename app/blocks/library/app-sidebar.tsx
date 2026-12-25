@@ -33,10 +33,10 @@ export function AppSidebar({ current = "/dashboard", ...props }: { current?: str
             <Text sm fontSemibold>Fieldnote</Text>
             <Text xs tertiary>Growth team</Text>
           </Col>
-          <Text tag="span" tertiary inheritSize><ChevronsUpDown size={16} /></Text>
+          <Text as="span" tertiary inheritSize><ChevronsUpDown size={16} /></Text>
         </Row>
-        <Input aria-label="Search" placeholder="Search" startSection={<Search size={14} />} endSection={<Kbd xs>⌘K</Kbd>} />
-        <Col noGap glide tag="nav" aria-label="Main">
+        <Input aria-label="Search" placeholder="Search" prefix={<Search size={14} />} suffix={<Kbd xs>⌘K</Kbd>} />
+        <Col noGap glide as="nav" aria-label="Main">
           {nav.map((item) => (
             <NavLink key={item.href} href={item.href} indicatorStart active={item.href === current} secondary={item.href !== current}>
               <item.icon size={16} /> {item.label}

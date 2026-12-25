@@ -11,7 +11,7 @@ export function FreeShipping({ subtotal = 138, ...props }: { subtotal?: number }
   return (
     <Card sm {...props}>
       <Row sm>
-        <Text tag="span" secondary><Truck size={16} /></Text>
+        <Text as="span" secondary><Truck size={16} /></Text>
         <Text sm aria-live="polite">
           {left > 0
             ? <>Add <Text as="span" sm fontSemibold tabularNums>{money(left)}</Text> more for free shipping.</>

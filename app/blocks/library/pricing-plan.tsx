@@ -64,7 +64,7 @@ export function PricingPlan({ plan = plans[1], ...props }: { plan?: Plan } & Car
         <Text sm primary fontMedium>{plan.includes}</Text>
         {plan.features.map((f) => (
           <Row key={f} xs itemsStart>
-            <Text tag="span" accent inheritSize><Check size={16} style={{ marginTop: 2 }} /></Text>
+            <Text as="span" accent inheritSize><Check size={16} style={{ marginTop: 2 }} /></Text>
             <Text sm primary>{f}</Text>
           </Row>
         ))}

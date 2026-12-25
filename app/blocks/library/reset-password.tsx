@@ -23,7 +23,7 @@ export function ResetPassword() {
 
   return (
     <AuthFrame>
-      <Col tag="form" lg onSubmit={(e) => e.preventDefault()}>
+      <Col as="form" lg onSubmit={(e) => e.preventDefault()}>
         <AuthHead icon={<Lock size={22} />} title="Set a new password">
           For ana@fieldnote.app. You will be signed out on your other devices.
         </AuthHead>
