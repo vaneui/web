@@ -3,7 +3,9 @@
 // share a baseline. The count in a tab or a filter chip of the block gallery sat 1.2px above its label,
 // because a row that centers its children gives two texts of another size or font one middle, not one
 // line. How far apart two baselines are is measured here with an empty inline-block next to each text
-// (its bottom edge is the baseline), which shares no code with the check. What a finding says is in
+// (its bottom edge is the baseline), which shares no code with the check. The two ends of one row are on
+// one line at any distance: a time at the end of a sentence was 2px above it, and whether the check saw
+// that depended on how wide the browser drew the sentence. What a finding says is in
 // text-line-issues.test.mjs. Needs Chromium (./chromium.mjs): skipped without one, except in CI.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,6 +27,7 @@ const STYLE = `
   p { margin: 0; }
   .row { display: flex; align-items: center; gap: 12px; }
   .baseline { align-items: baseline; }
+  .ends { justify-content: space-between; }
   .small { font-size: 14px; }
   .mono { font-family: monospace; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -142,17 +145,108 @@ test('two texts with painted boxes between them are side by side: a name, a badg
   }
 });
 
-test('texts around a painted box are no line when one gap on the way is wide, and fine on one baseline', async (t) => {
+/** The same three on one line that is no flex row */
+const CELLS = 'display: grid; grid-auto-flow: column; justify-content: start';
+
+test('texts around a painted box in cells of a grid are no line when one gap on the way is wide, and fine on one baseline', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
+  assert.equal((await issuesIn(NAME_BOX_TIME(BADGE, { row: CELLS }))).length, 1, 'gaps of 8px');
   const lines = {
-    'the time at the other end of the row': NAME_BOX_TIME(BADGE, { time: 'margin-left: auto' }),
-    'a gap of 32px after the badge': NAME_BOX_TIME(BADGE, { time: 'margin-left: 24px' }),
-    'a gap of 32px before the badge': NAME_BOX_TIME(BADGE.replace('padding', 'margin-left: 24px; padding')),
-    'a gap of 32px between two boxes': NAME_BOX_TIME(BADGE + KBD.replace('padding', 'margin-left: 24px; padding')),
-    'one baseline': NAME_BOX_TIME(BADGE, { row: 'align-items: baseline' }),
-    'a badge moved off the line, which bridges nothing': NAME_BOX_TIME(BADGE.replace('padding', 'position: relative; top: 60px; padding')),
+    'a gap of 32px after the badge': NAME_BOX_TIME(BADGE, { row: CELLS, time: 'margin-left: 24px' }),
+    'a gap of 32px before the badge': NAME_BOX_TIME(BADGE.replace('padding', 'margin-left: 24px; padding'), { row: CELLS }),
+    'a gap of 32px between two boxes': NAME_BOX_TIME(BADGE + KBD.replace('padding', 'margin-left: 24px; padding'), { row: CELLS }),
+    'one baseline': NAME_BOX_TIME(BADGE, { row: `${CELLS}; align-items: baseline` }),
+    'one baseline in a row': NAME_BOX_TIME(BADGE, { row: 'align-items: baseline' }),
+    'a badge moved off the line, which bridges nothing': NAME_BOX_TIME(BADGE.replace('padding', 'position: relative; top: 60px; padding'), { row: CELLS }),
   };
   for (const [what, html] of Object.entries(lines)) assert.deepEqual(await issuesIn(html), [], what);
+});
+
+const DOT = '<svg width="8" height="8"><circle cx="4" cy="4" r="4"></circle></svg>';
+const COUNT = '<span id="a" class="small">33</span>';
+/** Rows with a text at each end, #b the larger and #a the smaller */
+const ENDS = {
+  'a label and its value': `<div class="row ends"><span id="b">Pages</span>${COUNT}</div>`,
+  'the smaller text first': '<div class="row ends"><span id="a" class="small">Total</span><span id="b">$42</span></div>',
+  'a text that fills the row, and one at its end': `<div class="row"><span id="b" style="flex: 1">Pages</span>${COUNT}</div>`,
+  'a text pushed to the end': '<div class="row"><span id="b">Pages</span><span id="a" class="small" style="margin-left: auto">33</span></div>',
+  'a number at the right of a column of its own': '<div class="row"><span id="b" style="flex: 1">Pages</span><span id="a" class="small" style="width: 120px; text-align: right">33</span></div>',
+  'texts at the left of columns of their own': '<div class="row"><span id="b" style="flex: 1">Pages</span><span id="a" class="small" style="flex: 1">33</span></div>',
+  'a number in the middle of a column of its own': '<div class="row"><span id="b" style="flex: 1">Pages</span><span id="a" class="small" style="width: 120px; text-align: center">33</span></div>',
+  'a time in a row with an unread dot': `<div class="row ends"><span id="b">Pages</span><div class="row">${COUNT}${DOT}</div></div>`,
+  'texts in rows of their own, each after an icon': `<div class="row ends"><div class="row">${DOT}<span id="b">Pages</span></div><div class="row">${DOT}${COUNT}</div></div>`,
+  'a badge after the first': `<div class="row ends"><div class="row"><span id="b">Pages</span>${BADGE}</div>${COUNT}</div>`,
+  'the label of a checkbox': `<div class="row ends"><label class="row"><input type="checkbox"><span id="b">Pages</span></label>${COUNT}</div>`,
+  'a link with no box of its own': `<div class="row ends"><a id="b" href="#pages">Pages</a>${COUNT}</div>`,
+  'an inline row': `<div class="row ends" style="display: inline-flex; width: 600px"><span id="b">Pages</span>${COUNT}</div>`,
+  'a row that runs from right to left': `<div class="row ends" style="flex-direction: row-reverse">${COUNT}<span id="b">Pages</span></div>`,
+  'a row that wrapped after its end': `<div class="row ends" style="flex-wrap: wrap"><span id="b">Pages</span>${COUNT}<p style="width: 100%; text-align: center">Every page</p></div>`,
+};
+
+test('the two ends of a row are on one line at any distance', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const [said, expected] = [{}, {}];
+  for (const [what, html] of Object.entries(ENDS)) {
+    said[what] = await issuesIn(html);
+    const offset = await probed();
+    assert.ok(Math.abs(offset) >= 1, `${what}: the page of this test must have texts on two lines, not ${offset}px apart`);
+    const [small, large] = await page.evaluate(() => ['#a', '#b'].map((id) => document.querySelector(id).textContent));
+    expected[what] = [`"${small}" sits ${amount(offset)} the line of "${large}" in div`];
+  }
+  assert.deepEqual(said, expected);
+});
+
+const SENTENCE = 'Kenji Sato shared Board pack, December with Maya Okafor and 2 others';
+
+test('how wide the browser draws a sentence decides nothing: the time after it is on its line at every gap', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  for (const between of ['', BADGE]) {
+    const [said, expected] = [{}, {}];
+    for (const gap of [8, 16, 17, 18.6, 24, 60, 200]) {
+      said[gap] = await issuesIn(`<div style="width: max-content; font-size: 16px"><div class="row" style="gap: 8px"><span id="b">${SENTENCE}</span>${between}<span id="a" style="font-size: 10px; margin-left: ${gap - 8}px">7:30</span></div></div>`);
+      const offset = await probed();
+      assert.ok(Math.abs(offset) >= 1, `the page of this test must have texts on two lines, not ${offset}px apart`);
+      expected[gap] = [`"7:30" sits ${amount(offset)} the line of "${SENTENCE.slice(0, 40)}" in div`];
+    }
+    assert.deepEqual(said, expected, between ? 'with a badge after the sentence' : 'nothing after the sentence');
+  }
+});
+
+test('the two ends of a row on one baseline are fine, and so are two of one font', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  assert.deepEqual(await issuesIn(`<div class="row ends baseline"><span>Pages</span>${COUNT}</div>`), []);
+  assert.deepEqual(await issuesIn(`<div class="row ends baseline"><span>Pages</span><div class="row baseline">${COUNT}${DOT}</div></div>`), []);
+  assert.deepEqual(await issuesIn('<div class="row ends"><span>Pages</span><span>33</span></div>'), []);
+});
+
+test('what stands at the two ends of a row and is not read as one line is left alone', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const cell = 'flex: 1; text-align: center';
+  const plain = 'border: 0; background: none; padding: 6px 12px'; // a button or a link of a menu, whose box shows under the pointer
+  const under = (size, words) => `<div class="small" style="display: flex; flex-direction: column; align-items: center"><svg width="${size}" height="${size}"></svg><span>${words}</span></div>`;
+  const lines = {
+    'a sentence that wraps onto two lines': `<div class="row ends" style="width: 600px"><p>${SENTENCE.slice(0, 50)}</p>${COUNT}</div>`,
+    'a name over a role, and a time': '<div class="row ends"><div class="small"><p>Kenji Sato</p><p>Finance</p></div><span>7:30</span></div>',
+    'a side of two lines at the other end': '<div class="row ends"><span>Pages</span><p class="small">Every page<br>of the site</p></div>',
+    'a text of two lines between them': `<div class="row ends"><span>Pages</span><p class="small">Every page<br>of the site</p>${COUNT}</div>`,
+    'a row that wrapped between them': '<div class="row ends" style="flex-wrap: wrap; width: 400px"><span style="width: 300px">Pages</span><span class="small" style="width: 300px; text-align: right">33</span></div>',
+    'cells of a grid': `<div style="display: grid; grid-template-columns: 1fr 1fr; align-items: center"><span>Pages</span>${COUNT}</div>`,
+    'cells of a table': `<table style="width: 100%"><tbody><tr><td style="vertical-align: middle">Pages</td><td style="vertical-align: middle">${COUNT}</td></tr></tbody></table>`,
+    'cells of equal width that each center their text': `<div class="row"><div style="${cell}">Bright</div><div class="small" style="${cell}">Pinecrest</div></div>`,
+    'a badge': '<div class="row ends"><span>Pages</span><span class="small" style="background: gold; padding: 4px 10px">New</span></div>',
+    'an outlined button': '<div class="row ends"><span>Pages</span><button class="small" style="background: none; border: 1px solid gray; padding: 6px 12px">Add</button></div>',
+    'a button that shows its box under the pointer': `<div class="row ends"><span>Pages</span><button class="small" style="${plain}">Add</button></div>`,
+    'one choice of a few, a label with a padding': `<div class="row ends"><span>Pages</span><label class="small" style="${plain}"><input type="radio" style="position: absolute; opacity: 0">Month</label></div>`,
+    'the logo and the menu of a header bar': `<header class="row ends"><a href="#home">Fieldnote</a><nav class="row"><a href="#docs" class="small" style="${plain}">Docs</a><button class="small" style="${plain}">Sign in</button></nav></header>`,
+    'checkboxes of two sizes, each with its label': '<div class="row" style="gap: 40px"><label class="row small"><input type="checkbox">Small</label><label class="row"><input type="checkbox">Large</label></div>',
+    'a search field between them': `<div class="row ends"><span>Pages</span><input type="search" aria-label="Search">${COUNT}</div>`,
+    'the words under two pictures': `<div class="row ends">${under(40, 'Outline')}${under(46, 'Filled')}</div>`,
+    'a count in the corner of the row, which is no part of it': '<div class="row" style="position: relative"><span>Pages</span><span class="small" style="position: absolute; top: 0; right: 0">33</span></div>',
+  };
+  const quiet = Object.fromEntries(Object.keys(lines).map((what) => [what, []]));
+  const said = {};
+  for (const [what, html] of Object.entries(lines)) said[what] = await issuesIn(html);
+  assert.deepEqual(said, quiet);
 });
 
 test('a text nobody sees is not compared', async (t) => {
@@ -170,8 +264,6 @@ test('texts that are not read as one line may stand where they like', async (t) 
     'a text that wrapped next to one that did not': '<div class="row"><span>Pages</span><p class="small" style="width: 80px">Every page of the site</p></div>',
     'a name and a role under each other': '<div class="row"><div class="small"><p>Ana Diaz</p><p>Design</p></div><span>Lisbon</span></div>',
     'a row that wrapped': '<div class="row" style="flex-wrap: wrap; width: 120px"><span>Pages</span><span class="small">Sections</span></div>',
-    'the two ends of a wide row': '<div class="row" style="justify-content: space-between"><span>Pages</span><span class="small">33</span></div>',
-    'a text that fills a wide row, and one at its end': '<div class="row"><span style="flex: 1">Pages</span><span class="small">33</span></div>',
     'names centered in cells of a grid': '<div style="display: grid; grid-template-columns: 116px 116px; align-items: center; text-align: center"><span>Bright</span><span class="small">Pinecrest</span></div>',
     'a footnote mark': '<p>Pages<sup>1</sup> and H<sub>2</sub>O</p>',
   };
@@ -180,8 +272,11 @@ test('texts that are not read as one line may stand where they like', async (t) 
 
 test('a label in a column of its own reads as one line with its value', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
-  const [issue] = await issuesIn('<div class="row"><span class="small" style="width: 64px">HEX</span><span>#2563eb</span></div>');
-  assert.match(issue, /^"HEX" sits [\d.]+px (above|below) the line of "#2563eb" in div$/);
+  const label = '<span class="small" style="width: 64px">HEX</span><span>#2563eb</span>';
+  for (const html of [`<div class="row">${label}</div>`, `<div class="row" style="${CELLS}">${label}</div>`]) {
+    const [issue] = await issuesIn(html);
+    assert.match(issue, /^"HEX" sits [\d.]+px (above|below) the line of "#2563eb" in div$/);
+  }
 });
 
 test('a block drawn at half its size is off by as much as at its own size', async (t) => {
