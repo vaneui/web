@@ -36,7 +36,7 @@ export function Careers() {
             {teams.map((t) => {
               const count = t === "All" ? roles.length : roles.filter((r) => r.team === t).length;
               return (
-                <Chip key={t} as="button" cursorPointer focusVisible primary={team === t} filled={team === t}
+                <Chip key={t} as="button" itemsBaseline cursorPointer focusVisible primary={team === t} filled={team === t}
                       aria-pressed={team === t} onClick={() => setTeam(t)}>
                   {t} <Text as="span" xs secondary={team !== t} tabularNums>{count}</Text>
                 </Chip>

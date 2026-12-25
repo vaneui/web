@@ -45,7 +45,7 @@ function Bubble({ m }: { m: Message }) {
     <Row itemsStart>
       <Avatar sm src={face(m.who)} name={m.who} />
       <Col sm flex1 minW0>
-        <Row xs>
+        <Row xs itemsBaseline>
           <Text sm fontMedium>{m.who}</Text>
           {m.kind === "note" ? <Badge xs warning>Internal note</Badge> : null}
           {m.kind === "team" ? <Badge xs>Fieldnote</Badge> : null}

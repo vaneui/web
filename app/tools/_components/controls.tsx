@@ -94,11 +94,13 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
 export function CopyValue({ label, value, dense, mark }: { label: string; value: string; dense?: boolean; mark?: string }) {
   return (
     <Row justifyBetween borderB sm={dense} className="py-1.5 last:border-b-0">
-      <Text sm secondary noShrink className={dense ? 'w-10' : 'w-16'}>
-        {label}
-        {mark && <><span aria-hidden="true"> ●</span><span className="sr-only">, {mark}</span></>}
-      </Text>
-      <Text sm={!dense} xs={dense} fontMono flex1 className="min-w-0">{value}</Text>
+      <Row flex1 itemsBaseline minW0 sm={dense}>
+        <Text sm secondary noShrink className={dense ? 'w-10' : 'w-16'}>
+          {label}
+          {mark && <><span aria-hidden="true"> ●</span><span className="sr-only">, {mark}</span></>}
+        </Text>
+        <Text sm={!dense} xs={dense} fontMono flex1 className="min-w-0">{value}</Text>
+      </Row>
       <CopyButton value={value} label={`Copy ${label}`}/>
     </Row>
   );

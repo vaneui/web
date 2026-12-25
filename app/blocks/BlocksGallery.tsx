@@ -84,7 +84,7 @@ function KindNav({ kind }: { kind?: BlockKind }) {
     <Row noGap borderB flexWrap as="nav" aria-label="Kinds of blocks">
       {items.map(item => (
         <NavLink key={item.href} md as={NextLink} href={item.href} active={item.active} indicatorBottom ghost sharp
-                 secondary={!item.active} wFit>
+                 secondary={!item.active} wFit itemsBaseline>
           {item.label} <Text as="span" xs fontMono inheritColor>{item.count}</Text>
         </NavLink>
       ))}
@@ -110,7 +110,7 @@ export function BlocksGallery({ kind }: { kind?: BlockKind }) {
         {filters.map(f => {
           const active = f === filter;
           return (
-            <Chip key={f} as="button" cursorPointer aria-pressed={active} primary={active} filled={active}
+            <Chip key={f} as="button" itemsBaseline cursorPointer aria-pressed={active} primary={active} filled={active}
                   onClick={() => chooseCategory(f === 'All' ? null : f)}>
               {f} <Text as="span" xs fontMono inheritColor>{count(f)}</Text>
             </Chip>

@@ -22,7 +22,7 @@ export function PlanVsActual(props: CardProps) {
       <Row justifyBetween itemsStart flexWrap>
         <Col xs noGap>
           <Text sm secondary>New MRR against plan, H2 2026</Text>
-          <Row sm flexWrap>
+          <Row sm flexWrap itemsBaseline>
             <Title as="p" xl>{money(won)}</Title>
             <Text sm secondary>of {money(plan)} planned</Text>
           </Row>
