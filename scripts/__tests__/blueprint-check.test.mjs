@@ -28,7 +28,7 @@ const CIRCLE = '<circle cx="172" cy="118" r="32" stroke-dasharray="5 4"/>';
 const IN_CIRCLE = '<path d="M167 118h10M172 113v10M172 118L149.4 95.4"/>';
 const LEADER = '<path d="M149.4 95.4L138 62"/>';
 // In the order of the labels: the height, the padding, the gap, the plain round corner and a line of the text
-const LINES = `<svg class="lines" aria-hidden="true"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3H6"/></pattern></defs>
+const LINES = `<svg class="lines" aria-hidden="true"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 3H6"/></pattern></defs>
 <path d="M130 86V214M126 86H134M126 214h8"/><path d="M412 226H460"/><line x1="252" y1="74" x2="276" y2="74"/>${CIRCLE}${IN_CIRCLE}${LEADER}<path d="M462 110v80"/></svg>`;
 
 const FIGURE = `<figure data-blueprint="button" data-drawn>
@@ -46,6 +46,7 @@ const pageOf = (figure, { title = 'Button', css = '' } = {}) => `<!doctype html>
     background: linear-gradient(var(--grid) 1px, transparent 1px) var(--at) / var(--square) var(--square), linear-gradient(90deg, var(--grid) 1px, transparent 1px) var(--at) / var(--square) var(--square), #fff; }
   [data-blueprint-subject] { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
   .lines, .labels { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #7a7a7a; }
+  pattern path { stroke-opacity: .4; }
   .labels span { position: absolute; white-space: nowrap; padding: 2px 4px; background: #fff; color: #595959; font: 14px/18px sans-serif; }
   .labels b, .labels [data-blueprint-tick] { color: #000; }
   .bare span:first-child { background: none; }
@@ -113,6 +114,11 @@ const small = (inside, dashes = '') => cornered(`<circle cx="148" cy="94" r="8"$
 /** A label with its word in another color; an outline around the Button */
 const painted = (html, color) => html.replace('style="', `style="color: ${color}; `);
 const outlined = (color) => ['<path d="M130 86V214', `<rect x="140" y="86" width="320" height="128" rx="32" stroke="${color}"/><path d="M130 86V214`];
+/** The Button with another surface under the lines of its corner: this one is as light and dark as a photo of dry grass */
+const on = (background) => ['data-size="sm"', `data-size="sm" style="background: ${background}"`];
+const PHOTO = 'repeating-linear-gradient(40deg, #8d7a55 0 2px, #a8925f 2px 4px, #6f5f40 4px 5px)';
+/** The lines of the corner once more under them, wider and in the color of the paper */
+const HALO = `<g style="stroke: #fff; stroke-width: 4">${CIRCLE.replace(' stroke-dasharray="5 4"', '')}${IN_CIRCLE}</g>`;
 /** An entry of WRONG from a list of changes */
 const wrong = (expected, [first, ...also]) => [...first, expected, ...also];
 
@@ -146,7 +152,7 @@ const WRONG = {
   'text under 12px': [TEXT, TEXT.replace('style="', 'style="font-size: 11px; '), /the label "Text" is 11px text, under 12px/],
   'text under 12px as painted': [TEXT, TEXT.replace('style="', 'style="transform: scale(.75); '), /the label "Text" is 10\.5\d*px text, under 12px/],
   'a faint label': [TEXT, TEXT.replace('style="', 'style="color: #a0a0a0; '), /the label "Text" has a contrast of 2\.\d+:1/],
-  'a label that is faint on the component under it': [HEIGHT, moved(HEIGHT, 200, 100), /the label "Height" has a contrast of 1:1/, ['data-size="sm"', 'data-size="sm" style="background: #595959"'], ['class="labels"', 'class="labels bare"']],
+  'a label that is faint on the component under it': [HEIGHT, moved(HEIGHT, 300, 138), /the label "Height" has a contrast of 1:1/, ['class="vane-text-run"', 'class="vane-text-run" style="background: #595959"'], ['class="labels"', 'class="labels bare"']],
   'a label that is still fading in': [TEXT, TEXT.replace('style="', 'style="opacity: .5; '), /the label "Text" is see-through \(opacity 0\.5\)/],
   'a seventh label': [TEXT, `${TEXT}<span data-blueprint-label="Icon" style="left: 8px; top: 8px">Icon</span>`, /7 labels, more than 6/],
   'no label with a size': [`${HEIGHT}${PADDING}${GAP}${CORNER}${LINE}${TEXT}`, '<span data-blueprint-label="Button" style="left: 8px; top: 8px">Button</span>', /no label shows a size/],
@@ -184,6 +190,15 @@ const WRONG = {
   'a line as strong as its number': ['<path d="M130 86V214', '<path stroke="#333" d="M130 86V214', /its numbers do not stand out from its words and lines: 21:1 at "Height", its line 12\.63:1$/],
   'a faint dimension line': ['<path d="M130 86V214', '<path stroke-opacity=".5" d="M130 86V214', /its lines have a contrast under 3:1 on the paper: 1\.\d+:1 at "Height"$/],
   'a faint outline': [...outlined('#aaa'), /the outline of its component has a contrast of 2\.32:1 on the paper, under 3:1$/],
+  'a corner on a photo': [...on(PHOTO), /the circle of the label "Corner" is lost on what is beside its line: under 3:1 along \d\d% of it, and under 2\.5:1 for \d\d+px on end$/],
+  'a corner on a surface as gray as its lines': [...on('#8a8a8a'), /the circle of the label "Corner" is lost on what is beside its line: under 3:1 along \d\d% of it, and under 2\.5:1 for \d\d+px on end$/],
+  'a corner a little too faint all along': [...on('#d0d0d0'), /the circle of the label "Corner" is lost on what is beside its line: under 3:1 along \d\d% of it$/],
+  'a corner that is lost on a part of the component': [...on('linear-gradient(90deg, #eee 9px, #999 9px)'), /the circle of the label "Corner" is lost on what is beside its line/],
+  'a corner whose cross and radius alone are lost': [...on('radial-gradient(circle at 8px 8px, #888 6px, #eee 6px)'), /the circle of the label "Corner" is lost on what is beside its line/],
+  'a small corner circle on a surface as gray as it is': wrong(/the circle of the label "Corner" is lost on what is beside its line/, [...small(SMALL_LEADER), on('#8a8a8a')]),
+  'a corner in a color of its own': [CIRCLE, CIRCLE.replace('r="32"', 'r="32" stroke="#5a5a5a"'), /the circle of the label "Corner" is not drawn like the other lines/],
+  'a corner in heavier lines': [CIRCLE, CIRCLE.replace('r="32"', 'r="32" stroke-width="3"'), /the circle of the label "Corner" is not drawn like the other lines/],
+  'a corner that cuts the outline of the component': [CIRCLE, `${HALO}${CIRCLE}`, /the circle of the label "Corner" cuts \d\d+px out of the drawing's other lines$/, outlined('#7a7a7a')],
   'a faint caption': ['class="sr-only"', 'style="position: absolute; left: 0; bottom: 0; font-size: 12px; width: 280px; color: #999"', /its caption has a contrast of 2\.85:1$/],
   'an accent that went gray with the drawing': ['<div class="labels"', '<style>:root { --lp-mark: #595959; }</style><div class="labels"', /the site's accent \(--lp-mark\) around it is 89 89 89, no longer a color$/],
   'squares that are not as faint as they were': ['<figure', '<figure style="--grid: rgb(0 0 0 / .2)"', /the lines of its squares are 204 204 204 on the paper, not 237 237 237$/],
@@ -203,6 +218,23 @@ test('a corner circle may lie on hatching that runs around the whole part, or cl
   if (skipWithoutChromium(t, unavailable)) return;
   assert.deepEqual(await audit(change([hatched('M140 86h320v128h-320zM188 126h224v48h-224z')])), []);
   assert.deepEqual(await audit(change([hatched('M412 86h48v128h-48z')])), []);
+});
+
+test('a marked corner is seen on whatever lies under it', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  // On a photo and on a surface as gray as its lines, when something sets them off: a halo, or paper under all of them
+  const disc = '<circle cx="172" cy="118" r="35" style="fill: #fff; stroke: none"/>';
+  for (const background of [PHOTO, '#8a8a8a']) for (const under of [HALO, disc]) {
+    assert.deepEqual(await audit(change([on(background), [CIRCLE, `${under}${CIRCLE}`]])), [], `${background} ${under}`);
+  }
+  // A letter or an icon of the component that its line crosses, 4px wide, takes nothing from it
+  assert.deepEqual(await audit(change([on('linear-gradient(90deg, #0000 10px, #7a7a7a 10px 11px, #0000 11px), #eee')])), []);
+  // Nor does the outline of the component, which a plain round corner shares a quarter of its circle with
+  const [line, outline] = outlined('#7a7a7a');
+  assert.deepEqual(await audit(change([[line, outline]])), []);
+  assert.deepEqual(await audit(change([[line, `${HALO}${outline}`]])), []);
+  // And the lines are found where they are painted when the drawing lies between two px of the page
+  assert.deepEqual(await audit(change([on('#8a8a8a'), [CIRCLE, `${HALO}${CIRCLE}`]], { css: 'main { padding: 10.6px 0 0 5.4px; }' })), []);
 });
 
 test('a corner circle under 10px in radius is a plain line, also where the line of another size runs through it', async (t) => {

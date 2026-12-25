@@ -168,19 +168,20 @@ const zoomPage = (broken) => `<!doctype html>
   .labels span { position: absolute; bottom: 4px; padding: 2px 4px; background: #fff; color: #595959; font: .875rem/1.125rem sans-serif; white-space: nowrap; }
   .labels b { color: #111; }
   [data-blueprint-map] { position: absolute; left: ${broken.includes('map over') ? 100 : broken.includes('map near') ? 57 : 8}px; top: 4px; width: 60px; height: 40px; background: #ddd; ${broken.includes('map') ? 'display: none;' : ''} }
-  .vane-card { box-sizing: border-box; width: 240px; height: 160px; padding: 24px; border-radius: 12px; background: #eee; }
+  .vane-card { box-sizing: border-box; width: 240px; height: 160px; padding: 24px; border-radius: 12px; background: ${broken.includes('gray card') ? '#8a8a8a' : '#eee'}; }
   .vane-title { margin: 0; font: 18px/24px sans-serif; }
   .vane-text { margin: 0 0 16px; font: 14px/20px sans-serif; }
   .vane-button { display: block; box-sizing: border-box; width: 68px; height: 32px; margin: 0; padding: 1px 6px; font: 12px/20px sans-serif; }
   .other { position: absolute; left: 150px; top: 84px; width: 46px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  [data-blueprint-controls] { margin-top: 8px; }
+  [data-blueprint-controls] { margin-top: ${broken.includes('far controls') ? 1200 : 8}px; }
+  header { position: fixed; z-index: 1; inset: 0 0 auto; height: ${broken.includes('header') ? 410 : 0}px; background: #111; }
   [data-blueprint-controls] button { padding: 8px 12px; border: 0; background: #eee; }
   [data-blueprint-controls] .on { background: #155dfc; color: #fff; }
   button { transition: outline-color .3s; }
   button:focus-visible { outline: ${broken.includes('ring') ? 'none' : `3px solid ${broken.includes('gray ring') ? '#595959' : '#155dfc'}`}; outline-offset: 2px; }
 </style></head>
-<body><main><h2>Details</h2>
+<body><header></header><main><h2>Details</h2>
 <figure data-blueprint="zoom">
 <div data-blueprint-subject inert><div class="vane-card" data-size="md"><h3 class="vane-title">Pro plan</h3><p class="vane-text">For teams</p><button type="button" class="vane-button" data-size="sm">Upgrade</button><button type="button" class="vane-button other" data-size="sm">Later</button></div></div>
 <svg class="lines" aria-hidden="true"><path d=""/><path class="round" d="" stroke-dasharray="5 4"/><path class="in-round" d=""/><path class="outline" d="" stroke-width="2"/></svg>
@@ -303,6 +304,12 @@ test('the labels of the zoom drawing are read at each stop', { timeout: 60_000 }
     `${grow} 16px of it at Whole card, 4px of it at Corner, 4.8px of it at Padding, 6px of it at Text, 6px of it at Button`,
   ]);
   assert.deepEqual(smaller, [`${grow} 16px of it at Whole card, ${['Corner', 'Padding', 'Text', 'Button'].map((stop) => `8px of it at ${stop}`).join(', ')}`]);
+  // The marked corner is seen on the card
+  const [lost, ...more] = await audit('gray card', [1280]);
+  assert.match(lost, /^blueprint zoom: the circle of the label "Corner" is lost on what is beside its line: .+ \(at Corner\)$/);
+  assert.deepEqual(more, []);
+  // and what is off the screen or under the page's header is not a part of it that is lost
+  assert.deepEqual(await audit('far controls,header', [1280]), []);
   // On a phone the camera has less room: it leaves out a text its edge would cut, and still comes closer
   const [phone, cut, far] = await Promise.all(['', 'cut text', 'far'].map((broken) => audit(broken, [375])));
   assert.deepEqual(phone, []);
