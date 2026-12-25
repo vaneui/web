@@ -83,12 +83,17 @@ export const rect = ({ x, y, width, height }: Box) => `M${x} ${y}h${width}v${hei
 /** A hatched strip, cut to the outline of the part it belongs to, and open where it has a `hole` */
 export const zone = (box: Box, clip?: string, hole?: Box): Shape => ({ look: 'zone', d: rect(box) + (hole ? rect(hole) : ''), clip });
 
-/** The plain round corner of a box: its whole circle, the center, and one radius drawn to the corner */
+/** With less than this radius, in px, a circle has no room for dashes, its center and a radius */
+const PLAIN_CIRCLE = 10;
+
+/** The plain round corner of a box: its whole circle, the center, and one radius drawn to the corner. A small one is the circle alone, a plain line */
 export function roundCorner(cx: number, cy: number, r: number, right: boolean, low: boolean, tick: number): Shape[] {
   const reach = r * Math.SQRT1_2;
   const cross = Math.min(tick, r / 3);
+  const circle = `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+  if (r < PLAIN_CIRCLE) return [{ look: 'line', d: circle }];
   return [
-    { look: 'round', d: `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0` },
+    { look: 'round', d: circle },
     { look: 'line', d: `M${cx - cross} ${cy}H${cx + cross}M${cx} ${cy - cross}V${cy + cross}M${cx} ${cy}L${cx + (right ? reach : -reach)} ${cy + (low ? reach : -reach)}` },
   ];
 }

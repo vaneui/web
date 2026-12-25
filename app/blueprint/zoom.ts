@@ -110,12 +110,16 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
   const [first, buttonsWide] = narrow ? [edit.x, edit.width] : [send.x, edit.x + edit.width - send.x];
   const buttonLabel = (narrow ? 12 : 22) + pen.reach + wideOf(sizes[4][0], narrow);
   const buttonScale = Math.min((width - buttonLabel - (narrow ? 18 : 40)) / buttonsWide, height / (2.44 * send.height), 6.5);
+  // The room left of them puts them in the middle with that label. On a phone it is smaller than the gap to the
+  // other button, so no piece of that one shows: by 1px for the outside half of its outline, and 1px more
+  const spare = (width - buttonsWide * buttonScale - buttonLabel) / 2;
+  const buttonRoom = narrow ? Math.min(spare, (edit.x - send.x - send.width) * buttonScale - 2) : spare + buttonLabel;
   const cameras: Camera[] = [
     { x: card.x + card.width / 2, y: card.y + card.height / 2 + lift / cardScale, scale: cardScale },
     { x: card.x + (narrow ? r : Math.min(20, (width / 2 - edge) / cornerScale)), y: Math.min(card.y + 11, letters - height / 2 / cornerScale), scale: cornerScale },
     { x: card.x + (narrow ? 30 : 44), y: card.y + (narrow ? 24 : 30), scale: fit(narrow ? 70 : 100, narrow ? 58 : 68, 9) },
     { x: middleFrom(text.x, textRoom, textScale), y: middleAt(text.y + firstOfText.height, textScale), scale: textScale },
-    { x: first + (buttonsWide + (narrow ? 1 : -1) * buttonLabel / buttonScale) / 2, y: text.y + text.height + height / 2 / buttonScale, scale: buttonScale },
+    { x: middleFrom(first, buttonRoom, buttonScale), y: text.y + text.height + height / 2 / buttonScale, scale: buttonScale },
   ];
 
   const stops = cameras.map((camera, i): Stop => {
