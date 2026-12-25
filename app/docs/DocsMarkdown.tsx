@@ -118,6 +118,29 @@ interface MdFenceProps {
   language?: string;
 }
 
+interface SpecimenBoxProps {
+  /** Fence id: the live example is the wrapper `${slug}-${id}` */
+  id: string;
+  slug: string;
+  /** Joined below the live example: a demo's source, none for a preview */
+  children?: React.ReactNode;
+}
+
+/** A specimen box: the live example on the landing's dot-grid canvas, its source (if any) joined below */
+function SpecimenBox({ id, slug, children }: SpecimenBoxProps) {
+  return (
+    <Col noGap border wFull>
+      <Col noGap relative>
+        <div aria-hidden="true" className="lp-dots lp-dots--soft"/>
+        <Col noGap relative>
+          <LivePreview id={id} slug={slug} />
+        </Col>
+      </Col>
+      {children}
+    </Col>
+  );
+}
+
 function FenceWithLivePreview({ content = '', language = 'text' }: MdFenceProps) {
   const lookup = React.useContext(FenceLookupContext);
   // Stable per-instance ID — same value across Strict Mode's double render so
@@ -145,27 +168,23 @@ function FenceWithLivePreview({ content = '', language = 'text' }: MdFenceProps)
 
   if (
     fence &&
-    fence.kind === 'demo' &&
+    (fence.kind === 'demo' || fence.kind === 'preview') &&
     fence.id !== null &&
     lookup?.slug !== undefined
   ) {
-    // A specimen box: the live example on the landing's dot-grid canvas, its source joined below
+    // A preview is a picture on the page: the same box as a demo, without the code
     return (
-      <Col noGap border wFull>
-        <Col noGap relative>
-          <div aria-hidden="true" className="lp-dots lp-dots--soft"/>
-          <Col noGap relative>
-            <LivePreview id={fence.id} slug={lookup.slug} />
-          </Col>
-        </Col>
-        <CodeBlock
-          code={content}
-          theme="light"
-          language={language}
-          fileName=""
-          attached
-        />
-      </Col>
+      <SpecimenBox id={fence.id} slug={lookup.slug}>
+        {fence.kind === 'demo' && (
+          <CodeBlock
+            code={content}
+            theme="light"
+            language={language}
+            fileName=""
+            attached
+          />
+        )}
+      </SpecimenBox>
     );
   }
 

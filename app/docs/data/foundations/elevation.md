@@ -1,176 +1,246 @@
-Elevation says what sits above what. In VaneUI, depth comes from four layers (flat in the flow, sticky, floating, modal), and each layer adds one signal to the layer below it: the flow has borders and space, a sticky bar adds a scroll shadow, a floating surface adds a shadow, and a modal adds a scrim that dims the page. The main rule: content in the page stays flat, and shadows belong to what floats (see [principles](/docs/foundations/principles)). This page lists the surfaces, shadow tokens and defaults behind the layers, then the rules that keep them readable.
+Elevation shows what sits above what. VaneUI keeps the page flat and saves shadows for things that float, and this page helps you keep that difference clear.
 
-## Surfaces and box shadow tokens
+## Four layers, from page to dialog
 
-A surface is a component that paints its own background: a `Card`, `Modal`, `Popup` or `Alert`. A shadow marks a surface that sits above another one. The tokens below are the whole elevation vocabulary.
+Each layer adds one signal to the one below it. The page uses space and lines. A card adds a border and its own surface. A menu or popup adds a shadow. A dialog also dims everything behind it.
 
-| Token | Light value | Dark value | Used by |
-|-------|-------------|------------|---------|
-| `--color-bg-primary` | `#fff` | `oklch(14.5% 0 0)` (neutral-950) | The page and `<Section primary>` |
-| `--color-bg-raised` | unset, so raised surfaces fall back to `--color-bg-primary` | `oklch(20.5% 0 0)` (neutral-900) | Primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list, outline `Button` and `IconButton` |
-| `--shadow-color` | `0 0 0` | `0 0 0` | Every shadow token (RGB channels) |
-| `--shadow-alpha` | `0.1` | `0.4` | Main shadow layer |
-| `--shadow-alpha-soft` | `0.06` | `0.25` | Soft second shadow layer |
-| `--shadow-ui-xs` to `--shadow-ui-xl` | 1 to 4px offset | same, deeper alphas | `ui` components (`Button`, `Badge`, `Input`) |
-| `--shadow-layout-xs` to `--shadow-layout-xl` | 2 to 16px offset | same, deeper alphas | `layout` components (`Card`, `Modal`, `Popup`, `Tooltip`) |
-| `--overlay-bg` | `oklch(0 0 0 / 50%)` | `oklch(0 0 0 / 70%)` | The scrim behind a `Modal` or `Overlay` |
-| `--overlay-blur` | `4px` | `4px` | The `backdropBlur` prop on `Overlay` |
+The shadow pictures on this page stay light in both themes, because a shadow barely shows in dark mode.
 
-From `@vaneui/ui` 1.15.0, three more tokens give a page's own elements the shadows of the components, with the alphas of the scheme around them: `--shadow-raised` is the shadow of a `<Card shadow>`, `--shadow-overlay` of a `Popup` or Menu dropdown and `--shadow-dialog` of a `Modal`. In a Tailwind v4 build they are utilities too (`shadow-raised`). No component reads them, so setting one restyles nothing of VaneUI's.
+```tsx preview
+<Section sm primary rounded itemsStretch data-theme="light">
+  <Grid4>
+    <Col>
+      <Text fontSemibold>Page</Text>
+      <Text sm>Invoices</Text>
+      <Divider />
+      <Text sm secondary>12 this month</Text>
+    </Col>
+    <Col>
+      <Text fontSemibold>Card</Text>
+      <Card sm>
+        <Text sm>Invoice 104</Text>
+        <Text sm secondary>Due Friday</Text>
+      </Card>
+    </Col>
+    <Col>
+      <Text fontSemibold>Menu or popup</Text>
+      <Card sm shadow>
+        <Text sm>Rename</Text>
+        <Text sm>Duplicate</Text>
+      </Card>
+    </Col>
+    <Col>
+      <Text fontSemibold>Dialog</Text>
+      <Col padding rounded style={{ background: 'var(--overlay-bg)' }}>
+        <Card sm shadow>
+          <Text sm>Delete file?</Text>
+          <Button xs filled>Delete</Button>
+        </Card>
+      </Col>
+    </Col>
+  </Grid4>
+</Section>
+```
 
-The `shadow` prop turns the shadow on and `noShadow` turns it off. **The strength of a shadow follows the component's size step, not its layer:** a `ui` component takes the `--shadow-ui-*` token of its size and a `layout` component the `--shadow-layout-*` token of its size, so `<Card lg shadow>` casts a deeper shadow than an `md` `Modal`, and a `Modal` and a `Popup` of one size cast the same one. `shadowXs` to `shadowXl` fix the step whatever the size.
-
-Among surfaces, `shadow` is on by default only where something floats: `Modal`, `Popup`, the Menu dropdown and `Tooltip`. `Card`, `Section` and `Alert` have none, and neither does `Button`. Two controls carry a small shadow by design, because each has a raised part that shows how it is set: the selected segment of a `SegmentedControl` (outline or filled) and the thumb of a `Switch`. The rule "no shadow in the flow" is about surfaces, not those parts.
-
-The dark scheme raises the two alphas, so the same shadow reads about four times as strong, yet a shadow on a near-black page stays faint. Dark mode relies on a lighter surface instead, and it has one raised step: every raised surface paints the same `--color-bg-raised` (see [dark mode](/docs/customization/dark-mode)).
+You rarely set any of this yourself. `Modal`, `Popup`, `Menu` and `Tooltip` come with a shadow, while `Card`, `Section`, `Alert` and `Button` come without one.
 
 ## Keep content in the flow flat
 
-**A surface in the flow carries no shadow.** A `Card` has a border and padding by default, and that is enough to separate it from the page. A shadow says "this is above the page", which is false for a card in a grid, and a page of shadowed cards loses the signal for the things that really float.
+A shadow says "this is above the page". That is false for a card in a grid, and once every card has one, the menu that really floats no longer stands out. A border and space are enough. Keep `shadow` for a card that is lifted, such as one being dragged.
 
-**Do:** separate flow content with a border, space and the default surface.
-
-```tsx demo
-<Grid2>
-  <Card>
-    <Title>Storage</Title>
-    <Text secondary>42GB of 100GB used</Text>
-  </Card>
-  <Card>
-    <Title>Members</Title>
-    <Text secondary>8 seats in use</Text>
-  </Card>
-</Grid2>
-```
-
-**Don't:** add `shadow` to every card in a grid. All cards claim to float, and nothing is left to mean "above".
-
-```tsx
-<Grid2>
-  <Card shadow>
-    <Title>Storage</Title>
-    <Text secondary>42GB of 100GB used</Text>
-  </Card>
-  <Card shadow>
-    <Title>Members</Title>
-    <Text secondary>8 seats in use</Text>
-  </Card>
-</Grid2>
+```tsx preview
+<Section sm primary rounded itemsStretch data-theme="light">
+  <Grid2>
+    <Col>
+      <Col>
+        <Card sm>
+          <Text fontSemibold>Storage</Text>
+          <Text sm secondary>42GB of 100GB used</Text>
+        </Card>
+        <Card sm>
+          <Text fontSemibold>Members</Text>
+          <Text sm secondary>8 seats in use</Text>
+        </Card>
+      </Col>
+      <Row itemsStart>
+        <Badge success>Do</Badge>
+        <Text sm>Separate cards with their borders and the space between them.</Text>
+      </Row>
+    </Col>
+    <Col>
+      <Col>
+        <Card sm shadow>
+          <Text fontSemibold>Storage</Text>
+          <Text sm secondary>42GB of 100GB used</Text>
+        </Card>
+        <Card sm shadow>
+          <Text fontSemibold>Members</Text>
+          <Text sm secondary>8 seats in use</Text>
+        </Card>
+      </Col>
+      <Row itemsStart>
+        <Badge danger>Don&apos;t</Badge>
+        <Text sm>Shadow every card, so that all of them claim to float.</Text>
+      </Row>
+    </Col>
+  </Grid2>
+</Section>
 ```
 
 ## Group with space or a line, not a shadow
 
-**Group related content with space, separate groups with a line, and raise only with a surface.** A shadow around each group adds visual weight without saying how the groups relate. Use `gap` and the size props for grouping, `Divider`, `divided` or `borderB` for separation, and a surface such as a `Card` when a [region](/docs/foundations/principles) (a group the reader treats as one task) needs its own background. See [spacing and layout](/docs/foundations/spacing-and-layout) for the space scale.
+Put related things close together and leave more room between groups. Where space is not enough, draw a line. A shadow around each group adds weight without saying how the groups relate.
+
+```tsx preview
+<Section sm primary rounded itemsStretch data-theme="light">
+  <Grid2>
+    <Col>
+      <Card>
+        <Col noGap>
+          <Text fontSemibold>Profile</Text>
+          <Text sm secondary>Name and photo</Text>
+        </Col>
+        <Divider />
+        <Col noGap>
+          <Text fontSemibold>Security</Text>
+          <Text sm secondary>Password and sign-in</Text>
+        </Col>
+      </Card>
+      <Row itemsStart>
+        <Badge success>Do</Badge>
+        <Text sm>Divide the groups with a line.</Text>
+      </Row>
+    </Col>
+    <Col>
+      <Col>
+        <Card sm shadow>
+          <Text fontSemibold>Profile</Text>
+          <Text sm secondary>Name and photo</Text>
+        </Card>
+        <Card sm shadow>
+          <Text fontSemibold>Security</Text>
+          <Text sm secondary>Password and sign-in</Text>
+        </Card>
+      </Col>
+      <Row itemsStart>
+        <Badge danger>Don&apos;t</Badge>
+        <Text sm>Lift each group onto its own shadow.</Text>
+      </Row>
+    </Col>
+  </Grid2>
+</Section>
+```
 
 ## Don't nest a card in a card to group content
 
-**Do not nest Cards only to group content; use space, `divided` or a `Divider`.** Two borders and two paddings inside a 16 to 24px inset starve the content, and the inner card claims a layer that does not exist. A Card inside an app frame Card (a `main` Card that holds the page's cards), or a Card the reader picks from a list (an option card), is fine: each inner Card is an object of its own.
+A card inside a card adds a second border and more padding, which squeezes the content, and it suggests a layer that is not there. A nested card is fine when it is a thing of its own, such as an option the reader picks, or when the outer card frames the whole app.
 
-**Do:** use one card and divide the content inside it.
-
-```tsx demo
-<Card>
-  <Title>Billing</Title>
-  <Text secondary>Your plan renews on 1 March.</Text>
-  <Divider />
-  <Row justifyBetween>
-    <Text>Pro plan</Text>
-    <Text tabularNums>$24.00</Text>
-  </Row>
-</Card>
-```
-
-**Don't:** wrap the plan row in a second card only to set it apart.
-
-```tsx
-<Card>
-  <Title>Billing</Title>
-  <Text secondary>Your plan renews on 1 March.</Text>
-  <Card>
-    <Row justifyBetween>
-      <Text>Pro plan</Text>
-      <Text tabularNums>$24.00</Text>
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <Title>Billing</Title>
+      <Divider />
+      <Row justifyBetween>
+        <Text>Pro plan</Text>
+        <Text tabularNums>$24.00</Text>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Divide the content inside one card.</Text>
     </Row>
-  </Card>
-</Card>
+  </Col>
+  <Col>
+    <Card>
+      <Title>Billing</Title>
+      <Card>
+        <Row justifyBetween>
+          <Text>Pro plan</Text>
+          <Text tabularNums>$24.00</Text>
+        </Row>
+      </Card>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Wrap one row in a second card to set it apart.</Text>
+    </Row>
+  </Col>
+</Grid2>
 ```
 
-## The four elevation layers and their signals
+## Open one floating layer at a time
 
-**Each layer adds one signal to the layer below it, and each has a fixed set of components.**
+A menu that opens a popup that shows a tooltip piles up shadows and hides the page. Close one layer before the next opens. When a menu item needs more input, close the menu and open a `Modal`.
 
-| Layer | Components | Signal it adds | Props and tokens |
-|-------|------------|----------------|------------------|
-| In the flow | `Card`, `Section`, `Row`, `Col`, `Table` | Border and space, no shadow | `border`, `noShadow` |
-| Sticky | A `Row` or `Section` header that stays at the top | A shadow that fades in with the page scroll | `sticky`, `scrollShadow`, `--sticky-top`, `--scroll-shadow` |
-| Floating | `Popup`, Menu dropdown, `Tooltip`, open `Select` list | A shadow, and in dark the raised surface (a `Tooltip` is filled in ink instead) | `shadow` (on by default), `shadowXs` to `shadowXl` |
-| Modal | `Modal` over an `Overlay` scrim | A scrim that dims the page; the dialog keeps its shadow | `--overlay-bg`, `--overlay-blur`, `backdropBlur` |
-
-**Give a sticky header a surface and a scroll shadow.** `sticky` sticks a component to the top edge (set `--sticky-top` to clear a fixed bar above it), and a `primary` surface keeps content from showing through. `scrollShadow` fades `--scroll-shadow` (the md layout shadow by default) in over the first 32px of page scroll, so the header is flat at the top and lifted once content passes under it. It follows the page scroll, not the moment the component sticks, and it needs CSS scroll timelines (Chrome 115, Safari 26, Firefox 159). Without them the header keeps its own shadow.
-
-```tsx
-<Row sticky primary scrollShadow className="z-10">
-  <Title>Projects</Title>
-</Row>
+```tsx preview
+<Section sm primary rounded itemsStretch data-theme="light">
+  <Grid2>
+    <Col>
+      <Card sm shadow>
+        <Text sm>Rename</Text>
+        <Text sm>Share</Text>
+        <Text sm>Delete</Text>
+      </Card>
+      <Row itemsStart>
+        <Badge success>Do</Badge>
+        <Text sm>Show one short list above the page.</Text>
+      </Row>
+    </Col>
+    <Col>
+      <Card sm shadow>
+        <Text sm>Share</Text>
+        <Card sm shadow>
+          <Text sm>Invite people</Text>
+          <Card xs shadow>
+            <Text sm>Copy link</Text>
+          </Card>
+        </Card>
+      </Card>
+      <Row itemsStart>
+        <Badge danger>Don&apos;t</Badge>
+        <Text sm>Stack one floating surface on another.</Text>
+      </Row>
+    </Col>
+  </Grid2>
+</Section>
 ```
 
-**Keep focused controls out from under the sticky header.** When Tab moves focus to a control near the top of the screen, the browser scrolls it into view, and a sticky header can cover it (WCAG 2.4.11, see [accessibility](/docs/foundations/accessibility)). `sticky` does not handle this. Set `scroll-padding-top` on the scrolling element, usually `html`, to the header's height, and `scroll-padding-bottom` for a bar stuck to the bottom.
-
-```css
-html { scroll-padding-top: 4rem; } /* the sticky header's height */
-```
-
-**Open one floating layer (`Menu`, `Popup` or `Tooltip`) at a time.** A menu that opens a popup that opens a tooltip stacks three shadows and hides the page. Where you can, close the first layer before the next one opens, and keep a popup's content short. A `Menu` item that needs more input opens a `Modal` and closes the menu.
-
-**Do:** use a menu for a short list of actions. It floats, so it carries a shadow by default, and a raised surface in dark.
-
-```tsx demo
-<Menu trigger={<Button>Actions</Button>}>
-  <MenuItem>Rename</MenuItem>
-  <MenuItem>Duplicate</MenuItem>
-  <Divider />
-  <MenuItem danger>Delete</MenuItem>
-</Menu>
-```
+You never need `z-index` for this. An open menu, popup or dialog sits above the page, and the one opened last is on top.
 
 ## Dark mode raises with a lighter surface
 
-**In the dark scheme, raise with a lighter surface, not a bigger shadow.** A black shadow on a neutral-950 page is hard to see even at alpha 0.4. A primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button` paint `--color-bg-raised`, one step above the page, so the step shows without a shadow. There is one raised step: a `Popup` or Menu opened over a `Card` or `Modal` paints the same color, and its border and shadow set it apart. In the light scheme `--color-bg-raised` is unset and the same components paint the page color, with a border or a shadow carrying the edge. Do not raise `shadowXl` on a card because it "looks flat in dark": check that the card sits on `--color-bg-primary` and keeps its border.
+A black shadow barely shows on a near-black page. In dark mode, cards, menus and dialogs are therefore a step lighter than the page, and components do this on their own. In light mode, the border or shadow marks the edge.
 
-## Overlays and the top layer
-
-**An open `Modal`, `Overlay` or `Popup` sits in the browser's top layer, so `z-index` no longer decides what is on top.** VaneUI opens each one as a manual popover (`showPopover()`), and the latest one opened is above the others, including a popup opened from a dialog. An ancestor with `overflow: hidden` or a `transform` does not clip it, and no `z-index` war is needed. An `Overlay` rendered in place (`portal={false}`) that is `absolute`, such as a scrim over one card, stays in the page and keeps its `z-index`.
-
-Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack the overlays by `z-index` instead, using three tokens:
-
-| Token | Default | Used by |
-|-------|---------|---------|
-| `--z-overlay` | `200` | `Overlay` scrim |
-| `--z-modal` | `200` | `Modal` |
-| `--z-popup` | `300` | `Popup`, and the Menu dropdown and `Tooltip` built on it |
-
-**Mark your own floating UI so it stays usable above a modal.** An open modal makes the rest of the page inert and everything outside the top layer paints beneath it. A child of `<body>` (a toast container, or a container another library portals there) takes the `data-vane-overlay` attribute. An element rendered inside your app registers itself with the ref from `useOverlayRegistration()`. VaneUI then lifts it above the overlay while one is open and puts it back when the last one closes. A popover with its own `popover` attribute is left alone.
-
-```tsx
-import type { ReactNode } from 'react';
-import { useOverlayRegistration } from '@vaneui/ui';
-
-function Toasts({ children }: { children: ReactNode }) {
-  const ref = useOverlayRegistration();
-  return (
-    <div ref={ref} role="region" aria-label="Notifications">
-      {children}
-    </div>
-  );
-}
+```tsx preview
+<Grid2>
+  <Section primary rounded itemsStretch data-theme="light">
+    <Card>
+      <Text>Card</Text>
+    </Card>
+    <Card shadow>
+      <Text>Floating surface</Text>
+    </Card>
+  </Section>
+  <Section primary rounded itemsStretch data-theme="dark">
+    <Card>
+      <Text>Card</Text>
+    </Card>
+    <Card shadow>
+      <Text>Floating surface</Text>
+    </Card>
+  </Section>
+</Grid2>
 ```
 
-## Changing the shadow and z-index tokens
+There is only one raised step. A menu over a card has the same color as the card, and its border and shadow set it apart. So do not add a stronger shadow to a card that looks flat in dark mode. Keep its border.
 
-Retune shadows by overriding `--shadow-alpha` and `--shadow-alpha-soft` (they apply to all ten shadow tokens at once), or set `--shadow-color` for a tinted shadow. Change the dark step with `--color-bg-raised` under both dark selectors, `data-theme="dark"` and `data-theme="system"` under a dark system preference (the snippet is on the [Dark mode](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) page), and the scrim with `--overlay-bg` and `--overlay-blur`. To turn a shadow on or off for a component everywhere, set `shadow` or `noShadow` through `themeDefaults`, and to give one floating component the same shadow at every size, set a fixed step such as `shadowMd`. These pages cover the mechanics:
+## Give a sticky header a surface and a scroll shadow
 
-- [CSS variables](/docs/customization/css-variables) for token overrides and seed colors.
-- [Theme defaults](/docs/customization/theme-defaults) for `shadow` and `noShadow` per component.
-- [Dark mode](/docs/customization/dark-mode) for `--color-bg-raised` and the deeper dark alphas.
+A header that stays at the top needs its own background, or the content shows through. Add `scrollShadow` and it stays flat at the top of the page, then gains a shadow as content scrolls under it. Browsers without scroll-driven animations show no scroll shadow.
 
-Related: [Modal](/docs/overlay-components/modal) and [Popup](/docs/overlay-components/popup) for the floating components, [color](/docs/foundations/color) for the surface palette, and [shape](/docs/foundations/shape) for the corners that go with each layer.
+Check that the header never covers the control that has keyboard focus. See [Accessibility](/docs/foundations/accessibility).
+
+## Elevation tokens and code
+
+The [Elevation section of Design Tokens](/docs/foundations/design-tokens#elevation) has the shadow and surface tokens, the sticky header code and how to keep your own floating UI above a dialog. See also [CSS variables](/docs/customization/css-variables) and [dark mode](/docs/customization/dark-mode).

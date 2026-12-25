@@ -13,6 +13,8 @@ import { readPageMarkdown } from '../../docs/pageMarkdown';
 import { extractFences } from '../../docs/extractFences';
 
 const ROOT = resolve(__dirname, '../../..');
+// The fences that render live on the page: a demo (its code under it) and a preview (no code)
+const LIVE_KINDS = new Set<string>(['demo', 'preview']);
 // Search results cut a description at about 160 characters
 const MAX_DESCRIPTION = 160;
 
@@ -37,7 +39,7 @@ test('no live demo on a docs page renders an <h1>: the page title is the only on
       if (!md) continue;
       for (const fence of extractFences(md).fences) {
         // `hide` fences are type-checked only, and inline ones are code samples
-        if (fence.kind === 'demo' && h1.test(fence.body)) found.push(`${section.slug}/${page.slug}:${fence.line}`);
+        if (LIVE_KINDS.has(fence.kind) && h1.test(fence.body)) found.push(`${section.slug}/${page.slug}:${fence.line}`);
       }
     }
   }
@@ -54,7 +56,7 @@ test('no two live demos on a docs page give an element the same id', () => {
       if (!md) continue;
       const seen = new Map<string, number>();
       for (const fence of extractFences(md).fences) {
-        if (fence.kind !== 'demo') continue;
+        if (!LIVE_KINDS.has(fence.kind)) continue;
         for (const [, id] of fence.body.matchAll(/\bid=["']([^"']+)["']/g)) {
           if (seen.has(id)) repeated.push(`${section.slug}/${page.slug}: id="${id}" at lines ${seen.get(id)} and ${fence.line}`);
           else seen.set(id, fence.line);
