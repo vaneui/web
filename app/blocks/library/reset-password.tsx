@@ -23,7 +23,7 @@ export function ResetPassword() {
 
   return (
     <AuthFrame>
-      <Col tag="form" lg onSubmit={(e) => e.preventDefault()}>
+      <Col as="form" lg onSubmit={(e) => e.preventDefault()}>
         <AuthHead icon={<Lock size={22} />} title="Set a new password">
           For ana@fieldnote.app. You will be signed out on your other devices.
         </AuthHead>
@@ -41,13 +41,13 @@ export function ResetPassword() {
             </Grid4>
             <Text xs secondary textRight aria-live="polite" className="w-16">{strength[passed]}</Text>
           </Row>
-          <Col tag="ul" xs>
+          <Col as="ul" xs>
             {rules.map((r) => {
               const ok = r.test(password);
               return (
-                <Row tag="li" key={r.id} xs>
-                  <Text tag="span" inlineFlex success={ok} tertiary={!ok}><Tick on={ok} /></Text>
-                  <Text sm secondary={!ok}>{r.label}<Text tag="span" srOnly>{ok ? ", done" : ", not yet"}</Text></Text>
+                <Row as="li" key={r.id} xs>
+                  <Text as="span" inlineFlex success={ok} tertiary={!ok}><Tick on={ok} /></Text>
+                  <Text sm secondary={!ok}>{r.label}<Text as="span" srOnly>{ok ? ", done" : ", not yet"}</Text></Text>
                 </Row>
               );
             })}

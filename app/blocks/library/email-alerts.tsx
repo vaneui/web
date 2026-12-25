@@ -12,7 +12,7 @@ export function EmailAlertsCard() {
   return (
     <Card lg>
       <Col xs noGap>
-        <Title tag="h2">Email alerts</Title>
+        <Title as="h2">Email alerts</Title>
         <Text secondary>Pick what reaches your inbox. Alerts in the app stay on.</Text>
       </Col>
       <Col noGap divided>

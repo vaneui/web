@@ -37,12 +37,12 @@ export const posts: Post[] = [
 /** One post: cover, topic, title, excerpt and author, with the author line at the bottom of the card */
 export function BlogPost({ post = posts[0], ...props }: { post?: Post } & CardProps) {
   return (
-    <Card tag="article" noPadding noGap overflowHidden {...props}>
+    <Card as="article" noPadding noGap overflowHidden {...props}>
       <Img src={post.cover} alt="" width={1200} height={675} sharp wFull aspectVideo />
       <Col lg flex1 justifyBetween padding>
         <Col sm>
           <Badge>{post.category}</Badge>
-          <Title tag="h3">
+          <Title as="h3">
             <Link href={post.href} primary noUnderline>{post.title}</Link>
           </Title>
           <Text secondary>{post.excerpt}</Text>

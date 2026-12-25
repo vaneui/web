@@ -175,7 +175,7 @@ return (
         Email me product updates
       </Label>
       <Button type="submit" filled>Save</Button>
-      {entries && <Text tag="pre" sm fontMono>{entries}</Text>}
+      {entries && <Text as="pre" sm fontMono>{entries}</Text>}
     </Col>
   </form>
 );
@@ -255,7 +255,7 @@ return (
         Audit log, required by your plan
       </Label>
       <Button type="submit" filled>Save</Button>
-      {entries && <Text tag="pre" sm fontMono>{entries}</Text>}
+      {entries && <Text as="pre" sm fontMono>{entries}</Text>}
     </Col>
   </form>
 );

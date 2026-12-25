@@ -16,11 +16,11 @@ export const conversations = [
 /** A support inbox list: title with the open count, a filter, search and conversations with unread dots and tags */
 export function ConversationList({ selectedId, ...props }: { selectedId?: string } & ColProps) {
   return (
-    <Col tag="nav" aria-label="Conversations" noGap borderR noShrink tabletWFull className="w-96" {...props}>
+    <Col as="nav" aria-label="Conversations" noGap borderR noShrink tabletWFull className="w-96" {...props}>
       <Col padding gapSm borderB>
         <Row justifyBetween>
           <Row sm>
-            <Title tag="h1">Support</Title>
+            <Title as="h1">Support</Title>
             <Badge accent>12 open</Badge>
           </Row>
           <IconButton ghost secondary aria-label="New conversation"><PenLine size={16} /></IconButton>
@@ -30,7 +30,7 @@ export function ConversationList({ selectedId, ...props }: { selectedId?: string
           <SegmentedControlItem value="mine">Mine</SegmentedControlItem>
           <SegmentedControlItem value="closed">Closed</SegmentedControlItem>
         </SegmentedControl>
-        <Input type="search" aria-label="Search conversations" placeholder="Search conversations" startSection={<Search size={14} />} />
+        <Input type="search" aria-label="Search conversations" placeholder="Search conversations" prefix={<Search size={14} />} />
       </Col>
       <Col noGap divided overflowYAuto>
         {conversations.map((c) => (

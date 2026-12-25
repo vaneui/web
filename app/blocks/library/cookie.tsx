@@ -12,11 +12,11 @@ export function CookieConsent() {
 
   return (
     <Section fixed pointerEventsNone className="bottom-0 z-40">
-      <Card tag="section" aria-labelledby="cookie-title" lg shadow wFull pointerEventsAuto className="max-w-md">
+      <Card as="section" aria-labelledby="cookie-title" lg shadow wFull pointerEventsAuto className="max-w-md">
         <Row itemsStart>
           <Col accent pill itemsCenter justifyCenter noShrink className="size-10"><Cookie size={20} /></Col>
           <Col xs>
-            <Title id="cookie-title" tag="h2">A few cookies, your choice</Title>
+            <Title id="cookie-title" as="h2">A few cookies, your choice</Title>
             <Text secondary>
               Some keep Fieldnote working. Others show us which pages help, and those stay off until you say yes.{" "}
               <Link href="/legal/cookies">Read the cookie policy</Link>

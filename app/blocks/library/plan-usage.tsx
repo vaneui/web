@@ -13,13 +13,13 @@ export function PlanUsageCard(props: CardProps) {
       <Row justifyBetween itemsStart flexWrap>
         <Col xs noGap>
           <Row sm>
-            <Title tag="h2">Growth plan</Title>
+            <Title as="h2">Growth plan</Title>
             <Badge success dot>Active</Badge>
           </Row>
           <Text sm secondary>Billed monthly. Renews on Jan 4, 2027.</Text>
         </Col>
         <Row xs itemsBaseline tabularNums>
-          <Title tag="p" xl>$149</Title>
+          <Title as="p" xl>$149</Title>
           <Text sm secondary>per month</Text>
         </Row>
       </Row>
@@ -28,7 +28,7 @@ export function PlanUsageCard(props: CardProps) {
           <Col key={u.label} sm paddingY>
             <Row justifyBetween tabularNums>
               <Text sm fontMedium>{u.label}</Text>
-              <Text sm secondary><Text tag="span" inheritSize primary fontMedium>{u.used}</Text> of {u.limit}</Text>
+              <Text sm secondary><Text as="span" inheritSize primary fontMedium>{u.used}</Text> of {u.limit}</Text>
             </Row>
             <Progress sm accent={!u.note} warning={!!u.note} value={u.value} aria-label={`${u.label} used`} />
             {u.note ? <Text xs warning>{u.note}</Text> : null}

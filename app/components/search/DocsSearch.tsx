@@ -49,7 +49,7 @@ export function DocsSearch({ className }: { className?: string }) {
         <Row xs>
           <Search aria-hidden="true" className="size-3.5"/>
           {/* The visible label names the button; on a phone it stays for screen readers only */}
-          <Text tag="span" inheritSize className="max-mobile:sr-only">Search docs</Text>
+          <Text as="span" inheritSize className="max-mobile:sr-only">Search docs</Text>
         </Row>
         {/* aria-keyshortcuts announces the shortcut */}
         {apple !== null && <Kbd xs mobileHide aria-hidden="true">{apple ? '⌘K' : 'Ctrl K'}</Kbd>}

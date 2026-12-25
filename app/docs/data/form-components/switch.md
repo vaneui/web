@@ -138,7 +138,7 @@ What you add: the setting name as text inside a Label, or an `aria-label` (see t
 
 ### How do I put the Switch at the end of a settings row?
 
-Put the text first and the Switch last in `<Label row itemsCenter justifyBetween wFull>`. The row fills its container and pushes the Switch to the end edge, and a click anywhere on the text still toggles it. For a description under the setting name, wrap the two lines in `<Col noGap tag="span">` and give each line `<Text tag="span">`, since a label holds no `<p>` or `<div>`.
+Put the text first and the Switch last in `<Label row itemsCenter justifyBetween wFull>`. The row fills its container and pushes the Switch to the end edge, and a click anywhere on the text still toggles it. For a description under the setting name, wrap the two lines in `<Col noGap as="span">` and give each line `<Text as="span">`, since a label holds no `<p>` or `<div>`.
 
 ### How do I name a Switch that has no visible text?
 

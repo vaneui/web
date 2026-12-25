@@ -41,7 +41,7 @@ export function IntegrationCard({ integration = integrations[0], ...props }: { i
         <Row sm minW0>
           <Mark name={i.name} color={i.color} />
           <Col noGap minW0>
-            <Title tag="h3">{i.name}</Title>
+            <Title as="h3">{i.name}</Title>
             <Text xs secondary>{i.category}</Text>
           </Col>
         </Row>

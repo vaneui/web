@@ -143,14 +143,14 @@ Without the `invalid` prop, an Input the user has left invalid takes the same da
 
 ## Icons, prefixes and units inside the field
 
-`startSection` and `endSection` put content inside the field, at its start and end: a search icon, a prefix such as `https://`, a unit, a keyboard hint or a button. The field reserves the measured width of each section, so a long prefix pushes the text as far as it needs, and the section takes the field's size. Sections need `@vaneui/ui` 1.8.0 or later.
+`prefix` and `suffix` put content inside the field, in a section at its start and at its end: a search icon, a text such as `https://`, a unit, a keyboard hint or a button. The field reserves the measured width of each section, so a long prefix pushes the text as far as it needs, and the section takes the field's size. `prefix` and `suffix` need `@vaneui/ui` 1.17.0 or later.
 
 ```tsx demo
 <Col className="max-w-sm">
-  <Input aria-label="Search" placeholder="Search docs" startSection={<Search/>}/>
-  <Input aria-label="Website" startSection="https://" placeholder="vaneui.com"/>
-  <Input aria-label="Weight" type="number" defaultValue="72" endSection="kg"/>
-  <Input lg aria-label="Command" placeholder="Run a command" endSection={<Kbd>⌘K</Kbd>}/>
+  <Input aria-label="Search" placeholder="Search docs" prefix={<Search/>}/>
+  <Input aria-label="Website" prefix="https://" placeholder="vaneui.com"/>
+  <Input aria-label="Weight" type="number" defaultValue="72" suffix="kg"/>
+  <Input lg aria-label="Command" placeholder="Run a command" suffix={<Kbd>⌘K</Kbd>}/>
 </Col>
 ```
 
@@ -172,14 +172,14 @@ return (
     placeholder="Type to search"
     value={query}
     onChange={event => setQuery(event.target.value)}
-    endSection={query ? (
+    suffix={query ? (
       <Button type="button" xs ghost secondary onClick={clear}>Clear</Button>
     ) : null}
   />
 );
 ```
 
-The `<input>` stays the same node when a section appears or goes away, so the field keeps focus and its text. A button that removes itself, like Clear here, takes the focus with it, so its click handler moves focus back to the field. With a section, the wrapper becomes the box the sections sit in: `className`, `wFit` and the other width props, the flex props (`flex1`, `flexAuto`, `flexNone`, `noShrink`), the `alignSelf*` props (since 1.12.1), and the sizing part of `style` (width, margin, flex) go to the wrapper, and `ref` and the other attributes stay on the `<input>`. So `<Input flex1 startSection={...}>` in a `Row` grows like a plain field; before `@vaneui/ui` 1.11.0 the flex props stayed on the `<input>` and the field kept its width. An invalid field shows the alert icon just inside an end section. [Field](/docs/form-components/field) passes `startSection` and `endSection` to the Input it renders.
+The `<input>` stays the same node when a section appears or goes away, so the field keeps focus and its text. A button that removes itself, like Clear here, takes the focus with it, so its click handler moves focus back to the field. With a section, the wrapper becomes the box the sections sit in: `className`, `wFit` and the other width props, the flex props (`flex1`, `flexAuto`, `flexNone`, `noShrink`), the `alignSelf*` props (since 1.12.1), and the sizing part of `style` (width, margin, flex) go to the wrapper, and `ref` and the other attributes stay on the `<input>`. So `<Input flex1 prefix={...}>` in a `Row` grows like a plain field; before `@vaneui/ui` 1.11.0 the flex props stayed on the `<input>` and the field kept its width. An invalid field shows the alert icon just inside a suffix. [Field](/docs/form-components/field) passes `prefix` and `suffix` to the Input it renders.
 
 ## Input do and don't
 
@@ -207,7 +207,7 @@ The `<input>` stays the same node when a section appears or goes away, so the fi
 
 **Do:** repeat a unit or prefix from a section in the label or help text ("Weight in kg").
 
-**Don't:** rely on the `endSection` alone, because a section is not part of the field's name and a screen reader does not read it when the field takes focus.
+**Don't:** rely on the `suffix` alone, because it is not part of the field's name and a screen reader does not read it when the field takes focus.
 
 ## Input keyboard and screen reader support
 
@@ -217,7 +217,7 @@ What VaneUI does for you:
 
 - `invalid`, or an `error` on the Field around the Input, sets `aria-invalid="true"`. The alert icon is decoration (`aria-hidden`), so the reason comes from the Field's `error`, which the Field links with `aria-describedby`.
 - A Field points its label at the Input with `htmlFor`, so a click on the label focuses the field.
-- `startSection` and `endSection` render plain text or your elements next to the `<input>`. A button in a section is a tab stop of its own, in the order it is written.
+- `prefix` and `suffix` render plain text or your elements next to the `<input>`. A button in a section is a tab stop of its own, in the order it is written.
 
 What you add: a visible label (Field or Label), or an `aria-label` where the design leaves no room for one, such as a search field with a search icon; `type="button"` and an `aria-label` on an icon button in a section; and `autoComplete` on personal data and sign-in fields. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
 
@@ -251,4 +251,4 @@ Each control has its own theme node. `themeDefaults={{ input: { md: true } }}` s
 
 ### How do I put an icon or a button inside an Input?
 
-Pass it in `startSection` or `endSection`, as [Icons, prefixes and units inside the field](#icons-prefixes-and-units-inside-the-field) shows. The field reserves room for it, and an invalid field puts the alert icon next to an end section. Give a button there `type="button"` so it does not submit the form, and an `aria-label` when it has no text. Before `@vaneui/ui` 1.8.0, place the icon or an [IconButton](/docs/basic-components/icon-button) next to the Input in a `Row` instead.
+Pass it in `prefix` or `suffix`, as [Icons, prefixes and units inside the field](#icons-prefixes-and-units-inside-the-field) shows. The field reserves room for it, and an invalid field puts the alert icon next to a suffix. Give a button there `type="button"` so it does not submit the form, and an `aria-label` when it has no text. With `@vaneui/ui` 1.8.0 to 1.16.1, use the [old names](/docs/reference/common-props#old-prop-names-and-their-new-names) of these props. Before 1.8.0, place the icon or an [IconButton](/docs/basic-components/icon-button) next to the Input in a `Row` instead.

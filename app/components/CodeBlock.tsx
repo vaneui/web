@@ -137,7 +137,7 @@ export function CodeBlock({
           {copied ? "Copied!" : "Copy"}
         </Button>
         {/* Screen readers do not announce a focused button's new name, so the status line says it */}
-        <Text srOnly tag="span" role="status">{copied ? 'Code copied' : ''}</Text>
+        <Text srOnly as="span" role="status">{copied ? 'Code copied' : ''}</Text>
       </Stack>
       <Stack xs primary noPadding overflowXAuto hFull className={collapsible ? 'print:h-auto' : undefined}>
         <Highlight

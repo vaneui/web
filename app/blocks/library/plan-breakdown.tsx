@@ -8,7 +8,7 @@ export function PlanBreakdownCard(props: CardProps) {
     <Card tabularNums {...props}>
       <Col xs noGap>
         <Text sm secondary>Recurring revenue by plan</Text>
-        <Title tag="p" xl>$128,430</Title>
+        <Title as="p" xl>$128,430</Title>
       </Col>
       <SegmentedBar
         monochrome

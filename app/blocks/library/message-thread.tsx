@@ -21,7 +21,7 @@ function Attachment({ file }: { file: string }) {
   return (
     <Card sm noShrink wFit href={`/files/${name}`}>
       <Row sm>
-        <Text tag="span" inheritSize danger><File size={16} /></Text>
+        <Text as="span" inheritSize danger><File size={16} /></Text>
         <Col noGap>
           <Text sm fontMedium primary>{name}</Text>
           <Text xs tertiary>{size}</Text>
@@ -63,7 +63,7 @@ function Bubble({ m }: { m: Message }) {
 /** A support conversation: customer and team messages, an internal note, an event line, attachments and the reply box */
 export function MessageThread({ to = "Maya" }: { to?: string }) {
   return (
-    <Stack lg flex1 minW0 flexNoWrap>
+    <Stack lg flex1 minW0 flexNowrap>
       <Col lg flex1>
         {thread.map((m, i) => <Bubble key={i} m={m} />)}
       </Col>

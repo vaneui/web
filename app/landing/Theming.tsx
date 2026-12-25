@@ -36,7 +36,7 @@ export function Theming() {
 
       <Grid2 divided borderT className="grid-cols-[minmax(0,5fr)_minmax(0,7fr)] max-tablet:grid-cols-1">
         {/* Controls and code */}
-        <Stack xl flexNoWrap primary relative>
+        <Stack xl flexNowrap primary relative>
           <Reveal>
             <Col>
               <Text xs fontMono uppercase trackingWider tertiary>Example theme</Text>
@@ -73,16 +73,16 @@ export function Theming() {
         </Stack>
 
         {/* The card under the selected theme */}
-        <Stack xl flexNoWrap row itemsCenter justifyCenter primary relative className="min-h-[32rem] max-mobile:min-h-0 max-mobile:py-10">
+        <Stack xl flexNowrap row itemsCenter justifyCenter primary relative className="min-h-[32rem] max-mobile:min-h-0 max-mobile:py-10">
           <div aria-hidden="true" className="lp-dots"/>
           <Reveal delay={120} className="relative">
             <ThemeProvider theme={theme.config} themeDefaults={theme.defaults}>
               <Card row mobileStack overflowHidden
                     className={`max-w-xl max-mobile:max-w-80 ${theme.cssVars}`}>
-                <Img tag={Image} src={dog.image} alt="" width={200} height={200} noShrink mobileWFull/>
+                <Img as={Image} src={dog.image} alt="" width={200} height={200} noShrink mobileWFull/>
                 <Col sm>
                   <Row justifyBetween>
-                    <Title tag="p">{dog.name}</Title>
+                    <Title as="p">{dog.name}</Title>
                     <Chip sm>{dog.gender}</Chip>
                   </Row>
                   <Divider/>

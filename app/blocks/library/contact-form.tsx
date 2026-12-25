@@ -12,7 +12,7 @@ export function ContactForm(props: CardProps) {
         <Col itemsCenter textCenter className="max-w-sm">
           <Col success pill itemsCenter justifyCenter noShrink className="size-12"><Send size={20} /></Col>
           <Col xs noGap itemsCenter role="status">
-            <Title tag="h2" lg>Thanks, we have it</Title>
+            <Title as="h2" lg>Thanks, we have it</Title>
             <Text secondary>Sofia from our sales team will write to {sentTo} within one working day.</Text>
           </Col>
           <Button type="button" secondary onClick={() => setSentTo("")}>Send another message</Button>
@@ -22,10 +22,10 @@ export function ContactForm(props: CardProps) {
   }
 
   return (
-    <Card tag="form" lg aria-labelledby="contact-title" {...props}
+    <Card as="form" lg aria-labelledby="contact-title" {...props}
           onSubmit={(e) => { e.preventDefault(); setSentTo(e.currentTarget.querySelector<HTMLInputElement>("input[name=email]")?.value ?? "you"); }}>
       <Col xs noGap>
-        <Title id="contact-title" tag="h2" lg>Talk to sales</Title>
+        <Title id="contact-title" as="h2" lg>Talk to sales</Title>
         <Text sm secondary>We answer within one working day, usually the same afternoon.</Text>
       </Col>
       <Grid2 autoFit style={{ "--grid-min": "10rem" } as CSSProperties}>

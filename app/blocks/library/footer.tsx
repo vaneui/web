@@ -23,7 +23,7 @@ const social = [
 
 export function Footer() {
   return (
-    <Section tag="footer" lg borderT>
+    <Section as="footer" lg borderT>
       <Container itemsStretch>
         <Col xl>
           <Row xl itemsStart tabletStack>
@@ -51,7 +51,7 @@ export function Footer() {
 
             <Grid4 flex1 wFull className="max-tablet:grid-cols-4 max-mobile:grid-cols-2">
               {columns.map((c) => (
-                <Col key={c.title} tag="nav" aria-label={c.title}>
+                <Col key={c.title} as="nav" aria-label={c.title}>
                   <Text sm fontMedium>{c.title}</Text>
                   <Col sm>
                     {c.links.map(([label, href]) => (

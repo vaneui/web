@@ -170,7 +170,7 @@ A Tooltip can be the trigger of a [Menu](/docs/overlay-components/menu) or a `Po
 The Tooltip can also wrap the `Menu` or `PopupTrigger` itself. It then moves onto their trigger, so the result is the same. This needs `@vaneui/ui` 1.13.2 or later; before it, the tooltip landed on the menu's dropdown or was dropped, and never showed.
 
 ```tsx demo
-<PopupTrigger popup={<Text sm>Display settings</Text>}>
+<PopupTrigger content={<Text sm>Display settings</Text>}>
   <Tooltip content="Settings">
     <IconButton aria-label="Settings"><Settings /></IconButton>
   </Tooltip>

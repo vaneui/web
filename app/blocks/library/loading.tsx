@@ -72,7 +72,7 @@ export function ProjectsLoading({ loading = true }: { loading?: boolean }) {
             {reports.map((r) => (
               <Card key={r.name}>
                 <Row justifyBetween itemsStart>
-                  <Title tag="h2">{r.name}</Title>
+                  <Title as="h2">{r.name}</Title>
                   <Badge>{r.every}</Badge>
                 </Row>
                 <Text secondary>{r.text}</Text>

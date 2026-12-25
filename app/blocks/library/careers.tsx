@@ -36,9 +36,9 @@ export function Careers() {
             {teams.map((t) => {
               const count = t === "All" ? roles.length : roles.filter((r) => r.team === t).length;
               return (
-                <Chip key={t} tag="button" cursorPointer focusVisible primary={team === t} filled={team === t}
+                <Chip key={t} as="button" cursorPointer focusVisible primary={team === t} filled={team === t}
                       aria-pressed={team === t} onClick={() => setTeam(t)}>
-                  {t} <Text tag="span" xs secondary={team !== t} tabularNums>{count}</Text>
+                  {t} <Text as="span" xs secondary={team !== t} tabularNums>{count}</Text>
                 </Chip>
               );
             })}
@@ -46,27 +46,27 @@ export function Careers() {
 
           <Col lg>
             {groups.map((g) => (
-              <Card key={g} tag="section" aria-label={g} noPadding noGap>
+              <Card key={g} as="section" aria-label={g} noPadding noGap>
                 <Row padding justifyBetween borderB>
-                  <Title tag="h3">{g}</Title>
+                  <Title as="h3">{g}</Title>
                   <Text sm secondary tabularNums>{roles.filter((r) => r.team === g).length} open</Text>
                 </Row>
-                <Col tag="ul" noGap divided>
+                <Col as="ul" noGap divided>
                   {roles.filter((r) => r.team === g).map((r) => (
-                    <Row key={r.title} tag="li" padding justifyBetween mobileStack itemsStretch>
+                    <Row key={r.title} as="li" padding justifyBetween mobileStack itemsStretch>
                       <Col xs noGap minW0>
                         <Row sm flexWrap>
                           <Text fontMedium><Link href={`/careers/${r.title.toLowerCase().replace(/[^a-z]+/g, "-")}`} primary noUnderline>{r.title}</Link></Text>
                           {r.isNew && <Badge accent>New</Badge>}
                         </Row>
                         <Row sm flexWrap>
-                          <Row xs><Text tag="span" tertiary><MapPin size={14} /></Text><Text sm secondary>{r.place}</Text></Row>
+                          <Row xs><Text as="span" tertiary><MapPin size={14} /></Text><Text sm secondary>{r.place}</Text></Row>
                           <Text sm secondary>{r.type}</Text>
                         </Row>
                       </Col>
                       <Row sm noShrink justifyBetween>
                         <Text sm tabularNums>{r.pay}</Text>
-                        <Text tag="span" tertiary><ArrowRight size={14} /></Text>
+                        <Text as="span" tertiary><ArrowRight size={14} /></Text>
                       </Row>
                     </Row>
                   ))}

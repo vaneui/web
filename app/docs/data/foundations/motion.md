@@ -46,7 +46,7 @@ On a navigation list, `glide` slides one highlight from link to link, so the eye
 
 ```tsx preview
 <Card>
-  <Col tag="nav" aria-label="Settings" noGap glide>
+  <Col as="nav" aria-label="Settings" noGap glide>
     <NavLink href="#move-only-to-explain-a-change" active>Profile</NavLink>
     <NavLink href="#move-only-to-explain-a-change">Billing</NavLink>
     <NavLink href="#move-only-to-explain-a-change">Security</NavLink>

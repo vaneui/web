@@ -30,7 +30,7 @@ export function PaymentMethodCard(props: CardProps) {
   return (
     <Card lg {...props}>
       <Row justifyBetween>
-        <Title tag="h2">Payment method</Title>
+        <Title as="h2">Payment method</Title>
         <Button ghost secondary>Update</Button>
       </Row>
       <PaymentCard />

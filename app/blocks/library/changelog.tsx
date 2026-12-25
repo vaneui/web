@@ -37,7 +37,7 @@ export function Changelog({ titleTag = "h2" }: { titleTag?: "h1" | "h2" }) {
         <Col xl className="max-w-4xl">
           <Row justifyBetween itemsEnd flexWrap>
             <Col>
-              <SectionTitle tag={titleTag} xl>What changed in Fieldnote</SectionTitle>
+              <SectionTitle as={titleTag} xl>What changed in Fieldnote</SectionTitle>
               <Text lg secondary>New features and fixes, every other Wednesday.</Text>
             </Col>
             <Button href="/changelog/rss.xml" secondary><Rss size={14} /> Subscribe</Button>
@@ -45,19 +45,19 @@ export function Changelog({ titleTag = "h2" }: { titleTag?: "h1" | "h2" }) {
 
           <Col noGap divided>
             {releases.map((r) => (
-              <Row key={r.version} tag="article" xl tabletStack itemsStart paddingY>
+              <Row key={r.version} as="article" xl tabletStack itemsStart paddingY>
                 <Col xs noGap noShrink className="w-40">
                   <Text sm fontMedium><time dateTime={r.iso}>{r.date}</time></Text>
                   <Text sm tertiary tabularNums>Version {r.version}</Text>
                 </Col>
                 <Col flex1 minW0>
                   <Col xs noGap>
-                    <Title tag="h3" lg>{r.title}</Title>
+                    <Title as="h3" lg>{r.title}</Title>
                     <Text secondary>{r.text}</Text>
                   </Col>
-                  <Col sm tag="ul" aria-label={`Changes in ${r.version}`}>
+                  <Col sm as="ul" aria-label={`Changes in ${r.version}`}>
                     {r.changes.map(([kind, change]) => (
-                      <Row key={change} tag="li" sm itemsStart>
+                      <Row key={change} as="li" sm itemsStart>
                         <Badge {...look[kind]} noShrink justifyCenter className="w-20">{kind}</Badge>
                         <Text sm>{change}</Text>
                       </Row>

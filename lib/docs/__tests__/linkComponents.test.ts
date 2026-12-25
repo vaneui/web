@@ -55,6 +55,13 @@ test('the components that add the outline with href, and Chip with a click handl
   assert.deepEqual([...added].sort(), [...FOCUS_VISIBLE_WITH_HREF].sort());
   assert.ok(hasFocusOutline(render('Chip', { onClick: () => {} })));
   assert.ok(hasFocusOutline(render('Chip', { tag: 'button' })));
+  assert.ok(hasFocusOutline(render('Chip', { as: 'button' })));
+});
+
+test('the paragraph names the prop that renders another element `as`', () => {
+  const paragraph = linkAndFocusParagraph();
+  assert.match(paragraph, /Chip also when it has `onClick` or `as="button"`\./);
+  assert.doesNotMatch(paragraph, /\btag=/);
 });
 
 test('the paragraph names BreadcrumbItem as a link and as an outlined component', () => {

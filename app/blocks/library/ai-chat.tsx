@@ -7,7 +7,7 @@ import { PromptBox } from "./prompt-box";
 export function AiChat() {
   return (
     <Col noGap minHDvh>
-      <Row tag="header" justifyBetween borderB padding>
+      <Row as="header" justifyBetween borderB padding>
         <Row sm>
           <Logo />
           <Text fontSemibold>Ask Fieldnote</Text>

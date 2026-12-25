@@ -30,7 +30,8 @@ test('every page description fits in a search result', () => {
 });
 
 test('no live demo on a docs page renders an <h1>: the page title is the only one', () => {
-  const h1 = /\btag=\{?\s*["'`]h1["'`]|<h1[\s>]/;
+  // `as` is the prop's name, `tag` its old one: a demo can use either
+  const h1 = /\b(?:as|tag)=\{?\s*["'`]h1["'`]|<h1[\s>]/;
   const found: string[] = [];
   for (const section of docsSectionsMeta) {
     for (const page of section.pages) {
@@ -42,6 +43,7 @@ test('no live demo on a docs page renders an <h1>: the page title is the only on
       }
     }
   }
+  assert.ok(h1.test('<Title as="h1">') && h1.test('<Title tag="h1">') && !h1.test('<Title as="h2">'));
   // The Title and SectionTitle tag demos rendered <Title tag="h1">
   assert.deepEqual(found, []);
 });

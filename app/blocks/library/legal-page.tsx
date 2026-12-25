@@ -7,7 +7,7 @@ export function LegalPage() {
   return (
     <Col noGap>
       <Navbar current="/legal" />
-      <Col noGap tag="main">
+      <Col noGap as="main">
         <LegalDoc />
       </Col>
       <Footer />

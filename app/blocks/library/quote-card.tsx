@@ -34,14 +34,14 @@ function Highlighted({ text }: { text: string }) {
 /** One customer quote: a star rating, the quote with its key phrase highlighted, and the person */
 export function QuoteCard({ quote = quotes[2], ...props }: { quote?: Quote } & CardProps) {
   return (
-    <Card tag="figure" {...props}>
+    <Card as="figure" {...props}>
       {quote.rating ? (
-        <Text tag="span" warning inlineFlex role="img" aria-label={`${quote.rating} out of 5 stars`}>
+        <Text as="span" warning inlineFlex role="img" aria-label={`${quote.rating} out of 5 stars`}>
           {[1, 2, 3, 4, 5].map((n) => <Star key={n} size={14} strokeWidth={1.75} fill={n <= quote.rating! ? "currentColor" : "none"} />)}
         </Text>
       ) : null}
-      <Text tag="blockquote">&ldquo;<Highlighted text={quote.text} />&rdquo;</Text>
-      <Row sm tag="figcaption">
+      <Text as="blockquote">&ldquo;<Highlighted text={quote.text} />&rdquo;</Text>
+      <Row sm as="figcaption">
         <Avatar src={quote.noPhoto ? undefined : face(quote.name)} name={quote.name} alt="" />
         <Col noGap minW0>
           <Text sm fontMedium>{quote.name}</Text>

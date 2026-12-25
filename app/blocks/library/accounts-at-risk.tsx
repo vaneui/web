@@ -14,7 +14,7 @@ export function AccountsAtRiskCard() {
     <Card noPadding noGap>
       <Row sm padding justifyBetween flexWrap>
         <Col noGap>
-          <Title tag="h2">Accounts at risk</Title>
+          <Title as="h2">Accounts at risk</Title>
           <Text sm secondary>Flagged by payment, usage and renewal signals</Text>
         </Col>
         <Button secondary>View all 12</Button>

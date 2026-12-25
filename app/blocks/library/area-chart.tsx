@@ -22,7 +22,7 @@ export function AreaChartCard(props: CardProps) {
         <Col xs noGap>
           <Text sm secondary>Active customers</Text>
           <Row sm>
-            <Title tag="p" xl>{last.toLocaleString("en-US")}</Title>
+            <Title as="p" xl>{last.toLocaleString("en-US")}</Title>
             <Badge success><TrendingUp size={12} /> {change.toFixed(1)}%</Badge>
           </Row>
           <Text xs tertiary>Since {data[0].month} 1, 2026</Text>

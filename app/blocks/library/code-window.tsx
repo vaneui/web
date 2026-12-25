@@ -4,9 +4,9 @@ import { Badge, Card, Col, Divider, IconButton, Row, SegmentedControl, Segmented
 import { Check, Copy } from "lucide-react";
 
 // Token colors for the code sample, from the theme's text colors
-const Kw = ({ children }: { children: ReactNode }) => <Text tag="span" accent fontMono inheritSize>{children}</Text>;
-const Str = ({ children }: { children: ReactNode }) => <Text tag="span" success fontMono inheritSize>{children}</Text>;
-const Dim = ({ children }: { children: ReactNode }) => <Text tag="span" secondary fontMono inheritSize>{children}</Text>;
+const Kw = ({ children }: { children: ReactNode }) => <Text as="span" accent fontMono inheritSize>{children}</Text>;
+const Str = ({ children }: { children: ReactNode }) => <Text as="span" success fontMono inheritSize>{children}</Text>;
+const Dim = ({ children }: { children: ReactNode }) => <Text as="span" secondary fontMono inheritSize>{children}</Text>;
 
 const samples = {
   node: {
@@ -90,7 +90,7 @@ export function CodeWindow(props: CardProps) {
       <Col padding overflowXAuto tabIndex={0} role="region" aria-label={`${sample.label} code`}>
         <Text sm fontMono secondary>{language === "curl" ? sample.install : `$ ${sample.install}`}</Text>
         <Divider />
-        <Text tag="pre" sm fontMono whitespacePre><code>{sample.code}</code></Text>
+        <Text as="pre" sm fontMono whitespacePre><code>{sample.code}</code></Text>
       </Col>
       <Row sm justifyBetween flexWrap padding borderT>
         <Text xs secondary>Events appear on the dashboard within a minute.</Text>

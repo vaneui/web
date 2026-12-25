@@ -5,7 +5,7 @@ import { face } from "./_shared";
 export function MostActiveCard() {
   return (
     <Card>
-      <Title tag="h2">Most active</Title>
+      <Title as="h2">Most active</Title>
       <Col>
         {[["Sofia Rossi", "14 replies"], ["Kenji Sato", "9 reports shared"], ["Ana Diaz", "6 comments"]].map(([name, note]) => (
           <Row key={name} sm>

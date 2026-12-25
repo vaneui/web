@@ -32,7 +32,7 @@ export function MrrByPlan(props: CardProps) {
               <Td noPadding>{p.plan}</Td>
               <Td wFull><ChangeBar value={p.change} /></Td>
               <Td textRight noPadding>
-                <Text tag="span" inheritSize whitespaceNowrap danger={p.change < 0} success={p.change > 0}>
+                <Text as="span" inheritSize whitespaceNowrap danger={p.change < 0} success={p.change > 0}>
                   {p.change > 0 ? "+" : "−"}${Math.abs(p.change).toLocaleString("en-US")}
                 </Text>
               </Td>

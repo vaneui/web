@@ -23,16 +23,16 @@ export function OpenTasks(props: CardProps) {
     <Card {...props}>
       <Row justifyBetween>
         <Col noGap>
-          <Title tag="h2">Accounts to call this week</Title>
+          <Title as="h2">Accounts to call this week</Title>
           <Text sm secondary aria-live="polite" tabularNums>{done} of {tasks.length} done</Text>
         </Col>
         <Button secondary><Plus size={14} /> Add</Button>
       </Row>
       <Progress xs success value={(done / tasks.length) * 100} aria-label="Calls done this week" />
 
-      <Col tag="ul" noGap divided>
+      <Col as="ul" noGap divided>
         {tasks.map((t) => (
-          <Row tag="li" key={t.id} sm paddingY itemsStart>
+          <Row as="li" key={t.id} sm paddingY itemsStart>
             <Label row flex1>
               <Checkbox checked={!!t.done} onChange={() => toggle(t.id)} />
               <Col xs minW0>

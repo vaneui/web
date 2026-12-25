@@ -10,7 +10,7 @@ export function AboutPage() {
   return (
     <Col noGap>
       <Navbar current="/about" />
-      <Col noGap tag="main">
+      <Col noGap as="main">
         <PageIntro />
         <Timeline />
         <TeamGrid />

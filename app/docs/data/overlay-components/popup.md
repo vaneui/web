@@ -55,10 +55,10 @@ return (
 
 ## PopupTrigger (click)
 
-`PopupTrigger` is a convenience wrapper that manages open/close state and ref wiring automatically. No `useState` or `useRef` needed: wrap the trigger element and provide popup content via the `popup` prop. Default trigger mode is `"click"`.
+`PopupTrigger` is a convenience wrapper that manages open/close state and ref wiring automatically. No `useState` or `useRef` needed: wrap the trigger element and provide popup content via the `content` prop. Default trigger mode is `"click"`.
 
 ```tsx demo
-<PopupTrigger popup={<Text sm>Click-triggered popup</Text>}>
+<PopupTrigger content={<Text sm>Click-triggered popup</Text>}>
   <Button>Click me</Button>
 </PopupTrigger>
 ```
@@ -71,7 +71,7 @@ Set `triggerOnHover` to show on mouse enter and hide on mouse leave. `openDelay`
 <PopupTrigger
   triggerOnHover
   openDelay={200}
-  popup={<Text sm>Tooltip text</Text>}
+  content={<Text sm>Tooltip text</Text>}
 >
   <Button>Hover me</Button>
 </PopupTrigger>
@@ -84,7 +84,7 @@ Set `triggerOnFocus` to show on focus and hide on blur. Useful for search autoco
 ```tsx demo
 <PopupTrigger
   triggerOnFocus
-  popup={<Text sm>Search suggestions...</Text>}
+  content={<Text sm>Search suggestions...</Text>}
 >
   <Input aria-label="Search components" placeholder="Search components" />
 </PopupTrigger>
@@ -217,7 +217,7 @@ Pair `triggerOnHover` with `arrow` for a classic tooltip. The arrow auto-rotates
   triggerOnHover
   openDelay={300}
   popupProps={{ placeTop: true, arrow: true, role: "tooltip", sm: true }}
-  popup={<Text sm>Save your changes to the server</Text>}
+  content={<Text sm>Save your changes to the server</Text>}
 >
   <Button>Save</Button>
 </PopupTrigger>
@@ -228,7 +228,7 @@ Pair `triggerOnHover` with `arrow` for a classic tooltip. The arrow auto-rotates
 Popup is a low-level primitive. For action menus with keyboard navigation, focus management, and item semantics, prefer the dedicated [`Menu`](./menu) component. It wraps Popup and adds `MenuItem`/`MenuLabel` with full arrow-key navigation. Reach for raw `Popup` only when you need a non-menu surface (filter panels, custom autocompletes, info cards).
 
 ```tsx demo
-<PopupTrigger popup={
+<PopupTrigger content={
   <>
     <Button transparent justifyStart>Edit</Button>
     <Button transparent justifyStart>Duplicate</Button>
@@ -289,7 +289,7 @@ return (
 Set `disabled` on `Popup` (or `PopupTrigger`) to suppress opening regardless of `open` state. Useful for conditional UI where the trigger remains rendered but inactive.
 
 ```tsx demo
-<PopupTrigger disabled popup={<Text>Hidden</Text>}>
+<PopupTrigger disabled content={<Text>Hidden</Text>}>
   <Button disabled>Cannot open</Button>
 </PopupTrigger>
 ```
@@ -353,7 +353,7 @@ return (
 **Do:** open a Popup from a `Button` or `IconButton`, because only a button or link gets `aria-haspopup` and `aria-expanded` and takes keyboard focus.
 
 ```tsx demo
-<PopupTrigger popup={<Text sm>Three filters applied: status, owner and date.</Text>}>
+<PopupTrigger content={<Text sm>Three filters applied: status, owner and date.</Text>}>
   <Button>Filters</Button>
 </PopupTrigger>
 ```
@@ -361,7 +361,7 @@ return (
 **Don't:** put the trigger on a `Badge`, `Avatar` or `Card`, because a keyboard cannot reach it; PopupTrigger warns in development. Wrap it in an `IconButton` instead.
 
 ```tsx
-<PopupTrigger popup={<Text sm>Three filters applied</Text>}>
+<PopupTrigger content={<Text sm>Three filters applied</Text>}>
   <Badge>Filters</Badge>
 </PopupTrigger>
 ```

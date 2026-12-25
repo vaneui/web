@@ -15,7 +15,7 @@ export const featured: Post = {
 /** The lead story: cover on the start side, the post beside it; the two stack below 1024px */
 export function FeaturedPost({ post = featured, ...props }: { post?: Post } & CardProps) {
   return (
-    <Card tag="article" noPadding noGap overflowHidden {...props}>
+    <Card as="article" noPadding noGap overflowHidden {...props}>
       {/* Cover and text sit side by side while each gets 20rem, and stack in a narrower card,
           where each takes the card's width even when that is less than 20rem */}
       <Row noGap itemsStretch flexWrap>
@@ -29,7 +29,7 @@ export function FeaturedPost({ post = featured, ...props }: { post?: Post } & Ca
               <Badge accent>{post.category}</Badge>
               <Text sm secondary>Featured</Text>
             </Row>
-            <Title xl tag="h3">
+            <Title xl as="h3">
               <Link href={post.href} primary noUnderline>{post.title}</Link>
             </Title>
             <Text secondary>{post.excerpt}</Text>

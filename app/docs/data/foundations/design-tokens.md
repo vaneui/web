@@ -222,14 +222,14 @@ A `Card`, `Modal`, `Popup` (not a `Tooltip`) and the content of an `Accordion` u
 
 ### Heading levels and looks
 
-`PageTitle` renders an `h1`, `SectionTitle` an `h2` and `Title` an `h3`. `tag` changes the level and keeps the look.
+`PageTitle` renders an `h1`, `SectionTitle` an `h2` and `Title` an `h3`. `as` changes the level and keeps the look.
 
 ```tsx
 <Col>
   <PageTitle>Projects</PageTitle>
   <Grid2>
-    <Card><Title tag="h2">Website redesign</Title></Card>
-    <Card><Title tag="h2">Mobile app</Title></Card>
+    <Card><Title as="h2">Website redesign</Title></Card>
+    <Card><Title as="h2">Mobile app</Title></Card>
   </Grid2>
 </Col>
 ```
@@ -354,9 +354,9 @@ Props apply below a width. The boundary pixel belongs to the larger tier, so at 
 |------------|---------------|-------|
 | `mobile` | 768px | `mobileStack`, `mobileHide`, `mobileShow`, `mobileWFull` |
 | `tablet` | 1024px | `tabletStack`, `tabletHide`, `tabletShow`, `tabletWFull` |
-| `desktop` | 1280px | `desktopStack`, `desktopHide`, `desktopShow`, `desktopWFull` |
+| `desktop` | 1280px | `laptopStack`, `laptopHide`, `laptopShow`, `laptopWFull` |
 
-`*Stack` turns a `Row` into a column, `*Hide` hides below the width, `*Show` shows only below it and `*WFull` makes a component full width below it. In your own Tailwind build, import `@vaneui/ui/tokens`, or these props emit no CSS.
+The `laptop*` props are named after the widest screen they reach, the `desktop` breakpoint after the screens that start there. `*Stack` turns a `Row` into a column, `*Hide` hides below the width, `*Show` shows only below it and `*WFull` makes a component full width below it. In your own Tailwind build, import `@vaneui/ui/tokens`, or these props emit no CSS.
 
 ```tsx
 <Row mobileStack itemsStretch>

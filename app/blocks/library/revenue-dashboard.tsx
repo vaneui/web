@@ -21,16 +21,16 @@ const kpis = [
 export function RevenueDashboard({ current = "/dashboard" }: { current?: string }) {
   return (
     <Row noGap itemsStretch secondary minHDvh style={{ "--seed-accent": "#2f5bea" } as CSSProperties}>
-      <AppSidebar current={current} desktopHide />
-      <Card tag="main" flex1 noPadding noGap minW0 className="m-2 ml-0 max-desktop:ml-2">
+      <AppSidebar current={current} laptopHide />
+      <Card as="main" flex1 noPadding noGap minW0 className="m-2 ml-0 max-desktop:ml-2">
         <Row paddingX justifyBetween borderB className="h-14">
           <Row sm minW0>
-            <Menu trigger={<IconButton desktopShow ghost secondary aria-label="Open navigation"><MenuIcon size={16} /></IconButton>}>
+            <Menu trigger={<IconButton laptopShow ghost secondary aria-label="Open navigation"><MenuIcon size={16} /></IconButton>}>
               {[...nav, ...workspace].map((item) => (
                 <MenuItem key={item.href} href={item.href} aria-current={item.href === current ? "page" : undefined}>{item.label}</MenuItem>
               ))}
             </Menu>
-            <IconButton desktopHide ghost secondary aria-label="Collapse sidebar"><PanelLeft size={16} /></IconButton>
+            <IconButton laptopHide ghost secondary aria-label="Collapse sidebar"><PanelLeft size={16} /></IconButton>
             <Divider vertical mobileHide className="h-4" />
             <Breadcrumb mobileHide>
               <BreadcrumbItem href="/">Fieldnote</BreadcrumbItem>
@@ -49,10 +49,10 @@ export function RevenueDashboard({ current = "/dashboard" }: { current?: string 
           </Row>
         </Row>
 
-        <Stack lg gapMd flexNoWrap>
+        <Stack lg gapMd flexNowrap>
           <Row justifyBetween itemsEnd flexWrap>
             <Col xs noGap>
-              <Title tag="h1" xl>Revenue</Title>
+              <Title as="h1" xl>Revenue</Title>
               <Text secondary>Good morning, Ana. Here is how Fieldnote did over the last 12 months.</Text>
             </Col>
             <Row sm>

@@ -6,9 +6,9 @@ VaneUI has one type scale: three heading components and `Text`, each in five siz
 
 ```tsx preview
 <Col>
-  <PageTitle tag="div">Page title</PageTitle>
-  <SectionTitle tag="div">Section title</SectionTitle>
-  <Title tag="div">Title</Title>
+  <PageTitle as="div">Page title</PageTitle>
+  <SectionTitle as="div">Section title</SectionTitle>
+  <Title as="div">Title</Title>
   <Text>Body text for sentences and paragraphs.</Text>
   <Text secondary>Secondary text for descriptions and help.</Text>
   <Text xs secondary>Extra small text for timestamps and counts.</Text>
@@ -32,7 +32,7 @@ Titles are semibold, buttons and labels are medium, and body text is regular. Th
 <Grid2>
   <Col>
     <Card>
-      <Title tag="div">Team members</Title>
+      <Title as="div">Team members</Title>
       <Text secondary>People with access to this workspace.</Text>
     </Card>
     <Row itemsStart>
@@ -42,7 +42,7 @@ Titles are semibold, buttons and labels are medium, and body text is regular. Th
   </Col>
   <Col>
     <Card>
-      <Title tag="div" fontNormal>Team members</Title>
+      <Title as="div" fontNormal>Team members</Title>
       <Text fontBold>People with access to this workspace.</Text>
     </Card>
     <Row itemsStart>
@@ -94,15 +94,15 @@ For common cases, `Text` has [roles](/docs/typography-components/text#text-roles
 
 People who use a screen reader jump between headings by level. Use one `PageTitle` per page, then `SectionTitle`, then `Title`, and skip no level.
 
-When a heading needs a different level from the one its component gives, set it with `tag`. A card title directly under the page title can be `<Title tag="h2">`, which keeps the look of a `Title`.
+When a heading needs a different level from the one its component gives, set it with `as`. A card title directly under the page title can be `<Title as="h2">`, which keeps the look of a `Title`.
 
 ```tsx preview
 <Grid2>
   <Col>
     <Card>
-      <Row><Badge>h1</Badge><PageTitle tag="div">Projects</PageTitle></Row>
-      <Row><Badge>h2</Badge><SectionTitle tag="div">Active</SectionTitle></Row>
-      <Row><Badge>h3</Badge><Title tag="div">Website redesign</Title></Row>
+      <Row><Badge>h1</Badge><PageTitle as="div">Projects</PageTitle></Row>
+      <Row><Badge>h2</Badge><SectionTitle as="div">Active</SectionTitle></Row>
+      <Row><Badge>h3</Badge><Title as="div">Website redesign</Title></Row>
     </Card>
     <Row itemsStart>
       <Badge success>Do</Badge>
@@ -111,9 +111,9 @@ When a heading needs a different level from the one its component gives, set it 
   </Col>
   <Col>
     <Card>
-      <Row><Badge>h1</Badge><PageTitle tag="div">Projects</PageTitle></Row>
-      <Row><Badge>h3</Badge><Title tag="div">Active</Title></Row>
-      <Row><Badge>h3</Badge><Title tag="div">Website redesign</Title></Row>
+      <Row><Badge>h1</Badge><PageTitle as="div">Projects</PageTitle></Row>
+      <Row><Badge>h3</Badge><Title as="div">Active</Title></Row>
+      <Row><Badge>h3</Badge><Title as="div">Website redesign</Title></Row>
     </Card>
     <Row itemsStart>
       <Badge danger>Don&apos;t</Badge>
@@ -131,7 +131,7 @@ On an app screen, leave the three headings at their default size. On `PageTitle`
 <Grid2>
   <Col>
     <Col>
-      <PageTitle tag="div">Settings</PageTitle>
+      <PageTitle as="div">Settings</PageTitle>
       <Text secondary>Manage your profile and notifications.</Text>
       <Row><Button filled>Save changes</Button></Row>
     </Col>
@@ -142,7 +142,7 @@ On an app screen, leave the three headings at their default size. On `PageTitle`
   </Col>
   <Col>
     <Col>
-      <PageTitle tag="div" lg>Settings</PageTitle>
+      <PageTitle as="div" lg>Settings</PageTitle>
       <Text secondary>Manage your profile and notifications.</Text>
       <Row><Button filled>Save changes</Button></Row>
     </Col>
@@ -162,13 +162,13 @@ A panel has less room than a page, so its text is set smaller for you. In a `Car
 <Grid2>
   <Col>
     <Text xs secondary>On the page</Text>
-    <Title tag="div">Storage</Title>
+    <Title as="div">Storage</Title>
     <Text>You have used 6 of 10GB. Old exports take up most of it.</Text>
   </Col>
   <Col>
     <Text xs secondary>In a card</Text>
     <Card>
-      <Title tag="div">Storage</Title>
+      <Title as="div">Storage</Title>
       <Text>You have used 6 of 10GB. Old exports take up most of it.</Text>
     </Card>
   </Col>

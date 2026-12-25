@@ -48,7 +48,7 @@ export function Article() {
   return (
     <Section lg>
       <Container>
-        <Col tag="article" xl wFull className="max-w-2xl">
+        <Col as="article" xl wFull className="max-w-2xl">
           <Col lg>
             <Breadcrumb>
               <BreadcrumbItem href="/blog">Blog</BreadcrumbItem>

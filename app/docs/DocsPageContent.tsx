@@ -113,7 +113,7 @@ export function DocsPageContent(
                 Each heading is an h2 like the markdown sections, so it doesn't nest under the last one */}
             {propsTables.map(table => (
               <Col wFull id={table.id} key={table.id}>
-                <Title xl tag="h2" className={titleClasses}>
+                <Title xl as="h2" className={titleClasses}>
                   <Link href={`#${table.id}`}>{table.title}</Link>
                 </Title>
                 <DocsPropsTable node={table.node} title={table.title} />
@@ -122,7 +122,7 @@ export function DocsPageContent(
 
             {/* Sibling pages: internal links for crawlers and readers, same tiles as the docs index */}
             {section.pages.length > 1 && (
-              <Col lg wFull tag="nav" aria-label={`More in ${section.name}`}>
+              <Col lg wFull as="nav" aria-label={`More in ${section.name}`}>
                 <Divider/>
                 <Eyebrow index={sectionIndex}>More in {section.name}</Eyebrow>
                 {/* Tiles at least 9rem wide: two across on a phone, one at 320px, where a name like

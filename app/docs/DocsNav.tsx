@@ -54,7 +54,7 @@ export function DocsNav({currentPath, onMenuItemClickAction}: { currentPath?: st
               const isActive = isPage || Boolean(currentPath?.startsWith(`${path}/`));
               return (
                 <NavLink
-                  key={page.slug} href={path} tag={isPage || !isActive ? Link : SectionLink}
+                  key={page.slug} href={path} as={isPage || !isActive ? Link : SectionLink}
                   ghost sharp secondary={!isActive} active={isActive} indicatorStart
                   className="pl-4"
                   onClick={onMenuItemClickAction}

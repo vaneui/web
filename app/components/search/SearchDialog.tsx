@@ -144,7 +144,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                   const trail = [hit.entry.page, ...hit.entry.path.slice(0, -1)].join(' › ');
                   return (
                     <NavLink key={hit.entry.url} id={optionId(i)} role="option" aria-selected={isSelected}
-                             tabIndex={-1} href={hit.entry.url} tag={Link} sharp itemsStart indicatorStart
+                             tabIndex={-1} href={hit.entry.url} as={Link} sharp itemsStart indicatorStart
                              className="pl-4"
                              onMouseMove={() => { if (!isSelected) setActive(i); }}
                              onClick={(e: React.MouseEvent) => {
@@ -157,7 +157,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                         : <Hash aria-hidden="true" className="mt-0.5 opacity-50"/>}
                       <Col xs flex1 minW0>
                         <Text sm fontMedium truncate wFull>
-                          {!isPage && <Text tag="span" inheritSize tertiary>{trail} › </Text>}
+                          {!isPage && <Text as="span" inheritSize tertiary>{trail} › </Text>}
                           <Highlighted segments={hit.title}/>
                         </Text>
                         {hit.snippet.length > 0 && (

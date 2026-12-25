@@ -20,7 +20,7 @@ export function Dashboard({ current = "/retention" }: { current?: string }) {
     <Row noGap itemsStretch secondary minHDvh>
       <IconRail current={current} tabletHide />
 
-      <Card tag="main" flex1 noPadding noGap minW0 className="m-2 tablet:ml-0">
+      <Card as="main" flex1 noPadding noGap minW0 className="m-2 tablet:ml-0">
         <Row sm padding justifyBetween borderB flexWrap className="min-h-14">
           <Row sm>
             <Menu trigger={<IconButton tabletShow ghost secondary aria-label="Open navigation"><MenuIcon size={16} /></IconButton>}>
@@ -28,7 +28,7 @@ export function Dashboard({ current = "/retention" }: { current?: string }) {
                 <MenuItem key={item.href} href={item.href} aria-current={item.href === current ? "page" : undefined}>{item.label}</MenuItem>
               ))}
             </Menu>
-            <Title tag="h1">Retention</Title>
+            <Title as="h1">Retention</Title>
           </Row>
           <Row sm>
             <SegmentedControl aria-label="Period" defaultValue="6m" mobileHide>
@@ -39,15 +39,15 @@ export function Dashboard({ current = "/retention" }: { current?: string }) {
           </Row>
         </Row>
 
-        <Stack flexNoWrap>
+        <Stack flexNowrap>
           <Grid4 tabularNums>
             {kpis.map((k) => <StatSimpleCard key={k.label} stat={k} />)}
           </Grid4>
 
-          <Row itemsStretch desktopStack>
+          <Row itemsStretch laptopStack>
             <CohortHeatmapCard flex1 minW0 />
 
-            <ChurnReasonsCard desktopWFull className="w-[320px]" />
+            <ChurnReasonsCard laptopWFull className="w-[320px]" />
           </Row>
 
           <AccountsAtRiskCard />

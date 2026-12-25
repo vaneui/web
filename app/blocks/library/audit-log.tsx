@@ -29,12 +29,12 @@ export function AuditLog(props: CardProps) {
     <Card noPadding noGap tabularNums {...props}>
       <Col sm padding>
         <Col xs noGap>
-          <Title tag="h2">Audit log</Title>
+          <Title as="h2">Audit log</Title>
           <Text sm secondary>Every change to members, keys, reports and settings, kept for 400 days.</Text>
         </Col>
         <Row sm justifyBetween flexWrap>
           <Row sm flexWrap mobileWFull>
-            <Input aria-label="Search the log" placeholder="Search people or items" startSection={<Search size={14} />} className="w-64" mobileWFull />
+            <Input aria-label="Search the log" placeholder="Search people or items" prefix={<Search size={14} />} className="w-64" mobileWFull />
             <Select aria-label="Kind of change" defaultValue="all" autosize>
               <option value="all">All changes</option>
               <option value="created">Created</option>
@@ -73,7 +73,7 @@ export function AuditLog(props: CardProps) {
                 </Td>
                 <Td><Badge {...look[e.kind].tone}>{look[e.kind].label}</Badge></Td>
                 <Td>
-                  <Text sm className="min-w-56">{e.action} <Text tag="span" inheritSize fontMedium>{e.target}</Text></Text>
+                  <Text sm className="min-w-56">{e.action} <Text as="span" inheritSize fontMedium>{e.target}</Text></Text>
                 </Td>
                 <Td><Text sm secondary whitespaceNowrap>{e.where}</Text></Td>
               </Tr>

@@ -130,14 +130,14 @@ Add `href` to render the `Code` element as an `<a>` tag. A keyboard focus-visibl
 
 ## Next.js Link integration
 
-Use the `tag` prop to render `Code` as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render `Code` as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { Code, Text } from '@vaneui/ui';
 
 <Text>
-  Read the <Code href="/docs/getting-started" tag={Link}>getting started guide</Code> for setup steps.
+  Read the <Code href="/docs/getting-started" as={Link}>getting started guide</Code> for setup steps.
 </Text>
 ```
 
@@ -167,7 +167,7 @@ What you add: a sentence that reads well aloud, and link text that names the des
 
 ### How do I show a multi-line code block?
 
-Code is for inline snippets: it renders an inline `<code>`. For a listing of several lines, render a `<pre>` through your own syntax highlighter, or a `Text` with `tag="pre"` and `fontMono` for plain output such as a log. With [@vaneui/md](/docs/getting-started/markdown), a fenced code block in Markdown renders as a code block on its own.
+Code is for inline snippets: it renders an inline `<code>`. For a listing of several lines, render a `<pre>` through your own syntax highlighter, or a `Text` with `as="pre"` and `fontMono` for plain output such as a log. With [@vaneui/md](/docs/getting-started/markdown), a fenced code block in Markdown renders as a code block on its own.
 
 ### Why does inline code overflow its container on a phone?
 

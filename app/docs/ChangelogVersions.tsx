@@ -16,15 +16,15 @@ export function ChangelogEarlierVersions({ id, title, versions }: { id: string; 
   return (
     <Col wFull marginT>
       {/* The size and the space above of the release headings it follows */}
-      <Title xl tag="h2" marginT className={titleClasses}>
+      <Title xl as="h2" marginT className={titleClasses}>
         <Link href={`#${id}`} id={id}>{title}</Link>
       </Title>
       <Col noGap>
         {versions.map(v => (
-          <Row key={v.minor} href={v.href} tag={Link} justifyBetween paddingY borderT>
-            <Row tag="span" sm flexWrap itemsBaseline>
-              <Title tag="span">{v.minor}</Title>
-              <Text tag="span" sm secondary>{v.summary}</Text>
+          <Row key={v.minor} href={v.href} as={Link} justifyBetween paddingY borderT>
+            <Row as="span" sm flexWrap itemsBaseline>
+              <Title as="span">{v.minor}</Title>
+              <Text as="span" sm secondary>{v.summary}</Text>
             </Row>
             <ArrowRight aria-hidden="true" className="lp-nudge size-4 shrink-0 opacity-50"/>
           </Row>
@@ -42,7 +42,7 @@ export function ChangelogPager({ index, newer, older }: {
   older?: ChangelogMinorLink;
 }) {
   return (
-    <Col lg wFull tag="nav" aria-label="Other versions">
+    <Col lg wFull as="nav" aria-label="Other versions">
       <Divider/>
       <Eyebrow index={index}>Other versions</Eyebrow>
       <Grid2 divided>

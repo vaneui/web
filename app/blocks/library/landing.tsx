@@ -12,7 +12,7 @@ export function Landing() {
   return (
     <Col noGap>
       <Navbar current="/" />
-      <Col noGap tag="main">
+      <Col noGap as="main">
         <HeroCentered />
         <LogoCloud />
         <FeaturesGrid />

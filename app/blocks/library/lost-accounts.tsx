@@ -24,7 +24,7 @@ export function LostAccounts(props: CardProps) {
         <Tbody>
           {lost.map((a) => (
             <Tr key={a.name}>
-              <Td><Text tag="span" inheritSize fontMedium>{a.name}</Text></Td>
+              <Td><Text as="span" inheritSize fontMedium>{a.name}</Text></Td>
               <Td textRight>{a.mrr}</Td>
               <Td secondary>{a.why}</Td>
             </Tr>

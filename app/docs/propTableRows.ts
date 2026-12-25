@@ -1,6 +1,7 @@
 import {
   ComponentKeys,
   defaultTheme,
+  DeprecatedKeys,
   type ComponentCategoryKey,
 } from '@vaneui/ui';
 import { PropDescriptions, getCategoryName } from '@vaneui/ui/props';
@@ -71,13 +72,14 @@ export interface PropRow {
 /**
  * The rows of one props table: every prop of every category the theme node takes, with the
  * node's own defaults marked. Categories and defaults both come from the node, so a table
- * documents the element that receives the props.
+ * documents the element that receives the props. A renamed prop has one row, under its new name:
+ * the library lists the old one next to it, and Common Props names them all.
  */
 export function getPropTableRows(node: string): PropRow[] {
   const { defaults, categories } = resolveThemeNode(node);
   return categories.flatMap((catKey) => {
-    const propKeys =
-      (ComponentKeys as Record<string, readonly string[]>)[catKey] ?? [];
+    const propKeys = ((ComponentKeys as Record<string, readonly string[]>)[catKey] ?? [])
+      .filter((prop) => !Object.hasOwn(DeprecatedKeys, prop));
     const categoryName = getCategoryName(catKey as ComponentCategoryKey) ?? catKey;
     const categoryDescriptions = PropDescriptions[catKey as ComponentCategoryKey]?.props ?? {};
     return propKeys.map((prop) => ({

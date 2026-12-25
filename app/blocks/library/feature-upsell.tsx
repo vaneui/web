@@ -29,13 +29,13 @@ export function FeatureUpsell(props: CardProps) {
         <Badge accent filled absolute className="top-3 right-3"><Lock size={12} /> Growth</Badge>
       </Col>
       <Col xs>
-        <Title tag="h2">See where revenue goes next</Title>
+        <Title as="h2">See where revenue goes next</Title>
         <Text sm secondary>Forecasts come with the Growth plan, $124 a month. Your history is already in Fieldnote, so the first forecast is ready as soon as you upgrade.</Text>
       </Col>
       <Col sm>
         {gets.map((g) => (
           <Row key={g} xs itemsStart>
-            <Text tag="span" accent inheritSize><Check size={16} /></Text>
+            <Text as="span" accent inheritSize><Check size={16} /></Text>
             <Text sm>{g}</Text>
           </Row>
         ))}

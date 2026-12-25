@@ -106,7 +106,7 @@ Set `disabled` on a `MenuItem` to prevent interaction. Disabled items are skippe
 
 ## Items as links
 
-Pass `href` to render a `MenuItem` as an anchor tag. For client-side navigation in a Next.js app, also pass `tag={Link}`.
+Pass `href` to render a `MenuItem` as an anchor tag. For client-side navigation in a Next.js app, also pass `as={Link}`.
 
 ```tsx demo
 <Menu trigger={<Button>Navigate</Button>}>

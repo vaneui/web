@@ -24,7 +24,7 @@ const all = sections.flatMap((s) => s.items);
 export function SettingsNav({ current = "/settings/profile" }: { current?: string }) {
   return (
     <>
-      <Col tag="nav" aria-label="Settings sections" lg noShrink sticky tabletHide className="w-56 top-6">
+      <Col as="nav" aria-label="Settings sections" lg noShrink sticky tabletHide className="w-56 top-6">
         {sections.map((s) => (
           <Col key={s.group} sm>
             <Row sm paddingX><Text xs tertiary fontMedium>{s.group}</Text></Row>
@@ -39,7 +39,7 @@ export function SettingsNav({ current = "/settings/profile" }: { current?: strin
           </Col>
         ))}
       </Col>
-      <Row tag="nav" aria-label="Settings sections" noGap tabletShow relative overflowXAuto borderB wFull>
+      <Row as="nav" aria-label="Settings sections" noGap tabletShow relative overflowXAuto borderB wFull>
         {all.map((item) => (
           <NavLink key={item.href} href={item.href} ghost sharp wFit indicatorBottom whitespaceNowrap active={item.href === current} secondary={item.href !== current}>
             {item.label}

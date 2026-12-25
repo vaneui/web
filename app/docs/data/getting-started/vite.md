@@ -112,7 +112,7 @@ To switch themes, a toggle sets `document.documentElement.dataset.theme` to `dar
 
 ## Client-side links with React Router
 
-Button, Card and NavLink render an `<a>` when you pass `href`, and the `tag` prop swaps that element for a router link. React Router's `Link` takes `to` where VaneUI passes `href`, so wrap it once after `npm install react-router`:
+Button, Card and NavLink render an `<a>` when you pass `href`, and the `as` prop swaps that element for a router link. React Router's `Link` takes `to` where VaneUI passes `href`, so wrap it once after `npm install react-router`:
 
 ```tsx
 // src/RouterLink.tsx
@@ -126,7 +126,7 @@ export const RouterLink = forwardRef<HTMLAnchorElement, RouterLinkProps>(
 )
 ```
 
-Pass the wrapper as `tag`. The component keeps its VaneUI styling and navigates without a page load:
+Pass the wrapper to `as`. The component keeps its VaneUI styling and navigates without a page load:
 
 ```tsx
 import { useLocation } from 'react-router'
@@ -138,10 +138,10 @@ export function Nav() {
 
   return (
     <>
-      <NavLink href="/profile" tag={RouterLink} active={pathname === '/profile'}>
+      <NavLink href="/profile" as={RouterLink} active={pathname === '/profile'}>
         Profile
       </NavLink>
-      <Button href="/settings" tag={RouterLink}>Settings</Button>
+      <Button href="/settings" as={RouterLink}>Settings</Button>
     </>
   )
 }

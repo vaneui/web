@@ -8,7 +8,7 @@ export function BlogPage() {
   return (
     <Col noGap>
       <Navbar current="/notes" />
-      <Col noGap tag="main">
+      <Col noGap as="main">
         <BlogGrid titleTag="h1" />
         <Newsletter />
       </Col>

@@ -50,14 +50,14 @@ const groups: { name: string; rows: [string, (boolean | string)[]][] }[] = [
 function Mark({ value }: { value: boolean | string }) {
   if (typeof value === "string") return <Text sm>{value}</Text>;
   return value ? (
-    <Text tag="span" accent inheritSize>
+    <Text as="span" accent inheritSize>
       <Check size={18} />
-      <Text tag="span" srOnly>Included</Text>
+      <Text as="span" srOnly>Included</Text>
     </Text>
   ) : (
-    <Text tag="span" tertiary inheritSize>
+    <Text as="span" tertiary inheritSize>
       <Minus size={18} />
-      <Text tag="span" srOnly>Not included</Text>
+      <Text as="span" srOnly>Not included</Text>
     </Text>
   );
 }
@@ -89,7 +89,7 @@ export function PricingToggle() {
             <Table md alignMiddle tabularNums className="min-w-[680px]">
               <Thead>
                 <Tr>
-                  <Th className="w-[34%]"><Text tag="span" srOnly>Feature</Text></Th>
+                  <Th className="w-[34%]"><Text as="span" srOnly>Feature</Text></Th>
                   {plans.map((p) => (
                     <Th key={p.name} className="w-[22%]">
                       <Col xs paddingY gapSm>
@@ -98,7 +98,7 @@ export function PricingToggle() {
                           {p.popular && <Badge accent filled>Popular</Badge>}
                         </Row>
                         <Row xs itemsBaseline>
-                          <SectionTitle tag="p" lg>${billing === "yearly" ? p.yearly : p.monthly}</SectionTitle>
+                          <SectionTitle as="p" lg>${billing === "yearly" ? p.yearly : p.monthly}</SectionTitle>
                           <Text sm secondary>per month</Text>
                         </Row>
                         <Text xs secondary>{billing === "yearly" ? `$${(p.yearly * 12).toLocaleString("en-US")} billed yearly` : "Billed monthly"}</Text>

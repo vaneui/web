@@ -396,7 +396,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'section',
         name: 'Section',
-        description: 'Groups related content and owns the outer padding and background of a page band. Renders as a plain wrapper by default; pass tag="section" for a landmark.',
+        description: 'Groups related content and owns the outer padding and background of a page band. Renders as a plain wrapper by default; pass as="section" for a landmark.',
         componentKey: "section",
       },
       {

@@ -18,7 +18,7 @@ export function VerifyEmail({ email = "ana@fieldnote.app" }: { email?: string })
     <AuthFrame>
       <Col lg>
         <AuthHead icon={<Mail size={16} />} title="Verify your email">
-          We sent a link to <Text tag="span" inheritSize primary fontMedium>{email}</Text>. Open it on this device to finish setting up Fieldnote.
+          We sent a link to <Text as="span" inheritSize primary fontMedium>{email}</Text>. Open it on this device to finish setting up Fieldnote.
         </AuthHead>
         <Button href="mailto:" filled md wFull>Open your email</Button>
         <Button md wFull disabled={wait > 0} onClick={() => setWait(30)} aria-live="polite">

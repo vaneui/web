@@ -18,7 +18,7 @@ export function CohortHeatmapCard(props: CardProps) {
     <Card paddingY gapSm {...props}>
       <Row sm paddingX justifyBetween itemsStart flexWrap>
         <Col noGap>
-          <Title tag="h2">Cohort retention</Title>
+          <Title as="h2">Cohort retention</Title>
           <Text sm secondary>Share of each month&apos;s new customers still paying</Text>
         </Col>
         <Row xs>
@@ -33,7 +33,7 @@ export function CohortHeatmapCard(props: CardProps) {
             <Tr>
               <Th secondary>Cohort</Th>
               <Th secondary textRight>Customers</Th>
-              {[0, 1, 2, 3, 4, 5].map((m) => <Th key={m} secondary textCenter><Text tag="span" inheritSize whitespaceNowrap>Month {m}</Text></Th>)}
+              {[0, 1, 2, 3, 4, 5].map((m) => <Th key={m} secondary textCenter><Text as="span" inheritSize whitespaceNowrap>Month {m}</Text></Th>)}
             </Tr>
           </Thead>
           <Tbody>
@@ -51,7 +51,7 @@ export function CohortHeatmapCard(props: CardProps) {
                   const cell = { background: tint(strength), ...(strength > 90 && { "--text-color": "white" }) } as CSSProperties;
                   return (
                     <Td key={m} textCenter className="rounded-md" style={cell}>
-                      <Text tag="span" sm inheritColor fontMedium>{v}%</Text>
+                      <Text as="span" sm inheritColor fontMedium>{v}%</Text>
                     </Td>
                   );
                 })}

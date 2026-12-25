@@ -26,11 +26,11 @@ export function NewReportDialog({ open, onClose }: { open: boolean; onClose: () 
       </ModalHeader>
       <ModalBody>
         <Field ref={nameField} md type="text" label="Name" value={name} onChange={(e) => setName(e.target.value)} required />
-        <Col tag="fieldset" sm>
-          <Text tag="legend" sm fontMedium marginB>Start from</Text>
+        <Col as="fieldset" sm>
+          <Text as="legend" sm fontMedium marginB>Start from</Text>
           <Col sm>
             {templates.map((t) => (
-              <Card key={t.id} tag="label" sm row itemsCenter cursorPointer
+              <Card key={t.id} as="label" sm row itemsCenter cursorPointer
                     className="has-checked:outline-2 has-checked:-outline-offset-1 has-checked:outline-[color:var(--seed-accent,var(--color-bg-filled-accent))]">
                 <Col accent rounded itemsCenter justifyCenter noShrink className="size-9"><t.icon size={16} /></Col>
                 <Col xs noGap flex1 minW0>

@@ -35,14 +35,14 @@ const stages: Stage[] = [
 
 function DealCard({ deal }: { deal: Deal }) {
   return (
-    <Card tag="li" sm>
+    <Card as="li" sm>
       <Row justifyBetween itemsStart>
         <Text sm fontMedium>{deal.account}</Text>
         {deal.risk ? <Badge danger={deal.risk === "High"} warning={deal.risk === "Medium"}>{deal.risk} risk</Badge> : null}
       </Row>
       {deal.note ? <Text xs secondary>{deal.note}</Text> : null}
       <Row justifyBetween tabularNums>
-        <Text sm fontMedium whitespaceNowrap>{deal.mrr}<Text tag="span" inheritSize secondary fontNormal>/mo</Text></Text>
+        <Text sm fontMedium whitespaceNowrap>{deal.mrr}<Text as="span" inheritSize secondary fontNormal>/mo</Text></Text>
         <Row xs>
           <Text xs secondary whitespaceNowrap>Due {deal.due}</Text>
           <Avatar xs src={face(deal.owner)} name={deal.owner} />
@@ -67,7 +67,7 @@ export function KanbanBoard() {
           </Row>
 
           {/* Columns share the width down to 15rem each; below that the board scrolls sideways */}
-          <Row tag="section" aria-label="Renewal stages" itemsStart overflowXAuto className="pb-2">
+          <Row as="section" aria-label="Renewal stages" itemsStart overflowXAuto className="pb-2">
             {stages.map((s) => (
               <Col key={s.name} sm secondary rounded padding flex1 className="min-w-60">
                 <Row justifyBetween>
@@ -77,7 +77,7 @@ export function KanbanBoard() {
                   </Row>
                   <IconButton xs ghost secondary aria-label={`Add to ${s.name}`}><Plus size={14} /></IconButton>
                 </Row>
-                <Col tag="ul" sm>
+                <Col as="ul" sm>
                   {s.deals.map((d) => <DealCard key={d.account} deal={d} />)}
                 </Col>
               </Col>

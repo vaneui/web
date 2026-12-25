@@ -18,7 +18,7 @@ interface PreviewHeadingProps {
 export function PreviewHeading({ level, children, ...attributes }: PreviewHeadingProps) {
   const depth = Math.min(Math.max(Math.trunc(Number(level)) || 1, 1), 6);
   const tag = `h${Math.min(depth + 1, 6)}` as 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
-  return <Title {...attributes} {...SIZES[depth - 1]} tag={tag}>{children}</Title>;
+  return <Title {...attributes} {...SIZES[depth - 1]} as={tag}>{children}</Title>;
 }
 
 /** `config` for the preview's `<Md>` */

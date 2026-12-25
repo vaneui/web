@@ -105,7 +105,7 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
       )}
       {/* The button's name stays the code it copies, so the status line tells a screen reader */}
       {importPath && (
-        <Text srOnly tag="span" role="status">
+        <Text srOnly as="span" role="status">
           {importStatus === 'copied' ? 'Import copied' : importStatus === 'error' ? 'Copy failed' : ''}
         </Text>
       )}
@@ -117,7 +117,7 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
             secondary
             noShadow
             href={sourceUrl}
-            tag="a"
+            as="a"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View source on GitHub"
@@ -133,7 +133,7 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
           secondary
           noShadow
           href={editUrl}
-          tag="a"
+          as="a"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Edit this page on GitHub"
@@ -155,7 +155,7 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
           {copyIcon(mdStatus)}
           {copyLabel(mdStatus, 'Copy as Markdown', 'Copied!')}
         </Button>
-        <Text srOnly tag="span" role="status">
+        <Text srOnly as="span" role="status">
           {mdStatus === 'copied' ? 'Page copied as Markdown' : mdStatus === 'error' ? 'Copy failed' : ''}
         </Text>
 

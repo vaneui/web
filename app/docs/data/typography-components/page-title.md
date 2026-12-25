@@ -130,14 +130,14 @@ PageTitle is left-aligned by default. Use `textCenter`, `textRight`, or `textJus
 
 ## Custom HTML tag
 
-Override the rendered tag with the `tag` prop when the visual style of PageTitle is wanted but a different semantic level is required.
+Override the rendered tag with the `as` prop when the visual style of PageTitle is wanted but a different semantic level is required.
 
 ```tsx demo
 <Col>
   <PageTitle>Rendered as h1 (default)</PageTitle>
-  <PageTitle tag="h2">Rendered as h2</PageTitle>
-  <PageTitle tag="h3">Rendered as h3</PageTitle>
-  <PageTitle tag="div">Rendered as div</PageTitle>
+  <PageTitle as="h2">Rendered as h2</PageTitle>
+  <PageTitle as="h3">Rendered as h3</PageTitle>
+  <PageTitle as="div">Rendered as div</PageTitle>
 </Col>
 ```
 
@@ -207,7 +207,7 @@ Combine an `xl` PageTitle with a large subtitle and a call to action for a marke
 
 ## PageTitle keyboard and screen reader support
 
-PageTitle renders an `<h1>`; `tag` changes the level, and `href` turns it into an `<a>` that is no longer a heading. It is not focusable and handles no keys. Screen reader users often jump to the `<h1>` first to learn which page they are on, which is why a page has exactly one.
+PageTitle renders an `<h1>`; `as` changes the level, and `href` turns it into an `<a>` that is no longer a heading. It is not focusable and handles no keys. Screen reader users often jump to the `<h1>` first to learn which page they are on, which is why a page has exactly one.
 
 What you add:
 
@@ -220,7 +220,7 @@ The [Accessibility](/docs/foundations/accessibility) page has the full heading r
 
 ### Can a page have more than one PageTitle?
 
-Use one. PageTitle renders an `<h1>`, and a page reads best with a single top-level heading that names it, which screen reader users often jump to first. For a large heading further down, use a SectionTitle with a size prop such as `xl`, or `<PageTitle tag="h2">`, which keeps the look and renders an `<h2>`.
+Use one. PageTitle renders an `<h1>`, and a page reads best with a single top-level heading that names it, which screen reader users often jump to first. For a large heading further down, use a SectionTitle with a size prop such as `xl`, or `<PageTitle as="h2">`, which keeps the look and renders an `<h2>`.
 
 ### Does PageTitle set the title in the browser tab?
 

@@ -10,7 +10,7 @@ export function UsageLimit({ used = 460200, limit = 500000, ...props }: { used?:
       <Row itemsStart>
         <Col warning filled rounded itemsCenter justifyCenter noShrink className="size-10"><GaugeIcon size={20} /></Col>
         <Col xs>
-          <Title tag="h2" primary>You have used {pct}% of your plan</Title>
+          <Title as="h2" primary>You have used {pct}% of your plan</Title>
           <Text sm primary>
             Growth tracks up to {usd(limit)} in monthly revenue. At this pace you pass it around Jan 9, and new invoices wait until you upgrade.
           </Text>

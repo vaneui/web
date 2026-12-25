@@ -296,7 +296,7 @@ A Grid renders a `<div>` with no role and handles no keys. It is a layout grid, 
 What you add:
 
 - A heading in each card cell, so screen reader users can move from cell to cell by heading.
-- List semantics for a set of items the reader counts, such as products or plans: `tag="ul"` and `role="list"` on the Grid and `tag="li"` on each cell, so a screen reader announces how many there are. The `role` keeps the list in Safari, which drops it from a list without bullets.
+- List semantics for a set of items the reader counts, such as products or plans: `as="ul"` and `role="list"` on the Grid and `as="li"` on each cell, so a screen reader announces how many there are. The `role` keeps the list in Safari, which drops it from a list without bullets.
 
 See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
 

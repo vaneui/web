@@ -25,7 +25,7 @@ export function ApiKeys(props: CardProps) {
     <Card lg {...props}>
       <Row justifyBetween itemsStart flexWrap>
         <Col xs noGap flex1 className="min-w-56">
-          <Title tag="h2">API keys</Title>
+          <Title as="h2">API keys</Title>
           <Text sm secondary>Keys let scripts and tools read your Fieldnote data. Treat them like passwords.</Text>
         </Col>
         <Button filled noShrink onClick={create} disabled={fresh !== null}><Plus size={14} /> Create key</Button>
@@ -44,9 +44,9 @@ export function ApiKeys(props: CardProps) {
         </Alert>
       ) : null}
 
-      <Col tag="ul" noGap divided>
+      <Col as="ul" noGap divided>
         {keys.map((k) => (
-          <Row tag="li" key={k.id} paddingY justifyBetween itemsStart>
+          <Row as="li" key={k.id} paddingY justifyBetween itemsStart>
             <Row sm itemsStart minW0>
               <Col secondary rounded border itemsCenter justifyCenter noShrink className="size-9"><Key size={16} /></Col>
               <Col xs minW0>

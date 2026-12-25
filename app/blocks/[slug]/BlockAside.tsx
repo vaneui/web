@@ -1,6 +1,6 @@
 'use client';
 
-// Client-side so `tag={Link}` works from the server page
+// Client-side so `as={Link}` works from the server page
 import React from 'react';
 import NextLink from 'next/link';
 import { Card, Chip, Col, Grid2, Grid3, Grid4, Link, List, ListItem, Row, Stack, Text, Title } from '@vaneui/ui';
@@ -17,7 +17,7 @@ export interface ComponentLink {
 
 /** A link in running text, through the Next.js router */
 export function InlineLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return <Link tag={NextLink} href={href}>{children}</Link>;
+  return <Link as={NextLink} href={href}>{children}</Link>;
 }
 
 const kindOf = (kind: BlockKind) => BLOCK_KINDS.find(k => k.kind === kind)!;
@@ -25,7 +25,7 @@ const kindOf = (kind: BlockKind) => BLOCK_KINDS.find(k => k.kind === kind)!;
 /** "All cards" (or pages, sections) link above the page title */
 export function BlocksBackLink({ kind }: { kind: BlockKind }) {
   return (
-    <Link sm secondary noUnderline tag={NextLink} href={blockKindHref(kind)}>
+    <Link sm secondary noUnderline as={NextLink} href={blockKindHref(kind)}>
       <ArrowLeft aria-hidden="true" className="inline size-3.5 align-[-0.125em]"/> All {kindOf(kind).plural.toLowerCase()}
     </Link>
   );
@@ -37,15 +37,15 @@ export function BlockRelations({ title, note, blocks }: { title: string; note: s
   return (
     <Col>
       <Col sm>
-        <Title xl tag="h2">{title}</Title>
+        <Title xl as="h2">{title}</Title>
         <Text sm tertiary>{note}</Text>
       </Col>
-      <Grid divided tag="ul" className="max-mobile:grid-cols-1">
+      <Grid divided as="ul" className="max-mobile:grid-cols-1">
         {blocks.map(b => (
-          <Stack key={b.slug} lg flexNoWrap primary relative tag="li">
+          <Stack key={b.slug} lg flexNowrap primary relative as="li">
             <Brackets/>
             <Col noGap>
-              <Link tag={NextLink} href={blockHref(b.slug)} primary noUnderline fontMedium
+              <Link as={NextLink} href={blockHref(b.slug)} primary noUnderline fontMedium
                     className="after:absolute after:inset-0 after:content-['']">
                 {b.name}
               </Link>
@@ -62,21 +62,21 @@ export function BlockRelations({ title, note, blocks }: { title: string; note: s
 export function BlockFacts({ components, adapts }: { components: ComponentLink[]; adapts: string[] }) {
   return (
     <Grid3 divided className="max-tablet:grid-cols-1">
-      <Stack xl flexNoWrap primary>
-        <Title lg tag="h2">Components in this block</Title>
-        <Row xs flexWrap tag="ul">
+      <Stack xl flexNowrap primary>
+        <Title lg as="h2">Components in this block</Title>
+        <Row xs flexWrap as="ul">
           {components.map(c => (
             <li key={c.name}>
               {c.href
-                ? <Chip sm fontMono tag={NextLink} href={c.href}>{c.name}</Chip>
+                ? <Chip sm fontMono as={NextLink} href={c.href}>{c.name}</Chip>
                 : <Chip sm fontMono>{c.name}</Chip>}
             </li>
           ))}
         </Row>
       </Stack>
 
-      <Stack xl flexNoWrap primary>
-        <Title lg tag="h2">How it adapts</Title>
+      <Stack xl flexNowrap primary>
+        <Title lg as="h2">How it adapts</Title>
         <List sm>
           {adapts.map(line => <ListItem key={line}>{line}</ListItem>)}
         </List>
@@ -85,8 +85,8 @@ export function BlockFacts({ components, adapts }: { components: ComponentLink[]
         </Text>
       </Stack>
 
-      <Stack xl flexNoWrap primary>
-        <Title lg tag="h2">Adapt it with your coding agent</Title>
+      <Stack xl flexNowrap primary>
+        <Title lg as="h2">Adapt it with your coding agent</Title>
         <Text sm tertiary>
           Add the VaneUI MCP server, and your agent reads the component docs and prop tables while it changes the
           block: the copy, the sample data or the layout.
@@ -96,7 +96,7 @@ export function BlockFacts({ components, adapts }: { components: ComponentLink[]
           <Card sm noPadding noGap>
             <Row justifyBetween itemsStart className="py-2 pr-2 pl-4">
               <Text sm fontMono className="min-w-0 py-1">
-                <Text tag="span" fontMono tertiary inheritSize>{'$\u00a0'}</Text>{MCP_COMMAND}
+                <Text as="span" fontMono tertiary inheritSize>{'$\u00a0'}</Text>{MCP_COMMAND}
               </Text>
               <CopyButton value={MCP_COMMAND} label="Copy MCP command"/>
             </Row>
@@ -104,7 +104,7 @@ export function BlockFacts({ components, adapts }: { components: ComponentLink[]
         </div>
         <Text sm tertiary>
           Setup for other editors is in the{' '}
-          <Link tag={NextLink} href="/docs/getting-started/ai-assistants">AI assistants guide</Link>.
+          <Link as={NextLink} href="/docs/getting-started/ai-assistants">AI assistants guide</Link>.
         </Text>
       </Stack>
     </Grid3>
@@ -114,8 +114,8 @@ export function BlockFacts({ components, adapts }: { components: ComponentLink[]
 /** Links to the blocks of the same kind before and after this one */
 export function BlockPager({ prev, next }: { prev: BlockMeta; next: BlockMeta }) {
   return (
-    <Grid2 divided tag="nav" aria-label="More blocks">
-      <Stack xl flexNoWrap primary relative tag={NextLink} href={blockHref(prev.slug)}>
+    <Grid2 divided as="nav" aria-label="More blocks">
+      <Stack xl flexNowrap primary relative as={NextLink} href={blockHref(prev.slug)}>
         <Brackets/>
         <Row xs>
           <ArrowLeft aria-hidden="true" className="size-4 shrink-0 opacity-50"/>
@@ -126,7 +126,7 @@ export function BlockPager({ prev, next }: { prev: BlockMeta; next: BlockMeta })
           <Text sm tertiary>{kindOf(prev.kind).label} · {prev.category}</Text>
         </Col>
       </Stack>
-      <Stack xl flexNoWrap primary relative itemsEnd textRight tag={NextLink} href={blockHref(next.slug)}>
+      <Stack xl flexNowrap primary relative itemsEnd textRight as={NextLink} href={blockHref(next.slug)}>
         <Brackets/>
         <Row xs>
           <Text xs fontMono uppercase trackingWider tertiary>Next</Text>

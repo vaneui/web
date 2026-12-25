@@ -32,7 +32,7 @@ const meta = [
 /** A record's header: breadcrumb, logo, name with status badges, details, actions and a row of tabs with counts */
 export function RecordHeader({ current = "/customers/halcyon-labs" }: { current?: string }) {
   return (
-    <Col tag="header" noGap primary borderB>
+    <Col as="header" noGap primary borderB>
       <Container itemsStretch>
         <Col className="px-6 pt-6 max-mobile:px-4 max-mobile:pt-4">
           <Breadcrumb>
@@ -46,14 +46,14 @@ export function RecordHeader({ current = "/customers/halcyon-labs" }: { current?
               <Card sm noShrink itemsCenter justifyCenter className="size-16"><HalcyonMark /></Card>
               <Col xs minW0>
                 <Row sm flexWrap>
-                  <Title tag="h1" xl>Halcyon Labs</Title>
+                  <Title as="h1" xl>Halcyon Labs</Title>
                   <Badge success dot>Active</Badge>
                   <Badge accent>Enterprise</Badge>
                 </Row>
                 <Row flexWrap className="gap-y-1">
                   {meta.map((m) => (
                     <Row key={m.text} xs>
-                      <Text tag="span" tertiary inheritSize><m.icon size={14} /></Text>
+                      <Text as="span" tertiary inheritSize><m.icon size={14} /></Text>
                       <Text sm secondary>{m.text}</Text>
                     </Row>
                   ))}
@@ -77,7 +77,7 @@ export function RecordHeader({ current = "/customers/halcyon-labs" }: { current?
             </Row>
           </Row>
 
-          <Row tag="nav" aria-label="Customer" noGap relative overflowXAuto className="-mx-2.5">
+          <Row as="nav" aria-label="Customer" noGap relative overflowXAuto className="-mx-2.5">
             {tabs.map((t) => (
               <NavLink key={t.href} href={t.href} ghost sharp wFit indicatorBottom whitespaceNowrap active={t.href === current} secondary={t.href !== current}>
                 {t.label}

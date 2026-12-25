@@ -16,7 +16,7 @@ export function StatGroupCard() {
         {today.map((t) => (
           <Col key={t.label} lg padding noGap>
             <Text sm secondary>{t.label} today</Text>
-            <Title tag="p" lg>{t.value}</Title>
+            <Title as="p" lg>{t.value}</Title>
             <Text xs tertiary>{t.note}</Text>
           </Col>
         ))}

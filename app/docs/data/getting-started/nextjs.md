@@ -88,11 +88,11 @@ When visitors can also pick a theme, set the attribute before the page paints wi
 
 ## Client-side links with `next/link`
 
-Button, Card, NavLink and Badge render an `<a>` when you pass `href`. Pass `tag={Link}` to route them through Next.js:
+Button, Card, NavLink and Badge render an `<a>` when you pass `href`. Pass `as={Link}` to route them through Next.js:
 
 ```tsx
 import Link from 'next/link';
 import { Button } from '@vaneui/ui';
 
-<Button href="/docs" tag={Link}>Documentation</Button>
+<Button href="/docs" as={Link}>Documentation</Button>
 ```

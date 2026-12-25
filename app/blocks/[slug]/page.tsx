@@ -102,7 +102,7 @@ export default async function BlockPage({ params }: BlockPageProps) {
 
         <Col>
           <Col sm>
-            <Title xl tag="h2">Copy the code</Title>
+            <Title xl as="h2">Copy the code</Title>
             <Text sm tertiary>
               {parts.length > 0
                 ? <>One file with the {kindName}, the {parts.length} blocks it is built from and their sample data.</>

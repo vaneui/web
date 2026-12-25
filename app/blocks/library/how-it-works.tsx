@@ -60,7 +60,7 @@ function EmailPanel() {
         <Text sm secondary>MRR</Text>
         <Row xs>
           <Text sm fontMedium>$482,310</Text>
-          <Text tag="span" xs success inlineFlex><TrendingUp size={12} /></Text>
+          <Text as="span" xs success inlineFlex><TrendingUp size={12} /></Text>
         </Row>
       </Row>
       <Row justifyBetween>
@@ -88,9 +88,9 @@ export function HowItWorks() {
             <Text lg secondary textCenter textBalance className="max-w-2xl">No spreadsheet to clean first and no analyst to hire. Three steps, and the first two run once.</Text>
           </Col>
 
-          <Grid3 tag="ol" lg itemsStretch className="max-tablet:grid-cols-1">
+          <Grid3 as="ol" lg itemsStretch className="max-tablet:grid-cols-1">
             {steps.map((s, i) => (
-              <Col tag="li" key={s.title} lg>
+              <Col as="li" key={s.title} lg>
                 {/* The panels are pictures of the product: inert keeps them out of the tab order and away from screen readers */}
                 <Card secondary justifyCenter inert className="min-h-52 max-tablet:min-h-0">
                   <Card sm>{s.panel}</Card>

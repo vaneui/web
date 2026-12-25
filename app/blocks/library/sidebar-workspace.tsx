@@ -9,16 +9,16 @@ export function SidebarWorkspace({ current = "/inbox" }: { current?: string }) {
       <WorkspaceSidebar current={current} menuButton={false} />
 
       {/* The page */}
-      <Col tag="main" flex1 minW0 noGap primary borderL>
+      <Col as="main" flex1 minW0 noGap primary borderL>
         <Row paddingX justifyBetween borderB className="h-14">
           <Row sm>
             <WorkspaceMenu current={current} />
-            <Title tag="h1">Inbox</Title>
+            <Title as="h1">Inbox</Title>
             <Badge accent>5 new</Badge>
           </Row>
           <Button ghost secondary>Mark all read</Button>
         </Row>
-        <Stack flexNoWrap>
+        <Stack flexNowrap>
           <SegmentedControl aria-label="Show" defaultValue="all">
             <SegmentedControlItem value="all">All</SegmentedControlItem>
             <SegmentedControlItem value="mentions">Mentions</SegmentedControlItem>

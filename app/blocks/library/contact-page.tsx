@@ -8,7 +8,7 @@ export function ContactPage() {
   return (
     <Col noGap>
       <Navbar current="/contact" />
-      <Col noGap tag="main">
+      <Col noGap as="main">
         <Contact titleTag="h1" />
         <Faq />
       </Col>

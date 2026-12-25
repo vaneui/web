@@ -59,7 +59,7 @@ export function LandingFooter() {
   return (
     <FrameRow tag="footer" label="Footer">
       <Grid5 divided className="max-tablet:grid-cols-2">
-        <Stack xl flexNoWrap justifyBetween primary relative className="min-h-64 max-tablet:col-span-2 max-tablet:min-h-0">
+        <Stack xl flexNowrap justifyBetween primary relative className="min-h-64 max-tablet:col-span-2 max-tablet:min-h-0">
           <Col>
             <Logo/>
             <Text sm tertiary className="max-w-[36ch]">{PRODUCT.description}</Text>
@@ -70,13 +70,13 @@ export function LandingFooter() {
           </Row>
         </Stack>
         {COLUMNS.map(col => (
-          <Stack xl flexNoWrap primary relative key={col.title}>
+          <Stack xl flexNowrap primary relative key={col.title}>
             <Text xs fontMono uppercase trackingWider tertiary>{col.title}</Text>
-            <Col sm tag="ul">
+            <Col sm as="ul">
               {col.links.map(link => (
                 <li key={link.text}>
                   <Link sm secondary noUnderline href={link.href} external={link.href.startsWith('http')}
-                        tag={isPage(link.href) ? NextLink : 'a'}>
+                        as={isPage(link.href) ? NextLink : 'a'}>
                     {link.text}
                   </Link>
                 </li>

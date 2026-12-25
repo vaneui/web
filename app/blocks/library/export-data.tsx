@@ -50,8 +50,8 @@ export function ExportDataDialog({ open, onClose }: { open: boolean; onClose: ()
               {(Object.keys(formats) as Format[]).map((f) => <SegmentedControlItem key={f} value={f}>{formats[f]}</SegmentedControlItem>)}
             </SegmentedControl>
           </Col>
-          <Col tag="fieldset" sm>
-            <Row tag="legend" justifyBetween itemsBaseline wFull marginB>
+          <Col as="fieldset" sm>
+            <Row as="legend" justifyBetween itemsBaseline wFull marginB>
               <Text sm fontMedium>Columns</Text>
               <Text xs secondary tabularNums>{picked.length} of {columns.length}</Text>
             </Row>
@@ -59,7 +59,7 @@ export function ExportDataDialog({ open, onClose }: { open: boolean; onClose: ()
               {columns.map((c) => (
                 <Label key={c} row itemsCenter>
                   <Checkbox checked={picked.includes(c)} onChange={() => toggle(c)} />
-                  <Text tag="span" sm>{c}</Text>
+                  <Text as="span" sm>{c}</Text>
                 </Label>
               ))}
             </Grid2>

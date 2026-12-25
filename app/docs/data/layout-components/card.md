@@ -251,7 +251,7 @@ Do not put a bordered Card inside a Card to group rows. Each level adds a border
 </Card>
 ```
 
-A Card may hold Cards in two cases. The first is the app frame: a `<Card tag="main">` that holds the page's cards. The second is a set of objects the reader picks or opens, such as option cards or a quoted message, where each inner Card is a thing of its own (the plans under [Strong border for a selected card](#strong-border-for-a-selected-card) show such a set). Inside a Card, a `Row` or `Col` that holds Cards keeps the page gap, so the cards of a frame sit as far apart as on a page. See [Spacing and layout](/docs/foundations/spacing-and-layout#grouping-without-nesting-cards).
+A Card may hold Cards in two cases. The first is the app frame: a `<Card as="main">` that holds the page's cards. The second is a set of objects the reader picks or opens, such as option cards or a quoted message, where each inner Card is a thing of its own (the plans under [Strong border for a selected card](#strong-border-for-a-selected-card) show such a set). Inside a Card, a `Row` or `Col` that holds Cards keeps the page gap, so the cards of a frame sit as far apart as on a page. See [Spacing and layout](/docs/foundations/spacing-and-layout#grouping-without-nesting-cards).
 
 ## As Link
 
@@ -278,13 +278,13 @@ The whole card becomes one link, so don't put a `Button`, `Link` or field inside
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the card as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render the card as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { Card, Title, Text } from '@vaneui/ui';
 
-<Card href="/docs" tag={Link}>
+<Card href="/docs" as={Link}>
   <Title>Documentation</Title>
   <Text>Browse component guides and API reference.</Text>
 </Card>
@@ -340,7 +340,7 @@ What you add:
 
 - A heading in each Card (`Title`), so screen reader users can move from card to card by heading.
 - A short link card: a title and one line, since every word in it becomes part of the link's name.
-- `tag="article"` for a card that stands on its own, such as a post or a comment, and `tag="main"` for an app frame card.
+- `as="article"` for a card that stands on its own, such as a post or a comment, and `as="main"` for an app frame card.
 - `tabIndex={0}`, `role="region"` and an `aria-label` on a Card that scrolls with nothing focusable inside, as under [Scroll shadow and edge fade](#scroll-shadow-and-edge-fade).
 
 See [Accessibility](/docs/foundations/accessibility) for what every screen needs.

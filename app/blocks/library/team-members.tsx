@@ -7,11 +7,11 @@ import { PendingInvitesCard } from "./pending-invites";
 export function TeamMembers() {
   return (
     <Col noGap secondary minHDvh>
-      <Container tag="main" primary transparent itemsStretch>
-        <Stack lg flexNoWrap>
+      <Container as="main" primary transparent itemsStretch>
+        <Stack lg flexNowrap>
           <Row justifyBetween itemsEnd flexWrap>
             <Col xs noGap>
-              <Title tag="h1" xl>Team members</Title>
+              <Title as="h1" xl>Team members</Title>
               <Text secondary>Members edit every report in Growth team. Viewers see what is shared with them.</Text>
             </Col>
             <Button secondary><Download size={15} /> Export list</Button>
@@ -20,17 +20,17 @@ export function TeamMembers() {
           <Grid3 tabularNums autoFit>
             <Card>
               <Row justifyBetween><Text sm secondary>Seats used</Text><Text xs tertiary>Growth plan</Text></Row>
-              <Title tag="p" xl>8 of 10</Title>
+              <Title as="p" xl>8 of 10</Title>
               <Progress xs accent value={80} aria-label="Seats used" />
             </Card>
             <Card>
               <Text sm secondary>Pending invites</Text>
-              <Title tag="p" xl>2</Title>
+              <Title as="p" xl>2</Title>
               <Text xs tertiary>Invites expire after 7 days</Text>
             </Card>
             <Card>
               <Text sm secondary>Two-step sign-in</Text>
-              <Title tag="p" xl>7 of 8</Title>
+              <Title as="p" xl>7 of 8</Title>
               <Row xs><Badge warning dot>1 member without it</Badge></Row>
             </Card>
           </Grid3>

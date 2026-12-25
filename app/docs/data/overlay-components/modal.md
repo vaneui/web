@@ -91,7 +91,7 @@ return (
 
 ## Customizing the close button
 
-`ModalCloseButton` takes the props of [Button](/docs/basic-components/button) except `href`, `tag` and `loading`. A prop you pass wins over its defaults, so `<ModalCloseButton lg />` or `<ModalCloseButton danger />` changes the × button. With children it renders a labelled button with Button's own look, such as a Cancel button in the footer. This needs `@vaneui/ui` 1.5.0 or later.
+`ModalCloseButton` takes the props of [Button](/docs/basic-components/button) except `href`, `as` and `loading`. A prop you pass wins over its defaults, so `<ModalCloseButton lg />` or `<ModalCloseButton danger />` changes the × button. With children it renders a labelled button with Button's own look, such as a Cancel button in the footer. This needs `@vaneui/ui` 1.5.0 or later.
 
 From `@vaneui/ui` 1.16.0, the × button takes its size from the Modal, one step down: `xs` in an `xs` or `sm` Modal, `sm` in `md`, `md` in `lg` and `lg` in `xl`. Its own size prop wins. A size chosen for the Modal (its prop, or a ThemeProvider default for `modal.content`) also wins over a ThemeProvider default for `modal.closeButton`, which in turn wins over the Modal's built-in `md`. A close button with a label keeps a Button's size.
 

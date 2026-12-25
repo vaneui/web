@@ -32,9 +32,9 @@ export function LivePreview({ id, slug }: LivePreviewProps) {
 
   return (
     <ThemeProvider mergeStrategy="replace">
-      {/* flexNoWrap: a wrapping column sizes its children to their content, not to the frame, so a
+      {/* flexNowrap: a wrapping column sizes its children to their content, not to the frame, so a
           Col or Text in a demo could not shrink (`truncate` never cut, wide rows ran past the frame) */}
-      <Stack xl wFull overflowXAuto flexNoWrap>
+      <Stack xl wFull overflowXAuto flexNowrap>
         {PageDemos
           ? <PageDemos id={fullId} fallback={notFound} />
           : notFound

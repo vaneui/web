@@ -39,7 +39,7 @@ const logos: { name: string; mark: ReactNode; word: Record<string, boolean> }[] 
 function CompanyLogo({ name, mark, word }: (typeof logos)[number]) {
   return (
     <Row xs>
-      <Text tag="span" secondary inheritSize><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">{mark}</svg></Text>
+      <Text as="span" secondary inheritSize><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">{mark}</svg></Text>
       <Text secondary {...word}>{name}</Text>
     </Row>
   );

@@ -55,10 +55,10 @@ export function Caption({ title, scale, sizes }: { title: string; scale?: number
   const times = scale && Math.round(scale * 10) / 10;
   const drawn = times && (times === 1 ? ', drawn at its real size' : `, drawn at ${times} times its size`);
   return (
-    <Row noGap absolute tag="figcaption" className="bp-caption">
-      <Text xs fontMono fontMedium tag="span" aria-hidden="true">{title}</Text>
-      {times && times !== 1 && <Text xs fontMono fontMedium tag="span" aria-hidden="true">{times}×</Text>}
-      <Text srOnly tag="span">{title}{drawn}{sizes && `. ${inWords(sizes)}.`}</Text>
+    <Row noGap absolute as="figcaption" className="bp-caption">
+      <Text xs fontMono fontMedium as="span" aria-hidden="true">{title}</Text>
+      {times && times !== 1 && <Text xs fontMono fontMedium as="span" aria-hidden="true">{times}×</Text>}
+      <Text srOnly as="span">{title}{drawn}{sizes && `. ${inWords(sizes)}.`}</Text>
     </Row>
   );
 }

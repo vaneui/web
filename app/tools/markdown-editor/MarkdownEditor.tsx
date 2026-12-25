@@ -289,7 +289,7 @@ export function MarkdownEditor() {
       <Modal sm open={!!confirm?.open} onClose={() => closeConfirm(false)} onExitComplete={afterConfirm}
              aria-labelledby={confirmTitle}>
         <ModalHeader>
-          <Title sm tag="h2" id={confirmTitle}>Replace your draft?</Title>
+          <Title sm as="h2" id={confirmTitle}>Replace your draft?</Title>
         </ModalHeader>
         <ModalBody>
           <Text sm>

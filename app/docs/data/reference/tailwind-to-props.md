@@ -92,7 +92,7 @@ Row is a flex row by default, and Col, Stack, Card and Section are flex columns,
 | `justify-self-center` | `justifySelfCenter` |
 | `justify-self-stretch` | `justifySelfStretch` |
 | `flex-wrap` | `flexWrap` |
-| `flex-nowrap` | `flexNoWrap` |
+| `flex-nowrap` | `flexNowrap` |
 | `flex-wrap-reverse` | `flexWrapReverse` |
 | `flex-1` | `flex1` |
 | `flex-auto` | `flexAuto` |
@@ -317,16 +317,16 @@ VaneUI's `mobile`, `tablet` and `desktop` breakpoints sit at 48rem, 64rem and 80
 |----------------------|-------------|
 | `max-md:flex-col`, or `flex-col md:flex-row` | `mobileStack` |
 | `max-lg:flex-col`, or `flex-col lg:flex-row` | `tabletStack` |
-| `max-xl:flex-col`, or `flex-col xl:flex-row` | `desktopStack` |
+| `max-xl:flex-col`, or `flex-col xl:flex-row` | `laptopStack` |
 | `max-md:hidden` | `mobileHide` |
 | `max-lg:hidden` | `tabletHide` |
-| `max-xl:hidden` | `desktopHide` |
+| `max-xl:hidden` | `laptopHide` |
 | `md:hidden` | `mobileShow` |
 | `lg:hidden` | `tabletShow` |
-| `xl:hidden` | `desktopShow` |
+| `xl:hidden` | `laptopShow` |
 | `max-md:w-full` | `mobileWFull` |
 | `max-lg:w-full` | `tabletWFull` |
-| `max-xl:w-full` | `desktopWFull` |
+| `max-xl:w-full` | `laptopWFull` |
 | `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3` | `Grid3`, with no prop |
 | `grid grid-cols-3` at every width | `Grid3 noCollapse` (1.12.0) |
 | `grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]` | `Grid4 autoFit`, at most 4 columns; `--grid-min` sets the 12rem (1.12.0) |

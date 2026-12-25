@@ -23,7 +23,7 @@ export function Profile() {
           </Col>
 
           <Row itemsStart xl tabletStack>
-            <Card tag="form" lg flex1 minW0 tabletWFull onSubmit={(e) => e.preventDefault()}>
+            <Card as="form" lg flex1 minW0 tabletWFull onSubmit={(e) => e.preventDefault()}>
               <Row lg>
                 <Avatar xl src="/images/avatars/ana-diaz.svg" name={name} alt="" />
                 <Col sm>
@@ -45,7 +45,7 @@ export function Profile() {
                   <option>Product</option>
                 </Field>
               </Grid2>
-              <Field type="text" label="Location" name="location" startSection={<MapPin size={14} />} value={p.location} onChange={set("location")}
+              <Field type="text" label="Location" name="location" prefix={<MapPin size={14} />} value={p.location} onChange={set("location")}
                      description="Your local time shows on your profile, so people know when to expect a reply." />
               <Field textarea label="About you" name="bio" rows={3} value={p.bio} onChange={set("bio")} maxLength={160}
                      description={`${p.bio.length} of 160 characters`} />

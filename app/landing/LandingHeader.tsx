@@ -41,7 +41,7 @@ export function LandingHeader() {
   const current = useCurrentHref();
   const pathname = usePathname();
   return (
-    <Row tag="header" sticky primary borderB noGap justifyCenter className="lp-chrome top-0 z-40">
+    <Row as="header" sticky primary borderB noGap justifyCenter className="lp-chrome top-0 z-40">
       {/* First Tab stop on every page: jumps past the header and, on docs, the sidebar. Parked above
           the viewport until the keyboard focuses it. */}
       <Button filled absolute href={`#${MAIN_CONTENT_ID}`}
@@ -53,14 +53,14 @@ export function LandingHeader() {
         {/* Brand cell: as wide as the docs sidebar, so on docs the nav starts at the content column */}
         <Row sm noShrink className="px-5 max-mobile:px-4 lg:w-[calc(16rem-1px)]">
           <Logo mobileMarkOnly/>
-          <Text tag="span" xs fontMono tertiary mobileHide>v{VERSION}</Text>
+          <Text as="span" xs fontMono tertiary mobileHide>v{VERSION}</Text>
         </Row>
 
         {/* Nav links: no cell borders; the current section keeps its accent bar on the bottom line */}
-        <Row noGap itemsStretch tabletHide tag="nav" aria-label="Main">
+        <Row noGap itemsStretch tabletHide as="nav" aria-label="Main">
           {NAV.map(item => (
             <NavLink key={item.label} ghost sharp secondary={item.href !== current} active={item.href === current}
-                     indicatorBottom fontNormal hFull wAuto desktopHide={item.wide} tag={NavCellLink} href={item.href}
+                     indicatorBottom fontNormal hFull wAuto laptopHide={item.wide} as={NavCellLink} href={item.href}
                      className="px-3">
               {item.label}
             </NavLink>
@@ -74,22 +74,22 @@ export function LandingHeader() {
         <Row sm noGap noShrink className="pe-3 max-mobile:pe-2">
           <ThemeToggle/>
           {/* Below 1024px the nav links are hidden, so they move into a menu */}
-          <Row tag="nav" aria-label="Main" tabletShow>
+          <Row as="nav" aria-label="Main" tabletShow>
             {/* The current section is marked as in the wide nav: "page" on the page itself, "true"
                 on a page inside the section */}
             <Menu trigger={<IconButton ghost secondary aria-label="Open menu"><MenuIcon aria-hidden="true"/></IconButton>}>
               {NAV.map(item => (
-                <MenuItem key={item.label} tag={Link} href={item.href}
+                <MenuItem key={item.label} as={Link} href={item.href}
                           aria-current={item.href !== current ? undefined : item.href === pathname ? 'page' : 'true'}>
                   {item.label}
                 </MenuItem>
               ))}
             </Menu>
           </Row>
-          <Button pill ghost tag="a" href={PRODUCT.githubUrl} target="_blank" rel="noopener noreferrer"
+          <Button pill ghost as="a" href={PRODUCT.githubUrl} target="_blank" rel="noopener noreferrer"
                   aria-label="VaneUI on GitHub (opens in a new tab)">
             <GitHubMark className="size-3.5"/>
-            <Text tag="span" inheritSize mobileHide>GitHub</Text>
+            <Text as="span" inheritSize mobileHide>GitHub</Text>
           </Button>
         </Row>
       </Container>

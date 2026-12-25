@@ -53,7 +53,7 @@ export function PricingPlan({ plan = plans[1], ...props }: { plan?: Plan } & Car
       </Col>
       <Col xs noGap>
         <Row xs itemsBaseline>
-          <SectionTitle tag="p" xl primary tabularNums>{plan.price}</SectionTitle>
+          <SectionTitle as="p" xl primary tabularNums>{plan.price}</SectionTitle>
           <Text sm secondary>per month</Text>
         </Row>
         <Text sm secondary>{plan.limit}</Text>
@@ -64,7 +64,7 @@ export function PricingPlan({ plan = plans[1], ...props }: { plan?: Plan } & Car
         <Text sm primary fontMedium>{plan.includes}</Text>
         {plan.features.map((f) => (
           <Row key={f} xs itemsStart>
-            <Text tag="span" accent inheritSize><Check size={16} style={{ marginTop: 2 }} /></Text>
+            <Text as="span" accent inheritSize><Check size={16} style={{ marginTop: 2 }} /></Text>
             <Text sm primary>{f}</Text>
           </Row>
         ))}

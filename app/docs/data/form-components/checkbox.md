@@ -20,7 +20,7 @@ Checkbox should be used inside a Label with matching `id`/`htmlFor`. `Label` def
 
   <Label md row itemsCenter htmlFor="emails">
     <Checkbox defaultChecked id="emails"/>
-    <Col noGap tag="span">
+    <Col noGap as="span">
       <Text>Receive product updates</Text>
       <Text secondary>Occasional emails about new features</Text>
     </Col>

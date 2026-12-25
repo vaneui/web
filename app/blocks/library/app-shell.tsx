@@ -18,7 +18,7 @@ function Reports() {
     <>
       <Row justifyBetween itemsEnd flexWrap>
         <Col xs noGap>
-          <Title tag="h1" xl>Reports</Title>
+          <Title as="h1" xl>Reports</Title>
           <Text secondary>Saved views of your revenue, shared with the growth team.</Text>
         </Col>
         <Row sm>
@@ -45,8 +45,8 @@ export function AppShell({ current = "/reports", children }: { current?: string;
   return (
     <Col noGap secondary minHDvh>
       <AppHeader current={current} />
-      <Container tag="main" primary transparent flex1 itemsStretch>
-        <Stack lg flexNoWrap>
+      <Container as="main" primary transparent flex1 itemsStretch>
+        <Stack lg flexNowrap>
           {children ?? <Reports />}
         </Stack>
       </Container>

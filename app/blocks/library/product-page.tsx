@@ -56,7 +56,7 @@ export function ProductPage() {
                    alt={`Morning mug in ${colorLabel.toLowerCase()}, ${views[view].label.toLowerCase()}`} />
               <Grid3 sm noCollapse>
                 {views.map((v, i) => (
-                  <Card key={v.id} tag="button" type="button" noPadding overflowHidden cursorPointer focusVisible strongBorder={i === view}
+                  <Card key={v.id} as="button" type="button" noPadding overflowHidden cursorPointer focusVisible strongBorder={i === view}
                         aria-pressed={i === view} aria-label={`Show ${v.label.toLowerCase()}`} onClick={() => setView(i)}>
                     <Img src={shot(`mug-${color}${v.id}`)} width={800} height={800} wFull aspectSquare sharp alt="" />
                   </Card>
@@ -64,7 +64,7 @@ export function ProductPage() {
               </Grid3>
             </Col>
 
-            <Col tag="form" lg flex1 minW0 tabletWFull onSubmit={(e) => e.preventDefault()}>
+            <Col as="form" lg flex1 minW0 tabletWFull onSubmit={(e) => e.preventDefault()}>
               <Col sm>
                 <Text sm fontMedium secondary>Fernlow, made in Porto</Text>
                 <PageTitle>Morning mug</PageTitle>
@@ -85,12 +85,12 @@ export function ProductPage() {
                 <Text sm fontMedium id="glaze-label">Glaze: {colorLabel}</Text>
                 <RadioGroup name="glaze" value={color} onChange={(e) => setColor(e.target.value)} aria-labelledby="glaze-label" row flexWrap>
                   {colors.map((c) => (
-                    <Card key={c.value} tag="label" sm row itemsCenter cursorPointer strongBorder={c.value === color}>
+                    <Card key={c.value} as="label" sm row itemsCenter cursorPointer strongBorder={c.value === color}>
                       <Radio value={c.value} />
                       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
                         <circle cx="9" cy="9" r="8" fill={c.hex} stroke="currentColor" strokeOpacity="0.2" />
                       </svg>
-                      <Text tag="span" sm>{c.label}</Text>
+                      <Text as="span" sm>{c.label}</Text>
                     </Card>
                   ))}
                 </RadioGroup>
@@ -113,7 +113,7 @@ export function ProductPage() {
                 <Card sm noPadding row itemsCenter noGap noShrink role="group" aria-label="Quantity">
                   <IconButton type="button" md ghost secondary aria-label="One less" disabled={qty <= 1}
                               onClick={() => setQty((q) => Math.max(1, q - 1))}><Minus size={16} /></IconButton>
-                  <Text tag="output" textCenter tabularNums aria-live="polite" className="w-8">{qty}</Text>
+                  <Text as="output" textCenter tabularNums aria-live="polite" className="w-8">{qty}</Text>
                   <IconButton type="button" md ghost secondary aria-label="One more" onClick={() => setQty((q) => q + 1)}><Plus size={16} /></IconButton>
                 </Card>
                 <Button type="submit" filled md flex1>Add to cart, ${34 * qty}</Button>
@@ -121,12 +121,12 @@ export function ProductPage() {
                             onClick={() => setSaved((s) => !s)}><Heart size={18} /></IconButton>
               </Row>
 
-              <Col tag="ul" sm>
+              <Col as="ul" sm>
                 {[[<Truck key="t" size={16} />, "Ships in 2 to 3 days, wrapped in recycled paper"],
                   [<Undo2 key="r" size={16} />, "Free returns within 30 days"],
                   [<Sparkles key="s" size={16} />, "Every piece is thrown by hand, so yours is one of a kind"]].map(([icon, text]) => (
-                  <Row key={String(text)} tag="li" sm>
-                    <Text tag="span" secondary>{icon}</Text>
+                  <Row key={String(text)} as="li" sm>
+                    <Text as="span" secondary>{icon}</Text>
                     <Text sm>{text}</Text>
                   </Row>
                 ))}
@@ -147,7 +147,7 @@ export function ProductPage() {
           </Row>
 
           <Col>
-            <Title tag="h2" lg>Pairs well with</Title>
+            <Title as="h2" lg>Pairs well with</Title>
             <Grid4 className="max-tablet:grid-cols-4 max-mobile:grid-cols-2">
               {related.map((r) => (
                 <Col key={r.href} href={r.href} sm>

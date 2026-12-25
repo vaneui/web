@@ -30,11 +30,11 @@ export function SetupChecklist({ onDismiss, ...props }: { onDismiss?: () => void
   const minutesLeft = tasks.filter((t) => !done.includes(t.id)).reduce((sum, t) => sum + t.minutes, 0);
 
   return (
-    <Card tag="section" aria-labelledby="setup-title" lg {...props}>
+    <Card as="section" aria-labelledby="setup-title" lg {...props}>
       <Row justifyBetween itemsStart>
         <Col xs>
           <Text sm fontMedium accent>Getting started</Text>
-          <Title id="setup-title" tag="h2" lg>Set up Fieldnote</Title>
+          <Title id="setup-title" as="h2" lg>Set up Fieldnote</Title>
           <Text sm secondary tabularNums>
             {done.length} of {tasks.length} done{minutesLeft > 0 ? `, about ${minutesLeft} minutes left` : ". You are all set."}
           </Text>
@@ -43,12 +43,12 @@ export function SetupChecklist({ onDismiss, ...props }: { onDismiss?: () => void
       </Row>
       <Progress sm accent value={done.length} max={tasks.length} aria-label="Setup progress" />
 
-      <Col tag="ol" noGap>
+      <Col as="ol" noGap>
         {tasks.map((t) => {
           const isDone = done.includes(t.id);
           const isNext = t === next;
           return (
-            <Row key={t.id} tag="li" sm itemsStart paddingY borderT>
+            <Row key={t.id} as="li" sm itemsStart paddingY borderT>
               {/* A column one title line tall centres the checkbox on the first line */}
               <Col justifyCenter noShrink className="h-6">
                 <Checkbox id={`task-${t.id}`} checked={isDone} onChange={() => toggle(t.id)} />
@@ -56,7 +56,7 @@ export function SetupChecklist({ onDismiss, ...props }: { onDismiss?: () => void
               <Col sm flex1 minW0>
                 <Row justifyBetween>
                   <Label md htmlFor={`task-${t.id}`}>
-                    <Text tag="span" fontMedium secondary={isDone} lineThrough={isDone}>{t.title}</Text>
+                    <Text as="span" fontMedium secondary={isDone} lineThrough={isDone}>{t.title}</Text>
                   </Label>
                   {isDone
                     ? <Badge success>Done</Badge>

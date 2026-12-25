@@ -45,11 +45,11 @@ export function SendFeedbackDialog({ open, onClose }: { open: boolean; onClose: 
             <Col sm>
               <Label row itemsCenter>
                 <Checkbox defaultChecked />
-                <Text tag="span" sm>Attach a screenshot of this page</Text>
+                <Text as="span" sm>Attach a screenshot of this page</Text>
               </Label>
               <Label row itemsCenter>
                 <Checkbox defaultChecked />
-                <Text tag="span" sm>You can email me about this at ana@fieldnote.app</Text>
+                <Text as="span" sm>You can email me about this at ana@fieldnote.app</Text>
               </Label>
             </Col>
           </ModalBody>

@@ -25,11 +25,11 @@ export function Logo({ size = 28 }: { size?: number }) {
 /** One empty state: a picture, what is missing, why, and what to do next */
 export function EmptyState({ art, title, text, children }: { art: ReactNode; title: string; text: string; children: ReactNode }) {
   return (
-    <Card tag="section" lg itemsCenter justifyCenter className="min-h-96">
+    <Card as="section" lg itemsCenter justifyCenter className="min-h-96">
       <Col itemsCenter lg className="max-w-sm">
         {art}
         <Col xs itemsCenter>
-          <Title tag="h2" lg textCenter>{title}</Title>
+          <Title as="h2" lg textCenter>{title}</Title>
           <Text sm secondary textCenter>{text}</Text>
         </Col>
         {children}

@@ -145,7 +145,7 @@ export function BlockPreview({ slug, name, kind, cardWidth }: { slug: string; na
               <Button key={preset.width} xs filled={active} ghost={!active} secondary={!active} aria-pressed={active}
                       aria-label={`${preset.label} ${preset.width}px`} onClick={() => setChosenWidth(preset.width)}>
                 {/* Phones show the number only, so the presets and the themes share one row */}
-                <Text tag="span" inheritSize inheritColor mobileHide>{preset.label}</Text> {preset.width}
+                <Text as="span" inheritSize inheritColor mobileHide>{preset.label}</Text> {preset.width}
               </Button>
             );
           })}

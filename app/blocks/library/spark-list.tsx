@@ -19,9 +19,9 @@ export function SparkListCard(props: CardProps) {
         <Title>Key metrics</Title>
         <Text xs tertiary>Last 8 months</Text>
       </Row>
-      <Col divided tag="ul">
+      <Col divided as="ul">
         {metrics.map((m) => (
-          <Row key={m.label} tag="li" sm paddingY justifyBetween>
+          <Row key={m.label} as="li" sm paddingY justifyBetween>
             <Col noGap minW0>
               <Text xs secondary truncate>{m.label}</Text>
               <Text fontSemibold>{m.value}</Text>

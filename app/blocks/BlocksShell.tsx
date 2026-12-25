@@ -15,7 +15,7 @@ export function BlocksShell({ children }: { children: React.ReactNode }) {
       <LandingHeader/>
       <Row noGap justifyCenter itemsStretch flex1>
         {/* The skip link's target: focusable from script only, and no ring around the whole region */}
-        <Container xl noGap borderX itemsStretch relative tag="main" id={MAIN_CONTENT_ID} tabIndex={-1}
+        <Container xl noGap borderX itemsStretch relative as="main" id={MAIN_CONTENT_ID} tabIndex={-1}
                    className={`${FRAME} outline-none`}>
           <Stack xl relative wFull className="lg:py-12">
             {children}

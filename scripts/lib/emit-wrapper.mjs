@@ -33,7 +33,7 @@
 //
 // The VaneUI headings (PageTitle, SectionTitle, Title) come from the site's
 // heading specimens instead (DEMO_HEADINGS): same classes, but a <div> unless
-// the demo passes its own `tag`, so a live demo adds no headings to the docs
+// the demo passes its own `as`, so a live demo adds no headings to the docs
 // page outline. The fence, and so the code shown to readers, is unchanged.
 
 import ts from 'typescript';

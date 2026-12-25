@@ -1,13 +1,13 @@
 # VaneUI
 
 > VaneUI is a React component library built on Tailwind CSS v4 with a boolean props API: write `<Button primary lg filled>` instead of variant strings.
-> Current release: `@vaneui/ui` 1.16.1.
+> Current release: `@vaneui/ui` 1.17.0.
 
 Props are grouped into mutually exclusive categories (size, appearance, variant, shape,
 padding and more), and only one value per category is active at a time. `ThemeProvider`
 sets application-wide defaults, extra classes and theme overrides.
 
-- Package: `@vaneui/ui` 1.16.1 (`npm install @vaneui/ui`)
+- Package: `@vaneui/ui` 1.17.0 (`npm install @vaneui/ui`)
 - Peer dependencies: `react ^18.0.0 || ^19.0.0`, `react-dom ^18.0.0 || ^19.0.0`
 - CSS with Tailwind CSS v4: `@import "tailwindcss"`, `@import "@vaneui/ui/tokens"`, `@import "@vaneui/ui/vars"` and `@source "../node_modules/@vaneui/ui"`
 - CSS without Tailwind: `@import "@vaneui/ui/css"`
@@ -19,7 +19,7 @@ sets application-wide defaults, extra classes and theme overrides.
 
 Defaults keep JSX short: Button is `sm` + `primary` + `squircle` + `outline`; Card is `md` + `primary` + `squircle` + `outline`; Text is `md` + `inheritAppearance` + `outline`; Row is `md` + `sharp` + `outline`.
 
-Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem, BreadcrumbItem, Text, Title, SectionTitle and PageTitle render an `<a>` when given `href`; Link always does. Button, IconButton, NavLink, MenuItem, BreadcrumbItem, AccordionItem, Link and the form controls show a keyboard focus-visible outline by default. Badge, Code, Card, Row, Col and Stack add it when given `href`, and Chip also when it has `onClick` or `tag="button"`. `noFocusVisible` opts out.
+Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem, BreadcrumbItem, Text, Title, SectionTitle and PageTitle render an `<a>` when given `href`; Link always does. Button, IconButton, NavLink, MenuItem, BreadcrumbItem, AccordionItem, Link and the form controls show a keyboard focus-visible outline by default. Badge, Code, Card, Row, Col and Stack add it when given `href`, and Chip also when it has `onClick` or `as="button"`. `noFocusVisible` opts out.
 
 ## Getting Started
 
@@ -88,7 +88,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 ## Layout Components
 
 - [Container](https://vaneui.com/docs/layout-components/container.md): Manages the main content area by centering it and applying a max-width. It ensures a consistent and readable layout across different screen sizes.
-- [Section](https://vaneui.com/docs/layout-components/section.md): Groups related content and owns the outer padding and background of a page band. Renders as a plain wrapper by default; pass tag="section" for a landmark.
+- [Section](https://vaneui.com/docs/layout-components/section.md): Groups related content and owns the outer padding and background of a page band. Renders as a plain wrapper by default; pass as="section" for a landmark.
 - [Row](https://vaneui.com/docs/layout-components/row.md): A fundamental layout component that arranges its children in a horizontal line. It is built on the flexbox model and is used to create columns.
 - [Col](https://vaneui.com/docs/layout-components/col.md): React Col component for Tailwind CSS v4: a vertical flex column with a gap and no padding, for content inside a Row, Card or Section. See when to use Stack.
 - [Stack](https://vaneui.com/docs/layout-components/stack.md): React Stack component for Tailwind CSS v4: a padded, wrapping column or row with even gaps, set by boolean props. See when to use Col, Row or Card instead.

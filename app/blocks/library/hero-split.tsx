@@ -31,12 +31,12 @@ function ProductCollage() {
         <Row sm itemsStart>
           <Avatar sm src="/images/avatars/jonas-lindqvist.svg" name="Jonas Lindqvist" />
           <Col xs noGap minW0>
-            <Row xs><Text tag="span" danger inheritSize><Bell size={14} /></Text><Text sm fontMedium>Brightwave moved to Pro</Text></Row>
+            <Row xs><Text as="span" danger inheritSize><Bell size={14} /></Text><Text sm fontMedium>Brightwave moved to Pro</Text></Row>
             <Text sm secondary>MRR down $640. Seats used fell 41% over 30 days.</Text>
           </Col>
         </Row>
       </Card>
-      <Card sm shadow absolute desktopHide className="right-0 -top-10 w-48">
+      <Card sm shadow absolute laptopHide className="right-0 -top-10 w-48">
         <Text sm secondary>Net retention</Text>
         <Row sm>
           <Text xl fontSemibold tabularNums>112%</Text>
@@ -80,7 +80,7 @@ export function HeroSplit() {
               </Row>
               <Row flexWrap>
                 {perks.map((p) => (
-                  <Row key={p} xs><Text tag="span" success inheritSize><Check size={14} /></Text><Text sm secondary>{p}</Text></Row>
+                  <Row key={p} xs><Text as="span" success inheritSize><Check size={14} /></Text><Text sm secondary>{p}</Text></Row>
                 ))}
               </Row>
               </Col>

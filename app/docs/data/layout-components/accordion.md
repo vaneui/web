@@ -35,7 +35,7 @@ Accordion fits content that some readers need and others skip, such as FAQ answe
 - Content every reader needs: show it in a [Card](/docs/layout-components/card) or on the page, since a closed row costs a click and hides the text from a skim.
 - A switch between views of the same data: [SegmentedControl](/docs/form-components/segmented-control).
 - A short hint about one control: [Tooltip](/docs/overlay-components/tooltip).
-- Links to other pages: [NavLink](/docs/basic-components/navlink)s in a `Col` with `tag="nav"`.
+- Links to other pages: [NavLink](/docs/basic-components/navlink)s in a `Col` with `as="nav"`.
 
 ## Several items open with multiple
 

@@ -7,9 +7,9 @@ import { face } from "./_shared";
 /** One part of the form: its title and a line about it beside a card with the fields */
 function FormSection({ id, title, text, children }: { id: string; title: string; text: string; children: ReactNode }) {
   return (
-    <Row tag="section" aria-labelledby={id} tabletStack itemsStart lg>
+    <Row as="section" aria-labelledby={id} tabletStack itemsStart lg>
       <Col xs noShrink tabletWFull className="w-64">
-        <Title id={id} tag="h2">{title}</Title>
+        <Title id={id} as="h2">{title}</Title>
         <Text sm secondary>{text}</Text>
       </Col>
       <Card flex1 minW0 tabletWFull>{children}</Card>
@@ -38,7 +38,7 @@ export function FormSections() {
   return (
     <Section>
       <Container itemsStretch>
-        <Col tag="form" xl onSubmit={(e) => e.preventDefault()}>
+        <Col as="form" xl onSubmit={(e) => e.preventDefault()}>
           <Col sm>
             <Breadcrumb>
               <BreadcrumbItem href="/reports">Reports</BreadcrumbItem>
@@ -71,10 +71,10 @@ export function FormSections() {
               </Field>
             </Grid2>
             <Col sm>
-              <Text sm fontMedium id="metrics-label">Sections <Text tag="span" sm secondary>({picked.length} of {metrics.length})</Text></Text>
+              <Text sm fontMedium id="metrics-label">Sections <Text as="span" sm secondary>({picked.length} of {metrics.length})</Text></Text>
               <Grid2 sm role="group" aria-labelledby="metrics-label">
                 {metrics.map((m) => (
-                  <Card key={m.id} tag="label" sm row itemsStart cursorPointer strongBorder={picked.includes(m.id)}>
+                  <Card key={m.id} as="label" sm row itemsStart cursorPointer strongBorder={picked.includes(m.id)}>
                     <Checkbox name="metrics" value={m.id} checked={picked.includes(m.id)} onChange={() => toggle(m.id)} />
                     <Col noGap minW0>
                       <Text sm fontMedium>{m.label}</Text>
@@ -101,7 +101,7 @@ export function FormSections() {
                 <option value="first">The 1st of the month</option>
                 <option value="last-weekday">The last weekday of the month</option>
               </Field>
-              <Field type="time" label="At" name="time" defaultValue="08:00" endSection="Lisbon" />
+              <Field type="time" label="At" name="time" defaultValue="08:00" suffix="Lisbon" />
             </Grid2>
           </FormSection>
 
@@ -110,9 +110,9 @@ export function FormSections() {
               <Input type="email" aria-label="Add people by email" placeholder="name@company.com" />
               <Button type="button">Add</Button>
             </Row>
-            <Col tag="ul" noGap aria-label="People who get the report">
+            <Col as="ul" noGap aria-label="People who get the report">
               {people.map((p) => (
-                <Row key={p.email} tag="li" paddingY borderT>
+                <Row key={p.email} as="li" paddingY borderT>
                   <Avatar sm src={face(p.name)} name={p.name} alt="" />
                   <Col noGap flex1 minW0>
                     <Text sm fontMedium truncate>{p.name}</Text>

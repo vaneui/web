@@ -40,11 +40,11 @@ export function Timeline() {
             <Text lg secondary>Five years, from a script two analysts wrote for themselves to the numbers 1,900 companies read on Monday.</Text>
           </Col>
 
-          <Col tag="ol" noGap>
+          <Col as="ol" noGap>
             {milestones.map((m, i) => {
               const last = i === milestones.length - 1;
               return (
-                <Row tag="li" key={m.title} lg itemsStretch>
+                <Row as="li" key={m.title} lg itemsStretch>
                   <Col xs noGap noShrink textRight className="w-24 pt-0.5 max-mobile:w-16" tabularNums>
                     <Text sm fontSemibold accent={m.now}>{m.year}</Text>
                     <Text xs secondary>{m.month}</Text>
@@ -56,7 +56,7 @@ export function Timeline() {
                   </Col>
                   <Col sm flex1 minW0 marginB={!last}>
                     <Row sm flexWrap>
-                      <Title tag="h3">{m.title}</Title>
+                      <Title as="h3">{m.title}</Title>
                       {m.now ? <Badge accent>Now</Badge> : null}
                     </Row>
                     <Text secondary>{m.text}</Text>

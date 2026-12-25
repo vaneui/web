@@ -16,16 +16,16 @@ export function Contact({ titleTag = "h2" }: { titleTag?: "h1" | "h2" }) {
         <Row xl itemsStart tabletStack>
           <Col xl flex1 minW0 wFull>
             <Col>
-              <SectionTitle tag={titleTag} xl>Talk to the people who build Fieldnote</SectionTitle>
+              <SectionTitle as={titleTag} xl>Talk to the people who build Fieldnote</SectionTitle>
               <Text lg secondary>Every message reaches a person on the team in Lisbon or Porto, not a ticket queue.</Text>
             </Col>
 
-            <Col lg tag="ul" aria-label="Ways to reach us">
+            <Col lg as="ul" aria-label="Ways to reach us">
               {channels.map((c) => (
-                <Row key={c.title} tag="li" itemsStart>
+                <Row key={c.title} as="li" itemsStart>
                   <Col accent rounded itemsCenter justifyCenter noShrink className="size-10"><c.icon size={16} /></Col>
                   <Col xs noGap minW0>
-                    <Title sm tag="h3">{c.title}</Title>
+                    <Title sm as="h3">{c.title}</Title>
                     <Text sm secondary>{c.text}</Text>
                     <Text sm><Link href={`mailto:${c.email}`}>{c.email}</Link></Text>
                   </Col>
@@ -36,13 +36,13 @@ export function Contact({ titleTag = "h2" }: { titleTag?: "h1" | "h2" }) {
             <Divider />
 
             <Col sm>
-              <Title sm tag="h3">Lisbon office</Title>
+              <Title sm as="h3">Lisbon office</Title>
               <Row xs itemsStart>
-                <Text tag="span" secondary><MapPin size={14} /></Text>
+                <Text as="span" secondary><MapPin size={14} /></Text>
                 <Text sm secondary>Rua da Prata 80, 3rd floor, 1100-420 Lisboa, Portugal</Text>
               </Row>
               <Row xs itemsStart>
-                <Text tag="span" secondary><Clock size={14} /></Text>
+                <Text as="span" secondary><Clock size={14} /></Text>
                 <Text sm secondary>Monday to Friday, 9:00 to 18:00 Lisbon time</Text>
               </Row>
             </Col>

@@ -7,11 +7,11 @@ import { PlanUsageCard } from "./plan-usage";
 export function Billing() {
   return (
     <Col noGap secondary minHDvh>
-      <Container tag="main" primary transparent itemsStretch>
-        <Stack lg flexNoWrap>
+      <Container as="main" primary transparent itemsStretch>
+        <Stack lg flexNowrap>
           <Row justifyBetween itemsEnd flexWrap>
             <Col xs noGap>
-              <Title tag="h1" xl>Billing</Title>
+              <Title as="h1" xl>Billing</Title>
               <Text secondary>The plan, usage and invoices of the Growth team workspace.</Text>
             </Col>
             <Button secondary><Download size={15} /> Download all invoices</Button>

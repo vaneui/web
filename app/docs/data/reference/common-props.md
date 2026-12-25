@@ -10,7 +10,7 @@ Hide elements at specific breakpoint sizes for responsive layouts.
 |------|-------------|
 | `mobileHide` | Hide below 768px (48rem); the 768px boundary itself stays visible |
 | `tabletHide` | Hide below 1024px (64rem); the 1024px boundary itself stays visible |
-| `desktopHide` | Hide below 1280px (80rem); the 1280px boundary itself stays visible |
+| `laptopHide` | Hide below 1280px (80rem); the 1280px boundary itself stays visible |
 
 Breakpoints are exclusive (width `<` the boundary). Combining several `*Hide` props resolves to the widest, so `mobileHide tabletHide` hides below 1024px.
 
@@ -22,7 +22,7 @@ Show elements only below a breakpoint, the reverse of the hide props.
 |------|-------------|
 | `mobileShow` | Show only below 768px (48rem); hidden from 768px up |
 | `tabletShow` | Show only below 1024px (64rem); hidden from 1024px up |
-| `desktopShow` | Show only below 1280px (80rem); hidden from 1280px up |
+| `laptopShow` | Show only below 1280px (80rem); hidden from 1280px up |
 
 Show and hide are separate categories, so they combine: `mobileHide tabletShow` shows an element only from 768 to 1024px. A mobile menu button that disappears once the full navigation fits is `<IconButton tabletShow aria-label="Menu">`.
 
@@ -139,7 +139,7 @@ Flex item wrapping behavior for multiline layouts.
 | Prop | Description |
 |------|-------------|
 | `flexWrap` | Allow flex items to wrap to new lines when container is too narrow |
-| `flexNoWrap` | Force flex items to stay on single line (may overflow) |
+| `flexNowrap` | Force flex items to stay on single line (may overflow) |
 | `flexWrapReverse` | Wrap flex items in reverse order (last items wrap first) |
 
 ## Gap
@@ -316,7 +316,7 @@ Full width below a breakpoint, on top of the component's base width.
 |------|-------------|
 | `mobileWFull` | Full width below 768px (48rem); base width from 768px up |
 | `tabletWFull` | Full width below 1024px (64rem); base width from 1024px up |
-| `desktopWFull` | Full width below 1280px (80rem); base width from 1280px up |
+| `laptopWFull` | Full width below 1280px (80rem); base width from 1280px up |
 
 `<Button mobileWFull>` fills a row that `mobileStack` turns into a column on a phone, and keeps its fit width on wider screens.
 
@@ -346,7 +346,7 @@ On `Text`, `Title`, `SectionTitle`, `PageTitle`, `Link`, `List`, `ListItem`, `Bl
 |------|-------------|
 | `divided` | A 1px line in the divider color between the children, in place of the gap |
 
-On `Row`, `Col` and `Stack`, and on `Grid2` to `Grid6`, where it also draws lines around the cells. The children bring their own padding. A `Row` with `mobileStack`, `tabletStack` or `desktopStack` turns its lines horizontal below that width. The line goes on every child after the first in the markup. `Row`, `Col` and `Stack` need `@vaneui/ui` 1.9.0 or later. See [Row](/docs/layout-components/row#lines-between-children-with-divided), [Col](/docs/layout-components/col#lines-between-children-with-divided) and [Grid](/docs/layout-components/grid#divided-grid-with-1px-lines).
+On `Row`, `Col` and `Stack`, and on `Grid2` to `Grid6`, where it also draws lines around the cells. The children bring their own padding. A `Row` with `mobileStack`, `tabletStack` or `laptopStack` turns its lines horizontal below that width. The line goes on every child after the first in the markup. `Row`, `Col` and `Stack` need `@vaneui/ui` 1.9.0 or later. See [Row](/docs/layout-components/row#lines-between-children-with-divided), [Col](/docs/layout-components/col#lines-between-children-with-divided) and [Grid](/docs/layout-components/grid#divided-grid-with-1px-lines).
 
 ## Cell alignment
 
@@ -493,3 +493,22 @@ Horizontal or vertical layout direction for certain components.
 |------|-------------|
 | `horizontal` | Display as a horizontal line (default) |
 | `vertical` | Display as a vertical line instead of horizontal |
+
+## Old prop names and their new names
+
+The new names need `@vaneui/ui` 1.17.0 or later. Older code may use the old names below. They still work on a component and in a `ThemeProvider`, TypeScript marks them as deprecated, and the new name wins when both are given. The `desktop*` props are now `laptop*` because they act below 1280px, on laptops and smaller screens, not on a desktop.
+
+For tools, `@vaneui/ui` exports `DeprecatedKeys`, which maps each old on/off prop to its new name.
+
+| Old name | New name | Where |
+|----------|----------|-------|
+| `tag` | `as` | Every component that takes an element |
+| `startSection` | `prefix` | `Input`, `Field`, `Select` |
+| `endSection` | `suffix` | `Input`, `Field` |
+| `popup` | `content` | `PopupTrigger` |
+| `desktopHide` | `laptopHide` | Every component that took `desktopHide` |
+| `desktopShow` | `laptopShow` | Every component that took `desktopShow` |
+| `desktopStack` | `laptopStack` | Every component that took `desktopStack` |
+| `desktopWFull` | `laptopWFull` | Every component that took `desktopWFull` |
+| `flexNoWrap` | `flexNowrap` | Every component that took `flexNoWrap` |
+| `radiogroup`, `type="radiogroup"` | `radioGroup`, `type="radioGroup"` | `Field` |

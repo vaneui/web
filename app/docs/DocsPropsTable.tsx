@@ -76,7 +76,7 @@ function PropsTable({ rows, label }: { rows: PropRow[]; label: string }) {
                   // An aria-label on a paragraph is not read out: the tick is hidden and the cell says yes
                   <Text sm>
                     <span aria-hidden="true">{'✓'}</span>
-                    <Text srOnly tag="span">yes</Text>
+                    <Text srOnly as="span">yes</Text>
                   </Text>
                 ) : null}
               </td>
@@ -112,14 +112,14 @@ export function DocsPropsTable({ node, title }: PropsTableProps) {
           {/* A summary is one control, so the Common Props link goes in the body: inside the
               summary it was a link nested in a button that some screen readers never reach */}
           <summary className="cursor-pointer">
-            <Text sm secondary tag="span">
+            <Text sm secondary as="span">
               Layout &amp; utility props (gap, padding, hide, items, justify, ...)
             </Text>
           </summary>
           <Col sm className="mt-3">
             <Text sm secondary>
               Documented on{' '}
-              <VaneLink href="/docs/reference/common-props" tag={NextLink}>
+              <VaneLink href="/docs/reference/common-props" as={NextLink}>
                 Common Props
               </VaneLink>.
             </Text>

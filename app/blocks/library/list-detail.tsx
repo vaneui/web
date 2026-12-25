@@ -12,14 +12,14 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
       <ConversationList selectedId={selectedId} tabletHide={!!selected} />
 
       {/* The open conversation */}
-      <Col tag="main" flex1 minW0 noGap tabletHide={!selected}>
+      <Col as="main" flex1 minW0 noGap tabletHide={!selected}>
         {selected ? (
           <>
             <Row padding justifyBetween borderB flexWrap className="min-h-16">
               <Row sm minW0>
                 <IconButton href="/support" tabletShow ghost secondary aria-label="Back to conversations"><ChevronLeft size={16} /></IconButton>
                 <Col noGap minW0>
-                  <Title tag="h2" truncate>{selected.subject}</Title>
+                  <Title as="h2" truncate>{selected.subject}</Title>
                   <Text xs tertiary>{selected.name}, {selected.company}. Opened today at 9:12</Text>
                 </Col>
               </Row>
@@ -33,7 +33,7 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
               <MessageThread to={selected.name.split(" ")[0]} />
 
               {/* The customer, from 1280px */}
-              <Col tag="aside" aria-label="Customer" lg padding gapMd noShrink borderL desktopHide className="w-72">
+              <Col as="aside" aria-label="Customer" lg padding gapMd noShrink borderL laptopHide className="w-72">
                 <Col sm itemsCenter textCenter>
                   <Avatar xl src={face(selected.name)} name={selected.name} />
                   <Col noGap itemsCenter>

@@ -21,7 +21,7 @@ export function NotificationMatrix(props: CardProps) {
   return (
     <Card lg {...props}>
       <Col xs noGap>
-        <Title tag="h2">Notifications</Title>
+        <Title as="h2">Notifications</Title>
         <Text sm secondary>Pick where each alert reaches you. Team chat posts go to the channel set in Integrations.</Text>
       </Col>
 

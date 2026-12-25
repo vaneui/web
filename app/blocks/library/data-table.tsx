@@ -49,10 +49,10 @@ export function Subscriptions() {
 
   return (
     <Col noGap secondary minHDvh>
-      <Stack lg flexNoWrap primary transparent>
+      <Stack lg flexNowrap primary transparent>
         <Row justifyBetween itemsEnd flexWrap>
           <Col xs noGap>
-            <Title tag="h1" xl>Subscriptions</Title>
+            <Title as="h1" xl>Subscriptions</Title>
             <Text secondary>Every paying account, its plan and how healthy it is.</Text>
           </Col>
           <Row sm>
@@ -62,7 +62,7 @@ export function Subscriptions() {
         </Row>
 
         <Card noPadding noGap>
-          <Row tag="nav" aria-label="Views" sm paddingX noGap relative overflowXAuto borderB>
+          <Row as="nav" aria-label="Views" sm paddingX noGap relative overflowXAuto borderB>
             {views.map((v, i) => (
               <NavLink key={v.label} href={`/subscriptions?view=${v.label.toLowerCase()}`} ghost sharp wFit indicatorBottom whitespaceNowrap active={i === 0} secondary={i !== 0}>
                 {v.label} <Badge xs tabularNums>{v.count}</Badge>
@@ -79,7 +79,7 @@ export function Subscriptions() {
                 <Button secondary mobileHide>Send reminder</Button>
               </Row>
             ) : (
-              <Input aria-label="Search subscriptions" placeholder="Search company, contact or domain" startSection={<Search size={14} />} mobileWFull className="w-80" />
+              <Input aria-label="Search subscriptions" placeholder="Search company, contact or domain" prefix={<Search size={14} />} mobileWFull className="w-80" />
             )}
             <Row sm>
               <Button secondary><ListFilter size={15} /> Plan</Button>

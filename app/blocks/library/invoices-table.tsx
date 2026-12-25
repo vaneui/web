@@ -16,7 +16,7 @@ export function InvoicesTable() {
     <Card noPadding noGap>
       <Row sm padding justifyBetween>
         <Col noGap>
-          <Title tag="h2">Invoices</Title>
+          <Title as="h2">Invoices</Title>
           <Text sm secondary>Sent to ana@fieldnote.app on the day they are paid.</Text>
         </Col>
       </Row>

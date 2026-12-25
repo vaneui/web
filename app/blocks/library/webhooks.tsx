@@ -35,17 +35,17 @@ export function Webhooks(props: CardProps) {
     <Card lg {...props}>
       <Row justifyBetween itemsStart flexWrap>
         <Col xs noGap flex1 className="min-w-56">
-          <Title tag="h2">Webhooks</Title>
+          <Title as="h2">Webhooks</Title>
           <Text sm secondary>Fieldnote posts each event to these URLs as JSON, signed with your secret.</Text>
         </Col>
         <Button secondary noShrink><Plus size={14} /> Add endpoint</Button>
       </Row>
 
-      <Col tag="ul" noGap divided>
+      <Col as="ul" noGap divided>
         {endpoints.map((e) => {
           const { label, ...tone } = look[e.status];
           return (
-            <Col tag="li" key={e.url} sm paddingY>
+            <Col as="li" key={e.url} sm paddingY>
               <Row justifyBetween itemsStart>
                 <Col xs minW0>
                   <Code truncate className="max-w-full">{e.url}</Code>

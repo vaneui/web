@@ -51,7 +51,7 @@ function CustomMdHeading({level, children, id}: MdHeadingProps) {
   let sizeProps = {};
   switch (level) {
     case 2:
-      sizeProps = {xl: true, tag: 'h2'};
+      sizeProps = {xl: true, as: 'h2'};
       break;
     case 3:
       sizeProps = {lg: true};
