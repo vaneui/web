@@ -21,7 +21,21 @@
  *   out of view, or at 375px the sidebar is hidden and no "Menu" button opens it;
  * - gallery-filter: a category chosen in the blocks gallery is not in the URL, or Back from a block
  *   does not bring it back;
- * - no-js: with JavaScript off, a block page's preview is not a visible, loaded frame.
+ * - code: a block page's code of more than 40 lines is not the code box a reader can use, at 1280px
+ *   in light, 375px in dark and 320px in light. Collapsed (also until the page's scripts run) it
+ *   shows its first 20 lines, fading out, and nothing of the rest: no height, nothing for a screen
+ *   reader. Its "Show all 340 lines" / "Show less" button opens and closes it with Enter, Space and
+ *   a click, says so (aria-expanded), keeps focus, stays on the screen while the code is, and reads
+ *   at 4.5:1; opening does not move the first line, and closing leaves the reader at the code. Copy
+ *   takes the whole file either way, a search in the browser opens the collapsed lines, and the page
+ *   never scrolls sideways while the code box does. Printed, collapsed or open (also until the page's
+ *   scripts run), it gives paper what a page without JavaScript shows: every line once and none faded
+ *   out, no button and no empty bar where the button was; after printing the screen is as it was.
+ *   Shorter code is only printed, at 1280px. What the check does not see on paper: a line longer than
+ *   the sheet is wide, which ends at its edge, and the site's sticky header, which lies over a few
+ *   lines when the page is printed from further down;
+ * - no-js: with JavaScript off, a block page's preview is not a visible, loaded frame, or its long
+ *   code does not show every line, or shows the button or the fade that would do nothing there.
  *
  * Usage (from audit-site.mjs; it can run on its own too):
  *   node scripts/interaction-audit.mjs --base http://localhost:3000 --only /docs/basic-components/button
@@ -38,6 +52,7 @@ export const INTERACTION_PAGES = [
   '/docs/reference/changelog',
   '/blocks/cards',
   '/blocks/pricing-plan',
+  '/blocks/careers-page',
   '/tools/contrast-checker',
   '/tools/theme-generator',
   '/playground',
@@ -107,18 +122,30 @@ export function keepsTab({ tag, type }, presses) {
 const settle = (page, ms = 0) => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
   .then(() => (ms ? page.waitForTimeout(ms) : undefined));
 
-async function open(browser, base, path, { width = 1280, height = 800, theme = 'light', reducedMotion = 'no-preference', javaScriptEnabled = true, clipboard = false } = {}) {
+/**
+ * Opens a page in a context of its own. With `blockScripts` no script file arrives, so the page
+ * stays as the server sent it, which is what a reader sees until React has hydrated it. What the
+ * page throws or logs as a warning or an error is added to `problems`.
+ */
+async function open(browser, base, path, { width = 1280, height = 800, theme = 'light', reducedMotion = 'no-preference', javaScriptEnabled = true, clipboard = false, blockScripts = false, problems = [] } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion, javaScriptEnabled, colorScheme: theme });
   await context.addInitScript((t) => localStorage.setItem('theme', t), theme);
   await context.route(/analytics\.ahrefs\.com|\/_vercel\//, (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
   if (clipboard) await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base });
+  if (blockScripts) await context.route(/\.js(\?|$)/, (route) => route.abort());
   const page = await context.newPage();
+  page.on('pageerror', (error) => problems.push(`the page throws: ${error.message.replace(/\s+/g, ' ').slice(0, 160)}`));
+  page.on('console', (message) => {
+    // A preload used late and a failed request are for the layout pass, which reads them right
+    if (!/^(warning|error)$/.test(message.type()) || /^(Failed to load resource|The resource \S+ was preloaded)/.test(message.text())) return;
+    problems.push(`console ${message.type()}: ${message.text().replace(/\s+/g, ' ').slice(0, 160)}`);
+  });
   await page.goto(base + path, { waitUntil: 'load', timeout: 60_000 });
   await page.waitForLoadState('networkidle', { timeout: 8_000 }).catch(() => {});
   await page.evaluate(() => document.fonts?.ready);
   // A key pressed before React hydrates the header does nothing, which would read as a broken
   // control on a busy machine. React marks a hydrated element with a __reactProps$ key.
-  if (javaScriptEnabled) {
+  if (javaScriptEnabled && !blockScripts) {
     await page.waitForFunction(() => {
       const el = document.querySelector('header button');
       return !el || Object.keys(el).some((key) => key.startsWith('__reactProps$'));
@@ -574,9 +601,476 @@ async function galleryFilter(browser, base, path) {
   return issues;
 }
 
-/** With JavaScript off, a block page still shows its preview: a visible frame with the block in it */
-async function noScript(browser, base, path) {
-  if (!/^\/blocks\/[a-z0-9-]+$/.test(path) || /^\/blocks\/(pages|sections|cards|dialogs)$/.test(path)) return [];
+/** Whether the path is the page of one block, not a list of blocks */
+const isBlockPage = (path) => /^\/blocks\/[a-z0-9-]+$/.test(path) && !/^\/blocks\/(pages|sections|cards|dialogs)$/.test(path);
+
+/** Code of more lines than this starts collapsed on a block page (app/components/CodeBlock.tsx) */
+const COLLAPSE_OVER_LINES = 40;
+/** The lines collapsed code shows */
+const COLLAPSED_LINES = 20;
+/** A line of code that shows less than this share of its ink counts as faded out */
+const FADED = 0.8;
+/** The contrast of text a reader needs (WCAG AA) */
+const MIN_TEXT_CONTRAST = 4.5;
+/** How long a press, a copy or a search may take to show, on a busy machine (ms) */
+const REACTS_WITHIN = 4_000;
+/** The button that opens and closes the code; what it says exactly is checked apart */
+const TOGGLE_NAME = /^show (all\b.*\blines|less)$/i;
+
+/**
+ * Runs in the page: the code of a block page and the button that opens it, as they are right now, on
+ * the screen or, with the print styles on, on paper. null on a page without a code sample.
+ */
+function codeState() {
+  const collapsedLines = 20; // COLLAPSED_LINES, which the page does not have
+  const code = document.querySelector('main pre code');
+  if (!code) return null;
+  const lines = [...code.querySelectorAll('.token-line')];
+  const rects = lines.map((line) => line.getBoundingClientRect());
+
+  // Read: rendered, so a screen reader reads it. Cut: read, but outside a box that clips it.
+  const read = [];
+  let cut = 0;
+  let lastBottom = -Infinity;
+  const clips = [];
+  for (let p = code; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).overflowY !== 'visible') clips.push(p.getBoundingClientRect());
+  lines.forEach((line, i) => {
+    if (!line.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return;
+    read.push(i);
+    if (rects[i].height < 1 || clips.some((clip) => rects[i].bottom > clip.bottom + 1 || rects[i].top < clip.top - 1)) cut++;
+    else lastBottom = Math.max(lastBottom, rects[i].bottom);
+  });
+
+  // The part of the screen under the sticky header, and what a reader sees of the code there
+  const header = document.querySelector('header');
+  const top = header && /^(sticky|fixed)$/.test(getComputedStyle(header).position) ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+  const onScreen = read.filter((i) => rects[i].height >= 1 && rects[i].top >= top - 1 && rects[i].bottom <= innerHeight + 1);
+
+  const nameOf = (el) => (el.getAttribute('aria-label') ?? el.textContent).trim().replace(/\s+/g, ' ');
+  const isDrawn = (el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+  const buttons = [...document.querySelectorAll('main button, main [role=button]')].filter((el) => /^show (all\b.*\blines|less)$/i.test(nameOf(el)));
+  const button = buttons.find(isDrawn);
+  // The biggest box that holds the button and nothing else. It lies over the code while that is open,
+  // so it must not stay behind where the button is not drawn.
+  let bar = button ?? buttons[0];
+  while (bar && bar.parentElement.textContent.trim() === bar.textContent.trim()) bar = bar.parentElement;
+  let toggle = null;
+  if (button) {
+    const r = button.getBoundingClientRect();
+    const controlled = document.getElementById(button.getAttribute('aria-controls'));
+    // On the screen, and nothing (the sticky header) lies over its middle or its edges
+    const points = [[0.5, 0.5], [0.05, 0.5], [0.95, 0.5], [0.5, 0.15], [0.5, 0.85]].map(([x, y]) => [r.left + r.width * x, r.top + r.height * y]);
+    toggle = {
+      name: nameOf(button),
+      expanded: button.getAttribute('aria-expanded'),
+      controlsRest: Boolean(controlled) && lines.every((line, i) => controlled.contains(line) === (i >= collapsedLines)),
+      focused: document.activeElement === button,
+      onScreen: r.top >= -1 && r.bottom <= innerHeight + 1 && r.left >= -1 && r.right <= document.documentElement.clientWidth + 1
+        && points.every(([x, y]) => button.contains(document.elementFromPoint(x, y))),
+      x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2),
+      // The space between the last line a reader sees and the button, in lines
+      gap: (r.top - lastBottom) / (rects[0].height || 20),
+    };
+  }
+  return {
+    text: lines.map((line) => line.textContent.replace(/\n$/, '')),
+    total: lines.length, read, cut, toggle,
+    // Lines of code drawn outside the code box: a copy of the file, since a block page has one sample
+    elsewhere: [...document.querySelectorAll('main .token-line')].filter((line) => !code.contains(line) && isDrawn(line)).length,
+    bar: bar && isDrawn(bar) ? Math.round(bar.getBoundingClientRect().height) : 0,
+    firstTop: rects[0]?.top ?? 0,
+    codeOnScreen: onScreen.length > 0,
+    sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  };
+}
+
+/** Waits until the code box stands still (a smooth scroll, an animated height), 2s at most */
+async function codeStill(page) {
+  const deadline = Date.now() + 2_000;
+  let last = '';
+  for (let same = 0; same < 3 && Date.now() < deadline;) {
+    const now = await page.evaluate(() => {
+      const box = document.querySelector('main pre code').getBoundingClientRect();
+      return `${box.top} ${box.height} ${scrollY}`;
+    });
+    same = now === last ? same + 1 : 0;
+    last = now;
+    await page.waitForTimeout(25);
+  }
+}
+
+/** Puts line `number` of the code in the middle of the screen */
+const scrollToLine = (page, number) => page.evaluate((i) => document.querySelectorAll('main pre code .token-line')[i]
+  .scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }), number - 1);
+
+/**
+ * Reads a PNG screenshot in a blank page. `ink`: the biggest difference in lightness (0 to 255)
+ * along one row of pixels, so a background that fades from top to bottom counts for nothing.
+ * `contrast`: the WCAG ratio of `color`, drawn at `opacity`, on the picture's most common color.
+ */
+async function readPicture(scratch, png, { color = 'black', opacity = 1 } = {}) {
+  return scratch.evaluate(async ([data, color, opacity]) => {
+    const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(bitmap, 0, 0);
+    const pixels = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data;
+    const counts = new Map();
+    let ink = 0;
+    for (let y = 0; y < bitmap.height; y++) {
+      let min = 255;
+      let max = 0;
+      for (let x = 0; x < bitmap.width; x++) {
+        const i = (y * bitmap.width + x) * 4;
+        const rgb = `${pixels[i]},${pixels[i + 1]},${pixels[i + 2]}`;
+        const light = 0.299 * pixels[i] + 0.587 * pixels[i + 1] + 0.114 * pixels[i + 2];
+        min = Math.min(min, light);
+        max = Math.max(max, light);
+        counts.set(rgb, (counts.get(rgb) ?? 0) + 1);
+      }
+      ink = Math.max(ink, max - min);
+    }
+    const background = [...counts].sort((a, b) => b[1] - a[1])[0][0];
+    ctx.fillStyle = `rgb(${background})`;
+    ctx.fillRect(0, 0, 1, 1);
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, 1, 1);
+    const luminance = (rgb) => rgb.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+      .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+    const [dark, light] = [[...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3), background.split(',').map(Number)].map(luminance).sort((a, b) => a - b);
+    return { ink, contrast: (light + 0.05) / (dark + 0.05) };
+  }, [png.toString('base64'), color, opacity]);
+}
+
+/**
+ * The lines among `numbers` that are faded out. The text of the first line is drawn in the place of
+ * each and compared with the first line itself, so a blank or a gray line, the colors of the code
+ * and the font do not matter; the line gets its own text back.
+ */
+async function fadedLines(page, scratch, numbers) {
+  const ink = async (number) => {
+    await scrollToLine(page, number);
+    const clip = await page.evaluate((i) => {
+      const lines = document.querySelectorAll('main pre code .token-line');
+      window.__auditLine = [...lines[i].childNodes];
+      if (i > 0) lines[i].replaceChildren(...[...lines[0].childNodes].map((node) => node.cloneNode(true)));
+      const r = lines[i].getBoundingClientRect();
+      const box = lines[i].closest('pre').parentElement.getBoundingClientRect();
+      return { x: r.left, y: r.top, width: Math.min(r.right, box.right, innerWidth, r.left + 600) - r.left, height: r.height };
+    }, number - 1);
+    const picture = await page.screenshot({ clip, animations: 'disabled' });
+    await page.evaluate((i) => document.querySelectorAll('main pre code .token-line')[i].replaceChildren(...window.__auditLine), number - 1);
+    return (await readPicture(scratch, picture)).ink;
+  };
+  const full = await ink(1);
+  const faded = [];
+  for (const number of numbers) if (await ink(number) < full * FADED) faded.push(number);
+  return faded;
+}
+
+/**
+ * Prints the page as it is and returns what is wrong with its code on paper. As in a browser's own
+ * print, beforeprint fires while the page still has its screen styles and afterprint once it has
+ * them back. The page takes its print styles, but no PDF is made: `page.pdf()` runs in headless
+ * Chromium only, and the text of a PDF takes a parser of its own to read. What a PDF would add is the
+ * page breaks. Chromium can cut a line off at one (the print classes of the frame in CodeBlock.tsx keep
+ * it whole), and this check does not see that.
+ */
+async function printedCode(page, scratch) {
+  const y = await page.evaluate(() => {
+    dispatchEvent(new Event('beforeprint'));
+    return scrollY;
+  });
+  await page.emulateMedia({ media: 'print' });
+  await settle(page);
+  const paper = await page.evaluate(codeState);
+  const issues = [];
+  const shown = paper.read.length - paper.cut + paper.elsewhere;
+  if (shown !== paper.total) issues.push(`paper gets ${shown} lines of code, not the ${paper.total} of the file once each`);
+  if (paper.toggle) issues.push(`"${paper.toggle.name}" is on paper, where nobody can press it`);
+  else if (paper.bar) issues.push(`the empty bar of the button is on paper, ${paper.bar}px tall`);
+  // The last line that is always there and the last of all: a fade lies over the end of either part
+  const ends = [Math.min(COLLAPSED_LINES, paper.total), paper.total].filter((line, i, all) => paper.read.includes(line - 1) && all.indexOf(line) === i);
+  if (!paper.cut) for (const line of await fadedLines(page, scratch, ends)) issues.push(`line ${line} is faded out on paper`);
+  await page.emulateMedia({ media: null });
+  await settle(page);
+  // A browser's own print does not scroll the page; the pictures above did
+  await page.evaluate((top) => {
+    scrollTo({ top, behavior: 'instant' });
+    dispatchEvent(new Event('afterprint'));
+  }, y);
+  await settle(page);
+  return issues;
+}
+
+/** The contrast of the toggle's label with what is painted behind it */
+async function toggleContrast(page, scratch) {
+  await page.mouse.move(0, 0);
+  const label = await page.getByRole('button', { name: TOGGLE_NAME }).evaluate((button) => {
+    button.scrollIntoView({ block: 'nearest' });
+    const walker = document.createTreeWalker(button, NodeFilter.SHOW_TEXT);
+    let text = walker.nextNode();
+    while (text && !text.textContent.trim()) text = walker.nextNode();
+    const range = document.createRange();
+    range.selectNodeContents(button);
+    const r = range.getBoundingClientRect();
+    let opacity = 1;
+    for (let p = text.parentElement; p; p = p.parentElement) opacity *= Number(getComputedStyle(p).opacity);
+    return { color: getComputedStyle(text.parentElement).color, opacity, clip: { x: r.x, y: r.y, width: r.width, height: r.height } };
+  });
+  await settle(page, 250); // the button's own color transition after a press or a hover
+  return (await readPicture(scratch, await page.screenshot({ clip: label.clip, animations: 'disabled' }), label)).contrast;
+}
+
+/**
+ * The code box of a block page whose code is long: how it starts, opening and closing it, and what
+ * paper gets of it. The layout pass opens the block's preview in place of this page, so this is where
+ * the code box is seen on a phone and in dark. A page whose code is short has no toggle: it is only
+ * printed.
+ */
+export async function longCode(browser, base, path) {
+  if (!isBlockPage(path)) return [];
+  const issues = [];
+  const scratch = await browser.newPage();
+  let collapses = false;
+  for (const { width, theme } of [{ width: 1280, theme: 'light' }, { width: 375, theme: 'dark' }, { width: 320, theme: 'light' }]) {
+    const problems = [];
+    const page = await open(browser, base, path, { width, theme, clipboard: true, problems });
+    const start = await page.evaluate(codeState);
+    const long = Boolean(start) && start.total > COLLAPSE_OVER_LINES;
+    let found = [];
+    if (!start) found = ['the block page shows no code'];
+    else if (long) found = await exerciseLongCode(page, scratch, start);
+    else found = (await printedCode(page, scratch)).map((issue) => `printed, ${issue}`);
+    await page.context().close();
+    issues.push(...[...found, ...problems].map((issue) => `${width}px${theme === 'dark' ? ' dark' : ''}: code: ${issue}`));
+    collapses = long && Boolean(start.toggle);
+    if (!collapses) break; // the same at every width
+  }
+
+  // What a reader sees until React has hydrated the page: the same collapsed code, so hundreds of
+  // lines do not fold away under someone who is already reading
+  if (collapses) {
+    const page = await open(browser, base, path, { blockScripts: true });
+    const early = await page.evaluate(codeState);
+    const shown = early ? early.read.length - early.cut : 0;
+    if (shown !== COLLAPSED_LINES) issues.push(`1280px: code: until the page's scripts run, ${shown} of ${early?.total ?? 0} lines show, not the first ${COLLAPSED_LINES}`);
+    // A script that failed to load must not cost the reader the printed file either
+    if (early) for (const issue of await printedCode(page, scratch)) issues.push(`1280px: code: printed before the page's scripts run, ${issue}`);
+    await page.context().close();
+  }
+  await scratch.context().close();
+  return issues;
+}
+
+/** Uses the code box of an open page as a reader does, and returns what is wrong with it */
+async function exerciseLongCode(page, scratch, start) {
+  const { total } = start;
+  const allLabel = `Show all ${total} lines`;
+  if (!start.toggle) return [`${start.read.length} of ${total} lines show, and there is no "${allLabel}" button`];
+  const toggle = page.getByRole('button', { name: TOGGLE_NAME });
+  await untilHydrated(toggle);
+
+  // Each problem once, with the first moment it shows: a button that loses focus loses it on every press
+  const found = new Map();
+  const report = (when, what) => {
+    const kind = what.replace(/-?\d+(\.\d+)?/g, '#');
+    if (!found.has(kind)) found.set(kind, `${when}, ${what}`);
+  };
+  const state = () => page.evaluate(codeState);
+  // What Copy hands to the clipboard, read here: pages audited at the same time share the clipboard
+  await page.evaluate(() => {
+    const { clipboard } = navigator;
+    const { writeText } = clipboard;
+    clipboard.writeText = (text) => {
+      window.__auditCopied = text;
+      return writeText.call(clipboard, text);
+    };
+  });
+
+  /** What must hold whenever the code is collapsed, and whenever it is open */
+  const checkState = (now, open, when) => {
+    const shown = now.read.length - now.cut;
+    if (open && shown !== total) report(when, `${shown} of ${total} lines show`);
+    if (!open && (shown !== COLLAPSED_LINES || now.read.length !== shown || now.read.some((line, i) => line !== i))) {
+      report(when, `${shown} lines show and a screen reader reads ${now.read.length}, not the first ${COLLAPSED_LINES} of ${total}`);
+    }
+    if (now.sideways > 1) report(when, `the page scrolls sideways by ${now.sideways}px`);
+    if (!now.toggle) {
+      report(when, 'the button is gone');
+      return;
+    }
+    const label = open ? 'Show less' : allLabel;
+    if (now.toggle.name !== label) report(when, `the button says "${now.toggle.name}", not "${label}"`);
+    if (now.toggle.expanded !== String(open)) report(when, `the button's aria-expanded is ${now.toggle.expanded}`);
+    if (!now.toggle.controlsRest) report(when, `the button's aria-controls does not name the element that holds the lines after the ${COLLAPSED_LINES}th`);
+  };
+
+  /** Presses the button where the page is; false when that does not open or close the code */
+  const press = async (how, open, where = '') => {
+    const what = how === 'click' ? 'a click' : how;
+    const when = `after ${what} ${open ? 'opens' : 'closes'} it${where}`;
+    if (how !== 'click') await toggle.evaluate((el) => el.focus({ preventScroll: true }));
+    const old = await state();
+    if (how === 'click') await page.mouse.click(old.toggle.x, old.toggle.y);
+    else await page.keyboard.press(how);
+    const done = await page.waitForFunction(([open, lines]) => {
+      const shown = [...document.querySelectorAll('main pre code .token-line')].filter((line) => line.checkVisibility({ visibilityProperty: true })).length;
+      return open ? shown > lines : shown <= lines;
+    }, [open, COLLAPSED_LINES], { timeout: REACTS_WITHIN }).then(() => true, () => false);
+    if (!done) {
+      report(`${open ? 'collapsed' : 'open'}${where}`, `${what} on "${old.toggle.name}" does not ${open ? 'open' : 'close'} the code`);
+      return false;
+    }
+    await settle(page);
+    await codeStill(page);
+    let now = await state();
+    if (!now.toggle?.focused || !now.toggle.onScreen) {
+      // A page that scrolls or moves focus a moment later has not finished yet
+      await page.waitForTimeout(500);
+      now = await state();
+    }
+    checkState(now, open, when);
+    if (!now.toggle) return false;
+    if (!now.toggle.focused) report(when, 'the button has lost focus');
+    if (!now.toggle.onScreen) report(when, `the button is off the screen or covered, at y ${now.toggle.y}`);
+    if (open && Math.abs(now.firstTop - old.firstTop) > 1) report(when, `the first line moves by ${Math.round(now.firstTop - old.firstTop)}px`);
+    if (!open && !now.codeOnScreen) report(when, 'no line of the code is on the screen');
+    return true;
+  };
+
+  /** Copy takes every line of the file */
+  const checkCopy = async (when) => {
+    await page.evaluate(() => { window.__auditCopied = ''; });
+    await page.locator('main button', { hasText: /^\s*cop(y|ied!?)\s*$/i }).last().evaluate((el) => el.click());
+    await page.waitForFunction(() => window.__auditCopied, null, { timeout: REACTS_WITHIN }).catch(() => {});
+    const copied = (await page.evaluate(() => window.__auditCopied)).trim().split(/\r?\n/);
+    if (copied.join('\n') !== start.text.join('\n')) report(when, `Copy takes ${copied.filter((line, i) => line === start.text[i]).length} of the ${total} lines`);
+  };
+
+  /** The code box scrolls sideways to the end of its longest line, and the button stays */
+  const checkSideways = async (when) => {
+    await scrollToLine(page, COLLAPSED_LINES);
+    const past = await page.evaluate(() => {
+      const code = document.querySelector('main pre code');
+      let box = code;
+      while (box && !/^(auto|scroll)$/.test(getComputedStyle(box).overflowX)) box = box.parentElement;
+      if (box) box.scrollLeft = 1e6;
+      const edge = Math.min(box?.getBoundingClientRect().right ?? Infinity, innerWidth);
+      const range = document.createRange();
+      return Math.max(...[...code.querySelectorAll('.token-line')].filter((line) => line.checkVisibility()).map((line) => {
+        range.selectNodeContents(line);
+        return range.getBoundingClientRect().right - edge;
+      }));
+    });
+    if (past > 1) report(when, `the longest line ends ${Math.round(past)}px past the code box, scrolled all the way`);
+    if (!(await state()).toggle?.onScreen) report(when, 'the button does not stay on the screen while the code scrolls sideways');
+    await page.evaluate(() => {
+      for (let p = document.querySelector('main pre code'); p; p = p.parentElement) p.scrollLeft = 0;
+    });
+  };
+
+  const checkContrast = async (when) => {
+    const ratio = await toggleContrast(page, scratch);
+    if (ratio < MIN_TEXT_CONTRAST) report(when, `the button's label has a contrast of ${ratio.toFixed(2)}:1`);
+  };
+
+  /** Prints the code as it is; false when the screen is not as it was after that. Focus is left out: a
+   *  button that the print styles hide loses it here, but keeps it in a print of the browser's own. */
+  const print = async (open) => {
+    const how = open ? 'open' : 'collapsed';
+    const before = await state();
+    for (const issue of await printedCode(page, scratch)) report(`printed ${how}`, issue);
+    const now = await state();
+    checkState(now, open, `after printing it ${how}`);
+    const moved = Math.round(now.firstTop - before.firstTop);
+    if (moved) report(`after printing it ${how}`, `the first line is ${moved}px from where it was`);
+    return !moved && now.read.length === before.read.length && now.toggle?.name === before.toggle?.name;
+  };
+
+  /** Ctrl+F and a link to a text on the page both use the browser's own search, which a text
+   *  fragment runs without a find bar. The word it looks for is one that only a hidden line has. */
+  const checkSearch = async () => {
+    const target = await page.evaluate((from) => {
+      const lines = [...document.querySelectorAll('main pre code .token-line')].map((line) => line.textContent);
+      const texts = [...lines];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) if (!walker.currentNode.parentElement.closest('main pre code, script, style, noscript')) texts.push(walker.currentNode.textContent);
+      const all = texts.join('\n').toLowerCase();
+      for (let i = lines.length - 1; i >= from; i--) {
+        const word = (lines[i].match(/(?<![\w$-])[A-Za-z]{5,}(?![\w$-])/g) ?? []).find((w) => all.split(w.toLowerCase()).length === 2);
+        if (word) return { word, line: i };
+      }
+      return null;
+    }, COLLAPSED_LINES);
+    if (!target) return; // every word of the hidden lines is somewhere else on the page too
+    await page.evaluate((word) => { location.href = `#:~:text=${word}`; }, target.word);
+    await page.waitForFunction((i) => document.querySelectorAll('main pre code .token-line')[i].checkVisibility(), target.line, { timeout: REACTS_WITHIN }).catch(() => {});
+    await codeStill(page);
+    const now = await state();
+    if (!now.read.includes(target.line)) {
+      report('collapsed', `line ${target.line + 1} is hidden from the browser's search (for "${target.word}")`);
+      return;
+    }
+    const when = "after the browser's search opens it";
+    checkState(now, true, when);
+    const inView = await page.evaluate((i) => {
+      const r = document.querySelectorAll('main pre code .token-line')[i].getBoundingClientRect();
+      return r.top >= 0 && r.bottom <= innerHeight;
+    }, target.line);
+    if (!inView) report(when, `line ${target.line + 1} with "${target.word}" is not on the screen`);
+    if (!now.toggle?.onScreen) report(when, 'the button is not on the screen');
+    else await press('Enter', false, ' after a search');
+  };
+
+  await scrollToLine(page, COLLAPSED_LINES);
+  const collapsed = await state();
+  checkState(collapsed, false, 'at the start');
+  if (!collapsed.toggle.onScreen) report('at the start', `the button is not on the screen with line ${COLLAPSED_LINES}, at y ${collapsed.toggle.y}`);
+  if (collapsed.toggle.gap < -0.1) report('at the start', 'the button covers the last lines instead of standing under them');
+  if (collapsed.toggle.gap > 4) report('at the start', `the hidden lines keep their height: ${Math.round(collapsed.toggle.gap)} empty lines above the button`);
+  if (!found.size) {
+    await checkCopy('collapsed');
+    await checkSideways('collapsed');
+    await checkContrast('collapsed');
+    if (!(await fadedLines(page, scratch, [COLLAPSED_LINES])).length) report('collapsed', `line ${COLLAPSED_LINES} does not fade out, so nothing shows that the code goes on`);
+
+    // Open it, read on to the middle and close it there; then from its last line; then right away
+    await scrollToLine(page, COLLAPSED_LINES);
+    let works = await print(false) && await press('Enter', true);
+    if (works) {
+      await checkCopy('open');
+      await checkSideways('open');
+      await checkContrast('open');
+      for (const line of await fadedLines(page, scratch, [COLLAPSED_LINES, total])) report('open', `line ${line} is faded out`);
+      const middle = Math.round(total / 2);
+      await scrollToLine(page, middle);
+      if (!(await print(true))) works = false;
+      else if ((await state()).toggle?.onScreen) works = await press('Space', false, ` at line ${middle}`);
+      else {
+        report('open', `the button is not on the screen at line ${middle}, so closing it takes a scroll to the end`);
+        works = false;
+      }
+    }
+    for (const [opens, closes, line, where] of [['click', 'click', total, ` at line ${total}`], ['Space', 'Enter', null, ' right away']]) {
+      if (!works) break;
+      await scrollToLine(page, COLLAPSED_LINES);
+      works = await press(opens, true);
+      if (works && line) await scrollToLine(page, line);
+      works &&= await press(closes, false, where);
+    }
+    if (works) await checkSearch();
+  }
+  return [...found.values()];
+}
+
+/**
+ * With JavaScript off, a block page still shows its preview, a visible frame with the block in it,
+ * and all of its code, with no toggle (it could not open anything) and no fade
+ */
+export async function noScript(browser, base, path) {
+  if (!isBlockPage(path)) return [];
   const page = await open(browser, base, path, { javaScriptEnabled: false });
   const frame = page.locator('main iframe').first();
   const issues = [];
@@ -599,6 +1093,16 @@ async function noScript(browser, base, path) {
     if (!result.src) issues.push('no-js: the block preview frame has no src without JavaScript');
     if (!result.visible) issues.push('no-js: the block preview frame is hidden without JavaScript');
     if (result.src && !result.block) issues.push('no-js: the block preview frame does not show the block without JavaScript');
+  }
+  const code = await page.evaluate(codeState);
+  if (code && code.total > COLLAPSE_OVER_LINES) {
+    if (code.read.length !== code.total || code.cut) issues.push(`no-js: ${code.read.length - code.cut} of the ${code.total} lines of code show without JavaScript`);
+    if (code.toggle) issues.push(`no-js: "${code.toggle.name}" shows without JavaScript, where it does nothing`);
+    if (code.read.length === code.total) {
+      const scratch = await browser.newPage();
+      for (const line of await fadedLines(page, scratch, [COLLAPSED_LINES, code.total])) issues.push(`no-js: line ${line} of the code is faded out without JavaScript`);
+      await scratch.context().close();
+    }
   }
   await page.context().close();
   return issues;
@@ -651,6 +1155,7 @@ export async function auditInteractions(browser, base, path) {
   await run('phone-menu', () => phoneMenu(browser, base, path));
   if (path.startsWith('/docs/')) await run('sidebar', () => sidebar(browser, base, path));
   if (path.startsWith('/blocks')) await run('gallery-filter', () => galleryFilter(browser, base, path));
+  await run('code', () => longCode(browser, base, path));
   await run('no-js', () => noScript(browser, base, path));
   return [...new Set(issues)];
 }

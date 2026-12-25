@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { runCheck } from '../interaction-audit.mjs';
+import { INTERACTION_PAGES, runCheck } from '../interaction-audit.mjs';
 
 /** A browser with the contexts a check opens and closes, like Playwright's */
 function fakeBrowser() {
@@ -14,6 +14,11 @@ function fakeBrowser() {
     },
   };
 }
+
+test('the pages the audit opens include a block page whose long code collapses', () => {
+  // 340 lines; the code check (code-check.test.mjs) skips a page whose code is short
+  assert.ok(INTERACTION_PAGES.includes('/blocks/careers-page'), INTERACTION_PAGES.join(', '));
+});
 
 test('a check returns its issues', async () => {
   const browser = fakeBrowser();
