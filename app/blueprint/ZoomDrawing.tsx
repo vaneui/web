@@ -120,7 +120,7 @@ export function ZoomDrawing() {
             <rect ref={view} rx="2"/>
           </svg>
         )}
-        <Text srOnly tag="figcaption">
+        <Text srOnly as="figcaption">
           Card md, drawn from the whole card into its details{zoom && `. ${inWords(zoom.stops.flatMap(stop => stop.sizes))}`}.
         </Text>
       </Figure>
@@ -139,7 +139,7 @@ export function ZoomDrawing() {
           {running && <div key={at} className="lp-progress" style={{ '--lp-step': `${HOLD}ms` } as React.CSSProperties}/>}
         </div>
         {/* Screen readers do not announce a focused button's new name, or what a stop shows */}
-        <Text srOnly tag="span" role="status">{said}</Text>
+        <Text srOnly as="span" role="status">{said}</Text>
       </Row>
     </>
   );
