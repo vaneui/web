@@ -1,0 +1,303 @@
+// The audit's check of the blueprint drawings (auditBlueprints and unscriptedIssues in
+// scripts/audit-site.mjs) in a real Chromium, on a small page with one drawing: the drawing passes,
+// and each way to get it wrong is reported, as itself. The same drawing on paper, with larger text, or
+// without its scripts is in blueprint-modes.test.mjs. Needs Chromium (./chromium.mjs): skipped without
+// one, except in CI.
+import { after, before, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { auditBlueprints, readBlueprints, unscriptedIssues } from '../audit-site.mjs';
+import { launchChromium, skipWithoutChromium } from './chromium.mjs';
+
+const label = (word, value, at, measures, shows = `${word} <b>${value}</b>`) => `<span data-blueprint-label="${word}" data-value="${value}" ${measures} style="${at}">${shows}</span>`;
+
+// A Button sm as @vaneui/ui draws it (32px tall, 12px padding, a squircle of 8px drawn at 2.4 times
+// that) and 78px wide, enlarged four times at 140, 86 in a drawing of 600 by 300: up to 452, 214
+const HEIGHT = label('Height', 32, 'left: 40px; top: 138px', 'data-measure="height" data-of=".vane-button"');
+const PADDING = label('Padding', 12, 'left: 440px; top: 240px', 'data-measure="padding-right" data-of=".vane-button"');
+const GAP = label('Gap', 6, 'left: 240px; top: 40px', 'data-measure="gap" data-of=".vane-button svg" data-to=".vane-text-run"');
+const CORNER = label('Corner', 8, 'left: 100px; top: 40px', 'data-measure="radius" data-of=".vane-button"');
+const LINE = label('Line height', 20, 'left: 490px; top: 138px', 'data-measure="line-height" data-of=".vane-text-run"', 'Line <b>20</b>');
+const TEXT = label('Text', 14, 'left: 320px; top: 240px', 'data-measure="font-size" data-of=".vane-text-run"');
+const ICON = label('Icon', 16, 'left: 200px; top: 240px', 'data-measure="width" data-of=".vane-button svg"');
+const CAPTION = '<figcaption class="sr-only">Button sm, drawn at 4 times its size. Height 32px, Padding 12px, Gap 6px, Corner 8px, Line height 20px, Text 14px.</figcaption>';
+
+const COMPONENT = '<div data-blueprint-subject inert style="transform: translate(140px, 86px) scale(4)"><button type="button" class="vane-button" data-size="sm"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 12h18"/></svg><span class="vane-text-run">Save</span></button></div>';
+// The plain round corner, 32px in radius at this enlargement: a dashed circle, in it a cross and one radius, and from there a line to its label
+const CIRCLE = '<circle cx="172" cy="118" r="32" stroke-dasharray="5 4"/>';
+const IN_CIRCLE = '<path d="M167 118h10M172 113v10M172 118L149.4 95.4"/>';
+const LEADER = '<path d="M149.4 95.4L138 62"/>';
+// In the order of the labels: the height, the padding, the gap, the plain round corner and a line of the text
+const LINES = `<svg class="lines" aria-hidden="true"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3H6"/></pattern></defs>
+<path d="M130 86V214M126 86H134M126 214h8"/><path d="M404 226H452"/><line x1="252" y1="74" x2="276" y2="74"/>${CIRCLE}${IN_CIRCLE}${LEADER}<path d="M462 110v80"/></svg>`;
+
+const FIGURE = `<figure data-blueprint="button" data-drawn>
+${COMPONENT}
+${LINES}
+<div class="labels" aria-hidden="true">${HEIGHT}${PADDING}${GAP}${CORNER}${LINE}${TEXT}</div>
+${CAPTION}
+</figure>`;
+
+const pageOf = (figure, { title = 'Button', css = '' } = {}) => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Drawing</title><link rel="icon" href="data:,"><style>
+  body { margin: 0; font: 16px/1.5 sans-serif; background: #fff; }
+  [data-blueprint] { position: relative; overflow: hidden; margin: 0; width: 600px; height: 300px; background: #fff; }
+  [data-blueprint-subject] { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .lines, .labels { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #155dfc; }
+  .labels span { position: absolute; white-space: nowrap; padding: 2px 4px; background: #fff; color: #155dfc; font: 14px/18px sans-serif; }
+  .bare span:first-child { background: none; }
+  .vane-button { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 32px; white-space: nowrap; padding: 0 12px; border: 0; margin: 0; font: 14px/20px sans-serif;
+    --squircle-scale: 2.4; border-radius: 19.2px; corner-shape: squircle; background: #eee; }
+  .vane-text-run { width: 32px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  ${css}
+</style></head>
+<body><main><h1>${title}</h1>${figure}<h2>Basic usage</h2><p>Text</p></main></body></html>`;
+
+let browser;
+let unavailable = '';
+before(async () => { ({ browser, unavailable } = await launchChromium()); });
+after(async () => { await browser?.close(); });
+
+/** The issues of one page, with little time to redraw since these pages never do */
+async function audit(html, options = {}) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  try {
+    await page.setContent(html);
+    return (await auditBlueprints(page, { width: 1280, drawTimeout: 300, redrawTimeout: 300, ...options })).issues;
+  } finally {
+    await page.close();
+  }
+}
+
+/** The drawing with each `[from, to]` applied; what it replaces must be there */
+function change(swaps, options) {
+  return pageOf(swaps.reduce((figure, [from, to]) => {
+    assert.ok(figure.includes(from), `the sample has no ${from}`);
+    return figure.replace(from, to);
+  }, FIGURE), options);
+}
+const moved = (html, left, top) => html.replace(/left: \d+px; top: \d+px/, `left: ${left}px; top: ${top}px`);
+/** A caption for the eye in the lower right corner, from 280 down, and over it a label 22px tall that ends at `bottom` */
+const CORNER_CAPTION = ['class="sr-only"', 'style="position: absolute; right: 0; bottom: 0; width: 290px; height: 20px; overflow: hidden"'];
+const textDownTo = (bottom) => [TEXT, moved(TEXT, 320, bottom - 22)];
+
+test('a drawing with true sizes and readable labels passes', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  assert.deepEqual(await audit(pageOf(FIGURE), { expected: 'button' }), []);
+  // a label without a number names something, and a visible caption sits beside the labels
+  const named = '<span data-blueprint-label="Our softer curve" style="left: 200px; top: 8px">Our softer curve</span>';
+  assert.deepEqual(await audit(change([[GAP, named]])), []);
+  assert.deepEqual(await audit(change([['class="sr-only"', 'style="position: absolute; left: 0; bottom: 0; font-size: 12px; width: 280px"']])), []);
+  assert.deepEqual(await audit(change([textDownTo(276), CORNER_CAPTION])), []);
+  // a size in fractions of a pixel is fine where the drawing is small, and an icon in its own square
+  assert.deepEqual(await audit(change([[HEIGHT, HEIGHT.replaceAll('32', '31.7')], ['Height 32px', 'Height 31.7px']], { css: '.vane-button { height: 31.7px; }' }), { width: 1024 }), []);
+  assert.deepEqual(await audit(change([[TEXT, ICON], ['Text 14px', 'Icon 16px'], ['<path d="M462', '<path d="M188 226h64"/><path d="M462']])), []);
+});
+
+/** Hatching over a part of the drawing, under its lines */
+const hatched = (d) => ['<path d="M130 86V214', `<path style="fill: url(#hatch); fill-rule: evenodd" stroke="none" d="${d}"/><path d="M130 86V214`];
+const sized = (word, value, measure) => label(word, value, 'left: 260px; top: 40px', `data-measure="${measure}" data-of=".vane-button"`);
+
+/** The Button with a corner of 2px, so with a circle of 8px in radius, drawn as `lines`; or of another size */
+const cornered = (lines, corner = 2) => [
+  [`${CIRCLE}${IN_CIRCLE}${LEADER}`, lines],
+  [CORNER, CORNER.replace('"8"', `"${corner}"`).replace('>8<', `>${corner}<`)], ['Corner 8px', `Corner ${corner}px`],
+  ['<div class="labels"', `<style>.vane-button { border-radius: ${2.4 * corner}px; }</style><div class="labels"`],
+];
+const SMALL_LEADER = '<path d="M142.3 88.3L138 62"/>';
+const small = (inside, dashes = '') => cornered(`<circle cx="148" cy="94" r="8"${dashes}/>${inside}`);
+/** An entry of WRONG from a list of changes */
+const wrong = (expected, [first, ...also]) => [...first, expected, ...also];
+
+// Each way to get a drawing wrong: what changes in it, the one thing the audit says, and what else has
+// to change with it (the caption of a wrong number agrees with the label)
+const WRONG = {
+  'a number that is not the size': [HEIGHT, HEIGHT.replaceAll('32', '33'), /the label "Height" says 33, the component measures 32$/, ['Height 32px', 'Height 33px']],
+  'the radius a squircle is drawn at': [CORNER, CORNER.replaceAll('8<', '19.2<').replace('data-value="8"', 'data-value="19.2"'), /the label "Corner" says 19\.2, the component measures 8$/, ['Corner 8px', 'Corner 19.2px']],
+  'a number that is only near the size': [HEIGHT, HEIGHT, /the label "Height" says 32, the component measures 31\.89$/, ['<div class="labels"', '<style>.vane-button { height: 31.9px; }</style><div class="labels"']],
+  'a number that is no whole or half one': [HEIGHT, HEIGHT.replaceAll('32', '31.7'), /the label "Height" says 31\.7, not a whole or a half number/, ['Height 32px', 'Height 31.7px'], ['<div class="labels"', '<style>.vane-button { height: 31.7px; }</style><div class="labels"']],
+  'an icon as tall as the box around its drawing': [TEXT, ICON.replace('"width"', '"height"').replaceAll('16', '20'), /the label "Icon" says 20, the icon is drawn 16 by 16/, ['Text 14px', 'Icon 20px'], ['height="16"', 'height="20"'], ['<path d="M462', '<path d="M196 110v80"/><path d="M462']],
+  'a word no measure is known for': [GAP, GAP.replaceAll('Gap', 'Space'), /the label "Space": no measure is known for the word/, ['Gap 6px', 'Space 6px']],
+  'a width written on the example': [GAP, sized('Width', 90, 'width'), /the label "Width" is a size the example sets/, [PADDING, ''], ['Gap 6px', 'Width 90px'], ['data-size="sm"', 'data-size="sm" style="width: 90px"'], ['M130', 'M140 74h360M130']],
+  'a width that follows the room around it': [GAP, sized('Width', 78, 'width'), /the label "Width" is a size the example sets/, ['Gap 6px', 'Width 78px'], ['data-size="sm"', 'data-size="sm" style="flex: 1"'], ['scale(4)', 'scale(4); display: flex; width: 78px'], ['M130', 'M140 74h312M130']],
+  'a component beside its lines': ['class="lines"', 'class="lines" style="left: 5px; top: -4px"', /no line lies along what the label "(Height|Padding|Gap|Corner|Line height)" measures: the nearest is [45](\.\d+)?px off/],
+  'a size without its line': ['<path d="M404 226H452"/>', '', /no line lies along what the label "Padding" measures/],
+  'a corner circle on the hatching': [...hatched('M140 86h48v128h-48z'), /the circle of the label "Corner" lies on the hatching, and another corner is free of it/],
+  'a small corner circle with dashes': wrong(/the circle of the label "Corner" is 8px in radius and dashed: under 10px it is one plain line$/, small(SMALL_LEADER, ' stroke-dasharray="5 4"')),
+  'a small corner circle with a cross': wrong(/the circle of the label "Corner" is 8px in radius and has a cross or a radius drawn in it: under 10px it is empty$/, small(`<path d="M145.3 94h5.4M148 91.3v5.4"/>${SMALL_LEADER}`)),
+  'a small corner circle with a radius that runs on to the label': wrong(/the circle of the label "Corner" is 8px in radius and has a cross or a radius drawn in it: under 10px it is empty$/, small('<path d="M148 94L142.3 88.3L138 62"/>')),
+  'a large corner circle without dashes': [' stroke-dasharray="5 4"', '', /the circle of the label "Corner" is 32px in radius and not dashed with a cross in it: it looks like a line of the component$/],
+  'a large corner circle with nothing in it': [IN_CIRCLE, '', /the circle of the label "Corner" is 32px in radius and not dashed with a cross in it: it looks like a line of the component$/],
+  'a corner circle with no line to its label': [LEADER, '', /no line leads from the label "Corner" to its circle$/],
+  'a number the label does not show': [GAP, GAP.replace('<b>6</b>', '<b>7</b>'), /the label "Gap" shows "Gap 7", not its number 6/],
+  'a number with a unit': [GAP, GAP.replace('<b>6</b>', '<b>6px</b>'), /the label "Gap" shows "Gap 6px": the word, or a shorter form of it, and the number without a unit/],
+  'a word that names another measure': [PADDING, PADDING.replace('padding-right', 'height').replace('"12"', '"32"').replace('<b>12', '<b>32'), /the label "Padding" measures height/, ['Padding 12px', 'Padding 32px']],
+  'a part that is not in the component': [TEXT, TEXT.replace('data-of=".vane-text-run"', 'data-of=".vane-title"'), /the label "Text": its data-of "\.vane-title" is nothing in the component/],
+  'a prop name for a word': ['data-blueprint-label="Gap"', 'data-blueprint-label="gapSm"', /the label "gapSm"( is not plain words|: no measure is known for the word)/, ['Gap 6px', 'gapSm 6px']],
+  'a label past the edge of the drawing': [LINE, moved(LINE, 570, 138), /the label "Line height" runs out of the drawing/],
+  'two labels on one another': [CORNER, moved(CORNER, 215, 45), /the labels "Gap 6" and "Corner 8" cover each other/, ['L138 62', 'L230 67']],
+  'text under 12px': [TEXT, TEXT.replace('style="', 'style="font-size: 11px; '), /the label "Text" is 11px text, under 12px/],
+  'text under 12px as painted': [TEXT, TEXT.replace('style="', 'style="transform: scale(.75); '), /the label "Text" is 10\.5\d*px text, under 12px/],
+  'a faint label': [TEXT, TEXT.replace('style="', 'style="color: oklch(75% .1 262); '), /the label "Text" has a contrast of 2\.\d+:1/],
+  'a label that is faint on the component under it': [HEIGHT, moved(HEIGHT, 200, 100), /the label "Height" has a contrast of 1:1/, ['data-size="sm"', 'data-size="sm" style="background: #155dfc"'], ['class="labels"', 'class="labels bare"']],
+  'a label that is still fading in': [TEXT, TEXT.replace('style="', 'style="opacity: .5; '), /the label "Text" is see-through \(opacity 0\.5\)/],
+  'a seventh label': [TEXT, `${TEXT}<span data-blueprint-label="Icon" style="left: 8px; top: 8px">Icon</span>`, /7 labels, more than 6/],
+  'no label with a size': [`${HEIGHT}${PADDING}${GAP}${CORNER}${LINE}${TEXT}`, '<span data-blueprint-label="Button" style="left: 8px; top: 8px">Button</span>', /no label shows a size/],
+  'labels read out next to the caption': ['class="labels" aria-hidden="true"', 'class="labels"', /is read out next to the caption/],
+  'no lines': [LINES, '', /it has no lines/],
+  'a component read as a live control': ['data-blueprint-subject inert', 'data-blueprint-subject', /is not a picture: a screen reader reads it|takes focus: button "Save"/],
+  'a hidden component that still takes focus': ['data-blueprint-subject inert', 'data-blueprint-subject aria-hidden="true"', /the component in it takes focus: button "Save"/],
+  'a component cut off by the drawing': ['translate(140px, 86px)', 'translate(420px, 86px)', /the component runs out of the drawing|what the label ".+" measures is out of the drawing|no line lies along/],
+  'a component that is not enlarged': ['scale(4)', 'scale(1)', /the component is not enlarged \(1 times its size\)|its caption (says "4 times"|does not say)|no line lies along/],
+  'no component': [COMPONENT, '<div data-blueprint-subject inert><img alt="" src="data:,"></div>', /it shows no VaneUI component/],
+  'no caption': [CAPTION, '', /it has no <figcaption>/],
+  'a caption nobody can read': ['<figcaption class="sr-only"', '<figcaption hidden', /its caption is hidden from screen readers/],
+  'a caption without the component': ['Button sm', 'A drawing, sm', /its caption does not name the component, Button/],
+  'a caption without the size': ['Button sm', 'Button', /its caption does not name the size \(sm\)/],
+  'a caption with another number': ['Corner 8px', 'Corner 19px', /its caption does not say "Corner 8px"/],
+  'a size twice in the caption': ['Gap 6px', 'Gap 6px, Padding 12px', /its caption says "Padding 12px" twice/],
+  'a caption with another enlargement': ['drawn at 4 times', 'drawn at 3.8 times', /its caption says "3\.8 times", the component is drawn at 4 times its size/],
+  'a caption that calls an enlargement real': ['drawn at 4 times its size', 'at its real size', /its caption says "real size", the component is drawn at 4 times its size/],
+  'a text its box cuts off': ['>Save<', ' style="overflow: hidden">Save changes<', /the component is not whole: "Save changes" is cut off by its box|"Save changes" sticks out of the box around it/],
+  'a text that runs out of its box': ['>Save<', '>Save all of them<', /the component is not whole: "Save all of them" sticks out of the box around it/],
+  'a field too small for its text': ['>Save</span>', '><input class="vane-input" style="box-sizing: border-box; width: 32px" placeholder="Find a project"></span>', /the component is not whole: "Find a project" is cut off by its field/, [LINE, ''], [TEXT, '']],
+  'a label at the caption': [...textDownTo(277), /the label "Text" is 3px from the caption, closer than 4px/, CORNER_CAPTION],
+  'a label on the caption': [...textDownTo(282), /the label "Text" covers the caption/, CORNER_CAPTION],
+  'a caption on the component': ['class="sr-only"', 'style="position: absolute; left: 150px; top: 100px; font-size: 12px; width: 280px"', /its caption covers the component/],
+  'a drawing whose lines never come': [' data-drawn', '', /its lines are never drawn/],
+  'a drawing in a plain box': [FIGURE, FIGURE.replace('<figure', '<div').replace('</figure>', '</div>'), /it is a <div>, not a <figure>/],
+  'a drawing under the content': [FIGURE, `<h2>Before</h2>${FIGURE}`, /it is not between the page title and the content/],
+};
+
+test('each way to get a drawing wrong is reported, and nothing else', { timeout: 180_000, concurrency: 6 }, async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  await Promise.all(Object.entries(WRONG).map(([name, [from, to, expected, ...also]]) => t.test(name, async () => {
+    const issues = await audit(change([[from, to], ...also]));
+    assert.ok(issues.length > 0, 'nothing was reported');
+    for (const issue of issues) assert.match(issue, expected);
+  })));
+});
+
+test('a corner circle may lie on hatching that runs around the whole part, or clear of it', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  assert.deepEqual(await audit(change([hatched('M140 86h312v128h-312zM188 126h216v48h-216z')])), []);
+  assert.deepEqual(await audit(change([hatched('M404 86h48v128h-48z')])), []);
+});
+
+test('a corner circle under 10px in radius is a plain line, also where the line of another size runs through it', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  assert.deepEqual(await audit(change(small(SMALL_LEADER))), []);
+  // the ends of a line of text led out to the right, as in a field: one starts in the circle, near its middle
+  assert.deepEqual(await audit(change(small(`${SMALL_LEADER}<path d="M146 95H480M146 190H480"/>`))), []);
+  // from 10px on it keeps its dashes and its cross
+  const ten = '<circle cx="150" cy="96" r="10" stroke-dasharray="5 4"/><path d="M146.7 96h6.6M150 92.7v6.6M150 96L142.9 88.9"/><path d="M142.9 88.9L138 62"/>';
+  assert.deepEqual(await audit(change(cornered(ten, 2.5))), []);
+});
+
+test('a text fits its field when it has room between the paddings', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  // A field with 60px of padding, a border and room for this many letters
+  const field = (letters, html) => audit(pageOf(`<figure data-blueprint="input" data-drawn>
+    <div data-blueprint-subject inert style="transform: translate(140px, 86px) scale(2)">${html}</div>
+    <style>.vane-input { box-sizing: border-box; display: block; width: calc(${letters}ch + 64px); height: 32px; padding: 0 40px 0 20px; border: 2px solid; margin: 0; appearance: none; font: 14px/20px monospace; }</style>
+    <svg class="lines"><path d="M130 86v64"/></svg>
+    <div class="labels" aria-hidden="true">${label('Height', 32, 'left: 20px; top: 104px', 'data-measure="height" data-of=".vane-input"')}</div>
+    <figcaption class="sr-only">Input sm, drawn at 2 times its size. Height 32px.</figcaption></figure>`, { title: 'Input' }));
+  for (const html of ['<input class="vane-input" data-size="sm" placeholder="Lima">', '<input class="vane-input" data-size="sm" value="Lima">', '<select class="vane-input" data-size="sm"><option>Lima</option></select>']) {
+    assert.deepEqual(await field(5, html), [], html);
+    assert.deepEqual(await field(3, html), ['blueprint input: the component is not whole: "Lima" is cut off by its field'], html);
+  }
+});
+
+test('a drawing at the size of the component says so, and never "1 times"', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  // on a phone, where a drawing may have no room to enlarge
+  const small = (caption) => audit(pageOf(`<figure data-blueprint="button" data-drawn>${COMPONENT.replace('scale(4)', 'scale(1)')}<svg class="lines"><path d="M130 86v32"/></svg>
+    <div class="labels" aria-hidden="true">${HEIGHT}</div><figcaption><span class="sr-only">${caption}</span></figcaption></figure>`), { width: 375 });
+  assert.deepEqual(await small('Button sm, drawn at its real size. Height 32px.'), []);
+  assert.deepEqual(await small('Button sm, drawn at 1 times its size. Height 32px.'), ['blueprint button: its caption says "1 times" for no enlargement', 'blueprint button: its caption does not say that the component is drawn at its real size']);
+  assert.deepEqual(await small('Button sm 1×, drawn at its real size. Height 32px.'), ['blueprint button: its caption says "1×" for no enlargement']);
+});
+
+test('a drawing shows the sizes its page gives', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const kbd = (text, height, says = 'In 14px UI text it is a 20px key with 12px text.') => audit(pageOf(`<figure data-blueprint="kbd" data-drawn>
+    <div data-blueprint-subject inert style="transform: translate(140px, 86px) scale(4)"><kbd class="vane-kbd" data-size="md">Ctrl</kbd></div>
+    <style>.vane-kbd { display: block; font: ${text}px/${height}px sans-serif; }</style>
+    <svg class="lines"><path d="M130 86v${height * 4}"/></svg>
+    <div class="labels" aria-hidden="true">${label('Text', text, 'left: 300px; top: 10px', 'data-measure="font-size" data-of=".vane-kbd"')}${label('Height', height, 'left: 20px; top: 138px', 'data-measure="height" data-of=".vane-kbd"')}</div>
+    <figcaption class="sr-only">Kbd md, drawn at 4 times its size. Text ${text}px, Height ${height}px.</figcaption></figure><p>${says}</p>`, { title: 'Kbd' }));
+  assert.deepEqual(await kbd(12, 20), []);
+  assert.deepEqual(await kbd(14, 21), ['blueprint kbd: the label "Text" says 14, the page says 12px', 'blueprint kbd: the label "Height" says 21, the page says 20px']);
+  assert.deepEqual(await kbd(14, 21, 'A key.'), []);
+});
+
+test('a page that should have a drawing and has none is reported, and any other page without one is not', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  assert.deepEqual(await audit(pageOf('')), []);
+  assert.deepEqual(await audit(pageOf(''), { expected: 'button' }), ['blueprint button: the page has no drawing']);
+  assert.deepEqual(await audit(pageOf(FIGURE), { expected: 'badge' }), ['blueprint badge: the page draws button']);
+});
+
+test('lines that come late, and a label still fading in, are waited for', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const late = change([[' data-drawn', '']], { css: '.labels { animation: show .4s both; } @keyframes show { from { opacity: 0; } }' })
+    .replace('</main>', "</main><script>setTimeout(() => document.querySelector('figure').setAttribute('data-drawn', ''), 600)</script>");
+  assert.deepEqual(await audit(late, { drawTimeout: 10_000, redrawTimeout: 5_000 }), []);
+});
+
+/* ---------- the size ladder ---------- */
+
+const STEPS = { xs: 24, sm: 32, md: 36, lg: 40, xl: 48 };
+/** Five Buttons on one base line, `up` times their size, each with its outline (moved by `aside`), and a ruler from 0 to 48 at the side */
+function ladder({ steps = STEPS, align = 'flex-end', ruler = [0, 24, 48], shift = 0, up = 5, aside = 0 } = {}) {
+  const names = Object.keys(steps);
+  const tick = (n) => `<span data-blueprint-tick data-value="${n}" style="left: 10px; top: ${20 + (48 - n) * up + (n ? shift : 0)}px; transform: translateY(-50%)">${n}</span>`;
+  const outline = (name, i) => `<rect x="${70 + aside + i * 20 * up}" y="${20 + (48 - STEPS[name]) * up}" width="${16 * up}" height="${STEPS[name] * up}" rx="${4 * up}"/>`;
+  return pageOf(`<figure data-blueprint="sizes" data-drawn style="height: 310px">
+<div data-blueprint-subject inert style="transform: translate(70px, 20px) scale(${up}); display: flex; gap: 4px; height: 48px; align-items: ${align}">${names.map((name) => `<button type="button" class="vane-button" data-size="${name}">A</button>`).join('')}</div>
+<style>.vane-button { width: 16px; padding: 0; } ${names.map((name) => `[data-size=${name}] { height: ${STEPS[name]}px; }`).join(' ')}</style>
+<svg class="lines" aria-hidden="true">${names.map(outline).join('')}</svg>
+<div class="labels" aria-hidden="true">${ruler.map(tick).join('')}${names.map((name, i) => label(name, steps[name], `left: ${80 + i * 100}px; top: 275px`, `data-measure="height" data-of=".vane-button[data-size=${name}]"`)).join('')}</div>
+<figcaption class="sr-only">Button sizes, drawn at ${up} times their size. ${names.map((name) => `${name} ${steps[name]}px`).join(', ')}.</figcaption>
+</figure>`, { title: 'Spacing and Layout' });
+}
+
+test('the size ladder: five sizes on one base line, with a ruler that starts there', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  assert.deepEqual(await audit(ladder(), { expected: 'sizes' }), []);
+  assert.deepEqual(await audit(ladder({ steps: { ...STEPS, md: 34 } })), ['blueprint sizes: the label "md" says 34, the component measures 36']);
+  assert.deepEqual(await audit(ladder({ steps: { xs: 24, sm: 32, md: 36, lg: 40 } })), ['blueprint sizes: it shows the sizes xs, sm, md, lg, not xs, sm, md, lg, xl']);
+  assert.deepEqual(await audit(ladder({ ruler: [0, 24] })), ['blueprint sizes: the ruler has no 48']);
+  assert.deepEqual(await audit(ladder({ shift: 10 })), ["blueprint sizes: the ruler's 24 is 10px off", "blueprint sizes: the ruler's 48 is 10px off"]);
+  assert.ok((await audit(ladder({ align: 'flex-start' }))).includes('blueprint sizes: the sizes do not stand on one base line'));
+  assert.deepEqual(await audit(ladder({ aside: 4 })), Object.keys(STEPS).map((name) => `blueprint sizes: no line lies along what the label "${name}" measures: the nearest is 4px off`));
+  const swapped = ladder().replaceAll('data-of=".vane-button[data-size=lg]"', 'data-of=".vane-button[data-size=xl]"').replace('data-blueprint-label="lg" data-value="40"', 'data-blueprint-label="lg" data-value="48"');
+  assert.ok((await audit(swapped)).includes('blueprint sizes: the label "lg" measures the height of a Button xl'));
+});
+
+test('the size ladder is not drawn smaller than the Buttons are, down to a phone 375px wide', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  assert.deepEqual(await audit(ladder({ up: 1.2, ruler: [0, 48] }), { width: 375 }), []);
+  assert.deepEqual(await audit(ladder({ up: 0.8, ruler: [0, 48] }), { width: 375 }), ['blueprint sizes: the Buttons are drawn at 0.8 times their size, smaller than they are']);
+  assert.deepEqual(await audit(ladder({ up: 0.8, ruler: [0, 48] }), { width: 320 }), []);
+});
+
+/* ---------- without JavaScript ---------- */
+
+test('without JavaScript the component shows in its box, which has the height it keeps', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const read = async (html) => { await page.setContent(html); return (await page.evaluate(readBlueprints))[0]; };
+  // What the server sends: the component at its own size in the middle, no lines and no labels
+  const server = (css = '', attributes = '') => pageOf(`<figure data-blueprint="button"${attributes}>${COMPONENT.replace(/style="[^"]*"/, 'style="inset: 0; display: grid; place-content: center"')}${CAPTION}</figure>`, { css });
+  const drawn = await read(pageOf(FIGURE));
+  assert.deepEqual(unscriptedIssues(await read(server()), drawn), []);
+  assert.deepEqual(unscriptedIssues(await read(server('[data-blueprint] { height: 120px; }')), drawn), ['blueprint button: without JavaScript the drawing is 120px tall and with it 300px, so the page jumps']);
+  assert.deepEqual(unscriptedIssues(await read(server('[data-blueprint-subject] { visibility: hidden; }')), drawn), ['blueprint button: without JavaScript the component does not show in its box']);
+  assert.deepEqual(unscriptedIssues(await read(server('[data-blueprint-subject] { translate: 700px 0; }')), drawn), ['blueprint button: without JavaScript the component does not show in its box']);
+  assert.deepEqual(unscriptedIssues(await read(server('[data-blueprint-subject] { translate: 100px 60px; }')), drawn), ['blueprint button: without JavaScript the component is 100px across and 60px down from the middle of its box']);
+  assert.deepEqual(unscriptedIssues(await read(server('[data-blueprint-subject] { transform: scale(2); transform-origin: 50% 50%; }')), drawn), ['blueprint button: without JavaScript the component is 2 times its size']);
+  assert.deepEqual(unscriptedIssues(await read(server('', ' data-drawn')), drawn), ['blueprint button: without JavaScript it says it is drawn']);
+  await page.close();
+});

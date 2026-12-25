@@ -29,7 +29,7 @@ export function Theming() {
 
   return (
     <FrameRow id="theming" label="Theming">
-      <SectionHead index="03" eyebrow="Theming" title="Restyle every component from one place">
+      <SectionHead index="04" eyebrow="Theming" title="Restyle every component from one place">
         ThemeProvider sets default props and CSS variables for every component inside it. The themes below are
         three examples: yours can use any values, and a nested provider gives one section its own look.
       </SectionHead>
