@@ -1,0 +1,31 @@
+// What the site audit reads from a docs page's Markdown for the visual token reference: the block
+// names of its `reference` fences (scripts/audit-site.mjs), which the layout pass then requires the
+// page to show. No browser.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { REFERENCE_BLOCKS, pageReferenceFences, referenceFences, referenceGroups, tokenColor } from '../audit-site.mjs';
+
+test('referenceFences reads the block names of a page\'s reference fences, indented ones too, and nothing else', () => {
+  const md = 'Text.\n\n```reference\ncolor-palette\n```\n\n- In a list\n\n  ```reference\n  type-specimen\n  ```\n\n```tsx\nreference\n```\n\n~~~reference\ncolor-chart\n~~~\n';
+  assert.deepEqual(referenceFences(md), ['color-palette', 'type-specimen', 'color-chart']);
+  assert.deepEqual(referenceFences('```tsx demo\n<Button>Save</Button>\n```\n'), []);
+});
+
+test('a docs path finds its page\'s fences; any other path has none', () => {
+  assert.deepEqual(pageReferenceFences('/blocks/pricing-plan'), []);
+  assert.deepEqual(pageReferenceFences('/'), []);
+  assert.deepEqual(pageReferenceFences('/docs/no-such/page'), []);
+  for (const name of pageReferenceFences('/docs/foundations/design-tokens')) assert.ok(REFERENCE_BLOCKS.includes(name), name);
+});
+
+test('the audit reads tokens.json itself: aliases followed, a token the light scheme leaves out is null, and every color is in one group', () => {
+  assert.equal(tokenColor('light', '--color-bg-raised'), null);
+  assert.equal(tokenColor('dark', '--color-surface-raised')?.hex, tokenColor('dark', '--color-bg-raised')?.hex);
+  assert.ok(tokenColor('light', '--color-divider-filled')?.alpha < 1);
+  const groups = referenceGroups();
+  const all = [...groups.palette, ...groups.roles, ...groups.chart, ...groups.other];
+  assert.equal(new Set(all).size, all.length);
+  assert.equal(groups.palette.length, 80);
+  assert.ok(groups.other.includes('--color-bg-raised'));
+  for (const token of all) assert.ok(tokenColor('dark', token), `${token} has no dark color`);
+});

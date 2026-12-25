@@ -14,6 +14,12 @@
  * - toc: Enter on an "On this page" link leaves the next Tab in the table of contents instead of the
  *   section it jumped to;
  * - copy: a copy button announces nothing to a screen reader, or drops focus to the page;
+ * - token-copy: the copy button of a token row of the visual token reference does not put
+ *   `var(--color-...)` of its token on the clipboard, does not say "Copied" in a role="status" line,
+ *   or loses keyboard focus, at 1280 and 375px;
+ * - appearance-choice: the appearance chosen above the reference's token table is not in the URL,
+ *   does not show its ten rows, is lost on Back from another page, or a link that names one opens
+ *   on another;
  * - theme-toggle: the header's theme button changes the theme without exposing its state;
  * - editor: Tab stays in a code editor and nothing says how to leave it, or the way it names fails;
  * - phone-menu: at 375px the header menu does not mark the current section with aria-current;
@@ -53,6 +59,8 @@ export const INTERACTION_PAGES = [
   '/',
   '/docs/basic-components/button',
   '/docs/reference/changelog',
+  // The visual token reference: token tables with copy buttons and the appearance choice
+  '/docs/foundations/design-tokens',
   '/blocks/cards',
   '/blocks/pricing-plan',
   '/blocks/careers-page',
@@ -434,6 +442,129 @@ async function copy(browser, base, path) {
     if (kinds.size >= 4) break;
   }
   await page.context().close();
+  return issues;
+}
+
+/**
+ * The copy button of a token row (the visual token reference): Enter puts `var(--color-...)` of the
+ * row's token on the clipboard, says "Copied" in a role="status" line and leaves focus on the
+ * button, at 1280 and 375px. A few rows are pressed: the first, one in the middle and the last.
+ */
+export async function tokenCopy(browser, base, path) {
+  const issues = [];
+  for (const width of [1280, 375]) {
+    const page = await open(browser, base, path, { width, clipboard: true });
+    const buttons = page.locator('[data-token-row] button');
+    const count = await buttons.count();
+    if (!count) {
+      await page.context().close();
+      return issues;
+    }
+    await page.evaluate(() => {
+      window.__said = [];
+      new MutationObserver((records) => {
+        for (const record of records) {
+          const el = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+          const live = el?.closest('[role=status]');
+          if (live?.textContent.trim()) window.__said.push(live.textContent.trim());
+        }
+      }).observe(document.body, { subtree: true, childList: true, characterData: true });
+      const { clipboard } = navigator;
+      const { writeText } = clipboard;
+      clipboard.writeText = (text) => {
+        window.__auditCopied = text;
+        return writeText.call(clipboard, text);
+      };
+    });
+    for (const i of [...new Set([0, Math.floor(count / 2), count - 1])]) {
+      const button = buttons.nth(i);
+      if (!(await button.evaluate((el) => el.checkVisibility({ visibilityProperty: true })))) continue;
+      const token = await button.evaluate((el) => el.closest('[data-token-row]').dataset.tokenRow);
+      const where = `token-copy: ${width}px: the copy button of ${token}`;
+      await untilHydrated(button);
+      const name = await button.evaluate((el) => (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' '));
+      if (!/copy/i.test(name)) issues.push(`${where} is named "${name}", which does not say it copies`);
+      await page.evaluate(() => { window.__said = []; window.__auditCopied = undefined; });
+      await button.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => window.__auditCopied !== undefined && window.__said.length > 0, null, { timeout: REACTS_WITHIN }).catch(() => {});
+      const after = await page.evaluate(() => ({
+        copied: window.__auditCopied,
+        said: window.__said,
+        focus: document.activeElement?.closest('[data-token-row]')?.dataset.tokenRow ?? null,
+        onButton: document.activeElement?.tagName === 'BUTTON',
+      }));
+      if (after.copied === undefined) issues.push(`${where} copies nothing`);
+      else if (after.copied.trim() !== `var(${token})`) issues.push(`${where} copies "${String(after.copied).slice(0, 60)}", not "var(${token})"`);
+      if (!after.said.some((text) => /copied/i.test(text))) issues.push(`${where} does not say "Copied" in a status line${after.said.length ? ` (it says "${after.said[0].slice(0, 40)}")` : ''}`);
+      if (!after.onButton || after.focus !== token) issues.push(`${where} loses keyboard focus`);
+    }
+    await page.context().close();
+  }
+  return issues;
+}
+
+/** The ten tokens of an appearance, as its table shows them */
+const appearanceRows = (a) => [
+  `text-${a}`, `bg-${a}`, `bg-hover-${a}`, `bg-active-${a}`, `bg-filled-${a}`, `bg-filled-hover-${a}`,
+  `bg-filled-active-${a}`, `text-filled-${a}`, `border-${a}`, `focus-${a}`,
+].map((name) => `--color-${name}`);
+const APPEARANCES = ['primary', 'secondary', 'tertiary', 'accent', 'success', 'danger', 'warning', 'info'];
+
+/**
+ * The appearance chosen above the token table of the reference (`data-reference="color-appearances"`)
+ * goes into the URL (`?appearance=accent`), shows that appearance's ten rows, survives Back from
+ * another page, and a URL that names one opens on it
+ */
+export async function appearanceChoice(browser, base, path) {
+  const page = await open(browser, base, path);
+  const block = page.locator('[data-reference="color-appearances"]');
+  if (!(await block.count())) {
+    await page.context().close();
+    return [];
+  }
+  const issues = [];
+  /** The appearance whose ten rows the block shows, or what it shows instead */
+  const state = (p) => p.evaluate(({ appearances, rows }) => {
+    const shown = [...document.querySelectorAll('[data-reference="color-appearances"] [data-token-row]')]
+      .filter((r) => r.checkVisibility({ visibilityProperty: true })).map((r) => r.dataset.tokenRow);
+    const one = appearances.find((a) => rows[a].length === shown.length && rows[a].every((t) => shown.includes(t)));
+    const checked = document.querySelector('[data-reference="color-appearances"] input[type=radio]:checked');
+    return { appearance: one ?? null, shown: shown.length, checked: checked?.value ?? null, search: location.search };
+  }, { appearances: APPEARANCES, rows: Object.fromEntries(APPEARANCES.map((a) => [a, appearanceRows(a)])) });
+
+  const start = await state(page);
+  if (!start.appearance) issues.push(`appearance-choice: the table shows ${start.shown} rows, not the ten of one appearance`);
+  const target = start.appearance === 'accent' ? 'success' : 'accent';
+  const radio = block.locator(`input[type=radio][value="${target}"]`);
+  if ((await radio.count()) !== 1) {
+    issues.push(`appearance-choice: no radio for ${target} above the table`);
+    await page.context().close();
+    return issues;
+  }
+  await untilHydrated(radio);
+  const label = radio.locator('xpath=ancestor::label[1]');
+  if (await label.count()) await label.click();
+  else await radio.check();
+  await page.waitForFunction((t) => new URLSearchParams(location.search).get('appearance') === t, target, { timeout: REACTS_WITHIN }).catch(() => {});
+  await settle(page, 100);
+  const chosen = await state(page);
+  if (new URLSearchParams(chosen.search).get('appearance') !== target) issues.push(`appearance-choice: choosing ${target} does not put ?appearance=${target} in the URL (${chosen.search || 'no query'})`);
+  if (chosen.appearance !== target) issues.push(`appearance-choice: choosing ${target} shows ${chosen.appearance ?? `${chosen.shown} rows`}, not its table`);
+
+  await page.goto(new URL('/', base).href, { waitUntil: 'load', timeout: 60_000 });
+  await page.goBack({ waitUntil: 'load' });
+  await page.locator('[data-reference="color-appearances"]').waitFor({ timeout: 15_000 });
+  await settle(page, 300);
+  const back = await state(page);
+  if (back.appearance !== target || back.checked !== target) issues.push(`appearance-choice: Back from another page shows ${back.appearance ?? `${back.shown} rows`} (${back.checked ?? 'nothing'} checked) instead of ${target}`);
+  await page.context().close();
+
+  const linked = await open(browser, base, `${path}${path.includes('?') ? '&' : '?'}appearance=info`);
+  await settle(linked, 300);
+  const opened = await state(linked);
+  if (opened.appearance !== 'info' || opened.checked !== 'info') issues.push(`appearance-choice: a link with ?appearance=info opens on ${opened.appearance ?? `${opened.shown} rows`} (${opened.checked ?? 'nothing'} checked)`);
+  await linked.context().close();
   return issues;
 }
 
@@ -1373,6 +1504,8 @@ export async function auditInteractions(browser, base, path) {
   await run('keyboard', () => walk(browser, base, path, { width: 375, backward: true }));
   if (path.startsWith('/docs/')) await run('toc', () => toc(browser, base, path));
   await run('copy', () => copy(browser, base, path));
+  await run('token-copy', () => tokenCopy(browser, base, path));
+  await run('appearance-choice', () => appearanceChoice(browser, base, path));
   await run('theme-toggle', () => themeToggle(browser, base, path));
   await run('editor', () => editor(browser, base, path));
   await run('phone-menu', () => phoneMenu(browser, base, path));

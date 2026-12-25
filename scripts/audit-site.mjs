@@ -16,6 +16,15 @@
  *   the sixth, lets focus or a screen reader into the component, or has no caption with the sizes
  *   (readBlueprints and blueprintIssues list the rules). Drawings are checked at 1024px too, the
  *   landing's and the size ladder at 720px, and the landing's at 580px.
+ * - it holds a block of the visual token reference (`data-reference`, placed by a `reference` fence)
+ *   and a chip (`data-token`, `data-scheme`) does not show its token's color from
+ *   @vaneui/ui/tokens.json, is too small or cannot be told from what is behind it, a token row
+ *   (`data-token-row`) does not print the token's hex in both schemes, a specimen row
+ *   (`data-specimen`) renders another size than its caption gives for the current width or is not
+ *   the component it names, a block scrolls sideways, runs past its own edge or lets text spill out
+ *   of a box, the palette has a tab stop, or the page's Markdown places a block the page does not
+ *   show (referenceIssues lists the rules). Without JavaScript the blocks show in full, every
+ *   appearance's table included (auditReferenceUnscripted).
  * A page with a drawing is also opened once, in the first theme, as other readers get it: with
  * JavaScript off, printed (auditPrinted) and with 24px as the browser's font size, the landing with
  * 20px and 32px too (auditLargeText).
@@ -44,11 +53,13 @@
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import net from 'node:net';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 import { INTERACTION_PAGES, ZOOM_STOPS, auditInteractions, untilHydrated } from './interaction-audit.mjs';
+import { docsDataDir, readDocMarkdown } from '../lib/docs/includes.mjs';
 
 const { values: args } = parseArgs({
   options: {
@@ -1199,6 +1210,343 @@ export async function auditUnscripted(browser, url, drawnByWidth) {
   return issues;
 }
 
+/* ---------- the visual token reference ---------- */
+
+/**
+ * @vaneui/ui/tokens.json, read here: a chip, a printed hex and a contrast are checked against the
+ * library's own file, never against what the page prints
+ */
+export const REFERENCE_TOKENS = JSON.parse(fs.readFileSync(createRequire(import.meta.url).resolve('@vaneui/ui/tokens.json'), 'utf8'));
+
+/** The blocks a `reference` fence can place, by name */
+export const REFERENCE_BLOCKS = ['color-palette', 'color-roles', 'color-appearances', 'color-chart', 'color-other', 'type-specimen'];
+const APPEARANCE_NAMES = ['primary', 'secondary', 'tertiary', 'accent', 'success', 'danger', 'warning', 'info'];
+/** The ten tokens of an appearance, as the palette and its table show them */
+export const appearanceTokens = (a) => [
+  `text-${a}`, `bg-${a}`, `bg-hover-${a}`, `bg-active-${a}`, `bg-filled-${a}`, `bg-filled-hover-${a}`,
+  `bg-filled-active-${a}`, `text-filled-${a}`, `border-${a}`, `focus-${a}`,
+].map((name) => `--color-${name}`);
+const ROLE_NAMES = ['surface', 'surface-raised', 'surface-overlay', 'ink', 'ink-secondary', 'ink-tertiary', 'ink-placeholder', 'line', 'line-strong', 'selected', 'on-selected'];
+
+/**
+ * A token's color in a scheme, aliases followed (across schemes too): `{ hex, alpha }`, or null
+ * when the scheme leaves it out (the light scheme has no raised background)
+ */
+export function tokenColor(scheme, token, tokens = REFERENCE_TOKENS, depth = 0) {
+  const entry = tokens[scheme]?.color?.[token.replace(/^--color-/, '')];
+  if (!entry || typeof entry !== 'object' || depth > 10) return null;
+  const value = entry.$value;
+  if (typeof value === 'string') {
+    const alias = /^\{(light|dark)\.color\.([\w-]+)\}$/.exec(value);
+    return alias ? tokenColor(alias[1], alias[2], tokens, depth + 1) : null;
+  }
+  return { hex: value.hex.toLowerCase(), alpha: value.alpha ?? 1 };
+}
+
+/** The tokens each block must show, from tokens.json: the palette's eighty, the roles, the chart and the rest */
+export function referenceGroups(tokens = REFERENCE_TOKENS) {
+  const all = [...new Set(['light', 'dark'].flatMap((s) => Object.keys(tokens[s].color)))].filter((k) => !k.startsWith('$')).map((k) => `--color-${k}`);
+  const palette = APPEARANCE_NAMES.flatMap(appearanceTokens);
+  const roles = ROLE_NAMES.map((name) => `--color-${name}`);
+  const chart = all.filter((t) => /^--color-chart-\d+$/.test(t));
+  const other = all.filter((t) => !palette.includes(t) && !roles.includes(t) && !chart.includes(t));
+  return { palette, roles, chart, other, appearances: Object.fromEntries(APPEARANCE_NAMES.map((a) => [a, appearanceTokens(a)])) };
+}
+
+/** The block names of the `reference` fences in a page's Markdown, in order */
+export function referenceFences(markdown) {
+  return [...markdown.matchAll(/^[ \t]*(`{3,}|~{3,})reference[ \t]*\r?\n([\s\S]*?)\r?\n[ \t]*\1/gm)].map((m) => m[2].trim());
+}
+
+/** The blocks a docs page's Markdown places (its includes expanded); none for any other path */
+export function pageReferenceFences(path, root = process.cwd()) {
+  const docs = /^\/docs\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(path);
+  if (!docs) return [];
+  const dataDir = docsDataDir(root);
+  const md = readDocMarkdown(`${dataDir}/${docs[1]}/${docs[2]}.md`, { dataDir });
+  return md ? referenceFences(md) : [];
+}
+
+/** Runs in the page: the reference blocks, their chips, token rows and specimen rows, as the screen shows them */
+function readReference() {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 1;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  /** A CSS color as an 8-bit screen shows it, alpha in 255ths: oklch() and color-mix() come out as sRGB */
+  const rgba = (css) => {
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0)';
+    ctx.fillStyle = css;
+    ctx.fillRect(0, 0, 1, 1);
+    return [...ctx.getImageData(0, 0, 1, 1).data];
+  };
+  const COLOR = /(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^()]*\)/g;
+  const shown = (el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+  /** The colors an element paints: its fill, its own text, its edges, outline and shadows, and those of ::before and ::after */
+  const paints = (el) => {
+    const out = [];
+    const styles = [[getComputedStyle(el), [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())]];
+    for (const pseudo of ['::before', '::after']) {
+      const s = getComputedStyle(el, pseudo);
+      if (s.content && s.content !== 'none' && s.content !== 'normal') styles.push([s, s.content.replace(/["']/g, '').trim().length > 0]);
+    }
+    for (const [s, text] of styles) {
+      out.push(['fill', s.backgroundColor]);
+      if (text) out.push(['text', s.color]);
+      for (const side of ['Top', 'Right', 'Bottom', 'Left']) {
+        if (parseFloat(s[`border${side}Width`]) > 0 && !/none|hidden/.test(s[`border${side}Style`])) out.push(['edge', s[`border${side}Color`]]);
+      }
+      if (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) out.push(['edge', s.outlineColor]);
+      for (const color of (s.boxShadow === 'none' ? '' : s.boxShadow).match(COLOR) ?? []) out.push(['edge', color]);
+      if (el instanceof SVGElement) for (const color of [s.fill, s.stroke]) if (color && color !== 'none' && !/^url/.test(color)) out.push(['fill', color]);
+    }
+    return out.map(([kind, css]) => ({ kind, color: rgba(css) })).filter((p) => p.color[3] > 0);
+  };
+  /** The opaque color behind an element: the first ancestor that paints one, else the page's */
+  const backdrop = (el) => {
+    for (let p = el.parentElement; p; p = p.parentElement) {
+      const c = rgba(getComputedStyle(p).backgroundColor);
+      if (c[3] === 255) return c;
+    }
+    return [255, 255, 255, 255];
+  };
+  const describe = (el) => {
+    const text = (el.innerText || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    return `${el.tagName.toLowerCase()}${text ? ` "${text}"` : ''}`;
+  };
+  const FOCUSABLE = 'a[href], button, input, select, textarea, summary, iframe, [contenteditable=""], [contenteditable=true], [tabindex]';
+
+  const blocks = [...document.querySelectorAll('[data-reference]')].map((root) => {
+    const r = root.getBoundingClientRect();
+    const sideways = [];
+    const past = [];
+    const spills = [];
+    for (const el of [root, ...root.querySelectorAll('*')]) {
+      if (!shown(el)) continue;
+      const s = getComputedStyle(el);
+      const over = el.scrollWidth - el.clientWidth;
+      if (/auto|scroll/.test(s.overflowX) && over > 1) sideways.push(`${describe(el)} by ${over}px`);
+      else if (s.overflowX === 'visible' && s.display !== 'inline' && s.display !== 'contents' && el.clientWidth > 0 && over > 1) spills.push(`${describe(el)} by ${over}px`);
+      if (el === root) continue;
+      const e = el.getBoundingClientRect();
+      if (e.width < 1 || e.height < 1) continue;
+      let clipped = false;
+      for (let p = el.parentElement; p && p !== root && !clipped; p = p.parentElement) clipped = /auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX);
+      if (!clipped && (e.right > r.right + 1 || e.left < r.left - 1)) past.push(`${describe(el)} by ${Math.round(Math.max(e.right - r.right, r.left - e.left))}px`);
+    }
+    const stops = [...root.querySelectorAll(FOCUSABLE)].filter((el) => shown(el) && el.tabIndex >= 0 && !el.disabled && !el.closest('[inert]')).map(describe);
+    return { name: root.dataset.reference, shown: shown(root), sideways, past, spills, stops };
+  });
+
+  const chips = [...document.querySelectorAll('[data-token][data-scheme]')].filter(shown).map((chip) => {
+    const r = chip.getBoundingClientRect();
+    const paint = [chip, ...chip.querySelectorAll('*')].filter(shown).flatMap(paints);
+    return {
+      token: chip.dataset.token,
+      scheme: chip.dataset.scheme,
+      block: chip.closest('[data-reference]')?.dataset.reference ?? null,
+      row: chip.closest('[data-token-row]')?.dataset.tokenRow ?? null,
+      width: r.width,
+      height: r.height,
+      paint,
+      backdrop: backdrop(chip),
+    };
+  });
+
+  const rows = [...document.querySelectorAll('[data-token-row]')].filter(shown).map((row) => ({
+    token: row.dataset.tokenRow,
+    block: row.closest('[data-reference]')?.dataset.reference ?? null,
+    text: row.innerText.replace(/\s+/g, ' ').trim(),
+    chips: [...row.querySelectorAll('[data-token][data-scheme]')].filter(shown).map((c) => `${c.dataset.token} ${c.dataset.scheme}`),
+  }));
+
+  const kebab = (name) => name.replace(/[A-Z]/g, (c, i) => `${i ? '-' : ''}${c.toLowerCase()}`);
+  const specimens = [...document.querySelectorAll('[data-specimen]')].filter(shown).map((row) => {
+    const [component = '', size = ''] = row.dataset.specimen.trim().split(/\s+/);
+    const sample = row.querySelector('[data-specimen-sample]');
+    const caption = row.querySelector('[data-specimen-caption]');
+    const selector = `.vane-${kebab(component)}[data-size="${size}"]`;
+    const real = sample && (sample.matches(selector) ? sample : sample.querySelector(selector));
+    const s = real && getComputedStyle(real);
+    return {
+      name: row.dataset.specimen.trim(),
+      block: row.closest('[data-reference]')?.dataset.reference ?? null,
+      hasSample: !!sample,
+      real: !!real,
+      fontSize: s ? parseFloat(s.fontSize) : null,
+      lineHeight: s ? parseFloat(s.lineHeight) : null,
+      weight: s ? Number(s.fontWeight) : null,
+      letterSpacing: s ? (s.letterSpacing === 'normal' ? 0 : parseFloat(s.letterSpacing)) : null,
+      caption: caption ? caption.innerText.replace(/\s+/g, ' ').trim() : null,
+    };
+  });
+  return { width: window.innerWidth, blocks, chips, rows, specimens };
+}
+
+const hexChannels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const luminance = ([r, g, b]) => {
+  const lin = (v) => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+};
+const ratio = (a, b) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+/** `top` drawn over an opaque `under`, as the screen blends it */
+const over = (top, under) => top.slice(0, 3).map((c, i) => c * (top[3] / 255) + under[i] * (1 - top[3] / 255));
+/** Whether a painted 8-bit color is the token's: each channel within 1 (2 under an alpha, which canvas rounds twice), alpha within a 255th */
+const sameColor = (painted, { hex, alpha }) => {
+  const slack = alpha < 1 ? 2 : 1;
+  return hexChannels(hex).every((c, i) => Math.abs(c - painted[i]) <= slack) && Math.abs(painted[3] / 255 - alpha) <= 1.5 / 255;
+};
+const hexOf = ([r, g, b, a]) => `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')}${a < 255 ? ` at ${Math.round((a / 255) * 100)}%` : ''}`;
+
+/** The tier of a width: tablet below 1024px, phone below 768px, as the type scale's media queries */
+const tierOf = (width) => (width < 768 ? 2 : width < 1024 ? 1 : 0);
+const TIER_NAMES = ['desktop', 'tablet', 'phone'];
+/** A caption may round a size to a whole pixel (24.89px as 25) */
+const SPECIMEN_SLACK = 0.5;
+/** A chip this small cannot be told apart from its neighbors */
+const MIN_CHIP = 12;
+/** Below this contrast with what is behind it a chip with no edge cannot be seen */
+const MIN_CHIP_CONTRAST = 1.1;
+
+/**
+ * What is wrong with the reference blocks in a reading of a page: a chip that does not show its
+ * token's color, a row that does not print its hex, a specimen whose caption is not what it
+ * renders, a block that scrolls sideways or runs past its own edge, and blocks the page's Markdown
+ * places that the page does not show.
+ * @param {ReturnType<typeof readReference>} reading
+ * @param {{ expected?: string[], scripted?: boolean, tokens?: object }} [options] `expected`: the
+ *   block names of the page's `reference` fences; `scripted`: false for a page opened without
+ *   JavaScript, where the appearance tables all show
+ */
+export function referenceIssues(reading, { expected = [], scripted = true, tokens = REFERENCE_TOKENS } = {}) {
+  const issues = [];
+  const groups = referenceGroups(tokens);
+  const blocksNamed = (name) => reading.blocks.filter((b) => b.name === name && b.shown);
+  for (const name of expected) {
+    if (!REFERENCE_BLOCKS.includes(name)) issues.push(`reference: the page's Markdown places "${name}", which is no block`);
+    else if (!blocksNamed(name).length) issues.push(`reference: the page's Markdown places ${name} and the page does not show it`);
+  }
+
+  for (const block of reading.blocks.filter((b) => b.shown)) {
+    const where = `reference ${block.name}`;
+    if (!REFERENCE_BLOCKS.includes(block.name)) issues.push(`${where}: no such block`);
+    for (const what of block.sideways.slice(0, 3)) issues.push(`${where}: scrolls sideways: ${what}`);
+    for (const what of block.past.slice(0, 3)) issues.push(`${where}: runs past the block's edge: ${what}`);
+    for (const what of block.spills.slice(0, 3)) issues.push(`${where}: text spills out of its box: ${what}`);
+    if (block.name === 'color-palette') for (const what of block.stops.slice(0, 3)) issues.push(`${where}: a tab stop in the palette, which is a picture: ${what}`);
+
+    const chipsHere = reading.chips.filter((c) => c.block === block.name);
+    const rowsHere = new Set(reading.rows.filter((r) => r.block === block.name).map((r) => r.token));
+    const needRows = (list) => {
+      const missing = list.filter((t) => !rowsHere.has(t));
+      if (missing.length) issues.push(`${where}: no row for ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ` and ${missing.length - 5} more` : ''}`);
+    };
+    if (block.name === 'color-palette') {
+      const have = new Set(chipsHere.filter((c) => !c.row).map((c) => `${c.token} ${c.scheme}`));
+      const missing = groups.palette.flatMap((t) => ['light', 'dark'].map((s) => `${t} ${s}`)).filter((k) => !have.has(k));
+      if (missing.length) issues.push(`${where}: no chip for ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ` and ${missing.length - 5} more` : ''}`);
+    }
+    if (block.name === 'color-roles') needRows(groups.roles);
+    if (block.name === 'color-chart') needRows(groups.chart);
+    if (block.name === 'color-other') needRows(groups.other);
+    if (block.name === 'color-appearances') {
+      if (!scripted) needRows(Object.values(groups.appearances).flat());
+      else {
+        const one = Object.entries(groups.appearances).find(([, list]) => list.length === rowsHere.size && list.every((t) => rowsHere.has(t)));
+        if (!one) issues.push(`${where}: shows ${rowsHere.size} rows, not the ten of one appearance`);
+      }
+    }
+    if (block.name === 'type-specimen' && !reading.specimens.some((s) => s.block === block.name)) issues.push(`${where}: no specimen row`);
+  }
+
+  for (const chip of reading.chips) {
+    const where = `chip ${chip.token} (${chip.scheme})`;
+    if (chip.width < MIN_CHIP || chip.height < MIN_CHIP) issues.push(`${where}: ${Math.round(chip.width)} by ${Math.round(chip.height)}px, too small to see`);
+    if (chip.scheme !== 'light' && chip.scheme !== 'dark') {
+      issues.push(`${where}: data-scheme is neither light nor dark`);
+      continue;
+    }
+    const want = tokenColor(chip.scheme, chip.token, tokens);
+    if (!want) continue; // the scheme leaves the token out: the row says what it is instead
+    const match = chip.paint.find((p) => sameColor(p.color, want));
+    if (!match) {
+      const shownColors = [...new Set(chip.paint.map((p) => hexOf(p.color)))].slice(0, 4).join(', ') || 'nothing';
+      issues.push(`${where}: shows ${shownColors}, not its color ${want.hex}${want.alpha < 1 ? ` at ${Math.round(want.alpha * 100)}%` : ''}`);
+      continue;
+    }
+    // A fill the color of what is behind it, with no edge, is not there for the reader
+    const edged = chip.paint.some((p) => p.kind === 'edge') || chip.paint.some((p) => p.kind === 'text');
+    if (match.kind === 'fill' && !edged && ratio(over(match.color, chip.backdrop), chip.backdrop) < MIN_CHIP_CONTRAST) {
+      issues.push(`${where}: its fill is the color behind it and it has no edge, so it cannot be seen`);
+    }
+  }
+
+  for (const row of reading.rows) {
+    const where = `row ${row.token}`;
+    const text = row.text.toLowerCase();
+    for (const scheme of ['light', 'dark']) {
+      const want = tokenColor(scheme, row.token, tokens);
+      if (!want) {
+        if (!/same as the page/.test(text)) issues.push(`${where}: has no ${scheme} color and does not say it is the page's`);
+        continue;
+      }
+      if (!text.includes(want.hex)) issues.push(`${where}: does not print its ${scheme} hex ${want.hex}`);
+      if (!row.chips.includes(`${row.token} ${scheme}`)) issues.push(`${where}: has no ${scheme} chip of its own token`);
+    }
+  }
+
+  for (const s of reading.specimens) {
+    const where = `specimen ${s.name}`;
+    if (!s.hasSample) { issues.push(`${where}: no sample`); continue; }
+    if (!s.real) { issues.push(`${where}: the sample is not a ${s.name}`); continue; }
+    if (!s.caption) { issues.push(`${where}: no caption`); continue; }
+    const pairs = [...s.caption.matchAll(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+    const tier = tierOf(reading.width);
+    const pair = pairs[tier];
+    if (pairs.length < 3) issues.push(`${where}: the caption does not give the size and line height at desktop, tablet and phone: "${s.caption}"`);
+    else if (Math.abs(pair[0] - s.fontSize) > SPECIMEN_SLACK || Math.abs(pair[1] - s.lineHeight) > SPECIMEN_SLACK) {
+      issues.push(`${where}: renders ${+s.fontSize.toFixed(2)}/${+s.lineHeight.toFixed(2)} at ${reading.width}px, the caption says ${pair.join('/')} for ${TIER_NAMES[tier]}`);
+    }
+    if (!new RegExp(`(?<![\\w])${s.name}\\b`).test(s.caption)) issues.push(`${where}: the caption does not name it`);
+    if (!new RegExp(`\\b${s.weight}\\b`).test(s.caption)) issues.push(`${where}: the caption does not give its weight ${s.weight}`);
+    if (Math.abs(s.letterSpacing) > 0.01) {
+      const em = s.letterSpacing / s.fontSize;
+      const ems = [...s.caption.matchAll(/(-?\d*\.?\d+)\s*em\b/g)].map((m) => Number(m[1]));
+      const pxs = [...s.caption.matchAll(/(-?\d*\.?\d+)\s*px\b/g)].map((m) => Number(m[1]));
+      if (!ems.some((v) => Math.abs(v - em) <= 0.0015) && !pxs.some((v) => Math.abs(v - s.letterSpacing) <= 0.05)) {
+        issues.push(`${where}: the caption does not give its letter spacing ${+em.toFixed(3)}em`);
+      }
+    }
+  }
+  return [...new Set(issues)];
+}
+
+/** The reference blocks of the page at its current width; `expected` from pageReferenceFences */
+export async function auditReference(page, { expected = [], scripted = true } = {}) {
+  return referenceIssues(await page.evaluate(readReference), { expected, scripted });
+}
+
+/**
+ * A page with reference blocks opened without JavaScript: the chips, the hex values and the
+ * specimen are in the server's HTML, and every appearance's table shows, one after another
+ */
+export async function auditReferenceUnscripted(browser, url, { expected = [], widths = [1280, 375] } = {}) {
+  const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const issues = [];
+  await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForTimeout(150);
+    issues.push(...(await auditReference(page, { expected, scripted: false })).map((issue) => `${width}px without JavaScript: ${issue}`));
+  }
+  await context.close();
+  return issues;
+}
+
 const waitForPort = (port, deadline) => new Promise((resolve, reject) => {
   const attempt = () => {
     const socket = net.connect(port, '127.0.0.1');
@@ -1245,6 +1593,9 @@ async function auditTarget(browser, base, target, theme, widths, first) {
     if (response.status() >= 400 && response.url().startsWith(base)) issues.push(`HTTP ${response.status()}: ${new URL(response.url()).pathname}`);
   });
   try {
+    // The blocks the page's Markdown places with `reference` fences: each must show on the page
+    const referenceExpected = pageReferenceFences(path);
+    let hasReference = referenceExpected.length > 0;
     await page.goto(base + path, { waitUntil: 'load', timeout: 60_000 });
     const loaded = Date.now();
     // Images and late requests, within limits: a lazy iframe that never loads (the dialog
@@ -1266,6 +1617,10 @@ async function auditTarget(browser, base, target, theme, widths, first) {
     for (const [i, width] of widths.entries()) {
       if (i > 0) await resize(width);
       for (const issue of await page.evaluate(layoutIssues)) issues.push(`${width}px: ${issue}`);
+      hasReference ||= (await page.locator('[data-reference]').count()) > 0;
+      if (hasReference) {
+        for (const issue of await auditReference(page, { expected: i === 0 ? referenceExpected : [] })) issues.push(`${width}px: ${issue}`);
+      }
       if (i === 0) {
         const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
         for (const v of axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')) {
@@ -1297,6 +1652,7 @@ async function auditTarget(browser, base, target, theme, widths, first) {
       issues.push(...(await Promise.all([
         drawnByWidth.size ? auditUnscripted(browser, url, drawnByWidth) : [],
         drawnByWidth.size ? auditLargeText(browser, url, drawnByWidth) : [],
+        hasReference ? auditReferenceUnscripted(browser, url, { expected: referenceExpected }) : [],
         SCRIPTING_SAMPLE.includes(path) ? auditUnknownScripting(browser, url) : [],
         SCRIPTING_SAMPLE.includes(path) ? auditLostScripts(browser, url) : [],
         DOWNLOAD_SAMPLE.includes(path) ? auditDownloads(browser, url) : [],
