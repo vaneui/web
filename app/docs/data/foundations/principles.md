@@ -1,244 +1,287 @@
-These design principles are the rules the VaneUI defaults encode. A bare `<Button>`, `<Card>` or `<Title>` already follows them, so use the components as they come and add props only to say something the defaults cannot. Each principle states a rule in bold, the reason for it, the props that support it and a Do/Don't pair. The linked pages go deeper.
+VaneUI's defaults follow a few design principles, so a bare `<Card>`, `<Title>` or `<Button>` already gets you most of the way. This page shows each principle as a picture, to help you decide what to add to a screen and what to leave alone.
 
-## Surface, region and help text: the words these pages share
+## A screen that follows the principles
 
-The Foundations pages use three terms in one sense each:
+One title, gray supporting text, a status in words, amounts that line up and one solid button.
 
-- **Surface:** a component that paints its own background, such as `Card`, `Modal`, `Popup` and `Alert`. `Row`, `Col` and `Stack` paint nothing by default, so they are not surfaces.
-- **Region:** a group the reader treats as one task: a Card, a dialog, a form or a toolbar. A form inside a dialog is part of the dialog's region.
-- **Help text:** the line under a field that explains it, set with the `description` prop of `Field`.
+```tsx preview
+<Card>
+  <Row justifyBetween flexWrap>
+    <Title>Invoice 104</Title>
+    <Badge warning dot>Pending</Badge>
+  </Row>
+  <Text secondary>Sent to Maya Okafor on December 12</Text>
+  <Table tabularNums>
+    <Thead><Tr><Th>Item</Th><Th textRight>Amount</Th></Tr></Thead>
+    <Tbody>
+      <Tr><Td>Team seats</Td><Td textRight>$1,111.00</Td></Tr>
+      <Tr><Td>Storage</Td><Td textRight>$88.50</Td></Tr>
+    </Tbody>
+  </Table>
+  <Row flexWrap>
+    <Button secondary>Download</Button>
+    <Button filled>Send reminder</Button>
+  </Row>
+</Card>
+```
 
 ## One focal point per region
 
-**Each region has one filled Button, and every other action is outline or ghost.**
+A region is a group the reader treats as one task, such as a card, a dialog or a form. Give its main action `filled` and leave the other buttons quiet, so the reader knows where to start. A plain `<Button>` is already quiet, and `secondary` makes it quieter still. [Color](/docs/foundations/color) shows how loud each style is.
 
-A screen with several loud actions gives the reader no starting point. One filled Button marks the action the region exists for, and the quieter ones stay available without competing.
-
-`Button` is `outline` by default, so a plain `<Button>` is already the quiet choice. Add `filled` to one Button per region. Cancel and other secondary actions are `<Button secondary>`, a gray outline Button. `ghost` is for low-emphasis actions in toolbars and table rows. Details are on the [Color](/docs/foundations/color) page.
-
-**Do:** one filled action, the others quiet.
-
-```tsx demo
-<Row>
-  <Button secondary>Cancel</Button>
-  <Button>Save draft</Button>
-  <Button filled>Publish</Button>
-</Row>
-```
-
-**Don't:** two filled actions that both ask for the first click.
-
-```tsx
-<Row>
-  <Button filled>Save draft</Button>
-  <Button filled success>Publish</Button>
-</Row>
-```
-
-## Hierarchy by weight and color before size
-
-**Separate levels of hierarchy with font weight and `secondary` text first, and add a size step only when weight and `secondary` are not enough.**
-
-Many sizes on one screen read as noise. Weight and gray carry hierarchy with no layout cost.
-
-`Title`, `SectionTitle` and `PageTitle` are 600 (semibold), `Button`, `Badge`, `Label` and `Th` are 500 (medium), and body text is 400. Descriptions and help text take `secondary` at their normal size; `xs` is for meta text such as a timestamp. Sizes by component are on the [Typography](/docs/foundations/typography) page.
-
-**Do:** the default sizes, a heavier title and a gray description.
-
-```tsx demo
-<Card>
-  <Title>Invoice 1042</Title>
-  <Text secondary>Sent to Maya Okafor on 12 Dec</Text>
-</Card>
-```
-
-**Don't:** a new size for every line.
-
-```tsx
-<Card>
-  <Text xl>Invoice 1042</Text>
-  <Text sm>Sent to Maya Okafor</Text>
-  <Text xs>on 12 Dec</Text>
-</Card>
-```
-
-## Group with space, separate with lines, raise with surfaces
-
-**`gap` groups items, `Divider` or `divided` separates rows, and a `Card` holds one object. Do not nest Cards only to group content.**
-
-Distance between items says what belongs together. A line is for rows that would otherwise run into each other. A surface is for something the reader treats as one thing. A Card inside an app frame Card, or a Card the reader picks from a list, is fine.
-
-`Row`, `Col` and `Stack` have a `gap` that follows their size. `divided` on `Row`, `Col` and `Stack` draws a 1px line between children instead of the gap. See [Spacing and layout](/docs/foundations/spacing-and-layout).
-
-**Do:** one Card, rows separated by lines.
-
-```tsx
-<Card>
-  <Title>Plan</Title>
-  <Col divided>
-    <Row sm paddingY justifyBetween><Text>Seats</Text><Text secondary>12</Text></Row>
-    <Row sm paddingY justifyBetween><Text>Storage</Text><Text secondary>80GB</Text></Row>
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <Title>New article</Title>
+      <Row flexWrap>
+        <Button secondary>Cancel</Button>
+        <Button>Save draft</Button>
+        <Button filled>Publish</Button>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Fill the one action the card exists for.</Text>
+    </Row>
   </Col>
-</Card>
+  <Col>
+    <Card>
+      <Title>New article</Title>
+      <Row flexWrap>
+        <Button filled>Cancel</Button>
+        <Button filled>Save draft</Button>
+        <Button filled>Publish</Button>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Fill every button, so they all ask for the first click.</Text>
+    </Row>
+  </Col>
+</Grid2>
 ```
 
-**Don't:** a bordered Card around every row.
+## Weight and gray before size
 
-```tsx
-<Card>
-  <Card><Text>Seats: 12</Text></Card>
-  <Card><Text>Storage: 80GB</Text></Card>
-</Card>
+To show that one line matters less than another, make it gray with `secondary` before you make it smaller. Titles are already heavier than body text. Many sizes on one screen read as noise, while weight and gray keep the layout calm. Save the smallest size for details such as a timestamp. [Typography](/docs/foundations/typography) shows the sizes.
+
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <Title>Maya Okafor</Title>
+      <Text>Product designer</Text>
+      <Text secondary>Joined in March</Text>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Use a heavier title and one gray line.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <Text xl>Maya Okafor</Text>
+      <Text sm>Product designer</Text>
+      <Text xs>Joined in March</Text>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Give every line its own size.</Text>
+    </Row>
+  </Col>
+</Grid2>
 ```
 
-## Size props, not pixels
+## Space groups, lines separate, cards hold
 
-**Choose one size prop per component and let it scale height, padding, gap and radius together. Keep `Button`, `Input` and other controls in one row on the same size.**
+Put related things close together and let space part the groups. Add a line, with `Divider` or `divided`, when rows would otherwise run into each other. Use a `Card` for something the reader treats as one object, such as a plan or a person, not only to group content. [Spacing and Layout](/docs/foundations/spacing-and-layout) has the steps.
 
-A size prop changes those values through one set of variables, so the proportions stay right. A pixel class changes one and leaves the others behind. `Text` and the titles also change their text size with the size prop; the controls keep 14px text from `sm` to `lg` and change it only at `xs` and `xl`.
-
-`Input` and `Button` are both `sm` by default, so they share a height. When you change one (`<Input md>`), change the other (`<Button md>`). See [Spacing and layout](/docs/foundations/spacing-and-layout).
-
-**Do:** matching sizes.
-
-```tsx demo
-<Row itemsEnd>
-  <Field label="Email">
-    <Input md type="email" placeholder="you@company.com" />
-  </Field>
-  <Button md filled>Subscribe</Button>
-</Row>
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <Title>Team plan</Title>
+      <Col divided>
+        <Row sm paddingY justifyBetween><Text>Seats</Text><Text secondary>12</Text></Row>
+        <Row sm paddingY justifyBetween><Text>Storage</Text><Text secondary>80GB</Text></Row>
+      </Col>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Keep one card and separate its rows with lines.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <Title>Team plan</Title>
+      <Card sm><Text>Seats: 12</Text></Card>
+      <Card sm><Text>Storage: 80GB</Text></Card>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Box every row, which adds borders and no meaning.</Text>
+    </Row>
+  </Col>
+</Grid2>
 ```
 
-**Don't:** a field and a button that are different heights.
+## Size with props, and match neighbors
 
-```tsx
-<Row itemsEnd>
-  <Field label="Email">
-    <Input lg type="email" placeholder="you@company.com" />
-  </Field>
-  <Button xs filled>Subscribe</Button>
-</Row>
+A size prop such as `lg` scales a component as a whole, so its proportions stay right. Give controls that share a row the same size. Inputs and buttons start at the same one, so change both or neither.
+
+App screens work well with the default sizes. A page that people read once, such as a landing page, can take `lg` or `xl` on its titles and sections. A section's size changes its own spacing, not the components inside it. [Shape](/docs/foundations/shape) covers how corners follow along.
+
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <Row itemsEnd>
+        <Field label="Email"><Input md type="email" placeholder="name@company.com" /></Field>
+        <Button md filled>Subscribe</Button>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Use one size for the field and its button.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <Row itemsEnd>
+        <Field label="Email"><Input lg type="email" placeholder="name@company.com" /></Field>
+        <Button xs filled>Subscribe</Button>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Mix sizes, which leaves a tall field next to a tiny button.</Text>
+    </Row>
+  </Col>
+</Grid2>
 ```
 
 ## Color carries meaning
 
-**Keep color neutral by default, use `accent` to mark state and place, and use a status color (`success`, `danger`, `warning`, `info`) only for a status, always with a word or icon.**
+Most of a screen stays gray. The accent marks what is checked or current, and the status colors are for things that have a status. Always pair a status color with a word or an icon, because some people cannot tell the colors apart. [Color](/docs/foundations/color) explains each one.
 
-If every element has a color, color says nothing. A reader with color vision loss or a monochrome display must still get the status, so the word does the work and the color supports it.
-
-`primary`, `secondary` and `tertiary` are neutral grays. `accent` is blue and marks checked and selected controls, the `NavLink` indicator and `Progress`; it is not a second brand color for buttons. `success`, `danger`, `warning` and `info` are for state. See [Color](/docs/foundations/color).
-
-**Do:** a status color with its word.
-
-```tsx demo
-<Row>
-  <Badge success dot>Paid</Badge>
-  <Badge danger dot>Overdue</Badge>
-</Row>
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <Row justifyBetween><Text>Website</Text><Badge>Design</Badge></Row>
+      <Row justifyBetween><Text>Mobile app</Text><Badge danger dot>Blocked</Badge></Row>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Color only the project that needs attention, and name its status.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <Row justifyBetween><Text>Website</Text><Badge success filled>Design</Badge></Row>
+      <Row justifyBetween><Text>Mobile app</Text><Badge danger filled>Research</Badge></Row>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Give every stage a status color, so nothing stands out.</Text>
+    </Row>
+  </Col>
+</Grid2>
 ```
 
-**Don't:** a dot with no word beside it, and color on neutral content. The `aria-label` names the dot for a screen reader, but a sighted reader still gets the status from its color alone.
+## Shadows are for what floats
 
-```tsx
-<Row>
-  <Badge success dot aria-label="Paid" />
-  <Badge danger filled>Settings</Badge>
-</Row>
-```
+Cards and buttons sit flat in the page. Menus, popups and dialogs sit above it and bring their own shadow. A shadow on flat content claims a height it does not have and adds weight to every row. [Elevation](/docs/foundations/elevation) shows the layers, also in dark mode.
 
-## Flat in the page, shadows for what floats
+These two pictures stay light in both themes, because a shadow barely shows in dark mode.
 
-**Content in the page flow, such as `Card` and `Button`, has no shadow. `Popup`, `Menu` and `Modal` float and carry the shadow. In dark mode, depth comes from a lighter gray surface.**
-
-A shadow says "this sits above the page". On content that does not, it says something false and adds weight to every row.
-
-`Card` and `Button` have no shadow by default, `Modal` has one, and a primary Card, Modal and Popup paint `--color-bg-raised` in dark mode. See [Elevation](/docs/foundations/elevation).
-
-**Do:** a flat Card, a Menu that floats.
-
-```tsx
-<Card>
-  <Title>Project</Title>
-  <Menu trigger={<Button>Actions</Button>}>
-    <MenuItem>Rename</MenuItem>
-  </Menu>
-</Card>
-```
-
-**Don't:** `shadow` on every Card in a list.
-
-```tsx
-<Col>
-  <Card shadow>Row one</Card>
-  <Card shadow>Row two</Card>
-</Col>
+```tsx preview
+<Section sm primary rounded itemsStretch data-theme="light">
+  <Grid2>
+    <Col>
+      <Card>
+        <Row justifyBetween>
+          <Text>Website redesign</Text>
+          <Menu trigger={<Button>Actions</Button>}>
+            <MenuItem>Rename</MenuItem>
+            <MenuItem>Duplicate</MenuItem>
+          </Menu>
+        </Row>
+      </Card>
+      <Card>
+        <Text>Mobile app</Text>
+      </Card>
+      <Row itemsStart>
+        <Badge success>Do</Badge>
+        <Text sm>Keep cards flat. Open the menu to see it float over them.</Text>
+      </Row>
+    </Col>
+    <Col>
+      <Card shadow>
+        <Text>Website redesign</Text>
+      </Card>
+      <Card shadow>
+        <Text>Mobile app</Text>
+      </Card>
+      <Row itemsStart>
+        <Badge danger>Don&apos;t</Badge>
+        <Text sm>Add a shadow to every card in a list.</Text>
+      </Row>
+    </Col>
+  </Grid2>
+</Section>
 ```
 
 ## Numbers line up
 
-**Use `tabularNums` for figures that change or sit in columns, align amounts to the right, and make a figure larger than its label.**
+Add `tabularNums` to figures that sit in a column or change in place. Every digit then takes the same width, so columns stay even and counters do not jitter. Align amounts to the right with `textRight`, and do the same for their column heading.
 
-Proportional digits make a column of amounts ragged and make a counter jitter as it changes. The figure is what the reader came for, so it leads.
-
-`tabularNums` works on the typography components, `Badge`, `Table` and the layout components, and it is inherited. Align amounts with `textRight`: digits run left to right in right-to-left text too, so the right edge lines up the place values in either direction. See [Typography](/docs/foundations/typography).
-
-**Do:** equal-width digits, amounts right-aligned.
-
-```tsx demo
-<Table tabularNums>
-  <Thead><Tr><Th>Item</Th><Th textRight>Amount</Th></Tr></Thead>
-  <Tbody>
-    <Tr><Td>Seats</Td><Td textRight>$1,111.00</Td></Tr>
-    <Tr><Td>Storage</Td><Td textRight>$88.50</Td></Tr>
-  </Tbody>
-</Table>
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <Table tabularNums>
+        <Thead><Tr><Th>Month</Th><Th textRight>Revenue</Th></Tr></Thead>
+        <Tbody>
+          <Tr><Td>May</Td><Td textRight>$11,111.00</Td></Tr>
+          <Tr><Td>June</Td><Td textRight>$8,880.50</Td></Tr>
+        </Tbody>
+      </Table>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Line up the digits so the amounts compare at a glance.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <Table>
+        <Thead><Tr><Th>Month</Th><Th>Revenue</Th></Tr></Thead>
+        <Tbody>
+          <Tr><Td>May</Td><Td>$11,111.00</Td></Tr>
+          <Tr><Td>June</Td><Td>$8,880.50</Td></Tr>
+        </Tbody>
+      </Table>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Align amounts to the left, so place values drift apart.</Text>
+    </Row>
+  </Col>
+</Grid2>
 ```
 
-**Don't:** left-aligned amounts in proportional digits.
+## Where each foundation is documented
 
-```tsx
-<Table>
-  <Tbody>
-    <Tr><Td>Seats</Td><Td>$1,111.00</Td></Tr>
-    <Tr><Td>Storage</Td><Td>$88.50</Td></Tr>
-  </Tbody>
-</Table>
-```
+- [Color](/docs/foundations/color): appearances, variants and dark mode.
+- [Typography](/docs/foundations/typography): text sizes, weights and titles.
+- [Spacing and Layout](/docs/foundations/spacing-and-layout): gaps, padding and responsive layout.
+- [Shape](/docs/foundations/shape): corner styles.
+- [Elevation](/docs/foundations/elevation): shadows and layers.
+- [Motion](/docs/foundations/motion): transitions and animation.
+- [Accessibility](/docs/foundations/accessibility): keyboard, contrast and screen readers.
+- [Writing UI Text](/docs/foundations/writing-ui-text): the words on buttons, fields and messages.
+- [Design Tokens](/docs/foundations/design-tokens): the values behind the foundations.
 
-## Dense where people work, roomy where they read
-
-**App screens keep `md` titles and `sm` controls. Marketing and reading pages set `lg` or `xl` titles and roomier sections.**
-
-A dashboard is scanned and operated, so it favors density. A landing page is read once, so it favors air and large headings.
-
-Controls default to `sm` and titles to `md`, which suits an app. For a page that persuades, set the size on the `Section` and on the titles: a Section's size sets its padding and gap and does not reach the components inside it. See [Typography](/docs/foundations/typography).
-
-**Do:** size matched to the job of the page.
-
-```tsx
-<Section lg>
-  <PageTitle lg>Ship interfaces faster</PageTitle>
-  <Text lg secondary>Components that follow one set of rules.</Text>
-  <Button lg filled>Get started</Button>
-</Section>
-```
-
-**Don't:** a marketing hero and a dense table on the same scale. Pick the size per page type, not per component.
-
-## Where each design principle is documented in detail
-
-Each principle has a page that lists the exact values and props.
-
-| Principle | Page |
-|-----------|------|
-| One focal point per region | [Color](/docs/foundations/color) |
-| Hierarchy by weight and color | [Typography](/docs/foundations/typography) |
-| Group with space, separate with lines | [Spacing and layout](/docs/foundations/spacing-and-layout) |
-| Size props, not pixels | [Spacing and layout](/docs/foundations/spacing-and-layout) |
-| Color carries meaning | [Color](/docs/foundations/color) |
-| Flat in the page, shadows for what floats | [Elevation](/docs/foundations/elevation) |
-| Numbers line up | [Typography](/docs/foundations/typography) |
-| Dense where people work, roomy where they read | [Typography](/docs/foundations/typography) |
-
-Corner shape, motion, accessibility and wording follow the same approach on [Shape](/docs/foundations/shape), [Motion](/docs/foundations/motion), [Accessibility](/docs/foundations/accessibility) and [Writing UI text](/docs/foundations/writing-ui-text). To change a default instead of working within it, see [Theming overview](/docs/customization/theming-overview).
+To change a default instead of working within it, see [theming](/docs/customization/theming-overview).

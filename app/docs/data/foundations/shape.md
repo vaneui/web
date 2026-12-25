@@ -1,113 +1,231 @@
-Shape is the border radius of a component's corners, set by one of four props: `squircle`, `rounded`, `pill` and `sharp`. Each component has a default that matches its job, and the radius grows with the size prop. The main rule: pick one shape family for a product and let the defaults carry it, because mixed corners are noticed before any single corner is.
+Shape is how round a component's corners are. VaneUI gives each component a fitting shape by default, so this page helps you decide when to leave it alone and when to change it.
 
 ## The four shapes
 
-| Prop | Corner | Notes |
-|------|--------|-------|
-| `squircle` | Smooth superellipse | The default of every component that is not a pill or sharp |
-| `rounded` | Circular arc | The plain radius for the size |
-| `pill` | Fully round ends | Semicircular ends at any height |
-| `sharp` | Square | No radius |
+Components with corners take one of four shape props: `squircle`, `rounded`, `pill` or `sharp`. A squircle is a soft, smooth corner, and `rounded` is a plain circular one. `pill` makes the ends fully round, and `sharp` makes them square.
 
-`squircle` draws `corner-shape: squircle` at `--squircle-scale` (2.4) times the `rounded` radius, a softer curve that hugs the box. Browsers without `corner-shape` (Firefox, and Safari before 27.3) draw it exactly like `rounded`, so a design must hold up with either.
-
-```tsx
-<Row flexWrap>
-  <Button>Squircle</Button>
-  <Button rounded>Rounded</Button>
-  <Button pill>Pill</Button>
-  <Button sharp>Sharp</Button>
-</Row>
+```tsx preview
+<Grid4>
+  <Card sm itemsCenter>
+    <Text fontSemibold>squircle</Text>
+    <Button>Save</Button>
+    <Badge squircle>New</Badge>
+  </Card>
+  <Card sm rounded itemsCenter>
+    <Text fontSemibold>rounded</Text>
+    <Button rounded>Save</Button>
+    <Badge rounded>New</Badge>
+  </Card>
+  <Card sm pill itemsCenter>
+    <Text fontSemibold>pill</Text>
+    <Button pill>Save</Button>
+    <Badge>New</Badge>
+  </Card>
+  <Card sm sharp itemsCenter>
+    <Text fontSemibold>sharp</Text>
+    <Button sharp>Save</Button>
+    <Badge sharp>New</Badge>
+  </Card>
+</Grid4>
 ```
 
-## Defaults by component
-
-**Layout components that paint nothing are sharp, `Badge`, `Avatar`, `Progress` and the round controls are pills, and everything else is squircle.**
-
-| Default shape | Components |
-|---------------|------------|
-| `pill` | `Badge`, `Avatar`, `Progress`, `Radio`, `Switch` and its thumb |
-| `sharp` | `Row`, `Col`, `Stack`, `Section`, `Container`, `Grid2` to `Grid6`, `Field`, `RadioGroup`, `Mark` |
-| `squircle` | `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Checkbox`, `SegmentedControl`, `NavLink`, `MenuItem`, `MenuLabel`, `Card`, `Modal`, `Popup`, the Menu dropdown, `Tooltip`, `Alert`, `Accordion`, `Chip`, `Code`, `Kbd`, `Img`, `Icon`, `Skeleton` |
-
-Layout components are sharp because they hold content and draw nothing by default; `Field` and `RadioGroup` wrap their controls the same way. Once a layout component paints a surface, such as `<Section primary filled>`, give it a shape if the edge shows. `Chip` is a squircle by default, and `<Chip pill>` suits a tag list that sits beside badges.
-
-## Border radius scales with size
-
-A surface's radius is a per-size `--br-unit` times `--br-base` (the spacing unit, 4px): a `Card`, `Modal`, `Popup`, Menu dropdown, `Alert`, `Accordion`, `Img` or open `Select` list runs 8, 10, 12, 14 and 16px from `xs` to `xl` at the rounded radius (`Tooltip` keeps a radius of its own). A control's radius is a quarter of its own height, so a `Button` has 6, 8, 9, 10 and 12px corners from `xs` to `xl`. A squircle multiplies either value by 2.4 where `corner-shape` is supported.
-
-**Let the size prop set the radius.** A bigger component with the same radius looks sharper than a small one, and a fixed `rounded-lg` class breaks that proportion.
+You rarely need these props. Buttons, fields and cards are squircles. Badges, avatars, radios, switches and progress bars are pills. Rows, columns and sections, which only arrange content, are sharp. Some browsers, such as Firefox and older versions of Safari, draw a squircle the same as `rounded`, so check that your design works with either.
 
 ## One shape family per product
 
-**Do not mix pill buttons with squircle fields in one form.** The eye reads the repeated corner as a pattern, and a pill next to a squircle looks like two systems.
+People notice a repeated corner as a pattern. A pill button beside a squircle field looks like parts from two different products. Leave your controls on their defaults, and if you want another shape, change it for all of them.
 
-**Do:** leave the controls on the default.
-
-```tsx
-<Row itemsEnd>
-  <Field label="Email">
-    <Input type="email" placeholder="you@company.com" />
-  </Field>
-  <Button filled>Subscribe</Button>
-</Row>
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <Field label="Email">
+        <Input type="email" placeholder="you@company.com" />
+      </Field>
+      <Row>
+        <Button filled>Subscribe</Button>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Keep the field and the button in the same shape.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <Field label="Email">
+        <Input type="email" placeholder="you@company.com" />
+      </Field>
+      <Row>
+        <Button filled pill>Subscribe</Button>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Round off one button and leave the field above it as it was.</Text>
+    </Row>
+  </Col>
+</Grid2>
 ```
-
-**Don't:** change one control's shape and leave its neighbor.
-
-```tsx
-<Row itemsEnd>
-  <Field label="Email">
-    <Input type="email" placeholder="you@company.com" />
-  </Field>
-  <Button filled pill>Subscribe</Button>
-</Row>
-```
-
-When a product wants rounder or squarer controls everywhere, set the shape once for the component through `themeDefaults` or scale every radius with the [corner scale variable](/docs/customization/css-variables#corner-radius-for-the-whole-library) rather than adding a prop to each instance.
 
 ## Pill for status and people, sharp for structure
 
-**Use `pill` for things that read as a tag or a person, and `sharp` for page structure.** `Badge` and `Avatar` take `pill`, as do the round controls `Radio` and `Switch`; a `Checkbox` keeps the squircle of the other controls. A sticky header `Row`, a sidebar or a full-width banner takes `sharp`, because a rounded corner against the viewport edge leaves a gap and looks unfinished.
+A pill reads as a tag or a person. That is why `Badge` and `Avatar` are pills without any prop. A badge with the same corners as a button looks like something you can press.
 
-```tsx
-<Row>
-  <Avatar name="Ada Lovelace" />
-  <Badge success>Active</Badge>
-</Row>
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <Row justifyBetween>
+        <Row>
+          <Avatar name="Ada Lovelace" />
+          <Badge success>Active</Badge>
+        </Row>
+        <Button>Edit</Button>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Let the pill set a status apart from the button.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <Row justifyBetween>
+        <Row>
+          <Avatar name="Ada Lovelace" />
+          <Badge squircle success>Active</Badge>
+        </Row>
+        <Button>Edit</Button>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Give a status the corners of a button.</Text>
+    </Row>
+  </Col>
+</Grid2>
+```
+
+Page structure is the opposite case. A header, sidebar or full-width banner meets the edge of the screen, so keep it `sharp`. Rows, columns and sections are already sharp.
+
+```tsx preview
+<Grid2>
+  <Col>
+    <Card sharp noPadding noGap>
+      <Row primary filled padding>
+        <Text fontSemibold>Projects</Text>
+      </Row>
+      <Col padding>
+        <Text sm>Website redesign</Text>
+      </Col>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Run a header flush into the edges around it.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card sharp noPadding noGap>
+      <Row primary filled padding rounded>
+        <Text fontSemibold>Projects</Text>
+      </Row>
+      <Col padding>
+        <Text sm>Website redesign</Text>
+      </Col>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Round a header, which leaves gaps in the corners.</Text>
+    </Row>
+  </Col>
+</Grid2>
 ```
 
 ## Concentric corners on nested surfaces
 
-**An inner corner equals the outer radius minus the distance between them.** A surface inside a padded Card with the same radius as the Card pinches at the corners, because the curves are not parallel. VaneUI computes the inner radius for you where it nests parts: a `SegmentedControl` segment uses the control's radius minus its padding, a Menu item uses the popup's radius minus the popup padding and border, and an `Img` that opens a Card built from parts takes the Card's corner on that edge.
+When one surface sits inside another, the inner corner should be tighter than the outer one. Otherwise the two curves fight, and the gap between them looks uneven. Give the inner surface a smaller size, or make it `rounded` inside a squircle parent.
 
-**Do:** give an inner surface a smaller radius, here a `rounded` `Alert` inside a `Card`.
-
-```tsx
-<Card>
+```tsx preview
+<Grid2>
   <Col>
-    <Title>Release notes</Title>
-    <Alert rounded><Text>Version 2 changes the default size.</Text></Alert>
+    <Card lg>
+      <Alert sm polite>
+        <Text>Your export is ready.</Text>
+      </Alert>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Put a smaller surface inside a larger one.</Text>
+    </Row>
   </Col>
-</Card>
+  <Col>
+    <Card sm>
+      <Alert lg polite>
+        <Text>Your export is ready.</Text>
+      </Alert>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Make the inside rounder than the outside.</Text>
+    </Row>
+  </Col>
+</Grid2>
 ```
 
-**Don't:** nest two surfaces of the same size and shape and expect the corners to line up.
+VaneUI handles this for you where it builds the nesting itself: segments in a `SegmentedControl`, items in a menu, and an image that opens or closes a card made of parts.
 
-```tsx
-<Card>
-  <Card>
-    <Text>Version 2 changes the default size.</Text>
+## Let the size set the radius
+
+Corners grow with the size prop, so a large button and a small one look equally round. A radius you fix by hand breaks that balance, so change the size and let the corner follow.
+
+```tsx preview
+<Col>
+  <Row flexWrap>
+    <Button xs>xs</Button>
+    <Button>sm</Button>
+    <Button md>md</Button>
+    <Button lg>lg</Button>
+    <Button xl>xl</Button>
+  </Row>
+  <Grid3>
+    <Card sm>
+      <Text>sm card</Text>
+    </Card>
+    <Card>
+      <Text>md card</Text>
+    </Card>
+    <Card lg>
+      <Text>lg card</Text>
+    </Card>
+  </Grid3>
+</Col>
+```
+
+## Sharpen or soften the whole library at once
+
+You can make every component sharper or rounder with one setting, without adding a prop anywhere. Use it when your brand calls for crisper or friendlier corners. Pills stay pills, and sharp boxes stay square.
+
+```tsx preview
+<Grid3>
+  <Card style={{ '--br-scale': 0 } as React.CSSProperties}>
+    <Title>Square</Title>
+    <Input aria-label="Name in a square theme" placeholder="Name" />
+    <Button filled>Save</Button>
   </Card>
-</Card>
+  <Card>
+    <Title>Default</Title>
+    <Input aria-label="Name in the default theme" placeholder="Name" />
+    <Button filled>Save</Button>
+  </Card>
+  <Card style={{ '--br-scale': 2 } as React.CSSProperties}>
+    <Title>Rounder</Title>
+    <Input aria-label="Name in a rounder theme" placeholder="Name" />
+    <Button filled>Save</Button>
+  </Card>
+</Grid3>
 ```
 
-Do not nest Cards only to group content; use space, `divided` or a `Divider` (see [Spacing and layout](/docs/foundations/spacing-and-layout)). A Card inside an app frame Card, or a Card the reader picks from a list, is fine. When a surface does belong inside another one, like those Cards or an `Alert` in a Card, give it a size one step below the outer one, or a `rounded` shape inside a `squircle` parent, so the inner radius is smaller.
+## Shape tokens and code
 
-## How shape props and the corner scale interact
-
-The corner scale is 1 by default and multiplies every radius. At 0 corners are square, at 2 they are twice as round. `pill` and `sharp` ignore it, so a pill stays a pill and a sharp box stays square. A shape prop picks the kind of corner and the scale its amount, so `<Card rounded>` at a scale of 0.5 is a half-size arc. The variable and its examples are on the CSS variables page, under [Corner radius for the whole library](/docs/customization/css-variables#corner-radius-for-the-whole-library).
-
-## Changing the shape of the library
-
-Set the corner scale on `:root` to sharpen or soften every component, `--squircle-scale` to tighten the squircle (1.8 reads as round as `rounded`), and `themeDefaults` to change one component's default shape. See [CSS variables](/docs/customization/css-variables), [Theme defaults](/docs/customization/theme-defaults) and [Customizing styles](/docs/customization/customizing-styles). Related guidance: [Spacing and layout](/docs/foundations/spacing-and-layout), [Elevation](/docs/foundations/elevation) and [Principles](/docs/foundations/principles).
+The [Shape section of Design Tokens](/docs/foundations/design-tokens#shape) lists each component's default shape and the radius at each size, with the code to change them. See also [CSS variables](/docs/customization/css-variables#corner-radius-for-the-whole-library) and [theming with ThemeProvider](/docs/customization/using-theme-provider).
