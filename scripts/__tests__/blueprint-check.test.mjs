@@ -73,6 +73,9 @@ function change(swaps, options) {
   }, FIGURE), options);
 }
 const moved = (html, left, top) => html.replace(/left: \d+px; top: \d+px/, `left: ${left}px; top: ${top}px`);
+/** A caption for the eye in the lower right corner, from 280 down, and over it a label 22px tall that ends at `bottom` */
+const CORNER_CAPTION = ['class="sr-only"', 'style="position: absolute; right: 0; bottom: 0; width: 290px; height: 20px; overflow: hidden"'];
+const textDownTo = (bottom) => [TEXT, moved(TEXT, 320, bottom - 22)];
 
 test('a drawing with true sizes and readable labels passes', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
@@ -81,6 +84,7 @@ test('a drawing with true sizes and readable labels passes', async (t) => {
   const named = '<span data-blueprint-label="Our softer curve" style="left: 200px; top: 8px">Our softer curve</span>';
   assert.deepEqual(await audit(change([[GAP, named]])), []);
   assert.deepEqual(await audit(change([['class="sr-only"', 'style="position: absolute; left: 0; bottom: 0; font-size: 12px; width: 280px"']])), []);
+  assert.deepEqual(await audit(change([textDownTo(276), CORNER_CAPTION])), []);
   // a size in fractions of a pixel is fine where the drawing is small, and an icon in its own square
   assert.deepEqual(await audit(change([[HEIGHT, HEIGHT.replaceAll('32', '31.7')], ['Height 32px', 'Height 31.7px']], { css: '.vane-button { height: 31.7px; }' }), { width: 1024 }), []);
   assert.deepEqual(await audit(change([[TEXT, ICON], ['Text 14px', 'Icon 16px'], ['<path d="M462', '<path d="M188 226h64"/><path d="M462']])), []);
@@ -136,6 +140,8 @@ const WRONG = {
   'a text its box cuts off': ['>Save<', ' style="overflow: hidden">Save changes<', /the component is not whole: "Save changes" is cut off by its box|"Save changes" sticks out of the box around it/],
   'a text that runs out of its box': ['>Save<', '>Save all of them<', /the component is not whole: "Save all of them" sticks out of the box around it/],
   'a field too small for its text': ['>Save</span>', '><input class="vane-input" style="box-sizing: border-box; width: 32px" placeholder="Find a project"></span>', /the component is not whole: "Find a project" is cut off by its field/, [LINE, ''], [TEXT, '']],
+  'a label at the caption': [...textDownTo(277), /the label "Text" is 3px from the caption, closer than 4px/, CORNER_CAPTION],
+  'a label on the caption': [...textDownTo(282), /the label "Text" covers the caption/, CORNER_CAPTION],
   'a caption on the component': ['class="sr-only"', 'style="position: absolute; left: 150px; top: 100px; font-size: 12px; width: 280px"', /its caption covers the component/],
   'a drawing whose lines never come': [' data-drawn', '', /its lines are never drawn/],
   'a drawing in a plain box': [FIGURE, FIGURE.replace('<figure', '<div').replace('</figure>', '</div>'), /it is a <div>, not a <figure>/],
@@ -155,6 +161,21 @@ test('a corner circle may lie on hatching that runs around the whole part, or cl
   if (skipWithoutChromium(t, unavailable)) return;
   assert.deepEqual(await audit(change([hatched('M140 86h312v128h-312zM188 126h216v48h-216z')])), []);
   assert.deepEqual(await audit(change([hatched('M404 86h48v128h-48z')])), []);
+});
+
+test('a text fits its field when it has room between the paddings', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  // A field with 60px of padding, a border and room for this many letters
+  const field = (letters, html) => audit(pageOf(`<figure data-blueprint="input" data-drawn>
+    <div data-blueprint-subject inert style="transform: translate(140px, 86px) scale(2)">${html}</div>
+    <style>.vane-input { box-sizing: border-box; display: block; width: calc(${letters}ch + 64px); height: 32px; padding: 0 40px 0 20px; border: 2px solid; margin: 0; appearance: none; font: 14px/20px monospace; }</style>
+    <svg class="lines"><path d="M130 86v64"/></svg>
+    <div class="labels" aria-hidden="true">${label('Height', 32, 'left: 20px; top: 104px', 'data-measure="height" data-of=".vane-input"')}</div>
+    <figcaption class="sr-only">Input sm, drawn at 2 times its size. Height 32px.</figcaption></figure>`, { title: 'Input' }));
+  for (const html of ['<input class="vane-input" data-size="sm" placeholder="Lima">', '<input class="vane-input" data-size="sm" value="Lima">', '<select class="vane-input" data-size="sm"><option>Lima</option></select>']) {
+    assert.deepEqual(await field(5, html), [], html);
+    assert.deepEqual(await field(3, html), ['blueprint input: the component is not whole: "Lima" is cut off by its field'], html);
+  }
 });
 
 test('a drawing at the size of the component says so, and never "1 times"', async (t) => {

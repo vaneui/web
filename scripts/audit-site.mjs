@@ -14,9 +14,11 @@
  *   on any page) says a size the component in it does not measure or its example sets, has a line
  *   beside what it measures, has a label that is cut off, covered, too small, too faint or more than
  *   the sixth, lets focus or a screen reader into the component, or has no caption with the sizes
- *   (readBlueprints and blueprintIssues list the rules). Drawings are checked at 1024px too.
+ *   (readBlueprints and blueprintIssues list the rules). Drawings are checked at 1024px too, and
+ *   the landing's and the size ladder at 720px.
  * A page with a drawing is also opened once, in the first theme, as other readers get it: with
- * JavaScript off, printed (auditPrinted) and with 24px as the browser's font size (auditLargeText).
+ * JavaScript off, printed (auditPrinted) and with 24px as the browser's font size, the landing with
+ * 20px and 32px too (auditLargeText).
  * A sample of pages is opened in a browser that does not know the `scripting` media feature
  * (auditUnknownScripting) and with scripts that never load (auditLostScripts), and another sample is
  * watched for the drawings and components it downloads and does not show (auditDownloads).
@@ -253,11 +255,19 @@ export const PAGE_SAYS = {
 const MIN_LABEL_FONT = 12;
 /** Most labels a drawing shows */
 const MAX_LABELS = 6;
+/** Boxes closer than this, in px of the screen, read as one: a label at the caption, the card at the small map */
+const APART = 4;
 /** A drawing has this long to draw its lines after the page loaded, and to redraw after a change */
 const DRAW_TIMEOUT = 15_000;
 const REDRAW_TIMEOUT = 3_000;
 /** The narrowest screen that still shows the docs sidebar: drawings are checked there too, for they have little room */
 const SIDEBAR_WIDTH = 1024;
+/**
+ * Between a phone and a tablet the paper is as low as a phone's and as wide as a tablet's: the landing's
+ * card and the size ladder have the least room there for the small map and the caption in the corner
+ */
+const BETWEEN_WIDTH = 720;
+const BETWEEN_DRAWINGS = ['zoom', 'sizes'];
 
 /**
  * Runs in the page: every blueprint drawing (`<figure data-blueprint>`), as facts blueprintIssues
@@ -416,7 +426,9 @@ export function readBlueprints() {
       const style = getComputedStyle(el);
       if (el.matches('input:not([type=checkbox], [type=radio]), select')) {
         const value = el instanceof HTMLSelectElement ? el.selectedOptions[0]?.text ?? '' : el.value || el.placeholder;
-        if (widthOfText(value, style).width > el.clientWidth - px(style.paddingLeft) - px(style.paddingRight) + 1) cuts.add(`${short(value)} is cut off by its field`);
+        // Not from clientWidth: Chromium leaves the padding out of it for a text field, and not for a select
+        const sides = [style.borderLeftWidth, style.borderRightWidth, style.paddingLeft, style.paddingRight].reduce((sum, side) => sum + px(side), 0);
+        if (widthOfText(value, style).width > el.offsetWidth - sides + 1) cuts.add(`${short(value)} is cut off by its field`);
       } else if (el instanceof HTMLTextAreaElement) {
         if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) cuts.add(`${short(el.value)} is cut off by its field`);
       } else if (/hidden|clip/.test(style.overflowX) && el.textContent.trim() && el.scrollWidth > el.clientWidth + 1) cuts.add(`${short(el.textContent)} is cut off by its box`);
@@ -604,15 +616,16 @@ export function readBlueprints() {
     reading.exposed = !hiddenFromReaders(subject);
     reading.focusable = focusable;
     reading.cuts = component ? cutsOf(component, scale) : [];
-    // Lines of text the edge of the drawing cuts through. A letter is not as tall as its line
-    reading.halves = textLines(subject).filter(({ text, parent, rect }) => {
+    // Lines of text in view, and whether the edge of the drawing cuts through them. A letter is not as tall as its line
+    reading.texts = textLines(subject).flatMap(({ text, parent, rect }) => {
       const ink = widthOfText(text, getComputedStyle(parent));
       const baseline = (rect.top + rect.bottom + (ink.fontBoundingBoxAscent - ink.fontBoundingBoxDescent) * scale) / 2;
       const painted = { left: rect.left, right: rect.right, top: baseline - ink.actualBoundingBoxAscent * scale, bottom: baseline + ink.actualBoundingBoxDescent * scale };
       const { left, top, right, bottom } = reading.box;
       const seen = Math.min(painted.right, right) - Math.max(painted.left, left) > 1 && Math.min(painted.bottom, bottom) - Math.max(painted.top, top) > 1;
-      return seen && (painted.left < left - 1 || painted.right > right + 1 || painted.top < top - 1 || painted.bottom > bottom + 1);
-    }).map(({ text }) => text);
+      const cut = painted.left < left - 1 || painted.right > right + 1 || painted.top < top - 1 || painted.bottom > bottom + 1;
+      return seen ? [{ text, cut, inButton: Boolean(parent.closest('.vane-button')) }] : [];
+    });
     reading.sizes = [...new Set([...subject.querySelectorAll('[data-size]')].map((el) => el.getAttribute('data-size')))];
     reading.labels = [...figure.querySelectorAll('[data-blueprint-label]')].filter(shown).map((el) => {
       const [what, ofSelector, toSelector] = ['data-measure', 'data-of', 'data-to'].map((name) => el.getAttribute(name));
@@ -656,7 +669,10 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
   const issues = [];
   const say = (issue) => issues.push(`blueprint ${r.name}: ${issue}`);
   const within = (a, b, slack) => a.left >= b.left - slack && a.right <= b.right + slack && a.top >= b.top - slack && a.bottom <= b.bottom + slack;
-  const cover = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5;
+  /** The room between two boxes; less than 0 where one lies on the other */
+  const between = (a, b) => Math.max(b.left - a.right, a.left - b.right, b.top - a.bottom, a.top - b.bottom);
+  const cover = (a, b) => between(a, b) < -0.5;
+  const close = (a, b) => between(a, b) < APART - 0.1;
   const round = (n) => Math.round(n * 100) / 100;
   const still = r.name !== 'zoom';
 
@@ -678,6 +694,7 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
   if (r.name === 'sizes' && !large && width >= 375 && r.scale < 0.995) say(`the Buttons are drawn at ${round(r.scale)} times their size, smaller than they are`);
   for (const cut of r.cuts) say(`the component is not whole: ${cut}`);
   if (whole && r.map && cover(r.component.box, r.map)) say('its small map covers the component');
+  else if (whole && r.map && close(r.component.box, r.map)) say(`its small map is ${round(between(r.component.box, r.map))}px from the component, closer than ${APART}px`);
   if (whole && r.caption?.box && cover(r.component.box, r.caption.box)) say('its caption covers the component');
   if (!still && !(r.map && within(r.map, r.box, 1))) say('its small map does not show in the drawing');
 
@@ -706,6 +723,7 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
     if (!label.silent) say(`${id} is read out next to the caption, which has the same sizes (aria-hidden)`);
     if (r.map && cover(label.box, r.map)) say(`${id} covers the small map`);
     if (r.caption?.box && cover(label.box, r.caption.box)) say(`${id} covers the caption`);
+    else if (r.caption?.box && close(label.box, r.caption.box)) say(`${id} is ${round(between(label.box, r.caption.box))}px from the caption, closer than ${APART}px`);
   }
   const placed = [...r.labels, ...r.ticks];
   placed.forEach((a, i) => placed.slice(i + 1).forEach((b) => {
@@ -831,7 +849,9 @@ function stopIssues(reading, stop) {
     const words = reading.labels.filter((label) => label.value !== null).map((label) => label.word).toSorted();
     return words.join() === 'Gap,Title' ? [] : [`at ${stop} it shows ${words.join(', ') || 'no size'}, not Title and Gap`];
   }
-  return stop === 'Corner' ? reading.halves.map((text) => `at ${stop} its edge cuts through the text "${text.slice(0, 30)}"`) : [];
+  if (stop === 'Corner') return reading.texts.filter((line) => line.cut).map((line) => `at ${stop} its edge cuts through the text "${line.text.slice(0, 30)}"`);
+  // The buttons alone: a line of the card's text over them, whole or in part, is only in the way
+  return stop === 'Button' ? reading.texts.filter((line) => !line.inButton).map((line) => `at ${stop} a line of the text "${line.text.slice(0, 30)}" above the buttons is in view`) : [];
 }
 
 /** Whether a drawing shows the sizes the text of its page gives (PAGE_SAYS) */
@@ -855,7 +875,8 @@ async function claimIssues(page, reading) {
 /**
  * Checks the drawings of the open page at its current width: on a page that has none nothing, unless
  * one is `expected`. The landing's drawing is checked at each of its stops, which reduced motion
- * makes it jump to; its box keeps its height at all of them.
+ * makes it jump to; its box keeps its height at all of them. Its reading then has `shows`, the sizes
+ * its stops show together.
  * @param {import('playwright').Page} page
  * @param {{ expected?: string, width?: number, large?: boolean, drawTimeout?: number, redrawTimeout?: number }} [options]
  * @returns {Promise<{ readings: any[], issues: string[] }>}
@@ -876,6 +897,7 @@ export async function auditBlueprints(page, { expected, width = 0, large = false
   if (zoom) {
     const controls = page.locator('[data-blueprint-controls]');
     const scales = new Map();
+    zoom.shows = [];
     for (const stop of ZOOM_STOPS) {
       const button = controls.getByRole('button', { name: stop, exact: true });
       if ((await button.count()) !== 1) {
@@ -892,6 +914,7 @@ export async function auditBlueprints(page, { expected, width = 0, large = false
       const { box: { height }, scale } = reading;
       issues.push(...stopIssues(reading, stop).map((issue) => `blueprint zoom: ${issue}`));
       scales.set(stop, scale);
+      zoom.shows.push(...reading.labels.filter((label) => label.value !== null).map((label) => `"${label.word}" (${label.measure})`));
       if (Math.abs(height - zoom.box.height) > 1) issues.push(`blueprint zoom: the drawing is ${Math.round(height)}px tall at ${stop}, ${Math.round(zoom.box.height)}px before`);
     }
     // On a phone the whole card already fills the drawing: the last stop must still come clearly closer
@@ -961,34 +984,44 @@ export async function auditPrinted(page) {
   });
 }
 
-/** The text size of a reader who set their browser to a larger one: 24px in place of 16px */
-const LARGE_TEXT = 24;
+/**
+ * The text size of a reader who set their browser to a larger one, in place of 16px, and the screens the
+ * drawings are checked on with it. The labels of the landing's drawing stand beside the card, where the
+ * room runs out at some sizes only: a tablet with a slightly larger text, a laptop with twice the size.
+ */
+const LARGE_TEXTS = [{ text: 24, widths: [1280, 375] }];
+const ZOOM_LARGE_TEXTS = [...LARGE_TEXTS, { text: 20, widths: [768] }, { text: 32, widths: [1280] }];
 
 /**
- * Opens a page in a browser whose own font size is LARGE_TEXT, as a reader sets it in the browser's
- * settings (rem and em follow it, a zoom or a style on the page is not the same), and checks its
- * drawings there. The labels must be larger than at the usual size.
+ * Opens a page in a browser whose own font size is larger, as a reader sets it in the browser's settings
+ * (rem and em follow it, a zoom or a style on the page is not the same), and checks its drawings there.
+ * The labels must be larger than at the usual size, and the landing's drawing must still show each size
+ * somewhere: for want of room it may leave out a name, not a size.
  * @param {Map<number, any[]>} drawnByWidth the drawings at the usual text size, by the screen's width
  */
 export async function auditLargeText(browser, url, drawnByWidth, timeouts = {}) {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
   const session = await context.newCDPSession(page);
-  await session.send('Page.setFontSizes', { fontSizes: { standard: LARGE_TEXT } });
   const issues = [];
-  const widths = [...drawnByWidth.keys()].filter((width) => width === 1280 || width === 375);
-  for (const [i, width] of widths.entries()) {
-    await page.setViewportSize({ width, height: 900 });
-    if (i === 0) await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
-    else await page.waitForTimeout(150);
-    const { readings, issues: found } = await auditBlueprints(page, { width, large: true, ...timeouts });
-    issues.push(...found);
-    const smallest = (reading) => Math.min(...[...reading.labels, ...reading.ticks].map((label) => label.font));
-    for (const usual of drawnByWidth.get(width)) {
-      const [before, now] = [usual, readings.find((r) => r.name === usual.name)].map((r) => (r?.labels?.length ? smallest(r) : null));
-      if (before !== null && now !== null && now < before + 1) issues.push(`blueprint ${usual.name}: its labels stay at ${Math.round(now * 10) / 10}px`);
+  const smallest = (reading) => Math.min(...[...reading.labels, ...reading.ticks].map((label) => label.font));
+  const zooms = [...drawnByWidth.values()].flat().some((reading) => reading.name === 'zoom');
+  for (const { text, widths } of zooms ? ZOOM_LARGE_TEXTS : LARGE_TEXTS) {
+    await session.send('Page.setFontSizes', { fontSizes: { standard: text } });
+    for (const [i, width] of widths.filter((width) => drawnByWidth.has(width)).entries()) {
+      const say = (issue) => issues.push(`${width}px: with ${text}px text ${issue}`);
+      await page.setViewportSize({ width, height: 900 });
+      if (i === 0) await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
+      else await page.waitForTimeout(150);
+      const { readings, issues: found } = await auditBlueprints(page, { width, large: true, ...timeouts });
+      found.forEach(say);
+      for (const usual of drawnByWidth.get(width)) {
+        const large = readings.find((r) => r.name === usual.name);
+        const [before, now] = [usual, large].map((r) => (r?.labels?.length ? smallest(r) : null));
+        if (before !== null && now !== null && now < before + 1) say(`blueprint ${usual.name}: its labels stay at ${Math.round(now * 10) / 10}px`);
+        for (const size of new Set(usual.shows ?? [])) if (large?.shows && !large.shows.includes(size)) say(`blueprint ${usual.name}: it no longer shows the size ${size}`);
+      }
     }
-    issues.push(...issues.splice(0).map((issue) => (/^\d+px: /.test(issue) ? issue : `${width}px: with ${LARGE_TEXT}px text ${issue}`)));
   }
   await context.close();
   return issues;
@@ -1179,9 +1212,13 @@ async function auditTarget(browser, base, target, theme, widths, first) {
       await checkDrawings(width, i === 0 ? BLUEPRINTS.get(path) : undefined);
       if (first && i === 0 && drawnByWidth.size) issues.push(...(await auditPrinted(page)).map((issue) => `${width}px: ${issue}`));
     }
-    if (drawnByWidth.size && !drawnByWidth.has(SIDEBAR_WIDTH)) {
-      await resize(SIDEBAR_WIDTH);
-      await checkDrawings(SIDEBAR_WIDTH);
+    const drawings = new Set([...drawnByWidth.values()].flat().map((reading) => reading.name));
+    const extra = drawings.size ? [SIDEBAR_WIDTH] : [];
+    // Where things lie does not depend on the theme
+    if (first && BETWEEN_DRAWINGS.some((name) => drawings.has(name))) extra.push(BETWEEN_WIDTH);
+    for (const width of extra.filter((width) => !drawnByWidth.has(width))) {
+      await resize(width);
+      await checkDrawings(width);
     }
     // Late warnings (an unused preload) arrive a few seconds after the load event
     await page.waitForTimeout(Math.max(0, CONSOLE_SETTLE_MS - (Date.now() - loaded)));

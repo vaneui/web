@@ -1,12 +1,12 @@
 // The checks of the landing's zoom drawing in a real Chromium, on a small page served here:
-// zoomDrawing (scripts/interaction-audit.mjs) plays with it, and auditBlueprints
-// (scripts/audit-site.mjs) reads its labels at each stop. The page draws a card, moves its camera
+// zoomDrawing (scripts/interaction-audit.mjs) plays with it, and auditBlueprints and auditLargeText
+// (scripts/audit-site.mjs) read its labels at each stop. The page draws a card, moves its camera
 // from stop to stop and passes; then it breaks one rule at a time, and each is reported. Needs
 // Chromium (./chromium.mjs): skipped without one, except in CI.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { auditBlueprints } from '../audit-site.mjs';
+import { auditBlueprints, auditLargeText } from '../audit-site.mjs';
 import { ZOOM_STOPS, zoomDrawing } from '../interaction-audit.mjs';
 import { launchChromium, skipWithoutChromium } from './chromium.mjs';
 
@@ -24,21 +24,30 @@ function drive({ move, hold }, broken) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // The middle of the view on the card, its enlargement, and the sizes shown there: the word, the number,
   // what it measures, and where that starts and ends in the card, across (h) or down (v), beside or under it
-  const [padding, corner, line, height] = [
+  const [padding, corner, line, text, height] = [
     ['Padding', 24, 'padding-left', '.vane-card', '', 'h', 0, 24, 80],
     ['Corner', 12, 'radius', '.vane-card', '', 'circle', 0, 24, 0],
     ['Line height', 20, 'line-height', '.vane-text', '', 'v', 48, 68, 20],
+    ['Text', 14, 'font-size', '.vane-text', ''],
     ['Height', 32, 'height', '.vane-button', '', 'v', 84, 116, 20],
   ];
   const whole = [['Title', 18, 'font-size', '.vane-title', ''], ['Gap', 16, 'gap', '.vane-text', '.vane-button', 'v', 68, 84, 230]];
-  const small = innerWidth < 768;
-  const views = [
-    [120, 80, small ? 1.2 : 1.5, breaks('whole card') ? [padding] : whole],
-    [...(!small ? [0, 0] : breaks('cut text') ? [30, 20] : [20, -10]), 6, [corner]],
-    [12, 80, 5, [padding]],
-    [80, 60, 4, [line]],
-    breaks('views') ? [80, 60, 4, [line]] : [50, 100, small && breaks('far') ? 2 : 4, [height]],
-  ];
+  // The browser's text size, in place of 16px
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  let views;
+  const lay = () => {
+    const small = innerWidth < 768;
+    const said = breaks('drops') && rem > 16 ? [line] : [line, text];
+    views = [
+      [120, 80, small ? 1.2 : 1.5, breaks('whole card') ? [padding] : whole],
+      [...(!small ? [0, 0] : breaks('cut text') ? [30, 20] : [20, -10]), 6, [corner]],
+      [12, 80, 5, [padding]],
+      [80, 60, 4, said],
+      breaks('views') ? [80, 60, 4, said] : small && breaks('far') ? [50, 150, 2, [height]] : [50, breaks('text above') ? 85 : 110, 4, [height]],
+    ];
+  };
+  addEventListener('resize', lay);
+  lay();
   let at = 0;
   let camera = views[0];
   let playing = !reduced || breaks('reduced plays');
@@ -56,9 +65,11 @@ function drive({ move, hold }, broken) {
         : way ? `M${across(from)} ${down((from + to) / 2)}a${12 * scale} ${12 * scale} 0 1 0 ${24 * scale} 0a${12 * scale} ${12 * scale} 0 1 0 ${-24 * scale} 0` : '')).join(''));
     labels.replaceChildren(...sizes.map(([word, value, measure, of, to], i) => {
       const label = document.createElement('span');
-      Object.assign(label.dataset, { blueprintLabel: word, value: breaks('numbers') && at === 3 ? 21 : value, measure, of, ...(to && { to }) });
+      Object.assign(label.dataset, { blueprintLabel: word, value: breaks('numbers') && word === 'Line height' ? 21 : value, measure, of, ...(to && { to }) });
       label.textContent = `${word} ${label.dataset.value}`;
-      label.style.left = `${8 + i * 120}px`;
+      // Beside the drawing's edge a label that grows with the text goes past it
+      if (breaks('edge') && at === 1) label.style.right = `${4 - 2 * (rem - 16)}px`;
+      else label.style.left = `${8 + i * 7.5 * rem}px`;
       return label;
     }));
     figure.toggleAttribute('data-drawn', true);
@@ -131,8 +142,8 @@ const zoomPage = (broken) => `<!doctype html>
   [data-blueprint] { position: relative; overflow: hidden; margin: 0; width: 600px; max-width: 100%; height: 300px; }
   [data-blueprint-subject] { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
   .lines, .labels { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #155dfc; }
-  .labels span { position: absolute; top: 260px; padding: 2px 4px; background: #fff; color: #155dfc; font: 14px/18px sans-serif; }
-  [data-blueprint-map] { position: absolute; left: 8px; top: 8px; width: 60px; height: 40px; background: #ddd; ${broken.includes('map') ? 'display: none;' : ''} }
+  .labels span { position: absolute; bottom: 4px; padding: 2px 4px; background: #fff; color: #155dfc; font: .875rem/1.125rem sans-serif; white-space: nowrap; }
+  [data-blueprint-map] { position: absolute; left: ${broken.includes('map over') ? 100 : broken.includes('map near') ? 57 : 8}px; top: 8px; width: 60px; height: 40px; background: #ddd; ${broken.includes('map') ? 'display: none;' : ''} }
   .vane-card { box-sizing: border-box; width: 240px; height: 160px; padding: 24px; border-radius: 12px; background: #eee; }
   .vane-title { margin: 0; font: 18px/24px sans-serif; }
   .vane-text { margin: 0 0 16px; font: 14px/20px sans-serif; }
@@ -149,7 +160,7 @@ const zoomPage = (broken) => `<!doctype html>
 <svg class="lines" aria-hidden="true"><path d=""/></svg>
 <div data-blueprint-map aria-hidden="true"></div>
 <div class="labels" aria-hidden="true"></div>
-<figcaption class="sr-only">Card md. Title 18px, Gap 16px, Corner 12px, Padding 24px, Line height 20px, Height 32px.</figcaption>
+<figcaption class="sr-only">Card md. Title 18px, Gap 16px, Corner 12px, Padding 24px, Line height 20px, Text 14px, Height 32px.</figcaption>
 </figure>
 <div data-blueprint-controls>${['Pause', ...ZOOM_STOPS].map((name) => `<button type="button">${name}</button>`).join('')}<span role="status" class="sr-only"></span></div>
 </main><script>(${drive})(${JSON.stringify(TIMING)}, ${JSON.stringify(broken)})</script></body></html>`;
@@ -221,21 +232,28 @@ test('the landing must have the drawing, another page need not', async (t) => {
   assert.deepEqual(await zoomDrawing(browser, base, '/docs', TIMING), []);
 });
 
+const TIMEOUTS = { drawTimeout: 500, redrawTimeout: 500 };
+/** Opens the page at each width and reads its drawing at each stop, as the site audit does */
+async function readStops(broken, widths = [1280, 1024]) {
+  const context = await browser.newContext({ viewport: { width: widths[0], height: 900 }, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto(`${base}/zoom?${broken}`);
+  const issues = [];
+  const byWidth = new Map();
+  // the audit goes from width to width on one page, which leaves the drawing at its last stop
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    const { readings, issues: found } = await auditBlueprints(page, { expected: 'zoom', width, ...TIMEOUTS });
+    issues.push(...found);
+    byWidth.set(width, readings);
+  }
+  await context.close();
+  return { issues: [...new Set(issues)], byWidth };
+}
+
 test('the labels of the zoom drawing are read at each stop', { timeout: 60_000 }, async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
-  const audit = async (broken, widths = [1280, 1024]) => {
-    const context = await browser.newContext({ viewport: { width: widths[0], height: 900 }, reducedMotion: 'reduce' });
-    const page = await context.newPage();
-    await page.goto(`${base}/zoom?${broken}`);
-    const issues = [];
-    // the audit goes from width to width on one page, which leaves the drawing at its last stop
-    for (const width of widths) {
-      await page.setViewportSize({ width, height: 900 });
-      issues.push(...(await auditBlueprints(page, { expected: 'zoom', width, drawTimeout: 500, redrawTimeout: 500 })).issues);
-    }
-    await context.close();
-    return [...new Set(issues)];
-  };
+  const audit = async (...how) => (await readStops(...how)).issues;
   const [right, numbers, map, height, whole] = await Promise.all(['', 'numbers', 'map', 'height', 'whole card'].map((broken) => audit(broken)));
   assert.deepEqual(right, []);
   assert.deepEqual(numbers, [
@@ -250,4 +268,26 @@ test('the labels of the zoom drawing are read at each stop', { timeout: 60_000 }
   assert.deepEqual(phone, []);
   assert.deepEqual(cut, ['blueprint zoom: at Corner its edge cuts through the text "Pro plan"']);
   assert.deepEqual(far, ['blueprint zoom: at Button the card is only 1.67 times as large as at Whole card']);
+});
+
+test('at the whole card the small map stands clear of the card, and at the buttons no other text is in view', { timeout: 60_000 }, async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const [over, near, above] = await Promise.all(['map over', 'map near', 'text above'].map(async (broken) => (await readStops(broken, [1280])).issues));
+  assert.deepEqual(over, ['blueprint zoom: its small map covers the component (at Whole card)']);
+  assert.deepEqual(near, ['blueprint zoom: its small map is 3px from the component, closer than 4px (at Whole card)']);
+  // the whole line is in view, so no edge cuts it
+  assert.deepEqual(above, ['blueprint zoom: at Button a line of the text "For teams" above the buttons is in view']);
+});
+
+test('with a larger text the labels stay in the zoom drawing, and its stops still show each size', { timeout: 60_000 }, async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const [right, edge, drops] = await Promise.all(['', 'edge', 'drops'].map(async (broken) => {
+    const { issues, byWidth } = await readStops(broken, [1280, 768, 375]);
+    assert.deepEqual(issues, [], `the page breaking "${broken}" is wrong at the usual text size`);
+    return auditLargeText(browser, `${base}/zoom?${broken}`, byWidth, TIMEOUTS);
+  }));
+  const at = [[1280, 24], [375, 24], [768, 20], [1280, 32]].map(([width, text]) => `${width}px: with ${text}px text blueprint zoom:`);
+  assert.deepEqual(right, []);
+  assert.deepEqual(edge, at.map((where) => `${where} the label "Corner" runs out of the drawing (at Corner)`));
+  assert.deepEqual(drops, at.map((where) => `${where} it no longer shows the size "Text" (font-size)`));
 });
