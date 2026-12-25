@@ -123,14 +123,13 @@
 .bp-caption > [aria-hidden] { padding: 5px 10px; color: var(--lp-mark); }
 .bp-caption > [aria-hidden] + [aria-hidden] { border-left: 1px solid var(--lp-line); }
 
-/* The map of the landing's drawing: the card in small, and the part of it the camera sees */
+/* The map of the landing's drawing: the card in small, and the part of it the camera sees. zoom.ts sets
+   its width and padding, because it keeps the card clear of it */
 .bp-map {
   position: absolute;
   right: 0;
   bottom: 0;
   box-sizing: content-box;
-  width: 120px;
-  padding: 12px;
   border-top: 1px solid var(--lp-line);
   border-left: 1px solid var(--lp-line);
   background: var(--bp-paper);
@@ -140,7 +139,6 @@
 .bp-map * { vector-effect: non-scaling-stroke; stroke-width: 1; }
 .bp-map path { stroke-opacity: .6; }
 .bp-map rect { fill: var(--lp-mark); fill-opacity: .15; }
-@container bp-figure (width < 35rem) { .bp-map { width: 76px; padding: 8px; } }
 
 /* Without script nothing moves the camera */
 @media (scripting: none) { [data-blueprint-controls] { display: none; } }

@@ -114,7 +114,8 @@ export function ZoomDrawing() {
       <Figure ref={figure} name="zoom" className="bp-figure--zoom" width={[20, 17.5]} sheet={zoom && !moving ? zoom.stops[at].sheet : null}
               component={<ReportCard/>}>
         {zoom && (
-          <svg data-blueprint-map aria-hidden="true" className="bp-map" viewBox={`-5 -5 ${zoom.map.card.width + 10} ${zoom.map.card.height + 10}`}>
+          <svg data-blueprint-map aria-hidden="true" className="bp-map" viewBox={zoom.map.viewBox}
+               style={{ width: zoom.map.wide, padding: zoom.map.pad }}>
             <path d={zoom.map.d}/>
             <rect ref={view} rx="2"/>
           </svg>

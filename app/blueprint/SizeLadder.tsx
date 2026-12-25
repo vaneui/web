@@ -5,7 +5,7 @@ import { Button, Row } from '@vaneui/ui';
 import { boxOutline } from '../../lib/blueprint/geometry';
 import { Caption, Figure } from './Figure';
 import { boxesIn, readMarks, type Mark, type Reading } from './marks';
-import { dimension, line, onPaper, penOf, type Place, type Shape, type Sheet } from './sheet';
+import { dimension, familyOf, labelSize, line, onPaper, penOf, type Place, type Shape, type Sheet } from './sheet';
 import { useRedraw } from './useRedraw';
 
 const MARKS = ['xs', 'sm', 'md', 'lg', 'xl'].map((size): Mark => ({
@@ -25,8 +25,10 @@ function layOutLadder(figure: HTMLElement, subject: HTMLElement): Ladder {
   /** The ruler is as high as the tallest Button */
   const top = Math.max(...sizes.map(({ value }) => value));
 
-  // Left of the Buttons the ruler and its numbers, right of them the end of the base line, under them the labels
-  const [axis, long, over, under] = narrow ? [10, 6, 34, 12 + 2.5 * font] : [24, 9, 48, 12 + 1.5 * font];
+  // Left of the Buttons the ruler and its numbers, right of them the end of the base line, under them the
+  // labels, clear of the caption
+  const [axis, long, over, down] = narrow ? [10, 6, 34, 6] : [24, 9, 48, 12];
+  const under = down + labelSize({ shown: 'xl', value: top, stacked: narrow }, font, familyOf(figure)).height + 6;
   const [left, right] = [edge + over + axis, narrow ? 10 : 2 * edge];
   const floor = height - (figure.querySelector('figcaption')?.offsetHeight ?? 0);
   const scale = Math.floor(Math.min((width - left - right) / row.width, (floor - under) / (row.height + 2 * TICK)) * 100) / 100;
@@ -56,7 +58,7 @@ function layOutLadder(figure: HTMLElement, subject: HTMLElement): Ladder {
     at, sizes, font, shapes,
     labels: sizes.map(({ mark, value, part }) => {
       const button = onPaper(part, at);
-      return { word: mark.word, shown: mark.word, value, mark, x: button.x + button.width / 2, y: base + (narrow ? 6 : 12), stands: 'bottom', stacked: narrow };
+      return { word: mark.word, shown: mark.word, value, mark, x: button.x + button.width / 2, y: base + down, stands: 'bottom', stacked: narrow };
     }),
     ruler: (narrow ? [0, top] : [0, top / 2, top]).map(value => ({ value, x: ruler - long, y: heightOf(value) })),
   };

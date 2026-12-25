@@ -14,9 +14,12 @@ export interface Zoom {
   /** Size of the drawing */
   width: number;
   height: number;
-  /** The card, its texts and its buttons as lines, in the card's own pixels */
-  map: { card: Box; d: string };
+  /** The card, its texts and its buttons as lines, in the card's own pixels; `wide` and `pad` are the map's, in px of the drawing */
+  map: { card: Box; d: string; viewBox: string; wide: number; pad: number };
 }
+
+/** Least room between the card and its map */
+const CLEAR = 12;
 
 /** Where the card lies on the paper while the camera looks at a point of it: that point is in the middle */
 export const placeOf = ({ x, y, scale }: Camera, { width, height }: { width: number; height: number }): Place =>
@@ -83,21 +86,36 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
     return half + breaks.reduce((best, top) => (Math.abs(top - y + half) < Math.abs(best - y + half) ? top : best));
   };
 
+  /** How wide a size's label is */
+  const wideOf = ({ mark, value }: Reading, stacked = false) => labelSize({ shown: mark.word, value, stacked }, font, family).width;
+
+  // The map in the lower right corner: the card with 5 of its pixels around it, the padding and a line
+  const map = narrow ? { wide: 76, pad: 8 } : { wide: 120, pad: 12 };
+  const around = { width: card.width + 10, height: card.height + 10 };
+  const [mapLeft, mapTop] = [width - map.wide - 2 * map.pad - 1, height - map.wide * around.height / around.width - 2 * map.pad - 1];
+
+  // The whole card leaves room for the labels beside it. Where it would come near the map, it stands higher
+  const cardRoom = width - (narrow ? 0 : 2 * (pen.gutter + Math.max(...sizes[0].map(size => wideOf(size))) + edge));
+  const cardScale = Math.min(fit(card.width + (narrow ? 40 : 180), card.height + 90, 2.1), cardRoom / card.width);
+  const [cardRight, cardLow] = [(width + card.width * cardScale) / 2, (height + card.height * cardScale) / 2];
+  const lift = cardRight + CLEAR > mapLeft ? Math.max(0, cardLow + CLEAR - mapTop) : 0;
+
   // The corner is as close as its whole circle fits, with its label over it and the title still out of sight
   const [r, letters] = [plainRadius(corner, card), inkTop(titleEl, title)];
   const cornerScale = Math.min((width - 2 * edge) / (2 * r), (height - 44) / (letters - card.y), 16);
-  // How close the camera comes to the text and the buttons, and the room beside them for their height.
-  // A phone shows one button, as close as it fits
-  const [textRoom, buttonRoom, beyond] = (narrow ? [4.8, 5.2, 1.5] : [12, 13.5, 4.3]).map(ems => ems * font);
-  const textScale = narrow ? 3.4 : fit(190, 66, 7);
+  // How close the camera comes to the text, and the room beside it for its line height
+  const [textRoom, textScale] = narrow ? [4.8 * font, 3.4] : [12 * font, fit(190, 66, 7)];
+  // The buttons with the label of their height beside them, as close as they fit in a view that is 2.44
+  // times as high as they are; a phone shows one button. It starts right under the text, so they stand alone
   const [first, buttonsWide] = narrow ? [edit.x, edit.width] : [send.x, edit.x + edit.width - send.x];
-  const buttonScale = Math.min((width - buttonRoom - beyond) / buttonsWide, height / 78, 6.5);
+  const buttonLabel = (narrow ? 12 : 22) + pen.reach + wideOf(sizes[4][0], narrow);
+  const buttonScale = Math.min((width - buttonLabel - (narrow ? 18 : 40)) / buttonsWide, height / (2.44 * send.height), 6.5);
   const cameras: Camera[] = [
-    { x: card.x + card.width / 2, y: card.y + card.height / 2, scale: fit(card.width + (narrow ? 40 : 180), card.height + 90, 2.1) },
-    { x: card.x + (narrow ? r : 20), y: Math.min(card.y + 11, letters - height / 2 / cornerScale), scale: cornerScale },
+    { x: card.x + card.width / 2, y: card.y + card.height / 2 + lift / cardScale, scale: cardScale },
+    { x: card.x + (narrow ? r : Math.min(20, (width / 2 - edge) / cornerScale)), y: Math.min(card.y + 11, letters - height / 2 / cornerScale), scale: cornerScale },
     { x: card.x + (narrow ? 30 : 44), y: card.y + (narrow ? 24 : 30), scale: fit(narrow ? 70 : 100, narrow ? 58 : 68, 9) },
     { x: middleFrom(text.x, textRoom, textScale), y: middleAt(text.y + firstOfText.height, textScale), scale: textScale },
-    { x: middleFrom(first, narrow ? beyond : buttonRoom, buttonScale), y: middleAt(send.y + send.height / 2, buttonScale), scale: buttonScale },
+    { x: first + (buttonsWide + (narrow ? 1 : -1) * buttonLabel / buttonScale) / 2, y: text.y + text.height + height / 2 / buttonScale, scale: buttonScale },
   ];
 
   const stops = cameras.map((camera, i): Stop => {
@@ -147,9 +165,13 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
         shapes.push(line(curve, surface.y, curve, above));
         const name = (word: string, ...place: [x: number, y: number, stands: Label['stands']]) => put({ word, shown: word }, ...place);
         name('Our softer curve', curve, above, narrow ? 'middle' : 'right');
-        // On a phone in the circle, clear of the map
-        if (narrow) name('Plain round corner', cx - drawn / 6, cy + drawn / 2, 'middle');
-        else name('Plain round corner', cx + drawn + 14, cy, 'right');
+        // Where it has no room beside the circle, as on a phone, in it and clear of the map
+        const plain = labelSize({ shown: 'Plain round corner' }, font, family);
+        if (narrow || cx + drawn + 14 + plain.width > width - edge) {
+          name('Plain round corner', cx - drawn / 6, Math.min(cy + drawn / 2, height - plain.height), 'middle');
+        } else {
+          name('Plain round corner', cx + drawn + 14, cy, 'right');
+        }
         break;
       }
       case 'Padding': {
@@ -183,14 +205,15 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
         const [, padding, between] = sizes[i];
         const pad = onPaper(padding.region, at);
         const under = a.y + a.height + 20;
-        // On a phone the height stands on the right, and the padding below: the text is right above the button
+        // On a phone the height stands on the right. The padding stands below where a drawing has little room above
         const [side, beside, out] = narrow ? [z.x + z.width, z.x + z.width + 12, 1] : [a.x, a.x - 22, -1];
-        const [end, by] = narrow ? [z.y + z.height, under] : [z.y, z.y - 20];
+        const below = narrow || z.y < 4 * font;
+        const [end, by] = below ? [z.y + z.height, under] : [z.y, z.y - 20];
         shapes.push(zone(pad, outline(buttons[1].box, buttons[1].corner)), ...buttons.map(({ box, corner }): Shape => ({ look: 'edge', d: outline(box, corner) })),
           extensions(a.y, a.y + a.height, side, beside, false), dimension(a.y, a.y + a.height, beside, false, tick),
           extensions(pad.x, pad.x + pad.width, end, by, true), dimension(pad.x, pad.x + pad.width, by, true, tick));
         label(0, beside + out * pen.reach, a.y + a.height / 2, narrow ? 'right' : 'left', narrow);
-        label(1, pad.x + pad.width / 2, by + out * pen.reach, narrow ? 'bottom' : 'top');
+        label(1, pad.x + pad.width / 2, by + (below ? 1 : -1) * pen.reach, below ? 'bottom' : 'top');
         if (!between) break;
         const gap = onPaper(between.region, at);
         shapes.push(zone(gap), extensions(gap.x, gap.x + gap.width, gap.y + gap.height, under, true), dimension(gap.x, gap.x + gap.width, under, true, tick));
@@ -206,7 +229,8 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
   return {
     stops, width, height,
     map: {
-      card,
+      card, ...map,
+      viewBox: `-5 -5 ${around.width} ${around.height}`,
       d: [boxOutline(card, corner), ...buttons.map(({ box, corner }) => boxOutline(box, corner)), across(title), across(firstOfText), across(secondOfText, 0.35)].join(''),
     },
   };
