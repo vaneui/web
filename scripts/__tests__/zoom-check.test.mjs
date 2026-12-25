@@ -12,6 +12,15 @@ import { launchChromium, skipWithoutChromium } from './chromium.mjs';
 
 /** How long the sample moves and holds: shorter than the site's, so the tests are quick */
 const TIMING = { move: 300, hold: 500 };
+/**
+ * The same with a longer move, for the pages that go wrong at a Pause in the middle of one. The audit
+ * reads the camera there about 200ms and 0.3 of the move after it set off: 10ms before the end of the
+ * quick move, so on a busy machine the camera had arrived and nothing was seen. Here half of the move
+ * is left.
+ */
+const LONG_MOVE = { ...TIMING, move: 1000 };
+/** The timing of the page that breaks these rules */
+const timingOf = (broken) => (broken.some((rule) => ['pause travels', 'pause elsewhere'].includes(rule)) ? LONG_MOVE : TIMING);
 
 /**
  * Runs in the sample page: a camera on a card of 240 by 160, as a component would drive it. `broken`
@@ -168,7 +177,7 @@ const zoomPage = (broken) => `<!doctype html>
 <figcaption class="sr-only">Card md. Title 18px, Gap 16px, Corner 12px, Padding 24px, Line height 20px, Text 14px, Height 32px.</figcaption>
 </figure>
 <div data-blueprint-controls>${['Pause', ...ZOOM_STOPS].map((name) => `<button type="button">${name}</button>`).join('')}<span role="status" class="sr-only"></span></div>
-</main><script>(${drive})(${JSON.stringify(TIMING)}, ${JSON.stringify(broken)})</script></body></html>`;
+</main><script>(${drive})(${JSON.stringify(timingOf(broken))}, ${JSON.stringify(broken)})</script></body></html>`;
 
 let browser;
 let server;
@@ -222,7 +231,7 @@ test('each way the zoom drawing misbehaves is reported, and nothing else', { tim
   await Promise.all(Array.from({ length: 8 }, async () => {
     for (let next = rules.shift(); next; next = rules.shift()) {
       const [rule, expected] = next;
-      const issues = await zoomDrawing(browser, base, `/zoom?${rule}`, TIMING);
+      const issues = await zoomDrawing(browser, base, `/zoom?${rule}`, timingOf([rule]));
       await t.test(rule, () => {
         assert.ok(issues.length > 0, 'nothing was reported');
         for (const issue of issues) assert.match(issue, expected);
