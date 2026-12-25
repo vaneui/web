@@ -1,4 +1,5 @@
-// Chromium for the browser tests in this folder (keyboard-walk.test.mjs, sidebar-check.test.mjs):
+// Chromium for the browser tests in this folder (keyboard-walk.test.mjs, sidebar-check.test.mjs,
+// code-check.test.mjs):
 // Playwright's Chromium (`npx playwright install chromium`), or CHROMIUM_PATH pointing at another
 // Chromium binary. Not a test file itself: `npm test` runs `*.test.mjs` only.
 //
