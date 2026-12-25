@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import {
   Modal, ModalBody, ModalFooter, ModalCloseButton, Row, Col, Input, Kbd, Text, NavLink, Mark, Spinner,
 } from '@vaneui/ui';
-import { CornerDownLeft, FileText, Hash, Search } from 'react-feather';
+import { CornerDownLeft, FileText, Hash, Search } from 'lucide-react';
 import '../../landing/landing.css';
 import { Eyebrow } from '../../landing/frame';
 import {

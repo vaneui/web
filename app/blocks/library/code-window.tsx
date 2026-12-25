@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { MouseEvent, ReactNode } from "react";
 import { Badge, Card, Col, Divider, IconButton, Row, SegmentedControl, SegmentedControlItem, Text, type CardProps } from "@vaneui/ui";
+import { Check, Copy } from "lucide-react";
 
 // Token colors for the code sample, from the theme's text colors
 const Kw = ({ children }: { children: ReactNode }) => <Text tag="span" accent fontMono inheritSize>{children}</Text>;
@@ -60,22 +61,6 @@ const samples = {
 
 type Language = keyof typeof samples;
 
-function CopyIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h8" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
-  );
-}
-
 /** A code sample with a language switch and a copy button, dark in both color modes */
 export function CodeWindow(props: CardProps) {
   const [language, setLanguage] = useState<Language>("node");
@@ -98,7 +83,7 @@ export function CodeWindow(props: CardProps) {
           {(Object.keys(samples) as Language[]).map((l) => <SegmentedControlItem key={l} value={l}>{samples[l].label}</SegmentedControlItem>)}
         </SegmentedControl>
         <IconButton ghost secondary aria-label={copied ? "Copied" : "Copy code"} onClick={copy}>
-          {copied ? <CheckIcon /> : <CopyIcon />}
+          {copied ? <Check size={16} /> : <Copy size={16} />}
         </IconButton>
       </Row>
       {/* A long line scrolls inside the window; the tab stop lets a keyboard scroll it */}

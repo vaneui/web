@@ -1,20 +1,11 @@
-import type { ReactNode } from "react";
 import { Avatar, AvatarGroup, Badge, Button, Card, Col, Container, Grid3, Grid4, PageTitle, Row, Section, SegmentedControl,
   SegmentedControlItem, Skeleton, Text, Title } from "@vaneui/ui";
+import { Plus } from "lucide-react";
+import { face } from "./_shared";
 
 // One accent hue for the charts: the library's accent fill, or your --seed-accent.
 const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
 const tint = (pct: number) => `color-mix(in oklab, ${ACCENT} ${pct}%, transparent)`;
-const face = (file: string) => `/images/avatars/${file}.svg`;
-
-function Svg({ size = 16, children }: { size?: number; children: ReactNode }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {children}
-    </svg>
-  );
-}
-const PlusIcon = () => <Svg size={14}><path d="M12 5v14M5 12h14" /></Svg>;
 
 const kpis = [
   { label: "Monthly recurring revenue", value: "$104,200", delta: "+6.3%" },
@@ -24,11 +15,11 @@ const kpis = [
 ];
 
 const reports = [
-  { name: "MRR movement", text: "New, expansion, contraction and churn, month by month.", every: "Daily", team: ["ana-diaz", "kenji-sato"],
+  { name: "MRR movement", text: "New, expansion, contraction and churn, month by month.", every: "Daily", team: ["Ana Diaz", "Kenji Sato"],
     bars: [38, 44, 41, 52, 58, 55, 64, 70] },
-  { name: "Cohort retention", text: "Revenue kept by signup month, for the last year.", every: "Weekly", team: ["sofia-rossi", "ana-diaz", "mei-chen"],
+  { name: "Cohort retention", text: "Revenue kept by signup month, for the last year.", every: "Weekly", team: ["Sofia Rossi", "Ana Diaz", "Mei Chen"],
     bars: [70, 62, 57, 54, 51, 49, 48, 47] },
-  { name: "Board pack", text: "MRR, NRR and top movers, sent on the first weekday.", every: "Monthly", team: ["kenji-sato", "omar-haddad"],
+  { name: "Board pack", text: "MRR, NRR and top movers, sent on the first weekday.", every: "Monthly", team: ["Kenji Sato", "Omar Haddad"],
     bars: [30, 34, 40, 38, 46, 50, 57, 62] },
 ];
 
@@ -61,7 +52,7 @@ export function ProjectsLoading({ loading = true }: { loading?: boolean }) {
                 <SegmentedControlItem value="all">All</SegmentedControlItem>
                 <SegmentedControlItem value="mine">Mine</SegmentedControlItem>
               </SegmentedControl>
-              <Button filled><PlusIcon /> New report</Button>
+              <Button filled><Plus size={14} /> New report</Button>
             </Row>
           </Row>
 
@@ -88,7 +79,7 @@ export function ProjectsLoading({ loading = true }: { loading?: boolean }) {
                 {loading ? <Skeleton className="h-28" /> : <Bars values={r.bars} />}
                 <Row justifyBetween>
                   <AvatarGroup sm aria-label="Shared with">
-                    {r.team.map((f) => <Avatar key={f} src={face(f)} name={f.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ")} />)}
+                    {r.team.map((name) => <Avatar key={name} src={face(name)} name={name} />)}
                   </AvatarGroup>
                   <Text sm secondary>Updated 12 min ago</Text>
                 </Row>

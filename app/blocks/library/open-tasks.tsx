@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { Avatar, Badge, Button, Card, Checkbox, Col, Label, Progress, Row, Text, Title, type CardProps } from "@vaneui/ui";
-import { PlusIcon, face } from "./_shared";
+import { Plus } from "lucide-react";
+import { face } from "./_shared";
 
-type Task = { id: string; account: string; reason: string; tone: "danger" | "warning" | "info"; due: string; owner: [string, string]; done?: boolean };
+type Task = { id: string; account: string; reason: string; tone: "danger" | "warning" | "info"; due: string; owner: string; done?: boolean };
 
 const initial: Task[] = [
-  { id: "t1", account: "Orbital Freight", reason: "Payment failed twice", tone: "danger", due: "Today", owner: ["Sofia Rossi", "sofia-rossi"] },
-  { id: "t2", account: "Kettle & Co", reason: "Seats down 30%", tone: "warning", due: "Tomorrow", owner: ["Omar Haddad", "omar-haddad"] },
-  { id: "t3", account: "Halcyon Labs", reason: "Renewal in 12 days", tone: "info", due: "Thu", owner: ["Sofia Rossi", "sofia-rossi"] },
-  { id: "t4", account: "Lumen Studio", reason: "Asked about Scale", tone: "info", due: "Fri", owner: ["Lee Park", "lee-park"], done: true },
-  { id: "t5", account: "Tidewell", reason: "No logins in 21 days", tone: "warning", due: "Fri", owner: ["Omar Haddad", "omar-haddad"], done: true },
+  { id: "t1", account: "Orbital Freight", reason: "Payment failed twice", tone: "danger", due: "Today", owner: "Sofia Rossi" },
+  { id: "t2", account: "Kettle & Co", reason: "Seats down 30%", tone: "warning", due: "Tomorrow", owner: "Omar Haddad" },
+  { id: "t3", account: "Halcyon Labs", reason: "Renewal in 12 days", tone: "info", due: "Thu", owner: "Sofia Rossi" },
+  { id: "t4", account: "Lumen Studio", reason: "Asked about Scale", tone: "info", due: "Fri", owner: "Lee Park", done: true },
+  { id: "t5", account: "Tidewell", reason: "No logins in 21 days", tone: "warning", due: "Fri", owner: "Omar Haddad", done: true },
 ];
 
 /** This week's accounts to call as a checklist: account, why, due day and owner, with a count that follows the checks */
@@ -25,7 +26,7 @@ export function OpenTasks(props: CardProps) {
           <Title tag="h2">Accounts to call this week</Title>
           <Text sm secondary aria-live="polite" tabularNums>{done} of {tasks.length} done</Text>
         </Col>
-        <Button secondary><PlusIcon /> Add</Button>
+        <Button secondary><Plus size={14} /> Add</Button>
       </Row>
       <Progress xs success value={(done / tasks.length) * 100} aria-label="Calls done this week" />
 
@@ -43,7 +44,7 @@ export function OpenTasks(props: CardProps) {
             </Label>
             <Row xs noShrink>
               <Text xs secondary={t.due !== "Today" || t.done} danger={t.due === "Today" && !t.done}>{t.due}</Text>
-              <Avatar xs src={face(t.owner[1])} name={t.owner[0]} />
+              <Avatar xs src={face(t.owner)} name={t.owner} />
             </Row>
           </Row>
         ))}

@@ -1,4 +1,5 @@
 import { Avatar, Button, Checkbox, Col, Divider, Field, Img, Label, Link, Row, Section, Text, Title } from "@vaneui/ui";
+import { Star } from "lucide-react";
 
 // One accent hue: the library's accent fill, or your --seed-accent.
 const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
@@ -34,11 +35,7 @@ function GithubIcon() {
 function Stars() {
   return (
     <Row xs noGap aria-label="5 out of 5 stars" role="img">
-      {[0, 1, 2, 3, 4].map((i) => (
-        <svg key={i} width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" style={{ fill: ACCENT }} />
-        </svg>
-      ))}
+      {[0, 1, 2, 3, 4].map((i) => <Star key={i} size={16} fill={ACCENT} strokeWidth={0} />)}
     </Row>
   );
 }

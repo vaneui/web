@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import { Row, Button, Menu, MenuItem, Text } from '@vaneui/ui';
-import { AlertCircle, Check, ChevronDown, Copy, Edit2, GitHub, ExternalLink, MessageSquare } from 'react-feather';
+import { Check, ChevronDown, CircleExclamationPoint, Copy, ExternalLink, MessageSquare, Pencil } from 'lucide-react';
+import { GitHubMark } from '../landing/frame';
 import { DocPageFrontmatter } from './types';
 import { docsMarkdownPath, docsMarkdownUrl } from '../../lib/docs/markdownUrls';
 import { componentSourceUrl } from '../../lib/docs/sourceUrl';
@@ -71,7 +72,7 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
 
   function copyIcon(status: CopyStatus) {
     if (status === 'copied') return <Check className="size-3.5 text-success" aria-hidden="true" />;
-    if (status === 'error') return <AlertCircle className="size-3.5" aria-hidden="true" />;
+    if (status === 'error') return <CircleExclamationPoint className="size-3.5" aria-hidden="true" />;
     return <Copy className="size-3.5" aria-hidden="true" />;
   }
 
@@ -121,7 +122,7 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
             rel="noopener noreferrer"
             aria-label="View source on GitHub"
           >
-            <GitHub className="size-3.5" aria-hidden="true" />
+            <GitHubMark className="size-3.5" />
             Source
             <ExternalLink className="size-3 opacity-60" aria-hidden="true" />
           </Button>
@@ -137,7 +138,7 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
           rel="noopener noreferrer"
           aria-label="Edit this page on GitHub"
         >
-          <Edit2 className="size-3.5" aria-hidden="true" />
+          <Pencil className="size-3.5" aria-hidden="true" />
           Edit this page
           <ExternalLink className="size-3 opacity-60" aria-hidden="true" />
         </Button>

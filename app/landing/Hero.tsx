@@ -5,7 +5,7 @@ import Link from 'next/link';
 import {
   PageTitle, Text, Row, Col, Stack, Button, Badge, Title, Card, Chip, Divider, ThemeProvider, Img, Label, Switch,
 } from '@vaneui/ui';
-import { ArrowRight } from 'react-feather';
+import { ArrowRight } from 'lucide-react';
 import { CodeBlock } from '../components/CodeBlock';
 import { ANNOUNCEMENT, CARD_CODE, INSTALL, PRODUCT, dog } from './content';
 import { Reveal } from './Reveal';

@@ -1,6 +1,7 @@
 import { Fragment, useState } from "react";
 import { Badge, Button, Card, Col, Container, Row, Section, SectionTitle, SegmentedControl, SegmentedControlItem, Table, Tbody,
   Td, Text, Th, Thead, Title, Tr } from "@vaneui/ui";
+import { Check, Minus } from "lucide-react";
 
 type Billing = "monthly" | "yearly";
 
@@ -50,16 +51,12 @@ function Mark({ value }: { value: boolean | string }) {
   if (typeof value === "string") return <Text sm>{value}</Text>;
   return value ? (
     <Text tag="span" accent inheritSize>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="m5 12 5 5 9-10" />
-      </svg>
+      <Check size={18} />
       <Text tag="span" srOnly>Included</Text>
     </Text>
   ) : (
     <Text tag="span" tertiary inheritSize>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-        <path d="M7 12h10" />
-      </svg>
+      <Minus size={18} />
       <Text tag="span" srOnly>Not included</Text>
     </Text>
   );

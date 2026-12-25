@@ -552,14 +552,14 @@ Display images with VaneUI styling using the [Img](/docs/layout-components/img) 
 
 ## Icons
 
-Wrap any SVG with the [Icon](/docs/basic-components/icon) component to inherit the parent's font color and scale with the size system. The icons in these examples (`Star`, `AlertCircle`, `Heart`, `Check`) are SVG components from the `react-feather` package:
+Wrap any SVG with the [Icon](/docs/basic-components/icon) component to inherit the parent's font color and scale with the size system. The icons in these examples (`Star`, `CircleExclamationPoint`, `Heart`, `Check`) are SVG components from the `lucide-react` package. Where VaneUI has a component of the same name, use the icon by its suffixed name: `MenuIcon` next to `Menu`, `LinkIcon` next to `Link`.
 
 ```tsx demo
 <Row>
   <Icon sm><Star /></Icon>
   <Icon><Star /></Icon>
   <Icon lg success><Star /></Icon>
-  <Text danger><Icon><AlertCircle /></Icon> Inline with text</Text>
+  <Text danger><Icon><CircleExclamationPoint /></Icon> Inline with text</Text>
 </Row>
 ```
 
@@ -571,7 +571,7 @@ By default `Icon` renders as a bare glyph that inherits color from its parent. A
 <Row>
   <Icon padding pill primary filled><Heart /></Icon>
   <Icon padding pill success border><Check /></Icon>
-  <Icon padding danger filled insetRing><AlertCircle /></Icon>
+  <Icon padding danger filled insetRing><CircleExclamationPoint /></Icon>
 </Row>
 ```
 
@@ -3292,7 +3292,7 @@ The two buttons below look the same. The difference is what a screen reader says
   <Col>
     <Card>
       <Row>
-        <IconButton aria-label="Delete invoice"><Trash2 /></IconButton>
+        <IconButton aria-label="Delete invoice"><Trash /></IconButton>
         <Text sm secondary>Read aloud: &quot;Delete invoice, button&quot;</Text>
       </Row>
     </Card>
@@ -3304,7 +3304,7 @@ The two buttons below look the same. The difference is what a screen reader says
   <Col>
     <Card>
       <Row>
-        <IconButton aria-label="Button"><Trash2 /></IconButton>
+        <IconButton aria-label="Button"><Trash /></IconButton>
         <Text sm secondary>Read aloud: &quot;Button, button&quot;</Text>
       </Row>
     </Card>
@@ -4568,7 +4568,7 @@ Drop an icon directly inside the button. `gap` is on by default, so spacing is a
 <Row flexWrap>
   <Button><Download/> Download</Button>
   <Button success filled><Check/> Saved</Button>
-  <Button danger><Trash2/> Delete</Button>
+  <Button danger><Trash/> Delete</Button>
   <Button secondary>Next <ArrowRight/></Button>
 </Row>
 ```
@@ -4814,7 +4814,7 @@ Drop an icon directly inside the `IconButton`. Each `appearance` prop maps to a 
   <IconButton aria-label="Favorite"><Star /></IconButton>
   <IconButton secondary aria-label="Like"><Heart /></IconButton>
   <IconButton success aria-label="Confirm"><Check /></IconButton>
-  <IconButton danger aria-label="Delete"><Trash2 /></IconButton>
+  <IconButton danger aria-label="Delete"><Trash /></IconButton>
   <IconButton warning aria-label="Notifications"><Bell /></IconButton>
   <IconButton info aria-label="Show info"><Info /></IconButton>
 </Row>
@@ -4867,7 +4867,7 @@ IconButton renders as `outline` (default) or `filled`.
     <IconButton aria-label="Favorite"><Star /></IconButton>
     <IconButton secondary aria-label="Like"><Heart /></IconButton>
     <IconButton success aria-label="Confirm"><Check /></IconButton>
-    <IconButton danger aria-label="Delete"><Trash2 /></IconButton>
+    <IconButton danger aria-label="Delete"><Trash /></IconButton>
     <IconButton warning aria-label="Notifications"><Bell /></IconButton>
     <IconButton info aria-label="Show info"><Info /></IconButton>
   </Row>
@@ -4875,7 +4875,7 @@ IconButton renders as `outline` (default) or `filled`.
     <IconButton filled aria-label="Favorite"><Star /></IconButton>
     <IconButton filled secondary aria-label="Like"><Heart /></IconButton>
     <IconButton filled success aria-label="Confirm"><Check /></IconButton>
-    <IconButton filled danger aria-label="Delete"><Trash2 /></IconButton>
+    <IconButton filled danger aria-label="Delete"><Trash /></IconButton>
     <IconButton filled warning aria-label="Notifications"><Bell /></IconButton>
     <IconButton filled info aria-label="Show info"><Info /></IconButton>
   </Row>
@@ -4920,7 +4920,7 @@ Pass `href` to render the IconButton as an `<a>` for navigation. Use `disabled` 
     <ExternalLink />
   </IconButton>
   <IconButton disabled aria-label="Favorite"><Star /></IconButton>
-  <IconButton filled danger disabled aria-label="Delete"><Trash2 /></IconButton>
+  <IconButton filled danger disabled aria-label="Delete"><Trash /></IconButton>
 </Row>
 ```
 
@@ -4931,7 +4931,7 @@ Use the `tag` prop to render the IconButton as a Next.js `Link` for client-side 
 ```tsx
 import Link from 'next/link';
 import { IconButton } from '@vaneui/ui';
-import { Settings } from 'react-feather';
+import { Settings } from 'lucide-react';
 
 <IconButton href="/settings" tag={Link} aria-label="Settings"><Settings /></IconButton>
 ```
@@ -4943,7 +4943,7 @@ Set `loading` to replace the icon with a spinner and auto-disable the button.
 ```tsx demo
 <Row flexWrap>
   <IconButton loading aria-label="Refreshing"><RefreshCw /></IconButton>
-  <IconButton loading filled danger aria-label="Deleting"><Trash2 /></IconButton>
+  <IconButton loading filled danger aria-label="Deleting"><Trash /></IconButton>
   <IconButton loading lg aria-label="Saving"><Star /></IconButton>
 </Row>
 ```
@@ -4980,7 +4980,7 @@ An icon-only button has no visible text, so assistive technology has nothing to 
 <Row flexWrap>
   <IconButton aria-label="Add to favorites"><Star /></IconButton>
   <IconButton secondary aria-label="Like"><Heart /></IconButton>
-  <IconButton danger aria-label="Delete"><Trash2 /></IconButton>
+  <IconButton danger aria-label="Delete"><Trash /></IconButton>
 </Row>
 ```
 
@@ -5080,11 +5080,11 @@ NavLink supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives
 
 ```tsx demo
 <Col noGap className="w-72 max-w-full">
-  <NavLink xs href="#"><Home size={12} /> xs</NavLink>
-  <NavLink href="#"><Home size={14} /> sm</NavLink>
-  <NavLink md href="#"><Home size={16} /> md</NavLink>
-  <NavLink lg href="#"><Home size={18} /> lg</NavLink>
-  <NavLink xl href="#"><Home size={20} /> xl</NavLink>
+  <NavLink xs href="#"><House size={12} /> xs</NavLink>
+  <NavLink href="#"><House size={14} /> sm</NavLink>
+  <NavLink md href="#"><House size={16} /> md</NavLink>
+  <NavLink lg href="#"><House size={18} /> lg</NavLink>
+  <NavLink xl href="#"><House size={20} /> xl</NavLink>
 </Col>
 ```
 
@@ -5107,7 +5107,7 @@ Drop an icon directly inside the NavLink. `gap` is on by default, so spacing is 
 
 ```tsx demo
 <Col noGap className="w-64 max-w-full">
-  <NavLink href="#"><Home size={16} /> Home</NavLink>
+  <NavLink href="#"><House size={16} /> Home</NavLink>
   <NavLink href="#" active><FileText size={16} /> Documents</NavLink>
   <NavLink href="#"><Users size={16} /> Team</NavLink>
   <NavLink href="#"><Settings size={16} /> Settings</NavLink>
@@ -5155,7 +5155,7 @@ Use `disabled` to prevent interaction. When `disabled` is combined with `href`, 
 
 ```tsx demo
 <Col noGap className="w-64 max-w-full">
-  <NavLink href="#"><Home size={16} /> Enabled link</NavLink>
+  <NavLink href="#"><House size={16} /> Enabled link</NavLink>
   <NavLink href="#" disabled><Lock size={16} /> Disabled link</NavLink>
   <NavLink href="#" active><Settings size={16} /> Current page</NavLink>
   <NavLink href="#" disabled><Users size={16} /> Restricted</NavLink>
@@ -5181,7 +5181,7 @@ A real-world sidebar pattern with icons, active state, dividers, and trailing ba
 <Card className="w-64 max-w-full" noGap>
   <Text sm fontSemibold secondary>Navigation</Text>
   <Divider />
-  <NavLink href="#"><Home /> Home</NavLink>
+  <NavLink href="#"><House /> Home</NavLink>
   <NavLink href="#" active><FileText /> Documents</NavLink>
   <NavLink href="#"><Mail /> Messages <Badge xs info tabularNums>3</Badge></NavLink>
   <NavLink href="#"><Bell /> Notifications <Badge xs danger tabularNums>12</Badge></NavLink>
@@ -5719,7 +5719,7 @@ Drop an icon directly inside the chip. `gap` is on by default, so spacing is aut
 ```tsx demo
 <Row flexWrap>
   <Chip info><Heart/> Favorite</Chip>
-  <Chip success><CheckSquare/> Verified</Chip>
+  <Chip success><SquareCheck/> Verified</Chip>
   <Chip danger><X/> Blocked</Chip>
 </Row>
 ```
@@ -6497,7 +6497,7 @@ Wrap any SVG inside `Icon` to apply consistent sizing and color inheritance.
 <Row flexWrap>
   <Icon><Star /></Icon>
   <Icon><Heart /></Icon>
-  <Icon><AlertCircle /></Icon>
+  <Icon><CircleExclamationPoint /></Icon>
   <Icon><Check /></Icon>
   <Icon><Info /></Icon>
 </Row>
@@ -6597,11 +6597,11 @@ Icons support `outline` (default, text color only) and `filled` (background fill
     <Text xs secondary>filled</Text>
   </Col>
   <Col itemsCenter>
-    <Icon danger><AlertCircle /></Icon>
+    <Icon danger><CircleExclamationPoint /></Icon>
     <Text xs secondary>outline</Text>
   </Col>
   <Col itemsCenter>
-    <Icon danger filled><AlertCircle /></Icon>
+    <Icon danger filled><CircleExclamationPoint /></Icon>
     <Text xs secondary>filled</Text>
   </Col>
 </Row>
@@ -6655,7 +6655,7 @@ Add `padding` to give the icon a sized box, then combine `filled`, `border`, `in
     <Text xs secondary>filled + ring</Text>
   </Col>
   <Col itemsCenter>
-    <Icon lg padding pill danger filled><AlertCircle /></Icon>
+    <Icon lg padding pill danger filled><CircleExclamationPoint /></Icon>
     <Text xs secondary>lg</Text>
   </Col>
 </Row>
@@ -6670,12 +6670,12 @@ That leaves the glyph in the "on this fill" colour with no fill of its own, so i
 ```tsx demo
 <Row flexWrap>
   <Col itemsCenter>
-    <Icon padding pill danger filled><AlertCircle /></Icon>
+    <Icon padding pill danger filled><CircleExclamationPoint /></Icon>
     <Text xs secondary>filled: paints its own surface</Text>
   </Col>
   <Card danger filled wFit>
     <Col itemsCenter>
-      <Icon padding pill danger filled transparent><AlertCircle /></Icon>
+      <Icon padding pill danger filled transparent><CircleExclamationPoint /></Icon>
       <Text xs>transparent: blends into a matching fill</Text>
     </Col>
   </Card>
@@ -6693,7 +6693,7 @@ Icons work naturally alongside text and inside buttons.
   <Row flexWrap>
     <Button><Search /> Search</Button>
     <Button success filled><Check /> Saved</Button>
-    <Button danger><AlertCircle /> Delete</Button>
+    <Button danger><CircleExclamationPoint /> Delete</Button>
   </Row>
   <Text><Icon xs info><Info /></Icon> Icon sizes are fixed per size prop; in body text use <Code>xs</Code> so the line keeps its height.</Text>
   <Row>
@@ -7466,12 +7466,7 @@ Children take the place of the initials, so an Avatar can hold an icon or an emo
 
 ```tsx demo
 <Row>
-  <Avatar rounded accent name="Billing">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-      <rect x="2" y="5" width="20" height="14" rx="2"/>
-      <path d="M2 10h20"/>
-    </svg>
-  </Avatar>
+  <Avatar rounded accent name="Billing"><CreditCard/></Avatar>
   <Avatar name="Party">🎉</Avatar>
 </Row>
 ```
@@ -8709,12 +8704,7 @@ Without the `invalid` prop, an Input the user has left invalid takes the same da
 
 ```tsx demo
 <Col className="max-w-sm">
-  <Input aria-label="Search" placeholder="Search docs" startSection={
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-      <circle cx="11" cy="11" r="7"/>
-      <path d="M20 20l-3.5-3.5"/>
-    </svg>
-  }/>
+  <Input aria-label="Search" placeholder="Search docs" startSection={<Search/>}/>
   <Input aria-label="Website" startSection="https://" placeholder="vaneui.com"/>
   <Input aria-label="Weight" type="number" defaultValue="72" endSection="kg"/>
   <Input lg aria-label="Command" placeholder="Run a command" endSection={<Kbd>⌘K</Kbd>}/>
@@ -10166,12 +10156,7 @@ An `optgroup` labels a run of related options, and the placeholder stays above t
 `startSection` puts an icon or a short prefix inside the field, before the selected option. The field reserves the measured width of the section, and the section takes the field's size. The end of a Select holds its chevron, so it takes no `endSection`. Sections need `@vaneui/ui` 1.8.0 or later.
 
 ```tsx demo
-<Select aria-label="Region" className="max-w-xs" startSection={
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-    <circle cx="12" cy="12" r="9"/>
-    <path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>
-  </svg>
-}>
+<Select aria-label="Region" className="max-w-xs" startSection={<Globe/>}>
   <option>Europe</option>
   <option>North America</option>
   <option>Asia Pacific</option>
@@ -10644,8 +10629,8 @@ An icon takes the size of the segment's text. A segment with only an icon needs 
     <SegmentedControlItem value="system"><Monitor /> System</SegmentedControlItem>
   </SegmentedControl>
   <SegmentedControl md aria-label="Layout" defaultValue="grid">
-    <SegmentedControlItem value="rows" aria-label="Rows"><AlignJustify /></SegmentedControlItem>
-    <SegmentedControlItem value="grid" aria-label="Grid"><Grid /></SegmentedControlItem>
+    <SegmentedControlItem value="rows" aria-label="Rows"><Rows3 /></SegmentedControlItem>
+    <SegmentedControlItem value="grid" aria-label="Grid"><LayoutGrid /></SegmentedControlItem>
   </SegmentedControl>
 </Row>
 ```
@@ -11212,9 +11197,7 @@ Control letter spacing with `trackingTighter`, `trackingTight`, `trackingNormal`
 
 ```tsx demo
 <Button secondary>
-  <svg viewBox="0 0 24 24" width={16} height={16} fill="currentColor" aria-hidden="true">
-    <path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.6l-5.9 3.1 1.13-6.58-4.78-4.66 6.6-.96L12 2.5z"/>
-  </svg>
+  <Star/>
   <Text tag="span" srOnly>Add to favorites</Text>
 </Button>
 ```
@@ -12288,7 +12271,7 @@ Combine links with icons using Row for visual navigation cues.
     <Link href="#">View documentation</Link>
   </Row>
   <Row>
-    <GitHub size={14} />
+    <GitBranch size={14} />
     <Link href="#">Source on GitHub</Link>
   </Row>
 </Col>
@@ -14363,12 +14346,12 @@ Add `href` to render the Col as an `<a>` tag, useful for clickable feature tiles
     <Text secondary>Browse guides and API reference.</Text>
   </Col>
   <Col href="#as-link" flex1 padding border rounded className="min-w-44">
-    <Codepen size={20} />
+    <LayoutTemplate size={20} />
     <Title>Examples</Title>
     <Text secondary>Copy-ready component patterns.</Text>
   </Col>
   <Col href="https://github.com" target="_blank" rel="noopener noreferrer" flex1 padding border rounded className="min-w-44">
-    <GitHub size={20} />
+    <GitBranch size={20} />
     <Title>Source</Title>
     <Text secondary>View the project on GitHub.</Text>
   </Col>
@@ -18152,10 +18135,10 @@ Place SVG icons directly inside `MenuItem`. They are automatically flex-aligned 
 
 ```tsx demo
 <Menu trigger={<Button>File</Button>}>
-  <MenuItem><Edit size={14} /> Edit</MenuItem>
+  <MenuItem><Pencil size={14} /> Edit</MenuItem>
   <MenuItem><Copy size={14} /> Duplicate</MenuItem>
   <Divider />
-  <MenuItem danger><Trash2 size={14} /> Delete</MenuItem>
+  <MenuItem danger><Trash size={14} /> Delete</MenuItem>
 </Menu>
 ```
 

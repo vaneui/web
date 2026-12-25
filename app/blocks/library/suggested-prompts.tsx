@@ -1,12 +1,9 @@
 import { useState } from "react";
 import { Card, Chip, Col, Container, Grid2, IconButton, Link, PageTitle, Row, Section, Text, Textarea, Title } from "@vaneui/ui";
-import { Logo, Svg } from "./_shared";
+import { ArrowUp, MessageSquare, Paperclip } from "lucide-react";
+import { Logo } from "./_shared";
 import { prompts, StarterPrompt } from "./starter-prompt";
 import { WhatMoved } from "./what-moved";
-
-const SendIcon = () => <Svg><path d="M12 19V5M6 11l6-6 6 6" /></Svg>;
-const ClipIcon = () => <Svg><path d="m21 12-8.5 8.5a5 5 0 0 1-7-7L14 5a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 8" /></Svg>;
-const ChatIcon = () => <Svg size={14}><path d="M4 5h16v11H8l-4 4z" /></Svg>;
 
 const sources = ["Stripe", "Support tickets", "CRM notes"];
 
@@ -40,13 +37,13 @@ export function SuggestedPrompts() {
                       placeholder="Ask about revenue, customers or churn" />
             <Row justifyBetween itemsEnd>
               <Row xs flexWrap role="group" aria-label="Sources to search">
-                <IconButton type="button" ghost secondary aria-label="Attach a file"><ClipIcon /></IconButton>
+                <IconButton type="button" ghost secondary aria-label="Attach a file"><Paperclip size={16} /></IconButton>
                 {sources.map((s) => (
                   <Chip key={s} tag="button" type="button" sm cursorPointer focusVisible accent={on.includes(s)} aria-pressed={on.includes(s)}
                         onClick={() => toggle(s)}>{s}</Chip>
                 ))}
               </Row>
-              <IconButton type="submit" filled aria-label="Send"><SendIcon /></IconButton>
+              <IconButton type="submit" filled aria-label="Send"><ArrowUp size={16} /></IconButton>
             </Row>
           </Card>
 
@@ -63,7 +60,7 @@ export function SuggestedPrompts() {
               {recent.map((r) => (
                 <Row key={r.title} tag="li" justifyBetween paddingY borderT>
                   <Row sm minW0>
-                    <Text tag="span" tertiary><ChatIcon /></Text>
+                    <Text tag="span" tertiary><MessageSquare size={14} /></Text>
                     <Link href="/ask/chat" sm primary noUnderline truncate>{r.title}</Link>
                   </Row>
                   <Text xs tertiary whitespaceNowrap>{r.when}</Text>

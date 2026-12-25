@@ -3,13 +3,14 @@
 // Returns a record of three Sets — one per package — listing the *value*
 // exports a fence body may legally reference:
 //
-//   { '@vaneui/ui': Set<string>, 'react-feather': Set<string>, 'react': Set<string> }
+//   { '@vaneui/ui': Set<string>, 'lucide-react': Set<string>, 'react': Set<string> }
 //
-// `@vaneui/ui` and `react-feather` are parsed from their bundled .d.ts files
+// `@vaneui/ui` and `lucide-react` are parsed from their bundled .d.ts files
 // using the TypeScript compiler API. Type-only re-exports are filtered out
 // (an `export type { Foo }` declaration, or an individual `type Foo` specifier
 // inside a non-type-only export). `export *` declarations are followed
-// recursively so deep barrels resolve correctly.
+// recursively so deep barrels resolve correctly. `lucide-react` keeps its icons,
+// by every name they have, without its other exports (NOT_ICONS).
 //
 // `react` is a hardcoded list — React's .d.ts is huge and most of it is types.
 
@@ -61,6 +62,13 @@ export const REACT_BUILTINS = new Set([
   'memo',
   'startTransition',
 ]);
+
+/**
+ * `lucide-react` exports a demo never means. With `icons` in the table, a demo that forgets to
+ * declare its own `icons` would import every icon there is instead of failing the type check.
+ * `Infinity` in a demo is the number (the icon is `InfinityIcon`). `Icon` is VaneUI's.
+ */
+const NOT_ICONS = ['Icon', 'icons', 'createLucideIcon', 'LucideProvider', 'useLucideContext', 'Infinity'];
 
 /**
  * Resolve a relative module specifier (e.g. `./components/ui/button`) against
@@ -175,18 +183,19 @@ function resolvePackageTypes(packageName) {
 }
 
 /**
- * @returns {{ '@vaneui/ui': Set<string>, 'react-feather': Set<string>, 'react': Set<string> }}
+ * @returns {{ '@vaneui/ui': Set<string>, 'lucide-react': Set<string>, 'react': Set<string> }}
  */
 export function loadSymbolTables() {
   const vaneui = new Set();
   collectExportsFromDts(resolvePackageTypes('@vaneui/ui'), vaneui, new Set(), 0);
 
-  const feather = new Set();
-  collectExportsFromDts(resolvePackageTypes('react-feather'), feather, new Set(), 0);
+  const icons = new Set();
+  collectExportsFromDts(resolvePackageTypes('lucide-react'), icons, new Set(), 0);
+  for (const name of NOT_ICONS) icons.delete(name);
 
   return {
     '@vaneui/ui': vaneui,
-    'react-feather': feather,
+    'lucide-react': icons,
     react: new Set(REACT_BUILTINS),
   };
 }

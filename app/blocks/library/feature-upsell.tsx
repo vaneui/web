@@ -1,8 +1,6 @@
 import { Badge, Button, Card, Col, Row, Text, Title, type CardProps } from "@vaneui/ui";
-import { ACCENT, Svg, tint } from "./_shared";
-
-const Check = () => <Svg><path d="m5 12 5 5 9-10" /></Svg>;
-const LockIcon = () => <Svg size={12}><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></Svg>;
+import { Check, Lock } from "lucide-react";
+import { ACCENT, tint } from "./_shared";
 
 // A picture of the forecast: the measured line, then a dashed likely line inside a band that widens
 function ForecastPreview() {
@@ -28,7 +26,7 @@ export function FeatureUpsell(props: CardProps) {
           <Text xs secondary>Dec</Text>
           <Text xs secondary>Jun 2027</Text>
         </Row>
-        <Badge accent filled absolute className="top-3 right-3"><LockIcon /> Growth</Badge>
+        <Badge accent filled absolute className="top-3 right-3"><Lock size={12} /> Growth</Badge>
       </Col>
       <Col xs>
         <Title tag="h2">See where revenue goes next</Title>
@@ -37,7 +35,7 @@ export function FeatureUpsell(props: CardProps) {
       <Col sm>
         {gets.map((g) => (
           <Row key={g} xs itemsStart>
-            <Text tag="span" accent inheritSize><Check /></Text>
+            <Text tag="span" accent inheritSize><Check size={16} /></Text>
             <Text sm>{g}</Text>
           </Row>
         ))}

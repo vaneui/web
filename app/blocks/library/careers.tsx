@@ -1,9 +1,6 @@
 import { useState } from "react";
 import { Badge, Card, Chip, Col, Container, Link, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
-import { Svg } from "./_shared";
-
-const PinIcon = () => <Svg size={14}><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></Svg>;
-const ArrowIcon = () => <Svg size={14}><path d="M5 12h14M13 6l6 6-6 6" /></Svg>;
+import { ArrowRight, MapPin } from "lucide-react";
 
 const roles = [
   { team: "Engineering", title: "Senior backend engineer, billing sync", place: "Lisbon or remote in the EU", type: "Full time", pay: "€75k to €95k", isNew: true },
@@ -63,13 +60,13 @@ export function Careers() {
                           {r.isNew && <Badge accent>New</Badge>}
                         </Row>
                         <Row sm flexWrap>
-                          <Row xs><Text tag="span" tertiary><PinIcon /></Text><Text sm secondary>{r.place}</Text></Row>
+                          <Row xs><Text tag="span" tertiary><MapPin size={14} /></Text><Text sm secondary>{r.place}</Text></Row>
                           <Text sm secondary>{r.type}</Text>
                         </Row>
                       </Col>
                       <Row sm noShrink justifyBetween>
                         <Text sm tabularNums>{r.pay}</Text>
-                        <Text tag="span" tertiary><ArrowIcon /></Text>
+                        <Text tag="span" tertiary><ArrowRight size={14} /></Text>
                       </Row>
                     </Row>
                   ))}

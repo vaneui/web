@@ -1,7 +1,7 @@
 // Default snippet shown on first visit. Demonstrates the contract: write a
 // component body ending in a return; hooks and all @vaneui/ui components are in scope.
 export const STARTER_CODE = `// Write a component body and end with a return.
-// In scope: every @vaneui/ui component, react-feather icons, and React hooks
+// In scope: every @vaneui/ui component, lucide-react icons, and React hooks
 // (useState, useEffect, useRef, useMemo, useCallback). No imports needed.
 
 const [count, setCount] = useState(0);

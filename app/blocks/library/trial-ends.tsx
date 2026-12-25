@@ -1,5 +1,5 @@
 import { Button, Card, Col, Divider, Progress, Row, Text, Title, type CardProps } from "@vaneui/ui";
-import { Svg } from "./_shared";
+import { Clock } from "lucide-react";
 
 const built = [
   { value: "3", label: "reports" },
@@ -7,15 +7,13 @@ const built = [
   { value: "9", label: "readers" },
 ];
 
-const ClockIcon = () => <Svg size={20}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Svg>;
-
 /** The end of a free trial: days left as a bar, what the team built so far, and the plan buttons */
 export function TrialEnds({ daysLeft = 3, ...props }: { daysLeft?: number } & CardProps) {
   const total = 14;
   return (
     <Card lg {...props}>
       <Row itemsStart>
-        <Col accent rounded itemsCenter justifyCenter noShrink className="size-10"><ClockIcon /></Col>
+        <Col accent rounded itemsCenter justifyCenter noShrink className="size-10"><Clock size={20} /></Col>
         <Col xs>
           <Title tag="h2">Your trial ends in {daysLeft} days</Title>
           <Text sm secondary>Pick a plan by Dec 17 to keep your reports, alerts and the history Fieldnote rebuilt.</Text>

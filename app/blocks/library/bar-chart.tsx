@@ -1,6 +1,6 @@
 import { Badge, Card, Col, Row, Text, Title, type CardProps } from "@vaneui/ui";
 import { BarChart } from "@vaneui/charts";
-import { UpIcon } from "./_shared";
+import { TrendingUp } from "lucide-react";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 // New recurring revenue won each month, in dollars
@@ -22,7 +22,7 @@ export function BarChartCard(props: CardProps) {
           <Text sm secondary>New MRR, 2026</Text>
           <Row sm>
             <Title tag="p" xl>{money(total)}</Title>
-            <Badge success><UpIcon /> 38% on 2025</Badge>
+            <Badge success><TrendingUp size={12} /> 38% on 2025</Badge>
           </Row>
         </Col>
         <Col xs noGap itemsEnd className="@max-[20rem]:basis-full @max-[20rem]:items-start">

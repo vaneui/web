@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { Badge, Card, Col, Grid3, Row, Text, type CardProps } from "@vaneui/ui";
-import { DownIcon, UpIcon } from "./_shared";
+import { TrendingDown, TrendingUp } from "lucide-react";
 
 const changes = [
   { label: "MRR", value: "$104,200", delta: "+2.4%", up: true },
@@ -21,7 +21,7 @@ export function WhatMoved(props: CardProps) {
               <Text xs secondary>{c.label}</Text>
               <Text lg fontSemibold tabularNums>{c.value}</Text>
             </Col>
-            <Badge success={c.up} danger={!c.up}>{c.up ? <UpIcon /> : <DownIcon />} {c.delta}</Badge>
+            <Badge success={c.up} danger={!c.up}>{c.up ? <TrendingUp size={12} /> : <TrendingDown size={12} />} {c.delta}</Badge>
           </Row>
         ))}
       </Grid3>

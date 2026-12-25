@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from "next/link";
 import { Row, Stack, Text } from '@vaneui/ui';
-import { ArrowUpRight } from 'react-feather';
+import { ArrowUpRight } from 'lucide-react';
 import { Brackets } from "../landing/frame";
 
 /** Docs page tile for a `divided` grid; client-side so `tag={Link}` works from server pages */

@@ -1,8 +1,8 @@
 import { Badge, Button, Card, Col, Container, Grid3, Progress, Row, Stack, Text, Title } from "@vaneui/ui";
+import { Download } from "lucide-react";
 import { InvitePeopleCard } from "./invite-people";
 import { MembersTable } from "./members-table";
 import { PendingInvitesCard } from "./pending-invites";
-import { Svg } from "./_shared";
 
 export function TeamMembers() {
   return (
@@ -14,7 +14,7 @@ export function TeamMembers() {
               <Title tag="h1" xl>Team members</Title>
               <Text secondary>Members edit every report in Growth team. Viewers see what is shared with them.</Text>
             </Col>
-            <Button secondary><Svg size={15}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></Svg> Export list</Button>
+            <Button secondary><Download size={15} /> Export list</Button>
           </Row>
 
           <Grid3 tabularNums autoFit>

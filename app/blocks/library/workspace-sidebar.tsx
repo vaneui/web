@@ -1,7 +1,10 @@
 import {
   Avatar, Badge, Button, Card, Col, Divider, IconButton, Input, Kbd, Menu, MenuItem, MenuLabel, NavLink, Progress, Row, Text, Tooltip,
 } from "@vaneui/ui";
-import { MoreIcon, Svg, face, tint } from "./_shared";
+import {
+  Building, ChartColumn, CircleQuestionMark, Ellipsis, Inbox, LogOut, MenuIcon, Plus, Search, Target, TrendingUp,
+} from "lucide-react";
+import { tint } from "./_shared";
 
 const spaces = [
   { href: "/w/growth", name: "Growth team" },
@@ -10,11 +13,11 @@ const spaces = [
 ];
 
 const workspaceLinks = [
-  { href: "/inbox", label: "Inbox", count: 5, icon: <path d="M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z" /> },
-  { href: "/reports", label: "My reports", icon: <path d="M3 20h18M6 16v-5M11 16V6M16 16v-8" /> },
-  { href: "/customers", label: "Customers", icon: <path d="M4 21V5l8-3v19M12 8h8v13M2 21h20" /> },
-  { href: "/forecasts", label: "Forecasts", icon: <path d="m3 17 6-6 4 4 8-8M15 7h6v6" /> },
-  { href: "/goals", label: "Goals", icon: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /></> },
+  { href: "/inbox", label: "Inbox", count: 5, icon: Inbox },
+  { href: "/reports", label: "My reports", icon: ChartColumn },
+  { href: "/customers", label: "Customers", icon: Building },
+  { href: "/forecasts", label: "Forecasts", icon: TrendingUp },
+  { href: "/goals", label: "Goals", icon: Target },
 ];
 const favorites = [
   { href: "/reports/mrr", label: "MRR this year", tone: 100 },
@@ -25,7 +28,7 @@ const favorites = [
 /** The sidebar's links and favorites in a menu, for screens below 1024px where both levels hide */
 export function WorkspaceMenu({ current = "/inbox" }: { current?: string }) {
   return (
-    <Menu trigger={<IconButton tabletShow ghost secondary aria-label="Open navigation"><Svg><path d="M4 6h16M4 12h16M4 18h16" /></Svg></IconButton>}>
+    <Menu trigger={<IconButton tabletShow ghost secondary aria-label="Open navigation"><MenuIcon size={16} /></IconButton>}>
       <MenuLabel>Growth team</MenuLabel>
       {[...workspaceLinks, ...favorites].map((item) => (
         <MenuItem key={item.href} href={item.href} aria-current={item.href === current ? "page" : undefined}>{item.label}</MenuItem>
@@ -61,12 +64,12 @@ export function WorkspaceSidebar({ current = "/inbox", menuButton = true }: { cu
             </Tooltip>
           ))}
           <Tooltip content="New workspace" placeRight>
-            <IconButton ghost secondary aria-label="New workspace"><Svg><path d="M12 5v14M5 12h14" /></Svg></IconButton>
+            <IconButton ghost secondary aria-label="New workspace"><Plus size={16} /></IconButton>
           </Tooltip>
         </Col>
         <Col sm itemsCenter>
-          <IconButton ghost secondary aria-label="Help"><Svg><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17v.01" /></Svg></IconButton>
-          <Avatar sm src={face("ana-diaz")} name="Ana Diaz" />
+          <IconButton ghost secondary aria-label="Help"><CircleQuestionMark size={16} /></IconButton>
+          <Avatar sm src="/images/avatars/ana-diaz.svg" name="Ana Diaz" />
         </Col>
       </Col>
 
@@ -78,18 +81,18 @@ export function WorkspaceSidebar({ current = "/inbox", menuButton = true }: { cu
               <Text sm fontSemibold>Growth team</Text>
               <Text xs tertiary>8 members, Growth plan</Text>
             </Col>
-            <Menu trigger={<IconButton xs ghost secondary aria-label="Workspace options"><MoreIcon /></IconButton>}>
+            <Menu trigger={<IconButton xs ghost secondary aria-label="Workspace options"><Ellipsis size={14} /></IconButton>}>
               <MenuLabel>Growth team</MenuLabel>
               <MenuItem href="/w/growth/settings">Workspace settings</MenuItem>
               <MenuItem href="/w/growth/members">Invite members</MenuItem>
               <MenuItem href="/w/growth/billing">Billing</MenuItem>
             </Menu>
           </Row>
-          <Input aria-label="Search" placeholder="Search" startSection={<Svg size={14}><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></Svg>} endSection={<Kbd xs>⌘K</Kbd>} />
+          <Input aria-label="Search" placeholder="Search" startSection={<Search size={14} />} endSection={<Kbd xs>⌘K</Kbd>} />
           <Col noGap glide tag="nav" aria-label="Main">
             {workspaceLinks.map((item) => (
               <NavLink key={item.href} href={item.href} active={item.href === current} secondary={item.href !== current}>
-                <Svg>{item.icon}</Svg> {item.label}
+                <item.icon size={16} /> {item.label}
                 {item.count ? <Badge xs accent>{item.count}</Badge> : null}
               </NavLink>
             ))}
@@ -97,7 +100,7 @@ export function WorkspaceSidebar({ current = "/inbox", menuButton = true }: { cu
           <Col sm>
             <Row sm paddingX justifyBetween>
               <Text xs tertiary fontMedium>Favorites</Text>
-              <IconButton xs ghost secondary aria-label="Add a favorite"><Svg size={14}><path d="M12 5v14M5 12h14" /></Svg></IconButton>
+              <IconButton xs ghost secondary aria-label="Add a favorite"><Plus size={14} /></IconButton>
             </Row>
             <Col noGap glide tag="nav" aria-label="Favorites">
               {favorites.map((f) => (
@@ -125,7 +128,7 @@ export function WorkspaceSidebar({ current = "/inbox", menuButton = true }: { cu
               <Text sm fontMedium truncate>Ana Diaz</Text>
               <Text xs tertiary truncate>ana@fieldnote.app</Text>
             </Col>
-            <IconButton ghost secondary aria-label="Sign out"><Svg><path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9" /></Svg></IconButton>
+            <IconButton ghost secondary aria-label="Sign out"><LogOut size={16} /></IconButton>
           </Row>
         </Col>
       </Col>

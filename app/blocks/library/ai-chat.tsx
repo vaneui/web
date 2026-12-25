@@ -1,10 +1,8 @@
 import { Col, Container, IconButton, Row, Section, Select, Text, Tooltip } from "@vaneui/ui";
-import { Logo, Svg } from "./_shared";
+import { Plus, RotateCcwClock } from "lucide-react";
+import { Logo } from "./_shared";
 import { ChatThread } from "./chat-thread";
 import { PromptBox } from "./prompt-box";
-
-const PlusIcon = () => <Svg><path d="M12 5v14M5 12h14" /></Svg>;
-const HistoryIcon = () => <Svg><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2" /></Svg>;
 
 export function AiChat() {
   return (
@@ -19,8 +17,8 @@ export function AiChat() {
           </Select>
         </Row>
         <Row xs>
-          <Tooltip content="Past chats"><IconButton ghost secondary aria-label="Past chats"><HistoryIcon /></IconButton></Tooltip>
-          <Tooltip content="New chat"><IconButton ghost secondary aria-label="New chat"><PlusIcon /></IconButton></Tooltip>
+          <Tooltip content="Past chats"><IconButton ghost secondary aria-label="Past chats"><RotateCcwClock size={16} /></IconButton></Tooltip>
+          <Tooltip content="New chat"><IconButton ghost secondary aria-label="New chat"><Plus size={16} /></IconButton></Tooltip>
         </Row>
       </Row>
 

@@ -1,6 +1,6 @@
 import { Badge, Card, Col, Row, Text, Title, type CardProps } from "@vaneui/ui";
 import { LineChart } from "@vaneui/charts";
-import { UpIcon } from "./_shared";
+import { TrendingUp } from "lucide-react";
 
 // MRR at the end of each month in 2026, in dollars, against the board's target range for December
 const MRR = [72400, 75100, 77800, 79200, 82600, 85300, 88900, 91200, 92800, 96400, 98200, 104400];
@@ -17,7 +17,7 @@ export function RevenueTarget(props: CardProps) {
           <Text sm secondary>MRR against target, 2026</Text>
           <Row sm flexWrap>
             <Title tag="p" xl>$104.4k</Title>
-            <Badge success><UpIcon /> In range</Badge>
+            <Badge success><TrendingUp size={12} /> In range</Badge>
           </Row>
         </Col>
         <Col xs noGap>

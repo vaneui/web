@@ -1,5 +1,5 @@
 import { Alert, Col, Text } from '@vaneui/ui';
-import { CheckCircle } from 'react-feather';
+import { CircleCheck } from 'lucide-react';
 import { stillOf } from '../StillDrawing';
 
-export default stillOf(<Alert success><CheckCircle/><Col noGap><Text fontSemibold>Changes saved</Text><Text>Your team sees them now.</Text></Col></Alert>);
+export default stillOf(<Alert success><CircleCheck/><Col noGap><Text fontSemibold>Changes saved</Text><Text>Your team sees them now.</Text></Col></Alert>);

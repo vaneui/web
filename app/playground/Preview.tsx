@@ -29,8 +29,14 @@ class RenderBoundary extends React.Component<
   }
 }
 
-export function Preview({ code }: { code: string }) {
+export function Preview({ code, onRendered }: {
+  code: string;
+  /** Called with the snippet once it is on the page, after its own effects */
+  onRendered: (code: string) => void;
+}) {
   const result = React.useMemo(() => compile(code), [code]);
+
+  React.useEffect(() => onRendered(code), [code, onRendered]);
 
   if (!result.ok) return <ErrorNotice message={result.error} />;
 

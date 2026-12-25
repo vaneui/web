@@ -1,13 +1,10 @@
 import { Avatar, Card, Col, Container, Grid3, Row, Section, SectionTitle, Text } from "@vaneui/ui";
-
-// Illustrated avatars (CC0). Without the files, Avatar shows the initials.
-const face = (file: string) => `/images/avatars/${file}.svg`;
+import { face } from "./_shared";
 
 const featured = {
   quote: "We used to spend the first week of every month rebuilding the same revenue spreadsheet. Now the board pack is ready on the first, and we spend that week calling the accounts Fieldnote flags.",
   name: "Maya Okafor",
   role: "VP Finance, Halcyon Labs",
-  file: "maya-okafor",
   results: [
     { value: "18%", label: "less churn in two quarters" },
     { value: "6 days", label: "saved every month-end" },
@@ -15,11 +12,11 @@ const featured = {
 };
 
 const quotes = [
-  { quote: "The churn alert for our own biggest account was humbling. We fixed onboarding the same week.", name: "Jonas Lindqvist", role: "Founder, Brightwave", file: "jonas-lindqvist" },
-  { quote: "Cohorts finally match what our billing system says. That alone ended a lot of arguments.", name: "Lucía Fernández", role: "Head of Growth, Orbital Freight", file: "lucia-fernandez" },
-  { quote: "Setup took ten minutes. Our investors now get the same numbers we do, as a link.", name: "Ravi Menon", role: "CFO, Kettle & Co", file: "ravi-menon" },
-  { quote: "I read one email on Monday morning and know which three accounts to call.", name: "Hannah Weiss", role: "Operations, Lumen Studio", file: "hannah-weiss" },
-  { quote: "Forecasts gave our hiring plan a number we could defend in front of the board.", name: "Amara Nwosu", role: "Head of Revenue, Pinecrest Health", file: "amara-nwosu" },
+  { quote: "The churn alert for our own biggest account was humbling. We fixed onboarding the same week.", name: "Jonas Lindqvist", role: "Founder, Brightwave" },
+  { quote: "Cohorts finally match what our billing system says. That alone ended a lot of arguments.", name: "Lucía Fernández", role: "Head of Growth, Orbital Freight" },
+  { quote: "Setup took ten minutes. Our investors now get the same numbers we do, as a link.", name: "Ravi Menon", role: "CFO, Kettle & Co" },
+  { quote: "I read one email on Monday morning and know which three accounts to call.", name: "Hannah Weiss", role: "Operations, Lumen Studio" },
+  { quote: "Forecasts gave our hiring plan a number we could defend in front of the board.", name: "Amara Nwosu", role: "Head of Revenue, Pinecrest Health" },
 ];
 
 function HalcyonLogo() {
@@ -36,10 +33,10 @@ function HalcyonLogo() {
   );
 }
 
-function Person({ name, role, file, lg = false }: { name: string; role: string; file: string; lg?: boolean }) {
+function Person({ name, role, lg = false }: { name: string; role: string; lg?: boolean }) {
   return (
     <Row sm>
-      <Avatar md={!lg} lg={lg} src={face(file)} name={name} />
+      <Avatar md={!lg} lg={lg} src={face(name)} name={name} />
       <Col noGap minW0>
         <Text sm fontMedium>{name}</Text>
         <Text sm secondary>{role}</Text>
@@ -74,7 +71,7 @@ export function Testimonial() {
                   ))}
                 </Row>
                 <figcaption>
-                  <Person name={featured.name} role={featured.role} file={featured.file} lg />
+                  <Person name={featured.name} role={featured.role} lg />
                 </figcaption>
               </Col>
             </Card>
@@ -83,7 +80,7 @@ export function Testimonial() {
               <Card key={q.name} tag="figure" justifyBetween>
                 <Text tag="blockquote">&ldquo;{q.quote}&rdquo;</Text>
                 <figcaption>
-                  <Person name={q.name} role={q.role} file={q.file} />
+                  <Person name={q.name} role={q.role} />
                 </figcaption>
               </Card>
             ))}

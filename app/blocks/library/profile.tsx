@@ -1,10 +1,8 @@
 import { useState } from "react";
 import { Avatar, Button, Card, Col, Container, Field, Grid2, PageTitle, Row, Section, SegmentedControl, SegmentedControlItem,
   Text } from "@vaneui/ui";
-import { Svg } from "./_shared";
-import { PinIcon, ProfileCard, statuses, type Status } from "./profile-card";
-
-const UploadIcon = () => <Svg size={14}><path d="M12 16V4M7 9l5-5 5 5M4 20h16" /></Svg>;
+import { MapPin, Upload } from "lucide-react";
+import { ProfileCard, statuses, type Status } from "./profile-card";
 
 export function Profile() {
   const [p, setP] = useState({
@@ -30,7 +28,7 @@ export function Profile() {
                 <Avatar xl src="/images/avatars/ana-diaz.svg" name={name} alt="" />
                 <Col sm>
                   <Row sm flexWrap>
-                    <Button type="button"><UploadIcon /> Upload a photo</Button>
+                    <Button type="button"><Upload size={14} /> Upload a photo</Button>
                     <Button type="button" ghost danger>Remove</Button>
                   </Row>
                   <Text xs tertiary>PNG or JPG, at least 256 by 256 pixels.</Text>
@@ -47,7 +45,7 @@ export function Profile() {
                   <option>Product</option>
                 </Field>
               </Grid2>
-              <Field type="text" label="Location" name="location" startSection={<PinIcon />} value={p.location} onChange={set("location")}
+              <Field type="text" label="Location" name="location" startSection={<MapPin size={14} />} value={p.location} onChange={set("location")}
                      description="Your local time shows on your profile, so people know when to expect a reply." />
               <Field textarea label="About you" name="bio" rows={3} value={p.bio} onChange={set("bio")} maxLength={160}
                      description={`${p.bio.length} of 160 characters`} />

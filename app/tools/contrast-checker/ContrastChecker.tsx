@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { RefreshCw } from 'react-feather';
+import { RefreshCw } from 'lucide-react';
 import { Badge, Button, Card, Col, IconButton, Label, Row, SectionTitle, Switch, Text, Title } from '@vaneui/ui';
 import { ToolShell } from '../ToolShell';
 import { CodeTabs, ColorField, CopyLinkButton, Segmented } from '../_components/controls';

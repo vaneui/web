@@ -1,19 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { Avatar, Badge, Breadcrumb, BreadcrumbItem, Button, Card, Checkbox, Col, Container, Field, Grid2, IconButton, Input, Label,
   PageTitle, Row, Section, SegmentedControl, SegmentedControlItem, Select, Text, Title } from "@vaneui/ui";
-
-const face = (file: string) => `/images/avatars/${file}.svg`;
-
-function Svg({ size = 16, children }: { size?: number; children: ReactNode }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {children}
-    </svg>
-  );
-}
-
-const CloseIcon = () => <Svg size={14}><path d="M6 6l12 12M18 6 6 18" /></Svg>;
-const SavedIcon = () => <Svg size={14}><path d="m5 12 5 5 9-10" /></Svg>;
+import { Check, X } from "lucide-react";
+import { face } from "./_shared";
 
 /** One part of the form: its title and a line about it beside a card with the fields */
 function FormSection({ id, title, text, children }: { id: string; title: string; text: string; children: ReactNode }) {
@@ -36,9 +25,9 @@ const metrics = [
 ];
 
 const initialPeople = [
-  { file: "kenji-sato", name: "Kenji Sato", email: "kenji@fieldnote.app", role: "edit" },
-  { file: "sofia-rossi", name: "Sofia Rossi", email: "sofia@fieldnote.app", role: "view" },
-  { file: "omar-haddad", name: "Omar Haddad", email: "omar@fieldnote.app", role: "view" },
+  { name: "Kenji Sato", email: "kenji@fieldnote.app", role: "edit" },
+  { name: "Sofia Rossi", email: "sofia@fieldnote.app", role: "view" },
+  { name: "Omar Haddad", email: "omar@fieldnote.app", role: "view" },
 ];
 
 export function FormSections() {
@@ -124,7 +113,7 @@ export function FormSections() {
             <Col tag="ul" noGap aria-label="People who get the report">
               {people.map((p) => (
                 <Row key={p.email} tag="li" paddingY borderT>
-                  <Avatar sm src={face(p.file)} name={p.name} alt="" />
+                  <Avatar sm src={face(p.name)} name={p.name} alt="" />
                   <Col noGap flex1 minW0>
                     <Text sm fontMedium truncate>{p.name}</Text>
                     <Text xs secondary truncate>{p.email}</Text>
@@ -134,7 +123,7 @@ export function FormSections() {
                     <option value="edit">Can edit</option>
                   </Select>
                   <IconButton type="button" xs ghost secondary aria-label={`Remove ${p.name}`}
-                              onClick={() => setPeople((list) => list.filter((x) => x.email !== p.email))}><CloseIcon /></IconButton>
+                              onClick={() => setPeople((list) => list.filter((x) => x.email !== p.email))}><X size={14} /></IconButton>
                 </Row>
               ))}
             </Col>
@@ -149,7 +138,7 @@ export function FormSections() {
           {/* The save bar stays at the bottom of the screen while the form scrolls */}
           <Card sticky row justifyBetween itemsCenter shadow className="bottom-4">
             <Row xs mobileHide>
-              <Text sm success><SavedIcon /></Text>
+              <Text sm success><Check size={14} /></Text>
               <Text sm secondary>Draft saved 2 minutes ago</Text>
             </Row>
             <Row mobileWFull>

@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { Breadcrumb, BreadcrumbItem, Button, Card, Checkbox, Col, Container, Field, Grid2, Label, Link, Radio, RadioGroup, Row, Section,
   Text, Title } from "@vaneui/ui";
-import { Svg } from "./_shared";
-import { LockIcon, money } from "./_store";
+import { CreditCard, Lock } from "lucide-react";
+import { money } from "./_store";
 import { GIFT_WRAP, OrderReview, SUBTOTAL } from "./order-review";
-
-const CardIcon = () => <Svg><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20M6 15h4" /></Svg>;
 
 /** The shop's mark: a small pot and the name */
 function StoreLogo() {
@@ -101,12 +99,12 @@ export function Checkout() {
               <Row justifyBetween>
                 <Title id="payment-title" tag="h2">Payment</Title>
                 <Row xs>
-                  <Text tag="span" xs tertiary><LockIcon /></Text>
+                  <Text tag="span" xs tertiary><Lock size={14} /></Text>
                   <Text xs tertiary>Encrypted, never stored</Text>
                 </Row>
               </Row>
               <Field type="text" label="Card number" name="cardNumber" inputMode="numeric" autoComplete="cc-number"
-                     placeholder="1234 1234 1234 1234" startSection={<CardIcon />} required />
+                     placeholder="1234 1234 1234 1234" startSection={<CreditCard size={16} />} required />
               <Grid2>
                 <Field type="text" label="Expiry date" name="expiry" autoComplete="cc-exp" placeholder="MM / YY" required />
                 <Field type="text" label="Security code" name="cvc" inputMode="numeric" autoComplete="cc-csc" placeholder="3 digits" required />

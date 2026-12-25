@@ -105,12 +105,7 @@ Children take the place of the initials, so an Avatar can hold an icon or an emo
 
 ```tsx demo
 <Row>
-  <Avatar rounded accent name="Billing">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-      <rect x="2" y="5" width="20" height="14" rx="2"/>
-      <path d="M2 10h20"/>
-    </svg>
-  </Avatar>
+  <Avatar rounded accent name="Billing"><CreditCard/></Avatar>
   <Avatar name="Party">🎉</Avatar>
 </Row>
 ```

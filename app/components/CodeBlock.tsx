@@ -4,7 +4,7 @@ import React, { useId, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Button, Col, Row, Stack, Text } from '@vaneui/ui';
 import Image from "next/image";
-import { Check, ChevronDown, ChevronUp, Copy, Terminal } from "react-feather";
+import { Check, ChevronDown, ChevronUp, Copy, Terminal } from "lucide-react";
 import { Highlight, Language } from 'prism-react-renderer';
 import { darkTheme, lightTheme } from './themes';
 import './prismJsx';

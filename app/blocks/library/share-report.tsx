@@ -1,12 +1,13 @@
 import { useRef, useState } from "react";
 import { Avatar, Badge, Button, Col, Divider, Input, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Row, Select, Text,
   Title } from "@vaneui/ui";
-import { Svg, face } from "./_shared";
+import { Globe, LinkIcon, Lock } from "lucide-react";
+import { face } from "./_shared";
 
 const people = [
-  { name: "Ana Diaz", email: "ana@fieldnote.app", avatar: "ana-diaz", role: "owner" },
-  { name: "Kenji Sato", email: "kenji@fieldnote.app", avatar: "kenji-sato", role: "edit" },
-  { name: "Maya Okafor", email: "maya@halcyonlabs.io", avatar: "maya-okafor", role: "view" },
+  { name: "Ana Diaz", email: "ana@fieldnote.app", role: "owner" },
+  { name: "Kenji Sato", email: "kenji@fieldnote.app", role: "edit" },
+  { name: "Maya Okafor", email: "maya@halcyonlabs.io", role: "view" },
 ];
 
 const access = {
@@ -47,7 +48,7 @@ export function ShareReportDialog({ open, onClose }: { open: boolean; onClose: (
           <Col tag="ul" noGap>
             {people.map((p) => (
               <Row key={p.email} tag="li" sm paddingY>
-                <Avatar src={face(p.avatar)} name={p.name} alt="" />
+                <Avatar src={face(p.name)} name={p.name} alt="" />
                 <Col xs flex1 minW0>
                   <Text sm fontMedium truncate>{p.name}{p.role === "owner" && <Text tag="span" inheritSize secondary fontNormal> (you)</Text>}</Text>
                   <Text xs secondary truncate>{p.email}</Text>
@@ -74,8 +75,8 @@ export function ShareReportDialog({ open, onClose }: { open: boolean; onClose: (
           <Row itemsStart>
             <Col secondary pill itemsCenter justifyCenter noShrink className="size-9">
               {general === "invited"
-                ? <Svg><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></Svg>
-                : <Svg><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></Svg>}
+                ? <Lock size={16} />
+                : <Globe size={16} />}
             </Col>
             <Col xs flex1 minW0>
               <Select autosize aria-label="Who can open the link" value={general} onChange={(e) => setGeneral(e.target.value as Access)}>
@@ -88,7 +89,7 @@ export function ShareReportDialog({ open, onClose }: { open: boolean; onClose: (
       </ModalBody>
       <ModalFooter justifyBetween>
         <Button type="button" secondary onClick={copyLink}>
-          <Svg size={14}><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" /><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /></Svg>
+          <LinkIcon size={14} />
           {copied ? "Link copied" : "Copy link"}
         </Button>
         <Button type="button" filled onClick={onClose}>Done</Button>

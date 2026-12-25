@@ -1,15 +1,16 @@
 import {
   Avatar, Badge, Button, Card, Checkbox, Col, IconButton, Input, Progress, Row, Table, Tbody, Td, Text, Th, Thead, Title, Tr,
 } from "@vaneui/ui";
-import { MoreIcon, SearchIcon, face } from "./_shared";
+import { Ellipsis, Search } from "lucide-react";
+import { face } from "./_shared";
 
 const customers = [
-  { company: "Halcyon Labs", owner: "Maya Okafor", avatar: "maya-okafor", email: "maya@halcyonlabs.io", plan: "Enterprise", status: "Active", mrr: "$4,800", usage: 82, joined: "Dec 7, 2026" },
-  { company: "Brightwave", owner: "Jonas Lindqvist", avatar: "jonas-lindqvist", email: "jonas@brightwave.se", plan: "Business", status: "Trial", mrr: "$1,150", usage: 38, joined: "Dec 6, 2026" },
-  { company: "Kettle & Co", owner: "Ravi Menon", avatar: "ravi-menon", email: "ravi@kettle.co", plan: "Pro", status: "Active", mrr: "$480", usage: 64, joined: "Dec 5, 2026" },
-  { company: "Orbital Freight", owner: "Lucía Fernández", avatar: "lucia-fernandez", email: "lucia@orbitalfreight.com", plan: "Business", status: "Past due", mrr: "$1,900", usage: 91, joined: "Dec 3, 2026" },
-  { company: "Pinecrest Health", owner: "Kenji Sato", avatar: "kenji-sato", email: "kenji@pinecrest.health", plan: "Enterprise", status: "Active", mrr: "$6,200", usage: 47, joined: "Dec 2, 2026" },
-  { company: "Lumen Studio", owner: "Hannah Weiss", avatar: "hannah-weiss", email: "hannah@lumen.studio", plan: "Starter", status: "Churned", mrr: "$0", usage: 12, joined: "Dec 1, 2026" },
+  { company: "Halcyon Labs", owner: "Maya Okafor", email: "maya@halcyonlabs.io", plan: "Enterprise", status: "Active", mrr: "$4,800", usage: 82, joined: "Dec 7, 2026" },
+  { company: "Brightwave", owner: "Jonas Lindqvist", email: "jonas@brightwave.se", plan: "Business", status: "Trial", mrr: "$1,150", usage: 38, joined: "Dec 6, 2026" },
+  { company: "Kettle & Co", owner: "Ravi Menon", email: "ravi@kettle.co", plan: "Pro", status: "Active", mrr: "$480", usage: 64, joined: "Dec 5, 2026" },
+  { company: "Orbital Freight", owner: "Lucía Fernández", email: "lucia@orbitalfreight.com", plan: "Business", status: "Past due", mrr: "$1,900", usage: 91, joined: "Dec 3, 2026" },
+  { company: "Pinecrest Health", owner: "Kenji Sato", email: "kenji@pinecrest.health", plan: "Enterprise", status: "Active", mrr: "$6,200", usage: 47, joined: "Dec 2, 2026" },
+  { company: "Lumen Studio", owner: "Hannah Weiss", email: "hannah@lumen.studio", plan: "Starter", status: "Churned", mrr: "$0", usage: 12, joined: "Dec 1, 2026" },
 ];
 
 function StatusBadge({ status }: { status: string }) {
@@ -29,7 +30,7 @@ export function CustomerTable() {
           <Text sm secondary>Accounts that joined or changed plan in the last 7 days</Text>
         </Col>
         <Row sm flexWrap>
-          <Input aria-label="Search customers" placeholder="Search customers" startSection={<SearchIcon />} className="w-56" mobileHide />
+          <Input aria-label="Search customers" placeholder="Search customers" startSection={<Search size={14} />} className="w-56" mobileHide />
           <Button secondary>View all</Button>
         </Row>
       </Row>
@@ -53,7 +54,7 @@ export function CustomerTable() {
                 <Td><Checkbox aria-label={`Select ${c.company}`} /></Td>
                 <Td>
                   <Row sm>
-                    <Avatar sm src={face(c.avatar)} name={c.owner} />
+                    <Avatar sm src={face(c.owner)} name={c.owner} />
                     <Col noGap>
                       <Text sm fontMedium whitespaceNowrap>{c.company}</Text>
                       <Text xs tertiary whitespaceNowrap>{c.owner}, {c.email}</Text>
@@ -70,7 +71,7 @@ export function CustomerTable() {
                   </Row>
                 </Td>
                 <Td><Text sm secondary whitespaceNowrap>{c.joined}</Text></Td>
-                <Td><IconButton xs ghost secondary aria-label={`Actions for ${c.company}`}><MoreIcon /></IconButton></Td>
+                <Td><IconButton xs ghost secondary aria-label={`Actions for ${c.company}`}><Ellipsis size={14} /></IconButton></Td>
               </Tr>
             ))}
           </Tbody>

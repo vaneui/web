@@ -357,12 +357,12 @@ Add `href` to render the Col as an `<a>` tag, useful for clickable feature tiles
     <Text secondary>Browse guides and API reference.</Text>
   </Col>
   <Col href="#as-link" flex1 padding border rounded className="min-w-44">
-    <Codepen size={20} />
+    <LayoutTemplate size={20} />
     <Title>Examples</Title>
     <Text secondary>Copy-ready component patterns.</Text>
   </Col>
   <Col href="https://github.com" target="_blank" rel="noopener noreferrer" flex1 padding border rounded className="min-w-44">
-    <GitHub size={20} />
+    <GitBranch size={20} />
     <Title>Source</Title>
     <Text secondary>View the project on GitHub.</Text>
   </Col>

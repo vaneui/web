@@ -7,6 +7,7 @@ import { mkdtempSync, writeFileSync, readFileSync, existsSync, readdirSync } fro
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import { directParts, flattenBlock } from '../flatten';
+import { SITE_URL } from '../../seo/structuredData';
 import { BLOCKS, BLOCK_KIND_SLUGS, usedIn } from '../../../app/blocks/blocks';
 
 function library(files: Record<string, string>): string {
@@ -74,6 +75,59 @@ export function MyCard() {
   assert.doesNotMatch(out, /Row/);
 });
 
+const ICON_SHARED = `import { Row } from "@vaneui/ui";
+import { ArrowRight, LinkIcon, Mail } from "lucide-react";
+
+export const NextRow = () => <Row>Next <ArrowRight size={16} /></Row>;
+export const MailRow = () => <Row>Mail <Mail size={16} /> <LinkIcon size={16} /></Row>;
+`;
+
+test('the icons of a page and its parts are one import, with only the icons the file uses', () => {
+  const dir = library({
+    '_shared.tsx': ICON_SHARED,
+    'part-a.tsx': `import { Card } from "@vaneui/ui";
+import { Search, Bell } from "lucide-react";
+import { NextRow } from "./_shared";
+
+const nav = [{ label: "Search", icon: Search }, { label: "Alerts", icon: Bell }];
+
+export function PartA() {
+  return <Card>{nav.map(item => <item.icon key={item.label} size={18} />)}<NextRow /></Card>;
+}
+`,
+    'page.tsx': `import { Menu } from "@vaneui/ui";
+import { Bell, MenuIcon } from "lucide-react";
+import { PartA } from "./part-a";
+
+export default function Page() {
+  return <><Menu trigger={<MenuIcon size={16} />}><Bell size={16} /></Menu><PartA /></>;
+}
+`,
+  });
+  const out = flattenBlock(join(dir, 'page.tsx'));
+  assert.deepEqual(out.match(/^import .*lucide-react.*$/gm), ['import { ArrowRight, Bell, MenuIcon, Search } from "lucide-react";']);
+  assert.match(out, /^import \{ Card, Menu, Row \} from "@vaneui\/ui";$/m);
+});
+
+test('an icon that only a shared helper imports stays out when the block has its own part of that name', () => {
+  const dir = library({
+    '_shared.tsx': ICON_SHARED,
+    'card.tsx': `import { Card } from "@vaneui/ui";
+import { NextRow } from "./_shared";
+
+const Mail = () => <p>One new message</p>;
+
+export function MyCard() {
+  return <Card><Mail /><NextRow /></Card>;
+}
+`,
+  });
+  const out = flattenBlock(join(dir, 'card.tsx'));
+  // `import { Mail }` next to `const Mail` does not compile
+  assert.deepEqual(out.match(/^import .*lucide-react.*$/gm), ['import { ArrowRight } from "lucide-react";']);
+  assert.match(out, /^const Mail = /m);
+});
+
 test('a page inlines its parts without their exports and merges the imports', () => {
   const dir = library({
     '_shared.tsx': SHARED,
@@ -118,6 +172,41 @@ test('two parts that declare the same name fail with both files named', () => {
     'page.tsx': `import { A } from "./a";\nimport { B } from "./b";\nexport function Page() { return <><A /><B /></>; }\n`,
   });
   assert.throws(() => flattenBlock(join(dir, 'page.tsx')), /"data" is declared in both a\.tsx and b\.tsx/);
+});
+
+test('a picture of this site has its full address in the copy, and nothing else that holds /images/ changes', () => {
+  const dir = library({
+    '_shared.tsx': `export const face = (name: string) => \`/images/avatars/\${name}.svg\`;\n`,
+    'card.tsx': `import { Avatar, Card, Img, Text } from "@vaneui/ui";
+import { face } from "./_shared";
+
+const post = { cover: "/images/blog/cohorts.svg", badge: \`/images/blog/new.svg\` };
+const cdn = "https://cdn.example.com";
+const others = ["https://cdn.example.com/images/a.png", "/assets/images/b.png", \`\${cdn}/images/c.png\`, "${SITE_URL}/images/d.png"];
+
+export function MyCard() {
+  return (
+    <Card style={{ backgroundImage: "url(/images/blog/paper.webp)" }}>
+      <Img src="/images/blog/hero.webp" alt="" />
+      <Avatar src={face("ana")} name="Ana" />
+      {[post.cover, post.badge, ...others].map((src) => <Img key={src} src={src} alt="" />)}
+      <Text>Put your own pictures in /images/ first</Text>
+    </Card>
+  );
+}
+`,
+  });
+  const out = flattenBlock(join(dir, 'card.tsx'));
+  for (const full of [
+    `face = (name: string) => \`${SITE_URL}/images/avatars/\${name}.svg\``,
+    `cover: "${SITE_URL}/images/blog/cohorts.svg"`,
+    `badge: \`${SITE_URL}/images/blog/new.svg\``,
+    `"url(${SITE_URL}/images/blog/paper.webp)"`,
+    `<Img src="${SITE_URL}/images/blog/hero.webp" alt="" />`,
+    // As they were
+    `["https://cdn.example.com/images/a.png", "/assets/images/b.png", \`\${cdn}/images/c.png\`, "${SITE_URL}/images/d.png"]`,
+    '<Text>Put your own pictures in /images/ first</Text>',
+  ]) assert.ok(out.includes(full), `the copy has no ${full}\n\n${out}`);
 });
 
 const ROOT = resolve(__dirname, '../../..');

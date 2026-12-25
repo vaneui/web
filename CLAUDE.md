@@ -132,7 +132,7 @@ package update (`update-vaneui.yml`) is gated by its own audit run.
 - `@vaneui/md` — markdown renderer using Markdoc, renders into VaneUI components
 - The site runs the newest `@vaneui/ui` and `@vaneui/md` of the major `package.json` is on. `.github/workflows/update-vaneui.yml` installs the newest release of that major (`@vaneui/ui@^1`, the major read from `package.json`) every hour, tests and builds, then pushes the bump to `main`; after a release you can bump them by hand instead of waiting. The job never installs a new major: it prints a warning in its log, and the upgrade is made by hand in `package.json`.
 - `prism-react-renderer` — syntax highlighting in CodeBlock
-- `react-feather` — icons
+- `lucide-react` — icons on the site, in the docs demos and in the blocks
 - Vercel Analytics, Ahrefs Analytics
 
 ## Project Structure
@@ -247,6 +247,14 @@ The changelog (`packageMdPath: '@vaneui/ui/CHANGELOG.md'`) is split by minor ver
 ### Long code on block pages
 
 A block page passes `collapseLong` to `CodeBlock`: code of more than 40 lines starts with its first 20 and a "Show all N lines" button (`COLLAPSE_OVER_LINES`, `COLLAPSED_LINES` in `CodeBlock.tsx`). Every line stays in the page's HTML, in Copy and in the browser's find in page, and all of them show without JavaScript and on paper, where the fade and the button are left out.
+
+### Icons
+
+Every interface icon is imported by name from `lucide-react`, under its current name; a block never draws one as an `<svg>`. Company marks and the marks of the blocks' made-up customers stay drawn, and an icon that shares its name with a component of `@vaneui/ui` or `@vaneui/charts` goes by its suffixed name (`MenuIcon`, `LinkIcon`). Only `app/playground/scope.ts` loads the whole set.
+
+### Pictures in the blocks
+
+A library file addresses a picture as `/images/...`, so the previews load it from the page's own host, and `lib/blocks/flatten.ts` writes the full `https://vaneui.com/images/...` in the copy, so it shows in any project. A person written into the markup has the picture's address there: `<Avatar src="/images/avatars/ana-diaz.svg" name="Ana Diaz" />`. People in sample data are found by name, with `face(person.name)` from `_shared.tsx`: the data never holds a file name, and `noPhoto` marks someone who shows initials. A block that finds people this way may use `face("Ana Diaz")` for a person in its markup too, because its copy holds the helper anyway.
 
 ### Adding a New Component Example Page
 

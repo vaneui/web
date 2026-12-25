@@ -8,7 +8,7 @@
 //   'use client';
 //   import * as React from 'react';
 //   import { ... } from 'react';            // omitted if empty
-//   import { ... } from 'react-feather';    // omitted if empty
+//   import { ... } from 'lucide-react';     // omitted if empty
 //   import { ... } from '@vaneui/ui';       // omitted if empty
 //   import { ... } from '../../demoHeadings'; // omitted if empty
 //   export default function Demo() {
@@ -93,21 +93,21 @@ function isSingleJsxExpression(body) {
 
 /**
  * Bucket free identifiers into their owning packages using the symbol tables.
- * Resolution priority: react -> @vaneui/ui -> react-feather. A @vaneui/ui
+ * Resolution priority: react -> @vaneui/ui -> lucide-react. A @vaneui/ui
  * heading listed in DEMO_HEADINGS goes to the `demoHeadings` bucket. VaneUI wins over
- * react-feather for the four colliding names (Code, Link, List, Menu) because
+ * lucide-react for the names both have (Code, Link, List, Menu and others) because
  * those are first-class VaneUI components used throughout the docs; the icon
- * counterparts are rarely needed and can be aliased via setup if required.
+ * has its suffixed name for that (CodeIcon, LinkIcon, ListIcon, MenuIcon).
  * Identifiers not found in any table are silently dropped. The literal name
  * `React` is also dropped from the `react` bucket because we always emit
  * `import * as React from 'react'` unconditionally.
  *
  * @param {string[]} identifiers
- * @param {{ '@vaneui/ui': Set<string>, 'react-feather': Set<string>, 'react': Set<string> }} symbolTables
+ * @param {{ '@vaneui/ui': Set<string>, 'lucide-react': Set<string>, 'react': Set<string> }} symbolTables
  */
 function bucketIdentifiers(identifiers, symbolTables) {
-  /** @type {{ react: string[], 'react-feather': string[], '@vaneui/ui': string[], demoHeadings: string[] }} */
-  const buckets = { react: [], 'react-feather': [], '@vaneui/ui': [], demoHeadings: [] };
+  /** @type {{ react: string[], 'lucide-react': string[], '@vaneui/ui': string[], demoHeadings: string[] }} */
+  const buckets = { react: [], 'lucide-react': [], '@vaneui/ui': [], demoHeadings: [] };
 
   for (const id of identifiers) {
     if (symbolTables.react.has(id)) {
@@ -118,8 +118,8 @@ function bucketIdentifiers(identifiers, symbolTables) {
       buckets[DEMO_HEADINGS.names.has(id) ? 'demoHeadings' : '@vaneui/ui'].push(id);
       continue;
     }
-    if (symbolTables['react-feather'].has(id)) {
-      buckets['react-feather'].push(id);
+    if (symbolTables['lucide-react'].has(id)) {
+      buckets['lucide-react'].push(id);
       continue;
     }
     // Drop silently — tsc will fail on the wrapper if the identifier was
@@ -187,7 +187,7 @@ function importLine(names, pkg) {
  *   idx: number,
  *   body: string,
  *   identifiers: string[],
- *   symbolTables: { '@vaneui/ui': Set<string>, 'react-feather': Set<string>, 'react': Set<string> },
+ *   symbolTables: { '@vaneui/ui': Set<string>, 'lucide-react': Set<string>, 'react': Set<string> },
  *   mdSourcePath: string,
  *   mdLine: number,
  *   setupBody?: string,
@@ -211,10 +211,10 @@ export function emitWrapper(opts) {
   const useClient = `'use client';\n`;
   const reactNs = `import * as React from 'react';\n`;
 
-  // Order: react, react-feather, @vaneui/ui, demo headings.
+  // Order: react, lucide-react, @vaneui/ui, demo headings.
   const imports =
     importLine(buckets.react, 'react') +
-    importLine(buckets['react-feather'], 'react-feather') +
+    importLine(buckets['lucide-react'], 'lucide-react') +
     importLine(buckets['@vaneui/ui'], '@vaneui/ui') +
     importLine(buckets.demoHeadings, DEMO_HEADINGS.module);
 

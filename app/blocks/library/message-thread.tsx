@@ -1,20 +1,19 @@
 import { Avatar, Badge, Card, Col, Divider, Row, Stack, Text } from "@vaneui/ui";
+import { File } from "lucide-react";
 import { ReplyBox } from "./reply-box";
-import { Svg, face } from "./_shared";
-
-const FileIcon = () => <Svg><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5" /></Svg>;
+import { face } from "./_shared";
 
 type Message =
-  | { kind: "customer" | "team"; who: string; avatar: string; time: string; text: string; file?: string }
-  | { kind: "note"; who: string; avatar: string; time: string; text: string }
+  | { kind: "customer" | "team"; who: string; time: string; text: string; file?: string }
+  | { kind: "note"; who: string; time: string; text: string }
   | { kind: "event"; text: string };
 
 const thread: Message[] = [
-  { kind: "customer", who: "Maya Okafor", avatar: "maya-okafor", time: "9:12", text: "Hi team, the December board pack still shows November's churn rate, 2.3%, while the dashboard says 1.9%. Which one is right? I present to our board on Friday.", file: "board-pack-december.pdf, 2.4 MB" },
+  { kind: "customer", who: "Maya Okafor", time: "9:12", text: "Hi team, the December board pack still shows November's churn rate, 2.3%, while the dashboard says 1.9%. Which one is right? I present to our board on Friday.", file: "board-pack-december.pdf, 2.4 MB" },
   { kind: "event", text: "Sofia Rossi took this conversation, 9:20" },
-  { kind: "note", who: "Kenji Sato", avatar: "kenji-sato", time: "9:24", text: "Board packs keep the numbers from the day they were made. Making it again picks up the closed month." },
-  { kind: "team", who: "Sofia Rossi", avatar: "sofia-rossi", time: "9:31", text: "Hi Maya, the dashboard is right: churn was 1.9% in December. The pack kept the numbers from Dec 1, when it was made. I made it again for you, the new file is attached.", file: "board-pack-december-v2.pdf, 2.5 MB" },
-  { kind: "customer", who: "Maya Okafor", avatar: "maya-okafor", time: "9:40", text: "Perfect, thank you! Can we make it refresh on its own before each board meeting?" },
+  { kind: "note", who: "Kenji Sato", time: "9:24", text: "Board packs keep the numbers from the day they were made. Making it again picks up the closed month." },
+  { kind: "team", who: "Sofia Rossi", time: "9:31", text: "Hi Maya, the dashboard is right: churn was 1.9% in December. The pack kept the numbers from Dec 1, when it was made. I made it again for you, the new file is attached.", file: "board-pack-december-v2.pdf, 2.5 MB" },
+  { kind: "customer", who: "Maya Okafor", time: "9:40", text: "Perfect, thank you! Can we make it refresh on its own before each board meeting?" },
 ];
 
 function Attachment({ file }: { file: string }) {
@@ -22,7 +21,7 @@ function Attachment({ file }: { file: string }) {
   return (
     <Card sm noShrink wFit href={`/files/${name}`}>
       <Row sm>
-        <Text tag="span" inheritSize danger><FileIcon /></Text>
+        <Text tag="span" inheritSize danger><File size={16} /></Text>
         <Col noGap>
           <Text sm fontMedium primary>{name}</Text>
           <Text xs tertiary>{size}</Text>
@@ -44,7 +43,7 @@ function Bubble({ m }: { m: Message }) {
   }
   return (
     <Row itemsStart>
-      <Avatar sm src={face(m.avatar)} name={m.who} />
+      <Avatar sm src={face(m.who)} name={m.who} />
       <Col sm flex1 minW0>
         <Row xs>
           <Text sm fontMedium>{m.who}</Text>

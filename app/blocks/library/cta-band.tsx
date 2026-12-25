@@ -1,12 +1,5 @@
 import { Button, Card, Col, Container, Img, Row, Section, SectionTitle, Text } from "@vaneui/ui";
-
-function Check() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m5 12 5 5 9-10" />
-    </svg>
-  );
-}
+import { Check } from "lucide-react";
 
 const perks = ["14-day trial", "No credit card", "Unlimited seats"];
 
@@ -30,7 +23,7 @@ export function CtaBand() {
               </Row>
               <Row flexWrap>
                 {perks.map((p) => (
-                  <Row key={p} xs><Text tag="span" success inheritSize><Check /></Text><Text sm secondary>{p}</Text></Row>
+                  <Row key={p} xs><Text tag="span" success inheritSize><Check size={16} /></Text><Text sm secondary>{p}</Text></Row>
                 ))}
               </Row>
             </Col>
