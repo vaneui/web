@@ -143,7 +143,7 @@ Without the `invalid` prop, an Input the user has left invalid takes the same da
 
 ## Icons, prefixes and units inside the field
 
-`prefix` and `suffix` put content inside the field, in a section at its start and at its end: a search icon, a text such as `https://`, a unit, a keyboard hint or a button. The field reserves the measured width of each section, so a long prefix pushes the text as far as it needs, and the section takes the field's size. Sections need `@vaneui/ui` 1.8.0 or later.
+`prefix` and `suffix` put content inside the field, in a section at its start and at its end: a search icon, a text such as `https://`, a unit, a keyboard hint or a button. The field reserves the measured width of each section, so a long prefix pushes the text as far as it needs, and the section takes the field's size. `prefix` and `suffix` need `@vaneui/ui` 1.17.0 or later.
 
 ```tsx demo
 <Col className="max-w-sm">

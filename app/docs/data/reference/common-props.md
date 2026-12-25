@@ -496,7 +496,7 @@ Horizontal or vertical layout direction for certain components.
 
 ## Old prop names and their new names
 
-Older code may use the old names below. They still work on a component and in a `ThemeProvider`, TypeScript marks them as deprecated, and the new name wins when both are given. The `desktop*` props are now `laptop*` because they act below 1280px, on laptops and smaller screens, not on a desktop.
+The new names need `@vaneui/ui` 1.17.0 or later. Older code may use the old names below. They still work on a component and in a `ThemeProvider`, TypeScript marks them as deprecated, and the new name wins when both are given. The `desktop*` props are now `laptop*` because they act below 1280px, on laptops and smaller screens, not on a desktop.
 
 For tools, `@vaneui/ui` exports `DeprecatedKeys`, which maps each old on/off prop to its new name.
 
