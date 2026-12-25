@@ -395,3 +395,60 @@ test('findPartialFiles and unreferencedPartials find the partials no page includ
   assert.ok(!unused.includes(path.join(dataDir, '_partials/nested/deep.md')));
   assert.deepEqual(unreferencedPartials([note, same], [same]), [note]);
 });
+
+test('locateFences points a preview fence at the page or partial that holds it, as it does a demo', () => {
+  const shared = write('_partials/preview-swatch.md', [
+    '## Swatches',
+    '',
+    '```tsx preview id="swatch"',
+    '<Badge success>Swatch</Badge>',
+    '```',
+  ]);
+  const page = write('foundations/palette.md', [
+    '```tsx preview',
+    '<Badge>Own</Badge>',
+    '```',
+    '',
+    '- A list item',
+    '',
+    '  {% include "../_partials/preview-swatch.md" %}',
+    '',
+    '```jsx preview',
+    '<Badge>After</Badge>',
+    '```',
+  ]);
+  const { fences, origins } = locate(page);
+  // build-examples gives every fence that is not plain code a wrapper: previews too
+  assert.deepEqual(fences.map((f) => [f.id, f.kind]), [['0', 'preview'], ['swatch', 'preview'], ['2', 'preview']]);
+  assert.deepEqual(origins, [
+    { path: page, line: 1 },
+    { path: shared, line: 3, includedAt: 7 },
+    { path: page, line: 9 },
+  ]);
+});
+
+test('rejectQuotedFences names the page line of a preview fence inside a blockquote', () => {
+  const quoted = (file) => {
+    const raw = fs.readFileSync(file, 'utf8');
+    return () => rejectQuotedFences({ path: file, source: raw }, expandPage(raw, file, dataDir).source, dataDir);
+  };
+
+  // Written in the page
+  const own = write('quotes/preview-own.md', [
+    '## Do and do not',
+    '',
+    '> ```tsx preview',
+    '> <Badge>Quoted</Badge>',
+    '> ```',
+  ]);
+  assert.throws(quoted(own), (error) =>
+    error.message.startsWith(`${own}:3: a \`tsx preview\` fence is inside a blockquote.`)
+      && error.message.includes('Move it out of the blockquote.'));
+
+  // A partial with a preview included in a blockquote: the include tag is the line to move
+  write('_partials/quoted-preview.md', ['Shared.', '', '```jsx preview id="p"', '<Badge>Quoted</Badge>', '```']);
+  const include = write('quotes/preview-include.md', ['> Tip:', '>', '> {% include "../_partials/quoted-preview.md" %}']);
+  assert.throws(quoted(include), (error) =>
+    error.message.startsWith(`${include}:3: this include puts a \`jsx preview\` fence inside a blockquote.`)
+      && error.message.includes('Include the partial outside the blockquote.'));
+});

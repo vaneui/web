@@ -141,7 +141,7 @@ Use Mark to highlight search matches within text content.
 
 **Don't:** rely on the highlight alone to show what matched or changed. Most screen readers do not announce a `<mark>`, and a reader who cannot see the tint misses it.
 
-**Do:** keep the default `warning` tint for a highlight. It is the convention for a highlight, and the [Color](/docs/foundations/color#status-needs-a-word-or-an-icon) page exempts it from the rule that status colors mark a status only.
+**Do:** keep the default `warning` tint for a highlight. It is the convention for a highlight, and the [Color](/docs/foundations/color#pick-an-appearance-for-what-it-means) page exempts it from the rule that status colors mark a status only.
 
 **Don't:** color a passage `danger` or `success` to say it is wrong or right. The color then carries a status with no word to say it.
 

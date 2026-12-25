@@ -264,3 +264,91 @@ test('quotedFences ends a quoted fence where its blockquote ends', () => {
   assert.deepEqual(quotedFences(md), [{ line: 4, language: 'tsx', flag: 'demo' }]);
   assert.deepEqual(quotedFences('```tsx demo\n<A/>\n```\n'), []);
 });
+
+test('a preview fence is kind preview: a live example shown without its code, its id explicit or the shared running index', () => {
+  const md = [
+    '```tsx demo',                 // index 0
+    '<Foo/>',
+    '```',
+    '',
+    '```tsx preview',              // index 1: kind preview, extracted like a demo
+    '<Swatch/>',
+    '```',
+    '',
+    '```tsx',                      // illustrative: no index
+    '<Shown/>',
+    '```',
+    '',
+    '```jsx preview id="scale"',   // explicit id, still takes index 2
+    '<Scale/>',
+    '```',
+    '',
+    '```ts preview',               // not tsx/jsx
+    'const skip = 1;',
+    '```',
+    '',
+    '```tsx hide',                 // index 3
+    '<Hidden/>',
+    '```',
+    '',
+    '```tsx demo',                 // index 4: shifted by the previews before it, as by demos
+    '<Bar/>',
+    '```',
+    '',
+  ].join('\n');
+
+  assert.deepEqual(
+    extractFences(md).fences.map((f) => ({ id: f.id, kind: f.kind, body: f.body, line: f.line })),
+    [
+      { id: '0', kind: 'demo', body: '<Foo/>', line: 1 },
+      { id: '1', kind: 'preview', body: '<Swatch/>', line: 5 },
+      { id: null, kind: 'inline', body: '<Shown/>', line: 9 },
+      { id: 'scale', kind: 'preview', body: '<Scale/>', line: 13 },
+      { id: '3', kind: 'hide', body: '<Hidden/>', line: 21 },
+      { id: '4', kind: 'demo', body: '<Bar/>', line: 25 },
+    ],
+  );
+});
+
+test('a preview fence in a list item loses the item\'s indentation, as Markdoc renders it', () => {
+  const md = [
+    '- A swatch',
+    '',
+    '  ```tsx preview',
+    '  <Row>',
+    '    <Badge>One</Badge>',
+    '  </Row>',
+    '  ```',
+    '',
+  ].join('\n');
+  assert.deepEqual(
+    extractFences(md).fences.map((f) => ({ id: f.id, kind: f.kind, body: f.body, line: f.line })),
+    [{ id: '0', kind: 'preview', body: '<Row>\n  <Badge>One</Badge>\n</Row>', line: 3 }],
+  );
+});
+
+test('quotedFences finds a tsx/jsx preview fence inside a blockquote, as it finds demo, hide and setup ones', () => {
+  const md = [
+    '> ```tsx preview',            // 1
+    '> <Swatch/>',
+    '> ```',
+    '',
+    '- > ```jsx preview id="p"',   // 5: blockquote in a list item
+    '  > <Scale/>',
+    '  > ```',
+    '',
+    '> ```ts preview',             // not tsx/jsx
+    '> const b = 2;',
+    '> ```',
+    '',
+    '```tsx preview',              // outside a blockquote
+    '<Plain/>',
+    '```',
+    '',
+  ].join('\n');
+  assert.deepEqual(quotedFences(md), [
+    { line: 1, language: 'tsx', flag: 'preview' },
+    { line: 5, language: 'jsx', flag: 'preview' },
+  ]);
+  assert.deepEqual(extractFences(md).fences.map((f) => [f.kind, f.body]), [['preview', '<Plain/>']]);
+});
