@@ -35,7 +35,10 @@
  *   the sheet is wide, which ends at its edge, and the site's sticky header, which lies over a few
  *   lines when the page is printed from further down;
  * - no-js: with JavaScript off, a block page's preview is not a visible, loaded frame, or its long
- *   code does not show every line, or shows the button or the fade that would do nothing there.
+ *   code does not show every line, or shows the button or the fade that would do nothing there;
+ * - zoom: the landing's drawing that zooms into a card does not play by itself on the screen, moves
+ *   off the screen, after Pause, after a stop was chosen or under reduced motion, does not mark its
+ *   current stop, or a button under it does nothing, loses focus or shows no ring.
  *
  * Usage (from audit-site.mjs; it can run on its own too):
  *   node scripts/interaction-audit.mjs --base http://localhost:3000 --only /docs/basic-components/button
@@ -127,9 +130,10 @@ const settle = (page, ms = 0) => page.evaluate(() => new Promise((resolve) => re
  * stays as the server sent it, which is what a reader sees until React has hydrated it. What the
  * page throws or logs as a warning or an error is added to `problems`.
  */
-async function open(browser, base, path, { width = 1280, height = 800, theme = 'light', reducedMotion = 'no-preference', javaScriptEnabled = true, clipboard = false, blockScripts = false, problems = [] } = {}) {
+async function open(browser, base, path, { width = 1280, height = 800, theme = 'light', reducedMotion = 'no-preference', javaScriptEnabled = true, clipboard = false, blockScripts = false, init, problems = [] } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion, javaScriptEnabled, colorScheme: theme });
   await context.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  if (init) await context.addInitScript(init);
   await context.route(/analytics\.ahrefs\.com|\/_vercel\//, (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
   if (clipboard) await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base });
   if (blockScripts) await context.route(/\.js(\?|$)/, (route) => route.abort());
@@ -1108,6 +1112,225 @@ export async function noScript(browser, base, path) {
   return issues;
 }
 
+/** The stops of the landing's zoom drawing, by the names on their buttons, in the order it visits them */
+export const ZOOM_STOPS = ['Whole card', 'Corner', 'Padding', 'Text', 'Button'];
+
+/**
+ * Runs in the page: the zoom drawing now. `camera` is where the enlarged card sits in the drawing and
+ * how large, so scrolling the page does not count as a move; `current` the stop buttons marked with
+ * aria-current or aria-pressed.
+ */
+function zoomState(stops) {
+  const figure = document.querySelector('[data-blueprint=zoom]');
+  const subject = figure.querySelector('[data-blueprint-subject]').getBoundingClientRect();
+  const box = figure.getBoundingClientRect();
+  const nameOf = (el) => (el.getAttribute('aria-label') ?? el.textContent).trim().replace(/\s+/g, ' ');
+  const buttons = [...document.querySelectorAll('[data-blueprint-controls] button')];
+  const on = (value) => value !== null && value !== 'false';
+  const play = buttons.find((el) => /^(play|pause)\b/i.test(nameOf(el)));
+  return {
+    camera: [subject.left - box.left, subject.top - box.top, subject.width].map((n) => Math.round(n * 10) / 10).join(' '),
+    current: buttons.filter((el) => stops.includes(nameOf(el)) && (on(el.getAttribute('aria-current')) || el.getAttribute('aria-pressed') === 'true')).map(nameOf).join(', '),
+    drawn: figure.hasAttribute('data-drawn'),
+    playing: play ? /^pause/i.test(nameOf(play)) : null,
+    // What tells a screen reader that the button changed
+    said: play ? `${play.getAttribute('aria-pressed')} ${[...document.querySelectorAll('[data-blueprint-controls] [role=status]')].map((el) => el.textContent.trim()).join(' ')}` : '',
+    focus: nameOf(document.activeElement),
+    frames: window.__auditFrames ?? 0,
+  };
+}
+
+/** Runs in the page before its scripts: counts the animation frames it asks for, and keeps zoomState at hand */
+const WATCH_ZOOM = {
+  content: `(() => {
+  const request = window.requestAnimationFrame.bind(window);
+  window.__auditFrames = 0;
+  window.requestAnimationFrame = (callback) => { window.__auditFrames++; return request(callback); };
+  window.__auditZoom = ${zoomState};
+})();`,
+};
+
+/**
+ * The landing's zoom drawing: it plays by itself while it is on the screen and only then, Pause stops
+ * it (in the middle of a move at once, at the stop it was on its way to) and Play starts it again, a
+ * stop button goes to its stop and ends the loop, the current stop is
+ * marked, a pressed button keeps focus and shows its ring, and under reduced motion nothing moves by
+ * itself and a stop is reached in one jump. Skips a page without the drawing (the landing must have
+ * one). It watches in real time, for about half a minute.
+ * @param {{ move?: number, hold?: number }} [timing] how long the camera moves and holds, in ms
+ */
+export async function zoomDrawing(browser, base, path, { move = 1500, hold = 2600 } = {}) {
+  const issues = [];
+  const say = (issue) => issues.push(`zoom: ${issue}`);
+  const cycle = move + hold;
+  /** Longer than one stop: a drawing that plays has changed its stop by then */
+  const watch = cycle + 500;
+  const state = (page) => page.evaluate((stops) => window.__auditZoom(stops), ZOOM_STOPS);
+  const button = (page, name) => page.locator('[data-blueprint-controls]').getByRole('button', typeof name === 'string' ? { name, exact: true } : { name });
+  const show = (page) => page.evaluate(() => document.querySelector('[data-blueprint=zoom]').scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const changes = (page, from, timeout) => page.waitForFunction(([stops, from]) => window.__auditZoom(stops).current !== from, [ZOOM_STOPS, from], { timeout, polling: 50 })
+    .then(() => true, () => false);
+  /** What changed while nothing should: the stop, the camera, or a frame loop that runs on */
+  const still = async (page, what) => {
+    const before = await state(page);
+    await page.waitForTimeout(watch);
+    const after = await state(page);
+    if (after.current !== before.current || after.camera !== before.camera) say(`${what} it moves on, from "${before.current}" to "${after.current}"`);
+    else if ((after.frames - before.frames) / (watch / 1000) > 10) say(`${what} its frame loop runs on (${after.frames - before.frames} frames in ${watch / 1000}s)`);
+  };
+  /** Presses the focused button and follows the camera until it rests: the places it was seen at */
+  const follow = async (page, stop) => {
+    await button(page, stop).focus();
+    // read before the key: a jump can be over before the watch below starts
+    const { camera } = await state(page);
+    const trail = page.evaluate(([stops, stop, limit, camera]) => new Promise((resolve) => {
+      const get = window.__auditZoom;
+      const places = [camera];
+      const started = performance.now();
+      let rest = 0;
+      const timer = setInterval(() => {
+        const now = get(stops);
+        rest = now.camera === places.at(-1) ? rest + 1 : 0;
+        if (!rest) places.push(now.camera);
+        const arrived = now.drawn && now.current === stop && rest >= 5 && performance.now() - started > 300;
+        if (!arrived && performance.now() - started < limit) return;
+        clearInterval(timer);
+        resolve({ places, arrived, ...now });
+      }, 40);
+    }), [ZOOM_STOPS, stop, move + 3000, camera]);
+    await page.keyboard.press('Enter');
+    return trail;
+  };
+
+  const plays = async () => {
+    const page = await open(browser, base, path, { init: WATCH_ZOOM });
+    if (!(await page.locator('[data-blueprint=zoom]').count())) {
+      await page.context().close();
+      if (path === '/') say('the landing has no zoom drawing');
+      return;
+    }
+    const missing = [];
+    for (const name of [...ZOOM_STOPS, /^(play|pause)\b/i]) if ((await button(page, name).count()) !== 1) missing.push(typeof name === 'string' ? `"${name}"` : 'Pause or Play');
+    if (missing.length) {
+      say(`no button ${missing.join(', ')} under the drawing`);
+      await page.context().close();
+      return;
+    }
+    const playPause = button(page, /^(play|pause)\b/i);
+    await untilHydrated(playPause);
+    const scratch = await page.context().newPage();
+    await page.bringToFront();
+
+    // On the screen it goes from the first stop to the next by itself
+    await show(page);
+    const first = await state(page);
+    if (first.current !== ZOOM_STOPS[0]) say(`it comes on the screen at "${first.current || 'no marked stop'}", not at the first stop, "${ZOOM_STOPS[0]}"`);
+    if (first.playing === false) say('it plays by itself, and its button says Play');
+    if (!(await changes(page, first.current, watch + 2_000))) say('it does not play by itself on the screen');
+
+    // Off the screen it rests, and it goes on when it comes back
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await page.waitForTimeout(move + 200);
+    await still(page, 'off the screen');
+    await show(page);
+
+    await playPause.focus();
+    const playing = await state(page);
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(move + 200);
+    const paused = await state(page);
+    if (paused.playing !== false) say('Pause does not turn its button into Play');
+    if (paused.said === playing.said) say('Pause tells a screen reader nothing (aria-pressed, or a role="status" line)');
+    await still(page, 'after Pause');
+    await page.keyboard.press('Enter');
+    if (!(await changes(page, paused.current, watch + 2_000))) say('Play does not start it again');
+    if (!/^(play|pause)\b/i.test((await state(page)).focus)) say('the Pause button does not keep focus');
+
+    // In the middle of a move: 100ms after Pause the camera stands at the stop it was on its way to.
+    // Timed in the page, for a press from here comes at no known moment of the move
+    const halt = await page.evaluate(([stops, rest, move, limit]) => new Promise((resolve) => {
+      const get = window.__auditZoom;
+      const wait = (ms) => new Promise((done) => { setTimeout(done, ms); });
+      const started = performance.now();
+      let camera = null;
+      const timer = setInterval(async () => {
+        const now = get(stops);
+        if (now.drawn) rest = now.current;
+        const moves = !now.drawn && camera !== null && now.camera !== camera;
+        camera = now.camera;
+        if (!moves && performance.now() - started < limit) return;
+        clearInterval(timer);
+        // one that never moves is reported below
+        if (!moves) return void resolve(null);
+        await wait(move * 0.3);
+        [...document.querySelectorAll('[data-blueprint-controls] button')].find((el) => /^pause\b/i.test((el.getAttribute('aria-label') ?? el.textContent).trim()))?.click();
+        await wait(100);
+        const soon = get(stops);
+        await wait(move + 200);
+        resolve({ to: stops[(stops.indexOf(rest) + 1) % stops.length], soon, later: get(stops) });
+      }, 40);
+    }), [ZOOM_STOPS, paused.current, move, 2 * watch]);
+    /** Where Pause left the camera, by the stop it should be at */
+    const halted = new Map();
+    if (halt) {
+      const { to, soon, later } = halt;
+      const after = 'after Pause in the middle of a move';
+      if (soon.camera !== later.camera) say(`${after} the camera is still on its way`);
+      else if (!soon.drawn) say(`${after} the camera stands without lines`);
+      else if (soon.current !== to) say(`${after} it marks ${soon.current ? `"${soon.current}"` : 'no stop'} as current, not "${to}"`);
+      else halted.set(to, soon.camera);
+      await page.keyboard.press('Enter');
+    }
+
+    // Each stop is a place of its own, and the camera travels there
+    const places = new Set();
+    for (const stop of ZOOM_STOPS) {
+      const at = await follow(page, stop);
+      if (halted.has(stop) && halted.get(stop) !== at.places.at(-1)) say(`after Pause in the middle of a move the camera is not at the stop "${stop}"`);
+      if (at.current !== stop) say(`pressing "${stop}" marks ${at.current ? `"${at.current}"` : 'no stop'} as current`);
+      else if (!at.arrived) say(`"${stop}" is not drawn after the camera moved there`);
+      if (at.places.length === 2) say(`"${stop}" is reached in one jump`);
+      if (at.playing) say(`pressing "${stop}" does not stop the loop`);
+      if (at.focus !== stop) say(`"${stop}" does not keep focus when it is pressed`);
+      places.add(at.places.at(-1));
+    }
+    if (places.size !== ZOOM_STOPS.length) say(`its ${ZOOM_STOPS.length} stops show only ${places.size} different views`);
+    if (!(await ringShows(page, scratch, 1280, 800))) say(`"${ZOOM_STOPS.at(-1)}" shows no focus indicator`);
+    await still(page, 'after a stop was chosen');
+    await page.context().close();
+  };
+
+  const rests = async () => {
+    const page = await open(browser, base, path, { width: 375, reducedMotion: 'reduce', init: WATCH_ZOOM });
+    if (!(await page.locator('[data-blueprint=zoom]').count()) || (await button(page, ZOOM_STOPS[1]).count()) !== 1) {
+      await page.context().close();
+      return;
+    }
+    const stop = button(page, ZOOM_STOPS[1]);
+    await untilHydrated(stop);
+    const scratch = await page.context().newPage();
+    await page.bringToFront();
+    await show(page);
+    await stop.scrollIntoViewIfNeeded();
+    await settle(page, 300);
+    if ((await state(page)).playing) say('with reduced motion its button says Pause before it plays');
+    await still(page, 'with reduced motion');
+    const plain = await stop.screenshot({ animations: 'disabled' });
+    const at = await follow(page, ZOOM_STOPS[1]);
+    if (at.current !== ZOOM_STOPS[1] || at.places.length < 2) say(`with reduced motion "${ZOOM_STOPS[1]}" does not go to its stop`);
+    if (at.places.length > 2) say(`with reduced motion "${ZOOM_STOPS[1]}" moves the camera instead of jumping`);
+    // The current stop looks like it, without its focus ring
+    await page.evaluate(() => document.activeElement.blur());
+    await settle(page, 300);
+    const marked = await stop.screenshot({ animations: 'disabled' });
+    if ((await changedPixels(scratch, plain, marked)) < MIN_RING_PIXELS) say('the current stop looks like the others');
+    await page.context().close();
+  };
+
+  await Promise.all([plays(), rests()]);
+  return issues;
+}
+
 /** A check that has not finished by then is reported and its pages are closed: one wait that never
  *  ends (a frame that never comes on a busy machine) must not hold the audit, and the CI job, open. */
 export const CHECK_TIMEOUT = 120_000;
@@ -1157,6 +1380,7 @@ export async function auditInteractions(browser, base, path) {
   if (path.startsWith('/blocks')) await run('gallery-filter', () => galleryFilter(browser, base, path));
   await run('code', () => longCode(browser, base, path));
   await run('no-js', () => noScript(browser, base, path));
+  await run('zoom', () => zoomDrawing(browser, base, path));
   return [...new Set(issues)];
 }
 

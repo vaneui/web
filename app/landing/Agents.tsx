@@ -10,7 +10,7 @@ import { BrandMark, CopyButton, FrameRow, SectionHead } from './frame';
 export function Agents() {
   return (
     <FrameRow id="ai" label="AI agents">
-      <SectionHead index="04" eyebrow="AI agents" title="Ready for AI coding agents">
+      <SectionHead index="05" eyebrow="AI agents" title="Ready for AI coding agents">
         The <Link href={MCP_URL} external>@vaneui/mcp</Link> server gives your agent the real component docs and prop
         tables, so it writes valid VaneUI props instead of guessing.
       </SectionHead>

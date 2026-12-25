@@ -8,6 +8,7 @@ import { Hero } from './Hero';
 import { WorksWith } from './WorksWith';
 import { ComponentsBento } from './ComponentsBento';
 import { Principles } from './Principles';
+import { Details } from './Details';
 import { Theming } from './Theming';
 import { Agents } from './Agents';
 import { GetStarted } from './GetStarted';
@@ -28,8 +29,10 @@ export function Landing() {
         <Band full/>
         <Principles/>
         <Band/>
-        <Theming/>
+        <Details/>
         <Band full/>
+        <Theming/>
+        <Band/>
         <Agents/>
         <GetStarted/>
       </Col>
