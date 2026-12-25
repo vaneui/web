@@ -23,8 +23,8 @@ const LONG_MOVE = { ...TIMING, move: 1000 };
 const timingOf = (broken) => (broken.some((rule) => ['pause travels', 'pause elsewhere'].includes(rule)) ? LONG_MOVE : TIMING);
 
 /**
- * Runs in the sample page: a camera on a card of 240 by 160, as a component would drive it. `broken`
- * names the rules it breaks.
+ * Runs in the sample page: a camera on a card of 240 by 160, as a component would drive it, over squares
+ * of 16px of the card, which move and grow with it. `broken` names the rules it breaks.
  */
 function drive({ move, hold }, broken) {
   const breaks = (rule) => broken.includes(rule);
@@ -48,7 +48,7 @@ function drive({ move, hold }, broken) {
     const small = innerWidth < 768;
     const said = breaks('drops') && rem > 16 ? [line] : [line, text];
     views = [
-      [120, 80, small ? 1.2 : 1.5, breaks('whole card') ? [padding] : whole],
+      [120, 80, small ? 1.25 : 1.5, breaks('whole card') ? [padding] : whole],
       [...(!small ? [0, 0] : breaks('cut text') ? [30, 20] : [20, -10]), 6, [corner]],
       [12, 80, 5, [padding]],
       [80, 60, 4, said],
@@ -65,10 +65,16 @@ function drive({ move, hold }, broken) {
   let timer = 0;
   let run = 0;
 
-  const place = ([x, y, scale]) => { subject.style.transform = `translate(${figure.offsetWidth / 2 - x * scale}px, ${150 - y * scale}px) scale(${scale})`; };
+  const middle = () => Math.round(figure.offsetWidth / 2);
+  const place = ([x, y, scale]) => {
+    const at = [middle() - x * scale, 150 - y * scale].map((n) => `${n}px`);
+    subject.style.transform = `translate(${at.join(', ')}) scale(${scale})`;
+    const square = breaks('squares of one size') ? 24 : (breaks('smaller squares') && scale > 2 ? 8 : 16) * scale;
+    if (!breaks('squares stay') || !figure.style.backgroundSize) Object.assign(figure.style, { backgroundPosition: at.join(' '), backgroundSize: `${square}px ${square}px` });
+  };
   const draw = () => {
     const [x, y, scale, sizes] = views[at];
-    const across = (n) => figure.offsetWidth / 2 + (n - x) * scale;
+    const across = (n) => middle() + (n - x) * scale;
     const down = (n) => 150 + (n - y) * scale;
     lines.setAttribute('d', sizes.map(([, , , , , way, from, to, beside]) => (way === 'h' ? `M${across(from)} ${down(beside)}H${across(to)}`
       : way === 'v' ? `M${across(beside)} ${down(from)}V${down(to)}` : '')).join(''));
@@ -79,7 +85,9 @@ function drive({ move, hold }, broken) {
     labels.replaceChildren(...sizes.map(([word, value, measure, of, to], i) => {
       const label = document.createElement('span');
       Object.assign(label.dataset, { blueprintLabel: word, value: breaks('numbers') && word === 'Line height' ? 21 : value, measure, of, ...(to && { to }) });
-      label.textContent = `${word} ${label.dataset.value}`;
+      const number = document.createElement('b');
+      number.textContent = label.dataset.value;
+      label.append(`${word} `, number);
       // Beside the drawing's edge a label that grows with the text goes past it
       if (breaks('edge') && at === 1) label.style.right = `${4 - 2 * (rem - 16)}px`;
       else label.style.left = `${8 + i * 7.5 * rem}px`;
@@ -150,13 +158,16 @@ function drive({ move, hold }, broken) {
 
 const zoomPage = (broken) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Zoom</title><link rel="icon" href="data:,"><style>
+  :root { --lp-mark: #155dfc; }
   body { margin: 0; font: 16px/1.5 sans-serif; background: #fff; color: #111; }
   main { padding: 1600px 0 600px; }
-  [data-blueprint] { position: relative; overflow: hidden; margin: 0; width: 600px; max-width: 100%; height: 300px; }
+  [data-blueprint] { position: relative; overflow: hidden; margin: 0; width: 600px; max-width: 100%; height: 300px;
+    ${broken.includes('no squares') ? '' : 'background-image: linear-gradient(rgb(17 17 17 / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(17 17 17 / .07) 1px, transparent 1px);'} }
   [data-blueprint-subject] { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-  .lines, .labels { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #155dfc; }
-  .labels span { position: absolute; bottom: 4px; padding: 2px 4px; background: #fff; color: #155dfc; font: .875rem/1.125rem sans-serif; white-space: nowrap; }
-  [data-blueprint-map] { position: absolute; left: ${broken.includes('map over') ? 100 : broken.includes('map near') ? 57 : 8}px; top: 8px; width: 60px; height: 40px; background: #ddd; ${broken.includes('map') ? 'display: none;' : ''} }
+  .lines, .labels { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #7a7a7a; }
+  .labels span { position: absolute; bottom: 4px; padding: 2px 4px; background: #fff; color: #595959; font: .875rem/1.125rem sans-serif; white-space: nowrap; }
+  .labels b { color: #111; }
+  [data-blueprint-map] { position: absolute; left: ${broken.includes('map over') ? 100 : broken.includes('map near') ? 57 : 8}px; top: 4px; width: 60px; height: 40px; background: #ddd; ${broken.includes('map') ? 'display: none;' : ''} }
   .vane-card { box-sizing: border-box; width: 240px; height: 160px; padding: 24px; border-radius: 12px; background: #eee; }
   .vane-title { margin: 0; font: 18px/24px sans-serif; }
   .vane-text { margin: 0 0 16px; font: 14px/20px sans-serif; }
@@ -166,7 +177,8 @@ const zoomPage = (broken) => `<!doctype html>
   [data-blueprint-controls] { margin-top: 8px; }
   [data-blueprint-controls] button { padding: 8px 12px; border: 0; background: #eee; }
   [data-blueprint-controls] .on { background: #155dfc; color: #fff; }
-  button:focus-visible { outline: ${broken.includes('ring') ? 'none' : '3px solid #111'}; outline-offset: 2px; }
+  button { transition: outline-color .3s; }
+  button:focus-visible { outline: ${broken.includes('ring') ? 'none' : `3px solid ${broken.includes('gray ring') ? '#595959' : '#155dfc'}`}; outline-offset: 2px; }
 </style></head>
 <body><main><h2>Details</h2>
 <figure data-blueprint="zoom">
@@ -220,6 +232,10 @@ const BROKEN = {
   views: /its 5 stops show only 4 different views/,
   focus: /".+" does not keep focus when it is pressed|shows no focus indicator/,
   ring: /"Button" shows no focus indicator/,
+  'gray ring': /the focus ring of "Button" is not in the site's accent color/,
+  'no squares': /its paper has no squares/,
+  'squares stay': /on the way from stop to stop the card's corner is up to \d+px from a crossing of the squares|the squares do not grow with the card: it is 15 to 60 of them wide/,
+  'squares of one size': /on the way from stop to stop the squares do not grow with the card: it is 15 to 60 of them wide/,
   'reduced plays': /with reduced motion (its button says Pause before it plays|it moves on)/,
   'reduced travels': /with reduced motion "Corner" moves the camera instead of jumping/,
 };
@@ -277,11 +293,21 @@ test('the labels of the zoom drawing are read at each stop', { timeout: 60_000 }
   assert.ok(map.includes('blueprint zoom: its small map does not show in the drawing'));
   assert.ok(height.includes('blueprint zoom: the drawing is 310px tall at Corner, 300px before'));
   assert.deepEqual(whole, ['blueprint zoom: at Whole card it shows Padding, not Title and Gap']);
+  // The squares are px of the card, and as many at every stop
+  const [size, smaller] = await Promise.all(['squares of one size', 'smaller squares'].map((broken) => audit(broken, [1280])));
+  const grow = 'blueprint zoom: its squares do not grow with the card:';
+  assert.deepEqual(size, [
+    'blueprint zoom: a square is 4.8px of the component, not a multiple of 4 (at Padding)',
+    'blueprint zoom: a square is 6px of the component, not a multiple of 4 (at Text)',
+    'blueprint zoom: a square is 6px of the component, not a multiple of 4 (at Button)',
+    `${grow} 16px of it at Whole card, 4px of it at Corner, 4.8px of it at Padding, 6px of it at Text, 6px of it at Button`,
+  ]);
+  assert.deepEqual(smaller, [`${grow} 16px of it at Whole card, ${['Corner', 'Padding', 'Text', 'Button'].map((stop) => `8px of it at ${stop}`).join(', ')}`]);
   // On a phone the camera has less room: it leaves out a text its edge would cut, and still comes closer
   const [phone, cut, far] = await Promise.all(['', 'cut text', 'far'].map((broken) => audit(broken, [375])));
   assert.deepEqual(phone, []);
   assert.deepEqual(cut, ['blueprint zoom: at Corner its edge cuts through the text "Pro plan"']);
-  assert.deepEqual(far, ['blueprint zoom: at Button the card is only 1.67 times as large as at Whole card']);
+  assert.deepEqual(far, ['blueprint zoom: at Button the card is only 1.6 times as large as at Whole card']);
 });
 
 test('at the whole card the small map stands clear of the card, and at the buttons no other text is in view', { timeout: 60_000 }, async (t) => {

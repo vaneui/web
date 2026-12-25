@@ -13,12 +13,14 @@
  * - it is one of BLUEPRINTS and has no blueprint drawing, or a drawing (`<figure data-blueprint>`,
  *   on any page) says a size the component in it does not measure or its example sets, has a line
  *   beside what it measures, has a label that is cut off, covered, too small, too faint or more than
- *   the sixth, lets focus or a screen reader into the component, or has no caption with the sizes
- *   (readBlueprints and blueprintIssues list the rules). Drawings are checked at 1024px too, the
- *   landing's and the size ladder at 720px, and the landing's at 580px.
+ *   the sixth, lets focus or a screen reader into the component, or has no caption with the sizes, or
+ *   is not drawn in the page's gray with the numbers in its ink, or lies beside the squares of its paper
+ *   (readBlueprints, blueprintIssues, colorIssues and squareIssues list the rules). Drawings are checked
+ *   at 1024px too, the landing's and the size ladder at 720px, and the landing's at 580px.
  * A page with a drawing is also opened once, in the first theme, as other readers get it: with
  * JavaScript off, printed (auditPrinted) and with 24px as the browser's font size, the landing with
- * 20px and 32px too (auditLargeText).
+ * 20px and 32px too (auditLargeText). While it loads, its squares must come with the component
+ * (auditArrival).
  * A sample of pages is opened in a browser that does not know the `scripting` media feature
  * (auditUnknownScripting) and with scripts that never load (auditLostScripts), and another sample is
  * watched for the drawings and components it downloads and does not show (auditDownloads).
@@ -48,7 +50,7 @@ import net from 'node:net';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
-import { INTERACTION_PAGES, ZOOM_STOPS, auditInteractions, untilHydrated } from './interaction-audit.mjs';
+import { ACCENT_CHROMA, INTERACTION_PAGES, ON_LINE, ZOOM_STOPS, auditInteractions, chromaOf, offLine, squaresOf, untilHydrated } from './interaction-audit.mjs';
 
 const { values: args } = parseArgs({
   options: {
@@ -264,6 +266,48 @@ const APART = 4;
  * this radius, in px of the screen, these run together: such a circle is one plain line, and nothing in it
  */
 const PLAIN_CIRCLE = 10;
+/**
+ * A drawing steps back behind its page: gray lines and words, and the numbers in the page's ink. A color may
+ * be as cool or warm as that ink (the heading above the drawing) or the paper, and no more: this much is rounding
+ */
+const GRAY_SLACK = 0.01;
+/** The numbers stand out: they have at least this many times the contrast of the words and lines on the paper */
+const STANDS_OUT = 2;
+/** The least contrast of an outline or a dimension line on the paper */
+const MIN_LINE = 3;
+/** How much ink the squares of the paper take, in percent: they stay as faint as they were */
+const SQUARES_INK = 7;
+
+/**
+ * The squares of the paper have the component's scale: one is a multiple of 4 of its px, and its upper left
+ * corner lies on a crossing (squaresOf in interaction-audit.mjs says what the audit takes for the squares).
+ * The size on the screen, in px: a whole drawing's squares are neither dense nor huge
+ */
+const STEP = 4;
+const SQUARE = { least: 12, most: 36 };
+/** A square this large on the screen that divides the component's height must be the one drawn (squareFor in lib/blueprint/geometry.ts) */
+const FITTING = { least: 14, most: 32 };
+/** The most the words of a component made wider for the squares stand off the padding marked beside them, in its px */
+const ASTRAY = 1.5;
+/**
+ * The drawings whose lower edge lies on no line at 1280px, by their name, each with the reason: a size of the
+ * library that no fitting square divides. The left, the upper and the right edge lie on lines in every
+ * drawing, since a width is the example's choice. A height that a square does fit is still held to it.
+ * @type {Record<string, string>}
+ */
+export const OFF_LINES = {
+  accordion: 'its two rows and their borders are 151px high',
+  alert: 'its two lines of text, padding and borders are 74px high',
+  breadcrumb: 'its box is 21px high, a pixel more than its line of text',
+  code: 'its box is as high as its font makes it, 21.5px',
+  grid: 'its cards are 70px high, with their borders',
+  kbd: 'its box is as high as its font makes it, 18.4px',
+  label: 'its line of text, gap and field are 58px high',
+  progress: 'its bar is 6px high',
+  'section-title': 'its line is 28px high, and there is no room to draw squares of 4 large enough',
+  switch: 'its track is 18px high',
+  table: 'its rows and the lines between them are 115px high',
+};
 /** A drawing has this long to draw its lines after the page loaded, and to redraw after a change */
 const DRAW_TIMEOUT = 15_000;
 const REDRAW_TIMEOUT = 3_000;
@@ -285,9 +329,10 @@ const BETWEEN = [{ width: 720, drawings: ['zoom', 'sizes'] }, { width: 580, draw
  * A label says what it measures: `data-measure` is `height`, `width`, `gap`, `radius` (the plain
  * corner radius), `font-size`, `line-height`, or one side of a padding, margin or border
  * (`padding-left`, `border-left-width`), and `data-of` is a CSS selector of the measured element in
- * the enlarged component (the first match). `gap` is the distance from `data-of` to `data-to`.
+ * the enlarged component (the first match). `gap` is the distance from `data-of` to `data-to`. The number
+ * is an element of its own in the label, as are the numbers of the ruler (`data-blueprint-tick`).
  */
-export function readBlueprints() {
+function readBlueprints(squaresOf, squaresInk) {
   const MEASURES = /^(width|height|gap|radius|font-size|line-height|(padding|margin)-(top|right|bottom|left)|border-(top|right|bottom|left)-width)$/;
   const box = (el) => {
     const r = el.getBoundingClientRect();
@@ -312,11 +357,24 @@ export function readBlueprints() {
   };
   const luminance = (rgb) => rgb.map((c) => c / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
     .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
-  const contrast = (el, figure) => {
+  const ratio = (...colors) => {
+    const [a, b] = colors.map(luminance).sort((m, n) => n - m);
+    return (a + 0.05) / (b + 0.05);
+  };
+  /** A color on its own, as sRGB: without what it lets through */
+  const opaque = (color) => over(`oklab(from ${color} l a b / 1)`, [255, 255, 255]);
+  /** What paints the paper: the figure, what is around it, and a sheet in it as large as it is */
+  const sheetsOf = (figure) => {
+    const sheets = [...figure.children].filter((el) => !el.matches('[data-blueprint-subject]') && el.offsetWidth >= figure.clientWidth && el.offsetHeight >= figure.clientHeight);
+    for (let p = figure; p; p = p.parentElement) sheets.unshift(p);
+    return sheets;
+  };
+  const surfaceOf = (sheets) => sheets.reduce((below, p) => over(getComputedStyle(p).backgroundColor, below), [255, 255, 255]);
+  /** The color of a text as painted, its contrast to what is under it, and to the bare paper */
+  const inkOf = (el, figure) => {
     const r = el.getBoundingClientRect();
     const [x, y] = [(r.left + r.right) / 2, (r.top + r.bottom) / 2];
-    const around = [];
-    for (let p = figure; p; p = p.parentElement) around.unshift(p);
+    const around = sheetsOf(figure);
     // a label may sit on the component, which is no ancestor of it
     const under = [...figure.querySelectorAll('[data-blueprint-subject] *')].filter((part) => {
       const b = part.getBoundingClientRect();
@@ -324,17 +382,52 @@ export function readBlueprints() {
     });
     const own = [];
     for (let p = el; p !== figure; p = p.parentElement) own.unshift(p);
-    const back = [...around, ...under, ...own].reduce((below, p) => over(getComputedStyle(p).backgroundColor, below), [255, 255, 255]);
+    const back = surfaceOf([...around, ...under, ...own]);
     const style = getComputedStyle(el);
-    const [a, b] = [luminance(over(el instanceof SVGElement ? style.fill : style.color, back)), luminance(back)].sort((m, n) => n - m);
-    return (a + 0.05) / (b + 0.05);
+    const rgb = over(el instanceof SVGElement ? style.fill : style.color, back);
+    return { rgb, contrast: ratio(rgb, back), onPaper: ratio(rgb, surfaceOf(around)) };
+  };
+  /** The contrast of a shape's line on the paper, as see-through as it is; 1 for a shape without one */
+  const lineOf = (el, figure, paper) => {
+    const style = getComputedStyle(el);
+    if (style.stroke === 'none') return 1;
+    let opacity = Number(style.strokeOpacity);
+    for (let p = el; p !== figure; p = p.parentElement) opacity *= Number(getComputedStyle(p).opacity);
+    return ratio(over(style.stroke, paper).map((c, i) => paper[i] + (c - paper[i]) * opacity), paper);
+  };
+  /** Every color painted in a drawing but in its component, once, with a place that has it */
+  const colorsOf = (figure) => {
+    const colors = new Map();
+    const see = (color, el) => {
+      if (/^(none|url)/.test(color) || colors.has(color)) return;
+      const part = Object.entries({ '[data-blueprint-label]': 'its labels', '[data-blueprint-tick]': 'its ruler', figcaption: 'its caption', '[data-blueprint-map]': 'its small map', svg: 'its lines' }).find(([selector]) => el.closest(selector));
+      colors.set(color, { rgb: opaque(color), where: part?.[1] ?? 'its paper' });
+    };
+    for (const el of [figure.parentElement, figure, ...figure.querySelectorAll('*')]) {
+      if (el.closest('[data-blueprint-subject]')) continue;
+      const style = getComputedStyle(el);
+      if (el instanceof SVGElement) {
+        if (el instanceof SVGGeometryElement || el instanceof SVGTextElement) [style.fill, style.stroke].forEach((color) => see(color, el));
+        continue;
+      }
+      if ([...el.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.data.trim())) see(style.color, el);
+      see(style.backgroundColor, el);
+      for (const side of ['top', 'right', 'bottom', 'left']) if (parseFloat(style.getPropertyValue(`border-${side}-width`))) see(style.getPropertyValue(`border-${side}-color`), el);
+    }
+    return [...colors.values()];
   };
 
   /** How a label or a number on the ruler is painted: place, smallest font, weakest contrast, opacity */
   const painted = (el, figure) => {
     const parts = [];
+    const inks = { number: null, word: null };
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    while (walker.nextNode()) if (walker.currentNode.data.trim() && walker.currentNode.parentElement.checkVisibility()) parts.push(walker.currentNode.parentElement);
+    while (walker.nextNode()) {
+      const { data, parentElement: part } = walker.currentNode;
+      if (!data.trim() || !part.checkVisibility()) continue;
+      parts.push({ part, ...inkOf(part, figure) });
+      inks[el.hasAttribute('data-value') && data.trim().startsWith(el.getAttribute('data-value')) ? 'number' : 'word'] = parts.at(-1);
+    }
     const matrix = el instanceof SVGGraphicsElement ? el.getScreenCTM() : null;
     // offsetWidth is rounded, so less than a pixel of difference is no scale
     const [wide, laid] = [el.getBoundingClientRect().width, el.offsetWidth];
@@ -344,8 +437,11 @@ export function readBlueprints() {
     return {
       text: text(el),
       box: box(el),
-      font: parts.length ? Math.min(...parts.map((p) => parseFloat(getComputedStyle(p).fontSize))) * zoom : 0,
-      contrast: parts.length ? Math.min(...parts.map((p) => contrast(p, figure))) : 0,
+      font: parts.length ? Math.min(...parts.map(({ part }) => parseFloat(getComputedStyle(part).fontSize))) * zoom : 0,
+      contrast: parts.length ? Math.min(...parts.map((part) => part.contrast)) : 0,
+      number: inks.number && { rgb: inks.number.rgb, onPaper: inks.number.onPaper },
+      // the word next to the number, for `word` is the full one
+      ink: inks.word && { onPaper: inks.word.onPaper },
       opacity,
       silent: hiddenFromReaders(el),
       value: el.getAttribute('data-value'),
@@ -355,7 +451,7 @@ export function readBlueprints() {
   /** The shapes of the drawing itself */
   const shapesOf = (figure) => [...figure.querySelectorAll('svg :is(path, line, polyline, polygon, rect, circle, ellipse)')]
     .filter((el) => !el.closest('[data-blueprint-subject], [data-blueprint-map], defs') && Math.max(el.getBoundingClientRect().width, el.getBoundingClientRect().height) > 1);
-  /** The straight strokes of the drawing across and down, and the box of each shape, as painted */
+  /** The straight strokes of the drawing across and down (from, to, where, its shape), and the box of each shape, as painted */
   const strokesOf = (figure) => {
     const strokes = { across: [], down: [], boxes: [] };
     const extent = (points, axis) => [Math.min(...points.map((p) => p[axis])), Math.max(...points.map((p) => p[axis]))];
@@ -364,14 +460,14 @@ export function readBlueprints() {
       const paint = (x, y) => new DOMPoint(x, y).matrixTransform(matrix);
       const stroke = (x1, y1, x2, y2) => {
         const ends = [paint(x1, y1), paint(x2, y2)];
-        if (Math.abs(ends[0].y - ends[1].y) < 0.5) strokes.across.push(extent(ends, 'x'));
-        else if (Math.abs(ends[0].x - ends[1].x) < 0.5) strokes.down.push(extent(ends, 'y'));
+        if (Math.abs(ends[0].y - ends[1].y) < 0.5) strokes.across.push([...extent(ends, 'x'), ends[0].y, el]);
+        else if (Math.abs(ends[0].x - ends[1].x) < 0.5) strokes.down.push([...extent(ends, 'y'), ends[0].x, el]);
       };
       const { x, y, width, height } = el.getBBox();
       const corners = [[x, y], [x + width, y], [x + width, y + height], [x, y + height]];
       const painted = corners.map(([x, y]) => paint(x, y));
       const [[left, right], [top, bottom]] = [extent(painted, 'x'), extent(painted, 'y')];
-      strokes.boxes.push({ left, top, right, bottom, width: right - left, height: bottom - top });
+      strokes.boxes.push({ left, top, right, bottom, width: right - left, height: bottom - top, el });
       if (el instanceof SVGLineElement) stroke(el.x1.baseVal.value, el.y1.baseVal.value, el.x2.baseVal.value, el.y2.baseVal.value);
       if (el instanceof SVGRectElement) corners.forEach(([x, y], i) => stroke(x, y, ...corners[(i + 1) % 4]));
       if (el instanceof SVGPolylineElement || el instanceof SVGPolygonElement) [...el.points].forEach((p, i, all) => { if (i) stroke(all[i - 1].x, all[i - 1].y, p.x, p.y); });
@@ -497,6 +593,12 @@ export function readBlueprints() {
   return [...document.querySelectorAll('[data-blueprint]')].map((figure) => {
     const subjects = [...figure.querySelectorAll('[data-blueprint-subject]')];
     const caption = figure.querySelector('figcaption');
+    const title = caption && textLines(caption).filter(({ parent }) => parent.offsetHeight > 2).map(({ parent }) => inkOf(parent, figure).contrast);
+    const heading = [...document.querySelectorAll('h1, h2')].filter((el) => !el.closest('[data-blueprint]') && follows(el, figure)).at(-1);
+    // The site's accent, around the drawing and its paper
+    const accent = opaque(getComputedStyle(figure.parentElement.parentElement).getPropertyValue('--lp-mark'));
+    const paper = surfaceOf(sheetsOf(figure));
+    const squares = squaresOf(figure);
     const map = figure.querySelector('[data-blueprint-map]');
     const reading = {
       name: figure.getAttribute('data-blueprint'),
@@ -512,9 +614,18 @@ export function readBlueprints() {
         read: caption.checkVisibility({ visibilityProperty: true }) && !hiddenFromReaders(caption),
         // a caption for screen readers only is a pixel in size
         box: shown(caption) && caption.offsetWidth > 2 && caption.offsetHeight > 2 ? box(caption) : null,
+        contrast: title.length ? Math.min(...title) : null,
       },
       lines: shapesOf(figure).length,
+      // The ink of the page is that of the heading over the drawing
+      ink: heading ? opaque(getComputedStyle(heading).color) : [0, 0, 0],
+      paper,
+      accent,
+      colors: colorsOf(figure),
+      squares,
     };
+    // The lines of the squares as painted, and as faint as they should be
+    if (squares) squares.ink = [squares.color, `color-mix(in oklab, rgb(${reading.ink}) ${squaresInk}%, transparent)`].map((color) => over(color, paper));
     if (subjects.length !== 1) return reading;
 
     const [subject] = subjects;
@@ -591,22 +702,46 @@ export function readBlueprints() {
       return [[side === 'right' ? 'across' : 'down', r[side] - inset - size, r[side] - inset]];
     };
     const strokes = strokesOf(figure);
-    /** How far the lines of the drawing are from the edges a label measures; null for a size of text, which has no edges */
-    const offOf = (what, of, to, measured) => {
+    /** How far each line of the drawing is from the edges a label measures, with its shape; null for a size of text, which has no edges */
+    const nearOf = (what, of, to, measured) => {
       const r = of.getBoundingClientRect();
       const apart = (box, left, top, right, bottom) => Math.max(Math.abs(box.left - left), Math.abs(box.top - top), Math.abs(box.right - right), Math.abs(box.bottom - bottom));
       if (what === 'font-size') return null;
       // The size ladder outlines its Buttons
-      if (figure.getAttribute('data-blueprint') === 'sizes') return Math.min(...strokes.boxes.map((box) => apart(box, r.left, r.top, r.right, r.bottom)));
+      if (figure.getAttribute('data-blueprint') === 'sizes') return strokes.boxes.map((box) => [apart(box, r.left, r.top, r.right, r.bottom), box.el]);
       if (what !== 'radius') {
-        return Math.min(...spansOf(what, of, to, measured).flatMap(([way, from, to]) => strokes[way].map(([start, end]) => Math.max(Math.abs(start - from), Math.abs(end - to)))));
+        return spansOf(what, of, to, measured).flatMap(([way, from, to]) => strokes[way].map(([start, end, , el]) => [Math.max(Math.abs(start - from), Math.abs(end - to)), el]));
       }
       // The whole circle of the plain round corner, in one of the part's corners
       const d = 2 * measured * scale;
-      return Math.min(...[[r.left, r.top], [r.right - d, r.top], [r.left, r.bottom - d], [r.right - d, r.bottom - d]]
-        .flatMap(([left, top]) => strokes.boxes.map((box) => apart(box, left, top, left + d, top + d))));
+      return [[r.left, r.top], [r.right - d, r.top], [r.left, r.bottom - d], [r.right - d, r.bottom - d]]
+        .flatMap(([left, top]) => strokes.boxes.map((box) => [apart(box, left, top, left + d, top + d), box.el]));
     };
     const hatches = shapesOf(figure).filter((el) => el instanceof SVGGeometryElement && getComputedStyle(el).fill.startsWith('url('));
+    /**
+     * How far what a part holds stands off the padding a label measures at its side, in the component's px, and
+     * off the one on the other side if that is hatched too. Null for a field, whose text is no node of the page
+     */
+    const astrayOf = (what, of) => {
+      const marked = /^padding-(left|right)$/.exec(what)?.[1];
+      if (!marked) return null;
+      const s = getComputedStyle(of);
+      const r = of.getBoundingClientRect();
+      const held = [...of.childNodes].flatMap((node) => {
+        if (node instanceof Element) return shown(node) && !/absolute|fixed/.test(getComputedStyle(node).position) ? [node.getBoundingClientRect()] : [];
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return [...range.getClientRects()].filter((rect) => rect.width > 0.5);
+      });
+      if (!held.length) return null;
+      const [left, right] = ['left', 'right'].map((side) => [px(s.getPropertyValue(`border-${side}-width`)) * scale, px(s.getPropertyValue(`padding-${side}`)) * scale]);
+      const strips = {
+        left: [r.left + left[0] + left[1] / 2, Math.min(...held.map((b) => b.left)) - r.left - left[0] - left[1]],
+        right: [r.right - right[0] - right[1] / 2, r.right - right[0] - right[1] - Math.max(...held.map((b) => b.right))],
+      };
+      const hatched = (x) => hatches.some((el) => el.isPointInFill(new DOMPoint(x, (r.top + r.bottom) / 2).matrixTransform(el.getScreenCTM().inverse())));
+      return Math.max(...Object.entries(strips).filter(([side, [middle]]) => side === marked || hatched(middle)).map(([, [, off]]) => Math.abs(off) / scale));
+    };
     /** Whether a corner circle of this size lies on a hatched strip, in each corner of the part */
     const hatchedCorners = (of, measured) => {
       const r = of.getBoundingClientRect();
@@ -654,6 +789,15 @@ export function readBlueprints() {
 
     reading.scale = scale;
     reading.component = component ? { box: box(component), shown: shown(component) } : null;
+    // The box that stands on the squares: the first part with an outline around it, else the component; on the landing always the card
+    const outlines = strokes.boxes.filter(({ el }) => getComputedStyle(el).stroke !== 'none');
+    const outlineOf = (el) => outlines.find((o) => ['left', 'top', 'right', 'bottom'].every((side) => Math.abs(o[side] - el.getBoundingClientRect()[side]) < 1));
+    const stands = reading.name === 'zoom' ? component : [...subject.querySelectorAll('[class*="vane-"]')].find(outlineOf) ?? component;
+    const outline = stands && outlineOf(stands);
+    reading.stands = stands ? { box: box(stands), line: outline ? lineOf(outline.el, figure, paper) : null } : null;
+    // The ruler of the size ladder is its longest line down, left of the Buttons
+    const longest = Math.max(...strokes.down.map(([from, to]) => to - from));
+    reading.axis = strokes.down.filter(([from, to]) => to - from > longest - 1).map(([, , at]) => at).toSorted((a, b) => a - b)[0] ?? null;
     reading.exposed = !hiddenFromReaders(subject);
     reading.focusable = focusable;
     reading.cuts = component ? cutsOf(component, scale) : [];
@@ -692,7 +836,12 @@ export function readBlueprints() {
         label.part = box(of);
         label.size = of.getAttribute('data-size');
         label.byExample = (what === 'width' || what === 'height') && setByExample(subject, of, what);
-        if (label.measured !== null) label.off = offOf(what, of, to, label.measured);
+        label.astray = astrayOf(what, of);
+        const near = label.measured === null ? null : nearOf(what, of, to, label.measured);
+        if (near) {
+          label.off = Math.min(...near.map(([off]) => off));
+          label.line = Math.max(1, ...near.filter(([off]) => off < label.off + 0.5).map(([, el]) => lineOf(el, figure, paper)));
+        }
         if (what === 'radius') Object.assign(label, { corners: hatchedCorners(of, label.measured), circle: circleOf(of, label.measured, label.box) });
         if (of instanceof SVGSVGElement) {
           // The picture in an svg keeps its shape: its box may be larger than what is drawn
@@ -706,6 +855,71 @@ export function readBlueprints() {
     reading.ticks = [...figure.querySelectorAll('[data-blueprint-tick]')].filter(shown).map((el) => ({ word: 'ruler', ...painted(el, figure) }));
     return reading;
   });
+}
+
+/** The page's drawings as facts, one reading for each */
+export const readDrawings = (page) => page.evaluate(`(${readBlueprints})(${squaresOf}, ${SQUARES_INK})`);
+
+const round = (n) => Math.round(n * 100) / 100;
+
+/** The colors of a drawing: gray, as the page's ink is, its numbers in that ink, and the site's accent around it */
+function colorIssues(r) {
+  const issues = [];
+  /** One issue for all the places that have it */
+  const say = (issue, found) => { if (found.length) issues.push(`${issue}: ${found.join(', ')}`); };
+  const most = Math.max(chromaOf(r.ink), chromaOf(r.paper)) + GRAY_SLACK;
+  say('it has colors that are no gray', r.colors.filter(({ rgb }) => chromaOf(rgb) > most).map(({ rgb, where }) => `${rgb.join(' ')} in ${where}`));
+  if (chromaOf(r.accent) < ACCENT_CHROMA) issues.push(`the site's accent (--lp-mark) around it is ${r.accent.join(' ')}, no longer a color`);
+  const [lines, faint] = r.squares?.ink ?? [[], []];
+  if (lines.some((c, i) => Math.abs(c - faint[i]) > 2)) issues.push(`the lines of its squares are ${lines.join(' ')} on the paper, not ${faint.join(' ')}`);
+  if (r.caption?.contrast && r.caption.contrast < 4.5) issues.push(`its caption has a contrast of ${round(r.caption.contrast)}:1`);
+  if (r.stands.line && r.stands.line < MIN_LINE) issues.push(`the outline of its component has a contrast of ${round(r.stands.line)}:1 on the paper, under ${MIN_LINE}:1`);
+
+  const sizes = [...r.labels, ...r.ticks].filter((label) => label.value !== null).map((label) => ({ ...label, id: `"${label.word === 'ruler' ? label.value : label.word}"` }));
+  const numbers = sizes.filter((label) => label.number);
+  const lined = numbers.filter((label) => label.off <= LINE_SLACK);
+  say('it has numbers in no element of their own', sizes.filter((label) => !label.number && label.text.includes(label.value)).map(({ id }) => id));
+  say(`its numbers are not the ink of the page, ${r.ink.join(' ')}`, numbers.filter(({ number }) => number.rgb.some((c, i) => Math.abs(c - r.ink[i]) > 3)).map(({ id, number }) => `${number.rgb.join(' ')} at ${id}`));
+  say(`its lines have a contrast under ${MIN_LINE}:1 on the paper`, lined.filter(({ line }) => line < MIN_LINE).map(({ id, line }) => `${round(line)}:1 at ${id}`));
+  say('its numbers do not stand out from its words and lines', numbers.flatMap((label) => {
+    const others = { word: label.ink?.onPaper ?? 0, line: lined.includes(label) ? label.line : 0 };
+    return Object.entries(others).filter(([, other]) => other * STANDS_OUT > label.number.onPaper).map(([what, other]) => `${round(label.number.onPaper)}:1 at ${label.id}, its ${what} ${round(other)}:1`);
+  }));
+  return issues;
+}
+
+/** The squares of the paper: the component's own px, enlarged with it, and lying where it stands */
+function squareIssues(r, { width, whole, large }) {
+  if (!r.squares) return ['its paper has no squares'];
+  const { size, even, x, y, left, top } = r.squares;
+  if (!even) return ['its squares are not square, or their lines do not cross where they start'];
+  const issues = [];
+  const cell = size / r.scale;
+  const step = large ? 1 : STEP;
+  const times = Math.round(cell / step);
+  if (!times || Math.abs(cell / step - times) > 0.01) issues.push(`a square is ${round(cell)}px of the component, not ${large ? 'a whole number' : `a multiple of ${STEP}`}`);
+  if (whole && (size < SQUARE.least || size > SQUARE.most)) issues.push(`a square is ${round(size)}px on the screen, not ${SQUARE.least} to ${SQUARE.most}px`);
+  if ([size, x, y].some((n) => !(Math.abs(n - Math.round(n)) < 0.01))) issues.push(`its squares are not on whole px: ${round(size)}px, from ${round(x)}px across and ${round(y)}px down`);
+
+  if (r.name === 'sizes') {
+    const [base, axis] = [offLine((r.labels.find((label) => label.part)?.part.bottom ?? NaN) - top, size), r.axis === null ? NaN : offLine(r.axis - left, size)];
+    if (!(base <= ON_LINE)) issues.push(`the base line of the Buttons is ${round(base)}px from a line of the squares`);
+    if (!(axis <= ON_LINE)) issues.push(`the ruler is ${round(axis)}px from a line of the squares`);
+    return issues;
+  }
+  const { box } = r.stands;
+  const corner = [offLine(box.left - left, size), offLine(box.top - top, size)];
+  if (Math.max(...corner) > ON_LINE) return [...issues, `the upper left corner of the component is ${round(corner[0])}px across and ${round(corner[1])}px down from a crossing of the squares`];
+  if (!whole || large) return issues;
+  const [right, bottom] = [offLine(box.right - left, size), offLine(box.bottom - top, size)];
+  const [wide, high] = [(box.right - box.left) / r.scale, (box.bottom - box.top) / r.scale];
+  if ((width >= 1280 || width === 375) && right > ON_LINE) issues.push(`the right edge of the component is ${round(right)}px from a line of the squares: it is ${round(wide)}px wide, a square ${round(cell)}px`);
+  // A square of n px that divides the height; the drawing may have been a little larger before its square was made whole
+  const fits = Array.from({ length: 10 }, (_, i) => (i + 1) * STEP).find((n) => n * r.scale >= FITTING.least && n * r.scale + n / cell <= FITTING.most && Math.abs(high / n - Math.round(high / n)) * n < 0.06);
+  if (bottom > ON_LINE && (fits || (width >= 1280 && !Object.hasOwn(OFF_LINES, r.name)))) {
+    issues.push(`the lower edge of the component is ${round(bottom)}px from a line of the squares: it is ${round(high)}px high, a square ${round(cell)}px${fits ? `, and one of ${fits}px fits` : ''}`);
+  }
+  return issues;
 }
 
 /**
@@ -724,7 +938,6 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
   const between = (a, b) => Math.max(b.left - a.right, a.left - b.right, b.top - a.bottom, a.top - b.bottom);
   const cover = (a, b) => between(a, b) < -0.5;
   const close = (a, b) => between(a, b) < APART - 0.1;
-  const round = (n) => Math.round(n * 100) / 100;
   const still = r.name !== 'zoom';
 
   if (r.tag !== 'figure') say(`it is a <${r.tag}>, not a <figure>`);
@@ -804,6 +1017,7 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
     }
     const drawing = label.drawing ?? [label.part.width / r.scale, label.part.height / r.scale];
     if (label.word === 'Icon' && drawing.some((side) => Math.abs(side - value) > ROUNDING)) say(`${id} says ${label.value}, the icon is drawn ${drawing.map(round).join(' by ')}`);
+    if (label.astray > ASTRAY + 0.05) say(`the content beside ${id} is ${round(label.astray)}px from the padding marked there: more than ${ASTRAY}px`);
     if (label.byExample) say(`${id} is a size the example sets, not one of the component`);
     if (r.lines && label.off > LINE_SLACK) say(`no line lies along what ${id} measures${Number.isFinite(label.off) ? `: the nearest is ${round(label.off)}px off` : ''}`);
     const corner = label.corners?.findIndex((at) => at.circle && at.hatched) ?? -1;
@@ -824,7 +1038,9 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
     }
   }
 
-  if (r.name === 'sizes') issues.push(...rulerIssues(r, large).map((issue) => `blueprint ${r.name}: ${issue}`));
+  if (r.name === 'sizes') rulerIssues(r, large).forEach(say);
+  colorIssues(r).forEach(say);
+  squareIssues(r, { width, whole, large }).forEach(say);
   return issues;
 }
 
@@ -870,7 +1086,16 @@ export function unscriptedIssues(plain, drawn) {
   const say = (issue) => issues.push(`blueprint ${plain.name}: without JavaScript ${issue}`);
   if (plain.drawn) say('it says it is drawn');
   if (Math.abs(plain.box.height - drawn.box.height) > 1) say(`the drawing is ${Math.round(plain.box.height)}px tall and with it ${Math.round(drawn.box.height)}px, so the page jumps`);
-  return [...issues, ...aloneIssues(plain).map((issue) => `blueprint ${plain.name}: without JavaScript ${issue}`)];
+  aloneIssues(plain).forEach(say);
+  plainSquareIssues(plain).forEach(say);
+  return issues;
+}
+
+/** The paper of a drawing no script reached: plain squares, of any scale */
+function plainSquareIssues(r) {
+  if (!r.squares) return ['its paper has no squares'];
+  const { size, even, x, y } = r.squares;
+  return even && size >= SQUARE.least && size <= SQUARE.most && [size, x, y].every(Number.isInteger) ? [] : [`its squares are ${size}px, from ${x}px across and ${y}px down: not plain ones of ${SQUARE.least} to ${SQUARE.most}px`];
 }
 
 /**
@@ -894,7 +1119,7 @@ export function aloneIssues(r) {
 async function settledBlueprints(page, options, { drawTimeout = DRAW_TIMEOUT, redrawTimeout = REDRAW_TIMEOUT } = {}) {
   const started = Date.now();
   for (let clean = 0; ;) {
-    const readings = await page.evaluate(readBlueprints);
+    const readings = await readDrawings(page);
     const waiting = readings.filter((r) => !r.drawn);
     const issues = readings.flatMap((r) => (r.drawn ? blueprintIssues(r, options) : [`blueprint ${r.name}: its lines are never drawn (no data-drawn)`]));
     clean = issues.length ? 0 : clean + 1;
@@ -965,6 +1190,7 @@ export async function auditBlueprints(page, { expected, width = 0, large = false
   if (zoom) {
     const controls = page.locator('[data-blueprint-controls]');
     const scales = new Map();
+    const cells = new Map();
     zoom.shows = [];
     for (const stop of ZOOM_STOPS) {
       const button = controls.getByRole('button', { name: stop, exact: true });
@@ -982,15 +1208,70 @@ export async function auditBlueprints(page, { expected, width = 0, large = false
       const { box: { height }, scale } = reading;
       issues.push(...stopIssues(reading, stop).map((issue) => `blueprint zoom: ${issue}`));
       scales.set(stop, scale);
+      if (reading.squares) cells.set(stop, round(reading.squares.size / scale));
       zoom.shows.push(...reading.labels.filter((label) => label.value !== null).map((label) => `"${label.word}" (${label.measure})`));
       if (Math.abs(height - zoom.box.height) > 1) issues.push(`blueprint zoom: the drawing is ${Math.round(height)}px tall at ${stop}, ${Math.round(zoom.box.height)}px before`);
     }
+    if (new Set([...cells.values()].map(Math.round)).size > 1) issues.push(`blueprint zoom: its squares do not grow with the card: ${[...cells].map(([stop, cell]) => `${cell}px of it at ${stop}`).join(', ')}`);
     // On a phone the whole card already fills the drawing: the last stop must still come clearly closer
     const closer = scales.get('Button') / scales.get(ZOOM_STOPS[0]);
     if (width < PHONE && !large && closer < 2) issues.push(`blueprint zoom: at Button the card is only ${Math.round(closer * 100) / 100} times as large as at ${ZOOM_STOPS[0]}`);
   }
   await page.evaluate(() => { document.activeElement?.blur(); scrollTo({ top: 0, behavior: 'instant' }); });
   return { readings, issues: [...new Set(issues)] };
+}
+
+/**
+ * Runs in the page before its scripts: notes on every frame, until its drawing has been drawn for a while,
+ * whether the component shows, whether it has its place (enlarged), the squares in px of the component, and the time
+ */
+export const WATCH_ARRIVAL = {
+  content: `(() => {
+  const squaresOf = ${squaresOf};
+  const frames = window.__auditArrival = [];
+  let after = 0;
+  const note = () => {
+    const figure = document.querySelector('[data-blueprint]');
+    if ((!figure && document.readyState === 'complete') || performance.now() > 20000) return;
+    if (figure) {
+      const component = figure.querySelector('[data-blueprint-subject] [class*="vane-"]');
+      // An svg has no size without its enlargement: the box around it does
+      let around = component;
+      while (around && !(around instanceof HTMLElement)) around = around.parentElement;
+      const scale = around?.offsetWidth ? around.getBoundingClientRect().width / around.offsetWidth : 1;
+      const [box, squares] = [(component ?? figure).getBoundingClientRect(), squaresOf(figure)];
+      frames.push({
+        time: performance.now(),
+        shown: Boolean(component?.checkVisibility({ visibilityProperty: true, opacityProperty: true })),
+        placed: Math.abs(scale - 1) > 0.1 || figure.hasAttribute('data-drawn'),
+        squares: squares && { cell: squares.size / scale, at: [box.left - squares.left, box.top - squares.top].map((far) => far / squares.size) },
+      });
+      if (figure.hasAttribute('data-drawn') && ++after === 10) return;
+    }
+    requestAnimationFrame(note);
+  };
+  requestAnimationFrame(note);
+})();`,
+};
+
+/**
+ * What a reader saw of the paper while the page came up, on a page opened with WATCH_ARRIVAL: no squares while
+ * the component waits for its place, and under a component in its place no others than the ones that stay.
+ * Only a component whose script is late (SCRIPT_WAIT) may stand on plain squares.
+ * @param {import('playwright').Page} page
+ * @returns {Promise<string[]>}
+ */
+export async function auditArrival(page) {
+  const { name, frames } = await page.evaluate(() => ({ name: document.querySelector('[data-blueprint]').getAttribute('data-blueprint'), frames: window.__auditArrival }));
+  const issues = [];
+  if (frames.some(({ shown, placed, squares, time }) => squares && (!shown || (!placed && time < SCRIPT_WAIT)))) issues.push('its paper shows squares before the component is in its place');
+  const placed = frames.filter((frame) => frame.placed && frame.shown);
+  const last = placed.at(-1)?.squares;
+  const apart = (a, b) => Math.abs(a - b - Math.round(a - b)) * last.cell;
+  const others = placed.filter(({ squares }) => (last && squares ? Math.abs(squares.cell - last.cell) > 0.1 || squares.at.some((at, i) => apart(at, last.at[i]) > 1) : last !== squares));
+  if (!placed.length) issues.push('the audit never saw it in its place');
+  if (others.length) issues.push('its squares change under the component when it is in its place already');
+  return issues.map((issue) => `blueprint ${name}: while the page loads ${issue}`);
 }
 
 /**
@@ -1113,8 +1394,9 @@ export async function auditUnknownScripting(browser, url, { width = 1280, ...tim
   return issues.map((issue) => `${width}px: in a browser without the scripting media feature ${issue}`);
 }
 
-/** A component may wait this long for a script that does not come */
+/** A component may wait this long for a script that does not come, and must wait for one this long */
 const LOST_SCRIPT_TIMEOUT = 5_000;
+const SCRIPT_WAIT = 3_500;
 
 /** Opens a page whose scripts never load: the component shows after all, in the middle at its own size */
 export async function auditLostScripts(browser, url, { width = 1280 } = {}) {
@@ -1126,7 +1408,7 @@ export async function auditLostScripts(browser, url, { width = 1280 } = {}) {
   let issues;
   do {
     await page.waitForTimeout(200);
-    issues = (await page.evaluate(readBlueprints)).flatMap((r) => aloneIssues(r).map((issue) => `blueprint ${r.name}: ${issue}`));
+    issues = (await readDrawings(page)).flatMap((r) => [...aloneIssues(r), ...plainSquareIssues(r)].map((issue) => `blueprint ${r.name}: ${issue}`));
   } while (issues.length && Date.now() - started < LOST_SCRIPT_TIMEOUT);
   await context.close();
   return issues.map((issue) => `${width}px: when the page's scripts do not load ${issue}`);
@@ -1188,7 +1470,7 @@ export async function auditUnscripted(browser, url, drawnByWidth) {
     await page.setViewportSize({ width, height: 900 });
     // Timed here: no timer or frame callback runs in a page without JavaScript
     await page.waitForTimeout(150);
-    const plain = await page.evaluate(readBlueprints);
+    const plain = await readDrawings(page);
     for (const reading of drawn) {
       const same = plain.find((r) => r.name === reading.name);
       if (same) issues.push(...unscriptedIssues(same, reading).map((issue) => `${width}px: ${issue}`));
@@ -1226,6 +1508,7 @@ async function auditTarget(browser, base, target, theme, widths, first) {
   await context.addInitScript(({ theme, themed }) => {
     if (!themed) localStorage.setItem('theme', theme);
   }, { theme, themed });
+  if (first) await context.addInitScript(WATCH_ARRIVAL);
   await context.route(/analytics\.ahrefs\.com|\/_vercel\//, (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
   const page = await context.newPage();
   const path = target.path.replace('{theme}', theme);
@@ -1278,7 +1561,7 @@ async function auditTarget(browser, base, target, theme, widths, first) {
         }
       }
       await checkDrawings(width, i === 0 ? BLUEPRINTS.get(path) : undefined);
-      if (first && i === 0 && drawnByWidth.size) issues.push(...(await auditPrinted(page)).map((issue) => `${width}px: ${issue}`));
+      if (first && i === 0 && drawnByWidth.size) issues.push(...[...await auditArrival(page), ...await auditPrinted(page)].map((issue) => `${width}px: ${issue}`));
     }
     const drawings = new Set([...drawnByWidth.values()].flat().map((reading) => reading.name));
     const extra = drawings.size ? [SIDEBAR_WIDTH] : [];

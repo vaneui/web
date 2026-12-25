@@ -1,16 +1,19 @@
 // The audit's checks of a blueprint drawing where something is not as usual (scripts/audit-site.mjs):
 // on paper (auditPrinted), with a larger text size in the browser (auditLargeText), in a browser that
 // does not know the `scripting` media feature (auditUnknownScripting), when the page's scripts never
-// load (auditLostScripts), and what a docs page downloads (auditDownloads). A small page served here
-// draws a card the right way and passes them all; then it breaks one rule at a time. Needs Chromium
-// (./chromium.mjs): skipped without one, except in CI.
+// load (auditLostScripts), while the page comes up (auditArrival), and what a docs page downloads
+// (auditDownloads). A small page served here draws a card the right way and passes them all; then it
+// breaks one rule at a time. Needs Chromium (./chromium.mjs): skipped without one, except in CI.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { auditBlueprints, auditDownloads, auditLargeText, auditLostScripts, auditPrinted, auditUnknownScripting } from '../audit-site.mjs';
+import { WATCH_ARRIVAL, auditArrival, auditBlueprints, auditDownloads, auditLargeText, auditLostScripts, auditPrinted, auditUnknownScripting } from '../audit-site.mjs';
 import { launchChromium, skipWithoutChromium } from './chromium.mjs';
 
-/** Runs in the page: puts the card in the middle, twice its size where there is room, and marks its padding and its text */
+/**
+ * Runs in the page: puts the card in the middle, larger where there is room, and marks its padding and its text.
+ * The squares of the paper are 12px of the card, which is 20 of them wide and 6 high
+ */
 function draw(broken) {
   const [figure, subject, lines, labels, caption] = ['figure', '[data-blueprint-subject]', '.lines path', '.labels', 'figcaption'].map((s) => document.querySelector(s));
   const [card, text] = ['.vane-card', '.vane-text'].map((s) => subject.querySelector(s));
@@ -18,8 +21,11 @@ function draw(broken) {
   const place = () => {
     const [width, height] = [figure.clientWidth, figure.clientHeight];
     const scale = width < 600 ? 1 : 1.5;
-    const [x, y] = [(width - card.offsetWidth * scale) / 2, (height - card.offsetHeight * scale) / 2];
+    const [x, y] = [(width - card.offsetWidth * scale) / 2, (height - card.offsetHeight * scale) / 2].map(Math.round);
     subject.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    const paper = () => { figure.style.backgroundPosition = `${x}px ${y}px`; figure.style.backgroundSize = `${12 * scale}px ${12 * scale}px`; };
+    if (broken.includes('jump')) setTimeout(paper, 60);
+    else paper();
     const padding = parseFloat(getComputedStyle(card).paddingLeft);
     const size = parseFloat(getComputedStyle(text).fontSize);
     lines.setAttribute('d', `M${x} ${y - 12}H${x + padding * scale}`);
@@ -30,26 +36,36 @@ function draw(broken) {
     caption.innerHTML = `<span aria-hidden="true">Card md</span> <span aria-hidden="true" class="times">${times}</span><span class="sr-only">Card md, drawn at ${times ? `${scale} times its size` : 'its real size'}. Padding ${padding}px, Text ${size}px.</span>`;
     figure.toggleAttribute('data-drawn', true);
   };
-  new ResizeObserver(place).observe(figure);
-  place();
+  // The page is painted before its script draws
+  setTimeout(() => {
+    new ResizeObserver(place).observe(figure);
+    place();
+  }, broken.includes('slow') ? 4_000 : 150);
 }
 
 const page = (broken) => {
   const breaks = (rule) => broken.includes(rule);
   const middle = 'left: 50%; top: 50%; transform: none; translate: -50% -50%;';
   const css = `
+  :root { --lp-mark: #155dfc; }
   body { margin: 0; font: 1rem/1.5 sans-serif; background: #fff; }
-  figure { position: relative; overflow: hidden; margin: 0; height: 18rem; ${breaks('pages') ? '' : 'break-inside: avoid;'} }
+  figure { position: relative; overflow: hidden; margin: 0; height: 18rem; ${breaks('pages') ? '' : 'break-inside: avoid;'}
+    background: linear-gradient(rgb(0 0 0 / .07) 1px, transparent 1px) -1px -1px / 24px 24px, linear-gradient(90deg, rgb(0 0 0 / .07) 1px, transparent 1px) -1px -1px / 24px 24px; }
   .subject { position: absolute; ${middle} width: ${breaks('width') ? '240px' : '15rem'}; }
   ${breaks('scripting')
     ? '@media (scripting: enabled) { .subject { left: 0; top: 0; translate: none; transform-origin: 0 0; } }'
     : '[data-drawn] .subject { left: 0; top: 0; translate: none; transform-origin: 0 0; }'}
-  @media (scripting: enabled) { .subject:not([style]) { ${breaks('waits') ? 'visibility: hidden' : 'animation: late .5s step-end both'}; } }
+  @media (scripting: enabled) {
+    .subject:not([style]) { ${breaks('waits') ? 'visibility: hidden' : breaks('small') ? '' : `animation: late ${breaks('slow') ? 3.6 : 0.5}s step-end both`}; }
+    figure:not([data-drawn]) { ${breaks('bare') ? 'background: none' : breaks('small') || breaks('early') ? '' : `animation: blank ${breaks('slow') ? 3.6 : 0.5}s step-end both`}; }
+  }
   @keyframes late { from { visibility: hidden; } }
+  @keyframes blank { from { background-image: none; } }
   .vane-card { box-sizing: border-box; padding: 1.5rem; background: #eee; }
-  .vane-text { margin: 0; font-size: .875rem; line-height: 1.25rem; white-space: nowrap; }
-  .lines, .labels { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #155dfc; }
-  .labels span { position: absolute; padding: 2px 4px; white-space: nowrap; color: #155dfc; }
+  .vane-text { margin: 0; font-size: .875rem; line-height: 1.5rem; white-space: nowrap; }
+  .lines, .labels { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #7a7a7a; }
+  .labels span { position: absolute; padding: 2px 4px; white-space: nowrap; color: #595959; }
+  .labels b { color: #000; }
   figcaption { position: absolute; right: 0; bottom: 0; font-size: .75rem; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media print {
@@ -149,10 +165,33 @@ test('the component sits inside its lines without the scripting media feature, w
 
 test('when the scripts never load the component shows in the middle, at its own size', { timeout: 60_000 }, async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
-  const [right, waits, scripting] = await Promise.all(['', 'waits', 'scripting'].map((broken) => auditLostScripts(browser, url(broken))));
+  const [right, waits, scripting, bare] = await Promise.all(['', 'waits', 'scripting', 'bare'].map((broken) => auditLostScripts(browser, url(broken))));
   assert.deepEqual(right, []);
+  assert.deepEqual(bare, ["1280px: when the page's scripts do not load blueprint card: its paper has no squares"]);
   assert.deepEqual(waits, ["1280px: when the page's scripts do not load blueprint card: the component does not show in its box"]);
   assert.match(scripting.join(), /^1280px: when the page's scripts do not load blueprint card: the component is \d+px across and \d+px down from the middle of its box$/);
+});
+
+test('the squares of the paper come with the component, and are the right ones from the start', { timeout: 60_000 }, async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const arrival = async (broken) => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.addInitScript(WATCH_ARRIVAL);
+    await page.goto(url(broken));
+    await page.waitForSelector('[data-drawn]');
+    await page.waitForTimeout(400);
+    const issues = await auditArrival(page);
+    await page.close();
+    return issues;
+  };
+  // `slow`: the component and plain squares show after all, and then the script comes
+  const [right, slow, early, small, jump] = await Promise.all(['', 'slow', 'early', 'small', 'jump'].map(arrival));
+  assert.deepEqual(right, []);
+  assert.deepEqual(slow, []);
+  const before = ['blueprint card: while the page loads its paper shows squares before the component is in its place'];
+  assert.deepEqual(early, before);
+  assert.deepEqual(small, before);
+  assert.deepEqual(jump, ['blueprint card: while the page loads its squares change under the component when it is in its place already']);
 });
 
 test('a docs page downloads the drawing code and the components it shows, and no others', async (t) => {

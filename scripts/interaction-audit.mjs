@@ -38,7 +38,8 @@
  *   code does not show every line, or shows the button or the fade that would do nothing there;
  * - zoom: the landing's drawing that zooms into a card does not play by itself on the screen, moves
  *   off the screen, after Pause, after a stop was chosen or under reduced motion, does not mark its
- *   current stop, or a button under it does nothing, loses focus or shows no ring.
+ *   current stop, moves the card over squares that do not move and grow with it, or a button under it
+ *   does nothing, loses focus, shows no ring or one without the site's accent color.
  *
  * Usage (from audit-site.mjs; it can run on its own too):
  *   node scripts/interaction-audit.mjs --base http://localhost:3000 --only /docs/basic-components/button
@@ -1116,14 +1117,62 @@ export async function noScript(browser, base, path) {
 export const ZOOM_STOPS = ['Whole card', 'Corner', 'Padding', 'Text', 'Button'];
 
 /**
+ * Runs in the page: the squares of a blueprint drawing's paper as the browser computes them, null for a
+ * paper without squares. This is what the site has to keep to for the audit to see them:
+ * - one element paints them: the `<figure data-blueprint>`, an element in it outside the component, or
+ *   its parent, with no transform;
+ * - the first two layers of its `background-image` are the lines across and down, each a `linear-gradient`
+ *   that starts with 1px of the line's color;
+ * - both layers have the same `background-size`, one square, and the same `background-position` in px,
+ *   a crossing, where a line across and a line down start.
+ * `left` and `top` are that crossing on the screen, `x` and `y` the same from the paper's own corner.
+ */
+export function squaresOf(figure) {
+  const inFigure = [...figure.querySelectorAll('*')].filter((el) => el instanceof HTMLElement && !el.closest('[data-blueprint-subject]'));
+  for (const paper of [figure, ...inFigure, figure.parentElement]) {
+    const style = getComputedStyle(paper);
+    const [across, down] = style.backgroundImage.match(/(?<!-)linear-gradient\((?:[^()]|\([^()]*\))*\)/g) ?? [];
+    const color = /^linear-gradient\((?:[\d.]+deg, |to \w+, )?(.+?) 1px, /.exec(across)?.[1];
+    const see = Number(/(?:\/ |^rgba\((?:[^,]+, ){3})([\d.]+)\)$/.exec(color)?.[1] ?? 1) > 0 && paper.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+    if (!down || !color || !see) continue;
+    const layers = [style.backgroundSize, style.backgroundPosition].map((all) => all.split(', '));
+    const [[width, height], [x, y]] = layers.map(([first]) => first.split(' ').map((n) => (n.endsWith('px') ? parseFloat(n) : NaN)));
+    const { left, top } = paper.getBoundingClientRect();
+    return {
+      size: width,
+      even: width === height && layers.every((all) => all.length === 1 || all[0] === all[1]),
+      x, y, left: left + paper.clientLeft + x, top: top + paper.clientTop + y, color,
+    };
+  }
+  return null;
+}
+
+/** An edge of the component lies on a line of the squares up to this far from the line's middle, in px of the screen */
+export const ON_LINE = 1.05;
+/** How far an edge is from the middle of the nearest line, for one that is `far` px from the start of any of them */
+export const offLine = (far, size) => Math.abs(far - 0.5 - Math.round((far - 0.5) / size) * size);
+
+/** The chroma of a color in OKLab, from its sRGB channels (0 to 255): 0 for a gray, 0.21 for the site's blue */
+export function chromaOf(rgb) {
+  const [r, g, b] = rgb.map((c) => c / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  const [l, m, s] = [[0.4122, 0.5363, 0.0514], [0.2119, 0.6807, 0.1074], [0.0883, 0.2817, 0.63]].map(([x, y, z]) => Math.cbrt((x * r + y * g + z * b) / (x + y + z)));
+  return Math.hypot(1.978 * l - 2.4286 * m + 0.4506 * s, 0.0259 * l + 0.7828 * m - 0.8087 * s);
+}
+/** The least chroma of the site's accent, in light and dark */
+export const ACCENT_CHROMA = 0.1;
+
+/**
  * Runs in the page: the zoom drawing now. `camera` is where the enlarged card sits in the drawing and
  * how large, so scrolling the page does not count as a move; `current` the stop buttons marked with
- * aria-current or aria-pressed.
+ * aria-current or aria-pressed; `squares` where the card's corner is from a crossing of its paper, and
+ * how many squares wide the card is.
  */
 function zoomState(stops) {
   const figure = document.querySelector('[data-blueprint=zoom]');
   const subject = figure.querySelector('[data-blueprint-subject]').getBoundingClientRect();
+  const card = figure.querySelector('[data-blueprint-subject] [class*="vane-"]').getBoundingClientRect();
   const box = figure.getBoundingClientRect();
+  const squares = window.__auditSquares(figure);
   const nameOf = (el) => (el.getAttribute('aria-label') ?? el.textContent).trim().replace(/\s+/g, ' ');
   const buttons = [...document.querySelectorAll('[data-blueprint-controls] button')];
   const on = (value) => value !== null && value !== 'false';
@@ -1137,7 +1186,17 @@ function zoomState(stops) {
     said: play ? `${play.getAttribute('aria-pressed')} ${[...document.querySelectorAll('[data-blueprint-controls] [role=status]')].map((el) => el.textContent.trim()).join(' ')}` : '',
     focus: nameOf(document.activeElement),
     frames: window.__auditFrames ?? 0,
+    squares: squares && { size: squares.size, far: [card.left - squares.left, card.top - squares.top], wide: card.width / squares.size },
   };
+}
+
+/** Runs in the page: the color of the focused control's outline, in sRGB, once it has faded in */
+function ringColor() {
+  for (const fade of document.activeElement.getAnimations()) fade.finish();
+  const canvas = document.createElement('canvas').getContext('2d');
+  canvas.fillStyle = getComputedStyle(document.activeElement).outlineColor;
+  canvas.fillRect(0, 0, 1, 1);
+  return [...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3);
 }
 
 /** Runs in the page before its scripts: counts the animation frames it asks for, and keeps zoomState at hand */
@@ -1146,6 +1205,7 @@ const WATCH_ZOOM = {
   const request = window.requestAnimationFrame.bind(window);
   window.__auditFrames = 0;
   window.requestAnimationFrame = (callback) => { window.__auditFrames++; return request(callback); };
+  window.__auditSquares = ${squaresOf};
   window.__auditZoom = ${zoomState};
 })();`,
 };
@@ -1153,9 +1213,9 @@ const WATCH_ZOOM = {
 /**
  * The landing's zoom drawing: it plays by itself while it is on the screen and only then, Pause stops
  * it (in the middle of a move at once, at the stop it was on its way to) and Play starts it again, a
- * stop button goes to its stop and ends the loop, the current stop is
- * marked, a pressed button keeps focus and shows its ring, and under reduced motion nothing moves by
- * itself and a stop is reached in one jump. Skips a page without the drawing (the landing must have
+ * stop button goes to its stop and ends the loop, with the squares of the paper moving and growing under the
+ * card, the current stop is marked, a pressed button keeps focus and shows its ring in the site's accent,
+ * and under reduced motion nothing moves by itself and a stop is reached in one jump. Skips a page without the drawing (the landing must have
  * one). It watches in real time, for about half a minute.
  * @param {{ move?: number, hold?: number }} [timing] how long the camera moves and holds, in ms
  */
@@ -1186,16 +1246,18 @@ export async function zoomDrawing(browser, base, path, { move = 1500, hold = 260
     const trail = page.evaluate(([stops, stop, limit, camera]) => new Promise((resolve) => {
       const get = window.__auditZoom;
       const places = [camera];
+      const squares = [];
       const started = performance.now();
       let rest = 0;
       const timer = setInterval(() => {
         const now = get(stops);
+        squares.push(now.squares);
         rest = now.camera === places.at(-1) ? rest + 1 : 0;
         if (!rest) places.push(now.camera);
         const arrived = now.drawn && now.current === stop && rest >= 5 && performance.now() - started > 300;
         if (!arrived && performance.now() - started < limit) return;
         clearInterval(timer);
-        resolve({ places, arrived, ...now });
+        resolve({ places, arrived, ...now, squares });
       }, 40);
     }), [ZOOM_STOPS, stop, move + 3000, camera]);
     await page.keyboard.press('Enter');
@@ -1282,8 +1344,9 @@ export async function zoomDrawing(browser, base, path, { move = 1500, hold = 260
       await page.keyboard.press('Enter');
     }
 
-    // Each stop is a place of its own, and the camera travels there
+    // Each stop is a place of its own, and the camera travels there with the paper under the card
     const places = new Set();
+    const squares = [];
     for (const stop of ZOOM_STOPS) {
       const at = await follow(page, stop);
       if (halted.has(stop) && halted.get(stop) !== at.places.at(-1)) say(`after Pause in the middle of a move the camera is not at the stop "${stop}"`);
@@ -1293,9 +1356,18 @@ export async function zoomDrawing(browser, base, path, { move = 1500, hold = 260
       if (at.playing) say(`pressing "${stop}" does not stop the loop`);
       if (at.focus !== stop) say(`"${stop}" does not keep focus when it is pressed`);
       places.add(at.places.at(-1));
+      squares.push(...at.squares);
+    }
+    if (squares.includes(null)) say('its paper has no squares');
+    else {
+      const off = Math.max(...squares.flatMap(({ size, far }) => far.map((n) => offLine(n, size))));
+      const wide = squares.map((now) => now.wide);
+      if (!(off <= ON_LINE)) say(`on the way from stop to stop the card's corner is up to ${Math.round(off)}px from a crossing of the squares`);
+      if (!(Math.max(...wide) - Math.min(...wide) < 0.1)) say(`on the way from stop to stop the squares do not grow with the card: it is ${Math.round(Math.min(...wide))} to ${Math.round(Math.max(...wide))} of them wide`);
     }
     if (places.size !== ZOOM_STOPS.length) say(`its ${ZOOM_STOPS.length} stops show only ${places.size} different views`);
     if (!(await ringShows(page, scratch, 1280, 800))) say(`"${ZOOM_STOPS.at(-1)}" shows no focus indicator`);
+    else if (chromaOf(await page.evaluate(ringColor)) < ACCENT_CHROMA) say(`the focus ring of "${ZOOM_STOPS.at(-1)}" is not in the site's accent color`);
     await still(page, 'after a stop was chosen');
     await page.context().close();
   };
