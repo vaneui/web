@@ -36,7 +36,7 @@ export function KeyboardShortcutsDialog({ open, onClose }: { open: boolean; onCl
               <Text as="h3" xs fontMedium uppercase secondary>{g.name}</Text>
               <Col as="dl" noGap divided>
                 {g.keys.map(([label, keys]) => (
-                  <Row key={label} sm justifyBetween paddingY>
+                  <Row key={label} sm justifyBetween itemsBaseline paddingY>
                     <Text as="dt" sm>{label}</Text>
                     <Row as="dd" xs>
                       {keys.map((k, i) => (

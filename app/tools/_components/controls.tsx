@@ -163,7 +163,7 @@ export function Slider({ label, value, min, max, step, onChange, format, track }
   const id = useId();
   return (
     <Col xs>
-      <Row justifyBetween>
+      <Row justifyBetween itemsBaseline>
         <Label htmlFor={id}>{label}</Label>
         <Text sm fontMono secondary>{format(value)}</Text>
       </Row>

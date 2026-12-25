@@ -54,7 +54,7 @@ export function SetupChecklist({ onDismiss, ...props }: { onDismiss?: () => void
                 <Checkbox id={`task-${t.id}`} checked={isDone} onChange={() => toggle(t.id)} />
               </Col>
               <Col sm flex1 minW0>
-                <Row justifyBetween>
+                <Row justifyBetween itemsBaseline={!isDone}>
                   <Label md htmlFor={`task-${t.id}`}>
                     <Text as="span" fontMedium secondary={isDone} lineThrough={isDone}>{t.title}</Text>
                   </Label>

@@ -47,7 +47,7 @@ export function Careers() {
           <Col lg>
             {groups.map((g) => (
               <Card key={g} as="section" aria-label={g} noPadding noGap>
-                <Row padding justifyBetween borderB>
+                <Row padding justifyBetween itemsBaseline borderB>
                   <Title as="h3">{g}</Title>
                   <Text sm secondary tabularNums>{roles.filter((r) => r.team === g).length} open</Text>
                 </Row>

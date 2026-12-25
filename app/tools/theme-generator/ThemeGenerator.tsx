@@ -69,7 +69,7 @@ function writeSettings(s: Settings): URLSearchParams {
 function Sheet({ theme, scheme }: { theme: GeneratedTheme; scheme: Scheme }) {
   return (
     <Card data-theme={scheme} style={roleStyle(theme, scheme) as React.CSSProperties} minW0 flex1>
-      <Row justifyBetween>
+      <Row justifyBetween itemsBaseline>
         <Text sm fontSemibold>{scheme === 'light' ? 'Light' : 'Dark'}</Text>
         <Text xs tertiary fontMono>{scheme === 'light' ? 'on white' : 'on gray-950'}</Text>
       </Row>
@@ -122,7 +122,8 @@ function Checks({ theme, scheme }: { theme: GeneratedTheme; scheme: Scheme }) {
             <Text sm>{c.label}</Text>
           </Row>
           <Row xs noShrink>
-            <Text sm fontMono>{formatRatio(c.ratio)}</Text>
+            {/* In a line of the label's font, so both stand on one baseline and the row keeps its height */}
+            <Text sm><Text as="span" inheritSize fontMono className="leading-none">{formatRatio(c.ratio)}</Text></Text>
             <Badge xs success={c.pass} danger={!c.pass}>{c.pass ? `Pass ${c.min}:1` : `Below ${c.min}:1`}</Badge>
           </Row>
         </Row>

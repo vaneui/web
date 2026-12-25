@@ -37,11 +37,12 @@ export function ConversationList({ selectedId, ...props }: { selectedId?: string
           <NavLink key={c.id} href={`/support/${c.id}`} active={c.id === selectedId} secondary={c.id !== selectedId} sharp md itemsStart>
             <Avatar sm src={face(c.name)} name={c.name} alt="" />
             <Col noGap flex1 minW0>
-              <Row justifyBetween>
+              <Row justifyBetween itemsBaseline>
                 <Text sm fontMedium={!c.unread} fontSemibold={c.unread} primary truncate>{c.name}</Text>
                 <Row xs noShrink>
                   <Text xs tertiary>{c.time}</Text>
-                  {c.unread ? <svg width="8" height="8" role="img" aria-label="Unread"><circle cx="4" cy="4" r="4" style={{ fill: ACCENT }} /></svg> : null}
+                  {/* The size class keeps the dot at 8px: a NavLink gives any other svg the size of its icons */}
+                  {c.unread ? <svg width="8" height="8" className="size-2" role="img" aria-label="Unread"><circle cx="4" cy="4" r="4" style={{ fill: ACCENT }} /></svg> : null}
                 </Row>
               </Row>
               <Text sm primary truncate wFull>{c.subject}</Text>
