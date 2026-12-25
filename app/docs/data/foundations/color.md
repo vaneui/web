@@ -1,214 +1,365 @@
-The VaneUI color system is neutral by default: gray text on a white or near-black surface, one accent that marks state and place, and status colors only when something has a status. Each color role is a token, so the same component reads correctly in light and dark mode. This page covers the eight appearances, the three variants, the tokens behind them and five rules for using color.
+VaneUI screens are neutral by default, so a color stands out and tells the reader something. This page shows the eight appearances and how to use them well in light mode, dark mode and with your own brand color.
 
-## The eight appearances and what each is for
+## Eight appearances, one for each job
 
-**Pick an appearance for its meaning, not its looks.** One appearance applies per component, set with a boolean prop.
+An appearance is a color with a job. You pick one with a prop such as `success`, and the component takes care of its text, background and border.
 
-| Appearance | Hue | Use it for |
-|------------|-----|------------|
-| `primary` | neutral gray, chroma 0 | The default of most components. Ink on the page color. |
-| `secondary` | neutral gray, chroma 0 | Descriptions, help text, quiet surfaces, tags, secondary actions such as Cancel. |
-| `tertiary` | neutral gray, chroma 0 | A quieter neutral for surfaces and controls. For muted text, use `secondary`. |
-| `accent` | blue | Checked and selected controls, the `NavLink` indicator, `Progress`. |
-| `success` | green | Completed, paid, healthy. |
-| `danger` | red | Errors, destructive actions, overdue. |
-| `warning` | amber | Needs attention, but not broken. |
-| `info` | cyan | Neutral news, tips, in-progress. |
+```tsx preview
+<Grid4>
+  <Card primary filled sm>
+    <Text fontSemibold>primary</Text>
+    <Text>Everyday ink and main actions</Text>
+  </Card>
+  <Card secondary filled sm>
+    <Text fontSemibold>secondary</Text>
+    <Text>Help text and quiet actions</Text>
+  </Card>
+  <Card tertiary filled sm>
+    <Text fontSemibold>tertiary</Text>
+    <Text>Quieter gray surfaces</Text>
+  </Card>
+  <Card accent filled sm>
+    <Text fontSemibold>accent</Text>
+    <Text>Checked, on, current</Text>
+  </Card>
+  <Card success filled sm>
+    <Text fontSemibold>success</Text>
+    <Text>Done, paid, healthy</Text>
+  </Card>
+  <Card danger filled sm>
+    <Text fontSemibold>danger</Text>
+    <Text>Errors, overdue, delete</Text>
+  </Card>
+  <Card warning filled sm>
+    <Text fontSemibold>warning</Text>
+    <Text>Needs attention soon</Text>
+  </Card>
+  <Card info filled sm>
+    <Text fontSemibold>info</Text>
+    <Text>Tips and work in progress</Text>
+  </Card>
+</Grid4>
+```
 
-```tsx demo
+The first three are grays. Most of a screen should use them, with the other five saved for moments that need attention.
+
+## Pick an appearance for what it means
+
+Choose by what the thing is, not by which color looks nice beside it. A delete button is `danger` because it destroys something. A list of team names stays gray because a team is neither good nor bad.
+
+Status colors (`success`, `danger`, `warning` and `info`) are for things that have a status. A highlight made with `Mark` is the one exception: it is yellow by convention.
+
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <Title>Website redesign</Title>
+      <Text secondary>Last edited yesterday</Text>
+      <Row flexWrap>
+        <Button filled>Save changes</Button>
+        <Button danger>Delete project</Button>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Keep the screen gray and give red to the one action that destroys work.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <Title>Teams</Title>
+      <Row flexWrap>
+        <Badge success>Design</Badge>
+        <Badge warning>Research</Badge>
+        <Badge danger>Marketing</Badge>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Color team names with status colors, which suggests that Marketing is in trouble.</Text>
+    </Row>
+  </Col>
+</Grid2>
+```
+
+## Outline, filled and ghost set how loud a color is
+
+Each appearance comes in three strengths. `outline` is the usual choice, and most components need no prop for it. `filled` is a solid block of color that pulls the eye first. `ghost` has no border or background, only a tint under the pointer, which suits toolbars and actions repeated on every row.
+
+```tsx preview
 <Row flexWrap>
-  <Badge primary>primary</Badge>
-  <Badge>secondary</Badge>
-  <Badge tertiary>tertiary</Badge>
-  <Badge accent>accent</Badge>
-  <Badge success>success</Badge>
-  <Badge danger>danger</Badge>
-  <Badge warning>warning</Badge>
-  <Badge info>info</Badge>
+  <Button>Outline</Button>
+  <Button filled>Filled</Button>
+  <Button ghost>Ghost</Button>
+  <Button danger>Outline</Button>
+  <Button danger filled>Filled</Button>
+  <Button danger ghost>Ghost</Button>
 </Row>
 ```
 
-The three neutrals have no hue, so a screen built from them has no color until you add one on purpose. `primary` is the neutral ink, not a brand color. Typography components default to `inheritAppearance`, so text takes the color of the surface around it.
+## One filled action per region
 
-## Outline, filled and ghost variants
+A region is a group the reader treats as one task, such as a card, a dialog or a form. Give its main action `filled` and leave the rest quieter. When every button is solid, none of them reads as the next step.
 
-**`outline` is the quiet default variant, `filled` marks the one primary action in a region, and `ghost` is for low-emphasis actions.**
-
-- `outline` (default): the appearance's text and border on the page color. Most controls, and `<Button secondary>` for Cancel and other secondary actions.
-- `filled`: a solid background in the appearance color. One per region, as the focal point.
-- `ghost`: no background or border, and a tint on hover. Toolbars and repeated row actions.
-
-A region is a group the reader treats as one task: a Card, a dialog, a form or a toolbar (see [Principles](/docs/foundations/principles)).
-
-```tsx demo
-<Row>
-  <Button secondary>Cancel</Button>
-  <Button>Save draft</Button>
-  <Button filled>Publish</Button>
-</Row>
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <Title>New article</Title>
+      <Row flexWrap>
+        <Button secondary>Cancel</Button>
+        <Button>Save draft</Button>
+        <Button filled>Publish</Button>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Fill only Publish, so the main action is clear at a glance.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <Title>New article</Title>
+      <Row flexWrap>
+        <Button filled>Cancel</Button>
+        <Button filled>Save draft</Button>
+        <Button filled>Publish</Button>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Fill every button and leave the reader to work out which one matters.</Text>
+    </Row>
+  </Col>
+</Grid2>
 ```
-
-`Checkbox`, `Radio`, `Switch` and `Tooltip` default to `filled`, and `Link` has no variant default.
 
 ## Status needs a word or an icon
 
-**Never show status by color alone.**
+Some people cannot tell red from green, and a screen reader does not announce a color. Put a word or an icon next to every status color. A dot is a helpful extra beside the word, but it cannot replace it.
 
-A reader with color vision loss, a monochrome display or a screen reader gets nothing from a red dot. Pair every status color (`success`, `warning`, `danger`, `info`) with a word or an icon. A `dot` next to the word is fine. A dot on its own needs an `aria-label`, and even then it shows the status by color only, so put the word next to it on screen.
-
-**Do:** a status color together with its word.
-
-```tsx demo
-<Row>
-  <Badge success dot>Paid</Badge>
-  <Badge warning dot>Pending</Badge>
-  <Badge danger dot>Overdue</Badge>
-</Row>
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <Row justifyBetween>
+        <Text>Invoice 103</Text>
+        <Badge success dot>Paid</Badge>
+      </Row>
+      <Row justifyBetween>
+        <Text>Invoice 104</Text>
+        <Badge warning dot>Pending</Badge>
+      </Row>
+      <Row justifyBetween>
+        <Text>Invoice 105</Text>
+        <Badge danger dot>Overdue</Badge>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Say the status in words and let the color help people scan.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <Row justifyBetween>
+        <Text>Invoice 103</Text>
+        <Badge success dot aria-label="Paid" />
+      </Row>
+      <Row justifyBetween>
+        <Text>Invoice 104</Text>
+        <Badge warning dot aria-label="Pending" />
+      </Row>
+      <Row justifyBetween>
+        <Text>Invoice 105</Text>
+        <Badge danger dot aria-label="Overdue" />
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Show a colored dot alone, which leaves sighted readers to guess from the color.</Text>
+    </Row>
+  </Col>
+</Grid2>
 ```
 
-**Don't:** use a status color on content that has no status, such as a navigation item or a heading. `Mark` is the exception: its highlight uses the warning tint by convention.
+## The accent shows what is checked or on
 
-## One accent per screen
+The accent is blue unless you change it. Checked boxes, radios, switches, progress bars and the line that can mark the current navigation link use it, so readers learn that it means "here" or "on".
 
-**`accent` marks state and place: checked and selected controls, the `NavLink` indicator and `Progress`. It is not a second brand color for buttons.**
-
-A checked `Checkbox`, `Radio` or `Switch`, the `indicatorStart` or `indicatorBottom` mark of an active `NavLink` and the `Progress` fill all take the accent, so the eye learns that the accent means "here" or "on". The main action of a region is a neutral `filled` Button, not an accent one. A second brand color competes with the accent.
-
-Focus rings and links are blue by default too, but they read tokens of their own: `--color-focus-primary`, `--color-focus-secondary` and `--color-focus-tertiary` for the focus ring of the neutral appearances, and `--color-text-link` for `Link`.
-
-To use your brand hue, set `--seed-accent` (see "Seed colors for a brand color"). It recolors the accent appearance and the `NavLink` indicator. The neutral focus ring and the link color do not follow it, so set those tokens to your hue as well, as `light-dark()` pairs (see [Dark mode](/docs/customization/dark-mode)), or the screen shows two blues.
-
-## Color system tokens behind each role
-
-Every appearance reads a family of tokens: text, background, hover, active, filled background, filled hover, filled active, border and focus. Form fields and toggles have their own. Values below are light and dark pairs.
-
-| Token | Light | Dark | Used by |
-|-------|-------|------|---------|
-| `--color-text-primary` | neutral-950 | neutral-50 | Body text, headings |
-| `--color-text-secondary` | neutral 51% | neutral-400 | Descriptions and help text |
-| `--color-text-accent` | blue, lightness 47.8% | blue-400 | Accent text and outline controls |
-| `--color-text-link` | blue-600 | blue-400 | `Link` |
-| `--color-bg-primary` | white | neutral-950 | The page, primary surfaces |
-| `--color-bg-raised` | unset (page color) | neutral-900 | Card, Modal, Popup in dark mode |
-| `--color-bg-secondary` | neutral-50 | neutral-900 | Secondary surfaces |
-| `--color-bg-hover-primary` | neutral-100 | neutral-800 | Hover on primary controls |
-| `--color-bg-filled-primary` | neutral-900 | neutral-200 | Filled primary Button |
-| `--color-bg-filled-accent` | blue-600 | blue-600 | Filled accent controls |
-| `--color-border-primary` | neutral-200 | neutral 28% | Card and Divider edges |
-| `--color-border-form` | neutral 63% | neutral 58% | Input, Textarea, Select edges |
-| `--color-border-toggle` | neutral 62% | neutral 55% | Checkbox, Radio, Switch edges |
-| `--color-bg-form` | white | neutral-950 (page color) | Default fields and toggles |
-| `--color-focus-primary` | blue-600 | blue-400 | Focus ring on neutral controls |
-
-The neutral appearances draw their focus ring in blue-600 (blue-400 in dark), the same blue as the accent but from their own focus tokens. Text on a filled surface has its own tokens (`--color-text-filled-*`): near-white on the neutral fills, white on accent and danger, a light tint of the appearance on the rest. In dark mode a filled primary Button inverts to a light fill with dark text.
-
-From `@vaneui/ui` 1.16.0, most pressable parts take only the hue and direction of their hover and pressed colors from the hover and active tokens and step from their own resting color, so the pressed step goes on from the hover step. A few components still paint the tokens as written, so keep them at 4.5:1 against the text on them: [CSS variables](/docs/customization/css-variables#where-the-hover-and-pressed-tokens-are-painted) lists where.
-
-The outline `primary` `Input`, `Textarea` and `Select` paint `--color-bg-form`, and so do the `Checkbox` and `Radio` box and the outline or ghost `Switch` track. An app that sets `--color-bg-primary` to recolor those fields sets `--color-bg-form` too.
-
-## Role tokens for your own elements
-
-From `@vaneui/ui` 1.15.0, a page's own elements can read the colors the components paint by what they are, not by appearance. Each resolves in the scheme around it (a dark subtree, a `"system"` region) and under `prefers-contrast: more`.
-
-| Token | What it is |
-|-------|-----------|
-| `--color-surface` | The page, a primary `Section` |
-| `--color-surface-raised`, `--color-surface-overlay` | A primary `Card`; a `Popup`, Menu dropdown or `Modal` (one step lighter than the page in dark mode) |
-| `--color-ink`, `--color-ink-secondary`, `--color-ink-tertiary` | Primary, secondary and tertiary text |
-| `--color-ink-placeholder` | The placeholder of an outline or read-only `primary` field (the default `Input`), and of a ghost one off a fill. Other fields mix their own text color a step toward their surface |
-| `--color-line`, `--color-line-strong` | A `Divider`; the 3:1 edge of an unchecked `Checkbox`, `Radio` or `Switch` |
-| `--color-selected`, `--color-on-selected` | A checked accent `Checkbox` and its mark |
-| `--color-chart-1` to `--color-chart-8` | A copy of the series colors of `@vaneui/charts`, light and dark |
-
-In a Tailwind v4 build they are utilities too: `bg-surface-raised`, `text-ink-secondary`, `border-line`, `bg-chart-3`.
-
-```tsx
-<aside className="bg-surface-raised text-ink-secondary border border-line">...</aside>
-```
-
-No component reads these tokens, so setting one restyles nothing of VaneUI's: change the `--color-*` token it names instead. A chart reads its own tokens, so setting a `--color-chart-*` token recolors no chart. `--color-selected`, `--color-on-selected` and `--color-chart-1` follow a `--seed-accent` set on `:root` or on a `data-theme` element. A seed on a plain wrapper or a component recolors the components inside it, not these tokens.
-
-Your own value wins at the root. The library declares these names in the `theme` cascade layer with no specificity, so your declaration on `:root` applies when it is outside any layer, in the `theme` layer, in a layer after it, or in a Tailwind `@theme`. Two limits: a declaration in a layer that comes before `theme` loses, and inside a `data-theme` subtree the library's value applies in that subtree's scheme, so declare yours on `:root[data-theme], [data-theme]:not(:root)` too.
-
-## Link color
-
-`Link` is blue by default: `--color-text-link` is blue-600 in light mode and blue-400 in dark mode, and the link is underlined. A link is the one place where color alone is not trusted to say "clickable", which is why the underline stays. Keep it in running text; `noUnderline` suits navigation and footers, where the position already says "link".
-
-## Contrast the color defaults guarantee
-
-- **Value text in every appearance and variant reaches 4.5:1** (a field's value, labels, body text) against its surface at rest, on the light page, the dark page and a dark Card. Placeholders are the exception, listed below and on the [Input](/docs/form-components/input) page. The library's end-to-end contrast sweep asserts this.
-- **A placeholder is lighter than the value on purpose.** From `@vaneui/ui` 1.15.1 it is the field's own text color mixed a step toward the surface the field shows at rest (an outline, read-only or ghost `primary` field off a fill keeps the secondary text color). On an outline field and on the primary and secondary fills it reaches 4.5:1 at rest. On a status or tertiary fill it is about 3.5 to 4:1 (the dark danger fill is the exception at 4.70:1), and on a seeded fill it follows the seed (`#7c3aed`: 4.28:1). A filled tertiary field stays under 4.5:1 at rest (3.52:1). A `ghost` field on any filled component (a filled Card, Alert, Section, Row, Col or any other) takes the placeholder of a filled field of the fill's appearance. Under the pointer or pressed, a placeholder keeps 3.4:1 or more. A read-only field's placeholder keeps 4.54:1 or more on the read-only gray. A field always needs a visible label (`Field` or `Label`).
-- **Checkbox, Radio and Switch edges reach 3:1** against the page and a raised Card (WCAG 1.4.11), because the edge is all that shows the control.
-- **Focus rings reach 3:1** against the page. In dark mode the focus tokens are 400-level colors: the blue ring is 7.50:1 on the neutral-950 page and 6.79:1 on a raised Card.
-- **Value text on a fill (a ghost component's too) reaches 4.5:1, and focus rings reach 3:1.** They take the fill's text color (and, for ghost components, its hover and pressed steps) instead of their own.
-- **Value text under the pointer and when pressed keeps 4.5:1** on the step painted under it, in every appearance and variant. Every pressable item paints its own pressed step, beyond its hover step: `Button`, `IconButton`, `NavLink`, `MenuItem`, a linked `Card`, `Chip`, `Badge` or `BreadcrumbItem`, an unselected segment, the `Accordion` row, an option of the open `Select` list, `ModalCloseButton`, and ghost and filled fields. Where a step would take the text under 4.5:1, the text moves away from the background just enough.
-- **An outline `Input`, `Textarea` or `Select` draws its edge at 3:1** against the page, a Card and its own background, from `@vaneui/ui` 1.15.0. A filled field and an invalid field show their edge at 3:1 too, and a `ghost` field paints no edge, so use it for inline editing and keep outline or filled fields in forms.
-- **A read-only field is not faded.** It paints a muted gray with its value and edge at full strength, so a colored value stays readable.
-- **Seeded colors keep 4.5:1 for value text** at rest, under the pointer and pressed, for any seed.
-- **`prefers-contrast: more`** darkens secondary and tertiary text (neutral 40% and 45% in light mode) and moves borders and the off-Switch track to 3:1 or more against the page.
-
-An outline text field draws its edge in `--color-border-form` (the status appearances use their focus color; on a fill, a read-only field, a filled field and an outline field in the dark scheme draw the fill's text color instead), so a field is visible without its label. Still give every field a visible label with `Field` or `Label`: the label identifies the field, and a placeholder does not.
-
-The ratios on these pages are WCAG 2 ratios, the measure WCAG 2.2 uses; the WCAG 3 draft has not settled on a contrast method. Check your own pairings with the [contrast checker](/tools/contrast-checker). The [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) guide has the thresholds and the formula.
-
-## Dark mode as light-dark() pairs
-
-Each scheme token is a `light-dark()` pair, declared on every `data-theme` element. `data-theme="dark"` on `<html>` switches the whole page, and on a wrapper it switches a subtree. Dark mode is not an inversion: surfaces step lighter as they rise (page neutral-950, raised neutral-900), text accents move to 400-level colors, and the filled primary Button flips polarity.
-
-VaneUI switches on `data-theme`. To follow the system setting, set `data-theme="system"` on `<html>`. From `@vaneui/ui` 1.15.0 the page is dark while the operating system prefers dark and light otherwise, and it switches when the system does, with no script and no flash on load:
-
-```html
-<html data-theme="system">
-```
-
-When people can also pick a theme on your site, store their choice and set `data-theme` to `"dark"` or `"light"` from an inline `<head>` script that runs before first paint, so their choice wins over the system setting. See [Dark mode](/docs/customization/dark-mode) for server rendering, subtrees and changing a color in both schemes.
-
-## Seed colors for a brand color
-
-**To use your brand color, set a seed, not a hex value in `className`.**
-
-One seed derives the whole palette of an appearance in both schemes: the filled background is the seed, and the text, tints, hover steps, border and focus ring of that appearance keep its hue.
-
-```css
-:root { --seed-accent: #7c3aed; }
-.billing { --seed-success: teal; }
-```
-
-Seeds exist for `--seed-accent`, `--seed-success`, `--seed-danger`, `--seed-warning` and `--seed-info`. `--seed-accent` also colors the `NavLink` indicator. The neutral appearances take no seed, and neither do the neutral focus ring and the link color (see "One accent per screen"). A seed's text and the filled-surface text are chosen for contrast: filled text is white or black, whichever reads on the seed, so a pale seed gets black text. The fill itself is the seed, so pick one that is clearly dark or clearly light: on a mid-tone seed such as `#2277d3`, neither white nor black text gets far past 4.5:1. Check too that a filled button or a checked toggle still stands out from the page. See [CSS variables](/docs/customization/css-variables) and [OKLCH color scales](/docs/guides/oklch-color-scales).
-
-## Color on a filled surface
-
-On a filled surface (a filled Card, Section, Alert, Row, Col or any other filled component), the fill decides the color of whatever paints no surface of its own, so text stays readable.
-
-- **Keeps its own colors** (it paints a surface of its own): outline and filled `Button`, `IconButton`, `Badge` and its dot, `Chip`, `Code`, `Kbd`, `Mark`, `Avatar`, `SegmentedControl`, `Accordion` and fields. Also a filled `NavLink` or `MenuItem` while current, selected or open, filled typography, the box or track of a checked toggle and the open list of a `Select`.
-- **Takes the fill's text color, whatever its appearance:** `Text`, `Title`, `Link`, `Label`, a `Field`'s messages, `Breadcrumb`, `MenuLabel` and a `Table` that is not filled. Before 1.14.0 only the neutral appearances did.
-- **Takes the fill's text, hover and pressed colors:** every `ghost` component but a toggle (from `@vaneui/ui` 1.15.1 a ghost field's placeholder follows the fill too and matches the placeholder of a filled field with the fill's appearance), and an outline `NavLink` or `MenuItem`.
-- **Rings and marks:** focus rings, `strongBorder`, toggle edges and the `Progress` value follow the fill's text color too.
-
-```tsx demo
-<Card danger filled>
-  <Title>Delete this project</Title>
-  <Text>The text follows the fill.</Text>
+```tsx preview
+<Card>
+  <Col noGap>
+    <NavLink indicatorStart active>Notifications</NavLink>
+    <NavLink indicatorStart>Billing</NavLink>
+  </Col>
+  <Label row>
+    <Checkbox defaultChecked />
+    Email me a weekly summary
+  </Label>
+  <Label row>
+    <Switch defaultChecked />
+    Show alerts on this device
+  </Label>
+  <Progress value={60} aria-label="Profile setup" />
   <Row>
-    <Button ghost>Export data</Button>
-    <Button ghost danger>Archive</Button>
-    <Button>Delete project</Button>
+    <Button filled>Save</Button>
   </Row>
 </Card>
 ```
 
-Inside the Card, the two ghost buttons look the same at rest, hovered, pressed and focused, because both take the fill's colors. The outline Delete button keeps its own. For a destructive or colored action on a fill, use an outline or filled Button.
+Keep to one accent color on a screen, and do not treat it as a second brand color for buttons. The main action stays a neutral `filled` button.
 
-A surface that paints its own background inside the fill (an outline Card or Alert) starts over, and what sits in it keeps its own colors. That holds two levels deep. A third fill does not hand its text color on, so do not nest fills more than two deep inside outline surfaces.
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <Title>Reminders</Title>
+      <Label row>
+        <Checkbox defaultChecked />
+        Remind me the day before
+      </Label>
+      <Row>
+        <Button filled>Save</Button>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Let the accent mark the checked box and keep the button neutral.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <Title accent>Reminders</Title>
+      <Label row>
+        <Checkbox defaultChecked />
+        Remind me the day before
+      </Label>
+      <Row flexWrap>
+        <Button accent filled>Save</Button>
+        <Button accent>Preview</Button>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Spread the accent over headings and buttons until it no longer means anything.</Text>
+    </Row>
+  </Col>
+</Grid2>
+```
 
-## Five rules for using color on a screen
+## Dark mode needs no extra work
 
-1. **Accent marks state and place,** not a second brand color for buttons.
-2. **Never color alone for status.** Add a word or an icon.
-3. **One `filled` `Button` per region.**
-4. **Props, not hex.** Write `<Button danger filled>`, not `className="bg-red-500"`. A hard-coded color skips dark mode, hover, focus and contrast.
-5. **Neutral first.** Add a hue only when it tells the reader something.
+Every appearance has a light and a dark version built in. Set `data-theme` to `"dark"` on the `<html>` element, or to `"system"` to follow the device setting, and no component needs a change. The default colors keep text readable in both modes, at rest, under the pointer and when pressed.
 
-## Changing the color tokens
+```tsx preview
+<Grid2>
+  <Card data-theme="light">
+    <Row justifyBetween>
+      <Title>Invoice 104</Title>
+      <Badge warning>Pending</Badge>
+    </Row>
+    <Text secondary>Due next Friday</Text>
+    <Row flexWrap>
+      <Button filled>Send reminder</Button>
+      <Button secondary>Download</Button>
+    </Row>
+  </Card>
+  <Card data-theme="dark">
+    <Row justifyBetween>
+      <Title>Invoice 104</Title>
+      <Badge warning>Pending</Badge>
+    </Row>
+    <Text secondary>Due next Friday</Text>
+    <Row flexWrap>
+      <Button filled>Send reminder</Button>
+      <Button secondary>Download</Button>
+    </Row>
+  </Card>
+</Grid2>
+```
 
-To change a token for the whole app, see [CSS variables](/docs/customization/css-variables). To change one in both schemes, declare a `light-dark()` pair as described in [Dark mode](/docs/customization/dark-mode). To set defaults per component, such as filled Buttons everywhere, use [ThemeProvider defaults](/docs/customization/theme-defaults). For design tools and token pipelines, `@vaneui/ui/tokens.json` holds the colors of both schemes in the Design Tokens (DTCG) format (see [CSS variables](/docs/customization/css-variables#design-tokens-file)).
+## One seed turns your brand color into a palette
+
+Give VaneUI a single color, called a seed, and it builds the accent's fills, text, tints, borders and focus ring from it, for light and dark alike. The status colors can each take a seed too. The grays do not.
+
+The filled background is your color itself, and the rest of the palette keeps its hue. Any seed stays readable: text holds its contrast at rest, under the pointer and when pressed, on the page and on a card, in light and dark mode. Links and the focus ring around gray controls stay blue until you change them as well, which the [Design Tokens](/docs/foundations/design-tokens#seed-colors-in-css) page explains.
+
+```tsx preview
+<Grid3>
+  <Card style={{ '--seed-accent': '#7c3aed' } as React.CSSProperties}>
+    <Title>Violet</Title>
+    <Label row>
+      <Checkbox defaultChecked />
+      Weekly summary
+    </Label>
+    <Progress value={60} aria-label="Setup with a violet accent" />
+    <Row>
+      <Badge accent>Selected</Badge>
+    </Row>
+  </Card>
+  <Card style={{ '--seed-accent': '#0f766e' } as React.CSSProperties}>
+    <Title>Teal</Title>
+    <Label row>
+      <Checkbox defaultChecked />
+      Weekly summary
+    </Label>
+    <Progress value={60} aria-label="Setup with a teal accent" />
+    <Row>
+      <Badge accent>Selected</Badge>
+    </Row>
+  </Card>
+  <Card style={{ '--seed-accent': '#be185d' } as React.CSSProperties}>
+    <Title>Pink</Title>
+    <Label row>
+      <Checkbox defaultChecked />
+      Weekly summary
+    </Label>
+    <Progress value={60} aria-label="Setup with a pink accent" />
+    <Row>
+      <Badge accent>Selected</Badge>
+    </Row>
+  </Card>
+</Grid3>
+```
+
+## A filled surface takes over the color of its text
+
+On any filled component, such as a card, section or alert, text, links and `ghost` buttons switch to colors that read on the fill, whatever appearance you gave them. Outline and filled buttons have a background of their own, so they keep their colors. Use one of those for an action that has to look dangerous.
+
+```tsx preview
+<Grid2>
+  <Col>
+    <Card danger filled>
+      <Title>Delete project?</Title>
+      <Text>This cannot be undone.</Text>
+      <Row flexWrap>
+        <Button ghost>Cancel</Button>
+        <Button danger>Delete</Button>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Give the destructive action its own surface so it stands apart.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card danger filled>
+      <Title>Delete project?</Title>
+      <Text>This cannot be undone.</Text>
+      <Row flexWrap>
+        <Button ghost>Cancel</Button>
+        <Button ghost danger>Delete</Button>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Rely on a red ghost button, which looks the same as Cancel here.</Text>
+    </Row>
+  </Col>
+</Grid2>
+```
+
+## Color tokens and code
+
+The [Design Tokens](/docs/foundations/design-tokens#color) page lists the tokens behind the appearances and how to change them. For more depth, see [CSS variables](/docs/customization/css-variables), [dark mode](/docs/customization/dark-mode) and [theming](/docs/customization/theming-overview).

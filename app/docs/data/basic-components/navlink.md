@@ -248,7 +248,7 @@ import { NavLink } from '@vaneui/ui';
 
 **Do:** keep links neutral and let `indicatorStart` or `indicatorBottom` mark the current one in the accent.
 
-**Don't:** give navigation items a status appearance such as `danger` or `success`: the color promises a status the item does not have (see [Color](/docs/foundations/color#status-needs-a-word-or-an-icon)).
+**Don't:** give navigation items a status appearance such as `danger` or `success`: the color promises a status the item does not have (see [Color](/docs/foundations/color#pick-an-appearance-for-what-it-means)).
 
 ## NavLink keyboard and screen reader support
 

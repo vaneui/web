@@ -207,7 +207,7 @@ Dividers also work as section breaks between larger blocks of content.
 
 **Do:** use `filled` on a filled surface, and the inherited color elsewhere.
 
-**Don't:** color a Divider with a status appearance for decoration, because a status color tells the reader something happened ([Color](/docs/foundations/color#status-needs-a-word-or-an-icon)).
+**Don't:** color a Divider with a status appearance for decoration, because a status color tells the reader something happened ([Color](/docs/foundations/color#pick-an-appearance-for-what-it-means)).
 
 ## Divider keyboard and screen reader support
 
