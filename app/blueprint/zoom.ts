@@ -174,7 +174,7 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
         const above = surface.y - 30;
         const [cx, cy] = [surface.x + drawn, surface.y + drawn];
         const curve = surface.x + 1.9 * drawn;
-        shapes.push(...roundCorner(cx, cy, drawn, false, false, tick), border,
+        shapes.push(border, ...roundCorner(cx, cy, drawn, false, false, tick),
           line(surface.x, cy, surface.x, above), line(cx, cy, cx, above), dimension(surface.x, cx, above, true, tick));
         label(0, surface.x + drawn / 2, above, 'middle');
         // A browser without `corner-shape` draws the card with the plain round corner: one curve, nothing to tell apart

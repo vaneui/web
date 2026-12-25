@@ -122,7 +122,10 @@ export function layOut(figure: HTMLElement, subject: HTMLElement, marks: Mark[],
         const r = plainRadius(drawn(item.corner), part);
         const [right, low] = [mark.corner?.endsWith('right') ?? false, mark.corner?.startsWith('bottom') ?? false];
         const [cx, cy] = [right ? part.x + part.width - r : part.x + r, low ? part.y + part.height - r : part.y + r];
-        corners.push(...roundCorner(cx, cy, r, right, low, pen.tick));
+        const round = roundCorner(cx, cy, r, right, low, pen.tick);
+        // No gray shows on all of a photo: there each line has a halo, and one under the outline cuts nothing out of it
+        if (subject.querySelector(mark.of) instanceof HTMLImageElement) corners.push(...round.map(shape => ({ ...shape, halo: true })));
+        corners.push(...round);
         const [tipX, tipY] = [cx + (right ? r : -r) * Math.SQRT1_2, cy + (low ? r : -r) * Math.SQRT1_2];
         lines.push(along ? line(tipX, tipY, labelAt, target(points[i].y)) : line(tipX, tipY, target(points[i].x), labelAt));
       } else if (!hasLine(item)) {

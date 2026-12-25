@@ -5,9 +5,9 @@ import type { Box } from '../../lib/blueprint/geometry';
 import { textWidth, type Mark, type Side } from './marks';
 
 export interface Shape {
-  /** `line` measures, `faint` leads to it, `level` carries a height to the ruler, `edge` outlines a part, `round` is
-   *  the plain round corner, `band` a tinted strip, `zone` a hatched one */
-  look: 'line' | 'faint' | 'level' | 'edge' | 'round' | 'band' | 'zone';
+  /** `line` measures, `faint` leads to it, `level` carries a height to the ruler, `edge` outlines a part, `corner` is
+   *  the plain round corner, `round` its circle in dashes, `band` a tinted strip, `zone` a hatched one */
+  look: 'line' | 'faint' | 'level' | 'edge' | 'corner' | 'round' | 'band' | 'zone';
   d: string;
   /** Cuts the shape to an outline */
   clip?: string;
@@ -91,20 +91,16 @@ export const zone = (box: Box, clip?: string, hole?: Box): Shape => ({ look: 'zo
 /** With less than this radius, in px, a circle has no room for dashes, its center and a radius */
 const PLAIN_CIRCLE = 10;
 
-/**
- * The plain round corner of a box: its whole circle, the center, and one radius drawn to the corner. A small one is
- * the circle alone, a plain line. It lies on the component, so each line has a halo that shows it on a photo or a
- * fill too. Draw it before the other lines, or the halo cuts them
- */
+/** The plain round corner of a box: its whole circle, the center, and one radius drawn to the corner. A small one is the circle alone, a plain line */
 export function roundCorner(cx: number, cy: number, r: number, right: boolean, low: boolean, tick: number): Shape[] {
   const reach = r * Math.SQRT1_2;
   const cross = Math.min(tick, r / 3);
   const circle = `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
-  const lines: Shape[] = r < PLAIN_CIRCLE ? [{ look: 'line', d: circle }] : [
+  if (r < PLAIN_CIRCLE) return [{ look: 'corner', d: circle }];
+  return [
     { look: 'round', d: circle },
-    { look: 'line', d: `M${cx - cross} ${cy}H${cx + cross}M${cx} ${cy - cross}V${cy + cross}M${cx} ${cy}L${cx + (right ? reach : -reach)} ${cy + (low ? reach : -reach)}` },
+    { look: 'corner', d: `M${cx - cross} ${cy}H${cx + cross}M${cx} ${cy - cross}V${cy + cross}M${cx} ${cy}L${cx + (right ? reach : -reach)} ${cy + (low ? reach : -reach)}` },
   ];
-  return [...lines.map(shape => ({ ...shape, halo: true })), ...lines];
 }
 
 /** The lines of a sheet. `id` names its hatch and clips, so two drawings on a page keep their own */

@@ -95,9 +95,13 @@
 .bp-faint { stroke-width: 1; stroke-opacity: .45; }
 .bp-level { stroke-width: 1; stroke-opacity: .45; stroke-dasharray: 3 3; }
 .bp-edge { stroke-width: 2; }
+/* These lie on the component, where the gray of the other lines can be too faint */
+.bp-corner, .bp-round { stroke: var(--bp-word); }
 .bp-round { stroke-dasharray: 5 4; }
-/* It keeps the dashes of its line: a full ring would show on a raised surface as a second line */
+/* Under them on a photo. It keeps the dashes of its line: a full ring would show as a second one */
 .bp-halo { stroke: var(--bp-paper); stroke-width: 4; }
+/* The system paints the paper in a color of its own then, not in the theme's */
+@media (forced-colors: active) { .bp-halo { stroke: Canvas; } }
 
 /* ---------- labels ---------- */
 
