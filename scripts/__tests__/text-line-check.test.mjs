@@ -227,6 +227,7 @@ test('what stands at the two ends of a row and is not read as one line is left a
   const lines = {
     'a sentence that wraps onto two lines': `<div class="row ends" style="width: 600px"><p>${SENTENCE.slice(0, 50)}</p>${COUNT}</div>`,
     'a name over a role, and a time': '<div class="row ends"><div class="small"><p>Kenji Sato</p><p>Finance</p></div><span>7:30</span></div>',
+    'a heading over a note and a figure, both from the top of the row': '<div class="row ends" style="align-items: flex-start"><div><p>Growth plan</p><p class="small">Billed monthly</p></div><span class="small">$149</span></div>',
     'a side of two lines at the other end': '<div class="row ends"><span>Pages</span><p class="small">Every page<br>of the site</p></div>',
     'a text of two lines between them': `<div class="row ends"><span>Pages</span><p class="small">Every page<br>of the site</p>${COUNT}</div>`,
     'a row that wrapped between them': '<div class="row ends" style="flex-wrap: wrap; width: 400px"><span style="width: 300px">Pages</span><span class="small" style="width: 300px; text-align: right">33</span></div>',

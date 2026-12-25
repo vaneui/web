@@ -186,7 +186,8 @@ function layoutIssues() {
  * the way, from edge to edge, is at most SIDE px. Left out are:
  * - what a reader does not see (hidden, see-through, cut away by its box, for screen readers only), and
  *   what is no text of the page's own (in an svg or a field, a check mark or a dot without a letter),
- * - a text of several lines, and texts that are not level (a row that wrapped),
+ * - a text of several lines, a column of several texts (a name over its details), whose first line is often a
+ *   heading of its own and not the start of the row's line, and texts that are not level (a row that wrapped),
  * - a text in a painted box (a Badge, a Kbd), which stands on the line as an icon does, and a <sup> or
  *   <sub>, which leaves the line on purpose.
  *
