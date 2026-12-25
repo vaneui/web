@@ -174,8 +174,10 @@ function layoutIssues() {
 /**
  * Runs in the page: every two texts a reader takes for one line, with how far their baselines are apart,
  * as facts lineIssues judges. They stand side by side: at most SIDE px apart, or up to COLUMN px when one
- * has a column of its own that reaches this close to the other (a list of labels and values). Texts further
- * apart are the two ends of a row. Left out are:
+ * has a column of its own that reaches this close to the other (a list of labels and values). Painted boxes
+ * with a text between the two (a Badge, a Kbd, a Chip) carry the line on: a name, a badge and a time are side
+ * by side however wide the badge is, when each gap on the way, from edge to edge, is at most SIDE px. Texts
+ * further apart are the two ends of a row. Left out are:
  * - what a reader does not see (hidden, see-through, cut away by its box, for screen readers only), and
  *   what is no text of the page's own (in an svg or a field, a check mark or a dot without a letter),
  * - a text of several lines, and texts that are not level (a row that wrapped),
@@ -246,15 +248,28 @@ export function readLines() {
   const level = (a, b) => Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) >= Math.min(a.bottom - a.top, b.bottom - b.top) / 2;
 
   const pairs = [];
-  const compare = (first, second, around) => {
+  /** The widest gap on the way from one text to another, over the painted boxes that stand between them */
+  const widestGap = (a, b, boxed) => {
+    const between = boxed.filter((text) => level(text, a) && level(text, b)).map(({ box }) => box)
+      .filter((box) => box.left > a.right - 1 && box.right < b.left + 1).toSorted((one, other) => one.left - other.left);
+    let [widest, reached] = [0, a.right];
+    for (const { left, right } of [...between, { left: b.left, right: b.left }]) {
+      widest = Math.max(widest, left - reached);
+      reached = Math.max(reached, right);
+    }
+    return widest;
+  };
+  const compare = (first, second, around, boxed) => {
     const a = first.texts.reduce((far, text) => (text.right > far.right ? text : far));
     const b = second.texts.reduce((far, text) => (text.left < far.left ? text : far));
     const scale = Math.max(a.scale, b.scale);
     const apart = (b.left - a.right) / scale;
-    if (apart < -1 || apart > COLUMN || !level(a, b)) return;
-    // The empty room of each text's column between the two: a label leaves some, its value none. Names centered in two cells both do
-    const [some, none] = [first.right - a.right, b.left - second.left].map((room) => room / scale).toSorted((m, n) => n - m);
-    if (apart > SIDE && (none > 1 || apart - some > SIDE)) return;
+    if (apart < -1 || !level(a, b)) return;
+    if (widestGap(a, b, boxed) / scale > SIDE) {
+      // The empty room of each text's column between the two: a label leaves some, its value none. Names centered in two cells both do
+      const [some, none] = [first.right - a.right, b.left - second.left].map((room) => room / scale).toSorted((m, n) => n - m);
+      if (apart > COLUMN || none > 1 || apart - some > SIDE) return;
+    }
     const [text, next] = a.size < b.size ? [a, b] : [b, a];
     const face = ({ words, size }) => ({ words: words.trim(), size });
     pairs.push({ text: face(text), next: face(next), offset: (text.baseline - next.baseline) / scale, where: nameOf(around), path: pathOf(around) });
@@ -273,13 +288,13 @@ export function readLines() {
     if (rects.some((r) => Math.abs(r.top - top) > 1)) return null;
     const scale = (bottom - top) / font.height;
     return [{
-      words: node.data.replace(/\s+/g, ' '), size: px(style.fontSize), scale, baseline: top + font.above * scale, boxed: false,
+      words: node.data.replace(/\s+/g, ' '), size: px(style.fontSize), scale, baseline: top + font.above * scale, box: null,
       top, bottom, left: Math.min(...rects.map((r) => r.left)), right: Math.max(...rects.map((r) => r.right)),
     }];
   };
   /** One child on the line around it: its texts, and where the column it is ends, when it holds nothing but text */
   const placeOf = (child, line) => {
-    const texts = line.filter((text) => !text.boxed);
+    const texts = line.filter((text) => !text.box);
     const place = { texts, left: Math.min(...line.map((text) => text.left)), right: Math.max(...line.map((text) => text.right)) };
     if (child.nodeType !== Node.ELEMENT_NODE || [...child.querySelectorAll('*')].some((el) => !el.textContent.trim())) return place;
     const style = getComputedStyle(child);
@@ -289,7 +304,7 @@ export function readLines() {
     place.right = Math.max(place.right, box.right - px(style.borderRightWidth) - px(style.paddingRight));
     return place;
   };
-  /** The texts in a node, which stand on one line: [] for none, null for more than one line. Compares them on the way */
+  /** The texts in a node, which stand on one line: [] for none, null for more than one line. A text in a painted box has the edges of that box as `box`. Compares them on the way */
   const lineOf = (node) => {
     if (node.nodeType === Node.TEXT_NODE) return textOf(node);
     if (node.nodeType !== Node.ELEMENT_NODE || node instanceof SVGElement || node.matches(SKIP)) return [];
@@ -303,8 +318,9 @@ export function readLines() {
       pairs.length = before; // text on its side, or in the pixel that hides a text for screen readers
       return [];
     }
-    const places = lines.filter(({ line }) => line?.some((text) => !text.boxed)).map(({ child, line }) => placeOf(child, line));
-    places.forEach((one, i) => places.slice(i + 1).forEach((other) => (one.left <= other.left ? compare(one, other, node) : compare(other, one, node))));
+    const places = lines.filter(({ line }) => line?.some((text) => !text.box)).map(({ child, line }) => placeOf(child, line));
+    const boxed = lines.flatMap(({ line }) => line ?? []).filter((text) => text.box);
+    places.forEach((one, i) => places.slice(i + 1).forEach((other) => (one.left <= other.left ? compare(one, other, node, boxed) : compare(other, one, node, boxed))));
 
     if (lines.some(({ line }) => line === null)) return null;
     let texts = [];
@@ -312,12 +328,13 @@ export function readLines() {
       if (texts.some((other) => !level(text, other))) return null;
       // React writes "of {plan} planned" as three texts in a row: they are one
       const last = texts.at(-1);
-      const runsOn = last && text.size === last.size && text.boxed === last.boxed && Math.abs(text.left - last.right) < 0.5 && Math.abs(text.baseline - last.baseline) < 0.1;
+      const runsOn = last && text.size === last.size && text.box === last.box && Math.abs(text.left - last.right) < 0.5 && Math.abs(text.baseline - last.baseline) < 0.1;
       if (runsOn) texts[texts.length - 1] = { ...last, words: last.words + text.words, right: text.right };
       else texts.push(text);
     }
-    if (cuts) texts = texts.map((text) => ({ ...text, left: Math.max(text.left, box.left), right: Math.min(text.right, box.right) })).filter((text) => text.right > text.left);
-    return paintsBox(style) ? texts.map((text) => ({ ...text, boxed: true })) : texts;
+    const cut = (part) => ({ ...part, left: Math.max(part.left, box.left), right: Math.min(part.right, box.right) });
+    if (cuts) texts = texts.map((text) => ({ ...cut(text), box: text.box && cut(text.box) })).filter((text) => text.right > text.left);
+    return paintsBox(style) ? texts.map((text) => ({ ...text, box: { left: box.left, right: box.right } })) : texts;
   };
   lineOf(document.body);
   holder.remove();

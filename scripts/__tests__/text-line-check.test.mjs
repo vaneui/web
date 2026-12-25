@@ -120,6 +120,41 @@ test('a text in a painted box is not on the line, a box that paints nothing chan
   }
 });
 
+/** A name, what is painted between, and a time, a gap of 8px between each two: the texts are far more than 16px apart */
+const NAME_BOX_TIME = (between, { row = '', time = '' } = {}) => `<div class="row" style="gap: 8px; ${row}"><span id="b">Fieldnote</span>${between}<span id="a" class="small" style="${time}">9:41 AM</span></div>`;
+const BADGE = '<span style="background: gold; font-size: 12px; padding: 0 10px">App</span>';
+const KBD = '<kbd style="border: 1px solid gray; font-size: 12px; padding: 0 10px">Ctrl</kbd>';
+
+test('two texts with painted boxes between them are side by side: a name, a badge and a time are one line', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  for (const [what, html] of Object.entries({
+    'a badge': NAME_BOX_TIME(BADGE),
+    'two boxes in a row': NAME_BOX_TIME(BADGE + KBD),
+    'a badge in a row of its own': NAME_BOX_TIME(`<div class="row">${BADGE}</div>`),
+    'a badge in the row of the name': `<div class="row" style="gap: 8px"><div class="row" style="gap: 8px"><span id="b">Fieldnote</span>${BADGE}</div><span id="a" class="small">9:41 AM</span></div>`,
+    'a wide badge, measured from edge to edge and not from its text': NAME_BOX_TIME(BADGE.replace('0 10px', '0 40px')),
+    'a row that wrapped after the time': NAME_BOX_TIME(BADGE, { row: 'flex-wrap: wrap; width: 300px' }).replace(/<\/div>$/, '<span class="small">Edited by Ana Diaz</span></div>'),
+  })) {
+    const issues = await issuesIn(html);
+    const offset = await probed();
+    assert.ok(Math.abs(offset) >= 1, `${what}: the page of this test must have texts on two lines, not ${offset}px apart`);
+    assert.deepEqual(issues, [`"9:41 AM" sits ${amount(offset)} the line of "Fieldnote" in div`], what);
+  }
+});
+
+test('texts around a painted box are no line when one gap on the way is wide, and fine on one baseline', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const lines = {
+    'the time at the other end of the row': NAME_BOX_TIME(BADGE, { time: 'margin-left: auto' }),
+    'a gap of 32px after the badge': NAME_BOX_TIME(BADGE, { time: 'margin-left: 24px' }),
+    'a gap of 32px before the badge': NAME_BOX_TIME(BADGE.replace('padding', 'margin-left: 24px; padding')),
+    'a gap of 32px between two boxes': NAME_BOX_TIME(BADGE + KBD.replace('padding', 'margin-left: 24px; padding')),
+    'one baseline': NAME_BOX_TIME(BADGE, { row: 'align-items: baseline' }),
+    'a badge moved off the line, which bridges nothing': NAME_BOX_TIME(BADGE.replace('padding', 'position: relative; top: 60px; padding')),
+  };
+  for (const [what, html] of Object.entries(lines)) assert.deepEqual(await issuesIn(html), [], what);
+});
+
 test('a text nobody sees is not compared', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
   for (const hidden of ['display: none', 'visibility: hidden', 'opacity: 0', 'color: transparent', 'width: 0; overflow: hidden']) {
