@@ -11,6 +11,8 @@ export interface Shape {
   d: string;
   /** Cuts the shape to an outline */
   clip?: string;
+  /** Wider and in the color of the paper, to lie under the line it sets off */
+  halo?: boolean;
 }
 
 export interface Label {
@@ -89,16 +91,20 @@ export const zone = (box: Box, clip?: string, hole?: Box): Shape => ({ look: 'zo
 /** With less than this radius, in px, a circle has no room for dashes, its center and a radius */
 const PLAIN_CIRCLE = 10;
 
-/** The plain round corner of a box: its whole circle, the center, and one radius drawn to the corner. A small one is the circle alone, a plain line */
+/**
+ * The plain round corner of a box: its whole circle, the center, and one radius drawn to the corner. A small one is
+ * the circle alone, a plain line. It lies on the component, so each line has a halo that shows it on a photo or a
+ * fill too. Draw it before the other lines, or the halo cuts them
+ */
 export function roundCorner(cx: number, cy: number, r: number, right: boolean, low: boolean, tick: number): Shape[] {
   const reach = r * Math.SQRT1_2;
   const cross = Math.min(tick, r / 3);
   const circle = `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
-  if (r < PLAIN_CIRCLE) return [{ look: 'line', d: circle }];
-  return [
+  const lines: Shape[] = r < PLAIN_CIRCLE ? [{ look: 'line', d: circle }] : [
     { look: 'round', d: circle },
     { look: 'line', d: `M${cx - cross} ${cy}H${cx + cross}M${cx} ${cy - cross}V${cy + cross}M${cx} ${cy}L${cx + (right ? reach : -reach)} ${cy + (low ? reach : -reach)}` },
   ];
+  return [...lines.map(shape => ({ ...shape, halo: true })), ...lines];
 }
 
 /** The lines of a sheet. `id` names its hatch and clips, so two drawings on a page keep their own */
@@ -112,14 +118,14 @@ export function Lines({ shapes, id }: { shapes: Shape[]; id: string }) {
         </pattern>
         {clips.map((d, i) => <clipPath key={d} id={`${id}-${i}`}><path d={d}/></clipPath>)}
       </defs>
-      {shapes.map(({ look, d, clip }, i) => {
+      {shapes.map(({ look, d, clip, halo }, i) => {
         const clipPath = clip && `url(#${id}-${clips.indexOf(clip)})`;
         return look === 'zone' ? (
           <g key={i} clipPath={clipPath} fillRule="evenodd">
             <path className="bp-band" d={d}/>
             <path style={{ fill: `url(#${id}-hatch)` }} stroke="none" d={d}/>
           </g>
-        ) : <path key={i} className={`bp-${look}`} d={d} clipPath={clipPath}/>;
+        ) : <path key={i} className={`bp-${look}${halo ? ' bp-halo' : ''}`} d={d} clipPath={clipPath}/>;
       })}
     </svg>
   );

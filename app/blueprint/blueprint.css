@@ -96,6 +96,8 @@
 .bp-level { stroke-width: 1; stroke-opacity: .45; stroke-dasharray: 3 3; }
 .bp-edge { stroke-width: 2; }
 .bp-round { stroke-dasharray: 5 4; }
+/* It keeps the dashes of its line: a full ring would show on a raised surface as a second line */
+.bp-halo { stroke: var(--bp-paper); stroke-width: 4; }
 
 /* ---------- labels ---------- */
 
