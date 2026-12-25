@@ -3292,7 +3292,7 @@ The two buttons below look the same. The difference is what a screen reader says
   <Col>
     <Card>
       <Row>
-        <IconButton aria-label="Delete invoice"><Trash2 /></IconButton>
+        <IconButton aria-label="Delete invoice"><Trash /></IconButton>
         <Text sm secondary>Read aloud: &quot;Delete invoice, button&quot;</Text>
       </Row>
     </Card>
@@ -3304,7 +3304,7 @@ The two buttons below look the same. The difference is what a screen reader says
   <Col>
     <Card>
       <Row>
-        <IconButton aria-label="Button"><Trash2 /></IconButton>
+        <IconButton aria-label="Button"><Trash /></IconButton>
         <Text sm secondary>Read aloud: &quot;Button, button&quot;</Text>
       </Row>
     </Card>
