@@ -40,6 +40,9 @@ export interface Sheet {
 /** Where the component's upper left corner lies on the paper, in px of the drawing, and how much it is enlarged */
 export interface Place { x: number; y: number; scale: number }
 
+/** The squares of the paper, in px of the drawing: a crossing of two lines, and the side of a square */
+export interface Squares { x: number; y: number; side: number }
+
 /** Narrower than this in rem, a drawing has the room of a phone: smaller text, closer lines, fewer labels */
 const NARROW = 35;
 /** How much larger the labels get with a reader's larger text, at most: the component grows with it as well */

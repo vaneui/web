@@ -1,16 +1,5 @@
 /* Blueprint drawings (landing, component pages, size ladder): squared paper, the enlarged component,
-   its lines and labels. Colors are the site's drawing variables from landing.css; the rest of the
-   page's layout and type comes from VaneUI props */
-
-/* Squared paper */
-.bp-sheet, .bp-figure--zoom {
-  --bp-paper: var(--color-surface);
-  --bp-grid: color-mix(in oklab, var(--lp-ink) 7%, transparent);
-  background:
-    linear-gradient(var(--bp-grid) 1px, transparent 1px) -1px -1px / 24px 24px,
-    linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px) -1px -1px / 24px 24px,
-    var(--bp-paper);
-}
+   its lines and labels. The rest of the page's layout and type comes from VaneUI props */
 
 /* On a docs page: a framed sheet. Heights and the widths of the components are in rem, so a drawing
    grows with a reader's larger text as the component on it does */
@@ -29,7 +18,18 @@
   }
 }
 
+/* The squared paper, and the grays drawn on it: the page's ink (landing.css) mixed into the paper, so a
+   drawing steps back behind its page and the sizes, in the ink itself, stand out. The squares are plain
+   until the script lays them under the component */
 .bp-figure {
+  --bp-paper: var(--color-surface);
+  --bp-grid: color-mix(in oklab, var(--lp-ink) 7%, transparent);
+  --bp-line: color-mix(in oklab, var(--lp-ink) 48%, var(--bp-paper));
+  --bp-word: color-mix(in oklab, var(--lp-ink) 62%, var(--bp-paper));
+  background:
+    linear-gradient(var(--bp-grid) 1px, transparent 1px) -1px -1px / 24px 24px,
+    linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px) -1px -1px / 24px 24px,
+    var(--bp-paper);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -63,13 +63,16 @@
     transform-origin: 0 0;
   }
 }
-/* Where a script will come it waits for its place, so it never shows small and then jumps. Should the
-   script not come (a lost request), it shows after all. A browser that does not know this media feature
-   shows it at once */
+/* Where a script will come it waits for its place, so it never shows small and then jumps, and the squares
+   of the paper wait with it. Should the script not come (a lost request), both show after all. A browser that
+   does not know this media feature shows them at once. Nothing moves here, so the landing's rule against
+   motion, which is `!important`, must not end the wait */
 @media (scripting: enabled) {
-  .bp-subject:not([style*="transform"]) { animation: bp-late 4s step-end both; }
+  .bp-subject:not([style*="transform"]) { animation: bp-late 4s step-end both !important; }
+  .bp-figure:not([style*="background"]) { animation: bp-blank 4s step-end both !important; }
 }
 @keyframes bp-late { from { visibility: hidden; } to { visibility: visible; } }
+@keyframes bp-blank { from { background-image: none; } }
 
 /* A picture changes nothing under the pointer and starts no motion of its own */
 .bp-subject * { transition: none !important; animation: none !important; }
@@ -84,11 +87,11 @@
   overflow: visible;
   pointer-events: none;
   fill: none;
-  stroke: var(--lp-mark);
+  stroke: var(--bp-line);
   stroke-width: 1.25;
 }
 .bp-lines pattern path { stroke-width: 1; stroke-opacity: .4; }
-.bp-band { stroke: none; fill: var(--lp-mark); fill-opacity: .1; }
+.bp-band { stroke: none; fill: var(--bp-word); fill-opacity: .1; }
 .bp-faint { stroke-width: 1; stroke-opacity: .45; }
 .bp-level { stroke-width: 1; stroke-opacity: .45; stroke-dasharray: 3 3; }
 .bp-edge { stroke-width: 2; }
@@ -102,10 +105,10 @@
   white-space: nowrap;
   border-radius: 4px;
   background: var(--bp-paper);
-  color: var(--lp-mark);
+  color: var(--bp-word);
   font-weight: 500;
 }
-.bp-label b { font-family: var(--font-jetbrains-mono), monospace; font-weight: 600; }
+.bp-label b { color: var(--lp-ink); font-family: var(--font-jetbrains-mono), monospace; font-weight: 600; }
 .bp-label[data-stacked] { text-align: center; }
 .bp-label[data-stacked] b { display: block; }
 
@@ -120,7 +123,7 @@
   border-left: 1px solid var(--lp-line);
   background: var(--bp-paper);
 }
-.bp-caption > [aria-hidden] { padding: 5px 10px; color: var(--lp-mark); }
+.bp-caption > [aria-hidden] { padding: 5px 10px; color: var(--bp-word); }
 .bp-caption > [aria-hidden] + [aria-hidden] { border-left: 1px solid var(--lp-line); }
 
 /* The map of the landing's drawing: the card in small, and the part of it the camera sees. zoom.ts sets
@@ -134,18 +137,19 @@
   border-left: 1px solid var(--lp-line);
   background: var(--bp-paper);
   fill: none;
-  stroke: var(--lp-mark);
+  stroke: var(--bp-line);
 }
 .bp-map * { vector-effect: non-scaling-stroke; stroke-width: 1; }
 .bp-map path { stroke-opacity: .6; }
-.bp-map rect { fill: var(--lp-mark); fill-opacity: .15; }
+.bp-map rect { fill: var(--bp-word); fill-opacity: .15; }
 
 /* Without script nothing moves the camera */
 @media (scripting: none) { [data-blueprint-controls] { display: none; } }
 
-/* In print the component alone, on one page */
+/* In print the component alone, on plain squares and on one page */
 @media print {
   .bp-sheet, .bp-figure { break-inside: avoid; }
+  .bp-figure { background-position: -1px -1px !important; background-size: 24px 24px !important; }
   .bp-subject { transform: none !important; }
   .bp-lines, .bp-labels, .bp-map, .bp-caption > [aria-hidden] + [aria-hidden], [data-blueprint-controls] { display: none; }
 }
