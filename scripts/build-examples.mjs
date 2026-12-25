@@ -41,6 +41,7 @@ import {
   wrapperKeyChecker,
 } from './lib/doc-pages.mjs';
 import { displayPath } from '../lib/docs/includes.mjs';
+import { findReferenceFences, isReferenceBlock, REFERENCE_BLOCK_NAMES } from '../lib/reference/blocks.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 // scripts/build-examples.mjs -> repo root is one level up.
@@ -86,6 +87,13 @@ async function main() {
     rejectPartialSetup(includes);
     // A demo or preview fence in a blockquote (say, from `> {% include %}`) is never extracted.
     rejectQuotedFences({ path: mdAbs, source: rawSource }, mdSource, DATA_DIR);
+    // A `reference` fence places a block of the token reference by name: a name that is no block fails here, before the page build
+    // (included files too; the line is the page's own when the fence is in the page)
+    for (const fence of findReferenceFences(mdSource)) {
+      if (isReferenceBlock(fence.name)) continue;
+      const own = findReferenceFences(rawSource).find((f) => f.name === fence.name);
+      throw new Error(`${displayPath(mdAbs)}${own ? `:${own.line}` : ''}: a \`reference\` fence names "${fence.name}", which is no block. The blocks are ${REFERENCE_BLOCK_NAMES.join(', ')}.`);
+    }
     const { setup, fences } = extractFences(mdSource);
     if (fences.length === 0) continue;
     mdWithFences += 1;

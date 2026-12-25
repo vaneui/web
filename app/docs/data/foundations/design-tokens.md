@@ -22,25 +22,17 @@ Use the props, not hex values: a color written as `className="bg-red-500"` skips
 
 ### Tokens behind each color role
 
-Every appearance reads a family of tokens: text, background, hover, active, filled background, filled hover, filled active, border and focus. Form fields and toggles have their own.
+Every appearance reads ten tokens: its text, a tint for outline surfaces, the hover and pressed steps on that tint, the filled background with its own hover and pressed steps, the text on the fill, a border and a focus ring. The chips are painted with the live tokens, light mode first and dark mode second. A text token shows as the letters "Aa" on the surface it is read on.
 
-| Token | Light | Dark | Used by |
-|-------|-------|------|---------|
-| `--color-text-primary` | neutral-950 | neutral-50 | Body text, headings |
-| `--color-text-secondary` | neutral 51% | neutral-400 | Descriptions and help text |
-| `--color-text-accent` | blue, lightness 47.8% | blue-400 | Accent text and outline controls |
-| `--color-text-link` | blue-600 | blue-400 | `Link` |
-| `--color-bg-primary` | white | neutral-950 | The page, primary surfaces |
-| `--color-bg-raised` | unset (page color) | neutral-900 | Card, Modal, Popup in dark mode |
-| `--color-bg-secondary` | neutral-50 | neutral-900 | Secondary surfaces |
-| `--color-bg-hover-primary` | neutral-100 | neutral-800 | Hover on primary controls |
-| `--color-bg-filled-primary` | neutral-900 | neutral-200 | Filled primary Button |
-| `--color-bg-filled-accent` | blue-600 | blue-600 | Filled accent controls |
-| `--color-border-primary` | neutral-200 | neutral 28% | Card and Divider edges |
-| `--color-border-form` | neutral 63% | neutral 58% | Input, Textarea, Select edges |
-| `--color-border-toggle` | neutral 62% | neutral 55% | Checkbox, Radio, Switch edges |
-| `--color-bg-form` | white | neutral-950 (page color) | Default fields and toggles |
-| `--color-focus-primary` | blue-600 | blue-400 | Focus ring on neutral controls |
+```reference
+color-palette
+```
+
+Pick an appearance to see each of its tokens with its hex value in both schemes, what paints it and, for a text token, its contrast on the surface it sits on. The copy button puts the token's `var()` on the clipboard.
+
+```reference
+color-appearances
+```
 
 The neutral appearances draw their focus ring in blue from their own focus tokens (`--color-focus-primary`, `--color-focus-secondary` and `--color-focus-tertiary`), not from the accent. Text on a filled surface has its own tokens (`--color-text-filled-*`): near-white on the neutral fills, white on accent and danger, a light tint of the appearance on the rest. In dark mode a filled primary Button inverts to a light fill with dark text.
 
@@ -48,19 +40,27 @@ Most pressable parts take only the hue and direction of their hover and pressed 
 
 The outline `primary` `Input`, `Textarea` and `Select` paint `--color-bg-form`, and so do the `Checkbox` and `Radio` box and the outline or ghost `Switch` track. An app that sets `--color-bg-primary` to recolor those fields sets `--color-bg-form` too.
 
+### Link, field and toggle tokens
+
+Links, fields, toggles, dividers and the raised background of dark mode have tokens of their own, outside the eight appearances.
+
+```reference
+color-other
+```
+
 ### Role tokens for your own elements
 
 A page's own elements can read the colors the components paint by what they are, not by appearance. Each resolves in the scheme around it (a dark subtree, a `"system"` region) and under `prefers-contrast: more`.
 
-| Token | What it is |
-|-------|-----------|
-| `--color-surface` | The page, a primary `Section` |
-| `--color-surface-raised`, `--color-surface-overlay` | A primary `Card`; a `Popup`, Menu dropdown or `Modal` (one step lighter than the page in dark mode) |
-| `--color-ink`, `--color-ink-secondary`, `--color-ink-tertiary` | Primary, secondary and tertiary text |
-| `--color-ink-placeholder` | The placeholder of an outline or read-only `primary` field (the default `Input`), and of a ghost one off a fill. Other fields mix their own text color a step toward their surface |
-| `--color-line`, `--color-line-strong` | A `Divider`; the edge of an unchecked `Checkbox`, `Radio` or `Switch` |
-| `--color-selected`, `--color-on-selected` | A checked accent `Checkbox` and its mark |
-| `--color-chart-1` to `--color-chart-8` | A copy of the series colors of `@vaneui/charts`, light and dark |
+```reference
+color-roles
+```
+
+`--color-chart-1` to `--color-chart-8` are a copy of the series colors of `@vaneui/charts`, light and dark, for your own elements.
+
+```reference
+color-chart
+```
 
 In a Tailwind v4 build they are utilities too: `bg-surface-raised`, `text-ink-secondary`, `border-line`, `bg-chart-3`.
 
@@ -147,6 +147,7 @@ Check your own pairings with the [contrast checker](/tools/contrast-checker). Th
 - For the whole app, see [CSS variables](/docs/customization/css-variables).
 - For both schemes, declare a `light-dark()` pair as described in [Dark mode](/docs/customization/dark-mode#changing-a-color-in-both-schemes).
 - For defaults per component, such as filled Buttons everywhere, use [ThemeProvider defaults](/docs/customization/theme-defaults).
+- To start from one brand color, the [Theme Generator](/tools/theme-generator) builds a light and dark palette from it and exports the tokens, and the [OKLCH Converter](/tools/oklch-converter) turns a hex value into the OKLCH the tokens use.
 - For design tools and token pipelines, `@vaneui/ui/tokens.json` holds the colors of both schemes in the Design Tokens (DTCG) format (see [CSS variables](/docs/customization/css-variables#design-tokens-file)).
 
 ## Typography
@@ -165,29 +166,13 @@ Three CSS variables hold the font families. Changing one changes every component
 
 Each size prop sets a unitless `--fs-unit`. The font size is `--fs-unit` times `--fs-base`, and `--fs-base` is half of `--spacing` (0.25rem), so one unit is 2px. `<Text>` at `md` has `--fs-unit: 8`, which is 16px.
 
-### Font size by component
+### Font size and line height by component
 
-| Component | `xs` | `sm` | `md` | `lg` | `xl` |
-|-----------|------|------|------|------|------|
-| `Text` | 12px | 14px | 16px | 18px | 20px |
-| `Title` | 14px | 16px | 18px (16px mobile) | 20px (18px mobile) | 24px, 22px tablet, 20px mobile |
-| `SectionTitle` | 16px | 18px (16px mobile) | 20px (18px mobile) | 30px, 28px tablet, 24px mobile | 36px, 32px tablet, 28px mobile |
-| `PageTitle` | 20px (18px mobile) | 24px, 22px tablet, 20px mobile | 30px, 28px tablet, 24px mobile | 48px, 40px tablet, 32px mobile | 60px, 48px tablet, 36px mobile |
+Each row is one step of the type scale, set with the real component at the size it renders for your screen. Next to it (under it on a phone) are the components and sizes that share the step, the size and line height in pixels on a desktop, a tablet (below 1024px) and a phone (below 768px), with your screen's width marked, the weight and the letter spacing. The line height is a ratio of the font size, so it scales with it.
 
-Tablet means below 1024px and mobile means below 768px. A cell with one value is the same at every width.
-
-### Line height by component
-
-Line height is a ratio of the font size. The pixel values in parentheses are for desktop.
-
-| Component | `xs` | `sm` | `md` | `lg` | `xl` |
-|-----------|------|------|------|------|------|
-| `Text` | 1.33 (16px) | 1.43 (20px) | 1.5 (24px) | 1.56 (28px) | 1.4 (28px) |
-| `Title` | 1.43 (20px) | 1.5 (24px) | 1.56 (28px) | 1.4 (28px) | 1.33 (32px) |
-| `SectionTitle` | 1.5 (24px) | 1.56 (28px) | 1.4 (28px) | 1.2 (36px) | 1.11 (40px) |
-| `PageTitle` | 1.4 (28px) | 1.33 (32px) | 1.2 (36px) | 1.1 | 1.05 |
-
-`SectionTitle` has a letter spacing of -0.022em and `PageTitle` of -0.025em, at every size.
+```reference
+type-specimen
+```
 
 ### Control text and height
 

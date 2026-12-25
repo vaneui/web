@@ -10,6 +10,7 @@ import { parseFrontmatter } from '../docs/frontmatter';
 import { readPageMarkdown } from '../docs/pageMarkdown';
 import { latestChangelogMarkdown, minorPageText, splitChangelog } from '../docs/changelog';
 import { pagePropsTables, propsTableTitle, type PropsTable } from '../docs/propsTables';
+import { expandReferenceFences } from '../reference/markdown';
 import { TOOLS, toolHref } from '../../app/tools/tools';
 import { BLOCKS, blockHref } from '../../app/blocks/blocks';
 import type { SearchEntry, SearchIndex } from './types';
@@ -104,11 +105,15 @@ interface PageSource {
   tables: PropsTable[];
 }
 
-/** Every docs page in sidebar order, with the props tables the page itself renders (pagePropsTables) */
+/**
+ * Every docs page in sidebar order, with the props tables the page itself renders (pagePropsTables).
+ * A block of the visual token reference is read as the tables the `.md` route prints for it, so its
+ * token names and values are found under the heading it sits in.
+ */
 function readPages(root: string): PageSource[] {
   return docsSectionsMeta.flatMap((section, sectionIndex) => section.pages.map((page) => {
     const { frontmatter, body } = parseFrontmatter(readPageMarkdown(root, section, page) ?? '');
-    return { sectionIndex, page, body, tables: pagePropsTables(page, frontmatter) };
+    return { sectionIndex, page, body: expandReferenceFences(body), tables: pagePropsTables(page, frontmatter) };
   }));
 }
 

@@ -4,22 +4,10 @@ VaneUI has one type scale: three heading components and `Text`, each in five siz
 
 `PageTitle` names the screen, `SectionTitle` starts a part of it and `Title` heads a card or a small group. `Text` carries everything else.
 
-```tsx preview
-<Col>
-  <PageTitle as="div">Page title</PageTitle>
-  <SectionTitle as="div">Section title</SectionTitle>
-  <Title as="div">Title</Title>
-  <Text>Body text for sentences and paragraphs.</Text>
-  <Text secondary>Secondary text for descriptions and help.</Text>
-  <Text xs secondary>Extra small text for timestamps and counts.</Text>
-  <Row flexWrap itemsBaseline>
-    <Text xs>Text xs</Text>
-    <Text sm>Text sm</Text>
-    <Text>Text md</Text>
-    <Text lg>Text lg</Text>
-    <Text xl>Text xl</Text>
-  </Row>
-</Col>
+Each row below is one step of the scale, set with the real component at the size it renders for your screen. Next to it (under it on a phone) are the components and sizes that share the step, the size and line height in pixels on a desktop, a tablet and a phone (your screen's width is marked), the weight and the letter spacing.
+
+```reference
+type-specimen
 ```
 
 You change size with a prop such as `sm` or `lg`, never with a pixel value. Buttons and fields keep the same text size from `sm` to `lg`, and grow in height and padding instead.

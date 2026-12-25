@@ -43,6 +43,16 @@ An appearance is a color with a job. You pick one with a prop such as `success`,
 
 The first three are grays. Most of a screen should use them, with the other five saved for moments that need attention.
 
+## The whole palette
+
+Each appearance has ten colors: its text, a tint for outline surfaces, the hover and pressed steps on that tint, the filled background with its own hover and pressed steps, the text on the fill, a border and a focus ring. The chips are painted with the live tokens, light mode first and dark mode second, so they are exactly what the components paint. A text color shows as the letters "Aa" on the surface it is read on.
+
+```reference
+color-palette
+```
+
+The [Design Tokens](/docs/foundations/design-tokens#color) page lists each of these tokens with its hex value and contrast. To see the palette your own brand color makes, try a seed in the [Theme Generator](/tools/theme-generator).
+
 ## Pick an appearance for what it means
 
 Choose by what the thing is, not by which color looks nice beside it. A delete button is `danger` because it destroys something. A list of team names stays gray because a team is neither good nor bad.
@@ -363,3 +373,5 @@ On any filled component, such as a card, section or alert, text, links and `ghos
 ## Color tokens and code
 
 The [Design Tokens](/docs/foundations/design-tokens#color) page lists the tokens behind the appearances and how to change them. For more depth, see [CSS variables](/docs/customization/css-variables), [dark mode](/docs/customization/dark-mode) and [theming](/docs/customization/theming-overview).
+
+Three tools on this site help with your own colors: the [Theme Generator](/tools/theme-generator) builds a light and dark palette from a seed, the [Contrast Checker](/tools/contrast-checker) tests a pair of colors in both modes, and the [OKLCH Converter](/tools/oklch-converter) turns a hex value into the OKLCH the tokens use.

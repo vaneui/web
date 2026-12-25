@@ -1,0 +1,187 @@
+/* The visual token reference (app/docs/reference/): the palette of chips, the token rows and the
+   type specimen. The colors are the VaneUI tokens of the scheme a panel or a cell sets with
+   data-theme, read live, so a chip is always the color the components paint. Layout only: the type
+   and the surfaces come from VaneUI props. Loaded with the site's stylesheet, like blueprint.css, so
+   no page preloads a sheet it does not use. */
+
+/* A block sizes its own layout by the width it is given, not the screen's: the docs column is
+   narrower than the screen beside the sidebar */
+.ref-block {
+  container: ref-block / inline-size;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ---------- chips ---------- */
+
+.ref-chip {
+  --ref-edge: color-mix(in oklab, var(--color-text-primary) 14%, transparent);
+  display: grid;
+  place-items: center;
+  flex: none;
+  aspect-ratio: 1;
+  border-radius: calc(0.375rem * var(--br-scale, 1));
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+}
+/* A painted square, with a faint edge so a color close to the panel still shows its size */
+.ref-chip[data-kind="fill"] {
+  background: var(--ref-chip);
+  box-shadow: inset 0 0 0 1px var(--ref-edge);
+}
+/* Text: the letters in the color, on the surface the color is read on */
+.ref-chip[data-kind="text"] {
+  color: var(--ref-chip);
+  background: var(--ref-chip-on, transparent);
+  box-shadow: inset 0 0 0 1px var(--ref-edge);
+}
+/* A line: an edge in the color */
+.ref-chip[data-kind="ring"] {
+  background: var(--ref-chip-on, transparent);
+  box-shadow: inset 0 0 0 2px var(--ref-chip);
+}
+/* A focus ring: the color around a gap and a control */
+.ref-chip[data-kind="focus"] {
+  background: color-mix(in oklab, var(--color-text-primary) 12%, var(--color-bg-primary));
+  box-shadow: inset 0 0 0 2px var(--ref-chip), inset 0 0 0 4px var(--color-bg-primary);
+}
+
+/* ---------- the palette: a light and a dark panel ---------- */
+
+.ref-palette {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+@container ref-block (width >= 44rem) {
+  .ref-palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.ref-palette-panel {
+  container: ref-panel / inline-size;
+  min-width: 0;
+}
+.ref-palette-grid {
+  display: grid;
+  gap: 0.25rem;
+}
+/* Every row is its own grid of the same columns: the appearance, then its ten roles */
+.ref-palette-row {
+  display: grid;
+  grid-template-columns: 4.75rem repeat(10, minmax(0, 1fr));
+  align-items: center;
+  column-gap: 0.1875rem;
+  row-gap: 0.25rem;
+}
+.ref-palette-cell {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+}
+.ref-palette-cell .ref-chip {
+  width: 100%;
+  max-width: 1.75rem;
+}
+.ref-palette-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* The role names run upward under the chips they head */
+.ref-palette-colhead {
+  display: grid;
+  justify-items: center;
+  align-self: end;
+  min-width: 0;
+}
+.ref-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+/* A narrow panel (a phone) gives the chips the whole row: the appearance's name goes above them */
+@container ref-panel (width < 19rem) {
+  .ref-palette-row { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .ref-palette-name { grid-column: 1 / -1; }
+  .ref-palette-corner { display: none; }
+}
+
+/* ---------- token rows: the name, then the light and the dark cell ---------- */
+
+.ref-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+  padding-block: 0.875rem;
+}
+.ref-row-name {
+  min-width: 0;
+}
+.ref-scheme {
+  min-width: 0;
+}
+.ref-scheme .ref-chip {
+  width: 2rem;
+}
+/* In a narrow column the name takes its own line and the two schemes sit side by side under it */
+@container ref-block (width < 34rem) {
+  .ref-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ref-row-name { grid-column: 1 / -1; }
+}
+/* On a phone a cell is too narrow for the chip beside the hex: the chip goes above it */
+@container ref-block (width < 24rem) {
+  .ref-scheme-head { flex-direction: column; align-items: flex-start; }
+}
+
+/* The appearance tables: with a script the checked segment above them picks one (also a segment
+   the browser restores on Back, or the page's first script checks from the URL, before React
+   hydrates); without a script, all show */
+@media (scripting: enabled) {
+  .ref-appearances:not(:has(input[value="primary"]:checked)) [data-appearance-table="primary"],
+  .ref-appearances:not(:has(input[value="secondary"]:checked)) [data-appearance-table="secondary"],
+  .ref-appearances:not(:has(input[value="tertiary"]:checked)) [data-appearance-table="tertiary"],
+  .ref-appearances:not(:has(input[value="accent"]:checked)) [data-appearance-table="accent"],
+  .ref-appearances:not(:has(input[value="success"]:checked)) [data-appearance-table="success"],
+  .ref-appearances:not(:has(input[value="danger"]:checked)) [data-appearance-table="danger"],
+  .ref-appearances:not(:has(input[value="warning"]:checked)) [data-appearance-table="warning"],
+  .ref-appearances:not(:has(input[value="info"]:checked)) [data-appearance-table="info"] {
+    display: none;
+  }
+}
+
+/* ---------- the type specimen ---------- */
+
+.ref-specimen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  padding-block: 1rem;
+}
+@container ref-block (width >= 40rem) {
+  .ref-specimen { grid-template-columns: minmax(0, 1fr) 15rem; }
+}
+.ref-specimen-sample {
+  min-width: 0;
+}
+.ref-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.ref-tier {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* The width the reader is at, marked: desktop from 1024px, tablet from 768px, phone below */
+@media (width >= 64rem) {
+  .ref-tier[data-tier="desktop"] { color: var(--color-text-primary); font-weight: 600; }
+}
+@media (48rem <= width < 64rem) {
+  .ref-tier[data-tier="tablet"] { color: var(--color-text-primary); font-weight: 600; }
+}
+@media (width < 48rem) {
+  .ref-tier[data-tier="phone"] { color: var(--color-text-primary); font-weight: 600; }
+}
