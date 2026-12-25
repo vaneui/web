@@ -10,10 +10,14 @@
 
 import { dedent } from './fenceBody.mjs';
 
-export type FenceKind = 'demo' | 'hide' | 'inline';
+/**
+ * `demo`: live, with its code under it. `preview`: live, without its code (a
+ * picture on the page). `hide`: type-checked only. `inline`: a code sample.
+ */
+export type FenceKind = 'demo' | 'preview' | 'hide' | 'inline';
 
 export interface ExtractedFence {
-  /** Explicit id="..." attribute, or default index for demo/hide; null for inline. */
+  /** Explicit id="..." attribute, or default index for demo/preview/hide; null for inline. */
   id: string | null;
   kind: FenceKind;
   /** The fence's code, with the indentation common to its lines removed. */
@@ -31,7 +35,7 @@ const FENCE_RE = /^([ \t]*)```([^\n]*)\n([\s\S]*?)\n[ \t]*```/gm;
 
 interface ParsedInfo {
   language: string;
-  flag: 'setup' | 'demo' | 'hide' | undefined;
+  flag: 'setup' | 'demo' | 'preview' | 'hide' | undefined;
   id: string | undefined;
 }
 
@@ -44,7 +48,7 @@ function parseInfoString(info: string): ParsedInfo {
 
   let flag: ParsedInfo['flag'];
   for (const token of tokens.slice(1)) {
-    if (token === 'setup' || token === 'demo' || token === 'hide') {
+    if (token === 'setup' || token === 'demo' || token === 'preview' || token === 'hide') {
       flag = token;
       break;
     }
@@ -79,7 +83,7 @@ export function extractFences(mdSource: string): ExtractedFences {
 
     const line = (mdSource.slice(0, match.index).match(/\n/g) || []).length + 1;
 
-    if (flag === 'demo' || flag === 'hide') {
+    if (flag === 'demo' || flag === 'preview' || flag === 'hide') {
       result.fences.push({
         id: id ?? String(extractedIdx),
         kind: flag,

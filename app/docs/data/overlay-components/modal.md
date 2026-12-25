@@ -49,7 +49,7 @@ Use `ModalHeader`, `ModalBody`, `ModalFooter`, and `ModalCloseButton` for full c
 - `ModalHeader`: `flex row`, `itemsCenter`, `justifyBetween`, `gap`, `padding`
 - `ModalBody`: `flex column`, `gap`, `padding`, `overflowAuto`
 - `ModalFooter`: `flex row`, `itemsCenter`, `justifyEnd`, `gap`, `padding`
-- `ModalCloseButton`: `sm`, `secondary`, `outline`, `transparent`, `noShadow`, `noInsetRing`
+- `ModalCloseButton`: `secondary`, `outline`, `transparent`, `noShadow`, `noInsetRing`, at a size one step below the Modal's
 
 The parts meet one inset apart: `ModalBody` keeps its padding, `ModalHeader` drops its bottom padding, `ModalFooter` drops its top padding, and the Modal puts no gap between them. A header with `borderB`, a footer with `borderT` and a `filled` part keep their padding on that side.
 
@@ -92,6 +92,8 @@ return (
 ## Customizing the close button
 
 `ModalCloseButton` takes the props of [Button](/docs/basic-components/button) except `href`, `tag` and `loading`. A prop you pass wins over its defaults, so `<ModalCloseButton lg />` or `<ModalCloseButton danger />` changes the × button. With children it renders a labelled button with Button's own look, such as a Cancel button in the footer. This needs `@vaneui/ui` 1.5.0 or later.
+
+From `@vaneui/ui` 1.16.0, the × button takes its size from the Modal, one step down: `xs` in an `xs` or `sm` Modal, `sm` in `md`, `md` in `lg` and `lg` in `xl`. Its own size prop wins. A size chosen for the Modal (its prop, or a ThemeProvider default for `modal.content`) also wins over a ThemeProvider default for `modal.closeButton`, which in turn wins over the Modal's built-in `md`. A close button with a label keeps a Button's size.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
@@ -268,7 +270,7 @@ return (
 
 ## Sizes
 
-Size props control modal content width via `--modal-width`. Padding, gap, and border-radius scale with it. The text inside follows the [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card): a `Title` in the `ModalHeader` is 18px and an unsized `Text` in the `ModalBody` 14px, at every Modal size. That holds inside `Col`, `Stack`, `Row` and `Grid` wrappers at any depth from `@vaneui/ui` 1.8.6 (earlier releases stopped at four wrappers). A browser without `@scope` (before Safari 26.4 and Firefox 146) shows the page sizes there.
+Size props control modal content width via `--modal-width`. Padding, gap, and border-radius scale with it: the parts pad on the [Card curve](/docs/layout-components/card#sizes), 12, 16, 24, 32 and 40px from `xs` to `xl` on a desktop, with 8, 10, 12, 14 and 16px corners. The text inside follows the [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card): a `Title` in the `ModalHeader` is 18px and an unsized `Text` in the `ModalBody` 14px, at every Modal size. That holds inside `Col`, `Stack`, `Row` and `Grid` wrappers at any depth from `@vaneui/ui` 1.8.6 (earlier releases stopped at four wrappers). A browser without `@scope` (before Safari 26.4 and Firefox 146) shows the page sizes there.
 
 ```tsx demo
 const [size, setSize] = useState('');

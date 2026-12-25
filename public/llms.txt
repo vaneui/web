@@ -33,15 +33,16 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 
 ## Foundations
 
-- [Design Principles](https://vaneui.com/docs/foundations/principles.md): Eight rules VaneUI components follow and your screens should too: one focal point, hierarchy by weight, color for meaning, size props and flat surfaces.
-- [Color](https://vaneui.com/docs/foundations/color.md): The VaneUI color system: neutral grays, one accent for state, status colors with a word, contrast in light and dark, and the tokens behind each role.
-- [Typography](https://vaneui.com/docs/foundations/typography.md): The VaneUI type scale: text and heading sizes by component, three weights, line heights, heading order, numbers in columns and long text in narrow boxes.
-- [Spacing and Layout](https://vaneui.com/docs/foundations/spacing-and-layout.md): The VaneUI spacing scale: size props that set padding and gap together, gaps inside Cards, desktop-first breakpoints, grids and density.
+- [Design Principles](https://vaneui.com/docs/foundations/principles.md): Seven rules VaneUI components follow and your screens should too: one focal point, hierarchy by weight, color for meaning, size props and flat surfaces.
+- [Color](https://vaneui.com/docs/foundations/color.md): How to use color in VaneUI: what each appearance means, outline, filled and ghost, status with a word, one accent, dark mode and brand colors.
+- [Typography](https://vaneui.com/docs/foundations/typography.md): The VaneUI type scale on real text: hierarchy by weight and color, secondary text, heading order, the panel scale in cards, line length and numbers in columns.
+- [Spacing and Layout](https://vaneui.com/docs/foundations/spacing-and-layout.md): The VaneUI spacing scale: size props that set padding and gap together, one inset per surface, grouping without nested cards, target size and phone layouts.
 - [Shape](https://vaneui.com/docs/foundations/shape.md): Border radius in VaneUI: squircle by default, pill for status and people, sharp for page structure, radius that scales with size, and nested corners.
-- [Elevation](https://vaneui.com/docs/foundations/elevation.md): How VaneUI shows depth: flat surfaces in the page, box shadow only for what floats, raised surfaces in dark mode, the top layer and z-index tokens.
+- [Elevation](https://vaneui.com/docs/foundations/elevation.md): How VaneUI shows depth: four layers from page to dialog, flat content in the page, box shadow only for what floats and lighter surfaces in dark mode.
 - [Motion](https://vaneui.com/docs/foundations/motion.md): How VaneUI components move: one 200ms ease-out transition, what animates and why, reduced motion, and the rules for adding your own animation.
 - [Accessibility](https://vaneui.com/docs/foundations/accessibility.md): Accessibility in VaneUI: what components handle (focus, contrast, keyboard, reduced motion) and the checklist of names and labels each screen still needs.
 - [Writing UI Text](https://vaneui.com/docs/foundations/writing-ui-text.md): UX writing rules for interface text built with VaneUI: sentence case, verbs on buttons, labels and help text, error messages, empty states and links.
+- [Design Tokens](https://vaneui.com/docs/foundations/design-tokens.md): The VaneUI design tokens in code: the CSS variables behind color, type, spacing, shape, elevation and motion, and how to change them.
 
 ## Basic Components
 
