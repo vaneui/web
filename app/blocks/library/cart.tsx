@@ -1,13 +1,9 @@
 import { useState } from "react";
 import { Button, Card, Checkbox, Col, Container, IconButton, Img, Label, Link, PageTitle, Row, Section, Text, Title } from "@vaneui/ui";
-import { Svg } from "./_shared";
+import { Gift, Minus, Plus } from "lucide-react";
 import { money, shot } from "./_store";
 import { FREE_SHIPPING, FreeShipping } from "./free-shipping";
 import { CartSummary } from "./cart-summary";
-
-const MinusIcon = () => <Svg size={14}><path d="M5 12h14" /></Svg>;
-const PlusIcon = () => <Svg size={14}><path d="M12 5v14M5 12h14" /></Svg>;
-const GiftIcon = () => <Svg><path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zM12 9c2-4 6-4 6-1.5S15 9 12 9z" /></Svg>;
 
 const initialItems = [
   { id: "mug", name: "Morning mug", options: "Terracotta, 350 ml", img: "mug-terracotta", price: 34, qty: 2, stock: "In stock" },
@@ -57,10 +53,10 @@ export function Cart() {
                       <Row justifyBetween>
                         <Card sm noPadding row itemsCenter noGap role="group" aria-label={`Quantity of ${it.name}`}>
                           <IconButton ghost secondary aria-label="One less" disabled={it.qty <= 1} onClick={() => change(it.id, -1)}>
-                            <MinusIcon />
+                            <Minus size={14} />
                           </IconButton>
-                          <Text as="output" sm textCenter tabularNums className="w-7">{it.qty}</Text>
-                          <IconButton ghost secondary aria-label="One more" onClick={() => change(it.id, 1)}><PlusIcon /></IconButton>
+                          <Text tag="output" sm textCenter tabularNums className="w-7">{it.qty}</Text>
+                          <IconButton ghost secondary aria-label="One more" onClick={() => change(it.id, 1)}><Plus size={14} /></IconButton>
                         </Card>
                         <Button ghost secondary aria-label={`Remove ${it.name}`} onClick={() => remove(it.id)}>Remove</Button>
                       </Row>
@@ -75,7 +71,7 @@ export function Cart() {
               <Card sm>
                 <Label row>
                   <Checkbox name="gift" />
-                  <Text as="span" secondary><GiftIcon /></Text>
+                  <Text tag="span" secondary><Gift size={16} /></Text>
                   It&apos;s a gift: hide the prices and add a handwritten note
                 </Label>
               </Card>

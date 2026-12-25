@@ -2,10 +2,12 @@
 // cards it is built from, and every block imports helpers and sample data from the shared modules
 // (`_shared.tsx`, `_data.ts`). The copy is a single file anyway: the local modules are inlined in
 // dependency order, the shared modules contribute only the declarations the block uses, and the
-// package imports are merged and trimmed to the names the file still uses.
+// package imports are merged and trimmed to the names the file still uses. The site's own pictures
+// get their full address, so the copy shows them in any project.
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
+import { SITE_URL } from '../seo/structuredData';
 
 /** A module whose name starts with `_` holds helpers or data, not a block */
 const isSharedModule = (file: string) => path.basename(file).startsWith('_');
@@ -40,8 +42,28 @@ function resolveLocal(fromFile: string, specifier: string): string {
   throw new Error(`${path.basename(fromFile)}: cannot find the module "${specifier}"`);
 }
 
-function parse(file: string): ts.SourceFile {
-  return ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+function parse(file: string, text = fs.readFileSync(file, 'utf8')): ts.SourceFile {
+  return ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+}
+
+/**
+ * The same file with the site's address before every `/images/` that starts an address in a string or a
+ * template: at its start, or after a `(`, a quote, a comma or a space (`url(...)`, a `srcSet`). JSX text,
+ * and a path that goes on from another host or folder, stay as they are.
+ */
+function withFullAddresses(source: ts.SourceFile): ts.SourceFile {
+  let text = '';
+  let end = 0;
+  const visit = (node: ts.Node) => {
+    if (ts.isStringLiteral(node) || ts.isTemplateLiteralToken(node)) {
+      text += source.text.slice(end, node.getStart(source));
+      text += node.getText(source).replace(/(["'`(,\s])(?=\/images\/)/g, `$1${SITE_URL}`);
+      end = node.getEnd();
+    }
+    node.forEachChild(visit);
+  };
+  visit(source);
+  return parse(source.fileName, text + source.text.slice(end));
 }
 
 function declaredNames(statement: ts.Statement): string[] {
@@ -108,7 +130,7 @@ export function flattenBlock(entry: string): string {
     if (sources.has(file)) return;
     if (visiting.has(file)) throw new Error(`Import cycle through ${path.basename(file)}`);
     visiting.add(file);
-    const source = parse(file);
+    const source = withFullAddresses(parse(file));
     for (const statement of source.statements) {
       if (ts.isImportDeclaration(statement) && ts.isStringLiteral(statement.moduleSpecifier)
         && statement.moduleSpecifier.text.startsWith('.')) {
@@ -125,10 +147,14 @@ export function flattenBlock(entry: string): string {
   const ordered = [...order.filter(isSharedModule), ...order.filter(f => !isSharedModule(f))];
 
   const packages = new Map<string, PackageImport>();
+  /** File → the names it imports from packages */
+  const importedIn = new Map<string, Set<string>>();
   const chunks: Chunk[] = [];
 
   for (const file of ordered) {
     const source = sources.get(file)!;
+    const imported = new Set<string>();
+    importedIn.set(file, imported);
     for (const statement of source.statements) {
       if (ts.isImportDeclaration(statement)) {
         const specifier = (statement.moduleSpecifier as ts.StringLiteral).text;
@@ -142,10 +168,11 @@ export function flattenBlock(entry: string): string {
         if (bindings && ts.isNamespaceImport(bindings)) entryImport.namespaceName = bindings.name.text;
         if (bindings && ts.isNamedImports(bindings)) {
           for (const el of bindings.elements) {
-            const imported = (el.propertyName ?? el.name).text;
-            const known = entryImport.named.get(imported);
+            const name = (el.propertyName ?? el.name).text;
+            const known = entryImport.named.get(name);
             const type = clause.isTypeOnly || el.isTypeOnly;
-            entryImport.named.set(imported, { local: el.name.text, type: known ? known.type && type : type });
+            entryImport.named.set(name, { local: el.name.text, type: known ? known.type && type : type });
+            imported.add(el.name.text);
           }
         }
         packages.set(specifier, entryImport);
@@ -196,13 +223,21 @@ export function flattenBlock(entry: string): string {
       declaredIn.set(name, chunk.file);
     }
   }
+  // An icon in one part and a component of the same name in another would silently become one
+  for (const chunk of body) {
+    for (const name of chunk.mentions) {
+      const other = importedIn.get(chunk.file)!.has(name) ? declaredIn.get(name) : undefined;
+      if (other) throw new Error(`"${name}" is imported in ${path.basename(chunk.file)} and declared in ${path.basename(other)}`);
+    }
+  }
 
   const used = new Set<string>();
   body.forEach(c => c.mentions.forEach(n => used.add(n)));
 
   const importLines: string[] = [];
   for (const [specifier, imp] of packages) {
-    const named = [...imp.named].filter(([, v]) => used.has(v.local));
+    // A name the file declares is its own: only a shared helper that stays out imports the package's
+    const named = [...imp.named].filter(([, v]) => used.has(v.local) && !declaredIn.has(v.local));
     const defaultName = imp.defaultName && used.has(imp.defaultName) ? imp.defaultName : undefined;
     const namespaceName = imp.namespaceName && used.has(imp.namespaceName) ? imp.namespaceName : undefined;
     if (!named.length && !defaultName && !namespaceName) continue;

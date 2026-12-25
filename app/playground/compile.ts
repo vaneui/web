@@ -18,6 +18,8 @@ export type CompileResult =
 // must `return` an element. Sucrase strips JSX + TS (classic runtime so JSX
 // compiles to React.createElement, which is in scope), then the body runs
 // inside a fresh function on every render so hooks fire during React's render.
+// The scope is the parameters of a function around the body, not of the body itself: a snippet
+// may then declare a name the scope has, and with every icon in it, it has thousands.
 export function compile(code: string): CompileResult {
   try {
     const { code: js } = transform(code, {
@@ -25,8 +27,8 @@ export function compile(code: string): CompileResult {
       jsxRuntime: 'classic',
       production: true,
     });
-    const factory = new Function(...scopeKeys, js) as (...args: unknown[]) => unknown;
-    const Component = (() => factory(...scopeValues)) as ComponentType;
+    const body = new Function(...scopeKeys, `return function () {\n${js}\n};`)(...scopeValues) as () => unknown;
+    const Component = (() => body()) as ComponentType;
     return { ok: true, Component };
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : String(err) };

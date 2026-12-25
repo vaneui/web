@@ -34,11 +34,11 @@ NavLink supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives
 
 ```tsx demo
 <Col noGap className="w-72 max-w-full">
-  <NavLink xs href="#"><Home size={12} /> xs</NavLink>
-  <NavLink href="#"><Home size={14} /> sm</NavLink>
-  <NavLink md href="#"><Home size={16} /> md</NavLink>
-  <NavLink lg href="#"><Home size={18} /> lg</NavLink>
-  <NavLink xl href="#"><Home size={20} /> xl</NavLink>
+  <NavLink xs href="#"><House size={12} /> xs</NavLink>
+  <NavLink href="#"><House size={14} /> sm</NavLink>
+  <NavLink md href="#"><House size={16} /> md</NavLink>
+  <NavLink lg href="#"><House size={18} /> lg</NavLink>
+  <NavLink xl href="#"><House size={20} /> xl</NavLink>
 </Col>
 ```
 
@@ -61,7 +61,7 @@ Drop an icon directly inside the NavLink. `gap` is on by default, so spacing is 
 
 ```tsx demo
 <Col noGap className="w-64 max-w-full">
-  <NavLink href="#"><Home size={16} /> Home</NavLink>
+  <NavLink href="#"><House size={16} /> Home</NavLink>
   <NavLink href="#" active><FileText size={16} /> Documents</NavLink>
   <NavLink href="#"><Users size={16} /> Team</NavLink>
   <NavLink href="#"><Settings size={16} /> Settings</NavLink>
@@ -109,7 +109,7 @@ Use `disabled` to prevent interaction. When `disabled` is combined with `href`, 
 
 ```tsx demo
 <Col noGap className="w-64 max-w-full">
-  <NavLink href="#"><Home size={16} /> Enabled link</NavLink>
+  <NavLink href="#"><House size={16} /> Enabled link</NavLink>
   <NavLink href="#" disabled><Lock size={16} /> Disabled link</NavLink>
   <NavLink href="#" active><Settings size={16} /> Current page</NavLink>
   <NavLink href="#" disabled><Users size={16} /> Restricted</NavLink>
@@ -135,7 +135,7 @@ A real-world sidebar pattern with icons, active state, dividers, and trailing ba
 <Card className="w-64 max-w-full" noGap>
   <Text sm fontSemibold secondary>Navigation</Text>
   <Divider />
-  <NavLink href="#"><Home /> Home</NavLink>
+  <NavLink href="#"><House /> Home</NavLink>
   <NavLink href="#" active><FileText /> Documents</NavLink>
   <NavLink href="#"><Mail /> Messages <Badge xs info tabularNums>3</Badge></NavLink>
   <NavLink href="#"><Bell /> Notifications <Badge xs danger tabularNums>12</Badge></NavLink>

@@ -1,6 +1,6 @@
 import { Badge, Card, Col, Row, Text, Title, type CardProps } from "@vaneui/ui";
 import { LineChart } from "@vaneui/charts";
-import { UpIcon } from "./_shared";
+import { TrendingUp } from "lucide-react";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const THIS_YEAR = [72000, 78000, 81000, 79000, 88000, 94000, 98000, 105000, 112000, 118000, 124600, 128400];
@@ -14,8 +14,8 @@ export function RevenueChartCard(props: CardProps) {
       <Col xs noGap>
         <Text sm secondary>Revenue, last 12 months</Text>
         <Row sm>
-          <Title as="p" xl>$1,178,000</Title>
-          <Badge success><UpIcon /> 29.7%</Badge>
+          <Title tag="p" xl>$1,178,000</Title>
+          <Badge success><TrendingUp size={12} /> 29.7%</Badge>
         </Row>
       </Col>
       <LineChart data={rows} x="month" height={260} format={{ style: "currency", currency: "USD", notation: "compact" }}

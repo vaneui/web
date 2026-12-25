@@ -1,7 +1,8 @@
 import { Avatar, Badge, Button, Col, IconButton, Progress, Row, Text, Title } from "@vaneui/ui";
+import { Check, ChevronLeft, Clock } from "lucide-react";
 import { ConversationList, conversations } from "./conversation-list";
 import { MessageThread } from "./message-thread";
-import { Svg, face } from "./_shared";
+import { face } from "./_shared";
 
 export function Inbox({ selectedId }: { selectedId?: string }) {
   const selected = conversations.find((c) => c.id === selectedId);
@@ -16,16 +17,16 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
           <>
             <Row padding justifyBetween borderB flexWrap className="min-h-16">
               <Row sm minW0>
-                <IconButton href="/support" tabletShow ghost secondary aria-label="Back to conversations"><Svg><path d="m15 18-6-6 6-6" /></Svg></IconButton>
+                <IconButton href="/support" tabletShow ghost secondary aria-label="Back to conversations"><ChevronLeft size={16} /></IconButton>
                 <Col noGap minW0>
                   <Title as="h2" truncate>{selected.subject}</Title>
                   <Text xs tertiary>{selected.name}, {selected.company}. Opened today at 9:12</Text>
                 </Col>
               </Row>
               <Row sm>
-                <Avatar xs src={face("sofia-rossi")} name="Sofia Rossi" mobileHide />
-                <Button secondary mobileHide><Svg size={15}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Svg> Snooze</Button>
-                <Button filled><Svg size={15}><path d="m5 12 5 5 9-10" /></Svg> Close</Button>
+                <Avatar xs src={face("Sofia Rossi")} name="Sofia Rossi" mobileHide />
+                <Button secondary mobileHide><Clock size={15} /> Snooze</Button>
+                <Button filled><Check size={15} /> Close</Button>
               </Row>
             </Row>
             <Row noGap itemsStretch flex1>
@@ -34,7 +35,7 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
               {/* The customer, from 1280px */}
               <Col as="aside" aria-label="Customer" lg padding gapMd noShrink borderL laptopHide className="w-72">
                 <Col sm itemsCenter textCenter>
-                  <Avatar xl src={face(selected.avatar)} name={selected.name} />
+                  <Avatar xl src={face(selected.name)} name={selected.name} />
                   <Col noGap itemsCenter>
                     <Text fontMedium>{selected.name}</Text>
                     <Text sm secondary>VP Finance, {selected.company}</Text>

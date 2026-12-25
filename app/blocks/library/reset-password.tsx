@@ -1,12 +1,9 @@
 import { useState } from "react";
 import { Button, Col, Field, Grid4, Row, Text } from "@vaneui/ui";
+import { Check, CircleSmall, Lock } from "lucide-react";
 import { AuthFrame, AuthHead, BackToSignIn } from "./_auth";
-import { Svg } from "./_shared";
 
-const LockIcon = () => <Svg size={22}><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></Svg>;
-const Tick = ({ on }: { on: boolean }) => (
-  <Svg size={14}>{on ? <path d="m5 12 5 5 9-10" /> : <circle cx="12" cy="12" r="3" />}</Svg>
-);
+const Tick = ({ on }: { on: boolean }) => (on ? <Check size={14} /> : <CircleSmall size={14} />);
 
 const rules = [
   { id: "length", label: "At least 10 characters", test: (p: string) => p.length >= 10 },
@@ -26,8 +23,8 @@ export function ResetPassword() {
 
   return (
     <AuthFrame>
-      <Col as="form" lg onSubmit={(e) => e.preventDefault()}>
-        <AuthHead icon={<LockIcon />} title="Set a new password">
+      <Col tag="form" lg onSubmit={(e) => e.preventDefault()}>
+        <AuthHead icon={<Lock size={22} />} title="Set a new password">
           For ana@fieldnote.app. You will be signed out on your other devices.
         </AuthHead>
 

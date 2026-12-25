@@ -1,5 +1,5 @@
 import { Badge, Card, Col, Divider, IconButton, Row, Table, Tbody, Td, Text, Th, Thead, Title, Tr } from "@vaneui/ui";
-import { Svg } from "./_shared";
+import { Download } from "lucide-react";
 
 const invoices = [
   { id: "FN-2026-0412", date: "Dec 4, 2026", text: "Growth plan, monthly", amount: "$149.00", status: "Paid" },
@@ -42,7 +42,7 @@ export function InvoicesTable() {
                 <Td>{inv.status === "Paid" ? <Badge success dot>Paid</Badge> : <Badge dot>Refunded</Badge>}</Td>
                 <Td>
                   <IconButton xs ghost secondary href={`/invoices/${inv.id}.pdf`} aria-label={`Download ${inv.id} as PDF`}>
-                    <Svg size={14}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></Svg>
+                    <Download size={14} />
                   </IconButton>
                 </Td>
               </Tr>

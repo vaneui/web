@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button, Row } from '@vaneui/ui';
-import { Home, ArrowLeft, BookOpen } from 'react-feather';
+import { ArrowLeft, BookOpen, House } from 'lucide-react';
 
 /** Where Go Back leads when the tab has no earlier page */
 export const GO_BACK_FALLBACK = '/docs';
@@ -28,8 +28,8 @@ export function NotFoundActions() {
         <ArrowLeft className="size-5" />
         Go Back
       </Button>
-      <Button href="/" as={Link}>
-        <Home className="size-5" />
+      <Button href="/" tag={Link}>
+        <House className="size-5" />
         Go Home
       </Button>
       <Button href="/docs" as={Link}>

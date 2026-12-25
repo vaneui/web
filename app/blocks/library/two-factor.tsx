@@ -1,9 +1,8 @@
 import { useRef, useState, type ClipboardEvent, type KeyboardEvent } from "react";
 import { Button, Checkbox, Col, Input, Label, Link, Row, Text } from "@vaneui/ui";
+import { Smartphone } from "lucide-react";
 import { AuthFrame, AuthHead, BackToSignIn } from "./_auth";
-import { Svg } from "./_shared";
 
-const PhoneIcon = () => <Svg size={22}><rect x="7" y="3" width="10" height="18" rx="2" /><path d="M11 18h2" /></Svg>;
 const LENGTH = 6;
 
 /** The two-step sign-in code: six boxes that move on as you type, take a pasted code, go back on Backspace, and a backup code link */
@@ -30,8 +29,8 @@ export function TwoFactor() {
 
   return (
     <AuthFrame>
-      <Col as="form" lg onSubmit={(e) => e.preventDefault()}>
-        <AuthHead icon={<PhoneIcon />} title="Enter your code">
+      <Col tag="form" lg onSubmit={(e) => e.preventDefault()}>
+        <AuthHead icon={<Smartphone size={22} />} title="Enter your code">
           Open your authenticator app and type the six digits it shows for Fieldnote.
         </AuthHead>
 

@@ -57,10 +57,10 @@ Place SVG icons directly inside `MenuItem`. They are automatically flex-aligned 
 
 ```tsx demo
 <Menu trigger={<Button>File</Button>}>
-  <MenuItem><Edit size={14} /> Edit</MenuItem>
+  <MenuItem><Pencil size={14} /> Edit</MenuItem>
   <MenuItem><Copy size={14} /> Duplicate</MenuItem>
   <Divider />
-  <MenuItem danger><Trash2 size={14} /> Delete</MenuItem>
+  <MenuItem danger><Trash size={14} /> Delete</MenuItem>
 </Menu>
 ```
 

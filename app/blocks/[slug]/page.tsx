@@ -67,6 +67,7 @@ export default async function BlockPage({ params }: BlockPageProps) {
   // (scripts/build-blocks.ts writes it from app/blocks/library before the build)
   const source = await fs.readFile(path.join(process.cwd(), 'app/blocks/.generated', `${block.slug}.tsx`), 'utf8');
   const handler = source.match(EVENT_HANDLER)?.[0].trim().replace(/=\{$/, '');
+  const usesIcons = source.includes('from "lucide-react"');
   const usesCharts = source.includes('from "@vaneui/charts"');
   const usesMd = source.includes('from "@vaneui/md"');
 
@@ -108,6 +109,8 @@ export default async function BlockPage({ params }: BlockPageProps) {
                 : <>One file with one component and its sample data.</>}
               {' '}It needs <Code>@vaneui/ui</Code> and its stylesheet,
               set up as in the <InlineLink href="/docs/getting-started/installation">installation guide</InlineLink>.
+              {usesIcons && <> Its icons come from <Code>lucide-react</Code>: install it next to{' '}
+                <Code>@vaneui/ui</Code>.</>}
               {usesCharts && <> Its charts come from <Code>@vaneui/charts</Code>: install it and import{' '}
                 <Code>@vaneui/charts/css</Code> next to the VaneUI stylesheet.</>}
               {usesMd && <> Its Markdown is rendered by <Code>@vaneui/md</Code>: install it and import{' '}

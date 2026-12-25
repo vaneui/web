@@ -70,6 +70,13 @@ test('the policy blocks framing by other sites, plugins and a changed base URL',
   assert.equal(header['X-Content-Type-Options'], 'nosniff');
 });
 
+test('a page on another site may show the pictures: a copied block loads them from here', async () => {
+  // Any other value of this header makes a browser refuse the picture in another site's page
+  const values = (await headerRules()).flatMap((rule) => rule.headers)
+    .filter((header) => header.key.toLowerCase() === 'cross-origin-resource-policy').map((header) => header.value);
+  assert.deepEqual(values.filter((value) => value !== 'cross-origin'), []);
+});
+
 // Features browsers have dropped: a current Chrome logs "Unrecognized feature" for each one in the
 // console of every page (interest-cohort since FLoC ended, browsing-topics since Chrome 160).
 const RETIRED_FEATURES = ['browsing-topics', 'interest-cohort'];

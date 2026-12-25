@@ -289,7 +289,6 @@
   transition: background-color .15s ease, color .15s ease, scale .15s ease;
 }
 .lp-split-knob::after { content: ""; position: absolute; inset: -8px; border-radius: inherit; } /* 44px touch target */
-.lp-split-knob svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .lp-split-handle:hover .lp-split-knob,
 .lp-split[data-dragging] .lp-split-knob { background: var(--lp-mark); color: var(--color-bg-primary); }
 .lp-split[data-dragging] .lp-split-knob { scale: 1.1; }

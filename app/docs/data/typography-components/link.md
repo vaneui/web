@@ -169,7 +169,7 @@ Combine links with icons using Row for visual navigation cues.
     <Link href="#">View documentation</Link>
   </Row>
   <Row>
-    <GitHub size={14} />
+    <GitBranch size={14} />
     <Link href="#">Source on GitHub</Link>
   </Row>
 </Col>

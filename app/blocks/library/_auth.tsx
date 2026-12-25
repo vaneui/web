@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Card, Col, Link, Row, Section, Text, Title } from "@vaneui/ui";
-import { Logo, Svg } from "./_shared";
+import { ArrowLeft } from "lucide-react";
+import { Logo } from "./_shared";
 
 /** The frame of a one-step auth page: logo on top, one card in the middle, the small print at the bottom */
 export function AuthFrame({ children }: { children: ReactNode }) {
@@ -38,8 +39,8 @@ export function BackToSignIn() {
   return (
     <Row justifyCenter>
       <Link href="/signin" sm secondary noUnderline>
-        <Row as="span" xs>
-          <Svg size={14}><path d="M19 12H5M11 6l-6 6 6 6" /></Svg>
+        <Row tag="span" xs>
+          <ArrowLeft size={14} />
           Back to sign in
         </Row>
       </Link>

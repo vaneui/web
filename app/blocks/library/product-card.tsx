@@ -1,4 +1,5 @@
 import { Badge, Col, Img, Row, Text, type ColProps } from "@vaneui/ui";
+import { Star } from "lucide-react";
 import { ACCENT } from "./_shared";
 import { shot } from "./_store";
 
@@ -25,14 +26,6 @@ export const products: Product[] = [
   { name: "Round teapot", href: "/shop/round-teapot", img: "teapot-cream", detail: "Cream, 900 ml", price: 88, isNew: true, category: "serve", rating: 5.0, reviews: 12,
     colors: [["Cream", "#e6e1d6"], ["Treacle", "#2b2322"]] },
 ];
-
-function Star() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" style={{ fill: ACCENT }} />
-    </svg>
-  );
-}
 
 /** One product tile, a link to its page: photo with a sale or new badge, name, price, glazes and rating */
 export function ProductCard({ product = products[2], ...props }: { product?: Product } & ColProps) {
@@ -67,7 +60,7 @@ export function ProductCard({ product = products[2], ...props }: { product?: Pro
           ))}
         </Row>
         <Row xs>
-          <Star />
+          <Star size={12} fill={ACCENT} strokeWidth={0} />
           <Text xs secondary tabularNums>{p.rating.toFixed(1)} ({p.reviews})</Text>
         </Row>
       </Row>

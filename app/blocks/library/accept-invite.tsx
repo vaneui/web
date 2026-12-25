@@ -2,7 +2,7 @@ import { Avatar, AvatarGroup, Badge, Button, Card, Col, Divider, Field, Link, Ro
 import { AuthFrame } from "./_auth";
 import { Logo, face } from "./_shared";
 
-const team = [["Kenji Sato", "kenji-sato"], ["Sofia Rossi", "sofia-rossi"], ["Mei Chen", "mei-chen"], ["Tomas Novak", "tomas-novak"]];
+const team = ["Kenji Sato", "Sofia Rossi", "Mei Chen", "Tomas Novak"];
 
 /** Accept an invitation: who invited you to which workspace and as what, the team, and a short form to join */
 export function AcceptInvite() {
@@ -10,7 +10,7 @@ export function AcceptInvite() {
     <AuthFrame>
       <Col lg>
         <Col itemsCenter textCenter>
-          <Avatar lg src={face("kenji-sato")} name="Kenji Sato" />
+          <Avatar lg src={face("Kenji Sato")} name="Kenji Sato" />
           <Col xs itemsCenter>
             <Title as="h1" xl textCenter>Kenji invited you to Fieldnote Finance</Title>
             <Text secondary textCenter>Join to read the revenue reports your team shares every Monday.</Text>
@@ -27,7 +27,7 @@ export function AcceptInvite() {
           </Row>
           <Row sm noShrink>
             <AvatarGroup xs max={3} total={12} aria-label="12 members">
-              {team.map(([n, f]) => <Avatar key={n} src={face(f)} name={n} />)}
+              {team.map((name) => <Avatar key={name} src={face(name)} name={name} />)}
             </AvatarGroup>
           </Row>
         </Card>

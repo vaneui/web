@@ -1,5 +1,6 @@
 import { Button, Row } from "@vaneui/ui";
-import { EmptyState, ink, PlusIcon, SURFACE, tint } from "./_shared";
+import { Plus } from "lucide-react";
+import { EmptyState, ink, SURFACE, tint } from "./_shared";
 
 /* A spot illustration drawn from the accent and the text colour, so it follows the theme and dark mode */
 function ReportsArt() {
@@ -19,7 +20,7 @@ export function EmptyReports() {
     <EmptyState art={<ReportsArt />} title="No reports yet"
                 text="A report keeps a view of your numbers, sends it on a schedule and shows up on the home page.">
       <Row sm flexWrap justifyCenter>
-        <Button href="/reports/new" filled><PlusIcon /> New report</Button>
+        <Button href="/reports/new" filled><Plus size={14} /> New report</Button>
         <Button href="/reports/templates">Start from a template</Button>
       </Row>
     </EmptyState>

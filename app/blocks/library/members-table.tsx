@@ -2,18 +2,19 @@ import {
   Avatar, Badge, Card, Col, Divider, IconButton, Input, Menu, MenuItem, Row, SegmentedControl, SegmentedControlItem, Select,
   Table, Tbody, Td, Text, Th, Thead, Tr,
 } from "@vaneui/ui";
-import { MoreIcon, SearchIcon, face } from "./_shared";
+import { Ellipsis, Search } from "lucide-react";
+import { face } from "./_shared";
 
 type Role = "owner" | "admin" | "member" | "viewer";
-const members: { name: string; avatar: string; email: string; role: Role; active: string; twoStep: boolean; you?: boolean }[] = [
-  { name: "Kenji Sato", avatar: "kenji-sato", email: "kenji@fieldnote.app", role: "owner", active: "12 min ago", twoStep: true },
-  { name: "Ana Diaz", avatar: "ana-diaz", email: "ana@fieldnote.app", role: "admin", active: "Now", twoStep: true, you: true },
-  { name: "Sofia Rossi", avatar: "sofia-rossi", email: "sofia@fieldnote.app", role: "member", active: "2 hours ago", twoStep: true },
-  { name: "Tomas Novak", avatar: "tomas-novak", email: "tomas@fieldnote.app", role: "member", active: "Yesterday", twoStep: true },
-  { name: "Mei Chen", avatar: "mei-chen", email: "mei@fieldnote.app", role: "member", active: "Yesterday", twoStep: false },
-  { name: "Elena Petrova", avatar: "elena-petrova", email: "elena@fieldnote.app", role: "member", active: "Dec 6", twoStep: true },
-  { name: "Omar Haddad", avatar: "omar-haddad", email: "omar@fieldnote.app", role: "viewer", active: "Dec 2", twoStep: true },
-  { name: "Priya Shah", avatar: "priya-shah", email: "priya@fieldnote.app", role: "viewer", active: "Nov 28", twoStep: true },
+const members: { name: string; email: string; role: Role; active: string; twoStep: boolean; you?: boolean }[] = [
+  { name: "Kenji Sato", email: "kenji@fieldnote.app", role: "owner", active: "12 min ago", twoStep: true },
+  { name: "Ana Diaz", email: "ana@fieldnote.app", role: "admin", active: "Now", twoStep: true, you: true },
+  { name: "Sofia Rossi", email: "sofia@fieldnote.app", role: "member", active: "2 hours ago", twoStep: true },
+  { name: "Tomas Novak", email: "tomas@fieldnote.app", role: "member", active: "Yesterday", twoStep: true },
+  { name: "Mei Chen", email: "mei@fieldnote.app", role: "member", active: "Yesterday", twoStep: false },
+  { name: "Elena Petrova", email: "elena@fieldnote.app", role: "member", active: "Dec 6", twoStep: true },
+  { name: "Omar Haddad", email: "omar@fieldnote.app", role: "viewer", active: "Dec 2", twoStep: true },
+  { name: "Priya Shah", email: "priya@fieldnote.app", role: "viewer", active: "Nov 28", twoStep: true },
 ];
 /** Team members in a table card: role filter, search, a role picker per member, two-step status and a menu of actions */
 export function MembersTable() {
@@ -25,7 +26,7 @@ export function MembersTable() {
           <SegmentedControlItem value="admins">Admins 2</SegmentedControlItem>
           <SegmentedControlItem value="viewers">Viewers 2</SegmentedControlItem>
         </SegmentedControl>
-        <Input aria-label="Search members" placeholder="Search members" prefix={<SearchIcon />} mobileWFull className="w-60" />
+        <Input aria-label="Search members" placeholder="Search members" startSection={<Search size={14} />} mobileWFull className="w-60" />
       </Row>
       <Col noGap relative overflowXAuto borderT>
         <Table hoverable alignMiddle>
@@ -43,7 +44,7 @@ export function MembersTable() {
               <Tr key={m.email}>
                 <Td>
                   <Row sm>
-                    <Avatar sm src={face(m.avatar)} name={m.name} />
+                    <Avatar sm src={face(m.name)} name={m.name} />
                     <Col xs>
                       <Row xs>
                         <Text sm fontMedium whitespaceNowrap>{m.name}</Text>
@@ -67,7 +68,7 @@ export function MembersTable() {
                 <Td>{m.twoStep ? <Badge success dot>On</Badge> : <Badge warning dot>Off</Badge>}</Td>
                 <Td><Text sm secondary whitespaceNowrap>{m.active}</Text></Td>
                 <Td>
-                  <Menu trigger={<IconButton xs ghost secondary aria-label={`Actions for ${m.name}`}><MoreIcon /></IconButton>}>
+                  <Menu trigger={<IconButton xs ghost secondary aria-label={`Actions for ${m.name}`}><Ellipsis size={14} /></IconButton>}>
                     <MenuItem>View activity</MenuItem>
                     {m.twoStep ? null : <MenuItem>Remind about two-step</MenuItem>}
                     <MenuItem>Transfer reports</MenuItem>

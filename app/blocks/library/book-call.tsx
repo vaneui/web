@@ -1,7 +1,5 @@
 import { Avatar, Button, Card, Col, Row, Text, type CardProps } from "@vaneui/ui";
-import { Svg } from "./_shared";
-
-const CalendarIcon = () => <Svg size={14}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></Svg>;
+import { Calendar } from "lucide-react";
 
 /** A person to talk to: who they are, what the call is for, and a button to book it */
 export function BookCall(props: CardProps) {
@@ -15,7 +13,7 @@ export function BookCall(props: CardProps) {
         </Col>
       </Row>
       <Text sm>Want a hand? Book 20 minutes and we set up your first board report together.</Text>
-      <Button href="/book-setup-call" wFull><CalendarIcon /> Book a call</Button>
+      <Button href="/book-setup-call" wFull><Calendar size={14} /> Book a call</Button>
     </Card>
   );
 }

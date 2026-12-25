@@ -1,21 +1,7 @@
 import { useState } from "react";
 import { Badge, Button, Card, Col, Container, Field, Grid2, IconButton, Input, Kbd, PageTitle, Row, Section, Text, Title } from "@vaneui/ui";
-import { Svg } from "./_shared";
+import { Check, Clock, Copy, Eye, EyeOff, Mail, Search } from "lucide-react";
 import { SlackAlert } from "./slack-alert";
-
-const SearchIcon = () => <Svg><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></Svg>;
-const MailIcon = () => <Svg><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Svg>;
-const ClockIcon = () => <Svg><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Svg>;
-const CopyIcon = () => <Svg><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h8" /></Svg>;
-const CheckIcon = () => <Svg><path d="m5 12 5 5 9-10" /></Svg>;
-function EyeIcon({ off }: { off: boolean }) {
-  return (
-    <Svg>
-      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" />
-      {off && <path d="M4 4l16 16" />}
-    </Svg>
-  );
-}
 
 export function FieldAddons() {
   const [drop, setDrop] = useState("5");
@@ -39,8 +25,8 @@ export function FieldAddons() {
               <PageTitle>Alerts and API</PageTitle>
               <Text secondary>When Fieldnote should speak up, and how other tools reach it.</Text>
             </Col>
-            <Input type="search" aria-label="Search settings" placeholder="Search settings" prefix={<SearchIcon />}
-                   suffix={<Kbd xs>⌘K</Kbd>} alignSelfCenter className="w-64" mobileWFull />
+            <Input type="search" aria-label="Search settings" placeholder="Search settings" startSection={<Search size={16} />}
+                   endSection={<Kbd xs>⌘K</Kbd>} alignSelfCenter className="w-64" mobileWFull />
           </Row>
 
           <Row itemsStart lg laptopStack>
@@ -56,9 +42,9 @@ export function FieldAddons() {
                   <Field type="number" label="Flag a lost account above" name="lost" prefix="$" suffix="MRR" defaultValue="500" min={0} />
                   <Field type="text" label="Post to Slack" name="channel" prefix="#" value={channel}
                          onChange={(e) => setChannel(e.target.value.replace(/^#/, ""))} />
-                  <Field type="email" label="Also email" name="email" prefix={<MailIcon />} defaultValue="finance@fieldnote.app" />
+                  <Field type="email" label="Also email" name="email" startSection={<Mail size={16} />} defaultValue="finance@fieldnote.app" />
                 </Grid2>
-                <Field select label="Quiet hours" name="quiet" prefix={<ClockIcon />} defaultValue="night"
+                <Field select label="Quiet hours" name="quiet" startSection={<Clock size={16} />} defaultValue="night"
                        description="Alerts that fire in quiet hours wait for the morning digest.">
                   <option value="none">None, alert at any time</option>
                   <option value="night">10 PM to 7 AM, Lisbon time</option>
@@ -79,9 +65,9 @@ export function FieldAddons() {
                        suffix={
                          <Row xs noGap>
                            <IconButton type="button" xs ghost secondary aria-label="Show the key" aria-pressed={showKey}
-                                       onClick={() => setShowKey((s) => !s)}><EyeIcon off={showKey} /></IconButton>
+                                       onClick={() => setShowKey((s) => !s)}>{showKey ? <EyeOff size={16} /> : <Eye size={16} />}</IconButton>
                            <IconButton type="button" xs ghost secondary aria-label={copied ? "Copied" : "Copy the key"}
-                                       onClick={copy}>{copied ? <CheckIcon /> : <CopyIcon />}</IconButton>
+                                       onClick={copy}>{copied ? <Check size={16} /> : <Copy size={16} />}</IconButton>
                          </Row>
                        } />
                 <Field type="text" label="Webhook URL" name="webhook" prefix="https://" defaultValue="ops.fieldnote.app/hooks/revenue"

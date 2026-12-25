@@ -1,5 +1,6 @@
 import { Avatar, Button, Card, Col, Container, Grid3, PageTitle, Row, Section, Text, Title } from "@vaneui/ui";
-import { Check, PricingPlan, plans } from "./pricing-plan";
+import { Check } from "lucide-react";
+import { PricingPlan, plans } from "./pricing-plan";
 
 const always = ["Unlimited seats", "14-day trial, no card", "Your data exported any time", "Cancel in one click"];
 
@@ -41,7 +42,7 @@ export function Pricing() {
           <Row lg flexWrap justifyCenter>
             {always.map((a) => (
               <Row key={a} xs>
-                <Text as="span" success inheritSize><Check /></Text>
+                <Text tag="span" success inheritSize><Check size={16} style={{ marginTop: 2 }} /></Text>
                 <Text sm secondary>{a}</Text>
               </Row>
             ))}

@@ -16,7 +16,7 @@ Drop an icon directly inside the `IconButton`. Each `appearance` prop maps to a 
   <IconButton aria-label="Favorite"><Star /></IconButton>
   <IconButton secondary aria-label="Like"><Heart /></IconButton>
   <IconButton success aria-label="Confirm"><Check /></IconButton>
-  <IconButton danger aria-label="Delete"><Trash2 /></IconButton>
+  <IconButton danger aria-label="Delete"><Trash /></IconButton>
   <IconButton warning aria-label="Notifications"><Bell /></IconButton>
   <IconButton info aria-label="Show info"><Info /></IconButton>
 </Row>
@@ -69,7 +69,7 @@ IconButton renders as `outline` (default) or `filled`.
     <IconButton aria-label="Favorite"><Star /></IconButton>
     <IconButton secondary aria-label="Like"><Heart /></IconButton>
     <IconButton success aria-label="Confirm"><Check /></IconButton>
-    <IconButton danger aria-label="Delete"><Trash2 /></IconButton>
+    <IconButton danger aria-label="Delete"><Trash /></IconButton>
     <IconButton warning aria-label="Notifications"><Bell /></IconButton>
     <IconButton info aria-label="Show info"><Info /></IconButton>
   </Row>
@@ -77,7 +77,7 @@ IconButton renders as `outline` (default) or `filled`.
     <IconButton filled aria-label="Favorite"><Star /></IconButton>
     <IconButton filled secondary aria-label="Like"><Heart /></IconButton>
     <IconButton filled success aria-label="Confirm"><Check /></IconButton>
-    <IconButton filled danger aria-label="Delete"><Trash2 /></IconButton>
+    <IconButton filled danger aria-label="Delete"><Trash /></IconButton>
     <IconButton filled warning aria-label="Notifications"><Bell /></IconButton>
     <IconButton filled info aria-label="Show info"><Info /></IconButton>
   </Row>
@@ -122,7 +122,7 @@ Pass `href` to render the IconButton as an `<a>` for navigation. Use `disabled` 
     <ExternalLink />
   </IconButton>
   <IconButton disabled aria-label="Favorite"><Star /></IconButton>
-  <IconButton filled danger disabled aria-label="Delete"><Trash2 /></IconButton>
+  <IconButton filled danger disabled aria-label="Delete"><Trash /></IconButton>
 </Row>
 ```
 
@@ -133,7 +133,7 @@ Use the `as` prop to render the IconButton as a Next.js `Link` for client-side n
 ```tsx
 import Link from 'next/link';
 import { IconButton } from '@vaneui/ui';
-import { Settings } from 'react-feather';
+import { Settings } from 'lucide-react';
 
 <IconButton href="/settings" as={Link} aria-label="Settings"><Settings /></IconButton>
 ```
@@ -145,7 +145,7 @@ Set `loading` to replace the icon with a spinner and auto-disable the button.
 ```tsx demo
 <Row flexWrap>
   <IconButton loading aria-label="Refreshing"><RefreshCw /></IconButton>
-  <IconButton loading filled danger aria-label="Deleting"><Trash2 /></IconButton>
+  <IconButton loading filled danger aria-label="Deleting"><Trash /></IconButton>
   <IconButton loading lg aria-label="Saving"><Star /></IconButton>
 </Row>
 ```
@@ -182,7 +182,7 @@ An icon-only button has no visible text, so assistive technology has nothing to 
 <Row flexWrap>
   <IconButton aria-label="Add to favorites"><Star /></IconButton>
   <IconButton secondary aria-label="Like"><Heart /></IconButton>
-  <IconButton danger aria-label="Delete"><Trash2 /></IconButton>
+  <IconButton danger aria-label="Delete"><Trash /></IconButton>
 </Row>
 ```
 

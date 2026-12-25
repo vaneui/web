@@ -1,5 +1,5 @@
 import { Badge, Button, Card, Col, Row, Text, Title } from "@vaneui/ui";
-import { MailIcon } from "./_shared";
+import { Mail } from "lucide-react";
 
 const invites = [
   { email: "lee@fieldnote.app", role: "Member", sent: "Invited by Ana Diaz 2 days ago" },
@@ -18,7 +18,7 @@ export function PendingInvitesCard() {
         {invites.map((inv) => (
           <Row key={inv.email} justifyBetween paddingY flexWrap>
             <Row minW0 flex1 className="min-w-52">
-              <Col secondary noGap noShrink itemsCenter justifyCenter pill className="size-9"><MailIcon /></Col>
+              <Col secondary noGap noShrink itemsCenter justifyCenter pill className="size-9"><Mail size={16} /></Col>
               <Col xs minW0>
                 <Row xs>
                   <Text sm fontMedium truncate>{inv.email}</Text>

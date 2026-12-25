@@ -5,7 +5,7 @@ import {
   Grid2, Grid3, Col, Row, Stack, Text, Title, Button, Card, Chip, Img, Divider, Label, Switch, Mark, Code, type ButtonProps,
 } from '@vaneui/ui';
 import Link from 'next/link';
-import { ArrowRight, Pause, Play } from 'react-feather';
+import { ArrowRight, ChevronsLeftRight, Pause, Play } from 'lucide-react';
 import { CodeBlock } from '../components/CodeBlock';
 import { FEATURES, dog } from './content';
 import { Reveal, usePrefersReducedMotion } from './Reveal';
@@ -229,7 +229,7 @@ function DarkSplit() {
              onPointerUp={() => setDragging(false)} onPointerCancel={() => setDragging(false)}
              onKeyDown={onKeyDown}>
           <span aria-hidden="true" className="lp-split-knob">
-            <svg viewBox="0 0 16 16"><path d="M6 4 2 8l4 4M10 4l4 4-4 4"/></svg>
+            <ChevronsLeftRight size={16}/>
           </span>
         </div>
       </div>

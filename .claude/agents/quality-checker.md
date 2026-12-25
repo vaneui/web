@@ -81,7 +81,7 @@ A page may pull content from `_`-prefixed partials (for example `app/docs/data/_
 
 ### 7. Code examples
 - Every fenced code block has a language tag (` ```tsx `, ` ```ts `, ` ```css `, ` ```bash `, ` ```md `)
-- Every `import` statement references a real package (`@vaneui/ui`, `react`, `next/link`, `react-feather`, or the docs-internal type imports)
+- Every `import` statement references a real package (`@vaneui/ui`, `react`, `next/link`, `lucide-react`, or the docs-internal type imports)
 - TSX examples should parse; if `npm run build` is available, prefer running the full build via `Bash` to catch type errors
 
 ### 8. Internal links

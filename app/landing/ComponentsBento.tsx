@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Grid4, Col, Row, Stack, Text, PageTitle, IconButton, Link as VaneLink } from '@vaneui/ui';
-import { ArrowUpRight } from 'react-feather';
+import { ArrowUpRight } from 'lucide-react';
 import { GALLERY_TILES } from './demos';
 import { Reveal } from './Reveal';
 import { Brackets, FrameRow, SectionHead } from './frame';

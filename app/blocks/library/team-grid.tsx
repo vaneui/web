@@ -3,7 +3,7 @@ import { face } from "./_shared";
 import { TeamMember, team } from "./team-member";
 
 // Two of the 30 people not in the grid; the group counts the rest
-const others = [["ana-diaz", "Ana Diaz"], ["lee-park", "Lee Park"]];
+const others = ["Ana Diaz", "Lee Park"];
 
 /** The people behind the product: a grid of team cards and a hiring note with the rest of the team */
 export function TeamGrid() {
@@ -19,13 +19,13 @@ export function TeamGrid() {
           </Col>
 
           <Grid4 className="max-mobile:grid-cols-1">
-            {team.map((m) => <TeamMember key={m.file} member={m} />)}
+            {team.map((m) => <TeamMember key={m.name} member={m} />)}
           </Grid4>
 
           <Card lg row justifyBetween itemsCenter tabletStack>
             <Row lg mobileStack itemsStart>
               <AvatarGroup aria-label="The rest of the team" max={2} total={30}>
-                {others.map(([file, name]) => <Avatar key={file} src={face(file)} name={name} />)}
+                {others.map((name) => <Avatar key={name} src={face(name)} name={name} />)}
               </AvatarGroup>
               <Col xs noGap>
                 <Title>And 30 more in Lisbon and Porto</Title>

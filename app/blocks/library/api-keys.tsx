@@ -1,18 +1,15 @@
 import { useState } from "react";
 import { Alert, Badge, Button, Card, Code, Col, Divider, IconButton, Menu, MenuItem, Row, Text, Title, type CardProps } from "@vaneui/ui";
-import { MoreIcon, PlusIcon, Svg } from "./_shared";
+import { Copy, Ellipsis, Key, Plus } from "lucide-react";
 
-type Key = { id: string; name: string; prefix: string; scope: "Read" | "Read and write"; created: string; used: string; stale?: boolean };
+type ApiKey = { id: string; name: string; prefix: string; scope: "Read" | "Read and write"; created: string; used: string; stale?: boolean };
 
-const initial: Key[] = [
+const initial: ApiKey[] = [
   { id: "k1", name: "Warehouse sync", prefix: "fn_live_4f8a", scope: "Read", created: "Oct 2, 2026", used: "2 minutes ago" },
   { id: "k2", name: "Board deck script", prefix: "fn_live_9c21", scope: "Read", created: "Aug 14, 2026", used: "Dec 1" },
   { id: "k3", name: "Plan sync from CRM", prefix: "fn_live_d03e", scope: "Read and write", created: "Jun 9, 2026", used: "Yesterday" },
   { id: "k4", name: "Old staging key", prefix: "fn_test_1b07", scope: "Read", created: "Mar 3, 2026", used: "Never", stale: true },
 ];
-
-const CopyIcon = () => <Svg size={14}><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></Svg>;
-const KeyIcon = () => <Svg><circle cx="8" cy="15" r="4" /><path d="m11 12 9-9M17 6l3 3M14 9l2 2" /></Svg>;
 
 /** API keys in a settings card: name, masked key, access and last use per key, a menu to roll or revoke, and a new key shown once */
 export function ApiKeys(props: CardProps) {
@@ -31,7 +28,7 @@ export function ApiKeys(props: CardProps) {
           <Title as="h2">API keys</Title>
           <Text sm secondary>Keys let scripts and tools read your Fieldnote data. Treat them like passwords.</Text>
         </Col>
-        <Button filled noShrink onClick={create} disabled={fresh !== null}><PlusIcon /> Create key</Button>
+        <Button filled noShrink onClick={create} disabled={fresh !== null}><Plus size={14} /> Create key</Button>
       </Row>
 
       {fresh ? (
@@ -41,7 +38,7 @@ export function ApiKeys(props: CardProps) {
             <Text>You will not see it again. Store it in your password manager or your secrets store.</Text>
             <Row sm>
               <Code minW0 truncate>{fresh}</Code>
-              <IconButton xs success aria-label="Copy the new key" onClick={() => navigator.clipboard?.writeText(fresh)}><CopyIcon /></IconButton>
+              <IconButton xs success aria-label="Copy the new key" onClick={() => navigator.clipboard?.writeText(fresh)}><Copy size={14} /></IconButton>
             </Row>
           </Col>
         </Alert>
@@ -51,7 +48,7 @@ export function ApiKeys(props: CardProps) {
         {keys.map((k) => (
           <Row as="li" key={k.id} paddingY justifyBetween itemsStart>
             <Row sm itemsStart minW0>
-              <Col secondary rounded border itemsCenter justifyCenter noShrink className="size-9"><KeyIcon /></Col>
+              <Col secondary rounded border itemsCenter justifyCenter noShrink className="size-9"><Key size={16} /></Col>
               <Col xs minW0>
                 <Row xs flexWrap>
                   <Text sm fontMedium>{k.name}</Text>
@@ -63,7 +60,7 @@ export function ApiKeys(props: CardProps) {
                 </Text>
               </Col>
             </Row>
-            <Menu trigger={<IconButton xs ghost secondary aria-label={`Actions for ${k.name}`}><MoreIcon /></IconButton>}>
+            <Menu trigger={<IconButton xs ghost secondary aria-label={`Actions for ${k.name}`}><Ellipsis size={14} /></IconButton>}>
               <MenuItem>Rename</MenuItem>
               <MenuItem>Roll key</MenuItem>
               <Divider />

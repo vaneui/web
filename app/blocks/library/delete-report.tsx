@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Button, Col, Field, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Row, Text, Title } from "@vaneui/ui";
-import { Svg } from "./_shared";
+import { Trash } from "lucide-react";
 
 const report = { name: "Q4 board pack", views: 214, shares: 6, schedule: "every Monday at 8:00" };
 
@@ -17,7 +17,7 @@ export function DeleteReportDialog({ open, onClose }: { open: boolean; onClose: 
       <ModalHeader itemsStart>
         <Row itemsStart>
           <Col danger pill itemsCenter justifyCenter noShrink className="size-10">
-            <Svg size={18}><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5" /></Svg>
+            <Trash size={18} />
           </Col>
           <Col xs noGap>
             <Title>Delete this report?</Title>

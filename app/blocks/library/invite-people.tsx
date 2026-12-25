@@ -1,5 +1,5 @@
 import { Button, Card, Col, Input, Row, Select, Text, Title } from "@vaneui/ui";
-import { MailIcon } from "./_shared";
+import { Mail } from "lucide-react";
 
 /** Invite by email: several addresses, a role and a send button, in one row; in a narrow card the role and the button move under the field */
 export function InvitePeopleCard() {
@@ -12,7 +12,7 @@ export function InvitePeopleCard() {
       {/* The field keeps at least 12rem. Without room for all three, the role and the button wrap
           together onto a line of their own, at the end */}
       <Row flexWrap justifyEnd>
-        <Input type="email" multiple aria-label="Email addresses" placeholder="name@company.com" prefix={<MailIcon />} flex1 className="min-w-48" />
+        <Input type="email" multiple aria-label="Email addresses" placeholder="name@company.com" startSection={<Mail size={16} />} flex1 className="min-w-48" />
         <Row>
           <Select aria-label="Role" defaultValue="member" autosize>
             <option value="member">Member</option>

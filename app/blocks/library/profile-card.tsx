@@ -1,8 +1,6 @@
 import { Avatar, Badge, Button, Card, Col, Grid3, Row, Text, Title, type CardProps } from "@vaneui/ui";
-import { SURFACE, Svg, face, tint } from "./_shared";
-
-export const PinIcon = () => <Svg size={14}><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></Svg>;
-const ClockIcon = () => <Svg size={14}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Svg>;
+import { Clock, MapPin } from "lucide-react";
+import { SURFACE, tint } from "./_shared";
 
 /** The banner of the profile card: a soft wash of the accent with a rising line */
 function Cover() {
@@ -41,7 +39,7 @@ export function ProfileCard({
       </Col>
       <Col padding>
         <Row className="-mt-12">
-          <Avatar xl src={face("ana-diaz")} name={name} alt=""
+          <Avatar xl src="/images/avatars/ana-diaz.svg" name={name} alt=""
                   style={{ boxShadow: `0 0 0 4px ${SURFACE}` }} />
         </Row>
         <Col xs noGap>
@@ -49,8 +47,8 @@ export function ProfileCard({
           <Text sm secondary>{[jobTitle, team].filter(Boolean).join(", ")}</Text>
         </Col>
         <Row sm flexWrap>
-          {location && <Row xs><Text as="span" xs tertiary><PinIcon /></Text><Text xs secondary>{location}</Text></Row>}
-          <Row xs><Text as="span" xs tertiary><ClockIcon /></Text><Text xs secondary tabularNums>4:12 PM local time</Text></Row>
+          {location && <Row xs><Text tag="span" xs tertiary><MapPin size={14} /></Text><Text xs secondary>{location}</Text></Row>}
+          <Row xs><Text tag="span" xs tertiary><Clock size={14} /></Text><Text xs secondary tabularNums>4:12 PM local time</Text></Row>
         </Row>
         {bio && <Text sm>{bio}</Text>}
         <Grid3 divided noCollapse>

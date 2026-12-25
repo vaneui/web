@@ -1,5 +1,5 @@
 import { Badge, Button, Card, Code, Col, IconButton, Menu, MenuItem, Row, Text, Title, type CardProps } from "@vaneui/ui";
-import { MoreIcon, PlusIcon } from "./_shared";
+import { Ellipsis, Plus } from "lucide-react";
 
 type Endpoint = { url: string; events: string; status: "healthy" | "failing" | "paused"; note: string; recent: string };
 
@@ -38,7 +38,7 @@ export function Webhooks(props: CardProps) {
           <Title as="h2">Webhooks</Title>
           <Text sm secondary>Fieldnote posts each event to these URLs as JSON, signed with your secret.</Text>
         </Col>
-        <Button secondary noShrink><PlusIcon /> Add endpoint</Button>
+        <Button secondary noShrink><Plus size={14} /> Add endpoint</Button>
       </Row>
 
       <Col as="ul" noGap divided>
@@ -53,7 +53,7 @@ export function Webhooks(props: CardProps) {
                 </Col>
                 <Row xs noShrink>
                   <Badge dot {...tone}>{label}</Badge>
-                  <Menu trigger={<IconButton xs ghost secondary aria-label={`Actions for ${e.url}`}><MoreIcon /></IconButton>}>
+                  <Menu trigger={<IconButton xs ghost secondary aria-label={`Actions for ${e.url}`}><Ellipsis size={14} /></IconButton>}>
                     <MenuItem>Send a test event</MenuItem>
                     <MenuItem>{e.status === "paused" ? "Resume" : "Pause"}</MenuItem>
                     <MenuItem>Roll the secret</MenuItem>

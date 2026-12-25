@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Button, Col, Divider, Link, Text } from "@vaneui/ui";
+import { Mail } from "lucide-react";
 import { AuthFrame, AuthHead } from "./_auth";
-import { MailIcon } from "./_shared";
 
 /** Verify your email after sign-up: the address, a button to the mail app, a resend button that waits 30 seconds, and a way to fix a typo */
 export function VerifyEmail({ email = "ana@fieldnote.app" }: { email?: string }) {
@@ -17,8 +17,8 @@ export function VerifyEmail({ email = "ana@fieldnote.app" }: { email?: string })
   return (
     <AuthFrame>
       <Col lg>
-        <AuthHead icon={<MailIcon />} title="Verify your email">
-          We sent a link to <Text as="span" inheritSize primary fontMedium>{email}</Text>. Open it on this device to finish setting up Fieldnote.
+        <AuthHead icon={<Mail size={16} />} title="Verify your email">
+          We sent a link to <Text tag="span" inheritSize primary fontMedium>{email}</Text>. Open it on this device to finish setting up Fieldnote.
         </AuthHead>
         <Button href="mailto:" filled md wFull>Open your email</Button>
         <Button md wFull disabled={wait > 0} onClick={() => setWait(30)} aria-live="polite">

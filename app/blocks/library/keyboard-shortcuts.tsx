@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Button, Col, Grid2, Input, Kbd, Modal, ModalBody, ModalCloseButton, ModalHeader, Row, Text, Title } from "@vaneui/ui";
-import { SearchIcon } from "./_shared";
+import { Search } from "lucide-react";
 
 // Keys joined by "then" are pressed one after the other; the others are held together
 const groups: { name: string; sequence?: boolean; keys: [string, string[]][] }[] = [
@@ -27,7 +27,7 @@ export function KeyboardShortcutsDialog({ open, onClose }: { open: boolean; onCl
         <ModalCloseButton />
       </ModalHeader>
       <ModalBody>
-        <Input ref={filterField} md type="search" aria-label="Filter shortcuts" placeholder="Filter shortcuts" prefix={<SearchIcon />}
+        <Input ref={filterField} md type="search" aria-label="Filter shortcuts" placeholder="Filter shortcuts" startSection={<Search size={14} />}
                value={query} onChange={(e) => setQuery(e.target.value)} />
         {shown.length === 0 && <Text sm secondary>No shortcut matches &ldquo;{query}&rdquo;.</Text>}
         <Grid2 lg>

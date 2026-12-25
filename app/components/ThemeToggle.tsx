@@ -1,7 +1,7 @@
 'use client'
 
 import { IconButton } from '@vaneui/ui';
-import { Moon, Sun } from 'react-feather';
+import { Moon, Sun } from 'lucide-react';
 import { useIsDark } from '../utils/useIsDark';
 
 export function ThemeToggle() {

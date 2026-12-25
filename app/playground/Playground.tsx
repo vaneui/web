@@ -6,7 +6,6 @@ import { Col, Row, Container, Button, Text, Title } from '@vaneui/ui';
 import '../landing/landing.css';
 import { LandingHeader, MAIN_CONTENT_ID } from '../landing/LandingHeader';
 import { FRAME } from '../landing/frame';
-import { Preview } from './Preview';
 import { STARTER_CODE } from './starter';
 import { EDITOR_HINT_ID } from './editorHint';
 import { browserStorage, clearSavedCode, loadSavedCode, withoutReset, writeSavedCode } from '../../lib/playground/savedCode';
@@ -32,6 +31,10 @@ const CodeEditor = dynamic(() => import('./CodeEditor').then((m) => m.CodeEditor
   ssr: false,
   loading: EditorFallback,
 });
+
+// The preview brings every icon there is. A chunk of its own loads when the playground renders, so a
+// page that links here and prefetches it does not load them; the server still renders the preview.
+const Preview = dynamic(() => import('./Preview').then((m) => m.Preview));
 
 const DEBOUNCE_MS = 400;
 
@@ -66,13 +69,13 @@ export function Playground() {
     return () => clearTimeout(t);
   }, [code]);
 
-  // Saved only after the snippet rendered: this effect runs once React has committed `preview`,
-  // after the snippet's own effects. A snippet that never finishes rendering (an endless loop)
-  // is therefore never saved, and the next visit starts from the last one that did render.
-  // The linked Button is not saved as it is, so following the link keeps an earlier snippet.
-  React.useEffect(() => {
-    if (loaded && preview !== linked.current) writeSavedCode(browserStorage(), preview);
-  }, [loaded, preview]);
+  // Saved only after the snippet rendered: Preview calls this from an effect, once React has
+  // committed the snippet and run its own effects. A snippet that never finishes rendering (an
+  // endless loop) is therefore never saved, and the next visit starts from the last one that did
+  // render. The linked Button is not saved as it is, so following the link keeps an earlier snippet.
+  const save = React.useCallback((rendered: string) => {
+    if (loaded && rendered !== linked.current) writeSavedCode(browserStorage(), rendered);
+  }, [loaded]);
 
   const reset = () => {
     setCode(STARTER_CODE);
@@ -107,7 +110,7 @@ export function Playground() {
             <Col noGap flex1 relative minW0 className="max-md:h-1/2">
               <div aria-hidden="true" className="lp-dots lp-dots--soft"/>
               <Col noGap flex1 overflowYAuto relative lg padding className="styled-scrollbar">
-                <Preview code={preview} />
+                <Preview code={preview} onRendered={save} />
               </Col>
             </Col>
           </Row>

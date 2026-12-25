@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Badge, Container, IconButton, Link, Row, Section, Text } from "@vaneui/ui";
-import { CloseIcon } from "./_shared";
+import { X } from "lucide-react";
 
 /** A thin accent bar above the site header: what is new, a link to read more and a button that hides it */
 export function AnnouncementBar() {
@@ -19,7 +19,7 @@ export function AnnouncementBar() {
             <Link href="/changelog" sm fontMedium>See what changed</Link>
           </Row>
           <IconButton ghost accent noShrink aria-label="Hide the announcement" onClick={() => setOpen(false)}>
-            <CloseIcon />
+            <X size={12} />
           </IconButton>
         </Row>
       </Container>

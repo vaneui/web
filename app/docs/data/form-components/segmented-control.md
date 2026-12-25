@@ -150,8 +150,8 @@ An icon takes the size of the segment's text. A segment with only an icon needs 
     <SegmentedControlItem value="system"><Monitor /> System</SegmentedControlItem>
   </SegmentedControl>
   <SegmentedControl md aria-label="Layout" defaultValue="grid">
-    <SegmentedControlItem value="rows" aria-label="Rows"><AlignJustify /></SegmentedControlItem>
-    <SegmentedControlItem value="grid" aria-label="Grid"><Grid /></SegmentedControlItem>
+    <SegmentedControlItem value="rows" aria-label="Rows"><Rows3 /></SegmentedControlItem>
+    <SegmentedControlItem value="grid" aria-label="Grid"><LayoutGrid /></SegmentedControlItem>
   </SegmentedControl>
 </Row>
 ```

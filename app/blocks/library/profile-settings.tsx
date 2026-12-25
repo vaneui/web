@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import { Avatar, Button, Card, Col, Divider, Field, Grid2, Row, Text, Title } from "@vaneui/ui";
-import { face } from "./_shared";
 
 /** A profile form: photo upload, name, email, role, time zone, currency and an about field, with save and cancel */
 export function ProfileSettingsCard() {
@@ -11,7 +10,7 @@ export function ProfileSettingsCard() {
         <Text secondary>How you appear on shared reports and comments.</Text>
       </Col>
       <Row lg flexWrap>
-        <Avatar xl src={face("ana-diaz")} name="Ana Diaz" />
+        <Avatar xl src="/images/avatars/ana-diaz.svg" name="Ana Diaz" />
         <Col sm flex1 className="min-w-48">
           <Row sm flexWrap>
             <Button secondary type="button">Upload a photo</Button>

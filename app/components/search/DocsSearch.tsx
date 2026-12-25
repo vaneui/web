@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import { Button, Kbd, Row, Text } from '@vaneui/ui';
-import { Search } from 'react-feather';
+import { Search } from 'lucide-react';
 import { SearchDialog } from './SearchDialog';
 import { loadSearchIndex } from './loadSearchIndex';
 import { togglesSearch } from './searchShortcut';

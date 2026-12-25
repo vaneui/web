@@ -1,9 +1,6 @@
 import { Avatar, Badge, Breadcrumb, BreadcrumbItem, Col, Container, IconButton, Img, PageTitle, Row, Section, Text } from "@vaneui/ui";
 import { Md } from "@vaneui/md";
-import { Svg, face } from "./_shared";
-
-const LinkIcon = () => <Svg><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></Svg>;
-const ShareIcon = () => <Svg><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5" /></Svg>;
+import { LinkIcon, Share } from "lucide-react";
 
 // The post body is Markdown: @vaneui/md renders it with VaneUI components
 const body = `
@@ -69,15 +66,15 @@ export function Article() {
             </Col>
             <Row justifyBetween paddingY borderT borderB>
               <Row sm>
-                <Avatar src={face("ana-diaz")} name="Ana Diaz" />
+                <Avatar src="/images/avatars/ana-diaz.svg" name="Ana Diaz" />
                 <Col noGap>
                   <Text sm fontMedium>Ana Diaz</Text>
                   <Text xs secondary>Revenue analyst, Dec 2, 2026</Text>
                 </Col>
               </Row>
               <Row xs>
-                <IconButton ghost secondary aria-label="Copy the link"><LinkIcon /></IconButton>
-                <IconButton ghost secondary aria-label="Share"><ShareIcon /></IconButton>
+                <IconButton ghost secondary aria-label="Copy the link"><LinkIcon size={16} /></IconButton>
+                <IconButton ghost secondary aria-label="Share"><Share size={16} /></IconButton>
               </Row>
             </Row>
           </Col>

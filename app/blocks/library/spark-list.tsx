@@ -1,6 +1,6 @@
 import { Badge, Card, Col, Row, Text, Title, type CardProps } from "@vaneui/ui";
 import { Sparkline } from "@vaneui/charts";
-import { DownIcon, UpIcon } from "./_shared";
+import { TrendingDown, TrendingUp } from "lucide-react";
 
 // `good` says whether the change helps: churn going up is bad even though the number rose
 const metrics = [
@@ -28,7 +28,7 @@ export function SparkListCard(props: CardProps) {
             </Col>
             <Row>
               <Col noGap className="w-18"><Sparkline sm data={m.spark} danger={!m.good} aria-label={`${m.label}, last 8 months`} /></Col>
-              <Badge success={m.good} danger={!m.good} justifyCenter className="w-20">{m.up ? <UpIcon /> : <DownIcon />} {m.change}</Badge>
+              <Badge success={m.good} danger={!m.good} justifyCenter className="w-20">{m.up ? <TrendingUp size={12} /> : <TrendingDown size={12} />} {m.change}</Badge>
             </Row>
           </Row>
         ))}

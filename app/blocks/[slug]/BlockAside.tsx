@@ -4,7 +4,7 @@
 import React from 'react';
 import NextLink from 'next/link';
 import { Card, Chip, Col, Grid2, Grid3, Grid4, Link, List, ListItem, Row, Stack, Text, Title } from '@vaneui/ui';
-import { ArrowLeft, ArrowRight } from 'react-feather';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { MCP_COMMAND } from '../../landing/content';
 import { Brackets, CopyButton } from '../../landing/frame';
 import { BLOCK_KINDS, blockHref, blockKindHref, type BlockKind, type BlockMeta } from '../blocks';

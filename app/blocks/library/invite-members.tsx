@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { Button, Chip, Col, Field, IconButton, Input, Label, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Row, Text,
   Title } from "@vaneui/ui";
-import { CloseIcon, Svg } from "./_shared";
+import { LinkIcon, X } from "lucide-react";
 
 const roles = {
   viewer: "Opens reports and dashboards. Free, takes no seat.",
@@ -59,7 +59,7 @@ export function InviteMembersDialog({ open, onClose }: { open: boolean; onClose:
                   <Chip key={email} as="li" sm>
                     {email}
                     <IconButton xs ghost secondary aria-label={`Remove ${email}`} onClick={() => setEmails(emails.filter((e) => e !== email))}>
-                      <CloseIcon />
+                      <X size={12} />
                     </IconButton>
                   </Chip>
                 ))}
@@ -83,7 +83,7 @@ export function InviteMembersDialog({ open, onClose }: { open: boolean; onClose:
       </ModalBody>
       <ModalFooter justifyBetween flexWrap>
         <Button ghost secondary onClick={copyLink}>
-          <Svg size={14}><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" /><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /></Svg>
+          <LinkIcon size={14} />
           {copied ? "Link copied" : "Copy invite link"}
         </Button>
         {/* ms-auto keeps the two buttons at the end when the footer wraps on a phone */}

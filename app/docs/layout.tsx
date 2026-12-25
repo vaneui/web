@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Container, Row, Col, Stack, Button, IconButton, Text, Modal, ModalBody } from '@vaneui/ui';
 import { usePathname } from 'next/navigation';
-import { Menu as MenuIcon, X } from "react-feather";
+import { MenuIcon, X } from "lucide-react";
 import '../landing/landing.css';
 import { DocsNav } from './DocsNav';
 import { docsSections } from './docsSections';

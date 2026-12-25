@@ -104,7 +104,7 @@ Drop an icon directly inside the chip. `gap` is on by default, so spacing is aut
 ```tsx demo
 <Row flexWrap>
   <Chip info><Heart/> Favorite</Chip>
-  <Chip success><CheckSquare/> Verified</Chip>
+  <Chip success><SquareCheck/> Verified</Chip>
   <Chip danger><X/> Blocked</Chip>
 </Row>
 ```

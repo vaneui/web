@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Avatar, Badge, Card, Chip, Col, Divider, Link, Progress, Row, Text, Title, type CardProps } from "@vaneui/ui";
-import { face } from "./_shared";
 
 // One term and its value; the list is a <dl>, so screen readers announce the pairs
 function Item({ term, children }: { term: string; children: ReactNode }) {
@@ -44,7 +43,7 @@ export function DetailsPanel(props: CardProps) {
         </Item>
         <Item term="Owner">
           <Row xs>
-            <Avatar xs src={face("sofia-rossi")} name="Sofia Rossi" alt="" />
+            <Avatar xs src="/images/avatars/sofia-rossi.svg" name="Sofia Rossi" alt="" />
             <Text sm>Sofia Rossi</Text>
           </Row>
         </Item>

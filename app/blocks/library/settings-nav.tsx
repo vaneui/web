@@ -1,18 +1,18 @@
 import { Badge, Col, NavLink, Row, Text } from "@vaneui/ui";
-import { Svg } from "./_shared";
+import { Bell, Blocks, CreditCard, Key, Lock, Settings, User, Users } from "lucide-react";
 
 const sections = [
   { group: "Account", items: [
-    { href: "/settings/profile", label: "Profile", icon: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></> },
-    { href: "/settings/notifications", label: "Notifications", icon: <path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" /> },
-    { href: "/settings/security", label: "Security", icon: <><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></> },
+    { href: "/settings/profile", label: "Profile", icon: User },
+    { href: "/settings/notifications", label: "Notifications", icon: Bell },
+    { href: "/settings/security", label: "Security", icon: Lock },
   ] },
   { group: "Workspace", items: [
-    { href: "/settings/general", label: "General", icon: <><circle cx="12" cy="12" r="3" /><circle cx="12" cy="12" r="8" /></> },
-    { href: "/settings/members", label: "Members", count: 8, icon: <><circle cx="9" cy="8" r="4" /><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4a4 4 0 0 1 0 8M22 20c0-3-2-5-5-5.5" /></> },
-    { href: "/settings/billing", label: "Billing", icon: <><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 10h18" /></> },
-    { href: "/settings/integrations", label: "Integrations", icon: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><path d="M14 6.5h3.5V10M10 17.5H6.5V14" /></> },
-    { href: "/settings/api", label: "API keys", icon: <><circle cx="8" cy="15" r="4" /><path d="m11 12 9-9M17 6l3 3" /></> },
+    { href: "/settings/general", label: "General", icon: Settings },
+    { href: "/settings/members", label: "Members", count: 8, icon: Users },
+    { href: "/settings/billing", label: "Billing", icon: CreditCard },
+    { href: "/settings/integrations", label: "Integrations", icon: Blocks },
+    { href: "/settings/api", label: "API keys", icon: Key },
   ] },
 ];
 const all = sections.flatMap((s) => s.items);
@@ -31,7 +31,7 @@ export function SettingsNav({ current = "/settings/profile" }: { current?: strin
             <Col noGap glide>
               {s.items.map((item) => (
                 <NavLink key={item.href} href={item.href} active={item.href === current} secondary={item.href !== current}>
-                  <Svg>{item.icon}</Svg> {item.label}
+                  <item.icon size={16} /> {item.label}
                   {"count" in item ? <Badge xs>{item.count}</Badge> : null}
                 </NavLink>
               ))}

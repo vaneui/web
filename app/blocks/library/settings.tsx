@@ -3,7 +3,7 @@ import { DeleteAccountCard } from "./delete-account";
 import { EmailAlertsCard } from "./email-alerts";
 import { ProfileSettingsCard } from "./profile-settings";
 import { SettingsNav } from "./settings-nav";
-import { Logo, face } from "./_shared";
+import { Logo } from "./_shared";
 
 export function SettingsPage({ current = "/settings/profile" }: { current?: string }) {
   return (
@@ -15,7 +15,7 @@ export function SettingsPage({ current = "/settings/profile" }: { current?: stri
           <Text tertiary aria-hidden="true">/</Text>
           <Text secondary>Settings</Text>
         </Row>
-        <Avatar sm src={face("ana-diaz")} name="Ana Diaz" />
+        <Avatar sm src="/images/avatars/ana-diaz.svg" name="Ana Diaz" />
       </Row>
 
       <Container as="main" primary transparent itemsStretch>

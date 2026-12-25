@@ -1,12 +1,5 @@
 import { Badge, Button, Card, Col, Divider, Row, SectionTitle, Text, Title, type CardProps } from "@vaneui/ui";
-
-export function Check() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }}>
-      <path d="m5 12 5 5 9-10" />
-    </svg>
-  );
-}
+import { Check } from "lucide-react";
 
 export type Plan = {
   name: string; price: string; blurb: string; limit: string; includes: string; features: string[]; cta: string; href: string; popular?: boolean;
@@ -71,7 +64,7 @@ export function PricingPlan({ plan = plans[1], ...props }: { plan?: Plan } & Car
         <Text sm primary fontMedium>{plan.includes}</Text>
         {plan.features.map((f) => (
           <Row key={f} xs itemsStart>
-            <Text as="span" accent inheritSize><Check /></Text>
+            <Text tag="span" accent inheritSize><Check size={16} style={{ marginTop: 2 }} /></Text>
             <Text sm primary>{f}</Text>
           </Row>
         ))}

@@ -689,7 +689,7 @@ export const BLOCKS: BlockMeta[] = [
     adapts: [
       'The author line sits at the bottom, so cards in a row line up whatever the title length.',
       'The cover fills the card\'s width and keeps its shape.',
-      'Without the avatar file, the avatar shows the author\'s initials.',
+      'An author without a photo gets their initials.',
     ],
   },
   {
@@ -1440,7 +1440,7 @@ export const BLOCKS: BlockMeta[] = [
     adapts: [
       'Each person takes a row: avatar first, then the name over the note.',
       'The card takes the width of its column.',
-      'Without the avatar files, each avatar shows the person\'s initials.',
+      'A person without a photo gets their initials.',
     ],
   },
   {

@@ -1,34 +1,16 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Accordion, AccordionItem, Breadcrumb, BreadcrumbItem, Button, Card, Col, Container, Grid3, Grid4, IconButton, Img, Link,
   PageTitle, Radio, RadioGroup, Row, Section, SegmentedControl, SegmentedControlItem, Text, Title } from "@vaneui/ui";
+import { Heart, Minus, Plus, Sparkles, Star, Truck, Undo2 } from "lucide-react";
 
 // One accent hue: the library's accent fill, or your --seed-accent.
 const ACCENT = "var(--seed-accent, var(--color-bg-filled-accent))";
 const shot = (file: string) => `/images/blocks/store/${file}.jpg`;
 
-function Svg({ size = 16, children }: { size?: number; children: ReactNode }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {children}
-    </svg>
-  );
-}
-
-const HeartIcon = () => <Svg size={18}><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z" /></Svg>;
-const MinusIcon = () => <Svg><path d="M5 12h14" /></Svg>;
-const PlusIcon = () => <Svg><path d="M12 5v14M5 12h14" /></Svg>;
-const TruckIcon = () => <Svg><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" /></Svg>;
-const ReturnIcon = () => <Svg><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" /></Svg>;
-const SparkIcon = () => <Svg><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></Svg>;
-
 function Stars() {
   return (
     <Row xs noGap>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <svg key={i} width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" style={{ fill: ACCENT }} />
-        </svg>
-      ))}
+      {[0, 1, 2, 3, 4].map((i) => <Star key={i} size={14} fill={ACCENT} strokeWidth={0} />)}
     </Row>
   );
 }
@@ -130,21 +112,21 @@ export function ProductPage() {
               <Row flexWrap>
                 <Card sm noPadding row itemsCenter noGap noShrink role="group" aria-label="Quantity">
                   <IconButton type="button" md ghost secondary aria-label="One less" disabled={qty <= 1}
-                              onClick={() => setQty((q) => Math.max(1, q - 1))}><MinusIcon /></IconButton>
-                  <Text as="output" textCenter tabularNums aria-live="polite" className="w-8">{qty}</Text>
-                  <IconButton type="button" md ghost secondary aria-label="One more" onClick={() => setQty((q) => q + 1)}><PlusIcon /></IconButton>
+                              onClick={() => setQty((q) => Math.max(1, q - 1))}><Minus size={16} /></IconButton>
+                  <Text tag="output" textCenter tabularNums aria-live="polite" className="w-8">{qty}</Text>
+                  <IconButton type="button" md ghost secondary aria-label="One more" onClick={() => setQty((q) => q + 1)}><Plus size={16} /></IconButton>
                 </Card>
                 <Button type="submit" filled md flex1>Add to cart, ${34 * qty}</Button>
                 <IconButton type="button" md aria-label="Save for later" aria-pressed={saved} danger={saved}
-                            onClick={() => setSaved((s) => !s)}><HeartIcon /></IconButton>
+                            onClick={() => setSaved((s) => !s)}><Heart size={18} /></IconButton>
               </Row>
 
-              <Col as="ul" sm>
-                {[[<TruckIcon key="t" />, "Ships in 2 to 3 days, wrapped in recycled paper"],
-                  [<ReturnIcon key="r" />, "Free returns within 30 days"],
-                  [<SparkIcon key="s" />, "Every piece is thrown by hand, so yours is one of a kind"]].map(([icon, text]) => (
-                  <Row key={String(text)} as="li" sm>
-                    <Text as="span" secondary>{icon}</Text>
+              <Col tag="ul" sm>
+                {[[<Truck key="t" size={16} />, "Ships in 2 to 3 days, wrapped in recycled paper"],
+                  [<Undo2 key="r" size={16} />, "Free returns within 30 days"],
+                  [<Sparkles key="s" size={16} />, "Every piece is thrown by hand, so yours is one of a kind"]].map(([icon, text]) => (
+                  <Row key={String(text)} tag="li" sm>
+                    <Text tag="span" secondary>{icon}</Text>
                     <Text sm>{text}</Text>
                   </Row>
                 ))}

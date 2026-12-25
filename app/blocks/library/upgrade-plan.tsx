@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Badge, Button, Card, Col, Divider, Link, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Row,
   SegmentedControl, SegmentedControlItem, Text, Title } from "@vaneui/ui";
-import { Svg } from "./_shared";
+import { Check, CreditCard } from "lucide-react";
 
 // Growth is $124 a month and Scale $332; 16 of December's 31 days are left
 const gains = ["Up to $5M in monthly revenue", "Several companies and currencies", "Sync to your data warehouse", "Single sign-on and an audit log", "Answers within 4 hours"];
@@ -12,8 +12,6 @@ const prices = {
 const credit = 64;
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
 type Cycle = keyof typeof prices;
-
-const CheckIcon = () => <Svg size={14}><path d="M20 6 9 17l-5-5" /></Svg>;
 
 /** Upgrades the plan: what Scale adds, monthly or yearly, the prorated total and the card it is charged to */
 export function UpgradePlanDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -45,9 +43,9 @@ export function UpgradePlanDialog({ open, onClose }: { open: boolean; onClose: (
           <Text sm fontMedium primary>What Scale adds to Growth</Text>
           <Col as="ul" xs>
             {gains.map((g) => (
-              <Row key={g} as="li" xs>
-                <Text as="span" sm accent><CheckIcon /></Text>
-                <Text as="span" sm primary>{g}</Text>
+              <Row key={g} tag="li" xs>
+                <Text tag="span" sm accent><Check size={14} /></Text>
+                <Text tag="span" sm primary>{g}</Text>
               </Row>
             ))}
           </Col>
@@ -72,7 +70,7 @@ export function UpgradePlanDialog({ open, onClose }: { open: boolean; onClose: (
 
         <Row sm secondary padding rounded justifyBetween>
           <Row sm>
-            <Svg size={18}><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20" /></Svg>
+            <CreditCard size={18} />
             <Text sm primary>Visa ending 4242, expires 08/28</Text>
           </Row>
           <Link sm href="/billing/payment">Change</Link>

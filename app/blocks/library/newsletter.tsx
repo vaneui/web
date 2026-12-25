@@ -1,12 +1,7 @@
 import { Avatar, AvatarGroup, Badge, Button, Card, Col, Container, Input, Label, Link, Row, Section, SectionTitle, Text } from "@vaneui/ui";
+import { face } from "./_shared";
 
-const readers = [
-  { file: "maya-okafor", name: "Maya Okafor" },
-  { file: "ravi-menon", name: "Ravi Menon" },
-  { file: "lucia-fernandez", name: "Lucía Fernández" },
-  { file: "amara-nwosu", name: "Amara Nwosu" },
-  { file: "noah-becker", name: "Noah Becker" },
-];
+const readers = ["Maya Okafor", "Ravi Menon", "Lucía Fernández", "Amara Nwosu", "Noah Becker"];
 const issues = [
   { href: "/notes/48", number: 48, date: "Dec 2", title: "Why net retention beats new revenue in a slow year", minutes: 6 },
   { href: "/notes/47", number: 47, date: "Nov 18", title: "Pricing pages from 30 subscription companies, compared", minutes: 9 },
@@ -38,7 +33,7 @@ export function Newsletter() {
               </form>
               <Row sm>
                 <AvatarGroup sm aria-label="Some of our readers">
-                  {readers.map((r) => <Avatar key={r.file} src={`/images/avatars/${r.file}.svg`} name={r.name} />)}
+                  {readers.map((name) => <Avatar key={name} src={face(name)} name={name} />)}
                 </AvatarGroup>
                 <Text sm secondary>Read by 12,000 founders, finance and growth leads</Text>
               </Row>

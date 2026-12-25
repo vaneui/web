@@ -1,12 +1,11 @@
 import { useRef, useState } from "react";
-import type { ReactNode } from "react";
 import { Button, Card, Col, Field, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Radio, Text, Title } from "@vaneui/ui";
-import { Svg } from "./_shared";
+import { File, FileText, type LucideIcon, TrendingDown } from "lucide-react";
 
-const templates: { id: string; name: string; text: string; icon: ReactNode }[] = [
-  { id: "blank", name: "Blank", text: "An empty page to add charts and tables to.", icon: <path d="M6 3h9l4 4v14H6zM14 3v5h5" /> },
-  { id: "board", name: "Board pack", text: "MRR, churn, cohorts and the forecast, one page each.", icon: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /> },
-  { id: "churn", name: "Churn review", text: "Accounts that left or shrank, with the reasons they gave.", icon: <path d="m3 7 6 6 4-4 8 8M15 17h6v-6" /> },
+const templates: { id: string; name: string; text: string; icon: LucideIcon }[] = [
+  { id: "blank", name: "Blank", text: "An empty page to add charts and tables to.", icon: File },
+  { id: "board", name: "Board pack", text: "MRR, churn, cohorts and the forecast, one page each.", icon: FileText },
+  { id: "churn", name: "Churn review", text: "Accounts that left or shrank, with the reasons they gave.", icon: TrendingDown },
 ];
 
 /** Starts a report: a name, a template as radio cards and an optional email schedule */
@@ -33,7 +32,7 @@ export function NewReportDialog({ open, onClose }: { open: boolean; onClose: () 
             {templates.map((t) => (
               <Card key={t.id} as="label" sm row itemsCenter cursorPointer
                     className="has-checked:outline-2 has-checked:-outline-offset-1 has-checked:outline-[color:var(--seed-accent,var(--color-bg-filled-accent))]">
-                <Col accent rounded itemsCenter justifyCenter noShrink className="size-9"><Svg>{t.icon}</Svg></Col>
+                <Col accent rounded itemsCenter justifyCenter noShrink className="size-9"><t.icon size={16} /></Col>
                 <Col xs noGap flex1 minW0>
                   <Text sm fontMedium>{t.name}</Text>
                   <Text sm secondary>{t.text}</Text>

@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { Breadcrumb, BreadcrumbItem, Button, Card, Col, Container, Link, List, ListItem, NavLink, PageTitle, Row, Section, Text, Title } from "@vaneui/ui";
-import { Svg } from "./_shared";
-
-const DownloadIcon = () => <Svg size={14}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></Svg>;
+import { Download } from "lucide-react";
 
 const documents = [
   { href: "/legal/terms", label: "Terms of service" },
@@ -101,7 +99,7 @@ export function LegalDoc() {
                   Updated <time dateTime="2026-12-01">1 December 2026</time>. This version applies from 1 January 2027.
                 </Text>
               </Col>
-              <Button href="/legal/terms.pdf" secondary noShrink><DownloadIcon /> Download PDF</Button>
+              <Button href="/legal/terms.pdf" secondary noShrink><Download size={14} /> Download PDF</Button>
             </Row>
             <Row as="nav" aria-label="Legal documents" noGap borderB overflowXAuto>
               {documents.map((d, i) => (
