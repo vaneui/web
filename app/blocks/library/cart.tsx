@@ -25,7 +25,7 @@ export function Cart() {
     <Section>
       <Container itemsStretch>
         <Col lg>
-          <Row justifyBetween itemsEnd flexWrap>
+          <Row justifyBetween flexWrap className="items-baseline-last">
             <Col xs noGap>
               <PageTitle>Your cart</PageTitle>
               <Text secondary tabularNums>{count} {count === 1 ? "piece" : "pieces"}, ships from Porto</Text>
