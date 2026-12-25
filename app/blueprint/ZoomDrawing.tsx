@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Button, IconButton, Row, Text } from '@vaneui/ui';
-import { Pause, Play } from 'react-feather';
+import { Pause, Play } from 'lucide-react';
 import { cameraBetween, type Camera } from '../../lib/blueprint/geometry';
 import { usePrefersReducedMotion } from '../landing/Reveal';
 import { Figure, inWords, placed } from './Figure';
