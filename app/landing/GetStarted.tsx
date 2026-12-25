@@ -14,7 +14,7 @@ export function GetStarted() {
     <FrameRow label="Get started" className="lp-hatch">
       <Stack xl flexNowrap itemsCenter className="py-28 max-tablet:py-20 max-mobile:py-16">
         <Reveal>
-          <Eyebrow index="05">Get started</Eyebrow>
+          <Eyebrow index="06">Get started</Eyebrow>
         </Reveal>
         <Reveal delay={60}>
           <PageTitle lg as="h2" textCenter trackingTighter>

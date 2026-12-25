@@ -116,7 +116,7 @@ export default async function BlockPage({ params }: BlockPageProps) {
                 <Code>&quot;use client&quot;</Code> at the top of its file.</>}
             </Text>
           </Col>
-          <CodeBlock code={source} language="tsx" fileName={`${block.slug}.tsx`}/>
+          <CodeBlock code={source} language="tsx" fileName={`${block.slug}.tsx`} collapseLong/>
         </Col>
 
         {users.length > 0 && (

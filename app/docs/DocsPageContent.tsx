@@ -14,6 +14,7 @@ import Link from "next/link";
 import { docsSections } from "./docsSections";
 import { Eyebrow } from "../landing/frame";
 import { DocsTile } from "./DocsTile";
+import { pageDrawing } from "../blueprint/PageDrawing";
 import { ChangelogEarlierVersions, ChangelogPager } from "./ChangelogVersions";
 
 /** A release heading in the changelog: `1.8.5` */
@@ -54,6 +55,8 @@ export function DocsPageContent(
     ...propsTables.map(table => ({ title: table.title, id: table.id, level: 0 })),
   ];
 
+  const drawing = pageDrawing(pageData.slug, pageTitle);
+
   const titleClasses = "after:content-['#'] after:invisible hover:after:visible after:ml-2 after:opacity-25";
 
   // Same `[02]` index the sidebar shows next to this category
@@ -91,7 +94,8 @@ export function DocsPageContent(
               )}
             </Col>
 
-            <Divider />
+            {/* A component page opens with a drawing of the component, its sizes marked */}
+            {drawing ?? <Divider />}
 
             {md !== "" && md !== undefined &&
               <DocsMarkdown md={md} slug={pageData.slug} />
