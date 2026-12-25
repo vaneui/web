@@ -14,8 +14,8 @@
  *   on any page) says a size the component in it does not measure or its example sets, has a line
  *   beside what it measures, has a label that is cut off, covered, too small, too faint or more than
  *   the sixth, lets focus or a screen reader into the component, or has no caption with the sizes
- *   (readBlueprints and blueprintIssues list the rules). Drawings are checked at 1024px too, and
- *   the landing's and the size ladder at 720px.
+ *   (readBlueprints and blueprintIssues list the rules). Drawings are checked at 1024px too, the
+ *   landing's and the size ladder at 720px, and the landing's at 580px.
  * A page with a drawing is also opened once, in the first theme, as other readers get it: with
  * JavaScript off, printed (auditPrinted) and with 24px as the browser's font size, the landing with
  * 20px and 32px too (auditLargeText).
@@ -257,17 +257,23 @@ const MIN_LABEL_FONT = 12;
 const MAX_LABELS = 6;
 /** Boxes closer than this, in px of the screen, read as one: a label at the caption, the card at the small map */
 const APART = 4;
+/**
+ * The plain round corner is a dashed circle with a cross in its middle and one radius drawn. With less than
+ * this radius, in px of the screen, these run together: such a circle is one plain line, and nothing in it
+ */
+const PLAIN_CIRCLE = 10;
 /** A drawing has this long to draw its lines after the page loaded, and to redraw after a change */
 const DRAW_TIMEOUT = 15_000;
 const REDRAW_TIMEOUT = 3_000;
 /** The narrowest screen that still shows the docs sidebar: drawings are checked there too, for they have little room */
 const SIDEBAR_WIDTH = 1024;
 /**
- * Between a phone and a tablet the paper is as low as a phone's and as wide as a tablet's: the landing's
- * card and the size ladder have the least room there for the small map and the caption in the corner
+ * Screens between a phone and a tablet, and the drawings checked on them. At 720px the paper is as low as a
+ * phone's and as wide as a tablet's: the landing's card and the size ladder have the least room there for the
+ * small map and the caption in the corner. At 580px the landing's drawing is still laid out for a phone, with
+ * one of the card's two buttons in view, and has the most room beside it
  */
-const BETWEEN_WIDTH = 720;
-const BETWEEN_DRAWINGS = ['zoom', 'sizes'];
+const BETWEEN = [{ width: 720, drawings: ['zoom', 'sizes'] }, { width: 580, drawings: ['zoom'] }];
 
 /**
  * Runs in the page: every blueprint drawing (`<figure data-blueprint>`), as facts blueprintIssues
@@ -610,6 +616,39 @@ export function readBlueprints() {
         hatched: hatches.some((el) => disc.filter(([x, y]) => el.isPointInFill(new DOMPoint(cx + x * radius, cy + y * radius).matrixTransform(el.getScreenCTM().inverse()))).length > disc.length / 10),
       }));
     };
+    /**
+     * How the circle of a corner is painted, in whichever corner of the part it is: its radius on the screen,
+     * whether its line has gaps, whether anything is drawn in it (a cross, a radius), and whether a line leads
+     * from it to its label. The line of another size may run through it and on
+     */
+    const circleOf = (of, measured, label) => {
+      const r = of.getBoundingClientRect();
+      const radius = measured * scale;
+      const stroked = shapesOf(figure).filter((el) => el instanceof SVGGeometryElement && getComputedStyle(el).stroke !== 'none');
+      const centerOf = (b) => [(b.left + b.right) / 2, (b.top + b.bottom) / 2];
+      const circles = stroked.filter((el) => {
+        const b = box(el);
+        const [x, y] = centerOf(b);
+        return Math.abs(b.width - 2 * radius) < 2 && Math.abs(b.height - 2 * radius) < 2
+          && [r.left + radius, r.right - radius].some((cx) => [r.top + radius, r.bottom - radius].some((cy) => Math.hypot(x - cx, y - cy) < 3));
+      });
+      if (!circles.length) return null;
+      /** Whether a shape's line covers the point this far from a middle, at this angle */
+      const covers = (el, [x, y], far, angle) => el.isPointInStroke(new DOMPoint(x + far * Math.cos(angle), y + far * Math.sin(angle)).matrixTransform(el.getScreenCTM().inverse()));
+      const around = Array.from({ length: 72 }, (_, i) => (i / 36) * Math.PI);
+      const ring = box(circles[0]);
+      const others = stroked.filter((el) => !circles.includes(el));
+      const within = (a, b, slack) => a.left > b.left - slack && a.right < b.right + slack && a.top > b.top - slack && a.bottom < b.bottom + slack;
+      const meet = (a, b, slack) => a.left < b.right + slack && a.right > b.left - slack && a.top < b.bottom + slack && a.bottom > b.top - slack;
+      return {
+        radius,
+        // The outline of a round part lies on its circle: then one of the two has the gaps
+        dashed: circles.some((el) => around.filter((angle) => covers(el, centerOf(box(el)), box(el).width / 2, angle)).length < 0.95 * around.length),
+        filled: others.some((el) => within(box(el), ring, 1)
+          || [1, 3, 5, 7].some((eighth) => [0.35, 0.65].every((part) => covers(el, centerOf(ring), part * radius, (eighth / 4) * Math.PI)))),
+        led: others.some((el) => meet(box(el), ring, 0) && meet(box(el), label, 2)),
+      };
+    };
 
     reading.scale = scale;
     reading.component = component ? { box: box(component), shown: shown(component) } : null;
@@ -625,6 +664,16 @@ export function readBlueprints() {
       const seen = Math.min(painted.right, right) - Math.max(painted.left, left) > 1 && Math.min(painted.bottom, bottom) - Math.max(painted.top, top) > 1;
       const cut = painted.left < left - 1 || painted.right > right + 1 || painted.top < top - 1 || painted.bottom > bottom + 1;
       return seen ? [{ text, cut, inButton: Boolean(parent.closest('.vane-button')) }] : [];
+    });
+    // Buttons in view, with the outline the drawing puts on them, and whether its edge cuts through them
+    reading.buttons = [...subject.querySelectorAll('.vane-button')].flatMap((el) => {
+      const b = el.getBoundingClientRect();
+      const same = (o) => ['left', 'top', 'right', 'bottom'].every((side) => Math.abs(o[side] - b[side]) < 1);
+      const line = Math.max(0, ...shapesOf(figure).filter((shape) => same(box(shape))).map((shape) => px(getComputedStyle(shape).strokeWidth) / 2));
+      const { left, top, right, bottom } = reading.box;
+      const seen = Math.min(b.right + line, right) - Math.max(b.left - line, left) > 0.5 && Math.min(b.bottom + line, bottom) - Math.max(b.top - line, top) > 0.5;
+      const cut = left - b.left + line > 0.5 || b.right + line - right > 0.5 || top - b.top + line > 0.5 || b.bottom + line - bottom > 0.5;
+      return seen ? [{ text: text(el), cut }] : [];
     });
     reading.sizes = [...new Set([...subject.querySelectorAll('[data-size]')].map((el) => el.getAttribute('data-size')))];
     reading.labels = [...figure.querySelectorAll('[data-blueprint-label]')].filter(shown).map((el) => {
@@ -642,7 +691,7 @@ export function readBlueprints() {
         label.size = of.getAttribute('data-size');
         label.byExample = (what === 'width' || what === 'height') && setByExample(subject, of, what);
         if (label.measured !== null) label.off = offOf(what, of, to, label.measured);
-        if (what === 'radius') label.corners = hatchedCorners(of, label.measured);
+        if (what === 'radius') Object.assign(label, { corners: hatchedCorners(of, label.measured), circle: circleOf(of, label.measured, label.box) });
         if (of instanceof SVGSVGElement) {
           // The picture in an svg keeps its shape: its box may be larger than what is drawn
           const { width, height } = of.viewBox.baseVal;
@@ -757,6 +806,16 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
     if (r.lines && label.off > LINE_SLACK) say(`no line lies along what ${id} measures${Number.isFinite(label.off) ? `: the nearest is ${round(label.off)}px off` : ''}`);
     const corner = label.corners?.findIndex((at) => at.circle && at.hatched) ?? -1;
     if (corner >= 0 && label.corners.some((at) => !at.hatched)) say(`the circle of ${id} lies on the hatching, and another corner is free of it`);
+    if (label.circle) {
+      const { radius, dashed, filled, led } = label.circle;
+      const circle = `the circle of ${id} is ${round(radius)}px in radius and`;
+      // A radius of 10px may come out a hair off: at the limit both are fine
+      if (radius < PLAIN_CIRCLE - 0.1 && dashed) say(`${circle} dashed: under ${PLAIN_CIRCLE}px it is one plain line`);
+      if (radius < PLAIN_CIRCLE - 0.1 && filled) say(`${circle} has a cross or a radius drawn in it: under ${PLAIN_CIRCLE}px it is empty`);
+      if (radius > PLAIN_CIRCLE + 0.1 && !(dashed && filled)) say(`${circle} not dashed with a cross in it: it looks like a line of the component`);
+      // On the landing the label stands on the line that measures the radius
+      if (still && !led) say(`no line leads from ${id} to its circle`);
+    }
     if (whole ? !within(label.part, r.box, 1) : !cover(label.part, r.box)) say(`what ${id} measures is out of the drawing`);
     if (r.caption && !new RegExp(`${label.word} ${label.value.replaceAll('.', '\\.')}px(?![\\w.]*\\d)`).test(caption)) {
       say(`its caption does not say "${label.word} ${label.value}px"`);
@@ -849,9 +908,16 @@ function stopIssues(reading, stop) {
     const words = reading.labels.filter((label) => label.value !== null).map((label) => label.word).toSorted();
     return words.join() === 'Gap,Title' ? [] : [`at ${stop} it shows ${words.join(', ') || 'no size'}, not Title and Gap`];
   }
-  if (stop === 'Corner') return reading.texts.filter((line) => line.cut).map((line) => `at ${stop} its edge cuts through the text "${line.text.slice(0, 30)}"`);
-  // The buttons alone: a line of the card's text over them, whole or in part, is only in the way
-  return stop === 'Button' ? reading.texts.filter((line) => !line.inButton).map((line) => `at ${stop} a line of the text "${line.text.slice(0, 30)}" above the buttons is in view`) : [];
+  const cutTexts = (texts) => texts.filter((line) => line.cut).map((line) => `at ${stop} its edge cuts through the text "${line.text.slice(0, 30)}"`);
+  if (stop === 'Corner') return cutTexts(reading.texts);
+  if (stop !== 'Button') return [];
+  return [
+    // The buttons alone: a line of the card's text over them, whole or in part, is only in the way
+    ...reading.texts.filter((line) => !line.inButton).map((line) => `at ${stop} a line of the text "${line.text.slice(0, 30)}" above the buttons is in view`),
+    // A phone has room for one of the two: the other is out of view, not a piece of it at the edge
+    ...reading.buttons.filter((button) => button.cut).map((button) => `at ${stop} only a part of the button "${button.text}" is in view`),
+    ...cutTexts(reading.texts.filter((line) => line.inButton)),
+  ];
 }
 
 /** Whether a drawing shows the sizes the text of its page gives (PAGE_SAYS) */
@@ -1215,7 +1281,7 @@ async function auditTarget(browser, base, target, theme, widths, first) {
     const drawings = new Set([...drawnByWidth.values()].flat().map((reading) => reading.name));
     const extra = drawings.size ? [SIDEBAR_WIDTH] : [];
     // Where things lie does not depend on the theme
-    if (first && BETWEEN_DRAWINGS.some((name) => drawings.has(name))) extra.push(BETWEEN_WIDTH);
+    if (first) extra.push(...BETWEEN.filter((between) => between.drawings.some((name) => drawings.has(name))).map(({ width }) => width));
     for (const width of extra.filter((width) => !drawnByWidth.has(width))) {
       await resize(width);
       await checkDrawings(width);

@@ -19,7 +19,7 @@ const TIMING = { move: 300, hold: 500 };
  */
 function drive({ move, hold }, broken) {
   const breaks = (rule) => broken.includes(rule);
-  const [figure, subject, lines, labels, status] = ['figure', '[data-blueprint-subject]', '.lines path', '.labels', '[role=status]'].map((s) => document.querySelector(s));
+  const [figure, subject, lines, round, inRound, outline, labels, status] = ['figure', '[data-blueprint-subject]', '.lines path', '.round', '.in-round', '.outline', '.labels', '[role=status]'].map((s) => document.querySelector(s));
   const [play, ...buttons] = document.querySelectorAll('[data-blueprint-controls] button');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // The middle of the view on the card, its enlargement, and the sizes shown there: the word, the number,
@@ -43,7 +43,8 @@ function drive({ move, hold }, broken) {
       [...(!small ? [0, 0] : breaks('cut text') ? [30, 20] : [20, -10]), 6, [corner]],
       [12, 80, 5, [padding]],
       [80, 60, 4, said],
-      breaks('views') ? [80, 60, 4, said] : small && breaks('far') ? [50, 150, 2, [height]] : [50, breaks('text above') ? 85 : 110, 4, [height]],
+      breaks('views') ? [80, 60, 4, said] : small && breaks('far') ? [50, 150, 2, [height]]
+        : [breaks('other button') ? 78 : breaks('other outline') ? 75 : breaks('cut button') ? 122 : 50, breaks('text above') ? 85 : 110, 4, [height]],
     ];
   };
   addEventListener('resize', lay);
@@ -61,8 +62,11 @@ function drive({ move, hold }, broken) {
     const across = (n) => figure.offsetWidth / 2 + (n - x) * scale;
     const down = (n) => 150 + (n - y) * scale;
     lines.setAttribute('d', sizes.map(([, , , , , way, from, to, beside]) => (way === 'h' ? `M${across(from)} ${down(beside)}H${across(to)}`
-      : way === 'v' ? `M${across(beside)} ${down(from)}V${down(to)}`
-        : way ? `M${across(from)} ${down((from + to) / 2)}a${12 * scale} ${12 * scale} 0 1 0 ${24 * scale} 0a${12 * scale} ${12 * scale} 0 1 0 ${-24 * scale} 0` : '')).join(''));
+      : way === 'v' ? `M${across(beside)} ${down(from)}V${down(to)}` : '')).join(''));
+    const [circle, r] = [sizes.some((size) => size[5] === 'circle'), 12 * scale];
+    round.setAttribute('d', circle ? `M${across(0)} ${down(12)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0` : '');
+    inRound.setAttribute('d', circle ? `M${across(12) - 5} ${down(12)}h10m-5 -5v10` : '');
+    outline.setAttribute('d', `M${across(150)} ${down(84)}h${46 * scale}v${32 * scale}h${-46 * scale}Z`);
     labels.replaceChildren(...sizes.map(([word, value, measure, of, to], i) => {
       const label = document.createElement('span');
       Object.assign(label.dataset, { blueprintLabel: word, value: breaks('numbers') && word === 'Line height' ? 21 : value, measure, of, ...(to && { to }) });
@@ -147,7 +151,8 @@ const zoomPage = (broken) => `<!doctype html>
   .vane-card { box-sizing: border-box; width: 240px; height: 160px; padding: 24px; border-radius: 12px; background: #eee; }
   .vane-title { margin: 0; font: 18px/24px sans-serif; }
   .vane-text { margin: 0 0 16px; font: 14px/20px sans-serif; }
-  .vane-button { display: block; box-sizing: border-box; height: 32px; margin: 0; }
+  .vane-button { display: block; box-sizing: border-box; width: 68px; height: 32px; margin: 0; padding: 1px 6px; font: 12px/20px sans-serif; }
+  .other { position: absolute; left: 150px; top: 84px; width: 46px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   [data-blueprint-controls] { margin-top: 8px; }
   [data-blueprint-controls] button { padding: 8px 12px; border: 0; background: #eee; }
@@ -156,8 +161,8 @@ const zoomPage = (broken) => `<!doctype html>
 </style></head>
 <body><main><h2>Details</h2>
 <figure data-blueprint="zoom">
-<div data-blueprint-subject inert><div class="vane-card" data-size="md"><h3 class="vane-title">Pro plan</h3><p class="vane-text">For teams</p><button type="button" class="vane-button" data-size="sm">Upgrade</button></div></div>
-<svg class="lines" aria-hidden="true"><path d=""/></svg>
+<div data-blueprint-subject inert><div class="vane-card" data-size="md"><h3 class="vane-title">Pro plan</h3><p class="vane-text">For teams</p><button type="button" class="vane-button" data-size="sm">Upgrade</button><button type="button" class="vane-button other" data-size="sm">Later</button></div></div>
+<svg class="lines" aria-hidden="true"><path d=""/><path class="round" d="" stroke-dasharray="5 4"/><path class="in-round" d=""/><path class="outline" d="" stroke-width="2"/></svg>
 <div data-blueprint-map aria-hidden="true"></div>
 <div class="labels" aria-hidden="true"></div>
 <figcaption class="sr-only">Card md. Title 18px, Gap 16px, Corner 12px, Padding 24px, Line height 20px, Text 14px, Height 32px.</figcaption>
@@ -277,6 +282,14 @@ test('at the whole card the small map stands clear of the card, and at the butto
   assert.deepEqual(near, ['blueprint zoom: its small map is 3px from the component, closer than 4px (at Whole card)']);
   // the whole line is in view, so no edge cuts it
   assert.deepEqual(above, ['blueprint zoom: at Button a line of the text "For teams" above the buttons is in view']);
+});
+
+test('at the buttons each button in view is whole, and so is its text', { timeout: 60_000 }, async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const [other, outline, cut] = await Promise.all(['other button', 'other outline', 'cut button'].map(async (broken) => (await readStops(broken, [1280])).issues));
+  // 12px of the next button at the edge, up to where its text starts; and the next button right past the edge, half of its 2px outline before it
+  for (const issues of [other, outline]) assert.deepEqual(issues, ['blueprint zoom: at Button only a part of the button "Later" is in view']);
+  assert.deepEqual(cut, ['blueprint zoom: at Button only a part of the button "Upgrade" is in view', 'blueprint zoom: at Button its edge cuts through the text "Upgrade"']);
 });
 
 test('with a larger text the labels stay in the zoom drawing, and its stops still show each size', { timeout: 60_000 }, async (t) => {

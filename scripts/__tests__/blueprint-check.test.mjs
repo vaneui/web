@@ -22,9 +22,13 @@ const ICON = label('Icon', 16, 'left: 200px; top: 240px', 'data-measure="width" 
 const CAPTION = '<figcaption class="sr-only">Button sm, drawn at 4 times its size. Height 32px, Padding 12px, Gap 6px, Corner 8px, Line height 20px, Text 14px.</figcaption>';
 
 const COMPONENT = '<div data-blueprint-subject inert style="transform: translate(140px, 86px) scale(4)"><button type="button" class="vane-button" data-size="sm"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 12h18"/></svg><span class="vane-text-run">Save</span></button></div>';
+// The plain round corner, 32px in radius at this enlargement: a dashed circle, in it a cross and one radius, and from there a line to its label
+const CIRCLE = '<circle cx="172" cy="118" r="32" stroke-dasharray="5 4"/>';
+const IN_CIRCLE = '<path d="M167 118h10M172 113v10M172 118L149.4 95.4"/>';
+const LEADER = '<path d="M149.4 95.4L138 62"/>';
 // In the order of the labels: the height, the padding, the gap, the plain round corner and a line of the text
 const LINES = `<svg class="lines" aria-hidden="true"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3H6"/></pattern></defs>
-<path d="M130 86V214M126 86H134M126 214h8"/><path d="M404 226H452"/><line x1="252" y1="74" x2="276" y2="74"/><circle cx="172" cy="118" r="32"/><path d="M462 110v80"/></svg>`;
+<path d="M130 86V214M126 86H134M126 214h8"/><path d="M404 226H452"/><line x1="252" y1="74" x2="276" y2="74"/>${CIRCLE}${IN_CIRCLE}${LEADER}<path d="M462 110v80"/></svg>`;
 
 const FIGURE = `<figure data-blueprint="button" data-drawn>
 ${COMPONENT}
@@ -94,6 +98,17 @@ test('a drawing with true sizes and readable labels passes', async (t) => {
 const hatched = (d) => ['<path d="M130 86V214', `<path style="fill: url(#hatch); fill-rule: evenodd" stroke="none" d="${d}"/><path d="M130 86V214`];
 const sized = (word, value, measure) => label(word, value, 'left: 260px; top: 40px', `data-measure="${measure}" data-of=".vane-button"`);
 
+/** The Button with a corner of 2px, so with a circle of 8px in radius, drawn as `lines`; or of another size */
+const cornered = (lines, corner = 2) => [
+  [`${CIRCLE}${IN_CIRCLE}${LEADER}`, lines],
+  [CORNER, CORNER.replace('"8"', `"${corner}"`).replace('>8<', `>${corner}<`)], ['Corner 8px', `Corner ${corner}px`],
+  ['<div class="labels"', `<style>.vane-button { border-radius: ${2.4 * corner}px; }</style><div class="labels"`],
+];
+const SMALL_LEADER = '<path d="M142.3 88.3L138 62"/>';
+const small = (inside, dashes = '') => cornered(`<circle cx="148" cy="94" r="8"${dashes}/>${inside}`);
+/** An entry of WRONG from a list of changes */
+const wrong = (expected, [first, ...also]) => [...first, expected, ...also];
+
 // Each way to get a drawing wrong: what changes in it, the one thing the audit says, and what else has
 // to change with it (the caption of a wrong number agrees with the label)
 const WRONG = {
@@ -108,13 +123,19 @@ const WRONG = {
   'a component beside its lines': ['class="lines"', 'class="lines" style="left: 5px; top: -4px"', /no line lies along what the label "(Height|Padding|Gap|Corner|Line height)" measures: the nearest is [45](\.\d+)?px off/],
   'a size without its line': ['<path d="M404 226H452"/>', '', /no line lies along what the label "Padding" measures/],
   'a corner circle on the hatching': [...hatched('M140 86h48v128h-48z'), /the circle of the label "Corner" lies on the hatching, and another corner is free of it/],
+  'a small corner circle with dashes': wrong(/the circle of the label "Corner" is 8px in radius and dashed: under 10px it is one plain line$/, small(SMALL_LEADER, ' stroke-dasharray="5 4"')),
+  'a small corner circle with a cross': wrong(/the circle of the label "Corner" is 8px in radius and has a cross or a radius drawn in it: under 10px it is empty$/, small(`<path d="M145.3 94h5.4M148 91.3v5.4"/>${SMALL_LEADER}`)),
+  'a small corner circle with a radius that runs on to the label': wrong(/the circle of the label "Corner" is 8px in radius and has a cross or a radius drawn in it: under 10px it is empty$/, small('<path d="M148 94L142.3 88.3L138 62"/>')),
+  'a large corner circle without dashes': [' stroke-dasharray="5 4"', '', /the circle of the label "Corner" is 32px in radius and not dashed with a cross in it: it looks like a line of the component$/],
+  'a large corner circle with nothing in it': [IN_CIRCLE, '', /the circle of the label "Corner" is 32px in radius and not dashed with a cross in it: it looks like a line of the component$/],
+  'a corner circle with no line to its label': [LEADER, '', /no line leads from the label "Corner" to its circle$/],
   'a number the label does not show': [GAP, GAP.replace('<b>6</b>', '<b>7</b>'), /the label "Gap" shows "Gap 7", not its number 6/],
   'a number with a unit': [GAP, GAP.replace('<b>6</b>', '<b>6px</b>'), /the label "Gap" shows "Gap 6px": the word, or a shorter form of it, and the number without a unit/],
   'a word that names another measure': [PADDING, PADDING.replace('padding-right', 'height').replace('"12"', '"32"').replace('<b>12', '<b>32'), /the label "Padding" measures height/, ['Padding 12px', 'Padding 32px']],
   'a part that is not in the component': [TEXT, TEXT.replace('data-of=".vane-text-run"', 'data-of=".vane-title"'), /the label "Text": its data-of "\.vane-title" is nothing in the component/],
   'a prop name for a word': ['data-blueprint-label="Gap"', 'data-blueprint-label="gapSm"', /the label "gapSm"( is not plain words|: no measure is known for the word)/, ['Gap 6px', 'gapSm 6px']],
   'a label past the edge of the drawing': [LINE, moved(LINE, 570, 138), /the label "Line height" runs out of the drawing/],
-  'two labels on one another': [CORNER, moved(CORNER, 215, 45), /the labels "Gap 6" and "Corner 8" cover each other/],
+  'two labels on one another': [CORNER, moved(CORNER, 215, 45), /the labels "Gap 6" and "Corner 8" cover each other/, ['L138 62', 'L230 67']],
   'text under 12px': [TEXT, TEXT.replace('style="', 'style="font-size: 11px; '), /the label "Text" is 11px text, under 12px/],
   'text under 12px as painted': [TEXT, TEXT.replace('style="', 'style="transform: scale(.75); '), /the label "Text" is 10\.5\d*px text, under 12px/],
   'a faint label': [TEXT, TEXT.replace('style="', 'style="color: oklch(75% .1 262); '), /the label "Text" has a contrast of 2\.\d+:1/],
@@ -161,6 +182,16 @@ test('a corner circle may lie on hatching that runs around the whole part, or cl
   if (skipWithoutChromium(t, unavailable)) return;
   assert.deepEqual(await audit(change([hatched('M140 86h312v128h-312zM188 126h216v48h-216z')])), []);
   assert.deepEqual(await audit(change([hatched('M404 86h48v128h-48z')])), []);
+});
+
+test('a corner circle under 10px in radius is a plain line, also where the line of another size runs through it', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  assert.deepEqual(await audit(change(small(SMALL_LEADER))), []);
+  // the ends of a line of text led out to the right, as in a field: one starts in the circle, near its middle
+  assert.deepEqual(await audit(change(small(`${SMALL_LEADER}<path d="M146 95H480M146 190H480"/>`))), []);
+  // from 10px on it keeps its dashes and its cross
+  const ten = '<circle cx="150" cy="96" r="10" stroke-dasharray="5 4"/><path d="M146.7 96h6.6M150 92.7v6.6M150 96L142.9 88.9"/><path d="M142.9 88.9L138 62"/>';
+  assert.deepEqual(await audit(change(cornered(ten, 2.5))), []);
 });
 
 test('a text fits its field when it has room between the paddings', async (t) => {
