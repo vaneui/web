@@ -536,7 +536,10 @@ export async function tokenCopy(browser, base, path) {
         return writeText.call(clipboard, text);
       };
     });
-    for (const i of [...new Set([0, Math.floor(count / 2), count - 1])]) {
+    // The first, middle and last rows, and the first row named by its tokens.json path, which copies
+    // its path (the ramp's steps, which came first, are named by their custom properties since 1.18)
+    const pathRow = await buttons.evaluateAll((els) => els.findIndex((el) => !el.closest('[data-token-row]').dataset.tokenRow.startsWith('--')));
+    for (const i of [...new Set([0, Math.floor(count / 2), count - 1, pathRow])].filter((n) => n >= 0)) {
       const button = buttons.nth(i);
       if (!(await button.evaluate((el) => el.checkVisibility({ visibilityProperty: true })))) continue;
       const token = await button.evaluate((el) => el.closest('[data-token-row]').dataset.tokenRow);
@@ -701,8 +704,13 @@ export async function allTokensSearch(browser, base, path) {
   const words = described.description.toLowerCase().match(/[a-z]{5,}/g).filter((w) => !describedName.toLowerCase().includes(w));
   const allText = tokenLeaves(REFERENCE_TOKENS).map((leaf) => `${leaf.css ?? leaf.path} ${leaf.description ?? ''}`.toLowerCase());
   const word = words.sort((a, b) => allText.filter((t) => t.includes(a)).length - allText.filter((t) => t.includes(b)).length)[0];
+  // A step of the neutral ramp is found by the custom property the stylesheet declares for it
+  // (a tuned one, --color-neutral-475, where the file has it)
+  const ramp = tokenLeaves(REFERENCE_TOKENS).filter((leaf) => leaf.path.startsWith('palette.'));
+  const rampStep = ramp.find((leaf) => leaf.path === 'palette.neutral.475') ?? ramp[0];
   const queries = [
     { by: 'name', q: 'duration-slow', row: '--transition-duration-slow' },
+    { by: 'name', q: rampStep.css, row: rampStep.css },
     { by: 'value', q: tokenColor('light', '--color-chart-1', REFERENCE_TOKENS).hex, row: '--color-chart-1' },
     { by: 'description', q: word, row: describedName },
   ];

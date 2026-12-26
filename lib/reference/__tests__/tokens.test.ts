@@ -206,8 +206,9 @@ test('allTokenRows: every token of tokens.json in exactly one row, named by its 
   assert.equal(new Set(rows.map((r) => r.name)).size, rows.length, 'one row per name');
   for (const row of rows) {
     for (const path of row.paths) {
-      const css = cssOf(path) ?? (/^(?:light|dark)\.(?:color|shadow)\.|^transition\.|^breakpoint\./.test(path)
-        ? `--${path.replace(/^(?:light|dark)\./, '').replace('.', '-')}` : null);
+      const css = cssOf(path) ?? (/^palette\./.test(path) ? `--color-${path.replace(/^palette\./, '').replace(/\./g, '-')}`
+        : /^(?:light|dark)\.(?:color|shadow)\.|^transition\.|^breakpoint\./.test(path)
+          ? `--${path.replace(/^(?:light|dark)\./, '').replace('.', '-')}` : null);
       assert.equal(row.name, css ?? path, `${path} is named ${css ?? path}`);
     }
     assert.equal(row.copy, row.name.startsWith('--') ? `var(${row.name})` : row.name, `${row.name} copies var(--name), or its path`);
@@ -215,7 +216,20 @@ test('allTokenRows: every token of tokens.json in exactly one row, named by its 
   }
   assert.deepEqual(rows.find((r) => r.name === '--color-bg-primary')?.paths, ['light.color.bg-primary', 'dark.color.bg-primary']);
   assert.deepEqual(rows.find((r) => r.name === '--shadow-raised')?.paths, ['light.shadow.raised', 'dark.shadow.raised']);
-  assert.ok(rows.some((r) => r.name === 'palette.neutral.475'), 'a tuned step of the ramp, which the stylesheet does not declare, is named by its path');
+  // The neutral ramp: @vaneui/ui 1.18 declares every step as --color-neutral-N, the tuned ones (475)
+  // too, so each row is named, found and copied by that custom property, never by its tokens.json path
+  const steps = leaves().map(([path]) => path).filter((path) => path.startsWith('palette.neutral.'));
+  assert.ok(steps.length >= 17 && steps.includes('palette.neutral.475'), `${steps.length} steps of the ramp, 475 among them`);
+  for (const path of steps) {
+    const name = `--color-neutral-${path.split('.').pop()}`;
+    const row = rows.find((r) => r.paths.includes(path));
+    assert.ok(CSS.includes(`${name}:`), `the stylesheet declares ${name}`);
+    assert.equal(row?.name, name, `${path} is named ${name}, not by its path`);
+    assert.equal(row?.copy, `var(${name})`, `${path} copies var(${name}), which is CSS`);
+    // The list's search reads a row's name, values and description, as the reader sees them
+    const found = rows.filter((r) => [r.name, ...r.values.map((v) => v.text), r.description ?? ''].join(' ').toLowerCase().includes(name));
+    assert.ok(found.some((r) => r.paths.includes(path)), `searching ${name} finds ${path} (found ${found.map((r) => r.name).join(', ') || 'nothing'})`);
+  }
   // The groups, as the file groups its tokens
   assert.deepEqual(ALL_TOKEN_GROUPS.map((g) => g.id), ['color', 'typography', 'spacing', 'radius', 'height', 'shadow', 'motion', 'z-index', 'breakpoint', 'other']);
   for (const g of ALL_TOKEN_GROUPS) assert.ok(g.label.trim(), g.id);

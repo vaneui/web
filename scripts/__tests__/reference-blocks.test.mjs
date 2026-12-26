@@ -6,7 +6,7 @@
 // Chromium in reference-measure.test.mjs and all-tokens-check.test.mjs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { REFERENCE_BLOCKS, SIZE_STEP_ROWS, allTokenGroups, allTokenRows, cssNameOf, tokenGroupOf, tokenLeaves } from '../audit-site.mjs';
+import { REFERENCE_BLOCKS, SIZE_STEP_ROWS, allTokenGroups, allTokenRows, cssNameOf, referenceIssues, tokenGroupOf, tokenLeaves } from '../audit-site.mjs';
 import { INTERACTION_PAGES } from '../interaction-audit.mjs';
 import { REFERENCE_BLOCK_NAMES } from '../../lib/reference/blocks.mjs';
 import { CSS, STEPS } from './referenceFixture.mjs';
@@ -35,6 +35,17 @@ test('the CSS name the audit gives a token is one the stylesheet declares, and e
   // A scheme pair is one row that shows both values
   assert.deepEqual(allTokenRows().get('--shadow-raised'), ['light.shadow.raised', 'dark.shadow.raised']);
   assert.deepEqual(allTokenRows().get('spacing.4'), ['spacing.4']);
+  // Every step of the neutral ramp, the tuned 475 too, is a row by the custom property the stylesheet declares
+  const steps = leaves.filter((leaf) => leaf.path.startsWith('palette.neutral.'));
+  assert.ok(steps.length >= 17, `${steps.length} steps of the ramp`);
+  for (const { path } of steps) assert.deepEqual(allTokenRows().get(`--color-neutral-${path.split('.').pop()}`), [path], path);
+});
+
+test('a row of a step of the neutral ramp is checked by its one value, not as a light and dark pair', () => {
+  const hex = tokenLeaves().find((leaf) => leaf.path === 'palette.neutral.475').value.hex.toLowerCase();
+  const reading = (text) => ({ width: 1280, blocks: [], chips: [], specimens: [], measures: [], rows: [{ token: '--color-neutral-475', block: 'all-tokens', text, chips: [] }] });
+  assert.deepEqual(referenceIssues(reading(`--color-neutral-475 ${hex} Tuned`)), []);
+  assert.deepEqual(referenceIssues(reading('--color-neutral-475 #123456 Tuned')), [`row --color-neutral-475: does not print its value (${hex} from palette.neutral.475)`]);
 });
 
 test('the size steps the audit requires are the rows of the old "Steps by size" and "Padding on smaller screens" tables', () => {

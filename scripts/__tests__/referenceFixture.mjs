@@ -53,6 +53,9 @@ export function leaves(file = TOKENS) {
 export function cssName(path, node) {
   const named = node?.$extensions?.['com.vaneui']?.css;
   if (named) return named;
+  // A step of the neutral ramp: the stylesheet declares palette.neutral.475 as --color-neutral-475
+  const step = /^palette\.([\w-]+)\.([\w-]+)$/.exec(path);
+  if (step) return `--color-${step[1]}-${step[2]}`;
   const m = /^(?:(?:light|dark)\.(color|shadow)|(transition|breakpoint))\.([\w-]+)$/.exec(path);
   return m ? `--${m[1] ?? m[2]}-${m[3]}` : null;
 }
@@ -192,7 +195,7 @@ function allTokens(wrong) {
     const values = row.paths.map((path) => {
       let text = valueText(path, row.type);
       if (wrong.has('all-value') && path === 'spacing.4') text = '15px';
-      const chip = /^--color-/.test(row.name) ? `<span data-token="${row.name}" data-scheme="${path.split('.')[0]}" data-theme="${path.split('.')[0]}" style="display:inline-block;width:16px;height:16px;background:var(${row.name}, var(--color-bg-primary));box-shadow:inset 0 0 0 1px rgb(128 128 128 / 0.5)"></span>` : '';
+      const chip = /^--color-/.test(row.name) && /^(light|dark)\./.test(path) ? `<span data-token="${row.name}" data-scheme="${path.split('.')[0]}" data-theme="${path.split('.')[0]}" style="display:inline-block;width:16px;height:16px;background:var(${row.name}, var(--color-bg-primary));box-shadow:inset 0 0 0 1px rgb(128 128 128 / 0.5)"></span>` : '';
       const scheme = /^(light|dark)\./.test(path) ? `${path.split('.')[0]} ` : '';
       return `<span class="value">${chip}${scheme}${esc(text)}</span>`;
     }).join(' ');

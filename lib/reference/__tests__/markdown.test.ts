@@ -155,7 +155,9 @@ test('all-tokens: one table per group, every token named by its CSS name or path
   visit(tokens, []);
   for (const [path, node] of leaves) {
     const m = /^(?:(?:light|dark)\.(color|shadow)|(transition|breakpoint))\.([\w-]+)$/.exec(path);
-    const name = node.$extensions?.['com.vaneui']?.css ?? (m ? `--${m[1] ?? m[2]}-${m[3]}` : path);
+    // A step of the neutral ramp is the custom property the stylesheet declares: --color-neutral-475
+    const step = /^palette\.([\w-]+)\.([\w-]+)$/.exec(path);
+    const name = node.$extensions?.['com.vaneui']?.css ?? (step ? `--color-${step[1]}-${step[2]}` : m ? `--${m[1] ?? m[2]}-${m[3]}` : path);
     const line = rowNaming(rows, name);
     assert.ok(line, `no row names ${name}`);
     const value = valueAt(path);

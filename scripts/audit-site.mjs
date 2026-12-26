@@ -121,6 +121,8 @@ export const ALLOWED = [
     { path: '/blocks/plan-breakdown/', share: '46%', value: '$59,070' },
     { path: '/blocks/revenue-dashboard/', share: '46%', value: '$59,070' },
     { path: '/blocks/donut-chart/', share: '42%', value: '$54,120' },
+    { path: '/docs/foundations/chart-colors', share: '41%', value: '41' },
+    { path: '/docs/foundations/chart-colors', share: '46%', value: '46' },
   ].map(({ path, share, value }) => ({
     path,
     issue: `"${share}" sits 2px above the line of "${value}" in div.vane-row`,
@@ -2174,13 +2176,17 @@ export function tokenLeaves(tokens = REFERENCE_TOKENS) {
 
 /**
  * The CSS custom property of a token: the one tokens.json names in `$extensions["com.vaneui"].css`,
- * else the name the stylesheet declares for a scheme color (`--color-*`), a scheme shadow
- * (`--shadow-*`), a transition (`--transition-*`) or a breakpoint (`--breakpoint-*`); null for a token
- * with no custom property of its own, which the reference names by its path
+ * else the name the stylesheet declares for a step of the neutral ramp (`palette.neutral.475` is
+ * `--color-neutral-475`: @vaneui/ui 1.18 declares every step, the tuned ones too), a scheme color
+ * (`--color-*`), a scheme shadow (`--shadow-*`), a transition (`--transition-*`) or a breakpoint
+ * (`--breakpoint-*`); null for a token with no custom property of its own, which the reference names
+ * by its path
  */
 export function cssNameOf(path, node = tokenNode(path)) {
   const named = node?.$extensions?.['com.vaneui']?.css;
   if (typeof named === 'string') return named;
+  const step = /^palette\.([\w-]+)\.([\w-]+)$/.exec(path);
+  if (step) return `--color-${step[1]}-${step[2]}`;
   const m = /^(?:(?:light|dark)\.(color|shadow)|(transition|breakpoint))\.([\w-]+)$/.exec(path);
   return m ? `--${m[1] ?? m[2]}-${m[3]}` : null;
 }
@@ -2768,7 +2774,9 @@ export function referenceIssues(reading, { expected = [], scripted = true, token
   for (const row of reading.rows) {
     const where = `row ${row.token}`;
     const text = row.text.toLowerCase();
-    if (/^--color-/.test(row.token)) {
+    // A step of the neutral ramp is a --color-* name too, with one value and no scheme
+    const rampStep = rowsOfFile.get(row.token)?.every((path) => path.startsWith('palette.'));
+    if (/^--color-/.test(row.token) && !rampStep) {
       for (const scheme of ['light', 'dark']) {
         const want = tokenColor(scheme, row.token, tokens);
         if (!want) {
@@ -2781,6 +2789,12 @@ export function referenceIssues(reading, { expected = [], scripted = true, token
       continue;
     }
     const paths = rowsOfFile.get(row.token);
+    const node = paths ? null : tokenNode(row.token, tokens);
+    const css = node && typeof node === 'object' && '$value' in node ? cssNameOf(row.token, node) : null;
+    if (css) {
+      issues.push(`${where}: is named by its tokens.json path, not by ${css}, the custom property the stylesheet declares`);
+      continue;
+    }
     if (!paths) {
       issues.push(`${where}: tokens.json has no token by that name or path`);
       continue;
