@@ -1,8 +1,8 @@
 // The stops of the landing's drawing: where the camera looks at each one, what is drawn there, and the
 // small map of the card. All sizes are read from the rendered card, as in the still drawings.
-import { boxOutline, isSquircle, plainRadius, type Box, type Camera, type Corner } from '../../lib/blueprint/geometry';
+import { boxOutline, isSquircle, plainRadius, squareFor, type Box, type Camera, type Corner } from '../../lib/blueprint/geometry';
 import { boxesIn, cornerOf, firstLine, inkTop, readMarks, type Mark, type Reading } from './marks';
-import { dimension, extensions, familyOf, labelSize, line, onPaper, penOf, roundCorner, zone, type Label, type Place, type Shape, type Sheet } from './sheet';
+import { dimension, extensions, familyOf, labelSize, line, onPaper, penOf, roundCorner, zone, type Label, type Place, type Shape, type Sheet, type Squares } from './sheet';
 
 export const STOPS = ['Whole card', 'Corner', 'Padding', 'Text', 'Button'] as const;
 
@@ -14,6 +14,8 @@ export interface Zoom {
   /** Size of the drawing */
   width: number;
   height: number;
+  /** One square of the paper in the card's own pixels, at every stop */
+  square: number;
   /** The card, its texts and its buttons as lines, in the card's own pixels; `wide` and `pad` are the map's, in px of the drawing */
   map: { card: Box; d: string; viewBox: string; wide: number; pad: number };
 }
@@ -24,6 +26,12 @@ const CLEAR = 12;
 /** Where the card lies on the paper while the camera looks at a point of it: that point is in the middle */
 export const placeOf = ({ x, y, scale }: Camera, { width, height }: { width: number; height: number }): Place =>
   ({ x: width / 2 - x * scale, y: height / 2 - y * scale, scale });
+
+/** The squares of the paper there: they cross at the card's corner, and grow with it */
+export function squaresOf(camera: Camera, zoom: Zoom): Squares {
+  const { x, y } = onPaper(zoom.map.card, placeOf(camera, zoom));
+  return { x, y, side: zoom.square * camera.scale };
+}
 
 /** What the camera sees of the card, for the map: the card's box if that is smaller */
 export function viewOf({ x, y, scale }: Camera, { width, height, map: { card } }: Zoom): Box {
@@ -96,33 +104,38 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
 
   // The whole card leaves room for the labels beside it. Where it would come near the map, it stands higher
   const cardRoom = width - (narrow ? 0 : 2 * (pen.gutter + Math.max(...sizes[0].map(size => wideOf(size))) + edge));
-  const cardScale = Math.min(fit(card.width + (narrow ? 40 : 180), card.height + 90, 2.1), cardRoom / card.width);
+  const { size: square, scale: cardScale } = squareFor(card.height, Math.min(fit(card.width + (narrow ? 40 : 180), card.height + 90, 2.1), cardRoom / card.width));
   const [cardRight, cardLow] = [(width + card.width * cardScale) / 2, (height + card.height * cardScale) / 2];
   const lift = cardRight + CLEAR > mapLeft ? Math.max(0, cardLow + CLEAR - mapTop) : 0;
 
+  // At every stop a square of the paper is whole px, so all its lines have one weight
+  const whole = (scale: number) => Math.floor(scale * square) / square;
   // The corner is as close as its whole circle fits, with its label over it and the title still out of sight
   const [r, letters] = [plainRadius(corner, card), inkTop(titleEl, title)];
-  const cornerScale = Math.min((width - 2 * edge) / (2 * r), (height - 44) / (letters - card.y), 16);
+  const cornerScale = whole(Math.min((width - 2 * edge) / (2 * r), (height - 44) / (letters - card.y), 16));
   // How close the camera comes to the text, and the room beside it for its line height
-  const [textRoom, textScale] = narrow ? [4.8 * font, 3.4] : [12 * font, fit(190, 66, 7)];
+  const [textRoom, textScale] = narrow ? [4.8 * font, whole(3.4)] : [12 * font, whole(fit(190, 66, 7))];
   // The buttons with the label of their height beside them, as close as they fit in a view that is 2.44
   // times as high as they are; a phone shows one button. It starts right under the text, so they stand alone
   const [first, buttonsWide] = narrow ? [edit.x, edit.width] : [send.x, edit.x + edit.width - send.x];
   const buttonLabel = (narrow ? 12 : 22) + pen.reach + wideOf(sizes[4][0], narrow);
-  const buttonScale = Math.min((width - buttonLabel - (narrow ? 18 : 40)) / buttonsWide, height / (2.44 * send.height), 6.5);
+  const buttonScale = whole(Math.min((width - buttonLabel - (narrow ? 18 : 40)) / buttonsWide, height / (2.44 * send.height), 6.5));
   // The room left of them puts them in the middle with that label. On a phone it is smaller than the gap to the
   // other button, so no piece of that one shows: by 1px for the outside half of its outline, and 1px more
   const spare = (width - buttonsWide * buttonScale - buttonLabel) / 2;
   const buttonRoom = narrow ? Math.min(spare, (edit.x - send.x - send.width) * buttonScale - 2) : spare + buttonLabel;
-  const cameras: Camera[] = [
+  const looks: Camera[] = [
     { x: card.x + card.width / 2, y: card.y + card.height / 2 + lift / cardScale, scale: cardScale },
     { x: card.x + (narrow ? r : Math.min(20, (width / 2 - edge) / cornerScale)), y: Math.min(card.y + 11, letters - height / 2 / cornerScale), scale: cornerScale },
-    { x: card.x + (narrow ? 30 : 44), y: card.y + (narrow ? 24 : 30), scale: fit(narrow ? 70 : 100, narrow ? 58 : 68, 9) },
+    { x: card.x + (narrow ? 30 : 44), y: card.y + (narrow ? 24 : 30), scale: whole(fit(narrow ? 70 : 100, narrow ? 58 : 68, 9)) },
     { x: middleFrom(text.x, textRoom, textScale), y: middleAt(text.y + firstOfText.height, textScale), scale: textScale },
     { x: middleFrom(first, buttonRoom, buttonScale), y: text.y + text.height + height / 2 / buttonScale, scale: buttonScale },
   ];
 
-  const stops = cameras.map((camera, i): Stop => {
+  const stops = looks.map((look, i): Stop => {
+    // The card's corner is at whole px too, where two lines of the squares cross
+    const near = onPaper(card, placeOf(look, { width, height }));
+    const camera = { ...look, x: look.x + (near.x - Math.round(near.x)) / look.scale, y: look.y + (near.y - Math.round(near.y)) / look.scale };
     const at = placeOf(camera, { width, height });
     const shapes: Shape[] = [];
     const labels: Label[] = [];
@@ -231,7 +244,7 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
   const across = (box: Box, share = 1) => `M${box.x} ${box.y + box.height / 2}h${box.width * share}`;
   const secondOfText = { ...firstOfText, y: firstOfText.y + firstOfText.height };
   return {
-    stops, width, height,
+    stops, width, height, square,
     map: {
       card, ...map,
       viewBox: `-5 -5 ${around.width} ${around.height}`,

@@ -24,13 +24,15 @@ export function NotificationListCard() {
             ) : (
               <Avatar sm src={face(n.who)} name={n.who} />
             )}
-            <Col xs noGap flex1 minW0>
-              <Text sm><Text as="span" inheritSize fontMedium>{n.who}</Text> {n.text}</Text>
-              {"quote" in n ? <Text sm secondary>&ldquo;{n.quote}&rdquo;</Text> : null}
-            </Col>
-            <Row xs noShrink>
-              <Text xs tertiary whitespaceNowrap>{n.time}</Text>
-              {"unread" in n ? <svg width="8" height="8" role="img" aria-label="Unread"><circle cx="4" cy="4" r="4" style={{ fill: ACCENT }} /></svg> : null}
+            <Row sm flex1 itemsBaseline minW0>
+              <Col xs noGap flex1 minW0>
+                <Text sm><Text as="span" inheritSize fontMedium>{n.who}</Text> {n.text}</Text>
+                {"quote" in n ? <Text sm secondary>&ldquo;{n.quote}&rdquo;</Text> : null}
+              </Col>
+              <Row xs noShrink>
+                <Text xs tertiary whitespaceNowrap>{n.time}</Text>
+                {"unread" in n ? <svg width="8" height="8" role="img" aria-label="Unread"><circle cx="4" cy="4" r="4" style={{ fill: ACCENT }} /></svg> : null}
+              </Row>
             </Row>
           </Row>
         ))}

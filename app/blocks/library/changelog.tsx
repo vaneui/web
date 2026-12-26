@@ -45,7 +45,7 @@ export function Changelog({ titleTag = "h2" }: { titleTag?: "h1" | "h2" }) {
 
           <Col noGap divided>
             {releases.map((r) => (
-              <Row key={r.version} as="article" xl tabletStack itemsStart paddingY>
+              <Row key={r.version} as="article" xl tabletStack itemsBaseline paddingY>
                 <Col xs noGap noShrink className="w-40">
                   <Text sm fontMedium><time dateTime={r.iso}>{r.date}</time></Text>
                   <Text sm tertiary tabularNums>Version {r.version}</Text>

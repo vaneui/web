@@ -12,7 +12,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
         <Text lg fontSemibold>Fieldnote</Text>
       </Row>
       <Card lg wFull className="max-w-md">{children}</Card>
-      <Row sm flexWrap justifyCenter>
+      <Row sm flexWrap justifyCenter itemsBaseline>
         <Text xs tertiary>© 2026 Fieldnote, Inc.</Text>
         <Link href="/privacy" xs secondary noUnderline>Privacy</Link>
         <Link href="/help" xs secondary noUnderline>Help</Link>

@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { Avatar, Badge, Card, Chip, Col, Divider, Link, Progress, Row, Text, Title, type CardProps } from "@vaneui/ui";
 
 // One term and its value; the list is a <dl>, so screen readers announce the pairs
-function Item({ term, children }: { term: string; children: ReactNode }) {
+function Item({ term, itemsCenter, children }: { term: string; itemsCenter?: boolean; children: ReactNode }) {
   return (
-    <Row as="div" justifyBetween paddingY itemsStart>
+    <Row as="div" justifyBetween paddingY itemsStart={!itemsCenter}>
       <Text as="dt" sm secondary whitespaceNowrap>{term}</Text>
       <Col as="dd" xs noGap itemsEnd minW0>{children}</Col>
     </Row>
@@ -41,7 +41,7 @@ export function DetailsPanel(props: CardProps) {
           <Text sm>Mar 1, 2027</Text>
           <Text xs secondary>In 77 days</Text>
         </Item>
-        <Item term="Owner">
+        <Item term="Owner" itemsCenter>
           <Row xs>
             <Avatar xs src="/images/avatars/sofia-rossi.svg" name="Sofia Rossi" alt="" />
             <Text sm>Sofia Rossi</Text>
@@ -63,7 +63,7 @@ export function DetailsPanel(props: CardProps) {
       </Col>
 
       <Divider />
-      <Row justifyBetween>
+      <Row justifyBetween itemsBaseline>
         <Link href="/customers/halcyon-labs/billing" sm>Open in billing</Link>
         <Text xs secondary>Synced 4 minutes ago</Text>
       </Row>

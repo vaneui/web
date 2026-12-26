@@ -23,9 +23,11 @@ function Item({ mark, time, last = false, extra, children }: { mark: ReactNode; 
         {last ? null : <Divider vertical flex1 className="my-1" />}
       </Col>
       <Col lg gapSm flex1 minW0 marginB={!last}>
-        <Row justifyBetween className="min-h-8">
-          <Text sm>{children}</Text>
-          <Text xs tertiary whitespaceNowrap>{time}</Text>
+        <Row className="min-h-8">
+          <Row flex1 justifyBetween itemsBaseline>
+            <Text sm>{children}</Text>
+            <Text xs tertiary whitespaceNowrap>{time}</Text>
+          </Row>
         </Row>
         {extra}
       </Col>

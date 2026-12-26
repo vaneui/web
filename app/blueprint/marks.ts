@@ -81,17 +81,22 @@ export function cornerOf(el: Element): Corner {
 }
 
 let canvas: CanvasRenderingContext2D | null = null;
-/** The measures of a text in a CSS `font` */
-function measureText(text: string, font: string): TextMetrics {
+/** The measures of a text in a CSS `font`, with the letters of the page or those of a component (`.bp-subject` in blueprint.css) */
+function measureText(text: string, font: string, letters: 'auto' | 'geometricPrecision'): TextMetrics {
   canvas ??= document.createElement('canvas').getContext('2d')!;
   canvas.font = font;
+  canvas.textRendering = letters;
   return canvas.measureText(text);
 }
-export const textWidth = (text: string, font: string) => measureText(text, font).width;
+/** How wide a text of the page is, such as a label */
+export const textWidth = (text: string, font: string) => measureText(text, font, 'auto').width;
+/** The measures of a text of the component, in the style of its part. Its `font` is empty in forced colors, the longhands are not */
+const measureIn = ({ fontStyle, fontWeight, fontSize, fontFamily }: CSSStyleDeclaration, text: string) =>
+  measureText(text, `${fontStyle} ${fontWeight} ${fontSize} ${fontFamily}`, 'geometricPrecision');
 
 /** The top of the letters in a part's first line, which is taller than they are */
 export function inkTop(el: Element, { y, height }: Box): number {
-  const { actualBoundingBoxAscent, fontBoundingBoxAscent, fontBoundingBoxDescent } = measureText(el.textContent, getComputedStyle(el).font);
+  const { actualBoundingBoxAscent, fontBoundingBoxAscent, fontBoundingBoxDescent } = measureIn(getComputedStyle(el), el.textContent);
   return y + (height + fontBoundingBoxAscent - fontBoundingBoxDescent) / 2 - actualBoundingBoxAscent;
 }
 
@@ -106,7 +111,7 @@ export function firstLine(el: Element, toBox: (rect: DOMRect) => Box): Box {
     return {
       x: box.x + px(style.borderLeftWidth) + px(style.paddingLeft),
       y: box.y + (el instanceof HTMLTextAreaElement ? px(style.borderTopWidth) + px(style.paddingTop) : (box.height - height) / 2),
-      width: textWidth(text.split('\n')[0], style.font),
+      width: measureIn(style, text.split('\n')[0]).width,
       height,
     };
   }

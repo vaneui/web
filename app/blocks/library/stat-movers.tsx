@@ -17,8 +17,10 @@ export function StatMoversCard() {
           <Row key={m.company} sm justifyBetween paddingY>
             <Row sm minW0>
               <Avatar xs src={face(m.contact)} name={m.contact} />
-              <Text sm fontMedium truncate>{m.company}</Text>
-              <Text xs tertiary truncate>{m.note}</Text>
+              <Row sm itemsBaseline minW0>
+                <Text sm fontMedium truncate>{m.company}</Text>
+                <Text xs tertiary truncate>{m.note}</Text>
+              </Row>
             </Row>
             <Text sm fontMedium success={m.up} danger={!m.up} whitespaceNowrap>{m.change}</Text>
           </Row>

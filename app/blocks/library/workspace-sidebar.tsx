@@ -114,7 +114,7 @@ export function WorkspaceSidebar({ current = "/inbox", menuButton = true }: { cu
         </Col>
         <Col>
           <Card sm>
-            <Row justifyBetween>
+            <Row justifyBetween itemsBaseline>
               <Text sm fontMedium>Trial ends in 9 days</Text>
               <Text xs tertiary tabularNums>5 of 14</Text>
             </Row>

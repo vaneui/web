@@ -24,7 +24,7 @@ function StillDrawing({ slug, name, marks, edges, width, text, children }: Still
   }, [marks, edges]));
 
   return (
-    <Figure ref={figure} name={slug} width={width} text={text} at={still?.at} sheet={still} component={children}>
+    <Figure ref={figure} name={slug} width={width} text={text} at={still?.at} squares={still?.squares} sheet={still} component={children}>
       <Caption title={still ? `${name} ${still.size}` : name} scale={still?.at.scale} sizes={still?.sizes}/>
     </Figure>
   );

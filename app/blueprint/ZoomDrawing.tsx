@@ -5,10 +5,10 @@ import { Button, IconButton, Row, Text } from '@vaneui/ui';
 import { Pause, Play } from 'lucide-react';
 import { cameraBetween, type Camera } from '../../lib/blueprint/geometry';
 import { usePrefersReducedMotion } from '../landing/Reveal';
-import { Figure, inWords, placed } from './Figure';
+import { Figure, inWords, placed, squared } from './Figure';
 import { ReportCard } from './ReportCard';
 import { useRedraw } from './useRedraw';
-import { placeOf, planZoom, STOPS, viewOf, type Zoom } from './zoom';
+import { placeOf, planZoom, squaresOf, STOPS, viewOf, type Zoom } from './zoom';
 
 /** How long the camera moves to a stop, and stays there, in ms */
 const MOVE = 1500;
@@ -18,8 +18,8 @@ const ease = (p: number) => (p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2);
 /**
  * The landing's drawing: a camera goes from the whole card into its corner, its padding, its text and
  * its buttons, and draws the sizes at each stop. It plays while it is on the screen; Pause or a stop's
- * button ends that. The camera moves the card without rendering; between two moves nothing runs but
- * one timer.
+ * button ends that. The camera moves the card and the squares of the paper without rendering; between
+ * two moves nothing runs but one timer.
  */
 export function ZoomDrawing() {
   const reduced = usePrefersReducedMotion();
@@ -68,6 +68,7 @@ export function ZoomDrawing() {
     const look = (to: Camera) => {
       camera.current = to;
       figure.current?.querySelector<HTMLElement>('[data-blueprint-subject]')?.style.setProperty('transform', placed(placeOf(to, zoom)));
+      if (figure.current) Object.assign(figure.current.style, squared(squaresOf(to, zoom)));
       for (const [name, value] of Object.entries(viewOf(to, zoom))) view.current?.setAttribute(name, String(value));
     };
     const target = zoom.stops[at].camera;
@@ -111,7 +112,7 @@ export function ZoomDrawing() {
 
   return (
     <>
-      <Figure ref={figure} name="zoom" className="bp-figure--zoom" width={[20, 17.5]} sheet={zoom && !moving ? zoom.stops[at].sheet : null}
+      <Figure ref={figure} name="zoom" className="bp-figure--zoom" width={[20.25, 17]} sheet={zoom && !moving ? zoom.stops[at].sheet : null}
               component={<ReportCard/>}>
         {zoom && (
           <svg data-blueprint-map aria-hidden="true" className="bp-map" viewBox={zoom.map.viewBox}

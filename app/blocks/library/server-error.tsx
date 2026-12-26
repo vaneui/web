@@ -59,7 +59,7 @@ export function ServerError() {
         </Row>
 
         <Card wFull>
-          <Row justifyBetween>
+          <Row justifyBetween itemsBaseline>
             <Title as="h2" sm>Fieldnote status</Title>
             <Text xs secondary>Updated 2 minutes ago</Text>
           </Row>
@@ -84,7 +84,7 @@ export function ServerError() {
         </Row>
       </Col>
 
-      <Row sm flexWrap justifyCenter>
+      <Row sm flexWrap justifyCenter itemsBaseline>
         <Text xs tertiary>© 2026 Fieldnote, Inc.</Text>
         <Link href="mailto:support@fieldnote.app" xs secondary noUnderline>support@fieldnote.app</Link>
       </Row>

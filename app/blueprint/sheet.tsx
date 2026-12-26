@@ -5,12 +5,14 @@ import type { Box } from '../../lib/blueprint/geometry';
 import { textWidth, type Mark, type Side } from './marks';
 
 export interface Shape {
-  /** `line` measures, `faint` leads to it, `level` carries a height to the ruler, `edge` outlines a part, `round` is
-   *  the plain round corner, `band` a tinted strip, `zone` a hatched one */
-  look: 'line' | 'faint' | 'level' | 'edge' | 'round' | 'band' | 'zone';
+  /** `line` measures, `faint` leads to it, `level` carries a height to the ruler, `edge` outlines a part, `corner` is
+   *  the plain round corner, `round` its circle in dashes, `band` a tinted strip, `zone` a hatched one */
+  look: 'line' | 'faint' | 'level' | 'edge' | 'corner' | 'round' | 'band' | 'zone';
   d: string;
   /** Cuts the shape to an outline */
   clip?: string;
+  /** Wider and in the color of the paper, to lie under the line it sets off */
+  halo?: boolean;
 }
 
 export interface Label {
@@ -39,6 +41,9 @@ export interface Sheet {
 
 /** Where the component's upper left corner lies on the paper, in px of the drawing, and how much it is enlarged */
 export interface Place { x: number; y: number; scale: number }
+
+/** The squares of the paper, in px of the drawing: a crossing of two lines, and the side of a square */
+export interface Squares { x: number; y: number; side: number }
 
 /** Narrower than this in rem, a drawing has the room of a phone: smaller text, closer lines, fewer labels */
 const NARROW = 35;
@@ -91,10 +96,10 @@ export function roundCorner(cx: number, cy: number, r: number, right: boolean, l
   const reach = r * Math.SQRT1_2;
   const cross = Math.min(tick, r / 3);
   const circle = `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
-  if (r < PLAIN_CIRCLE) return [{ look: 'line', d: circle }];
+  if (r < PLAIN_CIRCLE) return [{ look: 'corner', d: circle }];
   return [
     { look: 'round', d: circle },
-    { look: 'line', d: `M${cx - cross} ${cy}H${cx + cross}M${cx} ${cy - cross}V${cy + cross}M${cx} ${cy}L${cx + (right ? reach : -reach)} ${cy + (low ? reach : -reach)}` },
+    { look: 'corner', d: `M${cx - cross} ${cy}H${cx + cross}M${cx} ${cy - cross}V${cy + cross}M${cx} ${cy}L${cx + (right ? reach : -reach)} ${cy + (low ? reach : -reach)}` },
   ];
 }
 
@@ -109,14 +114,14 @@ export function Lines({ shapes, id }: { shapes: Shape[]; id: string }) {
         </pattern>
         {clips.map((d, i) => <clipPath key={d} id={`${id}-${i}`}><path d={d}/></clipPath>)}
       </defs>
-      {shapes.map(({ look, d, clip }, i) => {
+      {shapes.map(({ look, d, clip, halo }, i) => {
         const clipPath = clip && `url(#${id}-${clips.indexOf(clip)})`;
         return look === 'zone' ? (
           <g key={i} clipPath={clipPath} fillRule="evenodd">
             <path className="bp-band" d={d}/>
             <path style={{ fill: `url(#${id}-hatch)` }} stroke="none" d={d}/>
           </g>
-        ) : <path key={i} className={`bp-${look}`} d={d} clipPath={clipPath}/>;
+        ) : <path key={i} className={`bp-${look}${halo ? ' bp-halo' : ''}`} d={d} clipPath={clipPath}/>;
       })}
     </svg>
   );

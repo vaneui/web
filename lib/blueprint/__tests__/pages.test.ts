@@ -53,6 +53,16 @@ test('the data file draws exactly the pages asked for, and the size ladder on sp
   assert.deepEqual([...ladderPages], [LADDER]);
 });
 
+test('the drawings the audit lets stand off a line of their squares are drawings, each with its reason', async () => {
+  const { OFF_LINES } = await import('../../../scripts/audit-site.mjs');
+  const reasons = Object.entries(OFF_LINES);
+  assert.ok(reasons.length > 0);
+  assert.deepEqual(reasons.filter(([slug, reason]) => !SLUGS.includes(slug) || !reason), []);
+  // the ones asked to fit on all sides are not among them
+  const fitting = ['button', 'icon-button', 'navlink', 'badge', 'chip', 'avatar', 'icon', 'input', 'textarea', 'select', 'segmented-control', 'card', 'img'];
+  assert.deepEqual(fitting.filter((slug) => Object.hasOwn(OFF_LINES, slug)), []);
+});
+
 test('each component page marks one to six sizes', async () => {
   const { blueprintPages } = await import('../../../app/blueprint/pages');
   const counts = Object.entries(blueprintPages).map(([slug, page]) => [slug, page.marks.length] as const);

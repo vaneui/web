@@ -15,7 +15,7 @@ const metrics = [
 export function SparkListCard(props: CardProps) {
   return (
     <Card tabularNums {...props}>
-      <Row justifyBetween>
+      <Row justifyBetween itemsBaseline>
         <Title>Key metrics</Title>
         <Text xs tertiary>Last 8 months</Text>
       </Row>

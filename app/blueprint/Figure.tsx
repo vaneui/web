@@ -5,15 +5,18 @@
 import React, { useId } from 'react';
 import { Row, Text, ThemeProvider } from '@vaneui/ui';
 import type { Reading } from './marks';
-import { Labels, Lines, type Place, type Sheet } from './sheet';
+import { Labels, Lines, type Place, type Sheet, type Squares } from './sheet';
 
 /** The transform that puts the component at its place on the paper */
 export const placed = ({ x, y, scale }: Place) => `translate(${x}px, ${y}px) scale(${scale})`;
 
+/** The style that lays the squares of the paper */
+export const squared = ({ x, y, side }: Squares) => ({ backgroundPosition: `${x}px ${y}px`, backgroundSize: `${side}px ${side}px` });
+
 /** Measured sizes as words for the caption, each once: `Height 32px, Padding 12px` */
 export const inWords = (sizes: Pick<Reading, 'mark' | 'value'>[]) => [...new Set(sizes.map(({ mark, value }) => `${mark.word} ${value}px`))].join(', ');
 
-export function Figure({ ref, name, className = '', width, text, at, sheet, component, children }: {
+export function Figure({ ref, name, className = '', width, text, at, squares, sheet, component, children }: {
   ref: React.Ref<HTMLElement>;
   /** Its `data-blueprint`, which the site audit looks for */
   name: string;
@@ -22,8 +25,9 @@ export function Figure({ ref, name, className = '', width, text, at, sheet, comp
   width?: [wide: number, narrow: number];
   /** Size of the text around the component in rem; the page's if not given */
   text?: number;
-  /** Where the component is; left out by a drawing that moves it itself */
+  /** Where the component is, and the squares under it; left out by a drawing that moves them itself */
   at?: Place;
+  squares?: Squares;
   /** Its lines and labels; null until they are laid out, and while the component moves */
   sheet: Sheet | null;
   component: React.ReactNode;
@@ -32,7 +36,8 @@ export function Figure({ ref, name, className = '', width, text, at, sheet, comp
 }) {
   const id = useId();
   return (
-    <figure ref={ref} data-blueprint={name} data-drawn={sheet ? '' : undefined} className={`bp-figure ${className}`}>
+    <figure ref={ref} data-blueprint={name} data-drawn={sheet ? '' : undefined} className={`bp-figure ${className}`}
+            style={squares && squared(squares)}>
       {/* A picture of the component: nothing in it takes focus or is read out */}
       <div data-blueprint-subject inert className="bp-subject"
            style={{

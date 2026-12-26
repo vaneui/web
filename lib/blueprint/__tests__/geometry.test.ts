@@ -1,12 +1,13 @@
 // The geometry of the blueprint drawings (lib/blueprint/geometry.ts): the plain radius a drawn corner
-// stands for, the outline of a box with its real corner curve, and the camera's way between two
-// stops. Pure numbers, no DOM; what the drawings show in a page is checked by scripts/audit-site.mjs.
+// stands for, the outline of a box with its real corner curve, the squares of the paper, and the
+// camera's way between two stops. Pure numbers, no DOM; what the drawings show in a page is checked by
+// scripts/audit-site.mjs.
 // Run with:
 //   npx tsx --test lib/blueprint/__tests__/geometry.test.ts
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { boxOutline, cameraBetween, plainRadius, type Box, type Camera, type Corner } from '../geometry';
+import { boxOutline, cameraBetween, plainRadius, squareFor, type Box, type Camera, type Corner } from '../geometry';
 
 type Point = [number, number];
 
@@ -150,6 +151,54 @@ test('a box of zero size, or a scale of zero, draws no NaN and no Infinity', () 
     }
   }
   for (const [x, y] of vertices(boxOutline(BUTTON, { radius: 19.2, shape: 'superellipse(2)', squircleScale: 0 }))) assert.ok(Number.isFinite(x) && Number.isFinite(y));
+});
+
+/* ---------- the squares of the paper ---------- */
+
+// squareFor(height, scale): the squares for a component this high that has room for this enlargement.
+// `size` is one square in px of the component, `drawn` the same on the screen, a whole number, and
+// `scale` the enlargement that gives it, a little less than the one asked for
+
+test('a square is the smallest multiple of 4px of the component that is large enough and divides its height', () => {
+  for (const [what, height, scale, size, drawn] of [
+    ['a Button', 32, 4.55, 4, 18],
+    ['an Input', 32, 2.2, 8, 17],
+    ['an Input on a phone', 32, 1.1, 16, 17],
+    ['a Card', 180, 1.4, 12, 16],
+    ['the card of the landing', 180, 1.852, 12, 22],
+    ['an Icon', 20, 6, 4, 24],
+    ['a box 8px do not divide', 36, 1.8, 12, 21],
+    ['the same, as a browser measures it', 35.98, 1.8, 12, 21],
+  ] as const) {
+    const square = squareFor(height, scale);
+    assert.deepEqual([square.size, square.drawn], [size, drawn], what);
+    near(square.scale, drawn / size, 1e-9, what);
+  }
+});
+
+test('for a height no square divides, or only one over 32px on the screen, it is the smallest that is large enough', () => {
+  for (const [what, height, scale, size, drawn] of [
+    ['a Code', 21.5, 6, 4, 24],
+    ['an Alert', 74, 1.9, 8, 15],
+    ['an Accordion', 151, 1.6, 12, 19],
+    ['a title with 4px too small', 28, 3.4, 8, 27],
+    ['the card of the landing on a phone', 164, 1.066, 16, 17],
+    ['a box only 36px on the screen would divide', 36, 1, 16, 16],
+  ] as const) {
+    const square = squareFor(height, scale);
+    assert.deepEqual([square.size, square.drawn], [size, drawn], what);
+  }
+});
+
+test('a square is whole px on the screen, 14 to 32 of them, and takes less than one from the room', () => {
+  for (let height = 6; height <= 200; height++) for (const scale of [0.85, 1, 1.25, 1.468, 1.9, 2.6, 3.5, 4.8, 5.8, 6]) {
+    const square = squareFor(height, scale);
+    const what = `${height}px at ${scale}: ${JSON.stringify(square)}`;
+    assert.ok(square.size > 0 && square.size % 4 === 0, what);
+    assert.ok(Number.isInteger(square.drawn) && square.drawn >= 14 && square.drawn <= 32, what);
+    near(square.scale * square.size, square.drawn, 1e-9, what);
+    assert.ok(square.scale <= scale + 1e-9 && (scale - square.scale) * square.size < 1, what);
+  }
 });
 
 /* ---------- the camera ---------- */

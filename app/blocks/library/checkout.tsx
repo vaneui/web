@@ -45,7 +45,7 @@ export function Checkout() {
             </Col>
 
             <Col as="fieldset" minW0 aria-labelledby="contact-title">
-              <Row justifyBetween>
+              <Row justifyBetween itemsBaseline>
                 <Title id="contact-title" as="h2">Contact</Title>
                 <Text sm secondary>Have an account? <Link href="/signin">Sign in</Link></Text>
               </Row>
@@ -96,11 +96,11 @@ export function Checkout() {
             </Col>
 
             <Col as="fieldset" minW0 aria-labelledby="payment-title">
-              <Row justifyBetween>
+              <Row justifyBetween itemsBaseline>
                 <Title id="payment-title" as="h2">Payment</Title>
                 <Row xs>
                   <Text as="span" xs tertiary><Lock size={14} /></Text>
-                  <Text xs tertiary>Encrypted, never stored</Text>
+                  <Text xs tertiary className="self-baseline">Encrypted, never stored</Text>
                 </Row>
               </Row>
               <Field type="text" label="Card number" name="cardNumber" inputMode="numeric" autoComplete="cc-number"
