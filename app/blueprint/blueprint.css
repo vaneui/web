@@ -74,6 +74,11 @@
 @keyframes bp-late { from { visibility: hidden; } to { visibility: visible; } }
 @keyframes bp-blank { from { background-image: none; } }
 
+/* Every letter at its exact width. On a screen with one px per px a browser may round it to a whole px, for
+   small text at its own size: enlarged, the letters stand unevenly, and a component as wide as its words is
+   wider than elsewhere and ends beside its squares. A button and a field do not inherit this, so `*` */
+.bp-subject, .bp-subject * { text-rendering: geometricPrecision; }
+
 /* A picture changes nothing under the pointer and starts no motion of its own */
 .bp-subject * { transition: none !important; animation: none !important; }
 

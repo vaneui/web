@@ -313,7 +313,7 @@ const pages = {
     ],
   },
   stack: {
-    width: [6.5, 5.5],
+    width: [6.5, 6.5],
     height: [22.5, 18.75],
     marks: [
       { word: 'Padding', measure: 'padding-left', of: '.vane-stack', side: 'bottom', around: true },
