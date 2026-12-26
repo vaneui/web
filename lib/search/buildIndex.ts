@@ -10,7 +10,8 @@ import { parseFrontmatter } from '../docs/frontmatter';
 import { readPageMarkdown } from '../docs/pageMarkdown';
 import { latestChangelogMarkdown, minorPageText, splitChangelog } from '../docs/changelog';
 import { pagePropsTables, propsTableTitle, type PropsTable } from '../docs/propsTables';
-import { expandReferenceFences } from '../reference/markdown';
+import { findReferenceFences } from '../reference/blocks.mjs';
+import { referenceBlockMarkdown } from '../reference/markdown';
 import { TOOLS, toolHref } from '../../app/tools/tools';
 import { BLOCKS, blockHref } from '../../app/blocks/blocks';
 import type { SearchEntry, SearchIndex } from './types';
@@ -105,16 +106,29 @@ interface PageSource {
   tables: PropsTable[];
 }
 
-/**
- * Every docs page in sidebar order, with the props tables the page itself renders (pagePropsTables).
- * A block of the visual token reference is read as the tables the `.md` route prints for it, so its
- * token names and values are found under the heading it sits in.
- */
+/** Every docs page in sidebar order, with the props tables the page itself renders (pagePropsTables) */
 function readPages(root: string): PageSource[] {
   return docsSectionsMeta.flatMap((section, sectionIndex) => section.pages.map((page) => {
     const { frontmatter, body } = parseFrontmatter(readPageMarkdown(root, section, page) ?? '');
-    return { sectionIndex, page, body: expandReferenceFences(body), tables: pagePropsTables(page, frontmatter) };
+    return { sectionIndex, page, body, tables: pagePropsTables(page, frontmatter) };
   }));
+}
+
+/**
+ * The text of the blocks of the visual token reference in each part of a page (0 is the intro, then
+ * one per heading, as splitMarkdown counts them), read as the tables the `.md` route prints for each
+ * block (expandReferenceFences), so its token names and values are found under the heading it sits in.
+ * splitMarkdown skips the fences themselves, as it skips any code fence.
+ */
+function referenceTexts(body: string): string[] {
+  const parts: string[] = [];
+  for (const fence of findReferenceFences(body)) {
+    // A block has no headings of its own, so all of its text is the intro
+    const text = splitMarkdown(referenceBlockMarkdown(fence.name)).intro;
+    const part = splitMarkdown(body.slice(0, fence.start)).sections.length;
+    parts[part] = parts[part] ? `${parts[part]} ${text}` : text;
+  }
+  return parts;
 }
 
 /**
@@ -139,13 +153,17 @@ function propsEntry(base: Omit<SearchEntry, 'path' | 'text'>, table: PropsTable,
   return { ...base, url: `${base.url}#${toHtmlId(title)}`, path: [title], text: props.join(' ') };
 }
 
-/** A page's own entry and one per heading, each heading linked by the id its page gives it */
-function markdownEntries(base: Omit<SearchEntry, 'path' | 'text'>, description: string, body: string): SearchEntry[] {
+/**
+ * A page's own entry and one per heading, each heading linked by the id its page gives it; `references`
+ * holds the reference block text of each part (referenceTexts)
+ */
+function markdownEntries(base: Omit<SearchEntry, 'path' | 'text'>, description: string, body: string, references: string[] = []): SearchEntry[] {
   const { intro, sections } = splitMarkdown(body);
   const trails = headingTrails(sections);
+  const reference = (part: number) => (references[part] ? { reference: references[part] } : {});
   return [
-    { ...base, path: [], text: [description, intro].filter(Boolean).join(' ') },
-    ...sections.map((s, i) => ({ ...base, url: s.id ? `${base.url}#${s.id}` : base.url, path: trails[i], text: s.text })),
+    { ...base, path: [], text: [description, intro].filter(Boolean).join(' '), ...reference(0) },
+    ...sections.map((s, i) => ({ ...base, url: s.id ? `${base.url}#${s.id}` : base.url, path: trails[i], text: s.text, ...reference(i + 1) })),
   ];
 }
 
@@ -168,7 +186,7 @@ function pageEntries({ sectionIndex, page, body, tables }: PageSource, distinct:
     ];
   }
 
-  const entries = markdownEntries(base, page.description, body);
+  const entries = markdownEntries(base, page.description, body, referenceTexts(body));
   entries.push(...tables.map((table) => propsEntry(base, table, distinct)));
   return entries;
 }

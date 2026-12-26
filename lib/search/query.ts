@@ -1,6 +1,7 @@
 /**
  * Client-side docs search over the build-time index: every query word must match the page name,
- * a heading or the text; matches in names and headings outrank matches in body text.
+ * a heading, the text or the reference blocks; matches in names and headings outrank matches in body
+ * text, and body text outranks the reference blocks.
  */
 
 import type { SearchEntry, SearchIndex, SearchSection } from './types';
@@ -38,6 +39,7 @@ interface Prepared {
   heading: Field;
   trail: Field;
   text: Field;
+  reference: Field;
   /** Page name and heading with spaces and punctuation removed, for whole-query matches */
   pageKey: string;
   headingKey: string;
@@ -83,6 +85,7 @@ export function prepareIndex(index: SearchIndex): PreparedIndex {
         heading: field(heading),
         trail: field(entry.path.slice(0, -1).join(' ')),
         text: field(entry.text),
+        reference: field(entry.reference ?? ''),
         pageKey: compact(entry.page),
         headingKey: compact(heading),
       };
@@ -109,11 +112,15 @@ const PAGE = [0, 3, 8, 12];
 const HEADING = [0, 2, 7, 10];
 const TRAIL = [0, 1, 3, 5];
 const TEXT = [0, 0.4, 1.2, 2];
+// The reference blocks list every token by name and value, so a match there counts a little less than
+// the same match in the prose: the section that says what a token does comes before the tables
+const REFERENCE = [0, 0.3, 0.9, 1.5];
 
 // Points when an entry holds the query exactly as typed (`--br-scale`, `data-theme="dark"`): its
 // words alone are common (`br` starts `brand`), so the page that documents the name must win
 const EXACT_HEADING = 16;
 const EXACT_TEXT = 12;
+const EXACT_REFERENCE = 9;
 
 /**
  * The query as typed (folded, runs of spaces collapsed) when it holds punctuation that splits it
@@ -135,6 +142,7 @@ function score(p: Prepared, terms: string[], key: string, exact = ''): number {
       HEADING[matchStrength(term, p.heading)],
       TRAIL[matchStrength(term, p.trail)],
       TEXT[matchStrength(term, p.text)],
+      REFERENCE[matchStrength(term, p.reference)],
     );
     if (best === 0) return 0;
     total += best;
@@ -144,6 +152,7 @@ function score(p: Prepared, terms: string[], key: string, exact = ''): number {
   if (exact) {
     if (p.heading.folded.includes(exact)) total += EXACT_HEADING;
     else if (p.text.folded.includes(exact)) total += EXACT_TEXT;
+    else if (p.reference.folded.includes(exact)) total += EXACT_REFERENCE;
   }
   return total * (p.entry.weight ?? 1);
 }
@@ -209,6 +218,14 @@ export function snippet(text: string, terms: string[]): Segment[] {
   return segments;
 }
 
+/** The excerpt of an entry: from its prose, or from its reference blocks when only they hold a match */
+export function excerpt(entry: SearchEntry, terms: string[]): Segment[] {
+  const { text, reference = '' } = entry;
+  const fromReference = reference !== '' && hitRanges(text, terms).length === 0
+    && (text === '' || hitRanges(reference, terms).length > 0);
+  return snippet(fromReference ? reference : text, terms);
+}
+
 export function displayTitle(entry: SearchEntry): string {
   return entry.path[entry.path.length - 1] ?? entry.page;
 }
@@ -243,7 +260,7 @@ export function search(index: PreparedIndex, query: string, { limit = 30, perPag
       entry: p.entry,
       score,
       title: highlight(displayTitle(p.entry), terms),
-      snippet: snippet(p.entry.text, terms),
+      snippet: excerpt(p.entry, terms),
     });
     if (hits.length >= limit) break;
   }
