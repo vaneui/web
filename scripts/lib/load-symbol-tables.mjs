@@ -1,11 +1,12 @@
 // Symbol-table loader for the docs build pipeline.
 //
-// Returns a record of three Sets — one per package — listing the *value*
+// Returns a record of four Sets — one per package — listing the *value*
 // exports a fence body may legally reference:
 //
-//   { '@vaneui/ui': Set<string>, 'lucide-react': Set<string>, 'react': Set<string> }
+//   { '@vaneui/ui': Set<string>, '@vaneui/charts': Set<string>,
+//     'lucide-react': Set<string>, 'react': Set<string> }
 //
-// `@vaneui/ui` and `lucide-react` are parsed from their bundled .d.ts files
+// `@vaneui/ui`, `@vaneui/charts` and `lucide-react` are parsed from their bundled .d.ts files
 // using the TypeScript compiler API. Type-only re-exports are filtered out
 // (an `export type { Foo }` declaration, or an individual `type Foo` specifier
 // inside a non-type-only export). `export *` declarations are followed
@@ -183,11 +184,14 @@ function resolvePackageTypes(packageName) {
 }
 
 /**
- * @returns {{ '@vaneui/ui': Set<string>, 'lucide-react': Set<string>, 'react': Set<string> }}
+ * @returns {{ '@vaneui/ui': Set<string>, '@vaneui/charts': Set<string>, 'lucide-react': Set<string>, 'react': Set<string> }}
  */
 export function loadSymbolTables() {
   const vaneui = new Set();
   collectExportsFromDts(resolvePackageTypes('@vaneui/ui'), vaneui, new Set(), 0);
+
+  const charts = new Set();
+  collectExportsFromDts(resolvePackageTypes('@vaneui/charts'), charts, new Set(), 0);
 
   const icons = new Set();
   collectExportsFromDts(resolvePackageTypes('lucide-react'), icons, new Set(), 0);
@@ -195,6 +199,7 @@ export function loadSymbolTables() {
 
   return {
     '@vaneui/ui': vaneui,
+    '@vaneui/charts': charts,
     'lucide-react': icons,
     react: new Set(REACT_BUILTINS),
   };
