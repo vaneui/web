@@ -2830,8 +2830,12 @@ export async function auditFigureMotion(page, { reduced }) {
 /** What a page printed before it was scrolled leaves out: a block that waits for the scroll is see-through. For a page with motion */
 export async function auditPrintedUnread(page) {
   await page.emulateMedia({ media: 'print' });
-  const missing = await page.evaluate(() => [...document.querySelectorAll('main :is(h1, h2, h3, p)')]
-    .filter((el) => el.checkVisibility() && !el.checkVisibility({ opacityProperty: true })).map((el) => el.textContent.trim()));
+  const missing = await page.evaluate(() => {
+    // A block that has just begun to wait is still fading out
+    for (const el of document.querySelectorAll('[data-reveal]')) for (const fade of el.getAnimations()) fade.finish();
+    return [...document.querySelectorAll('main :is(h1, h2, h3, p)')]
+      .filter((el) => el.checkVisibility() && !el.checkVisibility({ opacityProperty: true })).map((el) => el.textContent.trim());
+  });
   await page.emulateMedia({ media: 'screen' });
   return missing.length ? [`in print ${missing.length} texts are missing until the page was scrolled: "${missing.slice(0, 3).join('", "')}"`] : [];
 }

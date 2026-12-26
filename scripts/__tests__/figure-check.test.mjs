@@ -7,7 +7,7 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { WATCH_FIGURE, auditFigure, auditFigureAlone, auditFigureModes, auditFigureMotion, auditForcedFigure, auditPrintedPage, shareImageIssues } from '../audit-site.mjs';
+import { WATCH_FIGURE, auditFigure, auditFigureAlone, auditFigureModes, auditFigureMotion, auditForcedFigure, auditPrintedPage, auditPrintedUnread, shareImageIssues } from '../audit-site.mjs';
 import { launchChromium, skipWithoutChromium } from './chromium.mjs';
 
 /** A photo without a white or gray place in it, light and dark */
@@ -317,6 +317,23 @@ test('on paper a text is read with the color under it, by its size, and only whe
     'in print 1 text has a contrast of 2.62:1, #a0a0a0 on #ffffff: "Half through"',
     'in print 1 text has a contrast of 1.61:1, #cccccc on #ffffff: "you@example.com"',
   ]);
+});
+
+test('a page printed before it was scrolled has the text that waits for the scroll', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const printed = async (rule) => {
+    const page = await browser.newPage({ reducedMotion: 'no-preference' });
+    await page.setContent(`<!doctype html><style>[data-reveal] { transition: opacity 9s; } [data-reveal=out] { opacity: 0; } ${rule}</style>
+      <main><h1>Read</h1><div data-reveal><h2>Waits</h2><p>Waits too</p><p hidden>Left out</p></div></main>`);
+    // Still fading out when the page is printed
+    await page.evaluate(() => { getComputedStyle(document.querySelector('[data-reveal]')).opacity; document.querySelector('[data-reveal]').dataset.reveal = 'out'; });
+    const found = await auditPrintedUnread(page);
+    assert.equal(await page.evaluate(() => matchMedia('screen').matches), true, 'the page is still shown as print');
+    await page.close();
+    return found;
+  };
+  assert.deepEqual(await printed('@media print { [data-reveal] { opacity: 1; transition: none; } }'), []);
+  assert.deepEqual(await printed(''), ['in print 2 texts are missing until the page was scrolled: "Waits", "Waits too"']);
 });
 
 test('in forced colors its lines and labels show where they were', async (t) => {

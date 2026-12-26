@@ -380,6 +380,8 @@ test('a browser is asked for one of the two kinds of letters, and never for none
   const [exact, rounded] = ['exact', 'rounded'].map((letters) => browserWith(letters).args);
   assert.ok(exact.includes('--font-render-hinting=none'), exact.join(' '));
   assert.ok(rounded.includes('--font-render-hinting=full'), rounded.join(' '));
+  // A machine that draws the edges of letters in red and blue gave gray words a color
+  for (const args of [exact, rounded]) assert.ok(args.includes('--disable-lcd-text'), args.join(' '));
   for (const kind of [undefined, '', 'medium', 'constructor']) assert.throws(() => browserWith(kind), /needs the kind of letters: exact or rounded/, String(kind));
 });
 
