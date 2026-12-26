@@ -9,9 +9,9 @@ import { compile } from 'tailwindcss';
 
 const globals = fs.readFileSync(new URL('../../app/globals.css', import.meta.url), 'utf8');
 
-/** The `@custom-variant dark ...;` statement of app/globals.css, or '' when there is none */
+/** The `@custom-variant dark` statement of app/globals.css, on one line or a block, or '' when there is none */
 function darkVariant(css) {
-  return /^@custom-variant dark\b[^;]*;/m.exec(css)?.[0] ?? '';
+  return /^@custom-variant dark\b(?:[^;{]*;|[^]*?^})/m.exec(css)?.[0] ?? '';
 }
 
 async function compileDark(variant) {
@@ -33,4 +33,6 @@ test('app/globals.css ties the `dark:` variant to data-theme', async () => {
   assert.match(css, /\[data-theme="dark"\]/);
   // A light island inside a dark page keeps the light value
   assert.match(css, /:not\([^{]*\[data-theme="light"\]/);
+  // On paper every page is light: the library prints it so
+  assert.match(css, /@media screen/);
 });
