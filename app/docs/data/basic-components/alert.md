@@ -183,7 +183,7 @@ What you add: render the Alert at the moment its message appears, do not remove 
 
 ### How do I make an Alert dismissible?
 
-Alert has no close button of its own. Put an `IconButton` with an `aria-label`, such as `aria-label="Dismiss"`, after the message, and remove the Alert from your state in its `onClick`. Wrap the message in a `Text` so it takes the free width and the button sits at the end edge, as in [With a title and actions](#with-a-title-and-actions). Inside a form, give the IconButton `type="button"`.
+Alert has no close button of its own; one is [planned on the Roadmap](/docs/reference/roadmap#planned-additions-to-current-components). Put an `IconButton` with an `aria-label`, such as `aria-label="Dismiss"`, after the message, and remove the Alert from your state in its `onClick`. Wrap the message in a `Text` so it takes the free width and the button sits at the end edge, as in [With a title and actions](#with-a-title-and-actions). Inside a form, give the IconButton `type="button"`.
 
 ### How do I stack an Alert's button under the message on phones?
 

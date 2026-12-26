@@ -14,6 +14,12 @@
  * - toc: Enter on an "On this page" link leaves the next Tab in the table of contents instead of the
  *   section it jumped to;
  * - copy: a copy button announces nothing to a screen reader, or drops focus to the page;
+ * - token-copy: the copy button of a token row of the visual token reference does not put
+ *   `var(--color-...)` of its token on the clipboard, does not say "Copied" in a role="status" line,
+ *   or loses keyboard focus, at 1280 and 375px;
+ * - appearance-choice: the appearance chosen above the reference's token table is not in the URL,
+ *   does not show its ten rows, is lost on Back from another page, or a link that names one opens
+ *   on another;
  * - theme-toggle: the header's theme button changes the theme without exposing its state;
  * - editor: Tab stays in a code editor and nothing says how to leave it, or the way it names fails;
  * - phone-menu: at 375px the header menu does not mark the current section with aria-current;
@@ -54,6 +60,10 @@ export const INTERACTION_PAGES = [
   '/',
   '/docs/basic-components/button',
   '/docs/reference/changelog',
+  // The visual token reference: token tables with copy buttons and the appearance choice
+  '/docs/foundations/design-tokens',
+  // Every token: the search, the group choice and the copy buttons of the all-tokens list
+  '/docs/foundations/all-tokens',
   '/blocks/cards',
   '/blocks/pricing-plan',
   '/blocks/careers-page',
@@ -493,6 +503,399 @@ async function copy(browser, base, path) {
     if (kinds.size >= 4) break;
   }
   await page.context().close();
+  return issues;
+}
+
+/**
+ * The copy button of a token row (the visual token reference): Enter puts `var(--color-...)` of the
+ * row's token on the clipboard, says "Copied" in a role="status" line and leaves focus on the
+ * button, at 1280 and 375px. A few rows are pressed: the first, one in the middle and the last.
+ */
+export async function tokenCopy(browser, base, path) {
+  const issues = [];
+  for (const width of [1280, 375]) {
+    const page = await open(browser, base, path, { width, clipboard: true });
+    const buttons = page.locator('[data-token-row] button');
+    const count = await buttons.count();
+    if (!count) {
+      await page.context().close();
+      return issues;
+    }
+    await page.evaluate(() => {
+      window.__said = [];
+      new MutationObserver((records) => {
+        for (const record of records) {
+          const el = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+          const live = el?.closest('[role=status]');
+          if (live?.textContent.trim()) window.__said.push(live.textContent.trim());
+        }
+      }).observe(document.body, { subtree: true, childList: true, characterData: true });
+      const { clipboard } = navigator;
+      const { writeText } = clipboard;
+      clipboard.writeText = (text) => {
+        window.__auditCopied = text;
+        return writeText.call(clipboard, text);
+      };
+    });
+    // The first, middle and last rows, and the first row named by its tokens.json path, which copies
+    // its path (the ramp's steps, which came first, are named by their custom properties since 1.18)
+    const pathRow = await buttons.evaluateAll((els) => els.findIndex((el) => !el.closest('[data-token-row]').dataset.tokenRow.startsWith('--')));
+    for (const i of [...new Set([0, Math.floor(count / 2), count - 1, pathRow])].filter((n) => n >= 0)) {
+      const button = buttons.nth(i);
+      if (!(await button.evaluate((el) => el.checkVisibility({ visibilityProperty: true })))) continue;
+      const token = await button.evaluate((el) => el.closest('[data-token-row]').dataset.tokenRow);
+      const where = `token-copy: ${width}px: the copy button of ${token}`;
+      await untilHydrated(button);
+      const name = await button.evaluate((el) => (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' '));
+      if (!/copy/i.test(name)) issues.push(`${where} is named "${name}", which does not say it copies`);
+      await page.evaluate(() => { window.__said = []; window.__auditCopied = undefined; });
+      await button.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => window.__auditCopied !== undefined && window.__said.length > 0, null, { timeout: REACTS_WITHIN }).catch(() => {});
+      const after = await page.evaluate(() => ({
+        copied: window.__auditCopied,
+        said: window.__said,
+        focus: document.activeElement?.closest('[data-token-row]')?.dataset.tokenRow ?? null,
+        onButton: document.activeElement?.tagName === 'BUTTON',
+      }));
+      // A CSS name is copied as var(--name); a token with none (named by its tokens.json path) as its path
+      const want = token.startsWith('--') ? `var(${token})` : token;
+      if (after.copied === undefined) issues.push(`${where} copies nothing`);
+      else if (after.copied.trim() !== want) issues.push(`${where} copies "${String(after.copied).slice(0, 60)}", not "${want}"`);
+      if (!after.said.some((text) => /copied/i.test(text))) issues.push(`${where} does not say "Copied" in a status line${after.said.length ? ` (it says "${after.said[0].slice(0, 40)}")` : ''}`);
+      if (!after.onButton || after.focus !== token) issues.push(`${where} loses keyboard focus`);
+    }
+    await page.context().close();
+  }
+  return issues;
+}
+
+/** The ten tokens of an appearance, as its table shows them */
+const appearanceRows = (a) => [
+  `text-${a}`, `bg-${a}`, `bg-hover-${a}`, `bg-active-${a}`, `bg-filled-${a}`, `bg-filled-hover-${a}`,
+  `bg-filled-active-${a}`, `text-filled-${a}`, `border-${a}`, `focus-${a}`,
+].map((name) => `--color-${name}`);
+const APPEARANCES = ['primary', 'secondary', 'tertiary', 'accent', 'success', 'danger', 'warning', 'info'];
+
+/**
+ * Idle time (ms, see `within`) a reference block gets to show what its URL names once React has
+ * hydrated it: it reads `location.search` only then, so the server markup shows no choice
+ */
+const SHOWS_URL_STATE_WITHIN = 15_000;
+
+/** Runs in the page: whether the appearance block shows the ten rows of `want`, with its radio checked */
+function appearanceShown({ want, rows }) {
+  const block = document.querySelector('[data-reference="color-appearances"]');
+  if (!block) return false;
+  const shown = [...block.querySelectorAll('[data-token-row]')]
+    .filter((r) => r.checkVisibility({ visibilityProperty: true })).map((r) => r.dataset.tokenRow);
+  return block.querySelector('input[type=radio]:checked')?.value === want
+    && shown.length === rows.length && rows.every((t) => shown.includes(t));
+}
+
+/**
+ * The appearance chosen above the token table of the reference (`data-reference="color-appearances"`)
+ * goes into the URL (`?appearance=accent`), shows that appearance's ten rows, survives Back from
+ * another page, and a URL that names one opens on it
+ */
+export async function appearanceChoice(browser, base, path) {
+  const page = await open(browser, base, path);
+  const block = page.locator('[data-reference="color-appearances"]');
+  if (!(await block.count())) {
+    await page.context().close();
+    return [];
+  }
+  const issues = [];
+  /** The appearance whose ten rows the block shows, or what it shows instead */
+  const state = (p) => p.evaluate(({ appearances, rows }) => {
+    const shown = [...document.querySelectorAll('[data-reference="color-appearances"] [data-token-row]')]
+      .filter((r) => r.checkVisibility({ visibilityProperty: true })).map((r) => r.dataset.tokenRow);
+    const one = appearances.find((a) => rows[a].length === shown.length && rows[a].every((t) => shown.includes(t)));
+    const checked = document.querySelector('[data-reference="color-appearances"] input[type=radio]:checked');
+    return { appearance: one ?? null, shown: shown.length, checked: checked?.value ?? null, search: location.search };
+  }, { appearances: APPEARANCES, rows: Object.fromEntries(APPEARANCES.map((a) => [a, appearanceRows(a)])) });
+
+  const start = await state(page);
+  if (!start.appearance) issues.push(`appearance-choice: the table shows ${start.shown} rows, not the ten of one appearance`);
+  const target = start.appearance === 'accent' ? 'success' : 'accent';
+  const radio = block.locator(`input[type=radio][value="${target}"]`);
+  if ((await radio.count()) !== 1) {
+    issues.push(`appearance-choice: no radio for ${target} above the table`);
+    await page.context().close();
+    return issues;
+  }
+  await untilHydrated(radio);
+  const label = radio.locator('xpath=ancestor::label[1]');
+  if (await label.count()) await label.click();
+  else await radio.check();
+  await page.waitForFunction((t) => new URLSearchParams(location.search).get('appearance') === t, target, { timeout: REACTS_WITHIN }).catch(() => {});
+  await settle(page, 100);
+  const chosen = await state(page);
+  if (new URLSearchParams(chosen.search).get('appearance') !== target) issues.push(`appearance-choice: choosing ${target} does not put ?appearance=${target} in the URL (${chosen.search || 'no query'})`);
+  if (chosen.appearance !== target) issues.push(`appearance-choice: choosing ${target} shows ${chosen.appearance ?? `${chosen.shown} rows`}, not its table`);
+
+  await page.goto(new URL('/', base).href, { waitUntil: 'load', timeout: 60_000 });
+  await page.goBack({ waitUntil: 'load' });
+  await page.locator('[data-reference="color-appearances"]').waitFor({ timeout: 15_000 });
+  // The block reads the URL once React has hydrated it: the server markup shows the default
+  await untilHydrated(radio);
+  await within(page, SHOWS_URL_STATE_WITHIN, appearanceShown, { want: target, rows: appearanceRows(target) });
+  const back = await state(page);
+  if (back.appearance !== target || back.checked !== target) issues.push(`appearance-choice: Back from another page shows ${back.appearance ?? `${back.shown} rows`} (${back.checked ?? 'nothing'} checked) instead of ${target}`);
+  await page.context().close();
+
+  const linked = await open(browser, base, `${path}${path.includes('?') ? '&' : '?'}appearance=info`);
+  await untilHydrated(linked.locator('[data-reference="color-appearances"] input[type=radio]').first());
+  await within(linked, SHOWS_URL_STATE_WITHIN, appearanceShown, { want: 'info', rows: appearanceRows('info') });
+  const opened = await state(linked);
+  if (opened.appearance !== 'info' || opened.checked !== 'info') issues.push(`appearance-choice: a link with ?appearance=info opens on ${opened.appearance ?? `${opened.shown} rows`} (${opened.checked ?? 'nothing'} checked)`);
+  await linked.context().close();
+  return issues;
+}
+
+/** Runs in the page: the rows of the all-tokens list, shown and hidden, with their text */
+function allTokensState() {
+  const root = document.querySelector('[data-reference="all-tokens"]');
+  const rows = [...root.querySelectorAll('[data-token-row]')];
+  const on = (r) => r.checkVisibility({ visibilityProperty: true });
+  const field = root.querySelector('input[type=search], [role=searchbox]');
+  return {
+    shown: rows.filter(on).map((r) => r.dataset.tokenRow),
+    shownText: rows.filter(on).map((r) => r.textContent.toLowerCase()),
+    hidden: rows.filter((r) => !on(r)).map((r) => [r.dataset.tokenRow, r.textContent.toLowerCase()]),
+    field: field?.value ?? null,
+    search: location.search,
+  };
+}
+
+/** Runs in the page: whether the all-tokens field holds `q` and the list shows only rows that hold it */
+function allTokensFiltered(q) {
+  const root = document.querySelector('[data-reference="all-tokens"]');
+  const field = root?.querySelector('input[type=search], [role=searchbox]');
+  if (!field || field.value !== q) return false;
+  const rows = [...root.querySelectorAll('[data-token-row]')];
+  const on = (r) => r.checkVisibility({ visibilityProperty: true });
+  return rows.some((r) => !on(r)) && rows.filter(on).every((r) => r.textContent.toLowerCase().includes(q.toLowerCase()));
+}
+
+/** Records what live regions say from now on, with how politely, in window.__said */
+function listenToLiveRegions() {
+  window.__said = [];
+  const politeness = (el) => {
+    const region = el?.closest('[aria-live], [role=status], [role=alert], [role=log]');
+    if (!region) return null;
+    const live = region.getAttribute('aria-live');
+    if (live) return live;
+    return region.getAttribute('role') === 'alert' ? 'assertive' : 'polite';
+  };
+  new MutationObserver((records) => {
+    for (const record of records) {
+      const el = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+      const how = politeness(el);
+      if (how && how !== 'off') {
+        const region = el.closest('[aria-live], [role=status], [role=alert], [role=log]');
+        if (region.textContent.trim()) window.__said.push({ text: region.textContent.trim(), how });
+      }
+    }
+  }).observe(document.body, { subtree: true, childList: true, characterData: true });
+}
+
+/**
+ * The all-tokens list (`data-reference="all-tokens"`): typing in its search field filters the rows
+ * by name, value and description as the reader types, and says how many show in a polite live
+ * region; the group choice shows exactly one group's rows; both go into the URL (`?q=`, `?group=`),
+ * survive Back from another page, and a link with them opens filtered
+ */
+export async function allTokensSearch(browser, base, path) {
+  const page = await open(browser, base, path);
+  const block = page.locator('[data-reference="all-tokens"]');
+  if (!(await block.count())) {
+    await page.context().close();
+    return [];
+  }
+  const { REFERENCE_TOKENS, allTokenGroups, allTokenRows, tokenColor, tokenGroupOf, tokenLeaves } = await import('./audit-site.mjs');
+  const issues = [];
+  const field = block.locator('input[type=search], [role=searchbox]');
+  if ((await field.count()) !== 1) {
+    await page.context().close();
+    return [`all-tokens: ${(await field.count()) ? 'more than one search field' : 'no search field'} above the list`];
+  }
+  await untilHydrated(field);
+  const named = await field.evaluate((el) => Boolean(el.labels?.length || el.getAttribute('aria-label') || el.getAttribute('aria-labelledby')));
+  if (!named) issues.push('all-tokens: the search field has no label');
+  const start = await page.evaluate(allTokensState);
+  if (start.hidden.length) issues.push(`all-tokens: ${start.hidden.length} rows are hidden before the reader searches`);
+  await page.evaluate(listenToLiveRegions);
+
+  // A word of a description that its own row's name does not hold, and that few rows hold
+  const rowsOf = allTokenRows(REFERENCE_TOKENS);
+  const described = tokenLeaves(REFERENCE_TOKENS).find((leaf) => leaf.path === 'opacity.disabled');
+  const describedName = described.css ?? described.path;
+  const words = described.description.toLowerCase().match(/[a-z]{5,}/g).filter((w) => !describedName.toLowerCase().includes(w));
+  const allText = tokenLeaves(REFERENCE_TOKENS).map((leaf) => `${leaf.css ?? leaf.path} ${leaf.description ?? ''}`.toLowerCase());
+  const word = words.sort((a, b) => allText.filter((t) => t.includes(a)).length - allText.filter((t) => t.includes(b)).length)[0];
+  // A step of the neutral ramp is found by the custom property the stylesheet declares for it
+  // (a tuned one, --color-neutral-475, where the file has it)
+  const ramp = tokenLeaves(REFERENCE_TOKENS).filter((leaf) => leaf.path.startsWith('palette.'));
+  const rampStep = ramp.find((leaf) => leaf.path === 'palette.neutral.475') ?? ramp[0];
+  const queries = [
+    { by: 'name', q: 'duration-slow', row: '--transition-duration-slow' },
+    { by: 'name', q: rampStep.css, row: rampStep.css },
+    { by: 'value', q: tokenColor('light', '--color-chart-1', REFERENCE_TOKENS).hex, row: '--color-chart-1' },
+    { by: 'description', q: word, row: describedName },
+  ];
+  for (const { by, q, row } of queries) {
+    await field.fill('');
+    await page.evaluate(() => { window.__said = []; });
+    await field.focus();
+    await page.keyboard.type(q, { delay: 20 });
+    await page.waitForFunction((query) => {
+      const root = document.querySelector('[data-reference="all-tokens"]');
+      const rows = [...root.querySelectorAll('[data-token-row]')];
+      return rows.some((r) => !r.checkVisibility({ visibilityProperty: true }))
+        && rows.filter((r) => r.checkVisibility({ visibilityProperty: true })).every((r) => r.textContent.toLowerCase().includes(query));
+    }, q.toLowerCase(), { timeout: REACTS_WITHIN }).catch(() => {});
+    await settle(page, 300);
+    const now = await page.evaluate(allTokensState);
+    const where = `all-tokens: typing "${q}" (a ${by})`;
+    if (!now.shown.includes(row)) issues.push(`${where} does not show ${row}`);
+    const stray = now.shown.filter((_, i) => !now.shownText[i].includes(q.toLowerCase()));
+    if (stray.length) issues.push(`${where} still shows ${stray.length} rows without it, such as ${stray[0]}`);
+    const missed = now.hidden.filter(([, text]) => text.includes(q.toLowerCase()));
+    if (missed.length) issues.push(`${where} hides ${missed.length} rows that hold it, such as ${missed[0][0]}`);
+    if (new URLSearchParams(now.search).get('q') !== q) issues.push(`${where} does not put ?q=${q} in the URL (${now.search || 'no query'})`);
+    const said = await page.evaluate(() => window.__said);
+    const count = new RegExp(`(^|\\D)${now.shown.length}(\\D|$)`);
+    const told = said.filter((s) => count.test(s.text));
+    if (!told.length) issues.push(`${where} does not say how many tokens show (${now.shown.length}) in a live region${said.length ? ` (it says "${said.at(-1).text.slice(0, 40)}")` : ''}`);
+    else if (told.every((s) => s.how === 'assertive')) issues.push(`${where} says the count in an assertive live region, which interrupts the reader at every key`);
+  }
+
+  // The group choice: a select or a set of radios in the block, outside the search field
+  await field.fill('');
+  await settle(page, 300);
+  const groups = allTokenGroups(REFERENCE_TOKENS);
+  const groupOfRow = (name) => tokenGroupOf(rowsOf.get(name)?.[0] ?? '');
+  const select = block.locator('select');
+  const radios = block.locator('input[type=radio]');
+  const options = (await select.count())
+    ? await select.first().evaluate((el) => [...el.options].map((o) => o.value))
+    : await radios.evaluateAll((els) => els.map((el) => el.value));
+  if (options.length < 2) issues.push('all-tokens: no group choice above the list');
+  let chosen = null;
+  for (const value of [...new Set([options[1], options.at(-1)])].filter(Boolean)) {
+    if (await select.count()) await select.first().selectOption(value);
+    else {
+      const radio = block.locator(`input[type=radio][value="${value}"]`).first();
+      const label = radio.locator('xpath=ancestor::label[1]');
+      if (await label.count()) await label.click(); else await radio.check();
+    }
+    await page.waitForFunction(() => new URLSearchParams(location.search).has('group'), null, { timeout: REACTS_WITHIN }).catch(() => {});
+    await settle(page, 300);
+    const now = await page.evaluate(allTokensState);
+    const where = `all-tokens: choosing the group "${value}"`;
+    const shownGroups = [...new Set(now.shown.map(groupOfRow))];
+    if (shownGroups.length !== 1) issues.push(`${where} shows rows of ${shownGroups.length ? shownGroups.join(', ') : 'no group'}, not of one group`);
+    else {
+      const want = groups.get(shownGroups[0]);
+      if (want.length !== now.shown.length) issues.push(`${where} shows ${now.shown.length} of the ${want.length} rows of ${shownGroups[0]}`);
+    }
+    if (!new URLSearchParams(now.search).get('group')) issues.push(`${where} does not put ?group= in the URL (${now.search || 'no query'})`);
+    chosen = { value, state: now };
+  }
+
+  // Back from another page keeps the search and the group; a link with them opens filtered
+  if (chosen?.state.shown.length) {
+    const q = chosen.state.shown[0].slice(-6);
+    await field.fill('');
+    await field.focus();
+    await page.keyboard.type(q, { delay: 20 });
+    await page.waitForFunction((query) => new URLSearchParams(location.search).get('q') === query, q, { timeout: REACTS_WITHIN }).catch(() => {});
+    await settle(page, 300);
+    const before = await page.evaluate(allTokensState);
+    await page.goto(new URL('/', base).href, { waitUntil: 'load', timeout: 60_000 });
+    await page.goBack({ waitUntil: 'load' });
+    await page.locator('[data-reference="all-tokens"]').waitFor({ timeout: 15_000 });
+    // The list reads ?q= and ?group= once React has hydrated it: the server markup shows them all
+    await untilHydrated(field);
+    await within(page, SHOWS_URL_STATE_WITHIN, allTokensFiltered, q);
+    const back = await page.evaluate(allTokensState);
+    const params = new URLSearchParams(back.search);
+    if (params.get('q') !== q || params.get('group') !== chosen.value) issues.push(`all-tokens: Back from another page loses the search or the group (${back.search || 'no query'})`);
+    if (back.field !== q) issues.push(`all-tokens: Back from another page empties the search field (it holds "${back.field ?? ''}", not "${q}")`);
+    if (back.shown.length !== before.shown.length || back.shown.some((name, i) => name !== before.shown[i])) issues.push(`all-tokens: Back from another page shows ${back.shown.length} rows, not the ${before.shown.length} it showed`);
+  }
+  await page.context().close();
+
+  const linked = await open(browser, base, `${path}${path.includes('?') ? '&' : '?'}q=duration-slow`);
+  await untilHydrated(linked.locator('[data-reference="all-tokens"]').locator('input[type=search], [role=searchbox]'));
+  await within(linked, SHOWS_URL_STATE_WITHIN, allTokensFiltered, 'duration-slow');
+  const opened = await linked.evaluate(allTokensState);
+  if (opened.field !== 'duration-slow') issues.push(`all-tokens: a link with ?q=duration-slow opens with "${opened.field ?? ''}" in the search field`);
+  if (!opened.shown.includes('--transition-duration-slow') || opened.shownText.some((text) => !text.includes('duration-slow'))) issues.push(`all-tokens: a link with ?q=duration-slow opens on ${opened.shown.length} rows, not the ones that hold it`);
+  await linked.context().close();
+  return issues;
+}
+
+/** Runs in the page: where everything in the motion block is drawn, to tell whether something moved */
+function motionSnapshot() {
+  return [...document.querySelectorAll('[data-reference="motion-tokens"] *')].map((el) => {
+    const r = el.getBoundingClientRect();
+    return `${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.width)},${getComputedStyle(el).transform},${getComputedStyle(el).opacity}`;
+  }).join('|');
+}
+
+/**
+ * The motion block (`data-reference="motion-tokens"`): nothing in it moves on its own; each Play
+ * button moves something and keeps keyboard focus, and each measured duration runs as long as it
+ * says. With reduced motion a Play button is gone or says the motion is off, and moves nothing.
+ */
+export async function motionPlay(browser, base, path) {
+  const issues = [];
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    const page = await open(browser, base, path, { reducedMotion });
+    const block = page.locator('[data-reference="motion-tokens"]');
+    if (!(await block.count())) {
+      await page.context().close();
+      return issues;
+    }
+    const reduced = reducedMotion === 'reduce';
+    const at = reduced ? 'with reduced motion' : 'with motion';
+    const still = await page.evaluate(motionSnapshot);
+    await page.waitForTimeout(700);
+    if ((await page.evaluate(motionSnapshot)) !== still) issues.push(`motion-play: ${at}, something in the motion block moves before any button is pressed`);
+    const buttons = block.getByRole('button', { name: /play/i });
+    const count = await buttons.count();
+    if (!count && !reduced) issues.push('motion-play: the motion block has no Play button');
+    for (let i = 0; i < Math.min(count, 3); i++) {
+      const button = buttons.nth(i);
+      const name = await button.evaluate((el) => (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' '));
+      if (reduced && !/\boff\b|reduced/i.test(name)) issues.push(`motion-play: with reduced motion the button "${name}" is there and does not say the motion is off`);
+      await untilHydrated(button);
+      const before = await page.evaluate(motionSnapshot);
+      await button.focus();
+      await page.keyboard.press('Enter');
+      let moved = false;
+      for (const end = Date.now() + 1_500; !moved && Date.now() < end;) {
+        await page.waitForTimeout(40);
+        moved = (await page.evaluate(motionSnapshot)) !== before;
+      }
+      if (reduced && moved) issues.push(`motion-play: with reduced motion pressing "${name}" moves something`);
+      if (!reduced && !moved) issues.push(`motion-play: pressing "${name}" moves nothing`);
+      if (!(await button.evaluate((el) => el === document.activeElement))) issues.push(`motion-play: ${at}, pressing "${name}" loses keyboard focus`);
+      await page.waitForTimeout(400);
+    }
+    if (!reduced) {
+      // With motion on, each duration the block draws runs as long as its value
+      const durations = await block.evaluate((root) => [...root.querySelectorAll('[data-measure="duration"]')].map((el) => {
+        const s = getComputedStyle(el);
+        const css = (s.animationName && s.animationName !== 'none' ? s.animationDuration : s.transitionDuration).split(',')[0].trim();
+        return { token: el.dataset.token, value: Number(el.dataset.value), ms: /ms$/.test(css) ? parseFloat(css) : parseFloat(css) * 1000 };
+      }));
+      for (const d of durations) if (Math.abs(d.ms - d.value) > 0.5) issues.push(`motion-play: ${d.token} moves in ${d.ms}ms, not its ${d.value}ms`);
+    }
+    await page.context().close();
+  }
   return issues;
 }
 
@@ -1521,6 +1924,10 @@ export async function auditInteractions(browser, base, path) {
   await run('keyboard', () => walk(browser, base, path, { width: 375, backward: true }));
   if (path.startsWith('/docs/')) await run('toc', () => toc(browser, base, path));
   await run('copy', () => copy(browser, base, path));
+  await run('token-copy', () => tokenCopy(browser, base, path));
+  await run('appearance-choice', () => appearanceChoice(browser, base, path));
+  await run('all-tokens', () => allTokensSearch(browser, base, path));
+  await run('motion-play', () => motionPlay(browser, base, path));
   await run('theme-toggle', () => themeToggle(browser, base, path));
   await run('editor', () => editor(browser, base, path));
   await run('phone-menu', () => phoneMenu(browser, base, path));
@@ -1532,7 +1939,8 @@ export async function auditInteractions(browser, base, path) {
   return [...new Set(issues)];
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+/** The pass on its own (Usage at the top) */
+async function runAlone() {
   const { chromium } = await import('playwright');
   const { values: args } = parseArgs({ options: { base: { type: 'string', default: 'http://localhost:3000' }, only: { type: 'string' } } });
   const browser = await chromium.launch(browserWith('exact'));
@@ -1545,4 +1953,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   await browser.close();
   process.exitCode = failed ? 1 : 0;
+}
+
+// Not awaited, as in audit-site.mjs: the all-tokens check imports audit-site.mjs, which imports this
+// module, and that import waits until this module's top level has run
+if (import.meta.url === `file://${process.argv[1]}`) {
+  runAlone().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
 }

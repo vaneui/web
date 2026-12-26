@@ -192,7 +192,7 @@ Display images with VaneUI styling using the [Img](/docs/layout-components/img) 
 
 ## Icons
 
-Wrap any SVG with the [Icon](/docs/basic-components/icon) component to inherit the parent's font color and scale with the size system. The icons in these examples (`Star`, `CircleExclamationPoint`, `Heart`, `Check`) are SVG components from the `lucide-react` package. Where VaneUI has a component of the same name, use the icon by its suffixed name: `MenuIcon` next to `Menu`, `LinkIcon` next to `Link`.
+Wrap any SVG with the [Icon](/docs/basic-components/icon) component to inherit the parent's font color and scale with the size system. The icons in these examples (`Star`, `CircleExclamationPoint`, `Heart`, `Check`) are SVG components from the `lucide-react` package. Where VaneUI has a component of the same name, use the icon by its suffixed name: `MenuIcon` next to `Menu`, `LinkIcon` next to `Link`. For icon sizes inside controls, one stroke style and accessible names, see [Icons](/docs/foundations/icons).
 
 ```tsx demo
 <Row>

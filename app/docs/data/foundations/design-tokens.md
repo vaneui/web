@@ -1,4 +1,6 @@
-Every foundation in VaneUI rests on CSS variables, called tokens, that the components read. This page is the code reference for them: what each token sets, how to read it from your own elements and how to change it. For how to use each foundation on a screen, start with its own page: [Color](/docs/foundations/color), [Typography](/docs/foundations/typography), [Spacing and Layout](/docs/foundations/spacing-and-layout), [Shape](/docs/foundations/shape), [Elevation](/docs/foundations/elevation) and [Motion](/docs/foundations/motion).
+To search every design token and copy its name, see [All Tokens](/docs/foundations/all-tokens). The same data is in `@vaneui/ui/tokens.json`.
+
+Every foundation in VaneUI rests on CSS variables, called design tokens, that the components read. This page is the code reference for them: what each token sets, how to read it from your own elements and how to change it. For how to use each foundation on a screen, start with its own page: [Color](/docs/foundations/color), [Typography](/docs/foundations/typography), [Spacing and Layout](/docs/foundations/spacing-and-layout), [Shape](/docs/foundations/shape), [Elevation](/docs/foundations/elevation) and [Motion](/docs/foundations/motion).
 
 To set tokens for a whole app or one part of it, see [CSS variables](/docs/customization/css-variables), [Dark mode](/docs/customization/dark-mode) and [Using ThemeProvider](/docs/customization/using-theme-provider).
 
@@ -22,45 +24,45 @@ Use the props, not hex values: a color written as `className="bg-red-500"` skips
 
 ### Tokens behind each color role
 
-Every appearance reads a family of tokens: text, background, hover, active, filled background, filled hover, filled active, border and focus. Form fields and toggles have their own.
+Every appearance reads ten tokens: its text, a tint for outline surfaces, the hover and pressed steps on that tint, the filled background with its own hover and pressed steps, the text on the fill, a border and a focus ring. The chips are painted with the live tokens, light mode first and dark mode second. A text token shows as the letters "Aa" on the surface it is read on.
 
-| Token | Light | Dark | Used by |
-|-------|-------|------|---------|
-| `--color-text-primary` | neutral-950 | neutral-50 | Body text, headings |
-| `--color-text-secondary` | neutral 51% | neutral-400 | Descriptions and help text |
-| `--color-text-accent` | blue, lightness 47.8% | blue-400 | Accent text and outline controls |
-| `--color-text-link` | blue-600 | blue-400 | `Link` |
-| `--color-bg-primary` | white | neutral-950 | The page, primary surfaces |
-| `--color-bg-raised` | unset (page color) | neutral-900 | Card, Modal, Popup in dark mode |
-| `--color-bg-secondary` | neutral-50 | neutral-900 | Secondary surfaces |
-| `--color-bg-hover-primary` | neutral-100 | neutral-800 | Hover on primary controls |
-| `--color-bg-filled-primary` | neutral-900 | neutral-200 | Filled primary Button |
-| `--color-bg-filled-accent` | blue-600 | blue-600 | Filled accent controls |
-| `--color-border-primary` | neutral-200 | neutral 28% | Card and Divider edges |
-| `--color-border-form` | neutral 63% | neutral 58% | Input, Textarea, Select edges |
-| `--color-border-toggle` | neutral 62% | neutral 55% | Checkbox, Radio, Switch edges |
-| `--color-bg-form` | white | neutral-950 (page color) | Default fields and toggles |
-| `--color-focus-primary` | blue-600 | blue-400 | Focus ring on neutral controls |
+```reference
+color-palette
+```
 
-The neutral appearances draw their focus ring in blue from their own focus tokens (`--color-focus-primary`, `--color-focus-secondary` and `--color-focus-tertiary`), not from the accent. Text on a filled surface has its own tokens (`--color-text-filled-*`): near-white on the neutral fills, white on accent and danger, a light tint of the appearance on the rest. In dark mode a filled primary Button inverts to a light fill with dark text.
+Pick an appearance to see each of its tokens with its hex value in both schemes, what paints it and, for a text token, its contrast on the surface it sits on. The copy button puts the token's `var()` on the clipboard.
+
+```reference
+color-appearances
+```
+
+The neutral appearances draw their focus ring in blue from their own focus tokens (`--color-focus-primary`, `--color-focus-secondary` and `--color-focus-tertiary`), not from the accent. Text on a filled surface has its own tokens (`--color-text-filled-*`): near-white on the neutral fills, white on accent and danger, a light tint of the appearance on success and info, and a dark brown (amber-950) on the amber warning fill. In dark mode a filled primary Button inverts to a light fill with dark text.
 
 Most pressable parts take only the hue and direction of their hover and pressed colors from the hover and active tokens, and step from their own resting color, so the pressed step goes on from the hover step. A few components still paint the tokens as written, so keep them at 4.5:1 against the text on them: [CSS variables](/docs/customization/css-variables#where-the-hover-and-pressed-tokens-are-painted) lists where.
 
 The outline `primary` `Input`, `Textarea` and `Select` paint `--color-bg-form`, and so do the `Checkbox` and `Radio` box and the outline or ghost `Switch` track. An app that sets `--color-bg-primary` to recolor those fields sets `--color-bg-form` too.
 
+### Link, field and toggle tokens
+
+Links, fields, toggles, dividers and the raised background of dark mode have tokens of their own, outside the eight appearances.
+
+```reference
+color-other
+```
+
 ### Role tokens for your own elements
 
 A page's own elements can read the colors the components paint by what they are, not by appearance. Each resolves in the scheme around it (a dark subtree, a `"system"` region) and under `prefers-contrast: more`.
 
-| Token | What it is |
-|-------|-----------|
-| `--color-surface` | The page, a primary `Section` |
-| `--color-surface-raised`, `--color-surface-overlay` | A primary `Card`; a `Popup`, Menu dropdown or `Modal` (one step lighter than the page in dark mode) |
-| `--color-ink`, `--color-ink-secondary`, `--color-ink-tertiary` | Primary, secondary and tertiary text |
-| `--color-ink-placeholder` | The placeholder of an outline or read-only `primary` field (the default `Input`), and of a ghost one off a fill. Other fields mix their own text color a step toward their surface |
-| `--color-line`, `--color-line-strong` | A `Divider`; the edge of an unchecked `Checkbox`, `Radio` or `Switch` |
-| `--color-selected`, `--color-on-selected` | A checked accent `Checkbox` and its mark |
-| `--color-chart-1` to `--color-chart-8` | A copy of the series colors of `@vaneui/charts`, light and dark |
+```reference
+color-roles
+```
+
+`--color-chart-1` to `--color-chart-8` are a copy of the [series colors of `@vaneui/charts`](/docs/foundations/chart-colors), light and dark, for your own elements.
+
+```reference
+color-chart
+```
 
 In a Tailwind v4 build they are utilities too: `bg-surface-raised`, `text-ink-secondary`, `border-line`, `bg-chart-3`.
 
@@ -138,7 +140,7 @@ The ratios here are WCAG 2 ratios, the measure WCAG 2.2 uses.
 - **Value text** (a field's value, labels, body text) reaches 4.5:1 in every appearance and variant at rest, under the pointer and when pressed, on the light page, the dark page and a dark Card. The same holds for any seed.
 - **Placeholders** are lighter than the value on purpose, and some fall under 4.5:1. The [Input](/docs/form-components/input#variants) page has the details. Give every field a visible label with `Field` or `Label`.
 - **Edges and focus rings** reach 3:1: the edges of `Checkbox`, `Radio` and `Switch`, the line of an outline field, and the focus ring against the page. A `ghost` field paints no edge, so use it for inline editing only.
-- **`prefers-contrast: more`** darkens secondary and tertiary text and strengthens borders and the track of a `Switch` that is off.
+- **`prefers-contrast: more`** makes secondary and tertiary text a step stronger (darker in light mode, lighter in dark mode) and strengthens borders and the track of a `Switch` that is off.
 
 Check your own pairings with the [contrast checker](/tools/contrast-checker). The [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) guide has the thresholds and the formula.
 
@@ -147,6 +149,7 @@ Check your own pairings with the [contrast checker](/tools/contrast-checker). Th
 - For the whole app, see [CSS variables](/docs/customization/css-variables).
 - For both schemes, declare a `light-dark()` pair as described in [Dark mode](/docs/customization/dark-mode#changing-a-color-in-both-schemes).
 - For defaults per component, such as filled Buttons everywhere, use [ThemeProvider defaults](/docs/customization/theme-defaults).
+- To start from one brand color, the [Theme Generator](/tools/theme-generator) builds a light and dark palette from it and exports the tokens, and the [OKLCH Converter](/tools/oklch-converter) turns a hex value into the OKLCH the tokens use.
 - For design tools and token pipelines, `@vaneui/ui/tokens.json` holds the colors of both schemes in the Design Tokens (DTCG) format (see [CSS variables](/docs/customization/css-variables#design-tokens-file)).
 
 ## Typography
@@ -165,38 +168,17 @@ Three CSS variables hold the font families. Changing one changes every component
 
 Each size prop sets a unitless `--fs-unit`. The font size is `--fs-unit` times `--fs-base`, and `--fs-base` is half of `--spacing` (0.25rem), so one unit is 2px. `<Text>` at `md` has `--fs-unit: 8`, which is 16px.
 
-### Font size by component
+### Font size and line height by component
 
-| Component | `xs` | `sm` | `md` | `lg` | `xl` |
-|-----------|------|------|------|------|------|
-| `Text` | 12px | 14px | 16px | 18px | 20px |
-| `Title` | 14px | 16px | 18px (16px mobile) | 20px (18px mobile) | 24px, 22px tablet, 20px mobile |
-| `SectionTitle` | 16px | 18px (16px mobile) | 20px (18px mobile) | 30px, 28px tablet, 24px mobile | 36px, 32px tablet, 28px mobile |
-| `PageTitle` | 20px (18px mobile) | 24px, 22px tablet, 20px mobile | 30px, 28px tablet, 24px mobile | 48px, 40px tablet, 32px mobile | 60px, 48px tablet, 36px mobile |
+Each row is one step of the type scale, set with the real component at the size it renders for your screen. Next to it (under it on a phone) are the components and sizes that share the step, then the size and line height in pixels on a desktop, a tablet (below 1024px) and a phone (below 768px), with your screen's width marked. The weight and the letter spacing come last. The line height is a ratio of the font size, so it scales with it.
 
-Tablet means below 1024px and mobile means below 768px. A cell with one value is the same at every width.
-
-### Line height by component
-
-Line height is a ratio of the font size. The pixel values in parentheses are for desktop.
-
-| Component | `xs` | `sm` | `md` | `lg` | `xl` |
-|-----------|------|------|------|------|------|
-| `Text` | 1.33 (16px) | 1.43 (20px) | 1.5 (24px) | 1.56 (28px) | 1.4 (28px) |
-| `Title` | 1.43 (20px) | 1.5 (24px) | 1.56 (28px) | 1.4 (28px) | 1.33 (32px) |
-| `SectionTitle` | 1.5 (24px) | 1.56 (28px) | 1.4 (28px) | 1.2 (36px) | 1.11 (40px) |
-| `PageTitle` | 1.4 (28px) | 1.33 (32px) | 1.2 (36px) | 1.1 | 1.05 |
-
-`SectionTitle` has a letter spacing of -0.022em and `PageTitle` of -0.025em, at every size.
+```reference
+type-specimen
+```
 
 ### Control text and height
 
-| Control size | `xs` | `sm` (default) | `md` | `lg` | `xl` |
-|--------------|------|----------------|------|------|------|
-| Text | 12px | 14px | 14px | 14px | 16px |
-| Height | 24px | 32px | 36px | 40px | 48px |
-
-This covers `Button`, `IconButton`, `Input`, `Textarea` and `Select`. A `Textarea` is taller than the height shown, because it starts at three lines.
+[Control heights](#control-heights) shows the height and text size of each control size. These cover `Button`, `IconButton`, `Input`, `Textarea` and `Select`. A `Textarea` is taller than that height, because it starts at three lines.
 
 ### Panel scale
 
@@ -291,34 +273,11 @@ See [CSS variables](/docs/customization/css-variables), [theme defaults](/docs/c
 
 ### Steps by size
 
-Desktop values.
+Padded surfaces step down on tablets and phones without a prop.
 
-| What | `xs` | `sm` | `md` | `lg` | `xl` |
-|------|------|------|------|------|------|
-| Gap in `Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6` | 8px | 12px | 16px | 24px | 32px |
-| Padding of `Card` and `Modal` | 12px | 16px | 24px | 32px | 40px |
-| Padding of `Popup` and `Alert` | 8px | 12px | 16px | 20px | 24px |
-| Padding of `Stack` | 8px | 12px | 16px | 24px | 32px |
-| Padding of `Section` | 24px | 36px | 48px | 72px | 96px |
-| Gap in `Section` | 16px | 24px | 32px | 48px | 64px |
-| Icon to label gap in a `Button` | 4px | 6px | 6px | 8px | 8px |
-
-The parts of a `Card` or `Modal` pad on the `Card` curve, and an `Accordion` row takes the same inline padding.
-
-### Padding on smaller screens
-
-Padded surfaces step down without a prop.
-
-| Padding | `xs` | `sm` | `md` | `lg` | `xl` |
-|---------|------|------|------|------|------|
-| `Card` and `Modal`, below 1024px | 12px | 16px | 20px | 24px | 32px |
-| `Card` and `Modal`, below 768px | 8px | 12px | 16px | 20px | 24px |
-| `Stack`, below 1024px | 8px | 10px | 12px | 16px | 24px |
-| `Stack`, below 768px | 4px | 8px | 8px | 12px | 16px |
-| `Section`, below 1024px (block) | 12px | 18px | 24px | 36px | 48px |
-| `Section`, below 768px (block) | 8px | 12px | 16px | 24px | 32px |
-
-At `lg` and `xl`, the side padding of a `Section` stops at 32px below 1024px and 16px below 768px.
+```reference
+spacing-scale
+```
 
 ### Gaps inside a panel
 
@@ -340,21 +299,19 @@ With `CardHeader`, `CardBody` or `CardFooter` as a direct child, the parts carry
 
 ### Control heights
 
-| Control size | `xs` | `sm` (default) | `md` | `lg` | `xl` |
-|--------------|------|----------------|------|------|------|
-| Height | 24px | 32px | 36px | 40px | 48px |
+```reference
+control-heights
+```
 
-This covers `Button`, `IconButton`, `Input`, `Select`, `NavLink`, `MenuItem` and `Avatar`. WCAG 2.2 success criterion 2.5.8 sets a minimum target of 24 by 24px.
+These heights cover `Button`, `IconButton`, `Input`, `Select`, `NavLink`, `MenuItem` and `Avatar`. WCAG 2.2 success criterion 2.5.8 sets a minimum target of 24 by 24px.
 
 ### Breakpoints
 
 Props apply below a width. The boundary pixel belongs to the larger tier, so at exactly 768px the mobile props are off.
 
-| Breakpoint | Applies below | Props |
-|------------|---------------|-------|
-| `mobile` | 768px | `mobileStack`, `mobileHide`, `mobileShow`, `mobileWFull` |
-| `tablet` | 1024px | `tabletStack`, `tabletHide`, `tabletShow`, `tabletWFull` |
-| `desktop` | 1280px | `laptopStack`, `laptopHide`, `laptopShow`, `laptopWFull` |
+```reference
+breakpoints
+```
 
 The `laptop*` props are named after the widest screen they reach, the `desktop` breakpoint after the screens that start there. `*Stack` turns a `Row` into a column, `*Hide` hides below the width, `*Show` shows only below it and `*WFull` makes a component full width below it. In your own Tailwind build, import `@vaneui/ui/tokens`, or these props emit no CSS.
 
@@ -428,15 +385,11 @@ A layout component that paints a surface, such as `<Section primary filled>`, st
 
 ### Radius by size
 
-The radius of a `rounded` corner at the default scale. A `squircle` draws 2.4 times this value where the browser supports `corner-shape`.
+```reference
+radius-scale
+```
 
-| Size | Surfaces | `Alert` | `Button` and fields | `Tooltip` |
-|------|----------|---------|---------------------|-----------|
-| `xs` | 8px | 6px | 6px | 5px |
-| `sm` | 10px | 7px | 8px | 6px |
-| `md` | 12px | 8px | 9px | 8px |
-| `lg` | 14px | 10px | 10px | 9px |
-| `xl` | 16px | 12px | 12px | 11px |
+An `Alert` has tighter corners than the other surfaces: 6, 7, 8, 10 and 12px from `xs` to `xl`. A `Tooltip` has its own radius: 5, 6, 8, 9 and 11px.
 
 Surfaces are `Card`, `Modal`, `Popup` (the Menu dropdown too), `Accordion`, `Img` and the open `Select` list. A control's radius follows its height: a quarter of it on `Button`, `IconButton`, fields, `NavLink` and `MenuItem`.
 
@@ -505,20 +458,18 @@ A `Tooltip` is filled with ink instead of a raised surface. The selected segment
 | `--shadow-color` | `0 0 0` | `0 0 0` | Every shadow, as RGB channels |
 | `--shadow-alpha` | `0.1` | `0.4` | Main shadow layer |
 | `--shadow-alpha-soft` | `0.06` | `0.25` | Soft second layer |
-| `--shadow-ui-xs` to `--shadow-ui-xl` | 1 to 4px offset | deeper alphas | Controls such as `Button`, `Badge`, `Input` |
-| `--shadow-layout-xs` to `--shadow-layout-xl` | 2 to 16px offset | deeper alphas | Surfaces such as `Card`, `Modal`, `Popup` |
+
+The `--shadow-ui-*` steps (controls) and `--shadow-layout-*` steps (surfaces) are drawn in the next section.
 
 The strength of a shadow follows the component's size, not its layer: `<Card lg shadow>` casts a deeper shadow than an `md` `Modal`. `shadowXs` to `shadowXl` fix the step at any size.
 
 ### Elevation tokens for your own elements
 
-| Token | Same shadow as |
-|-------|----------------|
-| `--shadow-raised` | `<Card shadow>` |
-| `--shadow-overlay` | `Popup` and the Menu dropdown |
-| `--shadow-dialog` | `Modal` |
+```reference
+shadow-scale
+```
 
-In a Tailwind v4 build they are utilities too (`shadow-raised`). No component reads them, so setting one restyles nothing of VaneUI's.
+In a Tailwind v4 build the `raised`, `overlay` and `dialog` tokens are utilities too (`shadow-raised`). No component reads them, so setting one restyles nothing of VaneUI's.
 
 ### Sticky header
 
@@ -530,7 +481,7 @@ In a Tailwind v4 build they are utilities too (`shadow-raised`). No component re
 
 `--sticky-top` clears a fixed bar above the header. `--scroll-shadow` sets the shadow that fades in over the first 32px of page scroll (the `md` layout shadow by default). It follows the page scroll, not the moment the header sticks, and needs CSS scroll timelines (Chrome 115, Safari 26, Firefox 159). Without them the header keeps its own shadow.
 
-`sticky` does not stop the header from covering a focused control. Reserve its height on the scrolling element, and use `scroll-padding-bottom` for a bar stuck to the bottom:
+`sticky` does not stop the header from covering a focused control. Reserve its height on the scrolling element with `scroll-padding-top`, and use `scroll-padding-bottom` for a bar stuck to the bottom:
 
 ```css
 html { scroll-padding-top: 4rem; } /* the sticky header's height */
@@ -542,11 +493,9 @@ An open `Modal`, `Overlay` or `Popup` is shown in the browser's top layer as a m
 
 Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack by `z-index`:
 
-| Token | Default | Used by |
-|-------|---------|---------|
-| `--z-overlay` | `200` | `Overlay` |
-| `--z-modal` | `200` | `Modal` |
-| `--z-popup` | `300` | `Popup`, the Menu dropdown and `Tooltip` |
+```reference
+z-layers
+```
 
 ### Your own floating UI above a modal
 
@@ -598,27 +547,15 @@ To turn a shadow on or off for a component everywhere, set `shadow` or `noShadow
 
 How VaneUI components move, the tokens that time them and the code for your own animation. For how to use motion on a screen, see [Motion](/docs/foundations/motion).
 
-### Tokens the components read
+### Duration and timing tokens
 
-| Token | Value | Used by |
-|-------|-------|---------|
-| `--transition-duration` | `200ms` | Every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height and chevron, the `SegmentedControl` slide, and the `glide` slide (at twice this duration) |
-| `--transition-timing` | `cubic-bezier(0.215, 0.61, 0.355, 1)` (ease-out) | The same places |
+```reference
+motion-tokens
+```
 
-The library uses this one duration and curve for what opens and what closes. The `Spinner`, the skeleton pulse and an indeterminate `Progress` loop with their own timing.
+The components read `--transition-duration` and `--transition-timing`: every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height and chevron, the `SegmentedControl` slide and the `glide` slide (with no link hovered, focused or current, the pill takes twice the duration and holds its place while it fades). The library uses this one duration and curve for what opens and what closes. The `Spinner`, the skeleton pulse and an indeterminate `Progress` loop with their own timing.
 
-### Tokens for your own animation
-
-No component reads these.
-
-| Token | Value | For |
-|-------|-------|-----|
-| `--transition-duration-fast` | `100ms` | A hover, a toggle or a tooltip |
-| `--transition-duration-slow` | `300ms` | A panel or a sheet that crosses the screen |
-| `--transition-timing-enter` | Same as `--transition-timing` | Something coming in |
-| `--transition-timing-exit` | `cubic-bezier(0.4, 0, 1, 1)` (ease-in) | Something leaving |
-
-Both stylesheets declare all of them on the root.
+The other four tokens are for your own animation, and no component reads them. Both stylesheets declare all six on the root.
 
 ### What transitions by default
 

@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DEMO_HEADINGS, emitWrapper } from '../lib/emit-wrapper.mjs';
 import { loadSymbolTables } from '../lib/load-symbol-tables.mjs';
+import { extractFreeIdentifiers } from '../lib/extract-identifiers.mjs';
 
 // Stand-in symbol tables sufficient for these unit tests. The real loader is
 // covered by load-symbol-tables.test.mjs; here we just need predictable
@@ -323,4 +324,189 @@ test('14. the demo heading module path resolves from the wrappers directory', as
   assert.ok(existsSync(file), `${file} must exist`);
   const source = readFileSync(file, 'utf8');
   for (const name of DEMO_HEADINGS.names) assert.match(source, new RegExp(`export const ${name}\\b`));
+});
+
+// ---- @vaneui/charts ------------------------------------------------------------------------------
+// A fence that uses a chart of @vaneui/charts imports it from there, on the line after the
+// @vaneui/ui import. A name @vaneui/ui exports too stays VaneUI's; a name Lucide has too is the
+// chart, and the icon goes by its suffixed name (BarChartIcon, GaugeIcon), as with VaneUI's Menu.
+// A fence that uses no chart is written exactly as it was before the charts table existed.
+
+const withCharts = {
+  '@vaneui/ui': new Set(['Button', 'Card', 'PageTitle', 'SectionTitle', 'Text', 'Title']),
+  '@vaneui/charts': new Set(['BarChart', 'DonutChart', 'LineChart']),
+  'lucide-react': new Set(['House', 'BarChart', 'BarChartIcon']),
+  react: new Set(['useState', 'Fragment']),
+};
+
+test('15. a fence that uses charts imports them from @vaneui/charts, next to its @vaneui/ui import', () => {
+  const body = '<Card>\n  <Title>Sales</Title>\n  <BarChart data={sales} x="month" />\n  <DonutChart data={parts}><Text>5</Text></DonutChart>\n  <House />\n</Card>';
+  const out = emitWrapper({
+    slug: 'chart-colors',
+    idx: 0,
+    body,
+    identifiers: ['BarChart', 'Card', 'DonutChart', 'House', 'Text', 'Title', 'useState'],
+    symbolTables: withCharts,
+    mdSourcePath: 'app/docs/data/foundations/chart-colors.md',
+    mdLine: 9,
+    setupBody: 'const [sales] = useState([]);\nconst parts = [];',
+  });
+  assert.ok(
+    out.includes(
+      "import * as React from 'react';\n" +
+        "import { useState } from 'react';\n" +
+        "import { House } from 'lucide-react';\n" +
+        "import { Card, Text } from '@vaneui/ui';\n" +
+        "import { BarChart, DonutChart } from '@vaneui/charts';\n" +
+        "import { Title } from '../../demoHeadings';\n" +
+        'export default function Demo() {\n',
+    ),
+    `the imports in order react, lucide-react, @vaneui/ui, @vaneui/charts, demo headings:\n${out}`,
+  );
+  assert.ok(!/import \{[^}]*BarChart[^}]*\} from 'lucide-react'/.test(out), 'BarChart is the chart, not the icon');
+});
+
+test('16. a fence of charts alone gets the @vaneui/charts import and no other', () => {
+  const out = emitWrapper({
+    slug: 'chart-colors',
+    idx: 1,
+    body: '<LineChart data={[{ month: "Jan", sales: 4 }]} x="month" />',
+    identifiers: ['LineChart'],
+    symbolTables: withCharts,
+    mdSourcePath: 'app/docs/data/foundations/chart-colors.md',
+    mdLine: 20,
+  });
+  assert.equal(
+    out,
+    '// @vane-source: app/docs/data/foundations/chart-colors.md:20\n' +
+      "'use client';\n" +
+      "import * as React from 'react';\n" +
+      "import { LineChart } from '@vaneui/charts';\n" +
+      'export default function Demo() {\n' +
+      '  return (\n' +
+      '    <LineChart data={[{ month: "Jan", sales: 4 }]} x="month" />\n' +
+      '  );\n' +
+      '}\n',
+  );
+});
+
+test('17. a name @vaneui/ui and @vaneui/charts both export is VaneUI\'s, a heading among them too', () => {
+  const tables = {
+    ...withCharts,
+    // As if the charts package exported names VaneUI has: a component, a heading, a helper
+    '@vaneui/charts': new Set([...withCharts['@vaneui/charts'], 'Card', 'Title', 'Legend']),
+    '@vaneui/ui': new Set([...withCharts['@vaneui/ui'], 'Legend']),
+  };
+  const out = emitWrapper({
+    slug: 'shared-names',
+    idx: 0,
+    body: '<Card><Title>Sales</Title><Legend /><BarChart data={sales} x="month" /></Card>',
+    identifiers: ['BarChart', 'Card', 'Legend', 'Title', 'sales'],
+    symbolTables: tables,
+    mdSourcePath: 'app/docs/data/foundations/shared.md',
+    mdLine: 1,
+  });
+  assert.match(out, /\nimport \{ Card, Legend \} from '@vaneui\/ui';\n/);
+  assert.match(out, /\nimport \{ BarChart \} from '@vaneui\/charts';\n/);
+  assert.match(out, /\nimport \{ Title \} from '\.\.\/\.\.\/demoHeadings';\n/);
+});
+
+test('18. with the installed packages, every chart is imported from @vaneui/charts, also where Lucide has an icon of its name', () => {
+  const tables = loadSymbolTables();
+  const charts = [...(tables['@vaneui/charts'] ?? [])].sort();
+  assert.ok(charts.length >= 13, `the @vaneui/charts table has ${charts.length} names`);
+  // Lucide has icons of these names; in a fence they are the charts, and the icons have their suffixed names
+  for (const name of ['AreaChart', 'BarChart', 'Gauge', 'LineChart', 'ScatterChart']) {
+    assert.ok(charts.includes(name), `${name} is a chart`);
+    assert.ok(tables['lucide-react'].has(`${name}Icon`), `Lucide has ${name}Icon`);
+  }
+  const owned = charts.filter((name) => !tables['@vaneui/ui'].has(name) && !tables.react.has(name));
+  const out = emitWrapper({
+    slug: 'every-chart',
+    idx: 0,
+    body: `<>${owned.map((name) => `<${name} />`).join('')}<BarChartIcon /><GaugeIcon /></>`,
+    identifiers: [...owned, 'BarChartIcon', 'GaugeIcon'],
+    symbolTables: tables,
+    mdSourcePath: 'app/docs/data/foundations/every-chart.md',
+    mdLine: 1,
+  });
+  assert.ok(out.includes(`\nimport { ${owned.join(', ')} } from '@vaneui/charts';\n`), out.split('export default')[0]);
+  assert.ok(out.includes("\nimport { BarChartIcon, GaugeIcon } from 'lucide-react';\n"), out.split('export default')[0]);
+});
+
+test('19. a fence that uses no chart is written exactly as before', () => {
+  const setupBody = 'const [open, setOpen] = useState(false);';
+  const body = "<Card>\n  <Title>Plan</Title>\n  <Button onClick={() => setOpen(!open)}><House /> {open ? 'Open' : 'Closed'}</Button>\n</Card>";
+  const out = emitWrapper({
+    slug: 'plan',
+    idx: 0,
+    body,
+    identifiers: extractFreeIdentifiers(`${setupBody}\n${body}`),
+    symbolTables: loadSymbolTables(),
+    mdSourcePath: 'app/docs/data/misc/plan.md',
+    mdLine: 3,
+    setupBody,
+  });
+  assert.equal(
+    out,
+    [
+      '// @vane-source: app/docs/data/misc/plan.md:3',
+      "'use client';",
+      "import * as React from 'react';",
+      "import { useState } from 'react';",
+      "import { House } from 'lucide-react';",
+      "import { Button, Card } from '@vaneui/ui';",
+      "import { Title } from '../../demoHeadings';",
+      'export default function Demo() {',
+      '  // --- setup (from MD file) ---',
+      '  const [open, setOpen] = useState(false);',
+      '  // --- end setup ---',
+      '  return (',
+      '    <Card>',
+      '      <Title>Plan</Title>',
+      "      <Button onClick={() => setOpen(!open)}><House /> {open ? 'Open' : 'Closed'}</Button>",
+      '    </Card>',
+      '  );',
+      '}',
+      '',
+    ].join('\n'),
+  );
+});
+
+test('20. every fence of the docs that uses no chart gets the wrapper it got without the charts table', async () => {
+  const { findPageFiles, expandPage } = await import('../lib/doc-pages.mjs');
+  const { extractFences } = await import('../lib/extract-fences.mjs');
+  const { readFileSync } = await import('node:fs');
+  const path = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const repo = fileURLToPath(new URL('../..', import.meta.url));
+  const data = path.join(repo, 'app', 'docs', 'data');
+
+  const tables = loadSymbolTables();
+  // The tables as the build had them before @vaneui/charts: VaneUI, Lucide and React
+  const before = { '@vaneui/ui': tables['@vaneui/ui'], 'lucide-react': tables['lucide-react'], react: tables.react };
+  const charts = tables['@vaneui/charts'] ?? new Set();
+  const isChart = (name) => charts.has(name) && !tables['@vaneui/ui'].has(name) && !tables.react.has(name);
+
+  let compared = 0;
+  const changed = [];
+  for (const file of await findPageFiles(data)) {
+    const { source } = expandPage(readFileSync(file, 'utf8'), file, data);
+    const { setup, fences } = extractFences(source);
+    fences.filter((fence) => fence.kind !== 'inline').forEach((fence, idx) => {
+      const identifiers = extractFreeIdentifiers(setup ? `${setup}\n${fence.body}` : fence.body);
+      const opts = { slug: 'x', idx, body: fence.body, identifiers, mdSourcePath: path.relative(repo, file), mdLine: 1, setupBody: setup };
+      const now = emitWrapper({ ...opts, symbolTables: tables });
+      const used = identifiers.filter(isChart);
+      if (used.length) {
+        // A chart page: its charts come from @vaneui/charts
+        if (!now.includes(`import { ${used.join(', ')} } from '@vaneui/charts';`)) changed.push(`${path.relative(data, file)} #${idx}: no @vaneui/charts import`);
+        return;
+      }
+      compared += 1;
+      if (now !== emitWrapper({ ...opts, symbolTables: before })) changed.push(`${path.relative(data, file)} #${idx} (${fence.id})`);
+    });
+  }
+  assert.ok(compared >= 600, `only ${compared} fences compared`);
+  assert.deepEqual(changed, [], 'wrappers that changed');
 });

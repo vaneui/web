@@ -272,7 +272,7 @@ What you add: a visible label (Field or Label; the examples on this page use `ar
 
 ### Can a Select filter its options as the user types?
 
-No. Select is a native `<select>`: typing jumps to the first option that starts with those letters, but nothing is filtered. VaneUI ships no combobox. A searchable list needs one built from an `Input`, a `Popup` and options with `role="option"`, such as NavLinks with `aria-selected` as in [Selected options in a listbox](/docs/basic-components/navlink#selected-options-in-a-listbox), plus the keyboard handling of the combobox pattern.
+No. Select is a native `<select>`: typing jumps to the first option that starts with those letters, but nothing is filtered. VaneUI ships no combobox, and the [Roadmap](/docs/reference/roadmap#planned-components) lists one as planned. A searchable list needs one built from an `Input`, a `Popup` and options with `role="option"`, such as NavLinks with `aria-selected` as in [Selected options in a listbox](/docs/basic-components/navlink#selected-options-in-a-listbox), plus the keyboard handling of the combobox pattern.
 
 ### How do I make a Select narrower?
 

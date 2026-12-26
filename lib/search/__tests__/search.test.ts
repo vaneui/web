@@ -7,6 +7,9 @@ import { resolve } from 'path';
 
 import { buildSearchIndex, inlineToText, splitMarkdown } from '../buildIndex';
 import { RENAMED } from '../../docs/__tests__/oldPropNames';
+import { docsSectionsMeta } from '../../../app/docs/docsMetadata';
+import { parseFrontmatter } from '../../docs/frontmatter';
+import { readPageMarkdown } from '../../docs/pageMarkdown';
 import { groupHits, highlight, prepareIndex, search, snippet } from '../query';
 import type { SearchIndex } from '../types';
 
@@ -117,6 +120,79 @@ test('an identifier typed whole ranks the entry that holds it above entries that
   }
   // Plain words keep their ranking: no phrase bonus
   assert.equal(search(ids, 'brand scale')[0]?.entry.url, '/docs/g/oklch#hex');
+});
+
+// A `reference` fence (a block of the visual token reference) is indexed as the tables the `.md` route
+// prints for it (expandReferenceFences). Those tables list every token by name and value, so an entry
+// keeps their text apart from its prose: `text` is what the section says in words, and
+// `SearchEntry.reference` is the text of the reference blocks in the section (or on the page, before
+// its first heading), which buildIndex fills. Both are searched; only the prose documents a name.
+test('an identifier typed whole finds the prose that documents it before the reference tables that list it', () => {
+  const ids = prepareIndex({
+    sections: [{ name: 'Foundations', index: '01' }, { name: 'Guides', index: '05' }, { name: 'Customization', index: '07' }],
+    entries: [
+      // Earlier in the sidebar, so on a tie of the identifier alone the tables came first
+      {
+        url: '/docs/f/design-tokens#radius-by-size', page: 'Design Tokens', section: 0, path: ['Shape', 'Radius by size'],
+        text: 'A Tooltip has its own radius: 5px to 11px from xs to xl.',
+        reference: 'Token Value What it does --br-base 4px The unit a radius multiplies. --br-scale 1 Multiplies every corner radius; pill and sharp keep their shape.',
+      },
+      {
+        url: '/docs/f/all-tokens', page: 'All Tokens', section: 0, path: [],
+        text: 'Every VaneUI design token, with its value and a description.',
+        reference: 'Radius radius.control.md 9px --br-base 4px (0.25rem) The unit a radius multiplies. --br-scale 1 Multiplies every corner radius.',
+      },
+      { url: '/docs/g/oklch#hex', page: 'OKLCH Color Scales', section: 1, path: ['Convert a hex brand color'], text: 'Scale a brand color into eleven steps.' },
+      { url: '/docs/c/css-variables#radius', page: 'CSS Variables', section: 2, path: ['Corner radius for the whole library'], text: 'Every corner radius in VaneUI is multiplied by --br-scale. Set it once to make the library sharper or rounder.' },
+    ],
+  });
+  const prose = '/docs/c/css-variables#radius';
+  const tables = ['/docs/f/design-tokens#radius-by-size', '/docs/f/all-tokens'];
+  for (const q of ['--br-scale', 'br-scale', ' --BR-scale ']) {
+    const order = search(ids, q).map((h) => h.entry.url);
+    // The section that says what it does, then the tables that give its value, then pages that only
+    // share its words (`br` starts `brand`)
+    assert.equal(order[0], prose, q);
+    assert.deepEqual(order.slice(1, 3).toSorted(), tables.toSorted(), q);
+    assert.equal(order[3], '/docs/g/oklch#hex', q);
+  }
+
+  // A name or value that only a table holds is still found, and the excerpt shows it
+  const [hit] = search(ids, 'radius.control.md');
+  assert.equal(hit?.entry.url, '/docs/f/all-tokens');
+  assert.ok(hit.snippet.some((s) => s.hit), 'the excerpt marks no match');
+  assert.match(hit.snippet.map((s) => s.text).join(''), /radius\.control\.md 9px/);
+  assert.deepEqual(search(ids, 'multiplies').map((h) => h.entry.url).toSorted(), tables.toSorted());
+});
+
+/** What each docs entry says in words: its page's Markdown split as the index splits it, the `reference` fences left out */
+function proseByUrl(): Map<string, string> {
+  const prose = new Map<string, string>();
+  for (const section of docsSectionsMeta) {
+    for (const page of section.pages) {
+      if (page.packageMdPath) continue;
+      const { body } = parseFrontmatter(readPageMarkdown(ROOT, section, page) ?? '');
+      // A `reference` fence is a code fence, which splitMarkdown skips
+      const { intro, sections } = splitMarkdown(body);
+      const url = `/docs/${section.slug}/${page.slug}`;
+      prose.set(url, `${page.description} ${intro}`);
+      for (const s of sections) prose.set(s.id ? `${url}#${s.id}` : url, s.text);
+    }
+  }
+  return prose;
+}
+
+test('a CSS variable a docs section documents is found there before the token tables that list it', () => {
+  const built = prepareIndex(buildSearchIndex(ROOT));
+  const prose = proseByUrl();
+  // Each of these ties on the identifier alone with a Design Tokens table and the All Tokens list, which
+  // come first in the sidebar
+  for (const name of ['--br-scale', '--shadow-raised', '--shadow-overlay', '--shadow-dialog']) {
+    const hits = search(built, name);
+    assert.ok(prose.get(hits[0]?.entry.url ?? '')?.includes(name), `${name}: ${hits[0]?.entry.url} only lists it in a table`);
+    // The tables are still found
+    assert.ok(hits.some((h) => h.entry.url === '/docs/foundations/all-tokens'), `${name}: the All Tokens list is not found`);
+  }
 });
 
 test('--br-scale finds the CSS variables section that documents it first', () => {

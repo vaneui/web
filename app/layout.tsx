@@ -7,6 +7,8 @@ import './landing/landing.css';
 // The blueprint drawings' styles, here for the same reason: pages that link to the landing or the
 // docs preloaded them and never used them.
 import './blueprint/blueprint.css';
+// The visual token reference's layout (the palette, token rows, type specimen), for the same reason
+import './docs/reference/reference.css';
 import React from 'react';
 import ThemeWrapper from "./themeWrapper";
 import { SiteAnalytics } from "./components/SiteAnalytics";

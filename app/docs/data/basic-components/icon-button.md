@@ -26,7 +26,7 @@ Drop an icon directly inside the `IconButton`. Each `appearance` prop maps to a 
 
 Use IconButton for an action whose icon readers know without a label: close, search, menu, more actions, and the edit and delete actions repeated on every row of a table. Choose another component when:
 
-- The icon is not one readers know (an arrow, a bolt, a glyph of your own), or the action is the main one of its region: use a [Button](/docs/basic-components/button) with text, and keep the icon beside the text if it helps.
+- [The icon is not one readers know](/docs/foundations/icons#a-word-beside-an-icon-that-is-not-obvious) (an arrow, a bolt, a glyph of your own), or the action is the main one of its region: use a [Button](/docs/basic-components/button) with text, and keep the icon beside the text if it helps.
 - The icon only illustrates and does nothing on click: use [Icon](/docs/basic-components/icon).
 - The icon opens a list of actions: make the IconButton the trigger of a [Menu](/docs/overlay-components/menu), which gives it `aria-haspopup` and `aria-expanded`.
 

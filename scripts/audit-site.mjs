@@ -21,6 +21,15 @@
  *   beside its lines (readBlueprints, blueprintIssues, colorIssues, squareIssues and cornerIssues list
  *   the rules). Drawings are checked at 1024px too, the landing's and the size ladder at 720px, and the
  *   landing's at 580px. A corner marked on a photo is also read in forced colors (auditForcedColors),
+ * - it holds a block of the visual token reference (`data-reference`, placed by a `reference` fence)
+ *   and a chip (`data-token`, `data-scheme`) does not show its token's color from
+ *   @vaneui/ui/tokens.json, is too small or cannot be told from what is behind it, a token row
+ *   (`data-token-row`) does not print the token's hex in both schemes, a specimen row
+ *   (`data-specimen`) renders another size than its caption gives for the current width or is not
+ *   the component it names, a block scrolls sideways, runs past its own edge or lets text spill out
+ *   of a box, the palette has a tab stop, or the page's Markdown places a block the page does not
+ *   show (referenceIssues lists the rules). Without JavaScript the blocks show in full, every
+ *   appearance's table included (auditReferenceUnscripted),
  * - it is the landing, and its Fig. 01 (a live card with lines that name its props) does not lie on the squares
  *   of its paper, is not drawn in the grays of the drawings, or has a line that ends beside its part, a label
  *   that is cut off, covered or names a prop its code sample does not have there, or a width the card is not, or
@@ -72,12 +81,14 @@
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import net from 'node:net';
 import zlib from 'node:zlib';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 import { ACCENT_CHROMA, INTERACTION_PAGES, ON_LINE, ZOOM_STOPS, auditInteractions, browserWith, chromaOf, offLine, rest, squaresOf, untilHydrated, within } from './interaction-audit.mjs';
+import { docsDataDir, readDocMarkdown } from '../lib/docs/includes.mjs';
 
 const { values: args } = parseArgs({
   options: {
@@ -122,6 +133,8 @@ export const ALLOWED = [
     { path: '/blocks/plan-breakdown/', share: '46%', value: '$59,070' },
     { path: '/blocks/revenue-dashboard/', share: '46%', value: '$59,070' },
     { path: '/blocks/donut-chart/', share: '42%', value: '$54,120' },
+    { path: '/docs/foundations/chart-colors', share: '41%', value: '41' },
+    { path: '/docs/foundations/chart-colors', share: '46%', value: '46' },
   ].map(({ path, share, value }) => ({
     path,
     issue: `"${share}" sits 2px above the line of "${value}" in div.vane-row`,
@@ -505,11 +518,13 @@ const MIDDLE = 16;
 /**
  * Sizes the text of a drawing's own page gives, which the drawing must show too. `says` finds the number
  * in one paragraph of the page (lib/blueprint/__tests__/pages.test.ts checks that it still does). A
- * percentage is of that paragraph's text. The label is `needed`, or may be left out.
+ * percentage is of that paragraph's text. The label is `needed`, or may be left out. Only a size the drawing
+ * marks and the page gives exactly has an entry: a label shows it to the tenth, so "about 18px" (the Kbd's
+ * height in 14px text, 18.4px, which its drawing does not mark) is no claim to hold it to.
  * @type {Record<string, { word: string, says: string, needed?: boolean }[]>}
  */
 export const PAGE_SAYS = {
-  kbd: [{ word: 'Text', says: 'key with (\\d+)px text', needed: true }, { word: 'Height', says: 'it is a (\\d+)px key' }],
+  kbd: [{ word: 'Text', says: 'key with (\\d+)px text', needed: true }],
   code: [{ word: 'Text', says: '([\\d.]+)% of the surrounding text', needed: true }],
 };
 /** Smallest text of a label, in px as painted */
@@ -2083,6 +2098,841 @@ export async function auditUnscripted(browser, url, drawnByWidth) {
   return issues;
 }
 
+/* ---------- the visual token reference ---------- */
+
+/**
+ * @vaneui/ui/tokens.json, read here: a chip, a printed hex and a contrast are checked against the
+ * library's own file, never against what the page prints
+ */
+export const REFERENCE_TOKENS = JSON.parse(fs.readFileSync(createRequire(import.meta.url).resolve('@vaneui/ui/tokens.json'), 'utf8'));
+
+/** The blocks a `reference` fence can place, by name */
+export const REFERENCE_BLOCKS = [
+  'color-palette', 'color-roles', 'color-appearances', 'color-chart', 'color-other', 'type-specimen',
+  'spacing-scale', 'radius-scale', 'control-heights', 'shadow-scale', 'motion-tokens', 'z-layers', 'breakpoints', 'all-tokens',
+];
+const APPEARANCE_NAMES = ['primary', 'secondary', 'tertiary', 'accent', 'success', 'danger', 'warning', 'info'];
+/** The ten tokens of an appearance, as the palette and its table show them */
+export const appearanceTokens = (a) => [
+  `text-${a}`, `bg-${a}`, `bg-hover-${a}`, `bg-active-${a}`, `bg-filled-${a}`, `bg-filled-hover-${a}`,
+  `bg-filled-active-${a}`, `text-filled-${a}`, `border-${a}`, `focus-${a}`,
+].map((name) => `--color-${name}`);
+const ROLE_NAMES = ['surface', 'surface-raised', 'surface-overlay', 'ink', 'ink-secondary', 'ink-tertiary', 'ink-placeholder', 'line', 'line-strong', 'selected', 'on-selected'];
+
+/** The node at a dotted tokens.json path (`light.color.bg-primary`, `palette.neutral.950`), or undefined */
+export function tokenNode(path, tokens = REFERENCE_TOKENS) {
+  return String(path).split('.').reduce((node, key) => (node && typeof node === 'object' ? node[key] : undefined), tokens);
+}
+
+/**
+ * A token's `$value` with its aliases followed, across the whole file (`{dark.color.bg-raised}`,
+ * `{palette.neutral.950}`, `{transition.timing}`); undefined for a path that is no token or an
+ * alias that leads nowhere
+ */
+export function resolvedValue(path, tokens = REFERENCE_TOKENS, depth = 0) {
+  const node = tokenNode(path, tokens);
+  if (!node || typeof node !== 'object' || !('$value' in node) || depth > 10) return undefined;
+  const value = node.$value;
+  const alias = typeof value === 'string' ? /^\{([^{}]+)\}$/.exec(value) : null;
+  return alias ? resolvedValue(alias[1], tokens, depth + 1) : value;
+}
+
+/**
+ * A token's color in a scheme, aliases followed (across schemes and into the neutral ramp):
+ * `{ hex, alpha }`, or null when the scheme leaves it out
+ */
+export function tokenColor(scheme, token, tokens = REFERENCE_TOKENS) {
+  const value = resolvedValue(`${scheme}.color.${token.replace(/^--color-/, '')}`, tokens);
+  if (!value || typeof value !== 'object' || typeof value.hex !== 'string') return null;
+  return { hex: value.hex.toLowerCase(), alpha: value.alpha ?? 1 };
+}
+
+/** A dimension in px, rem resolved at 16px; null for anything else */
+export function lengthPx(value) {
+  if (!value || typeof value !== 'object' || typeof value.value !== 'number') return null;
+  if (value.unit === 'px') return value.value;
+  if (value.unit === 'rem' || value.unit === 'em') return value.value * 16;
+  return null;
+}
+
+/** A duration in ms; null for anything else */
+export function durationMs(value) {
+  if (!value || typeof value !== 'object' || typeof value.value !== 'number') return null;
+  if (value.unit === 'ms') return value.value;
+  if (value.unit === 's') return value.value * 1000;
+  return null;
+}
+
+/**
+ * Every token of tokens.json: a node with a `$value`, wherever it sits, in the file's order. Each
+ * with its path, its `$type` (its own or the nearest group's), its own `$description`, its CSS name
+ * and its value with aliases followed.
+ */
+const leafCache = new WeakMap();
+export function tokenLeaves(tokens = REFERENCE_TOKENS) {
+  if (leafCache.has(tokens)) return leafCache.get(tokens);
+  const out = [];
+  const visit = (node, path, type) => {
+    if (!node || typeof node !== 'object' || Array.isArray(node)) return;
+    const own = typeof node.$type === 'string' ? node.$type : type;
+    if ('$value' in node) {
+      out.push({
+        path: path.join('.'),
+        type: own ?? null,
+        description: typeof node.$description === 'string' ? node.$description : null,
+        css: cssNameOf(path.join('.'), node),
+        value: resolvedValue(path.join('.'), tokens),
+      });
+      return;
+    }
+    for (const [key, child] of Object.entries(node)) if (!key.startsWith('$')) visit(child, [...path, key], own);
+  };
+  visit(tokens, [], undefined);
+  leafCache.set(tokens, out);
+  return out;
+}
+
+/**
+ * The CSS custom property of a token: the one tokens.json names in `$extensions["com.vaneui"].css`,
+ * else the name the stylesheet declares for a step of the neutral ramp (`palette.neutral.475` is
+ * `--color-neutral-475`: @vaneui/ui 1.18 declares every step, the tuned ones too), a scheme color
+ * (`--color-*`), a scheme shadow (`--shadow-*`), a transition (`--transition-*`) or a breakpoint
+ * (`--breakpoint-*`); null for a token with no custom property of its own, which the reference names
+ * by its path
+ */
+export function cssNameOf(path, node = tokenNode(path)) {
+  const named = node?.$extensions?.['com.vaneui']?.css;
+  if (typeof named === 'string') return named;
+  const step = /^palette\.([\w-]+)\.([\w-]+)$/.exec(path);
+  if (step) return `--color-${step[1]}-${step[2]}`;
+  const m = /^(?:(?:light|dark)\.(color|shadow)|(transition|breakpoint))\.([\w-]+)$/.exec(path);
+  return m ? `--${m[1] ?? m[2]}-${m[3]}` : null;
+}
+
+/**
+ * The rows of the all-tokens block, by the name each is known by: a scheme color or shadow is one
+ * row for its light and dark token, every other token a row of its own. A row is named by its CSS
+ * name, or by its tokens.json path where it has none.
+ * @returns {Map<string, string[]>} row name to the paths it shows
+ */
+export function allTokenRows(tokens = REFERENCE_TOKENS) {
+  const rows = new Map();
+  for (const leaf of tokenLeaves(tokens)) {
+    const name = leaf.css ?? leaf.path;
+    rows.set(name, [...(rows.get(name) ?? []), leaf.path]);
+  }
+  return rows;
+}
+
+/**
+ * The groups of the all-tokens block, as tokens.json groups its tokens: colors (the neutral ramp
+ * and each scheme pair), typography, spacing, radius, control heights, shadows (each scheme pair),
+ * motion, z-index, breakpoints, and the rest
+ */
+export const TOKEN_GROUPS = ['color', 'typography', 'spacing', 'radius', 'height', 'shadow', 'motion', 'z-index', 'breakpoint', 'other'];
+export function tokenGroupOf(path) {
+  const [top, second] = path.split('.');
+  if (top === 'palette' || ((top === 'light' || top === 'dark') && second === 'color')) return 'color';
+  if ((top === 'light' || top === 'dark') && second === 'shadow') return 'shadow';
+  return { typography: 'typography', spacing: 'spacing', radius: 'radius', controlHeight: 'height', transition: 'motion', zIndex: 'z-index', breakpoint: 'breakpoint' }[top] ?? 'other';
+}
+/** The row names of each group of the all-tokens block */
+export function allTokenGroups(tokens = REFERENCE_TOKENS) {
+  const groups = new Map(TOKEN_GROUPS.map((g) => [g, []]));
+  for (const [name, paths] of allTokenRows(tokens)) groups.get(tokenGroupOf(paths[0])).push(name);
+  return groups;
+}
+
+/**
+ * The token a reference item names in `data-token`: a CSS name or a tokens.json path. A scheme
+ * token (a color, a shadow) is read in `scheme`. Null for a name that is no token.
+ */
+export function namedToken(name, scheme = 'light', tokens = REFERENCE_TOKENS) {
+  const leaves = tokenLeaves(tokens);
+  const byPath = leaves.find((leaf) => leaf.path === name);
+  if (byPath) return byPath;
+  const named = leaves.filter((leaf) => leaf.css === name);
+  return named.find((leaf) => leaf.path.startsWith(`${scheme}.`)) ?? named[0] ?? null;
+}
+
+const trimNumber = (n) => String(Math.round(n * 1000) / 1000);
+
+/**
+ * What a row of the all-tokens block must print for one token: strings that must appear in its
+ * text (a hex, a family name) and numbers that must appear among its numbers (a px value, a
+ * duration, the points of a curve, a shadow's offsets), each as the alternatives that count
+ * @returns {{ strings: string[], numbers: Array<{ any: number[], slack: number }> }}
+ */
+export function expectedValue(leaf) {
+  const strings = [];
+  const numbers = [];
+  const value = leaf.value;
+  const num = (any, slack = 0.005) => numbers.push({ any: [].concat(any), slack });
+  if (value === undefined) return { strings, numbers };
+  if (leaf.type === 'color' || (value && typeof value === 'object' && typeof value.hex === 'string')) {
+    strings.push(value.hex.toLowerCase());
+    if ((value.alpha ?? 1) < 1) num([Math.round(value.alpha * 100), value.alpha]);
+  } else if (leaf.type === 'shadow' && Array.isArray(value)) {
+    for (const layer of value) {
+      for (const key of ['offsetY', 'blur', 'spread']) num(lengthPx(layer[key]));
+      num([Math.round((layer.color?.alpha ?? 1) * 100), layer.color?.alpha ?? 1]);
+    }
+  } else if (leaf.type === 'typography' && value && typeof value === 'object') {
+    const size = lengthPx(value.fontSize);
+    num(size);
+    num(size * value.lineHeight, 0.06);
+  } else if (leaf.type === 'cubicBezier' && Array.isArray(value)) {
+    for (const point of value) num(point);
+  } else if (leaf.type === 'fontFamily') {
+    strings.push(String([].concat(value)[0]).toLowerCase());
+  } else if (leaf.type === 'duration') {
+    num(durationMs(value));
+  } else if (value && typeof value === 'object' && 'unit' in value) {
+    num(lengthPx(value) ?? value.value);
+  } else if (typeof value === 'number') {
+    num(value);
+  } else if (typeof value === 'string') {
+    strings.push(value.toLowerCase());
+  }
+  return { strings, numbers };
+}
+
+/** The numbers in a text: `-0.022`, `16`, `1.4286`, `.5` */
+const numbersIn = (text) => [...text.matchAll(/-?\d*\.?\d+/g)].map((m) => Number(m[0]));
+
+/** What a row's text leaves out of what it must print for a token: one line per missing value, empty when it prints all */
+export function missingValues(text, leaf) {
+  const lower = text.toLowerCase();
+  const found = numbersIn(lower);
+  const { strings, numbers } = expectedValue(leaf);
+  const missing = strings.filter((s) => !lower.includes(s));
+  for (const { any, slack } of numbers) {
+    if (!any.some((want) => found.some((n) => Math.abs(n - want) <= slack))) missing.push(trimNumber(any[0]));
+  }
+  return missing;
+}
+
+/** The tokens each block must show, from tokens.json: the palette's eighty, the roles, the chart and the rest */
+export function referenceGroups(tokens = REFERENCE_TOKENS) {
+  const all = [...new Set(['light', 'dark'].flatMap((s) => Object.keys(tokens[s].color)))].filter((k) => !k.startsWith('$')).map((k) => `--color-${k}`);
+  const palette = APPEARANCE_NAMES.flatMap(appearanceTokens);
+  const roles = ROLE_NAMES.map((name) => `--color-${name}`);
+  const chart = all.filter((t) => /^--color-chart-\d+$/.test(t));
+  const other = all.filter((t) => !palette.includes(t) && !roles.includes(t) && !chart.includes(t));
+  return { palette, roles, chart, other, appearances: Object.fromEntries(APPEARANCE_NAMES.map((a) => [a, appearanceTokens(a)])) };
+}
+
+/** The block names of the `reference` fences in a page's Markdown, in order */
+export function referenceFences(markdown) {
+  return [...markdown.matchAll(/^[ \t]*(`{3,}|~{3,})reference[ \t]*\r?\n([\s\S]*?)\r?\n[ \t]*\1/gm)].map((m) => m[2].trim());
+}
+
+/** The blocks a docs page's Markdown places (its includes expanded); none for any other path */
+export function pageReferenceFences(path, root = process.cwd()) {
+  const docs = /^\/docs\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(path);
+  if (!docs) return [];
+  const dataDir = docsDataDir(root);
+  const md = readDocMarkdown(`${dataDir}/${docs[1]}/${docs[2]}.md`, { dataDir });
+  return md ? referenceFences(md) : [];
+}
+
+/** Runs in the page: the reference blocks, their chips, token rows and specimen rows, as the screen shows them */
+export function readReference() {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 1;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  /** A CSS color as an 8-bit screen shows it, alpha in 255ths: oklch() and color-mix() come out as sRGB */
+  const rgba = (css) => {
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0)';
+    ctx.fillStyle = css;
+    ctx.fillRect(0, 0, 1, 1);
+    return [...ctx.getImageData(0, 0, 1, 1).data];
+  };
+  const COLOR = /(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^()]*\)/g;
+  const shown = (el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+  /** The colors an element paints: its fill, its own text, its edges, outline and shadows, and those of ::before and ::after */
+  const paints = (el) => {
+    const out = [];
+    const styles = [[getComputedStyle(el), [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())]];
+    for (const pseudo of ['::before', '::after']) {
+      const s = getComputedStyle(el, pseudo);
+      if (s.content && s.content !== 'none' && s.content !== 'normal') styles.push([s, s.content.replace(/["']/g, '').trim().length > 0]);
+    }
+    for (const [s, text] of styles) {
+      out.push(['fill', s.backgroundColor]);
+      if (text) out.push(['text', s.color]);
+      for (const side of ['Top', 'Right', 'Bottom', 'Left']) {
+        if (parseFloat(s[`border${side}Width`]) > 0 && !/none|hidden/.test(s[`border${side}Style`])) out.push(['edge', s[`border${side}Color`]]);
+      }
+      if (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) out.push(['edge', s.outlineColor]);
+      for (const color of (s.boxShadow === 'none' ? '' : s.boxShadow).match(COLOR) ?? []) out.push(['edge', color]);
+      if (el instanceof SVGElement) for (const color of [s.fill, s.stroke]) if (color && color !== 'none' && !/^url/.test(color)) out.push(['fill', color]);
+    }
+    return out.map(([kind, css]) => ({ kind, color: rgba(css) })).filter((p) => p.color[3] > 0);
+  };
+  /** The opaque color behind an element: the first ancestor that paints one, else the page's */
+  const backdrop = (el) => {
+    for (let p = el.parentElement; p; p = p.parentElement) {
+      const c = rgba(getComputedStyle(p).backgroundColor);
+      if (c[3] === 255) return c;
+    }
+    return [255, 255, 255, 255];
+  };
+  const describe = (el) => {
+    const text = (el.innerText || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    return `${el.tagName.toLowerCase()}${text ? ` "${text}"` : ''}`;
+  };
+  const FOCUSABLE = 'a[href], button, input, select, textarea, summary, iframe, [contenteditable=""], [contenteditable=true], [tabindex]';
+
+  const blocks = [...document.querySelectorAll('[data-reference]')].map((root) => {
+    const r = root.getBoundingClientRect();
+    const sideways = [];
+    const past = [];
+    const spills = [];
+    for (const el of [root, ...root.querySelectorAll('*')]) {
+      if (!shown(el)) continue;
+      const s = getComputedStyle(el);
+      const over = el.scrollWidth - el.clientWidth;
+      if (/auto|scroll/.test(s.overflowX) && over > 1) sideways.push(`${describe(el)} by ${over}px`);
+      else if (s.overflowX === 'visible' && s.display !== 'inline' && s.display !== 'contents' && el.clientWidth > 0 && over > 1) spills.push(`${describe(el)} by ${over}px`);
+      if (el === root) continue;
+      const e = el.getBoundingClientRect();
+      if (e.width < 1 || e.height < 1) continue;
+      let clipped = false;
+      for (let p = el.parentElement; p && p !== root && !clipped; p = p.parentElement) clipped = /auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX);
+      if (!clipped && (e.right > r.right + 1 || e.left < r.left - 1)) past.push(`${describe(el)} by ${Math.round(Math.max(e.right - r.right, r.left - e.left))}px`);
+    }
+    const stops = [...root.querySelectorAll(FOCUSABLE)].filter((el) => shown(el) && el.tabIndex >= 0 && !el.disabled && !el.closest('[inert]')).map(describe);
+    const screen = document.documentElement.clientWidth;
+    const offScreen = r.width > 0 && (r.right > screen + 1 || r.left < -1) ? Math.round(Math.max(r.right - screen, -r.left)) : 0;
+    return { name: root.dataset.reference, shown: shown(root), sideways, past, spills, stops, offScreen };
+  });
+
+  // A chip names its token and paints it; an item with a value or a measure is a measured item below
+  const chips = [...document.querySelectorAll('[data-token]:not([data-value]):not([data-measure])')].filter(shown).map((chip) => {
+    const r = chip.getBoundingClientRect();
+    const paint = [chip, ...chip.querySelectorAll('*')].filter(shown).flatMap(paints);
+    return {
+      token: chip.dataset.token,
+      scheme: chip.dataset.scheme,
+      block: chip.closest('[data-reference]')?.dataset.reference ?? null,
+      row: chip.closest('[data-token-row]')?.dataset.tokenRow ?? null,
+      width: r.width,
+      height: r.height,
+      paint,
+      backdrop: backdrop(chip),
+    };
+  });
+
+  const rows = [...document.querySelectorAll('[data-token-row]')].filter(shown).map((row) => ({
+    token: row.dataset.tokenRow,
+    block: row.closest('[data-reference]')?.dataset.reference ?? null,
+    text: row.innerText.replace(/\s+/g, ' ').trim(),
+    chips: [...row.querySelectorAll('[data-token][data-scheme]')].filter(shown).map((c) => `${c.dataset.token} ${c.dataset.scheme}`),
+  }));
+
+  const kebab = (name) => name.replace(/[A-Z]/g, (c, i) => `${i ? '-' : ''}${c.toLowerCase()}`);
+
+  /**
+   * Whether the text of an element is cut where the screen shows it (an ellipsis, a clamp, a box
+   * that clips it), and how many of its characters show before the cut
+   */
+  const cutText = (el, stop) => {
+    const text = el.textContent;
+    let right = document.documentElement.clientWidth;
+    let bottom = Infinity;
+    for (let p = el; p && p !== stop; p = p.parentElement) {
+      const ps = getComputedStyle(p);
+      const pr = p.getBoundingClientRect();
+      if (ps.overflowX !== 'visible') right = Math.min(right, pr.right - parseFloat(ps.borderRightWidth) - parseFloat(ps.paddingRight));
+      if (ps.overflowY !== 'visible') bottom = Math.min(bottom, pr.bottom - parseFloat(ps.borderBottomWidth) - parseFloat(ps.paddingBottom));
+    }
+    const whole = document.createRange();
+    whole.selectNodeContents(el);
+    const rects = [...whole.getClientRects()].filter((r) => r.width > 0);
+    const s = getComputedStyle(el);
+    // A glyph reaches a little past its line box; a clipped line is a whole line further down
+    const line = parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.2;
+    bottom += line / 2;
+    const cut = (s.overflowX !== 'visible' && el.scrollWidth > el.clientWidth + 1)
+      || (s.overflowY !== 'visible' && el.scrollHeight > el.clientHeight + line / 2)
+      || rects.some((r) => r.right > right + 1 || r.bottom > bottom);
+    if (!cut) return { cut, kept: text.length, text };
+    // The characters that show in full before the cut, an ellipsis's width kept free
+    ctx.font = s.font;
+    const limit = right - (s.textOverflow === 'ellipsis' ? ctx.measureText('\u2026').width : 0) + 0.5;
+    let kept = 0;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const one = document.createRange();
+    outer: for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      for (let i = 0; i < node.length; i++) {
+        one.setStart(node, i);
+        one.setEnd(node, i + 1);
+        const r = one.getBoundingClientRect();
+        if (r.right > limit || r.bottom > bottom) break outer;
+        kept++;
+      }
+    }
+    return { cut, kept, text };
+  };
+
+  const specimens = [...document.querySelectorAll('[data-specimen]')].filter(shown).map((row) => {
+    const [component = '', size = ''] = row.dataset.specimen.trim().split(/\s+/);
+    const sample = row.querySelector('[data-specimen-sample]');
+    const caption = row.querySelector('[data-specimen-caption]');
+    const selector = `.vane-${kebab(component)}[data-size="${size}"]`;
+    const real = sample && (sample.matches(selector) ? sample : sample.querySelector(selector));
+    const s = real && getComputedStyle(real);
+    return {
+      name: row.dataset.specimen.trim(),
+      block: row.closest('[data-reference]')?.dataset.reference ?? null,
+      hasSample: !!sample,
+      real: !!real,
+      fontSize: s ? parseFloat(s.fontSize) : null,
+      lineHeight: s ? parseFloat(s.lineHeight) : null,
+      weight: s ? Number(s.fontWeight) : null,
+      letterSpacing: s ? (s.letterSpacing === 'normal' ? 0 : parseFloat(s.letterSpacing)) : null,
+      caption: caption ? caption.innerText.replace(/\s+/g, ' ').trim() : null,
+      ...(real ? cutText(real, row) : { cut: false, kept: 0, text: '' }),
+    };
+  });
+
+  /* Measured items: a token drawn at its size (data-token, data-value, data-measure) and the size
+     steps of a component (data-step, data-measure, data-values) */
+  const lengthOf = (css) => {
+    const n = parseFloat(css);
+    return Number.isFinite(n) ? n : 0;
+  };
+  /** Top-level comma parts of a computed value: the layers of a shadow, the transitions of an element */
+  const parts = (text) => {
+    const out = [];
+    let depth = 0;
+    let current = '';
+    for (const ch of String(text)) {
+      if (ch === '(') depth++;
+      if (ch === ')') depth--;
+      if (ch === ',' && depth === 0) { out.push(current.trim()); current = ''; } else current += ch;
+    }
+    if (current.trim()) out.push(current.trim());
+    return out;
+  };
+  const timeMs = (css) => {
+    const first = parts(css)[0] ?? '0s';
+    const n = parseFloat(first);
+    return /ms$/.test(first) ? n : n * 1000;
+  };
+  const CURVES = { linear: [0, 0, 1, 1], ease: [0.25, 0.1, 0.25, 1], 'ease-in': [0.42, 0, 1, 1], 'ease-out': [0, 0, 0.58, 1], 'ease-in-out': [0.42, 0, 0.58, 1] };
+  const curveOf = (css) => {
+    const first = parts(css)[0] ?? '';
+    if (CURVES[first]) return CURVES[first];
+    const m = /cubic-bezier\(([^)]*)\)/.exec(first);
+    return m ? m[1].split(',').map(Number) : null;
+  };
+  const shadowLayers = (css) => (css === 'none' ? [] : parts(css).map((layer) => {
+    const color = (layer.match(COLOR) ?? [])[0] ?? 'rgb(0 0 0)';
+    const rest = layer.replace(color, ' ');
+    return { color: rgba(color), lengths: [...rest.matchAll(/-?\d*\.?\d+px/g)].map((m) => parseFloat(m[0])), inset: /\binset\b/.test(rest) };
+  }));
+  const measures = [...document.querySelectorAll('[data-reference] [data-measure], [data-reference] [data-token][data-value]')].filter(shown).map((el) => {
+    const measure = el.dataset.measure ?? null;
+    const step = el.dataset.step?.trim() ?? null;
+    let target = el;
+    if (step) {
+      const [component = '', size = ''] = step.split(/\s+/);
+      const selector = `.vane-${kebab(component)}[data-size="${size}"]`;
+      target = el.matches(selector) ? el : el.querySelector(selector);
+    }
+    let rendered = null;
+    if (target && measure) {
+      const t = getComputedStyle(target);
+      const r = target.getBoundingClientRect();
+      const animated = t.animationName && t.animationName !== 'none';
+      if (measure === 'width') rendered = r.width;
+      else if (measure === 'height') rendered = r.height;
+      else if (measure === 'radius') rendered = lengthOf(t.borderTopLeftRadius);
+      else if (measure === 'padding-block') rendered = lengthOf(t.paddingBlockStart);
+      else if (measure === 'padding-inline') rendered = lengthOf(t.paddingInlineStart);
+      else if (measure === 'gap') rendered = lengthOf(/column/.test(t.flexDirection) && /flex/.test(t.display) ? t.rowGap : t.columnGap);
+      else if (measure === 'duration') rendered = timeMs(animated ? t.animationDuration : t.transitionDuration);
+      else if (measure === 'timing') rendered = curveOf(animated ? t.animationTimingFunction : t.transitionTimingFunction);
+      else if (measure === 'z-index') rendered = t.zIndex === 'auto' ? null : Number(t.zIndex);
+      else if (measure === 'box-shadow') rendered = shadowLayers(t.boxShadow);
+    }
+    const caption = el.querySelector('[data-step-caption]');
+    return {
+      token: el.dataset.token ?? null,
+      scheme: el.dataset.scheme ?? null,
+      measure,
+      value: el.dataset.value ?? null,
+      step,
+      values: el.dataset.values ?? null,
+      real: Boolean(target),
+      // The component the item is, when it is one (a Button, an Input, a Select of a size)
+      component: (target ? [...target.classList].find((c) => /^vane-[a-z]+(?:-[a-z]+)*$/.test(c) && !/-wrapper$/.test(c)) ?? null : null),
+      size: target?.dataset.size ?? null,
+      rendered,
+      caption: caption ? caption.innerText.replace(/\s+/g, ' ').trim() : null,
+      block: el.closest('[data-reference]')?.dataset.reference ?? null,
+    };
+  });
+  return { width: window.innerWidth, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, blocks, chips, rows, specimens, measures };
+}
+
+const hexChannels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const luminance = ([r, g, b]) => {
+  const lin = (v) => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+};
+const ratio = (a, b) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+/** `top` drawn over an opaque `under`, as the screen blends it */
+const over = (top, under) => top.slice(0, 3).map((c, i) => c * (top[3] / 255) + under[i] * (1 - top[3] / 255));
+/** Whether a painted 8-bit color is the token's: each channel within 1 (2 under an alpha, which canvas rounds twice), alpha within a 255th */
+const sameColor = (painted, { hex, alpha }) => {
+  const slack = alpha < 1 ? 2 : 1;
+  return hexChannels(hex).every((c, i) => Math.abs(c - painted[i]) <= slack) && Math.abs(painted[3] / 255 - alpha) <= 1.5 / 255;
+};
+const hexOf = ([r, g, b, a]) => `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')}${a < 255 ? ` at ${Math.round((a / 255) * 100)}%` : ''}`;
+
+/** The tier of a width: tablet below 1024px, phone below 768px, as the type scale's media queries */
+const tierOf = (width) => (width < 768 ? 2 : width < 1024 ? 1 : 0);
+const TIER_NAMES = ['desktop', 'tablet', 'phone'];
+/** A caption may round a size to a whole pixel (24.89px as 25) */
+const SPECIMEN_SLACK = 0.5;
+/** A chip this small cannot be told apart from its neighbors */
+const MIN_CHIP = 12;
+/** Below this contrast with what is behind it a chip with no edge cannot be seen */
+const MIN_CHIP_CONTRAST = 1.1;
+
+/** How close a rendered length must be to its value: half a pixel */
+const LENGTH_SLACK = 0.5;
+/** What a measured item can measure, and the unit its value is in */
+const MEASURE_UNITS = {
+  width: 'px', height: 'px', radius: 'px', 'padding-block': 'px', 'padding-inline': 'px', gap: 'px',
+  duration: 'ms', timing: '', 'z-index': '', 'box-shadow': '',
+};
+/** A sample keeps at least this many of its first characters when it is cut on a phone */
+export const SPECIMEN_MIN_CHARS = 8;
+const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'];
+const LAYOUT_BOXES = ['Row', 'Col', 'Stack', 'Card', 'Grid2', 'Grid3', 'Grid4', 'Grid5', 'Grid6'];
+/**
+ * The size steps the spacing-scale block draws with real components, one row of each at xs to xl:
+ * what the Design Tokens page's "Steps by size" and "Padding on smaller screens" tables gave. The
+ * values are the library's own (not in tokens.json); each item is held against the component it draws.
+ */
+export const SIZE_STEP_ROWS = [
+  { what: 'the gap of a layout box', components: LAYOUT_BOXES, measures: ['gap'] },
+  { what: 'the padding of a Card or Modal', components: ['Card', 'Modal'], measures: ['padding-block', 'padding-inline'] },
+  { what: 'the padding of a Popup or Alert', components: ['Popup', 'Alert'], measures: ['padding-block', 'padding-inline'] },
+  { what: 'the padding of a Stack', components: ['Stack'], measures: ['padding-block', 'padding-inline'] },
+  { what: 'the padding of a Section', components: ['Section'], measures: ['padding-block', 'padding-inline'] },
+  { what: 'the gap in a Section', components: ['Section'], measures: ['gap'] },
+  { what: 'the icon to label gap in a Button', components: ['Button'], measures: ['gap'] },
+];
+
+/** The value tokens.json gives a token, in the unit its measure uses: px, ms or a plain number */
+function tokenNumber(leaf) {
+  const v = leaf?.value;
+  if (leaf?.type === 'duration') return durationMs(v);
+  if (v && typeof v === 'object' && 'unit' in v) return lengthPx(v) ?? durationMs(v);
+  return typeof v === 'number' ? v : null;
+}
+
+/**
+ * The measured items each new block must hold, from tokens.json: [path, measure] pairs (measure
+ * null for a value printed without a measure), the count each needs and what the issue calls it
+ */
+function requiredMeasures(name, tokens) {
+  const leaves = tokenLeaves(tokens);
+  const under = (prefix) => leaves.filter((leaf) => leaf.path.startsWith(prefix)).map((leaf) => leaf.path);
+  const SHADOWS = ['raised', 'overlay', 'dialog', ...SIZES.map((s) => `ui-${s}`), ...SIZES.map((s) => `layout-${s}`)];
+  switch (name) {
+    case 'spacing-scale': return under('spacing.').filter((path) => /^spacing\.\d+$/.test(path)).map((path) => ({ path, measure: 'width', count: 1 }));
+    case 'radius-scale': return [...under('radius.surface.'), ...under('radius.control.')].map((path) => ({ path, measure: 'radius', count: 1 }));
+    case 'control-heights': return under('controlHeight.').flatMap((path) => ['button', 'input', 'select'].map((component) => ({ path, measure: 'height', count: 1, component, what: component === 'input' ? 'an Input' : `a ${component[0].toUpperCase()}${component.slice(1)}` })));
+    case 'shadow-scale': return ['light', 'dark'].flatMap((scheme) => SHADOWS.map((n) => ({ path: `${scheme}.shadow.${n}`, measure: 'box-shadow', count: 1 })));
+    case 'motion-tokens': return under('transition.').map((path) => ({ path, measure: /timing/.test(path) ? 'timing' : 'duration', count: 1 }));
+    case 'z-layers': return under('zIndex.').map((path) => ({ path, measure: null, count: 1 }));
+    case 'breakpoints': return under('breakpoint.').map((path) => ({ path, measure: null, count: 1 }));
+    default: return [];
+  }
+}
+
+/** Whether a shadow the screen paints is the token's layers: lengths within half a pixel, colors as a chip's */
+function sameShadow(rendered, layers) {
+  if (!Array.isArray(rendered) || rendered.length !== layers.length) return false;
+  return layers.every((layer, i) => {
+    const got = rendered[i];
+    const want = [layer.offsetX, layer.offsetY, layer.blur, layer.spread].map((l) => lengthPx(l) ?? 0);
+    const lengths = [...got.lengths, 0, 0, 0, 0].slice(0, 4);
+    return !got.inset === !layer.inset
+      && want.every((w, j) => Math.abs(w - lengths[j]) <= LENGTH_SLACK)
+      && sameColor(got.color, { hex: layer.color.hex.toLowerCase(), alpha: layer.color.alpha ?? 1 });
+  });
+}
+const shadowText = (layers) => layers.map((l) => `${[l.offsetX, l.offsetY, l.blur, l.spread].map((x) => `${lengthPx(x)}px`).join(' ')} ${l.color.hex} at ${Math.round((l.color.alpha ?? 1) * 100)}%`).join(', ');
+
+/**
+ * What is wrong with the reference blocks in a reading of a page: a chip that does not show its
+ * token's color, a row that does not print its value, a measured item (a bar, a corner, a height, a
+ * shadow, a duration) that is not its token's value from tokens.json or does not render it, a size
+ * step that does not render what it prints, a specimen whose caption is not what it renders or whose
+ * sample is cut, a block that scrolls sideways or runs past its own edge, and blocks the page's
+ * Markdown places that the page does not show.
+ * @param {ReturnType<typeof readReference>} reading
+ * @param {{ expected?: string[], scripted?: boolean, tokens?: object }} [options] `expected`: the
+ *   block names of the page's `reference` fences; `scripted`: false for a page opened without
+ *   JavaScript, where the appearance tables all show
+ */
+export function referenceIssues(reading, { expected = [], scripted = true, tokens = REFERENCE_TOKENS } = {}) {
+  const issues = [];
+  const groups = referenceGroups(tokens);
+  const rowsOfFile = allTokenRows(tokens);
+  const tier = tierOf(reading.width);
+  const blocksNamed = (name) => reading.blocks.filter((b) => b.name === name && b.shown);
+  const list = (items) => `${items.slice(0, 5).join(', ')}${items.length > 5 ? ` and ${items.length - 5} more` : ''}`;
+  for (const name of expected) {
+    if (!REFERENCE_BLOCKS.includes(name)) issues.push(`reference: the page's Markdown places "${name}", which is no block`);
+    else if (!blocksNamed(name).length) issues.push(`reference: the page's Markdown places ${name} and the page does not show it`);
+  }
+  const measures = reading.measures ?? [];
+  /** The tokens.json path a measured item names, read in its scheme */
+  const pathOf = (m) => (m.token ? namedToken(m.token, m.scheme ?? 'light', tokens)?.path ?? null : null);
+
+  for (const block of reading.blocks.filter((b) => b.shown)) {
+    const where = `reference ${block.name}`;
+    if (!REFERENCE_BLOCKS.includes(block.name)) issues.push(`${where}: no such block`);
+    if (block.offScreen) issues.push(`${where}: runs past the screen's edge by ${block.offScreen}px`);
+    for (const what of block.sideways.slice(0, 3)) issues.push(`${where}: scrolls sideways: ${what}`);
+    for (const what of block.past.slice(0, 3)) issues.push(`${where}: runs past the block's edge: ${what}`);
+    for (const what of block.spills.slice(0, 3)) issues.push(`${where}: text spills out of its box: ${what}`);
+    if (block.name === 'color-palette') for (const what of block.stops.slice(0, 3)) issues.push(`${where}: a tab stop in the palette, which is a picture: ${what}`);
+
+    const chipsHere = reading.chips.filter((c) => c.block === block.name);
+    const rowsHere = new Set(reading.rows.filter((r) => r.block === block.name).map((r) => r.token));
+    const needRows = (names) => {
+      const missing = names.filter((t) => !rowsHere.has(t));
+      if (missing.length) issues.push(`${where}: no row for ${list(missing)}`);
+    };
+    if (block.name === 'color-palette') {
+      const have = new Set(chipsHere.filter((c) => !c.row).map((c) => `${c.token} ${c.scheme}`));
+      const missing = groups.palette.flatMap((t) => ['light', 'dark'].map((s) => `${t} ${s}`)).filter((k) => !have.has(k));
+      if (missing.length) issues.push(`${where}: no chip for ${list(missing)}`);
+    }
+    if (block.name === 'color-roles') needRows(groups.roles);
+    if (block.name === 'color-chart') needRows(groups.chart);
+    if (block.name === 'color-other') needRows(groups.other);
+    if (block.name === 'all-tokens') needRows([...rowsOfFile.keys()]);
+    if (block.name === 'color-appearances') {
+      if (!scripted) needRows(Object.values(groups.appearances).flat());
+      else {
+        const one = Object.entries(groups.appearances).find(([, names]) => names.length === rowsHere.size && names.every((t) => rowsHere.has(t)));
+        if (!one) issues.push(`${where}: shows ${rowsHere.size} rows, not the ten of one appearance`);
+      }
+    }
+    if (block.name === 'type-specimen' && !reading.specimens.some((s) => s.block === block.name)) issues.push(`${where}: no specimen row`);
+
+    // The measured items each block must hold: every token of its group at its value
+    const here = measures.filter((m) => m.block === block.name && !m.step);
+    const missing = [];
+    for (const need of requiredMeasures(block.name, tokens)) {
+      const found = here.filter((m) => pathOf(m) === need.path && (need.measure === null || m.measure === need.measure)
+        && (!need.component || (m.component === `vane-${need.component}` && m.size === need.path.split('.').pop()))).length;
+      if (found < need.count) missing.push(`${need.path}${need.measure ? ` (${need.measure}${need.component ? ` of ${need.what} ${need.path.split('.').pop()}` : ''})` : ''}`);
+    }
+    if (missing.length) issues.push(`${where}: does not draw ${list(missing)}`);
+    if (block.name === 'spacing-scale') {
+      const steps = measures.filter((m) => m.block === block.name && m.step);
+      for (const row of SIZE_STEP_ROWS) {
+        const sizes = SIZES.filter((size) => !steps.some((m) => {
+          const [component, at] = m.step.split(/\s+/);
+          return at === size && row.components.includes(component) && row.measures.includes(m.measure);
+        }));
+        if (sizes.length) issues.push(`${where}: does not draw ${row.what} at ${sizes.join(', ')}`);
+      }
+    }
+  }
+
+  for (const chip of reading.chips) {
+    const where = `chip ${chip.token}${chip.scheme ? ` (${chip.scheme})` : ''}`;
+    const scheme = /^--color-/.test(chip.token);
+    if (scheme && chip.scheme !== 'light' && chip.scheme !== 'dark') {
+      issues.push(`${where}: data-scheme is neither light nor dark`);
+      continue;
+    }
+    let want = null;
+    if (scheme) {
+      want = tokenColor(chip.scheme, chip.token, tokens);
+      if (!want) continue; // the scheme leaves the token out: the row says what it is instead
+    } else {
+      const value = resolvedValue(chip.token, tokens);
+      if (!value || typeof value !== 'object' || typeof value.hex !== 'string') {
+        issues.push(`${where}: tokens.json has no color by that name; a measured item needs data-value`);
+        continue;
+      }
+      want = { hex: value.hex.toLowerCase(), alpha: value.alpha ?? 1 };
+    }
+    if (chip.width < MIN_CHIP || chip.height < MIN_CHIP) issues.push(`${where}: ${Math.round(chip.width)} by ${Math.round(chip.height)}px, too small to see`);
+    const match = chip.paint.find((p) => sameColor(p.color, want));
+    if (!match) {
+      const shownColors = [...new Set(chip.paint.map((p) => hexOf(p.color)))].slice(0, 4).join(', ') || 'nothing';
+      issues.push(`${where}: shows ${shownColors}, not its color ${want.hex}${want.alpha < 1 ? ` at ${Math.round(want.alpha * 100)}%` : ''}`);
+      continue;
+    }
+    // A fill the color of what is behind it, with no edge, is not there for the reader
+    const edged = chip.paint.some((p) => p.kind === 'edge') || chip.paint.some((p) => p.kind === 'text');
+    if (match.kind === 'fill' && !edged && ratio(over(match.color, chip.backdrop), chip.backdrop) < MIN_CHIP_CONTRAST) {
+      issues.push(`${where}: its fill is the color behind it and it has no edge, so it cannot be seen`);
+    }
+  }
+
+  for (const row of reading.rows) {
+    const where = `row ${row.token}`;
+    const text = row.text.toLowerCase();
+    // A step of the neutral ramp is a --color-* name too, with one value and no scheme
+    const rampStep = rowsOfFile.get(row.token)?.every((path) => path.startsWith('palette.'));
+    if (/^--color-/.test(row.token) && !rampStep) {
+      for (const scheme of ['light', 'dark']) {
+        const want = tokenColor(scheme, row.token, tokens);
+        if (!want) {
+          if (!/same as the page/.test(text)) issues.push(`${where}: has no ${scheme} color and does not say it is the page's`);
+          continue;
+        }
+        if (!text.includes(want.hex)) issues.push(`${where}: does not print its ${scheme} hex ${want.hex}`);
+        if (!row.chips.includes(`${row.token} ${scheme}`)) issues.push(`${where}: has no ${scheme} chip of its own token`);
+      }
+      continue;
+    }
+    const paths = rowsOfFile.get(row.token);
+    const node = paths ? null : tokenNode(row.token, tokens);
+    const css = node && typeof node === 'object' && '$value' in node ? cssNameOf(row.token, node) : null;
+    if (css) {
+      issues.push(`${where}: is named by its tokens.json path, not by ${css}, the custom property the stylesheet declares`);
+      continue;
+    }
+    if (!paths) {
+      issues.push(`${where}: tokens.json has no token by that name or path`);
+      continue;
+    }
+    for (const path of paths) {
+      const missing = missingValues(row.text, tokenLeaves(tokens).find((leaf) => leaf.path === path));
+      if (missing.length) issues.push(`${where}: does not print ${paths.length > 1 ? `the ${path.split('.')[0]} value` : 'its value'} (${missing.slice(0, 4).join(', ')} from ${path})`);
+    }
+  }
+
+  for (const m of measures) {
+    if (m.step) {
+      const where = `step ${m.step} (${m.measure ?? 'no measure'})`;
+      if (!m.real) { issues.push(`${where}: the picture is not a ${m.step}`); continue; }
+      if (!['padding-block', 'padding-inline', 'gap', 'width', 'height', 'radius'].includes(m.measure)) { issues.push(`${where}: measures nothing the audit knows`); continue; }
+      const values = numbersIn(m.values ?? '');
+      if (values.length !== 3) { issues.push(`${where}: data-values does not give the desktop, tablet and phone px: "${m.values ?? ''}"`); continue; }
+      const want = values[tier];
+      if (Math.abs(m.rendered - want) > LENGTH_SLACK) issues.push(`${where}: renders ${+m.rendered.toFixed(2)}px at ${reading.width}px, its values say ${want} for ${TIER_NAMES[tier]}`);
+      if (!m.caption) issues.push(`${where}: no caption`);
+      else if (!numbersIn(m.caption).some((n) => Math.abs(n - want) <= LENGTH_SLACK)) issues.push(`${where}: the caption does not give ${want}px for ${TIER_NAMES[tier]}: "${m.caption.slice(0, 60)}"`);
+      continue;
+    }
+    const where = `measure ${m.token ?? '(no token)'}${m.scheme ? ` (${m.scheme})` : ''}`;
+    if (m.measure !== null && !(m.measure in MEASURE_UNITS)) { issues.push(`${where}: data-measure "${m.measure}" is nothing the audit knows`); continue; }
+    if (!m.token) { issues.push(`${where}: measures ${m.measure} and names no token`); continue; }
+    const leaf = namedToken(m.token, m.scheme ?? 'light', tokens);
+    if (!leaf) { issues.push(`${where}: tokens.json has no token by that name or path`); continue; }
+    const schemed = /^(light|dark)\.(color|shadow)\./.test(leaf.path);
+    if (schemed && /^--/.test(m.token) && m.scheme !== 'light' && m.scheme !== 'dark') { issues.push(`${where}: data-scheme is neither light nor dark`); continue; }
+    if (m.measure === 'box-shadow') {
+      const layers = Array.isArray(leaf.value) ? leaf.value : [];
+      if (!sameShadow(m.rendered, layers)) {
+        const got = (m.rendered ?? []).map((l) => `${l.lengths.map((x) => `${x}px`).join(' ')} ${hexOf(l.color)}`).join(', ') || 'none';
+        issues.push(`${where}: casts ${got}, not ${shadowText(layers)} (${leaf.path})`);
+      }
+      continue;
+    }
+    // With reduced motion the demos may move nothing: their duration and curve are read without it
+    if ((m.measure === 'timing' || m.measure === 'duration') && reading.reducedMotion) {
+      if (m.measure === 'duration') {
+        const value = Number(m.value);
+        const expected = tokenNumber(leaf);
+        if (!Number.isFinite(value)) issues.push(`${where}: data-value "${m.value ?? ''}" is no number`);
+        else if (expected !== null && Math.abs(value - expected) > 0.001) issues.push(`${where}: data-value says ${value}ms, tokens.json has ${expected}ms (${leaf.path})`);
+      }
+      continue;
+    }
+    if (m.measure === 'timing') {
+      const want = Array.isArray(leaf.value) ? leaf.value : null;
+      if (!want || !m.rendered || want.some((p, i) => Math.abs(p - m.rendered[i]) > 0.001)) {
+        issues.push(`${where}: moves on ${m.rendered ? `cubic-bezier(${m.rendered.join(', ')})` : 'no curve'}, not cubic-bezier(${(want ?? []).join(', ')}) (${leaf.path})`);
+      }
+      continue;
+    }
+    const unit = m.measure ? MEASURE_UNITS[m.measure] : (leaf.type === 'duration' ? 'ms' : leaf.type === 'dimension' ? 'px' : '');
+    const expectedValue = tokenNumber(leaf);
+    const value = m.value === null ? NaN : Number(m.value);
+    if (!Number.isFinite(value)) { issues.push(`${where}: data-value "${m.value ?? ''}" is no number`); continue; }
+    if (expectedValue !== null && Math.abs(value - expectedValue) > (unit === 'px' ? LENGTH_SLACK : 0.001)) {
+      issues.push(`${where}: data-value says ${value}${unit}, tokens.json has ${+expectedValue.toFixed(3)}${unit} (${leaf.path})`);
+    }
+    if (m.measure && (m.rendered === null || Math.abs(m.rendered - value) > (unit === 'px' ? LENGTH_SLACK : 0.5))) {
+      issues.push(`${where}: renders ${m.rendered === null ? 'nothing' : `${+m.rendered.toFixed(2)}${unit}`} for its ${m.measure}, not its ${value}${unit}`);
+    }
+  }
+
+  for (const s of reading.specimens) {
+    const where = `specimen ${s.name}`;
+    if (!s.hasSample) { issues.push(`${where}: no sample`); continue; }
+    if (!s.real) { issues.push(`${where}: the sample is not a ${s.name}`); continue; }
+    if (s.cut) {
+      const shown = `"${s.text.slice(0, s.kept)}\u2026" of "${s.text}"`;
+      if (reading.width >= 768) issues.push(`${where}: the sample is cut at ${reading.width}px: it shows ${shown}`);
+      else if (s.kept < SPECIMEN_MIN_CHARS) issues.push(`${where}: the sample keeps ${s.kept} characters at ${reading.width}px, fewer than ${SPECIMEN_MIN_CHARS}: ${shown}`);
+    }
+    if (!s.caption) { issues.push(`${where}: no caption`); continue; }
+    const pairs = [...s.caption.matchAll(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+    const pair = pairs[tier];
+    if (pairs.length < 3) issues.push(`${where}: the caption does not give the size and line height at desktop, tablet and phone: "${s.caption}"`);
+    else if (Math.abs(pair[0] - s.fontSize) > SPECIMEN_SLACK || Math.abs(pair[1] - s.lineHeight) > SPECIMEN_SLACK) {
+      issues.push(`${where}: renders ${+s.fontSize.toFixed(2)}/${+s.lineHeight.toFixed(2)} at ${reading.width}px, the caption says ${pair.join('/')} for ${TIER_NAMES[tier]}`);
+    }
+    if (!new RegExp(`(?<![\\w])${s.name}\\b`).test(s.caption)) issues.push(`${where}: the caption does not name it`);
+    if (!new RegExp(`\\b${s.weight}\\b`).test(s.caption)) issues.push(`${where}: the caption does not give its weight ${s.weight}`);
+    if (Math.abs(s.letterSpacing) > 0.01) {
+      const em = s.letterSpacing / s.fontSize;
+      const ems = [...s.caption.matchAll(/(-?\d*\.?\d+)\s*em\b/g)].map((m) => Number(m[1]));
+      const pxs = [...s.caption.matchAll(/(-?\d*\.?\d+)\s*px\b/g)].map((m) => Number(m[1]));
+      if (!ems.some((v) => Math.abs(v - em) <= 0.0015) && !pxs.some((v) => Math.abs(v - s.letterSpacing) <= 0.05)) {
+        issues.push(`${where}: the caption does not give its letter spacing ${+em.toFixed(3)}em`);
+      }
+    }
+  }
+  return [...new Set(issues)];
+}
+
+/** The reference blocks of the page at its current width; `expected` from pageReferenceFences */
+export async function auditReference(page, { expected = [], scripted = true, tokens = REFERENCE_TOKENS } = {}) {
+  return referenceIssues(await page.evaluate(readReference), { expected, scripted, tokens });
+}
+
+/**
+ * A page with reference blocks opened without JavaScript: the chips, the hex values and the
+ * specimen are in the server's HTML, and every appearance's table shows, one after another
+ */
+export async function auditReferenceUnscripted(browser, url, { expected = [], widths = [1280, 375], tokens = REFERENCE_TOKENS } = {}) {
+  const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const issues = [];
+  await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForTimeout(150);
+    issues.push(...(await auditReference(page, { expected, scripted: false, tokens })).map((issue) => `${width}px without JavaScript: ${issue}`));
+  }
+  await context.close();
+  return issues;
+}
+
 /* ---------- the landing's Fig. 01: a live card with lines that name its props ---------- */
 
 /**
@@ -3103,6 +3953,9 @@ async function auditTarget(browser, base, target, theme, widths, first) {
     if (response.status() >= 400 && response.url().startsWith(base)) issues.push(`HTTP ${response.status()}: ${new URL(response.url()).pathname}`);
   });
   try {
+    // The blocks the page's Markdown places with `reference` fences: each must show on the page
+    const referenceExpected = pageReferenceFences(path);
+    let hasReference = referenceExpected.length > 0;
     await page.goto(base + path, { waitUntil: 'load', timeout: 60_000 });
     const loaded = Date.now();
     // Images and late requests, within limits: a lazy iframe that never loads (the dialog
@@ -3129,6 +3982,10 @@ async function auditTarget(browser, base, target, theme, widths, first) {
     for (const [i, width] of widths.entries()) {
       if (i > 0) await resize(width);
       for (const issue of [...await page.evaluate(layoutIssues), ...lineIssues(await page.evaluate(readLines))]) issues.push(`${width}px: ${issue}`);
+      hasReference ||= (await page.locator('[data-reference]').count()) > 0;
+      if (hasReference) {
+        for (const issue of await auditReference(page, { expected: i === 0 ? referenceExpected : [] })) issues.push(`${width}px: ${issue}`);
+      }
       if (i === 0) {
         const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
         for (const v of axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')) {
@@ -3167,6 +4024,7 @@ async function auditTarget(browser, base, target, theme, widths, first) {
       issues.push(...(await Promise.all([
         drawnByWidth.size ? auditUnscripted(browser, url, drawnByWidth) : [],
         drawnByWidth.size ? auditLargeText(browser, url, drawnByWidth) : [],
+        hasReference ? auditReferenceUnscripted(browser, url, { expected: referenceExpected }) : [],
         SCRIPTING_SAMPLE.includes(path) ? auditUnknownScripting(browser, url) : [],
         SCRIPTING_SAMPLE.includes(path) ? auditLostScripts(browser, url) : [],
         DOWNLOAD_SAMPLE.includes(path) ? auditDownloads(browser, url) : [],
@@ -3264,4 +4122,12 @@ async function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+// Not awaited: the interaction pass imports this module again (the all-tokens check reads its token
+// helpers), and an import waits until the module's top level has run, so an awaited main() made the
+// check wait for the audit, which waited for the check. A failure still ends the run with its error.
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}

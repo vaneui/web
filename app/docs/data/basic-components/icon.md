@@ -266,7 +266,7 @@ What you add: a name on any icon that carries meaning with no word beside it, an
 
 ### Do I need to wrap icons in Icon inside a Button?
 
-No. `Button`, `IconButton`, `NavLink` and `Alert` size an SVG child from their own size prop, so `<Button><Download/> Download</Button>` needs no wrapper. Use Icon for a glyph that stands on its own, such as an icon beside a line of `Text`: it sets the size, centers the glyph, keeps it from shrinking in a flex row and hides it from screen readers when it has no name.
+No. `Button`, `IconButton`, `NavLink` and `Alert` [size an SVG child from their own size prop](/docs/foundations/icons#controls-size-their-own-icons), so `<Button><Download/> Download</Button>` needs no wrapper. Use Icon for a glyph that stands on its own, such as an icon beside a line of `Text`: it sets the size, centers the glyph, keeps it from shrinking in a flex row and hides it from screen readers when it has no name.
 
 ### How do I make an icon larger than `xl`?
 

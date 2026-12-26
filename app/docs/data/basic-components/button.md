@@ -99,7 +99,7 @@ Drop an icon directly inside the button. `gap` is on by default, so spacing is a
 
 ## Sizes with icon
 
-The same size matrix paired with an inline icon.
+The same size matrix paired with an inline icon, which follows the [icon scale for controls](/docs/foundations/icons#controls-size-their-own-icons).
 
 ```tsx demo
 <Row flexWrap>

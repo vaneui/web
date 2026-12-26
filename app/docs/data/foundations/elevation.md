@@ -7,38 +7,32 @@ Each layer adds one signal to the one below it. The page uses space and lines. A
 The shadow pictures on this page stay light in both themes, because a shadow barely shows in dark mode.
 
 ```tsx preview
-<Section sm primary rounded itemsStretch data-theme="light">
-  <Grid4>
-    <Col>
-      <Text fontSemibold>Page</Text>
-      <Text sm>Invoices</Text>
-      <Divider />
-      <Text sm secondary>12 this month</Text>
-    </Col>
-    <Col>
-      <Text fontSemibold>Card</Text>
-      <Card sm>
-        <Text sm>Invoice 104</Text>
-        <Text sm secondary>Due Friday</Text>
-      </Card>
-    </Col>
-    <Col>
-      <Text fontSemibold>Menu or popup</Text>
-      <Card sm shadow>
+<Section sm primary rounded noPadding relative overflowHidden itemsStretch data-theme="light">
+  <Col sm noGap padding style={{ paddingBottom: '9rem' }}>
+    <Text sm fontSemibold>1. Page</Text>
+    <Text sm secondary>Invoices, 12 this month</Text>
+    <Card sm>
+      <Text sm fontSemibold>2. Card</Text>
+      <Text sm>Invoice 104</Text>
+      <Text sm secondary>Due Friday</Text>
+    </Card>
+    <Row justifyEnd relative style={{ marginTop: '-0.75rem' }}>
+      <Card sm style={{ width: '11rem', boxShadow: 'var(--shadow-overlay)' }}>
+        <Text sm fontSemibold>3. Menu or popup</Text>
         <Text sm>Rename</Text>
         <Text sm>Duplicate</Text>
       </Card>
-    </Col>
-    <Col>
-      <Text fontSemibold>Dialog</Text>
-      <Col padding rounded style={{ background: 'var(--overlay-bg)' }}>
-        <Card sm shadow>
-          <Text sm>Delete file?</Text>
-          <Button xs filled>Delete</Button>
-        </Card>
-      </Col>
-    </Col>
-  </Grid4>
+    </Row>
+  </Col>
+  <Col sm padding itemsCenter justifyEnd style={{ position: 'absolute', inset: 0, background: 'color-mix(in oklab, black 35%, transparent)' }}>
+    <Card sm style={{ width: '13rem', maxWidth: '100%', boxShadow: 'var(--shadow-dialog)' }}>
+      <Text sm fontSemibold>4. Dialog over a scrim</Text>
+      <Text sm>Delete file?</Text>
+      <Row>
+        <Button xs filled>Delete</Button>
+      </Row>
+    </Card>
+  </Col>
 </Section>
 ```
 
@@ -46,7 +40,9 @@ You rarely set any of this yourself. `Modal`, `Popup`, `Menu` and `Tooltip` come
 
 ## Keep content in the flow flat
 
-A shadow says "this is above the page". That is false for a card in a grid, and once every card has one, the menu that really floats no longer stands out. A border and space are enough. Keep `shadow` for a card that is lifted, such as one being dragged.
+A shadow says "this is above the page". That is false for a card in a grid, and once every card has one, a menu that does float no longer stands out. A border and space are enough, and where space does not separate two groups, draw a line. Keep `shadow` for a card that is lifted, such as one being dragged.
+
+Group content inside one card with lines, not with a second card: see [Grouping without nesting cards](/docs/foundations/spacing-and-layout#grouping-without-nesting-cards).
 
 ```tsx preview
 <Section sm primary rounded itemsStretch data-theme="light">
@@ -87,88 +83,6 @@ A shadow says "this is above the page". That is false for a card in a grid, and 
 </Section>
 ```
 
-## Group with space or a line, not a shadow
-
-Put related things close together and leave more room between groups. Where space is not enough, draw a line. A shadow around each group adds weight without saying how the groups relate.
-
-```tsx preview
-<Section sm primary rounded itemsStretch data-theme="light">
-  <Grid2>
-    <Col>
-      <Card>
-        <Col noGap>
-          <Text fontSemibold>Profile</Text>
-          <Text sm secondary>Name and photo</Text>
-        </Col>
-        <Divider />
-        <Col noGap>
-          <Text fontSemibold>Security</Text>
-          <Text sm secondary>Password and sign-in</Text>
-        </Col>
-      </Card>
-      <Row itemsStart>
-        <Badge success>Do</Badge>
-        <Text sm>Divide the groups with a line.</Text>
-      </Row>
-    </Col>
-    <Col>
-      <Col>
-        <Card sm shadow>
-          <Text fontSemibold>Profile</Text>
-          <Text sm secondary>Name and photo</Text>
-        </Card>
-        <Card sm shadow>
-          <Text fontSemibold>Security</Text>
-          <Text sm secondary>Password and sign-in</Text>
-        </Card>
-      </Col>
-      <Row itemsStart>
-        <Badge danger>Don&apos;t</Badge>
-        <Text sm>Lift each group onto its own shadow.</Text>
-      </Row>
-    </Col>
-  </Grid2>
-</Section>
-```
-
-## Don't nest a card in a card to group content
-
-A card inside a card adds a second border and more padding, which squeezes the content, and it suggests a layer that is not there. A nested card is fine when it is a thing of its own, such as an option the reader picks, or when the outer card frames the whole app.
-
-```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Title>Billing</Title>
-      <Divider />
-      <Row justifyBetween>
-        <Text>Pro plan</Text>
-        <Text tabularNums>$24.00</Text>
-      </Row>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Divide the content inside one card.</Text>
-    </Row>
-  </Col>
-  <Col>
-    <Card>
-      <Title>Billing</Title>
-      <Card>
-        <Row justifyBetween>
-          <Text>Pro plan</Text>
-          <Text tabularNums>$24.00</Text>
-        </Row>
-      </Card>
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Wrap one row in a second card to set it apart.</Text>
-    </Row>
-  </Col>
-</Grid2>
-```
-
 ## Open one floating layer at a time
 
 A menu that opens a popup that shows a tooltip piles up shadows and hides the page. Close one layer before the next opens. When a menu item needs more input, close the menu and open a `Modal`.
@@ -177,29 +91,38 @@ A menu that opens a popup that shows a tooltip piles up shadows and hides the pa
 <Section sm primary rounded itemsStretch data-theme="light">
   <Grid2>
     <Col>
-      <Card sm shadow>
-        <Text sm>Rename</Text>
-        <Text sm>Share</Text>
-        <Text sm>Delete</Text>
+      <Card sm style={{ width: '11rem', boxShadow: 'var(--shadow-overlay)' }}>
+        <Col noGap>
+          <Row sm tertiary filled rounded padding><Text sm>Rename</Text></Row>
+          <Row sm padding><Text sm>Share</Text></Row>
+          <Row sm padding><Text sm>Delete</Text></Row>
+        </Col>
       </Card>
       <Row itemsStart>
         <Badge success>Do</Badge>
-        <Text sm>Show one short list above the page.</Text>
+        <Text sm>Show one menu above the page.</Text>
       </Row>
     </Col>
     <Col>
-      <Card sm shadow>
-        <Text sm>Share</Text>
-        <Card sm shadow>
-          <Text sm>Invite people</Text>
-          <Card xs shadow>
-            <Text sm>Copy link</Text>
-          </Card>
+      <Col noGap>
+        <Card sm style={{ width: '14rem', boxShadow: 'var(--shadow-overlay)' }}>
+          <Text sm fontSemibold>Share settings</Text>
+          <Text sm>Anyone with the link can view.</Text>
+          <Text sm secondary>The link expires in 7 days.</Text>
         </Card>
-      </Card>
+        <Row justifyEnd relative style={{ marginTop: '-1.5rem' }}>
+          <Card sm style={{ width: '11rem', boxShadow: 'var(--shadow-overlay)' }}>
+            <Col noGap>
+              <Row sm tertiary filled rounded padding><Text sm>Copy link</Text></Row>
+              <Row sm padding><Text sm>Send by email</Text></Row>
+              <Row sm padding><Text sm>Remove access</Text></Row>
+            </Col>
+          </Card>
+        </Row>
+      </Col>
       <Row itemsStart>
         <Badge danger>Don&apos;t</Badge>
-        <Text sm>Stack one floating surface on another.</Text>
+        <Text sm>Open a menu over another open popover.</Text>
       </Row>
     </Col>
   </Grid2>
@@ -214,33 +137,74 @@ A black shadow barely shows on a near-black page. In dark mode, cards, menus and
 
 ```tsx preview
 <Grid2>
-  <Section primary rounded itemsStretch data-theme="light">
-    <Card>
-      <Text>Card</Text>
-    </Card>
-    <Card shadow>
-      <Text>Floating surface</Text>
-    </Card>
+  <Section sm primary rounded itemsStretch data-theme="light">
+    <Col noGap>
+      <Text sm secondary>Page: white</Text>
+      <Card sm>
+        <Text sm>Card: white</Text>
+        <Text sm secondary>The border marks it</Text>
+      </Card>
+      <Row justifyEnd relative style={{ marginTop: '-0.75rem' }}>
+        <Card sm style={{ width: '10rem', boxShadow: 'var(--shadow-overlay)' }}>
+          <Text sm>Popup: white</Text>
+        </Card>
+      </Row>
+    </Col>
   </Section>
-  <Section primary rounded itemsStretch data-theme="dark">
-    <Card>
-      <Text>Card</Text>
-    </Card>
-    <Card shadow>
-      <Text>Floating surface</Text>
-    </Card>
+  <Section sm primary rounded itemsStretch data-theme="dark">
+    <Col noGap>
+      <Text sm secondary>Page: neutral-950</Text>
+      <Card sm>
+        <Text sm>Card: neutral-900</Text>
+        <Text sm secondary>One step lighter</Text>
+      </Card>
+      <Row justifyEnd relative style={{ marginTop: '-0.75rem' }}>
+        <Card sm style={{ width: '10rem', boxShadow: 'var(--shadow-overlay)' }}>
+          <Text sm>Popup: neutral-900</Text>
+        </Card>
+      </Row>
+    </Col>
   </Section>
 </Grid2>
 ```
 
-There is only one raised step. A menu over a card has the same color as the card, and its border and shadow set it apart. So do not add a stronger shadow to a card that looks flat in dark mode. Keep its border.
+There is only one raised step. A menu over a card has the same color as the card, and its border and shadow set it apart. If a card looks flat in dark mode, keep its border rather than adding a stronger shadow.
 
 ## Give a sticky header a surface and a scroll shadow
 
 A header that stays at the top needs its own background, or the content shows through. Add `scrollShadow` and it stays flat at the top of the page, then gains a shadow as content scrolls under it. Browsers without scroll-driven animations show no scroll shadow.
 
+`scrollShadow` follows the page scroll, so the picture draws the two states with `shadow` off and on.
+
+```tsx preview
+<Section sm primary rounded itemsStretch data-theme="light">
+  <Grid2>
+    <Col>
+      <Text sm fontSemibold>At the top of the page</Text>
+      <Card noPadding noGap overflowHidden>
+        <Row sm primary padding><Text fontSemibold>Projects</Text></Row>
+        <Col sm padding>
+          <Text sm>Website redesign</Text>
+          <Text sm>Mobile app</Text>
+        </Col>
+      </Card>
+    </Col>
+    <Col>
+      <Text sm fontSemibold>After scrolling</Text>
+      <Card noPadding noGap overflowHidden>
+        <Row sm primary padding shadow relative><Text fontSemibold>Projects</Text></Row>
+        <Col sm padding>
+          <Text sm>Mobile app</Text>
+          <Text sm>Help center</Text>
+        </Col>
+      </Card>
+    </Col>
+  </Grid2>
+</Section>
+```
+
 Check that the header never covers the control that has keyboard focus. See [Accessibility](/docs/foundations/accessibility).
 
 ## Elevation tokens and code
 
-The [Elevation section of Design Tokens](/docs/foundations/design-tokens#elevation) has the shadow and surface tokens, the sticky header code and how to keep your own floating UI above a dialog. See also [CSS variables](/docs/customization/css-variables) and [dark mode](/docs/customization/dark-mode).
+The [Elevation section of Design Tokens](/docs/foundations/design-tokens#elevation) has the shadow and surface tokens, the sticky header code and how to keep your own floating UI above a dialog. [All Tokens](/docs/foundations/all-tokens) lists every shadow and z-index value by name. See also [CSS variables](/docs/customization/css-variables) and [dark mode](/docs/customization/dark-mode).

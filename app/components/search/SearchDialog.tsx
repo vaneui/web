@@ -10,7 +10,7 @@ import { CornerDownLeft, FileText, Hash, Search } from 'lucide-react';
 import '../../landing/landing.css';
 import { Eyebrow } from '../../landing/frame';
 import {
-  displayTitle, groupHits, search, snippet, type PreparedIndex, type SearchHit, type Segment,
+  displayTitle, excerpt, groupHits, search, type PreparedIndex, type SearchHit, type Segment,
 } from '../../../lib/search/query';
 import { loadSearchIndex } from './loadSearchIndex';
 
@@ -26,7 +26,7 @@ const START_HERE = [
 function startHere(index: PreparedIndex): SearchHit[] {
   return START_HERE.flatMap((url) => {
     const entry = index.entries.find((p) => p.entry.url === url)?.entry;
-    return entry ? [{ entry, score: 0, title: [{ text: displayTitle(entry), hit: false }], snippet: snippet(entry.text, []) }] : [];
+    return entry ? [{ entry, score: 0, title: [{ text: displayTitle(entry), hit: false }], snippet: excerpt(entry, []) }] : [];
   });
 }
 
