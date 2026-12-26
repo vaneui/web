@@ -14,6 +14,10 @@
 // outside those folders are the code under test and are not read: their exports take a browser
 // and start none (audit-site.mjs loads Playwright when imported, so audit-console.test.mjs does
 // too, but it never starts a browser).
+//
+// A second rule holds for every script and every test: a browser is started with the kind of letters
+// it draws (browserWith in ../interaction-audit.mjs). Without it the machine decides how wide a text
+// is, and a check of a size passes on one machine and fails on another.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -22,6 +26,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { browserWith } from '../interaction-audit.mjs';
 import { inCI } from './chromium.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -113,6 +118,17 @@ function loadsModule(source, fileName, pattern) {
 }
 
 /**
+ * The source files of a folder, those of its subfolders included, node_modules aside
+ * @param {string} dir
+ * @returns {string[]}
+ */
+const sourcesIn = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+  const file = path.join(dir, entry.name);
+  if (entry.isDirectory()) return entry.name === 'node_modules' ? [] : sourcesIn(file);
+  return /\.(?:[cm]?[jt]s|[jt]sx)$/.test(entry.name) ? [file] : [];
+});
+
+/**
  * The source files under scripts/__tests__ and lib (subfolders included, node_modules aside) that
  * load Playwright or chromium.mjs themselves, each with whether it may. Only a
  * scripts/__tests__/*.test.mjs file may load chromium.mjs, and only scripts/__tests__/chromium.mjs
@@ -121,13 +137,7 @@ function loadsModule(source, fileName, pattern) {
  * @returns {{ file: string, allowed: boolean }[]} paths relative to root, sorted
  */
 function browserLoaders(root) {
-  /** @param {string} dir @returns {string[]} */
-  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const file = path.join(dir, entry.name);
-    if (entry.isDirectory()) return entry.name === 'node_modules' ? [] : walk(file);
-    return /\.(?:[cm]?[jt]s|[jt]sx)$/.test(entry.name) ? [file] : [];
-  });
-  return ['scripts/__tests__', 'lib'].flatMap((dir) => walk(path.join(root, dir))).flatMap((file) => {
+  return ['scripts/__tests__', 'lib'].flatMap((dir) => sourcesIn(path.join(root, dir))).flatMap((file) => {
     const source = fs.readFileSync(file, 'utf8');
     const helper = loadsModule(source, file, HELPER);
     if (!helper && !loadsModule(source, file, PLAYWRIGHT)) return [];
@@ -147,6 +157,43 @@ function browserTests(dir) {
     const source = fs.readFileSync(path.join(dir, name), 'utf8');
     return loadsModule(source, name, PLAYWRIGHT) || loadsModule(source, name, HELPER);
   });
+}
+
+/** What starts a browser in Playwright, or takes one over that something else started */
+const STARTS = new Set(['launch', 'launchPersistentContext', 'launchServer', 'connectOverCDP']);
+
+/**
+ * Where a source file starts a browser, read from its syntax tree: each mention of one of STARTS as a
+ * property (`chromium.launch(...)`, `chromium['launch']`, `const { launch } = chromium`), and whether it
+ * asks for the kind of letters. It does when it is called with `browserWith(...)` as an argument, or with an
+ * object that spreads it and sets no `args` of its own, which would replace those of browserWith. A kind that
+ * is given on (`browserWith(letters)`) counts, since browserWith throws on any other than the two.
+ * @param {string} source
+ * @param {string} fileName
+ * @returns {{ line: number, asks: boolean }[]}
+ */
+function browserStarts(source, fileName) {
+  const sf = parse(source, fileName);
+  /** @param {ts.Node} node */
+  const isBrowserWith = (node) => ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'browserWith' && node.arguments.length === 1;
+  /** @param {ts.Node} node */
+  const asksFor = (node) => isBrowserWith(node) || (ts.isObjectLiteralExpression(node)
+    && node.properties.some((property) => ts.isSpreadAssignment(property) && isBrowserWith(property.expression))
+    && !node.properties.some((property) => !ts.isSpreadAssignment(property) && property.name?.getText(sf).replace(/['"]/g, '') === 'args'));
+  /** @type {{ line: number, asks: boolean }[]} */
+  const starts = [];
+  /** @param {ts.Node} node @param {boolean} asks */
+  const add = (node, asks) => starts.push({ line: sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1, asks });
+  /** @param {ts.Node} node */
+  const visit = (node) => {
+    const name = ts.isPropertyAccessExpression(node) ? node.name.text
+      : ts.isElementAccessExpression(node) && ts.isStringLiteralLike(node.argumentExpression) ? node.argumentExpression.text : null;
+    if (name !== null && STARTS.has(name)) add(node, ts.isCallExpression(node.parent) && node.parent.expression === node && node.parent.arguments.some(asksFor));
+    else if (ts.isBindingElement(node) && STARTS.has((node.propertyName ?? node.name).getText(sf))) add(node, false);
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
+  return starts;
 }
 
 /** This folder's browser tests; this file loads ./chromium.mjs for inCI only */
@@ -286,6 +333,54 @@ test('the rule names every file that loads Playwright or chromium.mjs outside a 
   const checked = browserTests(path.join(root, 'scripts', '__tests__')).map((name) => `scripts/__tests__/${name}`);
   const said = Object.keys(files).map((name) => [name, [loaders.get(name), checked.includes(name) && 'checked'].filter(Boolean).join(', ')]);
   assert.deepEqual(Object.fromEntries(said), Object.fromEntries(Object.entries(files).map(([name, [expected]]) => [name, expected])));
+});
+
+// Starts of a browser: `true` for one that asks for the kind of letters it draws
+const STARTED = {
+  "await chromium.launch(browserWith('exact'));": [true],
+  "await chromium.launch({ ...browserWith('rounded'), headless: false });": [true],
+  "await chromium.launchPersistentContext(dir, browserWith('exact'));": [true],
+  'export const open = (letters) => chromium.launch(browserWith(letters));': [true],
+  'await chromium.launch();': [false],
+  'await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });': [false],
+  "await chromium.launch({ args: ['--font-render-hinting=none'] });": [false],
+  "await chromium.launch({ ...browserWith('exact'), args: ['--no-sandbox'] });": [false],
+  'await chromium.launch(browserWith());': [false],
+  'await chromium.launch(options);': [false],
+  "await playwright['chromium']['launch']();": [false],
+  'await chromium?.launch();': [false],
+  'const { launch } = chromium;': [false],
+  'const { launch: start } = chromium;': [false],
+  'export const start = chromium.launch.bind(chromium);': [false],
+  "await firefox.launchServer({ port: 0 });": [false],
+  "await chromium.connectOverCDP('http://localhost:9222');": [false],
+  "await chromium.launch(browserWith('exact'));\nawait chromium.launch();": [true, false],
+  "// chromium.launch()\nconst how = 'chromium.launch()'; const launch = 1; net.connect(port);": [],
+};
+
+test('every way of starting a browser is found, with whether it asks for the kind of letters', () => {
+  const said = Object.keys(STARTED).map((source) => [source, browserStarts(source, 'sample.mjs').map(({ asks }) => asks)]);
+  assert.deepEqual(Object.fromEntries(said), STARTED);
+});
+
+test('no browser of the audit or of a test leaves it to the machine how wide letters are', () => {
+  // It takes pictures for a person to look at, on the machine of that person, and checks nothing
+  const PICTURES = 'scripts/screenshot.ts';
+  const starts = sourcesIn(path.join(ROOT, 'scripts')).flatMap((file) => {
+    const name = path.relative(ROOT, file).split(path.sep).join('/');
+    return browserStarts(fs.readFileSync(file, 'utf8'), file).map((start) => ({ ...start, file: name }));
+  });
+  const files = new Set(starts.map((start) => start.file));
+  for (const file of ['scripts/audit-site.mjs', 'scripts/interaction-audit.mjs', 'scripts/__tests__/chromium.mjs']) assert.ok(files.has(file), `no browser start found in ${file}: ${[...files].join(', ')}`);
+  const silent = starts.filter((start) => !start.asks && start.file !== PICTURES).map(({ file, line }) => `${file}:${line}`);
+  assert.deepEqual(silent, [], `these start a browser that draws letters as the machine likes, so what it finds is true on this machine only: pass browserWith('exact') of scripts/interaction-audit.mjs\n${silent.join('\n')}`);
+});
+
+test('a browser is asked for one of the two kinds of letters, and never for none', () => {
+  const [exact, rounded] = ['exact', 'rounded'].map((letters) => browserWith(letters).args);
+  assert.ok(exact.includes('--font-render-hinting=none'), exact.join(' '));
+  assert.ok(rounded.includes('--font-render-hinting=full'), rounded.join(' '));
+  for (const kind of [undefined, '', 'medium', 'constructor']) assert.throws(() => browserWith(kind), /needs the kind of letters: exact or rounded/, String(kind));
 });
 
 test('CI is a CI variable set to anything but empty, 0 or false', () => {

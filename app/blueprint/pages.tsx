@@ -9,7 +9,8 @@ export interface BlueprintPage {
   marks: Mark[];
   /** Selector of the parts drawn with their outline */
   edges?: string;
-  /** Width of the component in rem, on a wide and on a narrow drawing; as wide as its content if not given */
+  /** Width of the component in rem, on a wide and on a narrow drawing; as wide as its content if not given.
+   *  This, or the text in the component, makes it a whole number of squares wide on a laptop and a phone */
   width?: [wide: number, narrow: number];
   /** Height of the drawing in rem, on a wide and on a phone's screen, for a component taller than a control */
   height?: [wide: number, phone: number];
@@ -27,6 +28,7 @@ const LINE = { word: 'Line height', short: 'Line', measure: 'line-height', side:
 const pages = {
   /* ---------- basic ---------- */
   button: {
+    width: [5, 5],
     edges: '.vane-button',
     marks: [
       { ...HEIGHT, of: '.vane-button' },
@@ -47,7 +49,7 @@ const pages = {
     ],
   },
   navlink: {
-    width: [8.75, 8.125],
+    width: [9, 8],
     edges: '.vane-nav-link',
     marks: [
       { ...HEIGHT, of: '.vane-nav-link' },
@@ -59,6 +61,7 @@ const pages = {
     ],
   },
   badge: {
+    width: [2.75, 2.75],
     edges: '.vane-badge',
     marks: [
       { ...HEIGHT, of: '.vane-badge' },
@@ -68,6 +71,7 @@ const pages = {
     ],
   },
   chip: {
+    width: [4, 4],
     edges: '.vane-chip',
     marks: [
       { ...HEIGHT, of: '.vane-chip' },
@@ -99,7 +103,7 @@ const pages = {
     ],
   },
   alert: {
-    width: [15.625, 13.75],
+    width: [15, 15],
     edges: '.vane-alert',
     marks: [
       { word: 'Padding', measure: 'padding-left', of: '.vane-alert', side: 'bottom', around: true },
@@ -117,7 +121,7 @@ const pages = {
     ],
   },
   progress: {
-    width: [5.625, 5.625],
+    width: [5, 5],
     edges: '.vane-progress',
     marks: [
       { ...HEIGHT, of: '.vane-progress' },
@@ -133,6 +137,7 @@ const pages = {
     ],
   },
   breadcrumb: {
+    width: [11, 11.25],
     marks: [
       { word: 'Gap', measure: 'gap', of: 'li + li .vane-breadcrumb-separator', to: 'li + li .vane-breadcrumb-item', side: 'top' },
       { word: 'Icon', measure: 'width', of: '.vane-breadcrumb-chevron', side: 'bottom' },
@@ -143,7 +148,7 @@ const pages = {
 
   /* ---------- form ---------- */
   input: {
-    width: [11.25, 11.25],
+    width: [11, 11],
     edges: '.vane-input',
     marks: [
       { ...HEIGHT, of: '.vane-input' },
@@ -164,7 +169,7 @@ const pages = {
     ],
   },
   label: {
-    width: [11.25, 11.25],
+    width: [11, 12],
     marks: [
       { word: 'Gap', measure: 'gap', of: '.vane-label-text', to: '.vane-input', side: 'left' },
       { ...TEXT, of: '.vane-label-text', side: 'top' },
@@ -172,7 +177,7 @@ const pages = {
     ],
   },
   field: {
-    width: [11.875, 11.25],
+    width: [11, 11],
     height: [22.5, 16.25],
     edges: '.vane-input',
     marks: [
@@ -193,7 +198,7 @@ const pages = {
     ],
   },
   select: {
-    width: [9.375, 8.75],
+    width: [9, 9],
     edges: '.vane-select',
     marks: [
       { ...HEIGHT, of: '.vane-select' },
@@ -213,6 +218,7 @@ const pages = {
     ],
   },
   'segmented-control': {
+    width: [8, 8],
     edges: '.vane-segmented-control',
     marks: [
       { ...HEIGHT, of: '.vane-segmented-control' },
@@ -235,7 +241,7 @@ const pages = {
 
   /* ---------- typography ---------- */
   text: {
-    width: [15.625, 13.75],
+    width: [15, 15],
     marks: [
       { ...LINE, of: '.vane-text' },
       { ...TEXT, of: '.vane-text', side: 'top' },
@@ -260,6 +266,7 @@ const pages = {
     ],
   },
   list: {
+    width: [9, 9],
     height: [21.25, 16.25],
     marks: [
       { word: 'Indent', measure: 'padding-left', of: '.vane-list', side: 'bottom' },
@@ -269,7 +276,7 @@ const pages = {
     ],
   },
   blockquote: {
-    width: [14.375, 12.5],
+    width: [13.5, 12],
     marks: [
       { word: 'Bar', measure: 'border-left-width', of: '.vane-blockquote', side: 'top' },
       { word: 'Padding', measure: 'padding-left', of: '.vane-blockquote', side: 'bottom' },
@@ -280,7 +287,7 @@ const pages = {
 
   /* ---------- layout ---------- */
   card: {
-    width: [16.25, 13.25],
+    width: [16.5, 13],
     height: [26.25, 18.75],
     edges: '.vane-card',
     marks: [
@@ -292,11 +299,13 @@ const pages = {
     ],
   },
   row: {
+    width: [12.5, 13],
     marks: [
       { word: 'Gap', measure: 'gap', of: '.vane-button', to: '.vane-button + .vane-button', side: 'top' },
     ],
   },
   col: {
+    width: [3, 3],
     height: [21.25, 17.5],
     marks: [
       { word: 'Gap', measure: 'gap', of: '.vane-text', to: '.vane-text + .vane-text', side: 'left' },
@@ -304,6 +313,7 @@ const pages = {
     ],
   },
   stack: {
+    width: [6.5, 6.5],
     height: [22.5, 18.75],
     marks: [
       { word: 'Padding', measure: 'padding-left', of: '.vane-stack', side: 'bottom', around: true },
@@ -311,7 +321,7 @@ const pages = {
     ],
   },
   accordion: {
-    width: [17.5, 14.375],
+    width: [18, 14],
     height: [25, 17.5],
     edges: '.vane-accordion',
     marks: [
@@ -323,7 +333,7 @@ const pages = {
     ],
   },
   grid: {
-    width: [20.75, 16.25],
+    width: [20, 15.5],
     edges: '.vane-card',
     marks: [
       { word: 'Gap', measure: 'gap', of: '.vane-card', to: '.vane-card + .vane-card', side: 'top' },
@@ -337,7 +347,7 @@ const pages = {
     ],
   },
   table: {
-    width: [16.25, 13.125],
+    width: [16.5, 13.5],
     height: [21.25, 16.25],
     marks: [
       { word: 'Padding', measure: 'padding-left', of: 'tbody td', side: 'bottom' },

@@ -1,5 +1,6 @@
 // The geometry of the blueprint drawings (app/blueprint): what a drawn corner stands for, the outline
-// of a box with its real corner curve, and the camera's way between two stops. Pure numbers, no DOM.
+// of a box with its real corner curve, the squares of the paper, and the camera's way between two stops.
+// Pure numbers, no DOM.
 
 export interface Box { x: number; y: number; width: number; height: number }
 
@@ -45,6 +46,31 @@ export function boxOutline(box: Box, corner: Corner): string {
 }
 
 const round = (n: number) => Math.round(n * 1000) / 1000;
+
+/** The library's sizes come in steps of this many px, and so do the squares */
+const STEP = 4;
+/** A square on the screen is at least this large in px, and one that divides the height at most this */
+const LEAST = 14;
+const MOST = 32;
+/** How far a measured height may be from a whole number of squares, in px */
+const MEASURED = 0.05;
+
+/**
+ * The squares of the paper under a box this high that has room for this enlargement. `size` is one of them
+ * in px of the component: the smallest that is large enough and divides the height, or only large enough
+ * where none does. `drawn` is the same on the screen, in whole px so that all lines have one weight, and
+ * `scale` the enlargement that gives it.
+ */
+export function squareFor(height: number, scale: number): { size: number; drawn: number; scale: number } {
+  // A screen can be too narrow for any drawing, but no square is endless
+  const room = Math.max(scale, 0.1);
+  const least = Math.ceil(LEAST / room / STEP - 1e-9) * STEP;
+  let size = least;
+  while (size * room <= MOST && Math.abs(height - Math.round(height / size) * size) > MEASURED) size += STEP;
+  if (size * room > MOST) size = least;
+  const drawn = Math.floor(size * room + 1e-9);
+  return { size, drawn, scale: drawn / size };
+}
 
 /**
  * The camera on its way from one stop to the next, `progress` already eased. The zoom changes by the
