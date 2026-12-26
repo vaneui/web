@@ -53,6 +53,13 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         mdPath: 'core-concepts.md',
       },
       {
+        slug: 'for-designers',
+        name: 'For Designers',
+        seoTitle: 'Design for VaneUI: Props, Tokens and Handoff | VaneUI',
+        description: 'Design for VaneUI without code: size, appearance, variant and shape names, design tokens in DTCG format, tools for color and a handoff review checklist.',
+        mdPath: 'for-designers.md',
+      },
+      {
         slug: 'usage-basics',
         name: 'Usage Basics',
         seoTitle: 'Usage Basics: Props and Layout for React Components | VaneUI',
@@ -109,6 +116,13 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         mdPath: 'color.md',
       },
       {
+        slug: 'chart-colors',
+        name: 'Chart Colors',
+        seoTitle: 'Chart Color Palette for React Dashboards | VaneUI',
+        description: 'Chart colors in @vaneui/charts: eight series colors for light and dark, status colors, highlight, monochrome steps, seed colors and Do and Don\'t examples.',
+        mdPath: 'chart-colors.md',
+      },
+      {
         slug: 'typography',
         name: 'Typography',
         seoTitle: 'Type Scale and Font Weights for React UI | VaneUI',
@@ -128,6 +142,13 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         seoTitle: 'Border Radius and Corner Shapes: Squircle, Pill | VaneUI',
         description: 'Border radius in VaneUI: squircle by default, pill for status and people, sharp for page structure, radius that scales with size, and nested corners.',
         mdPath: 'shape.md',
+      },
+      {
+        slug: 'icons',
+        name: 'Icons',
+        seoTitle: 'Icons in React UI: Sizes, Color and Labels | VaneUI',
+        description: 'Use any SVG icon set with VaneUI: icon sizes in controls and the Icon component, text color, one stroke style, accessible names and right-to-left arrows.',
+        mdPath: 'icons.md',
       },
       {
         slug: 'elevation',
@@ -628,6 +649,13 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         seoTitle: 'Tailwind CSS Classes to VaneUI Props: Cheat Sheet',
         description: 'Look up the VaneUI boolean prop for a Tailwind CSS class: layout, flex alignment, spacing, typography, borders, shadows, colors and responsive variants.',
         mdPath: 'tailwind-to-props.md',
+      },
+      {
+        slug: 'roadmap',
+        name: 'Roadmap',
+        seoTitle: '@vaneui/ui Roadmap: Planned React Components | VaneUI',
+        description: 'What is planned for @vaneui/ui: Tabs, Drawer, Toast, Pagination, Combobox, Date picker and more, what shipped recently and how to ask for a component.',
+        mdPath: 'roadmap.md',
       },
       {
         slug: 'changelog',
