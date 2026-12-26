@@ -31,6 +31,29 @@ export async function launchChromium(letters = 'exact') {
 }
 
 /**
+ * The browser on a machine `rate` times as slow: all that a page opened with it does takes that much longer. A
+ * check that passes a right page here waits on the page, and not on the clock.
+ * @param {import('playwright').Browser} browser
+ * @param {number} rate
+ */
+export function slowed(browser, rate) {
+  const slow = async (page) => {
+    const session = await page.context().newCDPSession(page);
+    await session.send('Emulation.setCPUThrottlingRate', { rate });
+    return page;
+  };
+  return {
+    newPage: async (options) => slow(await browser.newPage(options)),
+    newContext: async (options) => {
+      const context = await browser.newContext(options);
+      const newPage = context.newPage.bind(context);
+      context.newPage = async () => slow(await newPage());
+      return context;
+    },
+  };
+}
+
+/**
  * The first line of a browser test: true when there is no Chromium and the test was skipped (it
  * must return then). In CI it throws instead, so the test fails.
  * @param {import('node:test').TestContext} t

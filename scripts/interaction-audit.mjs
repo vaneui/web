@@ -142,6 +142,43 @@ export function keepsTab({ tag, type }, presses) {
   return presses > (segmented ? SEGMENTED_STOPS_ALLOWED - 1 : SAME_PRESSES_ALLOWED);
 }
 
+/** The last way out of a wait, by the clock (ms): longer than any machine needs that still gets on */
+const LAST_RESORT = 60_000;
+
+/**
+ * Runs in the page: whether `done` holds before the page has had `ms` with nothing to do, or `limit` by the clock.
+ * A task of background priority runs when no other waits, so not between two slices of a page React hydrates. (An
+ * idle callback would say the same, but does not come while an animation runs without the main thread.)
+ */
+async function idleUntil(done, ms, limit) {
+  const end = performance.now() + limit;
+  for (let idle = 0; !done();) {
+    const left = end - performance.now();
+    if (idle >= ms || left <= 0) return false;
+    const step = Math.min(20, ms - idle);
+    await new Promise((resolve) => { setTimeout(resolve, step); });
+    await scheduler.postTask(() => {}, { priority: 'background', signal: AbortSignal.timeout(left) }).catch(() => {});
+    idle += step;
+  }
+  return true;
+}
+
+/**
+ * Waits until `done` holds in the page, and tells whether it did. `ms` is time in which the page has nothing to
+ * do, not time by the clock: a page on a slow machine hydrates, answers a press or draws later, and is busy until
+ * then, so it gets the time it needs. One that has nothing left to do and is still not there will not come.
+ * Not for a page without JavaScript, where no timer runs.
+ * @param {import('playwright').Page} page
+ * @param {number} ms
+ * @param {(arg: any) => unknown} done runs in the page, and knows nothing from here but `arg`
+ * @param {unknown} [arg] what JSON can hold
+ * @returns {Promise<boolean>}
+ */
+export const within = (page, ms, done, arg = null) => page.evaluate(`(${idleUntil})(() => (${done})(${JSON.stringify(arg)}), ${ms}, ${LAST_RESORT})`);
+
+/** Waits until the page has had `ms` with nothing to do */
+export const rest = (page, ms) => within(page, ms, () => false);
+
 const settle = (page, ms = 0) => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
   .then(() => (ms ? page.waitForTimeout(ms) : undefined));
 
@@ -180,8 +217,9 @@ async function open(browser, base, path, { width = 1280, height = 800, theme = '
 
 /**
  * Waits until React has hydrated the control (it carries a __reactProps$ key from then on), and
- * the effects that run after hydration have run: a key pressed or a place measured before that
- * tests the server markup, not the page. A locator that matches no element, or several, is a wrong
+ * the page has done the work that follows, which takes seconds on a slow machine (the rest of the
+ * hydration, the effects): a key pressed or a place measured before that tests the server markup,
+ * not the page. A locator that matches no element, or several, is a wrong
  * selector, and is reported as that, not as a control React did not hydrate.
  */
 export async function untilHydrated(locator, timeout = 30_000) {
@@ -200,7 +238,7 @@ export async function untilHydrated(locator, timeout = 30_000) {
   } catch {
     throw new Error(`React did not hydrate the control within ${timeout / 1000}s`);
   }
-  await settle(locator.page(), 150);
+  await rest(locator.page(), 150);
 }
 
 /** Runs in the page: the focused element, what it is called, and where it sits */
@@ -511,7 +549,10 @@ async function phoneMenu(browser, base, path) {
   if (!(await trigger.count())) { await page.context().close(); return []; }
   await untilHydrated(trigger);
   await trigger.click();
-  await page.locator('[role=menu] [role=menuitem]').first().waitFor({ timeout: 15_000 });
+  if (!(await within(page, 15_000, () => document.querySelector('[role=menu] [role=menuitem]')?.checkVisibility()))) {
+    await page.context().close();
+    return ['phone-menu: "Open menu" opens no menu'];
+  }
   const items = await page.evaluate(() => [...document.querySelectorAll('[role=menu] [role=menuitem]')]
     .map((item) => ({ href: item.getAttribute('href'), current: item.getAttribute('aria-current') })));
   await page.context().close();
@@ -533,12 +574,12 @@ async function sidebar(browser, base, path) {
   if (await current.count()) {
     await untilHydrated(current);
     // Effects run once the whole page has hydrated, which takes a while on a long docs page
-    await page.waitForFunction(() => {
+    await within(page, 15_000, () => {
       const nav = document.querySelector('nav[aria-label=Documentation]');
       const c = nav.querySelector('[aria-current]:not([aria-current=false])').getBoundingClientRect();
       const n = nav.getBoundingClientRect();
       return c.top >= Math.max(n.top, 0) - 1 && c.bottom <= Math.min(n.bottom, innerHeight) + 1;
-    }, null, { timeout: 15_000 }).catch(() => {});
+    });
   }
   const desk = await page.evaluate(() => {
     const nav = document.querySelector('nav[aria-label=Documentation]');
@@ -567,7 +608,10 @@ async function sidebar(browser, base, path) {
   } else {
     await untilHydrated(menu);
     await menu.click();
-    await page.locator('[role=dialog] nav [aria-current]').first().waitFor({ timeout: 15_000 });
+    if (!(await within(page, 15_000, () => document.querySelector('[role=dialog] nav [aria-current]')?.checkVisibility()))) {
+      await page.context().close();
+      return [...issues, 'sidebar: 375px: "Menu" opens no docs menu that marks the current page'];
+    }
     await settle(page, 100);
     const phone = await page.evaluate(() => {
       const nav = document.querySelector('[role=dialog] nav');
@@ -1247,8 +1291,7 @@ export async function zoomDrawing(browser, base, path, { move = 1500, hold = 260
   const state = (page) => page.evaluate((stops) => window.__auditZoom(stops), ZOOM_STOPS);
   const button = (page, name) => page.locator('[data-blueprint-controls]').getByRole('button', typeof name === 'string' ? { name, exact: true } : { name });
   const show = (page) => page.evaluate(() => document.querySelector('[data-blueprint=zoom]').scrollIntoView({ block: 'center', behavior: 'instant' }));
-  const changes = (page, from, timeout) => page.waitForFunction(([stops, from]) => window.__auditZoom(stops).current !== from, [ZOOM_STOPS, from], { timeout, polling: 50 })
-    .then(() => true, () => false);
+  const changes = (page, from, ms) => within(page, ms, ([stops, from]) => window.__auditZoom(stops).current !== from, [ZOOM_STOPS, from]);
   /** What changed while nothing should: the stop, the camera, or a frame loop that runs on */
   const still = async (page, what) => {
     const before = await state(page);
@@ -1257,28 +1300,39 @@ export async function zoomDrawing(browser, base, path, { move = 1500, hold = 260
     if (after.current !== before.current || after.camera !== before.camera) say(`${what} it moves on, from "${before.current}" to "${after.current}"`);
     else if ((after.frames - before.frames) / (watch / 1000) > 10) say(`${what} its frame loop runs on (${after.frames - before.frames} frames in ${watch / 1000}s)`);
   };
-  /** Presses the focused button and follows the camera until it rests: the places it was seen at */
+  /**
+   * Presses the focused button and follows the camera until it rests: the places it was seen at, and the time from
+   * before the stop was marked until it was last seen to move
+   */
   const follow = async (page, stop) => {
     await button(page, stop).focus();
     // read before the key: a jump can be over before the watch below starts
-    const { camera } = await state(page);
-    const trail = page.evaluate(([stops, stop, limit, camera]) => new Promise((resolve) => {
+    const before = await page.evaluate((stops) => [window.__auditZoom(stops).camera, performance.now()], ZOOM_STOPS);
+    const trail = page.evaluate(([stops, stop, limit, [camera, read]]) => new Promise((resolve) => {
       const get = window.__auditZoom;
       const places = [camera];
       const squares = [];
       const started = performance.now();
       let rest = 0;
+      // The limit counts looks, which come later on a slow machine, not the clock
+      let looks = 0;
+      let unmarked = read;
+      let took = 0;
       const timer = setInterval(() => {
         const now = get(stops);
         squares.push(now.squares);
         rest = now.camera === places.at(-1) ? rest + 1 : 0;
-        if (!rest) places.push(now.camera);
+        if (!rest) {
+          places.push(now.camera);
+          took = performance.now() - unmarked;
+        }
+        if (now.current !== stop) unmarked = performance.now();
         const arrived = now.drawn && now.current === stop && rest >= 5 && performance.now() - started > 300;
-        if (!arrived && performance.now() - started < limit) return;
+        if (!arrived && ++looks * 40 < limit) return;
         clearInterval(timer);
-        resolve({ places, arrived, ...now, squares });
+        resolve({ places, took, arrived, ...now, squares });
       }, 40);
-    }), [ZOOM_STOPS, stop, move + 3000, camera]);
+    }), [ZOOM_STOPS, stop, move + 3000, before]);
     await page.keyboard.press('Enter');
     return trail;
   };
@@ -1371,7 +1425,8 @@ export async function zoomDrawing(browser, base, path, { move = 1500, hold = 260
       if (halted.has(stop) && halted.get(stop) !== at.places.at(-1)) say(`after Pause in the middle of a move the camera is not at the stop "${stop}"`);
       if (at.current !== stop) say(`pressing "${stop}" marks ${at.current ? `"${at.current}"` : 'no stop'} as current`);
       else if (!at.arrived) say(`"${stop}" is not drawn after the camera moved there`);
-      if (at.places.length === 2) say(`"${stop}" is reached in one jump`);
+      // A slow machine may have no time to show the way, but the camera is not there sooner than its move takes
+      if (at.places.length === 2 && at.took < move) say(`"${stop}" is reached in one jump`);
       if (at.playing) say(`pressing "${stop}" does not stop the loop`);
       if (at.focus !== stop) say(`"${stop}" does not keep focus when it is pressed`);
       places.add(at.places.at(-1));
@@ -1423,8 +1478,9 @@ export async function zoomDrawing(browser, base, path, { move = 1500, hold = 260
 }
 
 /** A check that has not finished by then is reported and its pages are closed: one wait that never
- *  ends (a frame that never comes on a busy machine) must not hold the audit, and the CI job, open. */
-export const CHECK_TIMEOUT = 120_000;
+ *  ends (a frame that never comes on a busy machine) must not hold the audit, and the CI job, open.
+ *  The longest checks take half a minute, and more than two on a machine 12 times as slow. */
+export const CHECK_TIMEOUT = 300_000;
 
 /**
  * Runs one check and returns its issues. A check that throws, or runs past `timeout`, comes back

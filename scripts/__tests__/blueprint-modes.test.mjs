@@ -3,13 +3,14 @@
 // does not know the `scripting` media feature (auditUnknownScripting), when the page's scripts never
 // load (auditLostScripts), while the page comes up (auditArrival), in a browser that rounds the width of
 // every letter (auditLetters), and what a docs page downloads (auditDownloads). A small page served here
-// draws a card the right way and passes them all; then it breaks one rule at a time. Needs Chromium
+// draws a card the right way and passes them all, on a slow machine too; then it breaks one rule at a time.
+// In forced colors its marks must stay where they are (auditForcedMarks). Needs Chromium
 // (./chromium.mjs): skipped without one, except in CI.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { WATCH_ARRIVAL, auditArrival, auditBlueprints, auditDownloads, auditLargeText, auditLetters, auditLostScripts, auditPrinted, auditUnknownScripting, hasDrawing, startBrowser } from '../audit-site.mjs';
-import { launchChromium, skipWithoutChromium } from './chromium.mjs';
+import { WATCH_ARRIVAL, auditArrival, auditBlueprints, auditDownloads, auditForcedMarks, auditLargeText, auditLetters, auditLostScripts, auditPrinted, auditUnknownScripting, hasDrawing, startBrowser } from '../audit-site.mjs';
+import { launchChromium, skipWithoutChromium, slowed } from './chromium.mjs';
 
 /**
  * A font made for these tests, whose letters, digits and spaces are all 0.55em wide: 7.7px at 14px, and 8px with
@@ -35,6 +36,12 @@ function draw(broken) {
   const [figure, subject, lines, labels, caption] = ['figure', '[data-blueprint-subject]', '.lines path', '.labels', 'figcaption'].map((s) => document.querySelector(s));
   const [card, text] = ['.vane-card', '.vane-text'].map((s) => subject.querySelector(s));
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  /** How wide the text is, measured on a canvas. In forced colors `font` is empty, and the canvas keeps its own */
+  const written = () => {
+    const [context, style] = [document.createElement('canvas').getContext('2d'), getComputedStyle(text)];
+    context.font = broken.includes('shorthand') ? style.font : `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    return context.measureText(text.textContent).width;
+  };
   const place = () => {
     const [width, height] = [figure.clientWidth, figure.clientHeight];
     const scale = width < 600 ? 1 : 1.5;
@@ -47,16 +54,31 @@ function draw(broken) {
     const size = parseFloat(getComputedStyle(text).fontSize);
     lines.setAttribute('d', `M${x} ${y - 12}H${x + padding * scale}`);
     const label = (word, value, measure, of, left) => `<span data-blueprint-label="${word}" data-value="${value}" data-measure="${measure}" data-of="${of}" style="left: ${left}px; top: 8px">${word} <b>${value}</b></span>`;
-    labels.innerHTML = label('Padding', padding, 'padding-left', '.vane-card', 8) + label('Text', size, 'font-size', '.vane-text', 8 + 7 * rem);
+    labels.innerHTML = label('Padding', padding, 'padding-left', '.vane-card', 8) + label('Text', size, 'font-size', '.vane-text', broken.includes('measured') || broken.includes('shorthand') ? 8 + written() : 8 + 7 * rem);
     labels.style.fontSize = broken.includes('labels') ? '14px' : `${0.875 * rem}px`;
     const times = scale === 1 ? '' : `${scale}×`;
     caption.innerHTML = `<span aria-hidden="true">Card md</span> <span aria-hidden="true" class="times">${times}</span><span class="sr-only">Card md, drawn at ${times ? `${scale} times its size` : 'its real size'}. Padding ${padding}px, Text ${size}px.</span>`;
     figure.toggleAttribute('data-drawn', true);
   };
+  /** The work of a slow machine: no moment is free for `ms`, but it comes in short pieces, as React hydrates a page */
+  const work = (ms, then) => {
+    const [until, { port1, port2 }] = [performance.now() + ms, new MessageChannel()];
+    port1.onmessage = () => {
+      const end = performance.now() + 5;
+      while (performance.now() < end);
+      if (performance.now() < until) port2.postMessage(null);
+      else then();
+    };
+    port2.postMessage(null);
+  };
   // The page is painted before its script draws
   setTimeout(() => {
-    new ResizeObserver(place).observe(figure);
-    place();
+    const draws = () => {
+      if (!broken.includes('busy')) place();
+      else if (!broken.includes('never')) work(1_500, place);
+    };
+    if (!broken.includes('once')) new ResizeObserver(draws).observe(figure);
+    draws();
   }, broken.includes('slow') ? 4_000 : 150);
 }
 
@@ -64,6 +86,8 @@ const page = (broken) => {
   const breaks = (rule) => broken.includes(rule);
   const wrote = Object.keys(WORDS).find(breaks);
   const middle = 'left: 50%; top: 50%; transform: none; translate: -50% -50%;';
+  // How long it waits for its script: as long as the site does, longer than a reader should, or as long as the script needs
+  const wait = `${breaks('four') ? 4 : breaks('ten') ? 10 : breaks('slow') ? 3.6 : 0.5}s step-end both${breaks('paused') ? ' paused' : ''}`;
   const css = `
   @font-face { font-family: Even; src: url(data:font/woff;base64,${EVEN}) format('woff'); ${breaks('whole') ? 'size-adjust: 181.8182%;' : ''} }
   :root { --lp-mark: #155dfc; }
@@ -75,8 +99,8 @@ const page = (broken) => {
     ? '@media (scripting: enabled) { .subject { left: 0; top: 0; translate: none; transform-origin: 0 0; } }'
     : '[data-drawn] .subject { left: 0; top: 0; translate: none; transform-origin: 0 0; }'}
   @media (scripting: enabled) {
-    .subject:not([style]) { ${breaks('waits') ? 'visibility: hidden' : breaks('small') ? '' : `animation: late ${breaks('slow') ? 3.6 : 0.5}s step-end both`}; }
-    figure:not([data-drawn]) { ${breaks('bare') ? 'background: none' : breaks('small') || breaks('early') ? '' : `animation: blank ${breaks('slow') ? 3.6 : 0.5}s step-end both`}; }
+    .subject:not([style]) { ${breaks('waits') ? 'visibility: hidden' : breaks('small') ? '' : `animation: late ${wait}`}; }
+    figure:not([data-drawn]) { ${breaks('bare') ? 'background: none' : breaks('small') || breaks('early') ? '' : `animation: blank ${wait}`}; }
   }
   @keyframes late { from { visibility: hidden; } }
   @keyframes blank { from { background-image: none; } }
@@ -97,7 +121,7 @@ const page = (broken) => {
 <body><main><h1>Card</h1><figure data-blueprint="card">
 <div class="subject" data-blueprint-subject inert><div class="vane-card" data-size="md">${breaks('area') ? `<textarea class="vane-text">${WORDS.area}</textarea>` : `<p class="vane-text">${WORDS[wrote] ?? 'Sent to the whole team'}</p>`}</div></div>
 <svg class="lines" aria-hidden="true"><path d=""/></svg><div class="labels" aria-hidden="true"></div><figcaption>Card md</figcaption>
-</figure><h2>Basic usage</h2></main><script src="/${broken.join()}.js"></script></body></html>` };
+</figure><h2>Basic usage</h2></main><script${breaks('sheet') ? ' async' : ''} src="/${broken.join()}.js"></script></body></html>` };
 };
 
 /** What a docs page loads: the library names its components, the drawing code its labels */
@@ -129,7 +153,8 @@ before(async () => {
       : ending === '.js' ? ['text/javascript', docs ? docs.script : `(${draw})(${JSON.stringify(name.split(','))})`]
         : ['text/html', docs ? `<!doctype html><html lang="en"><title>Docs</title><main>${docs.body}</main><script type="module" src="/${name}.js"></script></html>` : sample.html];
     response.writeHead(200, { 'content-type': type });
-    response.end(body);
+    // `sheet`: the stylesheet takes a while, as on a slow machine, and what it animates starts then
+    setTimeout(() => response.end(body), ending === '.css' && name.includes('sheet') ? 2_500 : 0);
   });
   await new Promise((resolve) => { server.listen(0, '127.0.0.1', resolve); });
   base = `http://127.0.0.1:${server.address().port}`;
@@ -193,6 +218,47 @@ test('when the scripts never load the component shows in the middle, at its own 
   assert.deepEqual(bare, ["1280px: when the page's scripts do not load blueprint card: its paper has no squares"]);
   assert.deepEqual(waits, ["1280px: when the page's scripts do not load blueprint card: the component does not show in its box"]);
   assert.match(scripting.join(), /^1280px: when the page's scripts do not load blueprint card: the component is \d+px across and \d+px down from the middle of its box$/);
+});
+
+test('a component that waits as long as it may for its scripts passes on a slow machine, and one that waits longer does not', { timeout: 120_000 }, async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const lost = (how, broken) => auditLostScripts(how, url(broken));
+  // `four`: it shows 4s after its styles came, and with `sheet` they come 2.5s after the page
+  const slow = slowed(browser, 12);
+  assert.deepEqual(await Promise.all([lost(browser, 'four'), lost(browser, 'four,sheet'), lost(slow, 'four'), lost(slow, 'four,sheet')]), [[], [], [], []]);
+  // never, 10s after its styles came, and never since its animation stands still
+  const hidden = ['its paper has no squares', 'the component does not show in its box'].map((issue) => `1280px: when the page's scripts do not load blueprint card: ${issue}`);
+  for (const how of [browser, slow]) {
+    const [waits, ten, paused] = await Promise.all(['waits', 'ten', 'paused'].map((broken) => lost(how, broken)));
+    assert.deepEqual(waits, [hidden[1]]);
+    assert.deepEqual(ten.toSorted(), hidden);
+    assert.deepEqual(paused.toSorted(), hidden);
+  }
+});
+
+test('a drawing gets the time a busy page needs to draw it, and to draw it again', { timeout: 60_000 }, async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  // `busy`: the page works for 1.5s before it draws, also after a change of the width; `never`: it does not draw at all
+  await usual('busy', [1280, 375]);
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(url('busy,never'));
+  assert.deepEqual((await auditBlueprints(page, { width: 1280, ...TIMEOUTS })).issues, ['blueprint card: its lines are never drawn (no data-drawn)']);
+  await page.close();
+});
+
+test('in forced colors a drawing has its marks where they are without them', { timeout: 60_000 }, async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const forced = async (broken) => (await usual(broken, [1280], async (page) => {
+    const issues = await auditForcedMarks(page, TIMEOUTS);
+    assert.equal(await page.evaluate(() => matchMedia('(forced-colors: active)').matches), false);
+    return issues;
+  })).issues;
+  const [right, measured, shorthand, once] = await Promise.all(['', 'measured', 'shorthand', 'once'].map(forced));
+  assert.deepEqual(right, []);
+  assert.deepEqual(measured, []);
+  assert.equal(shorthand.length, 1, shorthand.join('\n'));
+  assert.match(shorthand[0], /^in forced colors blueprint card: the label "Text" lies [4-9]\dpx from where it lies without them$/);
+  assert.deepEqual(once, ['in forced colors blueprint card: it is not drawn again when it is narrower: this check no longer sees it']);
 });
 
 test('the squares of the paper come with the component, and are the right ones from the start', { timeout: 60_000 }, async (t) => {

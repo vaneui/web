@@ -1,12 +1,12 @@
 // The checks of the landing's zoom drawing in a real Chromium, on a small page served here:
 // zoomDrawing (scripts/interaction-audit.mjs) plays with it, and auditBlueprints and auditLargeText
 // (scripts/audit-site.mjs) read its labels at each stop. The page draws a card, moves its camera
-// from stop to stop and passes; then it breaks one rule at a time, and each is reported. Needs
+// from stop to stop and passes, also when it is slow; then it breaks one rule at a time, and each is reported. Needs
 // Chromium (./chromium.mjs): skipped without one, except in CI.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { auditBlueprints, auditLargeText } from '../audit-site.mjs';
+import { auditBlueprints, auditForcedMarks, auditLargeText } from '../audit-site.mjs';
 import { ZOOM_STOPS, zoomDrawing } from '../interaction-audit.mjs';
 import { launchChromium, skipWithoutChromium } from './chromium.mjs';
 
@@ -49,7 +49,7 @@ function drive({ move, hold }, broken) {
     const said = breaks('drops') && rem > 16 ? [line] : [line, text];
     views = [
       [120, 80, small ? 1.25 : 1.5, breaks('whole card') ? [padding] : whole],
-      [...(!small ? [0, 0] : breaks('cut text') ? [30, 20] : [20, -10]), 6, [corner]],
+      [...(!small ? [0, 0] : breaks('cut text') ? [30, 20] : [20, -10]), breaks('forced corner') && matchMedia('(forced-colors: active)').matches ? 5 : 6, [corner]],
       [12, 80, 5, [padding]],
       [80, 60, 4, said],
       breaks('views') ? [80, 60, 4, said] : small && breaks('far') ? [50, 150, 2, [height]]
@@ -62,6 +62,9 @@ function drive({ move, hold }, broken) {
   let camera = views[0];
   let playing = !reduced || breaks('reduced plays');
   let seen = false;
+  // `slow`: 4s of work go by before it plays, and from the moment a stop is chosen no frame is drawn until the camera is there
+  let ready = !breaks('slow');
+  const block = (ms) => { const until = performance.now() + ms; while (performance.now() < until); };
   let timer = 0;
   let run = 0;
 
@@ -124,10 +127,11 @@ function drive({ move, hold }, broken) {
     };
     if (jump) step(started);
     else requestAnimationFrame(step);
+    if (breaks('slow') && !jump) block(to === 3 ? 4_000 : move + 50);
   };
   const next = () => {
     clearTimeout(timer);
-    if (playing && (seen || breaks('off screen')) && !breaks('plays')) timer = setTimeout(() => go((at + 1) % views.length, next), hold);
+    if (playing && ready && (seen || breaks('off screen')) && !breaks('plays')) timer = setTimeout(() => go((at + 1) % views.length, next), hold);
   };
 
   play.addEventListener('click', () => {
@@ -148,6 +152,24 @@ function drive({ move, hold }, broken) {
     if (breaks('focus')) el.blur();
   }));
   new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; next(); }).observe(figure);
+  // Drawn again when its size changes, like the site's
+  new ResizeObserver(() => {
+    if (!figure.hasAttribute('data-drawn')) return;
+    lay();
+    camera = views[at];
+    place(camera);
+    draw();
+  }).observe(figure);
+  if (!ready) {
+    const [until, { port1, port2 }] = [performance.now() + 4_000, new MessageChannel()];
+    port1.onmessage = () => {
+      block(5);
+      if (performance.now() < until) return void port2.postMessage(null);
+      ready = true;
+      next();
+    };
+    port2.postMessage(null);
+  }
   if (breaks('frames')) requestAnimationFrame(function loop() { requestAnimationFrame(loop); });
   place(camera);
   draw();
@@ -215,6 +237,11 @@ after(async () => {
 test('a zoom drawing that plays on the screen, rests off it and goes where its buttons say passes', { timeout: 60_000 }, async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
   assert.deepEqual(await zoomDrawing(browser, base, '/zoom', TIMING), []);
+});
+
+test('a zoom drawing that starts late and shows no frame on its way, as on a slow machine, passes', { timeout: 60_000 }, async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  assert.deepEqual(await zoomDrawing(browser, base, '/zoom?slow', TIMING), []);
 });
 
 // Each rule of zoomDrawing, broken on its own, and what the audit says then
@@ -315,6 +342,21 @@ test('the labels of the zoom drawing are read at each stop', { timeout: 60_000 }
   assert.deepEqual(phone, []);
   assert.deepEqual(cut, ['blueprint zoom: at Corner its edge cuts through the text "Pro plan"']);
   assert.deepEqual(far, ['blueprint zoom: at Button the card is only 1.6 times as large as at Whole card']);
+});
+
+test('in forced colors the zoom drawing has its marks where they are without them, at each stop', { timeout: 60_000 }, async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const forced = async (broken) => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+    await page.goto(`${base}/zoom?${broken}`);
+    const issues = await auditForcedMarks(page, TIMEOUTS);
+    await page.close();
+    return issues;
+  };
+  const [right, corner] = await Promise.all(['', 'forced corner'].map(forced));
+  assert.deepEqual(right, []);
+  assert.ok(corner.length, 'nothing was reported');
+  for (const issue of corner) assert.match(issue, /^in forced colors blueprint zoom: (the component|the label "Corner"|a line) lies \d+px from where it lies without them \(at Corner\)$/);
 });
 
 test('at the whole card the small map stands clear of the card, and at the buttons no other text is in view', { timeout: 60_000 }, async (t) => {

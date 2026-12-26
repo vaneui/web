@@ -20,13 +20,16 @@
  *   the rules). Drawings are checked at 1024px too, the landing's and the size ladder at 720px, and the
  *   landing's at 580px. A corner marked on a photo is also read in forced colors (auditForcedColors).
  * A page with a drawing is also opened once, in the first theme, as other readers get it: with
- * JavaScript off, printed (auditPrinted) and with 24px as the browser's font size, the landing with
- * 20px and 32px too (auditLargeText). While it loads, its squares must come with the component
- * (auditArrival).
+ * JavaScript off, printed (auditPrinted), in forced colors, where its marks must stay in their places
+ * (auditForcedMarks), and with 24px as the browser's font size, the landing with 20px and 32px too
+ * (auditLargeText). While it loads, its squares must come with the component (auditArrival).
  * A sample of pages is opened in a browser that does not know the `scripting` media feature
  * (auditUnknownScripting) and with scripts that never load (auditLostScripts), and another sample is
  * watched for the drawings and components it downloads and does not show (auditDownloads).
  * The unit tests and the build cannot see any of these; they are what a phone or a dark page shows.
+ *
+ * What a page is waited for is counted in time the page has nothing to do, or on its own animations, not by
+ * the clock (`within`): a machine that is busy or slow makes no right page wrong.
  *
  * Browsers draw letters in two ways, each at its exact width or rounded to a whole px, by the machine they
  * run on. This pass asks for exact widths, so it says the same on every machine. Then the letters pass opens
@@ -60,7 +63,7 @@ import net from 'node:net';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
-import { ACCENT_CHROMA, INTERACTION_PAGES, ON_LINE, ZOOM_STOPS, auditInteractions, browserWith, chromaOf, offLine, squaresOf, untilHydrated } from './interaction-audit.mjs';
+import { ACCENT_CHROMA, INTERACTION_PAGES, ON_LINE, ZOOM_STOPS, auditInteractions, browserWith, chromaOf, offLine, rest, squaresOf, untilHydrated, within } from './interaction-audit.mjs';
 
 const { values: args } = parseArgs({
   options: {
@@ -335,7 +338,7 @@ export const OFF_LINES = {
   switch: 'its track is 18px high',
   table: 'its rows and the lines between them are 115px high',
 };
-/** A drawing has this long to draw its lines after the page loaded, and to redraw after a change */
+/** A drawing has this long to draw its lines after the page loaded, and to redraw after a change, not counting the time the page is busy (within) */
 const DRAW_TIMEOUT = 15_000;
 const REDRAW_TIMEOUT = 3_000;
 /** The narrowest screen that still shows the docs sidebar: drawings are checked there too, for they have little room */
@@ -1345,17 +1348,20 @@ export function aloneIssues(r) {
  * @returns {Promise<{ readings: any[], issues: string[] }>}
  */
 async function settledBlueprints(page, options, { drawTimeout = DRAW_TIMEOUT, redrawTimeout = REDRAW_TIMEOUT } = {}) {
-  const started = Date.now();
-  for (let clean = 0; ;) {
+  for (let clean = 0, rested = 0, pause = 100; ;) {
+    // Waited for before a reading, not with one after the other: a reading keeps a slow machine busy for seconds
+    const drawn = await within(page, drawTimeout, () => !document.querySelector('[data-blueprint]:not([data-drawn])'));
     const readings = await readDrawings(page);
-    const waiting = readings.filter((r) => !r.drawn);
     const issues = readings.flatMap((r) => (r.drawn ? blueprintIssues(r, options) : [`blueprint ${r.name}: its lines are never drawn (no data-drawn)`]));
     clean = issues.length ? 0 : clean + 1;
-    if (clean === 2 || Date.now() - started > (waiting.length ? drawTimeout : redrawTimeout)) {
+    if (clean === 2 || !drawn || rested >= redrawTimeout) {
       await pictureCorners(page, readings);
       return { readings, issues: [...issues, ...readings.flatMap((r) => cornerIssues(r))] };
     }
-    await page.waitForTimeout(100);
+    // Longer each time, so a wrong drawing is not read again and again until its time is over
+    pause = clean ? 100 : Math.min(2 * pause, redrawTimeout - rested);
+    await rest(page, pause);
+    rested += pause;
   }
 }
 
@@ -1431,8 +1437,8 @@ export async function auditBlueprints(page, { expected, width = 0, large = false
       }
       await untilHydrated(button);
       await button.click();
-      await page.waitForFunction((stop) => [...document.querySelectorAll('[data-blueprint-controls] button')]
-        .some((el) => (el.getAttribute('aria-label') ?? el.textContent).trim() === stop && /true|step/.test(`${el.getAttribute('aria-current')} ${el.getAttribute('aria-pressed')}`)), stop, { timeout: 2_000 }).catch(() => {});
+      await within(page, 2_000, (stop) => [...document.querySelectorAll('[data-blueprint-controls] button')]
+        .some((el) => (el.getAttribute('aria-label') ?? el.textContent).trim() === stop && /true|step/.test(`${el.getAttribute('aria-current')} ${el.getAttribute('aria-pressed')}`)), stop);
       const at = await settledBlueprints(page, { whole: stop === ZOOM_STOPS[0], width, large }, timeouts);
       issues.push(...at.issues.filter((issue) => !issues.includes(issue)).map((issue) => `${issue} (at ${stop})`));
       const reading = at.readings.find((r) => r.name === 'zoom');
@@ -1463,7 +1469,7 @@ export const WATCH_ARRIVAL = {
   let after = 0;
   const note = () => {
     const figure = document.querySelector('[data-blueprint]');
-    if ((!figure && document.readyState === 'complete') || performance.now() > 20000) return;
+    if (!figure && document.readyState === 'complete') return;
     if (figure) {
       const component = figure.querySelector('[data-blueprint-subject] [class*="vane-"]');
       // An svg has no size without its enlargement: the box around it does
@@ -1579,6 +1585,87 @@ export async function auditForcedColors(page, theme) {
   return readings.flatMap((r) => cornerIssues(r, true)).map((issue) => `in forced colors ${issue}`);
 }
 
+/** Runs in the page: where in its box each drawing has its component, its labels and its lines */
+function marksOf() {
+  return [...document.querySelectorAll('[data-blueprint]')].map((figure) => {
+    const from = figure.getBoundingClientRect();
+    const place = (el) => (({ left, top, right, bottom }) => [left - from.left, top - from.top, right - from.left, bottom - from.top])(el.getBoundingClientRect());
+    const subject = figure.querySelector('[data-blueprint-subject]');
+    return {
+      name: figure.getAttribute('data-blueprint'),
+      component: place([...subject.querySelectorAll('*')].find((el) => [...el.classList].some((c) => c.startsWith('vane-'))) ?? subject),
+      labels: [...figure.querySelectorAll('[data-blueprint-label], [data-blueprint-tick]')].map((el) => [el.getAttribute('data-blueprint-label') ?? el.textContent.trim(), place(el)]),
+      lines: [...figure.querySelectorAll('svg :is(path, line, polyline, polygon, rect, circle, ellipse)')].filter((el) => !el.closest('[data-blueprint-subject], [data-blueprint-map], defs')).map(place),
+    };
+  });
+}
+
+/** What of a drawing's marks lies elsewhere than in `usual`, by more than a pixel */
+function movedMarks(usual, now) {
+  const far = (a, b) => Math.max(...a.map((n, i) => Math.abs(n - b[i])));
+  const moved = (what, px) => (px > 1 ? [`${what} lies ${Math.round(px)}px from where it lies without them`] : []);
+  if (usual.labels.map(([word]) => word).join() !== now.labels.map(([word]) => word).join()) return [`it shows ${now.labels.map(([word]) => word).join(', ') || 'no label'}, and ${usual.labels.map(([word]) => word).join(', ')} without them`];
+  if (usual.lines.length !== now.lines.length) return [`it has ${now.lines.length} lines, and ${usual.lines.length} without them`];
+  return [
+    ...moved('the component', far(usual.component, now.component)),
+    ...usual.labels.flatMap(([word, place], i) => moved(`the label "${word}"`, far(place, now.labels[i][1]))),
+    ...moved('a line', Math.max(0, ...usual.lines.map((place, i) => far(place, now.lines[i])))),
+  ];
+}
+
+/**
+ * In forced colors a drawing has its marks where they are without them: the colors change, the component does not.
+ * A script that asks the browser for a whole font there gets nothing (the `font` of a computed style is empty), so
+ * one that measures a text with it finds another width and another first line. Checks the drawings of the open
+ * page, the landing's at each stop: a drawing is drawn when its size changes, so they are made narrower and wide
+ * again in forced colors, and must come back to the same marks.
+ * @param {import('playwright').Page} page
+ * @param {{ redrawTimeout?: number }} [timeouts]
+ * @returns {Promise<string[]>}
+ */
+export async function auditForcedMarks(page, { redrawTimeout = REDRAW_TIMEOUT } = {}) {
+  /** The marks as soon as they are `right`, or as they are when their time is over */
+  const until = async (right) => {
+    for (let rested = 0; ; rested += 100) {
+      const marks = await page.evaluate(marksOf);
+      if (right(marks) || rested >= redrawTimeout) return marks;
+      await rest(page, 100);
+    }
+  };
+  const movedIn = (usual, now) => usual.flatMap((drawing, i) => movedMarks(drawing, now[i]).map((issue) => `blueprint ${drawing.name}: ${issue}`));
+  const stops = await page.locator('[data-blueprint=zoom]').count() ? ZOOM_STOPS : [''];
+  const goTo = async (stop) => {
+    if (stop) await page.locator('[data-blueprint-controls]').getByRole('button', { name: stop, exact: true }).click();
+  };
+  const issues = [];
+  const usual = new Map();
+  for (const stop of stops) {
+    await goTo(stop);
+    await rest(page, 100);
+    usual.set(stop, await page.evaluate(marksOf));
+  }
+  await page.emulateMedia({ forcedColors: 'active' });
+  const setWidth = (part) => page.evaluate((part) => {
+    for (const figure of document.querySelectorAll('[data-blueprint]')) {
+      if (part) figure.style.setProperty('width', `${Math.round(figure.offsetWidth * part)}px`, 'important');
+      else figure.style.removeProperty('width');
+    }
+  }, part);
+  await setWidth(0.8);
+  const last = usual.get(stops.at(-1));
+  const narrow = await until((marks) => marks.every((drawing, i) => movedMarks(last[i], drawing).length));
+  for (const [i, drawing] of narrow.entries()) if (!movedMarks(last[i], drawing).length) issues.push(`blueprint ${drawing.name}: it is not drawn again when it is narrower: this check no longer sees it`);
+  await setWidth(null);
+  for (const stop of stops) {
+    await goTo(stop);
+    const now = await until((marks) => !movedIn(usual.get(stop), marks).length);
+    issues.push(...movedIn(usual.get(stop), now).map((issue) => (stop ? `${issue} (at ${stop})` : issue)));
+  }
+  await page.emulateMedia({ forcedColors: 'none' });
+  await page.evaluate(() => { document.activeElement?.blur(); scrollTo({ top: 0, behavior: 'instant' }); });
+  return issues.map((issue) => `in forced colors ${issue}`);
+}
+
 /**
  * The text size of a reader who set their browser to a larger one, in place of 16px, and the screens the
  * drawings are checked on with it. The labels of the landing's drawing stand beside the card, where the
@@ -1640,22 +1727,41 @@ export async function auditUnknownScripting(browser, url, { width = 1280, ...tim
   return issues.map((issue) => `${width}px: in a browser without the scripting media feature ${issue}`);
 }
 
-/** A component may wait this long for a script that does not come, and must wait for one this long */
+/** A component may wait this long for a script that does not come, in the page's own time, and must wait for one this long */
 const LOST_SCRIPT_TIMEOUT = 5_000;
 const SCRIPT_WAIT = 3_500;
 
-/** Opens a page whose scripts never load: the component shows after all, in the middle at its own size */
+/**
+ * Runs in the page: takes its animations to where they are after `time`, for one that has not come so far. One
+ * that is paused stays where it stands, and so does one that goes with the scrolling
+ */
+function runTo(time) {
+  for (const animation of document.getAnimations()) {
+    if (animation.timeline !== document.timeline || animation.playState !== 'running' || animation.currentTime >= time) continue;
+    animation.pause();
+    animation.currentTime = time;
+  }
+}
+
+/**
+ * Opens a page whose scripts never load: the component shows after all, in the middle at its own size. How long
+ * that takes is read on the page's animations, which are taken to LOST_SCRIPT_TIMEOUT: by the clock they start
+ * late and run on a slow machine as they do on any other, and a wait there would find the machine slow, not the page.
+ */
 export async function auditLostScripts(browser, url, { width = 1280 } = {}) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
   await context.route('**/*', (route) => (route.request().resourceType() === 'script' ? route.abort() : route.fallback()));
   const page = await context.newPage();
-  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-  const started = Date.now();
+  // With the load event the stylesheets are there, and with them the animations
+  await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
   let issues;
-  do {
-    await page.waitForTimeout(200);
+  // A page may use a timer in place of an animation, so one that is wrong gets the whole time too
+  for (const wait of [0, LOST_SCRIPT_TIMEOUT]) {
+    await rest(page, wait);
+    await page.evaluate(runTo, LOST_SCRIPT_TIMEOUT);
     issues = (await readDrawings(page)).flatMap((r) => [...aloneIssues(r), ...plainSquareIssues(r)].map((issue) => `blueprint ${r.name}: ${issue}`));
-  } while (issues.length && Date.now() - started < LOST_SCRIPT_TIMEOUT);
+    if (!issues.length) break;
+  }
   await context.close();
   return issues.map((issue) => `${width}px: when the page's scripts do not load ${issue}`);
 }
@@ -1684,7 +1790,7 @@ export async function auditDownloads(browser, url) {
   await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
   await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {});
   const drawing = await page.locator('[data-blueprint]').count() > 0;
-  if (drawing) await page.waitForSelector('[data-blueprint][data-drawn]', { timeout: DRAW_TIMEOUT }).catch(() => {});
+  if (drawing) await within(page, DRAW_TIMEOUT, () => document.querySelector('[data-blueprint][data-drawn]'));
   const shown = await page.evaluate((names) => names.filter((name) => document.querySelector(`.vane-${name.replace(/(?<!^)[A-Z]/g, '-$&').toLowerCase()}`)), ONLY_SHOWN);
   const code = (await Promise.all(scripts)).join('\n');
   await context.close();
@@ -1890,7 +1996,7 @@ async function auditTarget(browser, base, target, theme, widths, first) {
       }
       await checkDrawings(width, i === 0 ? BLUEPRINTS.get(path) : undefined);
       if (i === 0 && drawnByWidth.get(width)?.some((r) => r.labels.some((label) => label.circle?.photo))) issues.push(...(await auditForcedColors(page, theme)).map((issue) => `${width}px: ${issue}`));
-      if (first && i === 0 && drawnByWidth.size) issues.push(...[...await auditArrival(page), ...await auditPrinted(page)].map((issue) => `${width}px: ${issue}`));
+      if (first && i === 0 && drawnByWidth.size) issues.push(...[...await auditArrival(page), ...await auditPrinted(page), ...await auditForcedMarks(page)].map((issue) => `${width}px: ${issue}`));
     }
     const drawings = new Set([...drawnByWidth.values()].flat().map((reading) => reading.name));
     const extra = drawings.size ? [SIDEBAR_WIDTH] : [];
