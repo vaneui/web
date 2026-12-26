@@ -25,7 +25,7 @@ Render an Alert only when the message appears. An Alert present on first paint i
 
 ## Alert, Card, Field error or Modal: where a message belongs
 
-Alert is for a message about something that just happened, often as a result of what the user did: a failed payment, a finished import, a lost connection. Other messages take another component. An Alert also looks different from a Card: it is gray or tinted with its status color, while a Card is a plain surface.
+Alert is for a message about something that just happened, often as a result of what the user did: a failed payment, a finished import, a lost connection. It is gray, or tinted with its status color, so it stands apart from a Card with no color set. Other messages take another component:
 
 - **A note that is part of the page from the first render**, such as an explanation above a form: a [Card](/docs/layout-components/card) or a [Text](/docs/typography-components/text).
 - **An error about one input:** the `error` prop of [Field](/docs/form-components/field), which sits next to the field and is read with it.
