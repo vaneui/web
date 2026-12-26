@@ -16,23 +16,31 @@ import { createRequire } from 'node:module';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import * as ui from '@vaneui/ui';
-import { auditReference, auditReferenceUnscripted } from '../audit-site.mjs';
+import { auditReference, auditReferenceUnscripted, readReference } from '../audit-site.mjs';
 import { appearanceChoice, tokenCopy } from '../interaction-audit.mjs';
 import { launchChromium, skipWithoutChromium } from './chromium.mjs';
 
 const require = createRequire(import.meta.url);
 const CSS = fs.readFileSync(require.resolve('@vaneui/ui/css'), 'utf8');
 const tokens = JSON.parse(fs.readFileSync(require.resolve('@vaneui/ui/tokens.json'), 'utf8'));
+/**
+ * A token file whose light scheme leaves the raised background out, as the library's did before it
+ * named it an alias of the page's own: the rows must then say the light color is the page's
+ */
+const WITHOUT_RAISED = structuredClone(tokens);
+delete WITHOUT_RAISED.light.color['bg-raised'];
+let file = tokens;
 
-/** A token's hex in a scheme, aliases followed; null when the scheme leaves it out */
-function hexOf(scheme, name, depth = 0) {
-  const entry = tokens[scheme].color[name];
+/** The value at a tokens.json path, any alias followed ({dark.color.x}, {palette.neutral.950}) */
+function valueAt(path, depth = 0) {
+  const entry = path.split('.').reduce((node, key) => (node && typeof node === 'object' ? node[key] : undefined), file);
   if (!entry || typeof entry !== 'object' || depth > 10) return null;
   const value = entry.$value;
-  if (typeof value !== 'string') return value.hex;
-  const alias = /^\{(light|dark)\.color\.([\w-]+)\}$/.exec(value);
-  return alias ? hexOf(alias[1], alias[2], depth + 1) : null;
+  const alias = typeof value === 'string' ? /^\{([\w.-]+)\}$/.exec(value) : null;
+  return alias ? valueAt(alias[1], depth + 1) : value ?? null;
 }
+/** A token's hex in a scheme, aliases followed; null when the scheme leaves it out */
+const hexOf = (scheme, name) => valueAt(`${scheme}.color.${name}`)?.hex ?? null;
 
 const APPEARANCES = ['primary', 'secondary', 'tertiary', 'accent', 'success', 'danger', 'warning', 'info'];
 const ROLES = (a) => [`text-${a}`, `bg-${a}`, `bg-hover-${a}`, `bg-active-${a}`, `bg-filled-${a}`, `bg-filled-hover-${a}`, `bg-filled-active-${a}`, `text-filled-${a}`, `border-${a}`, `focus-${a}`];
@@ -53,7 +61,8 @@ function chip(name, scheme, wrong) {
   if (text) style += `color:var(--color-${token});`;
   else if (ring) style += `box-shadow:inset 0 0 0 3px var(--color-${token});`;
   else if (wrong.has('invisible') && name === 'bg-primary') style += `background:var(--color-${token});`;
-  else style += `background:var(--color-${token});box-shadow:inset 0 0 0 1px rgb(128 128 128 / 0.5);`;
+  // The library declares no light raised background: it falls back to the page's, as tokens.json says
+  else style += `background:var(--color-${token}, var(--color-bg-primary));box-shadow:inset 0 0 0 1px rgb(128 128 128 / 0.5);`;
   const tab = wrong.has('tabstop') && name === 'bg-accent' ? ' tabindex="0"' : '';
   return `<span data-token="--color-${name}" data-scheme="${scheme}" style="${style}"${tab}>${text ? 'Aa' : ''}</span>`;
 }
@@ -90,19 +99,26 @@ const appearances = (wrong) => `<section data-reference="color-appearances">
 ${APPEARANCES.map((a) => `<div class="appearance-table" data-appearance-table="${a}">${ROLES(a).map((n) => row(n, wrong)).join('')}</div>`).join('')}
 </section>`;
 
-/** A specimen row with the real component, cut with an ellipsis, and its caption */
-function specimen(component, size, caption, wrong) {
+const LONG = 'The quick brown fox jumps over the lazy dog';
+/**
+ * A specimen row with the real component, cut with an ellipsis, and its caption. Each step has a
+ * sample short enough to show whole at 1280 and 768px; on a phone the long body sample is cut and
+ * keeps far more than 8 characters. `cut` gives the big step the long sentence, which is cut at
+ * 1280px; `phone-cut` squeezes it on a phone until fewer than 8 characters show.
+ */
+function specimen(component, size, caption, wrong, text) {
   const fake = wrong.has('fake') && component === 'SectionTitle';
   const sample = fake
-    ? '<div style="font:600 30px/36px sans-serif">The quick brown fox jumps over the lazy dog</div>'
-    : renderToStaticMarkup(createElement(ui[component], { [size]: true, truncate: true, wFull: true }, 'The quick brown fox jumps over the lazy dog'));
-  return `<div data-specimen="${component} ${size}" class="specimen"><div data-specimen-sample style="min-width:0">${sample}</div><p data-specimen-caption>${caption}</p></div>`;
+    ? `<div style="font:600 30px/36px sans-serif">${text}</div>`
+    : renderToStaticMarkup(createElement(ui[component], { [size]: true, truncate: true, wFull: true }, text));
+  const squeeze = wrong.has('phone-cut') && component === 'PageTitle' ? ' class="squeeze"' : '';
+  return `<div data-specimen="${component} ${size}" class="specimen"><div data-specimen-sample${squeeze} style="min-width:0">${sample}</div><p data-specimen-caption>${caption}</p></div>`;
 }
 
 const specimens = (wrong) => `<section data-reference="type-specimen">
-${specimen('PageTitle', 'lg', 'PageTitle lg · 48/52.8 · 40/44 · 32/35.2 · weight 600 · -0.025em', wrong)}
-${specimen('SectionTitle', 'lg', `SectionTitle lg, PageTitle md · ${wrong.has('caption') ? '32/40' : '30/36'} · 28/33.6 · 24/28.8 · weight 600 · -0.022em`, wrong)}
-${specimen('Text', 'md', 'Text md, Title sm, SectionTitle xs · 16/24 · 16/24 · 16/24 · weight 400', wrong)}
+${specimen('PageTitle', 'lg', 'PageTitle lg · 48/52.8 · 40/44 · 32/35.2 · weight 600 · -0.025em', wrong, wrong.has('cut') ? LONG + ' twice over' : 'Ship it today')}
+${specimen('SectionTitle', 'lg', `SectionTitle lg, PageTitle md · ${wrong.has('caption') ? '32/40' : '30/36'} · 28/33.6 · 24/28.8 · weight 600 · -0.022em`, wrong, 'Release notes')}
+${specimen('Text', 'md', 'Text md, Title sm, SectionTitle xs · 16/24 · 16/24 · 16/24 · weight 400', wrong, LONG)}
 </section>`;
 
 /** The page's script: hydration marks, copy buttons, the appearance choice in the URL */
@@ -149,6 +165,7 @@ const pageHtml = (wrong, body) => `<!doctype html>
   [data-js] .appearance-table:not(.on) { display: none; }
   @media (max-width: 767px) {
     .two, .specimen { grid-template-columns: minmax(0, 1fr); }
+    .squeeze { max-width: 96px; }
   }
 </style>
 </head>
@@ -170,6 +187,7 @@ before(async () => {
   server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://localhost');
     const wrong = new Set((url.searchParams.get('wrong') ?? '').split(',').filter(Boolean));
+    file = url.searchParams.get('tokens') === 'without-raised' ? WITHOUT_RAISED : tokens;
     let body = '<p>Another page.</p>';
     if (url.pathname === '/reference') body = BLOCKS(wrong);
     if (url.pathname === '/appearances') body = appearances(wrong);
@@ -187,7 +205,7 @@ after(async () => {
 });
 
 /** The layout check on a page at each width, as the audit runs it */
-async function check(path, { widths = [1280, 768, 375, 320], expected = EXPECTED } = {}) {
+async function check(path, { widths = [1280, 768, 375, 320], expected = EXPECTED, tokens: given = /tokens=without-raised/.test(path) ? WITHOUT_RAISED : tokens } = {}) {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto(base + path, { waitUntil: 'load' });
@@ -195,7 +213,7 @@ async function check(path, { widths = [1280, 768, 375, 320], expected = EXPECTED
   for (const [i, width] of widths.entries()) {
     await page.setViewportSize({ width, height: 900 });
     await page.waitForTimeout(50);
-    issues.push(...(await auditReference(page, { expected: i === 0 ? expected : [] })).map((issue) => `${width}px: ${issue}`));
+    issues.push(...(await auditReference(page, { expected: i === 0 ? expected : [], tokens: given })).map((issue) => `${width}px: ${issue}`));
   }
   await context.close();
   return issues;
@@ -221,7 +239,10 @@ test('a page without reference blocks passes, and one whose Markdown places a bl
 test('a row that prints another hex than tokens.json, or says nothing for a scheme that leaves the token out, is reported', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
   reports(await check('/reference?wrong=hex', { widths: [1280] }), new RegExp(`row --color-chart-1: does not print its light hex ${hexOf('light', 'chart-1')}`));
-  reports(await check('/reference?wrong=null', { widths: [1280] }), /row --color-bg-raised: has no light color and does not say it is the page's/);
+  // The library's light scheme now names the raised background; a token file that leaves it out
+  // stands for any scheme that leaves a token out
+  assert.deepEqual(await check('/reference?tokens=without-raised', { widths: [1280] }), []);
+  reports(await check('/reference?wrong=null&tokens=without-raised', { widths: [1280] }), /row --color-bg-raised: has no light color and does not say it is the page's/);
 });
 
 test('a chip painted with another color, too small, or a fill the color of what is behind it, is reported', async (t) => {
@@ -248,6 +269,22 @@ test('a specimen whose caption is not what it renders, or whose sample is not th
   reports(caption, /1280px: specimen SectionTitle lg: renders 30\/36 at 1280px, the caption says 32\/40 for desktop/);
   assert.ok(!caption.some((issue) => /^(768|375|320)px: specimen SectionTitle lg: renders/.test(issue)), `the tablet and phone pairs are right:\n${caption.join('\n')}`);
   reports(await check('/reference?wrong=fake', { widths: [1280] }), /specimen SectionTitle lg: the sample is not a SectionTitle lg/);
+});
+
+test('a specimen sample shows whole at 1280 and 768px, and keeps at least 8 characters where a phone cuts it', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  // The good page cuts the long body sample on a phone, and that is fine
+  const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 320, height: 900 } });
+  const page = await context.newPage();
+  await page.goto(`${base}/reference`, { waitUntil: 'load' });
+  const text = (await page.evaluate(readReference)).specimens.find((s) => s.name === 'Text md');
+  await context.close();
+  assert.ok(text.cut && text.kept >= 8, `the phone cuts the body sample and keeps ${text.kept} characters`);
+  const cut = await check('/reference?wrong=cut', { widths: [1280, 768] });
+  reports(cut, /1280px: specimen PageTitle lg: the sample is cut at 1280px: it shows "The quick/);
+  const phone = await check('/reference?wrong=phone-cut');
+  reports(phone, /375px: specimen PageTitle lg: the sample keeps [0-7] characters at 375px, fewer than 8/, /320px: specimen PageTitle lg: the sample keeps [0-7] characters/);
+  assert.ok(!phone.some((issue) => /^(1280|768)px: specimen PageTitle lg: the sample/.test(issue)), `the squeeze is for phones only:\n${phone.join('\n')}`);
 });
 
 test('without JavaScript every appearance\'s table shows; with it, one appearance at a time', async (t) => {

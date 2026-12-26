@@ -3,7 +3,7 @@
 // page to show. No browser.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { REFERENCE_BLOCKS, pageReferenceFences, referenceFences, referenceGroups, tokenColor } from '../audit-site.mjs';
+import { REFERENCE_BLOCKS, REFERENCE_TOKENS, pageReferenceFences, referenceFences, referenceGroups, tokenColor } from '../audit-site.mjs';
 
 test('referenceFences reads the block names of a page\'s reference fences, indented ones too, and nothing else', () => {
   const md = 'Text.\n\n```reference\ncolor-palette\n```\n\n- In a list\n\n  ```reference\n  type-specimen\n  ```\n\n```tsx\nreference\n```\n\n~~~reference\ncolor-chart\n~~~\n';
@@ -19,7 +19,14 @@ test('a docs path finds its page\'s fences; any other path has none', () => {
 });
 
 test('the audit reads tokens.json itself: aliases followed, a token the light scheme leaves out is null, and every color is in one group', () => {
-  assert.equal(tokenColor('light', '--color-bg-raised'), null);
+  // The library's light scheme names the raised background as the page's own (an alias of
+  // light bg-primary, which is itself an alias of a neutral step); a file that leaves it out has none
+  assert.equal(tokenColor('light', '--color-bg-raised')?.hex, tokenColor('light', '--color-bg-primary')?.hex);
+  assert.match(tokenColor('dark', '--color-bg-primary')?.hex ?? '', /^#[0-9a-f]{6}$/);
+  const withoutRaised = structuredClone(REFERENCE_TOKENS);
+  delete withoutRaised.light.color['bg-raised'];
+  assert.equal(tokenColor('light', '--color-bg-raised', withoutRaised), null);
+  assert.equal(tokenColor('light', '--color-surface-raised', withoutRaised), null, 'an alias of a token the scheme leaves out is null too');
   assert.equal(tokenColor('dark', '--color-surface-raised')?.hex, tokenColor('dark', '--color-bg-raised')?.hex);
   assert.ok(tokenColor('light', '--color-divider-filled')?.alpha < 1);
   const groups = referenceGroups();

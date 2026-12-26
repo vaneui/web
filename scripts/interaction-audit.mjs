@@ -61,6 +61,8 @@ export const INTERACTION_PAGES = [
   '/docs/reference/changelog',
   // The visual token reference: token tables with copy buttons and the appearance choice
   '/docs/foundations/design-tokens',
+  // Every token: the search, the group choice and the copy buttons of the all-tokens list
+  '/docs/foundations/all-tokens',
   '/blocks/cards',
   '/blocks/pricing-plan',
   '/blocks/careers-page',
@@ -494,8 +496,10 @@ export async function tokenCopy(browser, base, path) {
         focus: document.activeElement?.closest('[data-token-row]')?.dataset.tokenRow ?? null,
         onButton: document.activeElement?.tagName === 'BUTTON',
       }));
+      // A CSS name is copied as var(--name); a token with none (named by its tokens.json path) as its path
+      const want = token.startsWith('--') ? `var(${token})` : token;
       if (after.copied === undefined) issues.push(`${where} copies nothing`);
-      else if (after.copied.trim() !== `var(${token})`) issues.push(`${where} copies "${String(after.copied).slice(0, 60)}", not "var(${token})"`);
+      else if (after.copied.trim() !== want) issues.push(`${where} copies "${String(after.copied).slice(0, 60)}", not "${want}"`);
       if (!after.said.some((text) => /copied/i.test(text))) issues.push(`${where} does not say "Copied" in a status line${after.said.length ? ` (it says "${after.said[0].slice(0, 40)}")` : ''}`);
       if (!after.onButton || after.focus !== token) issues.push(`${where} loses keyboard focus`);
     }
@@ -565,6 +569,234 @@ export async function appearanceChoice(browser, base, path) {
   const opened = await state(linked);
   if (opened.appearance !== 'info' || opened.checked !== 'info') issues.push(`appearance-choice: a link with ?appearance=info opens on ${opened.appearance ?? `${opened.shown} rows`} (${opened.checked ?? 'nothing'} checked)`);
   await linked.context().close();
+  return issues;
+}
+
+/** Runs in the page: the rows of the all-tokens list, shown and hidden, with their text */
+function allTokensState() {
+  const root = document.querySelector('[data-reference="all-tokens"]');
+  const rows = [...root.querySelectorAll('[data-token-row]')];
+  const on = (r) => r.checkVisibility({ visibilityProperty: true });
+  const field = root.querySelector('input[type=search], [role=searchbox]');
+  return {
+    shown: rows.filter(on).map((r) => r.dataset.tokenRow),
+    shownText: rows.filter(on).map((r) => r.textContent.toLowerCase()),
+    hidden: rows.filter((r) => !on(r)).map((r) => [r.dataset.tokenRow, r.textContent.toLowerCase()]),
+    field: field?.value ?? null,
+    search: location.search,
+  };
+}
+
+/** Records what live regions say from now on, with how politely, in window.__said */
+function listenToLiveRegions() {
+  window.__said = [];
+  const politeness = (el) => {
+    const region = el?.closest('[aria-live], [role=status], [role=alert], [role=log]');
+    if (!region) return null;
+    const live = region.getAttribute('aria-live');
+    if (live) return live;
+    return region.getAttribute('role') === 'alert' ? 'assertive' : 'polite';
+  };
+  new MutationObserver((records) => {
+    for (const record of records) {
+      const el = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+      const how = politeness(el);
+      if (how && how !== 'off') {
+        const region = el.closest('[aria-live], [role=status], [role=alert], [role=log]');
+        if (region.textContent.trim()) window.__said.push({ text: region.textContent.trim(), how });
+      }
+    }
+  }).observe(document.body, { subtree: true, childList: true, characterData: true });
+}
+
+/**
+ * The all-tokens list (`data-reference="all-tokens"`): typing in its search field filters the rows
+ * by name, value and description as the reader types, and says how many show in a polite live
+ * region; the group choice shows exactly one group's rows; both go into the URL (`?q=`, `?group=`),
+ * survive Back from another page, and a link with them opens filtered
+ */
+export async function allTokensSearch(browser, base, path) {
+  const page = await open(browser, base, path);
+  const block = page.locator('[data-reference="all-tokens"]');
+  if (!(await block.count())) {
+    await page.context().close();
+    return [];
+  }
+  const { REFERENCE_TOKENS, allTokenGroups, allTokenRows, tokenColor, tokenGroupOf, tokenLeaves } = await import('./audit-site.mjs');
+  const issues = [];
+  const field = block.locator('input[type=search], [role=searchbox]');
+  if ((await field.count()) !== 1) {
+    await page.context().close();
+    return [`all-tokens: ${(await field.count()) ? 'more than one search field' : 'no search field'} above the list`];
+  }
+  await untilHydrated(field);
+  const named = await field.evaluate((el) => Boolean(el.labels?.length || el.getAttribute('aria-label') || el.getAttribute('aria-labelledby')));
+  if (!named) issues.push('all-tokens: the search field has no label');
+  const start = await page.evaluate(allTokensState);
+  if (start.hidden.length) issues.push(`all-tokens: ${start.hidden.length} rows are hidden before the reader searches`);
+  await page.evaluate(listenToLiveRegions);
+
+  // A word of a description that its own row's name does not hold, and that few rows hold
+  const rowsOf = allTokenRows(REFERENCE_TOKENS);
+  const described = tokenLeaves(REFERENCE_TOKENS).find((leaf) => leaf.path === 'opacity.disabled');
+  const describedName = described.css ?? described.path;
+  const words = described.description.toLowerCase().match(/[a-z]{5,}/g).filter((w) => !describedName.toLowerCase().includes(w));
+  const allText = tokenLeaves(REFERENCE_TOKENS).map((leaf) => `${leaf.css ?? leaf.path} ${leaf.description ?? ''}`.toLowerCase());
+  const word = words.sort((a, b) => allText.filter((t) => t.includes(a)).length - allText.filter((t) => t.includes(b)).length)[0];
+  const queries = [
+    { by: 'name', q: 'duration-slow', row: '--transition-duration-slow' },
+    { by: 'value', q: tokenColor('light', '--color-chart-1', REFERENCE_TOKENS).hex, row: '--color-chart-1' },
+    { by: 'description', q: word, row: describedName },
+  ];
+  for (const { by, q, row } of queries) {
+    await field.fill('');
+    await page.evaluate(() => { window.__said = []; });
+    await field.focus();
+    await page.keyboard.type(q, { delay: 20 });
+    await page.waitForFunction((query) => {
+      const root = document.querySelector('[data-reference="all-tokens"]');
+      const rows = [...root.querySelectorAll('[data-token-row]')];
+      return rows.some((r) => !r.checkVisibility({ visibilityProperty: true }))
+        && rows.filter((r) => r.checkVisibility({ visibilityProperty: true })).every((r) => r.textContent.toLowerCase().includes(query));
+    }, q.toLowerCase(), { timeout: REACTS_WITHIN }).catch(() => {});
+    await settle(page, 300);
+    const now = await page.evaluate(allTokensState);
+    const where = `all-tokens: typing "${q}" (a ${by})`;
+    if (!now.shown.includes(row)) issues.push(`${where} does not show ${row}`);
+    const stray = now.shown.filter((_, i) => !now.shownText[i].includes(q.toLowerCase()));
+    if (stray.length) issues.push(`${where} still shows ${stray.length} rows without it, such as ${stray[0]}`);
+    const missed = now.hidden.filter(([, text]) => text.includes(q.toLowerCase()));
+    if (missed.length) issues.push(`${where} hides ${missed.length} rows that hold it, such as ${missed[0][0]}`);
+    if (new URLSearchParams(now.search).get('q') !== q) issues.push(`${where} does not put ?q=${q} in the URL (${now.search || 'no query'})`);
+    const said = await page.evaluate(() => window.__said);
+    const count = new RegExp(`(^|\\D)${now.shown.length}(\\D|$)`);
+    const told = said.filter((s) => count.test(s.text));
+    if (!told.length) issues.push(`${where} does not say how many tokens show (${now.shown.length}) in a live region${said.length ? ` (it says "${said.at(-1).text.slice(0, 40)}")` : ''}`);
+    else if (told.every((s) => s.how === 'assertive')) issues.push(`${where} says the count in an assertive live region, which interrupts the reader at every key`);
+  }
+
+  // The group choice: a select or a set of radios in the block, outside the search field
+  await field.fill('');
+  await settle(page, 300);
+  const groups = allTokenGroups(REFERENCE_TOKENS);
+  const groupOfRow = (name) => tokenGroupOf(rowsOf.get(name)?.[0] ?? '');
+  const select = block.locator('select');
+  const radios = block.locator('input[type=radio]');
+  const options = (await select.count())
+    ? await select.first().evaluate((el) => [...el.options].map((o) => o.value))
+    : await radios.evaluateAll((els) => els.map((el) => el.value));
+  if (options.length < 2) issues.push('all-tokens: no group choice above the list');
+  let chosen = null;
+  for (const value of [...new Set([options[1], options.at(-1)])].filter(Boolean)) {
+    if (await select.count()) await select.first().selectOption(value);
+    else {
+      const radio = block.locator(`input[type=radio][value="${value}"]`).first();
+      const label = radio.locator('xpath=ancestor::label[1]');
+      if (await label.count()) await label.click(); else await radio.check();
+    }
+    await page.waitForFunction(() => new URLSearchParams(location.search).has('group'), null, { timeout: REACTS_WITHIN }).catch(() => {});
+    await settle(page, 300);
+    const now = await page.evaluate(allTokensState);
+    const where = `all-tokens: choosing the group "${value}"`;
+    const shownGroups = [...new Set(now.shown.map(groupOfRow))];
+    if (shownGroups.length !== 1) issues.push(`${where} shows rows of ${shownGroups.length ? shownGroups.join(', ') : 'no group'}, not of one group`);
+    else {
+      const want = groups.get(shownGroups[0]);
+      if (want.length !== now.shown.length) issues.push(`${where} shows ${now.shown.length} of the ${want.length} rows of ${shownGroups[0]}`);
+    }
+    if (!new URLSearchParams(now.search).get('group')) issues.push(`${where} does not put ?group= in the URL (${now.search || 'no query'})`);
+    chosen = { value, state: now };
+  }
+
+  // Back from another page keeps the search and the group; a link with them opens filtered
+  if (chosen?.state.shown.length) {
+    const q = chosen.state.shown[0].slice(-6);
+    await field.fill('');
+    await field.focus();
+    await page.keyboard.type(q, { delay: 20 });
+    await page.waitForFunction((query) => new URLSearchParams(location.search).get('q') === query, q, { timeout: REACTS_WITHIN }).catch(() => {});
+    await settle(page, 300);
+    const before = await page.evaluate(allTokensState);
+    await page.goto(new URL('/', base).href, { waitUntil: 'load', timeout: 60_000 });
+    await page.goBack({ waitUntil: 'load' });
+    await page.locator('[data-reference="all-tokens"]').waitFor({ timeout: 15_000 });
+    await settle(page, 500);
+    const back = await page.evaluate(allTokensState);
+    const params = new URLSearchParams(back.search);
+    if (params.get('q') !== q || params.get('group') !== chosen.value) issues.push(`all-tokens: Back from another page loses the search or the group (${back.search || 'no query'})`);
+    if (back.field !== q) issues.push(`all-tokens: Back from another page empties the search field (it holds "${back.field ?? ''}", not "${q}")`);
+    if (back.shown.length !== before.shown.length || back.shown.some((name, i) => name !== before.shown[i])) issues.push(`all-tokens: Back from another page shows ${back.shown.length} rows, not the ${before.shown.length} it showed`);
+  }
+  await page.context().close();
+
+  const linked = await open(browser, base, `${path}${path.includes('?') ? '&' : '?'}q=duration-slow`);
+  await settle(linked, 300);
+  const opened = await linked.evaluate(allTokensState);
+  if (opened.field !== 'duration-slow') issues.push(`all-tokens: a link with ?q=duration-slow opens with "${opened.field ?? ''}" in the search field`);
+  if (!opened.shown.includes('--transition-duration-slow') || opened.shownText.some((text) => !text.includes('duration-slow'))) issues.push(`all-tokens: a link with ?q=duration-slow opens on ${opened.shown.length} rows, not the ones that hold it`);
+  await linked.context().close();
+  return issues;
+}
+
+/** Runs in the page: where everything in the motion block is drawn, to tell whether something moved */
+function motionSnapshot() {
+  return [...document.querySelectorAll('[data-reference="motion-tokens"] *')].map((el) => {
+    const r = el.getBoundingClientRect();
+    return `${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.width)},${getComputedStyle(el).transform},${getComputedStyle(el).opacity}`;
+  }).join('|');
+}
+
+/**
+ * The motion block (`data-reference="motion-tokens"`): nothing in it moves on its own; each Play
+ * button moves something and keeps keyboard focus, and each measured duration runs as long as it
+ * says. With reduced motion a Play button is gone or says the motion is off, and moves nothing.
+ */
+export async function motionPlay(browser, base, path) {
+  const issues = [];
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    const page = await open(browser, base, path, { reducedMotion });
+    const block = page.locator('[data-reference="motion-tokens"]');
+    if (!(await block.count())) {
+      await page.context().close();
+      return issues;
+    }
+    const reduced = reducedMotion === 'reduce';
+    const at = reduced ? 'with reduced motion' : 'with motion';
+    const still = await page.evaluate(motionSnapshot);
+    await page.waitForTimeout(700);
+    if ((await page.evaluate(motionSnapshot)) !== still) issues.push(`motion-play: ${at}, something in the motion block moves before any button is pressed`);
+    const buttons = block.getByRole('button', { name: /play/i });
+    const count = await buttons.count();
+    if (!count && !reduced) issues.push('motion-play: the motion block has no Play button');
+    for (let i = 0; i < Math.min(count, 3); i++) {
+      const button = buttons.nth(i);
+      const name = await button.evaluate((el) => (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' '));
+      if (reduced && !/\boff\b|reduced/i.test(name)) issues.push(`motion-play: with reduced motion the button "${name}" is there and does not say the motion is off`);
+      await untilHydrated(button);
+      const before = await page.evaluate(motionSnapshot);
+      await button.focus();
+      await page.keyboard.press('Enter');
+      let moved = false;
+      for (const end = Date.now() + 1_500; !moved && Date.now() < end;) {
+        await page.waitForTimeout(40);
+        moved = (await page.evaluate(motionSnapshot)) !== before;
+      }
+      if (reduced && moved) issues.push(`motion-play: with reduced motion pressing "${name}" moves something`);
+      if (!reduced && !moved) issues.push(`motion-play: pressing "${name}" moves nothing`);
+      if (!(await button.evaluate((el) => el === document.activeElement))) issues.push(`motion-play: ${at}, pressing "${name}" loses keyboard focus`);
+      await page.waitForTimeout(400);
+    }
+    if (!reduced) {
+      // With motion on, each duration the block draws runs as long as its value
+      const durations = await block.evaluate((root) => [...root.querySelectorAll('[data-measure="duration"]')].map((el) => {
+        const s = getComputedStyle(el);
+        const css = (s.animationName && s.animationName !== 'none' ? s.animationDuration : s.transitionDuration).split(',')[0].trim();
+        return { token: el.dataset.token, value: Number(el.dataset.value), ms: /ms$/.test(css) ? parseFloat(css) : parseFloat(css) * 1000 };
+      }));
+      for (const d of durations) if (Math.abs(d.ms - d.value) > 0.5) issues.push(`motion-play: ${d.token} moves in ${d.ms}ms, not its ${d.value}ms`);
+    }
+    await page.context().close();
+  }
   return issues;
 }
 
@@ -1506,6 +1738,8 @@ export async function auditInteractions(browser, base, path) {
   await run('copy', () => copy(browser, base, path));
   await run('token-copy', () => tokenCopy(browser, base, path));
   await run('appearance-choice', () => appearanceChoice(browser, base, path));
+  await run('all-tokens', () => allTokensSearch(browser, base, path));
+  await run('motion-play', () => motionPlay(browser, base, path));
   await run('theme-toggle', () => themeToggle(browser, base, path));
   await run('editor', () => editor(browser, base, path));
   await run('phone-menu', () => phoneMenu(browser, base, path));

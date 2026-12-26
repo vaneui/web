@@ -1219,7 +1219,10 @@ export async function auditUnscripted(browser, url, drawnByWidth) {
 export const REFERENCE_TOKENS = JSON.parse(fs.readFileSync(createRequire(import.meta.url).resolve('@vaneui/ui/tokens.json'), 'utf8'));
 
 /** The blocks a `reference` fence can place, by name */
-export const REFERENCE_BLOCKS = ['color-palette', 'color-roles', 'color-appearances', 'color-chart', 'color-other', 'type-specimen'];
+export const REFERENCE_BLOCKS = [
+  'color-palette', 'color-roles', 'color-appearances', 'color-chart', 'color-other', 'type-specimen',
+  'spacing-scale', 'radius-scale', 'control-heights', 'shadow-scale', 'motion-tokens', 'z-layers', 'breakpoints', 'all-tokens',
+];
 const APPEARANCE_NAMES = ['primary', 'secondary', 'tertiary', 'accent', 'success', 'danger', 'warning', 'info'];
 /** The ten tokens of an appearance, as the palette and its table show them */
 export const appearanceTokens = (a) => [
@@ -1228,19 +1231,193 @@ export const appearanceTokens = (a) => [
 ].map((name) => `--color-${name}`);
 const ROLE_NAMES = ['surface', 'surface-raised', 'surface-overlay', 'ink', 'ink-secondary', 'ink-tertiary', 'ink-placeholder', 'line', 'line-strong', 'selected', 'on-selected'];
 
+/** The node at a dotted tokens.json path (`light.color.bg-primary`, `palette.neutral.950`), or undefined */
+export function tokenNode(path, tokens = REFERENCE_TOKENS) {
+  return String(path).split('.').reduce((node, key) => (node && typeof node === 'object' ? node[key] : undefined), tokens);
+}
+
 /**
- * A token's color in a scheme, aliases followed (across schemes too): `{ hex, alpha }`, or null
- * when the scheme leaves it out (the light scheme has no raised background)
+ * A token's `$value` with its aliases followed, across the whole file (`{dark.color.bg-raised}`,
+ * `{palette.neutral.950}`, `{transition.timing}`); undefined for a path that is no token or an
+ * alias that leads nowhere
  */
-export function tokenColor(scheme, token, tokens = REFERENCE_TOKENS, depth = 0) {
-  const entry = tokens[scheme]?.color?.[token.replace(/^--color-/, '')];
-  if (!entry || typeof entry !== 'object' || depth > 10) return null;
-  const value = entry.$value;
-  if (typeof value === 'string') {
-    const alias = /^\{(light|dark)\.color\.([\w-]+)\}$/.exec(value);
-    return alias ? tokenColor(alias[1], alias[2], tokens, depth + 1) : null;
-  }
+export function resolvedValue(path, tokens = REFERENCE_TOKENS, depth = 0) {
+  const node = tokenNode(path, tokens);
+  if (!node || typeof node !== 'object' || !('$value' in node) || depth > 10) return undefined;
+  const value = node.$value;
+  const alias = typeof value === 'string' ? /^\{([^{}]+)\}$/.exec(value) : null;
+  return alias ? resolvedValue(alias[1], tokens, depth + 1) : value;
+}
+
+/**
+ * A token's color in a scheme, aliases followed (across schemes and into the neutral ramp):
+ * `{ hex, alpha }`, or null when the scheme leaves it out
+ */
+export function tokenColor(scheme, token, tokens = REFERENCE_TOKENS) {
+  const value = resolvedValue(`${scheme}.color.${token.replace(/^--color-/, '')}`, tokens);
+  if (!value || typeof value !== 'object' || typeof value.hex !== 'string') return null;
   return { hex: value.hex.toLowerCase(), alpha: value.alpha ?? 1 };
+}
+
+/** A dimension in px, rem resolved at 16px; null for anything else */
+export function lengthPx(value) {
+  if (!value || typeof value !== 'object' || typeof value.value !== 'number') return null;
+  if (value.unit === 'px') return value.value;
+  if (value.unit === 'rem' || value.unit === 'em') return value.value * 16;
+  return null;
+}
+
+/** A duration in ms; null for anything else */
+export function durationMs(value) {
+  if (!value || typeof value !== 'object' || typeof value.value !== 'number') return null;
+  if (value.unit === 'ms') return value.value;
+  if (value.unit === 's') return value.value * 1000;
+  return null;
+}
+
+/**
+ * Every token of tokens.json: a node with a `$value`, wherever it sits, in the file's order. Each
+ * with its path, its `$type` (its own or the nearest group's), its own `$description`, its CSS name
+ * and its value with aliases followed.
+ */
+const leafCache = new WeakMap();
+export function tokenLeaves(tokens = REFERENCE_TOKENS) {
+  if (leafCache.has(tokens)) return leafCache.get(tokens);
+  const out = [];
+  const visit = (node, path, type) => {
+    if (!node || typeof node !== 'object' || Array.isArray(node)) return;
+    const own = typeof node.$type === 'string' ? node.$type : type;
+    if ('$value' in node) {
+      out.push({
+        path: path.join('.'),
+        type: own ?? null,
+        description: typeof node.$description === 'string' ? node.$description : null,
+        css: cssNameOf(path.join('.'), node),
+        value: resolvedValue(path.join('.'), tokens),
+      });
+      return;
+    }
+    for (const [key, child] of Object.entries(node)) if (!key.startsWith('$')) visit(child, [...path, key], own);
+  };
+  visit(tokens, [], undefined);
+  leafCache.set(tokens, out);
+  return out;
+}
+
+/**
+ * The CSS custom property of a token: the one tokens.json names in `$extensions["com.vaneui"].css`,
+ * else the name the stylesheet declares for a scheme color (`--color-*`), a scheme shadow
+ * (`--shadow-*`), a transition (`--transition-*`) or a breakpoint (`--breakpoint-*`); null for a token
+ * with no custom property of its own, which the reference names by its path
+ */
+export function cssNameOf(path, node = tokenNode(path)) {
+  const named = node?.$extensions?.['com.vaneui']?.css;
+  if (typeof named === 'string') return named;
+  const m = /^(?:(?:light|dark)\.(color|shadow)|(transition|breakpoint))\.([\w-]+)$/.exec(path);
+  return m ? `--${m[1] ?? m[2]}-${m[3]}` : null;
+}
+
+/**
+ * The rows of the all-tokens block, by the name each is known by: a scheme color or shadow is one
+ * row for its light and dark token, every other token a row of its own. A row is named by its CSS
+ * name, or by its tokens.json path where it has none.
+ * @returns {Map<string, string[]>} row name to the paths it shows
+ */
+export function allTokenRows(tokens = REFERENCE_TOKENS) {
+  const rows = new Map();
+  for (const leaf of tokenLeaves(tokens)) {
+    const name = leaf.css ?? leaf.path;
+    rows.set(name, [...(rows.get(name) ?? []), leaf.path]);
+  }
+  return rows;
+}
+
+/**
+ * The groups of the all-tokens block, as tokens.json groups its tokens: colors (the neutral ramp
+ * and each scheme pair), typography, spacing, radius, control heights, shadows (each scheme pair),
+ * motion, z-index, breakpoints, and the rest
+ */
+export const TOKEN_GROUPS = ['color', 'typography', 'spacing', 'radius', 'height', 'shadow', 'motion', 'z-index', 'breakpoint', 'other'];
+export function tokenGroupOf(path) {
+  const [top, second] = path.split('.');
+  if (top === 'palette' || ((top === 'light' || top === 'dark') && second === 'color')) return 'color';
+  if ((top === 'light' || top === 'dark') && second === 'shadow') return 'shadow';
+  return { typography: 'typography', spacing: 'spacing', radius: 'radius', controlHeight: 'height', transition: 'motion', zIndex: 'z-index', breakpoint: 'breakpoint' }[top] ?? 'other';
+}
+/** The row names of each group of the all-tokens block */
+export function allTokenGroups(tokens = REFERENCE_TOKENS) {
+  const groups = new Map(TOKEN_GROUPS.map((g) => [g, []]));
+  for (const [name, paths] of allTokenRows(tokens)) groups.get(tokenGroupOf(paths[0])).push(name);
+  return groups;
+}
+
+/**
+ * The token a reference item names in `data-token`: a CSS name or a tokens.json path. A scheme
+ * token (a color, a shadow) is read in `scheme`. Null for a name that is no token.
+ */
+export function namedToken(name, scheme = 'light', tokens = REFERENCE_TOKENS) {
+  const leaves = tokenLeaves(tokens);
+  const byPath = leaves.find((leaf) => leaf.path === name);
+  if (byPath) return byPath;
+  const named = leaves.filter((leaf) => leaf.css === name);
+  return named.find((leaf) => leaf.path.startsWith(`${scheme}.`)) ?? named[0] ?? null;
+}
+
+const trimNumber = (n) => String(Math.round(n * 1000) / 1000);
+
+/**
+ * What a row of the all-tokens block must print for one token: strings that must appear in its
+ * text (a hex, a family name) and numbers that must appear among its numbers (a px value, a
+ * duration, the points of a curve, a shadow's offsets), each as the alternatives that count
+ * @returns {{ strings: string[], numbers: Array<{ any: number[], slack: number }> }}
+ */
+export function expectedValue(leaf) {
+  const strings = [];
+  const numbers = [];
+  const value = leaf.value;
+  const num = (any, slack = 0.005) => numbers.push({ any: [].concat(any), slack });
+  if (value === undefined) return { strings, numbers };
+  if (leaf.type === 'color' || (value && typeof value === 'object' && typeof value.hex === 'string')) {
+    strings.push(value.hex.toLowerCase());
+    if ((value.alpha ?? 1) < 1) num([Math.round(value.alpha * 100), value.alpha]);
+  } else if (leaf.type === 'shadow' && Array.isArray(value)) {
+    for (const layer of value) {
+      for (const key of ['offsetY', 'blur', 'spread']) num(lengthPx(layer[key]));
+      num([Math.round((layer.color?.alpha ?? 1) * 100), layer.color?.alpha ?? 1]);
+    }
+  } else if (leaf.type === 'typography' && value && typeof value === 'object') {
+    const size = lengthPx(value.fontSize);
+    num(size);
+    num(size * value.lineHeight, 0.06);
+  } else if (leaf.type === 'cubicBezier' && Array.isArray(value)) {
+    for (const point of value) num(point);
+  } else if (leaf.type === 'fontFamily') {
+    strings.push(String([].concat(value)[0]).toLowerCase());
+  } else if (leaf.type === 'duration') {
+    num(durationMs(value));
+  } else if (value && typeof value === 'object' && 'unit' in value) {
+    num(lengthPx(value) ?? value.value);
+  } else if (typeof value === 'number') {
+    num(value);
+  } else if (typeof value === 'string') {
+    strings.push(value.toLowerCase());
+  }
+  return { strings, numbers };
+}
+
+/** The numbers in a text: `-0.022`, `16`, `1.4286`, `.5` */
+const numbersIn = (text) => [...text.matchAll(/-?\d*\.?\d+/g)].map((m) => Number(m[0]));
+
+/** What a row's text leaves out of what it must print for a token: one line per missing value, empty when it prints all */
+export function missingValues(text, leaf) {
+  const lower = text.toLowerCase();
+  const found = numbersIn(lower);
+  const { strings, numbers } = expectedValue(leaf);
+  const missing = strings.filter((s) => !lower.includes(s));
+  for (const { any, slack } of numbers) {
+    if (!any.some((want) => found.some((n) => Math.abs(n - want) <= slack))) missing.push(trimNumber(any[0]));
+  }
+  return missing;
 }
 
 /** The tokens each block must show, from tokens.json: the palette's eighty, the roles, the chart and the rest */
@@ -1268,7 +1445,7 @@ export function pageReferenceFences(path, root = process.cwd()) {
 }
 
 /** Runs in the page: the reference blocks, their chips, token rows and specimen rows, as the screen shows them */
-function readReference() {
+export function readReference() {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 1;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -1335,10 +1512,13 @@ function readReference() {
       if (!clipped && (e.right > r.right + 1 || e.left < r.left - 1)) past.push(`${describe(el)} by ${Math.round(Math.max(e.right - r.right, r.left - e.left))}px`);
     }
     const stops = [...root.querySelectorAll(FOCUSABLE)].filter((el) => shown(el) && el.tabIndex >= 0 && !el.disabled && !el.closest('[inert]')).map(describe);
-    return { name: root.dataset.reference, shown: shown(root), sideways, past, spills, stops };
+    const screen = document.documentElement.clientWidth;
+    const offScreen = r.width > 0 && (r.right > screen + 1 || r.left < -1) ? Math.round(Math.max(r.right - screen, -r.left)) : 0;
+    return { name: root.dataset.reference, shown: shown(root), sideways, past, spills, stops, offScreen };
   });
 
-  const chips = [...document.querySelectorAll('[data-token][data-scheme]')].filter(shown).map((chip) => {
+  // A chip names its token and paints it; an item with a value or a measure is a measured item below
+  const chips = [...document.querySelectorAll('[data-token]:not([data-value]):not([data-measure])')].filter(shown).map((chip) => {
     const r = chip.getBoundingClientRect();
     const paint = [chip, ...chip.querySelectorAll('*')].filter(shown).flatMap(paints);
     return {
@@ -1361,6 +1541,50 @@ function readReference() {
   }));
 
   const kebab = (name) => name.replace(/[A-Z]/g, (c, i) => `${i ? '-' : ''}${c.toLowerCase()}`);
+
+  /**
+   * Whether the text of an element is cut where the screen shows it (an ellipsis, a clamp, a box
+   * that clips it), and how many of its characters show before the cut
+   */
+  const cutText = (el, stop) => {
+    const text = el.textContent;
+    let right = document.documentElement.clientWidth;
+    let bottom = Infinity;
+    for (let p = el; p && p !== stop; p = p.parentElement) {
+      const ps = getComputedStyle(p);
+      const pr = p.getBoundingClientRect();
+      if (ps.overflowX !== 'visible') right = Math.min(right, pr.right - parseFloat(ps.borderRightWidth) - parseFloat(ps.paddingRight));
+      if (ps.overflowY !== 'visible') bottom = Math.min(bottom, pr.bottom - parseFloat(ps.borderBottomWidth) - parseFloat(ps.paddingBottom));
+    }
+    const whole = document.createRange();
+    whole.selectNodeContents(el);
+    const rects = [...whole.getClientRects()].filter((r) => r.width > 0);
+    const s = getComputedStyle(el);
+    // A glyph reaches a little past its line box; a clipped line is a whole line further down
+    const line = parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.2;
+    bottom += line / 2;
+    const cut = (s.overflowX !== 'visible' && el.scrollWidth > el.clientWidth + 1)
+      || (s.overflowY !== 'visible' && el.scrollHeight > el.clientHeight + line / 2)
+      || rects.some((r) => r.right > right + 1 || r.bottom > bottom);
+    if (!cut) return { cut, kept: text.length, text };
+    // The characters that show in full before the cut, an ellipsis's width kept free
+    ctx.font = s.font;
+    const limit = right - (s.textOverflow === 'ellipsis' ? ctx.measureText('\u2026').width : 0) + 0.5;
+    let kept = 0;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const one = document.createRange();
+    outer: for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      for (let i = 0; i < node.length; i++) {
+        one.setStart(node, i);
+        one.setEnd(node, i + 1);
+        const r = one.getBoundingClientRect();
+        if (r.right > limit || r.bottom > bottom) break outer;
+        kept++;
+      }
+    }
+    return { cut, kept, text };
+  };
+
   const specimens = [...document.querySelectorAll('[data-specimen]')].filter(shown).map((row) => {
     const [component = '', size = ''] = row.dataset.specimen.trim().split(/\s+/);
     const sample = row.querySelector('[data-specimen-sample]');
@@ -1378,9 +1602,89 @@ function readReference() {
       weight: s ? Number(s.fontWeight) : null,
       letterSpacing: s ? (s.letterSpacing === 'normal' ? 0 : parseFloat(s.letterSpacing)) : null,
       caption: caption ? caption.innerText.replace(/\s+/g, ' ').trim() : null,
+      ...(real ? cutText(real, row) : { cut: false, kept: 0, text: '' }),
     };
   });
-  return { width: window.innerWidth, blocks, chips, rows, specimens };
+
+  /* Measured items: a token drawn at its size (data-token, data-value, data-measure) and the size
+     steps of a component (data-step, data-measure, data-values) */
+  const lengthOf = (css) => {
+    const n = parseFloat(css);
+    return Number.isFinite(n) ? n : 0;
+  };
+  /** Top-level comma parts of a computed value: the layers of a shadow, the transitions of an element */
+  const parts = (text) => {
+    const out = [];
+    let depth = 0;
+    let current = '';
+    for (const ch of String(text)) {
+      if (ch === '(') depth++;
+      if (ch === ')') depth--;
+      if (ch === ',' && depth === 0) { out.push(current.trim()); current = ''; } else current += ch;
+    }
+    if (current.trim()) out.push(current.trim());
+    return out;
+  };
+  const timeMs = (css) => {
+    const first = parts(css)[0] ?? '0s';
+    const n = parseFloat(first);
+    return /ms$/.test(first) ? n : n * 1000;
+  };
+  const CURVES = { linear: [0, 0, 1, 1], ease: [0.25, 0.1, 0.25, 1], 'ease-in': [0.42, 0, 1, 1], 'ease-out': [0, 0, 0.58, 1], 'ease-in-out': [0.42, 0, 0.58, 1] };
+  const curveOf = (css) => {
+    const first = parts(css)[0] ?? '';
+    if (CURVES[first]) return CURVES[first];
+    const m = /cubic-bezier\(([^)]*)\)/.exec(first);
+    return m ? m[1].split(',').map(Number) : null;
+  };
+  const shadowLayers = (css) => (css === 'none' ? [] : parts(css).map((layer) => {
+    const color = (layer.match(COLOR) ?? [])[0] ?? 'rgb(0 0 0)';
+    const rest = layer.replace(color, ' ');
+    return { color: rgba(color), lengths: [...rest.matchAll(/-?\d*\.?\d+px/g)].map((m) => parseFloat(m[0])), inset: /\binset\b/.test(rest) };
+  }));
+  const measures = [...document.querySelectorAll('[data-reference] [data-measure], [data-reference] [data-token][data-value]')].filter(shown).map((el) => {
+    const measure = el.dataset.measure ?? null;
+    const step = el.dataset.step?.trim() ?? null;
+    let target = el;
+    if (step) {
+      const [component = '', size = ''] = step.split(/\s+/);
+      const selector = `.vane-${kebab(component)}[data-size="${size}"]`;
+      target = el.matches(selector) ? el : el.querySelector(selector);
+    }
+    let rendered = null;
+    if (target && measure) {
+      const t = getComputedStyle(target);
+      const r = target.getBoundingClientRect();
+      const animated = t.animationName && t.animationName !== 'none';
+      if (measure === 'width') rendered = r.width;
+      else if (measure === 'height') rendered = r.height;
+      else if (measure === 'radius') rendered = lengthOf(t.borderTopLeftRadius);
+      else if (measure === 'padding-block') rendered = lengthOf(t.paddingBlockStart);
+      else if (measure === 'padding-inline') rendered = lengthOf(t.paddingInlineStart);
+      else if (measure === 'gap') rendered = lengthOf(/column/.test(t.flexDirection) && /flex/.test(t.display) ? t.rowGap : t.columnGap);
+      else if (measure === 'duration') rendered = timeMs(animated ? t.animationDuration : t.transitionDuration);
+      else if (measure === 'timing') rendered = curveOf(animated ? t.animationTimingFunction : t.transitionTimingFunction);
+      else if (measure === 'z-index') rendered = t.zIndex === 'auto' ? null : Number(t.zIndex);
+      else if (measure === 'box-shadow') rendered = shadowLayers(t.boxShadow);
+    }
+    const caption = el.querySelector('[data-step-caption]');
+    return {
+      token: el.dataset.token ?? null,
+      scheme: el.dataset.scheme ?? null,
+      measure,
+      value: el.dataset.value ?? null,
+      step,
+      values: el.dataset.values ?? null,
+      real: Boolean(target),
+      // The component the item is, when it is one (a Button, an Input, a Select of a size)
+      component: (target ? [...target.classList].find((c) => /^vane-[a-z]+(?:-[a-z]+)*$/.test(c) && !/-wrapper$/.test(c)) ?? null : null),
+      size: target?.dataset.size ?? null,
+      rendered,
+      caption: caption ? caption.innerText.replace(/\s+/g, ' ').trim() : null,
+      block: el.closest('[data-reference]')?.dataset.reference ?? null,
+    };
+  });
+  return { width: window.innerWidth, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, blocks, chips, rows, specimens, measures };
 }
 
 const hexChannels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -1411,11 +1715,81 @@ const MIN_CHIP = 12;
 /** Below this contrast with what is behind it a chip with no edge cannot be seen */
 const MIN_CHIP_CONTRAST = 1.1;
 
+/** How close a rendered length must be to its value: half a pixel */
+const LENGTH_SLACK = 0.5;
+/** What a measured item can measure, and the unit its value is in */
+const MEASURE_UNITS = {
+  width: 'px', height: 'px', radius: 'px', 'padding-block': 'px', 'padding-inline': 'px', gap: 'px',
+  duration: 'ms', timing: '', 'z-index': '', 'box-shadow': '',
+};
+/** A sample keeps at least this many of its first characters when it is cut on a phone */
+export const SPECIMEN_MIN_CHARS = 8;
+const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'];
+const LAYOUT_BOXES = ['Row', 'Col', 'Stack', 'Card', 'Grid2', 'Grid3', 'Grid4', 'Grid5', 'Grid6'];
+/**
+ * The size steps the spacing-scale block draws with real components, one row of each at xs to xl:
+ * what the Design Tokens page's "Steps by size" and "Padding on smaller screens" tables gave. The
+ * values are the library's own (not in tokens.json); each item is held against the component it draws.
+ */
+export const SIZE_STEP_ROWS = [
+  { what: 'the gap of a layout box', components: LAYOUT_BOXES, measures: ['gap'] },
+  { what: 'the padding of a Card or Modal', components: ['Card', 'Modal'], measures: ['padding-block', 'padding-inline'] },
+  { what: 'the padding of a Popup or Alert', components: ['Popup', 'Alert'], measures: ['padding-block', 'padding-inline'] },
+  { what: 'the padding of a Stack', components: ['Stack'], measures: ['padding-block', 'padding-inline'] },
+  { what: 'the padding of a Section', components: ['Section'], measures: ['padding-block', 'padding-inline'] },
+  { what: 'the gap in a Section', components: ['Section'], measures: ['gap'] },
+  { what: 'the icon to label gap in a Button', components: ['Button'], measures: ['gap'] },
+];
+
+/** The value tokens.json gives a token, in the unit its measure uses: px, ms or a plain number */
+function tokenNumber(leaf) {
+  const v = leaf?.value;
+  if (leaf?.type === 'duration') return durationMs(v);
+  if (v && typeof v === 'object' && 'unit' in v) return lengthPx(v) ?? durationMs(v);
+  return typeof v === 'number' ? v : null;
+}
+
+/**
+ * The measured items each new block must hold, from tokens.json: [path, measure] pairs (measure
+ * null for a value printed without a measure), the count each needs and what the issue calls it
+ */
+function requiredMeasures(name, tokens) {
+  const leaves = tokenLeaves(tokens);
+  const under = (prefix) => leaves.filter((leaf) => leaf.path.startsWith(prefix)).map((leaf) => leaf.path);
+  const SHADOWS = ['raised', 'overlay', 'dialog', ...SIZES.map((s) => `ui-${s}`), ...SIZES.map((s) => `layout-${s}`)];
+  switch (name) {
+    case 'spacing-scale': return under('spacing.').filter((path) => /^spacing\.\d+$/.test(path)).map((path) => ({ path, measure: 'width', count: 1 }));
+    case 'radius-scale': return [...under('radius.surface.'), ...under('radius.control.')].map((path) => ({ path, measure: 'radius', count: 1 }));
+    case 'control-heights': return under('controlHeight.').flatMap((path) => ['button', 'input', 'select'].map((component) => ({ path, measure: 'height', count: 1, component, what: component === 'input' ? 'an Input' : `a ${component[0].toUpperCase()}${component.slice(1)}` })));
+    case 'shadow-scale': return ['light', 'dark'].flatMap((scheme) => SHADOWS.map((n) => ({ path: `${scheme}.shadow.${n}`, measure: 'box-shadow', count: 1 })));
+    case 'motion-tokens': return under('transition.').map((path) => ({ path, measure: /timing/.test(path) ? 'timing' : 'duration', count: 1 }));
+    case 'z-layers': return under('zIndex.').map((path) => ({ path, measure: null, count: 1 }));
+    case 'breakpoints': return under('breakpoint.').map((path) => ({ path, measure: null, count: 1 }));
+    default: return [];
+  }
+}
+
+/** Whether a shadow the screen paints is the token's layers: lengths within half a pixel, colors as a chip's */
+function sameShadow(rendered, layers) {
+  if (!Array.isArray(rendered) || rendered.length !== layers.length) return false;
+  return layers.every((layer, i) => {
+    const got = rendered[i];
+    const want = [layer.offsetX, layer.offsetY, layer.blur, layer.spread].map((l) => lengthPx(l) ?? 0);
+    const lengths = [...got.lengths, 0, 0, 0, 0].slice(0, 4);
+    return !got.inset === !layer.inset
+      && want.every((w, j) => Math.abs(w - lengths[j]) <= LENGTH_SLACK)
+      && sameColor(got.color, { hex: layer.color.hex.toLowerCase(), alpha: layer.color.alpha ?? 1 });
+  });
+}
+const shadowText = (layers) => layers.map((l) => `${[l.offsetX, l.offsetY, l.blur, l.spread].map((x) => `${lengthPx(x)}px`).join(' ')} ${l.color.hex} at ${Math.round((l.color.alpha ?? 1) * 100)}%`).join(', ');
+
 /**
  * What is wrong with the reference blocks in a reading of a page: a chip that does not show its
- * token's color, a row that does not print its hex, a specimen whose caption is not what it
- * renders, a block that scrolls sideways or runs past its own edge, and blocks the page's Markdown
- * places that the page does not show.
+ * token's color, a row that does not print its value, a measured item (a bar, a corner, a height, a
+ * shadow, a duration) that is not its token's value from tokens.json or does not render it, a size
+ * step that does not render what it prints, a specimen whose caption is not what it renders or whose
+ * sample is cut, a block that scrolls sideways or runs past its own edge, and blocks the page's
+ * Markdown places that the page does not show.
  * @param {ReturnType<typeof readReference>} reading
  * @param {{ expected?: string[], scripted?: boolean, tokens?: object }} [options] `expected`: the
  *   block names of the page's `reference` fences; `scripted`: false for a page opened without
@@ -1424,15 +1798,22 @@ const MIN_CHIP_CONTRAST = 1.1;
 export function referenceIssues(reading, { expected = [], scripted = true, tokens = REFERENCE_TOKENS } = {}) {
   const issues = [];
   const groups = referenceGroups(tokens);
+  const rowsOfFile = allTokenRows(tokens);
+  const tier = tierOf(reading.width);
   const blocksNamed = (name) => reading.blocks.filter((b) => b.name === name && b.shown);
+  const list = (items) => `${items.slice(0, 5).join(', ')}${items.length > 5 ? ` and ${items.length - 5} more` : ''}`;
   for (const name of expected) {
     if (!REFERENCE_BLOCKS.includes(name)) issues.push(`reference: the page's Markdown places "${name}", which is no block`);
     else if (!blocksNamed(name).length) issues.push(`reference: the page's Markdown places ${name} and the page does not show it`);
   }
+  const measures = reading.measures ?? [];
+  /** The tokens.json path a measured item names, read in its scheme */
+  const pathOf = (m) => (m.token ? namedToken(m.token, m.scheme ?? 'light', tokens)?.path ?? null : null);
 
   for (const block of reading.blocks.filter((b) => b.shown)) {
     const where = `reference ${block.name}`;
     if (!REFERENCE_BLOCKS.includes(block.name)) issues.push(`${where}: no such block`);
+    if (block.offScreen) issues.push(`${where}: runs past the screen's edge by ${block.offScreen}px`);
     for (const what of block.sideways.slice(0, 3)) issues.push(`${where}: scrolls sideways: ${what}`);
     for (const what of block.past.slice(0, 3)) issues.push(`${where}: runs past the block's edge: ${what}`);
     for (const what of block.spills.slice(0, 3)) issues.push(`${where}: text spills out of its box: ${what}`);
@@ -1440,37 +1821,69 @@ export function referenceIssues(reading, { expected = [], scripted = true, token
 
     const chipsHere = reading.chips.filter((c) => c.block === block.name);
     const rowsHere = new Set(reading.rows.filter((r) => r.block === block.name).map((r) => r.token));
-    const needRows = (list) => {
-      const missing = list.filter((t) => !rowsHere.has(t));
-      if (missing.length) issues.push(`${where}: no row for ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ` and ${missing.length - 5} more` : ''}`);
+    const needRows = (names) => {
+      const missing = names.filter((t) => !rowsHere.has(t));
+      if (missing.length) issues.push(`${where}: no row for ${list(missing)}`);
     };
     if (block.name === 'color-palette') {
       const have = new Set(chipsHere.filter((c) => !c.row).map((c) => `${c.token} ${c.scheme}`));
       const missing = groups.palette.flatMap((t) => ['light', 'dark'].map((s) => `${t} ${s}`)).filter((k) => !have.has(k));
-      if (missing.length) issues.push(`${where}: no chip for ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ` and ${missing.length - 5} more` : ''}`);
+      if (missing.length) issues.push(`${where}: no chip for ${list(missing)}`);
     }
     if (block.name === 'color-roles') needRows(groups.roles);
     if (block.name === 'color-chart') needRows(groups.chart);
     if (block.name === 'color-other') needRows(groups.other);
+    if (block.name === 'all-tokens') needRows([...rowsOfFile.keys()]);
     if (block.name === 'color-appearances') {
       if (!scripted) needRows(Object.values(groups.appearances).flat());
       else {
-        const one = Object.entries(groups.appearances).find(([, list]) => list.length === rowsHere.size && list.every((t) => rowsHere.has(t)));
+        const one = Object.entries(groups.appearances).find(([, names]) => names.length === rowsHere.size && names.every((t) => rowsHere.has(t)));
         if (!one) issues.push(`${where}: shows ${rowsHere.size} rows, not the ten of one appearance`);
       }
     }
     if (block.name === 'type-specimen' && !reading.specimens.some((s) => s.block === block.name)) issues.push(`${where}: no specimen row`);
+
+    // The measured items each block must hold: every token of its group at its value
+    const here = measures.filter((m) => m.block === block.name && !m.step);
+    const missing = [];
+    for (const need of requiredMeasures(block.name, tokens)) {
+      const found = here.filter((m) => pathOf(m) === need.path && (need.measure === null || m.measure === need.measure)
+        && (!need.component || (m.component === `vane-${need.component}` && m.size === need.path.split('.').pop()))).length;
+      if (found < need.count) missing.push(`${need.path}${need.measure ? ` (${need.measure}${need.component ? ` of ${need.what} ${need.path.split('.').pop()}` : ''})` : ''}`);
+    }
+    if (missing.length) issues.push(`${where}: does not draw ${list(missing)}`);
+    if (block.name === 'spacing-scale') {
+      const steps = measures.filter((m) => m.block === block.name && m.step);
+      for (const row of SIZE_STEP_ROWS) {
+        const sizes = SIZES.filter((size) => !steps.some((m) => {
+          const [component, at] = m.step.split(/\s+/);
+          return at === size && row.components.includes(component) && row.measures.includes(m.measure);
+        }));
+        if (sizes.length) issues.push(`${where}: does not draw ${row.what} at ${sizes.join(', ')}`);
+      }
+    }
   }
 
   for (const chip of reading.chips) {
-    const where = `chip ${chip.token} (${chip.scheme})`;
-    if (chip.width < MIN_CHIP || chip.height < MIN_CHIP) issues.push(`${where}: ${Math.round(chip.width)} by ${Math.round(chip.height)}px, too small to see`);
-    if (chip.scheme !== 'light' && chip.scheme !== 'dark') {
+    const where = `chip ${chip.token}${chip.scheme ? ` (${chip.scheme})` : ''}`;
+    const scheme = /^--color-/.test(chip.token);
+    if (scheme && chip.scheme !== 'light' && chip.scheme !== 'dark') {
       issues.push(`${where}: data-scheme is neither light nor dark`);
       continue;
     }
-    const want = tokenColor(chip.scheme, chip.token, tokens);
-    if (!want) continue; // the scheme leaves the token out: the row says what it is instead
+    let want = null;
+    if (scheme) {
+      want = tokenColor(chip.scheme, chip.token, tokens);
+      if (!want) continue; // the scheme leaves the token out: the row says what it is instead
+    } else {
+      const value = resolvedValue(chip.token, tokens);
+      if (!value || typeof value !== 'object' || typeof value.hex !== 'string') {
+        issues.push(`${where}: tokens.json has no color by that name; a measured item needs data-value`);
+        continue;
+      }
+      want = { hex: value.hex.toLowerCase(), alpha: value.alpha ?? 1 };
+    }
+    if (chip.width < MIN_CHIP || chip.height < MIN_CHIP) issues.push(`${where}: ${Math.round(chip.width)} by ${Math.round(chip.height)}px, too small to see`);
     const match = chip.paint.find((p) => sameColor(p.color, want));
     if (!match) {
       const shownColors = [...new Set(chip.paint.map((p) => hexOf(p.color)))].slice(0, 4).join(', ') || 'nothing';
@@ -1487,14 +1900,83 @@ export function referenceIssues(reading, { expected = [], scripted = true, token
   for (const row of reading.rows) {
     const where = `row ${row.token}`;
     const text = row.text.toLowerCase();
-    for (const scheme of ['light', 'dark']) {
-      const want = tokenColor(scheme, row.token, tokens);
-      if (!want) {
-        if (!/same as the page/.test(text)) issues.push(`${where}: has no ${scheme} color and does not say it is the page's`);
-        continue;
+    if (/^--color-/.test(row.token)) {
+      for (const scheme of ['light', 'dark']) {
+        const want = tokenColor(scheme, row.token, tokens);
+        if (!want) {
+          if (!/same as the page/.test(text)) issues.push(`${where}: has no ${scheme} color and does not say it is the page's`);
+          continue;
+        }
+        if (!text.includes(want.hex)) issues.push(`${where}: does not print its ${scheme} hex ${want.hex}`);
+        if (!row.chips.includes(`${row.token} ${scheme}`)) issues.push(`${where}: has no ${scheme} chip of its own token`);
       }
-      if (!text.includes(want.hex)) issues.push(`${where}: does not print its ${scheme} hex ${want.hex}`);
-      if (!row.chips.includes(`${row.token} ${scheme}`)) issues.push(`${where}: has no ${scheme} chip of its own token`);
+      continue;
+    }
+    const paths = rowsOfFile.get(row.token);
+    if (!paths) {
+      issues.push(`${where}: tokens.json has no token by that name or path`);
+      continue;
+    }
+    for (const path of paths) {
+      const missing = missingValues(row.text, tokenLeaves(tokens).find((leaf) => leaf.path === path));
+      if (missing.length) issues.push(`${where}: does not print ${paths.length > 1 ? `the ${path.split('.')[0]} value` : 'its value'} (${missing.slice(0, 4).join(', ')} from ${path})`);
+    }
+  }
+
+  for (const m of measures) {
+    if (m.step) {
+      const where = `step ${m.step} (${m.measure ?? 'no measure'})`;
+      if (!m.real) { issues.push(`${where}: the picture is not a ${m.step}`); continue; }
+      if (!['padding-block', 'padding-inline', 'gap', 'width', 'height', 'radius'].includes(m.measure)) { issues.push(`${where}: measures nothing the audit knows`); continue; }
+      const values = numbersIn(m.values ?? '');
+      if (values.length !== 3) { issues.push(`${where}: data-values does not give the desktop, tablet and phone px: "${m.values ?? ''}"`); continue; }
+      const want = values[tier];
+      if (Math.abs(m.rendered - want) > LENGTH_SLACK) issues.push(`${where}: renders ${+m.rendered.toFixed(2)}px at ${reading.width}px, its values say ${want} for ${TIER_NAMES[tier]}`);
+      if (!m.caption) issues.push(`${where}: no caption`);
+      else if (!numbersIn(m.caption).some((n) => Math.abs(n - want) <= LENGTH_SLACK)) issues.push(`${where}: the caption does not give ${want}px for ${TIER_NAMES[tier]}: "${m.caption.slice(0, 60)}"`);
+      continue;
+    }
+    const where = `measure ${m.token ?? '(no token)'}${m.scheme ? ` (${m.scheme})` : ''}`;
+    if (m.measure !== null && !(m.measure in MEASURE_UNITS)) { issues.push(`${where}: data-measure "${m.measure}" is nothing the audit knows`); continue; }
+    if (!m.token) { issues.push(`${where}: measures ${m.measure} and names no token`); continue; }
+    const leaf = namedToken(m.token, m.scheme ?? 'light', tokens);
+    if (!leaf) { issues.push(`${where}: tokens.json has no token by that name or path`); continue; }
+    const schemed = /^(light|dark)\.(color|shadow)\./.test(leaf.path);
+    if (schemed && /^--/.test(m.token) && m.scheme !== 'light' && m.scheme !== 'dark') { issues.push(`${where}: data-scheme is neither light nor dark`); continue; }
+    if (m.measure === 'box-shadow') {
+      const layers = Array.isArray(leaf.value) ? leaf.value : [];
+      if (!sameShadow(m.rendered, layers)) {
+        const got = (m.rendered ?? []).map((l) => `${l.lengths.map((x) => `${x}px`).join(' ')} ${hexOf(l.color)}`).join(', ') || 'none';
+        issues.push(`${where}: casts ${got}, not ${shadowText(layers)} (${leaf.path})`);
+      }
+      continue;
+    }
+    // With reduced motion the demos may move nothing: their duration and curve are read without it
+    if ((m.measure === 'timing' || m.measure === 'duration') && reading.reducedMotion) {
+      if (m.measure === 'duration') {
+        const value = Number(m.value);
+        const expected = tokenNumber(leaf);
+        if (!Number.isFinite(value)) issues.push(`${where}: data-value "${m.value ?? ''}" is no number`);
+        else if (expected !== null && Math.abs(value - expected) > 0.001) issues.push(`${where}: data-value says ${value}ms, tokens.json has ${expected}ms (${leaf.path})`);
+      }
+      continue;
+    }
+    if (m.measure === 'timing') {
+      const want = Array.isArray(leaf.value) ? leaf.value : null;
+      if (!want || !m.rendered || want.some((p, i) => Math.abs(p - m.rendered[i]) > 0.001)) {
+        issues.push(`${where}: moves on ${m.rendered ? `cubic-bezier(${m.rendered.join(', ')})` : 'no curve'}, not cubic-bezier(${(want ?? []).join(', ')}) (${leaf.path})`);
+      }
+      continue;
+    }
+    const unit = m.measure ? MEASURE_UNITS[m.measure] : (leaf.type === 'duration' ? 'ms' : leaf.type === 'dimension' ? 'px' : '');
+    const expectedValue = tokenNumber(leaf);
+    const value = m.value === null ? NaN : Number(m.value);
+    if (!Number.isFinite(value)) { issues.push(`${where}: data-value "${m.value ?? ''}" is no number`); continue; }
+    if (expectedValue !== null && Math.abs(value - expectedValue) > (unit === 'px' ? LENGTH_SLACK : 0.001)) {
+      issues.push(`${where}: data-value says ${value}${unit}, tokens.json has ${+expectedValue.toFixed(3)}${unit} (${leaf.path})`);
+    }
+    if (m.measure && (m.rendered === null || Math.abs(m.rendered - value) > (unit === 'px' ? LENGTH_SLACK : 0.5))) {
+      issues.push(`${where}: renders ${m.rendered === null ? 'nothing' : `${+m.rendered.toFixed(2)}${unit}`} for its ${m.measure}, not its ${value}${unit}`);
     }
   }
 
@@ -1502,9 +1984,13 @@ export function referenceIssues(reading, { expected = [], scripted = true, token
     const where = `specimen ${s.name}`;
     if (!s.hasSample) { issues.push(`${where}: no sample`); continue; }
     if (!s.real) { issues.push(`${where}: the sample is not a ${s.name}`); continue; }
+    if (s.cut) {
+      const shown = `"${s.text.slice(0, s.kept)}\u2026" of "${s.text}"`;
+      if (reading.width >= 768) issues.push(`${where}: the sample is cut at ${reading.width}px: it shows ${shown}`);
+      else if (s.kept < SPECIMEN_MIN_CHARS) issues.push(`${where}: the sample keeps ${s.kept} characters at ${reading.width}px, fewer than ${SPECIMEN_MIN_CHARS}: ${shown}`);
+    }
     if (!s.caption) { issues.push(`${where}: no caption`); continue; }
     const pairs = [...s.caption.matchAll(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/g)].map((m) => [Number(m[1]), Number(m[2])]);
-    const tier = tierOf(reading.width);
     const pair = pairs[tier];
     if (pairs.length < 3) issues.push(`${where}: the caption does not give the size and line height at desktop, tablet and phone: "${s.caption}"`);
     else if (Math.abs(pair[0] - s.fontSize) > SPECIMEN_SLACK || Math.abs(pair[1] - s.lineHeight) > SPECIMEN_SLACK) {
@@ -1525,15 +2011,15 @@ export function referenceIssues(reading, { expected = [], scripted = true, token
 }
 
 /** The reference blocks of the page at its current width; `expected` from pageReferenceFences */
-export async function auditReference(page, { expected = [], scripted = true } = {}) {
-  return referenceIssues(await page.evaluate(readReference), { expected, scripted });
+export async function auditReference(page, { expected = [], scripted = true, tokens = REFERENCE_TOKENS } = {}) {
+  return referenceIssues(await page.evaluate(readReference), { expected, scripted, tokens });
 }
 
 /**
  * A page with reference blocks opened without JavaScript: the chips, the hex values and the
  * specimen are in the server's HTML, and every appearance's table shows, one after another
  */
-export async function auditReferenceUnscripted(browser, url, { expected = [], widths = [1280, 375] } = {}) {
+export async function auditReferenceUnscripted(browser, url, { expected = [], widths = [1280, 375], tokens = REFERENCE_TOKENS } = {}) {
   const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' });
   const page = await context.newPage();
   const issues = [];
@@ -1541,7 +2027,7 @@ export async function auditReferenceUnscripted(browser, url, { expected = [], wi
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     await page.waitForTimeout(150);
-    issues.push(...(await auditReference(page, { expected, scripted: false })).map((issue) => `${width}px without JavaScript: ${issue}`));
+    issues.push(...(await auditReference(page, { expected, scripted: false, tokens })).map((issue) => `${width}px without JavaScript: ${issue}`));
   }
   await context.close();
   return issues;

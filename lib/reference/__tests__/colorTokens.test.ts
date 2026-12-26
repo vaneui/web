@@ -29,18 +29,27 @@ const tokens = JSON.parse(readFileSync(require.resolve('@vaneui/ui/tokens.json')
 const keysOf = (scheme: Scheme) => Object.keys(tokens[scheme].color).filter((key) => !key.startsWith('$'));
 const ALL_KEYS = [...new Set([...keysOf('light'), ...keysOf('dark')])];
 
-/** A token's hex in a scheme, aliases followed (across schemes too); null when the scheme leaves it out */
-function hexOf(scheme: Scheme, name: string, depth = 0): string | null {
-  assert.ok(depth < 10, `alias loop at ${scheme}.${name}`);
-  const entry = tokens[scheme].color[name];
-  if (!entry || typeof entry === 'string') return null;
-  const value = entry.$value;
-  if (typeof value === 'string') {
-    const alias = /^\{(light|dark)\.color\.([\w-]+)\}$/.exec(value);
-    assert.ok(alias, `unknown alias ${value} at ${scheme}.${name}`);
-    return hexOf(alias[1] as Scheme, alias[2], depth + 1);
+/** The node at a tokens.json path (`dark.color.bg-primary`, `palette.neutral.950`) */
+function nodeAt(path: string): unknown {
+  return path.split('.').reduce<unknown>((node, key) => (node && typeof node === 'object' ? (node as Record<string, unknown>)[key] : undefined), tokens);
+}
+
+/**
+ * A token's hex in a scheme, aliases followed wherever they point (the other scheme, the neutral
+ * ramp of `palette`); null when the scheme leaves it out
+ */
+function hexOf(scheme: Scheme, name: string): string | null {
+  let path = `${scheme}.color.${name}`;
+  for (let depth = 0; ; depth++) {
+    assert.ok(depth < 10, `alias loop at ${scheme}.${name}`);
+    const entry = nodeAt(path) as { $value?: TokenValue } | undefined;
+    if (!entry || typeof entry !== 'object' || !('$value' in entry)) return null;
+    const value = entry.$value!;
+    if (typeof value !== 'string') return value.hex.toLowerCase();
+    const alias = /^\{([\w.-]+)\}$/.exec(value);
+    assert.ok(alias, `unknown alias ${value} at ${path}`);
+    path = alias[1];
   }
-  return value.hex.toLowerCase();
 }
 
 const APPEARANCE_NAMES = ['primary', 'secondary', 'tertiary', 'accent', 'success', 'danger', 'warning', 'info'];
@@ -128,11 +137,13 @@ test('OTHER_TOKENS: the rest of the colors, each with what uses it', () => {
   }
 });
 
-test('a token the light scheme leaves out has no light color: --color-bg-raised is the page in light', () => {
-  assert.equal(hexOf('light', 'bg-raised'), null, 'tokens.json gives bg-raised a light value now: pick another token for this test');
+test('--color-bg-raised is the page in light: tokens.json names it an alias of the light page color', () => {
+  // The library left it out of the light scheme before; it now names it, and no scheme leaves a color out
+  assert.equal(hexOf('light', 'bg-raised'), hexOf('light', 'bg-primary'));
+  assert.deepEqual(keysOf('light').sort(), keysOf('dark').sort(), 'both schemes name the same colors');
   const raised = OTHER_TOKENS.find((entry) => entry.token === '--color-bg-raised');
   assert.ok(raised, '--color-bg-raised is not among the other tokens');
-  assert.equal(raised.light, null);
+  assert.equal(raised.light, hexOf('light', 'bg-primary'));
   assert.equal(raised.dark, hexOf('dark', 'bg-raised'));
 });
 

@@ -26,14 +26,22 @@ type Scheme = 'light' | 'dark';
 type TokenValue = string | { hex: string; alpha?: number };
 const tokens = JSON.parse(readFileSync(require.resolve('@vaneui/ui/tokens.json'), 'utf8')) as Record<Scheme, { color: Record<string, { $value: TokenValue } | string> }>;
 
-/** A token's hex in a scheme, aliases followed; null when the scheme leaves it out */
-function hexOf(scheme: Scheme, name: string, depth = 0): string | null {
-  const entry = tokens[scheme].color[name];
-  if (!entry || typeof entry === 'string' || depth > 10) return null;
-  const value = entry.$value;
-  if (typeof value !== 'string') return value.hex.toLowerCase();
-  const alias = /^\{(light|dark)\.color\.([\w-]+)\}$/.exec(value);
-  return alias ? hexOf(alias[1] as Scheme, alias[2], depth + 1) : null;
+/**
+ * A token's hex in a scheme, aliases followed wherever they point (the other scheme, the neutral
+ * ramp of `palette`); null when the scheme leaves it out
+ */
+function hexOf(scheme: Scheme, name: string): string | null {
+  let path = `${scheme}.color.${name}`;
+  for (let depth = 0; depth < 10; depth++) {
+    const entry = path.split('.').reduce<unknown>((node, key) => (node && typeof node === 'object' ? (node as Record<string, unknown>)[key] : undefined), tokens) as { $value?: TokenValue } | undefined;
+    if (!entry || typeof entry !== 'object' || !('$value' in entry)) return null;
+    const value = entry.$value!;
+    if (typeof value !== 'string') return value.hex.toLowerCase();
+    const alias = /^\{([\w.-]+)\}$/.exec(value);
+    if (!alias) return null;
+    path = alias[1];
+  }
+  return null;
 }
 
 const APPEARANCES = ['primary', 'secondary', 'tertiary', 'accent', 'success', 'danger', 'warning', 'info'];
@@ -147,6 +155,8 @@ test('color-chart: chart-1 to chart-8 with their hex in both schemes', () => {
 test('color-other: every other color token, and the raised background is the page in light', () => {
   const block = sectionOf(md, 'Other');
   assert.ok(OTHER.includes('bg-raised'));
+  // tokens.json names the light raised background as the page's own color
+  assert.equal(hexOf('light', 'bg-raised'), hexOf('light', 'bg-primary'));
   for (const name of OTHER) assertTokenRow(block, name, 'other');
 });
 
