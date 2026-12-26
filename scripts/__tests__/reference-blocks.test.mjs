@@ -48,6 +48,18 @@ test('a row of a step of the neutral ramp is checked by its one value, not as a 
   assert.deepEqual(referenceIssues(reading('--color-neutral-475 #123456 Tuned')), [`row --color-neutral-475: does not print its value (${hex} from palette.neutral.475)`]);
 });
 
+test('a row named by its tokens.json path is reported when the stylesheet declares a custom property for it, and left alone when none exists', () => {
+  const reading = (token, text) => ({ width: 1280, blocks: [], chips: [], specimens: [], measures: [], rows: [{ token, block: 'all-tokens', text, chips: [] }] });
+  const hex = tokenLeaves().find((leaf) => leaf.path === 'palette.neutral.475').value.hex.toLowerCase();
+  // A reader copies the name the row shows, and palette.neutral.475 is no name any stylesheet knows
+  assert.deepEqual(referenceIssues(reading('palette.neutral.475', `palette.neutral.475 ${hex} Tuned`)),
+    ['row palette.neutral.475: is named by its tokens.json path, not by --color-neutral-475, the custom property the stylesheet declares']);
+  // A token with no custom property keeps its path as its name
+  const spacing = tokenLeaves().find((leaf) => leaf.path === 'spacing.4');
+  assert.equal(cssNameOf('spacing.4'), null, 'spacing.4 has no custom property');
+  assert.deepEqual(referenceIssues(reading('spacing.4', `spacing.4 ${spacing.value.value}${spacing.value.unit}`)), []);
+});
+
 test('the size steps the audit requires are the rows of the old "Steps by size" and "Padding on smaller screens" tables', () => {
   const whats = SIZE_STEP_ROWS.map((r) => r.what);
   for (const want of [/gap of a layout box/, /padding of a Card or Modal/, /padding of a Popup or Alert/, /padding of a Stack/, /padding of a Section/, /gap in a Section/, /icon to label gap in a Button/]) {

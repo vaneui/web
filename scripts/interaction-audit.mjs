@@ -577,6 +577,22 @@ const appearanceRows = (a) => [
 const APPEARANCES = ['primary', 'secondary', 'tertiary', 'accent', 'success', 'danger', 'warning', 'info'];
 
 /**
+ * Idle time (ms, see `within`) a reference block gets to show what its URL names once React has
+ * hydrated it: it reads `location.search` only then, so the server markup shows no choice
+ */
+const SHOWS_URL_STATE_WITHIN = 15_000;
+
+/** Runs in the page: whether the appearance block shows the ten rows of `want`, with its radio checked */
+function appearanceShown({ want, rows }) {
+  const block = document.querySelector('[data-reference="color-appearances"]');
+  if (!block) return false;
+  const shown = [...block.querySelectorAll('[data-token-row]')]
+    .filter((r) => r.checkVisibility({ visibilityProperty: true })).map((r) => r.dataset.tokenRow);
+  return block.querySelector('input[type=radio]:checked')?.value === want
+    && shown.length === rows.length && rows.every((t) => shown.includes(t));
+}
+
+/**
  * The appearance chosen above the token table of the reference (`data-reference="color-appearances"`)
  * goes into the URL (`?appearance=accent`), shows that appearance's ten rows, survives Back from
  * another page, and a URL that names one opens on it
@@ -620,13 +636,16 @@ export async function appearanceChoice(browser, base, path) {
   await page.goto(new URL('/', base).href, { waitUntil: 'load', timeout: 60_000 });
   await page.goBack({ waitUntil: 'load' });
   await page.locator('[data-reference="color-appearances"]').waitFor({ timeout: 15_000 });
-  await settle(page, 300);
+  // The block reads the URL once React has hydrated it: the server markup shows the default
+  await untilHydrated(radio);
+  await within(page, SHOWS_URL_STATE_WITHIN, appearanceShown, { want: target, rows: appearanceRows(target) });
   const back = await state(page);
   if (back.appearance !== target || back.checked !== target) issues.push(`appearance-choice: Back from another page shows ${back.appearance ?? `${back.shown} rows`} (${back.checked ?? 'nothing'} checked) instead of ${target}`);
   await page.context().close();
 
   const linked = await open(browser, base, `${path}${path.includes('?') ? '&' : '?'}appearance=info`);
-  await settle(linked, 300);
+  await untilHydrated(linked.locator('[data-reference="color-appearances"] input[type=radio]').first());
+  await within(linked, SHOWS_URL_STATE_WITHIN, appearanceShown, { want: 'info', rows: appearanceRows('info') });
   const opened = await state(linked);
   if (opened.appearance !== 'info' || opened.checked !== 'info') issues.push(`appearance-choice: a link with ?appearance=info opens on ${opened.appearance ?? `${opened.shown} rows`} (${opened.checked ?? 'nothing'} checked)`);
   await linked.context().close();
@@ -646,6 +665,16 @@ function allTokensState() {
     field: field?.value ?? null,
     search: location.search,
   };
+}
+
+/** Runs in the page: whether the all-tokens field holds `q` and the list shows only rows that hold it */
+function allTokensFiltered(q) {
+  const root = document.querySelector('[data-reference="all-tokens"]');
+  const field = root?.querySelector('input[type=search], [role=searchbox]');
+  if (!field || field.value !== q) return false;
+  const rows = [...root.querySelectorAll('[data-token-row]')];
+  const on = (r) => r.checkVisibility({ visibilityProperty: true });
+  return rows.some((r) => !on(r)) && rows.filter(on).every((r) => r.textContent.toLowerCase().includes(q.toLowerCase()));
 }
 
 /** Records what live regions say from now on, with how politely, in window.__said */
@@ -786,7 +815,9 @@ export async function allTokensSearch(browser, base, path) {
     await page.goto(new URL('/', base).href, { waitUntil: 'load', timeout: 60_000 });
     await page.goBack({ waitUntil: 'load' });
     await page.locator('[data-reference="all-tokens"]').waitFor({ timeout: 15_000 });
-    await settle(page, 500);
+    // The list reads ?q= and ?group= once React has hydrated it: the server markup shows them all
+    await untilHydrated(field);
+    await within(page, SHOWS_URL_STATE_WITHIN, allTokensFiltered, q);
     const back = await page.evaluate(allTokensState);
     const params = new URLSearchParams(back.search);
     if (params.get('q') !== q || params.get('group') !== chosen.value) issues.push(`all-tokens: Back from another page loses the search or the group (${back.search || 'no query'})`);
@@ -796,7 +827,8 @@ export async function allTokensSearch(browser, base, path) {
   await page.context().close();
 
   const linked = await open(browser, base, `${path}${path.includes('?') ? '&' : '?'}q=duration-slow`);
-  await settle(linked, 300);
+  await untilHydrated(linked.locator('[data-reference="all-tokens"]').locator('input[type=search], [role=searchbox]'));
+  await within(linked, SHOWS_URL_STATE_WITHIN, allTokensFiltered, 'duration-slow');
   const opened = await linked.evaluate(allTokensState);
   if (opened.field !== 'duration-slow') issues.push(`all-tokens: a link with ?q=duration-slow opens with "${opened.field ?? ''}" in the search field`);
   if (!opened.shown.includes('--transition-duration-slow') || opened.shownText.some((text) => !text.includes('duration-slow'))) issues.push(`all-tokens: a link with ?q=duration-slow opens on ${opened.shown.length} rows, not the ones that hold it`);
