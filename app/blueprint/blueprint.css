@@ -21,7 +21,7 @@
 /* The squared paper, and the grays drawn on it: the page's ink (landing.css) mixed into the paper, so a
    drawing steps back behind its page and the sizes, in the ink itself, stand out. The squares are plain
    until the script lays them under the component */
-.bp-figure {
+.bp-figure, .bp-live {
   --bp-paper: var(--color-surface);
   --bp-grid: color-mix(in oklab, var(--lp-ink) 7%, transparent);
   --bp-line: color-mix(in oklab, var(--lp-ink) 48%, var(--bp-paper));
@@ -30,12 +30,29 @@
     linear-gradient(var(--bp-grid) 1px, transparent 1px) -1px -1px / 24px 24px,
     linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px) -1px -1px / 24px 24px,
     var(--bp-paper);
+}
+.bp-figure {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   container: bp-figure / inline-size;
   width: 100%;
   height: 100%;
+}
+
+/* Paper under a live component at its own size, in the middle of it (Fig. 01 on the landing). The squares need no
+   script: they start at the content of the paper and at its middle, so the corner of a component with a whole
+   number of them on each side of the middle is a crossing */
+.bp-live {
+  --bp-side: 1.5rem;
+  background-origin: content-box;
+  background-size: var(--bp-side) var(--bp-side);
+  background-position: calc(50% + var(--bp-side) / 2) 0;
+}
+@media (width < 48rem) { .bp-live { --bp-side: 1rem; } }
+/* On whole px: between two of them each line is blurred over both */
+@supports (width: round(1px, 1px)) {
+  .bp-live { background-position: round(50% + var(--bp-side) / 2, 1px) 0; }
 }
 
 /* On the landing: a wide band between the section's hairlines */
@@ -107,6 +124,8 @@
 .bp-halo { stroke: var(--bp-paper); stroke-width: 4; }
 /* The system paints the paper in a color of its own then, not in the theme's */
 @media (forced-colors: active) { .bp-halo { stroke: Canvas; } }
+/* Where a line ends on the part it names, with a halo around it */
+.bp-dot { fill: var(--bp-word); stroke-width: 2.5; paint-order: stroke; }
 
 /* ---------- labels ---------- */
 

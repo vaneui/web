@@ -74,11 +74,12 @@ const LETTERS = { exact: '--font-render-hinting=none', rounded: '--font-render-h
 
 /**
  * What to start Chromium with: `chromium.launch(browserWith('exact'))`. CHROMIUM_PATH points at another binary.
+ * The edges of letters are gray on every machine: some draw them red and blue, which a check of colors reads as color.
  * @param {'exact' | 'rounded'} letters
  */
 export function browserWith(letters) {
   if (!Object.hasOwn(LETTERS, letters)) throw new TypeError(`browserWith needs the kind of letters: ${Object.keys(LETTERS).join(' or ')}`);
-  return { executablePath: process.env.CHROMIUM_PATH || undefined, args: [LETTERS[letters]] };
+  return { executablePath: process.env.CHROMIUM_PATH || undefined, args: [LETTERS[letters], '--disable-lcd-text'] };
 }
 
 /** Tab stops a walk visits at most, in case a page has no footer to stop at */

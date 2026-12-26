@@ -14,11 +14,10 @@ export const C = {
   soft: '#f3f4f6',       // gray-100
   white: '#ffffff',
   cross: 'rgba(3, 7, 18, 0.4)',  // --lp-cross
-  dot: 'rgba(3, 7, 18, 0.2)',    // --lp-dot
   mark: '#155dfc',       // blue-600, --lp-mark
-  accent: '#1447e6',     // blue-700, accent text
-  accentBg: '#eff6ff',   // blue-50
-  accentLine: '#8ec5ff', // blue-300
+  square: 'rgba(3, 7, 18, 0.07)', // --bp-grid, the squares of a blueprint
+  lead: '#777b83',       // --bp-line, its lines
+  word: '#535862',       // --bp-word, its words
 };
 
 /** Frame geometry: rails and the header hairline */
@@ -45,7 +44,7 @@ export function ogFonts(): Promise<OgFont[]> {
   fontsPromise ??= Promise.all(
     ([
       ['Plus Jakarta Sans', 400], ['Plus Jakarta Sans', 500], ['Plus Jakarta Sans', 600],
-      ['JetBrains Mono', 400], ['JetBrains Mono', 500],
+      ['JetBrains Mono', 400], ['JetBrains Mono', 600],
     ] as const).map(async ([name, weight]) => ({
       name, weight, style: 'normal' as const, data: await googleFont(name, weight),
     })),
@@ -88,25 +87,20 @@ export function Hairline({ y }: { y: number }) {
   );
 }
 
-/** Dot grid of the landing's figure canvases, fading out towards the edges like `.lp-dots` */
-export function Dots({ left, top, width, height }: { left: number; top: number; width: number; height: number }) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
-    <defs>
-      <pattern id="d" width="16" height="16" patternUnits="userSpaceOnUse">
-        <circle cx="8" cy="8" r="1.1" fill="${C.ink}" fill-opacity="0.22"/>
-      </pattern>
-      <radialGradient id="f" cx="50%" cy="45%" r="62%">
-        <stop offset="35%" stop-color="#fff"/>
-        <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
-      </radialGradient>
-      <mask id="m"><rect width="${width}" height="${height}" fill="url(#f)"/></mask>
-    </defs>
-    <rect width="${width}" height="${height}" fill="url(#d)" mask="url(#m)"/>
-  </svg>`;
+/** The side of a square of the blueprint paper, as on a wide screen */
+export const SQUARE = 24;
+
+/** Blueprint paper: squares from the lines of the frame above and to the left of it on */
+export function Squares({ left, top, width, height }: { left: number; top: number; width: number; height: number }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- Satori draws plain img elements
-    <img alt="" width={width} height={height} style={{ position: 'absolute', left, top }}
-         src={`data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`}/>
+    <svg width={width} height={height} style={{ position: 'absolute', left, top }}>
+      <defs>
+        <pattern id="squares" x={-1} y={-1} width={SQUARE} height={SQUARE} patternUnits="userSpaceOnUse">
+          <path d={`M0 .5H${SQUARE}M.5 0V${SQUARE}`} stroke={C.square}/>
+        </pattern>
+      </defs>
+      <rect width={width} height={height} fill="url(#squares)"/>
+    </svg>
   );
 }
 
