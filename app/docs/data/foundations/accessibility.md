@@ -36,7 +36,7 @@ Press Tab through this form. Every control shows where you are, the arrow keys c
 This still picture draws the focus ring on a button, a field and a navigation link, so you can see it without a keyboard.
 
 ```tsx preview
-<Row flexWrap>
+<Row flexWrap inert>
   <Button style={{ outline: '2px solid var(--focus-color)', outlineOffset: '2px' }}>Button</Button>
   <Input aria-label="Field drawn as focused" defaultValue="Input" style={{ width: '10rem', boxShadow: 'inset 0 0 0 1px var(--focus-color), 0 0 0 3px color-mix(in oklab, var(--focus-color) 50%, transparent)' }} />
   <NavLink wFit style={{ outline: '2px solid var(--focus-color)', outlineOffset: '2px' }}>NavLink</NavLink>

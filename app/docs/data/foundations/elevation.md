@@ -7,8 +7,8 @@ Each layer adds one signal to the one below it. The page uses space and lines. A
 The shadow pictures on this page stay light in both themes, because a shadow barely shows in dark mode.
 
 ```tsx preview
-<Section sm primary rounded itemsStretch data-theme="light">
-  <Col noGap>
+<Section sm primary rounded noPadding relative overflowHidden itemsStretch data-theme="light">
+  <Col sm noGap padding style={{ paddingBottom: '9rem' }}>
     <Text sm fontSemibold>1. Page</Text>
     <Text sm secondary>Invoices, 12 this month</Text>
     <Card sm>
@@ -24,8 +24,8 @@ The shadow pictures on this page stay light in both themes, because a shadow bar
       </Card>
     </Row>
   </Col>
-  <Col padding rounded itemsCenter style={{ background: 'var(--overlay-bg)' }}>
-    <Card sm style={{ width: '13rem', boxShadow: 'var(--shadow-dialog)' }}>
+  <Col sm padding itemsCenter justifyEnd style={{ position: 'absolute', inset: 0, background: 'color-mix(in oklab, black 35%, transparent)' }}>
+    <Card sm style={{ width: '13rem', maxWidth: '100%', boxShadow: 'var(--shadow-dialog)' }}>
       <Text sm fontSemibold>4. Dialog over a scrim</Text>
       <Text sm>Delete file?</Text>
       <Row>
@@ -181,7 +181,7 @@ A header that stays at the top needs its own background, or the content shows th
   <Grid2>
     <Col>
       <Text sm fontSemibold>At the top of the page</Text>
-      <Card noPadding noGap>
+      <Card noPadding noGap overflowHidden>
         <Row sm primary padding><Text fontSemibold>Projects</Text></Row>
         <Col sm padding>
           <Text sm>Website redesign</Text>
@@ -191,7 +191,7 @@ A header that stays at the top needs its own background, or the content shows th
     </Col>
     <Col>
       <Text sm fontSemibold>After scrolling</Text>
-      <Card noPadding noGap>
+      <Card noPadding noGap overflowHidden>
         <Row sm primary padding shadow relative><Text fontSemibold>Projects</Text></Row>
         <Col sm padding>
           <Text sm>Mobile app</Text>

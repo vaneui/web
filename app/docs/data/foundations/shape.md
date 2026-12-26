@@ -7,46 +7,44 @@ Components with corners take one of four shape props: `squircle`, `rounded`, `pi
 A pill is for controls and labels, not for surfaces, so it is shown on a button and a badge only.
 
 ```tsx preview
-<Row flexWrap itemsStart justifyCenter>
+<Grid2 noCollapse>
   <Col itemsCenter>
-    <Card itemsCenter justifyCenter style={{ width: '10rem', height: '6rem' }}>
+    <Card noPadding itemsCenter justifyCenter style={{ width: '100%', maxWidth: '10rem', height: '6rem' }}>
       <Text fontSemibold>squircle</Text>
-      <Text xs secondary>12px radius × 2.4</Text>
+      <Text xs secondary textCenter>12px radius × 2.4</Text>
     </Card>
-    <Row>
+    <Row flexWrap justifyCenter>
       <Button>Save</Button>
       <Badge squircle>New</Badge>
     </Row>
   </Col>
   <Col itemsCenter>
-    <Card rounded itemsCenter justifyCenter style={{ width: '10rem', height: '6rem' }}>
+    <Card rounded noPadding itemsCenter justifyCenter style={{ width: '100%', maxWidth: '10rem', height: '6rem' }}>
       <Text fontSemibold>rounded</Text>
-      <Text xs secondary>12px radius</Text>
+      <Text xs secondary textCenter>12px radius</Text>
     </Card>
-    <Row>
+    <Row flexWrap justifyCenter>
       <Button rounded>Save</Button>
       <Badge rounded>New</Badge>
     </Row>
   </Col>
   <Col itemsCenter>
-    <Col itemsCenter justifyCenter style={{ width: '10rem', height: '6rem' }}>
-      <Text fontSemibold>pill</Text>
-    </Col>
-    <Row>
+    <Button lg pill fontSemibold style={{ width: '100%', maxWidth: '10rem', height: '6rem' }}>pill</Button>
+    <Row flexWrap justifyCenter>
       <Button pill>Save</Button>
       <Badge>New</Badge>
     </Row>
   </Col>
   <Col itemsCenter>
-    <Card sharp itemsCenter justifyCenter style={{ width: '10rem', height: '6rem' }}>
+    <Card sharp noPadding itemsCenter justifyCenter style={{ width: '100%', maxWidth: '10rem', height: '6rem' }}>
       <Text fontSemibold>sharp</Text>
     </Card>
-    <Row>
+    <Row flexWrap justifyCenter>
       <Button sharp>Save</Button>
       <Badge sharp>New</Badge>
     </Row>
   </Col>
-</Row>
+</Grid2>
 ```
 
 You rarely need these props. Buttons, fields and cards are squircles. Badges, avatars, radios, switches and progress bars are pills. Rows, columns and sections, which only arrange content, are sharp. Some browsers, such as Firefox and older versions of Safari, draw a squircle the same as `rounded`, so check that your design works with either.
@@ -180,8 +178,8 @@ When one surface sits inside another, the inner corner should be tighter than th
     </Row>
   </Col>
   <Col>
-    <Card rounded>
-      <Alert polite>
+    <Card rounded style={{ borderRadius: '8px' }}>
+      <Alert rounded polite style={{ borderRadius: '28px' }}>
         <Text>Your export is ready.</Text>
       </Alert>
     </Card>
