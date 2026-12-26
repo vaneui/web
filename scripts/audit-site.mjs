@@ -15,10 +15,10 @@
  *   beside what it measures, has a label that is cut off, covered, too small, too faint or more than
  *   the sixth, lets focus or a screen reader into the component, or has no caption with the sizes, or
  *   is not drawn in the page's gray with the numbers in its ink, or lies beside the squares of its paper,
- *   or has a marked corner that is lost on the component or covers it beside its lines (readBlueprints,
- *   blueprintIssues, colorIssues, squareIssues and cornerIssues list the rules). Drawings are checked at
- *   1024px too, the landing's and the size ladder at 720px, and the landing's at 580px. A corner marked
- *   on a photo is also read in forced colors (auditForcedColors).
+ *   or has words that run into a padding, or a marked corner that is lost on the component or covers it
+ *   beside its lines (readBlueprints, blueprintIssues, colorIssues, squareIssues and cornerIssues list
+ *   the rules). Drawings are checked at 1024px too, the landing's and the size ladder at 720px, and the
+ *   landing's at 580px. A corner marked on a photo is also read in forced colors (auditForcedColors).
  * A page with a drawing is also opened once, in the first theme, as other readers get it: with
  * JavaScript off, printed (auditPrinted) and with 24px as the browser's font size, the landing with
  * 20px and 32px too (auditLargeText). While it loads, its squares must come with the component
@@ -27,6 +27,12 @@
  * (auditUnknownScripting) and with scripts that never load (auditLostScripts), and another sample is
  * watched for the drawings and components it downloads and does not show (auditDownloads).
  * The unit tests and the build cannot see any of these; they are what a phone or a dark page shows.
+ *
+ * Browsers draw letters in two ways, each at its exact width or rounded to a whole px, by the machine they
+ * run on. This pass asks for exact widths, so it says the same on every machine. Then the letters pass opens
+ * each page with a drawing again with rounded ones (auditLetters), at the widths and with the larger text
+ * above: a drawing whose width, or the room for its words, comes from how wide one machine draws the letters
+ * is wrong with the others.
  *
  * Then the interaction pass (scripts/interaction-audit.mjs) presses keys on a sample of pages, one
  * of each template (INTERACTION_PAGES), or on the pages given with --only: focus under the sticky
@@ -42,9 +48,11 @@
  *   node scripts/audit-site.mjs --start --only /docs/basic-components/button,/blocks/pricing-plan
  *   node scripts/audit-site.mjs --start --report audit-report.json
  *   node scripts/audit-site.mjs --start --checks interaction   # the interaction pass only
- * Options: --widths 1280,768,375,320  --themes light,dark  --concurrency 4  --checks layout,interaction
+ *   node scripts/audit-site.mjs --start --checks letters   # only the drawings, with rounded letters
+ * Options: --widths 1280,768,375,320  --themes light,dark  --concurrency 4  --checks layout,letters,interaction
  * Needs a production build (`npm run build`) and Playwright's Chromium (`npx playwright install
- * chromium`); CHROMIUM_PATH points it at another Chromium binary.
+ * chromium`); CHROMIUM_PATH points it at another Chromium binary. Only Chromium on Linux rounds letters when asked:
+ * elsewhere the audit runs with --checks layout,interaction.
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -52,7 +60,7 @@ import net from 'node:net';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
-import { ACCENT_CHROMA, INTERACTION_PAGES, ON_LINE, ZOOM_STOPS, auditInteractions, chromaOf, offLine, squaresOf, untilHydrated } from './interaction-audit.mjs';
+import { ACCENT_CHROMA, INTERACTION_PAGES, ON_LINE, ZOOM_STOPS, auditInteractions, browserWith, chromaOf, offLine, squaresOf, untilHydrated } from './interaction-audit.mjs';
 
 const { values: args } = parseArgs({
   options: {
@@ -63,7 +71,7 @@ const { values: args } = parseArgs({
     concurrency: { type: 'string', default: '4' },
     only: { type: 'string' },
     report: { type: 'string' },
-    checks: { type: 'string', default: 'layout,interaction' },
+    checks: { type: 'string', default: 'layout,letters,interaction' },
   },
 });
 
@@ -339,6 +347,7 @@ const SIDEBAR_WIDTH = 1024;
  * one of the card's two buttons in view, and has the most room beside it
  */
 const BETWEEN = [{ width: 720, drawings: ['zoom', 'sizes'] }, { width: 580, drawings: ['zoom'] }];
+const betweenFor = (names) => BETWEEN.filter(({ drawings }) => drawings.some((name) => names.has(name))).map(({ width }) => width);
 
 /**
  * Runs in the page: every blueprint drawing (`<figure data-blueprint>`), as facts blueprintIssues
@@ -533,6 +542,7 @@ function readBlueprints(squaresOf, squaresInk) {
   const holderOf = (el) => (el.matches('input, select, textarea') ? el : textLines(el)[0]?.parent ?? el);
   const px = (value) => parseFloat(value) || 0;
   const widthOfText = (value, style) => {
+    canvas.textRendering = /geometric/i.test(style.textRendering) ? 'geometricPrecision' : 'auto';
     canvas.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
     return canvas.measureText(value);
   };
@@ -564,6 +574,34 @@ function readBlueprints(squaresOf, squaresInk) {
       if (boxes.some((box) => box.contains(parent) && out(rect, box.getBoundingClientRect()))) cuts.add(`${short(text)} sticks out of the box around it`);
     }
     return [...cuts];
+  };
+
+  /**
+   * How the words of a component lie in it, for each text (a Textarea's is its value): the lines it takes, and how
+   * far it runs into the padding of a box around it, in the component's px, with the name of that box
+   */
+  const wordsOf = (root, scale) => {
+    const words = new Map();
+    for (const { text, parent, rect } of textLines(root)) {
+      const word = words.get(parent) ?? { text, tops: new Set(), into: 0, box: null };
+      words.set(parent, word);
+      word.tops.add(Math.round(rect.top));
+      for (let box = parent; root.contains(box); box = box.parentElement) {
+        const style = getComputedStyle(box);
+        if (style.display === 'inline') continue; // its paddings are at the ends of its first and last line only
+        const { left, right } = box.getBoundingClientRect();
+        const [from, to] = [left + (px(style.borderLeftWidth) + px(style.paddingLeft)) * scale, right - (px(style.borderRightWidth) + px(style.paddingRight)) * scale];
+        const into = Math.max(from - rect.left, rect.right - to) / scale;
+        if (into > word.into) Object.assign(word, { into, box: [...box.classList].find((c) => c.startsWith('vane-'))?.slice(5) ?? box.tagName.toLowerCase() });
+      }
+    }
+    const areas = [root, ...root.querySelectorAll('textarea')].filter((el) => el instanceof HTMLTextAreaElement && shown(el)).map((el) => {
+      const style = getComputedStyle(el);
+      const room = el.clientWidth - px(style.paddingLeft) - px(style.paddingRight);
+      const lines = el.value.split('\n');
+      return { text: lines[0], lines: lines.length + lines.filter((line) => widthOfText(line, style).width > room).length, into: 0, box: null };
+    });
+    return [...[...words.values()].map(({ tops, ...word }) => ({ ...word, lines: tops.size })), ...areas];
   };
 
   /** Whether the example sets a size itself: it is another one without what is written on it, or with more room */
@@ -821,6 +859,14 @@ function readBlueprints(squaresOf, squaresInk) {
     // The ruler of the size ladder is its longest line down, left of the Buttons
     const longest = Math.max(...strokes.down.map(([from, to]) => to - from));
     reading.axis = strokes.down.filter(([from, to]) => to - from > longest - 1).map(([, , at]) => at).toSorted((a, b) => a - b)[0] ?? null;
+    // How the words lie and how wide that box is; then the same with letters at their exact widths, whatever kind the browser draws
+    const laid = () => ({ words: component ? wordsOf(component, scale) : [], width: stands ? stands.getBoundingClientRect().width / scale : 0 });
+    const exactly = document.createElement('style');
+    exactly.textContent = '[data-blueprint-subject], [data-blueprint-subject] * { text-rendering: geometricPrecision !important; }';
+    reading.laid = laid();
+    document.head.append(exactly);
+    reading.exact = laid();
+    exactly.remove();
     reading.exposed = !hiddenFromReaders(subject);
     reading.focusable = focusable;
     reading.cuts = component ? cutsOf(component, scale) : [];
@@ -1083,7 +1129,11 @@ function squareIssues(r, { width, whole, large }) {
   if (!whole || large) return issues;
   const [right, bottom] = [offLine(box.right - left, size), offLine(box.bottom - top, size)];
   const [wide, high] = [(box.right - box.left) / r.scale, (box.bottom - box.top) / r.scale];
-  if ((width >= 1280 || width === 375) && right > ON_LINE) issues.push(`the right edge of the component is ${round(right)}px from a line of the squares: it is ${round(wide)}px wide, a square ${round(cell)}px`);
+  if (width >= 1280 || width === 375) {
+    if (right > ON_LINE) issues.push(`the right edge of the component is ${round(right)}px from a line of the squares: it is ${round(wide)}px wide, a square ${round(cell)}px`);
+    // There are more ways to round letters than the audit can ask a browser for, and they give a text other widths again
+    else if (Math.abs(r.laid.width - r.exact.width) > 0.1) issues.push(`the right edge of the component is on a line of the squares by chance: it is as wide as its letters, ${round(r.laid.width)}px, and ${round(r.exact.width)}px with letters at their exact widths`);
+  }
   // A square of n px that divides the height; the drawing may have been a little larger before its square was made whole
   const fits = Array.from({ length: 10 }, (_, i) => (i + 1) * STEP).find((n) => n * r.scale >= FITTING.least && n * r.scale + n / cell <= FITTING.most && Math.abs(high / n - Math.round(high / n)) * n < 0.06);
   if (bottom > ON_LINE && (fits || (width >= 1280 && !Object.hasOwn(OFF_LINES, r.name)))) {
@@ -1127,6 +1177,14 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
   if (whole && !large && width >= 1280 && !(r.scale > 1)) say(`the component is not enlarged (${round(r.scale)} times its size)`);
   if (r.name === 'sizes' && !large && width >= 375 && r.scale < 0.995) say(`the Buttons are drawn at ${round(r.scale)} times their size, smaller than they are`);
   for (const cut of r.cuts) say(`the component is not whole: ${cut}`);
+  // A text out of its box is a cut and said as one, and words beside a padding that is marked are said with its label
+  const marked = r.labels.some((label) => label.astray > ASTRAY + 0.05);
+  if (whole && !r.cuts.length) r.laid.words.forEach(({ text, lines, into, box }, i) => {
+    const words = `the words "${text.slice(0, 30)}"`;
+    if (into > ASTRAY + 0.05 && !marked) say(`${words} run ${round(into)}px into the padding of the ${box} around them: more than ${ASTRAY}px`);
+    const exact = r.exact.words[i]?.lines;
+    if (lines !== exact) say(`${words} take ${lines} ${lines === 1 ? 'line' : 'lines'}, and ${exact} with letters at their exact widths: they have no room to spare`);
+  });
   if (whole && r.map && cover(r.component.box, r.map)) say('its small map covers the component');
   else if (whole && r.map && close(r.component.box, r.map)) say(`its small map is ${round(between(r.component.box, r.map))}px from the component, closer than ${APART}px`);
   if (whole && r.caption?.box && cover(r.component.box, r.caption.box)) say('its caption covers the component');
@@ -1140,8 +1198,8 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
     if (component && !caption.includes(component)) say(`its caption does not name the component, ${component}: "${caption.slice(0, 80)}"`);
     if (!r.sizes.some((size) => new RegExp(`\\b${size}\\b`).test(caption))) say(`its caption does not name the size (${r.sizes.join(', ')}): "${caption.slice(0, 80)}"`);
     issues.push(...enlargementIssues(caption, r.scale, still).map((issue) => `blueprint ${r.name}: ${issue}`));
-    const said = caption.split(/[,.;:]\s+/).map((part) => part.replace(/\.$/, '')).filter((part) => /^\D+ [\d.]+px$/.test(part));
-    for (const twice of new Set(said.filter((part, i) => said.indexOf(part) !== i))) say(`its caption says "${twice}" twice`);
+    const parts = caption.split(/[,.;:]\s+/).map((part) => part.replace(/\.$/, '')).filter((part) => /^\D+ [\d.]+px$/.test(part));
+    for (const twice of new Set(parts.filter((part, i) => parts.indexOf(part) !== i))) say(`its caption says "${twice}" twice`);
   }
 
   const numbered = r.labels.filter((label) => label.value !== null);
@@ -1669,6 +1727,82 @@ export async function auditUnscripted(browser, url, drawnByWidth) {
   return issues;
 }
 
+/** What a finding of auditLetters says after the screen's width */
+const ROUNDED = 'with letters rounded to whole pixels';
+
+/**
+ * Checks the drawings of a page once more in a browser that draws `rounded` letters (browserWith), as a Linux
+ * machine with one px per px does: at each width a drawing is checked at, and with the larger text sizes.
+ * A component as wide as its text, or words with little room, stand on their squares with one kind of letters and
+ * beside them with the other. That is all this pass is for: the light theme is enough, since a theme changes
+ * colors and no letter's width, and so are the pages with a drawing, since no other page stands on squares.
+ * What JavaScript, print or a lost script does to a drawing does not depend on its letters either.
+ * @param {import('playwright').Browser} browser one started with `rounded` letters
+ * @param {string} url
+ * @param {{ expected?: string, widths?: number[], drawTimeout?: number, redrawTimeout?: number }} [options]
+ *   `expected`: the drawing the page must have
+ * @returns {Promise<string[]>}
+ */
+export async function auditLetters(browser, url, { expected, widths = [1280, 375], ...timeouts } = {}) {
+  const context = await browser.newContext({ viewport: { width: widths[0], height: 900 }, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const drawnByWidth = new Map();
+  const issues = [];
+  await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
+  await page.evaluate(() => document.fonts.ready);
+  const left = [...widths, SIDEBAR_WIDTH];
+  for (let width; (width = left.shift());) {
+    if (drawnByWidth.has(width)) continue;
+    await page.setViewportSize({ width, height: 900 });
+    if (drawnByWidth.size) await page.waitForTimeout(150);
+    const { readings, issues: found } = await auditBlueprints(page, { expected, width, ...timeouts });
+    issues.push(...found.map((issue) => `${width}px: ${issue}`));
+    if (!readings.length) break;
+    if (!drawnByWidth.size) left.push(...betweenFor(new Set(readings.map((r) => r.name))));
+    drawnByWidth.set(width, readings);
+  }
+  await context.close();
+  if (drawnByWidth.size) issues.push(...await auditLargeText(browser, url, drawnByWidth, timeouts));
+  return issues.map((issue) => issue.replace(/^(\d+px: )?/, `$1${ROUNDED}, `));
+}
+
+/** Whether a page has a drawing: one that should have one, or whose server sends one, as it does before any script */
+export const hasDrawing = (path, html) => BLUEPRINTS.has(path) || /\sdata-blueprint="/.test(html);
+
+/**
+ * Runs in the page: the kind of letters its font is drawn with. A few letters at five sizes in a row are no whole
+ * px wide each by chance.
+ */
+function lettersOf() {
+  const canvas = document.createElement('canvas').getContext('2d');
+  const whole = [13, 14, 15, 16, 17].every((size) => {
+    canvas.font = `${size}px ${getComputedStyle(document.body).fontFamily}`;
+    return [...'iemtW'].every((letter) => {
+      const { width } = canvas.measureText(letter);
+      return Math.abs(width - Math.round(width)) < 0.02;
+    });
+  });
+  return whole ? 'rounded' : 'exact';
+}
+
+/**
+ * Starts a browser with one kind of letters, and makes sure on a page of the site that it draws them: a wrapper
+ * around Chromium may ask for the other kind after us, and Chromium on a Mac cannot round.
+ * @param {'exact' | 'rounded'} letters
+ * @param {string} url
+ */
+export async function startBrowser(letters, url) {
+  const browser = await chromium.launch(browserWith(letters));
+  const page = await browser.newPage();
+  await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
+  await page.evaluate(() => document.fonts.ready);
+  const drawn = await page.evaluate(lettersOf);
+  await page.close();
+  if (drawn === letters) return browser;
+  await browser.close();
+  throw new Error(`this Chromium draws ${drawn} letters where the audit asked for ${letters} ones, so its findings would be of this machine only${letters === 'rounded' ? ': run the audit on Linux, or leave the second pass over the drawings out (--checks layout,interaction)' : ''}`);
+}
+
 const waitForPort = (port, deadline) => new Promise((resolve, reject) => {
   const attempt = () => {
     const socket = net.connect(port, '127.0.0.1');
@@ -1687,6 +1821,12 @@ async function startServer() {
   const server = spawn('npx', ['next', 'start', '-p', String(port)], { stdio: ['ignore', 'ignore', 'inherit'], detached: true });
   await waitForPort(port, Date.now() + 60_000);
   return { base: `http://127.0.0.1:${port}`, stop: () => { try { process.kill(-server.pid); } catch { /* already gone */ } } };
+}
+
+/** The findings of a page that are not ALLOWED, each once */
+function keptIssues(path, issues) {
+  const bare = new RegExp(`^\\d+px( dark)?( Shift\\+Tab)?: (${ROUNDED}, )?`);
+  return [...new Set(issues)].filter((issue) => !ALLOWED.some((a) => path.startsWith(a.path) && issue.replace(bare, '').startsWith(a.issue)));
 }
 
 async function auditTarget(browser, base, target, theme, widths, first) {
@@ -1755,7 +1895,7 @@ async function auditTarget(browser, base, target, theme, widths, first) {
     const drawings = new Set([...drawnByWidth.values()].flat().map((reading) => reading.name));
     const extra = drawings.size ? [SIDEBAR_WIDTH] : [];
     // Where things lie does not depend on the theme
-    if (first) extra.push(...BETWEEN.filter((between) => between.drawings.some((name) => drawings.has(name))).map(({ width }) => width));
+    if (first) extra.push(...betweenFor(drawings));
     for (const width of extra.filter((width) => !drawnByWidth.has(width))) {
       await resize(width);
       await checkDrawings(width);
@@ -1778,8 +1918,7 @@ async function auditTarget(browser, base, target, theme, widths, first) {
     issues.push(`the page does not load: ${String(error).split('\n')[0].slice(0, 160)}`);
   }
   await context.close();
-  const kept = issues.filter((issue) => !ALLOWED.some((a) => path.startsWith(a.path) && issue.replace(/^\d+px: /, '').startsWith(a.issue)));
-  return { path, theme, issues: [...new Set(kept)] };
+  return { path, theme, issues: keptIssues(path, issues) };
 }
 
 /** Runs `jobs` on `concurrency` workers; `run` returns one result per job */
@@ -1805,22 +1944,38 @@ async function main() {
   const server = args.start ? await startServer() : null;
   const base = (server?.base ?? args.base ?? 'http://localhost:3000').replace(/\/$/, '');
   try {
-    const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+    // Both at the start, so a Chromium that cannot draw them is known before minutes of work
+    const browser = await startBrowser('exact', base);
+    const rounding = checks.has('letters') ? await startBrowser('rounded', base) : null;
     const results = [];
     const started = Date.now();
 
+    let targets = [];
+    if (args.only) targets = args.only.split(',').map((path) => ({ path: /^\/blocks\/[a-z0-9-]+$/.test(path) && !/^\/blocks\/(pages|sections|cards|dialogs)$/.test(path) ? `${path}/preview/{theme}` : path }));
+    else if (checks.has('layout') || checks.has('letters')) {
+      const response = await fetch(`${base}/sitemap.xml`);
+      if (!response.ok) throw new Error(`no sitemap at ${base}/sitemap.xml (HTTP ${response.status})`);
+      targets = targetsFromSitemap(await response.text());
+    }
+
     if (checks.has('layout')) {
-      let targets;
-      if (args.only) targets = args.only.split(',').map((path) => ({ path: /^\/blocks\/[a-z0-9-]+$/.test(path) && !/^\/blocks\/(pages|sections|cards|dialogs)$/.test(path) ? `${path}/preview/{theme}` : path }));
-      else {
-        const response = await fetch(`${base}/sitemap.xml`);
-        if (!response.ok) throw new Error(`no sitemap at ${base}/sitemap.xml (HTTP ${response.status})`);
-        targets = targetsFromSitemap(await response.text());
-      }
       const jobs = targets.flatMap((target) => themes.map((theme, i) => [target, theme, i === 0]));
       console.log(`Auditing ${targets.length} pages in ${themes.join(' and ')} at ${widths.join(', ')}px`);
       results.push(...await pool(jobs, concurrency, ([target, theme, first]) => auditTarget(browser, base, target, theme, widths, first), true));
       console.log(`Layout pass: ${Math.round((Date.now() - started) / 1000)}s`);
+    }
+
+    if (rounding) {
+      const lettersStarted = Date.now();
+      const paths = targets.map(({ path }) => path.replace('{theme}', 'light'));
+      const pages = (await pool(paths, 16, async (path) => (hasDrawing(path, await fetch(base + path).then((r) => r.text(), () => '')) ? [path] : []))).flat();
+      console.log(`Checking the drawings of ${pages.length} pages ${ROUNDED}`);
+      results.push(...await pool(pages, concurrency, async (path) => {
+        const issues = await auditLetters(rounding, base + path, { expected: BLUEPRINTS.get(path), widths }).catch((error) => [`the page does not load: ${String(error).split('\n')[0].slice(0, 160)}`]);
+        return { path, theme: 'letters', issues: keptIssues(path, issues) };
+      }));
+      await rounding.close();
+      console.log(`Letters pass: ${Math.round((Date.now() - lettersStarted) / 1000)}s`);
     }
 
     if (checks.has('interaction')) {
@@ -1829,8 +1984,7 @@ async function main() {
       console.log(`Pressing keys on ${paths.length} pages`);
       results.push(...await pool(paths, concurrency, async (path) => {
         const issues = await auditInteractions(browser, base, path);
-        const kept = issues.filter((issue) => !ALLOWED.some((a) => path.startsWith(a.path) && issue.replace(/^\d+px( dark)?( Shift\+Tab)?: /, '').startsWith(a.issue)));
-        return { path, theme: 'interaction', issues: kept };
+        return { path, theme: 'interaction', issues: keptIssues(path, issues) };
       }));
       console.log(`Interaction pass: ${Math.round((Date.now() - interactionStarted) / 1000)}s`);
     }

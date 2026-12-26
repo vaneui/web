@@ -8,6 +8,7 @@
 // the keyboard walk's tests went unrun while the workflows installed Chromium after `npm test`
 // (browser-tests-ci.test.mjs checks both).
 import { chromium } from 'playwright';
+import { browserWith } from '../interaction-audit.mjs';
 
 /** Whether this is a CI run: the CI variable is set to anything but '', '0' or 'false' */
 export function inCI(env = process.env) {
@@ -15,13 +16,15 @@ export function inCI(env = process.env) {
 }
 
 /**
- * Starts Chromium; never throws.
+ * Starts Chromium with the letters of a web font drawn one way on every machine (browserWith in
+ * interaction-audit.mjs); never throws.
+ * @param {'exact' | 'rounded'} [letters]
  * @returns {Promise<{ browser?: import('playwright').Browser, unavailable: string }>} the browser,
  *   or the reason it did not start
  */
-export async function launchChromium() {
+export async function launchChromium(letters = 'exact') {
   try {
-    return { browser: await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined }), unavailable: '' };
+    return { browser: await chromium.launch(browserWith(letters)), unavailable: '' };
   } catch (error) {
     return { unavailable: `Chromium did not start (${String(error).split('\n')[0].slice(0, 200)}); run npx playwright install chromium or set CHROMIUM_PATH` };
   }

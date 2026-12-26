@@ -62,6 +62,25 @@ export const INTERACTION_PAGES = [
   '/playground',
 ];
 
+/**
+ * The two ways a Chromium draws the letters of a web font. `exact`: each has its own width ("Getting help"
+ * at 16px is 96.2px wide), as on a Mac or a screen with two px per px. `rounded`: the width of each is rounded
+ * to a whole px (the same words are 100px wide), as on a Linux machine with one. Left alone the browser goes by
+ * the machine, and a finding shows on one and not on the other: so whatever the audit or a test starts asks for
+ * one of them, and browser-tests-ci.test.mjs holds them to it. All letters of the site come from web fonts; the
+ * switch leaves the fonts of the system to the system.
+ */
+const LETTERS = { exact: '--font-render-hinting=none', rounded: '--font-render-hinting=full' };
+
+/**
+ * What to start Chromium with: `chromium.launch(browserWith('exact'))`. CHROMIUM_PATH points at another binary.
+ * @param {'exact' | 'rounded'} letters
+ */
+export function browserWith(letters) {
+  if (!Object.hasOwn(LETTERS, letters)) throw new TypeError(`browserWith needs the kind of letters: ${Object.keys(LETTERS).join(' or ')}`);
+  return { executablePath: process.env.CHROMIUM_PATH || undefined, args: [LETTERS[letters]] };
+}
+
 /** Tab stops a walk visits at most, in case a page has no footer to stop at */
 const MAX_STOPS = 400;
 /** Ring checks per kind of control (same component, colors and surface): the rest look the same */
@@ -1459,7 +1478,7 @@ export async function auditInteractions(browser, base, path) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { chromium } = await import('playwright');
   const { values: args } = parseArgs({ options: { base: { type: 'string', default: 'http://localhost:3000' }, only: { type: 'string' } } });
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+  const browser = await chromium.launch(browserWith('exact'));
   let failed = 0;
   for (const path of args.only ? args.only.split(',') : INTERACTION_PAGES) {
     const issues = await auditInteractions(browser, args.base.replace(/\/$/, ''), path);
