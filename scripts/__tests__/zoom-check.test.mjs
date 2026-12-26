@@ -1,12 +1,12 @@
 // The checks of the landing's zoom drawing in a real Chromium, on a small page served here:
 // zoomDrawing (scripts/interaction-audit.mjs) plays with it, and auditBlueprints and auditLargeText
 // (scripts/audit-site.mjs) read its labels at each stop. The page draws a card, moves its camera
-// from stop to stop and passes; then it breaks one rule at a time, and each is reported. Needs
+// from stop to stop and passes, also when it is slow; then it breaks one rule at a time, and each is reported. Needs
 // Chromium (./chromium.mjs): skipped without one, except in CI.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { auditBlueprints, auditLargeText } from '../audit-site.mjs';
+import { auditBlueprints, auditForcedMarks, auditLargeText } from '../audit-site.mjs';
 import { ZOOM_STOPS, zoomDrawing } from '../interaction-audit.mjs';
 import { launchChromium, skipWithoutChromium } from './chromium.mjs';
 
@@ -23,8 +23,8 @@ const LONG_MOVE = { ...TIMING, move: 1000 };
 const timingOf = (broken) => (broken.some((rule) => ['pause travels', 'pause elsewhere'].includes(rule)) ? LONG_MOVE : TIMING);
 
 /**
- * Runs in the sample page: a camera on a card of 240 by 160, as a component would drive it. `broken`
- * names the rules it breaks.
+ * Runs in the sample page: a camera on a card of 240 by 160, as a component would drive it, over squares
+ * of 16px of the card, which move and grow with it. `broken` names the rules it breaks.
  */
 function drive({ move, hold }, broken) {
   const breaks = (rule) => broken.includes(rule);
@@ -48,8 +48,8 @@ function drive({ move, hold }, broken) {
     const small = innerWidth < 768;
     const said = breaks('drops') && rem > 16 ? [line] : [line, text];
     views = [
-      [120, 80, small ? 1.2 : 1.5, breaks('whole card') ? [padding] : whole],
-      [...(!small ? [0, 0] : breaks('cut text') ? [30, 20] : [20, -10]), 6, [corner]],
+      [120, 80, small ? 1.25 : 1.5, breaks('whole card') ? [padding] : whole],
+      [...(!small ? [0, 0] : breaks('cut text') ? [30, 20] : [20, -10]), breaks('forced corner') && matchMedia('(forced-colors: active)').matches ? 5 : 6, [corner]],
       [12, 80, 5, [padding]],
       [80, 60, 4, said],
       breaks('views') ? [80, 60, 4, said] : small && breaks('far') ? [50, 150, 2, [height]]
@@ -62,13 +62,22 @@ function drive({ move, hold }, broken) {
   let camera = views[0];
   let playing = !reduced || breaks('reduced plays');
   let seen = false;
+  // `slow`: 4s of work go by before it plays, and from the moment a stop is chosen no frame is drawn until the camera is there
+  let ready = !breaks('slow');
+  const block = (ms) => { const until = performance.now() + ms; while (performance.now() < until); };
   let timer = 0;
   let run = 0;
 
-  const place = ([x, y, scale]) => { subject.style.transform = `translate(${figure.offsetWidth / 2 - x * scale}px, ${150 - y * scale}px) scale(${scale})`; };
+  const middle = () => Math.round(figure.offsetWidth / 2);
+  const place = ([x, y, scale]) => {
+    const at = [middle() - x * scale, 150 - y * scale].map((n) => `${n}px`);
+    subject.style.transform = `translate(${at.join(', ')}) scale(${scale})`;
+    const square = breaks('squares of one size') ? 24 : (breaks('smaller squares') && scale > 2 ? 8 : 16) * scale;
+    if (!breaks('squares stay') || !figure.style.backgroundSize) Object.assign(figure.style, { backgroundPosition: at.join(' '), backgroundSize: `${square}px ${square}px` });
+  };
   const draw = () => {
     const [x, y, scale, sizes] = views[at];
-    const across = (n) => figure.offsetWidth / 2 + (n - x) * scale;
+    const across = (n) => middle() + (n - x) * scale;
     const down = (n) => 150 + (n - y) * scale;
     lines.setAttribute('d', sizes.map(([, , , , , way, from, to, beside]) => (way === 'h' ? `M${across(from)} ${down(beside)}H${across(to)}`
       : way === 'v' ? `M${across(beside)} ${down(from)}V${down(to)}` : '')).join(''));
@@ -79,7 +88,9 @@ function drive({ move, hold }, broken) {
     labels.replaceChildren(...sizes.map(([word, value, measure, of, to], i) => {
       const label = document.createElement('span');
       Object.assign(label.dataset, { blueprintLabel: word, value: breaks('numbers') && word === 'Line height' ? 21 : value, measure, of, ...(to && { to }) });
-      label.textContent = `${word} ${label.dataset.value}`;
+      const number = document.createElement('b');
+      number.textContent = label.dataset.value;
+      label.append(`${word} `, number);
       // Beside the drawing's edge a label that grows with the text goes past it
       if (breaks('edge') && at === 1) label.style.right = `${4 - 2 * (rem - 16)}px`;
       else label.style.left = `${8 + i * 7.5 * rem}px`;
@@ -116,10 +127,11 @@ function drive({ move, hold }, broken) {
     };
     if (jump) step(started);
     else requestAnimationFrame(step);
+    if (breaks('slow') && !jump) block(to === 3 ? 4_000 : move + 50);
   };
   const next = () => {
     clearTimeout(timer);
-    if (playing && (seen || breaks('off screen')) && !breaks('plays')) timer = setTimeout(() => go((at + 1) % views.length, next), hold);
+    if (playing && ready && (seen || breaks('off screen')) && !breaks('plays')) timer = setTimeout(() => go((at + 1) % views.length, next), hold);
   };
 
   play.addEventListener('click', () => {
@@ -140,6 +152,24 @@ function drive({ move, hold }, broken) {
     if (breaks('focus')) el.blur();
   }));
   new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; next(); }).observe(figure);
+  // Drawn again when its size changes, like the site's
+  new ResizeObserver(() => {
+    if (!figure.hasAttribute('data-drawn')) return;
+    lay();
+    camera = views[at];
+    place(camera);
+    draw();
+  }).observe(figure);
+  if (!ready) {
+    const [until, { port1, port2 }] = [performance.now() + 4_000, new MessageChannel()];
+    port1.onmessage = () => {
+      block(5);
+      if (performance.now() < until) return void port2.postMessage(null);
+      ready = true;
+      next();
+    };
+    port2.postMessage(null);
+  }
   if (breaks('frames')) requestAnimationFrame(function loop() { requestAnimationFrame(loop); });
   place(camera);
   draw();
@@ -150,25 +180,30 @@ function drive({ move, hold }, broken) {
 
 const zoomPage = (broken) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Zoom</title><link rel="icon" href="data:,"><style>
+  :root { --lp-mark: #155dfc; }
   body { margin: 0; font: 16px/1.5 sans-serif; background: #fff; color: #111; }
   main { padding: 1600px 0 600px; }
-  [data-blueprint] { position: relative; overflow: hidden; margin: 0; width: 600px; max-width: 100%; height: 300px; }
+  [data-blueprint] { position: relative; overflow: hidden; margin: 0; width: 600px; max-width: 100%; height: 300px;
+    ${broken.includes('no squares') ? '' : 'background-image: linear-gradient(rgb(17 17 17 / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(17 17 17 / .07) 1px, transparent 1px);'} }
   [data-blueprint-subject] { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-  .lines, .labels { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #155dfc; }
-  .labels span { position: absolute; bottom: 4px; padding: 2px 4px; background: #fff; color: #155dfc; font: .875rem/1.125rem sans-serif; white-space: nowrap; }
-  [data-blueprint-map] { position: absolute; left: ${broken.includes('map over') ? 100 : broken.includes('map near') ? 57 : 8}px; top: 8px; width: 60px; height: 40px; background: #ddd; ${broken.includes('map') ? 'display: none;' : ''} }
-  .vane-card { box-sizing: border-box; width: 240px; height: 160px; padding: 24px; border-radius: 12px; background: #eee; }
+  .lines, .labels { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #7a7a7a; }
+  .labels span { position: absolute; bottom: 4px; padding: 2px 4px; background: #fff; color: #595959; font: .875rem/1.125rem sans-serif; white-space: nowrap; }
+  .labels b { color: #111; }
+  [data-blueprint-map] { position: absolute; left: ${broken.includes('map over') ? 100 : broken.includes('map near') ? 57 : 8}px; top: 4px; width: 60px; height: 40px; background: #ddd; ${broken.includes('map') ? 'display: none;' : ''} }
+  .vane-card { box-sizing: border-box; width: 240px; height: 160px; padding: 24px; border-radius: 12px; background: ${broken.includes('gray card') ? '#8a8a8a' : '#eee'}; }
   .vane-title { margin: 0; font: 18px/24px sans-serif; }
   .vane-text { margin: 0 0 16px; font: 14px/20px sans-serif; }
   .vane-button { display: block; box-sizing: border-box; width: 68px; height: 32px; margin: 0; padding: 1px 6px; font: 12px/20px sans-serif; }
   .other { position: absolute; left: 150px; top: 84px; width: 46px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  [data-blueprint-controls] { margin-top: 8px; }
+  [data-blueprint-controls] { margin-top: ${broken.includes('far controls') ? 1200 : 8}px; }
+  header { position: fixed; z-index: 1; inset: 0 0 auto; height: ${broken.includes('header') ? 410 : 0}px; background: #111; }
   [data-blueprint-controls] button { padding: 8px 12px; border: 0; background: #eee; }
   [data-blueprint-controls] .on { background: #155dfc; color: #fff; }
-  button:focus-visible { outline: ${broken.includes('ring') ? 'none' : '3px solid #111'}; outline-offset: 2px; }
+  button { transition: outline-color .3s; }
+  button:focus-visible { outline: ${broken.includes('ring') ? 'none' : `3px solid ${broken.includes('gray ring') ? '#595959' : '#155dfc'}`}; outline-offset: 2px; }
 </style></head>
-<body><main><h2>Details</h2>
+<body><header></header><main><h2>Details</h2>
 <figure data-blueprint="zoom">
 <div data-blueprint-subject inert><div class="vane-card" data-size="md"><h3 class="vane-title">Pro plan</h3><p class="vane-text">For teams</p><button type="button" class="vane-button" data-size="sm">Upgrade</button><button type="button" class="vane-button other" data-size="sm">Later</button></div></div>
 <svg class="lines" aria-hidden="true"><path d=""/><path class="round" d="" stroke-dasharray="5 4"/><path class="in-round" d=""/><path class="outline" d="" stroke-width="2"/></svg>
@@ -204,6 +239,11 @@ test('a zoom drawing that plays on the screen, rests off it and goes where its b
   assert.deepEqual(await zoomDrawing(browser, base, '/zoom', TIMING), []);
 });
 
+test('a zoom drawing that starts late and shows no frame on its way, as on a slow machine, passes', { timeout: 60_000 }, async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  assert.deepEqual(await zoomDrawing(browser, base, '/zoom?slow', TIMING), []);
+});
+
 // Each rule of zoomDrawing, broken on its own, and what the audit says then
 const BROKEN = {
   plays: /it does not play by itself on the screen|Play does not start it again/,
@@ -220,6 +260,10 @@ const BROKEN = {
   views: /its 5 stops show only 4 different views/,
   focus: /".+" does not keep focus when it is pressed|shows no focus indicator/,
   ring: /"Button" shows no focus indicator/,
+  'gray ring': /the focus ring of "Button" is not in the site's accent color/,
+  'no squares': /its paper has no squares/,
+  'squares stay': /on the way from stop to stop the card's corner is up to \d+px from a crossing of the squares|the squares do not grow with the card: it is 15 to 60 of them wide/,
+  'squares of one size': /on the way from stop to stop the squares do not grow with the card: it is 15 to 60 of them wide/,
   'reduced plays': /with reduced motion (its button says Pause before it plays|it moves on)/,
   'reduced travels': /with reduced motion "Corner" moves the camera instead of jumping/,
 };
@@ -277,11 +321,42 @@ test('the labels of the zoom drawing are read at each stop', { timeout: 60_000 }
   assert.ok(map.includes('blueprint zoom: its small map does not show in the drawing'));
   assert.ok(height.includes('blueprint zoom: the drawing is 310px tall at Corner, 300px before'));
   assert.deepEqual(whole, ['blueprint zoom: at Whole card it shows Padding, not Title and Gap']);
+  // The squares are px of the card, and as many at every stop
+  const [size, smaller] = await Promise.all(['squares of one size', 'smaller squares'].map((broken) => audit(broken, [1280])));
+  const grow = 'blueprint zoom: its squares do not grow with the card:';
+  assert.deepEqual(size, [
+    'blueprint zoom: a square is 4.8px of the component, not a multiple of 4 (at Padding)',
+    'blueprint zoom: a square is 6px of the component, not a multiple of 4 (at Text)',
+    'blueprint zoom: a square is 6px of the component, not a multiple of 4 (at Button)',
+    `${grow} 16px of it at Whole card, 4px of it at Corner, 4.8px of it at Padding, 6px of it at Text, 6px of it at Button`,
+  ]);
+  assert.deepEqual(smaller, [`${grow} 16px of it at Whole card, ${['Corner', 'Padding', 'Text', 'Button'].map((stop) => `8px of it at ${stop}`).join(', ')}`]);
+  // The marked corner is seen on the card
+  const [lost, ...more] = await audit('gray card', [1280]);
+  assert.match(lost, /^blueprint zoom: the circle of the label "Corner" is lost on what is beside its line: .+ \(at Corner\)$/);
+  assert.deepEqual(more, []);
+  // and what is off the screen or under the page's header is not a part of it that is lost
+  assert.deepEqual(await audit('far controls,header', [1280]), []);
   // On a phone the camera has less room: it leaves out a text its edge would cut, and still comes closer
   const [phone, cut, far] = await Promise.all(['', 'cut text', 'far'].map((broken) => audit(broken, [375])));
   assert.deepEqual(phone, []);
   assert.deepEqual(cut, ['blueprint zoom: at Corner its edge cuts through the text "Pro plan"']);
-  assert.deepEqual(far, ['blueprint zoom: at Button the card is only 1.67 times as large as at Whole card']);
+  assert.deepEqual(far, ['blueprint zoom: at Button the card is only 1.6 times as large as at Whole card']);
+});
+
+test('in forced colors the zoom drawing has its marks where they are without them, at each stop', { timeout: 60_000 }, async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const forced = async (broken) => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+    await page.goto(`${base}/zoom?${broken}`);
+    const issues = await auditForcedMarks(page, TIMEOUTS);
+    await page.close();
+    return issues;
+  };
+  const [right, corner] = await Promise.all(['', 'forced corner'].map(forced));
+  assert.deepEqual(right, []);
+  assert.ok(corner.length, 'nothing was reported');
+  for (const issue of corner) assert.match(issue, /^in forced colors blueprint zoom: (the component|the label "Corner"|a line) lies \d+px from where it lies without them \(at Corner\)$/);
 });
 
 test('at the whole card the small map stands clear of the card, and at the buttons no other text is in view', { timeout: 60_000 }, async (t) => {

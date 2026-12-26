@@ -1,12 +1,13 @@
 // Lays a still drawing out: how large the component is shown, its dimension lines, and its labels
 // along the four sides.
-import { boxOutline, plainRadius, type Corner } from '../../lib/blueprint/geometry';
+import { boxOutline, plainRadius, squareFor, type Corner } from '../../lib/blueprint/geometry';
 import { lengthOf, spread } from '../../lib/blueprint/labels';
 import { boxesIn, cornerOf, readMarks, type Mark, type Reading, type Side } from './marks';
-import { dimension, extensions, familyOf, labelSize, line, onPaper, penOf, roundCorner, zone, type Label, type Place, type Shape, type Sheet } from './sheet';
+import { dimension, extensions, familyOf, labelSize, line, onPaper, penOf, roundCorner, zone, type Label, type Place, type Shape, type Sheet, type Squares } from './sheet';
 
 export interface Still extends Sheet {
   at: Place;
+  squares: Squares;
   /** The measured sizes, in the order of the marks, for the caption */
   sizes: Reading[];
 }
@@ -31,6 +32,9 @@ export function layOut(figure: HTMLElement, subject: HTMLElement, marks: Mark[],
   const toBox = boxesIn(subject);
   // The component's own box: the line an inline one (a Code, a Spinner) stands on is taller than it
   const own = toBox((subject.firstElementChild ?? subject).getBoundingClientRect());
+  const outlined = edges ? [...subject.querySelectorAll(edges)].map(el => ({ box: toBox(el.getBoundingClientRect()), corner: cornerOf(el) })) : [];
+  // What stands on the squares: the first part with an outline, or the whole component
+  const { box: stands } = outlined[0] ?? { box: own };
 
   interface Item extends Reading { shown: string; stacked: boolean; size: { width: number; height: number } }
   const items = readMarks(subject, pen.narrow ? marks.filter(mark => !mark.wide) : marks).map((reading): Item => {
@@ -62,17 +66,20 @@ export function layOut(figure: HTMLElement, subject: HTMLElement, marks: Mark[],
     return [side, depth(side) + pen.reach + deep + (upright(side) ? pen.edge : MARGIN)];
   })) as Record<Side, number>;
   const fits = Math.min((width - room.left - room.right) / own.width, (floor - room.top - room.bottom) / own.height, MAX_SCALE);
-  const scale = fits > 1 ? Math.floor(fits * 10) / 10 : fits;
-  const middle = (all: number, size: number, before: number, after: number) => Math.round(clamp((all - size) / 2, before, all - after - size));
-  const at: Place = {
-    x: middle(width, own.width * scale, room.left, room.right) - own.x * scale,
-    y: middle(height, own.height * scale, room.top, room.bottom + height - floor) - own.y * scale,
-    scale,
+  const { drawn: side, scale } = squareFor(stands.height, fits);
+  const middle = (all: number, size: number, before: number, after: number) => clamp((all - size) / 2, before, all - after - size);
+  // Its corner is a crossing of the squares, at whole px as their lines are
+  const squares: Squares = {
+    x: Math.round(middle(width, own.width * scale, room.left, room.right) + (stands.x - own.x) * scale),
+    y: Math.round(middle(height, own.height * scale, room.top, room.bottom + height - floor) + (stands.y - own.y) * scale),
+    side,
   };
+  const at: Place = { x: squares.x - stands.x * scale, y: squares.y - stands.y * scale, scale };
   const root = onPaper(own, at);
   const drawn = (corner: Corner): Corner => ({ ...corner, radius: corner.radius * scale });
 
   const zones: Shape[] = [];
+  const corners: Shape[] = [];
   const lines: Shape[] = [];
   const labels: Label[] = [];
   for (const side of SIDES) {
@@ -115,7 +122,10 @@ export function layOut(figure: HTMLElement, subject: HTMLElement, marks: Mark[],
         const r = plainRadius(drawn(item.corner), part);
         const [right, low] = [mark.corner?.endsWith('right') ?? false, mark.corner?.startsWith('bottom') ?? false];
         const [cx, cy] = [right ? part.x + part.width - r : part.x + r, low ? part.y + part.height - r : part.y + r];
-        lines.push(...roundCorner(cx, cy, r, right, low, pen.tick));
+        const round = roundCorner(cx, cy, r, right, low, pen.tick);
+        // No gray shows on all of a photo: there each line has a halo, and one under the outline cuts nothing out of it
+        if (subject.querySelector(mark.of) instanceof HTMLImageElement) corners.push(...round.map(shape => ({ ...shape, halo: true })));
+        corners.push(...round);
         const [tipX, tipY] = [cx + (right ? r : -r) * Math.SQRT1_2, cy + (low ? r : -r) * Math.SQRT1_2];
         lines.push(along ? line(tipX, tipY, labelAt, target(points[i].y)) : line(tipX, tipY, target(points[i].x), labelAt));
       } else if (!hasLine(item)) {
@@ -142,11 +152,8 @@ export function layOut(figure: HTMLElement, subject: HTMLElement, marks: Mark[],
     return { x: region.x + region.width * (hasLine(item) ? 0.5 : mark.along ?? 0.5), y: region.y + region.height / 2 };
   }
 
-  const outlines = edges ? [...subject.querySelectorAll(edges)].map((el): Shape => ({
-    look: 'edge',
-    d: boxOutline(onPaper(toBox(el.getBoundingClientRect()), at), drawn(cornerOf(el))),
-  })) : [];
-  return { at, font: pen.font, sizes: items, shapes: [...zones, ...outlines, ...lines], labels };
+  const outlines = outlined.map(({ box, corner }): Shape => ({ look: 'edge', d: boxOutline(onPaper(box, at), drawn(corner)) }));
+  return { at, squares, font: pen.font, sizes: items, shapes: [...zones, ...corners, ...outlines, ...lines], labels };
 }
 
 /** A size of text has no ends to measure between: a leader points at the text */

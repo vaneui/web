@@ -38,7 +38,8 @@
  *   code does not show every line, or shows the button or the fade that would do nothing there;
  * - zoom: the landing's drawing that zooms into a card does not play by itself on the screen, moves
  *   off the screen, after Pause, after a stop was chosen or under reduced motion, does not mark its
- *   current stop, or a button under it does nothing, loses focus or shows no ring.
+ *   current stop, moves the card over squares that do not move and grow with it, or a button under it
+ *   does nothing, loses focus, shows no ring or one without the site's accent color.
  *
  * Usage (from audit-site.mjs; it can run on its own too):
  *   node scripts/interaction-audit.mjs --base http://localhost:3000 --only /docs/basic-components/button
@@ -60,6 +61,25 @@ export const INTERACTION_PAGES = [
   '/tools/theme-generator',
   '/playground',
 ];
+
+/**
+ * The two ways a Chromium draws the letters of a web font. `exact`: each has its own width ("Getting help"
+ * at 16px is 96.2px wide), as on a Mac or a screen with two px per px. `rounded`: the width of each is rounded
+ * to a whole px (the same words are 100px wide), as on a Linux machine with one. Left alone the browser goes by
+ * the machine, and a finding shows on one and not on the other: so whatever the audit or a test starts asks for
+ * one of them, and browser-tests-ci.test.mjs holds them to it. All letters of the site come from web fonts; the
+ * switch leaves the fonts of the system to the system.
+ */
+const LETTERS = { exact: '--font-render-hinting=none', rounded: '--font-render-hinting=full' };
+
+/**
+ * What to start Chromium with: `chromium.launch(browserWith('exact'))`. CHROMIUM_PATH points at another binary.
+ * @param {'exact' | 'rounded'} letters
+ */
+export function browserWith(letters) {
+  if (!Object.hasOwn(LETTERS, letters)) throw new TypeError(`browserWith needs the kind of letters: ${Object.keys(LETTERS).join(' or ')}`);
+  return { executablePath: process.env.CHROMIUM_PATH || undefined, args: [LETTERS[letters]] };
+}
 
 /** Tab stops a walk visits at most, in case a page has no footer to stop at */
 const MAX_STOPS = 400;
@@ -122,6 +142,43 @@ export function keepsTab({ tag, type }, presses) {
   return presses > (segmented ? SEGMENTED_STOPS_ALLOWED - 1 : SAME_PRESSES_ALLOWED);
 }
 
+/** The last way out of a wait, by the clock (ms): longer than any machine needs that still gets on */
+const LAST_RESORT = 60_000;
+
+/**
+ * Runs in the page: whether `done` holds before the page has had `ms` with nothing to do, or `limit` by the clock.
+ * A task of background priority runs when no other waits, so not between two slices of a page React hydrates. (An
+ * idle callback would say the same, but does not come while an animation runs without the main thread.)
+ */
+async function idleUntil(done, ms, limit) {
+  const end = performance.now() + limit;
+  for (let idle = 0; !done();) {
+    const left = end - performance.now();
+    if (idle >= ms || left <= 0) return false;
+    const step = Math.min(20, ms - idle);
+    await new Promise((resolve) => { setTimeout(resolve, step); });
+    await scheduler.postTask(() => {}, { priority: 'background', signal: AbortSignal.timeout(left) }).catch(() => {});
+    idle += step;
+  }
+  return true;
+}
+
+/**
+ * Waits until `done` holds in the page, and tells whether it did. `ms` is time in which the page has nothing to
+ * do, not time by the clock: a page on a slow machine hydrates, answers a press or draws later, and is busy until
+ * then, so it gets the time it needs. One that has nothing left to do and is still not there will not come.
+ * Not for a page without JavaScript, where no timer runs.
+ * @param {import('playwright').Page} page
+ * @param {number} ms
+ * @param {(arg: any) => unknown} done runs in the page, and knows nothing from here but `arg`
+ * @param {unknown} [arg] what JSON can hold
+ * @returns {Promise<boolean>}
+ */
+export const within = (page, ms, done, arg = null) => page.evaluate(`(${idleUntil})(() => (${done})(${JSON.stringify(arg)}), ${ms}, ${LAST_RESORT})`);
+
+/** Waits until the page has had `ms` with nothing to do */
+export const rest = (page, ms) => within(page, ms, () => false);
+
 const settle = (page, ms = 0) => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
   .then(() => (ms ? page.waitForTimeout(ms) : undefined));
 
@@ -160,8 +217,9 @@ async function open(browser, base, path, { width = 1280, height = 800, theme = '
 
 /**
  * Waits until React has hydrated the control (it carries a __reactProps$ key from then on), and
- * the effects that run after hydration have run: a key pressed or a place measured before that
- * tests the server markup, not the page. A locator that matches no element, or several, is a wrong
+ * the page has done the work that follows, which takes seconds on a slow machine (the rest of the
+ * hydration, the effects): a key pressed or a place measured before that tests the server markup,
+ * not the page. A locator that matches no element, or several, is a wrong
  * selector, and is reported as that, not as a control React did not hydrate.
  */
 export async function untilHydrated(locator, timeout = 30_000) {
@@ -180,7 +238,7 @@ export async function untilHydrated(locator, timeout = 30_000) {
   } catch {
     throw new Error(`React did not hydrate the control within ${timeout / 1000}s`);
   }
-  await settle(locator.page(), 150);
+  await rest(locator.page(), 150);
 }
 
 /** Runs in the page: the focused element, what it is called, and where it sits */
@@ -491,7 +549,10 @@ async function phoneMenu(browser, base, path) {
   if (!(await trigger.count())) { await page.context().close(); return []; }
   await untilHydrated(trigger);
   await trigger.click();
-  await page.locator('[role=menu] [role=menuitem]').first().waitFor({ timeout: 15_000 });
+  if (!(await within(page, 15_000, () => document.querySelector('[role=menu] [role=menuitem]')?.checkVisibility()))) {
+    await page.context().close();
+    return ['phone-menu: "Open menu" opens no menu'];
+  }
   const items = await page.evaluate(() => [...document.querySelectorAll('[role=menu] [role=menuitem]')]
     .map((item) => ({ href: item.getAttribute('href'), current: item.getAttribute('aria-current') })));
   await page.context().close();
@@ -513,12 +574,12 @@ async function sidebar(browser, base, path) {
   if (await current.count()) {
     await untilHydrated(current);
     // Effects run once the whole page has hydrated, which takes a while on a long docs page
-    await page.waitForFunction(() => {
+    await within(page, 15_000, () => {
       const nav = document.querySelector('nav[aria-label=Documentation]');
       const c = nav.querySelector('[aria-current]:not([aria-current=false])').getBoundingClientRect();
       const n = nav.getBoundingClientRect();
       return c.top >= Math.max(n.top, 0) - 1 && c.bottom <= Math.min(n.bottom, innerHeight) + 1;
-    }, null, { timeout: 15_000 }).catch(() => {});
+    });
   }
   const desk = await page.evaluate(() => {
     const nav = document.querySelector('nav[aria-label=Documentation]');
@@ -547,7 +608,10 @@ async function sidebar(browser, base, path) {
   } else {
     await untilHydrated(menu);
     await menu.click();
-    await page.locator('[role=dialog] nav [aria-current]').first().waitFor({ timeout: 15_000 });
+    if (!(await within(page, 15_000, () => document.querySelector('[role=dialog] nav [aria-current]')?.checkVisibility()))) {
+      await page.context().close();
+      return [...issues, 'sidebar: 375px: "Menu" opens no docs menu that marks the current page'];
+    }
     await settle(page, 100);
     const phone = await page.evaluate(() => {
       const nav = document.querySelector('[role=dialog] nav');
@@ -1116,14 +1180,62 @@ export async function noScript(browser, base, path) {
 export const ZOOM_STOPS = ['Whole card', 'Corner', 'Padding', 'Text', 'Button'];
 
 /**
+ * Runs in the page: the squares of a blueprint drawing's paper as the browser computes them, null for a
+ * paper without squares. This is what the site has to keep to for the audit to see them:
+ * - one element paints them: the `<figure data-blueprint>`, an element in it outside the component, or
+ *   its parent, with no transform;
+ * - the first two layers of its `background-image` are the lines across and down, each a `linear-gradient`
+ *   that starts with 1px of the line's color;
+ * - both layers have the same `background-size`, one square, and the same `background-position` in px,
+ *   a crossing, where a line across and a line down start.
+ * `left` and `top` are that crossing on the screen, `x` and `y` the same from the paper's own corner.
+ */
+export function squaresOf(figure) {
+  const inFigure = [...figure.querySelectorAll('*')].filter((el) => el instanceof HTMLElement && !el.closest('[data-blueprint-subject]'));
+  for (const paper of [figure, ...inFigure, figure.parentElement]) {
+    const style = getComputedStyle(paper);
+    const [across, down] = style.backgroundImage.match(/(?<!-)linear-gradient\((?:[^()]|\([^()]*\))*\)/g) ?? [];
+    const color = /^linear-gradient\((?:[\d.]+deg, |to \w+, )?(.+?) 1px, /.exec(across)?.[1];
+    const see = Number(/(?:\/ |^rgba\((?:[^,]+, ){3})([\d.]+)\)$/.exec(color)?.[1] ?? 1) > 0 && paper.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+    if (!down || !color || !see) continue;
+    const layers = [style.backgroundSize, style.backgroundPosition].map((all) => all.split(', '));
+    const [[width, height], [x, y]] = layers.map(([first]) => first.split(' ').map((n) => (n.endsWith('px') ? parseFloat(n) : NaN)));
+    const { left, top } = paper.getBoundingClientRect();
+    return {
+      size: width,
+      even: width === height && layers.every((all) => all.length === 1 || all[0] === all[1]),
+      x, y, left: left + paper.clientLeft + x, top: top + paper.clientTop + y, color,
+    };
+  }
+  return null;
+}
+
+/** An edge of the component lies on a line of the squares up to this far from the line's middle, in px of the screen */
+export const ON_LINE = 1.05;
+/** How far an edge is from the middle of the nearest line, for one that is `far` px from the start of any of them */
+export const offLine = (far, size) => Math.abs(far - 0.5 - Math.round((far - 0.5) / size) * size);
+
+/** The chroma of a color in OKLab, from its sRGB channels (0 to 255): 0 for a gray, 0.21 for the site's blue */
+export function chromaOf(rgb) {
+  const [r, g, b] = rgb.map((c) => c / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  const [l, m, s] = [[0.4122, 0.5363, 0.0514], [0.2119, 0.6807, 0.1074], [0.0883, 0.2817, 0.63]].map(([x, y, z]) => Math.cbrt((x * r + y * g + z * b) / (x + y + z)));
+  return Math.hypot(1.978 * l - 2.4286 * m + 0.4506 * s, 0.0259 * l + 0.7828 * m - 0.8087 * s);
+}
+/** The least chroma of the site's accent, in light and dark */
+export const ACCENT_CHROMA = 0.1;
+
+/**
  * Runs in the page: the zoom drawing now. `camera` is where the enlarged card sits in the drawing and
  * how large, so scrolling the page does not count as a move; `current` the stop buttons marked with
- * aria-current or aria-pressed.
+ * aria-current or aria-pressed; `squares` where the card's corner is from a crossing of its paper, and
+ * how many squares wide the card is.
  */
 function zoomState(stops) {
   const figure = document.querySelector('[data-blueprint=zoom]');
   const subject = figure.querySelector('[data-blueprint-subject]').getBoundingClientRect();
+  const card = figure.querySelector('[data-blueprint-subject] [class*="vane-"]').getBoundingClientRect();
   const box = figure.getBoundingClientRect();
+  const squares = window.__auditSquares(figure);
   const nameOf = (el) => (el.getAttribute('aria-label') ?? el.textContent).trim().replace(/\s+/g, ' ');
   const buttons = [...document.querySelectorAll('[data-blueprint-controls] button')];
   const on = (value) => value !== null && value !== 'false';
@@ -1137,7 +1249,17 @@ function zoomState(stops) {
     said: play ? `${play.getAttribute('aria-pressed')} ${[...document.querySelectorAll('[data-blueprint-controls] [role=status]')].map((el) => el.textContent.trim()).join(' ')}` : '',
     focus: nameOf(document.activeElement),
     frames: window.__auditFrames ?? 0,
+    squares: squares && { size: squares.size, far: [card.left - squares.left, card.top - squares.top], wide: card.width / squares.size },
   };
+}
+
+/** Runs in the page: the color of the focused control's outline, in sRGB, once it has faded in */
+function ringColor() {
+  for (const fade of document.activeElement.getAnimations()) fade.finish();
+  const canvas = document.createElement('canvas').getContext('2d');
+  canvas.fillStyle = getComputedStyle(document.activeElement).outlineColor;
+  canvas.fillRect(0, 0, 1, 1);
+  return [...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3);
 }
 
 /** Runs in the page before its scripts: counts the animation frames it asks for, and keeps zoomState at hand */
@@ -1146,6 +1268,7 @@ const WATCH_ZOOM = {
   const request = window.requestAnimationFrame.bind(window);
   window.__auditFrames = 0;
   window.requestAnimationFrame = (callback) => { window.__auditFrames++; return request(callback); };
+  window.__auditSquares = ${squaresOf};
   window.__auditZoom = ${zoomState};
 })();`,
 };
@@ -1153,9 +1276,9 @@ const WATCH_ZOOM = {
 /**
  * The landing's zoom drawing: it plays by itself while it is on the screen and only then, Pause stops
  * it (in the middle of a move at once, at the stop it was on its way to) and Play starts it again, a
- * stop button goes to its stop and ends the loop, the current stop is
- * marked, a pressed button keeps focus and shows its ring, and under reduced motion nothing moves by
- * itself and a stop is reached in one jump. Skips a page without the drawing (the landing must have
+ * stop button goes to its stop and ends the loop, with the squares of the paper moving and growing under the
+ * card, the current stop is marked, a pressed button keeps focus and shows its ring in the site's accent,
+ * and under reduced motion nothing moves by itself and a stop is reached in one jump. Skips a page without the drawing (the landing must have
  * one). It watches in real time, for about half a minute.
  * @param {{ move?: number, hold?: number }} [timing] how long the camera moves and holds, in ms
  */
@@ -1168,8 +1291,7 @@ export async function zoomDrawing(browser, base, path, { move = 1500, hold = 260
   const state = (page) => page.evaluate((stops) => window.__auditZoom(stops), ZOOM_STOPS);
   const button = (page, name) => page.locator('[data-blueprint-controls]').getByRole('button', typeof name === 'string' ? { name, exact: true } : { name });
   const show = (page) => page.evaluate(() => document.querySelector('[data-blueprint=zoom]').scrollIntoView({ block: 'center', behavior: 'instant' }));
-  const changes = (page, from, timeout) => page.waitForFunction(([stops, from]) => window.__auditZoom(stops).current !== from, [ZOOM_STOPS, from], { timeout, polling: 50 })
-    .then(() => true, () => false);
+  const changes = (page, from, ms) => within(page, ms, ([stops, from]) => window.__auditZoom(stops).current !== from, [ZOOM_STOPS, from]);
   /** What changed while nothing should: the stop, the camera, or a frame loop that runs on */
   const still = async (page, what) => {
     const before = await state(page);
@@ -1178,26 +1300,39 @@ export async function zoomDrawing(browser, base, path, { move = 1500, hold = 260
     if (after.current !== before.current || after.camera !== before.camera) say(`${what} it moves on, from "${before.current}" to "${after.current}"`);
     else if ((after.frames - before.frames) / (watch / 1000) > 10) say(`${what} its frame loop runs on (${after.frames - before.frames} frames in ${watch / 1000}s)`);
   };
-  /** Presses the focused button and follows the camera until it rests: the places it was seen at */
+  /**
+   * Presses the focused button and follows the camera until it rests: the places it was seen at, and the time from
+   * before the stop was marked until it was last seen to move
+   */
   const follow = async (page, stop) => {
     await button(page, stop).focus();
     // read before the key: a jump can be over before the watch below starts
-    const { camera } = await state(page);
-    const trail = page.evaluate(([stops, stop, limit, camera]) => new Promise((resolve) => {
+    const before = await page.evaluate((stops) => [window.__auditZoom(stops).camera, performance.now()], ZOOM_STOPS);
+    const trail = page.evaluate(([stops, stop, limit, [camera, read]]) => new Promise((resolve) => {
       const get = window.__auditZoom;
       const places = [camera];
+      const squares = [];
       const started = performance.now();
       let rest = 0;
+      // The limit counts looks, which come later on a slow machine, not the clock
+      let looks = 0;
+      let unmarked = read;
+      let took = 0;
       const timer = setInterval(() => {
         const now = get(stops);
+        squares.push(now.squares);
         rest = now.camera === places.at(-1) ? rest + 1 : 0;
-        if (!rest) places.push(now.camera);
+        if (!rest) {
+          places.push(now.camera);
+          took = performance.now() - unmarked;
+        }
+        if (now.current !== stop) unmarked = performance.now();
         const arrived = now.drawn && now.current === stop && rest >= 5 && performance.now() - started > 300;
-        if (!arrived && performance.now() - started < limit) return;
+        if (!arrived && ++looks * 40 < limit) return;
         clearInterval(timer);
-        resolve({ places, arrived, ...now });
+        resolve({ places, took, arrived, ...now, squares });
       }, 40);
-    }), [ZOOM_STOPS, stop, move + 3000, camera]);
+    }), [ZOOM_STOPS, stop, move + 3000, before]);
     await page.keyboard.press('Enter');
     return trail;
   };
@@ -1282,20 +1417,31 @@ export async function zoomDrawing(browser, base, path, { move = 1500, hold = 260
       await page.keyboard.press('Enter');
     }
 
-    // Each stop is a place of its own, and the camera travels there
+    // Each stop is a place of its own, and the camera travels there with the paper under the card
     const places = new Set();
+    const squares = [];
     for (const stop of ZOOM_STOPS) {
       const at = await follow(page, stop);
       if (halted.has(stop) && halted.get(stop) !== at.places.at(-1)) say(`after Pause in the middle of a move the camera is not at the stop "${stop}"`);
       if (at.current !== stop) say(`pressing "${stop}" marks ${at.current ? `"${at.current}"` : 'no stop'} as current`);
       else if (!at.arrived) say(`"${stop}" is not drawn after the camera moved there`);
-      if (at.places.length === 2) say(`"${stop}" is reached in one jump`);
+      // A slow machine may have no time to show the way, but the camera is not there sooner than its move takes
+      if (at.places.length === 2 && at.took < move) say(`"${stop}" is reached in one jump`);
       if (at.playing) say(`pressing "${stop}" does not stop the loop`);
       if (at.focus !== stop) say(`"${stop}" does not keep focus when it is pressed`);
       places.add(at.places.at(-1));
+      squares.push(...at.squares);
+    }
+    if (squares.includes(null)) say('its paper has no squares');
+    else {
+      const off = Math.max(...squares.flatMap(({ size, far }) => far.map((n) => offLine(n, size))));
+      const wide = squares.map((now) => now.wide);
+      if (!(off <= ON_LINE)) say(`on the way from stop to stop the card's corner is up to ${Math.round(off)}px from a crossing of the squares`);
+      if (!(Math.max(...wide) - Math.min(...wide) < 0.1)) say(`on the way from stop to stop the squares do not grow with the card: it is ${Math.round(Math.min(...wide))} to ${Math.round(Math.max(...wide))} of them wide`);
     }
     if (places.size !== ZOOM_STOPS.length) say(`its ${ZOOM_STOPS.length} stops show only ${places.size} different views`);
     if (!(await ringShows(page, scratch, 1280, 800))) say(`"${ZOOM_STOPS.at(-1)}" shows no focus indicator`);
+    else if (chromaOf(await page.evaluate(ringColor)) < ACCENT_CHROMA) say(`the focus ring of "${ZOOM_STOPS.at(-1)}" is not in the site's accent color`);
     await still(page, 'after a stop was chosen');
     await page.context().close();
   };
@@ -1332,8 +1478,9 @@ export async function zoomDrawing(browser, base, path, { move = 1500, hold = 260
 }
 
 /** A check that has not finished by then is reported and its pages are closed: one wait that never
- *  ends (a frame that never comes on a busy machine) must not hold the audit, and the CI job, open. */
-export const CHECK_TIMEOUT = 120_000;
+ *  ends (a frame that never comes on a busy machine) must not hold the audit, and the CI job, open.
+ *  The longest checks take half a minute, and more than two on a machine 12 times as slow. */
+export const CHECK_TIMEOUT = 300_000;
 
 /**
  * Runs one check and returns its issues. A check that throws, or runs past `timeout`, comes back
@@ -1387,7 +1534,7 @@ export async function auditInteractions(browser, base, path) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { chromium } = await import('playwright');
   const { values: args } = parseArgs({ options: { base: { type: 'string', default: 'http://localhost:3000' }, only: { type: 'string' } } });
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+  const browser = await chromium.launch(browserWith('exact'));
   let failed = 0;
   for (const path of args.only ? args.only.split(',') : INTERACTION_PAGES) {
     const issues = await auditInteractions(browser, args.base.replace(/\/$/, ''), path);
