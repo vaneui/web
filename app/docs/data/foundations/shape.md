@@ -160,8 +160,8 @@ When one surface sits inside another, the inner corner should be tighter than th
     </Row>
   </Col>
   <Col>
-    <Card sm>
-      <Alert lg polite>
+    <Card xs>
+      <Alert xl polite>
         <Text>Your export is ready.</Text>
       </Alert>
     </Card>

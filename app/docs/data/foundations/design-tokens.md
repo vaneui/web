@@ -430,15 +430,15 @@ A layout component that paints a surface, such as `<Section primary filled>`, st
 
 The radius of a `rounded` corner at the default scale. A `squircle` draws 2.4 times this value where the browser supports `corner-shape`.
 
-| Size | Surfaces | `Button` and fields | `Tooltip` |
-|------|----------|---------------------|-----------|
-| `xs` | 8px | 6px | 5px |
-| `sm` | 10px | 8px | 6px |
-| `md` | 12px | 9px | 8px |
-| `lg` | 14px | 10px | 9px |
-| `xl` | 16px | 12px | 11px |
+| Size | Surfaces | `Alert` | `Button` and fields | `Tooltip` |
+|------|----------|---------|---------------------|-----------|
+| `xs` | 8px | 6px | 6px | 5px |
+| `sm` | 10px | 7px | 8px | 6px |
+| `md` | 12px | 8px | 9px | 8px |
+| `lg` | 14px | 10px | 10px | 9px |
+| `xl` | 16px | 12px | 12px | 11px |
 
-Surfaces are `Card`, `Modal`, `Popup` (the Menu dropdown too), `Alert`, `Accordion`, `Img` and the open `Select` list. A control's radius follows its height: a quarter of it on `Button`, `IconButton`, fields, `NavLink` and `MenuItem`.
+Surfaces are `Card`, `Modal`, `Popup` (the Menu dropdown too), `Accordion`, `Img` and the open `Select` list. A control's radius follows its height: a quarter of it on `Button`, `IconButton`, fields, `NavLink` and `MenuItem`.
 
 Nested parts that VaneUI builds get a concentric radius:
 

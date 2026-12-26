@@ -198,7 +198,7 @@ Every corner radius in VaneUI is multiplied by `--br-scale`: the controls (Butto
 }
 ```
 
-At the default scale, surfaces run 8, 10, 12, 14 and 16px from `xs` to `xl`, so a `md` Card has about 1.5 times the corners of the `sm` Button inside it. `--br-base` still moves the surfaces alone. `--br-scale` and these surface corners need `@vaneui/ui` 1.8.0 or later; earlier releases had 12 to 28px surfaces. `Popup`, the Menu dropdown and `Alert` share the curve from 1.16.0.
+At the default scale, surfaces run 8, 10, 12, 14 and 16px from `xs` to `xl`, so a `md` Card has about 1.5 times the corners of the `sm` Button inside it. `--br-base` still moves the surfaces alone. `--br-scale` and these surface corners need `@vaneui/ui` 1.8.0 or later; earlier releases had 12 to 28px surfaces. `Popup` and the Menu dropdown share the curve from 1.16.0. An `Alert` has tighter corners, 6, 7, 8, 10 and 12px.
 
 ### Font size unit scale
 These variables define the font size multipliers for each size. At Tailwind's default `--spacing: 0.25rem`, `--fs-base` = 0.125rem:
