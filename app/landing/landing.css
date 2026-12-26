@@ -2,9 +2,10 @@
 
 /* ---------- tokens ---------- */
 
-/* Light: the page, and any light island inside a dark page */
+/* Light: the page, and any light island inside a dark page. On paper a dark island too, where the rules for
+   dark below do not hold: the library prints every page light, and light letters are lost on white */
 .landing,
-.landing [data-theme="light"] {
+.landing [data-theme] {
   /* ink */
   --color-text-primary: oklch(13% 0.028 261.692);              /* gray-950 */
   --color-bg-filled-primary: oklch(13% 0.028 261.692);         /* gray-950 */
@@ -25,31 +26,35 @@
 }
 
 /* Dark: the page in dark mode, and any dark island inside the light page */
-[data-theme="dark"] .landing,
-.landing [data-theme="dark"] {
-  --color-text-primary: oklch(98.5% 0.002 247.839);            /* gray-50 */
-  --color-bg-filled-primary: oklch(96.7% 0.003 264.542);       /* gray-100 */
-  --color-bg-filled-hover-primary: oklch(92.8% 0.006 264.531); /* gray-200 */
-  --color-bg-filled-active-primary: oklch(87.2% 0.01 258.338); /* gray-300 */
+@media screen {
+  [data-theme="dark"] .landing,
+  .landing [data-theme="dark"] {
+    --color-text-primary: oklch(98.5% 0.002 247.839);            /* gray-50 */
+    --color-bg-filled-primary: oklch(96.7% 0.003 264.542);       /* gray-100 */
+    --color-bg-filled-hover-primary: oklch(92.8% 0.006 264.531); /* gray-200 */
+    --color-bg-filled-active-primary: oklch(87.2% 0.01 258.338); /* gray-300 */
 
-  --color-text-accent: oklch(70.7% 0.165 254.624);             /* blue-400 */
-  --color-bg-accent: oklch(28.2% 0.091 267.935);               /* blue-950 */
-  --color-bg-hover-accent: oklch(37.9% 0.146 265.522);         /* blue-900 */
-  --color-bg-active-accent: oklch(28.2% 0.091 267.935);        /* blue-950, press-dim bounce */
-  --color-border-accent: oklch(48.8% 0.243 264.376);           /* blue-700 */
-  --color-bg-filled-accent: oklch(54.6% 0.245 262.881);        /* blue-600 */
-  --color-bg-filled-hover-accent: oklch(48.8% 0.243 264.376);  /* blue-700 */
-  --color-bg-filled-active-accent: oklch(42.4% 0.199 265.638); /* blue-800 */
-  --color-text-filled-accent: oklch(100% 0 0);                 /* white */
-  --color-focus-accent: oklch(70.7% 0.165 254.624);            /* blue-400 */
+    --color-text-accent: oklch(70.7% 0.165 254.624);             /* blue-400 */
+    --color-bg-accent: oklch(28.2% 0.091 267.935);               /* blue-950 */
+    --color-bg-hover-accent: oklch(37.9% 0.146 265.522);         /* blue-900 */
+    --color-bg-active-accent: oklch(28.2% 0.091 267.935);        /* blue-950, press-dim bounce */
+    --color-border-accent: oklch(48.8% 0.243 264.376);           /* blue-700 */
+    --color-bg-filled-accent: oklch(54.6% 0.245 262.881);        /* blue-600 */
+    --color-bg-filled-hover-accent: oklch(48.8% 0.243 264.376);  /* blue-700 */
+    --color-bg-filled-active-accent: oklch(42.4% 0.199 265.638); /* blue-800 */
+    --color-text-filled-accent: oklch(100% 0 0);                 /* white */
+    --color-focus-accent: oklch(70.7% 0.165 254.624);            /* blue-400 */
+  }
 }
 
 /* Docs and playground: same frame drawing, VaneUI tokens untouched so examples show real defaults */
 .lp-site {
   --lp-mark: oklch(54.6% 0.245 262.881);                       /* blue-600 */
 }
-[data-theme="dark"] .lp-site {
-  --lp-mark: oklch(70.7% 0.165 254.624);                       /* blue-400 */
+@media screen {
+  [data-theme="dark"] .lp-site {
+    --lp-mark: oklch(70.7% 0.165 254.624);                     /* blue-400 */
+  }
 }
 /* Docs chrome (header, nav, search) marks the current item in the site accent */
 .lp-chrome {
@@ -153,64 +158,29 @@
   mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 20%, transparent 90%);
 }
 
-/* ---------- hero: selection box and redlines ---------- */
+/* ---------- hero: Fig. 01, the live card on blueprint paper (.bp-live) ---------- */
 
-.lp-card-shadow {
-  border-radius: 16px;
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / .04),
-    0 12px 24px -8px rgb(0 0 0 / .10),
-    0 32px 64px -24px rgb(0 0 0 / .18);
+/* A whole number of squares on each side of its middle, on a narrow phone fewer, so it stays on the paper */
+.lp-figcard { width: 36rem; }
+@media (width < 48rem) {
+  .lp-figcard {
+    width: min(20rem, 100%);
+    width: min(20rem, round(down, 100% + 1rem, 2rem));
+  }
 }
-[data-theme="dark"] .lp-card-shadow { box-shadow: 0 32px 64px -24px rgb(0 0 0 / .7); }
+.bp-live .lp-figcard > * { border-color: var(--bp-line); }
+@media print { .lp-figcard { break-inside: avoid; } }
 
-.lp-select {
-  position: absolute;
-  inset: -1px;
-  border: 1px solid var(--lp-mark);
-  pointer-events: none;
-  z-index: 2;
-}
-.lp-handle {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  background: var(--color-bg-primary);
-  border: 1px solid var(--lp-mark);
-}
-.lp-handle--tl { top: -4px; left: -4px; }
-.lp-handle--tr { top: -4px; right: -4px; }
-.lp-handle--bl { bottom: -4px; left: -4px; }
-.lp-handle--br { bottom: -4px; right: -4px; }
-
-.lp-anno svg { position: absolute; inset: 0; overflow: visible; }
-
-.lp-lead {
-  fill: none;
-  stroke: var(--lp-mark);
-  stroke-width: 1;
-  stroke-dasharray: 1;
-  --lp-dash: 1;
-  animation: lp-draw .55s cubic-bezier(.45,0,.2,1) both;
-  animation-delay: var(--d, 0ms);
-}
-.lp-lead-dot {
-  fill: var(--color-bg-primary);
-  stroke: var(--lp-mark);
-  stroke-width: 1;
+/* The lines are drawn one after the other, each `--d` after the page came */
+.bp-live .bp-lines path { animation: lp-draw .55s cubic-bezier(.45,0,.2,1) var(--d) backwards; }
+.bp-live .bp-lines circle {
   transform-box: fill-box;
   transform-origin: center;
-  animation: lp-pop .3s cubic-bezier(.2,.7,.2,1) both;
-  animation-delay: var(--d, 0ms);
+  animation: lp-pop .3s cubic-bezier(.2,.7,.2,1) var(--d) backwards;
 }
-.lp-lead-label {
-  animation: lp-fade .4s ease both;
-  animation-delay: var(--d, 0ms);
-}
-.lp-anno[data-drawn="true"] :is(.lp-lead, .lp-lead-dot, .lp-lead-label) { animation: none; }
-
-@keyframes lp-pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
-@keyframes lp-fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.bp-live .bp-label { animation: bp-show .4s ease var(--d) backwards; }
+@keyframes lp-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes lp-pop { from { opacity: 0; transform: scale(0); } }
 
 /* The hero sample fits its panel on desktop; on narrow screens it still scrolls, without a bar */
 .lp-code * { scrollbar-width: none; }
@@ -235,6 +205,7 @@
 @keyframes lp-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .lp-swap { animation: lp-fade .35s ease both; }
+@keyframes lp-fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 
 /* Divider position in the dark split; registered so keyboard steps, focus and the hint glide */
 @property --lp-split { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
@@ -310,8 +281,8 @@ html:has(header.lp-chrome) { scroll-padding-top: 5.5rem; }
 [data-reveal="in"] { opacity: 1; transform: none; }
 /* A block that keyboard focus reaches shows at once: the focused control is never see-through */
 [data-reveal]:focus-within { opacity: 1; transform: none; transition: none; }
-
-@keyframes lp-draw { from { stroke-dashoffset: var(--lp-dash, 400); } to { stroke-dashoffset: 0; } }
+/* Nobody scrolls on paper: every block shows */
+@media print { [data-reveal] { opacity: 1; transform: none; transition: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { transition: none !important; opacity: 1 !important; transform: none !important; }
