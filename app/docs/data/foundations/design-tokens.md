@@ -140,7 +140,7 @@ The ratios here are WCAG 2 ratios, the measure WCAG 2.2 uses.
 - **Value text** (a field's value, labels, body text) reaches 4.5:1 in every appearance and variant at rest, under the pointer and when pressed, on the light page, the dark page and a dark Card. The same holds for any seed.
 - **Placeholders** are lighter than the value on purpose, and some fall under 4.5:1. The [Input](/docs/form-components/input#variants) page has the details. Give every field a visible label with `Field` or `Label`.
 - **Edges and focus rings** reach 3:1: the edges of `Checkbox`, `Radio` and `Switch`, the line of an outline field, and the focus ring against the page. A `ghost` field paints no edge, so use it for inline editing only.
-- **`prefers-contrast: more`** darkens secondary and tertiary text and strengthens borders and the track of a `Switch` that is off.
+- **`prefers-contrast: more`** makes secondary and tertiary text a step stronger (darker in light mode, lighter in dark mode) and strengthens borders and the track of a `Switch` that is off.
 
 Check your own pairings with the [contrast checker](/tools/contrast-checker). The [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) guide has the thresholds and the formula.
 
@@ -389,7 +389,7 @@ A layout component that paints a surface, such as `<Section primary filled>`, st
 radius-scale
 ```
 
-A `Tooltip` has its own radius: 5px, 6px, 8px, 9px and 11px from `xs` to `xl`.
+A `Tooltip` has its own radius: 5, 6, 8, 9 and 11px from `xs` to `xl`.
 
 Surfaces are `Card`, `Modal`, `Popup` (the Menu dropdown too), `Alert`, `Accordion`, `Img` and the open `Select` list. A control's radius follows its height: a quarter of it on `Button`, `IconButton`, fields, `NavLink` and `MenuItem`.
 
@@ -553,7 +553,7 @@ How VaneUI components move, the tokens that time them and the code for your own 
 motion-tokens
 ```
 
-The components read `--transition-duration` and `--transition-timing`: every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height and chevron, the `SegmentedControl` slide and the `glide` slide (at twice the duration). The library uses this one duration and curve for what opens and what closes. The `Spinner`, the skeleton pulse and an indeterminate `Progress` loop with their own timing.
+The components read `--transition-duration` and `--transition-timing`: every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height and chevron, the `SegmentedControl` slide and the `glide` slide (with no link hovered, focused or current, the pill takes twice the duration and holds its place while it fades). The library uses this one duration and curve for what opens and what closes. The `Spinner`, the skeleton pulse and an indeterminate `Progress` loop with their own timing.
 
 The other four tokens are for your own animation, and no component reads them. Both stylesheets declare all six on the root.
 

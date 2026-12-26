@@ -66,7 +66,7 @@ A chart with a single series uses an appearance, `accent` by default. Set anothe
 </Grid2>
 ```
 
-## Group the small categories as Other
+## Group the small categories as "Other"
 
 Series and parts take the palette in order. After the eighth the colors repeat, and a reader struggles to match even eight to a legend. Keep the largest ones and add the rest up as "Other".
 
@@ -87,7 +87,7 @@ Series and parts take the palette in order. After the eighth the colors repeat, 
     </Card>
     <Row itemsStart>
       <Badge success>Do</Badge>
-      <Text sm>Show a few parts and one Other.</Text>
+      <Text sm>Show a few parts and one &quot;Other&quot;.</Text>
     </Row>
   </Col>
   <Col>
