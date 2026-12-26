@@ -55,7 +55,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'for-designers',
         name: 'For Designers',
-        seoTitle: 'Design for VaneUI: Props, Tokens and Handoff | VaneUI',
+        seoTitle: 'VaneUI for Designers: Tokens, Props and Design Handoff',
         description: 'Design for VaneUI without code: size, appearance, variant and shape names, design tokens in DTCG format, tools for color and a handoff review checklist.',
         mdPath: 'for-designers.md',
       },
@@ -99,20 +99,20 @@ export const docsSectionsMeta: DocSectionMeta[] = [
   {
     name: 'Foundations',
     slug: 'foundations',
-    description: 'The design rules behind VaneUI components: principles, color, typography, spacing, shape, elevation, motion, accessibility and UI text.',
+    description: 'The design rules behind VaneUI components: principles, color, typography, spacing, shape, icons, elevation, motion, accessibility, UI text and design tokens.',
     pages: [
       {
         slug: 'principles',
         name: 'Design Principles',
-        seoTitle: 'Design Principles for React Interfaces | VaneUI',
-        description: 'Seven rules VaneUI components follow and your screens should too: one focal point, hierarchy by weight, color for meaning, size props and flat surfaces.',
+        seoTitle: 'UI Design Principles for React Apps | VaneUI',
+        description: 'Seven UI design principles VaneUI follows and your screens should too: one focal point, hierarchy by weight, color for meaning, size props and flat surfaces.',
         mdPath: 'principles.md',
       },
       {
         slug: 'color',
         name: 'Color',
-        seoTitle: 'Color System: Grays, Accent and Status Colors | VaneUI',
-        description: 'How to use color in VaneUI: what each appearance means, outline, filled and ghost, status with a word, one accent, dark mode and brand colors.',
+        seoTitle: 'UI Color System: Status, Accent and Brand Colors | VaneUI',
+        description: 'Color in VaneUI: what each of the eight appearances means, outline, filled and ghost variants, status with a word, one accent, dark mode and brand colors.',
         mdPath: 'color.md',
       },
       {
@@ -125,8 +125,8 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'typography',
         name: 'Typography',
-        seoTitle: 'Type Scale and Font Weights for React UI | VaneUI',
-        description: 'The VaneUI type scale on real text: hierarchy by weight and color, secondary text, heading order, the panel scale in cards, line length and numbers in columns.',
+        seoTitle: 'UI Typography: Type Scale, Weights and Hierarchy | VaneUI',
+        description: 'Typography in VaneUI: the type scale, hierarchy by weight and color, secondary text, heading order, panel scale in cards, line length and numbers in columns.',
         mdPath: 'typography.md',
       },
       {
@@ -146,7 +146,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'icons',
         name: 'Icons',
-        seoTitle: 'Icons in React UI: Sizes, Color and Labels | VaneUI',
+        seoTitle: 'SVG Icons in React UI: Sizes, Color and Labels | VaneUI',
         description: 'Use any SVG icon set with VaneUI: icon sizes in controls and the Icon component, text color, one stroke style, accessible names and right-to-left arrows.',
         mdPath: 'icons.md',
       },
@@ -154,27 +154,27 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         slug: 'elevation',
         name: 'Elevation',
         seoTitle: 'Box Shadow, Elevation and Z-Index in React UI | VaneUI',
-        description: 'How VaneUI shows depth: four layers from page to dialog, flat content in the page, box shadow only for what floats and lighter surfaces in dark mode.',
+        description: 'Elevation in VaneUI: four layers from page to dialog, flat content in the page, box shadows only for what floats and lighter surfaces in dark mode.',
         mdPath: 'elevation.md',
       },
       {
         slug: 'motion',
         name: 'Motion',
         seoTitle: 'Reduced Motion and Transitions in React UI | VaneUI',
-        description: 'How VaneUI components move: one 200ms ease-out transition, what animates and why, reduced motion, and the rules for adding your own animation.',
+        description: 'Motion in VaneUI: one 200ms ease-out transition, what animates and why, reduced motion, scroll effects and the rules for adding your own animation.',
         mdPath: 'motion.md',
       },
       {
         slug: 'accessibility',
         name: 'Accessibility',
-        seoTitle: 'Accessibility Checklist for React UI | VaneUI',
+        seoTitle: 'Accessibility Checklist for React UI: WCAG 2.2 AA | VaneUI',
         description: 'Accessibility in VaneUI: what components handle (focus, contrast, keyboard, reduced motion) and the checklist of names and labels each screen still needs.',
         mdPath: 'accessibility.md',
       },
       {
         slug: 'writing-ui-text',
         name: 'Writing UI Text',
-        seoTitle: 'UX Writing for UI Text: Buttons, Labels, Errors | VaneUI',
+        seoTitle: 'UX Writing for Buttons, Labels and Error Messages | VaneUI',
         description: 'UX writing rules for interface text built with VaneUI: sentence case, verbs on buttons, labels and help text, error messages, empty states and links.',
         mdPath: 'writing-ui-text.md',
       },
@@ -182,7 +182,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         slug: 'design-tokens',
         name: 'Design Tokens',
         seoTitle: 'Design Tokens and CSS Variables for React UI | VaneUI',
-        description: 'The VaneUI design tokens in code: the CSS variables behind color, type, spacing, shape, elevation and motion, and how to change them.',
+        description: 'The VaneUI design tokens in code: CSS variables for color, type, spacing, shape, elevation and motion, how to read them in your own CSS and how to change them.',
         mdPath: 'design-tokens.md',
       },
       {
@@ -654,7 +654,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         slug: 'roadmap',
         name: 'Roadmap',
         seoTitle: '@vaneui/ui Roadmap: Planned React Components | VaneUI',
-        description: 'What is planned for @vaneui/ui: Tabs, Drawer, Toast, Pagination, Combobox, Date picker and more, what shipped recently and how to ask for a component.',
+        description: 'The @vaneui/ui roadmap: planned Tabs, Drawer, Toast, Pagination, Combobox and Date picker components, what shipped recently and how to request a component.',
         mdPath: 'roadmap.md',
       },
       {

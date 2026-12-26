@@ -1,4 +1,4 @@
-The words on a screen are part of the components: they tell people what a click does, what a field wants and how to recover from a mistake. VaneUI leaves almost all of them to you. This page helps you write them so they read well on screen and aloud.
+The words on a screen are part of the components: they tell people what a click does, what a field wants and how to recover from a mistake. VaneUI leaves almost all of them to you. This page helps you write UI text that reads well on screen and aloud.
 
 ## The words on one screen
 

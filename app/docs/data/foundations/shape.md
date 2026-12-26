@@ -1,4 +1,4 @@
-Shape is how round a component's corners are. VaneUI gives each component a fitting shape by default, so this page helps you decide when to leave it alone and when to change it.
+Shape is how round a component's corners are: its border radius. VaneUI gives each component a fitting shape by default, so this page helps you decide when to leave it alone and when to change it.
 
 ## The four shapes
 

@@ -1,4 +1,4 @@
-This page lists what is planned for `@vaneui/ui`, in rough order and with no dates. Plans change. The [Changelog](/docs/reference/changelog) is the record of what shipped.
+The `@vaneui/ui` roadmap lists what is planned, in rough order and with no dates. Plans change. The [Changelog](/docs/reference/changelog) is the record of what shipped.
 
 ## Planned components
 

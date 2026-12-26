@@ -1,4 +1,4 @@
-VaneUI has one type scale: three heading components and `Text`, each in five sizes. This page shows the scale and how to build a clear hierarchy with it on an app screen.
+VaneUI typography rests on one type scale: three heading components and `Text`, each in five sizes. This page shows the scale and how to build a clear hierarchy with it on an app screen.
 
 ## The type scale on real titles and text
 
