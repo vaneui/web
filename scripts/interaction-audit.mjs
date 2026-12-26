@@ -1751,7 +1751,8 @@ export async function auditInteractions(browser, base, path) {
   return [...new Set(issues)];
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+/** The pass on its own (Usage at the top) */
+async function runAlone() {
   const { chromium } = await import('playwright');
   const { values: args } = parseArgs({ options: { base: { type: 'string', default: 'http://localhost:3000' }, only: { type: 'string' } } });
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
@@ -1764,4 +1765,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   await browser.close();
   process.exitCode = failed ? 1 : 0;
+}
+
+// Not awaited, as in audit-site.mjs: the all-tokens check imports audit-site.mjs, which imports this
+// module, and that import waits until this module's top level has run
+if (import.meta.url === `file://${process.argv[1]}`) {
+  runAlone().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
 }

@@ -2220,4 +2220,12 @@ async function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+// Not awaited: the interaction pass imports this module again (the all-tokens check reads its token
+// helpers), and an import waits until the module's top level has run, so an awaited main() made the
+// check wait for the audit, which waited for the check. A failure still ends the run with its error.
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}
