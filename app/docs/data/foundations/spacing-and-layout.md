@@ -273,4 +273,4 @@ For the page itself, `Container` centers content at a maximum width and adds no 
 
 ## Spacing and layout tokens and code
 
-The [spacing and layout section of Design Tokens](/docs/foundations/design-tokens#spacing-and-layout) lists each step, the breakpoints and how to change the scale. To change defaults or single components, see [CSS variables](/docs/customization/css-variables) and [theme defaults](/docs/customization/theme-defaults).
+The [spacing and layout section of Design Tokens](/docs/foundations/design-tokens#spacing-and-layout) shows each step, the control heights and the breakpoints, and how to change the scale. [All Tokens](/docs/foundations/all-tokens) lists every value by name. To change defaults or single components, see [CSS variables](/docs/customization/css-variables) and [theme defaults](/docs/customization/theme-defaults).

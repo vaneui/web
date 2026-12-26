@@ -228,4 +228,4 @@ You can make every component sharper or rounder with one setting, without adding
 
 ## Shape tokens and code
 
-The [Shape section of Design Tokens](/docs/foundations/design-tokens#shape) lists each component's default shape and the radius at each size, with the code to change them. See also [CSS variables](/docs/customization/css-variables#corner-radius-for-the-whole-library) and [theming with ThemeProvider](/docs/customization/using-theme-provider).
+The [Shape section of Design Tokens](/docs/foundations/design-tokens#shape) lists each component's default shape and the radius at each size, with the code to change them. [All Tokens](/docs/foundations/all-tokens) lists every radius token by name. See also [CSS variables](/docs/customization/css-variables#corner-radius-for-the-whole-library) and [theming with ThemeProvider](/docs/customization/using-theme-provider).

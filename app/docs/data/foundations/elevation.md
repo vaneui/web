@@ -243,4 +243,4 @@ Check that the header never covers the control that has keyboard focus. See [Acc
 
 ## Elevation tokens and code
 
-The [Elevation section of Design Tokens](/docs/foundations/design-tokens#elevation) has the shadow and surface tokens, the sticky header code and how to keep your own floating UI above a dialog. See also [CSS variables](/docs/customization/css-variables) and [dark mode](/docs/customization/dark-mode).
+The [Elevation section of Design Tokens](/docs/foundations/design-tokens#elevation) has the shadow and surface tokens, the sticky header code and how to keep your own floating UI above a dialog. [All Tokens](/docs/foundations/all-tokens) lists every shadow and z-index value by name. See also [CSS variables](/docs/customization/css-variables) and [dark mode](/docs/customization/dark-mode).

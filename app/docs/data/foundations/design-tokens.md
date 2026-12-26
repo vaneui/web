@@ -1,3 +1,5 @@
+To search every token and copy its name, see [All Tokens](/docs/foundations/all-tokens). The same data is in `@vaneui/ui/tokens.json`.
+
 Every foundation in VaneUI rests on CSS variables, called tokens, that the components read. This page is the code reference for them: what each token sets, how to read it from your own elements and how to change it. For how to use each foundation on a screen, start with its own page: [Color](/docs/foundations/color), [Typography](/docs/foundations/typography), [Spacing and Layout](/docs/foundations/spacing-and-layout), [Shape](/docs/foundations/shape), [Elevation](/docs/foundations/elevation) and [Motion](/docs/foundations/motion).
 
 To set tokens for a whole app or one part of it, see [CSS variables](/docs/customization/css-variables), [Dark mode](/docs/customization/dark-mode) and [Using ThemeProvider](/docs/customization/using-theme-provider).
@@ -176,12 +178,7 @@ type-specimen
 
 ### Control text and height
 
-| Control size | `xs` | `sm` (default) | `md` | `lg` | `xl` |
-|--------------|------|----------------|------|------|------|
-| Text | 12px | 14px | 14px | 14px | 16px |
-| Height | 24px | 32px | 36px | 40px | 48px |
-
-This covers `Button`, `IconButton`, `Input`, `Textarea` and `Select`. A `Textarea` is taller than the height shown, because it starts at three lines.
+[Control heights](#control-heights) shows the height and text size of each control size. They cover `Button`, `IconButton`, `Input`, `Textarea` and `Select`. A `Textarea` is taller than that height, because it starts at three lines.
 
 ### Panel scale
 
@@ -276,34 +273,11 @@ See [CSS variables](/docs/customization/css-variables), [theme defaults](/docs/c
 
 ### Steps by size
 
-Desktop values.
+Padded surfaces step down on tablets and phones without a prop.
 
-| What | `xs` | `sm` | `md` | `lg` | `xl` |
-|------|------|------|------|------|------|
-| Gap in `Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6` | 8px | 12px | 16px | 24px | 32px |
-| Padding of `Card` and `Modal` | 12px | 16px | 24px | 32px | 40px |
-| Padding of `Popup` and `Alert` | 8px | 12px | 16px | 20px | 24px |
-| Padding of `Stack` | 8px | 12px | 16px | 24px | 32px |
-| Padding of `Section` | 24px | 36px | 48px | 72px | 96px |
-| Gap in `Section` | 16px | 24px | 32px | 48px | 64px |
-| Icon to label gap in a `Button` | 4px | 6px | 6px | 8px | 8px |
-
-The parts of a `Card` or `Modal` pad on the `Card` curve, and an `Accordion` row takes the same inline padding.
-
-### Padding on smaller screens
-
-Padded surfaces step down without a prop.
-
-| Padding | `xs` | `sm` | `md` | `lg` | `xl` |
-|---------|------|------|------|------|------|
-| `Card` and `Modal`, below 1024px | 12px | 16px | 20px | 24px | 32px |
-| `Card` and `Modal`, below 768px | 8px | 12px | 16px | 20px | 24px |
-| `Stack`, below 1024px | 8px | 10px | 12px | 16px | 24px |
-| `Stack`, below 768px | 4px | 8px | 8px | 12px | 16px |
-| `Section`, below 1024px (block) | 12px | 18px | 24px | 36px | 48px |
-| `Section`, below 768px (block) | 8px | 12px | 16px | 24px | 32px |
-
-At `lg` and `xl`, the side padding of a `Section` stops at 32px below 1024px and 16px below 768px.
+```reference
+spacing-scale
+```
 
 ### Gaps inside a panel
 
@@ -325,21 +299,19 @@ With `CardHeader`, `CardBody` or `CardFooter` as a direct child, the parts carry
 
 ### Control heights
 
-| Control size | `xs` | `sm` (default) | `md` | `lg` | `xl` |
-|--------------|------|----------------|------|------|------|
-| Height | 24px | 32px | 36px | 40px | 48px |
+```reference
+control-heights
+```
 
-This covers `Button`, `IconButton`, `Input`, `Select`, `NavLink`, `MenuItem` and `Avatar`. WCAG 2.2 success criterion 2.5.8 sets a minimum target of 24 by 24px.
+These heights cover `Button`, `IconButton`, `Input`, `Select`, `NavLink`, `MenuItem` and `Avatar`. WCAG 2.2 success criterion 2.5.8 sets a minimum target of 24 by 24px.
 
 ### Breakpoints
 
 Props apply below a width. The boundary pixel belongs to the larger tier, so at exactly 768px the mobile props are off.
 
-| Breakpoint | Applies below | Props |
-|------------|---------------|-------|
-| `mobile` | 768px | `mobileStack`, `mobileHide`, `mobileShow`, `mobileWFull` |
-| `tablet` | 1024px | `tabletStack`, `tabletHide`, `tabletShow`, `tabletWFull` |
-| `desktop` | 1280px | `laptopStack`, `laptopHide`, `laptopShow`, `laptopWFull` |
+```reference
+breakpoints
+```
 
 The `laptop*` props are named after the widest screen they reach, the `desktop` breakpoint after the screens that start there. `*Stack` turns a `Row` into a column, `*Hide` hides below the width, `*Show` shows only below it and `*WFull` makes a component full width below it. In your own Tailwind build, import `@vaneui/ui/tokens`, or these props emit no CSS.
 
@@ -413,15 +385,11 @@ A layout component that paints a surface, such as `<Section primary filled>`, st
 
 ### Radius by size
 
-The radius of a `rounded` corner at the default scale. A `squircle` draws 2.4 times this value where the browser supports `corner-shape`.
+```reference
+radius-scale
+```
 
-| Size | Surfaces | `Button` and fields | `Tooltip` |
-|------|----------|---------------------|-----------|
-| `xs` | 8px | 6px | 5px |
-| `sm` | 10px | 8px | 6px |
-| `md` | 12px | 9px | 8px |
-| `lg` | 14px | 10px | 9px |
-| `xl` | 16px | 12px | 11px |
+A `Tooltip` has its own radius: 5px, 6px, 8px, 9px and 11px from `xs` to `xl`.
 
 Surfaces are `Card`, `Modal`, `Popup` (the Menu dropdown too), `Alert`, `Accordion`, `Img` and the open `Select` list. A control's radius follows its height: a quarter of it on `Button`, `IconButton`, fields, `NavLink` and `MenuItem`.
 
@@ -490,20 +458,18 @@ A `Tooltip` is filled with ink instead of a raised surface. The selected segment
 | `--shadow-color` | `0 0 0` | `0 0 0` | Every shadow, as RGB channels |
 | `--shadow-alpha` | `0.1` | `0.4` | Main shadow layer |
 | `--shadow-alpha-soft` | `0.06` | `0.25` | Soft second layer |
-| `--shadow-ui-xs` to `--shadow-ui-xl` | 1 to 4px offset | deeper alphas | Controls such as `Button`, `Badge`, `Input` |
-| `--shadow-layout-xs` to `--shadow-layout-xl` | 2 to 16px offset | deeper alphas | Surfaces such as `Card`, `Modal`, `Popup` |
+
+The `--shadow-ui-*` steps (controls) and `--shadow-layout-*` steps (surfaces) are drawn in the next section.
 
 The strength of a shadow follows the component's size, not its layer: `<Card lg shadow>` casts a deeper shadow than an `md` `Modal`. `shadowXs` to `shadowXl` fix the step at any size.
 
 ### Elevation tokens for your own elements
 
-| Token | Same shadow as |
-|-------|----------------|
-| `--shadow-raised` | `<Card shadow>` |
-| `--shadow-overlay` | `Popup` and the Menu dropdown |
-| `--shadow-dialog` | `Modal` |
+```reference
+shadow-scale
+```
 
-In a Tailwind v4 build they are utilities too (`shadow-raised`). No component reads them, so setting one restyles nothing of VaneUI's.
+In a Tailwind v4 build the `raised`, `overlay` and `dialog` tokens are utilities too (`shadow-raised`). No component reads them, so setting one restyles nothing of VaneUI's.
 
 ### Sticky header
 
@@ -527,11 +493,9 @@ An open `Modal`, `Overlay` or `Popup` is shown in the browser's top layer as a m
 
 Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack by `z-index`:
 
-| Token | Default | Used by |
-|-------|---------|---------|
-| `--z-overlay` | `200` | `Overlay` |
-| `--z-modal` | `200` | `Modal` |
-| `--z-popup` | `300` | `Popup`, the Menu dropdown and `Tooltip` |
+```reference
+z-layers
+```
 
 ### Your own floating UI above a modal
 
@@ -583,27 +547,15 @@ To turn a shadow on or off for a component everywhere, set `shadow` or `noShadow
 
 How VaneUI components move, the tokens that time them and the code for your own animation. For how to use motion on a screen, see [Motion](/docs/foundations/motion).
 
-### Tokens the components read
+### Duration and timing tokens
 
-| Token | Value | Used by |
-|-------|-------|---------|
-| `--transition-duration` | `200ms` | Every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height and chevron, the `SegmentedControl` slide, and the `glide` slide (at twice this duration) |
-| `--transition-timing` | `cubic-bezier(0.215, 0.61, 0.355, 1)` (ease-out) | The same places |
+```reference
+motion-tokens
+```
 
-The library uses this one duration and curve for what opens and what closes. The `Spinner`, the skeleton pulse and an indeterminate `Progress` loop with their own timing.
+The components read `--transition-duration` and `--transition-timing`: every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height and chevron, the `SegmentedControl` slide and the `glide` slide (at twice the duration). The library uses this one duration and curve for what opens and what closes. The `Spinner`, the skeleton pulse and an indeterminate `Progress` loop with their own timing.
 
-### Tokens for your own animation
-
-No component reads these.
-
-| Token | Value | For |
-|-------|-------|-----|
-| `--transition-duration-fast` | `100ms` | A hover, a toggle or a tooltip |
-| `--transition-duration-slow` | `300ms` | A panel or a sheet that crosses the screen |
-| `--transition-timing-enter` | Same as `--transition-timing` | Something coming in |
-| `--transition-timing-exit` | `cubic-bezier(0.4, 0, 1, 1)` (ease-in) | Something leaving |
-
-Both stylesheets declare all of them on the root.
+The other four tokens are for your own animation, and no component reads them. Both stylesheets declare all six on the root.
 
 ### What transitions by default
 

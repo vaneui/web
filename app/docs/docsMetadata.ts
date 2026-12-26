@@ -164,6 +164,13 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         description: 'The VaneUI design tokens in code: the CSS variables behind color, type, spacing, shape, elevation and motion, and how to change them.',
         mdPath: 'design-tokens.md',
       },
+      {
+        slug: 'all-tokens',
+        name: 'All Tokens',
+        seoTitle: 'All Design Tokens: Searchable CSS Variable List | VaneUI',
+        description: 'Every VaneUI design token in one list: search by name or value, filter by group and copy the CSS variable for color, type, spacing, shadow and motion.',
+        mdPath: 'all-tokens.md',
+      },
     ]
   },
   {
