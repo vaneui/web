@@ -225,14 +225,18 @@ test('the examples build and the fence pairing leave a reference fence alone', (
 
 test('search indexes the values a block shows, under the heading it sits in', () => {
   const index = buildSearchIndex(root);
-  const entry = (id: string) => index.entries.find((e) => e.url === `/docs/foundations/design-tokens#${id}`);
+  // An entry keeps a block's text in `reference`, apart from the prose of its section in `text`; search reads both
+  const entry = (id: string) => {
+    const found = index.entries.find((e) => e.url === `/docs/foundations/design-tokens#${id}`);
+    return found && `${found.text} ${found.reference ?? ''}`;
+  };
   const chart = entry('chart');
   assert.ok(chart, 'no search entry for the Chart heading');
   for (const name of CHART) {
     for (const scheme of ['light', 'dark'] as const) {
-      assert.ok(chart.text.toLowerCase().includes(hexOf(scheme, name)!), `search does not find --color-${name} in ${scheme} (${hexOf(scheme, name)})`);
+      assert.ok(chart.toLowerCase().includes(hexOf(scheme, name)!), `search does not find --color-${name} in ${scheme} (${hexOf(scheme, name)})`);
     }
-    assert.match(chart.text, new RegExp(`--color-${name}(?![\\w-])`), `search does not find the name --color-${name}`);
+    assert.match(chart, new RegExp(`--color-${name}(?![\\w-])`), `search does not find the name --color-${name}`);
   }
-  assert.match(entry('type')?.text ?? '', /\bSectionTitle lg\b/, 'search does not find the type specimen\'s uses');
+  assert.match(entry('type') ?? '', /\bSectionTitle lg\b/, 'search does not find the type specimen\'s uses');
 });

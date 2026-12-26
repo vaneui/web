@@ -257,11 +257,13 @@ const MIDDLE = 16;
 /**
  * Sizes the text of a drawing's own page gives, which the drawing must show too. `says` finds the number
  * in one paragraph of the page (lib/blueprint/__tests__/pages.test.ts checks that it still does). A
- * percentage is of that paragraph's text. The label is `needed`, or may be left out.
+ * percentage is of that paragraph's text. The label is `needed`, or may be left out. Only a size the drawing
+ * marks and the page gives exactly has an entry: a label shows it to the tenth, so "about 18px" (the Kbd's
+ * height in 14px text, 18.4px, which its drawing does not mark) is no claim to hold it to.
  * @type {Record<string, { word: string, says: string, needed?: boolean }[]>}
  */
 export const PAGE_SAYS = {
-  kbd: [{ word: 'Text', says: 'key with (\\d+)px text', needed: true }, { word: 'Height', says: 'it is a (\\d+)px key' }],
+  kbd: [{ word: 'Text', says: 'key with (\\d+)px text', needed: true }],
   code: [{ word: 'Text', says: '([\\d.]+)% of the surrounding text', needed: true }],
 };
 /** Smallest text of a label, in px as painted */
