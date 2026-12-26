@@ -25,6 +25,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 
 - [Installation](https://vaneui.com/docs/getting-started/installation.md): Install @vaneui/ui with npm, yarn or pnpm, add its CSS through Tailwind CSS v4 or the prebuilt bundle, and wrap your React app in ThemeProvider.
 - [Core Concepts](https://vaneui.com/docs/getting-started/core-concepts.md): How VaneUI's boolean props API works in React: one prop per category, how props become Tailwind CSS classes and CSS variables, and where custom classes fit.
+- [For Designers](https://vaneui.com/docs/getting-started/for-designers.md): Design for VaneUI without code: size, appearance, variant and shape names, design tokens in DTCG format, tools for color and a handoff review checklist.
 - [Usage Basics](https://vaneui.com/docs/getting-started/usage-basics.md): Core VaneUI patterns in React: boolean size and appearance props, layout components, responsive visibility, typography, icons, images and overlays.
 - [Next.js](https://vaneui.com/docs/getting-started/nextjs.md): Set up VaneUI in a Next.js App Router project: add the Tailwind CSS v4 imports, render ThemeProvider in the root layout, and add dark mode without a flash.
 - [Vite](https://vaneui.com/docs/getting-started/vite.md): Set up VaneUI in a Vite React project: the Tailwind CSS v4 plugin and CSS imports, ThemeProvider, dark mode without a flash, and links with React Router.
@@ -33,16 +34,19 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 
 ## Foundations
 
-- [Design Principles](https://vaneui.com/docs/foundations/principles.md): Seven rules VaneUI components follow and your screens should too: one focal point, hierarchy by weight, color for meaning, size props and flat surfaces.
-- [Color](https://vaneui.com/docs/foundations/color.md): How to use color in VaneUI: what each appearance means, outline, filled and ghost, status with a word, one accent, dark mode and brand colors.
-- [Typography](https://vaneui.com/docs/foundations/typography.md): The VaneUI type scale on real text: hierarchy by weight and color, secondary text, heading order, the panel scale in cards, line length and numbers in columns.
+- [Design Principles](https://vaneui.com/docs/foundations/principles.md): Seven UI design principles VaneUI follows and your screens should too: one focal point, hierarchy by weight, color for meaning, size props and flat surfaces.
+- [Color](https://vaneui.com/docs/foundations/color.md): Color in VaneUI: what each of the eight appearances means, outline, filled and ghost variants, status with a word, one accent, dark mode and brand colors.
+- [Chart Colors](https://vaneui.com/docs/foundations/chart-colors.md): Chart colors in @vaneui/charts: eight series colors for light and dark, status colors, highlight, monochrome steps, seed colors and Do and Don't examples.
+- [Typography](https://vaneui.com/docs/foundations/typography.md): Typography in VaneUI: the type scale, hierarchy by weight and color, secondary text, heading order, panel scale in cards, line length and numbers in columns.
 - [Spacing and Layout](https://vaneui.com/docs/foundations/spacing-and-layout.md): The VaneUI spacing scale: size props that set padding and gap together, one inset per surface, grouping without nested cards, target size and phone layouts.
 - [Shape](https://vaneui.com/docs/foundations/shape.md): Border radius in VaneUI: squircle by default, pill for status and people, sharp for page structure, radius that scales with size, and nested corners.
-- [Elevation](https://vaneui.com/docs/foundations/elevation.md): How VaneUI shows depth: four layers from page to dialog, flat content in the page, box shadow only for what floats and lighter surfaces in dark mode.
-- [Motion](https://vaneui.com/docs/foundations/motion.md): How VaneUI components move: one 200ms ease-out transition, what animates and why, reduced motion, and the rules for adding your own animation.
+- [Icons](https://vaneui.com/docs/foundations/icons.md): Use any SVG icon set with VaneUI: icon sizes in controls and the Icon component, text color, one stroke style, accessible names and right-to-left arrows.
+- [Elevation](https://vaneui.com/docs/foundations/elevation.md): Elevation in VaneUI: four layers from page to dialog, flat content in the page, box shadows only for what floats and lighter surfaces in dark mode.
+- [Motion](https://vaneui.com/docs/foundations/motion.md): Motion in VaneUI: one 200ms ease-out transition, what animates and why, reduced motion, scroll effects and the rules for adding your own animation.
 - [Accessibility](https://vaneui.com/docs/foundations/accessibility.md): Accessibility in VaneUI: what components handle (focus, contrast, keyboard, reduced motion) and the checklist of names and labels each screen still needs.
 - [Writing UI Text](https://vaneui.com/docs/foundations/writing-ui-text.md): UX writing rules for interface text built with VaneUI: sentence case, verbs on buttons, labels and help text, error messages, empty states and links.
-- [Design Tokens](https://vaneui.com/docs/foundations/design-tokens.md): The VaneUI design tokens in code: the CSS variables behind color, type, spacing, shape, elevation and motion, and how to change them.
+- [Design Tokens](https://vaneui.com/docs/foundations/design-tokens.md): The VaneUI design tokens in code: CSS variables for color, type, spacing, shape, elevation and motion, how to read them in your own CSS and how to change them.
+- [All Tokens](https://vaneui.com/docs/foundations/all-tokens.md): Every VaneUI design token in one list: search by name or value, filter by group and copy the CSS variable for color, type, spacing, shadow and motion.
 
 ## Basic Components
 
@@ -131,6 +135,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 
 - [Common Props](https://vaneui.com/docs/reference/common-props.md): Layout and utility props shared by most VaneUI React components, written as booleans: responsive hide, flex alignment, position, display, overflow and gap.
 - [Tailwind CSS Classes to VaneUI Props](https://vaneui.com/docs/reference/tailwind-to-props.md): Look up the VaneUI boolean prop for a Tailwind CSS class: layout, flex alignment, spacing, typography, borders, shadows, colors and responsive variants.
+- [Roadmap](https://vaneui.com/docs/reference/roadmap.md): The @vaneui/ui roadmap: planned Tabs, Drawer, Toast, Pagination, Combobox and Date picker components, what shipped recently and how to request a component.
 
 ## Optional
 
