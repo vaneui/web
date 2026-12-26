@@ -13,7 +13,12 @@ import {
 
 const COMPONENTS: Record<TextComponent, React.ElementType> = { Text, Title, SectionTitle, PageTitle };
 
-const SAMPLE = 'Ship the release on Friday';
+/**
+ * The sample of a step, by its desktop size: short enough that it is whole in the docs column at
+ * 1280 and 768px, where the caption sits beside it, and starts with at least 8 characters a phone
+ * shows when it cuts it
+ */
+const sampleFor = (fontSize: number) => (fontSize >= 48 ? 'Ship it' : fontSize >= 30 ? 'Ship on Friday' : 'Ship the release on Friday');
 
 /** What another use of a step does apart from its sample: its own pairs, weight and letter spacing */
 function difference(use: TypeStyle, sample: TypeStyle): string | null {
@@ -38,7 +43,7 @@ export default function TypeSpecimen() {
             return (
               <div key={pairText(step.desktop)} data-specimen={styleName(sample)} className="ref-specimen">
                 <div data-specimen-sample className="ref-specimen-sample">
-                  <Sample {...{ [sample.size]: true }} as="p" truncate>{SAMPLE}</Sample>
+                  <Sample {...{ [sample.size]: true }} as="p" truncate>{sampleFor(step.desktop.fontSize)}</Sample>
                 </div>
                 <Col sm data-specimen-caption>
                   <Text sm fontMedium>{step.uses.map(styleName).join(' · ')}</Text>

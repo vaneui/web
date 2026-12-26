@@ -4,7 +4,7 @@
 // uses it, how to draw its chip and the contrast it reaches. No React: the page's blocks
 // (app/docs/reference/), the `.md` route and search (lib/reference/markdown.ts) all read it here.
 
-import tokenFile from '@vaneui/ui/tokens.json';
+import tokenFile from '@vaneui/ui/tokens.json' with { type: 'json' };
 import { contrastRatio as wcagRatio, oklchToRgb, parseColor } from '../color/color';
 
 export type Scheme = 'light' | 'dark';
@@ -13,6 +13,12 @@ export const SCHEMES: readonly Scheme[] = ['light', 'dark'];
 type TokenValue = string | { hex: string; alpha?: number };
 type TokenFile = Record<Scheme, { color: Record<string, { $value: TokenValue } | string> }>;
 const tokens = tokenFile as unknown as TokenFile;
+
+/** The node at a dotted tokens.json path (`dark.color.bg-raised`, `palette.neutral.950`) */
+const nodeAt = (path: string): unknown => path.split('.').reduce<unknown>(
+  (node, key) => (node && typeof node === 'object' ? (node as Record<string, unknown>)[key] : undefined),
+  tokens,
+);
 
 /** A token's color in one scheme: its hex as tokens.json gives it, and its alpha (1 when opaque) */
 export interface TokenColor {
@@ -24,20 +30,30 @@ const bare = (token: string) => token.replace(/^--color-/, '');
 const varName = (name: string) => `--color-${bare(name)}`;
 
 /**
- * A token's color in a scheme, aliases followed (across schemes too, `{dark.color.bg-raised}`).
- * Null when the scheme leaves the token out: the light scheme has no raised background, so the
- * surfaces that read it take the page color there.
+ * A color at a tokens.json path, aliases followed wherever they point (the other scheme,
+ * `{dark.color.bg-raised}`, or the neutral ramp, `{palette.neutral.950}`). Null for a path that is
+ * no token, or an alias that leads to none.
  */
-export function tokenColor(scheme: Scheme, token: string, depth = 0): TokenColor | null {
-  const entry = tokens[scheme].color[bare(token)];
-  if (!entry || typeof entry !== 'object' || depth > 10) return null;
-  const value = entry.$value;
-  if (typeof value === 'string') {
-    const alias = /^\{(light|dark)\.color\.([\w-]+)\}$/.exec(value);
-    if (!alias) throw new Error(`tokens.json: ${scheme}.color.${bare(token)} is an alias of ${value}, which is no color`);
-    return tokenColor(alias[1] as Scheme, alias[2], depth + 1);
+export function colorAt(path: string): TokenColor | null {
+  let at = path;
+  for (let depth = 0; depth <= 10; depth++) {
+    const entry = nodeAt(at);
+    if (!entry || typeof entry !== 'object' || !('$value' in entry)) return null;
+    const value = (entry as { $value: TokenValue }).$value;
+    if (typeof value !== 'string') return { hex: value.hex.toLowerCase(), alpha: value.alpha ?? 1 };
+    const alias = /^\{([\w.-]+)\}$/.exec(value);
+    if (!alias) throw new Error(`tokens.json: ${at} is an alias of ${value}, which is no token`);
+    at = alias[1];
   }
-  return { hex: value.hex.toLowerCase(), alpha: value.alpha ?? 1 };
+  throw new Error(`tokens.json: the aliases from ${path} run in a loop`);
+}
+
+/**
+ * A token's color in a scheme, aliases followed (across schemes and into the neutral ramp). Null
+ * when the scheme leaves the token out; the surfaces that read such a token take the page color.
+ */
+export function tokenColor(scheme: Scheme, token: string): TokenColor | null {
+  return colorAt(`${scheme}.color.${bare(token)}`);
 }
 
 /** Every color token of tokens.json, as `--color-*` names, in the file's order (light first) */

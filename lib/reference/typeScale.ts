@@ -1,9 +1,12 @@
 // The type data behind the visual token reference: the scale of Text, Title, SectionTitle and
 // PageTitle at each size and screen width, the steps the type specimen shows, and the control and
-// panel scales. tokens.json has no type tokens yet, so the values are written here, in px as the
-// installed @vaneui/ui renders them. Two checks hold them to the library: a browser test renders
-// every component and size (scripts/__tests__/type-scale.test.mjs), and the site audit compares each
-// specimen with its caption on the pages that show it.
+// panel scales. The scale is read from the `typography` group of @vaneui/ui/tokens.json (in px, a
+// rem at 16px, the line height there a share of the font size), so a change in the library reaches
+// the reference; a component, size or width the reference shows that the file does not give fails
+// here, naming it. A browser test renders every component and size (scripts/__tests__/
+// type-scale.test.mjs), and the site audit compares each specimen with its caption.
+
+import tokenFile from '@vaneui/ui/tokens.json' with { type: 'json' };
 
 export type TextComponent = 'Text' | 'Title' | 'SectionTitle' | 'PageTitle';
 export type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
@@ -31,49 +34,81 @@ export interface TypeStyle extends Record<Width, TypePair> {
   letterSpacing: number;
 }
 
-const pair = (fontSize: number, lineHeight: number): TypePair => ({ fontSize, lineHeight });
+/** The name tokens.json gives each component, and the tier it gives each width */
+const FILE_NAME: Record<TextComponent, string> = { Text: 'text', Title: 'title', SectionTitle: 'section-title', PageTitle: 'page-title' };
+const FILE_TIER: Record<Width, string> = { desktop: 'base', tablet: 'tablet', phone: 'mobile' };
 
-/** Headings are semibold and body text regular; the display titles are set tighter */
-const WEIGHT: Record<TextComponent, number> = { Text: 400, Title: 600, SectionTitle: 600, PageTitle: 600 };
-const LETTER_SPACING: Record<TextComponent, number> = { Text: 0, Title: 0, SectionTitle: -0.022, PageTitle: -0.025 };
+type Json = { [key: string]: Json } & { $value?: unknown };
+interface Dimension { value: number; unit: string }
+interface Typography { fontSize: Dimension; lineHeight: number | string; fontWeight: number | string; letterSpacing?: Dimension | string }
 
-/** [desktop, tablet, phone] for each component and size; line heights to two decimals */
-const SCALE: Record<TextComponent, Record<Size, [TypePair, TypePair, TypePair]>> = {
-  Text: {
-    xs: [pair(12, 16), pair(12, 16), pair(12, 16)],
-    sm: [pair(14, 20), pair(14, 20), pair(14, 20)],
-    md: [pair(16, 24), pair(16, 24), pair(16, 24)],
-    lg: [pair(18, 28), pair(18, 28), pair(18, 28)],
-    xl: [pair(20, 28), pair(20, 28), pair(20, 28)],
-  },
-  Title: {
-    xs: [pair(14, 20), pair(14, 20), pair(14, 20)],
-    sm: [pair(16, 24), pair(16, 24), pair(16, 24)],
-    md: [pair(18, 28), pair(18, 28), pair(16, 24.89)],
-    lg: [pair(20, 28), pair(20, 28), pair(18, 25.2)],
-    xl: [pair(24, 32), pair(22, 29.33), pair(20, 26.67)],
-  },
-  SectionTitle: {
-    xs: [pair(16, 24), pair(16, 24), pair(16, 24)],
-    sm: [pair(18, 28), pair(18, 28), pair(16, 24.89)],
-    md: [pair(20, 28), pair(20, 28), pair(18, 25.2)],
-    lg: [pair(30, 36), pair(28, 33.6), pair(24, 28.8)],
-    xl: [pair(36, 40), pair(32, 35.56), pair(28, 31.11)],
-  },
-  PageTitle: {
-    xs: [pair(20, 28), pair(20, 28), pair(18, 25.2)],
-    sm: [pair(24, 32), pair(22, 29.33), pair(20, 26.67)],
-    md: [pair(30, 36), pair(28, 33.6), pair(24, 28.8)],
-    lg: [pair(48, 52.8), pair(40, 44), pair(32, 35.2)],
-    xl: [pair(60, 63), pair(48, 50.4), pair(36, 37.8)],
-  },
+/** A value of the file, aliases followed (`{typography.fontWeight.semibold}`) */
+function resolve(file: Json, value: unknown, depth = 0): unknown {
+  const alias = typeof value === 'string' ? /^\{([\w.-]+)\}$/.exec(value) : null;
+  if (!alias) return value;
+  if (depth > 10) throw new Error(`tokens.json: the aliases from ${String(value)} run in a loop`);
+  const node = alias[1].split('.').reduce<Json | undefined>((n, k) => n?.[k], file);
+  return resolve(file, node?.$value, depth + 1);
+}
+
+/** A dimension in px: a rem at 16px */
+function pxOf(value: unknown, where: string): number {
+  const d = value as Dimension | undefined;
+  if (!d || typeof d.value !== 'number') throw new Error(`tokens.json: ${where} is no dimension`);
+  if (d.unit === 'px') return d.value;
+  if (d.unit === 'rem' || d.unit === 'em') return d.value * 16;
+  throw new Error(`tokens.json: ${where} is in ${d.unit}, not px or rem`);
+}
+
+const round = (n: number, places: number) => {
+  const f = 10 ** places;
+  return Math.round(n * f) / f || 0;
 };
 
-/** The four text components at xs to xl, in component order */
-export const TYPE_SCALE: readonly TypeStyle[] = TEXT_COMPONENTS.flatMap((component) => SIZES.map((size) => {
-  const [desktop, tablet, phone] = SCALE[component][size];
-  return { component, size, desktop, tablet, phone, weight: WEIGHT[component], letterSpacing: LETTER_SPACING[component] };
-}));
+/**
+ * The type scale of a token file: each component at xs to xl, with its size and line height in px
+ * at desktop, tablet and phone, its weight and its letter spacing in em. Throws when the file has no
+ * entry for a component, a size or a width the reference shows.
+ */
+export function typeScaleFrom(file: unknown): TypeStyle[] {
+  const json = file as Json;
+  const group = json?.typography;
+  if (!group) throw new Error('tokens.json has no typography group');
+  return TEXT_COMPONENTS.flatMap((component) => {
+    const name = FILE_NAME[component];
+    const sizes = group[name];
+    if (!sizes) throw new Error(`tokens.json has no typography.${name}, the type scale of ${component}`);
+    return SIZES.map((size) => {
+      if (!sizes[size]) throw new Error(`tokens.json has no typography.${name}.${size}, ${component} ${size}`);
+      const at = {} as Record<Width, TypePair & { weight: number; letterSpacing: number }>;
+      for (const width of WIDTHS) {
+        const tier = FILE_TIER[width];
+        const where = `typography.${name}.${size}.${tier}`;
+        const v = resolve(json, sizes[size][tier]?.$value) as Typography | undefined;
+        if (!v || typeof v !== 'object') throw new Error(`tokens.json has no ${where}, ${component} ${size} on a ${width} screen`);
+        const fontSize = pxOf(resolve(json, v.fontSize), `${where}.fontSize`);
+        const ratio = Number(resolve(json, v.lineHeight));
+        const weight = Number(resolve(json, v.fontWeight));
+        if (!Number.isFinite(ratio) || !Number.isFinite(weight)) throw new Error(`tokens.json: ${where} gives no line height or weight`);
+        const spacing = v.letterSpacing === undefined ? 0 : pxOf(resolve(json, v.letterSpacing), `${where}.letterSpacing`);
+        at[width] = { fontSize, lineHeight: round(fontSize * ratio, 2), weight, letterSpacing: round(spacing / fontSize, 4) };
+      }
+      const pairOf = (width: Width): TypePair => ({ fontSize: at[width].fontSize, lineHeight: at[width].lineHeight });
+      return {
+        component,
+        size,
+        desktop: pairOf('desktop'),
+        tablet: pairOf('tablet'),
+        phone: pairOf('phone'),
+        weight: at.desktop.weight,
+        letterSpacing: at.desktop.letterSpacing,
+      };
+    });
+  });
+}
+
+/** The four text components at xs to xl, in component order, as the installed tokens.json gives them */
+export const TYPE_SCALE: readonly TypeStyle[] = typeScaleFrom(tokenFile);
 
 /** A style's name as the reference writes it: `SectionTitle lg` */
 export const styleName = (style: { component: string; size: string }) => `${style.component} ${style.size}`;
