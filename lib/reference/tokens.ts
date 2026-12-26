@@ -409,10 +409,16 @@ function leavesOf(file: Json): Leaf[] {
   return out;
 }
 
-/** The CSS name of a token: the one tokens.json names, else the stylesheet's name of a scheme color or shadow, a transition or a breakpoint */
+/**
+ * The CSS name of a token: the one tokens.json names, else the stylesheet's name of a step of the
+ * ramp (`--color-neutral-475`: @vaneui/ui 1.18 declares every step, the tuned ones too), a scheme
+ * color or shadow, a transition or a breakpoint
+ */
 export function cssNameOf(path: string, node: Json | undefined = nodeAt(path)): string | null {
   const named = node?.$extensions?.['com.vaneui']?.css;
   if (typeof named === 'string') return named;
+  const step = /^palette\.([\w-]+)\.([\w-]+)$/.exec(path);
+  if (step) return `--color-${step[1]}-${step[2]}`;
   const m = /^(?:(?:light|dark)\.(color|shadow)|(transition|breakpoint))\.([\w-]+)$/.exec(path);
   return m ? `--${m[1] ?? m[2]}-${m[3]}` : null;
 }

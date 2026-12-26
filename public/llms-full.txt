@@ -5195,23 +5195,23 @@ For design tools and token pipelines, the same data is in `@vaneui/ui/tokens.jso
 
 | Token | Value | Description |
 | --- | --- | --- |
-| `palette.neutral.50` | #fafafa |  |
-| `palette.neutral.100` | #f5f5f5 |  |
-| `palette.neutral.150` | #ededed | Tuned: the light hover step of a tint, between 100 and 200, so the tertiary text still keeps 4.5:1 on the pressed step after it (200), and a pressed step stays 1.06:1 from hover. |
-| `palette.neutral.200` | #e5e5e5 |  |
-| `palette.neutral.300` | #d4d4d4 |  |
-| `palette.neutral.325` | #bebebe | Tuned: dark secondary text, 1.25:1 above the tertiary (400) and 4.5:1 on its pressed tint (700); 300 is too close to the primary text. Also dark tertiary text under more contrast (7:1 on a raised Card) and the pressed step of the dark primary fill. |
-| `palette.neutral.400` | #a1a1a1 |  |
-| `palette.neutral.475` | #7a7a7a | Tuned: the dark field line, 3:1 on the dark page, a raised Card, the field and the tint of a status Field around it (the info tint is the lightest), where 500 is 2.83:1 on that tint. |
-| `palette.neutral.500` | #737373 |  |
-| `palette.neutral.550` | #646464 | Tuned: light tertiary text, 4.5:1 on its tint (100) and its pressed step (200), where 500 is 4.34:1, and 1.25:1 under the secondary (600). In the dark scheme the off track of a filled Switch, 3:1 on a raised Card, where 600 is 2.3:1, and the secondary fill, dark enough under its light text for a placeholder at 4.5:1 a clear step below a value (at 51% no placeholder fits between). |
-| `palette.neutral.600` | #525252 |  |
-| `palette.neutral.700` | #404040 |  |
-| `palette.neutral.750` | #333333 | Tuned: the dark pressed step of the primary and tertiary tints, a step above the hover step and still 4.5:1 under the tertiary text (400), where 700 is 4.0:1; the divider between segments. |
-| `palette.neutral.775` | #2c2c2c | Tuned: the dark hover tint of the tertiary and secondary grays, between their rest (800, the gray fill and the segment track) and pressed step, so the hover step goes up from 800. |
-| `palette.neutral.800` | #262626 |  |
-| `palette.neutral.900` | #171717 |  |
-| `palette.neutral.950` | #0a0a0a |  |
+| `--color-neutral-50` | #fafafa |  |
+| `--color-neutral-100` | #f5f5f5 |  |
+| `--color-neutral-150` | #ededed | Tuned: the light hover step of a tint, between 100 and 200, so the tertiary text still keeps 4.5:1 on the pressed step after it (200), and a pressed step stays 1.06:1 from hover. |
+| `--color-neutral-200` | #e5e5e5 |  |
+| `--color-neutral-300` | #d4d4d4 |  |
+| `--color-neutral-325` | #bebebe | Tuned: dark secondary text, 1.25:1 above the tertiary (400) and 4.5:1 on its pressed tint (700); 300 is too close to the primary text. Also dark tertiary text under more contrast (7:1 on a raised Card) and the pressed step of the dark primary fill. |
+| `--color-neutral-400` | #a1a1a1 |  |
+| `--color-neutral-475` | #7a7a7a | Tuned: the dark field line, 3:1 on the dark page, a raised Card, the field and the tint of a status Field around it (the info tint is the lightest), where 500 is 2.83:1 on that tint. |
+| `--color-neutral-500` | #737373 |  |
+| `--color-neutral-550` | #646464 | Tuned: light tertiary text, 4.5:1 on its tint (100) and its pressed step (200), where 500 is 4.34:1, and 1.25:1 under the secondary (600). In the dark scheme the off track of a filled Switch, 3:1 on a raised Card, where 600 is 2.3:1, and the secondary fill, dark enough under its light text for a placeholder at 4.5:1 a clear step below a value (at 51% no placeholder fits between). |
+| `--color-neutral-600` | #525252 |  |
+| `--color-neutral-700` | #404040 |  |
+| `--color-neutral-750` | #333333 | Tuned: the dark pressed step of the primary and tertiary tints, a step above the hover step and still 4.5:1 under the tertiary text (400), where 700 is 4.0:1; the divider between segments. |
+| `--color-neutral-775` | #2c2c2c | Tuned: the dark hover tint of the tertiary and secondary grays, between their rest (800, the gray fill and the segment track) and pressed step, so the hover step goes up from 800. |
+| `--color-neutral-800` | #262626 |  |
+| `--color-neutral-900` | #171717 |  |
+| `--color-neutral-950` | #0a0a0a |  |
 | `--color-text-primary` | light #0a0a0a · dark #fafafa |  |
 | `--color-text-secondary` | light #525252 · dark #bebebe |  |
 | `--color-text-tertiary` | light #646464 · dark #a1a1a1 |  |
