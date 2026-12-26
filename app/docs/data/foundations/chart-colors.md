@@ -54,6 +54,7 @@ A chart with a single series uses an appearance, `accent` by default. Set anothe
           { month: "Apr", jan: null, feb: null, mar: null, apr: 57 },
         ]}
         x="month"
+        series={["jan", "feb", "mar", "apr"]}
         aria-label="Web orders with a color for each month"
       />
     </Card>
@@ -269,7 +270,16 @@ The first slot follows `--seed-accent`, so your brand color is the first series 
 For a legend chip or a status dot outside a chart, `@vaneui/ui` has copies of the palette, `--color-chart-1` to `--color-chart-8`.
 
 ```tsx
-<Row rounded noShrink aria-hidden="true" style={{ background: 'var(--color-chart-2)', width: '0.75rem', height: '0.75rem' }} />
+<Row
+  rounded
+  noShrink
+  aria-hidden="true"
+  style={{
+    background: 'var(--color-chart-2)',
+    width: '0.75rem',
+    height: '0.75rem',
+  }}
+/>
 ```
 
 A chart reads its own tokens, so setting a `--color-chart-*` token recolors no chart. See the [chart tokens in Design Tokens](/docs/foundations/design-tokens#role-tokens-for-your-own-elements) and the full list in [All Tokens](/docs/foundations/all-tokens). For charts in complete cards, browse the [chart blocks](/blocks?category=charts).

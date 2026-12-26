@@ -34,7 +34,7 @@ Put an SVG inside a control and it takes that control's icon size, with no prop 
 For an icon that stands on its own, such as in an empty state or a feature list, wrap it in [`Icon`](/docs/basic-components/icon). Its sizes are 12, 16, 20, 24 and 32px, and `md` (20px) is the default.
 
 ```tsx preview
-<Row flexWrap>
+<Row flexWrap itemsEnd>
   <Col noGap itemsCenter><Icon xs><Star /></Icon><Text xs>xs</Text></Col>
   <Col noGap itemsCenter><Icon sm><Star /></Icon><Text xs>sm</Text></Col>
   <Col noGap itemsCenter><Icon><Star /></Icon><Text xs>md</Text></Col>
