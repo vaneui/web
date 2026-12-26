@@ -2827,6 +2827,15 @@ export async function auditFigureMotion(page, { reduced }) {
   return new Set(drawn.map(({ from }) => from)).size < FIGURE_PARTS.length ? inFigure(['its lines are not drawn one after the other when the page loads']) : [];
 }
 
+/** What a page printed before it was scrolled leaves out: a block that waits for the scroll is see-through. For a page with motion */
+export async function auditPrintedUnread(page) {
+  await page.emulateMedia({ media: 'print' });
+  const missing = await page.evaluate(() => [...document.querySelectorAll('main :is(h1, h2, h3, p)')]
+    .filter((el) => el.checkVisibility() && !el.checkVisibility({ opacityProperty: true })).map((el) => el.textContent.trim()));
+  await page.emulateMedia({ media: 'screen' });
+  return missing.length ? [`in print ${missing.length} texts are missing until the page was scrolled: "${missing.slice(0, 3).join('", "')}"`] : [];
+}
+
 /**
  * Opens the landing in contexts of its own, for what its figure is to other readers: with motion and on other
  * screens, with a larger browser text, and without JavaScript, where the paper and the card must lie where they do with it.
@@ -2850,6 +2859,7 @@ export async function auditFigureAlone(browser, url, usualByWidth, { timeout } =
     await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
     await within(page, REDRAW_TIMEOUT, () => document.querySelector('[data-anno-lead]') !== null);
     issues.push(...await auditFigureMotion(page, { reduced: false }));
+    issues.push(...await auditPrintedUnread(page));
     for (const width of FIGURE_WIDTHS) {
       await page.setViewportSize({ width, height });
       // To the end of the drawing, without the seconds it takes
