@@ -2,7 +2,7 @@ You do not need to write code to design for VaneUI. You need the names of its op
 
 ## Five sizes, eight appearances, three variants, four shapes
 
-VaneUI describes a component with words, and the developer types the same words. Each row of the picture below shows one set of choices and the prop name of each option. Buttons start at `sm`, `primary`, `outline` and `squircle`.
+VaneUI describes a component with words, and the developer types the same words as [boolean props](/docs/getting-started/core-concepts#boolean-props-api). Each row of the picture below shows one set of choices and the prop name of each option. Buttons start at `sm`, `primary`, `outline` and `squircle`.
 
 ```tsx preview
 <Card>
@@ -88,7 +88,7 @@ A design usually shows the ideal case. Draw what happens with a long name, and w
 </Grid2>
 ```
 
-For loading, the `skeleton` prop draws any component, or a whole card, as a placeholder in its own layout. Ask for it by name.
+For loading, the [`skeleton` prop](/docs/basic-components/skeleton) draws any component, or a whole card, as a placeholder in its own layout. Ask for it by name.
 
 ```tsx preview
 <Grid2>
@@ -143,4 +143,4 @@ Every appearance has a light and a dark version, so you design the layout once. 
 
 ## The rules behind the components
 
-Start with [Design Principles](/docs/foundations/principles), then read [Color](/docs/foundations/color), [Typography](/docs/foundations/typography), [Spacing and Layout](/docs/foundations/spacing-and-layout), [Shape](/docs/foundations/shape), [Elevation](/docs/foundations/elevation), [Motion](/docs/foundations/motion) and [Accessibility](/docs/foundations/accessibility). [Writing UI Text](/docs/foundations/writing-ui-text) covers the words on the screen.
+Start with [Design Principles](/docs/foundations/principles), then read [Color](/docs/foundations/color), [Chart Colors](/docs/foundations/chart-colors), [Typography](/docs/foundations/typography), [Spacing and Layout](/docs/foundations/spacing-and-layout), [Shape](/docs/foundations/shape), [Icons](/docs/foundations/icons), [Elevation](/docs/foundations/elevation), [Motion](/docs/foundations/motion) and [Accessibility](/docs/foundations/accessibility). [Writing UI Text](/docs/foundations/writing-ui-text) covers the words on the screen.

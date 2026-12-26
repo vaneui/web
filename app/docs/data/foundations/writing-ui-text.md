@@ -214,7 +214,7 @@ Link text says where the link goes. Screen reader users often list every link on
 
 A [Tooltip](/docs/overlay-components/tooltip) is a few extra words about its trigger. It shows on hover and keyboard focus, not on a tap, so phone users miss it. Put rules and warnings in help text or on the page.
 
-An icon without text suits only familiar actions, such as close, search or menu. Give that control an `aria-label` that names the action.
+[An icon without text suits only familiar actions](/docs/foundations/icons#a-word-beside-an-icon-that-is-not-obvious), such as close, search or menu. Give that control an `aria-label` that names the action.
 
 ```tsx preview
 <Grid2>

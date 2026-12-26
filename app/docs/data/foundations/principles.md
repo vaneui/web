@@ -129,4 +129,4 @@ Add `tabularNums` to figures in a column and align amounts to the right with `te
 </Card>
 ```
 
-To change a default instead of working within it, see [theming](/docs/customization/theming-overview).
+To change a default instead of working within it, see [theming](/docs/customization/theming-overview). To hand a screen over to a developer, see [For Designers](/docs/getting-started/for-designers).

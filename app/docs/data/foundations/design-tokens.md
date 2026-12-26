@@ -58,7 +58,7 @@ A page's own elements can read the colors the components paint by what they are,
 color-roles
 ```
 
-`--color-chart-1` to `--color-chart-8` are a copy of the series colors of `@vaneui/charts`, light and dark, for your own elements.
+`--color-chart-1` to `--color-chart-8` are a copy of the [series colors of `@vaneui/charts`](/docs/foundations/chart-colors), light and dark, for your own elements.
 
 ```reference
 color-chart

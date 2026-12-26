@@ -55,7 +55,7 @@ A `Field` also ties its label, help text and error to the control, so a screen r
 
 ## Name every icon-only button
 
-An icon means nothing to a screen reader. Give each `IconButton` an `aria-label` that says what it does. `Spinner`, `Progress` and groups of options need one too.
+An icon means nothing to a screen reader. Give each `IconButton` an `aria-label` that says what it does. `Spinner`, `Progress` and groups of options need one too. [Names for screen readers](/docs/foundations/icons#names-for-screen-readers) covers decorative icons beside text.
 
 The two buttons below look the same. The difference is what a screen reader says.
 

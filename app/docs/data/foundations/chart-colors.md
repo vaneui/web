@@ -250,7 +250,7 @@ On a `filled` card or section, each series and status color takes a quarter of i
 
 ## Seed colors reach the charts
 
-The first slot follows `--seed-accent`, so your brand color is the first series color. The status colors follow `--seed-success`, `--seed-danger`, `--seed-warning` and `--seed-info`. A seed too light or too dark for the card is drawn darker or lighter in browsers with relative colors, keeping its hue.
+The first slot follows the [`--seed-accent` seed color](/docs/customization/css-variables#seed-colors), so your brand color is the first series color. The status colors follow `--seed-success`, `--seed-danger`, `--seed-warning` and `--seed-info`. A seed too light or too dark for the card is drawn darker or lighter in browsers with relative colors, keeping its hue.
 
 ```tsx preview
 <Grid2>

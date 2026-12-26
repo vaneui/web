@@ -11,8 +11,8 @@ This page lists what is planned for `@vaneui/ui`, in rough order and with no dat
 
 ## Planned additions to current components
 
-- **Alert title and close button:** a heading for the message and a way to dismiss it, without building either by hand.
-- **Required mark on Field:** show in the label that a value must be filled in.
+- **[Alert](/docs/basic-components/alert) title and close button:** a heading for the message and a way to dismiss it, without building either by hand.
+- **Required mark on [Field](/docs/form-components/field):** show in the label that a value must be filled in.
 
 ## Recently shipped
 

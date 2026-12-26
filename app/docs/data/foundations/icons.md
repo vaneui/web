@@ -137,7 +137,7 @@ A decorative icon beside text adds nothing for a screen reader. lucide-react set
 
 ## Mirror directional icons in right-to-left text
 
-An arrow that means "next" or "back" points along the reading direction, so it should flip under `dir="rtl"`. A clock, a check mark or a logo should not. The default separator chevron of a `Breadcrumb` flips by itself. Your own icons do not.
+An arrow that means "next" or "back" points along the reading direction, so it should flip under `dir="rtl"`. A clock, a check mark or a logo should not. The default separator chevron of a [`Breadcrumb`](/docs/basic-components/breadcrumb) flips by itself. Your own icons do not.
 
 ```tsx preview
 <Grid2>
