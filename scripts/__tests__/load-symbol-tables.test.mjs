@@ -95,11 +95,11 @@ function valueExportsOf(name) {
   const entry = path.join(dir, pkg.types ?? pkg.typings);
   const program = ts.createProgram([entry], { skipLibCheck: true, noEmit: true, jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler });
   const checker = program.getTypeChecker();
-  const module = checker.getSymbolAtLocation(/** @type {ts.SourceFile} */ (program.getSourceFile(entry)));
-  assert.ok(module, `${entry} is no module`);
+  const moduleSymbol = checker.getSymbolAtLocation(/** @type {ts.SourceFile} */ (program.getSourceFile(entry)));
+  assert.ok(moduleSymbol, `${entry} is no module`);
   const values = new Set();
   const types = new Set();
-  for (const symbol of checker.getExportsOfModule(module)) {
+  for (const symbol of checker.getExportsOfModule(moduleSymbol)) {
     const target = symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol;
     (target.flags & ts.SymbolFlags.Value ? values : types).add(symbol.name);
   }
