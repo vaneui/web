@@ -120,7 +120,7 @@ export function Hero() {
               <span aria-hidden="true" className="lp-sq"/>
               <Text xs fontMono uppercase trackingWidest tertiary>Fig. 01: live render</Text>
             </Row>
-            <Label xs row itemsCenter tabletHide className="print:hidden">
+            <Label xs row itemsCenter tabletHide className="print:hidden noscript:hidden">
               <Switch primary checked={blueprint} onChange={e => setBlueprint(e.target.checked)}/>
               <Text as="span" fontMono inheritSize>Blueprint</Text>
             </Label>

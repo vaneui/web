@@ -169,6 +169,7 @@
   }
 }
 .bp-live .lp-figcard > * { border-color: var(--bp-line); }
+@media print { .lp-figcard { break-inside: avoid; } }
 
 /* The lines are drawn one after the other, each `--d` after the page came */
 .bp-live .bp-lines path { animation: lp-draw .55s cubic-bezier(.45,0,.2,1) var(--d) backwards; }
@@ -280,6 +281,8 @@ html:has(header.lp-chrome) { scroll-padding-top: 5.5rem; }
 [data-reveal="in"] { opacity: 1; transform: none; }
 /* A block that keyboard focus reaches shows at once: the focused control is never see-through */
 [data-reveal]:focus-within { opacity: 1; transform: none; transition: none; }
+/* Nobody scrolls on paper: every block shows */
+@media print { [data-reveal] { opacity: 1; transform: none; transition: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { transition: none !important; opacity: 1 !important; transform: none !important; }
