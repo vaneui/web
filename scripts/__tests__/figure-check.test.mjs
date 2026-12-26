@@ -1,13 +1,13 @@
 // The audit's checks of the landing's "Fig. 01" (scripts/audit-site.mjs): a live card on the paper of the drawings,
-// with lines that name its props (auditFigure), its switch and the printed page (auditFigureModes), forced colors
-// (auditForcedFigure), the lines drawn one after the other (auditFigureMotion), larger text, other wide screens and no
-// JavaScript (auditFigureAlone), and the same figure on the share image (shareImageIssues). A small page served here
-// has the figure the right way and passes them all; then it breaks one rule at a time. Needs Chromium
-// (./chromium.mjs): skipped without one, except in CI.
+// with lines that name its props (auditFigure), its switch (auditFigureModes), the page on paper, where all of its text
+// is read too, as on a page of each other kind (auditPrintedPage), forced colors (auditForcedFigure), the lines drawn
+// one after the other (auditFigureMotion), larger text, other screens and no JavaScript (auditFigureAlone), and the
+// same figure on the share image (shareImageIssues). A small page served here has the figure the right way and passes
+// them all; then it breaks one rule at a time. Needs Chromium (./chromium.mjs): skipped without one, except in CI.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { WATCH_FIGURE, auditFigure, auditFigureAlone, auditFigureModes, auditFigureMotion, auditForcedFigure, shareImageIssues } from '../audit-site.mjs';
+import { WATCH_FIGURE, auditFigure, auditFigureAlone, auditFigureModes, auditFigureMotion, auditForcedFigure, auditPrintedPage, shareImageIssues } from '../audit-site.mjs';
 import { launchChromium, skipWithoutChromium } from './chromium.mjs';
 
 /** A photo without a white or gray place in it, light and dark */
@@ -56,7 +56,7 @@ const CODE = `<Card sm row mobileStack noPadding>
 
 const PAGE = `<!doctype html><html lang="en"><head><title>Fig. 01</title><meta name="viewport" content="width=device-width"><style>
   :root { --paper: #fff; --ink: #030712; --mark: #155dfc; --edge: #e5e5e5; }
-  @media (prefers-color-scheme: dark) { :root { --paper: #030712; --ink: #f9fafb; --mark: #2b7fff; --edge: #30343c; } }
+  @media screen and (prefers-color-scheme: dark) { :root { --paper: #030712; --ink: #f9fafb; --mark: #2b7fff; --edge: #30343c; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DejaVu Sans", sans-serif; overflow-x: clip; }
   .drawings { --grid: color-mix(in oklab, var(--ink) 7%, transparent); --line: color-mix(in oklab, var(--ink) 48%, var(--paper)); --word: color-mix(in oklab, var(--ink) 62%, var(--paper)); }
@@ -77,7 +77,7 @@ const PAGE = `<!doctype html><html lang="en"><head><title>Fig. 01</title><meta n
   .body { flex: 1; padding: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-content: space-between; }
   .body > * { padding: 4px 8px; border: 1px solid var(--edge); border-radius: 8px; font-size: 14px; }
   .body [data-anno=adopt] { background: var(--ink); color: var(--paper); margin-left: 80px; }
-  .panel { width: 42rem; max-width: 100%; border: 1px solid var(--edge); background: var(--paper); overflow: auto; }
+  .panel { width: 42rem; max-width: calc(100% - 2rem); border: 1px solid var(--edge); background: var(--paper); overflow: auto; }
   pre { margin: 0; padding: 16px; font: 14px/1.5 monospace; color: var(--mark); }
   .marks { position: absolute; inset: 0; pointer-events: none; }
   .marks svg { position: absolute; width: 100%; height: 100%; fill: none; stroke: var(--line); stroke-width: 1.25; }
@@ -91,7 +91,7 @@ const PAGE = `<!doctype html><html lang="en"><head><title>Fig. 01</title><meta n
   @keyframes show { from { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .marks g { animation: none; } }
   @media (max-width: 63.99rem) { .marks { display: none; } .caption label { display: none; } }
-  @media (max-width: 47.99rem) { .figure { --side: 1rem; --top: 3.5rem; } .card { width: 20rem; max-width: none; flex-direction: column; } .card img { width: 318px; height: 318px; } .body { gap: 12px; } .caption { inset-inline: 1rem; } }
+  @media (max-width: 47.99rem) { .figure { --side: 1rem; --top: 3.5rem; } .card { width: min(20rem, round(down, 100% - 1rem, 2rem)); flex-direction: column; } .card img { width: 100%; height: auto; } .body { gap: 12px; } .caption { inset-inline: 1rem; } }
   @media print { .marks { display: none; } }
   @media (forced-colors: active) { .marks .halo { stroke: Canvas; } }
 </style></head><body><main class="drawings">
@@ -121,6 +121,11 @@ const WRONG = {
   'squares beside the card': { change: [['round(50% + var(--side) / 2, 1px) var(--top)', 'round(50% + 4px, 1px) calc(var(--top) + 5px)']], says: /the upper left corner of the card is 7\.5px across and 5\.\d+px down from a crossing of the squares/ },
   'squares between two pixels': { change: [['round(50% + var(--side) / 2, 1px)', 'calc(50% + var(--side) / 2)']], says: /its squares are not on whole px: each line is blurred over two/, width: 375 },
   'a card that no squares fit': { change: [['max-width: 100%; display: flex; overflow', 'max-width: 568px; display: flex; overflow']], says: /the card is 568 by 192px, not 576 by 192px/ },
+  'a phone card as wide as before': { change: [['width: min(20rem, round(down, 100% - 1rem, 2rem))', 'width: 20rem; max-width: none']], says: /^Fig\. 01: the card reaches 17px past the frame$/, width: 320 },
+  'a phone card from edge to edge': { change: [['width: min(20rem, round(down, 100% - 1rem, 2rem))', 'width: min(20rem, 100%)']], says: /^Fig\. 01: the card has 0px of paper between it and the frame, under 8px$/, width: 320 },
+  'code from edge to edge': { change: [['max-width: calc(100% - 2rem)', 'max-width: 100%']], says: /^Fig\. 01: the code panel has 0px of paper between it and the frame, under 8px$/, width: 375 },
+  'a phone card narrower than its room': { change: [['round(down, 100% - 1rem, 2rem)', 'round(down, 100% - 2rem, 2rem)']], says: /^Fig\. 01: the card is 288px wide, not 320px$/, width: 375 },
+  "a tablet with a phone's card": { change: [['width: 36rem; max-width: 100%', 'width: 20rem; max-width: 100%']], says: /^Fig\. 01: the card is 320px wide, not 576px$/, width: 768 },
   'a photo of the old height': { change: [['.card img { display: block; width: 190px; height: 190px', '.card img { display: block; width: 190px; height: 188px']], says: /the lower edge of the card is \d(\.\d+)?px from a line of the squares: the card is 190px high, a square 24px/ },
   'a code sample with the old photo': { change: [['width={190}', 'width={188}']], says: /the code sample says the photo is 188px wide: it is 190px/ },
   "a card with its own border instead of the drawing's": { change: [['border: 1px solid var(--line)', 'border: 1px solid var(--edge)']], says: /the outline of the card has a contrast of 1\.\d+:1 on the paper, under 3:1/ },
@@ -182,6 +187,8 @@ const BROKEN = {
   'comes back elsewhere': [["control.addEventListener('change', place);", "control.addEventListener('change', () => { if (control.checked) marks.style.top = '9px'; place(); });"]],
   'prints its marks': [['@media print { .marks { display: none; } }', '']],
   'prints no squares': [['@media print {', '@media print { .figure { background: none; }']],
+  'prints from the dark theme with its letters': [['  * { box-sizing', '  @media print and (prefers-color-scheme: dark) { :root { --ink: #f9fafb; } }\n  * { box-sizing']],
+  'prints with a dark part': [['<div class="marks"', '<p class="part">npm install <b>@vaneui/ui</b></p><div class="marks"'], ['  * { box-sizing', '  .part { margin: 0; padding: 4px; background: #030712; color: #f9fafb; } @media print { .part { background: none; } }\n  * { box-sizing']],
   'white labels': [['@media (forced-colors: active) {', '@media (forced-colors: active) { .marks { forced-color-adjust: none; } .marks b, .marks span { color: Canvas; }']],
   'white lines': [['@media (forced-colors: active) {', '@media (forced-colors: active) { .marks svg { stroke: Canvas; }']],
   'moves in forced colors': [['@media (forced-colors: active) {', '@media (forced-colors: active) { .marks span { margin-left: 7px; }']],
@@ -190,6 +197,7 @@ const BROKEN = {
   'squares by script': [['background-position: round(50% + var(--side) / 2, 1px) var(--top); }', '}'], ['const place = () => {', "const place = () => { figure.style.backgroundPosition = 'round(50% + var(--side) / 2, 1px) var(--top)';"]],
   'squares in px': [['--side: 1.5rem', '--side: 24px'], ['1px) var(--top)', '1px) 80px']],
   'labels that end beside their places': [['  @keyframes show', '  @media (prefers-reduced-motion: no-preference) { .marks span { animation: rise 300ms both; } } @keyframes rise { to { transform: none; } }\n  @keyframes show']],
+  'too wide between two phones': [['  @media print { .marks', '  @media (width: 360px) { .card { width: 20rem !important; } }\n  @media print { .marks']],
   'labels in px from the edge': [['at: [left, c.top + 48]', 'at: [120, c.top + 48]']],
 };
 const changed = (page, change) => change.reduce((html, [from, to]) => {
@@ -236,7 +244,7 @@ async function opened(name, then, { width = 1280, dark = false, reducedMotion = 
 test('the figure passes at every width, in light and dark', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
   const at = (width, dark) => opened('', async (page) => (await auditFigure(page, { width, timeout })).issues, { width, dark });
-  for (const issues of await Promise.all([[1280], [1280, true], [1024], [768, true], [375], [375, true], [320]].map((how) => at(...how)))) assert.deepEqual(issues, []);
+  for (const issues of await Promise.all([[1280], [1280, true], [1024], [768, true], [375], [375, true], [360], [320]].map((how) => at(...how)))) assert.deepEqual(issues, []);
 });
 
 test('a figure that breaks a rule is said to', { concurrency: 4 }, async (t) => {
@@ -254,7 +262,7 @@ test('switched off the figure is the plain card where it was, and switched on ag
   const switched = (name) => opened(name, async (page) => {
     const { reading, issues } = await auditFigure(page, { width: 1280, timeout });
     assert.deepEqual(issues, [], `"${name}" is wrong before it is switched`);
-    return (await auditFigureModes(page, reading, { timeout })).filter((issue) => /switch/.test(issue));
+    return auditFigureModes(page, reading, { timeout });
   });
   const [right, squares, outline, labels, border, moves, back] = await Promise.all(['', 'keeps its squares', 'keeps its outline', 'keeps its labels', 'loses its border', 'moves', 'comes back elsewhere'].map(switched));
   assert.deepEqual(right, []);
@@ -266,15 +274,56 @@ test('switched off the figure is the plain card where it was, and switched on ag
   assert.ok(back.includes('Fig. 01: switched off and on again the label "chip" moves by 9px'), back.join('\n'));
 });
 
-test('printed it is the card on its squares, and in forced colors its lines and labels show where they were', async (t) => {
+test('printed from both themes it is the card on its squares, and all text of the page can be read', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
-  const printed = (name) => opened(name, async (page) => auditFigureModes(page, (await auditFigure(page, { width: 1280, timeout })).reading, { timeout }));
-  const forced = (name, dark = false) => opened(name, async (page) => auditForcedFigure(page, (await auditFigure(page, { width: 1280, timeout })).reading, dark ? 'dark' : 'light', { timeout }), { dark });
-  const right = await Promise.all([printed(''), forced(''), forced('', true)]);
-  assert.deepEqual(right, [[], [], []]);
-  const [marks, squares, labels, lines, moved] = await Promise.all([printed('prints its marks'), printed('prints no squares'), forced('white labels'), forced('white lines'), forced('moves in forced colors')]);
+  const printed = (name, dark = false) => opened(name, async (page) => {
+    const found = await auditPrintedPage(page, { figure: true, timeout });
+    assert.equal(await page.evaluate(() => matchMedia('screen').matches), true, 'the page is still shown as print');
+    return found;
+  }, { dark });
+  assert.deepEqual(await Promise.all([printed(''), printed('', true)]), [[], []]);
+  const [marks, squares, part, light, dark] = await Promise.all([printed('prints its marks'), printed('prints no squares'), printed('prints with a dark part'), printed('prints from the dark theme with its letters'), printed('prints from the dark theme with its letters', true)]);
   assert.deepEqual(marks, ['Fig. 01: in print its lines still show', 'Fig. 01: in print its labels still show']);
   assert.deepEqual(squares, ['Fig. 01: in print its paper has no squares']);
+  assert.deepEqual(part, ['in print 2 texts have a contrast of 1.05:1, #f9fafb on #ffffff: "npm install", "@vaneui/ui"']);
+  assert.deepEqual(light, []);
+  // The headline, the caption, the words of the card, and white letters on a button as white
+  assert.match(dark[0], /^in print \d+ texts have a contrast of 1\.05:1, #f9fafb on #ffffff: "Clean UI", "Fig\. 01: live render", "Blueprint" and more$/);
+  assert.match(dark[1], /^in print 1 text has a contrast of 1\.05:1, #ffffff on #f9fafb: "Adopt"$/);
+  assert.ok(dark.includes('Fig. 01: in print its paper has no squares'), dark.join('\n'));
+  assert.ok(dark.some((issue) => /^Fig\. 01: in print the outline of the card has a contrast of 1\.\d+:1 on the paper, under 3:1$/.test(issue)), dark.join('\n'));
+});
+
+test('on paper a text is read with the color under it, by its size, and only where it shows', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const page = await browser.newPage();
+  await page.setContent(`<!doctype html><style>
+    body, p { transition: color 9s; } body { background: #000; color: #fff; } @media print { body { background: none; color: #111; } }
+    .gray { color: #8a8a8a; } .large { font-size: 24px; } .bold { font-size: 19px; font-weight: 700; } .regular { font-size: 19px; }
+    .dark { background: #111; color: #eee; } .tint { background: rgb(0 0 0 / 0.5); } .off { visibility: hidden; } .far { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+    input::placeholder { color: #ccc; } .none { display: none; } @media print { .none { display: block; } .screen { display: none; } }
+  </style>
+  <p>Black on paper, though the page is black on the screen and changes slowly</p>
+  <p class="gray">Small gray</p><p class="gray large">Large gray</p><p class="gray bold">Bold gray</p><p class="gray regular">Regular gray</p>
+  <p class="dark">Light on a dark box</p><div class="dark"><p style="color: #111">Dark on a dark box</p></div><p class="tint">Dark on a gray tint</p>
+  <p style="opacity: 0.4">Half through</p><p class="gray off">Hidden</p><p class="gray far">Only read aloud</p><p class="gray screen">Not on paper</p><p class="gray none">Only on paper</p>
+  <button class="gray" disabled>Off</button><label class="gray"><input type="checkbox" disabled> Off too</label>
+  <input placeholder="you@example.com"><input class="gray" value="Typed"><select class="gray" style="background: #fff"><option>One</option><option selected>Two</option></select>`);
+  const found = await auditPrintedPage(page);
+  await page.close();
+  assert.deepEqual(found, [
+    'in print 5 texts have a contrast of 3.45:1, #8a8a8a on #ffffff: "Small gray", "Regular gray", "Only on paper" and more',
+    'in print 1 text has a contrast of 1.00:1, #111111 on #111111: "Dark on a dark box"',
+    'in print 1 text has a contrast of 2.62:1, #a0a0a0 on #ffffff: "Half through"',
+    'in print 1 text has a contrast of 1.61:1, #cccccc on #ffffff: "you@example.com"',
+  ]);
+});
+
+test('in forced colors its lines and labels show where they were', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const forced = (name, dark = false) => opened(name, async (page) => auditForcedFigure(page, (await auditFigure(page, { width: 1280, timeout })).reading, dark ? 'dark' : 'light', { timeout }), { dark });
+  assert.deepEqual(await Promise.all([forced(''), forced('', true)]), [[], []]);
+  const [labels, lines, moved] = await Promise.all([forced('white labels'), forced('white lines'), forced('moves in forced colors')]);
   assert.deepEqual(labels, ['Fig. 01: in forced colors its labels for width, img, card, chip, more, adopt do not show']);
   assert.deepEqual(lines, ['Fig. 01: in forced colors its lines for width, img, card, chip, more, adopt do not show']);
   assert.ok(moved.includes('Fig. 01: in forced colors the label "chip" moves by 7px'), moved.join('\n'));
@@ -293,15 +342,16 @@ test('its lines are drawn one after the other, and at once for a reader who aske
 
 /** The screens the figure is read at with motion */
 const FIGURE_MOVES = /^(1920|1440|1100)px: Fig\. 01: /;
-test('it holds on other wide screens, with larger text, and without JavaScript', async (t) => {
+test('it holds on other screens, with larger text, and without JavaScript', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
   const alone = async (name) => {
     const usual = new Map();
     for (const width of [1280, 375]) usual.set(width, await opened(name, async (page) => (await auditFigure(page, { width, timeout })).reading, { width }));
     return auditFigureAlone(browser, url(name), usual, { timeout });
   };
-  const [right, script, px, edge, beside] = await Promise.all(['', 'squares by script', 'squares in px', 'labels in px from the edge', 'labels that end beside their places'].map(alone));
+  const [right, script, px, edge, beside, phone] = await Promise.all(['', 'squares by script', 'squares in px', 'labels in px from the edge', 'labels that end beside their places', 'too wide between two phones'].map(alone));
   assert.deepEqual(right, []);
+  assert.deepEqual(phone, ['360px: Fig. 01: the card has 3px of paper between it and the frame, under 8px']);
   assert.ok(script.some((issue) => /^1280px: Fig\. 01: without JavaScript the upper left corner of the card is [\d.]+px across and [\d.]+px down from a crossing of the squares$/.test(issue)), script.join('\n'));
   assert.ok(px.some((issue) => /^\d+px: with 20px text Fig\. 01: the upper left corner of the card is/.test(issue)), px.join('\n'));
   assert.ok(edge.some((issue) => /^1920px: Fig\. 01: the line of the part "img" does not reach its label "Img sm sharp"$/.test(issue)), edge.join('\n'));

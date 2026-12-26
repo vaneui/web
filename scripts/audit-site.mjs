@@ -23,9 +23,12 @@
  *   landing's at 580px. A corner marked on a photo is also read in forced colors (auditForcedColors),
  * - it is the landing, and its Fig. 01 (a live card with lines that name its props) does not lie on the squares
  *   of its paper, is not drawn in the grays of the drawings, or has a line that ends beside its part, a label
- *   that is cut off, covered or names a prop its code sample does not have there, or a width the card is not
- *   (figureIssues). Its lines, labels and switch are for screens from 1024px on. It is read at the widths of the
- *   drawings, and the image a shared link shows is read from its px (shareImageIssues).
+ *   that is cut off, covered or names a prop its code sample does not have there, or a width the card is not, or
+ *   its card or code panel comes too close to the frame or past it (figureIssues). Its lines, labels and switch are
+ *   for screens from 1024px on. It is read at the widths of the drawings, and the image a shared link shows is read
+ *   from its px (shareImageIssues),
+ * - it is one of PRINTED, a page of each kind, and has text on paper that cannot be read (auditPrintedPage): the
+ *   library prints every page in its light colors, whatever the theme, but colors of the site's own may stay dark.
  * A page with a drawing is also opened once, in the first theme, as other readers get it: with
  * JavaScript off, printed (auditPrinted), in forced colors, where its marks must stay in their places
  * (auditForcedMarks), and with 24px as the browser's font size, the landing with 20px and 32px too
@@ -33,9 +36,9 @@
  * A sample of pages is opened in a browser that does not know the `scripting` media feature
  * (auditUnknownScripting) and with scripts that never load (auditLostScripts), and another sample is
  * watched for the drawings and components it downloads and does not show (auditDownloads).
- * Fig. 01 is also read with its switch off and on again and printed (auditFigureModes), in forced colors
- * (auditForcedFigure), and with motion, on wider screens, with larger text and without JavaScript
- * (auditFigureAlone).
+ * Fig. 01 is also read with its switch off and on again (auditFigureModes), printed from both themes
+ * (auditPrintedPage), in forced colors (auditForcedFigure), and with motion, on wider screens and one more phone,
+ * with larger text and without JavaScript (auditFigureAlone).
  * The unit tests and the build cannot see any of these; they are what a phone or a dark page shows.
  *
  * What a page is waited for is counted in time the page has nothing to do, or on its own animations, not by
@@ -2094,6 +2097,10 @@ const FIGURE_PATH = '/';
 const FIGURE_PARTS = ['img', 'card', 'chip', 'more', 'adopt'];
 /** Its card in px, at full width: a phone's is narrower and as high as its text makes it */
 const FIGURE_CARD = { width: 576, height: 192, phone: 320 };
+/** The least room in px between the card, or the code under it, and the frame on both sides */
+const FIGURE_ROOM = 8;
+/** The narrowest screen in px with room for the full width of a phone's card */
+const FULL_FROM = 375;
 /** Its squares in px, for they are not enlarged with a component */
 const FIGURE_SQUARE = { wide: 24, phone: 16 };
 /** Props are bold from this weight on */
@@ -2108,8 +2115,8 @@ const FAINTEST = 4;
 const NEARLY = 52;
 /** A thin line between two px has half its ink in each: over this contrast it is there, and no line of the squares */
 const SEEN = 1.6;
-/** The screens its lines and labels are checked on besides those of the other pages, and those with the larger text of a reader */
-const FIGURE_WIDTHS = [1920, 1440, 1100];
+/** The screens it is checked on besides those of the other pages, and those with the larger text of a reader */
+const FIGURE_WIDTHS = [1920, 1440, 1100, 360];
 const FIGURE_LARGE_TEXTS = [{ text: 20, widths: [1280, 1920] }, { text: 24, widths: [1536, 1920, 1280] }];
 
 /** Runs in the page: the element of the figure, or null */
@@ -2467,9 +2474,14 @@ function paperIssues(r, { width, large }) {
   const phone = width < PHONE;
   const [full, side] = phone ? [FIGURE_CARD.phone, FIGURE_SQUARE.phone] : [FIGURE_CARD.width, FIGURE_SQUARE.wide];
   const { squares } = r;
-  if (!squares) return ['its paper has no squares'];
-  if (!squares.even) return ['its squares are not square, or not all of one size'];
-  if (!squares.sharp) return ['its squares are not on whole px: each line is blurred over two'];
+  for (const [what, { left, right }] of Object.entries({ 'the card': card, 'the code panel': r.panel })) {
+    const room = Math.min(left, r.clip.width - right);
+    if (room < 0) issues.push(`${what} reaches ${round(-room)}px past the frame`);
+    else if (room < FIGURE_ROOM) issues.push(`${what} has ${round(room)}px of paper between it and the frame, under ${FIGURE_ROOM}px`);
+  }
+  if (!squares) return [...issues, 'its paper has no squares'];
+  if (!squares.even) return [...issues, 'its squares are not square, or not all of one size'];
+  if (!squares.sharp) return [...issues, 'its squares are not on whole px: each line is blurred over two'];
   if (!large && Math.abs(squares.size - side) > 0.5) issues.push(`its squares are ${squares.size}px, not ${side}px`);
   if (squares.faded.length) issues.push(`its squares fade out or end before the ${squares.faded.join(', the ')} of the figure`);
   const [across, down] = [squares.offAcross(card.left), squares.offDown(card.top)];
@@ -2616,7 +2628,10 @@ const markedStill = (r, { control = false } = {}) => Object.entries({ 'its lines
 function figureIssues(r, { width = 1280, large = false } = {}) {
   if (!r) return ['the page has no figure: nothing around [data-anno="card"] with a code sample and the caption "Fig. 01"'];
   const issues = [...paperIssues(r, { width, large }), ...drawnIssues(r)];
-  if (!large && width >= SIDEBAR_WIDTH && [r.card.width - FIGURE_CARD.width, r.card.height - FIGURE_CARD.height].some((off) => Math.abs(off) > 0.5)) issues.push(`the card is ${round(r.card.width)} by ${round(r.card.height)}px, not ${FIGURE_CARD.width} by ${FIGURE_CARD.height}px`);
+  const full = width < PHONE ? FIGURE_CARD.phone : FIGURE_CARD.width;
+  if (!large && width >= SIDEBAR_WIDTH) {
+    if ([r.card.width - full, r.card.height - FIGURE_CARD.height].some((off) => Math.abs(off) > 0.5)) issues.push(`the card is ${round(r.card.width)} by ${round(r.card.height)}px, not ${full} by ${FIGURE_CARD.height}px`);
+  } else if (!large && width >= FULL_FROM && Math.abs(r.card.width - full) > 0.5) issues.push(`the card is ${round(r.card.width)}px wide, not ${full}px`);
   if (large ? r.control?.on || r.labels.length || r.leads.length : width >= SIDEBAR_WIDTH) issues.push(...markIssues(r));
   else issues.push(...markedStill(r, { control: true }).map((what) => `${what} on a screen without room for them`));
   return issues;
@@ -2663,8 +2678,7 @@ function movedIssues(usual, now) {
 }
 
 /**
- * Checks the figure of the open page, a wide one, as other readers get it: with its switch off and on again by the
- * keyboard, and printed.
+ * Checks the figure of the open page, a wide one, with its switch off and on again by the keyboard.
  * @param {import('playwright').Page} page
  * @param {any} usual the reading of auditFigure
  * @param {{ width?: number, timeout?: number }} [options]
@@ -2693,8 +2707,74 @@ export async function auditFigureModes(page, usual, { width = 1280, timeout } = 
       return [...back, ...movedIssues(usual, r)];
     }, timeout)).issues, 'switched off and on again '));
   }
+  return issues;
+}
+
+/**
+ * A page of each kind to print: the landing, the docs, the blocks, the tools and the playground. In both themes: on
+ * paper the library is light, and a color of the site's own that stays dark is on a dark page or in a dark part of a
+ * light one
+ */
+const PRINTED = ['/', '/docs/basic-components/button', '/blocks/cards', '/tools/contrast-checker', '/playground'];
+
+/**
+ * Runs in the page while it is shown as print: the texts under 4.5:1 there (large ones 3:1), by their color and the
+ * one under them, which is that of the boxes around a text on white paper. Squares, dots and hatches count for nothing:
+ * they are too faint. Text that is disabled may be faint, as on the screen. It cannot read a text on a surface that a
+ * `::before` paints (a filled SegmentedControl) nor one drawn as a skeleton: the pages in PRINTED have none
+ */
+function readPrintedText(painter) {
+  const { over, ratio } = painter();
+  // Else a color is still on its way from the screen's to the printed one
+  const still = document.createElement('style');
+  still.textContent = '*, ::placeholder { transition: none !important; }';
+  document.head.append(still);
+  const papers = new Map([[null, [255, 255, 255]]]);
+  const under = (el) => {
+    if (!papers.has(el)) papers.set(el, over(getComputedStyle(el).backgroundColor, under(el.parentElement)));
+    return papers.get(el);
+  };
+  const hex = (rgb) => `#${rgb.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('')}`;
+  const faint = new Map();
+  const read = (el, text, style = getComputedStyle(el)) => {
+    const { width, height } = el.getBoundingClientRect();
+    if (!text.trim() || width <= 1 || height <= 1 || !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return;
+    const paper = under(el);
+    let opacity = 1;
+    for (let p = el; p; p = p.parentElement) opacity *= Number(getComputedStyle(p).opacity);
+    const rgb = over(style.color, paper).map((c, i) => paper[i] + (c - paper[i]) * opacity);
+    const contrast = ratio(rgb, paper);
+    const size = parseFloat(style.fontSize);
+    if (contrast >= (size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700) ? 3 : 4.5)) return;
+    if (el.closest(':disabled, [aria-disabled="true"]') || el.closest('label')?.control?.disabled) return;
+    const pair = `${hex(rgb)} on ${hex(paper)}`;
+    if (!faint.has(pair)) faint.set(pair, { pair, contrast, texts: [] });
+    faint.get(pair).texts.push(text.replace(/\s+/g, ' ').trim());
+  };
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) if (!walker.currentNode.parentElement.closest('select, textarea')) read(walker.currentNode.parentElement, walker.currentNode.data);
+  for (const field of document.querySelectorAll('select, textarea, input:not([type=checkbox], [type=radio], [type=range], [type=color], [type=hidden])')) {
+    const said = field.selectedOptions?.[0]?.text ?? field.value;
+    read(field, said || field.placeholder || '', getComputedStyle(field, said ? null : '::placeholder'));
+  }
+  still.remove();
+  return [...faint.values()].toSorted((a, b) => b.texts.length - a.texts.length);
+}
+
+/**
+ * Prints the open page: all of its text can be read, and on the landing (`figure`) Fig. 01 is the card alone on its
+ * squares, in the grays of the drawings. A reader must get the same from both themes, so both are printed.
+ * @param {import('playwright').Page} page
+ * @param {{ figure?: boolean, width?: number, timeout?: number }} [options]
+ * @returns {Promise<string[]>}
+ */
+export async function auditPrintedPage(page, { figure = false, width = 1280, timeout } = {}) {
   await page.emulateMedia({ media: 'print' });
-  issues.push(...inFigure((await settledFigure(page, (r) => [...paperIssues(r, { width }), ...markedStill(r)], timeout)).issues, 'in print '));
+  const issues = (await page.evaluate(`(${readPrintedText})(${painter})`)).map(({ pair, contrast, texts }) => {
+    const said = [...new Set(texts)].map((text) => `"${text.length > 40 ? `${text.slice(0, 40)}...` : text}"`);
+    return `in print ${texts.length} text${texts.length > 1 ? 's have' : ' has'} a contrast of ${contrast.toFixed(2)}:1, ${pair}: ${said.slice(0, 3).join(', ')}${said.length > 3 ? ' and more' : ''}`;
+  });
+  if (figure) issues.push(...inFigure((await settledFigure(page, (r) => [...paperIssues(r, { width }), ...drawnIssues(r), ...markedStill(r)], timeout)).issues, 'in print '));
   await page.emulateMedia({ media: 'screen' });
   return issues;
 }
@@ -2748,7 +2828,7 @@ export async function auditFigureMotion(page, { reduced }) {
 }
 
 /**
- * Opens the landing in contexts of its own, for what its figure is to other readers: with motion and on other wide
+ * Opens the landing in contexts of its own, for what its figure is to other readers: with motion and on other
  * screens, with a larger browser text, and without JavaScript, where the paper and the card must lie where they do with it.
  * @param {import('playwright').Browser} browser
  * @param {string} url
@@ -3053,6 +3133,7 @@ async function auditTarget(browser, base, target, theme, widths, first) {
         const others = [...(first ? [...await auditFigureMotion(page, { reduced: true }), ...await auditFigureModes(page, usual, { width })] : []), ...await auditForcedFigure(page, usual, theme)];
         issues.push(...others.map((issue) => `${width}px: ${issue}`));
       }
+      if (i === 0 && PRINTED.includes(path)) issues.push(...(await auditPrintedPage(page, { figure: isLanding, width })).map((issue) => `${width}px: ${issue}`));
       if (first && i === 0 && drawnByWidth.size) issues.push(...[...await auditArrival(page), ...await auditPrinted(page), ...await auditForcedMarks(page)].map((issue) => `${width}px: ${issue}`));
     }
     const drawings = new Set([...drawnByWidth.values()].flat().map((reading) => reading.name));
