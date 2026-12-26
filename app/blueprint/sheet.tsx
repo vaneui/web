@@ -152,7 +152,7 @@ export function familyOf(el: Element): Family {
   return { sans: style.fontFamily, mono: style.getPropertyValue('--font-jetbrains-mono') || 'monospace' };
 }
 
-const SHIFT: Record<Label['stands'], string> = {
+export const SHIFT: Record<Label['stands'], string> = {
   top: 'translate(-50%, -100%)',
   bottom: 'translate(-50%, 0)',
   left: 'translate(-100%, -50%)',
@@ -160,16 +160,33 @@ const SHIFT: Record<Label['stands'], string> = {
   middle: 'translate(-50%, -50%)',
 };
 
-/** The labels of a sheet, for the eye only: the caption holds the same sizes for screen readers. `ruler` holds its numbers */
+/** The layer the labels lie on, for the eye only */
+export function LabelLayer({ font, children }: { font: number; children: React.ReactNode }) {
+  return <div aria-hidden="true" className="bp-labels" style={{ fontSize: font, lineHeight: LINE_HEIGHT }}>{children}</div>;
+}
+
+/** One label at its point: a word, and in the ink what it says of it */
+export function LabelAt({ word, says, x, y, stands, stacked, style, ...hooks }: Pick<Label, 'word' | 'x' | 'y' | 'stands' | 'stacked'> & {
+  says?: string | number;
+  /** Its `data-` attributes */
+  [hook: `data-${string}`]: string | number | undefined;
+  style?: React.CSSProperties;
+}) {
+  return (
+    <span className="bp-label" data-stacked={stacked || undefined} {...hooks}
+          style={{ left: x, top: y, transform: SHIFT[stands], padding: `${PAD_Y}px ${PAD_X}px`, ...style }}>
+      {word}{says !== undefined && <> <b style={{ marginInlineStart: stacked ? undefined : `${SPACE}em` }}>{says}</b></>}
+    </span>
+  );
+}
+
+/** The labels of a sheet; the caption holds the same sizes for screen readers. `ruler` holds its numbers */
 export function Labels({ labels, font, ruler = [] }: Pick<Sheet, 'labels' | 'font' | 'ruler'>) {
   return (
-    <div aria-hidden="true" className="bp-labels" style={{ fontSize: font, lineHeight: LINE_HEIGHT }}>
+    <LabelLayer font={font}>
       {labels.map(({ word, shown, value, mark, x, y, stands, stacked }) => (
-        <span key={`${word} ${mark?.measure}`} className="bp-label" data-stacked={stacked || undefined}
-              data-blueprint-label={word} data-value={value} data-measure={mark?.measure} data-of={mark?.of} data-to={mark?.to}
-              style={{ left: x, top: y, transform: SHIFT[stands], padding: `${PAD_Y}px ${PAD_X}px` }}>
-          {shown}{value !== undefined && <> <b style={{ marginInlineStart: stacked ? undefined : `${SPACE}em` }}>{value}</b></>}
-        </span>
+        <LabelAt key={`${word} ${mark?.measure}`} word={shown} says={value} x={x} y={y} stands={stands} stacked={stacked}
+                 data-blueprint-label={word} data-value={value} data-measure={mark?.measure} data-of={mark?.of} data-to={mark?.to}/>
       ))}
       {ruler.map(({ value, x, y }) => (
         <span key={value} className="bp-label" data-blueprint-tick data-value={value}
@@ -177,6 +194,6 @@ export function Labels({ labels, font, ruler = [] }: Pick<Sheet, 'labels' | 'fon
           <b>{value}</b>
         </span>
       ))}
-    </div>
+    </LabelLayer>
   );
 }
