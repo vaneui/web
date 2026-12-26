@@ -1,4 +1,4 @@
-VaneUI screens are neutral by default, so a color stands out and tells the reader something. This page shows the eight appearances and how to use them well in light mode, dark mode and with your own brand color.
+VaneUI screens are neutral by default, so a color stands out and tells the reader something. This page shows the eight appearances and how to use them in light mode, in dark mode and with your own brand color.
 
 ## Eight appearances, one for each job
 
@@ -353,7 +353,7 @@ The filled background is your color itself, and the rest of the palette keeps it
 
 ## A filled surface takes over the color of its text
 
-On any filled component, such as a card, section or alert, text, links and `ghost` buttons switch to colors that read on the fill, whatever appearance you gave them. Outline and filled buttons have a background of their own, so they keep their colors. Use one of those for an action that has to look dangerous.
+On any filled component (a card, section or alert), text, links and `ghost` buttons switch to colors that read on the fill, whatever appearance you gave them. Outline and filled buttons have a background of their own, so they keep their colors. Use one of those for an action that has to look dangerous.
 
 ```tsx preview
 <Grid2>

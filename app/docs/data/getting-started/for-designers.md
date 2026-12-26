@@ -2,7 +2,7 @@ You do not need to write code to design for VaneUI. You need the names of its op
 
 ## Five sizes, eight appearances, three variants, four shapes
 
-VaneUI describes a component with words, and the developer types the same words. Each picture below shows one set of choices, with the prop name under each. Buttons start at `sm`, `primary`, `outline` and `squircle`.
+VaneUI describes a component with words, and the developer types the same words. Each row of the picture below shows one set of choices and the prop name of each option. Buttons start at `sm`, `primary`, `outline` and `squircle`.
 
 ```tsx preview
 <Card>
@@ -61,7 +61,7 @@ VaneUI has no design file library and no Figma kit. A team can build one from `t
 
 Write each element as its component and props, such as `<Button sm accent filled>`. "A small blue button" leaves three choices open. Use size and appearance names in place of pixels and hex values, and say what changes on a phone and in dark mode.
 
-A design usually shows the easy case. Draw what happens with a long name, and what the screen looks like while its data loads.
+A design usually shows the ideal case. Draw what happens with a long name, and what the screen looks like while its data loads.
 
 ```tsx preview
 <Grid2>

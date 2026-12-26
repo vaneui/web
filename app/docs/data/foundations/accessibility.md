@@ -1,4 +1,4 @@
-Accessibility in VaneUI is shared work. The components look after focus, contrast and keyboard behavior, and you supply the names, labels and words that only your screen knows. This page shows which is which and aims at WCAG 2.2 level AA.
+Accessibility in VaneUI is shared work. The components look after focus, contrast and keyboard behavior, and you supply the names, labels and words that only your screen knows. This page shows which is which, with WCAG 2.2 level AA as the target.
 
 ## A screen to try with the keyboard
 
@@ -90,7 +90,7 @@ The two buttons below look the same. The difference is what a screen reader says
 
 ## Keep a visible label on every field
 
-Use `Field` or `Label` and keep the placeholder for an example at most, as [Labels, help text and placeholders](/docs/foundations/writing-ui-text#labels-help-text-and-placeholders) shows.
+Name each field with `Field` or `Label`. A placeholder holds an example at most, as [Labels, help text and placeholders](/docs/foundations/writing-ui-text#labels-help-text-and-placeholders) shows.
 
 ## Say the status in words
 

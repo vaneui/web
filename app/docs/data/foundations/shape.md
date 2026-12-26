@@ -2,7 +2,7 @@ Shape is how round a component's corners are. VaneUI gives each component a fitt
 
 ## The four shapes
 
-Components with corners take one of four shape props: `squircle`, `rounded`, `pill` or `sharp`. A squircle is a soft, smooth corner, and `rounded` is a plain circular one. `pill` makes the ends fully round, and `sharp` makes them square.
+Components with corners take one of four shape props: `squircle`, `rounded`, `pill` or `sharp`. A squircle is a soft, smooth corner, and `rounded` is a plain circular one. `pill` makes the ends fully round, and `sharp` makes the corners square.
 
 A pill is for controls and labels, not for surfaces, so it is shown on a button and a badge only.
 

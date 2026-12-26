@@ -170,7 +170,7 @@ Each size prop sets a unitless `--fs-unit`. The font size is `--fs-unit` times `
 
 ### Font size and line height by component
 
-Each row is one step of the type scale, set with the real component at the size it renders for your screen. Next to it (under it on a phone) are the components and sizes that share the step, the size and line height in pixels on a desktop, a tablet (below 1024px) and a phone (below 768px), with your screen's width marked, the weight and the letter spacing. The line height is a ratio of the font size, so it scales with it.
+Each row is one step of the type scale, set with the real component at the size it renders for your screen. Next to it (under it on a phone) are the components and sizes that share the step, then the size and line height in pixels on a desktop, a tablet (below 1024px) and a phone (below 768px), with your screen's width marked. The weight and the letter spacing come last. The line height is a ratio of the font size, so it scales with it.
 
 ```reference
 type-specimen
@@ -178,7 +178,7 @@ type-specimen
 
 ### Control text and height
 
-[Control heights](#control-heights) shows the height and text size of each control size. They cover `Button`, `IconButton`, `Input`, `Textarea` and `Select`. A `Textarea` is taller than that height, because it starts at three lines.
+[Control heights](#control-heights) shows the height and text size of each control size. These cover `Button`, `IconButton`, `Input`, `Textarea` and `Select`. A `Textarea` is taller than that height, because it starts at three lines.
 
 ### Panel scale
 
@@ -481,7 +481,7 @@ In a Tailwind v4 build the `raised`, `overlay` and `dialog` tokens are utilities
 
 `--sticky-top` clears a fixed bar above the header. `--scroll-shadow` sets the shadow that fades in over the first 32px of page scroll (the `md` layout shadow by default). It follows the page scroll, not the moment the header sticks, and needs CSS scroll timelines (Chrome 115, Safari 26, Firefox 159). Without them the header keeps its own shadow.
 
-`sticky` does not stop the header from covering a focused control. Reserve its height on the scrolling element, and use `scroll-padding-bottom` for a bar stuck to the bottom:
+`sticky` does not stop the header from covering a focused control. Reserve its height on the scrolling element with `scroll-padding-top`, and use `scroll-padding-bottom` for a bar stuck to the bottom:
 
 ```css
 html { scroll-padding-top: 4rem; } /* the sticky header's height */

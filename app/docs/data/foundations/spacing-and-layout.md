@@ -166,7 +166,7 @@ Keep screens dense where people work and roomy where they read. Buttons and fiel
 </Row>
 ```
 
-Controls are 24 to 48px tall. On a screen made mainly for touch, `lg` is 40px and `xl` is 48px, so a 44px target means `xl`. `xs` is 24px, the minimum target size in WCAG 2.2, so keep it for secondary actions with room around them.
+Controls are 24 to 48px tall. `lg` is 40px and `xl` is 48px, so on a screen made mainly for touch, a 44px target means `xl`. `xs` is 24px, the minimum target size in WCAG 2.2, so keep it for secondary actions with room around them.
 
 Give the controls in one row the same size. Fields and buttons share a default, so they line up until you change only one of them.
 

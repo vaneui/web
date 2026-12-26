@@ -28,7 +28,7 @@ A chart reads these colors by itself. A series can name another one with `color`
 
 ## One series takes one color
 
-A chart with a single series uses an appearance, `accent` by default. Set another on the chart, as in `<BarChart success>`, when the whole measure has a meaning. The palette starts only at the second series.
+A chart with a single series uses an appearance, `accent` by default. Set another on the chart, as in `<BarChart success>`, when the whole measure has a meaning. Two or more series take the palette.
 
 ```tsx preview
 <Grid2>
@@ -121,7 +121,7 @@ Series and parts take the palette in order. After the eighth the colors repeat, 
 
 ## Highlight the one value that matters
 
-To point at one bar, pass its index to `highlight`. The others take a muted step of the same color and stay at 3:1 against the card, so they can still be read. Bar, combo and sparkline charts take this prop. A new color would read as a new kind of thing.
+To point at one bar, pass its index to `highlight`. The others take a muted step of the same color and stay at 3:1 against the card, so they can still be read. A new color would read as a new kind of thing. Bar, combo and sparkline charts take this prop.
 
 ```tsx preview
 <Grid2>

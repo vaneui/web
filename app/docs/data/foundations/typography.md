@@ -4,7 +4,7 @@ VaneUI has one type scale: three heading components and `Text`, each in five siz
 
 `PageTitle` names the screen, `SectionTitle` starts a part of it and `Title` heads a card or a small group. `Text` carries everything else.
 
-Each row below is one step of the scale, set with the real component at the size it renders for your screen. Next to it (under it on a phone) are the components and sizes that share the step, the size and line height in pixels on a desktop, a tablet and a phone (your screen's width is marked), the weight and the letter spacing.
+Each row below is one step of the scale, set with the real component at the size it renders for your screen. Next to it (under it on a phone) are the components and sizes that share the step, then the size and line height in pixels on a desktop, a tablet and a phone, with your screen's width marked. The weight and the letter spacing come last.
 
 ```reference
 type-specimen
@@ -113,7 +113,7 @@ When a heading needs a different level from the one its component gives, set it 
 
 ## Product screens and marketing pages
 
-On an app screen, leave the three headings at their default size. On `PageTitle` and `SectionTitle`, `lg` and `xl` are hero sizes for landing pages. On a screen people use all day, they push the controls down and compete with the content.
+On an app screen, leave the three headings at their default size. `lg` and `xl` on `PageTitle` and `SectionTitle` are hero sizes for landing pages: on a screen people use all day, they push the controls down and compete with the content.
 
 ```tsx preview
 <Grid2>

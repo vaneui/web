@@ -40,7 +40,7 @@ You rarely set any of this yourself. `Modal`, `Popup`, `Menu` and `Tooltip` come
 
 ## Keep content in the flow flat
 
-A shadow says "this is above the page". That is false for a card in a grid, and once every card has one, the menu that really floats no longer stands out. A border and space are enough, and where space does not separate two groups, draw a line. Keep `shadow` for a card that is lifted, such as one being dragged.
+A shadow says "this is above the page". That is false for a card in a grid, and once every card has one, a menu that does float no longer stands out. A border and space are enough, and where space does not separate two groups, draw a line. Keep `shadow` for a card that is lifted, such as one being dragged.
 
 Group content inside one card with lines, not with a second card: see [Grouping without nesting cards](/docs/foundations/spacing-and-layout#grouping-without-nesting-cards).
 
@@ -168,7 +168,7 @@ A black shadow barely shows on a near-black page. In dark mode, cards, menus and
 </Grid2>
 ```
 
-There is only one raised step. A menu over a card has the same color as the card, and its border and shadow set it apart. So do not add a stronger shadow to a card that looks flat in dark mode. Keep its border.
+There is only one raised step. A menu over a card has the same color as the card, and its border and shadow set it apart. If a card looks flat in dark mode, keep its border rather than adding a stronger shadow.
 
 ## Give a sticky header a surface and a scroll shadow
 
