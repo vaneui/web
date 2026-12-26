@@ -6,6 +6,8 @@
  * - it scrolls sideways (the document is wider than the screen),
  * - an element reaches past the screen's edge with no scrolling or clipping box around it,
  * - an open dialog, menu or popover sits partly off the screen,
+ * - two texts that read as one line (a count next to its label, a time at the other end of a row) do not
+ *   share a baseline: one sits half a pixel or more above or below the other (readLines, lineIssues),
  * - axe finds a serious or critical violation (color contrast included), checked at 1280px,
  * - an animation runs forever although the visitor asked for reduced motion,
  * - the page throws, logs a warning or an error to the console (a preload warning only when the
@@ -104,6 +106,15 @@ export const ALLOWED = [
     issue: `axe label-content-name-mismatch: a[href$="${href}"]`,
     reason: "a workspace link shows the workspace's initials in an Avatar and is named by the workspace's full name, which its tooltip shows",
   }))),
+  ...[
+    { path: '/blocks/plan-breakdown/', share: '46%', value: '$59,070' },
+    { path: '/blocks/revenue-dashboard/', share: '46%', value: '$59,070' },
+    { path: '/blocks/donut-chart/', share: '42%', value: '$54,120' },
+  ].map(({ path, share, value }) => ({
+    path,
+    issue: `"${share}" sits 2px above the line of "${value}" in div.vane-row`,
+    reason: "the list of parts next to a DonutChart is drawn inside the installed @vaneui/charts, which centers the share on the value: the site cannot set it, and the entry goes when a release of the package puts both on one line",
+  })),
 ];
 
 /** The sitemap's pages as paths, with each block page swapped for its preview (the block alone). */
@@ -173,6 +184,227 @@ function layoutIssues() {
     if (r.left < -1 || r.right > vw + 1 || r.top < -1 || (fixed && r.bottom > vh + 1)) issues.push(`an overlay is partly off the screen: ${name(el)}`);
   }
   return issues;
+}
+
+/**
+ * Runs in the page: every two texts a reader takes for one line, with how far their baselines are apart,
+ * as facts lineIssues judges. In a flex row two texts are on one line at any distance, when no other text and
+ * no field stands between them (an icon or a Badge may): how far a time is from the sentence before it depends
+ * on how wide the browser draws the sentence. The exceptions are texts that belong to something of their own:
+ * - the words of a button, a link or a label with a padding, centered in a box that may show under the pointer only,
+ * - the words under or over a picture,
+ * - two texts that are each centered in a column of their own.
+ * Those, and texts anywhere else (in a sentence, in cells of a grid), are on one line when they stand side by
+ * side: at most SIDE px apart, or up to COLUMN px when one has a column of its own that reaches this close to
+ * the other (a list of labels and values). Painted boxes with a text between the two (a Badge, a Kbd, a Chip)
+ * carry the line on: a name, a badge and a time are side by side however wide the badge is, when each gap on
+ * the way, from edge to edge, is at most SIDE px. Left out are:
+ * - what a reader does not see (hidden, see-through, cut away by its box, for screen readers only), and
+ *   what is no text of the page's own (in an svg or a field, a check mark or a dot without a letter),
+ * - a text of several lines, a column of several texts (a name over its details), whose first line is often a
+ *   heading of its own and not the start of the row's line, and texts that are not level (a row that wrapped),
+ * - a text in a painted box (a Badge, a Kbd), which stands on the line as an icon does, and a <sup> or
+ *   <sub>, which leaves the line on purpose.
+ *
+ * The baseline is measured without touching the page's own elements: where it lies in a line of text
+ * depends on the font alone, so it is read once for each font, from a letter and an empty inline-block (its
+ * bottom edge is the baseline) in an element that is gone again before the browser paints. Everything is in
+ * px of the text's own size, so a block drawn smaller (a thumbnail) reads as it does on its own page.
+ *
+ * @returns {{ text: { words: string, size: number }, next: { words: string, size: number }, offset: number, where: string, path: string }[]}
+ *   `text` is the smaller of the two, or the second; `offset` is how far it sits below (above, when negative)
+ *   the baseline of `next`; `where` names the element around both, `path` where on the page that is
+ */
+export function readLines() {
+  /** The widest gap in a line, 16px, and half a pixel for fractions */
+  const SIDE = 16.5;
+  /** The widest between a label in a column of its own and its value */
+  const COLUMN = 48;
+  const FONT = ['font-family', 'font-size', 'font-weight', 'font-style', 'font-stretch', 'font-size-adjust', 'font-variation-settings'];
+  const SKIP = 'script, style, noscript, template, iframe, canvas, video, audio, object, input, select, textarea, sup, sub';
+
+  const holder = document.createElement('div');
+  holder.style.cssText = 'all: initial; position: absolute; top: 0; left: 0; visibility: hidden; white-space: nowrap;';
+  const letter = document.createTextNode('x');
+  const base = document.createElement('span');
+  base.style.cssText = 'all: initial; display: inline-block; width: 0; height: 0;';
+  holder.append(letter, base);
+  document.body.append(holder);
+
+  const px = (value) => parseFloat(value) || 0;
+  const rangeOf = (node) => {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    return range;
+  };
+  const rectsOf = (node) => [...rangeOf(node).getClientRects()].filter((r) => r.width > 0.1 && r.height > 0.1);
+  const fonts = new Map();
+  /** How tall a line of text is in a font, and how much of it is above the baseline */
+  const fontOf = (style) => {
+    const values = FONT.map((name) => style.getPropertyValue(name));
+    const key = values.join('|');
+    if (!fonts.has(key)) {
+      FONT.forEach((name, i) => holder.style.setProperty(name, values[i]));
+      const [line] = rectsOf(letter);
+      fonts.set(key, line ? { height: line.height, above: base.getBoundingClientRect().bottom - line.top } : null);
+    }
+    return fonts.get(key);
+  };
+
+  const clear = (color) => color === 'transparent' || /^rgba\(.*,\s*0\)$|\/\s*0%?\)$/.test(color);
+  const paintsBox = (style) => !clear(style.backgroundColor) || style.backgroundImage !== 'none'
+    || ['top', 'right', 'bottom', 'left'].every((side) => px(style.getPropertyValue(`border-${side}-width`)) > 0 && !clear(style.getPropertyValue(`border-${side}-color`)))
+    || (style.boxShadow !== 'none' && style.boxShadow.split(/,(?![^(]*\))/).some((shadow) => {
+      const color = /[a-z-]+\([^)]*\)/.exec(shadow)?.[0] ?? '';
+      return !clear(color) && /[1-9]/.test(shadow.replace(color, ''));
+    }));
+  const turned = (style) => {
+    const { b, c } = new DOMMatrix(style.transform === 'none' ? '' : style.transform);
+    return style.writingMode !== 'horizontal-tb' || style.rotate !== 'none' || Math.abs(b) > 0.001 || Math.abs(c) > 0.001;
+  };
+  const nameOf = (el) => {
+    const vane = [...el.classList].find((c) => /^vane-[a-z]/.test(c) && !/^vane-(text-run|squircle|field-focus)$/.test(c));
+    return `${el.tagName.toLowerCase()}${vane ? `.${vane}` : ''}`;
+  };
+  const pathOf = (el) => (el && el !== document.body ? `${pathOf(el.parentElement)} > ${nameOf(el)}` : '');
+  /** On one line, whatever stands between them: half of the lower text is level with the other */
+  const level = (a, b) => Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) >= Math.min(a.bottom - a.top, b.bottom - b.top) / 2;
+
+  const pairs = [];
+  /** The widest gap on the way from one text to another, over the painted boxes that stand between them */
+  const widestGap = (a, b, boxed) => {
+    const between = boxed.filter((text) => level(text, a) && level(text, b)).map(({ box }) => box)
+      .filter((box) => box.left > a.right - 1 && box.right < b.left + 1).toSorted((one, other) => one.left - other.left);
+    let [widest, reached] = [0, a.right];
+    for (const { left, right } of [...between, { left: b.left, right: b.left }]) {
+      widest = Math.max(widest, left - reached);
+      reached = Math.max(reached, right);
+    }
+    return widest;
+  };
+  /** Whether two texts in one flex row are its two ends, at any distance: `between` is what else there is to read on it */
+  const twoEnds = (first, second, a, b, between) => {
+    const centered = ({ texts, left, right }) => Math.min(...texts.map((text) => text.left)) - left > 1 && right - Math.max(...texts.map((text) => text.right)) > 1;
+    return first.inRow && second.inRow && !a.ofItsOwn && !b.ofItsOwn && !(centered(first) && centered(second))
+      && !between.some((other) => other.left > a.right - 1 && other.right < b.left + 1 && level(other, a) && level(other, b));
+  };
+  const compare = (first, second, around, boxed, between) => {
+    const a = first.texts.reduce((far, text) => (text.right > far.right ? text : far));
+    const b = second.texts.reduce((far, text) => (text.left < far.left ? text : far));
+    const scale = Math.max(a.scale, b.scale);
+    const apart = (b.left - a.right) / scale;
+    if (apart < -1 || !level(a, b)) return;
+    if (widestGap(a, b, boxed) / scale > SIDE && !twoEnds(first, second, a, b, between)) {
+      // The empty room of each text's column between the two: a label leaves some, its value none. Names centered in two cells both do
+      const [some, none] = [first.right - a.right, b.left - second.left].map((room) => room / scale).toSorted((m, n) => n - m);
+      if (apart > COLUMN || none > 1 || apart - some > SIDE) return;
+    }
+    const [text, next] = a.size < b.size ? [a, b] : [b, a];
+    const face = ({ words, size }) => ({ words: words.trim(), size });
+    pairs.push({ text: face(text), next: face(next), offset: (text.baseline - next.baseline) / scale, where: nameOf(around), path: pathOf(around) });
+  };
+
+  /** The text in a text node: [] for nothing to read, null for more than one line */
+  const textOf = (node) => {
+    if (!/[\p{L}\p{N}]/u.test(node.data)) return [];
+    const style = getComputedStyle(node.parentElement);
+    let box = node.parentElement;
+    while (box && getComputedStyle(box).display === 'contents') box = box.parentElement;
+    if (!box?.checkVisibility({ visibilityProperty: true, opacityProperty: true }) || clear(style.color)) return [];
+    const [rects, font] = [rectsOf(node), fontOf(style)];
+    if (!rects.length || !font) return [];
+    const [{ top, bottom }] = rects;
+    if (rects.some((r) => Math.abs(r.top - top) > 1)) return null;
+    const scale = (bottom - top) / font.height;
+    return [{
+      words: node.data.replace(/\s+/g, ' '), size: px(style.fontSize), scale, baseline: top + font.above * scale, box: null, ofItsOwn: false,
+      top, bottom, left: Math.min(...rects.map((r) => r.left)), right: Math.max(...rects.map((r) => r.right)),
+    }];
+  };
+  /** One child on the line around it: its texts, whether it is an item of a flex row, and where the column it is ends, when it holds nothing but text */
+  const placeOf = (child, line, inRow) => {
+    const texts = line.filter((text) => !text.box);
+    const place = { texts, inRow, left: Math.min(...line.map((text) => text.left)), right: Math.max(...line.map((text) => text.right)) };
+    if (child.nodeType !== Node.ELEMENT_NODE) return place;
+    const style = getComputedStyle(child);
+    if (/^(absolute|fixed)$/.test(style.position)) place.inRow = false;
+    if ([...child.querySelectorAll('*')].some((el) => !el.textContent.trim())) return place;
+    if (/^(inline|contents)$/.test(style.display)) return place;
+    const box = child.getBoundingClientRect();
+    place.left = Math.min(place.left, box.left + px(style.borderLeftWidth) + px(style.paddingLeft));
+    place.right = Math.max(place.right, box.right - px(style.borderRightWidth) - px(style.paddingRight));
+    return place;
+  };
+  /** Whether the texts of an element belong to it and not to the row around it: it is a control with a padding, or they stand under or over something else in it */
+  const holdsItsOwn = (el, style, texts) => (el.matches('a, button, summary, label') && px(style.paddingLeft) > 0 && px(style.paddingRight) > 0)
+    || [...el.children].some((child) => {
+      const box = child.getBoundingClientRect();
+      return Math.min(box.width, box.height) > 2 && texts.every((text) => box.bottom < text.top + 1 || box.top > text.bottom - 1) && child.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+    });
+  /** The texts in a node, which stand on one line: [] for none, null for more than one line. A text in a painted box has the edges of that box as `box`. Compares them on the way */
+  const lineOf = (node) => {
+    if (node.nodeType === Node.TEXT_NODE) return textOf(node);
+    if (node.nodeType !== Node.ELEMENT_NODE || node instanceof SVGElement || node.matches(SKIP)) return [];
+    const before = pairs.length;
+    const lines = [...node.childNodes].map((child) => ({ child, line: lineOf(child) })).filter(({ line }) => line === null || line.length);
+    if (!lines.length) return [];
+    const style = getComputedStyle(node);
+    const box = node.getBoundingClientRect();
+    const cuts = style.display !== 'inline' && /hidden|clip/.test(style.overflowX);
+    if (turned(style) || (cuts && Math.min(box.width, box.height) <= 2)) {
+      pairs.length = before; // text on its side, or in the pixel that hides a text for screen readers
+      return [];
+    }
+    const inRow = /flex$/.test(style.display) && style.flexDirection.startsWith('row');
+    const places = lines.filter(({ line }) => line?.some((text) => !text.box)).map(({ child, line }) => placeOf(child, line, inRow));
+    const boxed = lines.flatMap(({ line }) => line ?? []).filter((text) => text.box);
+    const between = inRow ? [
+      ...places.flatMap(({ texts }) => texts),
+      ...lines.filter(({ line }) => line === null).map(({ child }) => rangeOf(child).getBoundingClientRect()),
+      ...[...node.querySelectorAll('input, select, textarea')].map((field) => field.getBoundingClientRect()),
+    ] : [];
+    places.forEach((one, i) => places.slice(i + 1).forEach((other) => (one.left <= other.left ? compare(one, other, node, boxed, between) : compare(other, one, node, boxed, between))));
+
+    if (lines.some(({ line }) => line === null)) return null;
+    let texts = [];
+    for (const text of lines.flatMap(({ line }) => line)) {
+      if (texts.some((other) => !level(text, other))) return null;
+      // React writes "of {plan} planned" as three texts in a row: they are one
+      const last = texts.at(-1);
+      const runsOn = last && text.size === last.size && text.box === last.box && Math.abs(text.left - last.right) < 0.5 && Math.abs(text.baseline - last.baseline) < 0.1;
+      if (runsOn) texts[texts.length - 1] = { ...last, words: last.words + text.words, right: text.right };
+      else texts.push(text);
+    }
+    const cut = (part) => ({ ...part, left: Math.max(part.left, box.left), right: Math.min(part.right, box.right) });
+    if (cuts) texts = texts.map((text) => ({ ...cut(text), box: text.box && cut(text.box) })).filter((text) => text.right > text.left);
+    if (holdsItsOwn(node, style, texts)) texts = texts.map((text) => ({ ...text, ofItsOwn: true }));
+    return paintsBox(style) ? texts.map((text) => ({ ...text, box: { left: box.left, right: box.right } })) : texts;
+  };
+  lineOf(document.body);
+  holder.remove();
+  return pairs;
+}
+
+/** Baselines closer than this, in px, are one line to the eye */
+const SAME_LINE = 0.5;
+
+/**
+ * The texts that do not stand on the line of the text next to them, from what readLines returns. A list
+ * says it once: the rows in one place of the page, with the same sizes and the same distance, are one
+ * mistake, named by the first of them.
+ * @param {ReturnType<typeof readLines>} pairs
+ * @returns {string[]}
+ */
+export function lineIssues(pairs) {
+  const kinds = new Map();
+  for (const pair of pairs) {
+    if (Math.abs(pair.offset) < SAME_LINE) continue;
+    const kind = [pair.path, pair.text.size, pair.next.size, pair.offset.toFixed(1)].join('|');
+    kinds.set(kind, [...(kinds.get(kind) ?? []), pair]);
+  }
+  const short = (words) => `"${words.slice(0, 40)}"`;
+  return [...kinds.values()].map(([{ text, next, offset, where }, ...more]) => `${short(text.words)} sits ${Math.round(Math.abs(offset) * 10) / 10}px `
+    + `${offset < 0 ? 'above' : 'below'} the line of ${short(next.words)} in ${where}${more.length ? ` (and ${more.length} more like it)` : ''}`);
 }
 
 /** Runs in the page: animations that never end and still run, under prefers-reduced-motion: reduce */
@@ -1982,7 +2214,7 @@ async function auditTarget(browser, base, target, theme, widths, first) {
     };
     for (const [i, width] of widths.entries()) {
       if (i > 0) await resize(width);
-      for (const issue of await page.evaluate(layoutIssues)) issues.push(`${width}px: ${issue}`);
+      for (const issue of [...await page.evaluate(layoutIssues), ...lineIssues(await page.evaluate(readLines))]) issues.push(`${width}px: ${issue}`);
       if (i === 0) {
         const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
         for (const v of axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')) {

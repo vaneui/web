@@ -22,7 +22,7 @@ export function SlackAlert({ channel = "revenue-alerts", drop = "5", ...props }:
       <Row itemsStart sm>
         <Logo size={36} />
         <Col xs flex1 minW0>
-          <Row xs flexWrap>
+          <Row xs flexWrap itemsBaseline>
             <Text sm fontSemibold>Fieldnote</Text>
             <Badge xs>App</Badge>
             <Text xs tertiary>9:41 AM</Text>

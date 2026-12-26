@@ -53,7 +53,8 @@ export function LandingHeader() {
         {/* Brand cell: as wide as the docs sidebar, so on docs the nav starts at the content column */}
         <Row sm noShrink className="px-5 max-mobile:px-4 lg:w-[calc(16rem-1px)]">
           <Logo mobileMarkOnly/>
-          <Text as="span" xs fontMono tertiary mobileHide>v{VERSION}</Text>
+          {/* In a line as tall as the name's, so both stand on one baseline */}
+          <Text as="span" mobileHide><Text as="span" xs fontMono tertiary>v{VERSION}</Text></Text>
         </Row>
 
         {/* Nav links: no cell borders; the current section keeps its accent bar on the bottom line */}

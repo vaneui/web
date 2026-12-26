@@ -19,7 +19,7 @@ export function TeamMembers() {
 
           <Grid3 tabularNums autoFit>
             <Card>
-              <Row justifyBetween><Text sm secondary>Seats used</Text><Text xs tertiary>Growth plan</Text></Row>
+              <Row justifyBetween itemsBaseline><Text sm secondary>Seats used</Text><Text xs tertiary>Growth plan</Text></Row>
               <Title as="p" xl>8 of 10</Title>
               <Progress xs accent value={80} aria-label="Seats used" />
             </Card>

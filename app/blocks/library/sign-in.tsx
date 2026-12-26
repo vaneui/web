@@ -81,7 +81,7 @@ export function SignIn() {
           <Text sm secondary textCenter>New to Fieldnote? <Link href="/signup">Start a free trial</Link></Text>
         </Col>
 
-        <Row justifyBetween flexWrap>
+        <Row justifyBetween itemsBaseline flexWrap>
           <Text xs tertiary>© 2026 Fieldnote, Inc.</Text>
           <Row sm>
             <Link href="/privacy" xs secondary noUnderline>Privacy</Link>

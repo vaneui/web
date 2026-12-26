@@ -44,12 +44,12 @@ export function Timeline() {
             {milestones.map((m, i) => {
               const last = i === milestones.length - 1;
               return (
-                <Row as="li" key={m.title} lg itemsStretch>
-                  <Col xs noGap noShrink textRight className="w-24 pt-0.5 max-mobile:w-16" tabularNums>
+                <Row as="li" key={m.title} lg itemsBaseline>
+                  <Col xs noGap noShrink textRight className="w-24 max-mobile:w-16" tabularNums>
                     <Text sm fontSemibold accent={m.now}>{m.year}</Text>
                     <Text xs secondary>{m.month}</Text>
                   </Col>
-                  <Col noGap itemsCenter noShrink>
+                  <Col noGap itemsCenter noShrink className="self-stretch">
                     {/* The dot sits on the line; the current milestone is filled */}
                     <Col noGap noShrink pill accent filled={m.now} border strongBorder className="size-3.5 mt-1" />
                     {last ? null : <Divider vertical flex1 className="my-1" />}

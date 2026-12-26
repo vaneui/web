@@ -58,12 +58,12 @@ export function SuggestedPrompts() {
             </Row>
             <Col as="ul" noGap>
               {recent.map((r) => (
-                <Row key={r.title} as="li" justifyBetween paddingY borderT>
-                  <Row sm minW0>
-                    <Text as="span" tertiary><MessageSquare size={14} /></Text>
+                <Row key={r.title} as="li" gapSm paddingY borderT>
+                  <Text as="span" tertiary><MessageSquare size={14} /></Text>
+                  <Row flex1 justifyBetween itemsBaseline minW0>
                     <Link href="/ask/chat" sm primary noUnderline truncate>{r.title}</Link>
+                    <Text xs tertiary whitespaceNowrap>{r.when}</Text>
                   </Row>
-                  <Text xs tertiary whitespaceNowrap>{r.when}</Text>
                 </Row>
               ))}
             </Col>

@@ -41,7 +41,7 @@ function DealCard({ deal }: { deal: Deal }) {
         {deal.risk ? <Badge danger={deal.risk === "High"} warning={deal.risk === "Medium"}>{deal.risk} risk</Badge> : null}
       </Row>
       {deal.note ? <Text xs secondary>{deal.note}</Text> : null}
-      <Row justifyBetween tabularNums>
+      <Row justifyBetween itemsBaseline tabularNums>
         <Text sm fontMedium whitespaceNowrap>{deal.mrr}<Text as="span" inheritSize secondary fontNormal>/mo</Text></Text>
         <Row xs>
           <Text xs secondary whitespaceNowrap>Due {deal.due}</Text>
