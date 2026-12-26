@@ -326,7 +326,7 @@ test('a page printed before it was scrolled has the text that waits for the scro
     await page.setContent(`<!doctype html><style>[data-reveal] { transition: opacity 9s; } [data-reveal=out] { opacity: 0; } ${rule}</style>
       <main><h1>Read</h1><div data-reveal><h2>Waits</h2><p>Waits too</p><p hidden>Left out</p></div></main>`);
     // Still fading out when the page is printed
-    await page.evaluate(() => { getComputedStyle(document.querySelector('[data-reveal]')).opacity; document.querySelector('[data-reveal]').dataset.reveal = 'out'; });
+    await page.evaluate(() => { document.querySelector('[data-reveal]').getBoundingClientRect(); document.querySelector('[data-reveal]').dataset.reveal = 'out'; });
     const found = await auditPrintedUnread(page);
     assert.equal(await page.evaluate(() => matchMedia('screen').matches), true, 'the page is still shown as print');
     await page.close();
