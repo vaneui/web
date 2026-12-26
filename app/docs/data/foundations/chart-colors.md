@@ -18,7 +18,7 @@ const visits = [
 
 ## Eight series colors in a fixed order
 
-The palette is eight CSS variables, `--chart-1` to `--chart-8`, declared on the charts with a light and a dark value each. Their order was checked for color-blind separation in both modes, so neighbors in a chart stay apart. The status colors `success`, `danger`, `warning` and `info` have chart values of their own.
+The chart palette is eight CSS variables, `--chart-1` to `--chart-8`, declared on every chart with a light and a dark value each. Their order was checked for color-blind separation in both modes, so neighbors in a chart stay apart. The status colors `success`, `danger`, `warning` and `info` have chart values of their own.
 
 ```reference
 color-chart

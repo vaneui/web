@@ -36,7 +36,7 @@ Pick an appearance to see each of its tokens with its hex value in both schemes,
 color-appearances
 ```
 
-The neutral appearances draw their focus ring in blue from their own focus tokens (`--color-focus-primary`, `--color-focus-secondary` and `--color-focus-tertiary`), not from the accent. Text on a filled surface has its own tokens (`--color-text-filled-*`): near-white on the neutral fills, white on accent and danger, a light tint of the appearance on the rest. In dark mode a filled primary Button inverts to a light fill with dark text.
+The neutral appearances draw their focus ring in blue from their own focus tokens (`--color-focus-primary`, `--color-focus-secondary` and `--color-focus-tertiary`), not from the accent. Text on a filled surface has its own tokens (`--color-text-filled-*`): near-white on the neutral fills, white on accent and danger, a light tint of the appearance on success and info, and a dark brown (amber-950) on the amber warning fill. In dark mode a filled primary Button inverts to a light fill with dark text.
 
 Most pressable parts take only the hue and direction of their hover and pressed colors from the hover and active tokens, and step from their own resting color, so the pressed step goes on from the hover step. A few components still paint the tokens as written, so keep them at 4.5:1 against the text on them: [CSS variables](/docs/customization/css-variables#where-the-hover-and-pressed-tokens-are-painted) lists where.
 

@@ -260,7 +260,7 @@ Keep to one accent color on a screen, and do not treat it as a second brand colo
 
 ## Dark mode needs no extra work
 
-Every appearance has a light and a dark version built in. Set `data-theme` to `"dark"` on the `<html>` element, or to `"system"` to follow the device setting, and no component needs a change. The default colors keep text readable in both modes, at rest, under the pointer and when pressed.
+Every appearance has a light and a dark version built in. Set `data-theme` to `"dark"` on the `<html>` element, or to `"system"` to follow the device setting, and no component needs a change. The default colors give text at least 4.5:1 contrast in both modes, at rest, under the pointer and when pressed.
 
 ```tsx preview
 <Grid2>
@@ -293,7 +293,7 @@ Every appearance has a light and a dark version built in. Set `data-theme` to `"
 
 Give VaneUI a single color, called a seed, and it builds the accent's fills, text, tints, borders and focus ring from it, for light and dark alike. The status colors can each take a seed too. The grays do not.
 
-The filled background is your color itself, and the rest of the palette keeps its hue. Any seed stays readable: text holds its contrast at rest, under the pointer and when pressed, on the page and on a card, in light and dark mode. Links and the focus ring around gray controls stay blue until you change them as well, which the [Design Tokens](/docs/foundations/design-tokens#seed-colors-in-css) page explains.
+The filled background is your color itself, and the rest of the palette keeps its hue. Any seed stays readable: text keeps at least 4.5:1 at rest, under the pointer and when pressed, on the page and on a card, in light and dark mode. Links and the focus ring around gray controls stay blue until you change them as well, which the [Design Tokens](/docs/foundations/design-tokens#seed-colors-in-css) page explains.
 
 ```tsx preview
 <Grid3>

@@ -29,7 +29,7 @@ The size prop, from `xs` to `xl`, sets the room inside a component and the gap b
 </Col>
 ```
 
-`Row`, `Col`, `Stack`, `Card` and the grids already have a gap. `Card`, `Stack` and `Section` also have padding, while `Row` and `Col` have none. Padded surfaces tighten on tablets and phones without any prop.
+`Row`, `Col`, `Stack`, `Card` and the grids already have a gap. `Card`, `Stack` and `Section` also have padding, while `Row` and `Col` have none. Padded surfaces tighten on tablets and phones without any prop: a `Card` at `md` pads 24px on a desktop, 20px on a tablet and 16px on a phone.
 
 When you need another step, use a size prop, or `gapXs` to `gapXl` for the gap alone. A spacing class of your own sets one number that ignores the component size.
 

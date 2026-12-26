@@ -90,7 +90,7 @@ A spinner answers the last of those questions, so it belongs only where work is 
 
 ## Leave the built-in transitions on
 
-The short color change under the pointer tells the reader that a control reacted. You can switch it off with `noTransition`, but keep that for cases where a color has to change exactly, such as a swatch that reports a value.
+The 200ms color change under the pointer tells the reader that a control reacted. You can switch it off with `noTransition`, but keep that for cases where a color has to change exactly, such as a swatch that reports a value.
 
 Hover or press both buttons: the first eases to its new color and the second jumps.
 

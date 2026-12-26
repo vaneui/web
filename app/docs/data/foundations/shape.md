@@ -195,7 +195,7 @@ VaneUI handles this for you where it builds the nesting itself: segments in a `S
 
 ## Let the size set the radius
 
-Corners grow with the size prop, so a large button and a small one look equally round. A radius you fix by hand breaks that balance, so change the size and let the corner follow.
+Corners grow with the size prop, so a large button and a small one look equally round. A `Card`'s base radius is 8px at `xs`, 12px at `md` and 16px at `xl`. A radius you fix by hand breaks that balance, so change the size and let the corner follow.
 
 ```tsx preview
 <Col>

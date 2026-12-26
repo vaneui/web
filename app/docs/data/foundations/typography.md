@@ -10,7 +10,7 @@ Each row below is one step of the scale, set with the real component at the size
 type-specimen
 ```
 
-You change size with a prop such as `sm` or `lg`, never with a pixel value. Buttons and fields keep the same text size from `sm` to `lg`, and grow in height and padding instead.
+You change size with a prop such as `sm` or `lg`, never with a pixel value. Buttons and fields keep 14px text from `sm` to `lg`, and grow in height and padding instead.
 
 ## Weight and color carry hierarchy before size
 
@@ -144,7 +144,7 @@ On an app screen, leave the three headings at their default size. `lg` and `xl` 
 
 ## Panel scale inside cards, dialogs and popups
 
-A panel has less room than a page, so its text is set smaller for you. In a `Card`, `Modal`, `Popup` or open `Accordion` item, `Text` with no size prop is 14px instead of 16px, and a `Title` keeps its size on every screen width. A `Tooltip` has its own sizes.
+A panel has less room than a page, so its text is set smaller for you. In a `Card`, `Modal`, `Popup` or open `Accordion` item, `Text` with no size prop is 14px instead of 16px, and a `Title` 18px on every screen width. A `Tooltip` has its own sizes.
 
 ```tsx preview
 <Grid2>

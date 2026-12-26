@@ -27,7 +27,7 @@ Press Tab through this form. Every control shows where you are, the arrow keys c
 ## What the components handle for you
 
 - **Focus:** keyboard users see a focus ring or a highlighted field edge.
-- **Contrast:** text and control edges in the default colors are readable in light and dark. Placeholders are fainter on purpose (see [placeholder colors](/docs/form-components/input#variants)).
+- **Contrast:** in the default colors, text reaches 4.5:1 and the edges of outline fields and toggles 3:1, in light and dark. Placeholders are fainter on purpose (see [placeholder colors](/docs/form-components/input#variants)).
 - **Keyboard:** buttons, checkboxes, switches, segments and accordions are native elements.
 - **Overlays:** a `Modal` keeps focus inside, closes on Escape and hands focus back. Menus and popups close on Escape too.
 - **Messages:** `Alert`, `Spinner` and `Progress` tell screen readers what they are.
