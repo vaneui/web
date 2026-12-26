@@ -6,12 +6,15 @@ import { parseFrontmatter } from './frontmatter';
 import { docsMarkdownUrl, docsPageUrl } from './markdownUrls';
 import { readPageMarkdown } from './pageMarkdown';
 import { pagePropsTables } from './propsTables';
+import { expandReferenceFences } from '../reference/markdown';
 
 // The one Markdown renderer for a docs page: the public `.md` route
 // (/docs/<category>/<slug>.md) and llms-full.txt both print pages with it.
 // The page body comes from readPageMarkdown, so includes are expanded through
 // lib/docs/includes.mjs, and the props come from the data the site's props
 // tables use (pagePropsTables for which tables, getPropTableRows for their rows).
+// A `reference` fence (a block of the visual token reference) prints as tables
+// of the block's data (lib/reference/markdown.ts).
 
 export const PACKAGE_NAME = '@vaneui/ui';
 
@@ -164,7 +167,8 @@ export function renderPageMarkdown(
   const importLine = page.packageMdPath ? null : combinedImportLine(frontmatter.importPath, body);
   if (importLine) blocks.push(`Import: \`${importLine}\``);
 
-  blocks.push(md ? body.trim() : 'For interactive examples, visit the source URL above.');
+  // A misspelled block name throws here, so `npm run llms` fails the build
+  blocks.push(md ? expandReferenceFences(body).trim() : 'For interactive examples, visit the source URL above.');
 
   // The component the page is named after prints as "Props"; every other component or part
   // the page documents (ListItem on List, MenuItem on Menu) carries its name

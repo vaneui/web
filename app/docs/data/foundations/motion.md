@@ -54,6 +54,8 @@ On a navigation list, `glide` slides one highlight from link to link, so the eye
 </Card>
 ```
 
+A spinner answers the last of those questions, so it belongs only where work is running.
+
 ```tsx preview
 <Grid2>
   <Col>
@@ -88,14 +90,15 @@ On a navigation list, `glide` slides one highlight from link to link, so the eye
 
 ## Leave the built-in transitions on
 
-The short color change under the pointer tells the reader that a control reacted. You can switch it off with `noTransition`, but keep that for cases where a color has to change exactly, such as a swatch that reports a value.
+The 200ms color change under the pointer tells the reader that a control reacted. You can switch it off with `noTransition`, but keep that for cases where a color has to change exactly, such as a swatch that reports a value.
+
+Hover or press both buttons: the first eases to its new color and the second jumps.
 
 ```tsx preview
 <Grid2>
   <Col>
-    <Row flexWrap>
-      <Button filled>Hover me</Button>
-      <Button>Hover me</Button>
+    <Row>
+      <Button>Default transition</Button>
     </Row>
     <Row itemsStart>
       <Badge success>Do</Badge>
@@ -103,9 +106,8 @@ The short color change under the pointer tells the reader that a control reacted
     </Row>
   </Col>
   <Col>
-    <Row flexWrap>
-      <Button filled noTransition>Hover me</Button>
-      <Button noTransition>Hover me</Button>
+    <Row>
+      <Button noTransition>No transition</Button>
     </Row>
     <Row itemsStart>
       <Badge danger>Don&apos;t</Badge>
@@ -184,4 +186,4 @@ A browser that cannot run them shows the component without the effect, and hides
 
 ## Motion tokens and code
 
-The [Design Tokens](/docs/foundations/design-tokens#motion) page lists the duration and timing tokens, what moves by default and the code for your own animation. To change them or switch transitions off per component, see [CSS variables](/docs/customization/css-variables) and [theme defaults](/docs/customization/theme-defaults).
+The [Design Tokens](/docs/foundations/design-tokens#motion) page lists the duration and timing tokens, what moves by default and the code for your own animation. [All Tokens](/docs/foundations/all-tokens) lists every motion token by name. To change them or switch transitions off per component, see [CSS variables](/docs/customization/css-variables) and [theme defaults](/docs/customization/theme-defaults).

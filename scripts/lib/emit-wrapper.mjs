@@ -10,6 +10,7 @@
 //   import { ... } from 'react';            // omitted if empty
 //   import { ... } from 'lucide-react';     // omitted if empty
 //   import { ... } from '@vaneui/ui';       // omitted if empty
+//   import { ... } from '@vaneui/charts';   // omitted if empty
 //   import { ... } from '../../demoHeadings'; // omitted if empty
 //   export default function Demo() {
 //     // setup (verbatim, if provided)
@@ -93,21 +94,25 @@ function isSingleJsxExpression(body) {
 
 /**
  * Bucket free identifiers into their owning packages using the symbol tables.
- * Resolution priority: react -> @vaneui/ui -> lucide-react. A @vaneui/ui
+ * Resolution priority: react -> @vaneui/ui -> @vaneui/charts -> lucide-react. A @vaneui/ui
  * heading listed in DEMO_HEADINGS goes to the `demoHeadings` bucket. VaneUI wins over
  * lucide-react for the names both have (Code, Link, List, Menu and others) because
  * those are first-class VaneUI components used throughout the docs; the icon
- * has its suffixed name for that (CodeIcon, LinkIcon, ListIcon, MenuIcon).
+ * has its suffixed name for that (CodeIcon, LinkIcon, ListIcon, MenuIcon). The
+ * charts win over lucide-react the same way (BarChart, Gauge: BarChartIcon, GaugeIcon),
+ * and a name @vaneui/ui exports too stays VaneUI's. Tables without `@vaneui/charts`
+ * resolve as if it were empty.
  * Identifiers not found in any table are silently dropped. The literal name
  * `React` is also dropped from the `react` bucket because we always emit
  * `import * as React from 'react'` unconditionally.
  *
  * @param {string[]} identifiers
- * @param {{ '@vaneui/ui': Set<string>, 'lucide-react': Set<string>, 'react': Set<string> }} symbolTables
+ * @param {SymbolTables} symbolTables
  */
 function bucketIdentifiers(identifiers, symbolTables) {
-  /** @type {{ react: string[], 'lucide-react': string[], '@vaneui/ui': string[], demoHeadings: string[] }} */
-  const buckets = { react: [], 'lucide-react': [], '@vaneui/ui': [], demoHeadings: [] };
+  /** @type {{ react: string[], 'lucide-react': string[], '@vaneui/ui': string[], '@vaneui/charts': string[], demoHeadings: string[] }} */
+  const buckets = { react: [], 'lucide-react': [], '@vaneui/ui': [], '@vaneui/charts': [], demoHeadings: [] };
+  const charts = symbolTables['@vaneui/charts'];
 
   for (const id of identifiers) {
     if (symbolTables.react.has(id)) {
@@ -116,6 +121,10 @@ function bucketIdentifiers(identifiers, symbolTables) {
     }
     if (symbolTables['@vaneui/ui'].has(id)) {
       buckets[DEMO_HEADINGS.names.has(id) ? 'demoHeadings' : '@vaneui/ui'].push(id);
+      continue;
+    }
+    if (charts?.has(id)) {
+      buckets['@vaneui/charts'].push(id);
       continue;
     }
     if (symbolTables['lucide-react'].has(id)) {
@@ -182,12 +191,16 @@ function importLine(names, pkg) {
 }
 
 /**
+ * @typedef {{ '@vaneui/ui': Set<string>, '@vaneui/charts'?: Set<string>, 'lucide-react': Set<string>, 'react': Set<string> }} SymbolTables
+ */
+
+/**
  * @param {{
  *   slug: string,
  *   idx: number,
  *   body: string,
  *   identifiers: string[],
- *   symbolTables: { '@vaneui/ui': Set<string>, 'lucide-react': Set<string>, 'react': Set<string> },
+ *   symbolTables: SymbolTables,
  *   mdSourcePath: string,
  *   mdLine: number,
  *   setupBody?: string,
@@ -211,11 +224,12 @@ export function emitWrapper(opts) {
   const useClient = `'use client';\n`;
   const reactNs = `import * as React from 'react';\n`;
 
-  // Order: react, lucide-react, @vaneui/ui, demo headings.
+  // Order: react, lucide-react, @vaneui/ui, @vaneui/charts, demo headings.
   const imports =
     importLine(buckets.react, 'react') +
     importLine(buckets['lucide-react'], 'lucide-react') +
     importLine(buckets['@vaneui/ui'], '@vaneui/ui') +
+    importLine(buckets['@vaneui/charts'], '@vaneui/charts') +
     importLine(buckets.demoHeadings, DEMO_HEADINGS.module);
 
   // Build function body.

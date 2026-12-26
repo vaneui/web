@@ -1,4 +1,4 @@
-VaneUI screens are neutral by default, so a color stands out and tells the reader something. This page shows the eight appearances and how to use them well in light mode, dark mode and with your own brand color.
+VaneUI screens are neutral by default, so a color stands out and tells the reader something. This page shows the eight appearances and how to use them in light mode, in dark mode and with your own brand color.
 
 ## Eight appearances, one for each job
 
@@ -43,11 +43,21 @@ An appearance is a color with a job. You pick one with a prop such as `success`,
 
 The first three are grays. Most of a screen should use them, with the other five saved for moments that need attention.
 
+## The whole palette
+
+Each appearance has ten colors: its text, a tint for outline surfaces, the hover and pressed steps on that tint, the filled background with its own hover and pressed steps, the text on the fill, a border and a focus ring. The chips are painted with the live tokens, light mode first and dark mode second, so they are exactly what the components paint. A text color shows as the letters "Aa" on the surface it is read on.
+
+```reference
+color-palette
+```
+
+The [Design Tokens](/docs/foundations/design-tokens#color) page lists each of these tokens with its hex value and contrast. To see the palette your own brand color makes, try a seed in the [Theme Generator](/tools/theme-generator).
+
 ## Pick an appearance for what it means
 
 Choose by what the thing is, not by which color looks nice beside it. A delete button is `danger` because it destroys something. A list of team names stays gray because a team is neither good nor bad.
 
-Status colors (`success`, `danger`, `warning` and `info`) are for things that have a status. A highlight made with `Mark` is the one exception: it is yellow by convention.
+Status colors (`success`, `danger`, `warning` and `info`) are for things that have a status. A highlight made with `Mark` is the one exception: it is yellow by convention. Charts follow the same rule: see [status colors in charts](/docs/foundations/chart-colors#status-colors-carry-a-meaning).
 
 ```tsx preview
 <Grid2>
@@ -250,7 +260,7 @@ Keep to one accent color on a screen, and do not treat it as a second brand colo
 
 ## Dark mode needs no extra work
 
-Every appearance has a light and a dark version built in. Set `data-theme` to `"dark"` on the `<html>` element, or to `"system"` to follow the device setting, and no component needs a change. The default colors keep text readable in both modes, at rest, under the pointer and when pressed.
+Every appearance has a light and a dark version built in. Set `data-theme` to `"dark"` on the `<html>` element, or to `"system"` to follow the device setting, and no component needs a change. The default colors give text at least 4.5:1 contrast in both modes, at rest, under the pointer and when pressed.
 
 ```tsx preview
 <Grid2>
@@ -283,49 +293,67 @@ Every appearance has a light and a dark version built in. Set `data-theme` to `"
 
 Give VaneUI a single color, called a seed, and it builds the accent's fills, text, tints, borders and focus ring from it, for light and dark alike. The status colors can each take a seed too. The grays do not.
 
-The filled background is your color itself, and the rest of the palette keeps its hue. Any seed stays readable: text holds its contrast at rest, under the pointer and when pressed, on the page and on a card, in light and dark mode. Links and the focus ring around gray controls stay blue until you change them as well, which the [Design Tokens](/docs/foundations/design-tokens#seed-colors-in-css) page explains.
+The filled background is your color itself, and the rest of the palette keeps its hue. Any seed stays readable: text keeps at least 4.5:1 at rest, under the pointer and when pressed, on the page and on a card, in light and dark mode. Links and the focus ring around gray controls stay blue until you change them as well, which the [Design Tokens](/docs/foundations/design-tokens#seed-colors-in-css) page explains.
 
 ```tsx preview
 <Grid3>
-  <Card style={{ '--seed-accent': '#7c3aed' } as React.CSSProperties}>
-    <Title>Violet</Title>
-    <Label row>
-      <Checkbox defaultChecked />
-      Weekly summary
-    </Label>
-    <Progress value={60} aria-label="Setup with a violet accent" />
+  <Col>
     <Row>
-      <Badge accent>Selected</Badge>
+      <Row rounded noShrink aria-hidden="true" style={{ background: '#7c3aed', width: '1.5rem', height: '1.5rem' }} />
+      <Code>#7c3aed</Code>
     </Row>
-  </Card>
-  <Card style={{ '--seed-accent': '#0f766e' } as React.CSSProperties}>
-    <Title>Teal</Title>
-    <Label row>
-      <Checkbox defaultChecked />
-      Weekly summary
-    </Label>
-    <Progress value={60} aria-label="Setup with a teal accent" />
+    <Card style={{ '--seed-accent': '#7c3aed' } as React.CSSProperties}>
+      <Title>Violet</Title>
+      <Label row>
+        <Checkbox defaultChecked />
+        Weekly summary
+      </Label>
+      <Progress value={60} aria-label="Setup with a violet accent" />
+      <Row>
+        <Badge accent>Selected</Badge>
+      </Row>
+    </Card>
+  </Col>
+  <Col>
     <Row>
-      <Badge accent>Selected</Badge>
+      <Row rounded noShrink aria-hidden="true" style={{ background: '#0f766e', width: '1.5rem', height: '1.5rem' }} />
+      <Code>#0f766e</Code>
     </Row>
-  </Card>
-  <Card style={{ '--seed-accent': '#be185d' } as React.CSSProperties}>
-    <Title>Pink</Title>
-    <Label row>
-      <Checkbox defaultChecked />
-      Weekly summary
-    </Label>
-    <Progress value={60} aria-label="Setup with a pink accent" />
+    <Card style={{ '--seed-accent': '#0f766e' } as React.CSSProperties}>
+      <Title>Teal</Title>
+      <Label row>
+        <Checkbox defaultChecked />
+        Weekly summary
+      </Label>
+      <Progress value={60} aria-label="Setup with a teal accent" />
+      <Row>
+        <Badge accent>Selected</Badge>
+      </Row>
+    </Card>
+  </Col>
+  <Col>
     <Row>
-      <Badge accent>Selected</Badge>
+      <Row rounded noShrink aria-hidden="true" style={{ background: '#be185d', width: '1.5rem', height: '1.5rem' }} />
+      <Code>#be185d</Code>
     </Row>
-  </Card>
+    <Card style={{ '--seed-accent': '#be185d' } as React.CSSProperties}>
+      <Title>Pink</Title>
+      <Label row>
+        <Checkbox defaultChecked />
+        Weekly summary
+      </Label>
+      <Progress value={60} aria-label="Setup with a pink accent" />
+      <Row>
+        <Badge accent>Selected</Badge>
+      </Row>
+    </Card>
+  </Col>
 </Grid3>
 ```
 
 ## A filled surface takes over the color of its text
 
-On any filled component, such as a card, section or alert, text, links and `ghost` buttons switch to colors that read on the fill, whatever appearance you gave them. Outline and filled buttons have a background of their own, so they keep their colors. Use one of those for an action that has to look dangerous.
+On any filled component (a card, section or alert), text, links and `ghost` buttons switch to colors that read on the fill, whatever appearance you gave them. Outline and filled buttons have a background of their own, so they keep their colors. Use one of those for an action that has to look dangerous.
 
 ```tsx preview
 <Grid2>
@@ -363,3 +391,5 @@ On any filled component, such as a card, section or alert, text, links and `ghos
 ## Color tokens and code
 
 The [Design Tokens](/docs/foundations/design-tokens#color) page lists the tokens behind the appearances and how to change them. For more depth, see [CSS variables](/docs/customization/css-variables), [dark mode](/docs/customization/dark-mode) and [theming](/docs/customization/theming-overview).
+
+Three tools on this site help with your own colors: the [Theme Generator](/tools/theme-generator) builds a light and dark palette from a seed, the [Contrast Checker](/tools/contrast-checker) tests a pair of colors in both modes, and the [OKLCH Converter](/tools/oklch-converter) turns a hex value into the OKLCH the tokens use.

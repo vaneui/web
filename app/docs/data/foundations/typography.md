@@ -1,28 +1,16 @@
-VaneUI has one type scale: three heading components and `Text`, each in five sizes. This page shows the scale and how to build a clear hierarchy with it on an app screen.
+VaneUI typography rests on one type scale: three heading components and `Text`, each in five sizes. This page shows the scale and how to build a clear hierarchy with it on an app screen.
 
 ## The type scale on real titles and text
 
 `PageTitle` names the screen, `SectionTitle` starts a part of it and `Title` heads a card or a small group. `Text` carries everything else.
 
-```tsx preview
-<Col>
-  <PageTitle as="div">Page title</PageTitle>
-  <SectionTitle as="div">Section title</SectionTitle>
-  <Title as="div">Title</Title>
-  <Text>Body text for sentences and paragraphs.</Text>
-  <Text secondary>Secondary text for descriptions and help.</Text>
-  <Text xs secondary>Extra small text for timestamps and counts.</Text>
-  <Row flexWrap itemsBaseline>
-    <Text xs>Text xs</Text>
-    <Text sm>Text sm</Text>
-    <Text>Text md</Text>
-    <Text lg>Text lg</Text>
-    <Text xl>Text xl</Text>
-  </Row>
-</Col>
+Each row below is one step of the scale, set with the real component at the size it renders for your screen. Next to it (under it on a phone) are the components and sizes that share the step, then the size and line height in pixels on a desktop, a tablet and a phone, with your screen's width marked. The weight and the letter spacing come last.
+
+```reference
+type-specimen
 ```
 
-You change size with a prop such as `sm` or `lg`, never with a pixel value. Buttons and fields keep the same text size from `sm` to `lg`, and grow in height and padding instead.
+You change size with a prop such as `sm` or `lg`, never with a pixel value. Buttons and fields keep 14px text from `sm` to `lg`, and grow in height and padding instead.
 
 ## Weight and color carry hierarchy before size
 
@@ -125,7 +113,7 @@ When a heading needs a different level from the one its component gives, set it 
 
 ## Product screens and marketing pages
 
-On an app screen, leave the three headings at their default size. On `PageTitle` and `SectionTitle`, `lg` and `xl` are hero sizes for landing pages. On a screen people use all day, they push the controls down and compete with the content.
+On an app screen, leave the three headings at their default size. `lg` and `xl` on `PageTitle` and `SectionTitle` are hero sizes for landing pages: on a screen people use all day, they push the controls down and compete with the content.
 
 ```tsx preview
 <Grid2>
@@ -156,7 +144,7 @@ On an app screen, leave the three headings at their default size. On `PageTitle`
 
 ## Panel scale inside cards, dialogs and popups
 
-A panel has less room than a page, so its text is set smaller for you. In a `Card`, `Modal`, `Popup` or open `Accordion` item, `Text` with no size prop is 14px instead of 16px, and a `Title` keeps its size on every screen width. A `Tooltip` has its own sizes.
+A panel has less room than a page, so its text is set smaller for you. In a `Card`, `Modal`, `Popup` or open `Accordion` item, `Text` with no size prop is 14px instead of 16px, and a `Title` 18px on every screen width. A `Tooltip` has its own sizes.
 
 ```tsx preview
 <Grid2>
@@ -183,6 +171,8 @@ Keep paragraphs to about 45 to 75 characters a line. On a longer line, the eye s
 
 VaneUI has no prop for a reading width, and a `Container` is much wider than a comfortable line. Set the width on the element that holds the prose. Tables, dashboards and toolbars can use the full width.
 
+On a phone the column is already short, so the picture shows only the narrow paragraph there.
+
 ```tsx preview
 <Col>
   <Text sm style={{ maxWidth: '26rem' }}>Your new invoice is ready to review. Check the seats and storage on it before the payment date, and give yourself time to compare each charge with the matching one from May.</Text>
@@ -190,12 +180,14 @@ VaneUI has no prop for a reading width, and a `Container` is much wider than a c
     <Badge success>Do</Badge>
     <Text sm>Hold a paragraph to about 60 characters a line.</Text>
   </Row>
-  <Divider />
-  <Text sm>Your new invoice is ready to review. Check the seats and storage on it before the payment date, and give yourself time to compare each charge with the matching one from May.</Text>
-  <Row itemsStart>
-    <Badge danger>Don&apos;t</Badge>
-    <Text sm>Let a paragraph run the full width of a wide screen.</Text>
-  </Row>
+  <Col mobileHide>
+    <Divider />
+    <Text sm>Your new invoice is ready to review. Check the seats and storage on it before the payment date, and give yourself time to compare each charge with the matching one from May.</Text>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Let a paragraph run the full width of a wide screen.</Text>
+    </Row>
+  </Col>
 </Col>
 ```
 

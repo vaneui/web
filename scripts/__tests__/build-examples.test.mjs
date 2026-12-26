@@ -206,3 +206,134 @@ test('a type error in a preview fence fails check:examples, pointing at the fenc
   // tsc's diagnostic is mapped back to the fence's opening line in the Markdown
   assert.match(output, /app\/docs\/data\/foundations\/palette\.md:7:\d+.*notAVaneUIProp/);
 });
+
+// ---- @vaneui/charts in fences ----------------------------------------------------------------------
+// The chart colors page in Foundations shows live charts of @vaneui/charts in `tsx preview` and
+// `tsx demo` fences. Their wrappers import the charts from @vaneui/charts, check:examples type-checks
+// them like any other fence, and a fence that uses no chart gets the wrapper it got before.
+
+/** A Foundations page with charts in a preview, a demo and a setup, and a fence without a chart */
+const CHART_PAGE = {
+  'foundations/chart-colors.md': [
+    '---',
+    'title: Chart colors',
+    '---',
+    '',
+    '```tsx setup',
+    "const sales = [{ month: 'Jan', sales: 4, costs: 3 }, { month: 'Feb', sales: 6, costs: 4 }];",
+    '```',
+    '',
+    '## Series',
+    '',
+    '```tsx preview id="series"',
+    '<BarChart data={sales} x="month" />',
+    '```',
+    '',
+    '```tsx demo id="parts"',
+    '<Card>',
+    "  <DonutChart data={[{ label: 'Direct', value: 3 }, { label: 'Search', value: 2 }]}>",
+    '    <Text lg fontSemibold>5</Text>',
+    '  </DonutChart>',
+    '</Card>',
+    '```',
+    '',
+    // Lucide has a Gauge and a LineChart icon too: here they are the charts, and the icon has its suffixed name
+    '```tsx demo id="trend"',
+    '<Row>',
+    '  <LineChart data={sales} x="month" series={["sales", { key: "costs", dashed: true }]} />',
+    '  <Gauge value={72} aria-label="Storage used" />',
+    '  <GaugeIcon />',
+    '</Row>',
+    '```',
+    '',
+    '```tsx demo id="plain"',
+    '<Button>Plain</Button>',
+    '```',
+    '',
+  ],
+};
+
+/** Copy what check:examples runs from the root into `root` */
+function withCheck(root) {
+  for (const file of ['scripts/check-examples.mjs', 'tsconfig.json', 'tsconfig.examples.json']) {
+    fs.copyFileSync(path.join(REPO, file), path.join(root, file));
+  }
+  return root;
+}
+
+test('a demo or preview fence that uses a chart imports it from @vaneui/charts, next to its @vaneui/ui imports', () => {
+  const root = repoWith(CHART_PAGE);
+  const { status, output } = build(root);
+  assert.equal(status, 0, output);
+
+  const series = generated(root, 'chart-colors-series.tsx') ?? '';
+  assert.match(series, /\nimport \{ BarChart \} from '@vaneui\/charts';\n/, series);
+  assert.doesNotMatch(series, /from 'lucide-react'/, 'BarChart is the chart, not the icon');
+  assert.match(series, /const sales = \[/, 'the setup is in the wrapper');
+
+  const parts = generated(root, 'chart-colors-parts.tsx') ?? '';
+  assert.ok(
+    parts.includes("\nimport { Card, Text } from '@vaneui/ui';\nimport { DonutChart } from '@vaneui/charts';\n"),
+    `the chart import follows the @vaneui/ui import:\n${parts}`,
+  );
+
+  const trend = generated(root, 'chart-colors-trend.tsx') ?? '';
+  assert.match(trend, /\nimport \{ Gauge, LineChart \} from '@vaneui\/charts';\n/, trend);
+  assert.match(trend, /\nimport \{ GaugeIcon \} from 'lucide-react';\n/, trend);
+  assert.match(trend, /\nimport \{ Row \} from '@vaneui\/ui';\n/, trend);
+});
+
+test('a fence on a chart page that uses no chart gets the wrapper it gets on any page', () => {
+  const root = repoWith(CHART_PAGE);
+  const { status, output } = build(root);
+  assert.equal(status, 0, output);
+  assert.equal(
+    generated(root, 'chart-colors-plain.tsx'),
+    [
+      '// @vane-source: app/docs/data/foundations/chart-colors.md:31',
+      "'use client';",
+      "import * as React from 'react';",
+      "import { Button } from '@vaneui/ui';",
+      'export default function Demo() {',
+      '  // --- setup (from MD file) ---',
+      "  const sales = [{ month: 'Jan', sales: 4, costs: 3 }, { month: 'Feb', sales: 6, costs: 4 }];",
+      '  // --- end setup ---',
+      '  return (',
+      '    <Button>Plain</Button>',
+      '  );',
+      '}',
+      '',
+    ].join('\n'),
+  );
+});
+
+test('check:examples passes a page of chart fences', () => {
+  const root = withCheck(repoWith(CHART_PAGE));
+  const { status, output } = run(root, 'check-examples.mjs');
+  assert.equal(status, 0, `check:examples failed: ${output}`);
+});
+
+test('a wrong prop or data key on a chart fails check:examples, pointing at the fence in the page', () => {
+  const root = withCheck(repoWith({
+    'foundations/chart-colors.md': [
+      '## Series',
+      '',
+      '```tsx preview id="series"',
+      "<BarChart data={[{ month: 'Jan', sales: 4 }]} x=\"month\" notAChartProp={42} />",
+      '```',
+      '',
+      '```tsx demo id="trend"',
+      "<LineChart data={[{ month: 'Jan', sales: 4 }]} x=\"mnth\" />",
+      '```',
+      '',
+    ],
+  }));
+  const { status, output } = run(root, 'check-examples.mjs');
+  assert.notEqual(status, 0, `check:examples passed: ${output}`);
+  assert.doesNotMatch(output, /Cannot find name/, 'the charts are imported');
+  assert.doesNotMatch(output, /LucideProps/, 'BarChart and LineChart are the charts, not the Lucide icons of their names');
+  assert.match(output, /Property 'notAChartProp' does not exist/);
+  // tsc's diagnostics are mapped back to each fence's opening line in the Markdown
+  assert.match(output, /app\/docs\/data\/foundations\/chart-colors\.md:3:\d+.*notAChartProp/);
+  assert.match(output, /app\/docs\/data\/foundations\/chart-colors\.md:7:\d+.*"mnth"/);
+});

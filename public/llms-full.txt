@@ -138,7 +138,7 @@ function Root() {
 
 `ThemeProvider` needs no props to apply the built-in defaults. To set application-wide defaults, extra classes, or theme overrides, see [Using ThemeProvider](/docs/customization/using-theme-provider).
 
-For a Next.js App Router project, see [Next.js](/docs/getting-started/nextjs), and for a Vite project, see [Vite](/docs/getting-started/vite). To render Markdown with VaneUI components, see [Markdown Rendering](/docs/getting-started/markdown). To connect an AI coding assistant through the MCP server, llms.txt or the Markdown copy of each page, see [AI Assistants](/docs/getting-started/ai-assistants).
+For a Next.js App Router project, see [Next.js](/docs/getting-started/nextjs), and for a Vite project, see [Vite](/docs/getting-started/vite). To render Markdown with VaneUI components, see [Markdown Rendering](/docs/getting-started/markdown). To connect an AI coding assistant through the MCP server, llms.txt or the Markdown copy of each page, see [AI Assistants](/docs/getting-started/ai-assistants). To design screens for VaneUI without code, see [For Designers](/docs/getting-started/for-designers).
 
 ## Usage
 
@@ -180,7 +180,7 @@ Source: https://vaneui.com/docs/getting-started/core-concepts
 
 Import: `import { Button, Card, Stack, ThemeProvider } from "@vaneui/ui"`
 
-VaneUI turns common design decisions into boolean props, and the defaults follow the [design principles](/docs/foundations/principles). Instead of memorizing property names and values, you compose intent: `primary`, `lg`, `outline`, `rounded`. This page covers the boolean props API, the three-layer component architecture, prop extraction priority, and the three-tier CSS variable system.
+VaneUI turns common design decisions into boolean props, and the defaults follow the [design principles](/docs/foundations/principles). Instead of memorizing property names and values, you compose intent: `primary`, `lg`, `outline`, `rounded`. This page covers the boolean props API, the three-layer component architecture, prop extraction priority, and the three-tier CSS variable system. [For Designers](/docs/getting-started/for-designers) shows the same size, appearance, variant and shape options without code.
 
 ## Boolean props API
 
@@ -349,6 +349,161 @@ A function that receives the resolved theme and returns it modified. Unlike `the
   <App />
 </ThemeProvider>
 ```
+
+# For Designers
+
+> Design for VaneUI without code: size, appearance, variant and shape names, design tokens in DTCG format, tools for color and a handoff review checklist.
+
+Source: https://vaneui.com/docs/getting-started/for-designers
+
+Import: `import { Badge, Button, Card, Code, Col, Grid2, Row, Text, Title } from "@vaneui/ui"`
+
+You do not need to write code to design for VaneUI. You need the names of its options, its values for color, type and spacing, and a way to hand a screen over that a developer can build without guessing.
+
+## Five sizes, eight appearances, three variants, four shapes
+
+VaneUI describes a component with words, and the developer types the same words as [boolean props](/docs/getting-started/core-concepts#boolean-props-api). Each row of the picture below shows one set of choices and the prop name of each option. Buttons start at `sm`, `primary`, `outline` and `squircle`.
+
+```tsx preview
+<Card>
+  <Text label>Size</Text>
+  <Row flexWrap itemsEnd>
+    <Col noGap itemsCenter><Button xs>Save</Button><Code>xs</Code></Col>
+    <Col noGap itemsCenter><Button>Save</Button><Code>sm</Code></Col>
+    <Col noGap itemsCenter><Button md>Save</Button><Code>md</Code></Col>
+    <Col noGap itemsCenter><Button lg>Save</Button><Code>lg</Code></Col>
+    <Col noGap itemsCenter><Button xl>Save</Button><Code>xl</Code></Col>
+  </Row>
+  <Text label>Appearance</Text>
+  <Row flexWrap>
+    <Badge primary filled>primary</Badge>
+    <Badge filled>secondary</Badge>
+    <Badge tertiary filled>tertiary</Badge>
+    <Badge accent filled>accent</Badge>
+    <Badge success filled>success</Badge>
+    <Badge danger filled>danger</Badge>
+    <Badge warning filled>warning</Badge>
+    <Badge info filled>info</Badge>
+  </Row>
+  <Text label>Variant</Text>
+  <Row flexWrap>
+    <Col noGap itemsCenter><Button filled>Save</Button><Code>filled</Code></Col>
+    <Col noGap itemsCenter><Button>Save</Button><Code>outline</Code></Col>
+    <Col noGap itemsCenter><Button ghost>Save</Button><Code>ghost</Code></Col>
+  </Row>
+  <Text label>Shape</Text>
+  <Row flexWrap>
+    <Col noGap itemsCenter><Button>Save</Button><Code>squircle</Code></Col>
+    <Col noGap itemsCenter><Button rounded>Save</Button><Code>rounded</Code></Col>
+    <Col noGap itemsCenter><Button pill>Save</Button><Code>pill</Code></Col>
+    <Col noGap itemsCenter><Button sharp>Save</Button><Code>sharp</Code></Col>
+  </Row>
+</Card>
+```
+
+A size sets the text, padding, gap and corners together, so one word replaces several measurements. Defaults differ by component: a `Button` starts at `sm` and a `Card` at `md`.
+
+## Tokens for design tools
+
+The package includes `@vaneui/ui/tokens.json`, in the Design Tokens Community Group (DTCG) format. It holds light and dark colors, the type scale, spacing, corners, control heights, shadows and motion. A tool or script that reads DTCG can turn it into color and text styles.
+
+VaneUI has no design file library and no Figma kit. A team can build one from `tokens.json`, or design in the browser with the tools below. [Design Tokens](/docs/foundations/design-tokens) explains what each value is for, and [All Tokens](/docs/foundations/all-tokens) lists every one.
+
+## Tools on this site
+
+- [Theme Generator](/tools/theme-generator): a light and dark palette from your brand color.
+- [Contrast Checker](/tools/contrast-checker): whether a pair of colors can be read, in both modes.
+- [OKLCH Converter](/tools/oklch-converter): a hex value as the OKLCH the tokens use.
+- [Playground](/playground): components with live code to change.
+- [Blocks](/blocks): finished cards, sections and pages to start from.
+
+## Name components and props in the spec
+
+Write each element as its component and props, such as `<Button sm accent filled>`. "A small blue button" leaves three choices open. Use size and appearance names in place of pixels and hex values, and say what changes on a phone and in dark mode.
+
+A design usually shows the ideal case. Draw what happens with a long name, and what the screen looks like while its data loads.
+
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <Title as="div">Quarterly planning for the whole northern region</Title>
+      <Text secondary>Edited by Alexandra Montgomery-Fitzgerald</Text>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Test a long title and show that it wraps.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <Title as="div" truncate>Quarterly planning for the whole northern region</Title>
+      <Text secondary truncate>Edited by Alexandra Montgomery-Fitzgerald</Text>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Cut off the only place the full name appears.</Text>
+    </Row>
+  </Col>
+</Grid2>
+```
+
+For loading, the [`skeleton` prop](/docs/basic-components/skeleton) draws any component, or a whole card, as a placeholder in its own layout. Ask for it by name.
+
+```tsx preview
+<Grid2>
+  <Col>
+    <Card skeleton>
+      <Title as="div">Website redesign</Title>
+      <Text>Twelve tasks, three due this week.</Text>
+      <Row><Button>Open</Button></Row>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Keep the layout while the content loads.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <Text secondary>Loading...</Text>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Show one word and let the page jump when the data arrives.</Text>
+    </Row>
+  </Col>
+</Grid2>
+```
+
+## Show both modes
+
+Every appearance has a light and a dark version, so you design the layout once. Check the screens where color matters in both.
+
+```tsx preview
+<Grid2>
+  <Card data-theme="light">
+    <Row justifyBetween><Text label>Light</Text><Badge success>Paid</Badge></Row>
+    <Row><Button filled>Send receipt</Button></Row>
+  </Card>
+  <Card data-theme="dark">
+    <Row justifyBetween><Text label>Dark</Text><Badge success>Paid</Badge></Row>
+    <Row><Button filled>Send receipt</Button></Row>
+  </Card>
+</Grid2>
+```
+
+## Checklist for a design review
+
+- **Phone width.** Nothing scrolls sideways at 320px.
+- **Dark mode.** Text, borders and pictures still read.
+- **Contrast.** Any color of your own passes the [Contrast Checker](/tools/contrast-checker).
+- **Focus.** Keyboard focus is visible, also on custom surfaces.
+- **Long text.** Names, emails and translated labels have room to wrap.
+- **Empty and loading states.** Each list, table and chart has both, with the `skeleton` prop for loading.
+
+## The rules behind the components
+
+Start with [Design Principles](/docs/foundations/principles), then read [Color](/docs/foundations/color), [Chart Colors](/docs/foundations/chart-colors), [Typography](/docs/foundations/typography), [Spacing and Layout](/docs/foundations/spacing-and-layout), [Shape](/docs/foundations/shape), [Icons](/docs/foundations/icons), [Elevation](/docs/foundations/elevation), [Motion](/docs/foundations/motion) and [Accessibility](/docs/foundations/accessibility). [Writing UI Text](/docs/foundations/writing-ui-text) covers the words on the screen.
 
 # Usage Basics
 
@@ -552,7 +707,7 @@ Display images with VaneUI styling using the [Img](/docs/layout-components/img) 
 
 ## Icons
 
-Wrap any SVG with the [Icon](/docs/basic-components/icon) component to inherit the parent's font color and scale with the size system. The icons in these examples (`Star`, `CircleExclamationPoint`, `Heart`, `Check`) are SVG components from the `lucide-react` package. Where VaneUI has a component of the same name, use the icon by its suffixed name: `MenuIcon` next to `Menu`, `LinkIcon` next to `Link`.
+Wrap any SVG with the [Icon](/docs/basic-components/icon) component to inherit the parent's font color and scale with the size system. The icons in these examples (`Star`, `CircleExclamationPoint`, `Heart`, `Check`) are SVG components from the `lucide-react` package. Where VaneUI has a component of the same name, use the icon by its suffixed name: `MenuIcon` next to `Menu`, `LinkIcon` next to `Link`. For icon sizes inside controls, one stroke style and accessible names, see [Icons](/docs/foundations/icons).
 
 ```tsx demo
 <Row>
@@ -1328,11 +1483,11 @@ Without the preset a fence still cannot run script: event handlers, `dangerously
 
 # Design Principles
 
-> Seven rules VaneUI components follow and your screens should too: one focal point, hierarchy by weight, color for meaning, size props and flat surfaces.
+> Seven UI design principles VaneUI follows and your screens should too: one focal point, hierarchy by weight, color for meaning, size props and flat surfaces.
 
 Source: https://vaneui.com/docs/foundations/principles
 
-Import: `import { Badge, Button, Card, Col, Field, Grid2, Input, Menu, MenuItem, Row, Section, Table, Tbody, Td, Text, Th, Thead, Title, Tr } from "@vaneui/ui"`
+Import: `import { Badge, Button, Card, Col, Field, Input, Menu, MenuItem, Row, Section, Table, Tbody, Td, Text, Th, Thead, Title, Tr } from "@vaneui/ui"`
 
 VaneUI's defaults follow a few design principles, so a bare `<Card>`, `<Title>` or `<Button>` already gets you most of the way. This page shows each principle as a picture, to help you decide what to add to a screen and what to leave alone.
 
@@ -1363,274 +1518,119 @@ One title, gray supporting text, a status in words, amounts that line up and one
 
 ## One focal point per region
 
-A region is a group the reader treats as one task, such as a card, a dialog or a form. Give its main action `filled` and leave the other buttons quiet, so the reader knows where to start. A plain `<Button>` is already quiet, and `secondary` makes it quieter still. [Color](/docs/foundations/color) shows how loud each style is.
+Give the main action of a card, dialog or form `filled` and keep the other buttons quiet, so the reader knows where to start. See [one filled action per region](/docs/foundations/color#one-filled-action-per-region).
 
 ```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Title>New article</Title>
-      <Row flexWrap>
-        <Button secondary>Cancel</Button>
-        <Button>Save draft</Button>
-        <Button filled>Publish</Button>
-      </Row>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Fill the one action the card exists for.</Text>
-    </Row>
-  </Col>
-  <Col>
-    <Card>
-      <Title>New article</Title>
-      <Row flexWrap>
-        <Button filled>Cancel</Button>
-        <Button filled>Save draft</Button>
-        <Button filled>Publish</Button>
-      </Row>
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Fill every button, so they all ask for the first click.</Text>
-    </Row>
-  </Col>
-</Grid2>
+<Card sm>
+  <Title>New article</Title>
+  <Row flexWrap>
+    <Button secondary>Cancel</Button>
+    <Button>Save draft</Button>
+    <Button filled>Publish</Button>
+  </Row>
+</Card>
 ```
 
 ## Weight and gray before size
 
-To show that one line matters less than another, make it gray with `secondary` before you make it smaller. Titles are already heavier than body text. Many sizes on one screen read as noise, while weight and gray keep the layout calm. Save the smallest size for details such as a timestamp. [Typography](/docs/foundations/typography) shows the sizes.
+To show that one line matters less than another, make it gray with `secondary` before you make it smaller. See [weight and color before size](/docs/foundations/typography#weight-and-color-carry-hierarchy-before-size).
 
 ```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Title>Maya Okafor</Title>
-      <Text>Product designer</Text>
-      <Text secondary>Joined in March</Text>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Use a heavier title and one gray line.</Text>
-    </Row>
-  </Col>
-  <Col>
-    <Card>
-      <Text xl>Maya Okafor</Text>
-      <Text sm>Product designer</Text>
-      <Text xs>Joined in March</Text>
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Give every line its own size.</Text>
-    </Row>
-  </Col>
-</Grid2>
+<Card sm>
+  <Title>Maya Okafor</Title>
+  <Text>Product designer</Text>
+  <Text secondary>Joined in March</Text>
+</Card>
 ```
 
 ## Space groups, lines separate, cards hold
 
-Put related things close together and let space part the groups. Add a line, with `Divider` or `divided`, when rows would otherwise run into each other. Use a `Card` for something the reader treats as one object, such as a plan or a person, not only to group content. [Spacing and Layout](/docs/foundations/spacing-and-layout) has the steps.
+Let space group related things and lines separate rows, and keep a `Card` for something the reader treats as one object. See [grouping without nesting cards](/docs/foundations/spacing-and-layout#grouping-without-nesting-cards).
 
 ```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Title>Team plan</Title>
-      <Col divided>
-        <Row sm paddingY justifyBetween><Text>Seats</Text><Text secondary>12</Text></Row>
-        <Row sm paddingY justifyBetween><Text>Storage</Text><Text secondary>80GB</Text></Row>
-      </Col>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Keep one card and separate its rows with lines.</Text>
-    </Row>
+<Card sm>
+  <Title>Team plan</Title>
+  <Col divided>
+    <Row sm paddingY justifyBetween><Text>Seats</Text><Text secondary>12</Text></Row>
+    <Row sm paddingY justifyBetween><Text>Storage</Text><Text secondary>80GB</Text></Row>
   </Col>
-  <Col>
-    <Card>
-      <Title>Team plan</Title>
-      <Card sm><Text>Seats: 12</Text></Card>
-      <Card sm><Text>Storage: 80GB</Text></Card>
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Box every row, which adds borders and no meaning.</Text>
-    </Row>
-  </Col>
-</Grid2>
+</Card>
 ```
 
 ## Size with props, and match neighbors
 
-A size prop such as `lg` scales a component as a whole, so its proportions stay right. Give controls that share a row the same size. Inputs and buttons start at the same one, so change both or neither.
-
-App screens work well with the default sizes. A page that people read once, such as a landing page, can take `lg` or `xl` on its titles and sections. A section's size changes its own spacing, not the components inside it. [Shape](/docs/foundations/shape) covers how corners follow along.
+A size prop such as `lg` scales a component as a whole, and controls that share a row take the same size. See [target size and density](/docs/foundations/spacing-and-layout#target-size-and-density).
 
 ```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Row itemsEnd>
-        <Field label="Email"><Input md type="email" placeholder="name@company.com" /></Field>
-        <Button md filled>Subscribe</Button>
-      </Row>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Use one size for the field and its button.</Text>
-    </Row>
-  </Col>
-  <Col>
-    <Card>
-      <Row itemsEnd>
-        <Field label="Email"><Input lg type="email" placeholder="name@company.com" /></Field>
-        <Button xs filled>Subscribe</Button>
-      </Row>
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Mix sizes, which leaves a tall field next to a tiny button.</Text>
-    </Row>
-  </Col>
-</Grid2>
+<Card sm>
+  <Row flexWrap itemsEnd>
+    <Field label="Email"><Input type="email" placeholder="name@company.com" /></Field>
+    <Button filled>Subscribe</Button>
+  </Row>
+</Card>
 ```
 
 ## Color carries meaning
 
-Most of a screen stays gray. The accent marks what is checked or current, and the status colors are for things that have a status. Always pair a status color with a word or an icon, because some people cannot tell the colors apart. [Color](/docs/foundations/color) explains each one.
+Most of a screen stays gray, and a status color always comes with a word or an icon. See [status needs a word or an icon](/docs/foundations/color#status-needs-a-word-or-an-icon).
 
 ```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Row justifyBetween><Text>Website</Text><Badge>Design</Badge></Row>
-      <Row justifyBetween><Text>Mobile app</Text><Badge danger dot>Blocked</Badge></Row>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Color only the project that needs attention, and name its status.</Text>
-    </Row>
-  </Col>
-  <Col>
-    <Card>
-      <Row justifyBetween><Text>Website</Text><Badge success filled>Design</Badge></Row>
-      <Row justifyBetween><Text>Mobile app</Text><Badge danger filled>Research</Badge></Row>
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Give every stage a status color, so nothing stands out.</Text>
-    </Row>
-  </Col>
-</Grid2>
+<Card sm>
+  <Row justifyBetween><Text>Website</Text><Badge>Design</Badge></Row>
+  <Row justifyBetween><Text>Mobile app</Text><Badge danger dot>Blocked</Badge></Row>
+</Card>
 ```
 
 ## Shadows are for what floats
 
-Cards and buttons sit flat in the page. Menus, popups and dialogs sit above it and bring their own shadow. A shadow on flat content claims a height it does not have and adds weight to every row. [Elevation](/docs/foundations/elevation) shows the layers, also in dark mode.
+Cards and buttons sit flat in the page, while menus, popups and dialogs sit above it and bring their own shadow. [Elevation](/docs/foundations/elevation) shows the layers, also in dark mode.
 
-These two pictures stay light in both themes, because a shadow barely shows in dark mode.
+This picture stays light in both themes, because a shadow barely shows in dark mode. Open the menu to see it float over the flat cards.
 
 ```tsx preview
 <Section sm primary rounded itemsStretch data-theme="light">
-  <Grid2>
-    <Col>
-      <Card>
-        <Row justifyBetween>
-          <Text>Website redesign</Text>
-          <Menu trigger={<Button>Actions</Button>}>
-            <MenuItem>Rename</MenuItem>
-            <MenuItem>Duplicate</MenuItem>
-          </Menu>
-        </Row>
-      </Card>
-      <Card>
-        <Text>Mobile app</Text>
-      </Card>
-      <Row itemsStart>
-        <Badge success>Do</Badge>
-        <Text sm>Keep cards flat. Open the menu to see it float over them.</Text>
-      </Row>
-    </Col>
-    <Col>
-      <Card shadow>
-        <Text>Website redesign</Text>
-      </Card>
-      <Card shadow>
-        <Text>Mobile app</Text>
-      </Card>
-      <Row itemsStart>
-        <Badge danger>Don&apos;t</Badge>
-        <Text sm>Add a shadow to every card in a list.</Text>
-      </Row>
-    </Col>
-  </Grid2>
+  <Card sm>
+    <Row justifyBetween>
+      <Text>Website redesign</Text>
+      <Menu trigger={<Button>Actions</Button>}>
+        <MenuItem>Rename</MenuItem>
+        <MenuItem>Duplicate</MenuItem>
+      </Menu>
+    </Row>
+  </Card>
+  <Card sm>
+    <Text>Mobile app</Text>
+  </Card>
 </Section>
 ```
 
 ## Numbers line up
 
-Add `tabularNums` to figures that sit in a column or change in place. Every digit then takes the same width, so columns stay even and counters do not jitter. Align amounts to the right with `textRight`, and do the same for their column heading.
+Add `tabularNums` to figures in a column and align amounts to the right with `textRight`. See [numbers that line up in columns](/docs/foundations/typography#numbers-that-line-up-in-columns).
 
 ```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Table tabularNums>
-        <Thead><Tr><Th>Month</Th><Th textRight>Revenue</Th></Tr></Thead>
-        <Tbody>
-          <Tr><Td>May</Td><Td textRight>$11,111.00</Td></Tr>
-          <Tr><Td>June</Td><Td textRight>$8,880.50</Td></Tr>
-        </Tbody>
-      </Table>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Line up the digits so the amounts compare at a glance.</Text>
-    </Row>
-  </Col>
-  <Col>
-    <Card>
-      <Table>
-        <Thead><Tr><Th>Month</Th><Th>Revenue</Th></Tr></Thead>
-        <Tbody>
-          <Tr><Td>May</Td><Td>$11,111.00</Td></Tr>
-          <Tr><Td>June</Td><Td>$8,880.50</Td></Tr>
-        </Tbody>
-      </Table>
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Align amounts to the left, so place values drift apart.</Text>
-    </Row>
-  </Col>
-</Grid2>
+<Card sm>
+  <Table tabularNums>
+    <Thead><Tr><Th>Month</Th><Th textRight>Revenue</Th></Tr></Thead>
+    <Tbody>
+      <Tr><Td>May</Td><Td textRight>$11,111.00</Td></Tr>
+      <Tr><Td>June</Td><Td textRight>$8,880.50</Td></Tr>
+    </Tbody>
+  </Table>
+</Card>
 ```
 
-## Where each foundation is documented
-
-- [Color](/docs/foundations/color): appearances, variants and dark mode.
-- [Typography](/docs/foundations/typography): text sizes, weights and titles.
-- [Spacing and Layout](/docs/foundations/spacing-and-layout): gaps, padding and responsive layout.
-- [Shape](/docs/foundations/shape): corner styles.
-- [Elevation](/docs/foundations/elevation): shadows and layers.
-- [Motion](/docs/foundations/motion): transitions and animation.
-- [Accessibility](/docs/foundations/accessibility): keyboard, contrast and screen readers.
-- [Writing UI Text](/docs/foundations/writing-ui-text): the words on buttons, fields and messages.
-- [Design Tokens](/docs/foundations/design-tokens): the values behind the foundations.
-
-To change a default instead of working within it, see [theming](/docs/customization/theming-overview).
+To change a default instead of working within it, see [theming](/docs/customization/theming-overview). To hand a screen over to a developer, see [For Designers](/docs/getting-started/for-designers).
 
 # Color
 
-> How to use color in VaneUI: what each appearance means, outline, filled and ghost, status with a word, one accent, dark mode and brand colors.
+> Color in VaneUI: what each of the eight appearances means, outline, filled and ghost variants, status with a word, one accent, dark mode and brand colors.
 
 Source: https://vaneui.com/docs/foundations/color
 
-Import: `import { Badge, Button, Card, Checkbox, Col, Grid2, Grid3, Grid4, Label, NavLink, Progress, Row, Switch, Text, Title } from "@vaneui/ui"`
+Import: `import { Badge, Button, Card, Checkbox, Code, Col, Grid2, Grid3, Grid4, Label, NavLink, Progress, Row, Switch, Text, Title } from "@vaneui/ui"`
 
-VaneUI screens are neutral by default, so a color stands out and tells the reader something. This page shows the eight appearances and how to use them well in light mode, dark mode and with your own brand color.
+VaneUI screens are neutral by default, so a color stands out and tells the reader something. This page shows the eight appearances and how to use them in light mode, in dark mode and with your own brand color.
 
 ## Eight appearances, one for each job
 
@@ -1675,11 +1675,45 @@ An appearance is a color with a job. You pick one with a prop such as `success`,
 
 The first three are grays. Most of a screen should use them, with the other five saved for moments that need attention.
 
+## The whole palette
+
+Each appearance has ten colors: its text, a tint for outline surfaces, the hover and pressed steps on that tint, the filled background with its own hover and pressed steps, the text on the fill, a border and a focus ring. The chips are painted with the live tokens, light mode first and dark mode second, so they are exactly what the components paint. A text color shows as the letters "Aa" on the surface it is read on.
+
+Each cell is the token its column names for the row's appearance: text `--color-text-<appearance>`, tint `--color-bg-<appearance>`, hover `--color-bg-hover-<appearance>`, pressed `--color-bg-active-<appearance>`, filled `--color-bg-filled-<appearance>`, filled hover `--color-bg-filled-hover-<appearance>`, filled pressed `--color-bg-filled-active-<appearance>`, text on filled `--color-text-filled-<appearance>`, border `--color-border-<appearance>`, focus `--color-focus-<appearance>`.
+
+**Light**
+
+| Appearance | Text | Tint | Hover | Pressed | Filled | Filled hover | Filled pressed | Text on filled | Border | Focus |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| primary | #0a0a0a | #ffffff | #f5f5f5 | #ededed | #171717 | #262626 | #333333 | #fafafa | #e5e5e5 | #155dfc |
+| secondary | #525252 | #fafafa | #ededed | #e5e5e5 | #525252 | #404040 | #333333 | #fafafa | #e5e5e5 | #155dfc |
+| tertiary | #646464 | #f5f5f5 | #ededed | #e5e5e5 | #737373 | #646464 | #525252 | #fafafa | #e5e5e5 | #155dfc |
+| accent | #1143e2 | #eff6ff | #dbeafe | #bedbff | #155dfc | #1447e6 | #193cb8 | #ffffff | #8ec5ff | #155dfc |
+| success | #006c48 | #ecfdf5 | #d0fae5 | #a4f4cf | #007a55 | #006045 | #004f3b | #d0fae5 | #5ee9b5 | #009966 |
+| danger | #b10000 | #ffecec | #ffe2e2 | #ffc9c9 | #e7000b | #c10007 | #9f0712 | #ffffff | #ffa2a2 | #e7000b |
+| warning | #844600 | #fffbeb | #fef3c6 | #fee685 | #ffd230 | #ffb900 | #fe9a00 | #461901 | #ffd230 | #a65f00 |
+| info | #006888 | #ecfeff | #cefafe | #a2f4fd | #007595 | #005f78 | #104e64 | #cefafe | #53eafd | #0092b8 |
+
+**Dark**
+
+| Appearance | Text | Tint | Hover | Pressed | Filled | Filled hover | Filled pressed | Text on filled | Border | Focus |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| primary | #fafafa | #0a0a0a | #262626 | #333333 | #e5e5e5 | #d4d4d4 | #bebebe | #171717 | #262626 | #51a2ff |
+| secondary | #bebebe | #171717 | #2c2c2c | #404040 | #646464 | #404040 | #333333 | #fafafa | #262626 | #51a2ff |
+| tertiary | #a1a1a1 | #262626 | #2c2c2c | #333333 | #737373 | #646464 | #525252 | #fafafa | #262626 | #51a2ff |
+| accent | #51a2ff | #162456 | #192c6b | #1a3077 | #155dfc | #1447e6 | #193cb8 | #ffffff | #1447e6 | #51a2ff |
+| success | #00d492 | #002c22 | #004f3b | #00543e | #007a55 | #006045 | #004f3b | #d0fae5 | #007a55 | #00d492 |
+| danger | #ff6467 | #460809 | #580c0e | #600f10 | #e7000b | #c10007 | #9f0712 | #ffffff | #c10007 | #ff6467 |
+| warning | #ffb900 | #432004 | #733e0a | #7c430d | #ffd230 | #ffb900 | #fe9a00 | #461901 | #a65f00 | #ffb900 |
+| info | #00d3f2 | #053345 | #104e64 | #0c546b | #007595 | #005f78 | #104e64 | #cefafe | #007595 | #00d3f2 |
+
+The [Design Tokens](/docs/foundations/design-tokens#color) page lists each of these tokens with its hex value and contrast. To see the palette your own brand color makes, try a seed in the [Theme Generator](/tools/theme-generator).
+
 ## Pick an appearance for what it means
 
 Choose by what the thing is, not by which color looks nice beside it. A delete button is `danger` because it destroys something. A list of team names stays gray because a team is neither good nor bad.
 
-Status colors (`success`, `danger`, `warning` and `info`) are for things that have a status. A highlight made with `Mark` is the one exception: it is yellow by convention.
+Status colors (`success`, `danger`, `warning` and `info`) are for things that have a status. A highlight made with `Mark` is the one exception: it is yellow by convention. Charts follow the same rule: see [status colors in charts](/docs/foundations/chart-colors#status-colors-carry-a-meaning).
 
 ```tsx preview
 <Grid2>
@@ -1882,7 +1916,7 @@ Keep to one accent color on a screen, and do not treat it as a second brand colo
 
 ## Dark mode needs no extra work
 
-Every appearance has a light and a dark version built in. Set `data-theme` to `"dark"` on the `<html>` element, or to `"system"` to follow the device setting, and no component needs a change. The default colors keep text readable in both modes, at rest, under the pointer and when pressed.
+Every appearance has a light and a dark version built in. Set `data-theme` to `"dark"` on the `<html>` element, or to `"system"` to follow the device setting, and no component needs a change. The default colors give text at least 4.5:1 contrast in both modes, at rest, under the pointer and when pressed.
 
 ```tsx preview
 <Grid2>
@@ -1915,49 +1949,67 @@ Every appearance has a light and a dark version built in. Set `data-theme` to `"
 
 Give VaneUI a single color, called a seed, and it builds the accent's fills, text, tints, borders and focus ring from it, for light and dark alike. The status colors can each take a seed too. The grays do not.
 
-The filled background is your color itself, and the rest of the palette keeps its hue. Any seed stays readable: text holds its contrast at rest, under the pointer and when pressed, on the page and on a card, in light and dark mode. Links and the focus ring around gray controls stay blue until you change them as well, which the [Design Tokens](/docs/foundations/design-tokens#seed-colors-in-css) page explains.
+The filled background is your color itself, and the rest of the palette keeps its hue. Any seed stays readable: text keeps at least 4.5:1 at rest, under the pointer and when pressed, on the page and on a card, in light and dark mode. Links and the focus ring around gray controls stay blue until you change them as well, which the [Design Tokens](/docs/foundations/design-tokens#seed-colors-in-css) page explains.
 
 ```tsx preview
 <Grid3>
-  <Card style={{ '--seed-accent': '#7c3aed' } as React.CSSProperties}>
-    <Title>Violet</Title>
-    <Label row>
-      <Checkbox defaultChecked />
-      Weekly summary
-    </Label>
-    <Progress value={60} aria-label="Setup with a violet accent" />
+  <Col>
     <Row>
-      <Badge accent>Selected</Badge>
+      <Row rounded noShrink aria-hidden="true" style={{ background: '#7c3aed', width: '1.5rem', height: '1.5rem' }} />
+      <Code>#7c3aed</Code>
     </Row>
-  </Card>
-  <Card style={{ '--seed-accent': '#0f766e' } as React.CSSProperties}>
-    <Title>Teal</Title>
-    <Label row>
-      <Checkbox defaultChecked />
-      Weekly summary
-    </Label>
-    <Progress value={60} aria-label="Setup with a teal accent" />
+    <Card style={{ '--seed-accent': '#7c3aed' } as React.CSSProperties}>
+      <Title>Violet</Title>
+      <Label row>
+        <Checkbox defaultChecked />
+        Weekly summary
+      </Label>
+      <Progress value={60} aria-label="Setup with a violet accent" />
+      <Row>
+        <Badge accent>Selected</Badge>
+      </Row>
+    </Card>
+  </Col>
+  <Col>
     <Row>
-      <Badge accent>Selected</Badge>
+      <Row rounded noShrink aria-hidden="true" style={{ background: '#0f766e', width: '1.5rem', height: '1.5rem' }} />
+      <Code>#0f766e</Code>
     </Row>
-  </Card>
-  <Card style={{ '--seed-accent': '#be185d' } as React.CSSProperties}>
-    <Title>Pink</Title>
-    <Label row>
-      <Checkbox defaultChecked />
-      Weekly summary
-    </Label>
-    <Progress value={60} aria-label="Setup with a pink accent" />
+    <Card style={{ '--seed-accent': '#0f766e' } as React.CSSProperties}>
+      <Title>Teal</Title>
+      <Label row>
+        <Checkbox defaultChecked />
+        Weekly summary
+      </Label>
+      <Progress value={60} aria-label="Setup with a teal accent" />
+      <Row>
+        <Badge accent>Selected</Badge>
+      </Row>
+    </Card>
+  </Col>
+  <Col>
     <Row>
-      <Badge accent>Selected</Badge>
+      <Row rounded noShrink aria-hidden="true" style={{ background: '#be185d', width: '1.5rem', height: '1.5rem' }} />
+      <Code>#be185d</Code>
     </Row>
-  </Card>
+    <Card style={{ '--seed-accent': '#be185d' } as React.CSSProperties}>
+      <Title>Pink</Title>
+      <Label row>
+        <Checkbox defaultChecked />
+        Weekly summary
+      </Label>
+      <Progress value={60} aria-label="Setup with a pink accent" />
+      <Row>
+        <Badge accent>Selected</Badge>
+      </Row>
+    </Card>
+  </Col>
 </Grid3>
 ```
 
 ## A filled surface takes over the color of its text
 
-On any filled component, such as a card, section or alert, text, links and `ghost` buttons switch to colors that read on the fill, whatever appearance you gave them. Outline and filled buttons have a background of their own, so they keep their colors. Use one of those for an action that has to look dangerous.
+On any filled component (a card, section or alert), text, links and `ghost` buttons switch to colors that read on the fill, whatever appearance you gave them. Outline and filled buttons have a background of their own, so they keep their colors. Use one of those for an action that has to look dangerous.
 
 ```tsx preview
 <Grid2>
@@ -1996,39 +2048,351 @@ On any filled component, such as a card, section or alert, text, links and `ghos
 
 The [Design Tokens](/docs/foundations/design-tokens#color) page lists the tokens behind the appearances and how to change them. For more depth, see [CSS variables](/docs/customization/css-variables), [dark mode](/docs/customization/dark-mode) and [theming](/docs/customization/theming-overview).
 
+Three tools on this site help with your own colors: the [Theme Generator](/tools/theme-generator) builds a light and dark palette from a seed, the [Contrast Checker](/tools/contrast-checker) tests a pair of colors in both modes, and the [OKLCH Converter](/tools/oklch-converter) turns a hex value into the OKLCH the tokens use.
+
+# Chart Colors
+
+> Chart colors in @vaneui/charts: eight series colors for light and dark, status colors, highlight, monochrome steps, seed colors and Do and Don't examples.
+
+Source: https://vaneui.com/docs/foundations/chart-colors
+
+Import: `import { Badge, Card, Col, Grid2, Row, Text, Title } from "@vaneui/ui"`
+
+The charts of [`@vaneui/charts`](https://www.npmjs.com/package/@vaneui/charts) draw their series in eight colors and use the status colors for good and bad. This page shows where those colors come from and how to pick them, in light mode and dark.
+
+```tsx setup
+const visits = [
+  { month: "Jan", web: 42, store: 28, phone: 14 },
+  { month: "Feb", web: 48, store: 31, phone: 12 },
+  { month: "Mar", web: 45, store: 36, phone: 15 },
+  { month: "Apr", web: 57, store: 34, phone: 11 },
+];
+```
+
+```tsx preview
+<Card>
+  <Title as="div">Orders by channel</Title>
+  <BarChart data={visits} x="month" aria-label="Orders by channel" />
+</Card>
+```
+
+## Eight series colors in a fixed order
+
+The chart palette is eight CSS variables, `--chart-1` to `--chart-8`, declared on every chart with a light and a dark value each. Their order was checked for color-blind separation in both modes, so neighbors in a chart stay apart. The status colors `success`, `danger`, `warning` and `info` have chart values of their own.
+
+| Token | Light | Dark | Used by |
+| --- | --- | --- | --- |
+| `--color-chart-1` | #155dfc | #2b7fff | Series 1, for your own elements; follows `--seed-accent` |
+| `--color-chart-2` | #ff6900 | #f54900 | Series 2, for your own elements |
+| `--color-chart-3` | #00bba7 | #009689 | Series 3, for your own elements |
+| `--color-chart-4` | #fe9a00 | #e17100 | Series 4, for your own elements |
+| `--color-chart-5` | #f6339a | #f6339a | Series 5, for your own elements |
+| `--color-chart-6` | #00a63e | #00a63e | Series 6, for your own elements |
+| `--color-chart-7` | #7f22fe | #8e51ff | Series 7, for your own elements |
+| `--color-chart-8` | #e7000b | #fb2c36 | Series 8, for your own elements |
+
+A chart reads these colors by itself. A series can name another one with `color`: an appearance such as `"danger"`, a slot from 1 to 8 or any CSS color.
+
+## One series takes one color
+
+A chart with a single series uses an appearance, `accent` by default. Set another on the chart, as in `<BarChart success>`, when the whole measure has a meaning. Two or more series take the palette.
+
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <BarChart sm data={visits} x="month" series={["web"]} aria-label="Web orders in one color" />
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Draw one measure in one color.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <BarChart
+        sm
+        stacked
+        noLegend
+        data={[
+          { month: "Jan", jan: 42, feb: null, mar: null, apr: null },
+          { month: "Feb", jan: null, feb: 48, mar: null, apr: null },
+          { month: "Mar", jan: null, feb: null, mar: 45, apr: null },
+          { month: "Apr", jan: null, feb: null, mar: null, apr: 57 },
+        ]}
+        x="month"
+        series={["jan", "feb", "mar", "apr"]}
+        aria-label="Web orders with a color for each month"
+      />
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Color each month differently, which suggests four different things.</Text>
+    </Row>
+  </Col>
+</Grid2>
+```
+
+## Group the small categories as "Other"
+
+Series and parts take the palette in order. After the eighth the colors repeat, and a reader struggles to match even eight to a legend. Keep the largest ones and add the rest up as "Other".
+
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <DonutChart
+        sm
+        data={[
+          { label: "Europe", value: 41 },
+          { label: "Americas", value: 27 },
+          { label: "Asia", value: 18 },
+          { label: "Other", value: 14 },
+        ]}
+        aria-label="Sales by region, four parts"
+      />
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Show a few parts and one &quot;Other&quot;.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <DonutChart
+        sm
+        data={[
+          { label: "France", value: 17 },
+          { label: "Germany", value: 14 },
+          { label: "Spain", value: 10 },
+          { label: "Canada", value: 9 },
+          { label: "Brazil", value: 9 },
+          { label: "Mexico", value: 9 },
+          { label: "Japan", value: 8 },
+          { label: "India", value: 8 },
+          { label: "Korea", value: 6 },
+          { label: "Kenya", value: 4 },
+          { label: "Egypt", value: 3 },
+          { label: "Chile", value: 3 },
+        ]}
+        aria-label="Sales by country, twelve parts"
+      />
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Draw twelve parts, so that colors repeat and slices get too thin to read.</Text>
+    </Row>
+  </Col>
+</Grid2>
+```
+
+## Highlight the one value that matters
+
+To point at one bar, pass its index to `highlight`. The others take a muted step of the same color and stay at 3:1 against the card, so they can still be read. A new color would read as a new kind of thing. Bar, combo and sparkline charts take this prop.
+
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <BarChart sm data={visits} x="month" series={["web"]} highlight={3} aria-label="Web orders with April highlighted" />
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Mute the other months.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <BarChart
+        sm
+        stacked
+        noLegend
+        data={[
+          { month: "Jan", web: 42, april: null },
+          { month: "Feb", web: 48, april: null },
+          { month: "Mar", web: 45, april: null },
+          { month: "Apr", web: null, april: 57 },
+        ]}
+        x="month"
+        series={["web", { key: "april", color: "warning" }]}
+        aria-label="Web orders with April in the warning color"
+      />
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Paint April in a status color, which reads as a problem.</Text>
+    </Row>
+  </Col>
+</Grid2>
+```
+
+## Steps of one color for parts of one measure
+
+When the parts belong to one measure and have a natural order, `monochrome` draws them as steps of the chart's appearance, strongest first. Line, area, bar, combo, scatter, donut and segmented bar charts take it.
+
+```tsx preview
+<Card>
+  <DonutChart
+    monochrome
+    data={[
+      { label: "Every day", value: 46 },
+      { label: "Every week", value: 31 },
+      { label: "Every month", value: 15 },
+      { label: "Less often", value: 8 },
+    ]}
+    aria-label="How often people sign in"
+  />
+</Card>
+```
+
+## Status colors carry a meaning
+
+Use `success`, `warning` and `danger` only for a good, doubtful or bad state, and name the state in a label or a legend. The [Color](/docs/foundations/color) page has the same rule for badges.
+
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <DonutChart
+        sm
+        data={[
+          { label: "Paid", value: 62, color: "success" },
+          { label: "Pending", value: 26, color: "warning" },
+          { label: "Overdue", value: 12, color: "danger" },
+        ]}
+        aria-label="Invoices by state"
+      />
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Give a state its color and its name.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <DonutChart
+        sm
+        data={[
+          { label: "North", value: 62, color: "success" },
+          { label: "East", value: 26, color: "warning" },
+          { label: "South", value: 12, color: "danger" },
+        ]}
+        aria-label="Invoices by region in status colors"
+      />
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Color regions this way, as if South were failing.</Text>
+    </Row>
+  </Col>
+</Grid2>
+```
+
+## Several series belong on an outline surface
+
+On a `filled` card or section, each series and status color takes a quarter of its hue over the surface's text color. The marks stay at 3:1, but series are harder to tell apart by color. Put a chart with many series on an outline surface.
+
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <LineChart sm data={visits} x="month" aria-label="Orders by channel on an outline card" />
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Keep three lines on an outline card.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card filled>
+      <LineChart sm data={visits} x="month" aria-label="Orders by channel on a filled card" />
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Put them on a fill, where they look much alike.</Text>
+    </Row>
+  </Col>
+</Grid2>
+```
+
+## Seed colors reach the charts
+
+The first slot follows the [`--seed-accent` seed color](/docs/customization/css-variables#seed-colors), so your brand color is the first series color. The status colors follow `--seed-success`, `--seed-danger`, `--seed-warning` and `--seed-info`. A seed too light or too dark for the card is drawn darker or lighter in browsers with relative colors, keeping its hue.
+
+```tsx preview
+<Grid2>
+  <Card style={{ '--seed-accent': '#7c3aed' } as React.CSSProperties}>
+    <Title as="div">Violet seed</Title>
+    <BarChart sm data={visits} x="month" series={["web"]} aria-label="Web orders with a violet seed" />
+  </Card>
+  <Card style={{ '--seed-accent': '#0f766e' } as React.CSSProperties}>
+    <Title as="div">Teal seed</Title>
+    <BarChart sm data={visits} x="month" series={["web"]} aria-label="Web orders with a teal seed" />
+  </Card>
+</Grid2>
+```
+
+## The same colors for your own elements
+
+For a legend chip or a status dot outside a chart, `@vaneui/ui` has copies of the palette, `--color-chart-1` to `--color-chart-8`.
+
+```tsx
+<Row
+  rounded
+  noShrink
+  aria-hidden="true"
+  style={{
+    background: 'var(--color-chart-2)',
+    width: '0.75rem',
+    height: '0.75rem',
+  }}
+/>
+```
+
+A chart reads its own tokens, so setting a `--color-chart-*` token recolors no chart. See the [chart tokens in Design Tokens](/docs/foundations/design-tokens#role-tokens-for-your-own-elements) and the full list in [All Tokens](/docs/foundations/all-tokens). For charts in complete cards, browse the [chart blocks](/blocks?category=charts).
+
 # Typography
 
-> The VaneUI type scale on real text: hierarchy by weight and color, secondary text, heading order, the panel scale in cards, line length and numbers in columns.
+> Typography in VaneUI: the type scale, hierarchy by weight and color, secondary text, heading order, panel scale in cards, line length and numbers in columns.
 
 Source: https://vaneui.com/docs/foundations/typography
 
 Import: `import { Badge, Button, Card, Col, Divider, Grid2, PageTitle, Row, SectionTitle, Table, Tbody, Td, Text, Th, Thead, Title, Tr } from "@vaneui/ui"`
 
-VaneUI has one type scale: three heading components and `Text`, each in five sizes. This page shows the scale and how to build a clear hierarchy with it on an app screen.
+VaneUI typography rests on one type scale: three heading components and `Text`, each in five sizes. This page shows the scale and how to build a clear hierarchy with it on an app screen.
 
 ## The type scale on real titles and text
 
 `PageTitle` names the screen, `SectionTitle` starts a part of it and `Title` heads a card or a small group. `Text` carries everything else.
 
-```tsx preview
-<Col>
-  <PageTitle as="div">Page title</PageTitle>
-  <SectionTitle as="div">Section title</SectionTitle>
-  <Title as="div">Title</Title>
-  <Text>Body text for sentences and paragraphs.</Text>
-  <Text secondary>Secondary text for descriptions and help.</Text>
-  <Text xs secondary>Extra small text for timestamps and counts.</Text>
-  <Row flexWrap itemsBaseline>
-    <Text xs>Text xs</Text>
-    <Text sm>Text sm</Text>
-    <Text>Text md</Text>
-    <Text lg>Text lg</Text>
-    <Text xl>Text xl</Text>
-  </Row>
-</Col>
-```
+Each row below is one step of the scale, set with the real component at the size it renders for your screen. Next to it (under it on a phone) are the components and sizes that share the step, then the size and line height in pixels on a desktop, a tablet and a phone, with your screen's width marked. The weight and the letter spacing come last.
 
-You change size with a prop such as `sm` or `lg`, never with a pixel value. Buttons and fields keep the same text size from `sm` to `lg`, and grow in height and padding instead.
+Font size and line height in px (`size/line height`). Tablet is below 1024px and phone below 768px.
+
+| Style | Desktop | Tablet | Phone | Weight | Letter spacing |
+| --- | --- | --- | --- | --- | --- |
+| `PageTitle xl` | 60/63 | 48/50.4 | 36/37.8 | 600 | -0.025em |
+| `PageTitle lg` | 48/52.8 | 40/44 | 32/35.2 | 600 | -0.025em |
+| `SectionTitle xl` | 36/40 | 32/35.6 | 28/31.1 | 600 | -0.022em |
+| `SectionTitle lg` | 30/36 | 28/33.6 | 24/28.8 | 600 | -0.022em |
+| `PageTitle md` | 30/36 | 28/33.6 | 24/28.8 | 600 | -0.025em |
+| `Title xl` | 24/32 | 22/29.3 | 20/26.7 | 600 | 0 |
+| `PageTitle sm` | 24/32 | 22/29.3 | 20/26.7 | 600 | -0.025em |
+| `Text xl` | 20/28 | 20/28 | 20/28 | 400 | 0 |
+| `Title lg` | 20/28 | 20/28 | 18/25.2 | 600 | 0 |
+| `SectionTitle md` | 20/28 | 20/28 | 18/25.2 | 600 | -0.022em |
+| `PageTitle xs` | 20/28 | 20/28 | 18/25.2 | 600 | -0.025em |
+| `Text lg` | 18/28 | 18/28 | 18/28 | 400 | 0 |
+| `Title md` | 18/28 | 18/28 | 16/24.9 | 600 | 0 |
+| `SectionTitle sm` | 18/28 | 18/28 | 16/24.9 | 600 | -0.022em |
+| `Text md` | 16/24 | 16/24 | 16/24 | 400 | 0 |
+| `Title sm` | 16/24 | 16/24 | 16/24 | 600 | 0 |
+| `SectionTitle xs` | 16/24 | 16/24 | 16/24 | 600 | -0.022em |
+| `Text sm` | 14/20 | 14/20 | 14/20 | 400 | 0 |
+| `Title xs` | 14/20 | 14/20 | 14/20 | 600 | 0 |
+| `Text xs` | 12/16 | 12/16 | 12/16 | 400 | 0 |
+
+You change size with a prop such as `sm` or `lg`, never with a pixel value. Buttons and fields keep 14px text from `sm` to `lg`, and grow in height and padding instead.
 
 ## Weight and color carry hierarchy before size
 
@@ -2131,7 +2495,7 @@ When a heading needs a different level from the one its component gives, set it 
 
 ## Product screens and marketing pages
 
-On an app screen, leave the three headings at their default size. On `PageTitle` and `SectionTitle`, `lg` and `xl` are hero sizes for landing pages. On a screen people use all day, they push the controls down and compete with the content.
+On an app screen, leave the three headings at their default size. `lg` and `xl` on `PageTitle` and `SectionTitle` are hero sizes for landing pages: on a screen people use all day, they push the controls down and compete with the content.
 
 ```tsx preview
 <Grid2>
@@ -2162,7 +2526,7 @@ On an app screen, leave the three headings at their default size. On `PageTitle`
 
 ## Panel scale inside cards, dialogs and popups
 
-A panel has less room than a page, so its text is set smaller for you. In a `Card`, `Modal`, `Popup` or open `Accordion` item, `Text` with no size prop is 14px instead of 16px, and a `Title` keeps its size on every screen width. A `Tooltip` has its own sizes.
+A panel has less room than a page, so its text is set smaller for you. In a `Card`, `Modal`, `Popup` or open `Accordion` item, `Text` with no size prop is 14px instead of 16px, and a `Title` 18px on every screen width. A `Tooltip` has its own sizes.
 
 ```tsx preview
 <Grid2>
@@ -2189,6 +2553,8 @@ Keep paragraphs to about 45 to 75 characters a line. On a longer line, the eye s
 
 VaneUI has no prop for a reading width, and a `Container` is much wider than a comfortable line. Set the width on the element that holds the prose. Tables, dashboards and toolbars can use the full width.
 
+On a phone the column is already short, so the picture shows only the narrow paragraph there.
+
 ```tsx preview
 <Col>
   <Text sm style={{ maxWidth: '26rem' }}>Your new invoice is ready to review. Check the seats and storage on it before the payment date, and give yourself time to compare each charge with the matching one from May.</Text>
@@ -2196,12 +2562,14 @@ VaneUI has no prop for a reading width, and a `Container` is much wider than a c
     <Badge success>Do</Badge>
     <Text sm>Hold a paragraph to about 60 characters a line.</Text>
   </Row>
-  <Divider />
-  <Text sm>Your new invoice is ready to review. Check the seats and storage on it before the payment date, and give yourself time to compare each charge with the matching one from May.</Text>
-  <Row itemsStart>
-    <Badge danger>Don&apos;t</Badge>
-    <Text sm>Let a paragraph run the full width of a wide screen.</Text>
-  </Row>
+  <Col mobileHide>
+    <Divider />
+    <Text sm>Your new invoice is ready to review. Check the seats and storage on it before the payment date, and give yourself time to compare each charge with the matching one from May.</Text>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Let a paragraph run the full width of a wide screen.</Text>
+    </Row>
+  </Col>
 </Col>
 ```
 
@@ -2291,7 +2659,7 @@ The size prop, from `xs` to `xl`, sets the room inside a component and the gap b
 </Col>
 ```
 
-`Row`, `Col`, `Stack`, `Card` and the grids already have a gap. `Card`, `Stack` and `Section` also have padding, while `Row` and `Col` have none. Padded surfaces tighten on tablets and phones without any prop.
+`Row`, `Col`, `Stack`, `Card` and the grids already have a gap. `Card`, `Stack` and `Section` also have padding, while `Row` and `Col` have none. Padded surfaces tighten on tablets and phones without any prop: a `Card` at `md` pads 24px on a desktop, 20px on a tablet and 16px on a phone.
 
 When you need another step, use a size prop, or `gapXs` to `gapXl` for the gap alone. A spacing class of your own sets one number that ignores the component size.
 
@@ -2428,7 +2796,7 @@ Keep screens dense where people work and roomy where they read. Buttons and fiel
 </Row>
 ```
 
-Controls are 24 to 48px tall. On a screen made mainly for touch, `lg` is 40px and `xl` is 48px, so a 44px target means `xl`. `xs` is 24px, the minimum target size in WCAG 2.2, so keep it for secondary actions with room around them.
+Controls are 24 to 48px tall. `lg` is 40px and `xl` is 48px, so on a screen made mainly for touch, a 44px target means `xl`. `xs` is 24px, the minimum target size in WCAG 2.2, so keep it for secondary actions with room around them.
 
 Give the controls in one row the same size. Fields and buttons share a default, so they line up until you change only one of them.
 
@@ -2512,20 +2880,66 @@ The [responsive sections guide](/docs/guides/responsive-sections) builds a full 
 
 ## Grids drop columns on smaller screens
 
-`Grid2` to `Grid6` show fewer columns as the screen narrows, so a `Grid3` of cards ends up as one column on a phone. Short figures can stay side by side with `noCollapse`. In a sidebar or other narrow area, `autoFit` picks the column count from the width of the grid itself.
+`Grid2` to `Grid6` show fewer columns as the screen narrows, so a `Grid3` of cards ends up as one column on a phone. The frames below draw the same six tiles in a `Grid3` at three screen widths.
 
 ```tsx preview
-<Grid3 noCollapse divided>
-  <Col itemsCenter paddingY>
-    <Title>18</Title>
+<Row flexWrap itemsStart>
+  <Col sm style={{ width: '13rem' }}>
+    <Text sm fontSemibold>1280px</Text>
+    <Card xs>
+      <Grid3 xs noCollapse>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>1</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>2</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>3</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>4</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>5</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>6</Text></Row>
+      </Grid3>
+    </Card>
+  </Col>
+  <Col sm style={{ width: '9rem' }}>
+    <Text sm fontSemibold>Below 1024px</Text>
+    <Card xs>
+      <Grid2 xs noCollapse>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>1</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>2</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>3</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>4</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>5</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>6</Text></Row>
+      </Grid2>
+    </Card>
+  </Col>
+  <Col sm style={{ width: '7rem' }}>
+    <Text sm fontSemibold>Below 768px</Text>
+    <Card xs>
+      <Col xs>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>1</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>2</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>3</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>4</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>5</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>6</Text></Row>
+      </Col>
+    </Card>
+  </Col>
+</Row>
+```
+
+Short figures can stay side by side on every screen with `noCollapse`. In a sidebar or other narrow area, `autoFit` picks the column count from the width of the grid itself.
+
+```tsx preview
+<Grid3 sm noCollapse divided>
+  <Col sm itemsCenter paddingY>
+    <Title sm>18</Title>
     <Text sm secondary>Reports</Text>
   </Col>
-  <Col itemsCenter paddingY>
-    <Title>6</Title>
+  <Col sm itemsCenter paddingY>
+    <Title sm>6</Title>
     <Text sm secondary>Boards</Text>
   </Col>
-  <Col itemsCenter paddingY>
-    <Title>142</Title>
+  <Col sm itemsCenter paddingY>
+    <Title sm>142</Title>
     <Text sm secondary>Notes</Text>
   </Col>
 </Grid3>
@@ -2535,7 +2949,7 @@ For the page itself, `Container` centers content at a maximum width and adds no 
 
 ## Spacing and layout tokens and code
 
-The [spacing and layout section of Design Tokens](/docs/foundations/design-tokens#spacing-and-layout) lists each step, the breakpoints and how to change the scale. To change defaults or single components, see [CSS variables](/docs/customization/css-variables) and [theme defaults](/docs/customization/theme-defaults).
+The [spacing and layout section of Design Tokens](/docs/foundations/design-tokens#spacing-and-layout) shows each step, the control heights and the breakpoints, and how to change the scale. [All Tokens](/docs/foundations/all-tokens) lists every value by name. To change defaults or single components, see [CSS variables](/docs/customization/css-variables) and [theme defaults](/docs/customization/theme-defaults).
 
 # Shape
 
@@ -2543,37 +2957,55 @@ The [spacing and layout section of Design Tokens](/docs/foundations/design-token
 
 Source: https://vaneui.com/docs/foundations/shape
 
-Import: `import { Alert, Avatar, Badge, Button, Card, Col, Field, Grid2, Grid3, Grid4, Input, Row, Text, Title } from "@vaneui/ui"`
+Import: `import { Alert, Avatar, Badge, Button, Card, Col, Field, Grid2, Grid3, Input, Row, Text, Title } from "@vaneui/ui"`
 
-Shape is how round a component's corners are. VaneUI gives each component a fitting shape by default, so this page helps you decide when to leave it alone and when to change it.
+Shape is how round a component's corners are: its border radius. VaneUI gives each component a fitting shape by default, so this page helps you decide when to leave it alone and when to change it.
 
 ## The four shapes
 
-Components with corners take one of four shape props: `squircle`, `rounded`, `pill` or `sharp`. A squircle is a soft, smooth corner, and `rounded` is a plain circular one. `pill` makes the ends fully round, and `sharp` makes them square.
+Components with corners take one of four shape props: `squircle`, `rounded`, `pill` or `sharp`. A squircle is a soft, smooth corner, and `rounded` is a plain circular one. `pill` makes the ends fully round, and `sharp` makes the corners square.
+
+A pill is for controls and labels, not for surfaces, so it is shown on a button and a badge only.
 
 ```tsx preview
-<Grid4>
-  <Card sm itemsCenter>
-    <Text fontSemibold>squircle</Text>
-    <Button>Save</Button>
-    <Badge squircle>New</Badge>
-  </Card>
-  <Card sm rounded itemsCenter>
-    <Text fontSemibold>rounded</Text>
-    <Button rounded>Save</Button>
-    <Badge rounded>New</Badge>
-  </Card>
-  <Card sm pill itemsCenter>
-    <Text fontSemibold>pill</Text>
-    <Button pill>Save</Button>
-    <Badge>New</Badge>
-  </Card>
-  <Card sm sharp itemsCenter>
-    <Text fontSemibold>sharp</Text>
-    <Button sharp>Save</Button>
-    <Badge sharp>New</Badge>
-  </Card>
-</Grid4>
+<Grid2 noCollapse>
+  <Col itemsCenter>
+    <Card noPadding itemsCenter justifyCenter style={{ width: '100%', maxWidth: '10rem', height: '6rem' }}>
+      <Text fontSemibold>squircle</Text>
+      <Text xs secondary textCenter>12px radius × 2.4</Text>
+    </Card>
+    <Row flexWrap justifyCenter>
+      <Button>Save</Button>
+      <Badge squircle>New</Badge>
+    </Row>
+  </Col>
+  <Col itemsCenter>
+    <Card rounded noPadding itemsCenter justifyCenter style={{ width: '100%', maxWidth: '10rem', height: '6rem' }}>
+      <Text fontSemibold>rounded</Text>
+      <Text xs secondary textCenter>12px radius</Text>
+    </Card>
+    <Row flexWrap justifyCenter>
+      <Button rounded>Save</Button>
+      <Badge rounded>New</Badge>
+    </Row>
+  </Col>
+  <Col itemsCenter>
+    <Button lg pill fontSemibold style={{ width: '100%', maxWidth: '10rem', height: '6rem' }}>pill</Button>
+    <Row flexWrap justifyCenter>
+      <Button pill>Save</Button>
+      <Badge>New</Badge>
+    </Row>
+  </Col>
+  <Col itemsCenter>
+    <Card sharp noPadding itemsCenter justifyCenter style={{ width: '100%', maxWidth: '10rem', height: '6rem' }}>
+      <Text fontSemibold>sharp</Text>
+    </Card>
+    <Row flexWrap justifyCenter>
+      <Button sharp>Save</Button>
+      <Badge sharp>New</Badge>
+    </Row>
+  </Col>
+</Grid2>
 ```
 
 You rarely need these props. Buttons, fields and cards are squircles. Badges, avatars, radios, switches and progress bars are pills. Rows, columns and sections, which only arrange content, are sharp. Some browsers, such as Firefox and older versions of Safari, draw a squircle the same as `rounded`, so check that your design works with either.
@@ -2586,34 +3018,38 @@ People notice a repeated corner as a pattern. A pill button beside a squircle fi
 <Grid2>
   <Col>
     <Card>
-      <Field label="Email">
-        <Input type="email" placeholder="you@company.com" />
+      <Field label="Project">
+        <Input placeholder="Website redesign" />
       </Field>
-      <Row>
-        <Button filled>Subscribe</Button>
+      <Row flexWrap>
+        <Button filled>Search</Button>
+        <Button>Reset</Button>
       </Row>
     </Card>
     <Row itemsStart>
       <Badge success>Do</Badge>
-      <Text sm>Keep the field and the button in the same shape.</Text>
+      <Text sm>Keep one shape family across a card.</Text>
     </Row>
   </Col>
   <Col>
     <Card>
-      <Field label="Email">
-        <Input type="email" placeholder="you@company.com" />
+      <Field label="Project">
+        <Input pill placeholder="Website redesign" />
       </Field>
-      <Row>
-        <Button filled pill>Subscribe</Button>
+      <Row flexWrap>
+        <Button filled sharp>Search</Button>
+        <Button pill>Reset</Button>
       </Row>
     </Card>
     <Row itemsStart>
       <Badge danger>Don&apos;t</Badge>
-      <Text sm>Round off one button and leave the field above it as it was.</Text>
+      <Text sm>Mix pill, sharp and squircle controls.</Text>
     </Row>
   </Col>
 </Grid2>
 ```
+
+Controls in one row also take the same size, as [Target size and density](/docs/foundations/spacing-and-layout#target-size-and-density) shows.
 
 ## Pill for status and people, sharp for structure
 
@@ -2623,11 +3059,9 @@ A pill reads as a tag or a person. That is why `Badge` and `Avatar` are pills wi
 <Grid2>
   <Col>
     <Card>
-      <Row justifyBetween>
-        <Row>
-          <Avatar name="Ada Lovelace" />
-          <Badge success>Active</Badge>
-        </Row>
+      <Row flexWrap>
+        <Avatar name="Ada Lovelace" />
+        <Badge xl>Active</Badge>
         <Button>Edit</Button>
       </Row>
     </Card>
@@ -2638,11 +3072,9 @@ A pill reads as a tag or a person. That is why `Badge` and `Avatar` are pills wi
   </Col>
   <Col>
     <Card>
-      <Row justifyBetween>
-        <Row>
-          <Avatar name="Ada Lovelace" />
-          <Badge squircle success>Active</Badge>
-        </Row>
+      <Row flexWrap>
+        <Avatar name="Ada Lovelace" />
+        <Badge xl squircle>Active</Badge>
         <Button>Edit</Button>
       </Row>
     </Card>
@@ -2696,19 +3128,19 @@ When one surface sits inside another, the inner corner should be tighter than th
 ```tsx preview
 <Grid2>
   <Col>
-    <Card lg>
-      <Alert sm polite>
+    <Card>
+      <Alert rounded polite>
         <Text>Your export is ready.</Text>
       </Alert>
     </Card>
     <Row itemsStart>
       <Badge success>Do</Badge>
-      <Text sm>Put a smaller surface inside a larger one.</Text>
+      <Text sm>Keep the inner corner tighter than the outer one.</Text>
     </Row>
   </Col>
   <Col>
-    <Card sm>
-      <Alert lg polite>
+    <Card rounded style={{ borderRadius: '8px' }}>
+      <Alert rounded polite style={{ borderRadius: '28px' }}>
         <Text>Your export is ready.</Text>
       </Alert>
     </Card>
@@ -2724,7 +3156,7 @@ VaneUI handles this for you where it builds the nesting itself: segments in a `S
 
 ## Let the size set the radius
 
-Corners grow with the size prop, so a large button and a small one look equally round. A radius you fix by hand breaks that balance, so change the size and let the corner follow.
+Corners grow with the size prop, so a large button and a small one look equally round. A `Card`'s base radius is 8px at `xs`, 12px at `md` and 16px at `xl`. A radius you fix by hand breaks that balance, so change the size and let the corner follow.
 
 ```tsx preview
 <Col>
@@ -2775,15 +3207,197 @@ You can make every component sharper or rounder with one setting, without adding
 
 ## Shape tokens and code
 
-The [Shape section of Design Tokens](/docs/foundations/design-tokens#shape) lists each component's default shape and the radius at each size, with the code to change them. See also [CSS variables](/docs/customization/css-variables#corner-radius-for-the-whole-library) and [theming with ThemeProvider](/docs/customization/using-theme-provider).
+The [Shape section of Design Tokens](/docs/foundations/design-tokens#shape) lists each component's default shape and the radius at each size, with the code to change them. [All Tokens](/docs/foundations/all-tokens) lists every radius token by name. See also [CSS variables](/docs/customization/css-variables#corner-radius-for-the-whole-library) and [theming with ThemeProvider](/docs/customization/using-theme-provider).
+
+# Icons
+
+> Use any SVG icon set with VaneUI: icon sizes in controls and the Icon component, text color, one stroke style, accessible names and right-to-left arrows.
+
+Source: https://vaneui.com/docs/foundations/icons
+
+Import: `import { Badge, Button, Card, Col, Grid2, Icon, IconButton, Row, Text } from "@vaneui/ui"`
+
+VaneUI ships no icon set. Bring any set of SVG icons that draw in `currentColor`, and the components size and color them. The examples on this site use lucide-react.
+
+```tsx preview
+<Card>
+  <Row flexWrap>
+    <Button filled><Plus /> New project</Button>
+    <Button><Download /> Export</Button>
+    <IconButton aria-label="Search"><Search /></IconButton>
+    <IconButton aria-label="Settings"><Settings /></IconButton>
+  </Row>
+</Card>
+```
+
+## Controls size their own icons
+
+Put an SVG inside a control and it takes that control's icon size, with no prop on the icon. `Button`, `IconButton`, `NavLink`, `MenuItem`, `MenuLabel` and the sections of a field use this scale:
+
+| Size | `xs` | `sm` | `md` | `lg` | `xl` |
+|------|------|------|------|------|------|
+| Icon in a control | 14px | 16px | 16px | 16px | 20px |
+
+```tsx preview
+<Row flexWrap>
+  <Button xs><Star /> xs</Button>
+  <Button><Star /> sm</Button>
+  <Button md><Star /> md</Button>
+  <Button lg><Star /> lg</Button>
+  <Button xl><Star /> xl</Button>
+</Row>
+```
+
+## The Icon component has a larger scale
+
+For an icon that stands on its own, such as in an empty state or a feature list, wrap it in [`Icon`](/docs/basic-components/icon). Its sizes are 12, 16, 20, 24 and 32px, and `md` (20px) is the default.
+
+```tsx preview
+<Row flexWrap itemsEnd>
+  <Col noGap itemsCenter><Icon xs><Star /></Icon><Text xs>xs</Text></Col>
+  <Col noGap itemsCenter><Icon sm><Star /></Icon><Text xs>sm</Text></Col>
+  <Col noGap itemsCenter><Icon><Star /></Icon><Text xs>md</Text></Col>
+  <Col noGap itemsCenter><Icon lg><Star /></Icon><Text xs>lg</Text></Col>
+  <Col noGap itemsCenter><Icon xl><Star /></Icon><Text xs>xl</Text></Col>
+</Row>
+```
+
+## Icons take the text color
+
+An icon drawn in `currentColor` follows the appearance and variant of the component around it, in light mode and dark. You set the color once, on the component.
+
+```tsx preview
+<Row flexWrap>
+  <Button><Heart /> Primary</Button>
+  <Button secondary><Heart /> Secondary</Button>
+  <Button success><Heart /> Success</Button>
+  <Button danger><Trash /> Danger</Button>
+  <Button accent filled><Heart /> Filled</Button>
+</Row>
+```
+
+## One icon set with one stroke style
+
+Icons from one set share a grid, a stroke width and a corner style. Mixing sets, or filled with outline icons, makes one toolbar look like parts of two products.
+
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <Row flexWrap>
+        <IconButton aria-label="Favorite"><Heart /></IconButton>
+        <IconButton aria-label="Rate"><Star /></IconButton>
+        <IconButton aria-label="Notifications"><Bell /></IconButton>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Keep one style and one stroke width.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <Row flexWrap>
+        <IconButton aria-label="Favorite"><Heart fill="currentColor" /></IconButton>
+        <IconButton aria-label="Rate"><Star strokeWidth={1} /></IconButton>
+        <IconButton aria-label="Notifications"><Bell strokeWidth={3} /></IconButton>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Mix filled, hairline and heavy icons.</Text>
+    </Row>
+  </Col>
+</Grid2>
+```
+
+A filled shape can still show a state, such as a saved favorite, when the whole product uses it that way.
+
+## A word beside an icon that is not obvious
+
+Few icons mean one thing to everyone. A magnifier for search is safe. An action such as sharing, copying or publishing is clearer with a word.
+
+```tsx preview
+<Grid2>
+  <Col>
+    <Card>
+      <Row flexWrap>
+        <Button><Share2 /> Share</Button>
+        <Button><Copy /> Duplicate</Button>
+        <Button><Upload /> Publish</Button>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Name the action next to its icon.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card>
+      <Row flexWrap>
+        <IconButton aria-label="Share"><Share2 /></IconButton>
+        <IconButton aria-label="Duplicate"><Copy /></IconButton>
+        <IconButton aria-label="Publish"><Upload /></IconButton>
+      </Row>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Leave the reader to guess what each symbol does.</Text>
+    </Row>
+  </Col>
+</Grid2>
+```
+
+## Names for screen readers
+
+An [`IconButton`](/docs/basic-components/icon-button) has no text, so always give it an `aria-label` that names the action: "Delete draft", not "Trash". A [`Button`](/docs/basic-components/button) with a word needs none.
+
+A decorative icon beside text adds nothing for a screen reader. lucide-react sets `aria-hidden="true"` on an icon unless you give it an ARIA attribute, a `role` or a title. `Icon` hides itself the same way, and becomes an image with a name when you pass `aria-label`. With another icon set, check what its SVGs announce.
+
+## Mirror directional icons in right-to-left text
+
+An arrow that means "next" or "back" points along the reading direction, so it should flip under `dir="rtl"`. A clock, a check mark or a logo should not. The default separator chevron of a [`Breadcrumb`](/docs/basic-components/breadcrumb) flips by itself. Your own icons do not.
+
+```tsx preview
+<Grid2>
+  <Col>
+    <Card dir="rtl" lang="ar">
+      <Row><Button>التالي <ArrowLeft /></Button></Row>
+    </Card>
+    <Row itemsStart>
+      <Badge success>Do</Badge>
+      <Text sm>Point "next" to the left in a right-to-left page.</Text>
+    </Row>
+  </Col>
+  <Col>
+    <Card dir="rtl" lang="ar">
+      <Row><Button>التالي <ArrowRight /></Button></Row>
+    </Card>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Keep the left-to-right arrow, which now points back.</Text>
+    </Row>
+  </Col>
+</Grid2>
+```
+
+One CSS rule mirrors every icon you mark with a class, such as `<ArrowRight className="icon-directional" />`:
+
+```css
+[dir="rtl"] .icon-directional {
+  scale: -1 1;
+}
+```
+
+The [Accessibility](/docs/foundations/accessibility) page lists the names and labels each screen needs.
 
 # Elevation
 
-> How VaneUI shows depth: four layers from page to dialog, flat content in the page, box shadow only for what floats and lighter surfaces in dark mode.
+> Elevation in VaneUI: four layers from page to dialog, flat content in the page, box shadows only for what floats and lighter surfaces in dark mode.
 
 Source: https://vaneui.com/docs/foundations/elevation
 
-Import: `import { Badge, Button, Card, Col, Divider, Grid2, Grid4, Row, Section, Text, Title } from "@vaneui/ui"`
+Import: `import { Badge, Button, Card, Col, Grid2, Row, Section, Text } from "@vaneui/ui"`
 
 Elevation shows what sits above what. VaneUI keeps the page flat and saves shadows for things that float, and this page helps you keep that difference clear.
 
@@ -2794,38 +3408,32 @@ Each layer adds one signal to the one below it. The page uses space and lines. A
 The shadow pictures on this page stay light in both themes, because a shadow barely shows in dark mode.
 
 ```tsx preview
-<Section sm primary rounded itemsStretch data-theme="light">
-  <Grid4>
-    <Col>
-      <Text fontSemibold>Page</Text>
-      <Text sm>Invoices</Text>
-      <Divider />
-      <Text sm secondary>12 this month</Text>
-    </Col>
-    <Col>
-      <Text fontSemibold>Card</Text>
-      <Card sm>
-        <Text sm>Invoice 104</Text>
-        <Text sm secondary>Due Friday</Text>
-      </Card>
-    </Col>
-    <Col>
-      <Text fontSemibold>Menu or popup</Text>
-      <Card sm shadow>
+<Section sm primary rounded noPadding relative overflowHidden itemsStretch data-theme="light">
+  <Col sm noGap padding style={{ paddingBottom: '9rem' }}>
+    <Text sm fontSemibold>1. Page</Text>
+    <Text sm secondary>Invoices, 12 this month</Text>
+    <Card sm>
+      <Text sm fontSemibold>2. Card</Text>
+      <Text sm>Invoice 104</Text>
+      <Text sm secondary>Due Friday</Text>
+    </Card>
+    <Row justifyEnd relative style={{ marginTop: '-0.75rem' }}>
+      <Card sm style={{ width: '11rem', boxShadow: 'var(--shadow-overlay)' }}>
+        <Text sm fontSemibold>3. Menu or popup</Text>
         <Text sm>Rename</Text>
         <Text sm>Duplicate</Text>
       </Card>
-    </Col>
-    <Col>
-      <Text fontSemibold>Dialog</Text>
-      <Col padding rounded style={{ background: 'var(--overlay-bg)' }}>
-        <Card sm shadow>
-          <Text sm>Delete file?</Text>
-          <Button xs filled>Delete</Button>
-        </Card>
-      </Col>
-    </Col>
-  </Grid4>
+    </Row>
+  </Col>
+  <Col sm padding itemsCenter justifyEnd style={{ position: 'absolute', inset: 0, background: 'color-mix(in oklab, black 35%, transparent)' }}>
+    <Card sm style={{ width: '13rem', maxWidth: '100%', boxShadow: 'var(--shadow-dialog)' }}>
+      <Text sm fontSemibold>4. Dialog over a scrim</Text>
+      <Text sm>Delete file?</Text>
+      <Row>
+        <Button xs filled>Delete</Button>
+      </Row>
+    </Card>
+  </Col>
 </Section>
 ```
 
@@ -2833,7 +3441,9 @@ You rarely set any of this yourself. `Modal`, `Popup`, `Menu` and `Tooltip` come
 
 ## Keep content in the flow flat
 
-A shadow says "this is above the page". That is false for a card in a grid, and once every card has one, the menu that really floats no longer stands out. A border and space are enough. Keep `shadow` for a card that is lifted, such as one being dragged.
+A shadow says "this is above the page". That is false for a card in a grid, and once every card has one, a menu that does float no longer stands out. A border and space are enough, and where space does not separate two groups, draw a line. Keep `shadow` for a card that is lifted, such as one being dragged.
+
+Group content inside one card with lines, not with a second card: see [Grouping without nesting cards](/docs/foundations/spacing-and-layout#grouping-without-nesting-cards).
 
 ```tsx preview
 <Section sm primary rounded itemsStretch data-theme="light">
@@ -2874,88 +3484,6 @@ A shadow says "this is above the page". That is false for a card in a grid, and 
 </Section>
 ```
 
-## Group with space or a line, not a shadow
-
-Put related things close together and leave more room between groups. Where space is not enough, draw a line. A shadow around each group adds weight without saying how the groups relate.
-
-```tsx preview
-<Section sm primary rounded itemsStretch data-theme="light">
-  <Grid2>
-    <Col>
-      <Card>
-        <Col noGap>
-          <Text fontSemibold>Profile</Text>
-          <Text sm secondary>Name and photo</Text>
-        </Col>
-        <Divider />
-        <Col noGap>
-          <Text fontSemibold>Security</Text>
-          <Text sm secondary>Password and sign-in</Text>
-        </Col>
-      </Card>
-      <Row itemsStart>
-        <Badge success>Do</Badge>
-        <Text sm>Divide the groups with a line.</Text>
-      </Row>
-    </Col>
-    <Col>
-      <Col>
-        <Card sm shadow>
-          <Text fontSemibold>Profile</Text>
-          <Text sm secondary>Name and photo</Text>
-        </Card>
-        <Card sm shadow>
-          <Text fontSemibold>Security</Text>
-          <Text sm secondary>Password and sign-in</Text>
-        </Card>
-      </Col>
-      <Row itemsStart>
-        <Badge danger>Don&apos;t</Badge>
-        <Text sm>Lift each group onto its own shadow.</Text>
-      </Row>
-    </Col>
-  </Grid2>
-</Section>
-```
-
-## Don't nest a card in a card to group content
-
-A card inside a card adds a second border and more padding, which squeezes the content, and it suggests a layer that is not there. A nested card is fine when it is a thing of its own, such as an option the reader picks, or when the outer card frames the whole app.
-
-```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Title>Billing</Title>
-      <Divider />
-      <Row justifyBetween>
-        <Text>Pro plan</Text>
-        <Text tabularNums>$24.00</Text>
-      </Row>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Divide the content inside one card.</Text>
-    </Row>
-  </Col>
-  <Col>
-    <Card>
-      <Title>Billing</Title>
-      <Card>
-        <Row justifyBetween>
-          <Text>Pro plan</Text>
-          <Text tabularNums>$24.00</Text>
-        </Row>
-      </Card>
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Wrap one row in a second card to set it apart.</Text>
-    </Row>
-  </Col>
-</Grid2>
-```
-
 ## Open one floating layer at a time
 
 A menu that opens a popup that shows a tooltip piles up shadows and hides the page. Close one layer before the next opens. When a menu item needs more input, close the menu and open a `Modal`.
@@ -2964,29 +3492,38 @@ A menu that opens a popup that shows a tooltip piles up shadows and hides the pa
 <Section sm primary rounded itemsStretch data-theme="light">
   <Grid2>
     <Col>
-      <Card sm shadow>
-        <Text sm>Rename</Text>
-        <Text sm>Share</Text>
-        <Text sm>Delete</Text>
+      <Card sm style={{ width: '11rem', boxShadow: 'var(--shadow-overlay)' }}>
+        <Col noGap>
+          <Row sm tertiary filled rounded padding><Text sm>Rename</Text></Row>
+          <Row sm padding><Text sm>Share</Text></Row>
+          <Row sm padding><Text sm>Delete</Text></Row>
+        </Col>
       </Card>
       <Row itemsStart>
         <Badge success>Do</Badge>
-        <Text sm>Show one short list above the page.</Text>
+        <Text sm>Show one menu above the page.</Text>
       </Row>
     </Col>
     <Col>
-      <Card sm shadow>
-        <Text sm>Share</Text>
-        <Card sm shadow>
-          <Text sm>Invite people</Text>
-          <Card xs shadow>
-            <Text sm>Copy link</Text>
-          </Card>
+      <Col noGap>
+        <Card sm style={{ width: '14rem', boxShadow: 'var(--shadow-overlay)' }}>
+          <Text sm fontSemibold>Share settings</Text>
+          <Text sm>Anyone with the link can view.</Text>
+          <Text sm secondary>The link expires in 7 days.</Text>
         </Card>
-      </Card>
+        <Row justifyEnd relative style={{ marginTop: '-1.5rem' }}>
+          <Card sm style={{ width: '11rem', boxShadow: 'var(--shadow-overlay)' }}>
+            <Col noGap>
+              <Row sm tertiary filled rounded padding><Text sm>Copy link</Text></Row>
+              <Row sm padding><Text sm>Send by email</Text></Row>
+              <Row sm padding><Text sm>Remove access</Text></Row>
+            </Col>
+          </Card>
+        </Row>
+      </Col>
       <Row itemsStart>
         <Badge danger>Don&apos;t</Badge>
-        <Text sm>Stack one floating surface on another.</Text>
+        <Text sm>Open a menu over another open popover.</Text>
       </Row>
     </Col>
   </Grid2>
@@ -3001,40 +3538,81 @@ A black shadow barely shows on a near-black page. In dark mode, cards, menus and
 
 ```tsx preview
 <Grid2>
-  <Section primary rounded itemsStretch data-theme="light">
-    <Card>
-      <Text>Card</Text>
-    </Card>
-    <Card shadow>
-      <Text>Floating surface</Text>
-    </Card>
+  <Section sm primary rounded itemsStretch data-theme="light">
+    <Col noGap>
+      <Text sm secondary>Page: white</Text>
+      <Card sm>
+        <Text sm>Card: white</Text>
+        <Text sm secondary>The border marks it</Text>
+      </Card>
+      <Row justifyEnd relative style={{ marginTop: '-0.75rem' }}>
+        <Card sm style={{ width: '10rem', boxShadow: 'var(--shadow-overlay)' }}>
+          <Text sm>Popup: white</Text>
+        </Card>
+      </Row>
+    </Col>
   </Section>
-  <Section primary rounded itemsStretch data-theme="dark">
-    <Card>
-      <Text>Card</Text>
-    </Card>
-    <Card shadow>
-      <Text>Floating surface</Text>
-    </Card>
+  <Section sm primary rounded itemsStretch data-theme="dark">
+    <Col noGap>
+      <Text sm secondary>Page: neutral-950</Text>
+      <Card sm>
+        <Text sm>Card: neutral-900</Text>
+        <Text sm secondary>One step lighter</Text>
+      </Card>
+      <Row justifyEnd relative style={{ marginTop: '-0.75rem' }}>
+        <Card sm style={{ width: '10rem', boxShadow: 'var(--shadow-overlay)' }}>
+          <Text sm>Popup: neutral-900</Text>
+        </Card>
+      </Row>
+    </Col>
   </Section>
 </Grid2>
 ```
 
-There is only one raised step. A menu over a card has the same color as the card, and its border and shadow set it apart. So do not add a stronger shadow to a card that looks flat in dark mode. Keep its border.
+There is only one raised step. A menu over a card has the same color as the card, and its border and shadow set it apart. If a card looks flat in dark mode, keep its border rather than adding a stronger shadow.
 
 ## Give a sticky header a surface and a scroll shadow
 
 A header that stays at the top needs its own background, or the content shows through. Add `scrollShadow` and it stays flat at the top of the page, then gains a shadow as content scrolls under it. Browsers without scroll-driven animations show no scroll shadow.
 
+`scrollShadow` follows the page scroll, so the picture draws the two states with `shadow` off and on.
+
+```tsx preview
+<Section sm primary rounded itemsStretch data-theme="light">
+  <Grid2>
+    <Col>
+      <Text sm fontSemibold>At the top of the page</Text>
+      <Card noPadding noGap overflowHidden>
+        <Row sm primary padding><Text fontSemibold>Projects</Text></Row>
+        <Col sm padding>
+          <Text sm>Website redesign</Text>
+          <Text sm>Mobile app</Text>
+        </Col>
+      </Card>
+    </Col>
+    <Col>
+      <Text sm fontSemibold>After scrolling</Text>
+      <Card noPadding noGap overflowHidden>
+        <Row sm primary padding shadow relative><Text fontSemibold>Projects</Text></Row>
+        <Col sm padding>
+          <Text sm>Mobile app</Text>
+          <Text sm>Help center</Text>
+        </Col>
+      </Card>
+    </Col>
+  </Grid2>
+</Section>
+```
+
 Check that the header never covers the control that has keyboard focus. See [Accessibility](/docs/foundations/accessibility).
 
 ## Elevation tokens and code
 
-The [Elevation section of Design Tokens](/docs/foundations/design-tokens#elevation) has the shadow and surface tokens, the sticky header code and how to keep your own floating UI above a dialog. See also [CSS variables](/docs/customization/css-variables) and [dark mode](/docs/customization/dark-mode).
+The [Elevation section of Design Tokens](/docs/foundations/design-tokens#elevation) has the shadow and surface tokens, the sticky header code and how to keep your own floating UI above a dialog. [All Tokens](/docs/foundations/all-tokens) lists every shadow and z-index value by name. See also [CSS variables](/docs/customization/css-variables) and [dark mode](/docs/customization/dark-mode).
 
 # Motion
 
-> How VaneUI components move: one 200ms ease-out transition, what animates and why, reduced motion, and the rules for adding your own animation.
+> Motion in VaneUI: one 200ms ease-out transition, what animates and why, reduced motion, scroll effects and the rules for adding your own animation.
 
 Source: https://vaneui.com/docs/foundations/motion
 
@@ -3096,6 +3674,8 @@ On a navigation list, `glide` slides one highlight from link to link, so the eye
 </Card>
 ```
 
+A spinner answers the last of those questions, so it belongs only where work is running.
+
 ```tsx preview
 <Grid2>
   <Col>
@@ -3130,14 +3710,15 @@ On a navigation list, `glide` slides one highlight from link to link, so the eye
 
 ## Leave the built-in transitions on
 
-The short color change under the pointer tells the reader that a control reacted. You can switch it off with `noTransition`, but keep that for cases where a color has to change exactly, such as a swatch that reports a value.
+The 200ms color change under the pointer tells the reader that a control reacted. You can switch it off with `noTransition`, but keep that for cases where a color has to change exactly, such as a swatch that reports a value.
+
+Hover or press both buttons: the first eases to its new color and the second jumps.
 
 ```tsx preview
 <Grid2>
   <Col>
-    <Row flexWrap>
-      <Button filled>Hover me</Button>
-      <Button>Hover me</Button>
+    <Row>
+      <Button>Default transition</Button>
     </Row>
     <Row itemsStart>
       <Badge success>Do</Badge>
@@ -3145,9 +3726,8 @@ The short color change under the pointer tells the reader that a control reacted
     </Row>
   </Col>
   <Col>
-    <Row flexWrap>
-      <Button filled noTransition>Hover me</Button>
-      <Button noTransition>Hover me</Button>
+    <Row>
+      <Button noTransition>No transition</Button>
     </Row>
     <Row itemsStart>
       <Badge danger>Don&apos;t</Badge>
@@ -3226,7 +3806,7 @@ A browser that cannot run them shows the component without the effect, and hides
 
 ## Motion tokens and code
 
-The [Design Tokens](/docs/foundations/design-tokens#motion) page lists the duration and timing tokens, what moves by default and the code for your own animation. To change them or switch transitions off per component, see [CSS variables](/docs/customization/css-variables) and [theme defaults](/docs/customization/theme-defaults).
+The [Design Tokens](/docs/foundations/design-tokens#motion) page lists the duration and timing tokens, what moves by default and the code for your own animation. [All Tokens](/docs/foundations/all-tokens) lists every motion token by name. To change them or switch transitions off per component, see [CSS variables](/docs/customization/css-variables) and [theme defaults](/docs/customization/theme-defaults).
 
 # Accessibility
 
@@ -3234,9 +3814,9 @@ The [Design Tokens](/docs/foundations/design-tokens#motion) page lists the durat
 
 Source: https://vaneui.com/docs/foundations/accessibility
 
-Import: `import { Badge, Button, Card, Checkbox, Col, Field, Grid2, IconButton, Input, Label, Link, Row, SegmentedControl, SegmentedControlItem, Text, Title } from "@vaneui/ui"`
+Import: `import { Badge, Button, Card, Checkbox, Col, Field, Grid2, IconButton, Input, Label, NavLink, Row, SegmentedControl, SegmentedControlItem, Text, Title } from "@vaneui/ui"`
 
-Accessibility in VaneUI is shared work. The components look after focus, contrast and keyboard behavior, and you supply the names, labels and words that only your screen knows. This page shows which is which and aims at WCAG 2.2 level AA.
+Accessibility in VaneUI is shared work. The components look after focus, contrast and keyboard behavior, and you supply the names, labels and words that only your screen knows. This page shows which is which, with WCAG 2.2 level AA as the target.
 
 ## A screen to try with the keyboard
 
@@ -3265,11 +3845,21 @@ Press Tab through this form. Every control shows where you are, the arrow keys c
 ## What the components handle for you
 
 - **Focus:** keyboard users see a focus ring or a highlighted field edge.
-- **Contrast:** text and control edges in the default colors are readable in light and dark. Placeholders are fainter on purpose (see [placeholder colors](/docs/form-components/input#variants)).
+- **Contrast:** in the default colors, text reaches 4.5:1 and the edges of outline fields and toggles 3:1, in light and dark. Placeholders are fainter on purpose (see [placeholder colors](/docs/form-components/input#variants)).
 - **Keyboard:** buttons, checkboxes, switches, segments and accordions are native elements.
 - **Overlays:** a `Modal` keeps focus inside, closes on Escape and hands focus back. Menus and popups close on Escape too.
 - **Messages:** `Alert`, `Spinner` and `Progress` tell screen readers what they are.
 - **Preferences:** components follow reduced motion, higher contrast, forced colors and right-to-left text.
+
+This still picture draws the focus ring on a button, a field and a navigation link, so you can see it without a keyboard.
+
+```tsx preview
+<Row flexWrap inert>
+  <Button style={{ outline: '2px solid var(--focus-color)', outlineOffset: '2px' }}>Button</Button>
+  <Input aria-label="Field drawn as focused" defaultValue="Input" style={{ width: '10rem', boxShadow: 'inset 0 0 0 1px var(--focus-color), 0 0 0 3px color-mix(in oklab, var(--focus-color) 50%, transparent)' }} />
+  <NavLink wFit style={{ outline: '2px solid var(--focus-color)', outlineOffset: '2px' }}>NavLink</NavLink>
+</Row>
+```
 
 A `Field` also ties its label, help text and error to the control, so a screen reader reads them together.
 
@@ -3283,7 +3873,7 @@ A `Field` also ties its label, help text and error to the control, so a screen r
 
 ## Name every icon-only button
 
-An icon means nothing to a screen reader. Give each `IconButton` an `aria-label` that says what it does. `Spinner`, `Progress` and groups of options need one too.
+An icon means nothing to a screen reader. Give each `IconButton` an `aria-label` that says what it does. `Spinner`, `Progress` and groups of options need one too. [Names for screen readers](/docs/foundations/icons#names-for-screen-readers) covers decorative icons beside text.
 
 The two buttons below look the same. The difference is what a screen reader says.
 
@@ -3318,100 +3908,15 @@ The two buttons below look the same. The difference is what a screen reader says
 
 ## Keep a visible label on every field
 
-A placeholder disappears as soon as there is a value, and with it the question the field asked. Use `Field` or `Label`, and keep the placeholder for an example at most.
-
-```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Field label="Billing email">
-        <Input type="email" defaultValue="maya@example.com" />
-      </Field>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>The label stays, so the value can be checked later.</Text>
-    </Row>
-  </Col>
-  <Col>
-    <Card>
-      <Input type="email" placeholder="Billing email" defaultValue="maya@example.com" />
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Use the placeholder as the label, which leaves an unexplained address.</Text>
-    </Row>
-  </Col>
-</Grid2>
-```
+Name each field with `Field` or `Label`. A placeholder holds an example at most, as [Labels, help text and placeholders](/docs/foundations/writing-ui-text#labels-help-text-and-placeholders) shows.
 
 ## Say the status in words
 
-Some people cannot tell red from green, and a screen reader does not announce color. Write the status, and let the color help people scan.
-
-```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Row justifyBetween>
-        <Text>Payments API</Text>
-        <Badge success dot>Running</Badge>
-      </Row>
-      <Row justifyBetween>
-        <Text>Email service</Text>
-        <Badge danger dot>Down</Badge>
-      </Row>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Put the word next to the color.</Text>
-    </Row>
-  </Col>
-  <Col>
-    <Card>
-      <Row justifyBetween>
-        <Text>Payments API</Text>
-        <Badge success dot aria-label="Running" />
-      </Row>
-      <Row justifyBetween>
-        <Text>Email service</Text>
-        <Badge danger dot aria-label="Down" />
-      </Row>
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Show a dot alone, even with a hidden name, because sighted readers only get the color.</Text>
-    </Row>
-  </Col>
-</Grid2>
-```
+Some people cannot tell red from green, and a screen reader does not announce color, so write the status next to it: [Status needs a word or an icon](/docs/foundations/color#status-needs-a-word-or-an-icon).
 
 ## Name the destination in link text
 
-Screen reader users often move from link to link and hear each one out of its sentence. "Read the input guide" still makes sense there. "Click here" does not. See [Writing UI text](/docs/foundations/writing-ui-text).
-
-```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Text>Forms need labels. <Link href="/docs/form-components/input">Read the input guide</Link>.</Text>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Say where the link goes.</Text>
-    </Row>
-  </Col>
-  <Col>
-    <Card>
-      <Text>For the input guide, <Link href="/docs/form-components/input">click here</Link>.</Text>
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Use words that could point anywhere.</Text>
-    </Row>
-  </Col>
-</Grid2>
-```
+Screen reader users often hear a link out of its sentence, so its text says where it goes, never "click here": [Link text names the destination](/docs/foundations/writing-ui-text#link-text-names-the-destination).
 
 ## Checks to run on each screen
 
@@ -3466,7 +3971,7 @@ Source: https://vaneui.com/docs/foundations/writing-ui-text
 
 Import: `import { Badge, Button, Card, Col, Field, Grid2, IconButton, Input, Link, Row, Text, Title, Tooltip } from "@vaneui/ui"`
 
-The words on a screen are part of the components: they tell people what a click does, what a field wants and how to recover from a mistake. VaneUI leaves almost all of them to you. This page helps you write them so they read well on screen and aloud.
+The words on a screen are part of the components: they tell people what a click does, what a field wants and how to recover from a mistake. VaneUI leaves almost all of them to you. This page helps you write UI text that reads well on screen and aloud.
 
 ## The words on one screen
 
@@ -3682,7 +4187,7 @@ Link text says where the link goes. Screen reader users often list every link on
 
 A [Tooltip](/docs/overlay-components/tooltip) is a few extra words about its trigger. It shows on hover and keyboard focus, not on a tap, so phone users miss it. Put rules and warnings in help text or on the page.
 
-An icon without text suits only familiar actions, such as close, search or menu. Give that control an `aria-label` that names the action.
+[An icon without text suits only familiar actions](/docs/foundations/icons#a-word-beside-an-icon-that-is-not-obvious), such as close, search or menu. Give that control an `aria-label` that names the action.
 
 ```tsx preview
 <Grid2>
@@ -3722,12 +4227,10 @@ Write the unit beside each figure and keep one format across the product. Format
 
 A few built-in English strings reach only screen reader users. Change them when your product uses another language or other words.
 
-| Built-in text | Where it appears | How to change it |
-|---------------|------------------|------------------|
-| "Close" | An icon-only `ModalCloseButton` | Pass your own `aria-label`. A `Modal` written without `ModalHeader`, `ModalBody` or `ModalFooter` adds its own close button, so to rename that one, build the dialog from those parts and add `ModalCloseButton` yourself |
-| "Breadcrumb" | The name of the `Breadcrumb` navigation | Pass your own `aria-label` |
-| "N more" | The "+N" avatar of an `AvatarGroup` | No prop changes it. Leave out `max` and `total`, and add the last `Avatar` yourself, with "+3" as its content and your own `name` |
-| "(opens in new window)" | A `Link` that opens a new tab | Give the `Link` an `aria-label` with its visible text followed by your note, which replaces the built-in one |
+- **"Close"**, on an icon-only `ModalCloseButton`: pass your own `aria-label`. A `Modal` written without `ModalHeader`, `ModalBody` or `ModalFooter` adds its own close button, so to rename that one, build the dialog from those parts and add `ModalCloseButton` yourself.
+- **"Breadcrumb"**, the name of the `Breadcrumb` navigation: pass your own `aria-label`.
+- **"N more"**, on the "+N" avatar of an `AvatarGroup`: no prop changes it. Leave out `max` and `total`, and add the last `Avatar` yourself, with "+3" as its content and your own `name`.
+- **"(opens in new window)"**, on a `Link` that opens a new tab: give the `Link` an `aria-label` with its visible text followed by your note, which replaces the built-in one.
 
 To change how text looks across the app, such as its weight, use [theme defaults](/docs/customization/theme-defaults).
 
@@ -3737,13 +4240,15 @@ To change how text looks across the app, such as its weight, use [theme defaults
 
 # Design Tokens
 
-> The VaneUI design tokens in code: the CSS variables behind color, type, spacing, shape, elevation and motion, and how to change them.
+> The VaneUI design tokens in code: CSS variables for color, type, spacing, shape, elevation and motion, how to read them in your own CSS and how to change them.
 
 Source: https://vaneui.com/docs/foundations/design-tokens
 
 Import: `import { Badge, Button, Card, Code, Col, Grid2, Grid4, Kbd, PageTitle, Row, Text, ThemeProvider, Title, useOverlayRegistration } from "@vaneui/ui"`
 
-Every foundation in VaneUI rests on CSS variables, called tokens, that the components read. This page is the code reference for them: what each token sets, how to read it from your own elements and how to change it. For how to use each foundation on a screen, start with its own page: [Color](/docs/foundations/color), [Typography](/docs/foundations/typography), [Spacing and Layout](/docs/foundations/spacing-and-layout), [Shape](/docs/foundations/shape), [Elevation](/docs/foundations/elevation) and [Motion](/docs/foundations/motion).
+To search every design token and copy its name, see [All Tokens](/docs/foundations/all-tokens). The same data is in `@vaneui/ui/tokens.json`.
+
+Every foundation in VaneUI rests on CSS variables, called design tokens, that the components read. This page is the code reference for them: what each token sets, how to read it from your own elements and how to change it. For how to use each foundation on a screen, start with its own page: [Color](/docs/foundations/color), [Typography](/docs/foundations/typography), [Spacing and Layout](/docs/foundations/spacing-and-layout), [Shape](/docs/foundations/shape), [Elevation](/docs/foundations/elevation) and [Motion](/docs/foundations/motion).
 
 To set tokens for a whole app or one part of it, see [CSS variables](/docs/customization/css-variables), [Dark mode](/docs/customization/dark-mode) and [Using ThemeProvider](/docs/customization/using-theme-provider).
 
@@ -3767,45 +4272,211 @@ Use the props, not hex values: a color written as `className="bg-red-500"` skips
 
 ### Tokens behind each color role
 
-Every appearance reads a family of tokens: text, background, hover, active, filled background, filled hover, filled active, border and focus. Form fields and toggles have their own.
+Every appearance reads ten tokens: its text, a tint for outline surfaces, the hover and pressed steps on that tint, the filled background with its own hover and pressed steps, the text on the fill, a border and a focus ring. The chips are painted with the live tokens, light mode first and dark mode second. A text token shows as the letters "Aa" on the surface it is read on.
+
+Each cell is the token its column names for the row's appearance: text `--color-text-<appearance>`, tint `--color-bg-<appearance>`, hover `--color-bg-hover-<appearance>`, pressed `--color-bg-active-<appearance>`, filled `--color-bg-filled-<appearance>`, filled hover `--color-bg-filled-hover-<appearance>`, filled pressed `--color-bg-filled-active-<appearance>`, text on filled `--color-text-filled-<appearance>`, border `--color-border-<appearance>`, focus `--color-focus-<appearance>`.
+
+**Light**
+
+| Appearance | Text | Tint | Hover | Pressed | Filled | Filled hover | Filled pressed | Text on filled | Border | Focus |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| primary | #0a0a0a | #ffffff | #f5f5f5 | #ededed | #171717 | #262626 | #333333 | #fafafa | #e5e5e5 | #155dfc |
+| secondary | #525252 | #fafafa | #ededed | #e5e5e5 | #525252 | #404040 | #333333 | #fafafa | #e5e5e5 | #155dfc |
+| tertiary | #646464 | #f5f5f5 | #ededed | #e5e5e5 | #737373 | #646464 | #525252 | #fafafa | #e5e5e5 | #155dfc |
+| accent | #1143e2 | #eff6ff | #dbeafe | #bedbff | #155dfc | #1447e6 | #193cb8 | #ffffff | #8ec5ff | #155dfc |
+| success | #006c48 | #ecfdf5 | #d0fae5 | #a4f4cf | #007a55 | #006045 | #004f3b | #d0fae5 | #5ee9b5 | #009966 |
+| danger | #b10000 | #ffecec | #ffe2e2 | #ffc9c9 | #e7000b | #c10007 | #9f0712 | #ffffff | #ffa2a2 | #e7000b |
+| warning | #844600 | #fffbeb | #fef3c6 | #fee685 | #ffd230 | #ffb900 | #fe9a00 | #461901 | #ffd230 | #a65f00 |
+| info | #006888 | #ecfeff | #cefafe | #a2f4fd | #007595 | #005f78 | #104e64 | #cefafe | #53eafd | #0092b8 |
+
+**Dark**
+
+| Appearance | Text | Tint | Hover | Pressed | Filled | Filled hover | Filled pressed | Text on filled | Border | Focus |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| primary | #fafafa | #0a0a0a | #262626 | #333333 | #e5e5e5 | #d4d4d4 | #bebebe | #171717 | #262626 | #51a2ff |
+| secondary | #bebebe | #171717 | #2c2c2c | #404040 | #646464 | #404040 | #333333 | #fafafa | #262626 | #51a2ff |
+| tertiary | #a1a1a1 | #262626 | #2c2c2c | #333333 | #737373 | #646464 | #525252 | #fafafa | #262626 | #51a2ff |
+| accent | #51a2ff | #162456 | #192c6b | #1a3077 | #155dfc | #1447e6 | #193cb8 | #ffffff | #1447e6 | #51a2ff |
+| success | #00d492 | #002c22 | #004f3b | #00543e | #007a55 | #006045 | #004f3b | #d0fae5 | #007a55 | #00d492 |
+| danger | #ff6467 | #460809 | #580c0e | #600f10 | #e7000b | #c10007 | #9f0712 | #ffffff | #c10007 | #ff6467 |
+| warning | #ffb900 | #432004 | #733e0a | #7c430d | #ffd230 | #ffb900 | #fe9a00 | #461901 | #a65f00 | #ffb900 |
+| info | #00d3f2 | #053345 | #104e64 | #0c546b | #007595 | #005f78 | #104e64 | #cefafe | #007595 | #00d3f2 |
+
+Pick an appearance to see each of its tokens with its hex value in both schemes, what paints it and, for a text token, its contrast on the surface it sits on. The copy button puts the token's `var()` on the clipboard.
+
+**primary**: everyday ink and main actions
 
 | Token | Light | Dark | Used by |
-|-------|-------|------|---------|
-| `--color-text-primary` | neutral-950 | neutral-50 | Body text, headings |
-| `--color-text-secondary` | neutral 51% | neutral-400 | Descriptions and help text |
-| `--color-text-accent` | blue, lightness 47.8% | blue-400 | Accent text and outline controls |
-| `--color-text-link` | blue-600 | blue-400 | `Link` |
-| `--color-bg-primary` | white | neutral-950 | The page, primary surfaces |
-| `--color-bg-raised` | unset (page color) | neutral-900 | Card, Modal, Popup in dark mode |
-| `--color-bg-secondary` | neutral-50 | neutral-900 | Secondary surfaces |
-| `--color-bg-hover-primary` | neutral-100 | neutral-800 | Hover on primary controls |
-| `--color-bg-filled-primary` | neutral-900 | neutral-200 | Filled primary Button |
-| `--color-bg-filled-accent` | blue-600 | blue-600 | Filled accent controls |
-| `--color-border-primary` | neutral-200 | neutral 28% | Card and Divider edges |
-| `--color-border-form` | neutral 63% | neutral 58% | Input, Textarea, Select edges |
-| `--color-border-toggle` | neutral 62% | neutral 55% | Checkbox, Radio, Switch edges |
-| `--color-bg-form` | white | neutral-950 (page color) | Default fields and toggles |
-| `--color-focus-primary` | blue-600 | blue-400 | Focus ring on neutral controls |
+| --- | --- | --- | --- |
+| `--color-text-primary` | #0a0a0a (19.79:1 on page, 19.79:1 on tint) | #fafafa (18.96:1 on page, 18.96:1 on tint) | Text and icons of an outline or ghost component |
+| `--color-bg-primary` | #ffffff | #0a0a0a | The background of an outline surface, such as a `Card` |
+| `--color-bg-hover-primary` | #f5f5f5 | #262626 | The hue of the step under the pointer on an outline or ghost component |
+| `--color-bg-active-primary` | #ededed | #333333 | The hue of the pressed step on an outline or ghost component |
+| `--color-bg-filled-primary` | #171717 | #e5e5e5 | The background of a filled component |
+| `--color-bg-filled-hover-primary` | #262626 | #d4d4d4 | The hue of the step under the pointer on a filled component |
+| `--color-bg-filled-active-primary` | #333333 | #bebebe | The hue of the pressed step on a filled component |
+| `--color-text-filled-primary` | #fafafa (17.17:1 on fill) | #171717 (14.23:1 on fill) | Text and icons on the filled background |
+| `--color-border-primary` | #e5e5e5 | #262626 | The edge of an outline surface or control |
+| `--color-focus-primary` | #155dfc | #51a2ff | The focus ring around a control |
 
-The neutral appearances draw their focus ring in blue from their own focus tokens (`--color-focus-primary`, `--color-focus-secondary` and `--color-focus-tertiary`), not from the accent. Text on a filled surface has its own tokens (`--color-text-filled-*`): near-white on the neutral fills, white on accent and danger, a light tint of the appearance on the rest. In dark mode a filled primary Button inverts to a light fill with dark text.
+**secondary**: help text and quiet actions
+
+| Token | Light | Dark | Used by |
+| --- | --- | --- | --- |
+| `--color-text-secondary` | #525252 (7.81:1 on page, 7.48:1 on tint) | #bebebe (10.65:1 on page, 9.64:1 on tint) | Text and icons of an outline or ghost component |
+| `--color-bg-secondary` | #fafafa | #171717 | The background of an outline surface, such as a `Card` |
+| `--color-bg-hover-secondary` | #ededed | #2c2c2c | The hue of the step under the pointer on an outline or ghost component |
+| `--color-bg-active-secondary` | #e5e5e5 | #404040 | The hue of the pressed step on an outline or ghost component |
+| `--color-bg-filled-secondary` | #525252 | #646464 | The background of a filled component |
+| `--color-bg-filled-hover-secondary` | #404040 | #404040 | The hue of the step under the pointer on a filled component |
+| `--color-bg-filled-active-secondary` | #333333 | #333333 | The hue of the pressed step on a filled component |
+| `--color-text-filled-secondary` | #fafafa (7.48:1 on fill) | #fafafa (5.66:1 on fill) | Text and icons on the filled background |
+| `--color-border-secondary` | #e5e5e5 | #262626 | The edge of an outline surface or control |
+| `--color-focus-secondary` | #155dfc | #51a2ff | The focus ring around a control |
+
+**tertiary**: quieter gray surfaces
+
+| Token | Light | Dark | Used by |
+| --- | --- | --- | --- |
+| `--color-text-tertiary` | #646464 (5.91:1 on page, 5.42:1 on tint) | #a1a1a1 (7.66:1 on page, 5.85:1 on tint) | Text and icons of an outline or ghost component |
+| `--color-bg-tertiary` | #f5f5f5 | #262626 | The background of an outline surface, such as a `Card` |
+| `--color-bg-hover-tertiary` | #ededed | #2c2c2c | The hue of the step under the pointer on an outline or ghost component |
+| `--color-bg-active-tertiary` | #e5e5e5 | #333333 | The hue of the pressed step on an outline or ghost component |
+| `--color-bg-filled-tertiary` | #737373 | #737373 | The background of a filled component |
+| `--color-bg-filled-hover-tertiary` | #646464 | #646464 | The hue of the step under the pointer on a filled component |
+| `--color-bg-filled-active-tertiary` | #525252 | #525252 | The hue of the pressed step on a filled component |
+| `--color-text-filled-tertiary` | #fafafa (4.54:1 on fill) | #fafafa (4.54:1 on fill) | Text and icons on the filled background |
+| `--color-border-tertiary` | #e5e5e5 | #262626 | The edge of an outline surface or control |
+| `--color-focus-tertiary` | #155dfc | #51a2ff | The focus ring around a control |
+
+**accent**: checked, on, current
+
+| Token | Light | Dark | Used by |
+| --- | --- | --- | --- |
+| `--color-text-accent` | #1143e2 (7.17:1 on page, 6.59:1 on tint) | #51a2ff (7.5:1 on page, 5.6:1 on tint) | Text and icons of an outline or ghost component |
+| `--color-bg-accent` | #eff6ff | #162456 | The background of an outline surface, such as a `Card` |
+| `--color-bg-hover-accent` | #dbeafe | #192c6b | The hue of the step under the pointer on an outline or ghost component |
+| `--color-bg-active-accent` | #bedbff | #1a3077 | The hue of the pressed step on an outline or ghost component |
+| `--color-bg-filled-accent` | #155dfc | #155dfc | The background of a filled component |
+| `--color-bg-filled-hover-accent` | #1447e6 | #1447e6 | The hue of the step under the pointer on a filled component |
+| `--color-bg-filled-active-accent` | #193cb8 | #193cb8 | The hue of the pressed step on a filled component |
+| `--color-text-filled-accent` | #ffffff (5.24:1 on fill) | #ffffff (5.24:1 on fill) | Text and icons on the filled background |
+| `--color-border-accent` | #8ec5ff | #1447e6 | The edge of an outline surface or control |
+| `--color-focus-accent` | #155dfc | #51a2ff | The focus ring around a control |
+
+**success**: done, paid, healthy
+
+| Token | Light | Dark | Used by |
+| --- | --- | --- | --- |
+| `--color-text-success` | #006c48 (6.48:1 on page, 6.15:1 on tint) | #00d492 (10.21:1 on page, 7.83:1 on tint) | Text and icons of an outline or ghost component |
+| `--color-bg-success` | #ecfdf5 | #002c22 | The background of an outline surface, such as a `Card` |
+| `--color-bg-hover-success` | #d0fae5 | #004f3b | The hue of the step under the pointer on an outline or ghost component |
+| `--color-bg-active-success` | #a4f4cf | #00543e | The hue of the pressed step on an outline or ghost component |
+| `--color-bg-filled-success` | #007a55 | #007a55 | The background of a filled component |
+| `--color-bg-filled-hover-success` | #006045 | #006045 | The hue of the step under the pointer on a filled component |
+| `--color-bg-filled-active-success` | #004f3b | #004f3b | The hue of the pressed step on a filled component |
+| `--color-text-filled-success` | #d0fae5 (4.72:1 on fill) | #d0fae5 (4.72:1 on fill) | Text and icons on the filled background |
+| `--color-border-success` | #5ee9b5 | #007a55 | The edge of an outline surface or control |
+| `--color-focus-success` | #009966 | #00d492 | The focus ring around a control |
+
+**danger**: errors, overdue, delete
+
+| Token | Light | Dark | Used by |
+| --- | --- | --- | --- |
+| `--color-text-danger` | #b10000 (7.31:1 on page, 6.43:1 on tint) | #ff6467 (6.85:1 on page, 5.59:1 on tint) | Text and icons of an outline or ghost component |
+| `--color-bg-danger` | #ffecec | #460809 | The background of an outline surface, such as a `Card` |
+| `--color-bg-hover-danger` | #ffe2e2 | #580c0e | The hue of the step under the pointer on an outline or ghost component |
+| `--color-bg-active-danger` | #ffc9c9 | #600f10 | The hue of the pressed step on an outline or ghost component |
+| `--color-bg-filled-danger` | #e7000b | #e7000b | The background of a filled component |
+| `--color-bg-filled-hover-danger` | #c10007 | #c10007 | The hue of the step under the pointer on a filled component |
+| `--color-bg-filled-active-danger` | #9f0712 | #9f0712 | The hue of the pressed step on a filled component |
+| `--color-text-filled-danger` | #ffffff (4.76:1 on fill) | #ffffff (4.76:1 on fill) | Text and icons on the filled background |
+| `--color-border-danger` | #ffa2a2 | #c10007 | The edge of an outline surface or control |
+| `--color-focus-danger` | #e7000b | #ff6467 | The focus ring around a control |
+
+**warning**: needs attention soon
+
+| Token | Light | Dark | Used by |
+| --- | --- | --- | --- |
+| `--color-text-warning` | #844600 (7.34:1 on page, 7.08:1 on tint) | #ffb900 (11.49:1 on page, 8.42:1 on tint) | Text and icons of an outline or ghost component |
+| `--color-bg-warning` | #fffbeb | #432004 | The background of an outline surface, such as a `Card` |
+| `--color-bg-hover-warning` | #fef3c6 | #733e0a | The hue of the step under the pointer on an outline or ghost component |
+| `--color-bg-active-warning` | #fee685 | #7c430d | The hue of the pressed step on an outline or ghost component |
+| `--color-bg-filled-warning` | #ffd230 | #ffd230 | The background of a filled component |
+| `--color-bg-filled-hover-warning` | #ffb900 | #ffb900 | The hue of the step under the pointer on a filled component |
+| `--color-bg-filled-active-warning` | #fe9a00 | #fe9a00 | The hue of the pressed step on a filled component |
+| `--color-text-filled-warning` | #461901 (10.36:1 on fill) | #461901 (10.36:1 on fill) | Text and icons on the filled background |
+| `--color-border-warning` | #ffd230 | #a65f00 | The edge of an outline surface or control |
+| `--color-focus-warning` | #a65f00 | #ffb900 | The focus ring around a control |
+
+**info**: tips and work in progress
+
+| Token | Light | Dark | Used by |
+| --- | --- | --- | --- |
+| `--color-text-info` | #006888 (6.29:1 on page, 6.05:1 on tint) | #00d3f2 (10.93:1 on page, 7.4:1 on tint) | Text and icons of an outline or ghost component |
+| `--color-bg-info` | #ecfeff | #053345 | The background of an outline surface, such as a `Card` |
+| `--color-bg-hover-info` | #cefafe | #104e64 | The hue of the step under the pointer on an outline or ghost component |
+| `--color-bg-active-info` | #a2f4fd | #0c546b | The hue of the pressed step on an outline or ghost component |
+| `--color-bg-filled-info` | #007595 | #007595 | The background of a filled component |
+| `--color-bg-filled-hover-info` | #005f78 | #005f78 | The hue of the step under the pointer on a filled component |
+| `--color-bg-filled-active-info` | #104e64 | #104e64 | The hue of the pressed step on a filled component |
+| `--color-text-filled-info` | #cefafe (4.7:1 on fill) | #cefafe (4.7:1 on fill) | Text and icons on the filled background |
+| `--color-border-info` | #53eafd | #007595 | The edge of an outline surface or control |
+| `--color-focus-info` | #0092b8 | #00d3f2 | The focus ring around a control |
+
+The neutral appearances draw their focus ring in blue from their own focus tokens (`--color-focus-primary`, `--color-focus-secondary` and `--color-focus-tertiary`), not from the accent. Text on a filled surface has its own tokens (`--color-text-filled-*`): near-white on the neutral fills, white on accent and danger, a light tint of the appearance on success and info, and a dark brown (amber-950) on the amber warning fill. In dark mode a filled primary Button inverts to a light fill with dark text.
 
 Most pressable parts take only the hue and direction of their hover and pressed colors from the hover and active tokens, and step from their own resting color, so the pressed step goes on from the hover step. A few components still paint the tokens as written, so keep them at 4.5:1 against the text on them: [CSS variables](/docs/customization/css-variables#where-the-hover-and-pressed-tokens-are-painted) lists where.
 
 The outline `primary` `Input`, `Textarea` and `Select` paint `--color-bg-form`, and so do the `Checkbox` and `Radio` box and the outline or ghost `Switch` track. An app that sets `--color-bg-primary` to recolor those fields sets `--color-bg-form` too.
 
+### Link, field and toggle tokens
+
+Links, fields, toggles, dividers and the raised background of dark mode have tokens of their own, outside the eight appearances.
+
+| Token | Light | Dark | Used by |
+| --- | --- | --- | --- |
+| `--color-text-link` | #155dfc (5.24:1 on page) | #51a2ff (7.5:1 on page) | The text of a `Link`, apart from the accent |
+| `--color-text-filled-link` | #dbeafe | #eff6ff | Link text on a filled surface, for your own elements: a `Link` on a fill takes the fill's text color |
+| `--color-bg-raised` | #ffffff | #171717 | A primary `Card`, `Modal`, `Popup`, the open `Select` list and an outline `Button` in dark mode. Light mode leaves it unset, so they take the page color |
+| `--color-bg-form` | #ffffff | #0a0a0a | An outline `primary` `Input`, `Textarea` and `Select`, the box of a `Checkbox` or `Radio` and the track of an outline or ghost `Switch` |
+| `--color-border-form` | #737373 | #7a7a7a | The 3:1 line of an outline `Input`, `Textarea` or `Select` in a neutral appearance |
+| `--color-border-toggle` | #737373 | #737373 | The 3:1 edge of an unchecked `Checkbox`, `Radio` or `Switch`, and the knob of an outline `Switch` |
+| `--color-bg-toggle` | #737373 | #646464 | The track of a filled `Switch` (the default) while it is off |
+| `--color-bg-toggle-knob` | #ffffff | #d4d4d4 | The knob of a filled `Switch` |
+| `--color-divider-segment` | #d4d4d4 | #333333 | The divider between the segments of a `SegmentedControl` |
+| `--color-divider-filled` | #ffffff at 15% | #a1a1a1 at 35% | Dividers and table row rules on a filled surface |
+
 ### Role tokens for your own elements
 
 A page's own elements can read the colors the components paint by what they are, not by appearance. Each resolves in the scheme around it (a dark subtree, a `"system"` region) and under `prefers-contrast: more`.
 
-| Token | What it is |
-|-------|-----------|
-| `--color-surface` | The page, a primary `Section` |
-| `--color-surface-raised`, `--color-surface-overlay` | A primary `Card`; a `Popup`, Menu dropdown or `Modal` (one step lighter than the page in dark mode) |
-| `--color-ink`, `--color-ink-secondary`, `--color-ink-tertiary` | Primary, secondary and tertiary text |
-| `--color-ink-placeholder` | The placeholder of an outline or read-only `primary` field (the default `Input`), and of a ghost one off a fill. Other fields mix their own text color a step toward their surface |
-| `--color-line`, `--color-line-strong` | A `Divider`; the edge of an unchecked `Checkbox`, `Radio` or `Switch` |
-| `--color-selected`, `--color-on-selected` | A checked accent `Checkbox` and its mark |
-| `--color-chart-1` to `--color-chart-8` | A copy of the series colors of `@vaneui/charts`, light and dark |
+| Token | Light | Dark | Used by |
+| --- | --- | --- | --- |
+| `--color-surface` | #ffffff | #0a0a0a | The page, a primary `Section` |
+| `--color-surface-raised` | #ffffff | #171717 | A primary `Card`, one step lighter than the page in dark mode |
+| `--color-surface-overlay` | #ffffff | #171717 | A `Popup`, Menu dropdown or `Modal`, one step lighter than the page in dark mode |
+| `--color-ink` | #0a0a0a (19.79:1 on surface) | #fafafa (18.96:1 on surface) | Primary text |
+| `--color-ink-secondary` | #525252 (7.81:1 on surface) | #bebebe (10.65:1 on surface) | Secondary text |
+| `--color-ink-tertiary` | #646464 (5.91:1 on surface) | #a1a1a1 (7.66:1 on surface) | Tertiary text |
+| `--color-ink-placeholder` | #525252 (7.81:1 on surface) | #bebebe (10.65:1 on surface) | The placeholder of an outline or read-only `primary` field (the default `Input`) |
+| `--color-line` | #e5e5e5 | #262626 | The line of a `Divider` and the edge of a primary `Card` |
+| `--color-line-strong` | #737373 | #737373 | The edge of an unchecked `Checkbox`, `Radio` or `Switch` |
+| `--color-selected` | #155dfc | #155dfc | A checked accent `Checkbox` |
+| `--color-on-selected` | #ffffff (5.24:1 on selected) | #ffffff (5.24:1 on selected) | The mark of a checked accent `Checkbox` |
+
+`--color-chart-1` to `--color-chart-8` are a copy of the [series colors of `@vaneui/charts`](/docs/foundations/chart-colors), light and dark, for your own elements.
+
+| Token | Light | Dark | Used by |
+| --- | --- | --- | --- |
+| `--color-chart-1` | #155dfc | #2b7fff | Series 1, for your own elements; follows `--seed-accent` |
+| `--color-chart-2` | #ff6900 | #f54900 | Series 2, for your own elements |
+| `--color-chart-3` | #00bba7 | #009689 | Series 3, for your own elements |
+| `--color-chart-4` | #fe9a00 | #e17100 | Series 4, for your own elements |
+| `--color-chart-5` | #f6339a | #f6339a | Series 5, for your own elements |
+| `--color-chart-6` | #00a63e | #00a63e | Series 6, for your own elements |
+| `--color-chart-7` | #7f22fe | #8e51ff | Series 7, for your own elements |
+| `--color-chart-8` | #e7000b | #fb2c36 | Series 8, for your own elements |
 
 In a Tailwind v4 build they are utilities too: `bg-surface-raised`, `text-ink-secondary`, `border-line`, `bg-chart-3`.
 
@@ -3883,7 +4554,7 @@ The ratios here are WCAG 2 ratios, the measure WCAG 2.2 uses.
 - **Value text** (a field's value, labels, body text) reaches 4.5:1 in every appearance and variant at rest, under the pointer and when pressed, on the light page, the dark page and a dark Card. The same holds for any seed.
 - **Placeholders** are lighter than the value on purpose, and some fall under 4.5:1. The [Input](/docs/form-components/input#variants) page has the details. Give every field a visible label with `Field` or `Label`.
 - **Edges and focus rings** reach 3:1: the edges of `Checkbox`, `Radio` and `Switch`, the line of an outline field, and the focus ring against the page. A `ghost` field paints no edge, so use it for inline editing only.
-- **`prefers-contrast: more`** darkens secondary and tertiary text and strengthens borders and the track of a `Switch` that is off.
+- **`prefers-contrast: more`** makes secondary and tertiary text a step stronger (darker in light mode, lighter in dark mode) and strengthens borders and the track of a `Switch` that is off.
 
 Check your own pairings with the [contrast checker](/tools/contrast-checker). The [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) guide has the thresholds and the formula.
 
@@ -3892,6 +4563,7 @@ Check your own pairings with the [contrast checker](/tools/contrast-checker). Th
 - For the whole app, see [CSS variables](/docs/customization/css-variables).
 - For both schemes, declare a `light-dark()` pair as described in [Dark mode](/docs/customization/dark-mode#changing-a-color-in-both-schemes).
 - For defaults per component, such as filled Buttons everywhere, use [ThemeProvider defaults](/docs/customization/theme-defaults).
+- To start from one brand color, the [Theme Generator](/tools/theme-generator) builds a light and dark palette from it and exports the tokens, and the [OKLCH Converter](/tools/oklch-converter) turns a hex value into the OKLCH the tokens use.
 - For design tools and token pipelines, `@vaneui/ui/tokens.json` holds the colors of both schemes in the Design Tokens (DTCG) format (see [CSS variables](/docs/customization/css-variables#design-tokens-file)).
 
 ## Typography
@@ -3910,38 +4582,38 @@ Three CSS variables hold the font families. Changing one changes every component
 
 Each size prop sets a unitless `--fs-unit`. The font size is `--fs-unit` times `--fs-base`, and `--fs-base` is half of `--spacing` (0.25rem), so one unit is 2px. `<Text>` at `md` has `--fs-unit: 8`, which is 16px.
 
-### Font size by component
+### Font size and line height by component
 
-| Component | `xs` | `sm` | `md` | `lg` | `xl` |
-|-----------|------|------|------|------|------|
-| `Text` | 12px | 14px | 16px | 18px | 20px |
-| `Title` | 14px | 16px | 18px (16px mobile) | 20px (18px mobile) | 24px, 22px tablet, 20px mobile |
-| `SectionTitle` | 16px | 18px (16px mobile) | 20px (18px mobile) | 30px, 28px tablet, 24px mobile | 36px, 32px tablet, 28px mobile |
-| `PageTitle` | 20px (18px mobile) | 24px, 22px tablet, 20px mobile | 30px, 28px tablet, 24px mobile | 48px, 40px tablet, 32px mobile | 60px, 48px tablet, 36px mobile |
+Each row is one step of the type scale, set with the real component at the size it renders for your screen. Next to it (under it on a phone) are the components and sizes that share the step, then the size and line height in pixels on a desktop, a tablet (below 1024px) and a phone (below 768px), with your screen's width marked. The weight and the letter spacing come last. The line height is a ratio of the font size, so it scales with it.
 
-Tablet means below 1024px and mobile means below 768px. A cell with one value is the same at every width.
+Font size and line height in px (`size/line height`). Tablet is below 1024px and phone below 768px.
 
-### Line height by component
-
-Line height is a ratio of the font size. The pixel values in parentheses are for desktop.
-
-| Component | `xs` | `sm` | `md` | `lg` | `xl` |
-|-----------|------|------|------|------|------|
-| `Text` | 1.33 (16px) | 1.43 (20px) | 1.5 (24px) | 1.56 (28px) | 1.4 (28px) |
-| `Title` | 1.43 (20px) | 1.5 (24px) | 1.56 (28px) | 1.4 (28px) | 1.33 (32px) |
-| `SectionTitle` | 1.5 (24px) | 1.56 (28px) | 1.4 (28px) | 1.2 (36px) | 1.11 (40px) |
-| `PageTitle` | 1.4 (28px) | 1.33 (32px) | 1.2 (36px) | 1.1 | 1.05 |
-
-`SectionTitle` has a letter spacing of -0.022em and `PageTitle` of -0.025em, at every size.
+| Style | Desktop | Tablet | Phone | Weight | Letter spacing |
+| --- | --- | --- | --- | --- | --- |
+| `PageTitle xl` | 60/63 | 48/50.4 | 36/37.8 | 600 | -0.025em |
+| `PageTitle lg` | 48/52.8 | 40/44 | 32/35.2 | 600 | -0.025em |
+| `SectionTitle xl` | 36/40 | 32/35.6 | 28/31.1 | 600 | -0.022em |
+| `SectionTitle lg` | 30/36 | 28/33.6 | 24/28.8 | 600 | -0.022em |
+| `PageTitle md` | 30/36 | 28/33.6 | 24/28.8 | 600 | -0.025em |
+| `Title xl` | 24/32 | 22/29.3 | 20/26.7 | 600 | 0 |
+| `PageTitle sm` | 24/32 | 22/29.3 | 20/26.7 | 600 | -0.025em |
+| `Text xl` | 20/28 | 20/28 | 20/28 | 400 | 0 |
+| `Title lg` | 20/28 | 20/28 | 18/25.2 | 600 | 0 |
+| `SectionTitle md` | 20/28 | 20/28 | 18/25.2 | 600 | -0.022em |
+| `PageTitle xs` | 20/28 | 20/28 | 18/25.2 | 600 | -0.025em |
+| `Text lg` | 18/28 | 18/28 | 18/28 | 400 | 0 |
+| `Title md` | 18/28 | 18/28 | 16/24.9 | 600 | 0 |
+| `SectionTitle sm` | 18/28 | 18/28 | 16/24.9 | 600 | -0.022em |
+| `Text md` | 16/24 | 16/24 | 16/24 | 400 | 0 |
+| `Title sm` | 16/24 | 16/24 | 16/24 | 600 | 0 |
+| `SectionTitle xs` | 16/24 | 16/24 | 16/24 | 600 | -0.022em |
+| `Text sm` | 14/20 | 14/20 | 14/20 | 400 | 0 |
+| `Title xs` | 14/20 | 14/20 | 14/20 | 600 | 0 |
+| `Text xs` | 12/16 | 12/16 | 12/16 | 400 | 0 |
 
 ### Control text and height
 
-| Control size | `xs` | `sm` (default) | `md` | `lg` | `xl` |
-|--------------|------|----------------|------|------|------|
-| Text | 12px | 14px | 14px | 14px | 16px |
-| Height | 24px | 32px | 36px | 40px | 48px |
-
-This covers `Button`, `IconButton`, `Input`, `Textarea` and `Select`. A `Textarea` is taller than the height shown, because it starts at three lines.
+[Control heights](#control-heights) shows the height and text size of each control size. These cover `Button`, `IconButton`, `Input`, `Textarea` and `Select`. A `Textarea` is taller than that height, because it starts at three lines.
 
 ### Panel scale
 
@@ -4036,34 +4708,40 @@ See [CSS variables](/docs/customization/css-variables), [theme defaults](/docs/c
 
 ### Steps by size
 
-Desktop values.
+Padded surfaces step down on tablets and phones without a prop.
 
-| What | `xs` | `sm` | `md` | `lg` | `xl` |
-|------|------|------|------|------|------|
-| Gap in `Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6` | 8px | 12px | 16px | 24px | 32px |
-| Padding of `Card` and `Modal` | 12px | 16px | 24px | 32px | 40px |
-| Padding of `Popup` and `Alert` | 8px | 12px | 16px | 20px | 24px |
-| Padding of `Stack` | 8px | 12px | 16px | 24px | 32px |
-| Padding of `Section` | 24px | 36px | 48px | 72px | 96px |
-| Gap in `Section` | 16px | 24px | 32px | 48px | 64px |
-| Icon to label gap in a `Button` | 4px | 6px | 6px | 8px | 8px |
+`--spacing` is 4px, and every padding, gap and size is a step of it, named by the multiplier.
 
-The parts of a `Card` or `Modal` pad on the `Card` curve, and an `Accordion` row takes the same inline padding.
+| Step | px | CSS |
+| --- | --- | --- |
+| 1 | 4px | `calc(var(--spacing) * 1)` |
+| 2 | 8px | `calc(var(--spacing) * 2)` |
+| 3 | 12px | `calc(var(--spacing) * 3)` |
+| 4 | 16px | `calc(var(--spacing) * 4)` |
+| 5 | 20px | `calc(var(--spacing) * 5)` |
+| 6 | 24px | `calc(var(--spacing) * 6)` |
+| 8 | 32px | `calc(var(--spacing) * 8)` |
+| 10 | 40px | `calc(var(--spacing) * 10)` |
+| 12 | 48px | `calc(var(--spacing) * 12)` |
+| 16 | 64px | `calc(var(--spacing) * 16)` |
+| 20 | 80px | `calc(var(--spacing) * 20)` |
+| 24 | 96px | `calc(var(--spacing) * 24)` |
 
-### Padding on smaller screens
+Steps by size, in px at desktop · tablet (below 1024px) · phone (below 768px):
 
-Padded surfaces step down without a prop.
+| What | Components | `xs` | `sm` | `md` | `lg` | `xl` |
+| --- | --- | --- | --- | --- | --- | --- |
+| Gap of a layout box | `Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6` | 8 · 8 · 8 | 12 · 12 · 12 | 16 · 16 · 16 | 24 · 24 · 24 | 32 · 32 · 32 |
+| Padding of a Card or Modal | `Card`, `Modal` | 12 · 12 · 8 | 16 · 16 · 12 | 24 · 20 · 16 | 32 · 24 · 20 | 40 · 32 · 24 |
+| Padding of a Popup or Alert | `Popup`, `Alert` | 8 · 8 · 6 | 12 · 10 · 8 | 16 · 12 · 10 | 20 · 16 · 12 | 24 · 20 · 16 |
+| Padding of a Stack | `Stack` | 8 · 8 · 4 | 12 · 10 · 8 | 16 · 12 · 8 | 24 · 16 · 12 | 32 · 24 · 16 |
+| Padding of a Section | `Section` | 24 · 12 · 8 | 36 · 18 · 12 | 48 · 24 · 16 | 72 · 36 · 24 | 96 · 48 · 32 |
+| Gap in a Section | `Section` | 16 · 12 · 8 | 24 · 18 · 12 | 32 · 24 · 16 | 48 · 36 · 24 | 64 · 48 · 32 |
+| Icon to label gap in a Button | `Button` | 4 · 4 · 4 | 6 · 6 · 6 | 6 · 6 · 6 | 8 · 8 · 8 | 8 · 8 · 8 |
 
-| Padding | `xs` | `sm` | `md` | `lg` | `xl` |
-|---------|------|------|------|------|------|
-| `Card` and `Modal`, below 1024px | 12px | 16px | 20px | 24px | 32px |
-| `Card` and `Modal`, below 768px | 8px | 12px | 16px | 20px | 24px |
-| `Stack`, below 1024px | 8px | 10px | 12px | 16px | 24px |
-| `Stack`, below 768px | 4px | 8px | 8px | 12px | 16px |
-| `Section`, below 1024px (block) | 12px | 18px | 24px | 36px | 48px |
-| `Section`, below 768px (block) | 8px | 12px | 16px | 24px | 32px |
+Padding of a Card or Modal: the parts of a Card or Modal pad on the same curve, and an Accordion row takes its inline padding.
 
-At `lg` and `xl`, the side padding of a `Section` stops at 32px below 1024px and 16px below 768px.
+Padding of a Section: the top and bottom padding. At lg and xl the side padding stops at 32px below 1024px and 16px below 768px.
 
 ### Gaps inside a panel
 
@@ -4085,21 +4763,29 @@ With `CardHeader`, `CardBody` or `CardFooter` as a direct child, the parts carry
 
 ### Control heights
 
-| Control size | `xs` | `sm` (default) | `md` | `lg` | `xl` |
-|--------------|------|----------------|------|------|------|
-| Height | 24px | 32px | 36px | 40px | 48px |
+The height of a Button, IconButton, field, NavLink, MenuItem and Avatar at each size. A `Button`, an `Input` and a `Select` of one size are the same height.
 
-This covers `Button`, `IconButton`, `Input`, `Select`, `NavLink`, `MenuItem` and `Avatar`. WCAG 2.2 success criterion 2.5.8 sets a minimum target of 24 by 24px.
+| Size | Height | Text size |
+| --- | --- | --- |
+| `xs` | 24px | 12px |
+| `sm` (the default) | 32px | 14px |
+| `md` | 36px | 14px |
+| `lg` | 40px | 14px |
+| `xl` | 48px | 16px |
+
+These heights cover `Button`, `IconButton`, `Input`, `Select`, `NavLink`, `MenuItem` and `Avatar`. WCAG 2.2 success criterion 2.5.8 sets a minimum target of 24 by 24px.
 
 ### Breakpoints
 
 Props apply below a width. The boundary pixel belongs to the larger tier, so at exactly 768px the mobile props are off.
 
-| Breakpoint | Applies below | Props |
-|------------|---------------|-------|
-| `mobile` | 768px | `mobileStack`, `mobileHide`, `mobileShow`, `mobileWFull` |
-| `tablet` | 1024px | `tabletStack`, `tabletHide`, `tabletShow`, `tabletWFull` |
-| `desktop` | 1280px | `laptopStack`, `laptopHide`, `laptopShow`, `laptopWFull` |
+The props act below their breakpoint: `mobileStack` stacks a row on a screen narrower than 768px.
+
+| Breakpoint | Width | Token | Props that act below it |
+| --- | --- | --- | --- |
+| mobile | 768px | `--breakpoint-mobile` | `mobileStack`, `mobileHide`, `mobileShow`, `mobileWFull` |
+| tablet | 1024px | `--breakpoint-tablet` | `tabletStack`, `tabletHide`, `tabletShow`, `tabletWFull` |
+| desktop | 1280px | `--breakpoint-desktop` | `laptopStack`, `laptopHide`, `laptopShow`, `laptopWFull` |
 
 The `laptop*` props are named after the widest screen they reach, the `desktop` breakpoint after the screens that start there. `*Stack` turns a `Row` into a column, `*Hide` hides below the width, `*Show` shows only below it and `*WFull` makes a component full width below it. In your own Tailwind build, import `@vaneui/ui/tokens`, or these props emit no CSS.
 
@@ -4173,15 +4859,25 @@ A layout component that paints a surface, such as `<Section primary filled>`, st
 
 ### Radius by size
 
-The radius of a `rounded` corner at the default scale. A `squircle` draws 2.4 times this value where the browser supports `corner-shape`.
+The corner radius at the `rounded` shape, at each size:
 
-| Size | Surfaces | `Button` and fields | `Tooltip` |
-|------|----------|---------------------|-----------|
-| `xs` | 8px | 6px | 5px |
-| `sm` | 10px | 8px | 6px |
-| `md` | 12px | 9px | 8px |
-| `lg` | 14px | 10px | 9px |
-| `xl` | 16px | 12px | 11px |
+| Size | Surface (`Card`, `Modal`, `Popup`, `Alert`) | Control (`Button`, `IconButton`, the fields) |
+| --- | --- | --- |
+| `xs` | 8px | 6px |
+| `sm` | 10px | 8px |
+| `md` | 12px | 9px |
+| `lg` | 14px | 10px |
+| `xl` | 16px | 12px |
+
+The default shape, `squircle`, draws `corner-shape: squircle` at 2.4 times the radius. Browsers without `corner-shape` (Firefox, and Safari before 27.3) draw a squircle exactly like `rounded`.
+
+| Token | Value | What it does |
+| --- | --- | --- |
+| `--br-base` | 4px | The unit a radius multiplies. |
+| `--br-scale` | 1 | Multiplies every corner radius; pill and sharp keep their shape. A control's squircle already reaches half its height at 1, so above about 0.84 the scale changes no control: above 1 it rounds the surfaces only (2 makes them twice as round), below 1 it sharpens everything (0 is square). |
+| `--squircle-scale` | 2.4 | A squircle corner's radius as a multiple of the rounded one, where corner-shape is supported. |
+
+A `Tooltip` has its own radius: 5, 6, 8, 9 and 11px from `xs` to `xl`.
 
 Surfaces are `Card`, `Modal`, `Popup` (the Menu dropdown too), `Alert`, `Accordion`, `Img` and the open `Select` list. A control's radius follows its height: a quarter of it on `Button`, `IconButton`, fields, `NavLink` and `MenuItem`.
 
@@ -4250,20 +4946,30 @@ A `Tooltip` is filled with ink instead of a raised surface. The selected segment
 | `--shadow-color` | `0 0 0` | `0 0 0` | Every shadow, as RGB channels |
 | `--shadow-alpha` | `0.1` | `0.4` | Main shadow layer |
 | `--shadow-alpha-soft` | `0.06` | `0.25` | Soft second layer |
-| `--shadow-ui-xs` to `--shadow-ui-xl` | 1 to 4px offset | deeper alphas | Controls such as `Button`, `Badge`, `Input` |
-| `--shadow-layout-xs` to `--shadow-layout-xl` | 2 to 16px offset | deeper alphas | Surfaces such as `Card`, `Modal`, `Popup` |
+
+The `--shadow-ui-*` steps (controls) and `--shadow-layout-*` steps (surfaces) are drawn in the next section.
 
 The strength of a shadow follows the component's size, not its layer: `<Card lg shadow>` casts a deeper shadow than an `md` `Modal`. `shadowXs` to `shadowXl` fix the step at any size.
 
 ### Elevation tokens for your own elements
 
-| Token | Same shadow as |
-|-------|----------------|
-| `--shadow-raised` | `<Card shadow>` |
-| `--shadow-overlay` | `Popup` and the Menu dropdown |
-| `--shadow-dialog` | `Modal` |
+| Token | Light | Dark | Used by |
+| --- | --- | --- | --- |
+| `--shadow-raised` | 0px 6px 12px -3px #000000 at 10%, 0px 2px 4px -1px #000000 at 6% | 0px 6px 12px -3px #000000 at 40%, 0px 2px 4px -1px #000000 at 25% | A `<Card shadow>` at `md`; for your own raised elements |
+| `--shadow-overlay` | 0px 12px 24px -6px #000000 at 10%, 0px 4px 8px -2px #000000 at 6% | 0px 12px 24px -6px #000000 at 40%, 0px 4px 8px -2px #000000 at 25% | A `Popup`, the Menu dropdown, a `Tooltip` and the open `Select` list; for your own floating elements |
+| `--shadow-dialog` | 0px 24px 48px -12px #000000 at 10%, 0px 8px 16px -4px #000000 at 6% | 0px 24px 48px -12px #000000 at 40%, 0px 8px 16px -4px #000000 at 25% | A `Modal`; for your own dialogs |
+| `--shadow-ui-xs` | 0px 1px 2px 0px #000000 at 10% | 0px 1px 2px 0px #000000 at 40% | A control at `xs` with `shadow` (`Button`, `Badge`, `Input`) |
+| `--shadow-ui-sm` | 0px 1px 3px 0px #000000 at 10% | 0px 1px 3px 0px #000000 at 40% | A control at `sm` with `shadow` |
+| `--shadow-ui-md` | 0px 2px 4px -1px #000000 at 10%, 0px 1px 2px 0px #000000 at 6% | 0px 2px 4px -1px #000000 at 40%, 0px 1px 2px 0px #000000 at 25% | A control at `md` with `shadow` |
+| `--shadow-ui-lg` | 0px 3px 6px -1px #000000 at 10%, 0px 1px 2px -1px #000000 at 6% | 0px 3px 6px -1px #000000 at 40%, 0px 1px 2px -1px #000000 at 25% | A control at `lg` with `shadow` |
+| `--shadow-ui-xl` | 0px 4px 8px -2px #000000 at 10%, 0px 2px 3px -1px #000000 at 6% | 0px 4px 8px -2px #000000 at 40%, 0px 2px 3px -1px #000000 at 25% | A control at `xl` with `shadow` |
+| `--shadow-layout-xs` | 0px 2px 4px -1px #000000 at 10%, 0px 1px 2px 0px #000000 at 6% | 0px 2px 4px -1px #000000 at 40%, 0px 1px 2px 0px #000000 at 25% | A surface at `xs` with `shadow` (`Card`, `Modal`, `Popup`) |
+| `--shadow-layout-sm` | 0px 4px 8px -2px #000000 at 10%, 0px 1px 3px -1px #000000 at 6% | 0px 4px 8px -2px #000000 at 40%, 0px 1px 3px -1px #000000 at 25% | A surface at `sm` with `shadow` |
+| `--shadow-layout-md` | 0px 6px 12px -3px #000000 at 10%, 0px 2px 4px -1px #000000 at 6% | 0px 6px 12px -3px #000000 at 40%, 0px 2px 4px -1px #000000 at 25% | A surface at `md` with `shadow` |
+| `--shadow-layout-lg` | 0px 10px 20px -5px #000000 at 10%, 0px 2px 6px -2px #000000 at 6% | 0px 10px 20px -5px #000000 at 40%, 0px 2px 6px -2px #000000 at 25% | A surface at `lg` with `shadow` |
+| `--shadow-layout-xl` | 0px 16px 32px -6px #000000 at 10%, 0px 3px 8px -2px #000000 at 6% | 0px 16px 32px -6px #000000 at 40%, 0px 3px 8px -2px #000000 at 25% | A surface at `xl` with `shadow` |
 
-In a Tailwind v4 build they are utilities too (`shadow-raised`). No component reads them, so setting one restyles nothing of VaneUI's.
+In a Tailwind v4 build the `raised`, `overlay` and `dialog` tokens are utilities too (`shadow-raised`). No component reads them, so setting one restyles nothing of VaneUI's.
 
 ### Sticky header
 
@@ -4275,7 +4981,7 @@ In a Tailwind v4 build they are utilities too (`shadow-raised`). No component re
 
 `--sticky-top` clears a fixed bar above the header. `--scroll-shadow` sets the shadow that fades in over the first 32px of page scroll (the `md` layout shadow by default). It follows the page scroll, not the moment the header sticks, and needs CSS scroll timelines (Chrome 115, Safari 26, Firefox 159). Without them the header keeps its own shadow.
 
-`sticky` does not stop the header from covering a focused control. Reserve its height on the scrolling element, and use `scroll-padding-bottom` for a bar stuck to the bottom:
+`sticky` does not stop the header from covering a focused control. Reserve its height on the scrolling element with `scroll-padding-top`, and use `scroll-padding-bottom` for a bar stuck to the bottom:
 
 ```css
 html { scroll-padding-top: 4rem; } /* the sticky header's height */
@@ -4287,11 +4993,13 @@ An open `Modal`, `Overlay` or `Popup` is shown in the browser's top layer as a m
 
 Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack by `z-index`:
 
-| Token | Default | Used by |
-|-------|---------|---------|
-| `--z-overlay` | `200` | `Overlay` |
-| `--z-modal` | `200` | `Modal` |
-| `--z-popup` | `300` | `Popup`, the Menu dropdown and `Tooltip` |
+The base of each overlay layer; script stacks open overlays from it.
+
+| Token | Value | Layer |
+| --- | --- | --- |
+| `--z-overlay` | 200 | An `Overlay` scrim |
+| `--z-modal` | 200 | A `Modal` |
+| `--z-popup` | 300 | A `Popup`, the Menu dropdown and a `Tooltip` |
 
 ### Your own floating UI above a modal
 
@@ -4343,27 +5051,23 @@ To turn a shadow on or off for a component everywhere, set `shadow` or `noShadow
 
 How VaneUI components move, the tokens that time them and the code for your own animation. For how to use motion on a screen, see [Motion](/docs/foundations/motion).
 
-### Tokens the components read
+### Duration and timing tokens
 
-| Token | Value | Used by |
-|-------|-------|---------|
-| `--transition-duration` | `200ms` | Every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height and chevron, the `SegmentedControl` slide, and the `glide` slide (at twice this duration) |
-| `--transition-timing` | `cubic-bezier(0.215, 0.61, 0.355, 1)` (ease-out) | The same places |
+| Token | Duration | Used for |
+| --- | --- | --- |
+| `--transition-duration-fast` | 100ms | A hover, a toggle or a tooltip, for your own animation |
+| `--transition-duration` | 200ms | Every transition of the components: overlays opening and closing, the Accordion, the `SegmentedControl` slide |
+| `--transition-duration-slow` | 300ms | A panel or a sheet that crosses the screen, for your own animation |
 
-The library uses this one duration and curve for what opens and what closes. The `Spinner`, the skeleton pulse and an indeterminate `Progress` loop with their own timing.
+| Token | Curve | Used for |
+| --- | --- | --- |
+| `--transition-timing` | `cubic-bezier(0.215, 0.61, 0.355, 1)` | The ease-out curve every transition of the components runs on |
+| `--transition-timing-enter` | `cubic-bezier(0.215, 0.61, 0.355, 1)` | Something coming in, for your own animation: the same curve as `--transition-timing` |
+| `--transition-timing-exit` | `cubic-bezier(0.4, 0, 1, 1)` | Something leaving, for your own animation: an ease-in |
 
-### Tokens for your own animation
+The components read `--transition-duration` and `--transition-timing`: every `transition`, the `Overlay`, `Modal` and `Popup` enter and exit, the Accordion height and chevron, the `SegmentedControl` slide and the `glide` slide (with no link hovered, focused or current, the pill takes twice the duration and holds its place while it fades). The library uses this one duration and curve for what opens and what closes. The `Spinner`, the skeleton pulse and an indeterminate `Progress` loop with their own timing.
 
-No component reads these.
-
-| Token | Value | For |
-|-------|-------|-----|
-| `--transition-duration-fast` | `100ms` | A hover, a toggle or a tooltip |
-| `--transition-duration-slow` | `300ms` | A panel or a sheet that crosses the screen |
-| `--transition-timing-enter` | Same as `--transition-timing` | Something coming in |
-| `--transition-timing-exit` | `cubic-bezier(0.4, 0, 1, 1)` (ease-in) | Something leaving |
-
-Both stylesheets declare all of them on the root.
+The other four tokens are for your own animation, and no component reads them. Both stylesheets declare all six on the root.
 
 ### What transitions by default
 
@@ -4473,6 +5177,357 @@ Set `--transition-duration` and `--transition-timing` on `:root`, outside any ca
 
 See [CSS variables](/docs/customization/css-variables) for how to override tokens.
 
+# All Tokens
+
+> Every VaneUI design token in one list: search by name or value, filter by group and copy the CSS variable for color, type, spacing, shadow and motion.
+
+Source: https://vaneui.com/docs/foundations/all-tokens
+
+This list holds every VaneUI design token: color, typography, spacing, radius, control height, shadow, motion, z-index, breakpoints and the rest. Each row shows a sample and the value, and most have a description.
+
+The copy button on a row puts `var(--name)` on the clipboard, or the token's path where it has no CSS name. Search by name, value or description, or pick one group.
+
+For design tools and token pipelines, the same data is in `@vaneui/ui/tokens.json`. To see the tokens in context, with the code to change them, read [Design Tokens](/docs/foundations/design-tokens).
+
+**Color**
+
+`palette`: Primitives: the neutral ramp every gray of the schemes is a step of. The steps 50 to 950 are the Tailwind palette's; the others are tuned steps between them.
+
+| Token | Value | Description |
+| --- | --- | --- |
+| `--color-neutral-50` | #fafafa |  |
+| `--color-neutral-100` | #f5f5f5 |  |
+| `--color-neutral-150` | #ededed | Tuned: the light hover step of a tint, between 100 and 200, so the tertiary text still keeps 4.5:1 on the pressed step after it (200), and a pressed step stays 1.06:1 from hover. |
+| `--color-neutral-200` | #e5e5e5 |  |
+| `--color-neutral-300` | #d4d4d4 |  |
+| `--color-neutral-325` | #bebebe | Tuned: dark secondary text, 1.25:1 above the tertiary (400) and 4.5:1 on its pressed tint (700); 300 is too close to the primary text. Also dark tertiary text under more contrast (7:1 on a raised Card) and the pressed step of the dark primary fill. |
+| `--color-neutral-400` | #a1a1a1 |  |
+| `--color-neutral-475` | #7a7a7a | Tuned: the dark field line, 3:1 on the dark page, a raised Card, the field and the tint of a status Field around it (the info tint is the lightest), where 500 is 2.83:1 on that tint. |
+| `--color-neutral-500` | #737373 |  |
+| `--color-neutral-550` | #646464 | Tuned: light tertiary text, 4.5:1 on its tint (100) and its pressed step (200), where 500 is 4.34:1, and 1.25:1 under the secondary (600). In the dark scheme the off track of a filled Switch, 3:1 on a raised Card, where 600 is 2.3:1, and the secondary fill, dark enough under its light text for a placeholder at 4.5:1 a clear step below a value (at 51% no placeholder fits between). |
+| `--color-neutral-600` | #525252 |  |
+| `--color-neutral-700` | #404040 |  |
+| `--color-neutral-750` | #333333 | Tuned: the dark pressed step of the primary and tertiary tints, a step above the hover step and still 4.5:1 under the tertiary text (400), where 700 is 4.0:1; the divider between segments. |
+| `--color-neutral-775` | #2c2c2c | Tuned: the dark hover tint of the tertiary and secondary grays, between their rest (800, the gray fill and the segment track) and pressed step, so the hover step goes up from 800. |
+| `--color-neutral-800` | #262626 |  |
+| `--color-neutral-900` | #171717 |  |
+| `--color-neutral-950` | #0a0a0a |  |
+| `--color-text-primary` | light #0a0a0a · dark #fafafa |  |
+| `--color-text-secondary` | light #525252 · dark #bebebe |  |
+| `--color-text-tertiary` | light #646464 · dark #a1a1a1 |  |
+| `--color-text-link` | light #155dfc · dark #51a2ff |  |
+| `--color-text-accent` | light #1143e2 · dark #51a2ff |  |
+| `--color-text-success` | light #006c48 · dark #00d492 |  |
+| `--color-text-danger` | light #b10000 · dark #ff6467 |  |
+| `--color-text-warning` | light #844600 · dark #ffb900 |  |
+| `--color-text-info` | light #006888 · dark #00d3f2 |  |
+| `--color-text-filled-primary` | light #fafafa · dark #171717 |  |
+| `--color-text-filled-secondary` | light #fafafa · dark #fafafa |  |
+| `--color-text-filled-tertiary` | light #fafafa · dark #fafafa |  |
+| `--color-text-filled-link` | light #dbeafe · dark #eff6ff |  |
+| `--color-text-filled-accent` | light #ffffff · dark #ffffff |  |
+| `--color-text-filled-success` | light #d0fae5 · dark #d0fae5 |  |
+| `--color-text-filled-danger` | light #ffffff · dark #ffffff |  |
+| `--color-text-filled-warning` | light #461901 · dark #461901 |  |
+| `--color-text-filled-info` | light #cefafe · dark #cefafe |  |
+| `--color-bg-primary` | light #ffffff · dark #0a0a0a |  |
+| `--color-bg-secondary` | light #fafafa · dark #171717 |  |
+| `--color-bg-tertiary` | light #f5f5f5 · dark #262626 |  |
+| `--color-bg-accent` | light #eff6ff · dark #162456 |  |
+| `--color-bg-success` | light #ecfdf5 · dark #002c22 |  |
+| `--color-bg-danger` | light #ffecec · dark #460809 |  |
+| `--color-bg-warning` | light #fffbeb · dark #432004 |  |
+| `--color-bg-info` | light #ecfeff · dark #053345 |  |
+| `--color-bg-form` | light #ffffff · dark #0a0a0a |  |
+| `--color-bg-toggle` | light #737373 · dark #646464 |  |
+| `--color-bg-toggle-knob` | light #ffffff · dark #d4d4d4 |  |
+| `--color-bg-hover-primary` | light #f5f5f5 · dark #262626 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-hover-secondary` | light #ededed · dark #2c2c2c | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-hover-tertiary` | light #ededed · dark #2c2c2c | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-hover-accent` | light #dbeafe · dark #192c6b | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-hover-success` | light #d0fae5 · dark #004f3b | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-hover-danger` | light #ffe2e2 · dark #580c0e | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-hover-warning` | light #fef3c6 · dark #733e0a | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-hover-info` | light #cefafe · dark #104e64 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-active-primary` | light #ededed · dark #333333 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-active-secondary` | light #e5e5e5 · dark #404040 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-active-tertiary` | light #e5e5e5 · dark #333333 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-active-accent` | light #bedbff · dark #1a3077 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-active-success` | light #a4f4cf · dark #00543e | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-active-danger` | light #ffc9c9 · dark #600f10 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-active-warning` | light #fee685 · dark #7c430d | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-active-info` | light #a2f4fd · dark #0c546b | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-filled-primary` | light #171717 · dark #e5e5e5 |  |
+| `--color-bg-filled-secondary` | light #525252 · dark #646464 |  |
+| `--color-bg-filled-tertiary` | light #737373 · dark #737373 |  |
+| `--color-bg-filled-accent` | light #155dfc · dark #155dfc |  |
+| `--color-bg-filled-success` | light #007a55 · dark #007a55 |  |
+| `--color-bg-filled-danger` | light #e7000b · dark #e7000b |  |
+| `--color-bg-filled-warning` | light #ffd230 · dark #ffd230 |  |
+| `--color-bg-filled-info` | light #007595 · dark #007595 |  |
+| `--color-bg-filled-hover-primary` | light #262626 · dark #d4d4d4 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-filled-hover-secondary` | light #404040 · dark #404040 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-filled-hover-tertiary` | light #646464 · dark #646464 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-filled-hover-accent` | light #1447e6 · dark #1447e6 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-filled-hover-success` | light #006045 · dark #006045 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-filled-hover-danger` | light #c10007 · dark #c10007 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-filled-hover-warning` | light #ffb900 · dark #ffb900 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-filled-hover-info` | light #005f78 · dark #005f78 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-filled-active-primary` | light #333333 · dark #bebebe | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-filled-active-secondary` | light #333333 · dark #333333 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-filled-active-tertiary` | light #525252 · dark #525252 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-filled-active-accent` | light #193cb8 · dark #193cb8 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-filled-active-success` | light #004f3b · dark #004f3b | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-filled-active-danger` | light #9f0712 · dark #9f0712 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-filled-active-warning` | light #fe9a00 · dark #fe9a00 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-filled-active-info` | light #104e64 · dark #104e64 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-border-primary` | light #e5e5e5 · dark #262626 |  |
+| `--color-border-secondary` | light #e5e5e5 · dark #262626 |  |
+| `--color-border-tertiary` | light #e5e5e5 · dark #262626 |  |
+| `--color-border-form` | light #737373 · dark #7a7a7a |  |
+| `--color-divider-segment` | light #d4d4d4 · dark #333333 |  |
+| `--color-border-toggle` | light #737373 · dark #737373 |  |
+| `--color-border-accent` | light #8ec5ff · dark #1447e6 |  |
+| `--color-border-success` | light #5ee9b5 · dark #007a55 |  |
+| `--color-border-danger` | light #ffa2a2 · dark #c10007 |  |
+| `--color-border-warning` | light #ffd230 · dark #a65f00 |  |
+| `--color-border-info` | light #53eafd · dark #007595 |  |
+| `--color-divider-filled` | light #ffffff at 15% · dark #a1a1a1 at 35% |  |
+| `--color-focus-primary` | light #155dfc · dark #51a2ff |  |
+| `--color-focus-secondary` | light #155dfc · dark #51a2ff |  |
+| `--color-focus-tertiary` | light #155dfc · dark #51a2ff |  |
+| `--color-focus-accent` | light #155dfc · dark #51a2ff |  |
+| `--color-focus-success` | light #009966 · dark #00d492 |  |
+| `--color-focus-danger` | light #e7000b · dark #ff6467 |  |
+| `--color-focus-warning` | light #a65f00 · dark #ffb900 |  |
+| `--color-focus-info` | light #0092b8 · dark #00d3f2 |  |
+| `--color-surface` | light #ffffff · dark #0a0a0a |  |
+| `--color-surface-raised` | light #ffffff · dark #171717 |  |
+| `--color-surface-overlay` | light #ffffff · dark #171717 |  |
+| `--color-ink` | light #0a0a0a · dark #fafafa |  |
+| `--color-ink-secondary` | light #525252 · dark #bebebe |  |
+| `--color-ink-tertiary` | light #646464 · dark #a1a1a1 |  |
+| `--color-ink-placeholder` | light #525252 · dark #bebebe |  |
+| `--color-line` | light #e5e5e5 · dark #262626 |  |
+| `--color-line-strong` | light #737373 · dark #737373 |  |
+| `--color-selected` | light #155dfc · dark #155dfc |  |
+| `--color-on-selected` | light #ffffff · dark #ffffff |  |
+| `--color-chart-1` | light #155dfc · dark #2b7fff |  |
+| `--color-chart-2` | light #ff6900 · dark #f54900 |  |
+| `--color-chart-3` | light #00bba7 · dark #009689 |  |
+| `--color-chart-4` | light #fe9a00 · dark #e17100 |  |
+| `--color-chart-5` | light #f6339a · dark #f6339a |  |
+| `--color-chart-6` | light #00a63e · dark #00a63e |  |
+| `--color-chart-7` | light #7f22fe · dark #8e51ff |  |
+| `--color-chart-8` | light #e7000b · dark #fb2c36 |  |
+| `--color-bg-raised` | light #ffffff · dark #171717 |  |
+
+**Typography**
+
+`typography`: The type scale of Text, Title, SectionTitle and PageTitle on a page, per size and screen width (base on screens 1024px and up, tablet 768 to 1023px, mobile below 768px); in a Card, a Modal or a Popup a Title and an unsized Text read a step smaller.
+
+| Token | Value | Description |
+| --- | --- | --- |
+| `--font-sans` | ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji |  |
+| `--font-heading` | ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji |  |
+| `--font-mono` | ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace |  |
+| `typography.fontWeight.thin` | 100 |  |
+| `typography.fontWeight.extralight` | 200 |  |
+| `typography.fontWeight.light` | 300 |  |
+| `typography.fontWeight.normal` | 400 |  |
+| `typography.fontWeight.medium` | 500 |  |
+| `typography.fontWeight.semibold` | 600 |  |
+| `typography.fontWeight.bold` | 700 |  |
+| `typography.fontWeight.extrabold` | 800 |  |
+| `typography.fontWeight.black` | 900 |  |
+| `--lh-base` | 1.4286 | The line height of UI text (20 / 14). |
+| `--ls-base` | 0 | In em, a share of the font size: body text, links and Title. |
+| `--ls-display` | -0.022 | In em, a share of the font size: SectionTitle. |
+| `typography.text.xs.base` | 12/16px, weight 400 | On screens 1024px and up. |
+| `typography.text.xs.tablet` | 12/16px, weight 400 | On screens 768 to 1023px. |
+| `typography.text.xs.mobile` | 12/16px, weight 400 | On screens below 768px. |
+| `typography.text.sm.base` | 14/20px, weight 400 | On screens 1024px and up. |
+| `typography.text.sm.tablet` | 14/20px, weight 400 | On screens 768 to 1023px. |
+| `typography.text.sm.mobile` | 14/20px, weight 400 | On screens below 768px. |
+| `typography.text.md.base` | 16/24px, weight 400 | On screens 1024px and up. |
+| `typography.text.md.tablet` | 16/24px, weight 400 | On screens 768 to 1023px. |
+| `typography.text.md.mobile` | 16/24px, weight 400 | On screens below 768px. |
+| `typography.text.lg.base` | 18/28px, weight 400 | On screens 1024px and up. |
+| `typography.text.lg.tablet` | 18/28px, weight 400 | On screens 768 to 1023px. |
+| `typography.text.lg.mobile` | 18/28px, weight 400 | On screens below 768px. |
+| `typography.text.xl.base` | 20/28px, weight 400 | On screens 1024px and up. |
+| `typography.text.xl.tablet` | 20/28px, weight 400 | On screens 768 to 1023px. |
+| `typography.text.xl.mobile` | 20/28px, weight 400 | On screens below 768px. |
+| `typography.title.xs.base` | 14/20px, weight 600 | On screens 1024px and up. |
+| `typography.title.xs.tablet` | 14/20px, weight 600 | On screens 768 to 1023px. |
+| `typography.title.xs.mobile` | 14/20px, weight 600 | On screens below 768px. |
+| `typography.title.sm.base` | 16/24px, weight 600 | On screens 1024px and up. |
+| `typography.title.sm.tablet` | 16/24px, weight 600 | On screens 768 to 1023px. |
+| `typography.title.sm.mobile` | 16/24px, weight 600 | On screens below 768px. |
+| `typography.title.md.base` | 18/28px, weight 600 | On screens 1024px and up. |
+| `typography.title.md.tablet` | 18/28px, weight 600 | On screens 768 to 1023px. |
+| `typography.title.md.mobile` | 16/24.89px, weight 600 | On screens below 768px. |
+| `typography.title.lg.base` | 20/28px, weight 600 | On screens 1024px and up. |
+| `typography.title.lg.tablet` | 20/28px, weight 600 | On screens 768 to 1023px. |
+| `typography.title.lg.mobile` | 18/25.2px, weight 600 | On screens below 768px. |
+| `typography.title.xl.base` | 24/32px, weight 600 | On screens 1024px and up. |
+| `typography.title.xl.tablet` | 22/29.33px, weight 600 | On screens 768 to 1023px. |
+| `typography.title.xl.mobile` | 20/26.67px, weight 600 | On screens below 768px. |
+| `typography.section-title.xs.base` | 16/24px, weight 600, letter spacing -0.022em | On screens 1024px and up. |
+| `typography.section-title.xs.tablet` | 16/24px, weight 600, letter spacing -0.022em | On screens 768 to 1023px. |
+| `typography.section-title.xs.mobile` | 16/24px, weight 600, letter spacing -0.022em | On screens below 768px. |
+| `typography.section-title.sm.base` | 18/28px, weight 600, letter spacing -0.022em | On screens 1024px and up. |
+| `typography.section-title.sm.tablet` | 18/28px, weight 600, letter spacing -0.022em | On screens 768 to 1023px. |
+| `typography.section-title.sm.mobile` | 16/24.89px, weight 600, letter spacing -0.022em | On screens below 768px. |
+| `typography.section-title.md.base` | 20/28px, weight 600, letter spacing -0.022em | On screens 1024px and up. |
+| `typography.section-title.md.tablet` | 20/28px, weight 600, letter spacing -0.022em | On screens 768 to 1023px. |
+| `typography.section-title.md.mobile` | 18/25.2px, weight 600, letter spacing -0.022em | On screens below 768px. |
+| `typography.section-title.lg.base` | 30/36px, weight 600, letter spacing -0.022em | On screens 1024px and up. |
+| `typography.section-title.lg.tablet` | 28/33.6px, weight 600, letter spacing -0.022em | On screens 768 to 1023px. |
+| `typography.section-title.lg.mobile` | 24/28.8px, weight 600, letter spacing -0.022em | On screens below 768px. |
+| `typography.section-title.xl.base` | 36/40px, weight 600, letter spacing -0.022em | On screens 1024px and up. |
+| `typography.section-title.xl.tablet` | 32/35.56px, weight 600, letter spacing -0.022em | On screens 768 to 1023px. |
+| `typography.section-title.xl.mobile` | 28/31.11px, weight 600, letter spacing -0.022em | On screens below 768px. |
+| `typography.page-title.xs.base` | 20/28px, weight 600, letter spacing -0.025em | On screens 1024px and up. |
+| `typography.page-title.xs.tablet` | 20/28px, weight 600, letter spacing -0.025em | On screens 768 to 1023px. |
+| `typography.page-title.xs.mobile` | 18/25.2px, weight 600, letter spacing -0.025em | On screens below 768px. |
+| `typography.page-title.sm.base` | 24/32px, weight 600, letter spacing -0.025em | On screens 1024px and up. |
+| `typography.page-title.sm.tablet` | 22/29.33px, weight 600, letter spacing -0.025em | On screens 768 to 1023px. |
+| `typography.page-title.sm.mobile` | 20/26.67px, weight 600, letter spacing -0.025em | On screens below 768px. |
+| `typography.page-title.md.base` | 30/36px, weight 600, letter spacing -0.025em | On screens 1024px and up. |
+| `typography.page-title.md.tablet` | 28/33.6px, weight 600, letter spacing -0.025em | On screens 768 to 1023px. |
+| `typography.page-title.md.mobile` | 24/28.8px, weight 600, letter spacing -0.025em | On screens below 768px. |
+| `typography.page-title.lg.base` | 48/52.8px, weight 600, letter spacing -0.025em | On screens 1024px and up. |
+| `typography.page-title.lg.tablet` | 40/44px, weight 600, letter spacing -0.025em | On screens 768 to 1023px. |
+| `typography.page-title.lg.mobile` | 32/35.2px, weight 600, letter spacing -0.025em | On screens below 768px. |
+| `typography.page-title.xl.base` | 60/63px, weight 600, letter spacing -0.025em | On screens 1024px and up. |
+| `typography.page-title.xl.tablet` | 48/50.4px, weight 600, letter spacing -0.025em | On screens 768 to 1023px. |
+| `typography.page-title.xl.mobile` | 36/37.8px, weight 600, letter spacing -0.025em | On screens below 768px. |
+
+**Spacing**
+
+`spacing`: The spacing base every padding, gap and size multiplies, and steps of it named by the multiplier, as the spacing utilities are (4 is 16px).
+
+| Token | Value | Description |
+| --- | --- | --- |
+| `spacing.1` | 4px |  |
+| `spacing.2` | 8px |  |
+| `spacing.3` | 12px |  |
+| `spacing.4` | 16px |  |
+| `spacing.5` | 20px |  |
+| `spacing.6` | 24px |  |
+| `spacing.8` | 32px |  |
+| `spacing.10` | 40px |  |
+| `spacing.12` | 48px |  |
+| `spacing.16` | 64px |  |
+| `spacing.20` | 80px |  |
+| `spacing.24` | 96px |  |
+| `--spacing` | 4px (0.25rem) |  |
+
+**Radius**
+
+`radius.surface`: The corner of a surface (Card, Modal, Popup, Alert) at the rounded shape.
+
+`radius.control`: The corner of a control (Button, IconButton, the fields) at the rounded shape: a quarter of its height.
+
+| Token | Value | Description |
+| --- | --- | --- |
+| `radius.surface.xs` | 8px |  |
+| `radius.surface.sm` | 10px |  |
+| `radius.surface.md` | 12px |  |
+| `radius.surface.lg` | 14px |  |
+| `radius.surface.xl` | 16px |  |
+| `radius.control.xs` | 6px |  |
+| `radius.control.sm` | 8px |  |
+| `radius.control.md` | 9px |  |
+| `radius.control.lg` | 10px |  |
+| `radius.control.xl` | 12px |  |
+| `--br-base` | 4px (0.25rem) | The unit a radius multiplies. |
+| `--br-scale` | 1 | Multiplies every corner radius; pill and sharp keep their shape. A control's squircle already reaches half its height at 1, so above about 0.84 the scale changes no control: above 1 it rounds the surfaces only (2 makes them twice as round), below 1 it sharpens everything (0 is square). |
+| `--squircle-scale` | 2.4 | A squircle corner's radius as a multiple of the rounded one, where corner-shape is supported. |
+
+**Control height**
+
+`controlHeight`: The height of a Button, IconButton, field, NavLink, MenuItem and Avatar at each size.
+
+| Token | Value | Description |
+| --- | --- | --- |
+| `controlHeight.xs` | 24px |  |
+| `controlHeight.sm` | 32px |  |
+| `controlHeight.md` | 36px |  |
+| `controlHeight.lg` | 40px |  |
+| `controlHeight.xl` | 48px |  |
+
+**Shadow**
+
+| Token | Value | Description |
+| --- | --- | --- |
+| `--shadow-ui-xs` | light 0px 1px 2px 0px #000000 at 10% · dark 0px 1px 2px 0px #000000 at 40% | A control at `xs` with `shadow` (`Button`, `Badge`, `Input`) |
+| `--shadow-ui-sm` | light 0px 1px 3px 0px #000000 at 10% · dark 0px 1px 3px 0px #000000 at 40% | A control at `sm` with `shadow` |
+| `--shadow-ui-md` | light 0px 2px 4px -1px #000000 at 10%, 0px 1px 2px 0px #000000 at 6% · dark 0px 2px 4px -1px #000000 at 40%, 0px 1px 2px 0px #000000 at 25% | A control at `md` with `shadow` |
+| `--shadow-ui-lg` | light 0px 3px 6px -1px #000000 at 10%, 0px 1px 2px -1px #000000 at 6% · dark 0px 3px 6px -1px #000000 at 40%, 0px 1px 2px -1px #000000 at 25% | A control at `lg` with `shadow` |
+| `--shadow-ui-xl` | light 0px 4px 8px -2px #000000 at 10%, 0px 2px 3px -1px #000000 at 6% · dark 0px 4px 8px -2px #000000 at 40%, 0px 2px 3px -1px #000000 at 25% | A control at `xl` with `shadow` |
+| `--shadow-layout-xs` | light 0px 2px 4px -1px #000000 at 10%, 0px 1px 2px 0px #000000 at 6% · dark 0px 2px 4px -1px #000000 at 40%, 0px 1px 2px 0px #000000 at 25% | A surface at `xs` with `shadow` (`Card`, `Modal`, `Popup`) |
+| `--shadow-layout-sm` | light 0px 4px 8px -2px #000000 at 10%, 0px 1px 3px -1px #000000 at 6% · dark 0px 4px 8px -2px #000000 at 40%, 0px 1px 3px -1px #000000 at 25% | A surface at `sm` with `shadow` |
+| `--shadow-layout-md` | light 0px 6px 12px -3px #000000 at 10%, 0px 2px 4px -1px #000000 at 6% · dark 0px 6px 12px -3px #000000 at 40%, 0px 2px 4px -1px #000000 at 25% | A surface at `md` with `shadow` |
+| `--shadow-layout-lg` | light 0px 10px 20px -5px #000000 at 10%, 0px 2px 6px -2px #000000 at 6% · dark 0px 10px 20px -5px #000000 at 40%, 0px 2px 6px -2px #000000 at 25% | A surface at `lg` with `shadow` |
+| `--shadow-layout-xl` | light 0px 16px 32px -6px #000000 at 10%, 0px 3px 8px -2px #000000 at 6% · dark 0px 16px 32px -6px #000000 at 40%, 0px 3px 8px -2px #000000 at 25% | A surface at `xl` with `shadow` |
+| `--shadow-popup` | light 0px 12px 24px -6px #000000 at 10%, 0px 4px 8px -2px #000000 at 6% · dark 0px 12px 24px -6px #000000 at 40%, 0px 4px 8px -2px #000000 at 25% | A `Popup`, the Menu dropdown, a `Tooltip` and the open `Select` list; `--shadow-overlay` names it |
+| `--shadow-modal` | light 0px 24px 48px -12px #000000 at 10%, 0px 8px 16px -4px #000000 at 6% · dark 0px 24px 48px -12px #000000 at 40%, 0px 8px 16px -4px #000000 at 25% | A `Modal`; `--shadow-dialog` names it |
+| `--shadow-raised` | light 0px 6px 12px -3px #000000 at 10%, 0px 2px 4px -1px #000000 at 6% · dark 0px 6px 12px -3px #000000 at 40%, 0px 2px 4px -1px #000000 at 25% | A `<Card shadow>` at `md`; for your own raised elements |
+| `--shadow-overlay` | light 0px 12px 24px -6px #000000 at 10%, 0px 4px 8px -2px #000000 at 6% · dark 0px 12px 24px -6px #000000 at 40%, 0px 4px 8px -2px #000000 at 25% | A `Popup`, the Menu dropdown, a `Tooltip` and the open `Select` list; for your own floating elements |
+| `--shadow-dialog` | light 0px 24px 48px -12px #000000 at 10%, 0px 8px 16px -4px #000000 at 6% · dark 0px 24px 48px -12px #000000 at 40%, 0px 8px 16px -4px #000000 at 25% | A `Modal`; for your own dialogs |
+
+**Motion**
+
+| Token | Value | Description |
+| --- | --- | --- |
+| `--transition-duration` | 200ms | Every transition of the components: overlays opening and closing, the Accordion, the `SegmentedControl` slide |
+| `--transition-duration-fast` | 100ms | A hover, a toggle or a tooltip, for your own animation |
+| `--transition-duration-slow` | 300ms | A panel or a sheet that crosses the screen, for your own animation |
+| `--transition-timing` | cubic-bezier(0.215, 0.61, 0.355, 1) | The ease-out curve every transition of the components runs on |
+| `--transition-timing-enter` | cubic-bezier(0.215, 0.61, 0.355, 1) | Something coming in, for your own animation: the same curve as `--transition-timing` |
+| `--transition-timing-exit` | cubic-bezier(0.4, 0, 1, 1) | Something leaving, for your own animation: an ease-in |
+
+**Z-index**
+
+`zIndex`: The base of each overlay layer; script stacks open overlays from it.
+
+| Token | Value | Description |
+| --- | --- | --- |
+| `--z-overlay` | 200 | An `Overlay` scrim |
+| `--z-modal` | 200 | A `Modal` |
+| `--z-popup` | 300 | A `Popup`, the Menu dropdown and a `Tooltip` |
+
+**Breakpoints**
+
+| Token | Value | Description |
+| --- | --- | --- |
+| `--breakpoint-mobile` | 768px (48rem) | Below 768px: `mobileStack`, `mobileHide`, `mobileShow`, `mobileWFull` |
+| `--breakpoint-tablet` | 1024px (64rem) | Below 1024px: `tabletStack`, `tabletHide`, `tabletShow`, `tabletWFull` |
+| `--breakpoint-desktop` | 1280px (80rem) | Below 1280px: `laptopStack`, `laptopHide`, `laptopShow`, `laptopWFull` |
+
+**Other**
+
+`focusRing`: The keyboard focus ring of a control, drawn outside it in the focus color.
+
+`overlay.modalWidth`: The width of a Modal at each size (at most the screen less 2rem).
+
+| Token | Value | Description |
+| --- | --- | --- |
+| `--disabled-opacity` | 0.5 | A disabled control is dimmed once, to this opacity. |
+| `borderWidth.default` | 1px | The border of a Card, a field and an outline control. |
+| `focusRing.width` | 2px |  |
+| `focusRing.offset` | 2px |  |
+| `--overlay-bg` | #000000 at 50% | The scrim behind a Modal or an Overlay. |
+| `--overlay-blur` | 4px | The backdrop blur of an Overlay with blur. |
+| `--modal-width-xs` | 320px (20rem) |  |
+| `--modal-width-sm` | 384px (24rem) |  |
+| `--modal-width-md` | 448px (28rem) |  |
+| `--modal-width-lg` | 512px (32rem) |  |
+| `--modal-width-xl` | 576px (36rem) |  |
+| `--modal-width` | 448px (28rem) |  |
+
 # Button
 
 > Button triggers an action or event when clicked. It can contain text, an icon, or both, and is a primary way for users to interact with the app.
@@ -4575,7 +5630,7 @@ Drop an icon directly inside the button. `gap` is on by default, so spacing is a
 
 ## Sizes with icon
 
-The same size matrix paired with an inline icon.
+The same size matrix paired with an inline icon, which follows the [icon scale for controls](/docs/foundations/icons#controls-size-their-own-icons).
 
 ```tsx demo
 <Row flexWrap>
@@ -4824,7 +5879,7 @@ Drop an icon directly inside the `IconButton`. Each `appearance` prop maps to a 
 
 Use IconButton for an action whose icon readers know without a label: close, search, menu, more actions, and the edit and delete actions repeated on every row of a table. Choose another component when:
 
-- The icon is not one readers know (an arrow, a bolt, a glyph of your own), or the action is the main one of its region: use a [Button](/docs/basic-components/button) with text, and keep the icon beside the text if it helps.
+- [The icon is not one readers know](/docs/foundations/icons#a-word-beside-an-icon-that-is-not-obvious) (an arrow, a bolt, a glyph of your own), or the action is the main one of its region: use a [Button](/docs/basic-components/button) with text, and keep the icon beside the text if it helps.
 - The icon only illustrates and does nothing on click: use [Icon](/docs/basic-components/icon).
 - The icon opens a list of actions: make the IconButton the trigger of a [Menu](/docs/overlay-components/menu), which gives it `aria-haspopup` and `aria-expanded`.
 
@@ -6110,7 +7165,7 @@ Kbd shows a key the reader presses, on its own or as part of a shortcut. It rend
 
 ## Basic usage
 
-Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. In 14px UI text it is a 20px key with 12px text. `border` adds an edge and `fontMono` the monospace font.
+Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. In 14px UI text it is about an 18px key with 12px text. `border` adds an edge and `fontMono` the monospace font.
 
 ```tsx demo
 <Row flexWrap>
@@ -6748,7 +7803,7 @@ What you add: a name on any icon that carries meaning with no word beside it, an
 
 ### Do I need to wrap icons in Icon inside a Button?
 
-No. `Button`, `IconButton`, `NavLink` and `Alert` size an SVG child from their own size prop, so `<Button><Download/> Download</Button>` needs no wrapper. Use Icon for a glyph that stands on its own, such as an icon beside a line of `Text`: it sets the size, centers the glyph, keeps it from shrinking in a flex row and hides it from screen readers when it has no name.
+No. `Button`, `IconButton`, `NavLink` and `Alert` [size an SVG child from their own size prop](/docs/foundations/icons#controls-size-their-own-icons), so `<Button><Download/> Download</Button>` needs no wrapper. Use Icon for a glyph that stands on its own, such as an icon beside a line of `Text`: it sets the size, centers the glyph, keeps it from shrinking in a flex row and hides it from screen readers when it has no name.
 
 ### How do I make an icon larger than `xl`?
 
@@ -6954,7 +8009,7 @@ What you add: render the Alert at the moment its message appears, do not remove 
 
 ### How do I make an Alert dismissible?
 
-Alert has no close button of its own. Put an `IconButton` with an `aria-label`, such as `aria-label="Dismiss"`, after the message, and remove the Alert from your state in its `onClick`. Wrap the message in a `Text` so it takes the free width and the button sits at the end edge, as in [With a title and actions](#with-a-title-and-actions). Inside a form, give the IconButton `type="button"`.
+Alert has no close button of its own; one is [planned on the Roadmap](/docs/reference/roadmap#planned-additions-to-current-components). Put an `IconButton` with an `aria-label`, such as `aria-label="Dismiss"`, after the message, and remove the Alert from your state in its `onClick`. Wrap the message in a `Text` so it takes the free width and the button sits at the end edge, as in [With a title and actions](#with-a-title-and-actions). Inside a form, give the IconButton `type="button"`.
 
 ### How do I stack an Alert's button under the message on phones?
 
@@ -9725,7 +10780,7 @@ The error is not a live region, so a screen reader reads it when focus is on the
 
 ### How do I mark a field as required with an asterisk?
 
-Field draws no required marker of its own. Put the asterisk in the `label`, for example `label={<>Email <Text as="span" danger inheritSize aria-hidden>*</Text></>}`, as on the [Label](/docs/form-components/label#required-and-status) page. `aria-hidden` keeps screen readers from reading the symbol, since `required` on the Field already makes the control announce itself as required.
+Field draws no required marker of its own; one is [planned on the Roadmap](/docs/reference/roadmap#planned-additions-to-current-components). Put the asterisk in the `label`, for example `label={<>Email <Text as="span" danger inheritSize aria-hidden>*</Text></>}`, as on the [Label](/docs/form-components/label#required-and-status) page. `aria-hidden` keeps screen readers from reading the symbol, since `required` on the Field already makes the control announce itself as required.
 
 ### Can one Field hold two controls?
 
@@ -10213,7 +11268,7 @@ What you add: a visible label (Field or Label; the examples on this page use `ar
 
 ### Can a Select filter its options as the user types?
 
-No. Select is a native `<select>`: typing jumps to the first option that starts with those letters, but nothing is filtered. VaneUI ships no combobox. A searchable list needs one built from an `Input`, a `Popup` and options with `role="option"`, such as NavLinks with `aria-selected` as in [Selected options in a listbox](/docs/basic-components/navlink#selected-options-in-a-listbox), plus the keyboard handling of the combobox pattern.
+No. Select is a native `<select>`: typing jumps to the first option that starts with those letters, but nothing is filtered. VaneUI ships no combobox, and the [Roadmap](/docs/reference/roadmap#planned-components) lists one as planned. A searchable list needs one built from an `Input`, a `Popup` and options with `role="option"`, such as NavLinks with `aria-selected` as in [Selected options in a listbox](/docs/basic-components/navlink#selected-options-in-a-listbox), plus the keyboard handling of the combobox pattern.
 
 ### How do I make a Select narrower?
 
@@ -20200,7 +21255,7 @@ From `@vaneui/ui` 1.15.0, both stylesheets declare tokens for a page's own eleme
 | `--color-ink-placeholder` | The placeholder of an outline or read-only `primary` field (the default `Input`), and of a ghost one off a fill. Other fields mix their own text color a step toward their surface |
 | `--color-line`, `--color-line-strong` | A `Divider`; the 3:1 edge of an unchecked `Checkbox`, `Radio` or `Switch` |
 | `--color-selected`, `--color-on-selected` | A checked accent `Checkbox` and its mark |
-| `--color-chart-1` to `--color-chart-8` | A copy of the series colors of `@vaneui/charts`, light and dark. A chart reads its own tokens, so setting one recolors no chart |
+| `--color-chart-1` to `--color-chart-8` | A copy of the [series colors of `@vaneui/charts`](/docs/foundations/chart-colors), light and dark. A chart reads its own tokens, so setting one recolors no chart |
 | `--shadow-raised`, `--shadow-overlay`, `--shadow-dialog` | The shadows of a `<Card shadow>`, of a `Popup` or Menu dropdown and of a `Modal`, with the alphas of the scheme around them |
 | `--transition-duration-fast`, `--transition-duration-slow` | 100ms, and 300ms for a panel or a sheet |
 | `--transition-timing-enter`, `--transition-timing-exit` | The components' ease-out, for something coming in, and an ease-in for something leaving |
@@ -22722,3 +23777,46 @@ These stay in `className`:
 - `hover:` and `focus:` styles beyond the states a component already has.
 
 A class you add wins over the theme's class for the same property. The prebuilt `@vaneui/ui/css` stylesheet contains only the utilities VaneUI's own components use, so most of these classes work only in a project with its own Tailwind CSS v4 build; without one, use the `style` prop.
+
+# Roadmap
+
+> The @vaneui/ui roadmap: planned Tabs, Drawer, Toast, Pagination, Combobox and Date picker components, what shipped recently and how to request a component.
+
+Source: https://vaneui.com/docs/reference/roadmap
+
+The `@vaneui/ui` roadmap lists what is planned, in rough order and with no dates. Plans change. The [Changelog](/docs/reference/changelog) is the record of what shipped.
+
+## Planned components
+
+- **Tabs:** switch between views in the same place.
+- **Drawer:** a panel that opens from a screen edge, for filters, details or navigation.
+- **Toast:** a short message that reports a result without stopping the reader's work.
+- **Pagination:** move through a long list or table one page at a time.
+- **Combobox:** pick from many options by typing to filter them.
+- **Date picker:** choose a date from a calendar.
+
+## Planned additions to current components
+
+- **[Alert](/docs/basic-components/alert) title and close button:** a heading for the message and a way to dismiss it, without building either by hand.
+- **Required mark on [Field](/docs/form-components/field):** show in the label that a value must be filled in.
+
+## Recently shipped
+
+- **Amber warning and layered [elevation](/docs/foundations/elevation),** with one gray ramp and more in `tokens.json`: [1.18.0](/docs/reference/changelog#id-1-18-0).
+- **Clearer prop names** such as `as`, `prefix` and `suffix`, with the old names still working: [1.17.0](/docs/reference/changelog/1-17#id-1-17-0).
+- **One scale** for padding, corners, control sizes and hover colors: [1.16.0](/docs/reference/changelog/1-16#id-1-16-0).
+- **Color tokens for your own elements, `data-theme="system"` and `tokens.json`:** [1.15.0](/docs/reference/changelog/1-15#id-1-15-0).
+- [**Accordion**](/docs/layout-components/accordion): [1.8.6](/docs/reference/changelog/1-8#id-1-8-6).
+- [**Avatar**](/docs/basic-components/avatar), [**Breadcrumb**](/docs/basic-components/breadcrumb), [**SegmentedControl**](/docs/form-components/segmented-control) and [**Skeleton**](/docs/basic-components/skeleton): [1.8.0](/docs/reference/changelog/1-8#id-1-8-0).
+
+## How version numbers work
+
+The changelog states the rule:
+
+> The version number tells you what to expect: a patch has fixes, a minor adds props and components, and a major changes an existing prop name, default or rendered element.
+
+A planned component therefore arrives in a minor version. Read the notes of each minor release before you update, including any upgrade steps listed there.
+
+## Request a component or a prop
+
+Open an issue on [GitHub](https://github.com/vaneui/vaneui/issues). Say what you are building, what you tried with the current components and what is missing. A short example of the code you would like to write helps. If an issue for the same request is already open, add your case to it.

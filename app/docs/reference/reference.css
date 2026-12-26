@@ -1,0 +1,649 @@
+/* The visual token reference (app/docs/reference/): the palette of chips, the token rows and the
+   type specimen. The colors are the VaneUI tokens of the scheme a panel or a cell sets with
+   data-theme, read live, so a chip is always the color the components paint. Layout only: the type
+   and the surfaces come from VaneUI props. Loaded with the site's stylesheet, like blueprint.css, so
+   no page preloads a sheet it does not use. */
+
+/* A block sizes its own layout by the width it is given, not the screen's: the docs column is
+   narrower than the screen beside the sidebar */
+.ref-block {
+  container: ref-block / inline-size;
+  width: 100%;
+  min-width: 0;
+}
+/* Code in a block's text wraps with the sentence. VaneUI draws each line piece of it with its own
+   padding (clone), and Chromium leaves the end padding out when it breaks a token inside the Code,
+   so that piece ran past the block by its padding at some widths (a name ending a note on a
+   phone). Sliced, the padding sits only at the two ends of the token. */
+.ref-block .vane-code {
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+}
+
+/* ---------- chips ---------- */
+
+.ref-chip {
+  --ref-edge: color-mix(in oklab, var(--color-text-primary) 14%, transparent);
+  display: grid;
+  place-items: center;
+  flex: none;
+  aspect-ratio: 1;
+  border-radius: calc(0.375rem * var(--br-scale, 1));
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+}
+/* A painted square, with a faint edge so a color close to the panel still shows its size */
+.ref-chip[data-kind="fill"] {
+  background: var(--ref-chip);
+  box-shadow: inset 0 0 0 1px var(--ref-edge);
+}
+/* Text: the letters in the color, on the surface the color is read on */
+.ref-chip[data-kind="text"] {
+  color: var(--ref-chip);
+  background: var(--ref-chip-on, transparent);
+  box-shadow: inset 0 0 0 1px var(--ref-edge);
+}
+/* A line: an edge in the color */
+.ref-chip[data-kind="ring"] {
+  background: var(--ref-chip-on, transparent);
+  box-shadow: inset 0 0 0 2px var(--ref-chip);
+}
+/* A focus ring: the color around a gap and a control */
+.ref-chip[data-kind="focus"] {
+  background: color-mix(in oklab, var(--color-text-primary) 12%, var(--color-bg-primary));
+  box-shadow: inset 0 0 0 2px var(--ref-chip), inset 0 0 0 4px var(--color-bg-primary);
+}
+
+/* ---------- the palette: a light and a dark panel ---------- */
+
+.ref-palette {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+@container ref-block (width >= 44rem) {
+  .ref-palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.ref-palette-panel {
+  container: ref-panel / inline-size;
+  min-width: 0;
+}
+.ref-palette-grid {
+  display: grid;
+  gap: 0.25rem;
+}
+/* Every row is its own grid of the same columns: the appearance, then its ten roles */
+.ref-palette-row {
+  display: grid;
+  grid-template-columns: 4.75rem repeat(10, minmax(0, 1fr));
+  align-items: center;
+  column-gap: 0.1875rem;
+  row-gap: 0.25rem;
+}
+.ref-palette-cell {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+}
+.ref-palette-cell .ref-chip {
+  width: 100%;
+  max-width: 1.75rem;
+}
+.ref-palette-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* The role names run upward under the chips they head */
+.ref-palette-colhead {
+  display: grid;
+  justify-items: center;
+  align-self: end;
+  min-width: 0;
+}
+.ref-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+/* A narrow panel (a phone) gives the chips the whole row: the appearance's name goes above them */
+@container ref-panel (width < 19rem) {
+  .ref-palette-row { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .ref-palette-name { grid-column: 1 / -1; }
+  .ref-palette-corner { display: none; }
+}
+
+/* ---------- token rows: the name, then the light and the dark cell ---------- */
+
+.ref-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+  padding-block: 0.875rem;
+}
+.ref-row-name {
+  min-width: 0;
+}
+.ref-scheme {
+  min-width: 0;
+}
+.ref-scheme .ref-chip {
+  width: 2rem;
+}
+/* In a narrow column the name takes its own line and the two schemes sit side by side under it */
+@container ref-block (width < 34rem) {
+  .ref-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ref-row-name { grid-column: 1 / -1; }
+}
+/* On a phone a cell is too narrow for the chip beside the hex: the chip goes above it */
+@container ref-block (width < 24rem) {
+  .ref-scheme-head { flex-direction: column; align-items: flex-start; }
+}
+
+/* The appearance tables: with a script the checked segment above them picks one (also a segment
+   the browser restores on Back, or the page's first script checks from the URL, before React
+   hydrates); without a script, all show */
+@media (scripting: enabled) {
+  .ref-appearances:not(:has(input[value="primary"]:checked)) [data-appearance-table="primary"],
+  .ref-appearances:not(:has(input[value="secondary"]:checked)) [data-appearance-table="secondary"],
+  .ref-appearances:not(:has(input[value="tertiary"]:checked)) [data-appearance-table="tertiary"],
+  .ref-appearances:not(:has(input[value="accent"]:checked)) [data-appearance-table="accent"],
+  .ref-appearances:not(:has(input[value="success"]:checked)) [data-appearance-table="success"],
+  .ref-appearances:not(:has(input[value="danger"]:checked)) [data-appearance-table="danger"],
+  .ref-appearances:not(:has(input[value="warning"]:checked)) [data-appearance-table="warning"],
+  .ref-appearances:not(:has(input[value="info"]:checked)) [data-appearance-table="info"] {
+    display: none;
+  }
+}
+
+/* ---------- the type specimen ---------- */
+
+.ref-specimen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  padding-block: 1rem;
+}
+@container ref-block (width >= 40rem) {
+  .ref-specimen { grid-template-columns: minmax(0, 1fr) 15rem; }
+}
+.ref-specimen-sample {
+  min-width: 0;
+}
+.ref-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.ref-tier {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* The width the reader is at, marked: desktop from 1024px, tablet from 768px, phone below */
+@media (width >= 64rem) {
+  .ref-tier[data-tier="desktop"] { color: var(--color-text-primary); font-weight: 600; }
+}
+@media (48rem <= width < 64rem) {
+  .ref-tier[data-tier="tablet"] { color: var(--color-text-primary); font-weight: 600; }
+}
+@media (width < 48rem) {
+  .ref-tier[data-tier="phone"] { color: var(--color-text-primary); font-weight: 600; }
+}
+
+/* ---------- stage 2: shared ---------- */
+
+/* Tiles of pictures that wrap, each a picture over its caption */
+.ref-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.25rem;
+}
+.ref-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ---------- the spacing scale ---------- */
+
+.ref-bars {
+  max-width: 32rem;
+}
+.ref-bar-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 3.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.1875rem;
+}
+.ref-bar-track {
+  display: flex;
+  min-width: 0;
+}
+.ref-bar {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  height: 0.5rem;
+  border-radius: calc(0.125rem * var(--br-scale, 1));
+  background: var(--color-bg-filled-accent);
+}
+
+/* The steps by size: five real components that wrap, each over its caption */
+.ref-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+.ref-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.ref-step-picture {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+}
+/* The content of a component, in the page color: the padding and the gap around it show its tint */
+.ref-step-box {
+  display: block;
+  flex: none;
+  width: 1.5rem;
+  height: 1rem;
+  border-radius: calc(0.1875rem * var(--br-scale, 1));
+  background: var(--color-bg-primary);
+  box-shadow: inset 0 0 0 1px var(--color-border-accent);
+}
+/* The reader's width, in bold: desktop from 1024px, tablet from 768px, phone below */
+@media (width >= 64rem) {
+  .ref-step-value[data-tier="desktop"] { color: var(--color-text-primary); font-weight: 600; }
+}
+@media (48rem <= width < 64rem) {
+  .ref-step-value[data-tier="tablet"] { color: var(--color-text-primary); font-weight: 600; }
+}
+@media (width < 48rem) {
+  .ref-step-value[data-tier="phone"] { color: var(--color-text-primary); font-weight: 600; }
+}
+
+/* ---------- corners ---------- */
+
+.ref-corner-card {
+  min-width: 4rem;
+}
+
+/* ---------- control heights ---------- */
+
+.ref-height-row {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-block: 0.75rem;
+}
+.ref-height-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 0.5rem;
+  min-width: 0;
+}
+/* In a narrow column the label goes above the controls, and the Select below the Button and the Input */
+@container ref-block (width < 30rem) {
+  .ref-height-row { grid-template-columns: minmax(0, 1fr); }
+  .ref-height-controls { grid-template-columns: auto minmax(0, 1fr); }
+  .ref-height-controls > :last-child { grid-column: 1 / -1; }
+}
+
+/* ---------- shadows ---------- */
+
+.ref-shadow-panel {
+  min-width: 0;
+}
+.ref-shadow-grid {
+  display: grid;
+  gap: 1rem;
+}
+.ref-shadow-grid[data-tiles="large"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+}
+.ref-shadow-grid[data-tiles="small"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+}
+.ref-shadow-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border-radius: calc(0.75rem * var(--br-scale, 1));
+  background: var(--color-bg-raised, var(--color-bg-primary));
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- motion ---------- */
+
+.ref-motion-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 14rem);
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.875rem;
+}
+@container ref-block (width < 34rem) {
+  .ref-motion-row { grid-template-columns: minmax(0, 1fr); }
+}
+.ref-motion-what {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+.ref-motion-play {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.ref-duration {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 24rem;
+}
+.ref-duration-bar {
+  display: block;
+  height: 0.5rem;
+  border-radius: calc(0.125rem * var(--br-scale, 1));
+  background: var(--color-bg-filled-accent);
+}
+.ref-timing {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.ref-curve {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  overflow: visible;
+}
+.ref-curve-axis,
+.ref-curve-handle {
+  fill: none;
+  stroke: var(--color-border-primary);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.ref-curve-handle {
+  stroke: var(--color-text-tertiary);
+  stroke-dasharray: 3 3;
+}
+.ref-curve-line {
+  fill: none;
+  stroke: var(--color-bg-filled-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+/* The dot crosses its track, left to right in any reading direction */
+.ref-track {
+  container-type: inline-size;
+  direction: ltr;
+  display: block;
+  flex: 1 1 auto;
+  min-width: 4rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: var(--color-bg-tertiary);
+}
+.ref-dot {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: var(--color-bg-filled-accent);
+}
+.ref-dot[data-moved="true"] {
+  transform: translateX(calc(100cqi - 100%));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ref-dot {
+    transition: transform var(--ref-duration) var(--ref-timing);
+  }
+}
+.ref-motion-off {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ref-play { display: none; }
+  .ref-motion-off { display: block; }
+}
+@media (scripting: none) {
+  .ref-play { display: none; }
+}
+
+/* ---------- z-index ---------- */
+
+/* Its own stacking context: the layers' z-index never rises over the page's header */
+.ref-layers {
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ref-layer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  max-width: calc(100% - var(--ref-depth) * 1rem);
+  margin-inline-start: calc(var(--ref-depth) * 1rem);
+  padding: 0.625rem 0.875rem 0.875rem;
+  border: 1px solid var(--color-border-primary);
+  border-radius: calc(0.75rem * var(--br-scale, 1));
+  background: var(--color-bg-raised, var(--color-bg-primary));
+  box-shadow: var(--shadow-raised);
+}
+.ref-layer + .ref-layer {
+  margin-top: -0.375rem;
+}
+.ref-layer[data-page] {
+  background: var(--color-bg-secondary);
+  box-shadow: none;
+}
+
+/* ---------- breakpoints ---------- */
+
+.ref-ruler {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding-inline: 0.75rem;
+}
+.ref-ruler-bar,
+.ref-ruler-marks,
+.ref-ruler-ends {
+  position: relative;
+  direction: ltr;
+}
+.ref-ruler-bar {
+  height: 1.75rem;
+}
+.ref-ruler-range {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+  border-inline-start: 2px solid var(--color-bg-filled-accent);
+  background: color-mix(in oklab, var(--color-bg-filled-accent) calc(10% + var(--ref-shade, 0) * 1%), transparent);
+  color: var(--color-text-primary);
+  font-size: 0.6875rem;
+  line-height: 1;
+}
+.ref-ruler-range[data-range="0"] { border-inline-start-color: transparent; --ref-shade: 0; }
+.ref-ruler-range[data-range="1"] { --ref-shade: 8; }
+.ref-ruler-range[data-range="2"] { --ref-shade: 16; }
+.ref-ruler-range[data-range="3"] { --ref-shade: 24; }
+.ref-ruler-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-inline: 0.125rem;
+}
+.ref-ruler-marks,
+.ref-ruler-ends {
+  height: 1rem;
+  color: var(--color-text-secondary);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.ref-ruler-mark {
+  position: absolute;
+  top: 0;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+.ref-ruler-mark[data-end="start"] { translate: 0 0; }
+.ref-ruler-mark[data-end="end"] { translate: -100% 0; }
+.ref-breakpoint {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-block: 0.625rem;
+}
+
+/* ---------- every token ---------- */
+
+.ref-token-search {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+.ref-token-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.ref-token-group[hidden],
+.ref-token-row[hidden] {
+  display: none;
+}
+.ref-token-row {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 0.375rem 1.25rem;
+  align-items: start;
+  padding-block: 0.625rem;
+}
+@container ref-block (width < 36rem) {
+  .ref-token-row { grid-template-columns: minmax(0, 1fr); }
+}
+.ref-token-name {
+  min-width: 0;
+}
+.ref-token-name .vane-code {
+  min-width: 0;
+}
+.ref-token-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+.ref-token-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.ref-token-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+/* A light or a dark value sits on its scheme's surface, so its chip and its shadow read there */
+.ref-token-value[data-schemed] {
+  padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+  border-radius: calc(0.5rem * var(--br-scale, 1));
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 1px var(--color-border-primary);
+}
+.ref-token-value-text {
+  min-width: 0;
+}
+.ref-token-value .ref-chip {
+  width: 1.5rem;
+}
+.ref-sample-shadow {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.25rem;
+  border-radius: calc(0.375rem * var(--br-scale, 1));
+  background: var(--color-bg-raised, var(--color-bg-primary));
+}
+.ref-sample-track {
+  display: flex;
+  flex: none;
+  width: 6rem;
+}
+.ref-sample-bar {
+  display: block;
+  height: 0.5rem;
+  min-width: 1px;
+  border-radius: calc(0.125rem * var(--br-scale, 1));
+  background: var(--color-bg-filled-accent);
+}
+.ref-sample-corner {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-block-start: 2px solid var(--color-bg-filled-accent);
+  border-inline-start: 2px solid var(--color-bg-filled-accent);
+}
+.ref-mini-curve {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  overflow: visible;
+}
+.ref-mini-curve path {
+  fill: none;
+  stroke: var(--color-bg-filled-accent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+/* Letters drawn by CSS, so they are no part of the row's text the search reads */
+.ref-sample-letters::before {
+  content: 'Aa';
+}
+.ref-sample-letters {
+  flex: none;
+  color: var(--color-text-primary);
+}

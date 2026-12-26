@@ -8,6 +8,7 @@ import { addHeadingIds } from '../utils/stringUtils';
 import { extractFences, type ExtractedFence } from '../../lib/docs/extractFences';
 import { fenceKey } from '../../lib/docs/fenceBody.mjs';
 import { LivePreview } from './LivePreview';
+import { ReferenceBlock } from './reference/registry';
 import Link from "next/link";
 
 interface DocsMarkdownProps {
@@ -142,6 +143,12 @@ function SpecimenBox({ id, slug, children }: SpecimenBoxProps) {
 }
 
 function FenceWithLivePreview({ content = '', language = 'text' }: MdFenceProps) {
+  // A `reference` fence places a block of the visual token reference by name (lib/reference/blocks.mjs)
+  if (language === 'reference') return <ReferenceBlock name={content.trim()}/>;
+  return <CodeFence content={content} language={language}/>;
+}
+
+function CodeFence({ content, language }: Required<MdFenceProps>) {
   const lookup = React.useContext(FenceLookupContext);
   // Stable per-instance ID — same value across Strict Mode's double render so
   // we can memoize the queue.shift() result and avoid the second pass seeing

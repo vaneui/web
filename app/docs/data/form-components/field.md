@@ -285,7 +285,7 @@ The error is not a live region, so a screen reader reads it when focus is on the
 
 ### How do I mark a field as required with an asterisk?
 
-Field draws no required marker of its own. Put the asterisk in the `label`, for example `label={<>Email <Text as="span" danger inheritSize aria-hidden>*</Text></>}`, as on the [Label](/docs/form-components/label#required-and-status) page. `aria-hidden` keeps screen readers from reading the symbol, since `required` on the Field already makes the control announce itself as required.
+Field draws no required marker of its own; one is [planned on the Roadmap](/docs/reference/roadmap#planned-additions-to-current-components). Put the asterisk in the `label`, for example `label={<>Email <Text as="span" danger inheritSize aria-hidden>*</Text></>}`, as on the [Label](/docs/form-components/label#required-and-status) page. `aria-hidden` keeps screen readers from reading the symbol, since `required` on the Field already makes the control announce itself as required.
 
 ### Can one Field hold two controls?
 
