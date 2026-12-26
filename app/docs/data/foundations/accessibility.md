@@ -33,6 +33,16 @@ Press Tab through this form. Every control shows where you are, the arrow keys c
 - **Messages:** `Alert`, `Spinner` and `Progress` tell screen readers what they are.
 - **Preferences:** components follow reduced motion, higher contrast, forced colors and right-to-left text.
 
+This still picture draws the focus ring on a button, a field and a navigation link, so you can see it without a keyboard.
+
+```tsx preview
+<Row flexWrap>
+  <Button style={{ outline: '2px solid var(--focus-color)', outlineOffset: '2px' }}>Button</Button>
+  <Input aria-label="Field drawn as focused" defaultValue="Input" style={{ width: '10rem', boxShadow: 'inset 0 0 0 1px var(--focus-color), 0 0 0 3px color-mix(in oklab, var(--focus-color) 50%, transparent)' }} />
+  <NavLink wFit style={{ outline: '2px solid var(--focus-color)', outlineOffset: '2px' }}>NavLink</NavLink>
+</Row>
+```
+
 A `Field` also ties its label, help text and error to the control, so a screen reader reads them together.
 
 ```tsx preview
@@ -80,100 +90,15 @@ The two buttons below look the same. The difference is what a screen reader says
 
 ## Keep a visible label on every field
 
-A placeholder disappears as soon as there is a value, and with it the question the field asked. Use `Field` or `Label`, and keep the placeholder for an example at most.
-
-```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Field label="Billing email">
-        <Input type="email" defaultValue="maya@example.com" />
-      </Field>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>The label stays, so the value can be checked later.</Text>
-    </Row>
-  </Col>
-  <Col>
-    <Card>
-      <Input type="email" placeholder="Billing email" defaultValue="maya@example.com" />
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Use the placeholder as the label, which leaves an unexplained address.</Text>
-    </Row>
-  </Col>
-</Grid2>
-```
+Use `Field` or `Label` and keep the placeholder for an example at most, as [Labels, help text and placeholders](/docs/foundations/writing-ui-text#labels-help-text-and-placeholders) shows.
 
 ## Say the status in words
 
-Some people cannot tell red from green, and a screen reader does not announce color. Write the status, and let the color help people scan.
-
-```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Row justifyBetween>
-        <Text>Payments API</Text>
-        <Badge success dot>Running</Badge>
-      </Row>
-      <Row justifyBetween>
-        <Text>Email service</Text>
-        <Badge danger dot>Down</Badge>
-      </Row>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Put the word next to the color.</Text>
-    </Row>
-  </Col>
-  <Col>
-    <Card>
-      <Row justifyBetween>
-        <Text>Payments API</Text>
-        <Badge success dot aria-label="Running" />
-      </Row>
-      <Row justifyBetween>
-        <Text>Email service</Text>
-        <Badge danger dot aria-label="Down" />
-      </Row>
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Show a dot alone, even with a hidden name, because sighted readers only get the color.</Text>
-    </Row>
-  </Col>
-</Grid2>
-```
+Some people cannot tell red from green, and a screen reader does not announce color, so write the status next to it: [Status needs a word or an icon](/docs/foundations/color#status-needs-a-word-or-an-icon).
 
 ## Name the destination in link text
 
-Screen reader users often move from link to link and hear each one out of its sentence. "Read the input guide" still makes sense there. "Click here" does not. See [Writing UI text](/docs/foundations/writing-ui-text).
-
-```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Text>Forms need labels. <Link href="/docs/form-components/input">Read the input guide</Link>.</Text>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Say where the link goes.</Text>
-    </Row>
-  </Col>
-  <Col>
-    <Card>
-      <Text>For the input guide, <Link href="/docs/form-components/input">click here</Link>.</Text>
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Use words that could point anywhere.</Text>
-    </Row>
-  </Col>
-</Grid2>
-```
+Screen reader users often hear a link out of its sentence, so its text says where it goes, never "click here": [Link text names the destination](/docs/foundations/writing-ui-text#link-text-names-the-destination).
 
 ## Checks to run on each screen
 

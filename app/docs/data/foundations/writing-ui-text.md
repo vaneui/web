@@ -254,12 +254,10 @@ Write the unit beside each figure and keep one format across the product. Format
 
 A few built-in English strings reach only screen reader users. Change them when your product uses another language or other words.
 
-| Built-in text | Where it appears | How to change it |
-|---------------|------------------|------------------|
-| "Close" | An icon-only `ModalCloseButton` | Pass your own `aria-label`. A `Modal` written without `ModalHeader`, `ModalBody` or `ModalFooter` adds its own close button, so to rename that one, build the dialog from those parts and add `ModalCloseButton` yourself |
-| "Breadcrumb" | The name of the `Breadcrumb` navigation | Pass your own `aria-label` |
-| "N more" | The "+N" avatar of an `AvatarGroup` | No prop changes it. Leave out `max` and `total`, and add the last `Avatar` yourself, with "+3" as its content and your own `name` |
-| "(opens in new window)" | A `Link` that opens a new tab | Give the `Link` an `aria-label` with its visible text followed by your note, which replaces the built-in one |
+- **"Close"**, on an icon-only `ModalCloseButton`: pass your own `aria-label`. A `Modal` written without `ModalHeader`, `ModalBody` or `ModalFooter` adds its own close button, so to rename that one, build the dialog from those parts and add `ModalCloseButton` yourself.
+- **"Breadcrumb"**, the name of the `Breadcrumb` navigation: pass your own `aria-label`.
+- **"N more"**, on the "+N" avatar of an `AvatarGroup`: no prop changes it. Leave out `max` and `total`, and add the last `Avatar` yourself, with "+3" as its content and your own `name`.
+- **"(opens in new window)"**, on a `Link` that opens a new tab: give the `Link` an `aria-label` with its visible text followed by your note, which replaces the built-in one.
 
 To change how text looks across the app, such as its weight, use [theme defaults](/docs/customization/theme-defaults).
 

@@ -297,39 +297,57 @@ The filled background is your color itself, and the rest of the palette keeps it
 
 ```tsx preview
 <Grid3>
-  <Card style={{ '--seed-accent': '#7c3aed' } as React.CSSProperties}>
-    <Title>Violet</Title>
-    <Label row>
-      <Checkbox defaultChecked />
-      Weekly summary
-    </Label>
-    <Progress value={60} aria-label="Setup with a violet accent" />
+  <Col>
     <Row>
-      <Badge accent>Selected</Badge>
+      <Row rounded noShrink aria-hidden="true" style={{ background: '#7c3aed', width: '1.5rem', height: '1.5rem' }} />
+      <Code>#7c3aed</Code>
     </Row>
-  </Card>
-  <Card style={{ '--seed-accent': '#0f766e' } as React.CSSProperties}>
-    <Title>Teal</Title>
-    <Label row>
-      <Checkbox defaultChecked />
-      Weekly summary
-    </Label>
-    <Progress value={60} aria-label="Setup with a teal accent" />
+    <Card style={{ '--seed-accent': '#7c3aed' } as React.CSSProperties}>
+      <Title>Violet</Title>
+      <Label row>
+        <Checkbox defaultChecked />
+        Weekly summary
+      </Label>
+      <Progress value={60} aria-label="Setup with a violet accent" />
+      <Row>
+        <Badge accent>Selected</Badge>
+      </Row>
+    </Card>
+  </Col>
+  <Col>
     <Row>
-      <Badge accent>Selected</Badge>
+      <Row rounded noShrink aria-hidden="true" style={{ background: '#0f766e', width: '1.5rem', height: '1.5rem' }} />
+      <Code>#0f766e</Code>
     </Row>
-  </Card>
-  <Card style={{ '--seed-accent': '#be185d' } as React.CSSProperties}>
-    <Title>Pink</Title>
-    <Label row>
-      <Checkbox defaultChecked />
-      Weekly summary
-    </Label>
-    <Progress value={60} aria-label="Setup with a pink accent" />
+    <Card style={{ '--seed-accent': '#0f766e' } as React.CSSProperties}>
+      <Title>Teal</Title>
+      <Label row>
+        <Checkbox defaultChecked />
+        Weekly summary
+      </Label>
+      <Progress value={60} aria-label="Setup with a teal accent" />
+      <Row>
+        <Badge accent>Selected</Badge>
+      </Row>
+    </Card>
+  </Col>
+  <Col>
     <Row>
-      <Badge accent>Selected</Badge>
+      <Row rounded noShrink aria-hidden="true" style={{ background: '#be185d', width: '1.5rem', height: '1.5rem' }} />
+      <Code>#be185d</Code>
     </Row>
-  </Card>
+    <Card style={{ '--seed-accent': '#be185d' } as React.CSSProperties}>
+      <Title>Pink</Title>
+      <Label row>
+        <Checkbox defaultChecked />
+        Weekly summary
+      </Label>
+      <Progress value={60} aria-label="Setup with a pink accent" />
+      <Row>
+        <Badge accent>Selected</Badge>
+      </Row>
+    </Card>
+  </Col>
 </Grid3>
 ```
 

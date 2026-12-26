@@ -171,6 +171,8 @@ Keep paragraphs to about 45 to 75 characters a line. On a longer line, the eye s
 
 VaneUI has no prop for a reading width, and a `Container` is much wider than a comfortable line. Set the width on the element that holds the prose. Tables, dashboards and toolbars can use the full width.
 
+On a phone the column is already short, so the picture shows only the narrow paragraph there.
+
 ```tsx preview
 <Col>
   <Text sm style={{ maxWidth: '26rem' }}>Your new invoice is ready to review. Check the seats and storage on it before the payment date, and give yourself time to compare each charge with the matching one from May.</Text>
@@ -178,12 +180,14 @@ VaneUI has no prop for a reading width, and a `Container` is much wider than a c
     <Badge success>Do</Badge>
     <Text sm>Hold a paragraph to about 60 characters a line.</Text>
   </Row>
-  <Divider />
-  <Text sm>Your new invoice is ready to review. Check the seats and storage on it before the payment date, and give yourself time to compare each charge with the matching one from May.</Text>
-  <Row itemsStart>
-    <Badge danger>Don&apos;t</Badge>
-    <Text sm>Let a paragraph run the full width of a wide screen.</Text>
-  </Row>
+  <Col mobileHide>
+    <Divider />
+    <Text sm>Your new invoice is ready to review. Check the seats and storage on it before the payment date, and give yourself time to compare each charge with the matching one from May.</Text>
+    <Row itemsStart>
+      <Badge danger>Don&apos;t</Badge>
+      <Text sm>Let a paragraph run the full width of a wide screen.</Text>
+    </Row>
+  </Col>
 </Col>
 ```
 

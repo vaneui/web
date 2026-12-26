@@ -250,20 +250,66 @@ The [responsive sections guide](/docs/guides/responsive-sections) builds a full 
 
 ## Grids drop columns on smaller screens
 
-`Grid2` to `Grid6` show fewer columns as the screen narrows, so a `Grid3` of cards ends up as one column on a phone. Short figures can stay side by side with `noCollapse`. In a sidebar or other narrow area, `autoFit` picks the column count from the width of the grid itself.
+`Grid2` to `Grid6` show fewer columns as the screen narrows, so a `Grid3` of cards ends up as one column on a phone. The frames below draw the same six tiles in a `Grid3` at three screen widths.
 
 ```tsx preview
-<Grid3 noCollapse divided>
-  <Col itemsCenter paddingY>
-    <Title>18</Title>
+<Row flexWrap itemsStart>
+  <Col sm style={{ width: '13rem' }}>
+    <Text sm fontSemibold>1280px</Text>
+    <Card xs>
+      <Grid3 xs noCollapse>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>1</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>2</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>3</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>4</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>5</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>6</Text></Row>
+      </Grid3>
+    </Card>
+  </Col>
+  <Col sm style={{ width: '9rem' }}>
+    <Text sm fontSemibold>Below 1024px</Text>
+    <Card xs>
+      <Grid2 xs noCollapse>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>1</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>2</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>3</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>4</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>5</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>6</Text></Row>
+      </Grid2>
+    </Card>
+  </Col>
+  <Col sm style={{ width: '7rem' }}>
+    <Text sm fontSemibold>Below 768px</Text>
+    <Card xs>
+      <Col xs>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>1</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>2</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>3</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>4</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>5</Text></Row>
+        <Row xs tertiary filled rounded padding justifyCenter><Text xs>6</Text></Row>
+      </Col>
+    </Card>
+  </Col>
+</Row>
+```
+
+Short figures can stay side by side on every screen with `noCollapse`. In a sidebar or other narrow area, `autoFit` picks the column count from the width of the grid itself.
+
+```tsx preview
+<Grid3 sm noCollapse divided>
+  <Col sm itemsCenter paddingY>
+    <Title sm>18</Title>
     <Text sm secondary>Reports</Text>
   </Col>
-  <Col itemsCenter paddingY>
-    <Title>6</Title>
+  <Col sm itemsCenter paddingY>
+    <Title sm>6</Title>
     <Text sm secondary>Boards</Text>
   </Col>
-  <Col itemsCenter paddingY>
-    <Title>142</Title>
+  <Col sm itemsCenter paddingY>
+    <Title sm>142</Title>
     <Text sm secondary>Notes</Text>
   </Col>
 </Grid3>
