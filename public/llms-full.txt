@@ -262,7 +262,7 @@ VaneUI uses a [three-tier CSS variable system](/docs/customization/css-variables
 Set by component class based on `data-size`:
 ```css
 .vane-button[data-size="md"] {
-  --fs-unit: 8;   /* Font size unit */
+  --fs-unit: 7;   /* Font size unit */
   --py-unit: 2;   /* Padding Y unit */
 }
 ```
@@ -362,7 +362,7 @@ You do not need to write code to design for VaneUI. You need the names of its op
 
 ## Five sizes, eight appearances, three variants, four shapes
 
-VaneUI describes a component with words, and the developer types the same words as [boolean props](/docs/getting-started/core-concepts#boolean-props-api). Each row of the picture below shows one set of choices and the prop name of each option. Buttons start at `sm`, `primary`, `outline` and `squircle`.
+VaneUI describes a component with words, and the developer types the same words as [boolean props](/docs/getting-started/core-concepts#boolean-props-api). Each row of the picture below shows one set of choices and the prop name of each option. Buttons start at `sm`, `primary`, `outline` and `squircle`. `primary` is the neutral ink, not the brand color: blue is `accent`.
 
 ```tsx preview
 <Card>
@@ -405,7 +405,7 @@ A size sets the text, padding, gap and corners together, so one word replaces se
 
 ## Tokens for design tools
 
-The package includes `@vaneui/ui/tokens.json`, in the Design Tokens Community Group (DTCG) format. It holds light and dark colors, the type scale, spacing, corners, control heights, shadows and motion. A tool or script that reads DTCG can turn it into color and text styles.
+The package includes `@vaneui/ui/tokens.json`, in the Design Tokens Community Group (DTCG) format. [CSS variables](/docs/customization/css-variables#design-tokens-file) lists the groups it holds. A tool or script that reads DTCG can turn it into color and text styles.
 
 VaneUI has no design file library and no Figma kit. A team can build one from `tokens.json`, or design in the browser with the tools below. [Design Tokens](/docs/foundations/design-tokens) explains what each value is for, and [All Tokens](/docs/foundations/all-tokens) lists every one.
 
@@ -419,7 +419,7 @@ VaneUI has no design file library and no Figma kit. A team can build one from `t
 
 ## Name components and props in the spec
 
-Write each element as its component and props, such as `<Button sm accent filled>`. "A small blue button" leaves three choices open. Use size and appearance names in place of pixels and hex values, and say what changes on a phone and in dark mode.
+Write each element as its component and props, such as `<Button accent filled>`. "A small blue button" leaves three choices open. Use size and appearance names in place of pixels and hex values, and say what changes on a phone and in dark mode.
 
 A design usually shows the ideal case. Draw what happens with a long name, and what the screen looks like while its data loads.
 
@@ -535,7 +535,7 @@ Components support five sizes, and a size prop scales padding, gap and radius to
 </Stack>
 ```
 
-> Most components default to `md`. The controls and the dense components default to `sm`: Button, IconButton, Input, Textarea, Select, Field, Label, NavLink, MenuItem, MenuLabel, Tooltip, Badge, and Table.
+> Most components default to `md`. The controls and the dense components default to `sm`: Button, IconButton, Input, Textarea, Select, Field, Label, NavLink, MenuItem, MenuLabel, Tooltip, Badge, Table, Breadcrumb, and SegmentedControl.
 
 ### Appearance props
 
@@ -668,9 +668,9 @@ Typography components (`PageTitle`, `SectionTitle`, `Title`) and layout componen
 </Section>
 ```
 
-- `PageTitle` scales: e.g., 24 units on desktop, 21 on tablet, 18 on mobile
-- `SectionTitle` scales: e.g., 18 units on desktop, 16 on tablet, 14 on mobile
-- `Title` scales: e.g., 12 units on desktop, 11 on tablet, 10 on mobile
+- `PageTitle` at `md` is 30px on desktop, 28px on tablet, 24px on mobile
+- `SectionTitle` at `md` is 20px on desktop and tablet, 18px on mobile
+- `Title` at `md` is 18px on desktop and tablet, 16px on mobile
 - `Section` padding/gap scales automatically across breakpoints
 
 ### Typography color inheritance
@@ -1585,7 +1585,7 @@ Most of a screen stays gray, and a status color always comes with a word or an i
 
 Cards and buttons sit flat in the page, while menus, popups and dialogs sit above it and bring their own shadow. [Elevation](/docs/foundations/elevation) shows the layers, also in dark mode.
 
-This picture stays light in both themes, because a shadow barely shows in dark mode. Open the menu to see it float over the flat cards.
+This picture stays light in both schemes, because a shadow barely shows in dark mode. Open the menu to see it float over the flat cards.
 
 ```tsx preview
 <Section sm primary rounded itemsStretch data-theme="light">
@@ -1713,7 +1713,7 @@ The [Design Tokens](/docs/foundations/design-tokens#color) page lists each of th
 
 Choose by what the thing is, not by which color looks nice beside it. A delete button is `danger` because it destroys something. A list of team names stays gray because a team is neither good nor bad.
 
-Status colors (`success`, `danger`, `warning` and `info`) are for things that have a status. A highlight made with `Mark` is the one exception: it is yellow by convention. Charts follow the same rule: see [status colors in charts](/docs/foundations/chart-colors#status-colors-carry-a-meaning).
+Status colors (`success`, `danger`, `warning` and `info`) are for things that have a status. A highlight made with `Mark` is the one exception: it is amber by convention. Charts follow the same rule: see [status colors in charts](/docs/foundations/chart-colors#status-colors-carry-a-meaning).
 
 ```tsx preview
 <Grid2>
@@ -1750,7 +1750,7 @@ Status colors (`success`, `danger`, `warning` and `info`) are for things that ha
 
 ## Outline, filled and ghost set how loud a color is
 
-Each appearance comes in three strengths. `outline` is the usual choice, and most components need no prop for it. `filled` is a solid block of color that pulls the eye first. `ghost` has no border or background, only a tint under the pointer, which suits toolbars and actions repeated on every row.
+Each appearance comes in three variants. `outline` is the usual choice, and most components need no prop for it. `filled` is a solid block of color that pulls the eye first. `ghost` has no border or background, only a tint under the pointer, which suits toolbars and actions repeated on every row.
 
 ```tsx preview
 <Row flexWrap>
@@ -2091,7 +2091,7 @@ The chart palette is eight CSS variables, `--chart-1` to `--chart-8`, declared o
 | `--color-chart-7` | #7f22fe | #8e51ff | Series 7, for your own elements |
 | `--color-chart-8` | #e7000b | #fb2c36 | Series 8, for your own elements |
 
-A chart reads these colors by itself. A series can name another one with `color`: an appearance such as `"danger"`, a slot from 1 to 8 or any CSS color.
+The table lists these colors under their `--color-chart-*` names, the copies [for your own elements](#the-same-colors-for-your-own-elements); setting one of those recolors no chart. A chart reads these colors by itself. A series can name another one with `color`: an appearance such as `"danger"`, a slot from 1 to 8 or any CSS color.
 
 ## One series takes one color
 
@@ -2526,7 +2526,7 @@ On an app screen, leave the three headings at their default size. `lg` and `xl` 
 
 ## Panel scale inside cards, dialogs and popups
 
-A panel has less room than a page, so its text is set smaller for you. In a `Card`, `Modal`, `Popup` or open `Accordion` item, `Text` with no size prop is 14px instead of 16px, and a `Title` 18px on every screen width. A `Tooltip` has its own sizes.
+A panel has less room than a page, so its body text is set smaller for you. In a `Card`, `Modal`, `Popup` or open `Accordion` item, `Text` with no size prop is 14px instead of 16px. A `Title` there keeps 18px at every screen width, so on a phone, where a page `Title` is 16px, it is larger than one on the page. A `Tooltip` has its own sizes.
 
 ```tsx preview
 <Grid2>
@@ -2972,7 +2972,7 @@ A pill is for controls and labels, not for surfaces, so it is shown on a button 
   <Col itemsCenter>
     <Card noPadding itemsCenter justifyCenter style={{ width: '100%', maxWidth: '10rem', height: '6rem' }}>
       <Text fontSemibold>squircle</Text>
-      <Text xs secondary textCenter>12px radius × 2.4</Text>
+      <Text xs secondary textCenter>28.8px squircle</Text>
     </Card>
     <Row flexWrap justifyCenter>
       <Button>Save</Button>
@@ -2990,7 +2990,9 @@ A pill is for controls and labels, not for surfaces, so it is shown on a button 
     </Row>
   </Col>
   <Col itemsCenter>
-    <Button lg pill fontSemibold style={{ width: '100%', maxWidth: '10rem', height: '6rem' }}>pill</Button>
+    <Row justifyCenter style={{ width: '100%', height: '6rem' }}>
+      <Button lg pill fontSemibold style={{ width: '100%', maxWidth: '10rem' }}>pill</Button>
+    </Row>
     <Row flexWrap justifyCenter>
       <Button pill>Save</Button>
       <Badge>New</Badge>
@@ -3156,7 +3158,7 @@ VaneUI handles this for you where it builds the nesting itself: segments in a `S
 
 ## Let the size set the radius
 
-Corners grow with the size prop, so a large button and a small one look equally round. A `Card`'s base radius is 8px at `xs`, 12px at `md` and 16px at `xl`. A radius you fix by hand breaks that balance, so change the size and let the corner follow.
+Corners grow with the size prop, so a large button and a small one look equally round. A `Card`'s base radius is 10px at `sm`, 12px at `md` and 14px at `lg`. A radius you fix by hand breaks that balance, so change the size and let the corner follow.
 
 ```tsx preview
 <Col>
@@ -3183,7 +3185,11 @@ Corners grow with the size prop, so a large button and a small one look equally 
 
 ## Sharpen or soften the whole library at once
 
-You can make every component sharper or rounder with one setting, without adding a prop anywhere. Use it when your brand calls for crisper or friendlier corners. Pills stay pills, and sharp boxes stay square.
+You can make corners sharper or rounder with one CSS variable, `--br-scale` (1 by default), without adding a prop anywhere. Use it when your brand calls for crisper or friendlier corners. Below 1 it sharpens every component. Above 1 only surfaces such as cards and dialogs get rounder, because a squircle control is already as round as it gets. Pills stay pills, and sharp boxes stay square.
+
+```css
+:root { --br-scale: 0.5; }
+```
 
 ```tsx preview
 <Grid3>
@@ -3405,7 +3411,7 @@ Elevation shows what sits above what. VaneUI keeps the page flat and saves shado
 
 Each layer adds one signal to the one below it. The page uses space and lines. A card adds a border and its own surface. A menu or popup adds a shadow. A dialog also dims everything behind it.
 
-The shadow pictures on this page stay light in both themes, because a shadow barely shows in dark mode.
+The shadow pictures on this page stay light in both schemes, because a shadow barely shows in dark mode.
 
 ```tsx preview
 <Section sm primary rounded noPadding relative overflowHidden itemsStretch data-theme="light">
@@ -3777,7 +3783,7 @@ The same goes for results. A saved form needs a message such as "Changes saved",
 
 ## Give your own animation the same timing
 
-A toast or a custom panel feels like part of the product when it moves like the components around it. Start from the library's duration and easing tokens instead of picking new numbers. Animate fading and moving rather than width or height, which can stutter on a phone. Avoid loops, except as a loading cue that stops under reduced motion.
+A toast or a custom panel feels like part of the product when it moves like the components around it. Start from the library's duration and easing tokens instead of picking new numbers: `--transition-duration` and `--transition-timing`, which the components use, and `--transition-duration-fast`, `--transition-duration-slow`, `--transition-timing-enter` and `--transition-timing-exit` for your own. Animate fading and moving rather than width or height, which can stutter on a phone. Avoid loops, except as a loading cue that stops under reduced motion.
 
 ## Effects that follow the scroll
 
@@ -4432,7 +4438,7 @@ The outline `primary` `Input`, `Textarea` and `Select` paint `--color-bg-form`, 
 
 ### Link, field and toggle tokens
 
-Links, fields, toggles, dividers and the raised background of dark mode have tokens of their own, outside the eight appearances.
+Links, fields, toggles, dividers and the raised surface of dark mode have tokens of their own, outside the eight appearances.
 
 | Token | Light | Dark | Used by |
 | --- | --- | --- | --- |
@@ -4564,18 +4570,19 @@ Check your own pairings with the [contrast checker](/tools/contrast-checker). Th
 - For both schemes, declare a `light-dark()` pair as described in [Dark mode](/docs/customization/dark-mode#changing-a-color-in-both-schemes).
 - For defaults per component, such as filled Buttons everywhere, use [ThemeProvider defaults](/docs/customization/theme-defaults).
 - To start from one brand color, the [Theme Generator](/tools/theme-generator) builds a light and dark palette from it and exports the tokens, and the [OKLCH Converter](/tools/oklch-converter) turns a hex value into the OKLCH the tokens use.
-- For design tools and token pipelines, `@vaneui/ui/tokens.json` holds the colors of both schemes in the Design Tokens (DTCG) format (see [CSS variables](/docs/customization/css-variables#design-tokens-file)).
+- For design tools and token pipelines, `@vaneui/ui/tokens.json` holds the tokens in the Design Tokens (DTCG) format (see [the groups it holds](/docs/customization/css-variables#design-tokens-file)).
 
 ## Typography
 
 ### Font stacks
 
-Three CSS variables hold the font families. Changing one changes every component that reads it.
+Four CSS variables hold the font families. Changing one changes every component that reads it.
 
 | Token | Default | Used by |
 |-------|---------|---------|
 | `--font-sans` | The system sans stack from the Tailwind theme | `Text`, `Link`, `Button`, `Input`, `Avatar` |
 | `--font-heading` | `var(--font-sans)` | `Title`, `SectionTitle`, `PageTitle` |
+| `--font-serif` | The system serif stack from the Tailwind theme | `fontSerif` |
 | `--font-mono` | The system monospace stack from the Tailwind theme | `Code`, `fontMono` |
 
 ### How a size becomes pixels
@@ -4613,7 +4620,7 @@ Font size and line height in px (`size/line height`). Tablet is below 1024px and
 
 ### Control text and height
 
-[Control heights](#control-heights) shows the height and text size of each control size. These cover `Button`, `IconButton`, `Input`, `Textarea` and `Select`. A `Textarea` is taller than that height, because it starts at three lines.
+[Control heights](#control-heights) shows the height and text size of each control size. These cover `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `NavLink`, `MenuItem` and `Avatar`. A `Textarea` is taller than that height, because it starts at three lines.
 
 ### Panel scale
 
@@ -4773,7 +4780,7 @@ The height of a Button, IconButton, field, NavLink, MenuItem and Avatar at each 
 | `lg` | 40px | 14px |
 | `xl` | 48px | 16px |
 
-These heights cover `Button`, `IconButton`, `Input`, `Select`, `NavLink`, `MenuItem` and `Avatar`. WCAG 2.2 success criterion 2.5.8 sets a minimum target of 24 by 24px.
+These heights cover `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `NavLink`, `MenuItem` and `Avatar`. A `Textarea` is taller, because it starts at three lines. WCAG 2.2 success criterion 2.5.8 sets a minimum target of 24 by 24px.
 
 ### Breakpoints
 
@@ -4923,10 +4930,12 @@ The code behind [Elevation](/docs/foundations/elevation): layers, surface and sh
 
 | Layer | Components | Props |
 |-------|------------|-------|
-| In the flow | `Card`, `Section`, `Row`, `Col`, `Table` | `border`, `noShadow` |
-| Sticky | A `Row` or `Section` header | `sticky`, `scrollShadow` |
-| Floating | `Popup`, Menu dropdown, `Tooltip`, open `Select` list | `shadow` (on by default), `shadowXs` to `shadowXl` |
-| Modal | `Modal` over an `Overlay` scrim | `backdropBlur` on `Overlay` |
+| Page | `Section`, `Row`, `Col` | `primary`, `borderB` |
+| Card | `Card`, `Table` | `border`, `noShadow` |
+| Menu or popup | `Popup`, Menu dropdown, `Tooltip`, open `Select` list | `shadow` (on by default), `shadowXs` to `shadowXl` |
+| Dialog | `Modal` over an `Overlay` scrim | `backdropBlur` on `Overlay` |
+
+A sticky header (a `Row` or `Section` with `sticky` and `scrollShadow`) stays in the page layer and gains a shadow as content scrolls under it.
 
 A `Tooltip` is filled with ink instead of a raised surface. The selected segment of an outline or filled `SegmentedControl` and the thumb of a filled `Switch` (the default) carry a small shadow of their own.
 
@@ -4949,7 +4958,7 @@ A `Tooltip` is filled with ink instead of a raised surface. The selected segment
 
 The `--shadow-ui-*` steps (controls) and `--shadow-layout-*` steps (surfaces) are drawn in the next section.
 
-The strength of a shadow follows the component's size, not its layer: `<Card lg shadow>` casts a deeper shadow than an `md` `Modal`. `shadowXs` to `shadowXl` fix the step at any size.
+A floating layer casts the shadow of its layer at every size: a `Popup`, Menu dropdown, `Tooltip` or open `Select` list casts `--shadow-overlay`, and a `Modal` casts `--shadow-dialog`. A Card's shadow follows its size. `shadowXs` to `shadowXl` fix the step.
 
 ### Elevation tokens for your own elements
 
@@ -5071,7 +5080,7 @@ The other four tokens are for your own animation, and no component reads them. B
 
 ### What transitions by default
 
-The `transition` prop eases colors, borders, shadows and transforms. The focus outline appears at once. `noTransition` turns it off.
+The `transition` prop eases colors, borders, shadows and transforms. That includes the focus ring's color, which fades in over 200ms (at once with reduced motion). `noTransition` turns it off.
 
 `transition` is on by default for `Button`, `IconButton`, `Badge`, `Chip`, `Code`, `Kbd`, `Mark`, `Input`, `Textarea`, `Select`, `NavLink`, `MenuItem`, `SegmentedControlItem`, `Switch` (input and thumb), `Progress` (track and fill), `BreadcrumbItem` and the Accordion summary. `Icon` defaults to `noTransition`. `Card`, `Row` and `Col` have no transition by default.
 
@@ -5121,6 +5130,8 @@ Under `prefers-reduced-motion: reduce` the library removes the motion. It does n
 Scroll effects are in the table above.
 
 ### Timing and code for your own animation
+
+The table and the timing advice below are for your own animation. The built-in motion uses one 200ms duration and one ease-out curve, for entering and leaving alike.
 
 | Change | Duration |
 |--------|----------|
@@ -5567,7 +5578,7 @@ Use Button for an action the reader starts. A Button with `href` suits a call to
 
 ## Sizes
 
-Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. The heights are 24, 32, 36, 40 and 48px from `xs` to `xl`, shared with Input, Select and the SegmentedControl track, and the text is 14px up to `lg` and 16px at `xl`.
+Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. The heights are 24, 32, 36, 40 and 48px from `xs` to `xl`, shared with Input, Select and the SegmentedControl track, and the text is 12px at `xs`, 14px from `sm` to `lg` and 16px at `xl`.
 
 ```tsx demo
 <Row flexWrap>
@@ -6669,7 +6680,7 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible
 
 # Chip
 
-> Compact token for tags, attributes, or other discrete entities inline with text. Defaults to secondary appearance, outline variant, and rounded shape.
+> Compact token for tags, attributes, or other discrete entities inline with text. Defaults to secondary appearance, outline variant, and squircle shape.
 
 Source: https://vaneui.com/docs/basic-components/chip
 
@@ -7155,17 +7166,17 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible
 
 # Kbd
 
-> Displays keyboard keys and shortcuts with monospace font, border, and a raised 3D effect. Ideal for documenting keyboard shortcuts.
+> A flat gray key in the UI font for keyboard keys and shortcuts. The border prop adds an edge, and fontMono the monospace font.
 
 Source: https://vaneui.com/docs/basic-components/kbd
 
 Import: `import { Kbd, Col, PageTitle, Row, SectionTitle, Text, Title } from "@vaneui/ui"`
 
-Kbd shows a key the reader presses, on its own or as part of a shortcut. It renders the native `<kbd>` element, with a font one step smaller than Code at the same size. It is a flat gray key with no border.
+Kbd shows a key the reader presses, on its own or as part of a shortcut. It renders the native `<kbd>` element, with a font slightly smaller than Code at the same size. It is a flat gray key with no border.
 
 ## Basic usage
 
-Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. In 14px UI text it is about an 18px key with 12px text. `border` adds an edge and `fontMono` the monospace font.
+Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. In 14px UI text it is about a 20px key with 12px text. `border` adds an edge and `fontMono` the monospace font.
 
 ```tsx demo
 <Row flexWrap>
@@ -7354,7 +7365,7 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible
 
 # Mark
 
-> Highlights text with a background color for emphasis. Defaults to warning (yellow) appearance for a natural highlighter effect.
+> Highlights text with a background color for emphasis. Defaults to warning (amber) appearance for a natural highlighter effect.
 
 Source: https://vaneui.com/docs/basic-components/mark
 
@@ -7364,7 +7375,7 @@ Mark picks out a search match or a changed value in running text. It renders the
 
 ## Basic usage
 
-Highlight text with the `Mark` component. Defaults to `warning` (yellow) appearance for a natural highlighter effect.
+Highlight text with the `Mark` component. Defaults to `warning` (amber) appearance for a natural highlighter effect.
 
 ```tsx demo
 <Row flexWrap>
@@ -7950,7 +7961,7 @@ The size prop sets the text, radius, padding, gap and icon together. Alert text 
 
 A `Text` that carries the message, on its own or in a `Col`, `Stack` or `Row` of the message (at any depth: a `Col` of title and description above a `Row` of buttons counts), follows the Alert's size too: an unsized `Text` takes the Alert's text size, and `<Text sm>` sits one step below it (12px at `md`, too small for a description). Give the title and the description the same size and set the title apart with `fontSemibold`, as in the examples above. This needs `@vaneui/ui` 1.7.2 or later. Before it, such a `Text` stayed at 16px at every Alert size. From `@vaneui/ui` 1.13.0 the wrappers count at any depth; before it only a `Text` one wrapper deep took the Alert's size, title color and secondary description. Browsers without `@scope` (Firefox before 146) keep the one-wrapper rule.
 
-| Size | Text | Radius | Padding | Gap | Icon |
+| Size | Text | Radius (at `rounded`) | Padding | Gap | Icon |
 |------|------|--------|---------|-----|------|
 | `xs` | 12px | 6px | 8px | 6px | 14px |
 | `sm` | 14px | 7px | 12px | 6px | 16px |
@@ -8679,9 +8690,9 @@ Each BreadcrumbItem with `href` renders a link. An item without `href` renders t
 
 ```tsx demo
 <Breadcrumb>
-  <BreadcrumbItem href="#home">Home</BreadcrumbItem>
-  <BreadcrumbItem href="#docs">Docs</BreadcrumbItem>
-  <BreadcrumbItem href="#components">Components</BreadcrumbItem>
+  <BreadcrumbItem href="#basic-usage">Home</BreadcrumbItem>
+  <BreadcrumbItem href="#basic-usage">Docs</BreadcrumbItem>
+  <BreadcrumbItem href="#basic-usage">Components</BreadcrumbItem>
   <BreadcrumbItem>Breadcrumb</BreadcrumbItem>
 </Breadcrumb>
 ```
@@ -8703,13 +8714,13 @@ When the current page is not the last item, for example in a trail that ends wit
 ```tsx demo
 <Col>
   <Breadcrumb>
-    <BreadcrumbItem href="#settings">Settings</BreadcrumbItem>
-    <BreadcrumbItem href="#billing" current>Billing</BreadcrumbItem>
-    <BreadcrumbItem href="#invoices">Invoices</BreadcrumbItem>
+    <BreadcrumbItem href="#marking-the-current-page">Settings</BreadcrumbItem>
+    <BreadcrumbItem href="#marking-the-current-page" current>Billing</BreadcrumbItem>
+    <BreadcrumbItem href="#marking-the-current-page">Invoices</BreadcrumbItem>
   </Breadcrumb>
   <Breadcrumb>
-    <BreadcrumbItem href="#settings">Settings</BreadcrumbItem>
-    <BreadcrumbItem href="#billing" current={false}>Billing</BreadcrumbItem>
+    <BreadcrumbItem href="#marking-the-current-page">Settings</BreadcrumbItem>
+    <BreadcrumbItem href="#marking-the-current-page" current={false}>Billing</BreadcrumbItem>
   </Breadcrumb>
 </Col>
 ```
@@ -8721,13 +8732,13 @@ When the current page is not the last item, for example in a trail that ends wit
 ```tsx demo
 <Col>
   <Breadcrumb separator="/">
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
-    <BreadcrumbItem href="#projects">Projects</BreadcrumbItem>
+    <BreadcrumbItem href="#separators">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#separators">Projects</BreadcrumbItem>
     <BreadcrumbItem>vaneui</BreadcrumbItem>
   </Breadcrumb>
   <Breadcrumb separator="·">
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
-    <BreadcrumbItem href="#blog">Blog</BreadcrumbItem>
+    <BreadcrumbItem href="#separators">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#separators">Blog</BreadcrumbItem>
     <BreadcrumbItem>Release notes</BreadcrumbItem>
   </Breadcrumb>
 </Col>
@@ -8740,23 +8751,23 @@ The size prop on Breadcrumb sets the text, the separator and the gap between ite
 ```tsx demo
 <Col>
   <Breadcrumb xs>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#sizes">Home</BreadcrumbItem>
     <BreadcrumbItem>xs</BreadcrumbItem>
   </Breadcrumb>
   <Breadcrumb>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#sizes">Home</BreadcrumbItem>
     <BreadcrumbItem>sm</BreadcrumbItem>
   </Breadcrumb>
   <Breadcrumb md>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#sizes">Home</BreadcrumbItem>
     <BreadcrumbItem>md</BreadcrumbItem>
   </Breadcrumb>
   <Breadcrumb lg>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#sizes">Home</BreadcrumbItem>
     <BreadcrumbItem>lg</BreadcrumbItem>
   </Breadcrumb>
   <Breadcrumb xl>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#sizes">Home</BreadcrumbItem>
     <BreadcrumbItem>xl</BreadcrumbItem>
   </Breadcrumb>
 </Col>
@@ -8769,15 +8780,15 @@ An appearance on Breadcrumb colors the links. The current page keeps the strong 
 ```tsx demo
 <Col>
   <Breadcrumb primary>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#appearances">Home</BreadcrumbItem>
     <BreadcrumbItem>Primary</BreadcrumbItem>
   </Breadcrumb>
   <Breadcrumb accent>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#appearances">Home</BreadcrumbItem>
     <BreadcrumbItem>Accent</BreadcrumbItem>
   </Breadcrumb>
   <Breadcrumb info>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#appearances">Home</BreadcrumbItem>
     <BreadcrumbItem>Info</BreadcrumbItem>
   </Breadcrumb>
 </Col>
@@ -8790,9 +8801,9 @@ The list wraps between items first, and the separator stays with the item that f
 ```tsx demo
 <Card className="max-w-xs">
   <Breadcrumb>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
-    <BreadcrumbItem href="#docs">Documentation</BreadcrumbItem>
-    <BreadcrumbItem href="#components">Form components</BreadcrumbItem>
+    <BreadcrumbItem href="#long-trails-on-narrow-screens">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#long-trails-on-narrow-screens">Documentation</BreadcrumbItem>
+    <BreadcrumbItem href="#long-trails-on-narrow-screens">Form components</BreadcrumbItem>
     <BreadcrumbItem>Configuring field sections for prefixes and units</BreadcrumbItem>
   </Breadcrumb>
 </Card>
@@ -8805,8 +8816,8 @@ Put the Breadcrumb above the page title, so the trail reads first and the title 
 ```tsx demo
 <Col>
   <Breadcrumb>
-    <BreadcrumbItem href="#projects">Projects</BreadcrumbItem>
-    <BreadcrumbItem href="#website">Website</BreadcrumbItem>
+    <BreadcrumbItem href="#a-page-header-with-a-breadcrumb">Projects</BreadcrumbItem>
+    <BreadcrumbItem href="#a-page-header-with-a-breadcrumb">Website</BreadcrumbItem>
     <BreadcrumbItem>Settings</BreadcrumbItem>
   </Breadcrumb>
   <PageTitle>Settings</PageTitle>
@@ -8833,8 +8844,8 @@ import Link from "next/link";
 
 ```tsx demo
 <Breadcrumb>
-  <BreadcrumbItem href="#settings">Settings</BreadcrumbItem>
-  <BreadcrumbItem href="#billing">Billing</BreadcrumbItem>
+  <BreadcrumbItem href="#breadcrumb-do-and-don-t">Settings</BreadcrumbItem>
+  <BreadcrumbItem href="#breadcrumb-do-and-don-t">Billing</BreadcrumbItem>
   <BreadcrumbItem>Invoices</BreadcrumbItem>
 </Breadcrumb>
 ```
@@ -8873,7 +8884,7 @@ Breadcrumb has four theme nodes: `breadcrumb.main` (the `<nav>`), `breadcrumb.li
   breadcrumb: { main: { md: true }, item: { fontMedium: true } },
 }}>
   <Breadcrumb>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#customizing">Home</BreadcrumbItem>
     <BreadcrumbItem>Customized</BreadcrumbItem>
   </Breadcrumb>
 </ThemeProvider>
@@ -9059,9 +9070,9 @@ The prop works the same on any container, so a table or a sidebar keeps its rows
 ```tsx demo
 <Row tabletStack itemsStart>
   <Col skeleton noGap className="w-56 max-w-full">
-    <NavLink href="#home" active>Dashboard</NavLink>
-    <NavLink href="#projects">Projects</NavLink>
-    <NavLink href="#settings">Settings</NavLink>
+    <NavLink href="#lists-tables-and-navigation" active>Dashboard</NavLink>
+    <NavLink href="#lists-tables-and-navigation">Projects</NavLink>
+    <NavLink href="#lists-tables-and-navigation">Settings</NavLink>
   </Col>
   <Table skeleton>
     <Thead><Tr><Th>Name</Th><Th>Role</Th></Tr></Thead>
@@ -9679,7 +9690,7 @@ Inputs are `outline` by default. Use `filled` for solid backgrounds.
 </Grid3>
 ```
 
-A filled field's placeholder is lighter than a value (from `@vaneui/ui` 1.13.0). On the primary and secondary fills it is the text color mixed 35% and 15% toward the fill, which reaches 4.5:1. A status or tertiary fill has text of 4.51 to 5.24:1, so its placeholder is the text color mixed 20% toward the fill, about 3.5 to 4:1; the dark danger fill is the exception, with text at 6.42:1 and a placeholder at 4.70:1. A seeded fill (a `--seed-*` color) is the seed with white or black text and the same 20% placeholder, so its ratio follows the seed (`#7c3aed`: text 5.69:1, placeholder 4.28:1). From `@vaneui/ui` 1.15.1, an outline or ghost field of an appearance other than `primary` shows its placeholder in a tone of its own text color, and a read-only field's placeholder reaches 4.5:1 on the read-only gray. The label tells the user what the field asks for. Prefer `outline` fields where an empty field should look empty.
+A filled field's placeholder is lighter than a value (from `@vaneui/ui` 1.13.0). On the primary and secondary fills it is the text color mixed 35% and 15% toward the fill, which reaches 4.5:1. A status or tertiary fill other than `warning` has text of 4.5 to 5.24:1, so its placeholder is the text color mixed 20% toward the fill, about 3.5 to 4:1. The light amber `warning` fill takes dark text, which has more contrast. A seeded fill (a `--seed-*` color) is the seed with white or black text and the same 20% placeholder, so its ratio follows the seed (`#7c3aed`: text 5.69:1, placeholder 4.28:1). From `@vaneui/ui` 1.15.1, an outline or ghost field of an appearance other than `primary` shows its placeholder in a tone of its own text color, and a read-only field's placeholder reaches 4.5:1 on the read-only gray. The label tells the user what the field asks for. Prefer `outline` fields where an empty field should look empty.
 
 ## Shapes
 
@@ -9932,7 +9943,7 @@ Checkbox is for a yes or no answer that is sent with a form, such as accepting t
 
 ## Sizes
 
-Checkboxes in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. A `Checkbox` nested inside a `Label` inherits the Label's size automatically. Set it once on the Label and both scale together.
+Checkboxes in different sizes: `xs`, `sm`, `md`, `lg`, `xl`. A Checkbox is `md` on its own and `sm` inside a `Label` with no size prop, because a `Checkbox` nested inside a `Label` inherits the Label's size automatically. Set it once on the Label and both scale together.
 
 ```tsx demo
 <Row flexWrap>
@@ -9942,7 +9953,7 @@ Checkboxes in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. A `Checkb
   </Label>
   <Label row itemsCenter htmlFor="size-sm">
     <Checkbox id="size-sm" defaultChecked/>
-    Size: sm (default)
+    Size: sm (Label default)
   </Label>
   <Label row itemsCenter md htmlFor="size-md">
     <Checkbox id="size-md" defaultChecked/>
@@ -10651,7 +10662,7 @@ function DateInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
 
 ## Radio groups
 
-A `radiogroup` is not a labelable element, so Field labels it by reference with `aria-labelledby` instead of `htmlFor`, and leaves the individual radios alone.
+An element with `role="radiogroup"` is not a labelable element, so Field labels it by reference with `aria-labelledby` instead of `htmlFor`, and leaves the individual radios alone.
 
 ```tsx demo
 <Field label="Billing period" description="Change it any time.">
@@ -11873,7 +11884,7 @@ A Switch inside a Label inherits the Label's size, so set it once.
 
 ## Appearances
 
-The appearance colours the track when the switch is on, and the focus ring. A Switch is blue (`accent`) by default. A filled Switch that is off is a gray track with a white knob, and the default `md` track is 32x18px.
+The appearance colours the track when the switch is on, and the focus ring. A Switch is blue (`accent`) by default. A filled Switch that is off is a gray track with a white knob, and the track is 32x18px on its own (`md`) and about 28x16px inside a `Label` (`sm`).
 
 ```tsx demo
 <Row flexWrap>
@@ -12209,15 +12220,21 @@ Control how long unbreakable strings behave when they would overflow the contain
 
 ```tsx demo
 <Col>
-  <Text breakNormal className="w-48 border border-gray-300 p-2">
-    breakNormal: https://vaneui.com/docs/typography-components/text overflows.
-  </Text>
-  <Text breakWords className="w-48 border border-gray-300 p-2">
-    breakWords: https://vaneui.com/docs/typography-components/text wraps.
-  </Text>
-  <Text breakAll className="w-48 border border-gray-300 p-2">
-    breakAll: https://vaneui.com/docs/typography-components/text wraps.
-  </Text>
+  <Card sm className="w-48">
+    <Text breakNormal>
+      breakNormal: https://vaneui.com/docs/typography-components/text overflows.
+    </Text>
+  </Card>
+  <Card sm className="w-48">
+    <Text breakWords>
+      breakWords: https://vaneui.com/docs/typography-components/text wraps.
+    </Text>
+  </Card>
+  <Card sm className="w-48">
+    <Text breakAll>
+      breakAll: https://vaneui.com/docs/typography-components/text wraps.
+    </Text>
+  </Card>
 </Col>
 ```
 
@@ -12490,11 +12507,11 @@ Use the `italic` prop for italic emphasis.
 
 ## Text alignment
 
-PageTitle is left-aligned by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
+PageTitle starts at the reading start (`textStart`) by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
 
 ```tsx demo
 <Card>
-  <PageTitle wFull>Left aligned (default)</PageTitle>
+  <PageTitle wFull>Start aligned (default)</PageTitle>
   <PageTitle wFull textCenter>Center aligned</PageTitle>
   <PageTitle wFull textRight>Right aligned</PageTitle>
 </Card>
@@ -12640,7 +12657,7 @@ SectionTitle opens each major part of a page, such as features, pricing or FAQ. 
 
 ## Basic usage
 
-SectionTitle renders an `<h2>` heading for major section headings. It defaults to `fontSemibold` weight, `fontHeading` font family, `inheritAppearance` appearance, and left-aligned text.
+SectionTitle renders an `<h2>` heading for major section headings. It defaults to `fontSemibold` weight, `fontHeading` font family, `inheritAppearance` appearance, and `textStart` (text starts at the reading start).
 
 ```tsx demo
 <SectionTitle>Getting started</SectionTitle>
@@ -12757,11 +12774,11 @@ Use the `uppercase` prop to render the title in all caps. Capitals are slower to
 
 ## Text alignment
 
-SectionTitle is left-aligned by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
+SectionTitle starts at the reading start (`textStart`) by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
 
 ```tsx demo
 <Col>
-  <SectionTitle wFull>Left aligned (default)</SectionTitle>
+  <SectionTitle wFull>Start aligned (default)</SectionTitle>
   <SectionTitle wFull textCenter>Center aligned</SectionTitle>
   <SectionTitle wFull textRight>Right aligned</SectionTitle>
 </Col>
@@ -12893,7 +12910,7 @@ Layout and utility props (Cursor, Display, Height, Hide, Items, Justify, Overflo
 
 # Title
 
-> React Title component for Tailwind CSS v4: an h3 heading for cards, dialogs and subsections, one level below SectionTitle, with size, color and weight props.
+> An h3 heading for cards, dialogs and subsections, one level below SectionTitle, with size, color and weight props.
 
 Source: https://vaneui.com/docs/typography-components/title
 
@@ -12903,7 +12920,7 @@ Title is the third level of the heading set, used for card headings, dialog titl
 
 ## Basic usage
 
-Title renders an `<h3>` heading for subsection headings. It defaults to `fontSemibold` weight, `fontHeading` font family, and left-aligned text.
+Title renders an `<h3>` heading for subsection headings. It defaults to `fontSemibold` weight, `fontHeading` font family, and `textStart` (text starts at the reading start).
 
 ```tsx demo
 <Title>Subsection heading</Title>
@@ -13020,11 +13037,11 @@ Use the `uppercase` prop to render the title in all caps. Capitals are slower to
 
 ## Text alignment
 
-Title is left-aligned by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
+Title starts at the reading start (`textStart`) by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
 
 ```tsx demo
 <Card>
-  <Title wFull>Left aligned (default)</Title>
+  <Title wFull>Start aligned (default)</Title>
   <Title wFull textCenter>Center aligned</Title>
   <Title wFull textRight>Right aligned</Title>
 </Card>
@@ -13849,7 +13866,7 @@ Layout and utility props (Display, Height, Hide, Items, Justify, Overflow, Posit
 
 # Blockquote
 
-> Displays quoted content with a left border accent. Inherits appearance from the parent by default, so it blends into themed containers.
+> Displays quoted content with an accent border on the start side. Inherits appearance from the parent by default, so it blends into themed containers.
 
 Source: https://vaneui.com/docs/typography-components/blockquote
 
@@ -14595,7 +14612,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 
 # Row
 
-> A fundamental layout component that arranges its children in a horizontal line. It is built on the flexbox model and is used to create columns.
+> A flex row that places its children side by side, centered vertically with a gap, for toolbars, button groups and side-by-side columns.
 
 Source: https://vaneui.com/docs/layout-components/row
 
@@ -14910,9 +14927,9 @@ A flex item does not shrink below its content's width, so a `Col` holding a long
 
 ```tsx demo
 <Row as="nav" aria-label="Sections" glide flexWrap>
-  <NavLink href="#glide" active wFit>Overview</NavLink>
-  <NavLink href="#glide" wFit>Reviews</NavLink>
-  <NavLink href="#glide" wFit>Shipping</NavLink>
+  <NavLink href="#sliding-pill-with-glide" active wFit>Overview</NavLink>
+  <NavLink href="#sliding-pill-with-glide" wFit>Reviews</NavLink>
+  <NavLink href="#sliding-pill-with-glide" wFit>Shipping</NavLink>
 </Row>
 ```
 
@@ -15045,7 +15062,7 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible
 
 # Col
 
-> React Col component for Tailwind CSS v4: a vertical flex column with a gap and no padding, for content inside a Row, Card or Section. See when to use Stack.
+> A vertical flex column with a gap and no padding, for content inside a Row, Card or Section. See when to use Stack.
 
 Source: https://vaneui.com/docs/layout-components/col
 
@@ -15298,11 +15315,11 @@ Col is a natural container for a vertical stack of `NavLink`s in a sidebar. Give
 
 ```tsx demo
 <Col as="nav" aria-label="Workspace" noGap border padding className="w-56 max-w-full">
-  <NavLink href="#" active>Dashboard</NavLink>
-  <NavLink href="#">Projects</NavLink>
-  <NavLink href="#">Team</NavLink>
-  <NavLink href="#">Billing</NavLink>
-  <NavLink href="#">Settings</NavLink>
+  <NavLink href="#as-a-navigation-column" active>Dashboard</NavLink>
+  <NavLink href="#as-a-navigation-column">Projects</NavLink>
+  <NavLink href="#as-a-navigation-column">Team</NavLink>
+  <NavLink href="#as-a-navigation-column">Billing</NavLink>
+  <NavLink href="#as-a-navigation-column">Settings</NavLink>
 </Col>
 ```
 
@@ -15357,9 +15374,9 @@ A Col that holds a long name or email, inside a [Row](/docs/layout-components/ro
 
 ```tsx demo
 <Col as="nav" aria-label="Settings" noGap glide className="w-56 max-w-full">
-  <NavLink href="#glide" active>Profile</NavLink>
-  <NavLink href="#glide">Billing</NavLink>
-  <NavLink href="#glide">Notifications</NavLink>
+  <NavLink href="#sliding-pill-with-glide" active>Profile</NavLink>
+  <NavLink href="#sliding-pill-with-glide">Billing</NavLink>
+  <NavLink href="#sliding-pill-with-glide">Notifications</NavLink>
 </Col>
 ```
 
@@ -15496,7 +15513,7 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible
 
 # Stack
 
-> React Stack component for Tailwind CSS v4: a padded, wrapping column or row with even gaps, set by boolean props. See when to use Col, Row or Card instead.
+> A padded, wrapping column or row with even gaps, set by boolean props. See when to use Col, Row or Card instead.
 
 Source: https://vaneui.com/docs/layout-components/stack
 
@@ -17461,7 +17478,7 @@ A Table is for data the reader compares across rows and down columns, under head
 
 ## Sizes
 
-The size prop scales both text and cell padding, and it cascades from the table to every cell. Set it once on `Table` to size the whole table: `xs`, `sm` (default), `md`, `lg`, `xl`. The default has 14px text, 36px body rows under a 40px header row and 12px cell sides.
+The size prop scales both text and cell padding, and it cascades from the table to every cell. Set it once on `Table` to size the whole table: `xs`, `sm` (default), `md`, `lg`, `xl`. The default has 14px text, body rows about 37px tall under a 40px header row and 12px cell sides.
 
 ```tsx demo
 <Stack>
@@ -19017,6 +19034,8 @@ Set `disabled` on `Popup` (or `PopupTrigger`) to suppress opening regardless of 
 | `noAnimation` | `false` | Disable enter/exit transitions |
 | `transitionDuration` | `200` | Animation duration in ms |
 | `disabled` | `false` | Prevent popup from opening |
+| `modal` | `false` | Trap `Tab` focus inside, move focus in on open and back on close, and set `aria-modal` |
+| `autoFocus` | `false` | Move focus into the popup when it opens (implied by `modal`; a click-mode PopupTrigger sets it) |
 | `hideWhenDetached` | `false` | Hide when anchor scrolls out of view (uses `IntersectionObserver`) |
 | `role` | `"dialog"` | ARIA role (set `"tooltip"` for tooltip patterns) |
 | `arrow` | `false` | Render arrow pointer |
@@ -19074,7 +19093,7 @@ return (
 </PopupTrigger>
 ```
 
-**Do:** use `PopupTrigger` in click mode for a panel with controls, because it moves focus into the popup and back to the trigger on close. **Don't:** open a standalone Popup with controls and no `autoFocus`, because it renders at the end of `<body>` and `Tab` from the trigger never reaches it (see [the focus question below](#does-focus-move-into-a-popup-when-it-opens)).
+**Do:** use `PopupTrigger` in click mode for a panel with controls, because it moves focus into the popup and back to the trigger on close. **Don't:** open a standalone Popup with controls and no `autoFocus`, because focus stays on the trigger and nothing tells a keyboard or screen reader user to move into the popup (see [the focus question below](#does-focus-move-into-a-popup-when-it-opens)).
 
 **Do:** give a standalone Popup an `aria-label` or `aria-labelledby`, because a screen reader announces a dialog by its name. **Don't:** leave it unnamed; PopupTrigger names its popup after the trigger, but a Popup on its own cannot.
 
@@ -20819,7 +20838,7 @@ function MultiSectionApp() {
 
 VaneUI components come with sensible built-in defaults. Only set defaults that differ from these:
 
-**Built-in defaults you don't need to specify** (cite the component's `{component}Defaults.ts` file as the source of truth when in doubt). Components that tag-switch to `<a>` via `href` (Badge, Card, Chip, Code, Row, Col, Stack) also get `focusVisible: true` auto-injected when `href` is set. Opt out per-instance with `noFocusVisible`.
+**Built-in defaults you don't need to specify** (cite the component's `{component}Defaults.ts` file as the source of truth when in doubt). `Badge`, `Card`, `Chip`, `Code`, `Row`, `Col` and `Stack` render an `<a>` when given `href`, and then also get `focusVisible: true`. Opt out per-instance with `noFocusVisible`.
 
 - **Button**: `sm`, `primary`, `outline`, `squircle`, `fontMedium`, `padding`, `gap`, `insetRing`, `focusVisible`, `cursorPointer`, `transition` (note: defaults to `sm`, not `md`; no `shadow`)
 - **Card**: `md`, `primary`, `outline`, `squircle`, `border`, `padding`, `gap`, `flex`, `column`
@@ -21198,7 +21217,7 @@ Components that render icons (`Button`, `IconButton`, `Icon`, `Badge`, `Chip`, `
 Replace `{appearance}` in variable names with one of:
 - `primary` - neutral/default styling (gray tones)
 - `secondary` - subtle styling (light gray)
-- `tertiary` - muted styling (darker gray)
+- `tertiary` - muted styling (gray, the quietest text)
 - `accent` - highlight color (blue, and the checked state of `Checkbox`, `Radio`, `Switch` and the `Progress` fill)
 - `success` - positive feedback (green)
 - `danger` - error/destructive (red)
@@ -21223,7 +21242,7 @@ Replace `{appearance}` in variable names with one of:
 - `--color-bg-filled-hover-{appearance}` - filled hover tint
 - `--color-bg-filled-active-{appearance}` - filled pressed tint
 - `--color-bg-raised` - the [dark-scheme surface](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) of a primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button`: neutral-900, one step above the neutral-950 page. It is set in the dark scheme only (`data-theme="dark"`, or `"system"` while the system prefers dark). Elsewhere these components take `--color-bg-primary`, so a light override of the page color still reaches them. Needs `@vaneui/ui` 1.8.2 or later.
-- `--color-bg-toggle` - the track of a filled `Switch` that is off: neutral 62% in light, 52% in dark, 3:1 against the page and a raised Card. Needs `@vaneui/ui` 1.13.0 or later.
+- `--color-bg-toggle` - the track of a filled `Switch` that is off: neutral 55.6% in light, 50.4% in dark, 3:1 against the page and a raised Card (the light value is darker from 1.18.0). Needs `@vaneui/ui` 1.13.0 or later.
 - `--color-bg-toggle-knob` - the knob of that Switch. Needs `@vaneui/ui` 1.13.0 or later.
 
 #### Where the hover and pressed tokens are painted
@@ -21239,8 +21258,8 @@ So keep every hover and pressed token at 4.5:1 against the text on it, and measu
 
 ### Border colors
 - `--color-border-{appearance}` - border color for outline variant
-- `--color-border-form` - border color for text fields (`Input`, `Textarea`, `Select`): neutral 63% in light, 58% in dark, so an outline field's line reaches 3:1 against the page, a Card and its own background. Kept off the appearance system, so secondary or tertiary `Card`, `Button`, and `Chip` keep their lighter border. Before `@vaneui/ui` 1.15.0 it was neutral 89% in light and 32% in dark. The short line between two unselected segments of a `SegmentedControl` keeps its lighter shade in `--color-divider-segment`.
-- `--color-border-toggle` - the edge of an unchecked `Checkbox` or `Radio` and of a `Switch` that is off (and the knob of an outline or ghost Switch): neutral 62% in light, 55% in dark, 3:1 against the page and a raised Card (WCAG 1.4.11). Needs `@vaneui/ui` 1.13.0 or later; earlier releases drew these edges in `--color-border-form`.
+- `--color-border-form` - border color for text fields (`Input`, `Textarea`, `Select`): neutral 55.6% in light, 58% in dark, so an outline field's line reaches 3:1 against the page, a Card and its own background (the light value is darker from 1.18.0). Kept off the appearance system, so secondary or tertiary `Card`, `Button`, and `Chip` keep their lighter border. Before `@vaneui/ui` 1.15.0 it was neutral 89% in light and 32% in dark. The short line between two unselected segments of a `SegmentedControl` keeps its lighter shade in `--color-divider-segment`.
+- `--color-border-toggle` - the edge of an unchecked `Checkbox` or `Radio` and of a `Switch` that is off (and the knob of an outline or ghost Switch): neutral 55.6% in light and dark, 3:1 against the page and a raised Card (WCAG 1.4.11; the light value is darker from 1.18.0). Needs `@vaneui/ui` 1.13.0 or later; earlier releases drew these edges in `--color-border-form`.
 
 ### Focus ring colors
 - `--color-focus-{appearance}` - focus-visible outline color (used by all variants)
@@ -21258,7 +21277,7 @@ From `@vaneui/ui` 1.15.0, both stylesheets declare tokens for a page's own eleme
 | `--color-line`, `--color-line-strong` | A `Divider`; the 3:1 edge of an unchecked `Checkbox`, `Radio` or `Switch` |
 | `--color-selected`, `--color-on-selected` | A checked accent `Checkbox` and its mark |
 | `--color-chart-1` to `--color-chart-8` | A copy of the [series colors of `@vaneui/charts`](/docs/foundations/chart-colors), light and dark. A chart reads its own tokens, so setting one recolors no chart |
-| `--shadow-raised`, `--shadow-overlay`, `--shadow-dialog` | The shadows of a `<Card shadow>`, of a `Popup` or Menu dropdown and of a `Modal`, with the alphas of the scheme around them |
+| `--shadow-raised`, `--shadow-overlay`, `--shadow-dialog` | The shadows of a `<Card shadow>`, of a `Popup`, Menu dropdown, `Tooltip` or open `Select` list and of a `Modal`, with the alphas of the scheme around them |
 | `--transition-duration-fast`, `--transition-duration-slow` | 100ms, and 300ms for a panel or a sheet |
 | `--transition-timing-enter`, `--transition-timing-exit` | The components' ease-out, for something coming in, and an ease-in for something leaving |
 
@@ -21277,7 +21296,15 @@ The library declares the role, chart, elevation and motion names above in the `t
 
 ### Design tokens file
 
-`@vaneui/ui/tokens.json` holds the same tokens in the Design Tokens (DTCG) format, for design tools and token pipelines: `light.color.*` and `dark.color.*` (every color token with the value the stylesheet gives it in that scheme, the role tokens as aliases of the colors they name), `light.shadow.*` and `dark.shadow.*`, `transition.*` and `breakpoint.*` (`mobile`, `tablet` and `desktop`). The build writes it from `tokens.css`.
+`@vaneui/ui/tokens.json` holds the tokens in the Design Tokens (DTCG) format, for design tools and token pipelines. Its top-level groups:
+
+- `light` and `dark`: `color.*` (every color token with the value the stylesheet gives it in that scheme, the role tokens as aliases of the colors they name) and `shadow.*`.
+- `palette`: the neutral ramp, which the grays of both schemes are aliases of.
+- `transition` and `breakpoint` (`mobile`, `tablet` and `desktop`).
+- `typography`, `spacing`, `radius` and `controlHeight`: the type scale, spacing, corners and control heights.
+- `zIndex`, `opacity`, `borderWidth`, `focusRing` and `overlay`.
+
+The groups from `typography` on, and `palette`, need `@vaneui/ui` 1.18.0 or later. The build writes the file.
 
 ## Seed colors
 
@@ -21843,7 +21870,7 @@ Every component with a concrete appearance default emits `data-appearance` and `
 
 **Button, IconButton, Card, Badge, Chip, Code, Kbd, Mark, Avatar, Input and the other fields, SegmentedControl** in their outline and filled variants, and the box or track of a checked Checkbox, Radio or Switch.
 
-A default `<Button>` inside a `<Card filled primary>` renders in its own primary-outline palette (dark text on white), not the Card's white-on-dark. A `<Mark>` inside a `<Card filled danger>` stays warning-yellow, and a `<Badge>` keeps its secondary colors. An outline or filled Button, IconButton, Badge, Chip, Code, Kbd, Mark, Avatar, field or SegmentedControl, a filled NavLink or MenuItem while it is current, selected or open, and the box of a checked toggle keep their colors this way. Set an explicit appearance to change them.
+A default `<Button>` inside a `<Card filled primary>` renders in its own primary-outline palette (dark text on white), not the Card's white-on-dark. A `<Mark>` inside a `<Card filled danger>` stays warning amber, and a `<Badge>` keeps its secondary colors. An outline or filled Button, IconButton, Badge, Chip, Code, Kbd, Mark, Avatar, field or SegmentedControl, a filled NavLink or MenuItem while it is current, selected or open, and the box of a checked toggle keep their colors this way. Set an explicit appearance to change them.
 
 From `@vaneui/ui` 1.14.0, a component that paints no surface of its own takes the fill's text color inside a filled component (a filled Card, Section, Alert, Row, Col or any other), whatever its appearance. That covers the typography, Link, Label, List, ListItem, Blockquote, Breadcrumb, MenuLabel, a Table that is not filled, any `ghost` component but a toggle (from `@vaneui/ui` 1.15.1 a ghost field's placeholder follows the fill too and matches the placeholder of a filled field with the fill's appearance), and an outline NavLink or MenuItem. So `<Button ghost danger>` looks like `<Button ghost>` on a fill. An outline Card or Alert inside the fill starts over with its own colors, and a fill inside it hands its text color on again. That holds two levels deep: a third fill below two outline surfaces (fill, outline Card, fill, outline Card, fill) does not hand its color on.
 
@@ -22261,7 +22288,7 @@ function buildRamp(brandHex: string): Record<number, string> {
 
 ## Map ramp steps to roles: VaneUI's accent tokens
 
-A theme does not use steps directly. It assigns each role a step per color scheme, and each assignment is a `light-dark()` pair. VaneUI's accent appearance in `@vaneui/ui` 1.15.0 assigns these:
+A theme does not use steps directly. It assigns each role a step per color scheme, and each assignment is a `light-dark()` pair. VaneUI's accent appearance assigns these:
 
 | Role | Token | Light | Dark |
 |------|-------|-------|------|
@@ -22482,7 +22509,7 @@ Filled buttons of each appearance in both schemes, with their default text token
 
 The formula fixes where white stops working. White text reaches 4.5:1 on a fill whose luminance is 0.183 or less, and black text on a fill of 0.175 or more, so every fill passes with one of the two. A dark gray is a different case: gray-900 text (luminance 0.009) needs a fill of 0.216 or more. A fill between 0.183 and 0.216 passes with neither white nor gray-900. Move the fill out of that band, or use a darker text color such as gray-950, which passes from 0.185.
 
-VaneUI's filled text tokens follow the same rule: each is the lightest text that keeps 4.5:1 on its fill. That gives near-white (neutral-50) on the ink primary fill and on the secondary and tertiary fills, white on the accent and danger fills, and a 100-level tint on the others, such as emerald-100 on emerald-700 (4.72:1) and amber-100 on amber-700 (4.51:1).
+VaneUI's filled text tokens keep 4.5:1 on their fills. The dark fills take light text: near-white (neutral-50) on the ink primary fill and on the secondary and tertiary fills, white on the accent and danger fills, and a 100-level tint on success and info, such as emerald-100 on emerald-700 (4.72:1). The warning fill is a light amber-300, so it takes dark amber-950 text.
 
 A light brand color reverses the choice. A yellow fill, `#facc15`, gives white text 1.53:1 and gray-900 text 11.58:1. To use it as the accent fill, set the fill steps in both schemes and switch the filled text to dark gray:
 
@@ -22973,17 +23000,17 @@ CSS display property values for controlling element layout behavior.
 
 | Prop | Description |
 |------|-------------|
-| `inline` | Inline display - flows with text |
-| `block` | Block display - takes full width, new line |
-| `inlineBlock` | Inline-block display - inline but with block properties |
-| `flex` | Flex display - flexbox container |
-| `inlineFlex` | Inline-flex display - inline flexbox container |
-| `grid` | Grid display - CSS grid container |
-| `inlineGrid` | Inline-grid display - inline grid container |
-| `contents` | Contents display - element's box is removed, children display as if parent didn't exist |
-| `table` | Table display - behaves like table element |
-| `tableCell` | Table-cell display - behaves like td element |
-| `hidden` | Hidden display - element is not visible |
+| `inline` | Inline display: flows with text |
+| `block` | Block display: takes full width, new line |
+| `inlineBlock` | Inline-block display: inline but with block properties |
+| `flex` | Flex display: flexbox container |
+| `inlineFlex` | Inline-flex display: inline flexbox container |
+| `grid` | Grid display: CSS grid container |
+| `inlineGrid` | Inline-grid display: inline grid container |
+| `contents` | Contents display: element's box is removed, children display as if parent didn't exist |
+| `table` | Table display: behaves like table element |
+| `tableCell` | Table-cell display: behaves like td element |
+| `hidden` | Hidden display: element is not visible |
 
 ## Overflow
 
@@ -22991,11 +23018,11 @@ Overflow behavior for content that exceeds container bounds.
 
 | Prop | Description |
 |------|-------------|
-| `overflowAuto` | Auto overflow - show scrollbars if needed |
-| `overflowHidden` | Hidden overflow - clip content without scrollbars |
-| `overflowClip` | Clip overflow - hard clip without scrollbars |
-| `overflowVisible` | Visible overflow - content extends beyond bounds |
-| `overflowScroll` | Scroll overflow - always show scrollbars |
+| `overflowAuto` | Auto overflow: show scrollbars if needed |
+| `overflowHidden` | Hidden overflow: clip content without scrollbars |
+| `overflowClip` | Clip overflow: hard clip without scrollbars |
+| `overflowVisible` | Visible overflow: content extends beyond bounds |
+| `overflowScroll` | Scroll overflow: always show scrollbars |
 | `overflowXAuto` | Auto overflow on X-axis only |
 | `overflowYAuto` | Auto overflow on Y-axis only |
 | `overflowXHidden` | Hidden overflow on X-axis only |
@@ -23134,13 +23161,13 @@ Cursor appearance for interactive elements and states.
 
 | Prop | Description |
 |------|-------------|
-| `cursorPointer` | Pointer cursor - indicates clickable element |
-| `cursorDefault` | Default cursor - standard arrow |
-| `cursorNotAllowed` | Not-allowed cursor - indicates disabled state |
-| `cursorNone` | No cursor - hides the cursor |
-| `cursorText` | Text cursor - indicates selectable text |
-| `cursorMove` | Move cursor - indicates draggable element |
-| `cursorWait` | Wait cursor - indicates loading/processing |
+| `cursorPointer` | Pointer cursor: indicates clickable element |
+| `cursorDefault` | Default cursor: standard arrow |
+| `cursorNotAllowed` | Not-allowed cursor: indicates disabled state |
+| `cursorNone` | No cursor: hides the cursor |
+| `cursorText` | Text cursor: indicates selectable text |
+| `cursorMove` | Move cursor: indicates draggable element |
+| `cursorWait` | Wait cursor: indicates loading/processing |
 
 ## Transition
 
@@ -23157,8 +23184,8 @@ Text wrapping and whitespace behavior. Typography components and UI elements suc
 
 | Prop | Description |
 |------|-------------|
-| `whitespaceNowrap` | No wrap - text stays on single line |
-| `whitespaceNormal` | Normal wrapping - default browser behavior |
+| `whitespaceNowrap` | No wrap: text stays on single line |
+| `whitespaceNormal` | Normal wrapping: default browser behavior |
 | `whitespacePre` | Preserve whitespace and line breaks |
 | `whitespacePreWrap` | Preserve whitespace, wrap text |
 | `whitespacePreLine` | Preserve line breaks, collapse spaces, wrap text |
@@ -23240,7 +23267,7 @@ Disable background color, making the component transparent.
 
 | Prop | Description |
 |------|-------------|
-| `transparent` | Disable background color - makes component background transparent |
+| `transparent` | Disable background color: makes component background transparent |
 
 ## Responsive
 
@@ -23248,7 +23275,7 @@ Enable breakpoint-specific sizing for adaptive layouts.
 
 | Prop | Description |
 |------|-------------|
-| `responsiveSizing` | Enable responsive sizing - uses breakpoint-specific classes for font size, padding, and gap |
+| `responsiveSizing` | Enable responsive sizing: uses breakpoint-specific classes for font size, padding, and gap |
 
 ## Object fit
 
@@ -23256,11 +23283,11 @@ Image and video sizing within their containers.
 
 | Prop | Description |
 |------|-------------|
-| `objectCover` | Cover - image covers container, may be cropped |
-| `objectContain` | Contain - image fits inside container, may have letterboxing |
-| `objectFill` | Fill - image stretches to fill container |
-| `objectNone` | None - image displays at natural size |
-| `objectScaleDown` | Scale down - like contain, but never scales up |
+| `objectCover` | Cover: image covers container, may be cropped |
+| `objectContain` | Contain: image fits inside container, may have letterboxing |
+| `objectFill` | Fill: image stretches to fill container |
+| `objectNone` | None: image displays at natural size |
+| `objectScaleDown` | Scale down: like contain, but never scales up |
 
 ## Aspect ratio
 
@@ -23341,7 +23368,7 @@ Element interactivity with the pointer. `Overlay` and `Popup` take these props, 
 
 | Prop | Description |
 |------|-------------|
-| `pointerEventsNone` | Disable pointer events - clicks pass through the element |
+| `pointerEventsNone` | Disable pointer events: clicks pass through the element |
 | `pointerEventsAuto` | Enable pointer events (default browser behavior) |
 
 ## Constrain width
@@ -23396,7 +23423,7 @@ Source: https://vaneui.com/docs/reference/tailwind-to-props
 
 Import: `import { Badge, Row } from "@vaneui/ui"`
 
-Most Tailwind CSS utility classes that style a VaneUI component have a boolean prop named after the class in camelCase: `items-center` is `itemsCenter`, `font-semibold` is `fontSemibold`, `flex-1` is `flex1`. A few take a shorter name, such as `pill` for `rounded-full`. The tables below map each class to its prop, grouped by category, for `@vaneui/ui` 1.12.1. A prop works on the components that include its category; each component page lists its props, and [Common Props](/docs/reference/common-props) describes the shared layout props.
+Most Tailwind CSS utility classes that style a VaneUI component have a boolean prop named after the class in camelCase: `items-center` is `itemsCenter`, `font-semibold` is `fontSemibold`, `flex-1` is `flex1`. A few take a shorter name, such as `pill` for `rounded-full`. The tables below map each class to its prop, grouped by category, for `@vaneui/ui`. A prop works on the components that include its category; each component page lists its props, and [Common Props](/docs/reference/common-props) describes the shared layout props.
 
 Rows marked **size-driven** have no fixed value of their own. Gap, padding, margin, border radius, shadow and font size come from the component's size prop, `xs` to `xl`, so `<Card lg>` enlarges its padding, gap and radius together. To change one of those amounts, change the size prop rather than add a class. [Core Concepts](/docs/getting-started/core-concepts) explains the size system.
 
@@ -23698,8 +23725,8 @@ No prop sets a single background, text or border color. One appearance prop pick
 |--------------|-----------------|
 | Gray, the neutral default | `primary` |
 | Light gray, subtle | `secondary` |
-| Darker gray, muted | `tertiary` |
-| Rose, highlight | `accent` |
+| Gray, the quietest text | `tertiary` |
+| Blue, highlight | `accent` |
 | Green, positive | `success` |
 | Red, error or destructive | `danger` |
 | Amber, caution | `warning` |

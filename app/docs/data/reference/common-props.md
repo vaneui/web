@@ -98,17 +98,17 @@ CSS display property values for controlling element layout behavior.
 
 | Prop | Description |
 |------|-------------|
-| `inline` | Inline display - flows with text |
-| `block` | Block display - takes full width, new line |
-| `inlineBlock` | Inline-block display - inline but with block properties |
-| `flex` | Flex display - flexbox container |
-| `inlineFlex` | Inline-flex display - inline flexbox container |
-| `grid` | Grid display - CSS grid container |
-| `inlineGrid` | Inline-grid display - inline grid container |
-| `contents` | Contents display - element's box is removed, children display as if parent didn't exist |
-| `table` | Table display - behaves like table element |
-| `tableCell` | Table-cell display - behaves like td element |
-| `hidden` | Hidden display - element is not visible |
+| `inline` | Inline display: flows with text |
+| `block` | Block display: takes full width, new line |
+| `inlineBlock` | Inline-block display: inline but with block properties |
+| `flex` | Flex display: flexbox container |
+| `inlineFlex` | Inline-flex display: inline flexbox container |
+| `grid` | Grid display: CSS grid container |
+| `inlineGrid` | Inline-grid display: inline grid container |
+| `contents` | Contents display: element's box is removed, children display as if parent didn't exist |
+| `table` | Table display: behaves like table element |
+| `tableCell` | Table-cell display: behaves like td element |
+| `hidden` | Hidden display: element is not visible |
 
 ## Overflow
 
@@ -116,11 +116,11 @@ Overflow behavior for content that exceeds container bounds.
 
 | Prop | Description |
 |------|-------------|
-| `overflowAuto` | Auto overflow - show scrollbars if needed |
-| `overflowHidden` | Hidden overflow - clip content without scrollbars |
-| `overflowClip` | Clip overflow - hard clip without scrollbars |
-| `overflowVisible` | Visible overflow - content extends beyond bounds |
-| `overflowScroll` | Scroll overflow - always show scrollbars |
+| `overflowAuto` | Auto overflow: show scrollbars if needed |
+| `overflowHidden` | Hidden overflow: clip content without scrollbars |
+| `overflowClip` | Clip overflow: hard clip without scrollbars |
+| `overflowVisible` | Visible overflow: content extends beyond bounds |
+| `overflowScroll` | Scroll overflow: always show scrollbars |
 | `overflowXAuto` | Auto overflow on X-axis only |
 | `overflowYAuto` | Auto overflow on Y-axis only |
 | `overflowXHidden` | Hidden overflow on X-axis only |
@@ -259,13 +259,13 @@ Cursor appearance for interactive elements and states.
 
 | Prop | Description |
 |------|-------------|
-| `cursorPointer` | Pointer cursor - indicates clickable element |
-| `cursorDefault` | Default cursor - standard arrow |
-| `cursorNotAllowed` | Not-allowed cursor - indicates disabled state |
-| `cursorNone` | No cursor - hides the cursor |
-| `cursorText` | Text cursor - indicates selectable text |
-| `cursorMove` | Move cursor - indicates draggable element |
-| `cursorWait` | Wait cursor - indicates loading/processing |
+| `cursorPointer` | Pointer cursor: indicates clickable element |
+| `cursorDefault` | Default cursor: standard arrow |
+| `cursorNotAllowed` | Not-allowed cursor: indicates disabled state |
+| `cursorNone` | No cursor: hides the cursor |
+| `cursorText` | Text cursor: indicates selectable text |
+| `cursorMove` | Move cursor: indicates draggable element |
+| `cursorWait` | Wait cursor: indicates loading/processing |
 
 ## Transition
 
@@ -282,8 +282,8 @@ Text wrapping and whitespace behavior. Typography components and UI elements suc
 
 | Prop | Description |
 |------|-------------|
-| `whitespaceNowrap` | No wrap - text stays on single line |
-| `whitespaceNormal` | Normal wrapping - default browser behavior |
+| `whitespaceNowrap` | No wrap: text stays on single line |
+| `whitespaceNormal` | Normal wrapping: default browser behavior |
 | `whitespacePre` | Preserve whitespace and line breaks |
 | `whitespacePreWrap` | Preserve whitespace, wrap text |
 | `whitespacePreLine` | Preserve line breaks, collapse spaces, wrap text |
@@ -365,7 +365,7 @@ Disable background color, making the component transparent.
 
 | Prop | Description |
 |------|-------------|
-| `transparent` | Disable background color - makes component background transparent |
+| `transparent` | Disable background color: makes component background transparent |
 
 ## Responsive
 
@@ -373,7 +373,7 @@ Enable breakpoint-specific sizing for adaptive layouts.
 
 | Prop | Description |
 |------|-------------|
-| `responsiveSizing` | Enable responsive sizing - uses breakpoint-specific classes for font size, padding, and gap |
+| `responsiveSizing` | Enable responsive sizing: uses breakpoint-specific classes for font size, padding, and gap |
 
 ## Object fit
 
@@ -381,11 +381,11 @@ Image and video sizing within their containers.
 
 | Prop | Description |
 |------|-------------|
-| `objectCover` | Cover - image covers container, may be cropped |
-| `objectContain` | Contain - image fits inside container, may have letterboxing |
-| `objectFill` | Fill - image stretches to fill container |
-| `objectNone` | None - image displays at natural size |
-| `objectScaleDown` | Scale down - like contain, but never scales up |
+| `objectCover` | Cover: image covers container, may be cropped |
+| `objectContain` | Contain: image fits inside container, may have letterboxing |
+| `objectFill` | Fill: image stretches to fill container |
+| `objectNone` | None: image displays at natural size |
+| `objectScaleDown` | Scale down: like contain, but never scales up |
 
 ## Aspect ratio
 
@@ -466,7 +466,7 @@ Element interactivity with the pointer. `Overlay` and `Popup` take these props, 
 
 | Prop | Description |
 |------|-------------|
-| `pointerEventsNone` | Disable pointer events - clicks pass through the element |
+| `pointerEventsNone` | Disable pointer events: clicks pass through the element |
 | `pointerEventsAuto` | Enable pointer events (default browser behavior) |
 
 ## Constrain width

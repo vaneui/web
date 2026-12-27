@@ -144,7 +144,7 @@ On an app screen, leave the three headings at their default size. `lg` and `xl` 
 
 ## Panel scale inside cards, dialogs and popups
 
-A panel has less room than a page, so its text is set smaller for you. In a `Card`, `Modal`, `Popup` or open `Accordion` item, `Text` with no size prop is 14px instead of 16px, and a `Title` 18px on every screen width. A `Tooltip` has its own sizes.
+A panel has less room than a page, so its body text is set smaller for you. In a `Card`, `Modal`, `Popup` or open `Accordion` item, `Text` with no size prop is 14px instead of 16px. A `Title` there keeps 18px at every screen width, so on a phone, where a page `Title` is 16px, it is larger than one on the page. A `Tooltip` has its own sizes.
 
 ```tsx preview
 <Grid2>

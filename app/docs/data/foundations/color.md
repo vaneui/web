@@ -57,7 +57,7 @@ The [Design Tokens](/docs/foundations/design-tokens#color) page lists each of th
 
 Choose by what the thing is, not by which color looks nice beside it. A delete button is `danger` because it destroys something. A list of team names stays gray because a team is neither good nor bad.
 
-Status colors (`success`, `danger`, `warning` and `info`) are for things that have a status. A highlight made with `Mark` is the one exception: it is yellow by convention. Charts follow the same rule: see [status colors in charts](/docs/foundations/chart-colors#status-colors-carry-a-meaning).
+Status colors (`success`, `danger`, `warning` and `info`) are for things that have a status. A highlight made with `Mark` is the one exception: it is amber by convention. Charts follow the same rule: see [status colors in charts](/docs/foundations/chart-colors#status-colors-carry-a-meaning).
 
 ```tsx preview
 <Grid2>
@@ -94,7 +94,7 @@ Status colors (`success`, `danger`, `warning` and `info`) are for things that ha
 
 ## Outline, filled and ghost set how loud a color is
 
-Each appearance comes in three strengths. `outline` is the usual choice, and most components need no prop for it. `filled` is a solid block of color that pulls the eye first. `ghost` has no border or background, only a tint under the pointer, which suits toolbars and actions repeated on every row.
+Each appearance comes in three variants. `outline` is the usual choice, and most components need no prop for it. `filled` is a solid block of color that pulls the eye first. `ghost` has no border or background, only a tint under the pointer, which suits toolbars and actions repeated on every row.
 
 ```tsx preview
 <Row flexWrap>

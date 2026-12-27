@@ -304,7 +304,7 @@ function MultiSectionApp() {
 
 VaneUI components come with sensible built-in defaults. Only set defaults that differ from these:
 
-**Built-in defaults you don't need to specify** (cite the component's `{component}Defaults.ts` file as the source of truth when in doubt). Components that tag-switch to `<a>` via `href` (Badge, Card, Chip, Code, Row, Col, Stack) also get `focusVisible: true` auto-injected when `href` is set. Opt out per-instance with `noFocusVisible`.
+**Built-in defaults you don't need to specify** (cite the component's `{component}Defaults.ts` file as the source of truth when in doubt). `Badge`, `Card`, `Chip`, `Code`, `Row`, `Col` and `Stack` render an `<a>` when given `href`, and then also get `focusVisible: true`. Opt out per-instance with `noFocusVisible`.
 
 - **Button**: `sm`, `primary`, `outline`, `squircle`, `fontMedium`, `padding`, `gap`, `insetRing`, `focusVisible`, `cursorPointer`, `transition` (note: defaults to `sm`, not `md`; no `shadow`)
 - **Card**: `md`, `primary`, `outline`, `squircle`, `border`, `padding`, `gap`, `flex`, `column`

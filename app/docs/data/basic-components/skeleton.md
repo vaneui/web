@@ -147,9 +147,9 @@ The prop works the same on any container, so a table or a sidebar keeps its rows
 ```tsx demo
 <Row tabletStack itemsStart>
   <Col skeleton noGap className="w-56 max-w-full">
-    <NavLink href="#home" active>Dashboard</NavLink>
-    <NavLink href="#projects">Projects</NavLink>
-    <NavLink href="#settings">Settings</NavLink>
+    <NavLink href="#lists-tables-and-navigation" active>Dashboard</NavLink>
+    <NavLink href="#lists-tables-and-navigation">Projects</NavLink>
+    <NavLink href="#lists-tables-and-navigation">Settings</NavLink>
   </Col>
   <Table skeleton>
     <Thead><Tr><Th>Name</Th><Th>Role</Th></Tr></Thead>

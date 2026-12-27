@@ -252,11 +252,11 @@ Col is a natural container for a vertical stack of `NavLink`s in a sidebar. Give
 
 ```tsx demo
 <Col as="nav" aria-label="Workspace" noGap border padding className="w-56 max-w-full">
-  <NavLink href="#" active>Dashboard</NavLink>
-  <NavLink href="#">Projects</NavLink>
-  <NavLink href="#">Team</NavLink>
-  <NavLink href="#">Billing</NavLink>
-  <NavLink href="#">Settings</NavLink>
+  <NavLink href="#as-a-navigation-column" active>Dashboard</NavLink>
+  <NavLink href="#as-a-navigation-column">Projects</NavLink>
+  <NavLink href="#as-a-navigation-column">Team</NavLink>
+  <NavLink href="#as-a-navigation-column">Billing</NavLink>
+  <NavLink href="#as-a-navigation-column">Settings</NavLink>
 </Col>
 ```
 
@@ -311,9 +311,9 @@ A Col that holds a long name or email, inside a [Row](/docs/layout-components/ro
 
 ```tsx demo
 <Col as="nav" aria-label="Settings" noGap glide className="w-56 max-w-full">
-  <NavLink href="#glide" active>Profile</NavLink>
-  <NavLink href="#glide">Billing</NavLink>
-  <NavLink href="#glide">Notifications</NavLink>
+  <NavLink href="#sliding-pill-with-glide" active>Profile</NavLink>
+  <NavLink href="#sliding-pill-with-glide">Billing</NavLink>
+  <NavLink href="#sliding-pill-with-glide">Notifications</NavLink>
 </Col>
 ```
 

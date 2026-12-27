@@ -36,7 +36,7 @@ Use Button for an action the reader starts. A Button with `href` suits a call to
 
 ## Sizes
 
-Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. The heights are 24, 32, 36, 40 and 48px from `xs` to `xl`, shared with Input, Select and the SegmentedControl track, and the text is 14px up to `lg` and 16px at `xl`.
+Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. The heights are 24, 32, 36, 40 and 48px from `xs` to `xl`, shared with Input, Select and the SegmentedControl track, and the text is 12px at `xs`, 14px from `sm` to `lg` and 16px at `xl`.
 
 ```tsx demo
 <Row flexWrap>

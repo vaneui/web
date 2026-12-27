@@ -4,7 +4,7 @@ Elevation shows what sits above what. VaneUI keeps the page flat and saves shado
 
 Each layer adds one signal to the one below it. The page uses space and lines. A card adds a border and its own surface. A menu or popup adds a shadow. A dialog also dims everything behind it.
 
-The shadow pictures on this page stay light in both themes, because a shadow barely shows in dark mode.
+The shadow pictures on this page stay light in both schemes, because a shadow barely shows in dark mode.
 
 ```tsx preview
 <Section sm primary rounded noPadding relative overflowHidden itemsStretch data-theme="light">

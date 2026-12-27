@@ -314,9 +314,9 @@ A flex item does not shrink below its content's width, so a `Col` holding a long
 
 ```tsx demo
 <Row as="nav" aria-label="Sections" glide flexWrap>
-  <NavLink href="#glide" active wFit>Overview</NavLink>
-  <NavLink href="#glide" wFit>Reviews</NavLink>
-  <NavLink href="#glide" wFit>Shipping</NavLink>
+  <NavLink href="#sliding-pill-with-glide" active wFit>Overview</NavLink>
+  <NavLink href="#sliding-pill-with-glide" wFit>Reviews</NavLink>
+  <NavLink href="#sliding-pill-with-glide" wFit>Shipping</NavLink>
 </Row>
 ```
 

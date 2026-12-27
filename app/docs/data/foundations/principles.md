@@ -94,7 +94,7 @@ Most of a screen stays gray, and a status color always comes with a word or an i
 
 Cards and buttons sit flat in the page, while menus, popups and dialogs sit above it and bring their own shadow. [Elevation](/docs/foundations/elevation) shows the layers, also in dark mode.
 
-This picture stays light in both themes, because a shadow barely shows in dark mode. Open the menu to see it float over the flat cards.
+This picture stays light in both schemes, because a shadow barely shows in dark mode. Open the menu to see it float over the flat cards.
 
 ```tsx preview
 <Section sm primary rounded itemsStretch data-theme="light">

@@ -44,7 +44,7 @@ The outline `primary` `Input`, `Textarea` and `Select` paint `--color-bg-form`, 
 
 ### Link, field and toggle tokens
 
-Links, fields, toggles, dividers and the raised background of dark mode have tokens of their own, outside the eight appearances.
+Links, fields, toggles, dividers and the raised surface of dark mode have tokens of their own, outside the eight appearances.
 
 ```reference
 color-other
@@ -150,18 +150,19 @@ Check your own pairings with the [contrast checker](/tools/contrast-checker). Th
 - For both schemes, declare a `light-dark()` pair as described in [Dark mode](/docs/customization/dark-mode#changing-a-color-in-both-schemes).
 - For defaults per component, such as filled Buttons everywhere, use [ThemeProvider defaults](/docs/customization/theme-defaults).
 - To start from one brand color, the [Theme Generator](/tools/theme-generator) builds a light and dark palette from it and exports the tokens, and the [OKLCH Converter](/tools/oklch-converter) turns a hex value into the OKLCH the tokens use.
-- For design tools and token pipelines, `@vaneui/ui/tokens.json` holds the colors of both schemes in the Design Tokens (DTCG) format (see [CSS variables](/docs/customization/css-variables#design-tokens-file)).
+- For design tools and token pipelines, `@vaneui/ui/tokens.json` holds the tokens in the Design Tokens (DTCG) format (see [the groups it holds](/docs/customization/css-variables#design-tokens-file)).
 
 ## Typography
 
 ### Font stacks
 
-Three CSS variables hold the font families. Changing one changes every component that reads it.
+Four CSS variables hold the font families. Changing one changes every component that reads it.
 
 | Token | Default | Used by |
 |-------|---------|---------|
 | `--font-sans` | The system sans stack from the Tailwind theme | `Text`, `Link`, `Button`, `Input`, `Avatar` |
 | `--font-heading` | `var(--font-sans)` | `Title`, `SectionTitle`, `PageTitle` |
+| `--font-serif` | The system serif stack from the Tailwind theme | `fontSerif` |
 | `--font-mono` | The system monospace stack from the Tailwind theme | `Code`, `fontMono` |
 
 ### How a size becomes pixels
@@ -178,7 +179,7 @@ type-specimen
 
 ### Control text and height
 
-[Control heights](#control-heights) shows the height and text size of each control size. These cover `Button`, `IconButton`, `Input`, `Textarea` and `Select`. A `Textarea` is taller than that height, because it starts at three lines.
+[Control heights](#control-heights) shows the height and text size of each control size. These cover `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `NavLink`, `MenuItem` and `Avatar`. A `Textarea` is taller than that height, because it starts at three lines.
 
 ### Panel scale
 
@@ -303,7 +304,7 @@ With `CardHeader`, `CardBody` or `CardFooter` as a direct child, the parts carry
 control-heights
 ```
 
-These heights cover `Button`, `IconButton`, `Input`, `Select`, `NavLink`, `MenuItem` and `Avatar`. WCAG 2.2 success criterion 2.5.8 sets a minimum target of 24 by 24px.
+These heights cover `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `NavLink`, `MenuItem` and `Avatar`. A `Textarea` is taller, because it starts at three lines. WCAG 2.2 success criterion 2.5.8 sets a minimum target of 24 by 24px.
 
 ### Breakpoints
 
@@ -435,10 +436,12 @@ The code behind [Elevation](/docs/foundations/elevation): layers, surface and sh
 
 | Layer | Components | Props |
 |-------|------------|-------|
-| In the flow | `Card`, `Section`, `Row`, `Col`, `Table` | `border`, `noShadow` |
-| Sticky | A `Row` or `Section` header | `sticky`, `scrollShadow` |
-| Floating | `Popup`, Menu dropdown, `Tooltip`, open `Select` list | `shadow` (on by default), `shadowXs` to `shadowXl` |
-| Modal | `Modal` over an `Overlay` scrim | `backdropBlur` on `Overlay` |
+| Page | `Section`, `Row`, `Col` | `primary`, `borderB` |
+| Card | `Card`, `Table` | `border`, `noShadow` |
+| Menu or popup | `Popup`, Menu dropdown, `Tooltip`, open `Select` list | `shadow` (on by default), `shadowXs` to `shadowXl` |
+| Dialog | `Modal` over an `Overlay` scrim | `backdropBlur` on `Overlay` |
+
+A sticky header (a `Row` or `Section` with `sticky` and `scrollShadow`) stays in the page layer and gains a shadow as content scrolls under it.
 
 A `Tooltip` is filled with ink instead of a raised surface. The selected segment of an outline or filled `SegmentedControl` and the thumb of a filled `Switch` (the default) carry a small shadow of their own.
 
@@ -461,7 +464,7 @@ A `Tooltip` is filled with ink instead of a raised surface. The selected segment
 
 The `--shadow-ui-*` steps (controls) and `--shadow-layout-*` steps (surfaces) are drawn in the next section.
 
-The strength of a shadow follows the component's size, not its layer: `<Card lg shadow>` casts a deeper shadow than an `md` `Modal`. `shadowXs` to `shadowXl` fix the step at any size.
+A floating layer casts the shadow of its layer at every size: a `Popup`, Menu dropdown, `Tooltip` or open `Select` list casts `--shadow-overlay`, and a `Modal` casts `--shadow-dialog`. A Card's shadow follows its size. `shadowXs` to `shadowXl` fix the step.
 
 ### Elevation tokens for your own elements
 
@@ -559,7 +562,7 @@ The other four tokens are for your own animation, and no component reads them. B
 
 ### What transitions by default
 
-The `transition` prop eases colors, borders, shadows and transforms. The focus outline appears at once. `noTransition` turns it off.
+The `transition` prop eases colors, borders, shadows and transforms. That includes the focus ring's color, which fades in over 200ms (at once with reduced motion). `noTransition` turns it off.
 
 `transition` is on by default for `Button`, `IconButton`, `Badge`, `Chip`, `Code`, `Kbd`, `Mark`, `Input`, `Textarea`, `Select`, `NavLink`, `MenuItem`, `SegmentedControlItem`, `Switch` (input and thumb), `Progress` (track and fill), `BreadcrumbItem` and the Accordion summary. `Icon` defaults to `noTransition`. `Card`, `Row` and `Col` have no transition by default.
 
@@ -609,6 +612,8 @@ Under `prefers-reduced-motion: reduce` the library removes the motion. It does n
 Scroll effects are in the table above.
 
 ### Timing and code for your own animation
+
+The table and the timing advice below are for your own animation. The built-in motion uses one 200ms duration and one ease-out curve, for entering and leaving alike.
 
 | Change | Duration |
 |--------|----------|

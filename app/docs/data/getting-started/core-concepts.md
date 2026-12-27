@@ -80,7 +80,7 @@ VaneUI uses a [three-tier CSS variable system](/docs/customization/css-variables
 Set by component class based on `data-size`:
 ```css
 .vane-button[data-size="md"] {
-  --fs-unit: 8;   /* Font size unit */
+  --fs-unit: 7;   /* Font size unit */
   --py-unit: 2;   /* Padding Y unit */
 }
 ```

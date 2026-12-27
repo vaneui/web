@@ -38,7 +38,7 @@ Checkbox is for a yes or no answer that is sent with a form, such as accepting t
 
 ## Sizes
 
-Checkboxes in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. A `Checkbox` nested inside a `Label` inherits the Label's size automatically. Set it once on the Label and both scale together.
+Checkboxes in different sizes: `xs`, `sm`, `md`, `lg`, `xl`. A Checkbox is `md` on its own and `sm` inside a `Label` with no size prop, because a `Checkbox` nested inside a `Label` inherits the Label's size automatically. Set it once on the Label and both scale together.
 
 ```tsx demo
 <Row flexWrap>
@@ -48,7 +48,7 @@ Checkboxes in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. A `Checkb
   </Label>
   <Label row itemsCenter htmlFor="size-sm">
     <Checkbox id="size-sm" defaultChecked/>
-    Size: sm (default)
+    Size: sm (Label default)
   </Label>
   <Label row itemsCenter md htmlFor="size-md">
     <Checkbox id="size-md" defaultChecked/>

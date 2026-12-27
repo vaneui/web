@@ -9,7 +9,7 @@ SectionTitle opens each major part of a page, such as features, pricing or FAQ. 
 
 ## Basic usage
 
-SectionTitle renders an `<h2>` heading for major section headings. It defaults to `fontSemibold` weight, `fontHeading` font family, `inheritAppearance` appearance, and left-aligned text.
+SectionTitle renders an `<h2>` heading for major section headings. It defaults to `fontSemibold` weight, `fontHeading` font family, `inheritAppearance` appearance, and `textStart` (text starts at the reading start).
 
 ```tsx demo
 <SectionTitle>Getting started</SectionTitle>
@@ -126,11 +126,11 @@ Use the `uppercase` prop to render the title in all caps. Capitals are slower to
 
 ## Text alignment
 
-SectionTitle is left-aligned by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
+SectionTitle starts at the reading start (`textStart`) by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
 
 ```tsx demo
 <Col>
-  <SectionTitle wFull>Left aligned (default)</SectionTitle>
+  <SectionTitle wFull>Start aligned (default)</SectionTitle>
   <SectionTitle wFull textCenter>Center aligned</SectionTitle>
   <SectionTitle wFull textRight>Right aligned</SectionTitle>
 </Col>

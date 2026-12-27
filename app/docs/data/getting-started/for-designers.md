@@ -2,7 +2,7 @@ You do not need to write code to design for VaneUI. You need the names of its op
 
 ## Five sizes, eight appearances, three variants, four shapes
 
-VaneUI describes a component with words, and the developer types the same words as [boolean props](/docs/getting-started/core-concepts#boolean-props-api). Each row of the picture below shows one set of choices and the prop name of each option. Buttons start at `sm`, `primary`, `outline` and `squircle`.
+VaneUI describes a component with words, and the developer types the same words as [boolean props](/docs/getting-started/core-concepts#boolean-props-api). Each row of the picture below shows one set of choices and the prop name of each option. Buttons start at `sm`, `primary`, `outline` and `squircle`. `primary` is the neutral ink, not the brand color: blue is `accent`.
 
 ```tsx preview
 <Card>
@@ -45,7 +45,7 @@ A size sets the text, padding, gap and corners together, so one word replaces se
 
 ## Tokens for design tools
 
-The package includes `@vaneui/ui/tokens.json`, in the Design Tokens Community Group (DTCG) format. It holds light and dark colors, the type scale, spacing, corners, control heights, shadows and motion. A tool or script that reads DTCG can turn it into color and text styles.
+The package includes `@vaneui/ui/tokens.json`, in the Design Tokens Community Group (DTCG) format. [CSS variables](/docs/customization/css-variables#design-tokens-file) lists the groups it holds. A tool or script that reads DTCG can turn it into color and text styles.
 
 VaneUI has no design file library and no Figma kit. A team can build one from `tokens.json`, or design in the browser with the tools below. [Design Tokens](/docs/foundations/design-tokens) explains what each value is for, and [All Tokens](/docs/foundations/all-tokens) lists every one.
 
@@ -59,7 +59,7 @@ VaneUI has no design file library and no Figma kit. A team can build one from `t
 
 ## Name components and props in the spec
 
-Write each element as its component and props, such as `<Button sm accent filled>`. "A small blue button" leaves three choices open. Use size and appearance names in place of pixels and hex values, and say what changes on a phone and in dark mode.
+Write each element as its component and props, such as `<Button accent filled>`. "A small blue button" leaves three choices open. Use size and appearance names in place of pixels and hex values, and say what changes on a phone and in dark mode.
 
 A design usually shows the ideal case. Draw what happens with a long name, and what the screen looks like while its data loads.
 

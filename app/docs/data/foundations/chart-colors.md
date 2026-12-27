@@ -24,7 +24,7 @@ The chart palette is eight CSS variables, `--chart-1` to `--chart-8`, declared o
 color-chart
 ```
 
-A chart reads these colors by itself. A series can name another one with `color`: an appearance such as `"danger"`, a slot from 1 to 8 or any CSS color.
+The table lists these colors under their `--color-chart-*` names, the copies [for your own elements](#the-same-colors-for-your-own-elements); setting one of those recolors no chart. A chart reads these colors by itself. A series can name another one with `color`: an appearance such as `"danger"`, a slot from 1 to 8 or any CSS color.
 
 ## One series takes one color
 

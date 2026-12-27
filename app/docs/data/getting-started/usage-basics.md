@@ -20,7 +20,7 @@ Components support five sizes, and a size prop scales padding, gap and radius to
 </Stack>
 ```
 
-> Most components default to `md`. The controls and the dense components default to `sm`: Button, IconButton, Input, Textarea, Select, Field, Label, NavLink, MenuItem, MenuLabel, Tooltip, Badge, and Table.
+> Most components default to `md`. The controls and the dense components default to `sm`: Button, IconButton, Input, Textarea, Select, Field, Label, NavLink, MenuItem, MenuLabel, Tooltip, Badge, Table, Breadcrumb, and SegmentedControl.
 
 ### Appearance props
 
@@ -153,9 +153,9 @@ Typography components (`PageTitle`, `SectionTitle`, `Title`) and layout componen
 </Section>
 ```
 
-- `PageTitle` scales: e.g., 24 units on desktop, 21 on tablet, 18 on mobile
-- `SectionTitle` scales: e.g., 18 units on desktop, 16 on tablet, 14 on mobile
-- `Title` scales: e.g., 12 units on desktop, 11 on tablet, 10 on mobile
+- `PageTitle` at `md` is 30px on desktop, 28px on tablet, 24px on mobile
+- `SectionTitle` at `md` is 20px on desktop and tablet, 18px on mobile
+- `Title` at `md` is 18px on desktop and tablet, 16px on mobile
 - `Section` padding/gap scales automatically across breakpoints
 
 ### Typography color inheritance

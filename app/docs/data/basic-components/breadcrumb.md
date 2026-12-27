@@ -14,9 +14,9 @@ Each BreadcrumbItem with `href` renders a link. An item without `href` renders t
 
 ```tsx demo
 <Breadcrumb>
-  <BreadcrumbItem href="#home">Home</BreadcrumbItem>
-  <BreadcrumbItem href="#docs">Docs</BreadcrumbItem>
-  <BreadcrumbItem href="#components">Components</BreadcrumbItem>
+  <BreadcrumbItem href="#basic-usage">Home</BreadcrumbItem>
+  <BreadcrumbItem href="#basic-usage">Docs</BreadcrumbItem>
+  <BreadcrumbItem href="#basic-usage">Components</BreadcrumbItem>
   <BreadcrumbItem>Breadcrumb</BreadcrumbItem>
 </Breadcrumb>
 ```
@@ -38,13 +38,13 @@ When the current page is not the last item, for example in a trail that ends wit
 ```tsx demo
 <Col>
   <Breadcrumb>
-    <BreadcrumbItem href="#settings">Settings</BreadcrumbItem>
-    <BreadcrumbItem href="#billing" current>Billing</BreadcrumbItem>
-    <BreadcrumbItem href="#invoices">Invoices</BreadcrumbItem>
+    <BreadcrumbItem href="#marking-the-current-page">Settings</BreadcrumbItem>
+    <BreadcrumbItem href="#marking-the-current-page" current>Billing</BreadcrumbItem>
+    <BreadcrumbItem href="#marking-the-current-page">Invoices</BreadcrumbItem>
   </Breadcrumb>
   <Breadcrumb>
-    <BreadcrumbItem href="#settings">Settings</BreadcrumbItem>
-    <BreadcrumbItem href="#billing" current={false}>Billing</BreadcrumbItem>
+    <BreadcrumbItem href="#marking-the-current-page">Settings</BreadcrumbItem>
+    <BreadcrumbItem href="#marking-the-current-page" current={false}>Billing</BreadcrumbItem>
   </Breadcrumb>
 </Col>
 ```
@@ -56,13 +56,13 @@ When the current page is not the last item, for example in a trail that ends wit
 ```tsx demo
 <Col>
   <Breadcrumb separator="/">
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
-    <BreadcrumbItem href="#projects">Projects</BreadcrumbItem>
+    <BreadcrumbItem href="#separators">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#separators">Projects</BreadcrumbItem>
     <BreadcrumbItem>vaneui</BreadcrumbItem>
   </Breadcrumb>
   <Breadcrumb separator="·">
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
-    <BreadcrumbItem href="#blog">Blog</BreadcrumbItem>
+    <BreadcrumbItem href="#separators">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#separators">Blog</BreadcrumbItem>
     <BreadcrumbItem>Release notes</BreadcrumbItem>
   </Breadcrumb>
 </Col>
@@ -75,23 +75,23 @@ The size prop on Breadcrumb sets the text, the separator and the gap between ite
 ```tsx demo
 <Col>
   <Breadcrumb xs>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#sizes">Home</BreadcrumbItem>
     <BreadcrumbItem>xs</BreadcrumbItem>
   </Breadcrumb>
   <Breadcrumb>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#sizes">Home</BreadcrumbItem>
     <BreadcrumbItem>sm</BreadcrumbItem>
   </Breadcrumb>
   <Breadcrumb md>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#sizes">Home</BreadcrumbItem>
     <BreadcrumbItem>md</BreadcrumbItem>
   </Breadcrumb>
   <Breadcrumb lg>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#sizes">Home</BreadcrumbItem>
     <BreadcrumbItem>lg</BreadcrumbItem>
   </Breadcrumb>
   <Breadcrumb xl>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#sizes">Home</BreadcrumbItem>
     <BreadcrumbItem>xl</BreadcrumbItem>
   </Breadcrumb>
 </Col>
@@ -104,15 +104,15 @@ An appearance on Breadcrumb colors the links. The current page keeps the strong 
 ```tsx demo
 <Col>
   <Breadcrumb primary>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#appearances">Home</BreadcrumbItem>
     <BreadcrumbItem>Primary</BreadcrumbItem>
   </Breadcrumb>
   <Breadcrumb accent>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#appearances">Home</BreadcrumbItem>
     <BreadcrumbItem>Accent</BreadcrumbItem>
   </Breadcrumb>
   <Breadcrumb info>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#appearances">Home</BreadcrumbItem>
     <BreadcrumbItem>Info</BreadcrumbItem>
   </Breadcrumb>
 </Col>
@@ -125,9 +125,9 @@ The list wraps between items first, and the separator stays with the item that f
 ```tsx demo
 <Card className="max-w-xs">
   <Breadcrumb>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
-    <BreadcrumbItem href="#docs">Documentation</BreadcrumbItem>
-    <BreadcrumbItem href="#components">Form components</BreadcrumbItem>
+    <BreadcrumbItem href="#long-trails-on-narrow-screens">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#long-trails-on-narrow-screens">Documentation</BreadcrumbItem>
+    <BreadcrumbItem href="#long-trails-on-narrow-screens">Form components</BreadcrumbItem>
     <BreadcrumbItem>Configuring field sections for prefixes and units</BreadcrumbItem>
   </Breadcrumb>
 </Card>
@@ -140,8 +140,8 @@ Put the Breadcrumb above the page title, so the trail reads first and the title 
 ```tsx demo
 <Col>
   <Breadcrumb>
-    <BreadcrumbItem href="#projects">Projects</BreadcrumbItem>
-    <BreadcrumbItem href="#website">Website</BreadcrumbItem>
+    <BreadcrumbItem href="#a-page-header-with-a-breadcrumb">Projects</BreadcrumbItem>
+    <BreadcrumbItem href="#a-page-header-with-a-breadcrumb">Website</BreadcrumbItem>
     <BreadcrumbItem>Settings</BreadcrumbItem>
   </Breadcrumb>
   <PageTitle>Settings</PageTitle>
@@ -168,8 +168,8 @@ import Link from "next/link";
 
 ```tsx demo
 <Breadcrumb>
-  <BreadcrumbItem href="#settings">Settings</BreadcrumbItem>
-  <BreadcrumbItem href="#billing">Billing</BreadcrumbItem>
+  <BreadcrumbItem href="#breadcrumb-do-and-don-t">Settings</BreadcrumbItem>
+  <BreadcrumbItem href="#breadcrumb-do-and-don-t">Billing</BreadcrumbItem>
   <BreadcrumbItem>Invoices</BreadcrumbItem>
 </Breadcrumb>
 ```
@@ -208,7 +208,7 @@ Breadcrumb has four theme nodes: `breadcrumb.main` (the `<nav>`), `breadcrumb.li
   breadcrumb: { main: { md: true }, item: { fontMedium: true } },
 }}>
   <Breadcrumb>
-    <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#customizing">Home</BreadcrumbItem>
     <BreadcrumbItem>Customized</BreadcrumbItem>
   </Breadcrumb>
 </ThemeProvider>

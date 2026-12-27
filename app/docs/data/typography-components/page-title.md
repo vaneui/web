@@ -118,11 +118,11 @@ Use the `italic` prop for italic emphasis.
 
 ## Text alignment
 
-PageTitle is left-aligned by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
+PageTitle starts at the reading start (`textStart`) by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
 
 ```tsx demo
 <Card>
-  <PageTitle wFull>Left aligned (default)</PageTitle>
+  <PageTitle wFull>Start aligned (default)</PageTitle>
   <PageTitle wFull textCenter>Center aligned</PageTitle>
   <PageTitle wFull textRight>Right aligned</PageTitle>
 </Card>

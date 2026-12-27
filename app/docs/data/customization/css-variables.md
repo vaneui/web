@@ -56,7 +56,7 @@ Components that render icons (`Button`, `IconButton`, `Icon`, `Badge`, `Chip`, `
 Replace `{appearance}` in variable names with one of:
 - `primary` - neutral/default styling (gray tones)
 - `secondary` - subtle styling (light gray)
-- `tertiary` - muted styling (darker gray)
+- `tertiary` - muted styling (gray, the quietest text)
 - `accent` - highlight color (blue, and the checked state of `Checkbox`, `Radio`, `Switch` and the `Progress` fill)
 - `success` - positive feedback (green)
 - `danger` - error/destructive (red)
@@ -81,7 +81,7 @@ Replace `{appearance}` in variable names with one of:
 - `--color-bg-filled-hover-{appearance}` - filled hover tint
 - `--color-bg-filled-active-{appearance}` - filled pressed tint
 - `--color-bg-raised` - the [dark-scheme surface](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) of a primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button`: neutral-900, one step above the neutral-950 page. It is set in the dark scheme only (`data-theme="dark"`, or `"system"` while the system prefers dark). Elsewhere these components take `--color-bg-primary`, so a light override of the page color still reaches them. Needs `@vaneui/ui` 1.8.2 or later.
-- `--color-bg-toggle` - the track of a filled `Switch` that is off: neutral 62% in light, 52% in dark, 3:1 against the page and a raised Card. Needs `@vaneui/ui` 1.13.0 or later.
+- `--color-bg-toggle` - the track of a filled `Switch` that is off: neutral 55.6% in light, 50.4% in dark, 3:1 against the page and a raised Card (the light value is darker from 1.18.0). Needs `@vaneui/ui` 1.13.0 or later.
 - `--color-bg-toggle-knob` - the knob of that Switch. Needs `@vaneui/ui` 1.13.0 or later.
 
 #### Where the hover and pressed tokens are painted
@@ -97,8 +97,8 @@ So keep every hover and pressed token at 4.5:1 against the text on it, and measu
 
 ### Border colors
 - `--color-border-{appearance}` - border color for outline variant
-- `--color-border-form` - border color for text fields (`Input`, `Textarea`, `Select`): neutral 63% in light, 58% in dark, so an outline field's line reaches 3:1 against the page, a Card and its own background. Kept off the appearance system, so secondary or tertiary `Card`, `Button`, and `Chip` keep their lighter border. Before `@vaneui/ui` 1.15.0 it was neutral 89% in light and 32% in dark. The short line between two unselected segments of a `SegmentedControl` keeps its lighter shade in `--color-divider-segment`.
-- `--color-border-toggle` - the edge of an unchecked `Checkbox` or `Radio` and of a `Switch` that is off (and the knob of an outline or ghost Switch): neutral 62% in light, 55% in dark, 3:1 against the page and a raised Card (WCAG 1.4.11). Needs `@vaneui/ui` 1.13.0 or later; earlier releases drew these edges in `--color-border-form`.
+- `--color-border-form` - border color for text fields (`Input`, `Textarea`, `Select`): neutral 55.6% in light, 58% in dark, so an outline field's line reaches 3:1 against the page, a Card and its own background (the light value is darker from 1.18.0). Kept off the appearance system, so secondary or tertiary `Card`, `Button`, and `Chip` keep their lighter border. Before `@vaneui/ui` 1.15.0 it was neutral 89% in light and 32% in dark. The short line between two unselected segments of a `SegmentedControl` keeps its lighter shade in `--color-divider-segment`.
+- `--color-border-toggle` - the edge of an unchecked `Checkbox` or `Radio` and of a `Switch` that is off (and the knob of an outline or ghost Switch): neutral 55.6% in light and dark, 3:1 against the page and a raised Card (WCAG 1.4.11; the light value is darker from 1.18.0). Needs `@vaneui/ui` 1.13.0 or later; earlier releases drew these edges in `--color-border-form`.
 
 ### Focus ring colors
 - `--color-focus-{appearance}` - focus-visible outline color (used by all variants)
@@ -116,7 +116,7 @@ From `@vaneui/ui` 1.15.0, both stylesheets declare tokens for a page's own eleme
 | `--color-line`, `--color-line-strong` | A `Divider`; the 3:1 edge of an unchecked `Checkbox`, `Radio` or `Switch` |
 | `--color-selected`, `--color-on-selected` | A checked accent `Checkbox` and its mark |
 | `--color-chart-1` to `--color-chart-8` | A copy of the [series colors of `@vaneui/charts`](/docs/foundations/chart-colors), light and dark. A chart reads its own tokens, so setting one recolors no chart |
-| `--shadow-raised`, `--shadow-overlay`, `--shadow-dialog` | The shadows of a `<Card shadow>`, of a `Popup` or Menu dropdown and of a `Modal`, with the alphas of the scheme around them |
+| `--shadow-raised`, `--shadow-overlay`, `--shadow-dialog` | The shadows of a `<Card shadow>`, of a `Popup`, Menu dropdown, `Tooltip` or open `Select` list and of a `Modal`, with the alphas of the scheme around them |
 | `--transition-duration-fast`, `--transition-duration-slow` | 100ms, and 300ms for a panel or a sheet |
 | `--transition-timing-enter`, `--transition-timing-exit` | The components' ease-out, for something coming in, and an ease-in for something leaving |
 
@@ -135,7 +135,15 @@ The library declares the role, chart, elevation and motion names above in the `t
 
 ### Design tokens file
 
-`@vaneui/ui/tokens.json` holds the same tokens in the Design Tokens (DTCG) format, for design tools and token pipelines: `light.color.*` and `dark.color.*` (every color token with the value the stylesheet gives it in that scheme, the role tokens as aliases of the colors they name), `light.shadow.*` and `dark.shadow.*`, `transition.*` and `breakpoint.*` (`mobile`, `tablet` and `desktop`). The build writes it from `tokens.css`.
+`@vaneui/ui/tokens.json` holds the tokens in the Design Tokens (DTCG) format, for design tools and token pipelines. Its top-level groups:
+
+- `light` and `dark`: `color.*` (every color token with the value the stylesheet gives it in that scheme, the role tokens as aliases of the colors they name) and `shadow.*`.
+- `palette`: the neutral ramp, which the grays of both schemes are aliases of.
+- `transition` and `breakpoint` (`mobile`, `tablet` and `desktop`).
+- `typography`, `spacing`, `radius` and `controlHeight`: the type scale, spacing, corners and control heights.
+- `zIndex`, `opacity`, `borderWidth`, `focusRing` and `overlay`.
+
+The groups from `typography` on, and `palette`, need `@vaneui/ui` 1.18.0 or later. The build writes the file.
 
 ## Seed colors
 

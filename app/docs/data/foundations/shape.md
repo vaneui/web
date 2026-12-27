@@ -11,7 +11,7 @@ A pill is for controls and labels, not for surfaces, so it is shown on a button 
   <Col itemsCenter>
     <Card noPadding itemsCenter justifyCenter style={{ width: '100%', maxWidth: '10rem', height: '6rem' }}>
       <Text fontSemibold>squircle</Text>
-      <Text xs secondary textCenter>12px radius × 2.4</Text>
+      <Text xs secondary textCenter>28.8px squircle</Text>
     </Card>
     <Row flexWrap justifyCenter>
       <Button>Save</Button>
@@ -29,7 +29,9 @@ A pill is for controls and labels, not for surfaces, so it is shown on a button 
     </Row>
   </Col>
   <Col itemsCenter>
-    <Button lg pill fontSemibold style={{ width: '100%', maxWidth: '10rem', height: '6rem' }}>pill</Button>
+    <Row justifyCenter style={{ width: '100%', height: '6rem' }}>
+      <Button lg pill fontSemibold style={{ width: '100%', maxWidth: '10rem' }}>pill</Button>
+    </Row>
     <Row flexWrap justifyCenter>
       <Button pill>Save</Button>
       <Badge>New</Badge>
@@ -195,7 +197,7 @@ VaneUI handles this for you where it builds the nesting itself: segments in a `S
 
 ## Let the size set the radius
 
-Corners grow with the size prop, so a large button and a small one look equally round. A `Card`'s base radius is 8px at `xs`, 12px at `md` and 16px at `xl`. A radius you fix by hand breaks that balance, so change the size and let the corner follow.
+Corners grow with the size prop, so a large button and a small one look equally round. A `Card`'s base radius is 10px at `sm`, 12px at `md` and 14px at `lg`. A radius you fix by hand breaks that balance, so change the size and let the corner follow.
 
 ```tsx preview
 <Col>
@@ -222,7 +224,11 @@ Corners grow with the size prop, so a large button and a small one look equally 
 
 ## Sharpen or soften the whole library at once
 
-You can make every component sharper or rounder with one setting, without adding a prop anywhere. Use it when your brand calls for crisper or friendlier corners. Pills stay pills, and sharp boxes stay square.
+You can make corners sharper or rounder with one CSS variable, `--br-scale` (1 by default), without adding a prop anywhere. Use it when your brand calls for crisper or friendlier corners. Below 1 it sharpens every component. Above 1 only surfaces such as cards and dialogs get rounder, because a squircle control is already as round as it gets. Pills stay pills, and sharp boxes stay square.
+
+```css
+:root { --br-scale: 0.5; }
+```
 
 ```tsx preview
 <Grid3>

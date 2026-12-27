@@ -54,10 +54,10 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [IconButton](https://vaneui.com/docs/basic-components/icon-button.md): A square icon-only button with customizable appearance, size, and shape. Supports loading state and renders as anchor when href is provided.
 - [NavLink](https://vaneui.com/docs/basic-components/navlink.md): A navigation link for sidebars, nav menus and tab bars. Supports active state, icons, start and bottom indicator lines, and renders as anchor or button.
 - [Badge](https://vaneui.com/docs/basic-components/badge.md): Badge highlights information such as notifications or counts in a non-intrusive way. Often paired with other elements like icons or navigation links.
-- [Chip](https://vaneui.com/docs/basic-components/chip.md): Compact token for tags, attributes, or other discrete entities inline with text. Defaults to secondary appearance, outline variant, and rounded shape.
+- [Chip](https://vaneui.com/docs/basic-components/chip.md): Compact token for tags, attributes, or other discrete entities inline with text. Defaults to secondary appearance, outline variant, and squircle shape.
 - [Code](https://vaneui.com/docs/basic-components/code.md): Renders inline code snippets in a themed monospace surface. Use for commands, file paths, or technical terms in prose; renders as an anchor when given href.
-- [Kbd](https://vaneui.com/docs/basic-components/kbd.md): Displays keyboard keys and shortcuts with monospace font, border, and a raised 3D effect. Ideal for documenting keyboard shortcuts.
-- [Mark](https://vaneui.com/docs/basic-components/mark.md): Highlights text with a background color for emphasis. Defaults to warning (yellow) appearance for a natural highlighter effect.
+- [Kbd](https://vaneui.com/docs/basic-components/kbd.md): A flat gray key in the UI font for keyboard keys and shortcuts. The border prop adds an edge, and fontMono the monospace font.
+- [Mark](https://vaneui.com/docs/basic-components/mark.md): Highlights text with a background color for emphasis. Defaults to warning (amber) appearance for a natural highlighter effect.
 - [Icon](https://vaneui.com/docs/basic-components/icon.md): A lightweight SVG wrapper that provides consistent sizing, color inheritance, and themed appearances for icons.
 - [Alert](https://vaneui.com/docs/basic-components/alert.md): Alert is a live region for messages that follow a user action. It announces itself when it appears, assertively by default or politely on request.
 - [Spinner](https://vaneui.com/docs/basic-components/spinner.md): Spinner indicates that something is in progress. The ring is sized in em, so it scales with the size prop and lines up with text.
@@ -84,18 +84,18 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Text](https://vaneui.com/docs/typography-components/text.md): The primary component for rendering all text content. It provides props to control typographic properties like size, weight, color, and alignment.
 - [PageTitle](https://vaneui.com/docs/typography-components/page-title.md): A specialized component for the primary heading of a page. It ensures consistent styling for top-level titles across your application.
 - [SectionTitle](https://vaneui.com/docs/typography-components/section-title.md): A component for rendering headings of major sections within a page. It helps to create a clear and accessible document structure.
-- [Title](https://vaneui.com/docs/typography-components/title.md): React Title component for Tailwind CSS v4: an h3 heading for cards, dialogs and subsections, one level below SectionTitle, with size, color and weight props.
+- [Title](https://vaneui.com/docs/typography-components/title.md): An h3 heading for cards, dialogs and subsections, one level below SectionTitle, with size, color and weight props.
 - [Link](https://vaneui.com/docs/typography-components/link.md): Renders an accessible and themeable anchor link for navigation. Use this to direct users to other pages or external websites.
 - [List](https://vaneui.com/docs/typography-components/list.md): A container for displaying a series of related items in an ordered or unordered fashion. Documents both List and its ListItem entries.
-- [Blockquote](https://vaneui.com/docs/typography-components/blockquote.md): Displays quoted content with a left border accent. Inherits appearance from the parent by default, so it blends into themed containers.
+- [Blockquote](https://vaneui.com/docs/typography-components/blockquote.md): Displays quoted content with an accent border on the start side. Inherits appearance from the parent by default, so it blends into themed containers.
 
 ## Layout Components
 
 - [Container](https://vaneui.com/docs/layout-components/container.md): Manages the main content area by centering it and applying a max-width. It ensures a consistent and readable layout across different screen sizes.
 - [Section](https://vaneui.com/docs/layout-components/section.md): Groups related content and owns the outer padding and background of a page band. Renders as a plain wrapper by default; pass as="section" for a landmark.
-- [Row](https://vaneui.com/docs/layout-components/row.md): A fundamental layout component that arranges its children in a horizontal line. It is built on the flexbox model and is used to create columns.
-- [Col](https://vaneui.com/docs/layout-components/col.md): React Col component for Tailwind CSS v4: a vertical flex column with a gap and no padding, for content inside a Row, Card or Section. See when to use Stack.
-- [Stack](https://vaneui.com/docs/layout-components/stack.md): React Stack component for Tailwind CSS v4: a padded, wrapping column or row with even gaps, set by boolean props. See when to use Col, Row or Card instead.
+- [Row](https://vaneui.com/docs/layout-components/row.md): A flex row that places its children side by side, centered vertically with a gap, for toolbars, button groups and side-by-side columns.
+- [Col](https://vaneui.com/docs/layout-components/col.md): A vertical flex column with a gap and no padding, for content inside a Row, Card or Section. See when to use Stack.
+- [Stack](https://vaneui.com/docs/layout-components/stack.md): A padded, wrapping column or row with even gaps, set by boolean props. See when to use Col, Row or Card instead.
 - [Card](https://vaneui.com/docs/layout-components/card.md): Card is a container that groups related content with consistent styling. It can contain text, images, and other components.
 - [Accordion](https://vaneui.com/docs/layout-components/accordion.md): Accordion shows titled rows that expand to reveal their content. Each item is a native details element, with one open at a time or several with multiple.
 - [Grid](https://vaneui.com/docs/layout-components/grid.md): Grid2 through Grid6 render two to six equal-width columns that reduce on smaller screens. They share one API and differ only in column count.

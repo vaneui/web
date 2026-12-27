@@ -122,7 +122,7 @@ The size prop sets the text, radius, padding, gap and icon together. Alert text 
 
 A `Text` that carries the message, on its own or in a `Col`, `Stack` or `Row` of the message (at any depth: a `Col` of title and description above a `Row` of buttons counts), follows the Alert's size too: an unsized `Text` takes the Alert's text size, and `<Text sm>` sits one step below it (12px at `md`, too small for a description). Give the title and the description the same size and set the title apart with `fontSemibold`, as in the examples above. This needs `@vaneui/ui` 1.7.2 or later. Before it, such a `Text` stayed at 16px at every Alert size. From `@vaneui/ui` 1.13.0 the wrappers count at any depth; before it only a `Text` one wrapper deep took the Alert's size, title color and secondary description. Browsers without `@scope` (Firefox before 146) keep the one-wrapper rule.
 
-| Size | Text | Radius | Padding | Gap | Icon |
+| Size | Text | Radius (at `rounded`) | Padding | Gap | Icon |
 |------|------|--------|---------|-----|------|
 | `xs` | 12px | 6px | 8px | 6px | 14px |
 | `sm` | 14px | 7px | 12px | 6px | 16px |

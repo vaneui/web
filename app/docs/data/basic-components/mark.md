@@ -9,7 +9,7 @@ Mark picks out a search match or a changed value in running text. It renders the
 
 ## Basic usage
 
-Highlight text with the `Mark` component. Defaults to `warning` (yellow) appearance for a natural highlighter effect.
+Highlight text with the `Mark` component. Defaults to `warning` (amber) appearance for a natural highlighter effect.
 
 ```tsx demo
 <Row flexWrap>

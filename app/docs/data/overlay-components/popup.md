@@ -309,6 +309,8 @@ Set `disabled` on `Popup` (or `PopupTrigger`) to suppress opening regardless of 
 | `noAnimation` | `false` | Disable enter/exit transitions |
 | `transitionDuration` | `200` | Animation duration in ms |
 | `disabled` | `false` | Prevent popup from opening |
+| `modal` | `false` | Trap `Tab` focus inside, move focus in on open and back on close, and set `aria-modal` |
+| `autoFocus` | `false` | Move focus into the popup when it opens (implied by `modal`; a click-mode PopupTrigger sets it) |
 | `hideWhenDetached` | `false` | Hide when anchor scrolls out of view (uses `IntersectionObserver`) |
 | `role` | `"dialog"` | ARIA role (set `"tooltip"` for tooltip patterns) |
 | `arrow` | `false` | Render arrow pointer |
@@ -366,7 +368,7 @@ return (
 </PopupTrigger>
 ```
 
-**Do:** use `PopupTrigger` in click mode for a panel with controls, because it moves focus into the popup and back to the trigger on close. **Don't:** open a standalone Popup with controls and no `autoFocus`, because it renders at the end of `<body>` and `Tab` from the trigger never reaches it (see [the focus question below](#does-focus-move-into-a-popup-when-it-opens)).
+**Do:** use `PopupTrigger` in click mode for a panel with controls, because it moves focus into the popup and back to the trigger on close. **Don't:** open a standalone Popup with controls and no `autoFocus`, because focus stays on the trigger and nothing tells a keyboard or screen reader user to move into the popup (see [the focus question below](#does-focus-move-into-a-popup-when-it-opens)).
 
 **Do:** give a standalone Popup an `aria-label` or `aria-labelledby`, because a screen reader announces a dialog by its name. **Don't:** leave it unnamed; PopupTrigger names its popup after the trigger, but a Popup on its own cannot.
 

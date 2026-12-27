@@ -5,11 +5,11 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/kbd/Kbd.
 since: 0.9.0
 ---
 
-Kbd shows a key the reader presses, on its own or as part of a shortcut. It renders the native `<kbd>` element, with a font one step smaller than Code at the same size. It is a flat gray key with no border.
+Kbd shows a key the reader presses, on its own or as part of a shortcut. It renders the native `<kbd>` element, with a font slightly smaller than Code at the same size. It is a flat gray key with no border.
 
 ## Basic usage
 
-Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. In 14px UI text it is about an 18px key with 12px text. `border` adds an edge and `fontMono` the monospace font.
+Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. In 14px UI text it is about a 20px key with 12px text. `border` adds an edge and `fontMono` the monospace font.
 
 ```tsx demo
 <Row flexWrap>

@@ -42,7 +42,7 @@ A Switch inside a Label inherits the Label's size, so set it once.
 
 ## Appearances
 
-The appearance colours the track when the switch is on, and the focus ring. A Switch is blue (`accent`) by default. A filled Switch that is off is a gray track with a white knob, and the default `md` track is 32x18px.
+The appearance colours the track when the switch is on, and the focus ring. A Switch is blue (`accent`) by default. A filled Switch that is off is a gray track with a white knob, and the track is 32x18px on its own (`md`) and about 28x16px inside a `Label` (`sm`).
 
 ```tsx demo
 <Row flexWrap>

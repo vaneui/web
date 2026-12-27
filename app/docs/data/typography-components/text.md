@@ -213,15 +213,21 @@ Control how long unbreakable strings behave when they would overflow the contain
 
 ```tsx demo
 <Col>
-  <Text breakNormal className="w-48 border border-gray-300 p-2">
-    breakNormal: https://vaneui.com/docs/typography-components/text overflows.
-  </Text>
-  <Text breakWords className="w-48 border border-gray-300 p-2">
-    breakWords: https://vaneui.com/docs/typography-components/text wraps.
-  </Text>
-  <Text breakAll className="w-48 border border-gray-300 p-2">
-    breakAll: https://vaneui.com/docs/typography-components/text wraps.
-  </Text>
+  <Card sm className="w-48">
+    <Text breakNormal>
+      breakNormal: https://vaneui.com/docs/typography-components/text overflows.
+    </Text>
+  </Card>
+  <Card sm className="w-48">
+    <Text breakWords>
+      breakWords: https://vaneui.com/docs/typography-components/text wraps.
+    </Text>
+  </Card>
+  <Card sm className="w-48">
+    <Text breakAll>
+      breakAll: https://vaneui.com/docs/typography-components/text wraps.
+    </Text>
+  </Card>
 </Col>
 ```
 

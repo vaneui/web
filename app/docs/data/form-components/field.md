@@ -154,7 +154,7 @@ function DateInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
 
 ## Radio groups
 
-A `radiogroup` is not a labelable element, so Field labels it by reference with `aria-labelledby` instead of `htmlFor`, and leaves the individual radios alone.
+An element with `role="radiogroup"` is not a labelable element, so Field labels it by reference with `aria-labelledby` instead of `htmlFor`, and leaves the individual radios alone.
 
 ```tsx demo
 <Field label="Billing period" description="Change it any time.">

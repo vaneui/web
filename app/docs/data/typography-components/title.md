@@ -9,7 +9,7 @@ Title is the third level of the heading set, used for card headings, dialog titl
 
 ## Basic usage
 
-Title renders an `<h3>` heading for subsection headings. It defaults to `fontSemibold` weight, `fontHeading` font family, and left-aligned text.
+Title renders an `<h3>` heading for subsection headings. It defaults to `fontSemibold` weight, `fontHeading` font family, and `textStart` (text starts at the reading start).
 
 ```tsx demo
 <Title>Subsection heading</Title>
@@ -126,11 +126,11 @@ Use the `uppercase` prop to render the title in all caps. Capitals are slower to
 
 ## Text alignment
 
-Title is left-aligned by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
+Title starts at the reading start (`textStart`) by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
 
 ```tsx demo
 <Card>
-  <Title wFull>Left aligned (default)</Title>
+  <Title wFull>Start aligned (default)</Title>
   <Title wFull textCenter>Center aligned</Title>
   <Title wFull textRight>Right aligned</Title>
 </Card>

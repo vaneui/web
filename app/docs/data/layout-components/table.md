@@ -48,7 +48,7 @@ A Table is for data the reader compares across rows and down columns, under head
 
 ## Sizes
 
-The size prop scales both text and cell padding, and it cascades from the table to every cell. Set it once on `Table` to size the whole table: `xs`, `sm` (default), `md`, `lg`, `xl`. The default has 14px text, 36px body rows under a 40px header row and 12px cell sides.
+The size prop scales both text and cell padding, and it cascades from the table to every cell. Set it once on `Table` to size the whole table: `xs`, `sm` (default), `md`, `lg`, `xl`. The default has 14px text, body rows about 37px tall under a 40px header row and 12px cell sides.
 
 ```tsx demo
 <Stack>

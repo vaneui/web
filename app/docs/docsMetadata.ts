@@ -226,7 +226,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'chip',
         name: 'Chip',
-        description: 'Compact token for tags, attributes, or other discrete entities inline with text. Defaults to secondary appearance, outline variant, and rounded shape.',
+        description: 'Compact token for tags, attributes, or other discrete entities inline with text. Defaults to secondary appearance, outline variant, and squircle shape.',
         componentKey: "chip",
       },
       {
@@ -238,13 +238,13 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'kbd',
         name: 'Kbd',
-        description: 'Displays keyboard keys and shortcuts with monospace font, border, and a raised 3D effect. Ideal for documenting keyboard shortcuts.',
+        description: 'A flat gray key in the UI font for keyboard keys and shortcuts. The border prop adds an edge, and fontMono the monospace font.',
         componentKey: "kbd",
       },
       {
         slug: 'mark',
         name: 'Mark',
-        description: 'Highlights text with a background color for emphasis. Defaults to warning (yellow) appearance for a natural highlighter effect.',
+        description: 'Highlights text with a background color for emphasis. Defaults to warning (amber) appearance for a natural highlighter effect.',
         componentKey: "mark",
       },
       {
@@ -385,7 +385,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'title',
         name: 'Title',
-        description: 'React Title component for Tailwind CSS v4: an h3 heading for cards, dialogs and subsections, one level below SectionTitle, with size, color and weight props.',
+        description: 'An h3 heading for cards, dialogs and subsections, one level below SectionTitle, with size, color and weight props.',
         componentKey: "title",
       },
       {
@@ -405,7 +405,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'blockquote',
         name: 'Blockquote',
-        description: 'Displays quoted content with a left border accent. Inherits appearance from the parent by default, so it blends into themed containers.',
+        description: 'Displays quoted content with an accent border on the start side. Inherits appearance from the parent by default, so it blends into themed containers.',
         componentKey: "blockquote",
       },
     ]
@@ -430,19 +430,19 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'row',
         name: 'Row',
-        description: 'A fundamental layout component that arranges its children in a horizontal line. It is built on the flexbox model and is used to create columns.',
+        description: 'A flex row that places its children side by side, centered vertically with a gap, for toolbars, button groups and side-by-side columns.',
         componentKey: "row",
       },
       {
         slug: 'col',
         name: 'Col',
-        description: 'React Col component for Tailwind CSS v4: a vertical flex column with a gap and no padding, for content inside a Row, Card or Section. See when to use Stack.',
+        description: 'A vertical flex column with a gap and no padding, for content inside a Row, Card or Section. See when to use Stack.',
         componentKey: "col",
       },
       {
         slug: 'stack',
         name: 'Stack',
-        description: 'React Stack component for Tailwind CSS v4: a padded, wrapping column or row with even gaps, set by boolean props. See when to use Col, Row or Card instead.',
+        description: 'A padded, wrapping column or row with even gaps, set by boolean props. See when to use Col, Row or Card instead.',
         componentKey: "stack",
       },
       {
