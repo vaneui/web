@@ -70,6 +70,27 @@ test('spacing-scale: every spacing step with its px, then the steps by size of e
   }
 });
 
+test('spacing-scale: the opening sentence claims no more than the scale holds (side padding follows a control\'s height)', async () => {
+  const md = await block('spacing-scale');
+  const prose = md.split('\n').filter((line) => line.trim() && !/^\s*\|/.test(line)).join(' ');
+  // Most paddings and gaps are steps of the base, but not all: a control's side padding is set from
+  // its height (a Button's is not a step of 4px at every size), so a sentence that says every padding,
+  // gap and size is a step of it tells a reader something the next table contradicts
+  for (const claim of [
+    /\b(every|all|each)\b[^.]*\b(padding|paddings|gap|gaps|size|sizes)\b[^.]*\b(step|steps|multiple|multiples)\b/i,
+    /\b(padding|paddings|gap|gaps)\b[^.]*\b(always|without exception)\b[^.]*\b(step|multiple)\b/i,
+  ]) {
+    assert.doesNotMatch(prose, claim, 'the block says every padding, gap and size is a step of the base');
+  }
+  // What is true: most paddings and gaps are steps, and the side padding follows the control's height
+  assert.match(prose, /\b(most|many)\b[^.]*\b(padding|paddings|gap|gaps)\b/i, 'the block does not say which paddings and gaps are steps');
+  assert.match(
+    prose,
+    /\b(side|inline|horizontal|left and right)\b[^.]*\bpadding\b[^.]*\bheight\b|\bheight\b[^.]*\b(side|inline|horizontal|left and right)\b[^.]*\bpadding\b/i,
+    "the block does not say that a control's side padding follows its height",
+  );
+});
+
 test('radius-scale: surface and control corners at each size, the base, the corner scale and the squircle scale', async () => {
   const md = await block('radius-scale');
   const rows = tableRows(md);

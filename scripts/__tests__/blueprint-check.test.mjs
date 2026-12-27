@@ -138,6 +138,13 @@ const wrong = (expected, [first, ...also]) => [...first, expected, ...also];
 
 // Each way to get a drawing wrong: what changes in it, the one thing the audit says, and what else has
 // to change with it (the caption of a wrong number agrees with the label)
+/**
+ * A caption the eye reads, in the corner of the paper: the component and its enlargement as `shown`
+ * (hidden from screen readers, as the site's are), and the words a screen reader hears
+ */
+const SHOWN_CAPTION = (shown, heard = 'Button sm, drawn at 4 times its size. Height 32px, Padding 12px, Gap 6px, Corner 8px, Line height 20px, Text 14px.') => '<figcaption style="position: absolute; left: 0; bottom: 0; font-size: 12px; width: 280px">'
+  + `<span aria-hidden="true">Button sm</span> <span aria-hidden="true">${shown}</span><span class="sr-only">${heard}</span></figcaption>`;
+
 const WRONG = {
   'a number that is not the size': [HEIGHT, HEIGHT.replaceAll('32', '33'), /the label "Height" says 33, the component measures 32$/, ['Height 32px', 'Height 33px']],
   'the radius a squircle is drawn at': [CORNER, CORNER.replaceAll('8<', '19.2<').replace('data-value="8"', 'data-value="19.2"'), /the label "Corner" says 19\.2, the component measures 8$/, ['Corner 8px', 'Corner 19.2px']],
@@ -225,7 +232,17 @@ const WRONG = {
   'an accent that went gray with the drawing': ['<div class="labels"', '<style>:root { --lp-mark: #595959; }</style><div class="labels"', /the site's accent \(--lp-mark\) around it is 89 89 89, no longer a color$/],
   'squares that are not as faint as they were': ['<figure', '<figure style="--grid: rgb(0 0 0 / .2)"', /the lines of its squares are 204 204 204 on the paper, not 237 237 237$/],
   'a drawing under the content': [FIGURE, `<h2>Before</h2>${FIGURE}`, /it is not between the page title and the content/],
+  // The caption the eye reads gives the enlargement as a bare "4×", the words for it only to a screen reader
+  'an enlargement shown with no words for it': [CAPTION, SHOWN_CAPTION('4×'), /its caption shows "4×" with no words for it: say that the drawing is 4 times the component's size/],
+  // The words are there for the eye, and a screen reader hears no enlargement at all
+  'an enlargement a screen reader is not told': [CAPTION, SHOWN_CAPTION('drawn at 4×', 'Button sm. Height 32px, Padding 12px, Gap 6px, Corner 8px, Line height 20px, Text 14px.'), /its caption does not tell a screen reader that the component is drawn at 4 times its size/],
 };
+
+test('a caption that shows its enlargement in words to the eye and to a screen reader passes', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  assert.deepEqual(await audit(change([[CAPTION, SHOWN_CAPTION('drawn at 4×')]])), []);
+  assert.deepEqual(await audit(change([[CAPTION, SHOWN_CAPTION('4× its size')]])), []);
+});
 
 test('each way to get a drawing wrong is reported, and nothing else', { timeout: 180_000, concurrency: 6 }, async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;

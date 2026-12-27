@@ -195,9 +195,27 @@ test('a CSS variable a docs section documents is found there before the token ta
   }
 });
 
-test('--br-scale finds the CSS variables section that documents it first', () => {
+test('--br-scale finds the sections that document it first, before pages that only mention it', () => {
   const built = prepareIndex(buildSearchIndex(ROOT));
-  assert.equal(search(built, '--br-scale')[0]?.entry.url, '/docs/customization/css-variables#corner-radius-for-the-whole-library');
+  // Two sections say what the variable does and how to set it: the CSS variables guide and the
+  // Shape foundation. Either may come first; both come before a page that names it in passing (the
+  // shape row of Common Props) and before the token tables that list its value.
+  const prose = proseByUrl();
+  const order = search(built, '--br-scale').map((h) => h.entry.url);
+  const pageOf = (url: string) => url.split('#')[0];
+  assert.deepEqual(
+    order.slice(0, 2).map(pageOf).toSorted(),
+    ['/docs/customization/css-variables', '/docs/foundations/shape'],
+    `the first hits are ${order.slice(0, 4).join(', ')}`,
+  );
+  for (const url of order.slice(0, 2)) assert.ok(prose.get(url)?.includes('--br-scale'), `${url} does not say what --br-scale does`);
+  for (const after of ['/docs/reference/common-props#shape', '/docs/foundations/all-tokens']) {
+    const at = order.indexOf(after);
+    assert.ok(at === -1 || at >= 2, `${after} comes at ${at}, before a section that documents --br-scale`);
+  }
+  for (const [i, url] of order.entries()) {
+    if (url.startsWith('/docs/foundations/design-tokens#')) assert.ok(i >= 2, `the Design Tokens table ${url} comes at ${i}`);
+  }
 });
 
 test('the built index covers every docs page with unique anchors per page', () => {

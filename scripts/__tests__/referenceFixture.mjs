@@ -169,6 +169,15 @@ function breakpoints() {
   }).join('')}</div>`);
 }
 
+/** What each group of the list is for, above its rows */
+const GROUP_LEADS = {
+  typography: 'The font size, line height and weight of Text and the titles at each size.',
+  spacing: 'The steps of the spacing base that the padding and the gap of a component take.',
+  radius: 'The corner of a surface (a Card, a Modal, a Popup) and of a control at each size.',
+  height: 'The height of a Button, an IconButton, a field and an Avatar at each size.',
+  shadow: 'The shadow of a raised Card, of a Popup and of a Modal, in order of elevation.',
+};
+
 /** The all-tokens list: a search, a group choice, a status line, and one row per token by group */
 function allTokens(wrong) {
   const rows = new Map();
@@ -202,7 +211,8 @@ function allTokens(wrong) {
     return `<div data-token-row="${esc(row.name)}" class="token-row"><code style="overflow-wrap:anywhere">${esc(row.name)}</code><button type="button" class="copy" aria-label="Copy ${esc(row.name)}">Copy</button>${values}<span class="desc">${esc(row.descriptions.join(' '))}</span></div>`;
   };
   const extra = wrong.has('all-unknown') ? '<div data-token-row="--no-such-token" class="token-row"><code>--no-such-token</code> 4px</div>' : '';
-  const sections = [...groups].map(([g, list]) => `<section data-token-group="${g}"><h3>${g}</h3>${list.map(rowHtml).join('')}</section>`).join('');
+  // Each group names what its tokens are for, in the words a reader searches with
+  const sections = [...groups].map(([g, list]) => `<section data-token-group="${g}"><h3>${g}</h3>${GROUP_LEADS[g] ? `<p class="lead">${GROUP_LEADS[g]}</p>` : ''}${list.map(rowHtml).join('')}</section>`).join('');
   const options = ['all', ...groups.keys()].map((g) => `<option value="${g}">${g}</option>`).join('');
   const live = wrong.has('search-assertive') ? 'aria-live="assertive"' : 'role="status"';
   // A page that ignores the URL and keeps nothing for Back (no back-forward cache, no form restore)
@@ -239,8 +249,12 @@ const apply = () => {
   let shown = 0;
   for (const row of document.querySelectorAll('[data-token-row]')) {
     const g = row.closest('[data-token-group]')?.dataset.tokenGroup;
-    const text = ${wrong.has('search-name-only') ? 'row.dataset.tokenRow' : 'row.textContent'}.toLowerCase();
-    const on = (!q || text.includes(q)) && (${wrong.has('group-ignored') ? 'true' : "group.value === 'all' || g === group.value"});
+    const groupText = [...(row.closest('[data-token-group]')?.querySelectorAll('h3, .lead') ?? [])].map((el) => el.textContent).join(' ');
+    const own = ${wrong.has('search-name-only') ? 'row.dataset.tokenRow' : 'row.textContent'};
+    // search-row-only: a row is found by its own text alone, not by what its group is for
+    const text = (${wrong.has('search-name-only') || wrong.has('search-row-only') ? 'own' : "own + ' ' + groupText"}).toLowerCase();
+    const found = ${wrong.has('search-too-wide') ? "!q || text.includes(q) || q.length > 3" : '!q || text.includes(q)'};
+    const on = found && (${wrong.has('group-ignored') ? 'true' : "group.value === 'all' || g === group.value"});
     row.hidden = !on;
     if (on) shown++;
   }

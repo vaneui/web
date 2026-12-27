@@ -30,6 +30,13 @@
  *   of a box, the palette has a tab stop, or the page's Markdown places a block the page does not
  *   show (referenceIssues lists the rules). Without JavaScript the blocks show in full, every
  *   appearance's table included (auditReferenceUnscripted),
+ * - it is a component page and its head does not show "Since <version>", the `since` of its frontmatter
+ *   (sinceIssues); below 768px a props table shows Prop, Default or Description past the screen's edge with
+ *   no `[data-scroll-cue]` that says more columns follow (propsTableIssues); an anatomy picture
+ *   (`data-anatomy`, placed by an `anatomy` fence, and on the six pages of ANATOMY_PAGES) does not name its
+ *   parts as text a screen reader reads, in a figure with a caption or a list, at 4.5:1 and inside the
+ *   screen (anatomyIssues); a chip of a line on a fill (LINE_CHIPS) shows a square of the fill
+ *   (auditLineChips),
  * - it is the landing, and its Fig. 01 (a live card with lines that name its props) does not lie on the squares
  *   of its paper, is not drawn in the grays of the drawings, or has a line that ends beside its part, a label
  *   that is cut off, covered or names a prop its code sample does not have there, or a width the card is not, or
@@ -478,10 +485,11 @@ export const BLUEPRINTS = new Map([
   ['/', 'zoom'],
   ['/docs/foundations/spacing-and-layout', 'sizes'],
   ...Object.entries({
-    'basic-components': ['button', 'icon-button', 'navlink', 'badge', 'chip', 'code', 'kbd', 'icon', 'alert', 'spinner', 'progress', 'avatar', 'breadcrumb'],
+    'basic-components': ['button', 'icon-button', 'navlink', 'badge', 'chip', 'code', 'kbd', 'icon', 'alert', 'spinner', 'progress', 'avatar', 'breadcrumb', 'mark', 'skeleton'],
     'form-components': ['input', 'checkbox', 'label', 'field', 'textarea', 'select', 'radio', 'segmented-control', 'switch'],
-    'typography-components': ['text', 'page-title', 'section-title', 'title', 'list', 'blockquote'],
-    'layout-components': ['card', 'row', 'col', 'stack', 'accordion', 'grid', 'img', 'table'],
+    'typography-components': ['text', 'page-title', 'section-title', 'title', 'list', 'blockquote', 'link'],
+    'layout-components': ['card', 'row', 'col', 'stack', 'accordion', 'grid', 'img', 'table', 'container', 'section', 'divider'],
+    'overlay-components': ['overlay', 'modal', 'popup', 'menu', 'tooltip'],
   }).flatMap(([category, slugs]) => slugs.map((slug) => /** @type {[string, string]} */ ([`/docs/${category}/${slug}`, slug]))),
 ]);
 
@@ -935,6 +943,14 @@ function readBlueprints(squaresOf, squaresInk, painter) {
       map: map && shown(map) ? box(map) : null,
       caption: caption && {
         text: (caption.textContent ?? '').replace(/\s+/g, ' ').trim(),
+        // What the eye reads in it, and what a screen reader hears
+        shown: [...new Set(textLines(caption).filter(({ parent }) => parent.offsetHeight > 2).map(({ text: t }) => t))].join(' ').replace(/\s+/g, ' ').trim(),
+        heard: (() => {
+          let words = '';
+          const walker = document.createTreeWalker(caption, NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) if (!hiddenFromReaders(walker.currentNode.parentElement)) words += ` ${walker.currentNode.data}`;
+          return words.replace(/\s+/g, ' ').trim();
+        })(),
         read: caption.checkVisibility({ visibilityProperty: true }) && !hiddenFromReaders(caption),
         // a caption for screen readers only is a pixel in size
         box: shown(caption) && caption.offsetWidth > 2 && caption.offsetHeight > 2 ? box(caption) : null,
@@ -1466,6 +1482,18 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
     if (component && !caption.includes(component)) say(`its caption does not name the component, ${component}: "${caption.slice(0, 80)}"`);
     if (!r.sizes.some((size) => new RegExp(`\\b${size}\\b`).test(caption))) say(`its caption does not name the size (${r.sizes.join(', ')}): "${caption.slice(0, 80)}"`);
     issues.push(...enlargementIssues(caption, r.scale, still).map((issue) => `blueprint ${r.name}: ${issue}`));
+    // An enlargement shown as a bare "2×" tells the eye nothing: the words beside it say what it is,
+    // and a screen reader hears it in words too
+    const shownTimes = /(?<![\d.])(\d+(?:\.\d+)?)\s*(?:×|x\b)/.exec(r.caption.shown ?? '');
+    if (shownTimes && !/\b(drawn|times|size|scale|enlarged|zoom(?:ed)?|magnified)\b/i.test(r.caption.shown ?? '')) {
+      say(`its caption shows "${shownTimes[0].trim()}" with no words for it: say that the drawing is ${shownTimes[1]} times the component's size`);
+    }
+    // What the caption shows the eye it says to a screen reader too. A caption that shows no scale (the
+    // zoom drawing, which says it moves from the whole card into its details) and one that calls the
+    // enlargement its real size (reported above) are left to those rules
+    if (shownTimes && Math.abs(r.scale - 1) >= 0.05 && !/\breal size\b/.test(caption) && !/\b(?:drawn at|at|enlarged)\s+[\d.]+\s*(?:times|×)/i.test(r.caption.heard ?? caption)) {
+      say(`its caption does not tell a screen reader that the component is drawn at ${Math.round(r.scale * 100) / 100} times its size`);
+    }
     const parts = caption.split(/[,.;:]\s+/).map((part) => part.replace(/\.$/, '')).filter((part) => /^\D+ [\d.]+px$/.test(part));
     for (const twice of new Set(parts.filter((part, i) => parts.indexOf(part) !== i))) say(`its caption says "${twice}" twice`);
   }
@@ -2098,6 +2126,304 @@ export async function auditUnscripted(browser, url, drawnByWidth) {
   return issues;
 }
 
+/* ---------- a component page's head, its props tables on a phone and its anatomy ---------- */
+
+/** The raw frontmatter of a docs page's own file (`/docs/<category>/<slug>`), as `key: value` pairs; empty for any other path */
+export function pageFrontmatter(path, root = process.cwd()) {
+  const docs = /^\/docs\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(path);
+  if (!docs) return {};
+  let source = '';
+  try { source = fs.readFileSync(`${docsDataDir(root)}/${docs[1]}/${docs[2]}.md`, 'utf8'); } catch { return {}; }
+  const block = /^---\r?\n([\s\S]*?)\r?\n---/.exec(source);
+  if (!block) return {};
+  return Object.fromEntries(block[1].split(/\r?\n/).map((line) => /^([\w-]+):\s*(.*)$/.exec(line)).filter(Boolean)
+    .map(([, key, value]) => [key, value.trim().replace(/^["']|["']$/g, '')]));
+}
+
+/** The version of @vaneui/ui a component page says its component shipped in: the `since` of its frontmatter, or null */
+export const pageSince = (path, root = process.cwd()) => pageFrontmatter(path, root).since || null;
+
+/**
+ * Runs in the page: the text of the page's head, from its h1 to the first heading or drawing after it,
+ * as the eye reads it (`shown`) and what only a screen reader gets (`unseen`)
+ */
+export function readPageHead() {
+  const h1 = document.querySelector('main h1') ?? document.querySelector('h1');
+  if (!h1) return { title: false, shown: '', unseen: '' };
+  const scope = h1.closest('main') ?? document.body;
+  const after = (a, b) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+  const stop = [...scope.querySelectorAll('h2, figure, [data-blueprint], hr, [role=separator]')].find((el) => after(h1, el) && !h1.contains(el));
+  const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+  let shown = '';
+  let unseen = '';
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!h1.contains(node) && !after(h1, node)) continue;
+    if (stop && !after(node, stop)) break;
+    const el = node.parentElement;
+    const r = el.getBoundingClientRect();
+    // text for screen readers only sits in a box of a pixel
+    const seen = el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && r.width > 1 && r.height > 1;
+    if (seen) shown += ` ${node.data}`; else unseen += ` ${node.data}`;
+  }
+  return { title: true, shown: shown.replace(/\s+/g, ' ').trim(), unseen: unseen.replace(/\s+/g, ' ').trim() };
+}
+
+/** What is wrong with a page head that should say which version its component shipped in */
+export function sinceIssues(reading, since) {
+  if (!since) return [];
+  if (!reading.title) return ['the page has no title (h1) to show "Since" under'];
+  const SINCE = /\bSince\s+v?(\d+\.\d+\.\d+)\b/gi;
+  const shown = [...reading.shown.matchAll(SINCE)].map((m) => m[1]);
+  if (shown.includes(since)) return [];
+  if (shown.length) return [`the page head says "Since ${shown[0]}", its frontmatter gives ${since}`];
+  if ([...reading.unseen.matchAll(SINCE)].some((m) => m[1] === since)) return [`the page head says "Since ${since}" only to screen readers`];
+  return [`the page head does not say "Since ${since}", the version of @vaneui/ui its frontmatter gives`];
+}
+
+/**
+ * Runs in the page: every props table it shows (a table whose head names Prop, Default and
+ * Description), and which of those columns the first rows show outside what the reader can see
+ * without scrolling sideways: the screen, cut by each box around the table that clips. Read at the
+ * start of each scroller, as the page opens. `cue` is a visible `[data-scroll-cue]` with words near
+ * the table, which tells the reader that more columns follow.
+ */
+export function readPropsTables() {
+  const WANT = ['prop', 'default', 'description'];
+  const screen = document.documentElement.clientWidth;
+  const out = [];
+  for (const table of document.querySelectorAll('table')) {
+    if (!table.checkVisibility({ visibilityProperty: true })) continue;
+    const headRow = table.tHead?.rows[0] ?? table.rows[0];
+    const head = [...(headRow?.cells ?? [])].map((cell) => cell.textContent.replace(/\s+/g, ' ').trim().toLowerCase());
+    if (!WANT.every((name) => head.includes(name))) continue;
+    const scrollers = [];
+    let box = { left: 0, right: screen };
+    for (let p = table.parentElement; p; p = p.parentElement) {
+      const overflow = getComputedStyle(p).overflowX;
+      if (/auto|scroll/.test(overflow)) scrollers.push([p, p.scrollLeft]);
+      if (/auto|scroll|hidden|clip/.test(overflow) && p !== document.documentElement && p !== document.body) {
+        const r = p.getBoundingClientRect();
+        box = { left: Math.max(box.left, r.left), right: Math.min(box.right, r.right) };
+      }
+    }
+    for (const [p] of scrollers) p.scrollLeft = 0;
+    const rows = [...(table.tBodies[0]?.rows ?? [])].slice(0, 3);
+    const outside = [];
+    for (const name of WANT) {
+      const at = head.indexOf(name);
+      for (const row of rows) {
+        const cell = row.cells[at];
+        const r = cell?.getBoundingClientRect();
+        if (!cell || !cell.checkVisibility({ visibilityProperty: true }) || r.width < 1 || r.left < box.left - 1 || r.right > box.right + 1) outside.push(name);
+      }
+    }
+    for (const [p, left] of scrollers) p.scrollLeft = left;
+    // in the table's scroll region or beside it
+    const region = table.closest('[role=region]') ?? table.parentElement;
+    const around = region.parentElement ?? region;
+    const cue = [...around.querySelectorAll('[data-scroll-cue]')].find((el) => {
+      const r = el.getBoundingClientRect();
+      return el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && r.width > 1 && r.height > 1 && el.textContent.trim().length > 0
+        && r.left >= -1 && r.right <= screen + 1;
+    });
+    out.push({
+      label: table.closest('[aria-label]')?.getAttribute('aria-label') ?? table.caption?.textContent.trim() ?? '',
+      outside: [...new Set(outside)],
+      cue: cue ? cue.textContent.replace(/\s+/g, ' ').trim() : null,
+    });
+  }
+  return out;
+}
+
+const COLUMN_NAMES = { prop: 'Prop', default: 'Default', description: 'Description' };
+/** What is wrong with the props tables of a page at a phone's width: Prop, Default or Description out of view, and nothing that says so */
+export function propsTableIssues(tables) {
+  return tables.filter((t) => t.outside.length && !t.cue)
+    .map((t) => `the props table${t.label ? ` "${t.label}"` : ''} shows ${t.outside.map((c) => COLUMN_NAMES[c]).join(', ')} past the screen's edge, and nothing says more columns follow`);
+}
+
+/** The named parts an `anatomy` fence draws, by its key */
+export const ANATOMY_PARTS = {
+  card: ['CardHeader', 'CardBody', 'CardFooter'],
+  modal: ['ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton'],
+  field: ['label', 'control', 'description', 'error'],
+  menu: ['trigger', 'MenuLabel', 'MenuItem', 'Divider'],
+  table: ['Caption', 'Thead', 'Tbody', 'Tfoot', 'Tr', 'Th', 'Td'],
+  accordion: ['AccordionItem', 'summary row', 'content', 'chevron'],
+};
+/** The pages that open their parts with an anatomy picture */
+export const ANATOMY_PAGES = new Map([
+  ['/docs/layout-components/card', 'card'],
+  ['/docs/overlay-components/modal', 'modal'],
+  ['/docs/form-components/field', 'field'],
+  ['/docs/overlay-components/menu', 'menu'],
+  ['/docs/layout-components/table', 'table'],
+  ['/docs/layout-components/accordion', 'accordion'],
+]);
+
+/** The keys of the `anatomy` fences in a page's Markdown, in order */
+export function anatomyFences(markdown) {
+  return [...markdown.matchAll(/^[ \t]*(`{3,}|~{3,})anatomy[ \t]*\r?\n([\s\S]*?)\r?\n[ \t]*\1/gm)].map((m) => m[2].trim());
+}
+
+/** The anatomy pictures a docs page must show: those its Markdown places, and its own for the six pages that have one */
+export function pageAnatomy(path, root = process.cwd()) {
+  const keys = new Set(ANATOMY_PAGES.has(path) ? [ANATOMY_PAGES.get(path)] : []);
+  const docs = /^\/docs\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(path);
+  if (docs) {
+    const dataDir = docsDataDir(root);
+    const md = readDocMarkdown(`${dataDir}/${docs[1]}/${docs[2]}.md`, { dataDir });
+    for (const key of md ? anatomyFences(md) : []) keys.add(key);
+  }
+  return [...keys];
+}
+
+/**
+ * Runs in the page: every anatomy picture (`[data-anatomy]`), whether it is a figure with a caption
+ * or a list, how far it runs past the screen, and for each part name of its key where the name is
+ * written: shown to the eye at what contrast, inside the picture, read by a screen reader, in a list item
+ */
+export function readAnatomy(parts) {
+  const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const rgba = (css) => {
+    canvas.clearRect(0, 0, 1, 1);
+    canvas.fillStyle = 'rgba(0, 0, 0, 0)';
+    canvas.fillStyle = css;
+    canvas.fillRect(0, 0, 1, 1);
+    return [...canvas.getImageData(0, 0, 1, 1).data];
+  };
+  const luminance = (rgb) => rgb.slice(0, 3).map((c) => c / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+  const backdrop = (el) => {
+    const layers = [];
+    for (let p = el; p; p = p.parentElement) {
+      const c = rgba(getComputedStyle(p).backgroundColor);
+      if (c[3] > 0) layers.push(c);
+      if (c[3] === 255) break;
+    }
+    let under = [255, 255, 255];
+    for (const c of layers.reverse()) under = under.map((u, i) => c[i] * (c[3] / 255) + u * (1 - c[3] / 255));
+    return under;
+  };
+  const screen = document.documentElement.clientWidth;
+  return [...document.querySelectorAll('[data-anatomy]')].map((root) => {
+    const key = root.dataset.anatomy;
+    const r = root.getBoundingClientRect();
+    const shown = root.checkVisibility({ visibilityProperty: true }) && r.width > 0 && r.height > 0;
+    const figure = root.matches('figure') ? root : root.querySelector('figure');
+    const texts = [];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) if (node.data.trim()) texts.push(node);
+    const names = (parts[key] ?? []).map((name) => {
+      const word = new RegExp(`(^|[^\\w])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\w])`, 'i');
+      const at = texts.filter((node) => word.test(node.data)).map((node) => {
+        const el = node.parentElement;
+        const e = el.getBoundingClientRect();
+        const seen = el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && e.width > 1 && e.height > 1;
+        const color = rgba(getComputedStyle(el).color);
+        const under = backdrop(el);
+        const ink = color.slice(0, 3).map((c, i) => c * (color[3] / 255) + under[i] * (1 - color[3] / 255));
+        return {
+          seen,
+          contrast: seen ? ratio(ink, under) : 0,
+          inside: e.left >= r.left - 1 && e.right <= r.right + 1 && e.top >= r.top - 1 && e.bottom <= r.bottom + 1,
+          onScreen: e.left >= -1 && e.right <= screen + 1,
+          read: !el.closest('[aria-hidden="true"], [inert], [hidden]'),
+          listed: Boolean(el.closest('li')?.closest('ul, ol') && root.contains(el.closest('li'))),
+          captioned: Boolean(figure && el.closest('figcaption') && figure.contains(el.closest('figcaption'))),
+        };
+      });
+      return { name, at };
+    });
+    return {
+      key,
+      shown,
+      figure: Boolean(figure && figure.querySelector('figcaption')),
+      offScreen: shown && (r.right > screen + 1 || r.left < -1) ? Math.round(Math.max(r.right - screen, -r.left)) : 0,
+      sideways: root.scrollWidth - root.clientWidth > 1 && /auto|scroll/.test(getComputedStyle(root).overflowX),
+      names,
+    };
+  });
+}
+
+/** What is wrong with the anatomy pictures of a page; `expected` the keys it must show */
+export function anatomyIssues(readings, expected = []) {
+  const issues = [];
+  for (const key of expected) {
+    if (!ANATOMY_PARTS[key]) issues.push(`anatomy: the page's Markdown places "${key}", which is no anatomy`);
+    else if (!readings.some((a) => a.key === key && a.shown)) issues.push(`anatomy ${key}: the page does not show it`);
+  }
+  for (const a of readings.filter((reading) => reading.shown)) {
+    const where = `anatomy ${a.key}`;
+    if (!ANATOMY_PARTS[a.key]) { issues.push(`${where}: no such anatomy`); continue; }
+    if (a.offScreen) issues.push(`${where}: runs past the screen's edge by ${a.offScreen}px`);
+    if (a.sideways) issues.push(`${where}: scrolls sideways`);
+    const structured = a.figure || a.names.every((n) => n.at.some((at) => at.read && at.listed));
+    if (!structured) issues.push(`${where}: is neither a figure with a caption nor a list of its parts`);
+    for (const { name, at } of a.names) {
+      if (!at.length) { issues.push(`${where}: does not name ${name}`); continue; }
+      if (!at.some((x) => x.read)) issues.push(`${where}: names ${name} only where a screen reader does not read it`);
+      const seen = at.filter((x) => x.seen);
+      if (!seen.length) { issues.push(`${where}: names ${name} only where it does not show`); continue; }
+      if (!seen.some((x) => x.inside && x.onScreen)) issues.push(`${where}: the label ${name} lies outside the picture or the screen`);
+      const best = Math.max(...seen.map((x) => x.contrast));
+      if (best < 4.5) issues.push(`${where}: the label ${name} has a contrast of ${Math.round(best * 100) / 100}:1, under 4.5:1`);
+    }
+  }
+  return issues;
+}
+
+/** The color tokens a chip draws as a line on a fill: a divider of a filled surface */
+export const LINE_CHIPS = ['--color-divider-filled'];
+
+/**
+ * The chips of a line drawn on a fill (LINE_CHIPS), from a screenshot of each: the line must cross
+ * the chip, not only run along its edge, so it reads as a line on the fill and not as a square of the
+ * fill's color. Line px are the token's color over the fill (the color the chip shows most), each
+ * channel within 6; a line crosses when, at least 4px inside every edge, the line px of a row or
+ * column span 60% of the chip.
+ */
+export async function auditLineChips(page, tokens = REFERENCE_TOKENS) {
+  const issues = [];
+  // the chips are scrolled into view to take their picture; the checks after this one (axe) read the page where it was
+  const scrolled = await page.evaluate(() => [window.scrollX, window.scrollY]);
+  for (const token of LINE_CHIPS) {
+    const chips = page.locator(`[data-token="${token}"][data-scheme]:not([data-value]):not([data-measure])`);
+    for (let i = 0; i < await chips.count(); i++) {
+      const chip = chips.nth(i);
+      if (!(await chip.isVisible())) continue;
+      const scheme = await chip.getAttribute('data-scheme');
+      const want = tokenColor(scheme, token, tokens);
+      if (!want) continue;
+      await chip.scrollIntoViewIfNeeded();
+      const picture = pictureFrom(await chip.screenshot({ scale: 'css', animations: 'disabled' }));
+      const { width, height, at } = picture;
+      const where = `chip ${token} (${scheme})`;
+      if (width < 12 || height < 12) { issues.push(`${where}: ${width} by ${height}px, too small to draw a line on a fill`); continue; }
+      const counts = new Map();
+      for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) { const k = at(x, y).join(','); counts.set(k, (counts.get(k) ?? 0) + 1); }
+      const fill = [...counts].sort((a, b) => b[1] - a[1])[0][0].split(',').map(Number);
+      const line = over([...hexChannels(want.hex), Math.round(want.alpha * 255)], fill);
+      const isLine = (px) => px && px.every((c, k) => Math.abs(c - line[k]) <= 6) && !px.every((c, k) => Math.abs(c - fill[k]) <= 2);
+      const INSET = 4;
+      let crosses = false;
+      for (let y = INSET; y < height - INSET && !crosses; y++) {
+        let n = 0;
+        for (let x = 0; x < width; x++) if (isLine(at(x, y))) n++;
+        crosses = n >= 0.6 * width;
+      }
+      for (let x = INSET; x < width - INSET && !crosses; x++) {
+        let n = 0;
+        for (let y = 0; y < height; y++) if (isLine(at(x, y))) n++;
+        crosses = n >= 0.6 * height;
+      }
+      if (!crosses) issues.push(`${where}: draws its color only along the chip's edge, so it reads as a square of the fill, not a line on a fill`);
+    }
+  }
+  await page.evaluate(([x, y]) => window.scrollTo(x, y), scrolled);
+  return issues;
+}
+
 /* ---------- the visual token reference ---------- */
 
 /**
@@ -2108,9 +2434,66 @@ export const REFERENCE_TOKENS = JSON.parse(fs.readFileSync(createRequire(import.
 
 /** The blocks a `reference` fence can place, by name */
 export const REFERENCE_BLOCKS = [
-  'color-palette', 'color-roles', 'color-appearances', 'color-chart', 'color-other', 'type-specimen',
+  'color-palette', 'color-roles', 'color-appearances', 'color-chart', 'chart-palette', 'color-other', 'type-specimen',
   'spacing-scale', 'radius-scale', 'control-heights', 'shadow-scale', 'motion-tokens', 'z-layers', 'breakpoints', 'all-tokens',
 ];
+
+/** The tokens a chart of @vaneui/charts reads, which the chart-palette block shows */
+export const CHART_PALETTE_NAMES = ['1', '2', '3', '4', '5', '6', '7', '8', 'success', 'danger', 'warning', 'info', 'muted'].map((n) => `--chart-${n}`);
+
+/**
+ * The light and dark value of each chart token, read from a charts stylesheet as it is written:
+ * `--chart-1: var(--vane-chart-c1)`, the internal variable's plain value for light (a seed's
+ * fallback taken) and the second side of its `light-dark()` pair for dark, or the light value when
+ * the stylesheet gives it no pair (warning). Values are CSS colors as written (`#155dfc`,
+ * `oklch(59.6% .145 163.225)`); the page paints them to compare. A token missing from the sheet is left out.
+ */
+export function chartPaletteFrom(css) {
+  const callArgs = (text, from) => {
+    const open = text.indexOf('(', from);
+    const args = [];
+    let depth = 0;
+    let start = open + 1;
+    for (let i = open; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === '(') depth += 1;
+      else if (ch === ')') { depth -= 1; if (depth === 0) { args.push(text.slice(start, i).trim()); break; } }
+      else if (ch === ',' && depth === 1) { args.push(text.slice(start, i).trim()); start = i + 1; }
+    }
+    return args;
+  };
+  const unseeded = (v) => (/^var\(\s*--vane-chart-seed-/.test(v.trim()) ? unseeded(callArgs(v, 0)[1] ?? '') : v.trim());
+  const declared = (name) => {
+    const out = [];
+    for (const m of css.matchAll(new RegExp(`(?<![\\w-])${name.replace(/-/g, '\\-')}\\s*:`, 'g'))) {
+      let depth = 0;
+      let i = m.index + m[0].length;
+      const start = i;
+      for (; i < css.length; i++) {
+        const ch = css[i];
+        if (ch === '(') depth += 1;
+        else if (ch === ')') depth -= 1;
+        else if ((ch === ';' || ch === '}') && depth === 0) break;
+      }
+      out.push(css.slice(start, i).trim());
+    }
+    return out;
+  };
+  const palette = {};
+  for (const name of CHART_PALETTE_NAMES) {
+    const inner = declared(name).map((v) => /^var\(\s*(--vane-chart-[\w-]+)\s*\)$/.exec(v)?.[1]).find(Boolean);
+    if (!inner) continue;
+    const values = declared(inner).map(unseeded);
+    const pair = values.find((v) => /^light-dark\(/.test(v));
+    const light = values.find((v) => !/^light-dark\(/.test(v)) ?? (pair ? callArgs(pair, 0)[0] : undefined);
+    if (!light) continue;
+    palette[name] = { light, dark: pair ? callArgs(pair, 0)[1] : light };
+  }
+  return palette;
+}
+
+/** The chart palette of the installed @vaneui/charts, the one its charts paint */
+export const CHART_PALETTE = chartPaletteFrom(fs.readFileSync(createRequire(import.meta.url).resolve('@vaneui/charts/css'), 'utf8'));
 const APPEARANCE_NAMES = ['primary', 'secondary', 'tertiary', 'accent', 'success', 'danger', 'warning', 'info'];
 /** The ten tokens of an appearance, as the palette and its table show them */
 export const appearanceTokens = (a) => [
@@ -2337,7 +2720,7 @@ export function pageReferenceFences(path, root = process.cwd()) {
 }
 
 /** Runs in the page: the reference blocks, their chips, token rows and specimen rows, as the screen shows them */
-export function readReference() {
+export function readReference({ colors = [] } = {}) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 1;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -2576,7 +2959,9 @@ export function readReference() {
       block: el.closest('[data-reference]')?.dataset.reference ?? null,
     };
   });
-  return { width: window.innerWidth, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, blocks, chips, rows, specimens, measures };
+  // The colors the audit asks about (the chart palette's values as written), as this screen paints them
+  const painted = Object.fromEntries(colors.map((css) => [css, rgba(css)]));
+  return { width: window.innerWidth, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, blocks, chips, rows, specimens, measures, painted };
 }
 
 const hexChannels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -2687,8 +3072,15 @@ const shadowText = (layers) => layers.map((l) => `${[l.offsetX, l.offsetY, l.blu
  *   block names of the page's `reference` fences; `scripted`: false for a page opened without
  *   JavaScript, where the appearance tables all show
  */
-export function referenceIssues(reading, { expected = [], scripted = true, tokens = REFERENCE_TOKENS } = {}) {
+export function referenceIssues(reading, { expected = [], scripted = true, tokens = REFERENCE_TOKENS, chartPalette = CHART_PALETTE } = {}) {
   const issues = [];
+  /** A chart token's value in a scheme, as the screen paints it: `{ css, hex, alpha }`, or null */
+  const chartColor = (token, scheme) => {
+    const css = chartPalette[token]?.[scheme];
+    const paint = css ? reading.painted?.[css] : undefined;
+    if (!paint) return null;
+    return { css, hex: hexOf([...paint.slice(0, 3), 255]), alpha: paint[3] / 255 };
+  };
   const groups = referenceGroups(tokens);
   const rowsOfFile = allTokenRows(tokens);
   const tier = tierOf(reading.width);
@@ -2724,6 +3116,12 @@ export function referenceIssues(reading, { expected = [], scripted = true, token
     }
     if (block.name === 'color-roles') needRows(groups.roles);
     if (block.name === 'color-chart') needRows(groups.chart);
+    if (block.name === 'chart-palette') {
+      needRows(CHART_PALETTE_NAMES);
+      // The copies of @vaneui/ui are no token a chart reads; the Design Tokens table lists them
+      const copies = [...new Set([...reading.rows.filter((r) => r.block === block.name).map((r) => r.token), ...chipsHere.map((c) => c.token)])].filter((t) => /^--color-chart-/.test(t));
+      if (copies.length) issues.push(`${where}: shows ${list(copies)}, the copies of @vaneui/ui, which no chart reads`);
+    }
     if (block.name === 'color-other') needRows(groups.other);
     if (block.name === 'all-tokens') needRows([...rowsOfFile.keys()]);
     if (block.name === 'color-appearances') {
@@ -2764,7 +3162,11 @@ export function referenceIssues(reading, { expected = [], scripted = true, token
       continue;
     }
     let want = null;
-    if (scheme) {
+    if (/^--chart-/.test(chip.token)) {
+      if (chip.scheme !== 'light' && chip.scheme !== 'dark') { issues.push(`${where}: data-scheme is neither light nor dark`); continue; }
+      want = chartColor(chip.token, chip.scheme);
+      if (!want) { issues.push(`${where}: the installed @vaneui/charts stylesheet has no color by that name`); continue; }
+    } else if (scheme) {
       want = tokenColor(chip.scheme, chip.token, tokens);
       if (!want) continue; // the scheme leaves the token out: the row says what it is instead
     } else {
@@ -2794,6 +3196,20 @@ export function referenceIssues(reading, { expected = [], scripted = true, token
     const text = row.text.toLowerCase();
     // A step of the neutral ramp is a --color-* name too, with one value and no scheme
     const rampStep = rowsOfFile.get(row.token)?.every((path) => path.startsWith('palette.'));
+    if (/^--chart-/.test(row.token)) {
+      // A chart token prints its light and dark value as the stylesheet writes it, or its hex
+      for (const scheme of ['light', 'dark']) {
+        const want = chartColor(row.token, scheme);
+        if (!want) { issues.push(`${where}: the installed @vaneui/charts stylesheet has no ${scheme} color by that name`); continue; }
+        const written = want.css.toLowerCase().replace(/\s+/g, ' ');
+        const hexes = [...text.matchAll(/#[0-9a-f]{6}\b/g)].map((m) => m[0]);
+        if (!text.replace(/\s+/g, ' ').includes(written) && !hexes.some((hex) => sameColor([...hexChannels(hex), 255], { hex: want.hex, alpha: 1 }))) {
+          issues.push(`${where}: does not print its ${scheme} value ${want.css}${want.css.startsWith('#') ? '' : ` (${want.hex})`}`);
+        }
+        if (!row.chips.includes(`${row.token} ${scheme}`)) issues.push(`${where}: has no ${scheme} chip of its own token`);
+      }
+      continue;
+    }
     if (/^--color-/.test(row.token) && !rampStep) {
       for (const scheme of ['light', 'dark']) {
         const want = tokenColor(scheme, row.token, tokens);
@@ -2912,7 +3328,8 @@ export function referenceIssues(reading, { expected = [], scripted = true, token
 
 /** The reference blocks of the page at its current width; `expected` from pageReferenceFences */
 export async function auditReference(page, { expected = [], scripted = true, tokens = REFERENCE_TOKENS } = {}) {
-  return referenceIssues(await page.evaluate(readReference), { expected, scripted, tokens });
+  const colors = [...new Set(Object.values(CHART_PALETTE).flatMap((pair) => [pair.light, pair.dark]))];
+  return referenceIssues(await page.evaluate(readReference, { colors }), { expected, scripted, tokens });
 }
 
 /**
@@ -3956,6 +4373,9 @@ async function auditTarget(browser, base, target, theme, widths, first) {
     // The blocks the page's Markdown places with `reference` fences: each must show on the page
     const referenceExpected = pageReferenceFences(path);
     let hasReference = referenceExpected.length > 0;
+    // A component page says in its head which version its component shipped in, and six draw their parts
+    const since = pageSince(path);
+    const anatomyExpected = pageAnatomy(path);
     await page.goto(base + path, { waitUntil: 'load', timeout: 60_000 });
     const loaded = Date.now();
     // Images and late requests, within limits: a lazy iframe that never loads (the dialog
@@ -3985,6 +4405,12 @@ async function auditTarget(browser, base, target, theme, widths, first) {
       hasReference ||= (await page.locator('[data-reference]').count()) > 0;
       if (hasReference) {
         for (const issue of await auditReference(page, { expected: i === 0 ? referenceExpected : [] })) issues.push(`${width}px: ${issue}`);
+        if (i === 0) for (const issue of await auditLineChips(page)) issues.push(`${width}px: ${issue}`);
+      }
+      if (since) for (const issue of sinceIssues(await page.evaluate(readPageHead), since)) issues.push(`${width}px: ${issue}`);
+      if (width < 768) for (const issue of propsTableIssues(await page.evaluate(readPropsTables))) issues.push(`${width}px: ${issue}`);
+      if (anatomyExpected.length || (await page.locator('[data-anatomy]').count()) > 0) {
+        for (const issue of anatomyIssues(await page.evaluate(readAnatomy, ANATOMY_PARTS), i === 0 ? anatomyExpected : [])) issues.push(`${width}px: ${issue}`);
       }
       if (i === 0) {
         const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();

@@ -21,18 +21,20 @@ import { docsSectionsMeta } from '../../../app/docs/docsMetadata';
   ._extensions['.css'] = (m) => { m.exports = {}; };
 
 /** The component pages with a drawing, and the ones of the same categories without one on purpose */
+// Every page of a component opens with its drawing; only the Forms guide, which is no component, has none
 const DRAWN: Record<string, string[]> = {
-  'basic-components': ['button', 'icon-button', 'navlink', 'badge', 'chip', 'code', 'kbd', 'icon', 'alert', 'spinner', 'progress', 'avatar', 'breadcrumb'],
+  'basic-components': ['button', 'icon-button', 'navlink', 'badge', 'chip', 'code', 'kbd', 'icon', 'alert', 'spinner', 'progress', 'avatar', 'breadcrumb', 'mark', 'skeleton'],
   'form-components': ['input', 'checkbox', 'label', 'field', 'textarea', 'select', 'radio', 'segmented-control', 'switch'],
-  'typography-components': ['text', 'page-title', 'section-title', 'title', 'list', 'blockquote'],
-  'layout-components': ['card', 'row', 'col', 'stack', 'accordion', 'grid', 'img', 'table'],
+  'typography-components': ['text', 'page-title', 'section-title', 'title', 'list', 'blockquote', 'link'],
+  'layout-components': ['card', 'row', 'col', 'stack', 'accordion', 'grid', 'img', 'table', 'container', 'section', 'divider'],
+  'overlay-components': ['overlay', 'modal', 'popup', 'menu', 'tooltip'],
 };
 const LEFT_OUT: Record<string, string[]> = {
-  'basic-components': ['mark', 'skeleton'],
+  'basic-components': [],
   'form-components': ['forms'],
-  'typography-components': ['link'],
-  'layout-components': ['container', 'section', 'divider'],
-  'overlay-components': ['overlay', 'modal', 'popup', 'menu', 'tooltip'],
+  'typography-components': [],
+  'layout-components': [],
+  'overlay-components': [],
 };
 const SLUGS = Object.values(DRAWN).flat();
 /** The page with the five Button sizes on one ruler */
@@ -45,6 +47,16 @@ test('every component page either has a drawing or is left out on purpose', () =
     assert.deepEqual(pagesOf(category).toSorted(), [...(DRAWN[category] ?? []), ...LEFT_OUT[category]].toSorted(), category);
   }
   assert.ok(pagesOf('foundations').includes(LADDER));
+});
+
+test('every page of a component in the docs metadata has a drawing', async () => {
+  // A page with a componentKey documents a component; the Forms guide has none
+  const { blueprintPages } = await import('../../../app/blueprint/pages');
+  const drawn = new Set(Object.keys(blueprintPages));
+  const without = docsSectionsMeta.flatMap((section) => section.pages
+    .filter((page) => page.componentKey && !drawn.has(page.slug))
+    .map((page) => `${section.slug}/${page.slug}`));
+  assert.deepEqual(without, [], 'these component pages open without a drawing');
 });
 
 test('the data file draws exactly the pages asked for, and the size ladder on spacing and layout', async () => {
