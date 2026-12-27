@@ -3,6 +3,7 @@ componentKey: table
 importPath: 'import { Table, Thead, Tbody, Tfoot, Tr, Th, Td, Caption } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/table/Table.tsx
 since: 0.9.0
+propsTables: Table=table.main, Thead=table.thead, Tbody=table.tbody, Tfoot=table.tfoot, Tr=table.tr, Th=table.th, Td=table.td, Caption=table.caption
 ---
 
 Use Table for data that readers compare across rows and down columns, such as a price list, a schedule or an order summary. To place cards or tiles in columns, use [Grid](/docs/layout-components/grid); for a single run of items, one per line, use [List](/docs/typography-components/list).
@@ -35,6 +36,14 @@ Compose a table from `Table`, `Thead`, `Tbody`, `Tr`, `Th`, and `Td`. Header cel
     </Tbody>
   </Table>
 </Col>
+```
+
+## Anatomy
+
+A Table is made of a caption, a head row of header cells, body rows of data cells and an optional foot.
+
+```anatomy
+table
 ```
 
 ## Table, Grid or a divided Col: when data needs columns

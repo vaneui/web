@@ -3,6 +3,7 @@ componentKey: radio
 importPath: 'import { Radio, RadioGroup } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/radio/Radio.tsx
 since: 1.1.0
+propsTables: Radio=radio.input, RadioGroup=radioGroup
 ---
 
 Radio fits a short set of choices that should all stay visible. Each one is a native `<input type="radio">`, so the browser moves the selection with the arrow keys inside a group. RadioGroup takes `value`, `defaultValue` and `onChange` for the whole set and matches each option by its `value` prop. For a long list, use a [Select](/docs/form-components/select); for a few short options shown side by side, such as a filter, use a [SegmentedControl](/docs/form-components/segmented-control); when more than one option can be on, use [Checkbox](/docs/form-components/checkbox).
@@ -54,6 +55,18 @@ Inside a `Field`, the group is labelled by reference with `aria-labelledby`, bec
 </Col>
 ```
 
+### Explicit size on the control
+
+The Radio takes its own size prop, which wins over the size inherited from the Label.
+
+```tsx demo
+<Row flexWrap>
+  <Label row itemsCenter lg><Radio xs name="sz-a" defaultChecked/> xs dot, lg label</Label>
+  <Label row itemsCenter lg><Radio name="sz-b" defaultChecked/> inherited lg</Label>
+  <Label row itemsCenter lg><Radio xl name="sz-c" defaultChecked/> xl dot, lg label</Label>
+</Row>
+```
+
 ## Appearances
 
 Radio takes the same appearance props as Checkbox: the appearance colours the box border, the selected fill and the focus ring. A selected Radio is blue (`accent`) by default, and an unselected one keeps a neutral border. Set it on the `Label` too when you want the text to match.
@@ -71,18 +84,6 @@ Radio takes the same appearance props as Checkbox: the appearance colours the bo
 </Row>
 ```
 
-## Shapes
-
-Radio is `pill` by default, which is what distinguishes it from a Checkbox at a glance. `squircle`, `rounded` and `sharp` are available, but a square radio reads as a checkbox, so reach for them only when the surrounding design demands it.
-
-```tsx demo
-<Row flexWrap>
-  <Label row itemsCenter><Radio name="sh-pill" defaultChecked/> pill, the default</Label>
-  <Label row itemsCenter><Radio rounded name="sh-rounded" defaultChecked/> rounded</Label>
-  <Label row itemsCenter><Radio sharp name="sh-sharp" defaultChecked/> sharp</Label>
-</Row>
-```
-
 ## Variants
 
 Radio is `filled` by default: the box fills with the appearance colour (`accent` by default) when selected. `outline` keeps the box transparent and colours the dot instead.
@@ -95,15 +96,15 @@ Radio is `filled` by default: the box fills with the appearance colour (`accent`
 </Row>
 ```
 
-## Explicit size on the control
+## Shapes
 
-The Radio takes its own size prop, which wins over the size inherited from the Label.
+Radio is `pill` by default, which is what distinguishes it from a Checkbox at a glance. `squircle`, `rounded` and `sharp` are available, but a square radio reads as a checkbox, so reach for them only when the surrounding design demands it.
 
 ```tsx demo
 <Row flexWrap>
-  <Label row itemsCenter lg><Radio xs name="sz-a" defaultChecked/> xs dot, lg label</Label>
-  <Label row itemsCenter lg><Radio name="sz-b" defaultChecked/> inherited lg</Label>
-  <Label row itemsCenter lg><Radio xl name="sz-c" defaultChecked/> xl dot, lg label</Label>
+  <Label row itemsCenter><Radio name="sh-pill" defaultChecked/> pill, the default</Label>
+  <Label row itemsCenter><Radio rounded name="sh-rounded" defaultChecked/> rounded</Label>
+  <Label row itemsCenter><Radio sharp name="sh-sharp" defaultChecked/> sharp</Label>
 </Row>
 ```
 
@@ -117,7 +118,7 @@ The Radio takes its own size prop, which wins over the size inherited from the L
 </RadioGroup>
 ```
 
-## Group state props
+### Group state props
 
 `RadioGroup` takes `disabled`, `readOnly`, `required` and `invalid`. Each one reaches every `Radio` in the group, and a `Radio`'s own prop wins. The group element also gets the matching `aria-disabled`, `aria-readonly`, `aria-required` and `aria-invalid` attributes. These props need `@vaneui/ui` 1.5.0 or later.
 
@@ -149,6 +150,17 @@ The Radio takes its own size prop, which wins over the size inherited from the L
 ```
 
 Inside a [Field](/docs/form-components/field), the Field's own `disabled`, `readOnly`, `required` and `error` reach the group the same way.
+
+## Other props
+
+`RadioGroup` takes these besides the boolean props. A `Radio` takes the attributes of a native radio input, and its `value` is what the group matches.
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `value` |  | Value of the selected Radio. Makes the group controlled, so pair it with `onChange` |
+| `defaultValue` |  | Value of the Radio selected at first, for an uncontrolled group |
+| `onChange` |  | Fires when any Radio in the group changes, with `event.target.value` set to its value |
+| `name` | generated | Name shared by the Radios, and the key the value is submitted under |
 
 ## Radio do and don't
 
@@ -194,6 +206,22 @@ Each Radio is a native `<input type="radio">` under a styled box, and the dot is
 A Radio shows a focus ring from the keyboard. `readOnly` cancels the click that a pointer or an arrow key sends, so the selection stays. A Radio smaller than 24px takes the pointer in an invisible area around it, up to 24px.
 
 What you add: a group name (a Field label, or `aria-label` or `aria-labelledby` on the RadioGroup), a text inside each option's Label, and a `name` in a form that is submitted. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
+
+## Customizing
+
+Set app-wide defaults with `ThemeProvider`'s `themeDefaults`. The box is `radio.input`, and `RadioGroup` has its own `radioGroup` node.
+
+```tsx demo
+<ThemeProvider themeDefaults={{
+  radio: { input: { lg: true } },
+  radioGroup: { row: true },
+}}>
+  <RadioGroup name="themed-plan" defaultValue="pro" aria-label="Plan">
+    <Label row itemsCenter><Radio value="free"/> Free</Label>
+    <Label row itemsCenter><Radio value="pro"/> Pro</Label>
+  </RadioGroup>
+</ThemeProvider>
+```
 
 ## Frequently asked questions
 

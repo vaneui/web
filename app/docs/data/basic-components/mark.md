@@ -27,6 +27,19 @@ Use Mark for the words that matter to what the reader is doing right now: the ma
 - The text is a status on its own, such as "Paid": use a [Badge](/docs/basic-components/badge).
 - The words only need emphasis: make them bold or italic, and keep Mark for a highlight with a reason the reader can name.
 
+## Sizes
+
+A Mark takes the size of the text around it, in body copy, a subheading, a section heading or a page title. The size props (`xs` to `xl`) do not change the text: they only set how round the corners of a `rounded` Mark are.
+
+```tsx demo
+<Col>
+  <Text>Body text with a <Mark>highlighted phrase</Mark> inline.</Text>
+  <Title>Subheading with <Mark>highlighted text</Mark> inside.</Title>
+  <SectionTitle>Section heading with <Mark>a highlight</Mark>.</SectionTitle>
+  <PageTitle>Page title <Mark>highlight</Mark></PageTitle>
+</Col>
+```
+
 ## Appearances
 
 Different color appearances for highlights. `warning` is the default.
@@ -71,29 +84,6 @@ Mark supports `outline` (default) and `filled` variants.
 <Text>
   A <Mark>sharp</Mark> default, a <Mark rounded>rounded</Mark> highlight, and a <Mark pill>pill</Mark> one.
 </Text>
-```
-
-## Highlight matches context
-
-Mark defaults to `inheritSize: true` so a highlight always renders at the same size as the surrounding text (body copy, subheading, section heading, or page title) without passing any size prop.
-
-```tsx demo
-<Col>
-  <Text>Body text with a <Mark>highlighted phrase</Mark> inline.</Text>
-  <Title>Subheading with <Mark>highlighted text</Mark> inside.</Title>
-  <SectionTitle>Section heading with <Mark>a highlight</Mark>.</SectionTitle>
-  <PageTitle>Page title <Mark>highlight</Mark></PageTitle>
-</Col>
-```
-
-## Opting out with noInheritSize
-
-Pass `noInheritSize` together with a size prop to render Mark at a fixed size regardless of the parent.
-
-```tsx demo
-<Title>
-  Subheading with a <Mark sm noInheritSize>fixed-small highlight</Mark> inside.
-</Title>
 ```
 
 ## In text context
@@ -155,3 +145,17 @@ What you add:
 - A `role="status"` line for a count that updates as the reader types, such as `<Text role="status">3 results for "React"</Text>`, so a screen reader announces it.
 
 `scrollHighlight` needs nothing from you: with reduced motion, or in a browser without scroll-driven animations, the highlight shows in full. The checklist for every component is on the [Accessibility](/docs/foundations/accessibility) page.
+
+## Frequently asked questions
+
+### Can a Mark be smaller or larger than the sentence around it?
+
+No. A Mark takes the size of the text around it, so a size prop changes only the corner radius of a `rounded` Mark. To make the highlighted words larger, size the Text or heading that holds them. For a separate, smaller label beside the text, use a Badge instead of a Mark.
+
+### Should search results use the default warning appearance?
+
+Yes, in most interfaces. The amber tint is the usual convention for a match, and the words keep the body text color in the default `outline` variant. Keep one appearance for every match in a result list, and say in text what was searched, such as a line with the result count.
+
+### Does a screen reader announce highlighted text?
+
+Most screen readers read the words as part of the sentence and, at their default settings, do not say that they are highlighted. When the highlight carries meaning, such as a changed value or a match, write that meaning next to it: "changed" beside the value, or a result count above the list.

@@ -9,20 +9,10 @@ Button runs an action, such as saving a form, sending an invite or deleting a pr
 
 ## Basic usage
 
-Button triggers an action when the user clicks it; each `appearance` prop maps to a semantic color from the active theme.
+Button triggers an action when the user clicks it.
 
 ```tsx demo
-<Row flexWrap>
-  <Button primary>primary</Button>
-  <Button accent>accent</Button>
-  <Button secondary>secondary</Button>
-  <Button tertiary>tertiary</Button>
-  <Button success>success</Button>
-  <Button danger>danger</Button>
-  <Button warning>warning</Button>
-  <Button info>info</Button>
-  <Button inheritAppearance>inheritAppearance</Button>
-</Row>
+<Button>Save changes</Button>
 ```
 
 ## Button, Link or NavLink: choosing the right one
@@ -45,6 +35,24 @@ Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives 
   <Button md>md</Button>
   <Button lg>lg</Button>
   <Button xl>xl</Button>
+</Row>
+```
+
+## Appearances
+
+Each appearance prop maps to a semantic color from the active theme. `primary` is the default.
+
+```tsx demo
+<Row flexWrap>
+  <Button>primary</Button>
+  <Button accent>accent</Button>
+  <Button secondary>secondary</Button>
+  <Button tertiary>tertiary</Button>
+  <Button success>success</Button>
+  <Button danger>danger</Button>
+  <Button warning>warning</Button>
+  <Button info>info</Button>
+  <Button inheritAppearance>inheritAppearance</Button>
 </Row>
 ```
 
@@ -82,6 +90,45 @@ Button supports four shapes: `squircle` (default, a smooth corner that matches `
   <Button sharp>Subscribe</Button>
   <Button rounded>Subscribe</Button>
 </Row>
+```
+
+## States
+
+### Disabled
+
+Use `disabled` to prevent interaction.
+
+```tsx demo
+<Row flexWrap>
+  <Button disabled>Disabled</Button>
+  <Button danger filled disabled>Disabled danger</Button>
+</Row>
+```
+
+### Loading state
+
+Set `loading` to swap the label for a spinner and auto-disable the button. The width is kept, so the layout does not jump when the state flips.
+
+```tsx demo
+<Row flexWrap>
+  <Button loading>Saving</Button>
+  <Button loading filled danger>Deleting</Button>
+  <Button loading lg>Large</Button>
+</Row>
+```
+
+The ring is the `Spinner` component, so there is one spinner in the library and restyling `theme.spinner` restyles both. The button forwards its own size, and the ring inherits the button's text colour: a filled button gets a light ring, an outline button a dark one.
+
+It is decorative here rather than a live region. The button already carries `aria-busy`, so the Spinner's `role="status"` is suppressed and the accessible name stays the button's own.
+
+```tsx demo
+const [loading, setLoading] = useState(false);
+
+return (
+  <Button loading={loading} onClick={() => setLoading(true)}>
+    Submit
+  </Button>
+);
 ```
 
 ## With icon
@@ -129,43 +176,15 @@ Buttons default to `fontMedium`. Use any of the standard weight props to overrid
 </Row>
 ```
 
-## As Link and disabled
+## As Link
 
-Pass `href` to render the button as an `<a>` for navigation. Use `disabled` to prevent interaction.
+Pass `href` to render the button as an `<a>` for navigation.
 
 ```tsx demo
 <Row flexWrap>
   <Button href="#">Link button</Button>
   <Button success filled href="#">Success link</Button>
-  <Button disabled>Disabled</Button>
-  <Button danger filled disabled>Disabled danger</Button>
 </Row>
-```
-
-## Loading state
-
-Set `loading` to swap the label for a spinner and auto-disable the button. The width is kept, so the layout does not jump when the state flips.
-
-```tsx demo
-<Row flexWrap>
-  <Button loading>Saving</Button>
-  <Button loading filled danger>Deleting</Button>
-  <Button loading lg>Large</Button>
-</Row>
-```
-
-The ring is the `Spinner` component, so there is one spinner in the library and restyling `theme.spinner` restyles both. The button forwards its own size, and the ring inherits the button's text colour: a filled button gets a light ring, an outline button a dark one.
-
-It is decorative here rather than a live region. The button already carries `aria-busy`, so the Spinner's `role="status"` is suppressed and the accessible name stays the button's own.
-
-```tsx demo
-const [loading, setLoading] = useState(false);
-
-return (
-  <Button loading={loading} onClick={() => setLoading(true)}>
-    Submit
-  </Button>
-);
 ```
 
 ## Next.js Link integration

@@ -33,6 +33,78 @@ A Menu holds actions on one object or view that do not need to stay in sight: re
 - Two or three actions used often are [Buttons](/docs/basic-components/button) in a [Row](/docs/layout-components/row): a menu hides them behind an extra click.
 - A panel with fields, text or a preview is a [Popup](/docs/overlay-components/popup).
 
+## Anatomy
+
+A Menu pairs a trigger with a dropdown that holds labels, items and dividers.
+
+```anatomy
+menu
+```
+
+## Sizes
+
+Set a size on `Menu` (e.g. `<Menu lg>`) and the dropdown popup, every `MenuItem`, `MenuLabel`, and nested `Divider` scale together automatically. No need to repeat the size on every child. A `MenuItem` is as tall as a `Button` of its size (24, 32, 36, 40 and 48px from `xs` to `xl`) with the same text size, a `MenuLabel` takes the same text size, the popup frame adjusts its inner padding, and dividers match. Individual children can still override with their own size prop. At every size the text of a `MenuItem` and a `MenuLabel` is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+
+```tsx demo
+<Row flexWrap>
+  <Menu xs trigger={<Button xs>xs</Button>}>
+    <MenuLabel>Actions</MenuLabel>
+    <MenuItem>Edit</MenuItem>
+    <Divider />
+    <MenuItem danger>Delete</MenuItem>
+  </Menu>
+  <Menu sm trigger={<Button sm>sm</Button>}>
+    <MenuLabel>Actions</MenuLabel>
+    <MenuItem>Edit</MenuItem>
+    <Divider />
+    <MenuItem danger>Delete</MenuItem>
+  </Menu>
+  <Menu md trigger={<Button md>md</Button>}>
+    <MenuLabel>Actions</MenuLabel>
+    <MenuItem>Edit</MenuItem>
+    <Divider />
+    <MenuItem danger>Delete</MenuItem>
+  </Menu>
+  <Menu lg trigger={<Button lg>lg</Button>}>
+    <MenuLabel>Actions</MenuLabel>
+    <MenuItem>Edit</MenuItem>
+    <Divider />
+    <MenuItem danger>Delete</MenuItem>
+  </Menu>
+  <Menu xl trigger={<Button xl>xl</Button>}>
+    <MenuLabel>Actions</MenuLabel>
+    <MenuItem>Edit</MenuItem>
+    <Divider />
+    <MenuItem danger>Delete</MenuItem>
+  </Menu>
+</Row>
+```
+
+## Appearances, variants and shapes
+
+The props you set on `Menu` reach the dropdown frame, so the popup takes the shape, variant and appearance rather than the trigger.
+
+```tsx demo
+<Row flexWrap>
+  <Menu trigger={<Button>squircle, the default</Button>}>
+    <MenuItem>Edit</MenuItem>
+    <MenuItem>Duplicate</MenuItem>
+  </Menu>
+  <Menu sharp trigger={<Button>sharp</Button>}>
+    <MenuItem>Edit</MenuItem>
+    <MenuItem>Duplicate</MenuItem>
+  </Menu>
+  <Menu filled secondary trigger={<Button>filled secondary</Button>}>
+    <MenuItem>Edit</MenuItem>
+    <MenuItem>Duplicate</MenuItem>
+  </Menu>
+  <Menu border info trigger={<Button>info border</Button>}>
+    <MenuItem>Edit</MenuItem>
+    <MenuItem>Duplicate</MenuItem>
+  </Menu>
+</Row>
+```
+
 ## Labels and dividers
 
 Use `MenuLabel` for section headings and `Divider` for visual separators between groups. `Divider` automatically picks up the Menu's size via the menu-divider sub-theme.
@@ -89,7 +161,9 @@ Any appearance prop works on `MenuItem` for semantic coloring of individual acti
 </Menu>
 ```
 
-## Disabled items
+## States
+
+### Disabled items
 
 Set `disabled` on a `MenuItem` to prevent interaction. Disabled items are skipped during keyboard navigation and announced via `aria-disabled`.
 
@@ -157,70 +231,6 @@ return (
     </MenuItem>
   </Menu>
 );
-```
-
-## Shape, variant and appearance
-
-The props you set on `Menu` reach the dropdown frame, so the popup takes the shape, variant and appearance rather than the trigger.
-
-```tsx demo
-<Row flexWrap>
-  <Menu trigger={<Button>squircle, the default</Button>}>
-    <MenuItem>Edit</MenuItem>
-    <MenuItem>Duplicate</MenuItem>
-  </Menu>
-  <Menu sharp trigger={<Button>sharp</Button>}>
-    <MenuItem>Edit</MenuItem>
-    <MenuItem>Duplicate</MenuItem>
-  </Menu>
-  <Menu filled secondary trigger={<Button>filled secondary</Button>}>
-    <MenuItem>Edit</MenuItem>
-    <MenuItem>Duplicate</MenuItem>
-  </Menu>
-  <Menu border info trigger={<Button>info border</Button>}>
-    <MenuItem>Edit</MenuItem>
-    <MenuItem>Duplicate</MenuItem>
-  </Menu>
-</Row>
-```
-
-## Sizes
-
-Set a size on `Menu` (e.g. `<Menu lg>`) and the dropdown popup, every `MenuItem`, `MenuLabel`, and nested `Divider` scale together automatically. No need to repeat the size on every child. A `MenuItem` is as tall as a `Button` of its size (24, 32, 36, 40 and 48px from `xs` to `xl`) with the same text size, a `MenuLabel` takes the same text size, the popup frame adjusts its inner padding, and dividers match. Individual children can still override with their own size prop. At every size the text of a `MenuItem` and a `MenuLabel` is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
-
-```tsx demo
-<Row flexWrap>
-  <Menu xs trigger={<Button xs>xs</Button>}>
-    <MenuLabel>Actions</MenuLabel>
-    <MenuItem>Edit</MenuItem>
-    <Divider />
-    <MenuItem danger>Delete</MenuItem>
-  </Menu>
-  <Menu sm trigger={<Button sm>sm</Button>}>
-    <MenuLabel>Actions</MenuLabel>
-    <MenuItem>Edit</MenuItem>
-    <Divider />
-    <MenuItem danger>Delete</MenuItem>
-  </Menu>
-  <Menu md trigger={<Button md>md</Button>}>
-    <MenuLabel>Actions</MenuLabel>
-    <MenuItem>Edit</MenuItem>
-    <Divider />
-    <MenuItem danger>Delete</MenuItem>
-  </Menu>
-  <Menu lg trigger={<Button lg>lg</Button>}>
-    <MenuLabel>Actions</MenuLabel>
-    <MenuItem>Edit</MenuItem>
-    <Divider />
-    <MenuItem danger>Delete</MenuItem>
-  </Menu>
-  <Menu xl trigger={<Button xl>xl</Button>}>
-    <MenuLabel>Actions</MenuLabel>
-    <MenuItem>Edit</MenuItem>
-    <Divider />
-    <MenuItem danger>Delete</MenuItem>
-  </Menu>
-</Row>
 ```
 
 ## Controlled state

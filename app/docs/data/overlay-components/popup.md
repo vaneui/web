@@ -284,7 +284,9 @@ return (
 );
 ```
 
-## Disabled trigger
+## States
+
+### Disabled trigger
 
 Set `disabled` on `Popup` (or `PopupTrigger`) to suppress opening regardless of `open` state. Useful for conditional UI where the trigger remains rendered but inactive.
 
@@ -390,6 +392,18 @@ Popup renders a `<div>` with `role="dialog"`, or the `role` you pass, through a 
 - **What you add.** A name for a standalone Popup, `role="combobox"` on an `Input` that opens suggestions, and a close button when both dismiss options are off.
 
 [Accessibility](/docs/foundations/accessibility) covers focus and naming across the library.
+
+## Customizing
+
+Set app-wide Popup defaults with `ThemeProvider`'s `themeDefaults`. Popup has one flat `popup` node. Menu dropdowns and tooltips have their own `menu.popup` and `tooltip` nodes.
+
+```tsx demo
+<ThemeProvider themeDefaults={{ popup: { sm: true } }}>
+  <PopupTrigger content={<Text>Every Popup in this provider is sm</Text>}>
+    <Button>Open popup</Button>
+  </PopupTrigger>
+</ThemeProvider>
+```
 
 ## Frequently asked questions
 

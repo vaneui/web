@@ -101,7 +101,18 @@ So keep every hover and pressed token at 4.5:1 against the text on it, and measu
 - `--color-border-toggle` - the edge of an unchecked `Checkbox` or `Radio` and of a `Switch` that is off (and the knob of an outline or ghost Switch): neutral 55.6% in light and dark, 3:1 against the page and a raised Card (WCAG 1.4.11; the light value is darker from 1.18.0). Needs `@vaneui/ui` 1.13.0 or later; earlier releases drew these edges in `--color-border-form`.
 
 ### Focus ring colors
-- `--color-focus-{appearance}` - focus-visible outline color (used by all variants)
+- `--color-focus-{appearance}` - focus-visible outline color (used by all variants). The neutral appearances draw it in blue from their own focus tokens, not from the accent.
+
+## Colors on a filled surface
+
+On any filled component, such as a `Card`, `Section` or `Alert`, the fill decides the color of whatever paints no surface of its own.
+
+- **Keeps its own colors:** outline and filled `Button`, `IconButton`, `Badge` and its dot, `Chip`, `Code`, `Kbd`, `Mark`, `Avatar`, `SegmentedControl`, `Accordion` and fields. Also a filled `NavLink` or `MenuItem` while current, selected or open, an explicit `filled` `Text`, `Title` or `Blockquote` (which paints its appearance's fill), the box or track of a checked toggle and the open list of a `Select`.
+- **Takes the fill's text color, whatever its appearance:** typography without `filled`, `Link`, `Label`, a `Field`'s messages, `Breadcrumb`, `MenuLabel` and a `Table` that is not filled.
+- **Takes the fill's text, hover and pressed colors:** every `ghost` component but a `Checkbox`, `Radio` or `Switch`, and an outline `NavLink` or `MenuItem`.
+- **Rings and marks:** focus rings, `strongBorder`, toggle edges and the `Progress` value follow the fill's text color too.
+
+A surface that paints its own background inside the fill (an outline `Card` or `Alert`) starts over, and what sits in it keeps its own colors. That holds two levels deep. A third fill does not hand its text color on, so do not nest fills more than two deep inside outline surfaces. [Variant inheritance](/docs/customization/variant-inheritance) shows how the cascade behind this works.
 
 ## Role, elevation and motion tokens for your own elements
 
@@ -137,13 +148,15 @@ The library declares the role, chart, elevation and motion names above in the `t
 
 `@vaneui/ui/tokens.json` holds the tokens in the Design Tokens (DTCG) format, for design tools and token pipelines. Its top-level groups:
 
-- `light` and `dark`: `color.*` (every color token with the value the stylesheet gives it in that scheme, the role tokens as aliases of the colors they name) and `shadow.*`.
+- `light` and `dark`: `color.*` (every color token with the value the stylesheet gives it in that scheme, the role tokens as aliases of the colors they name) and `shadow.*`, with the shadow alphas.
+- `moreContrast`: `light.color.*` and `dark.color.*`, the colors that change under `prefers-contrast: more`.
 - `palette`: the neutral ramp, which the grays of both schemes are aliases of.
 - `transition` and `breakpoint` (`mobile`, `tablet` and `desktop`).
-- `typography`, `spacing`, `radius` and `controlHeight`: the type scale, spacing, corners and control heights.
-- `zIndex`, `opacity`, `borderWidth`, `focusRing` and `overlay`.
+- `typography`, `spacing`, `radius` and `controlHeight`: the type scale and font families (`typography.fontFamily.serif` among them), spacing, corners and control heights.
+- `surfacePadding` and `containerWidth`: the padding of surfaces and the widths of a `Container` by size.
+- `zIndex`, `opacity`, `borderWidth`, `focusRing` and `overlay`, whose `overlay.background.light` and `overlay.background.dark` are the scrim of each scheme.
 
-The groups from `typography` on, and `palette`, need `@vaneui/ui` 1.18.0 or later. The build writes the file.
+`palette`, `typography`, `spacing`, `radius`, `controlHeight`, `zIndex`, `opacity`, `borderWidth`, `focusRing` and `overlay` need `@vaneui/ui` 1.18.0 or later. The build writes the file.
 
 ## Seed colors
 

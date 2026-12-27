@@ -131,6 +131,10 @@ function App() {
 }
 ```
 
+## Browser support
+
+The components work in every evergreen browser: current Chrome, Edge, Firefox and Safari. A few newer browser features, such as squircle corners and sliding highlights, refine the look, and a browser without them shows a plainer version. [Browser Support](/docs/reference/browser-support) lists each feature, the versions that have it and what the others get.
+
 ## Per-component imports
 
 For better tree-shaking, you can import components directly:

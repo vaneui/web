@@ -28,7 +28,7 @@ Spinner is for a short wait of unknown length in a small space: a panel that ref
 
 ## Sizes
 
-The ring is one em square, so it scales with the size prop and lines up with text of the same size.
+The ring is 12, 14, 16, 20 and 24px from `xs` to `xl`, with `md` the default.
 
 ```tsx demo
 <Row flexWrap>
@@ -100,7 +100,7 @@ Spinner honours `prefers-reduced-motion`: the animation stops for users who ask 
 
 ## Inline with text
 
-Because the ring is sized in em, it matches the surrounding text without any manual tuning.
+Give the Spinner the same size prop as the text beside it, so the ring stays in proportion with the line.
 
 ```tsx demo
 <Row>
@@ -140,3 +140,17 @@ Spinner renders a `<span role="status">` with no text of its own. It takes no fo
 - **In a Button:** with `loading`, the Button renders the Spinner with no role and hidden from assistive technology, and sets `aria-busy="true"` and `disabled` on itself, so the button keeps its own label as its name.
 
 See [Accessibility](/docs/foundations/accessibility).
+
+## Frequently asked questions
+
+### Should a loading Button contain its own Spinner?
+
+No. Set `loading` on the Button instead. It draws the Spinner, keeps the button's size and accessible name, sets `aria-busy="true"` and blocks a second click. A Spinner placed by hand leaves the button clickable and makes it grow when the ring appears, which can shift the controls beside it.
+
+### When is a skeleton better than a Spinner?
+
+Use the `skeleton` prop when the layout of the coming content is known, such as a profile card or a table, so nothing jumps when the data arrives. Use a Spinner for a short wait of unknown length in a small space. When the total amount of work is known, use Progress.
+
+### Why is my Spinner invisible on a filled surface?
+
+An appearance prop colors the ring in that appearance's outline color, which can match the fill behind it. Remove the appearance so the ring inherits the surrounding text color, or add `filled` next to the same appearance to paint the ring in the color meant for that fill.

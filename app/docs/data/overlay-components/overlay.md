@@ -301,6 +301,23 @@ What you add:
 
 The [Accessibility](/docs/foundations/accessibility) page lists the checks for every screen.
 
+## Customizing
+
+Set app-wide Overlay defaults with `ThemeProvider`'s `themeDefaults`. Overlay has one flat `overlay` node. The backdrop of a Modal is themed through `modal.overlay` instead.
+
+```tsx demo
+const [open, setOpen] = useState(false);
+
+return (
+  <ThemeProvider themeDefaults={{ overlay: { backdropBlur: true } }}>
+    <Button onClick={() => setOpen(true)}>Show overlay</Button>
+    <Overlay open={open} onClose={() => setOpen(false)}>
+      <Card>Every Overlay in this provider blurs the page</Card>
+    </Overlay>
+  </ThemeProvider>
+);
+```
+
 ## Frequently asked questions
 
 ### Does Overlay trap focus or lock page scrolling?

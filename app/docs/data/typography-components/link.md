@@ -24,34 +24,6 @@ A Link takes the reader to another page or another place on this one, from insid
 - The main call to action of a region is a `Button` with `href`, which keeps the button shape and still renders an `<a>`.
 - A whole card that opens a record is a [Card](/docs/layout-components/card) with `href`, so the card is one link instead of a link inside a box.
 
-## Appearances
-
-Links render their blue link color by default. Set an explicit appearance to override: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`.
-
-```tsx demo
-<Row flexWrap>
-  <Link primary href="#">Primary</Link>
-  <Link accent href="#">Accent</Link>
-  <Link secondary href="#">Secondary</Link>
-  <Link success href="#">Success</Link>
-  <Link danger href="#">Danger</Link>
-  <Link warning href="#">Warning</Link>
-  <Link info href="#">Info</Link>
-</Row>
-```
-
-## Variants
-
-Link renders its own link colour rather than an appearance by default. Like all typography, Link is background-less: `filled` paints no surface behind it, and with an explicit appearance the text colour matches `outline`.
-
-```tsx demo
-<Row flexWrap>
-  <Link href="#">outline, the default</Link>
-  <Link filled info href="#">filled info</Link>
-  <Link filled success href="#">filled success</Link>
-</Row>
-```
-
 ## Size inherits from context
 
 Link defaults to `inheritSize: true` so a link inside a heading renders at the heading's font-size automatically. No `size` prop needed. The link keeps its own blue colour.
@@ -87,6 +59,34 @@ An explicit size, `xs`, `sm`, `md` (default), `lg` or `xl`, renders the Link at 
   <Link href="#" lg>Large link</Link>
   <Link href="#" xl>Extra large link</Link>
 </Col>
+```
+
+## Appearances
+
+Links render their blue link color by default. Set an explicit appearance to override: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`.
+
+```tsx demo
+<Row flexWrap>
+  <Link primary href="#">Primary</Link>
+  <Link accent href="#">Accent</Link>
+  <Link secondary href="#">Secondary</Link>
+  <Link success href="#">Success</Link>
+  <Link danger href="#">Danger</Link>
+  <Link warning href="#">Warning</Link>
+  <Link info href="#">Info</Link>
+</Row>
+```
+
+## Variants
+
+Link renders its own link colour rather than an appearance by default. Link is background-less: `filled` paints no surface behind it, and with an explicit appearance the text colour matches `outline`.
+
+```tsx demo
+<Row flexWrap>
+  <Link href="#">outline, the default</Link>
+  <Link filled info href="#">filled info</Link>
+  <Link filled success href="#">filled success</Link>
+</Row>
 ```
 
 ## Styling

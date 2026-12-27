@@ -9,20 +9,10 @@ Badge adds a short label, such as an unread count, "Live" or "Pro", next to a ti
 
 ## Basic usage
 
-Badge highlights a short piece of information such as a count or status, and each `appearance` prop maps to a semantic color from the active theme. Badge defaults to `sm`, `secondary`, `outline`, `pill`, and `fontMedium` in normal case. A `secondary` outline Badge is ink text on a gray fill with no ring, and a status outline Badge is a tint with its text.
+Badge highlights a short piece of information such as a count or status. Badge defaults to `sm`, `secondary`, `outline`, `pill`, and `fontMedium` in normal case. A `secondary` outline Badge is ink text on a gray fill with no ring, and a status outline Badge is a tint with its text.
 
 ```tsx demo
-<Row flexWrap>
-  <Badge primary>primary</Badge>
-  <Badge accent>accent</Badge>
-  <Badge secondary>secondary</Badge>
-  <Badge tertiary>tertiary</Badge>
-  <Badge success>success</Badge>
-  <Badge danger>danger</Badge>
-  <Badge warning>warning</Badge>
-  <Badge info>info</Badge>
-  <Badge inheritAppearance>inheritAppearance</Badge>
-</Row>
+<Badge>Beta</Badge>
 ```
 
 ## When a Badge fits and when a Chip does
@@ -45,6 +35,24 @@ Badges come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The heights a
   <Badge md>md</Badge>
   <Badge lg>lg</Badge>
   <Badge xl>xl</Badge>
+</Row>
+```
+
+## Appearances
+
+Each appearance prop maps to a semantic color from the active theme. `secondary` is the default.
+
+```tsx demo
+<Row flexWrap>
+  <Badge primary>primary</Badge>
+  <Badge accent>accent</Badge>
+  <Badge>secondary</Badge>
+  <Badge tertiary>tertiary</Badge>
+  <Badge success>success</Badge>
+  <Badge danger>danger</Badge>
+  <Badge warning>warning</Badge>
+  <Badge info>info</Badge>
+  <Badge inheritAppearance>inheritAppearance</Badge>
 </Row>
 ```
 

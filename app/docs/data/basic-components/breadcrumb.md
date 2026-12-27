@@ -31,43 +31,6 @@ Breadcrumb is for a page two or more levels deep in a hierarchy, such as the set
 - **The steps of a flow**, such as a checkout: a step is not a level of the site, so show "Step 2 of 3" in a [Text](/docs/typography-components/text) or a [Progress](/docs/basic-components/progress) with `max`.
 - **One way back to the page the reader came from:** a [Link](/docs/typography-components/link) that names it, such as "Back to invoices".
 
-## Marking the current page
-
-When the current page is not the last item, for example in a trail that ends with a tab or a filter, set `current` on that item. An item with `current={false}` opts out, so a trail can mark no item at all.
-
-```tsx demo
-<Col>
-  <Breadcrumb>
-    <BreadcrumbItem href="#marking-the-current-page">Settings</BreadcrumbItem>
-    <BreadcrumbItem href="#marking-the-current-page" current>Billing</BreadcrumbItem>
-    <BreadcrumbItem href="#marking-the-current-page">Invoices</BreadcrumbItem>
-  </Breadcrumb>
-  <Breadcrumb>
-    <BreadcrumbItem href="#marking-the-current-page">Settings</BreadcrumbItem>
-    <BreadcrumbItem href="#marking-the-current-page" current={false}>Billing</BreadcrumbItem>
-  </Breadcrumb>
-</Col>
-```
-
-## Separators
-
-`separator` replaces the chevron with any node: a character, an icon or an element of your own. The separator is drawn before every item but the first, in the tertiary text color, and is hidden from assistive technology.
-
-```tsx demo
-<Col>
-  <Breadcrumb separator="/">
-    <BreadcrumbItem href="#separators">Home</BreadcrumbItem>
-    <BreadcrumbItem href="#separators">Projects</BreadcrumbItem>
-    <BreadcrumbItem>vaneui</BreadcrumbItem>
-  </Breadcrumb>
-  <Breadcrumb separator="·">
-    <BreadcrumbItem href="#separators">Home</BreadcrumbItem>
-    <BreadcrumbItem href="#separators">Blog</BreadcrumbItem>
-    <BreadcrumbItem>Release notes</BreadcrumbItem>
-  </Breadcrumb>
-</Col>
-```
-
 ## Sizes
 
 The size prop on Breadcrumb sets the text, the separator and the gap between items for the whole trail. The text runs 12, 14, 16, 18 and 20px from `xs` to `xl`, and the default `sm` is 14px, the text size of a default Button. Before `@vaneui/ui` 1.8.3 the text stayed at 16px at every size. From `@vaneui/ui` 1.16.0, a linked item also tints its background under the pointer and when pressed.
@@ -118,6 +81,43 @@ An appearance on Breadcrumb colors the links. The current page keeps the strong 
 </Col>
 ```
 
+## Marking the current page
+
+When the current page is not the last item, for example in a trail that ends with a tab or a filter, set `current` on that item. An item with `current={false}` opts out, so a trail can mark no item at all.
+
+```tsx demo
+<Col>
+  <Breadcrumb>
+    <BreadcrumbItem href="#marking-the-current-page">Settings</BreadcrumbItem>
+    <BreadcrumbItem href="#marking-the-current-page" current>Billing</BreadcrumbItem>
+    <BreadcrumbItem href="#marking-the-current-page">Invoices</BreadcrumbItem>
+  </Breadcrumb>
+  <Breadcrumb>
+    <BreadcrumbItem href="#marking-the-current-page">Settings</BreadcrumbItem>
+    <BreadcrumbItem href="#marking-the-current-page" current={false}>Billing</BreadcrumbItem>
+  </Breadcrumb>
+</Col>
+```
+
+## Separators
+
+`separator` replaces the chevron with any node: a character, an icon or an element of your own. The separator is drawn before every item but the first, in the tertiary text color, and is hidden from assistive technology.
+
+```tsx demo
+<Col>
+  <Breadcrumb separator="/">
+    <BreadcrumbItem href="#separators">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#separators">Projects</BreadcrumbItem>
+    <BreadcrumbItem>vaneui</BreadcrumbItem>
+  </Breadcrumb>
+  <Breadcrumb separator="·">
+    <BreadcrumbItem href="#separators">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#separators">Blog</BreadcrumbItem>
+    <BreadcrumbItem>Release notes</BreadcrumbItem>
+  </Breadcrumb>
+</Col>
+```
+
 ## Long trails on narrow screens
 
 The list wraps between items first, and the separator stays with the item that follows it. An item too long for the line, such as a long page title, wraps onto more lines, so the trail stays inside a phone screen. The separator before it stays on its first line (from `@vaneui/ui` 1.13.0; before, it sat between the item's lines). `whitespaceNowrap` on an item keeps it on one line. Before `@vaneui/ui` 1.8.4 every item kept to one line, and a long one ran past the edge of the screen.
@@ -161,6 +161,15 @@ import Link from "next/link";
   <BreadcrumbItem>Button</BreadcrumbItem>
 </Breadcrumb>
 ```
+
+## Other props
+
+Besides the boolean props and `href`:
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `separator` | chevron | On `Breadcrumb`: any node drawn between items |
+| `current` | last item | On `BreadcrumbItem`: marks the page the user is on with `aria-current="page"`. `false` opts an item out |
 
 ## Breadcrumb do and don't
 

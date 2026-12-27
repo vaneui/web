@@ -41,6 +41,47 @@ Always pass a descriptive `alt` attribute. Use an empty `alt=""` for decorative 
 </Row>
 ```
 
+## Sizes
+
+Images support five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size controls border-radius scaling.
+
+```tsx demo
+<Row flexWrap itemsEnd>
+  <Col itemsCenter>
+    <Img xs src={placeholderSrc} alt="xs image" />
+    <Text sm secondary>xs</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img sm src={placeholderSrc} alt="sm image" />
+    <Text sm secondary>sm</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img src={placeholderSrc} alt="md image" />
+    <Text sm secondary>md (default)</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img lg src={placeholderSrc} alt="lg image" />
+    <Text sm secondary>lg</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img xl src={placeholderSrc} alt="xl image" />
+    <Text sm secondary>xl</Text>
+  </Col>
+</Row>
+```
+
+## Appearances and variants
+
+Img paints no surface of its own, so an appearance only shows through the border it draws. `filled` gives it a background, which is visible behind a transparent PNG or while the image is still loading.
+
+```tsx demo
+<Row flexWrap>
+  <Img border success src="https://placehold.co/80x60/png" alt="Success border" />
+  <Img border danger src="https://placehold.co/80x60/png" alt="Danger border" />
+  <Img filled secondary className="w-20 h-15" alt="" />
+</Row>
+```
+
 ## Shapes
 
 Control border radius with `squircle` (default), `rounded`, `pill` (great for avatars), and `sharp`.
@@ -79,47 +120,6 @@ Add `border` and `shadow` props for visual emphasis.
   <Col itemsCenter>
     <Img border shadow src={placeholderSrc} alt="Bordered image with shadow" />
     <Text sm secondary>border + shadow</Text>
-  </Col>
-</Row>
-```
-
-## Appearances and variants
-
-Img paints no surface of its own, so an appearance only shows through the border it draws. `filled` gives it a background, which is visible behind a transparent PNG or while the image is still loading.
-
-```tsx demo
-<Row flexWrap>
-  <Img border success src="https://placehold.co/80x60/png" alt="Success border" />
-  <Img border danger src="https://placehold.co/80x60/png" alt="Danger border" />
-  <Img filled secondary className="w-20 h-15" alt="" />
-</Row>
-```
-
-## Sizes
-
-Images support five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size controls border-radius scaling.
-
-```tsx demo
-<Row flexWrap itemsEnd>
-  <Col itemsCenter>
-    <Img xs src={placeholderSrc} alt="xs image" />
-    <Text sm secondary>xs</Text>
-  </Col>
-  <Col itemsCenter>
-    <Img sm src={placeholderSrc} alt="sm image" />
-    <Text sm secondary>sm</Text>
-  </Col>
-  <Col itemsCenter>
-    <Img src={placeholderSrc} alt="md image" />
-    <Text sm secondary>md (default)</Text>
-  </Col>
-  <Col itemsCenter>
-    <Img lg src={placeholderSrc} alt="lg image" />
-    <Text sm secondary>lg</Text>
-  </Col>
-  <Col itemsCenter>
-    <Img xl src={placeholderSrc} alt="xl image" />
-    <Text sm secondary>xl</Text>
   </Col>
 </Row>
 ```

@@ -3,6 +3,7 @@ componentKey: card
 importPath: 'import { Card } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/card/Card.tsx
 since: 0.9.0
+propsTables: Card=card.main, CardHeader=card.header, CardBody=card.body, CardFooter=card.footer
 ---
 
 Use a Card for one self-contained unit of content, such as a product, a profile or a group of settings, that should read as its own panel. A set of cards usually goes in a [Grid](/docs/layout-components/grid), so each card gets the same column width. When the content needs padding and spacing but no border, use [Stack](/docs/layout-components/stack); for a full-width band with its own background, use [Section](/docs/layout-components/section).
@@ -16,6 +17,14 @@ A card container with default styling. `md`, `primary`, `outline`, `squircle`, `
   <Title>Welcome to VaneUI</Title>
   <Text>Compose interfaces with ready-to-use components.</Text>
 </Card>
+```
+
+## Anatomy
+
+A Card built from parts stacks a header, a body and a footer on one bordered surface.
+
+```anatomy
+card
 ```
 
 ## Card, Alert or Accordion: when content needs its own surface

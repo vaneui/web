@@ -3,6 +3,7 @@ componentKey: modal
 importPath: 'import { Modal } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/modal/Modal.tsx
 since: 0.9.0
+propsTables: Modal=modal.content, ModalHeader=modal.header, ModalBody=modal.body, ModalFooter=modal.footer, ModalCloseButton=modal.closeButton
 ---
 
 Use Modal when the user has to finish or dismiss a task before returning to the page, such as a confirmation, a short form or a detail view. While it is open, the rest of the page gets `inert` and `aria-hidden`. A panel that leaves the page usable belongs in a [Popup](/docs/overlay-components/popup), and a message that needs no response in an [Alert](/docs/basic-components/alert).
@@ -31,6 +32,14 @@ return (
     </Modal>
   </>
 );
+```
+
+## Anatomy
+
+A Modal built from parts shows a header with its close button, a body and a footer in one panel over a backdrop.
+
+```anatomy
+modal
 ```
 
 ## Modal, Popup, Alert or a page: choosing the right one
@@ -224,50 +233,6 @@ return (
 );
 ```
 
-## Shape, variant and appearance
-
-These apply to the modal panel, not the backdrop. Modal is `squircle`, `outline` and `primary` by default.
-
-```tsx demo
-const [shape, setShape] = useState('');
-const close = () => setShape('');
-
-return (
-  <>
-    <Row flexWrap>
-      <Button onClick={() => setShape('sharp')}>sharp</Button>
-      <Button onClick={() => setShape('pill')}>pill</Button>
-      <Button onClick={() => setShape('filled')}>filled secondary</Button>
-      <Button onClick={() => setShape('danger')}>danger border</Button>
-    </Row>
-    <Modal sharp aria-label="Sharp modal" open={shape === 'sharp'} onClose={close}>
-      <ModalBody><Text>Sharp corners</Text></ModalBody>
-    </Modal>
-    <Modal pill aria-label="Pill modal" open={shape === 'pill'} onClose={close}>
-      <ModalBody><Text>Pill corners</Text></ModalBody>
-    </Modal>
-    <Modal
-      filled
-      secondary
-      aria-label="Filled secondary modal"
-      open={shape === 'filled'}
-      onClose={close}
-    >
-      <ModalBody><Text>Filled secondary panel</Text></ModalBody>
-    </Modal>
-    <Modal
-      danger
-      border
-      aria-label="Danger border modal"
-      open={shape === 'danger'}
-      onClose={close}
-    >
-      <ModalBody><Text>Danger border</Text></ModalBody>
-    </Modal>
-  </>
-);
-```
-
 ## Sizes
 
 Size props control modal content width via `--modal-width`. Padding, gap, and border-radius scale with it: the parts pad on the [Card curve](/docs/layout-components/card#sizes), 12, 16, 24, 32 and 40px from `xs` to `xl` on a desktop, with 8, 10, 12, 14 and 16px corners. The text inside follows the [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card): a `Title` in the `ModalHeader` is 18px and an unsized `Text` in the `ModalBody` 14px, at every Modal size. That holds inside `Col`, `Stack`, `Row` and `Grid` wrappers at any depth from `@vaneui/ui` 1.8.6 (earlier releases stopped at four wrappers). A browser without `@scope` (before Safari 26.4 and Firefox 146) shows the page sizes there.
@@ -345,6 +310,50 @@ return (
       filled
     >
       Danger modal
+    </Modal>
+  </>
+);
+```
+
+## Variants and shapes
+
+These apply to the modal panel, not the backdrop. Modal is `outline` and `squircle` by default.
+
+```tsx demo
+const [shape, setShape] = useState('');
+const close = () => setShape('');
+
+return (
+  <>
+    <Row flexWrap>
+      <Button onClick={() => setShape('sharp')}>sharp</Button>
+      <Button onClick={() => setShape('pill')}>pill</Button>
+      <Button onClick={() => setShape('filled')}>filled secondary</Button>
+      <Button onClick={() => setShape('danger')}>danger border</Button>
+    </Row>
+    <Modal sharp aria-label="Sharp modal" open={shape === 'sharp'} onClose={close}>
+      <ModalBody><Text>Sharp corners</Text></ModalBody>
+    </Modal>
+    <Modal pill aria-label="Pill modal" open={shape === 'pill'} onClose={close}>
+      <ModalBody><Text>Pill corners</Text></ModalBody>
+    </Modal>
+    <Modal
+      filled
+      secondary
+      aria-label="Filled secondary modal"
+      open={shape === 'filled'}
+      onClose={close}
+    >
+      <ModalBody><Text>Filled secondary panel</Text></ModalBody>
+    </Modal>
+    <Modal
+      danger
+      border
+      aria-label="Danger border modal"
+      open={shape === 'danger'}
+      onClose={close}
+    >
+      <ModalBody><Text>Danger border</Text></ModalBody>
     </Modal>
   </>
 );
