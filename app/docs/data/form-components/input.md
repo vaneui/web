@@ -50,6 +50,18 @@ Inputs come in different sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. At the s
 </Col>
 ```
 
+## Appearances
+
+Input is `primary` by default. A status appearance colors the line and the focus ring; it says nothing to a screen reader, so use `invalid` or a Field `error` for an error.
+
+```tsx demo
+<Col>
+  <Field label="Primary, the default"><Input placeholder="name@company.com" /></Field>
+  <Field label="Success"><Input success placeholder="name@company.com" /></Field>
+  <Field label="Warning"><Input warning placeholder="name@company.com" /></Field>
+</Col>
+```
+
 ## Variants
 
 Inputs are `outline` by default. Use `filled` for solid backgrounds.
@@ -78,6 +90,22 @@ Inputs support border radius styles: `squircle` (default), `rounded`, `pill`, an
   <Field label="Sharp"><Input sharp placeholder="name@company.com" /></Field>
 </Grid3>
 ```
+
+## States
+
+Different input states: disabled, readonly, and validation feedback. Use appearance props (`success`, `danger`) for visual feedback, or the `invalid` validity prop for form validation state. `invalid` layers a danger border and ring over the current appearance.
+
+```tsx demo
+<Col>
+  <Field label="Default"><Input placeholder="name@company.com" /></Field>
+  <Field label="Disabled"><Input disabled defaultValue="maya@company.com" /></Field>
+  <Field label="Success"><Input success defaultValue="maya@company.com" /></Field>
+  <Field label="Danger"><Input danger defaultValue="maya@company.com" /></Field>
+  <Field label="Invalid (validity)"><Input invalid defaultValue="maya@company" /></Field>
+</Col>
+```
+
+Input renders a wrapper `<span>` around the `<input>`. While the input is valid and has no section, the wrapper is `display: contents`, so it adds no box, and `ref`, `className` and `style` go to the `<input>`. The `<input>` stays the same node when `invalid` changes, so the field keeps focus and its text while it is validated as the user types. Before `@vaneui/ui` 1.6.0 the wrapper was rendered only while the input was invalid. A selector that expects the `<input>` as a direct child of its parent, such as `.form > input`, does not match.
 
 ## Types
 
@@ -109,22 +137,6 @@ Pair inputs with labels for accessibility and better UX. When the `Input` is nes
   </Label>
 </Col>
 ```
-
-## States
-
-Different input states: disabled, readonly, and validation feedback. Use appearance props (`success`, `danger`) for visual feedback, or the `invalid` validity prop for form validation state. `invalid` layers a danger border and ring over the current appearance.
-
-```tsx demo
-<Col>
-  <Field label="Default"><Input placeholder="name@company.com" /></Field>
-  <Field label="Disabled"><Input disabled defaultValue="maya@company.com" /></Field>
-  <Field label="Success"><Input success defaultValue="maya@company.com" /></Field>
-  <Field label="Danger"><Input danger defaultValue="maya@company.com" /></Field>
-  <Field label="Invalid (validity)"><Input invalid defaultValue="maya@company" /></Field>
-</Col>
-```
-
-Input renders a wrapper `<span>` around the `<input>`. While the input is valid and has no section, the wrapper is `display: contents`, so it adds no box, and `ref`, `className` and `style` go to the `<input>`. The `<input>` stays the same node when `invalid` changes, so the field keeps focus and its text while it is validated as the user types. Before `@vaneui/ui` 1.6.0 the wrapper was rendered only while the input was invalid. A selector that expects the `<input>` as a direct child of its parent, such as `.form > input`, does not match.
 
 ## Danger look after the user leaves a bad value
 

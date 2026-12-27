@@ -44,7 +44,7 @@ Motion earns its place when it answers a question: where did this come from, wha
 
 On a navigation list, `glide` slides one highlight from link to link, so the eye can follow it.
 
-```tsx preview
+```tsx demo
 <Card>
   <Col as="nav" aria-label="Settings" noGap glide>
     <NavLink href="#move-only-to-explain-a-change" active>Profile</NavLink>

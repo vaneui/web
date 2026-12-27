@@ -39,9 +39,21 @@ Textarea is for text that runs over several lines: a comment, a description, rel
 </Col>
 ```
 
+## Appearances
+
+Textarea is `primary` by default and takes the same appearance props as [Input](/docs/form-components/input). A status appearance colors the line and the focus ring; it says nothing to a screen reader, so use `invalid` or a Field `error` for an error.
+
+```tsx demo
+<Col>
+  <Textarea aria-label="Default note" placeholder="Primary, the default"/>
+  <Textarea success aria-label="Success note" placeholder="Success"/>
+  <Textarea warning aria-label="Warning note" placeholder="Warning"/>
+</Col>
+```
+
 ## Variants
 
-Textarea is `outline` by default. Use `filled` for a solid background, and the appearance props for status colour.
+Textarea is `outline` by default. Use `filled` for a solid background.
 
 ```tsx demo
 <Grid3>
@@ -143,6 +155,16 @@ Textarea renders a native `<textarea>`. VaneUI adds no keys: Enter starts a new 
 `invalid`, or an `error` on the Field around it, sets `aria-invalid="true"`. A Textarea shows no alert icon, so the message in the Field's `error` is the reason a user sees and hears; the Field links it, and the help text, with `aria-describedby`. A screen reader reads the help text when the field takes focus, so a character count placed there is heard too.
 
 What you add: a visible label (Field or Label), help text for a limit or a format, and `maxLength` when the limit is strict. See the [accessibility foundations](/docs/foundations/accessibility) for the checks on a whole screen.
+
+## Customizing
+
+Set app-wide Textarea defaults with `ThemeProvider`'s `themeDefaults`. Textarea has one flat `textarea` node.
+
+```tsx demo
+<ThemeProvider themeDefaults={{ textarea: { md: true } }}>
+  <Textarea aria-label="Comment" placeholder="Every Textarea in this provider is md"/>
+</ThemeProvider>
+```
 
 ## Frequently asked questions
 

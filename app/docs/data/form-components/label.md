@@ -71,7 +71,9 @@ Label never paints a surface, so the variant only picks which colour of the appe
 </Col>
 ```
 
-## Disabled
+## States
+
+### Disabled
 
 `disabled` dims the label, and a Label containing a disabled control dims with it, so you only have to disable the field itself.
 

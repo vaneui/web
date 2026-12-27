@@ -9,7 +9,7 @@ Kbd shows a key the reader presses, on its own or as part of a shortcut. It rend
 
 ## Basic usage
 
-Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. In 14px UI text it is about a 20px key with 12px text. `border` adds an edge and `fontMono` the monospace font.
+Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. `border` adds an edge and `fontMono` the monospace font.
 
 ```tsx demo
 <Row flexWrap>
@@ -74,17 +74,6 @@ Different color appearances for keyboard keys.
 </Row>
 ```
 
-## Shapes
-
-```tsx demo
-<Row flexWrap>
-  <Kbd>squircle, the default</Kbd>
-  <Kbd rounded>rounded</Kbd>
-  <Kbd sharp>sharp</Kbd>
-  <Kbd pill>pill</Kbd>
-</Row>
-```
-
 ## Variants
 
 Kbd is `outline` by default, a flat gray key. `filled` paints a solid block.
@@ -94,6 +83,17 @@ Kbd is `outline` by default, a flat gray key. `filled` paints a solid block.
   <Kbd>outline, the default</Kbd>
   <Kbd filled>filled</Kbd>
   <Kbd ghost>ghost</Kbd>
+</Row>
+```
+
+## Shapes
+
+```tsx demo
+<Row flexWrap>
+  <Kbd>squircle, the default</Kbd>
+  <Kbd rounded>rounded</Kbd>
+  <Kbd sharp>sharp</Kbd>
+  <Kbd pill>pill</Kbd>
 </Row>
 ```
 
@@ -173,3 +173,17 @@ What you add belongs on the control the shortcut runs, not on the Kbd:
 - A way to turn off or change a shortcut that is a single letter, number or symbol key with no modifier, or to limit it to when its control has focus. WCAG 2.1.4 requires one of the three, so that speech input does not set it off by accident.
 
 The checklist for every component is on the [Accessibility](/docs/foundations/accessibility) page.
+
+## Frequently asked questions
+
+### Should a whole shortcut go in one Kbd?
+
+No. Use one Kbd for each key and join them with " + " in the text. Kbd keeps its text on one line, so a long shortcut inside a single element cannot wrap on a narrow screen. Separate elements also show the reader how many keys to press.
+
+### Which key names should a cross-platform app show?
+
+Show the names printed on the reader's own keyboard: "Cmd" and "Option" on macOS, "Ctrl" and "Alt" on Windows and Linux. When the platform is unknown, as on a static page, write both. Prefer words to symbols, since some readers do not know the Mac symbols.
+
+### Does adding a Kbd register the keyboard shortcut?
+
+No. Kbd only displays a key: it handles no events and takes no focus. Add the key handler to your application, set `aria-keyshortcuts` on the control the shortcut runs, and keep a visible control for the same action, so people without a hardware keyboard can still use it.

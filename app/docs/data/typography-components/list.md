@@ -354,3 +354,17 @@ What you add:
 - The full text of a truncated item somewhere a sighted reader can reach it, such as the page it links to.
 
 The [Accessibility](/docs/foundations/accessibility) page lists the checks for every screen.
+
+## Frequently asked questions
+
+### Should steps use a numbered or a bulleted list?
+
+Use `listDecimal` when the reader follows the items in order, such as installation steps, or when the text refers to them by number. It renders an `<ol>`, so screen readers get the order too. Keep the default bullets for items with no sequence, such as a list of features.
+
+### How do I replace the bullet with a checkmark?
+
+Pass an `icon` node to each ListItem that needs one. The icon takes the place of the native marker on that item only and scales with the list size. It is hidden from screen readers, so when a checkmark means "done", write that word in the item as well.
+
+### Can one item use a different size or color from the list?
+
+Yes. ListItem has no size or appearance default, so both come from the parent List. Set the prop on a single item to override it for that row only. Use this sparingly: a row in another color reads as a status, so give it words that say what the status is.

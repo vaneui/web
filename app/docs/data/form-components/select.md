@@ -80,30 +80,6 @@ Selects come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The chevron 
 </Col>
 ```
 
-## States
-
-`invalid` adds a danger border and ring, turns the chevron danger, and emits `aria-invalid`. Pair it with `Field` to attach the message.
-
-```tsx demo
-<Col>
-  <Select aria-label="Currency" defaultValue="eur">
-    <option value="eur">Euro</option>
-    <option value="usd">US dollar</option>
-    <option value="gbp">Pound sterling</option>
-  </Select>
-  <Select aria-label="Currency" invalid placeholder="Select a currency">
-    <option value="eur">Euro</option>
-    <option value="usd">US dollar</option>
-    <option value="gbp">Pound sterling</option>
-  </Select>
-  <Select aria-label="Currency" disabled defaultValue="eur">
-    <option value="eur">Euro</option>
-    <option value="usd">US dollar</option>
-    <option value="gbp">Pound sterling</option>
-  </Select>
-</Col>
-```
-
 ## Appearances
 
 Selects are `primary` by default and take the same appearance props as `Input`.
@@ -171,6 +147,30 @@ Selects are `primary` by default and take the same appearance props as `Input`.
     <option value="usd">US dollar</option>
   </Select>
 </Row>
+```
+
+## States
+
+`invalid` adds a danger border and ring, turns the chevron danger, and emits `aria-invalid`. Pair it with `Field` to attach the message.
+
+```tsx demo
+<Col>
+  <Select aria-label="Currency" defaultValue="eur">
+    <option value="eur">Euro</option>
+    <option value="usd">US dollar</option>
+    <option value="gbp">Pound sterling</option>
+  </Select>
+  <Select aria-label="Currency" invalid placeholder="Select a currency">
+    <option value="eur">Euro</option>
+    <option value="usd">US dollar</option>
+    <option value="gbp">Pound sterling</option>
+  </Select>
+  <Select aria-label="Currency" disabled defaultValue="eur">
+    <option value="eur">Euro</option>
+    <option value="usd">US dollar</option>
+    <option value="gbp">Pound sterling</option>
+  </Select>
+</Col>
 ```
 
 ## Placeholder
@@ -267,6 +267,19 @@ Select renders a native `<select>` in a wrapper that draws the chevron, which is
 Which key opens the list (Space, Enter or Alt+Down Arrow) depends on the platform. A Select shows a focus ring from the keyboard. `readOnly`, on the Select or a Field around it, blocks opening and every key but Tab. The `placeholder` option is disabled and hidden from the list, and `invalid` or a Field's `error` sets `aria-invalid`.
 
 What you add: a visible label (Field or Label; the examples on this page use `aria-label` only to stay short), and `required` when a choice is needed. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
+
+## Customizing
+
+Set app-wide Select defaults with `ThemeProvider`'s `themeDefaults`. Select has one flat `select` node.
+
+```tsx demo
+<ThemeProvider themeDefaults={{ select: { md: true } }}>
+  <Select aria-label="Currency" defaultValue="eur">
+    <option value="eur">Euro</option>
+    <option value="usd">US dollar</option>
+  </Select>
+</ThemeProvider>
+```
 
 ## Frequently asked questions
 

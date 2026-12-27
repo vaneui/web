@@ -9,17 +9,10 @@ IconButton is for a toolbar action or a dismiss control that has no room for a t
 
 ## Basic usage
 
-Drop an icon directly inside the `IconButton`. Each `appearance` prop maps to a semantic color from the active theme.
+Drop an icon directly inside the `IconButton` and name the action with `aria-label`.
 
 ```tsx demo
-<Row flexWrap>
-  <IconButton aria-label="Favorite"><Star /></IconButton>
-  <IconButton secondary aria-label="Like"><Heart /></IconButton>
-  <IconButton success aria-label="Confirm"><Check /></IconButton>
-  <IconButton danger aria-label="Delete"><Trash /></IconButton>
-  <IconButton warning aria-label="Notifications"><Bell /></IconButton>
-  <IconButton info aria-label="Show info"><Info /></IconButton>
-</Row>
+<IconButton aria-label="Favorite"><Star /></IconButton>
 ```
 
 ## When an IconButton fits and when a Button with text does
@@ -56,6 +49,21 @@ IconButton supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size dri
     <IconButton xl aria-label="Favorite"><Star /></IconButton>
     <Text sm secondary>xl</Text>
   </Col>
+</Row>
+```
+
+## Appearances
+
+Each appearance prop maps to a semantic color from the active theme. `primary` is the default.
+
+```tsx demo
+<Row flexWrap>
+  <IconButton aria-label="Favorite"><Star /></IconButton>
+  <IconButton secondary aria-label="Like"><Heart /></IconButton>
+  <IconButton success aria-label="Confirm"><Check /></IconButton>
+  <IconButton danger aria-label="Delete"><Trash /></IconButton>
+  <IconButton warning aria-label="Notifications"><Bell /></IconButton>
+  <IconButton info aria-label="Show info"><Info /></IconButton>
 </Row>
 ```
 
@@ -105,40 +113,20 @@ IconButton supports `squircle` (default), `rounded`, `pill`, and `sharp`. `pill`
 </Row>
 ```
 
-## As Link and disabled
+## States
 
-Pass `href` to render the IconButton as an `<a>` for navigation. Use `disabled` to prevent interaction.
+### Disabled
+
+Use `disabled` to prevent interaction.
 
 ```tsx demo
 <Row flexWrap>
-  <IconButton
-    href="https://github.com"
-    target="_blank"
-    aria-label="GitHub (opens in a new tab)"
-  >
-    <ExternalLink />
-  </IconButton>
-  <IconButton filled success href="#" aria-label="Open the changelog">
-    <ExternalLink />
-  </IconButton>
   <IconButton disabled aria-label="Favorite"><Star /></IconButton>
   <IconButton filled danger disabled aria-label="Delete"><Trash /></IconButton>
 </Row>
 ```
 
-## Next.js Link integration
-
-Use the `as` prop to render the IconButton as a Next.js `Link` for client-side navigation.
-
-```tsx
-import Link from 'next/link';
-import { IconButton } from '@vaneui/ui';
-import { Settings } from 'lucide-react';
-
-<IconButton href="/settings" as={Link} aria-label="Settings"><Settings /></IconButton>
-```
-
-## Loading state
+### Loading state
 
 Set `loading` to replace the icon with a spinner and auto-disable the button.
 
@@ -160,6 +148,37 @@ return (
     <Star />
   </IconButton>
 );
+```
+
+## As Link
+
+Pass `href` to render the IconButton as an `<a>` for navigation.
+
+```tsx demo
+<Row flexWrap>
+  <IconButton
+    href="https://github.com"
+    target="_blank"
+    aria-label="GitHub (opens in a new tab)"
+  >
+    <ExternalLink />
+  </IconButton>
+  <IconButton filled success href="#" aria-label="Open the changelog">
+    <ExternalLink />
+  </IconButton>
+</Row>
+```
+
+## Next.js Link integration
+
+Use the `as` prop to render the IconButton as a Next.js `Link` for client-side navigation.
+
+```tsx
+import Link from 'next/link';
+import { IconButton } from '@vaneui/ui';
+import { Settings } from 'lucide-react';
+
+<IconButton href="/settings" as={Link} aria-label="Settings"><Settings /></IconButton>
 ```
 
 ## IconButton do and don't

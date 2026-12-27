@@ -42,19 +42,6 @@ NavLink supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives
 </Col>
 ```
 
-## Active state
-
-Use the `active` prop to indicate the current page. Active NavLinks get a `data-active` attribute for styling; the `href` (anchor) form also gets `aria-current="page"` (the no-href button form omits it).
-
-```tsx demo
-<Col noGap className="w-64 max-w-full">
-  <NavLink href="#">Home</NavLink>
-  <NavLink href="#" active>Dashboard</NavLink>
-  <NavLink href="#">Settings</NavLink>
-  <NavLink href="#">Profile</NavLink>
-</Col>
-```
-
 ## With icon
 
 Drop an icon directly inside the NavLink. `gap` is on by default, so spacing is automatic. React elements rendered before any text become the leading icon; text is auto-wrapped in a label span with truncation; elements after text become trailing accessories.
@@ -103,7 +90,22 @@ NavLink is `squircle` by default (`rounded` draws plain round corners). `sharp` 
 </Col>
 ```
 
-## Disabled state
+## States
+
+### Active state
+
+Use the `active` prop to indicate the current page. Active NavLinks get a `data-active` attribute for styling; the `href` (anchor) form also gets `aria-current="page"` (the no-href button form omits it).
+
+```tsx demo
+<Col noGap className="w-64 max-w-full">
+  <NavLink href="#">Home</NavLink>
+  <NavLink href="#" active>Dashboard</NavLink>
+  <NavLink href="#">Settings</NavLink>
+  <NavLink href="#">Profile</NavLink>
+</Col>
+```
+
+### Disabled state
 
 Use `disabled` to prevent interaction. When `disabled` is combined with `href`, the `href` is dropped and it renders as a non-navigable anchor (`role="link"`, `aria-disabled="true"`) that stays focusable but cannot be followed.
 

@@ -65,7 +65,7 @@ Checkboxes in different sizes: `xs`, `sm`, `md`, `lg`, `xl`. A Checkbox is `md` 
 </Row>
 ```
 
-## Explicit size on the control
+### Explicit size on the control
 
 Setting the size on the Label is the usual route, but the Checkbox takes its own size prop, which wins over the inherited one.
 
@@ -122,6 +122,18 @@ Different color appearances applied to the Checkbox; always place inside a Label
 </Row>
 ```
 
+## Variants
+
+Checkbox is `filled` by default: the box fills with the appearance colour (blue, `accent`, by default) when checked. `outline` and `ghost` keep the box unfilled and draw its border and the mark in the appearance colour. Before `@vaneui/ui` 1.6.0, a checked `outline` box lost its border and a checked `ghost` box showed no mark.
+
+```tsx demo
+<Row flexWrap>
+  <Label row itemsCenter><Checkbox defaultChecked/> filled, the default</Label>
+  <Label row itemsCenter><Checkbox outline defaultChecked/> outline</Label>
+  <Label row itemsCenter><Checkbox ghost defaultChecked/> ghost</Label>
+</Row>
+```
+
 ## Shapes
 
 Checkboxes support border radius styles: `squircle` (default), `rounded`, `pill`, and `sharp`.
@@ -143,19 +155,9 @@ Checkboxes support border radius styles: `squircle` (default), `rounded`, `pill`
 </Row>
 ```
 
-## Variants
+## States
 
-Checkbox is `filled` by default: the box fills with the appearance colour (blue, `accent`, by default) when checked. `outline` and `ghost` keep the box unfilled and draw its border and the mark in the appearance colour. Before `@vaneui/ui` 1.6.0, a checked `outline` box lost its border and a checked `ghost` box showed no mark.
-
-```tsx demo
-<Row flexWrap>
-  <Label row itemsCenter><Checkbox defaultChecked/> filled, the default</Label>
-  <Label row itemsCenter><Checkbox outline defaultChecked/> outline</Label>
-  <Label row itemsCenter><Checkbox ghost defaultChecked/> ghost</Label>
-</Row>
-```
-
-## Disabled
+### Disabled
 
 Use the `disabled` HTML attribute to prevent interaction.
 
@@ -172,37 +174,7 @@ Use the `disabled` HTML attribute to prevent interaction.
 </Col>
 ```
 
-## Controlled vs uncontrolled
-
-Checkbox forwards every HTML input attribute, so use `defaultChecked` for uncontrolled state and `checked` + `onChange` for controlled state. `ref` points at the `<input>`, so `ref.current.checked` reads the state (`@vaneui/ui` 1.6.0 or later; before that it pointed at the wrapper element).
-
-Uncontrolled: initial value only, the input manages its own state.
-
-```tsx demo
-<Label row itemsCenter htmlFor="uncontrolled">
-  <Checkbox defaultChecked id="uncontrolled"/>
-  Uncontrolled (defaultChecked)
-</Label>
-```
-
-Controlled: parent owns the value via `useState`.
-
-```tsx demo
-const [checked, setChecked] = useState(false);
-
-return (
-  <Label row itemsCenter htmlFor="controlled">
-    <Checkbox
-      id="controlled"
-      checked={checked}
-      onChange={(e) => setChecked(e.target.checked)}
-    />
-    Controlled ({checked ? 'on' : 'off'})
-  </Label>
-);
-```
-
-## Indeterminate state
+### Indeterminate state
 
 Use the `indeterminate` prop for "select all" checkboxes that represent a partially selected group. It is visual only: it renders a dash (the box fills like a checked one) and does not change the `checked` value, so you set it from your own state and manage the real values yourself.
 
@@ -242,6 +214,36 @@ return (
       ))}
     </Col>
   </Col>
+);
+```
+
+## Controlled vs uncontrolled
+
+Checkbox forwards every HTML input attribute, so use `defaultChecked` for uncontrolled state and `checked` + `onChange` for controlled state. `ref` points at the `<input>`, so `ref.current.checked` reads the state (`@vaneui/ui` 1.6.0 or later; before that it pointed at the wrapper element).
+
+Uncontrolled: initial value only, the input manages its own state.
+
+```tsx demo
+<Label row itemsCenter htmlFor="uncontrolled">
+  <Checkbox defaultChecked id="uncontrolled"/>
+  Uncontrolled (defaultChecked)
+</Label>
+```
+
+Controlled: parent owns the value via `useState`.
+
+```tsx demo
+const [checked, setChecked] = useState(false);
+
+return (
+  <Label row itemsCenter htmlFor="controlled">
+    <Checkbox
+      id="controlled"
+      checked={checked}
+      onChange={(e) => setChecked(e.target.checked)}
+    />
+    Controlled ({checked ? 'on' : 'off'})
+  </Label>
 );
 ```
 

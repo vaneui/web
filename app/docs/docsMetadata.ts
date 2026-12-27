@@ -172,6 +172,13 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         mdPath: 'accessibility.md',
       },
       {
+        slug: 'interaction-states',
+        name: 'Interaction States',
+        seoTitle: 'Hover, Focus, Disabled and Invalid States | VaneUI',
+        description: 'How VaneUI controls look at rest, hovered, pressed, focused, selected, disabled, read-only, invalid and loading, with a live picture of each state.',
+        mdPath: 'interaction-states.md',
+      },
+      {
         slug: 'writing-ui-text',
         name: 'Writing UI Text',
         seoTitle: 'UX Writing for Buttons, Labels and Error Messages | VaneUI',
@@ -521,14 +528,42 @@ export const docsSectionsMeta: DocSectionMeta[] = [
     ]
   },
   {
+    name: 'Patterns',
+    slug: 'patterns',
+    description: 'What to show when a screen has nothing yet, is still loading or has failed, and which components to use.',
+    pages: [
+      {
+        slug: 'empty-states',
+        name: 'Empty States',
+        seoTitle: 'Empty State Patterns for React Apps | VaneUI',
+        description: 'Empty states in VaneUI: first use, a search with no results and nothing left to do, with code, rules for the words and finished blocks.',
+        mdPath: 'empty-states.md',
+      },
+      {
+        slug: 'loading',
+        name: 'Loading',
+        seoTitle: 'Loading States: Skeleton, Spinner and Progress | VaneUI',
+        description: 'Choose a loading state in VaneUI: the skeleton prop, a loading Button, Spinner or Progress, with code and rules for long waits.',
+        mdPath: 'loading.md',
+      },
+      {
+        slug: 'errors',
+        name: 'Errors',
+        seoTitle: 'Error Message Patterns for React Forms and Pages | VaneUI',
+        description: 'Show errors in VaneUI: a Field error, an Alert for a failed action, a part of a page that did not load and a whole error page.',
+        mdPath: 'errors.md',
+      },
+    ]
+  },
+  {
     name: 'Customization',
     slug: 'customization',
     description: 'Learn how to customize and theme VaneUI components to match your design requirements.',
     pages: [
       {
         slug: 'theming-overview',
-        name: 'Theming Overview',
-        seoTitle: 'Theming Overview for React + Tailwind CSS | VaneUI',
+        name: 'How Theming Works',
+        seoTitle: 'How Theming Works in React + Tailwind CSS | VaneUI',
         description: 'How VaneUI theming works: ComponentTheme classes, class mappers, ThemeProvider props and data attributes that style every React component via Tailwind CSS.',
         mdPath: 'theming-overview.md',
       },
@@ -541,21 +576,21 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       },
       {
         slug: 'theme-and-override',
-        name: 'Theme & ThemeOverride',
+        name: 'Override a Theme',
         seoTitle: 'ThemeProvider theme and themeOverride Props | VaneUI',
         description: 'Customize themes using ThemeProvider\'s theme and themeOverride properties (applied to providers, not components).',
         mdPath: 'theme-and-override.md',
       },
       {
         slug: 'theme-defaults',
-        name: 'ThemeDefaults',
+        name: 'Set Default Props',
         seoTitle: 'Set Default Props App-Wide with themeDefaults | VaneUI',
         description: 'Set app-wide default props with ThemeProvider themeDefaults, such as a filled VaneUI Button everywhere, and see how defaults merge with component props.',
         mdPath: 'theme-defaults.md',
       },
       {
         slug: 'extra-classes',
-        name: 'ExtraClasses',
+        name: 'Add Classes per Prop',
         seoTitle: 'Add Tailwind CSS Classes per Prop with extraClasses | VaneUI',
         description: 'Attach your own Tailwind CSS classes to VaneUI components when a boolean prop is active, with ThemeProvider extraClasses: hover effects, animations, sizes.',
         mdPath: 'extra-classes.md',
@@ -635,7 +670,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
   {
     name: 'Reference',
     slug: 'reference',
-    description: 'Shared prop reference, cross-component documentation, and release notes.',
+    description: 'Shared prop reference, browser support, versions and release notes.',
     pages: [
       {
         slug: 'common-props',
@@ -649,6 +684,20 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         seoTitle: 'Tailwind CSS Classes to VaneUI Props: Cheat Sheet',
         description: 'Look up the VaneUI boolean prop for a Tailwind CSS class: layout, flex alignment, spacing, typography, borders, shadows, colors and responsive variants.',
         mdPath: 'tailwind-to-props.md',
+      },
+      {
+        slug: 'browser-support',
+        name: 'Browser Support',
+        seoTitle: 'VaneUI Browser Support: Versions by Feature',
+        description: 'Which browsers VaneUI works in, the browser version each newer CSS feature needs, and what other browsers show instead.',
+        mdPath: 'browser-support.md',
+      },
+      {
+        slug: 'versions-and-upgrades',
+        name: 'Versions and Upgrades',
+        seoTitle: '@vaneui/ui Versions, Upgrades and Deprecated Props',
+        description: 'What a patch, minor and major release of @vaneui/ui changes, how long a renamed prop keeps its old name and how to update safely.',
+        mdPath: 'versions-and-upgrades.md',
       },
       {
         slug: 'roadmap',

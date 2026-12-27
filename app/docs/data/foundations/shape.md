@@ -199,7 +199,7 @@ VaneUI handles this for you where it builds the nesting itself: segments in a `S
 
 Corners grow with the size prop, so a large button and a small one look equally round. A `Card`'s base radius is 10px at `sm`, 12px at `md` and 14px at `lg`. A radius you fix by hand breaks that balance, so change the size and let the corner follow.
 
-```tsx preview
+```tsx demo
 <Col>
   <Row flexWrap>
     <Button xs>xs</Button>
@@ -232,23 +232,31 @@ You can make corners sharper or rounder with one CSS variable, `--br-scale` (1 b
 
 ```tsx preview
 <Grid3>
-  <Card style={{ '--br-scale': 0 } as React.CSSProperties}>
-    <Title>Square</Title>
-    <Input aria-label="Name in a square theme" placeholder="Name" />
-    <Button filled>Save</Button>
-  </Card>
-  <Card>
-    <Title>Default</Title>
-    <Input aria-label="Name in the default theme" placeholder="Name" />
-    <Button filled>Save</Button>
-  </Card>
-  <Card style={{ '--br-scale': 2 } as React.CSSProperties}>
-    <Title>Rounder</Title>
-    <Input aria-label="Name in a rounder theme" placeholder="Name" />
-    <Button filled>Save</Button>
-  </Card>
+  <Col style={{ '--br-scale': 0 } as React.CSSProperties}>
+    <Card>
+      <Title>Square</Title>
+      <Button filled>Save</Button>
+    </Card>
+    <Text sm secondary textCenter>--br-scale: 0</Text>
+  </Col>
+  <Col style={{ '--br-scale': 1 } as React.CSSProperties}>
+    <Card>
+      <Title>Default</Title>
+      <Button filled>Save</Button>
+    </Card>
+    <Text sm secondary textCenter>--br-scale: 1</Text>
+  </Col>
+  <Col style={{ '--br-scale': 2 } as React.CSSProperties}>
+    <Card>
+      <Title>Rounder</Title>
+      <Button filled>Save</Button>
+    </Card>
+    <Text sm secondary textCenter>--br-scale: 2</Text>
+  </Col>
 </Grid3>
 ```
+
+Compare the corners of the cards. A button stops at half its height, so it looks the same at 1 and 2.
 
 ## Shape tokens and code
 
