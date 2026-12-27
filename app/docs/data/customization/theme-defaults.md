@@ -318,7 +318,7 @@ VaneUI components come with sensible built-in defaults. Only set defaults that d
 - **Badge**: `sm`, `secondary` (not `primary`), `outline`, `pill`, `fontMedium`
 - **Chip**: `md`, `secondary` (not `primary`), `outline`, `squircle`, `fontSans`, `fontMedium`
 - **Checkbox**, **Radio**, **Switch**, **Progress** fill: `accent` (checked controls are blue, buttons stay ink)
-- **Alert**: `md`, `primary` (a neutral strip), `outline`, `squircle`
+- **Alert**: `md`, `primary` (a gray strip), `outline`, `squircle`
 - **Table**: `sm`, `primary`, `outline`
 - **Link**: `md`, `underline`, `fontSans`, `cursorPointer`, `inheritSize`, `wFit`, `focusVisible` (link color by default; no appearance or variant default)
 - **NavLink**: `sm`, `primary`, `outline`, `squircle`, `wFull`, `textStart`, `focusVisible`

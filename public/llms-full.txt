@@ -1,13 +1,13 @@
 # VaneUI Documentation
 
-> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.18.0),
+> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.19.0),
 > every doc page concatenated into one file. Each page starts with `# <page name>`, its URL and
 > one import line for the `@vaneui/ui` exports its examples use. Component pages end with
 > their props, grouped by category with defaults marked, generated from the installed package.
 
 - Repository: https://github.com/vaneui/vaneui
 - Documentation: https://vaneui.com
-- Package: `@vaneui/ui` 1.18.0
+- Package: `@vaneui/ui` 1.19.0
 - Index: https://vaneui.com/llms.txt
 - Contact: hello@vaneui.com
 
@@ -4861,7 +4861,7 @@ A layout component that paints a surface, such as `<Section primary filled>`, st
 
 The corner radius at the `rounded` shape, at each size:
 
-| Size | Surface (`Card`, `Modal`, `Popup`, `Alert`) | Control (`Button`, `IconButton`, the fields) |
+| Size | Surface (`Card`, `Modal`, `Popup`, `Accordion`) | Control (`Button`, `IconButton`, the fields) |
 | --- | --- | --- |
 | `xs` | 8px | 6px |
 | `sm` | 10px | 8px |
@@ -4877,9 +4877,9 @@ The default shape, `squircle`, draws `corner-shape: squircle` at 2.4 times the r
 | `--br-scale` | 1 | Multiplies every corner radius; pill and sharp keep their shape. A control's squircle already reaches half its height at 1, so above about 0.84 the scale changes no control: above 1 it rounds the surfaces only (2 makes them twice as round), below 1 it sharpens everything (0 is square). |
 | `--squircle-scale` | 2.4 | A squircle corner's radius as a multiple of the rounded one, where corner-shape is supported. |
 
-A `Tooltip` has its own radius: 5, 6, 8, 9 and 11px from `xs` to `xl`.
+An `Alert` has tighter corners than the other surfaces: 6, 7, 8, 10 and 12px from `xs` to `xl`. A `Tooltip` has its own radius: 5, 6, 8, 9 and 11px.
 
-Surfaces are `Card`, `Modal`, `Popup` (the Menu dropdown too), `Alert`, `Accordion`, `Img` and the open `Select` list. A control's radius follows its height: a quarter of it on `Button`, `IconButton`, fields, `NavLink` and `MenuItem`.
+Surfaces are `Card`, `Modal`, `Popup` (the Menu dropdown too), `Accordion`, `Img` and the open `Select` list. A control's radius follows its height: a quarter of it on `Button`, `IconButton`, fields, `NavLink` and `MenuItem`.
 
 Nested parts that VaneUI builds get a concentric radius:
 
@@ -5426,7 +5426,7 @@ For design tools and token pipelines, the same data is in `@vaneui/ui/tokens.jso
 
 **Radius**
 
-`radius.surface`: The corner of a surface (Card, Modal, Popup, Alert) at the rounded shape.
+`radius.surface`: The corner of a surface (Card, Modal, Popup, Accordion) at the rounded shape. An Alert has its own, tighter one.
 
 `radius.control`: The corner of a control (Button, IconButton, the fields) at the rounded shape: a quarter of its height.
 
@@ -7833,7 +7833,7 @@ Source: https://vaneui.com/docs/basic-components/alert
 
 Import: `import { Alert, Button, Col, Row, Text } from "@vaneui/ui"`
 
-Alert shows messages such as a save confirmation, a failed payment or an upload error. It renders a full-width `<div>` laid out as a flex row, in the `primary` appearance (a neutral bordered strip) unless another is set. A status appearance colors its leading icon and its title, the first `Text` of the message block (a `Col` or `Stack`, also one nested inside a `Row` or `Col` of the message), and the `Text` after the title is secondary. A plain message with neither takes the status color itself.
+Alert shows messages such as a save confirmation, a failed payment or an upload error. It renders a full-width `<div>` laid out as a flex row, in the `primary` appearance (light gray with a border) unless another is set. A status appearance tints the Alert and colors its border, its leading icon and its title, the first `Text` of the message block (a `Col` or `Stack`, also one nested inside a `Row` or `Col` of the message), and the `Text` after the title is secondary. A plain message with neither takes the status color itself.
 
 ## Basic usage
 
@@ -7853,7 +7853,7 @@ Render an Alert only when the message appears. An Alert present on first paint i
 
 ## Alert, Card, Field error or Modal: where a message belongs
 
-Alert is for a message about something that just happened, often as a result of what the user did: a failed payment, a finished import, a lost connection. Other messages take another component:
+Alert is for a message about something that just happened, often as a result of what the user did: a failed payment, a finished import, a lost connection. It is gray, or tinted with its status color, so it stands apart from a Card with no color set. Other messages take another component:
 
 - **A note that is part of the page from the first render**, such as an explanation above a form: a [Card](/docs/layout-components/card) or a [Text](/docs/typography-components/text).
 - **An error about one input:** the `error` prop of [Field](/docs/form-components/field), which sits next to the field and is read with it.
@@ -7861,6 +7861,8 @@ Alert is for a message about something that just happened, often as a result of 
 - **A status word on an item in a list**, such as "Paid" or "Overdue": a [Badge](/docs/basic-components/badge).
 
 ## Appearances
+
+`accent`, `success`, `danger`, `warning` and `info` paint a tint of their color with a border of that color (a dark tint in dark mode, lighter than the page). Leave the color out for a message with no status: the Alert is then gray with the neutral border, as it is with `secondary` or `tertiary`.
 
 ```tsx demo
 <Col>
@@ -7944,17 +7946,17 @@ Alert is `squircle` by default (`rounded` draws plain round corners). `sharp` su
 
 ## Sizes
 
-The size prop sets the text, radius, padding, gap and icon together. Alert text runs one step below body text, so `md` renders 14px text, and the corners match a Card of the same size. Text placed directly in the Alert is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+The size prop sets the text, radius, padding, gap and icon together. Alert text runs one step below body text, so `md` renders 14px text, and the corners are tighter than those of a Card of the same size. Text placed directly in the Alert is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
 
 A `Text` that carries the message, on its own or in a `Col`, `Stack` or `Row` of the message (at any depth: a `Col` of title and description above a `Row` of buttons counts), follows the Alert's size too: an unsized `Text` takes the Alert's text size, and `<Text sm>` sits one step below it (12px at `md`, too small for a description). Give the title and the description the same size and set the title apart with `fontSemibold`, as in the examples above. This needs `@vaneui/ui` 1.7.2 or later. Before it, such a `Text` stayed at 16px at every Alert size. From `@vaneui/ui` 1.13.0 the wrappers count at any depth; before it only a `Text` one wrapper deep took the Alert's size, title color and secondary description. Browsers without `@scope` (Firefox before 146) keep the one-wrapper rule.
 
 | Size | Text | Radius | Padding | Gap | Icon |
 |------|------|--------|---------|-----|------|
-| `xs` | 12px | 8px | 8px | 6px | 14px |
-| `sm` | 14px | 10px | 12px | 6px | 16px |
-| `md` | 14px | 12px | 16px | 8px | 16px |
-| `lg` | 16px | 14px | 20px | 12px | 18px |
-| `xl` | 18px | 16px | 24px | 16px | 20px |
+| `xs` | 12px | 6px | 8px | 6px | 14px |
+| `sm` | 14px | 7px | 12px | 6px | 16px |
+| `md` | 14px | 8px | 16px | 8px | 16px |
+| `lg` | 16px | 10px | 20px | 12px | 18px |
+| `xl` | 18px | 12px | 24px | 16px | 20px |
 
 The Padding column shows the desktop value, the same as a `Popup`'s. It steps down to 8, 10, 12, 16 and 20px below 1024px and to 6, 8, 10, 12 and 16px below 768px (from `xs` to `xl`).
 
@@ -20831,7 +20833,7 @@ VaneUI components come with sensible built-in defaults. Only set defaults that d
 - **Badge**: `sm`, `secondary` (not `primary`), `outline`, `pill`, `fontMedium`
 - **Chip**: `md`, `secondary` (not `primary`), `outline`, `squircle`, `fontSans`, `fontMedium`
 - **Checkbox**, **Radio**, **Switch**, **Progress** fill: `accent` (checked controls are blue, buttons stay ink)
-- **Alert**: `md`, `primary` (a neutral strip), `outline`, `squircle`
+- **Alert**: `md`, `primary` (a gray strip), `outline`, `squircle`
 - **Table**: `sm`, `primary`, `outline`
 - **Link**: `md`, `underline`, `fontSans`, `cursorPointer`, `inheritSize`, `wFit`, `focusVisible` (link color by default; no appearance or variant default)
 - **NavLink**: `sm`, `primary`, `outline`, `squircle`, `wFull`, `textStart`, `focusVisible`
@@ -21338,7 +21340,7 @@ Every corner radius in VaneUI is multiplied by `--br-scale`: the controls (Butto
 }
 ```
 
-At the default scale, surfaces run 8, 10, 12, 14 and 16px from `xs` to `xl`, so a `md` Card has about 1.5 times the corners of the `sm` Button inside it. `--br-base` still moves the surfaces alone. `--br-scale` and these surface corners need `@vaneui/ui` 1.8.0 or later; earlier releases had 12 to 28px surfaces. `Popup`, the Menu dropdown and `Alert` share the curve from 1.16.0.
+At the default scale, surfaces run 8, 10, 12, 14 and 16px from `xs` to `xl`, so a `md` Card has about 1.5 times the corners of the `sm` Button inside it. `--br-base` still moves the surfaces alone. `--br-scale` and these surface corners need `@vaneui/ui` 1.8.0 or later; earlier releases had 12 to 28px surfaces. `Popup` and the Menu dropdown share the curve from 1.16.0. An `Alert` has tighter corners, 6, 7, 8, 10 and 12px, from 1.19.0.
 
 ### Font size unit scale
 These variables define the font size multipliers for each size. At Tailwind's default `--spacing: 0.25rem`, `--fs-base` = 0.125rem:
@@ -23802,7 +23804,8 @@ The `@vaneui/ui` roadmap lists what is planned, in rough order and with no dates
 
 ## Recently shipped
 
-- **Amber warning and layered [elevation](/docs/foundations/elevation),** with one gray ramp and more in `tokens.json`: [1.18.0](/docs/reference/changelog#id-1-18-0).
+- **Tinted [Alert](/docs/basic-components/alert),** so a message no longer looks like one more Card: [1.19.0](/docs/reference/changelog#id-1-19-0).
+- **Amber warning and layered [elevation](/docs/foundations/elevation),** with one gray ramp and more in `tokens.json`: [1.18.0](/docs/reference/changelog/1-18#id-1-18-0).
 - **Clearer prop names** such as `as`, `prefix` and `suffix`, with the old names still working: [1.17.0](/docs/reference/changelog/1-17#id-1-17-0).
 - **One scale** for padding, corners, control sizes and hover colors: [1.16.0](/docs/reference/changelog/1-16#id-1-16-0).
 - **Color tokens for your own elements, `data-theme="system"` and `tokens.json`:** [1.15.0](/docs/reference/changelog/1-15#id-1-15-0).

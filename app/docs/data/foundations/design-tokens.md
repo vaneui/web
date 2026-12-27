@@ -389,9 +389,9 @@ A layout component that paints a surface, such as `<Section primary filled>`, st
 radius-scale
 ```
 
-A `Tooltip` has its own radius: 5, 6, 8, 9 and 11px from `xs` to `xl`.
+An `Alert` has tighter corners than the other surfaces: 6, 7, 8, 10 and 12px from `xs` to `xl`. A `Tooltip` has its own radius: 5, 6, 8, 9 and 11px.
 
-Surfaces are `Card`, `Modal`, `Popup` (the Menu dropdown too), `Alert`, `Accordion`, `Img` and the open `Select` list. A control's radius follows its height: a quarter of it on `Button`, `IconButton`, fields, `NavLink` and `MenuItem`.
+Surfaces are `Card`, `Modal`, `Popup` (the Menu dropdown too), `Accordion`, `Img` and the open `Select` list. A control's radius follows its height: a quarter of it on `Button`, `IconButton`, fields, `NavLink` and `MenuItem`.
 
 Nested parts that VaneUI builds get a concentric radius:
 

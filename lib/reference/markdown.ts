@@ -110,7 +110,7 @@ function componentList(names: readonly string[]): string {
 }
 
 function radiusScale(): string {
-  const sizes = table(['Size', 'Surface (`Card`, `Modal`, `Popup`, `Alert`)', 'Control (`Button`, `IconButton`, the fields)'], SIZES.map((size, i) => [
+  const sizes = table(['Size', 'Surface (`Card`, `Modal`, `Popup`, `Accordion`)', 'Control (`Button`, `IconButton`, the fields)'], SIZES.map((size, i) => [
     `\`${size}\``, `${RADII.surface[i].px}px`, `${RADII.control[i].px}px`,
   ]));
   const scales = table(['Token', 'Value', 'What it does'], [

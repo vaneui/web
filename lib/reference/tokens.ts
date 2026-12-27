@@ -104,7 +104,7 @@ export const SPACING_DESCRIPTION = descriptionAt('spacing');
 const radiusSteps = (group: 'surface' | 'control') => SIZES.map((size) => ({ size, px: lengthAt(`radius.${group}.${size}`), path: `radius.${group}.${size}` }));
 
 export const RADII = {
-  /** A surface (Card, Modal, Popup, Alert) at the rounded shape */
+  /** A surface (Card, Modal, Popup, Accordion) at the rounded shape; an Alert has its own, tighter corner */
   surface: radiusSteps('surface'),
   /** A control (Button, IconButton, the fields) at the rounded shape */
   control: radiusSteps('control'),
