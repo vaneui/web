@@ -338,7 +338,7 @@ Use the `as` prop to render the Stack as a Next.js `Link` for client-side naviga
 import Link from 'next/link';
 import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 
-<Stack href="/docs/getting-started" as={Link} border rounded itemsStart>
+<Stack href="/docs/getting-started/installation" as={Link} border rounded itemsStart>
   <PageTitle>Get started in minutes</PageTitle>
   <Text>Install the package, drop in ThemeProvider, and start shipping.</Text>
   <Button as="span" filled>Read the guide</Button>
