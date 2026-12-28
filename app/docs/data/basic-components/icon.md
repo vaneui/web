@@ -183,7 +183,7 @@ Add `padding` to give the icon a sized box, then combine `filled`, `border`, `in
 
 `transparent` drops the container's background and changes nothing else. It only has an effect on `filled`, since every other variant is already background-less.
 
-That leaves the glyph in the "on this fill" colour with no fill of its own, so it belongs on a filled surface of the same appearance, where that colour is the readable one. On a plain surface, use the default `outline` variant instead.
+That leaves the glyph in the "on this fill" color with no fill of its own, so it belongs on a filled surface of the same appearance, where that color is the readable one. On a plain surface, use the default `outline` variant instead.
 
 ```tsx demo
 <Row flexWrap>

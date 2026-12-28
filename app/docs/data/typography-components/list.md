@@ -160,7 +160,7 @@ Use `listOutside` (the default) to hang markers outside the content box so multi
     <Text fontSemibold>outside (default)</Text>
     <List listOutside className="w-64 max-w-full">
       <ListItem>A short item.</ListItem>
-      <ListItem>A much longer item that wraps onto a second line so you can see the hanging marker behaviour.</ListItem>
+      <ListItem>A much longer item that wraps onto a second line so you can see the hanging marker behavior.</ListItem>
     </List>
   </div>
   <div>

@@ -92,12 +92,12 @@ An appearance on `Table` cascades to its rows and cells. `outline` (the default)
 <Col>
   <Table success>
     <Thead><Tr><Th scope="col">Check</Th><Th scope="col" textRight>Result</Th></Tr></Thead>
-    <Tbody><Tr><Td>outline success</Td><Td textRight>borders take the colour</Td></Tr></Tbody>
+    <Tbody><Tr><Td>outline success</Td><Td textRight>borders take the color</Td></Tr></Tbody>
   </Table>
   <Table filled secondary>
     <Thead><Tr><Th scope="col">Check</Th><Th scope="col" textRight>Result</Th></Tr></Thead>
     <Tbody>
-      <Tr><Td>filled secondary</Td><Td textRight>surface takes the colour</Td></Tr>
+      <Tr><Td>filled secondary</Td><Td textRight>surface takes the color</Td></Tr>
       <Tr><Td>row lines</Td><Td textRight>translucent on the fill</Td></Tr>
     </Tbody>
   </Table>

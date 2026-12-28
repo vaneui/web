@@ -147,7 +147,7 @@ A page header can be a PageTitle with a line of Text under it, here inside a Car
 <Card>
   <PageTitle primary>Product documentation</PageTitle>
   <Text secondary>Learn how to use VaneUI components in your projects.</Text>
-  <Text>Get started with our comprehensive guides and examples.</Text>
+  <Text>Get started with our guides and examples.</Text>
 </Card>
 ```
 

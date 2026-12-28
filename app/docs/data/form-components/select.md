@@ -37,7 +37,7 @@ On engines that support both `appearance: base-select` and `overflow-clip-margin
 
 The list opens below the field when all of it fits there, or at least 12rem of a long list, and above it otherwise (`@vaneui/ui` 1.13.0; before, a field near the bottom of the window opened a list one option tall below it). Browsers default to whichever side has more room, which sends the list upward for any field past the middle of the window even when there is space below it, so VaneUI keeps below first. From 1.13.0, `Escape` on an open list in a Modal closes the list only, and the next `Escape` closes the dialog.
 
-Options are children of the field, so they inherit its colors: the list follows the appearance and variant you set rather than staying pinned to the light surface. A disabled option, typically a placeholder, fades toward the list's own background instead of a fixed grey, so it stays readable on a filled list too.
+Options are children of the field, so they inherit its colors: the list follows the appearance and variant you set rather than staying pinned to the light surface. A disabled option, typically a placeholder, fades toward the list's own background instead of a fixed gray, so it stays readable on a filled list too.
 
 You do not opt in: the styled list sits behind an `@supports` rule, and the control is the same `<select>` either way.
 

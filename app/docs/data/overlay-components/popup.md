@@ -126,7 +126,7 @@ When the requested placement would overflow the viewport, a popup aligned to an 
 
 ## Popups taller than the room
 
-A popup taller than the room on both sides of its anchor takes the roomier side and scrolls inside itself, placed by the browser. A popup that fits on its own side or the other one goes there as before. Every popup gets this, not only a [Menu](/docs/overlay-components/menu), so a long popup no longer runs off the screen. Popups centred beside their anchor (`placeLeft`, `placeRight`) are excepted. This needs `@vaneui/ui` 1.8.6 or later; before it, Popup measured the room beside a menu's trigger on every scroll and resize and wrote it to `--popup-scroll-max-height`, a variable that no longer exists.
+A popup taller than the room on both sides of its anchor takes the roomier side and scrolls inside itself, placed by the browser. A popup that fits on its own side or the other one goes there as before. Every popup gets this, not only a [Menu](/docs/overlay-components/menu), so a long popup no longer runs off the screen. Popups centered beside their anchor (`placeLeft`, `placeRight`) are excepted. This needs `@vaneui/ui` 1.8.6 or later; before it, Popup measured the room beside a menu's trigger on every scroll and resize and wrote it to `--popup-scroll-max-height`, a variable that no longer exists.
 
 Add `scrollFade` to fade the edges of the scrolling content where more is scrolled away (`@vaneui/ui` 1.8.6 or later, in browsers with scroll-driven animations: Chrome 115, Safari 26, Firefox 159). Menu dropdowns fade by default.
 

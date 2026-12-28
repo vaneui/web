@@ -196,7 +196,7 @@ A field's label, help text and error read off the surface they sit on, so puttin
 </Card>
 ```
 
-Only the message text follows the surface. The control keeps its danger border, ring and alert icon, so the error is still marked where it happened. The pinned danger red is tuned for a light page and loses contrast on a dark one.
+The control keeps its danger line and, on an `Input`, its alert icon, so the error is still marked where it happened. The line reaches 3:1 against the field's own background on every surface. Where the plain danger red would fall short, the field draws another tone, such as a lighter one for an outline field on a filled surface in the dark scheme.
 
 ## States
 

@@ -71,7 +71,7 @@ The appearance colors the track when the switch is on, and the focus ring. A Swi
 
 ## Variants
 
-Switch is `filled` by default: the track fills with the appearance color when on. `outline` keeps the track transparent and colors its border instead.
+Switch is `filled` by default: the track fills with the appearance color when on. `outline` and `ghost` look the same here: both keep the track unfilled and draw its border and the knob in the appearance color when on.
 
 ```tsx demo
 <Col>

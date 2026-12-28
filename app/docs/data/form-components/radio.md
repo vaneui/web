@@ -86,7 +86,7 @@ Radio takes the same appearance props as Checkbox: the appearance colors the box
 
 ## Variants
 
-Radio is `filled` by default: the box fills with the appearance color (`accent` by default) when selected. `outline` keeps the box transparent and colors the dot instead.
+Radio is `filled` by default: the box fills with the appearance color (`accent` by default) when selected. `outline` and `ghost` look the same here: both keep the box unfilled and draw its border and the dot in the appearance color when selected.
 
 ```tsx demo
 <Row flexWrap>

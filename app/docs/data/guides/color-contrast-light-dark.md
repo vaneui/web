@@ -73,8 +73,8 @@ function checkPair(text: Pair, surface: Pair, minimum = 4.5) {
 }
 
 // --color-text-accent on --color-bg-primary, as sRGB hex
-checkPair(['#c70036', '#ff637e'], ['#ffffff', '#030712']);
-// [{ scheme: 'light', ratio: 6.03, pass: true }, { scheme: 'dark', ratio: 7.03, pass: true }]
+checkPair(['#1143e2', '#51a2ff'], ['#ffffff', '#0a0a0a']);
+// [{ scheme: 'light', ratio: 7.17, pass: true }, { scheme: 'dark', ratio: 7.5, pass: true }]
 ```
 
 Pass `minimum = 3` for large text, borders that identify a control, and focus rings. In a running app, set `data-theme` on `<html>`, inspect a text element, and read the ratio in the browser dev tools color picker; then switch the attribute and read it again.

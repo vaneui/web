@@ -89,6 +89,7 @@ Badge supports four shapes: `squircle`, `rounded`, `pill` (default), and `sharp`
   <Badge pill>Pro</Badge>
   <Badge sharp>Pro</Badge>
   <Badge rounded>Pro</Badge>
+  <Badge squircle>Pro</Badge>
 </Row>
 ```
 

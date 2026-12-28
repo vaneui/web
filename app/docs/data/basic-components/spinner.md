@@ -92,7 +92,7 @@ Most of the time you do not need either. With no appearance prop the Spinner inh
 </Row>
 ```
 
-Setting an appearance that matches the surface you are on is the one thing to avoid: `<Spinner secondary>` inside a `secondary filled` Card resolves to the outline color, which is the surface's own color, so the ring disappears.
+Setting an appearance that matches the surface you are on is the one thing to avoid. Unlike `Text`, an outline Spinner keeps its appearance color on a filled surface. In the light scheme, `<Spinner secondary>` inside a `secondary filled` Card draws the ring in the Card's own fill color, so the ring disappears.
 
 `Button` and `IconButton` render this same component for their `loading` prop, so there is one spinner in the library and restyling `theme.spinner` restyles both. That state is documented where it is used, on [Button](/docs/basic-components/button) and [IconButton](/docs/basic-components/icon-button).
 
