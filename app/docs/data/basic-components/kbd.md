@@ -9,7 +9,7 @@ Kbd shows a key the reader presses, on its own or as part of a shortcut. It rend
 
 ## Basic usage
 
-Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. `border` adds an edge and `fontMono` the monospace font. At `md` the text is 6/7 of the surrounding size: in 14px UI text it is about an 18px key with 12px text.
+Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. `border` adds an edge and `fontMono` the monospace font. At `md` the text is 6/7 of the surrounding size: in 14px UI text it is an 18.4px key with 12px text.
 
 ```tsx demo
 <Row flexWrap>
