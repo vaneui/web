@@ -99,7 +99,7 @@ Row is a flex row by default, and Col, Stack, Card and Section are flex columns,
 | `flex-none` | `flexNone` |
 | `shrink-0` | `noShrink` |
 
-Row centers its children on the cross axis by default, and Section aligns them to the start. `itemsStretch` makes the children of either fill it. The `alignSelf*` and `justifySelf*` props exist only on Popup, Tooltip and the form controls (`alignSelf*` on Input, Select and Textarea, where a sectioned Input and a Select put it on the wrapper around the field); on a Card or Col, `self-*` stays in `className`. `flex1` and `noShrink` are on the layout boxes, the controls, the typography components and Divider.
+Row centers its children on the cross axis by default, and Section aligns them to the start. `itemsStretch` makes the children of either fill it. The `justifySelf*` props exist only on Popup and Tooltip. The `alignSelf*` props exist on those two and on Input, Textarea, Select, Checkbox, Radio and Switch (a Select and an Input with a prefix or suffix put it on the wrapper around the field); on a Card or Col, `self-*` stays in `className`. `flex1` and `noShrink` are on the layout boxes, the controls, the typography components and Divider.
 
 ## Spacing: gap, padding and margin
 

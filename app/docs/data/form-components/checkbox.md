@@ -9,7 +9,7 @@ Checkbox is for a value that waits for the form to be submitted. For a setting t
 
 ## Basic usage
 
-Checkbox should be used inside a Label with matching `id`/`htmlFor`. `Label` defaults to a stacked column layout, so add `row itemsCenter` to place the checkbox inline with its text. The checkbox takes its size from the Label, so match the Label's size to its text (here `md`) to keep the box centered on the first line of a multi-line label.
+Place a Checkbox inside a Label, here with a matching `id` and `htmlFor`. `Label` defaults to a stacked column layout, so add `row itemsCenter` to place the checkbox inline with its text. The checkbox takes its size from the Label, so match the Label's size to its text (here `md`) to keep the box centered on the first line of a multi-line label.
 
 ```tsx demo
 <Col>
@@ -38,7 +38,7 @@ Checkbox is for a yes or no answer that is sent with a form, such as accepting t
 
 ## Sizes
 
-Checkboxes in different sizes: `xs`, `sm`, `md`, `lg`, `xl`. A Checkbox is `md` on its own and `sm` inside a `Label` with no size prop, because a `Checkbox` nested inside a `Label` inherits the Label's size automatically. Set it once on the Label and both scale together.
+Checkbox comes in five sizes: `xs`, `sm`, `md`, `lg`, `xl`. A Checkbox is `md` on its own and `sm` inside a `Label` with no size prop, because a `Checkbox` nested inside a `Label` inherits the Label's size automatically. Set it once on the Label and both scale together.
 
 ```tsx demo
 <Row flexWrap>
@@ -79,7 +79,7 @@ Setting the size on the Label is the usual route, but the Checkbox takes its own
 
 ## Appearances
 
-Different color appearances applied to the Checkbox; always place inside a Label. A checked Checkbox is blue (`accent`) by default, and `primary` gives the near-black ink look. An unchecked box keeps a neutral border whatever its appearance, drawn at 3:1 against the page so it shows where the control is (from `@vaneui/ui` 1.13.0).
+An appearance prop colors the checked box. A checked Checkbox is blue (`accent`) by default, and `primary` gives the near-black ink look. An unchecked box keeps a neutral border whatever its appearance, drawn at 3:1 against the page so it shows where the control is (from `@vaneui/ui` 1.13.0).
 
 ```tsx demo
 <Row flexWrap>
@@ -124,7 +124,7 @@ Different color appearances applied to the Checkbox; always place inside a Label
 
 ## Variants
 
-Checkbox is `filled` by default: the box fills with the appearance colour (blue, `accent`, by default) when checked. `outline` and `ghost` keep the box unfilled and draw its border and the mark in the appearance colour. Before `@vaneui/ui` 1.6.0, a checked `outline` box lost its border and a checked `ghost` box showed no mark.
+Checkbox is `filled` by default: the box fills with the appearance color (blue, `accent`, by default) when checked. `outline` and `ghost` keep the box unfilled and draw its border and the mark in the appearance color. Before `@vaneui/ui` 1.6.0, a checked `outline` box lost its border and a checked `ghost` box showed no mark.
 
 ```tsx demo
 <Row flexWrap>
@@ -136,7 +136,7 @@ Checkbox is `filled` by default: the box fills with the appearance colour (blue,
 
 ## Shapes
 
-Checkboxes support border radius styles: `squircle` (default), `rounded`, `pill`, and `sharp`.
+Checkbox supports four shapes: `squircle` (default), `rounded`, `pill`, and `sharp`.
 
 ```tsx demo
 <Row flexWrap>
@@ -249,7 +249,7 @@ return (
 
 ## Checkbox group
 
-Multiple labeled checkboxes working together.
+In a set, each Checkbox has its own Label.
 
 ```tsx demo
 <Col>

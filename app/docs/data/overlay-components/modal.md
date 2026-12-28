@@ -459,6 +459,34 @@ Because everything outside the top layer paints under an open overlay, an elemen
 
 Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack the overlays by `z-index`, as earlier releases did. The `--z-index` stacking variable and the `zIndex` style an overlay accepts still apply there.
 
+## Other props
+
+These props control focus, the page behind the dialog, mounting and animation.
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `scrollLock` | `true` | Lock body scroll when modal is open |
+| `focusTrap` | `true` | Trap `Tab` / `Shift+Tab` focus inside the modal |
+| `inertBackground` | `true` | Make the rest of the page inert while the modal is open |
+| `returnFocus` | `true` | Return focus to the trigger element on close |
+| `initialFocus` |   | Ref to the element that should receive focus on open |
+| `portal` | `true` | Render via portal into `document.body` |
+| `keepMounted` | `false` | Keep DOM node mounted when closed |
+| `noAnimation` | `false` | Disable enter/exit transitions |
+| `transitionDuration` | `200` | Animation duration in ms |
+
+```tsx
+{/* Custom focus target */}
+<Modal open={open} onClose={onClose} aria-label="Search" initialFocus={inputRef}>
+  <Input ref={inputRef} aria-label="Search projects" />
+</Modal>
+
+{/* Keep mounted for animation or state preservation */}
+<Modal open={open} onClose={onClose} aria-label="Details" keepMounted transitionDuration={300}>
+  <Text>Stays in DOM when closed</Text>
+</Modal>
+```
+
 ## Modal do and don't
 
 **Do:** name a destructive action in the title and on the confirm button, make the safe choice a `secondary` Button and give it focus with `initialFocus`, as in [Confirmation dialog](#confirmation-dialog).
@@ -490,31 +518,7 @@ What you add:
 - A name. A `ModalHeader` with title content provides it, and so does the `title` prop on a Modal without sub-components. A compound Modal does not render `title`, so put the title in its `ModalHeader`. A Modal with no visible title, like the bare examples on this page, takes `aria-label` or `aria-labelledby`. A development build logs a console warning when a Modal opens with none of these.
 - `initialFocus` on the safe choice of a destructive confirmation, a visible label on every field (`Field`), and `type="button"` on the buttons of a form that do not submit (see the [FAQ](#why-does-the-cancel-button-in-my-form-modal-submit-the-form)).
 
-These props change the focus and page behavior. The [Accessibility](/docs/foundations/accessibility) page lists the checks for every screen.
-
-| Prop | Default | Description |
-|------|---------|-------------|
-| `scrollLock` | `true` | Lock body scroll when modal is open |
-| `focusTrap` | `true` | Trap `Tab` / `Shift+Tab` focus inside the modal |
-| `inertBackground` | `true` | Make the rest of the page inert while the modal is open |
-| `returnFocus` | `true` | Return focus to the trigger element on close |
-| `initialFocus` |   | Ref to the element that should receive focus on open |
-| `portal` | `true` | Render via portal into `document.body` |
-| `keepMounted` | `false` | Keep DOM node mounted when closed |
-| `noAnimation` | `false` | Disable enter/exit transitions |
-| `transitionDuration` | `200` | Animation duration in ms |
-
-```tsx
-{/* Custom focus target */}
-<Modal open={open} onClose={onClose} aria-label="Search" initialFocus={inputRef}>
-  <Input ref={inputRef} aria-label="Search projects" />
-</Modal>
-
-{/* Keep mounted for animation or state preservation */}
-<Modal open={open} onClose={onClose} aria-label="Details" keepMounted transitionDuration={300}>
-  <Text>Stays in DOM when closed</Text>
-</Modal>
-```
+The [Accessibility](/docs/foundations/accessibility) page lists the checks for every screen.
 
 ## Customizing
 

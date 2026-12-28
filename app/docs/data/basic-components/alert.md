@@ -5,7 +5,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/alert/Al
 since: 1.1.0
 ---
 
-Alert shows messages such as a save confirmation, a failed payment or an upload error. It renders a full-width `<div>` laid out as a flex row, in the `primary` appearance (light gray with a border) unless another is set. A status appearance tints the Alert and colors its border, its leading icon and its title, the first `Text` of the message block (a `Col` or `Stack`, also one nested inside a `Row` or `Col` of the message), and the `Text` after the title is secondary. A plain message with neither takes the status color itself.
+Alert shows messages such as a save confirmation, a failed payment or an upload error. It renders a full-width `<div>` laid out as a flex row, in the `primary` appearance (light gray with a border) unless another is set. A status appearance tints the Alert and colors its border, leading icon and title, and the `Text` after the title is secondary. The title is the first `Text` of the message block (a `Col` or `Stack`, also one nested inside a `Row` or `Col` of the message). A plain message with neither an icon nor such a block takes the status color itself.
 
 ## Basic usage
 
@@ -94,7 +94,7 @@ Alert is `squircle` by default (`rounded` draws plain round corners). `sharp` su
 
 ## With a title and actions
 
-A `Text`, `Col`, `Stack` or `Row` placed directly in an Alert takes the free width of the row, so a `Button` after the message sits at the end edge. `itemsCenter` centres the button on a short message.
+A `Text`, `Col`, `Stack` or `Row` placed directly in an Alert takes the free width of the row, so a `Button` after the message sits at the end edge. `itemsCenter` centers the button on a short message.
 
 ```tsx demo
 <Alert warning itemsCenter>

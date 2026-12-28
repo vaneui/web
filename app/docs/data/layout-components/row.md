@@ -255,7 +255,7 @@ Use `textCenter`, `textLeft`, `textRight`, or `textJustify` to control text alig
 
 ## Inside a Card
 
-Row composes naturally inside a Card to lay out header actions, button groups, or any horizontal cluster.
+A Row inside a Card lays out header actions, button groups or any horizontal group.
 
 ```tsx demo
 <Card>

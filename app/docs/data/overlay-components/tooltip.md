@@ -31,7 +31,7 @@ A Tooltip holds a few words about a control: the action of an icon-only button, 
 - Content with links, buttons or fields is a [Popup](/docs/overlay-components/popup) opened on click.
 - A list of actions is a [Menu](/docs/overlay-components/menu).
 
-## Keyboard and pointer
+## Opening on hover and on keyboard focus
 
 A tooltip that only opens on hover is invisible to keyboard users, so Tooltip opens on focus too. Tab to the second button to see it.
 

@@ -23,6 +23,16 @@ Title is the `<h3>`: the heading of a card, a dialog or a group of rows inside a
 - A bold lead-in or a label that opens no section is a [Text](/docs/typography-components/text) with `fontSemibold`, so the outline gets no heading with nothing under it.
 - The name of a form control is a [Label](/docs/form-components/label) or a [Field](/docs/form-components/field) `label`.
 
+Use the three heading components together, so the document outline matches the visual hierarchy.
+
+```tsx demo
+<Col>
+  <PageTitle>Page heading (h1)</PageTitle>
+  <SectionTitle>Section heading (h2)</SectionTitle>
+  <Title>Subsection heading (h3)</Title>
+</Col>
+```
+
 ## Sizes
 
 Titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On the page they run 14, 16, 18, 20 and 24px on desktop (18px at `md`). Below 768px they run 14, 15, 16, 18 and 20px, so every size from `sm` up steps down, and below 1024px `xl` is 22px. Inside a Card, a Modal, a Popup or an Accordion's content a Title runs 14, 16, 18, 20 and 24px at every width (see [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card)).
@@ -54,7 +64,7 @@ By default, Title uses the `inheritAppearance` appearance: it inherits color fro
 
 ## Variants
 
-`outline`, the default, paints no background and draws the heading in the appearance's own colour. An explicit `filled` paints the appearance's fill behind the heading and draws it in the "on this fill" colour. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline heading takes the fill's text colour, so it reads there with no extra prop.
+`outline`, the default, paints no background and draws the heading in the appearance's own color. An explicit `filled` paints the appearance's fill behind the heading and draws it in the "on this fill" color. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline heading takes the fill's text color, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>
@@ -66,18 +76,6 @@ By default, Title uses the `inheritAppearance` appearance: it inherits color fro
   <Card danger filled>
     <Title danger filled>filled danger, on a matching filled Card</Title>
   </Card>
-</Col>
-```
-
-## Title vs PageTitle vs SectionTitle
-
-Three heading components for a clean semantic hierarchy. Use them together so the document outline matches the visual hierarchy.
-
-```tsx demo
-<Col>
-  <PageTitle>Page heading (h1)</PageTitle>
-  <SectionTitle>Section heading (h2)</SectionTitle>
-  <Title>Subsection heading (h3)</Title>
 </Col>
 ```
 
@@ -150,7 +148,7 @@ Override the rendered tag with the `as` prop when the visual style of Title is w
 
 ## Title with Badge context
 
-Titles pair naturally with badges, chips, and other inline components.
+Put a Title and a Badge or Chip in a Row.
 
 ```tsx demo
 <Col>

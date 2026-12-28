@@ -210,7 +210,7 @@ return (
 
 ## Tooltip pattern
 
-Pair `triggerOnHover` with `arrow` for a classic tooltip. The arrow auto-rotates to match the resolved placement.
+For a hint on a control, use [Tooltip](/docs/overlay-components/tooltip). To build one from `PopupTrigger`, pair `triggerOnHover` with `arrow`. The arrow rotates to match the resolved placement.
 
 ```tsx demo
 <PopupTrigger
@@ -225,7 +225,7 @@ Pair `triggerOnHover` with `arrow` for a classic tooltip. The arrow auto-rotates
 
 ## Dropdown via Popup
 
-Popup is a low-level primitive. For action menus with keyboard navigation, focus management, and item semantics, prefer the dedicated [`Menu`](./menu) component. It wraps Popup and adds `MenuItem`/`MenuLabel` with full arrow-key navigation. Reach for raw `Popup` only when you need a non-menu surface (filter panels, custom autocompletes, info cards).
+Popup is a low-level primitive. For action menus with keyboard navigation, focus management, and item semantics, prefer the dedicated [`Menu`](/docs/overlay-components/menu) component. It wraps Popup and adds `MenuItem`/`MenuLabel` with full arrow-key navigation. Reach for raw `Popup` only when you need a non-menu surface (filter panels, custom autocompletes, info cards).
 
 ```tsx demo
 <PopupTrigger content={
@@ -409,7 +409,7 @@ Set app-wide Popup defaults with `ThemeProvider`'s `themeDefaults`. Popup has on
 
 ### Does focus move into a Popup when it opens?
 
-Only when you ask for it. `PopupTrigger` in click mode moves focus to the first focusable element inside, but a Popup used on its own leaves focus on its trigger unless you set `autoFocus`. From `@vaneui/ui` 1.14.0 an open Popup's content comes right after its trigger in the Tab order, although it renders at the end of `<body>`: `Tab` from the trigger goes into it, and `Tab` from its last control goes on to the control after the trigger. `modal` also traps `Tab` inside the Popup, returns focus on close and sets `aria-modal`.
+It depends on how you open it. `PopupTrigger` in click mode moves focus to the first focusable element inside, but a Popup used on its own leaves focus on its trigger unless you set `autoFocus` or `modal`. From `@vaneui/ui` 1.14.0 an open Popup's content comes right after its trigger in the Tab order, although it renders at the end of `<body>`: `Tab` from the trigger goes into it, and `Tab` from its last control goes on to the control after the trigger. `modal` also traps `Tab` inside the Popup, returns focus on close and sets `aria-modal`.
 
 ### Why don't the styles of the surrounding element reach my Popup?
 

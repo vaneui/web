@@ -69,7 +69,7 @@ The Radio takes its own size prop, which wins over the size inherited from the L
 
 ## Appearances
 
-Radio takes the same appearance props as Checkbox: the appearance colours the box border, the selected fill and the focus ring. A selected Radio is blue (`accent`) by default, and an unselected one keeps a neutral border. Set it on the `Label` too when you want the text to match.
+Radio takes the same appearance props as Checkbox: the appearance colors the box border, the selected fill and the focus ring. A selected Radio is blue (`accent`) by default, and an unselected one keeps a neutral border. Set it on the `Label` too when you want the text to match.
 
 ```tsx demo
 <Row flexWrap>
@@ -86,7 +86,7 @@ Radio takes the same appearance props as Checkbox: the appearance colours the bo
 
 ## Variants
 
-Radio is `filled` by default: the box fills with the appearance colour (`accent` by default) when selected. `outline` keeps the box transparent and colours the dot instead.
+Radio is `filled` by default: the box fills with the appearance color (`accent` by default) when selected. `outline` keeps the box transparent and colors the dot instead.
 
 ```tsx demo
 <Row flexWrap>
@@ -233,7 +233,7 @@ Add `row` to the RadioGroup. It is a flex column by default and takes the layout
 
 Give the group a way back, because a native radio cannot be unchecked by clicking it again. Add an option such as "None" with its own `value`, or a reset button. In a controlled group, set `value` to an empty string: no Radio matches it, so none is checked. In an uncontrolled form, a `type="reset"` button restores the group's `defaultValue`.
 
-### How do I build a colour picker from radios?
+### How do I build a color picker from radios?
 
 Pass `srOnly` to each Radio and put it inside the label that draws the swatch, such as `<Col as="label" cursorPointer>`. `srOnly` hides the whole control and keeps its input in the tab order, so the arrow keys still move the choice. Give the label an outline on `:has(:checked)` and `:has(:focus-visible)` so the choice and the keyboard focus still show. Checkbox and Switch take `srOnly` the same way (from `@vaneui/ui` 1.12.1).
 

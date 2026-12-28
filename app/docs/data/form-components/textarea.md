@@ -19,6 +19,14 @@ Textarea is an Input that wraps lines. It shares the Input size ramp and appeara
 
 It resizes vertically by default and has a minimum height of three lines, so an empty textarea never collapses to a single row.
 
+A Field adds help text under the box.
+
+```tsx demo
+<Field label="Release notes" description="Markdown is supported.">
+  <Textarea rows={3} placeholder="What changed?"/>
+</Field>
+```
+
 ## Textarea or Input: one line or several
 
 Textarea is for text that runs over several lines: a comment, a description, release notes. Enter starts a new line in it. For other values, use another control:
@@ -82,7 +90,7 @@ A filled field's placeholder is lighter than a value (from `@vaneui/ui` 1.13.0).
 
 `invalid` paints a danger border and ring and emits `aria-invalid="true"`. Unlike `Input`, a Textarea shows no overlaid alert icon: a single-line field has one obvious place to put one, a box that grows does not. The border is therefore the only *visual* cue on its own, so pair `invalid` with a `Field` and let the `error` message carry the reason. It renders in danger text below the box and is linked with `aria-describedby`.
 
-Note that the value itself never turns red. Colouring what the user typed hurts readability and says nothing about what is wrong.
+The value itself never turns red: coloring what the user typed hurts readability and says nothing about what is wrong.
 
 ```tsx demo
 <Col>
@@ -114,14 +122,6 @@ The default `resizeY` lets the user drag the box taller. `resizeNone` removes th
   <Field label="Fixed box (resizeNone)"><Textarea resizeNone/></Field>
   <Field label="Drag in both directions (resize)"><Textarea resize/></Field>
 </Col>
-```
-
-## With a label and help text
-
-```tsx demo
-<Field label="Release notes" description="Markdown is supported.">
-  <Textarea rows={3} placeholder="What changed?"/>
-</Field>
 ```
 
 ## Textarea do and don't

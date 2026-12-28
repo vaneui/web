@@ -15,7 +15,7 @@ const avatarSrc = "https://placehold.co/120x120/c7d2fe/4338ca?text=Avatar";
 
 ## Basic usage
 
-Render an image with the `Img` component.
+Pass the file in `src` and a description of it in `alt`.
 
 ```tsx demo
 <Img src={placeholderSrc} alt="Sample landscape photo" />
@@ -84,7 +84,7 @@ Img paints no surface of its own, so an appearance only shows through the border
 
 ## Shapes
 
-Control border radius with `squircle` (default), `rounded`, `pill` (great for avatars), and `sharp`.
+Control border radius with `squircle` (default), `rounded`, `pill`, and `sharp`.
 
 ```tsx demo
 <Row flexWrap>
@@ -105,7 +105,7 @@ Control border radius with `squircle` (default), `rounded`, `pill` (great for av
 
 ## Border and shadow
 
-Add `border` and `shadow` props for visual emphasis.
+`border` draws an edge around the image, and `shadow` adds a drop shadow.
 
 ```tsx demo
 <Row flexWrap>

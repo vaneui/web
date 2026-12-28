@@ -10,7 +10,7 @@ Use a Card for one self-contained unit of content, such as a product, a profile 
 
 ## Basic usage
 
-A card container with default styling. `md`, `primary`, `outline`, `squircle`, `border`, `padding`, `gap`, `flex`, and `column` are all defaults: no need to specify them. A `md` Card has a 16px gap between its children.
+`md`, `primary`, `outline`, `squircle`, `border`, `padding`, `gap`, `flex`, and `column` are all defaults, so a bare Card needs none of them. A `md` Card has a 16px gap between its children.
 
 ```tsx demo
 <Card>

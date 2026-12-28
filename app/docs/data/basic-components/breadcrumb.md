@@ -21,7 +21,7 @@ Each BreadcrumbItem with `href` renders a link. An item without `href` renders t
 </Breadcrumb>
 ```
 
-`sm`, `secondary` and `outline` are defaults, so a bare Breadcrumb has 14px text in the secondary text color, one step below body text.
+`sm`, `secondary` and `outline` are defaults, so a bare Breadcrumb has 14px text in the secondary text color, one step below body text. From `@vaneui/ui` 1.16.0, a linked item also tints its background under the pointer and when pressed.
 
 ## Breadcrumb, NavLink or a back link: showing where a page sits
 
@@ -33,8 +33,7 @@ Breadcrumb is for a page two or more levels deep in a hierarchy, such as the set
 
 ## Sizes
 
-The size prop on Breadcrumb sets the text, the separator and the gap between items for the whole trail. The text runs 12, 14, 16, 18 and 20px from `xs` to `xl`, and the default `sm` is 14px, the text size of a default Button. Before `@vaneui/ui` 1.8.3 the text stayed at 16px at every size. From `@vaneui/ui` 1.16.0, a linked item also tints its background under the pointer and when pressed.
-
+The size prop on Breadcrumb sets the text, the separator and the gap between items for the whole trail. The text runs 12, 14, 16, 18 and 20px from `xs` to `xl`, and the default `sm` is 14px, the text size of a default Button. Before `@vaneui/ui` 1.8.3 the text stayed at 16px at every size.
 ```tsx demo
 <Col>
   <Breadcrumb xs>
@@ -150,7 +149,7 @@ Put the Breadcrumb above the page title, so the trail reads first and the title 
 
 ## Next.js Link integration
 
-Pass the router's link component through `as`, like on [Button](/docs/basic-components/button) and [NavLink](/docs/basic-components/navlink). The item keeps its styles and `aria-current`, and the router handles the click:
+Pass the router's link component through `as`, as on [Button](/docs/basic-components/button) and [NavLink](/docs/basic-components/navlink). The item keeps its styles and `aria-current`, and the router handles the click:
 
 ```tsx
 import Link from "next/link";

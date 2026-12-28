@@ -45,7 +45,7 @@ OKLCH lightness is not WCAG luminance. The 600 steps of three ramps built with t
 
 ## Why each color scheme needs its own check
 
-A `light-dark()` token holds two colors, and in dark mode the text and the surface under it both change. A pairing that passes in one scheme says nothing about the other. As an example, blue-700 text measures 6.83:1 on white, but on VaneUI's neutral-950 dark page it measures 2.89:1. That is why `--color-text-accent` moves from blue at 47.8% lightness (from 1.15.0) in light mode to blue-400 in dark mode.
+A `light-dark()` token holds two colors, and in dark mode the text and the surface under it both change. A pairing that passes in one scheme says nothing about the other. As an example, blue-700 text measures 6.83:1 on white, but on VaneUI's neutral-950 dark page it measures 2.89:1. That is why `--color-text-accent` is blue at 47.8% lightness in light mode (from 1.15.0) and blue-400 in dark mode.
 
 VaneUI's accent pairs, checked per scheme:
 

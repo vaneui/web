@@ -77,7 +77,7 @@ Text supports explicit color appearances: `primary`, `accent`, `secondary`, `ter
 
 ## Variants
 
-`outline`, the default, paints no background and draws the text in the appearance's own colour, for a plain surface. An explicit `filled` paints the appearance's fill behind the text and draws it in the "on this fill" colour. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline text takes the fill's text colour, so it reads there with no extra prop.
+`outline`, the default, paints no background and draws the text in the appearance's own color, for a plain surface. An explicit `filled` paints the appearance's fill behind the text and draws it in the "on this fill" color. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline text takes the fill's text color, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>
@@ -92,7 +92,7 @@ Text supports explicit color appearances: `primary`, `accent`, `secondary`, `ter
 </Col>
 ```
 
-For text on a surface that is already filled, leave `filled` off: the text takes the fill's text colour by itself. For a padded surface behind the words, wrap the text in a filled `Card`.
+For text on a surface that is already filled, leave `filled` off: the text takes the fill's text color by itself. For a padded surface behind the words, wrap the text in a filled `Card`.
 
 ## Inherit appearance (default)
 
@@ -116,7 +116,7 @@ Text defaults to the `inheritAppearance` appearance: it picks up its color from 
 </Row>
 ```
 
-Off a fill, an explicit appearance stops inheriting, so it has to read on the surface it lands on. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other), `<Text danger>` takes the fill's text colour whatever its appearance, because Text paints no surface of its own. An outline Card or Alert inside the fill starts over, so the text in it keeps its own colour, and a fill inside that hands its colour on again. That holds two levels deep: a third fill below two outline surfaces (fill, outline Card, fill, outline Card, fill) does not hand its colour on, so do not nest fills more than two deep inside outline surfaces.
+Off a fill, an explicit appearance stops inheriting, so it has to read on the surface it lands on. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other), `<Text danger>` takes the fill's text color whatever its appearance, because Text paints no surface of its own. An outline Card or Alert inside the fill starts over, so the text in it keeps its own color, and a fill inside that hands its color on again. That holds two levels deep: a third fill below two outline surfaces (fill, outline Card, fill, outline Card, fill) does not hand its color on, so do not nest fills more than two deep inside outline surfaces.
 
 ## Font weights
 
@@ -184,7 +184,7 @@ Align text with `textStart` (the default from `@vaneui/ui` 1.14.0; before, `text
 
 ## Truncate and line clamp
 
-Use `truncate` for single-line ellipsis, or `lineClamp2`/`lineClamp3`/`lineClamp4`/`lineClamp5` for multi-line clamping. From `@vaneui/ui` 1.9.0, `truncate` also caps the Text at the width of its parent, so a long line ends in an ellipsis without `wFull`. Before 1.9.0, add `wFull`. Inside a Row, the flex item that holds the Text takes `minW0`, as in the [Row example](/docs/layout-components/row#shrinking-a-flex-item-with-minw0).
+Use `truncate` for single-line ellipsis, or `lineClamp2`/`lineClamp3`/`lineClamp4`/`lineClamp5` for multi-line clamping. From `@vaneui/ui` 1.9.0, `truncate` also caps the Text at the width of its parent, so a long line ends in an ellipsis without `wFull`. Before 1.9.0, add `wFull`. Inside a Row, the flex item that holds the Text takes `minW0`, as in the [Row example](/docs/layout-components/row#shrinking-a-flex-item-with-minw0). In a `Row`, `flex1` makes a Text take the free room and `noShrink` keeps a short label at its own width next to an item that grows (from `@vaneui/ui` 1.12.1, with `flexAuto` and `flexNone`).
 
 ```tsx demo
 <Col>
@@ -204,8 +204,6 @@ Use `truncate` for single-line ellipsis, or `lineClamp2`/`lineClamp3`/`lineClamp
   <Text textCenter textBalance>Connect a data source and the first report is ready in a few minutes.</Text>
 </Col>
 ```
-
-In a `Row`, `flex1` makes a Text take the free room and `noShrink` keeps a short label at its own width next to an item that grows (also from 1.12.1, with `flexAuto` and `flexNone`).
 
 ## Word break
 
@@ -283,7 +281,7 @@ Block typography (`Text`, `Title`, `SectionTitle`, `PageTitle`, `Blockquote`) ac
 
 ## Text in context
 
-Combining text properties for real-world use cases.
+A product summary combines size, appearance and weight props.
 
 ```tsx demo
 <Col>

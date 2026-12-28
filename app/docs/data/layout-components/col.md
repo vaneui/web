@@ -193,7 +193,7 @@ Use `textLeft`, `textCenter`, `textRight`, or `textJustify` to control text alig
 
 ## Nested in Row
 
-Col is commonly used inside Row to create multi-column layouts. Use `flex1` so each column shares the available width equally.
+Cols inside a Row make a multi-column layout. Use `flex1` so each column shares the available width equally.
 
 ```tsx demo
 <Row itemsStart flexWrap>
@@ -220,7 +220,7 @@ Col is commonly used inside Row to create multi-column layouts. Use `flex1` so e
 
 ## Inside a Card
 
-Col composes naturally inside a Card to lay out a vertical cluster: labelled fields, key/value pairs, or a list of actions.
+A Col inside a Card lays out a vertical group: labelled fields, key/value pairs, or a list of actions.
 
 ```tsx demo
 <Card>

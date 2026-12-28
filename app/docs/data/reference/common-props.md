@@ -1,6 +1,6 @@
-Layout and utility props shared across most VaneUI components. Documented here once instead of on every component page. Per-component pages link here from the "Layout & utility props" disclosure under their props table.
+Most VaneUI components share these layout and utility props. Each component page links here from "Layout & utility props" under its props table.
 
-Component-specific categories are listed on each component's own page because defaults differ. These include **size** (`xs`/`sm`/`md`/`lg`/`xl`), **appearance** (`primary`/`accent`/`secondary`/`tertiary`/`success`/`danger`/`warning`/`info`/`inheritAppearance`), **variant** (`filled`/`outline`/`ghost`, default `outline`), **shape** (`pill`/`rounded`/`sharp`/`squircle`, default `rounded`; see [Shape](#shape)), **padding** (`padding`/`paddingX`/`paddingY`/`noPadding`), **fontWeight**, and **textAlign**. Default **size** is `md`, except the controls and the dense components, which default to `sm`: `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Field`, `Label`, `NavLink`, `MenuItem`, `MenuLabel`, `Tooltip`, `Badge`, `Table` and `Breadcrumb`. The `ghost` variant renders a transparent background with no border and appearance-colored text, plus a tinted hover background.
+Component-specific categories are listed on each component's own page because defaults differ. These include **size** (`xs`/`sm`/`md`/`lg`/`xl`), **appearance** (`primary`/`accent`/`secondary`/`tertiary`/`success`/`danger`/`warning`/`info`/`inheritAppearance`), **variant** (`filled`/`outline`/`ghost`, default `outline`), **shape** (`pill`/`rounded`/`sharp`/`squircle`, default `squircle` on most components; see [Shape](#shape)), **padding** (`padding`/`paddingX`/`paddingY`/`noPadding`), **fontWeight**, and **textAlign**. Default **size** is `md`, except the controls and the dense components, which default to `sm`: `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Field`, `Label`, `NavLink`, `MenuItem`, `MenuLabel`, `Tooltip`, `Badge`, `Table`, `Breadcrumb` and `SegmentedControl`. The `ghost` variant renders a transparent background with no border and appearance-colored text, plus a tinted hover background.
 
 ## Hide
 
@@ -55,7 +55,7 @@ Main-axis alignment for flex items (justify-content). Controls how flex children
 
 ## Align self
 
-Cross-axis alignment for a single flex or grid item (align-self), overriding the parent's `items` value for that one child.
+Cross-axis alignment for a single flex or grid item (align-self), overriding the parent's `items` value for that one child. These props are on `Popup`, `Tooltip`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` and `Switch`.
 
 | Prop | Description |
 |------|-------------|
@@ -68,7 +68,7 @@ Cross-axis alignment for a single flex or grid item (align-self), overriding the
 
 ## Justify self
 
-Inline-axis alignment for a single grid item within its grid area (justify-self). Useful with CSS anchor positioning.
+Inline-axis alignment for a single grid item within its grid area (justify-self). These props are on `Popup` and `Tooltip`.
 
 | Prop | Description |
 |------|-------------|
@@ -251,7 +251,7 @@ Focus-visible outline visibility for keyboard navigation indicators.
 | `focusVisible` | Enable focus-visible outline |
 | `noFocusVisible` | Disable focus-visible outline |
 
-Default on `Button`, `IconButton`, `Link`, `NavLink`, `MenuItem`, and the form controls (`Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `Switch`). Auto-enabled on components that tag-switch to `<a>` via `href` (`Badge`, `Card`, `Chip`, `Code`, `Row`, `Col`, `Stack`).
+Default on `Button`, `IconButton`, `Link`, `NavLink`, `MenuItem`, and the form controls (`Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `Switch`). Also on when these components render as `<a>` because of `href`: `Badge`, `Card`, `Chip`, `Code`, `Row`, `Col` and `Stack`.
 
 ## Cursor
 
@@ -373,7 +373,7 @@ Enable breakpoint-specific sizing for adaptive layouts.
 
 | Prop | Description |
 |------|-------------|
-| `responsiveSizing` | Enable responsive sizing: uses breakpoint-specific classes for font size, padding, and gap |
+| `responsiveSizing` | Enable responsive sizing: font size, padding and gap change with the screen width |
 
 ## Object fit
 

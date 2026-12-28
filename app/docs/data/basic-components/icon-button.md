@@ -9,7 +9,7 @@ IconButton is for a toolbar action or a dismiss control that has no room for a t
 
 ## Basic usage
 
-Drop an icon directly inside the `IconButton` and name the action with `aria-label`.
+Put an icon directly inside the `IconButton` and name the action with `aria-label`.
 
 ```tsx demo
 <IconButton aria-label="Favorite"><Star /></IconButton>
@@ -102,7 +102,7 @@ IconButton has three variants: `outline` (default), `filled` and `ghost`. `ghost
 
 ## Shapes
 
-IconButton supports `squircle` (default), `rounded`, `pill`, and `sharp`. `pill` is especially well suited to icon-only buttons.
+IconButton supports `squircle` (default), `rounded`, `pill`, and `sharp`. `pill` makes a round button.
 
 ```tsx demo
 <Row flexWrap>
@@ -146,7 +146,7 @@ Set `loading` to replace the icon with a spinner and auto-disable the button.
 </Row>
 ```
 
-The ring is the `Spinner` component, sized from the button and coloured by the button's own text colour, so it reads correctly on every variant. Keep the `aria-label` describing the action: the button carries `aria-busy` while it spins, and the Spinner itself is decorative here.
+The ring is the `Spinner` component, sized from the button and colored by the button's own text color, so it reads correctly on every variant. Keep the `aria-label` describing the action: the button carries `aria-busy` while it spins, and the Spinner itself is decorative here.
 
 ```tsx demo
 const [loading, setLoading] = useState(false);

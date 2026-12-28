@@ -9,7 +9,7 @@ Use Divider between items that share one surface, such as groups of controls or 
 
 ## Basic usage
 
-A horizontal divider.
+A Divider is horizontal by default.
 
 ```tsx demo
 <Col>
