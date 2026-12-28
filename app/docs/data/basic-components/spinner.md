@@ -59,7 +59,7 @@ The ring is drawn in the current text color, so on a plain surface an appearance
 
 ## Variants
 
-Spinner takes `outline` (the default), `filled` and `ghost`, but it paints no surface of its own, so no variant draws a background behind the ring. A `filled` Spinner takes the text color of what it sits on, as a `filled` [Label](/docs/form-components/label) does.
+Spinner takes `outline` (the default), `filled` and `ghost`, but it paints no surface of its own, so no variant draws a background behind the ring. A `filled` Spinner paints no fill, so its ring has the color an `outline` one has, as with a `filled` [Label](/docs/form-components/label).
 
 On a filled surface (a filled Card, Section or Alert), a Spinner of any appearance takes the fill's text color, as text does.
 
