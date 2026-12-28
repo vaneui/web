@@ -81,16 +81,18 @@ Lists use `inheritAppearance` appearance by default: they inherit color from the
 
 ## Variants
 
-List is `outline` and transparent by default, so an appearance colors the text and the list paints nothing behind it. List (like `ListItem`) is a typography component that still wires a background mapper, so clearing `transparent` lets `filled` paint the appearance's surface behind the whole list. Left alone, `filled` only switches the text to the "on this fill" color, for a list sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline list takes the fill's text color, so it reads there with no extra prop.
+List is `outline` and transparent by default, so an appearance colors the text and the list paints nothing behind it. A `filled` list paints no surface and takes the text color of what it sits on. For a surface behind the whole list, put it in a filled `Card`. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline list takes the fill's text color, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>
   <List info>
     <ListItem>outline info, on the page surface</ListItem>
   </List>
-  <List danger filled transparent={false}>
-    <ListItem>filled danger, with the surface switched on</ListItem>
-  </List>
+  <Card danger filled>
+    <List>
+      <ListItem>a filled Card gives the list its surface</ListItem>
+    </List>
+  </Card>
   <Card info filled>
     <List info filled>
       <ListItem>filled info, on a matching filled Card</ListItem>

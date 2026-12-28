@@ -42,7 +42,7 @@ The ring is 12, 14, 16, 20 and 24px from `xs` to `xl`, with `md` the default.
 
 ## Appearances
 
-The ring is drawn in the current text color, so an appearance prop colors it directly.
+The ring is drawn in the current text color, so on a plain surface an appearance prop colors it directly.
 
 ```tsx demo
 <Row flexWrap>
@@ -59,9 +59,9 @@ The ring is drawn in the current text color, so an appearance prop colors it dir
 
 ## Variants
 
-An appearance only becomes a color through a variant, so Spinner carries the same `outline` / `filled` / `ghost` axis as everything else. It has no background of its own, so the variant does one thing here: it picks which color of the appearance the ring paints in.
+Spinner takes `outline` (the default), `filled` and `ghost`, but it paints no surface of its own, so no variant draws a background behind the ring. A `filled` Spinner takes the text color of what it sits on, as a `filled` [Label](/docs/form-components/label) does.
 
-`outline`, the default, uses the appearance's own color, for a spinner on a plain surface. `filled` uses the "on this fill" color, for a spinner sitting on a filled surface of the same appearance.
+On a filled surface (a filled Card, Section or Alert), a Spinner of any appearance takes the fill's text color, as text does.
 
 ```tsx demo
 <Col>
@@ -71,14 +71,14 @@ An appearance only becomes a color through a variant, so Spinner carries the sam
     <Spinner info aria-label="Loading"/>
   </Row>
   <Row flexWrap>
-    <Card danger filled wFit><Spinner danger filled aria-label="Loading"/></Card>
-    <Card success filled wFit><Spinner success filled aria-label="Loading"/></Card>
-    <Card info filled wFit><Spinner info filled aria-label="Loading"/></Card>
+    <Card danger filled wFit><Spinner danger aria-label="Loading"/></Card>
+    <Card success filled wFit><Spinner success aria-label="Loading"/></Card>
+    <Card secondary filled wFit><Spinner secondary aria-label="Loading"/></Card>
   </Row>
 </Col>
 ```
 
-Most of the time you do not need either. With no appearance prop the Spinner inherits the color of whatever it sits in, which is what makes it readable inside a filled Badge, Card or Button without being told anything.
+Most of the time you need neither an appearance nor a variant. With no appearance prop the Spinner inherits the color of whatever it sits in, which is what makes it readable inside a filled Badge, Card or Button without being told anything.
 
 ```tsx demo
 <Row flexWrap>
@@ -91,8 +91,6 @@ Most of the time you do not need either. With no appearance prop the Spinner inh
   </Card>
 </Row>
 ```
-
-Setting an appearance that matches the surface you are on is the one thing to avoid. Unlike `Text`, an outline Spinner keeps its appearance color on a filled surface. In the light scheme, `<Spinner secondary>` inside a `secondary filled` Card draws the ring in the Card's own fill color, so the ring disappears.
 
 `Button` and `IconButton` render this same component for their `loading` prop, so there is one spinner in the library and restyling `theme.spinner` restyles both. That state is documented where it is used, on [Button](/docs/basic-components/button) and [IconButton](/docs/basic-components/icon-button).
 
@@ -151,6 +149,6 @@ No. Set `loading` on the Button instead. It draws the Spinner, keeps the button'
 
 Use the `skeleton` prop when the layout of the coming content is known, such as a profile card or a table, so nothing jumps when the data arrives. Use a Spinner for a short wait of unknown length in a small space. When the total amount of work is known, use Progress.
 
-### Why is my Spinner invisible on a filled surface?
+### Why does my Spinner lose its color on a filled surface?
 
-An appearance prop colors the ring in that appearance's outline color, which can match the fill behind it. Remove the appearance so the ring inherits the surrounding text color, or add `filled` next to the same appearance to paint the ring in the color meant for that fill.
+A Spinner paints no surface of its own, so on a filled Card, Section or Alert it takes the fill's text color whatever its appearance. That keeps the ring visible on the fill. To show the appearance color, place the Spinner on a surface that is not filled.

@@ -137,7 +137,7 @@ import Link from 'next/link';
 import { Code, Text } from '@vaneui/ui';
 
 <Text>
-  Read the <Code href="/docs/getting-started" as={Link}>getting started guide</Code> for setup steps.
+  Read the <Code href="/docs/getting-started/installation" as={Link}>getting started guide</Code> for setup steps.
 </Text>
 ```
 

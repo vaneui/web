@@ -154,7 +154,7 @@ In a `Card`, `Modal`, `Popup` (not a `Tooltip`) or `Accordion` content, text is 
 | `Title` size | `xs` | `sm` | `md` | `lg` | `xl` |
 |--------------|------|------|------|------|------|
 | Font size | 14px | 16px | 18px | 20px | 24px |
-| Line height | 20px | 24px | 26px | 28px | 32px |
+| Line height | 20px | 24px | 24px | 28px | 32px |
 
 - A `Title` keeps these sizes at every width.
 - `Text`, `List` and `Blockquote` at `md`, the default, are 14px on a 20px line. Other sizes keep their page size.
