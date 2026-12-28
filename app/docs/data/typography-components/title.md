@@ -25,7 +25,7 @@ Title is the `<h3>`: the heading of a card, a dialog or a group of rows inside a
 
 ## Sizes
 
-Titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On the page they run 14, 16, 18, 20 and 24px on desktop (18px at `md`), and from `md` up they step down on phones (`xl` on tablets too). Inside a Card, a Modal, a Popup or an Accordion's content a Title runs 14, 16, 18, 20 and 24px at every width (see [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card)).
+Titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On the page they run 14, 16, 18, 20 and 24px on desktop (18px at `md`). Below 768px they run 14, 15, 16, 18 and 20px, so every size from `sm` up steps down, and below 1024px `xl` is 22px. Inside a Card, a Modal, a Popup or an Accordion's content a Title runs 14, 16, 18, 20 and 24px at every width (see [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card)).
 
 ```tsx demo
 <Col>

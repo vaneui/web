@@ -31,6 +31,8 @@ Use Mark for the words that matter to what the reader is doing right now: the ma
 
 A Mark takes the size of the text around it, in body copy, a subheading, a section heading or a page title. The size props (`xs` to `xl`) do not change the text: they only set how round the corners of a `rounded` Mark are.
 
+`noInheritSize` stops a Mark from taking the surrounding font size. The text then follows the nearest size unit set around it, and is 16px where none is set, as in a `PageTitle`, a `SectionTitle` or a `Title` outside a Card. Inside `<Text lg>`, which sets the unit, it is still 18px, so the prop does not give one fixed size everywhere. A size prop does not change that.
+
 ```tsx demo
 <Col>
   <Text>Body text with a <Mark>highlighted phrase</Mark> inline.</Text>

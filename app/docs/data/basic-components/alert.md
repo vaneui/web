@@ -40,7 +40,7 @@ A `Text` that carries the message, on its own or in a `Col`, `Stack` or `Row` of
 
 | Size | Text | Radius (at `rounded`) | Padding | Gap | Icon |
 |------|------|--------|---------|-----|------|
-| `xs` | 12px | 6px | 8px | 6px | 14px |
+| `xs` | 12px | 6px | 8px | 4px | 14px |
 | `sm` | 14px | 7px | 12px | 6px | 16px |
 | `md` | 14px | 8px | 16px | 8px | 16px |
 | `lg` | 16px | 10px | 20px | 12px | 18px |

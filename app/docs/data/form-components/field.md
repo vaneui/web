@@ -3,7 +3,7 @@ componentKey: field
 importPath: 'import { Field } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/field/Field.tsx
 since: 1.1.0
-propsTables: Field=field.main, FieldLabel=field.label, FieldControlRow=field.controlRow, FieldDescription=field.description, FieldError=field.error
+propsTables: Field=field.main, Label=field.label, Col=field.controlRow, Text=field.description
 ---
 
 Use Field when a control has help text or an error message. A bare [Label](/docs/form-components/label) associates text with a control but links neither message to it, so a screen reader announces that the control is invalid and never says why. For a control that needs a visible name and nothing else, a Label is enough. Field renders a `<div>` that holds a `<label>`, the control, and the help and error text as `<p>` elements. For a whole form built from Fields, with validation, values and submit, see [Forms](/docs/form-components/forms).
@@ -26,7 +26,7 @@ A Field stacks a label, the control, the help text and the error message.
 field
 ```
 
-`Field` is the only component exported here. `FieldLabel`, `FieldControlRow`, `FieldDescription` and `FieldError` in the props tables are its parts, set through the `field` theme node as under [Customizing](#customizing).
+`Field` is the only component exported here. Its parts are set through the `field` theme node, as under [Customizing](#customizing). In the props tables, Label is the `field.label` part, Col is `field.controlRow` and Text is `field.description`. `field.error` takes the same props as the Text table, and is `danger` by default where the help text is `secondary`.
 
 ## Field, Label or Alert: where a field's text goes
 
