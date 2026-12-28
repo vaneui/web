@@ -9,7 +9,7 @@ Badge adds a short label, such as an unread count, "Live" or "Pro", next to a ti
 
 ## Basic usage
 
-Badge highlights a short piece of information such as a count or status. Badge defaults to `sm`, `secondary`, `outline`, `pill`, and `fontMedium` in normal case. A `secondary` outline Badge is ink text on a gray fill with no ring, and a status outline Badge is a tint with its text.
+Badge defaults to `sm`, `secondary`, `outline`, `pill`, and `fontMedium` in normal case. A `secondary` outline Badge is ink text on a gray fill with no ring, and a status outline Badge is a tint with its text.
 
 ```tsx demo
 <Badge>Beta</Badge>
@@ -82,19 +82,20 @@ Badges can be styled as `filled`, `outline` (default), or `ghost`.
 
 ## Shapes
 
-Badges support different border radius styles: `squircle`, `rounded`, `pill` (default), and `sharp`.
+Badge supports four shapes: `squircle`, `rounded`, `pill` (default), and `sharp`.
 
 ```tsx demo
 <Row flexWrap>
   <Badge pill>Pro</Badge>
   <Badge sharp>Pro</Badge>
   <Badge rounded>Pro</Badge>
+  <Badge squircle>Pro</Badge>
 </Row>
 ```
 
 ## Font weights
 
-Badges support different font weights.
+`fontMedium` is the default, and the other weight props override it.
 
 ```tsx demo
 <Row flexWrap>
@@ -142,7 +143,7 @@ Pass `href` to render the badge as an `<a>`, useful for clickable status labels.
 
 ## Status badges in context
 
-Badges work well as status indicators inside cards and other layout components.
+A status Badge can sit at the end of a Card's title row.
 
 ```tsx demo
 <Card>

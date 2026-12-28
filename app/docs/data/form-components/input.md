@@ -29,7 +29,7 @@ Input takes one line of text that the user types: a name, an email address, a nu
 
 ## Sizes
 
-Inputs come in different sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. At the same size an Input is as tall as a `Button` (24, 32, 36, 40 and 48px from `xs` to `xl`) and has the same corner radius. Both default to `sm`, so a field and a button with no size prop line up. When you size one, give the other the same prop.
+Input comes in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. At the same size an Input is as tall as a `Button` (24, 32, 36, 40 and 48px from `xs` to `xl`) and has the same corner radius. Both default to `sm`, so a field and a button with no size prop line up. When you size one, give the other the same prop.
 
 ```tsx demo
 <Row itemsEnd>
@@ -81,7 +81,7 @@ A filled field's placeholder is lighter than a value (from `@vaneui/ui` 1.13.0).
 
 ## Shapes
 
-Inputs support border radius styles: `squircle` (default), `rounded`, `pill`, and `sharp`.
+Input supports four shapes: `squircle` (default), `rounded`, `pill`, and `sharp`.
 
 ```tsx demo
 <Grid3>
@@ -93,7 +93,7 @@ Inputs support border radius styles: `squircle` (default), `rounded`, `pill`, an
 
 ## States
 
-Different input states: disabled, readonly, and validation feedback. Use appearance props (`success`, `danger`) for visual feedback, or the `invalid` validity prop for form validation state. `invalid` layers a danger border and ring over the current appearance.
+Use appearance props (`success`, `danger`) for visual feedback, or the `invalid` validity prop for form validation state. `invalid` layers a danger border and ring over the current appearance.
 
 ```tsx demo
 <Col>
@@ -123,7 +123,7 @@ The `type` HTML attribute passes through to the underlying `<input>` element.
 
 ## With labels
 
-Pair inputs with labels for accessibility and better UX. When the `Input` is nested inside a `Label`, it inherits the Label's size. Set it once on the Label.
+A Label around an Input names it. When the `Input` is nested inside a `Label`, it inherits the Label's size. Set it once on the Label.
 
 ```tsx demo
 <Col>
@@ -237,7 +237,7 @@ What you add: a visible label (Field or Label), or an `aria-label` where the des
 
 The default outline `primary` field paints `--color-bg-form`, as `Textarea`, `Select` and the toggles do. From `@vaneui/ui` 1.16.0, `--color-bg-primary` does not recolor it, so set `--color-bg-form`.
 
-Set app-wide Input defaults with `ThemeProvider`'s `themeDefaults` and set the focus colour (the border and halo of a focused field) with `extraClasses`:
+Set app-wide Input defaults with `ThemeProvider`'s `themeDefaults` and set the focus color (the border and halo of a focused field) with `extraClasses`:
 
 ```tsx demo
 <ThemeProvider

@@ -1,4 +1,4 @@
-VaneUI has two color behaviors. Components with their own appearance (Button, Card, Badge, and most others) emit `data-appearance`/`data-variant` and paint their own colors, except that on a filled surface whatever paints no surface of its own takes the fill's text color. Inherit-mode components (the typography components, plus Icon) emit nothing and read their colors from the nearest ancestor through native [CSS custom-property cascade](/docs/customization/css-variables). This page explains the split, how the cascade works, and how to control it.
+VaneUI has two color behaviors. Components with their own appearance (Button, Card, Badge, and most others) emit `data-appearance`/`data-variant` and paint their own colors, except that on a filled surface whatever paints no surface of its own takes the fill's text color. Inherit-mode components (most typography components, plus Icon) emit nothing and read their colors from the nearest ancestor through native [CSS custom-property cascade](/docs/customization/css-variables). This page explains the split, how the cascade works, and how to control it.
 
 ## How variants and appearances cascade through nesting
 
@@ -75,7 +75,7 @@ When multiple layout components are nested, each child inherits from its **neare
 </Card>
 ```
 
-## ThemeProvider overrides
+## Default appearances from ThemeProvider
 
 `ThemeProvider.themeDefaults` sets a component's [default appearance](/docs/customization/theme-defaults) for a subtree. A concrete appearance emits data attributes and pins the color; giving an inherit-mode component a concrete appearance makes it stop inheriting:
 
@@ -91,7 +91,7 @@ When multiple layout components are nested, each child inherits from its **neare
 
 ## The emission rule
 
-The data-attribute gate uses one rule:
+One rule decides whether a component sets the data attributes:
 
 > **Emit `data-appearance` and `data-variant` for any concrete (non-`inheritAppearance`) appearance.** They are suppressed only in inherit mode (`inheritAppearance`, which activates `inheritColor`) or when a component has no appearance at all (Icon, ListItem).
 
@@ -168,7 +168,7 @@ So inline Code feels right-sized in every context: in 14px or 16px body text, in
 
 ### Opting out (Link, Mark)
 
-Use `noInheritSize` to keep Link or Mark at its own size instead of the parent's:
+Use `noInheritSize` to stop a `Link` or `Mark` from taking the parent's size:
 
 ```tsx demo
 <Title lg>
@@ -176,7 +176,7 @@ Use `noInheritSize` to keep Link or Mark at its own size instead of the parent's
 </Title>
 ```
 
-The Link renders at its default `md` size while the Title is `lg`. For Code/Kbd, the size prop already controls the ratio: pass any of `xs` / `sm` / `md` / `lg` / `xl` to adjust.
+The `Link` renders at its default `md` size while the `Title` is `lg`. A `Mark` behaves differently because it sets no size of its own: with `noInheritSize` it takes the nearest size around it, which is 16px where none is set and 18px inside `<Text lg>`. For Code/Kbd, the size prop already controls the ratio: pass any of `xs` / `sm` / `md` / `lg` / `xl` to adjust.
 
 ### Responsive overrides `inheritSize`
 

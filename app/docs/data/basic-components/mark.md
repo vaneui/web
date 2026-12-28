@@ -9,7 +9,7 @@ Mark picks out a search match or a changed value in running text. It renders the
 
 ## Basic usage
 
-Highlight text with the `Mark` component. Defaults to `warning` (amber) appearance for a natural highlighter effect.
+Mark defaults to the `warning` (amber) appearance, like a highlighter pen.
 
 ```tsx demo
 <Row flexWrap>
@@ -44,7 +44,7 @@ A Mark takes the size of the text around it, in body copy, a subheading, a secti
 
 ## Appearances
 
-Different color appearances for highlights. `warning` is the default.
+An appearance prop colors the highlight. `warning` is the default.
 
 ```tsx demo
 <Row flexWrap>
@@ -88,9 +88,9 @@ Mark supports `outline` (default) and `filled` variants.
 </Text>
 ```
 
-## In text context
+## Mark in body text
 
-Mark elements blend naturally within body text for inline highlights.
+A Mark sits inline in a sentence and keeps the text size of the line.
 
 ```tsx demo
 <Col>
@@ -112,7 +112,7 @@ Mark elements blend naturally within body text for inline highlights.
 
 ## Search highlight pattern
 
-Use Mark to highlight search matches within text content.
+Wrap each search match in a Mark, and name the search term above the results.
 
 ```tsx demo
 <Col>

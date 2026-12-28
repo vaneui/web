@@ -13,12 +13,12 @@ Versions are the first release with the feature. Edge follows Chrome.
 | Squircle corners (`corner-shape`) | Chrome 139, Safari 27.3 | `rounded` corners. This includes Firefox |
 | Colors for `data-theme` light and dark (`light-dark()`) | Chrome 123, Firefox 120, Safari 17.5 | Your build has to compile the function for them, as Next.js does by default |
 | Text on seeded fills (`contrast-color()`) | Chrome 147, Firefox 146, Safari 26 | A luminance check picks the same white or black |
-| Fields that fit their text (`autosize`, `field-sizing`) | Chrome, Firefox 152, Safari 26.2 | An `Input` or `Select` stays full width. A `Textarea` keeps its rows and resize handle |
+| Fields that fit their text (`autosize`, `field-sizing`) | Chrome 123, Firefox 152, Safari 26.2 | An `Input` or `Select` stays full width. A `Textarea` keeps its rows and resize handle |
 | Scroll effects (scroll-driven animations) | Chrome 115, Firefox 159, Safari 26 | `scrollHighlight` shows in full, the `scrollProgress` bar is hidden, and there is no scroll shadow or fade |
 | Text centered in buttons and badges (`text-box`) | Chrome 133, Firefox 154, Safari 18.2 | Text sits where the font places it. The component keeps its size |
 | Accordion height animation (`interpolate-size`) | Chrome 131 | Items open and close at once. This includes Safari and Firefox |
 | Long emails and URLs wrapping in a `Row`, menus as wide as their longest item (`calc-size()`) | Chrome 129 | A long token keeps its width, so add `breakAll`. A menu keeps at least its minimum width |
-| Smaller text inside deeply nested panels (`@scope`) | Chrome, Firefox 146, Safari 26.4 | Page text sizes show inside some wrappers in a `Card`, `Modal` or `Alert` |
+| Smaller text inside deeply nested panels (`@scope`) | Chrome 118, Firefox 146, Safari 17.4 | Page text sizes show inside some wrappers in a `Card`, `Modal` or `Alert` |
 
 A browser without relative color syntax also paints the hover and pressed tints from the color tokens, and keeps the standard colors where you set a seed color.
 

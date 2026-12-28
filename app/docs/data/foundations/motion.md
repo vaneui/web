@@ -54,7 +54,7 @@ On a navigation list, `glide` slides one highlight from link to link, so the eye
 </Card>
 ```
 
-A spinner answers the last of those questions, so it belongs only where work is running.
+A spinner answers whether the app is still working, so it belongs only where work is running.
 
 ```tsx preview
 <Grid2>

@@ -1,6 +1,6 @@
-To search every design token and copy its name, see [All Tokens](/docs/foundations/all-tokens). The same data is in `@vaneui/ui/tokens.json`.
-
 Every foundation in VaneUI rests on CSS variables, called design tokens, that the components read. This page is the code reference: what each token sets and how to change it. For how to use a foundation on a screen, start with its own page: [Color](/docs/foundations/color), [Typography](/docs/foundations/typography), [Spacing and Layout](/docs/foundations/spacing-and-layout), [Shape](/docs/foundations/shape), [Elevation](/docs/foundations/elevation) and [Motion](/docs/foundations/motion). How the variables are built is on [CSS variables](/docs/customization/css-variables).
+
+To search every token and copy its name, see [All Tokens](/docs/foundations/all-tokens). The same data is in `@vaneui/ui/tokens.json`.
 
 ## Color
 

@@ -42,7 +42,7 @@ The ring is 12, 14, 16, 20 and 24px from `xs` to `xl`, with `md` the default.
 
 ## Appearances
 
-The ring is drawn in the current text colour, so an appearance prop colours it directly.
+The ring is drawn in the current text color, so an appearance prop colors it directly.
 
 ```tsx demo
 <Row flexWrap>
@@ -59,9 +59,9 @@ The ring is drawn in the current text colour, so an appearance prop colours it d
 
 ## Variants
 
-An appearance only becomes a colour through a variant, so Spinner carries the same `outline` / `filled` / `ghost` axis as everything else. It has no background of its own, so the variant does one thing here: it picks which colour of the appearance the ring paints in.
+An appearance only becomes a color through a variant, so Spinner carries the same `outline` / `filled` / `ghost` axis as everything else. It has no background of its own, so the variant does one thing here: it picks which color of the appearance the ring paints in.
 
-`outline`, the default, uses the appearance's own colour, for a spinner on a plain surface. `filled` uses the "on this fill" colour, for a spinner sitting on a filled surface of the same appearance.
+`outline`, the default, uses the appearance's own color, for a spinner on a plain surface. `filled` uses the "on this fill" color, for a spinner sitting on a filled surface of the same appearance.
 
 ```tsx demo
 <Col>
@@ -78,7 +78,7 @@ An appearance only becomes a colour through a variant, so Spinner carries the sa
 </Col>
 ```
 
-Most of the time you do not need either. With no appearance prop the Spinner inherits the colour of whatever it sits in, which is what makes it readable inside a filled Badge, Card or Button without being told anything.
+Most of the time you do not need either. With no appearance prop the Spinner inherits the color of whatever it sits in, which is what makes it readable inside a filled Badge, Card or Button without being told anything.
 
 ```tsx demo
 <Row flexWrap>
@@ -92,11 +92,11 @@ Most of the time you do not need either. With no appearance prop the Spinner inh
 </Row>
 ```
 
-Setting an appearance that matches the surface you are on is the one thing to avoid: `<Spinner secondary>` inside a `secondary filled` Card resolves to the outline colour, which is the surface's own colour, so the ring disappears.
+Setting an appearance that matches the surface you are on is the one thing to avoid. Unlike `Text`, an outline Spinner keeps its appearance color on a filled surface. In the light scheme, `<Spinner secondary>` inside a `secondary filled` Card draws the ring in the Card's own fill color, so the ring disappears.
 
 `Button` and `IconButton` render this same component for their `loading` prop, so there is one spinner in the library and restyling `theme.spinner` restyles both. That state is documented where it is used, on [Button](/docs/basic-components/button) and [IconButton](/docs/basic-components/icon-button).
 
-Spinner honours `prefers-reduced-motion`: the animation stops for users who ask for less motion.
+Spinner honors `prefers-reduced-motion`: the animation stops for users who ask for less motion.
 
 ## Inline with text
 

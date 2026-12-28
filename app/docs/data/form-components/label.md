@@ -57,7 +57,7 @@ Labels default to `inheritAppearance`: they take their color from the surroundin
 
 ## Variants
 
-Label never paints a surface, so the variant only picks which colour of the appearance the text is painted in. `outline`, the default, uses the appearance's own colour. `filled` uses the "on this fill" colour, for a label sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline label takes the fill's text colour, so it reads there with no extra prop. For a filled pill beside a field, reach for `Badge` or `Chip` instead.
+Label never paints a surface, so the variant only picks which color of the appearance the text is painted in. `outline`, the default, uses the appearance's own color. `filled` uses the "on this fill" color, for a label sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline label takes the fill's text color, so it reads there with no extra prop. For a filled pill beside a field, reach for `Badge` or `Chip` instead.
 
 ```tsx demo
 <Col>
@@ -95,7 +95,7 @@ The dimming applies once: a disabled control inside a dimmed Label is not faded 
 
 ## With Input
 
-Wrap an `Input` inside a `Label` to make the label clickable and associate them implicitly. No `htmlFor`/`id` wiring required.
+A `Label` around an `Input` names it, and a click on the text focuses it, with no `htmlFor` or `id`.
 
 ```tsx demo
 <Col noGap>
@@ -148,7 +148,7 @@ The default weight is `fontMedium`. Override with any weight prop from `fontThin
 
 ## Text decorations
 
-Apply text decorations as needed.
+`underline`, `lineThrough` and `overline` set the text decoration.
 
 ```tsx demo
 <Row flexWrap>

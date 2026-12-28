@@ -54,7 +54,7 @@ The Switch takes its own size prop, which wins over the size inherited from the 
 
 ## Appearances
 
-The appearance colours the track when the switch is on, and the focus ring. A Switch is blue (`accent`) by default. A filled Switch that is off is a gray track with a white knob, and the track is 32x18px on its own (`md`) and about 28x16px inside a `Label` (`sm`).
+The appearance colors the track when the switch is on, and the focus ring. A Switch is blue (`accent`) by default. A filled Switch that is off is a gray track with a white knob, and the track is 32x18px on its own (`md`) and about 28x16px inside a `Label` (`sm`).
 
 ```tsx demo
 <Row flexWrap>
@@ -71,7 +71,7 @@ The appearance colours the track when the switch is on, and the focus ring. A Sw
 
 ## Variants
 
-Switch is `filled` by default: the track fills with the appearance colour when on. `outline` keeps the track transparent and colours its border instead.
+Switch is `filled` by default: the track fills with the appearance color when on. `outline` and `ghost` look the same here: both keep the track unfilled and draw its border and the knob in the appearance color when on.
 
 ```tsx demo
 <Col>
@@ -95,7 +95,7 @@ Switch is `pill` by default. The shape applies to the track and the knob togethe
 
 ## States
 
-A `readOnly` switch keeps its value when clicked and keeps its colours, with the default cursor; `Checkbox` and `Radio` behave the same way. Before `@vaneui/ui` 1.14.0 they faded like a read-only text field, which now turns gray instead.
+A `readOnly` switch keeps its value when clicked and keeps its colors, with the default cursor; `Checkbox` and `Radio` behave the same way. Before `@vaneui/ui` 1.14.0 they faded like a read-only text field, which now turns gray instead.
 
 ```tsx demo
 <Col>

@@ -10,9 +10,7 @@ Menu holds actions that apply to one object or view, such as edit, duplicate or 
 
 ## Basic usage
 
-A dropdown menu triggered by a button. Pass the trigger as a React element via the `trigger` prop; children are the menu contents. Includes full keyboard navigation (Arrow keys, Enter, Escape, Tab) and focus management with a keyboard-visible outline on each item. Focus returns to the trigger when the menu closes, unless it has moved on to another control (a press outside, or an item's action that focuses a field). `Tab` and `Shift+Tab` close an open menu and move focus to the control after the trigger (or the one before it), from a submenu too. Escape closes only the topmost layer: a submenu before its parent menu, and a menu inside a `Modal` before the dialog. Moving the pointer to another item closes a submenu that is open.
-
-The popup takes its accessible name from the trigger through `aria-labelledby`, and a trigger without an `id` gets a generated one. An `aria-label` or `aria-labelledby` you set on the menu is kept. The item focused last is the menu's one tab stop, and hovering an item focuses it. These need `@vaneui/ui` 1.6.0 or later.
+Pass the trigger as a React element in the `trigger` prop; the children are the menu's contents. The menu works from the keyboard, as listed under [keyboard support](#menu-keyboard-and-screen-reader-support).
 
 The trigger should be a button: a `Button`, an `IconButton`, a `NavLink` without `href`, or a `MenuItem` for a submenu. ARIA allows `aria-haspopup` and `aria-expanded` on none of a `Badge`, an `Avatar`, a `Card` or a text field, so a trigger that renders one of those gets only `aria-controls`, and a development warning names it. A keyboard cannot reach such a trigger either: put the `Avatar` or `Badge` inside an `IconButton` or a `Button`. This needs `@vaneui/ui` 1.13.2 or later; before it, every trigger got both attributes.
 
@@ -358,7 +356,9 @@ The dropdown is a Popup with `role="menu"` and `aria-orientation="vertical"`, na
 | `Escape` | Closes the topmost level and returns focus to its trigger |
 | `Tab` | Closes the menu |
 
-- **Focus.** Opening the menu focuses an item, and hovering an item focuses it. When the menu closes while focus was inside it or lost, focus goes back to the trigger.
+- **Focus.** Opening the menu focuses an item, and hovering an item focuses it. Each item shows an outline on keyboard focus, and the item focused last is the menu's one tab stop. When the menu closes while focus was inside it or lost, focus goes back to the trigger. It stays where it is if it has moved to another control (a press outside, or an item's action that focuses a field).
+- **Closing levels.** `Tab` and `Shift+Tab` move focus to the control after the trigger (or the one before it), from a submenu too. `Escape` closes a submenu before its parent menu, and a menu inside a `Modal` before the dialog. Moving the pointer to another item closes an open submenu.
+- **Name.** The popup takes its accessible name from the trigger through `aria-labelledby`, and a trigger without an `id` gets a generated one. An `aria-label` or `aria-labelledby` you set on the menu is kept. Naming from the trigger, the single tab stop and focus on hover need `@vaneui/ui` 1.6.0 or later.
 - **What VaneUI adds.** `aria-haspopup="menu"`, `aria-expanded` and `aria-controls` on a button trigger, and `aria-disabled` on a disabled item, which the arrow keys and typeahead skip.
 - **What you add.** A name for an icon-only trigger, `aria-current="page"` on the current item of a navigation menu, and `role="menuitemcheckbox"` or `role="menuitemradio"` with `aria-checked` for a checkable item.
 

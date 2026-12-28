@@ -31,15 +31,15 @@ Select is for one value from a list too long to show in full, such as a country,
 
 ## The dropdown list
 
-Historically a native `<select>` hands its option list to the operating system, which draws a flat, square, unpadded menu that no page CSS can reach. Only the option's text and background colour land, because the options get no layout box at all.
+A native `<select>` hands its option list to the operating system, which draws a flat, square, unpadded menu. Page CSS reaches only the text and background color of an option, because the options get no layout box.
 
-On engines that support both `appearance: base-select` and `overflow-clip-margin` (Chrome and Edge; Safari has the first but not the second, so it keeps the OS picker) the list becomes real DOM instead, and VaneUI styles it to match a `Menu`: themed surface, border, radius, shadow, padded rows, a hover state, and a checkmark on the selected option. Everywhere else the OS picker still appears, with `option` and `optgroup` carrying the field's surface and text colours so the list at least stays on your palette in both light and dark mode.
+On engines that support both `appearance: base-select` and `overflow-clip-margin` (Chrome and Edge; Safari has the first but not the second, so it keeps the OS picker) the list becomes real DOM instead, and VaneUI styles it to match a `Menu`: themed surface, border, radius, shadow, padded rows, a hover state, and a checkmark on the selected option. Everywhere else the OS picker still appears, with `option` and `optgroup` carrying the field's surface and text colors so the list at least stays on your palette in both light and dark mode.
 
 The list opens below the field when all of it fits there, or at least 12rem of a long list, and above it otherwise (`@vaneui/ui` 1.13.0; before, a field near the bottom of the window opened a list one option tall below it). Browsers default to whichever side has more room, which sends the list upward for any field past the middle of the window even when there is space below it, so VaneUI keeps below first. From 1.13.0, `Escape` on an open list in a Modal closes the list only, and the next `Escape` closes the dialog.
 
-Options are children of the field, so they inherit its colours: the list follows the appearance and variant you set rather than staying pinned to the light surface. A disabled option, typically a placeholder, fades toward the list's own background instead of a fixed grey, so it stays readable on a filled list too.
+Options are children of the field, so they inherit its colors: the list follows the appearance and variant you set rather than staying pinned to the light surface. A disabled option, typically a placeholder, fades toward the list's own background instead of a fixed gray, so it stays readable on a filled list too.
 
-Nothing is required to opt in, and nothing breaks on engines without it: the enhancement sits behind an `@supports` rule and the control is the same `<select>` either way.
+You do not opt in: the styled list sits behind an `@supports` rule, and the control is the same `<select>` either way.
 
 ## Sizes
 
@@ -107,7 +107,7 @@ Selects are `primary` by default and take the same appearance props as `Input`.
 
 ## Variants
 
-`outline` is the default. The dropdown list takes its colours from the field, so a `filled` Select opens a filled list rather than a light one on a dark control. `ghost` drops the field's own surface but keeps the list opaque, since a see-through popup would render the options unreadable.
+`outline` is the default. The dropdown list takes its colors from the field, so a `filled` Select opens a filled list rather than a light one on a dark control. `ghost` drops the field's own surface but keeps the list opaque, since a see-through popup would render the options unreadable.
 
 ```tsx demo
 <Row flexWrap>
@@ -153,6 +153,8 @@ Selects are `primary` by default and take the same appearance props as `Input`.
 
 `invalid` adds a danger border and ring, turns the chevron danger, and emits `aria-invalid`. Pair it with `Field` to attach the message.
 
+A Select the user has left invalid (a `required` field with no choice) takes the danger border, ring and chevron through `:user-invalid` without the `invalid` prop, from `@vaneui/ui` 1.8.6. It sets no `aria-invalid`, so pass `invalid` or a Field `error` to announce it.
+
 ```tsx demo
 <Col>
   <Select aria-label="Currency" defaultValue="eur">
@@ -192,7 +194,7 @@ Selects are `primary` by default and take the same appearance props as `Input`.
 </Col>
 ```
 
-## Groups and placeholders
+## Option groups
 
 An `optgroup` labels a run of related options, and the placeholder stays above the groups.
 
@@ -236,8 +238,6 @@ An `optgroup` labels a run of related options, and the placeholder stays above t
   <Text>rows</Text>
 </Row>
 ```
-
-A Select the user has left invalid (a `required` field with no choice) takes the danger border, ring and chevron through `:user-invalid` without the `invalid` prop, from `@vaneui/ui` 1.8.6. It sets no `aria-invalid`, so pass `invalid` or a Field `error` to announce it.
 
 ## Select do and don't
 

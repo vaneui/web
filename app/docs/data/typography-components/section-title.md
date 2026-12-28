@@ -23,6 +23,16 @@ SectionTitle is the `<h2>`: one per major part of a page, such as pricing, a set
 - The heading of a card, a dialog or a group inside a section is a [Title](/docs/typography-components/title) (`<h3>`), even when the design wants it large: give the Title a size prop instead.
 - A short label above a heading (an eyebrow) is a [Text](/docs/typography-components/text) with `xs`, `uppercase` and `secondary`, which adds nothing to the outline.
 
+The three heading components map to three levels of the outline.
+
+```tsx demo
+<Col>
+  <PageTitle>Page heading (h1)</PageTitle>
+  <SectionTitle>Section heading (h2)</SectionTitle>
+  <Title>Subsection heading (h3)</Title>
+</Col>
+```
+
 ## Sizes
 
 Section titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On desktop they run 16, 18, 20, 30 and 36px, so `md` is 20px and `lg` and `xl` are hero sizes.
@@ -54,7 +64,7 @@ By default, SectionTitle uses the `inheritAppearance` appearance: it inherits co
 
 ## Variants
 
-`outline`, the default, paints no background and draws the heading in the appearance's own colour. An explicit `filled` paints the appearance's fill behind the heading and draws it in the "on this fill" colour. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline heading takes the fill's text colour, so it reads there with no extra prop.
+`outline`, the default, paints no background and draws the heading in the appearance's own color. An explicit `filled` paints the appearance's fill behind the heading and draws it in the "on this fill" color. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline heading takes the fill's text color, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>
@@ -66,18 +76,6 @@ By default, SectionTitle uses the `inheritAppearance` appearance: it inherits co
   <Card danger filled>
     <SectionTitle danger filled>filled danger, on a matching filled Card</SectionTitle>
   </Card>
-</Col>
-```
-
-## PageTitle vs SectionTitle vs Title
-
-Three heading components for a clean semantic hierarchy.
-
-```tsx demo
-<Col>
-  <PageTitle>Page heading (h1)</PageTitle>
-  <SectionTitle>Section heading (h2)</SectionTitle>
-  <Title>Subsection heading (h3)</Title>
 </Col>
 ```
 

@@ -9,7 +9,7 @@ Chip is for values a reader scans as a group, such as the tags on an article or 
 
 ## Basic usage
 
-Chip is a compact token for tags or attributes.
+A Chip with no props is `md`, `secondary`, `outline` and `squircle`.
 
 ```tsx demo
 <Chip>typescript</Chip>
@@ -107,7 +107,7 @@ Chips default to `fontSans` at weight 500 (`fontMedium`). Override the family wi
 
 ## With icon
 
-Drop an icon directly inside the chip. `gap` is on by default, so spacing is automatic.
+Put an icon directly inside the chip. `gap` is on by default, so spacing is automatic.
 
 ```tsx demo
 <Row flexWrap>
@@ -119,7 +119,7 @@ Drop an icon directly inside the chip. `gap` is on by default, so spacing is aut
 
 ## Tag lists
 
-The canonical chip pattern: a wrapping row of tokens that label or categorize content. Chip is presentational, so for clickable tags give it an `href` (see As Link) or wire your own `onClick` (see Clickable chips).
+A tag list is a wrapping row of Chips that label or categorize content. Chip is presentational, so give a clickable tag an `href` (see [As Link](#as-link)) or an `onClick` (see [Clickable chips](#clickable-chips)).
 
 ```tsx demo
 <Card>

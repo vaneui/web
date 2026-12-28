@@ -24,7 +24,7 @@ The chart palette is eight CSS variables, `--chart-1` to `--chart-8`, declared o
 chart-palette
 ```
 
-A chart takes these colors by itself. To change one series, give it a `color`, such as `{ key: "store", color: 3 }`: an appearance name like `"danger"`, a slot from 1 to 8 or any CSS color.
+A chart takes these colors by itself. To change one series, give it a `color`: an appearance name like `"danger"`, a slot from 1 to 8 or any CSS color, as in `{ key: "store", color: 3 }`.
 
 ## One series takes one color
 

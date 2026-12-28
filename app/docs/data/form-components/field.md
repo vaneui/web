@@ -59,7 +59,7 @@ In this self-rendering mode, surface props (`appearance`, `variant`, `shape`, `b
 <Field type="text" filled secondary label="Name" description="Filled and secondary route to the input, not the wrapper."/>
 ```
 
-Three details are worth knowing before you reach for them.
+Three details differ from passing the control as a child.
 
 `onChange` is typed for whichever control Field might render, so its event target is the union of an input, a select and a textarea. Reading a property that only one of them has needs a cast:
 
@@ -167,7 +167,7 @@ Field's size sets the whole block: the label and the control both take it, and t
 
 ## Appearances, variants and shapes
 
-Field is a layout wrapper, so it takes the same surface props as `Col`: it paints nothing by default (`sharp`, `outline`, no padding), and an appearance only shows once you give it a surface with `filled` or `border`. Useful for marking a field block that needs attention without touching the control inside it.
+Field is a layout wrapper, so it takes the same surface props as `Col`: it paints nothing by default (`sharp`, `outline`, no padding), and an appearance only shows once you give it a surface with `filled` or `border`. A surface can mark a field block that needs attention without changing the control inside it.
 
 ```tsx demo
 <Col>
@@ -185,7 +185,7 @@ Field is a layout wrapper, so it takes the same surface props as `Col`: it paint
 
 ### On a dark surface
 
-A field's label, help text and error read off the surface they sit on, so putting the block on a filled `Card` or `Row` carries all three with it instead of leaving them in the colours they pin for a light page. `filled` on a self-rendering Field routes to the control, as every surface prop does.
+A field's label, help text and error read off the surface they sit on, so putting the block on a filled `Card` or `Row` carries all three with it instead of leaving them in the colors they pin for a light page. `filled` on a self-rendering Field routes to the control, as every surface prop does.
 
 ```tsx demo
 <Card filled>
@@ -196,7 +196,7 @@ A field's label, help text and error read off the surface they sit on, so puttin
 </Card>
 ```
 
-Only the message text follows the surface. The control keeps its danger border, ring and alert icon, so the error is still marked where it happened. The pinned danger red is tuned for a light page and loses contrast on a dark one.
+The control keeps its danger line and, on an `Input`, its alert icon, so the error is still marked where it happened. The line reaches 3:1 against the field's own background on every surface. Where the plain danger red would fall short, the field draws another tone, such as a lighter one for an outline field on a filled surface in the dark scheme.
 
 ## States
 
@@ -224,7 +224,7 @@ When both `description` and `error` are present, the control is described by bot
 
 An empty string for `error` or `description` means no message, so `error={errors.email ?? ''}` leaves the field valid. This needs `@vaneui/ui` 1.6.0 or later: before that, `error=""` marked the control invalid.
 
-An invalid control gets a danger border and ring plus `aria-invalid="true"`, and on `Input` a trailing alert icon, so the state is never signalled by colour alone.
+An invalid control gets a danger border and ring plus `aria-invalid="true"`, and on `Input` a trailing alert icon, so the state is never signalled by color alone.
 
 A control the user has left invalid takes the danger border and ring on its own through `:user-invalid`, without `error` or `invalid`: an emptied `required` field, a wrong `type`, or any invalid field after a submit attempt. An untouched field keeps its look. This applies to Input, Textarea, Select, Checkbox, Radio and Switch from `@vaneui/ui` 1.8.6. The stylesheet adds no `aria-invalid` and no error icon, so a screen reader hears nothing until you pass an `error` or `invalid`. [Forms](/docs/form-components/forms#danger-look-for-fields-the-user-left-invalid) shows an example.
 
@@ -248,7 +248,7 @@ Set `invalid` on the Field when the control is invalid but the reason is reporte
 
 ## Bringing your own id
 
-If the control already carries an `id`, Field adopts it rather than generating one, so the label still points at the right element. Useful with form libraries that own the id.
+If the control already carries an `id`, Field adopts it rather than generating one, so the label still points at the right element. This suits form libraries that own the id.
 
 ```tsx demo
 <Field label="Coupon code" description="Case sensitive.">

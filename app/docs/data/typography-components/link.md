@@ -26,7 +26,7 @@ A Link takes the reader to another page or another place on this one, from insid
 
 ## Size inherits from context
 
-Link defaults to `inheritSize: true` so a link inside a heading renders at the heading's font-size automatically. No `size` prop needed. The link keeps its own blue colour.
+Link defaults to `inheritSize: true` so a link inside a heading renders at the heading's font-size automatically. No `size` prop needed. The link keeps its own blue color.
 
 ```tsx demo
 <Col>
@@ -79,7 +79,7 @@ Links render their blue link color by default. Set an explicit appearance to ove
 
 ## Variants
 
-Link renders its own link colour rather than an appearance by default. Link is background-less: `filled` paints no surface behind it, and with an explicit appearance the text colour matches `outline`.
+Link renders its own link color rather than an appearance by default. Link is background-less: `filled` paints no surface behind it, and with an explicit appearance the text color matches `outline`.
 
 ```tsx demo
 <Row flexWrap>
@@ -131,7 +131,7 @@ Setting `target="_blank"` directly also auto-applies `rel="noopener noreferrer"`
 
 ## Inline in Text
 
-Links integrate naturally with surrounding prose. Drop them inline inside `Text` and they inherit the parent size.
+A Link inside `Text` takes the size of the Text around it.
 
 ```tsx demo
 <Text>
@@ -142,9 +142,7 @@ Links integrate naturally with surrounding prose. Drop them inline inside `Text`
 
 Link is inline, so `marginT`, `marginB`, and `marginY` have no visual effect. Use `marginX` for inline-side spacing, or `className` for an exact value.
 
-## Inherits parent Text size
-
-Links inside body text inherit the surrounding `Text` size. Set the size on the parent and the Link follows along.
+Set the size on the Text, and the Link follows.
 
 ```tsx demo
 <Col>
@@ -156,7 +154,7 @@ Links inside body text inherit the surrounding `Text` size. Set the size on the 
 
 ## With icons
 
-Combine links with icons using Row for visual navigation cues.
+Put an icon and a Link together in a Row.
 
 ```tsx demo
 <Col>

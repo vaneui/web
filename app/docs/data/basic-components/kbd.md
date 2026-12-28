@@ -9,7 +9,7 @@ Kbd shows a key the reader presses, on its own or as part of a shortcut. It rend
 
 ## Basic usage
 
-Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. `border` adds an edge and `fontMono` the monospace font. At `md` the text is 6/7 of the surrounding size: in 14px UI text it is an 18.4px key with 12px text.
+Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. `border` adds an edge and `fontMono` the monospace font. At `md` the text is 6/7 of the surrounding size: in 14px UI text it is an 18.4px key with 12px text.
 
 ```tsx demo
 <Row flexWrap>
@@ -30,7 +30,7 @@ Use Kbd for each key the reader presses, in an instruction ("Press Esc to close"
 
 ## Sizes
 
-Kbd elements in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
+Kbd comes in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
 
 ```tsx demo
 <Row flexWrap itemsEnd>
@@ -59,7 +59,7 @@ Kbd elements in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
 
 ## Appearances
 
-Different color appearances for keyboard keys.
+An appearance prop colors the key.
 
 ```tsx demo
 <Row flexWrap>
@@ -110,9 +110,9 @@ Combine multiple `Kbd` elements to show keyboard shortcuts.
 </Col>
 ```
 
-## In text context
+## Kbd in running text
 
-Kbd elements blend naturally within text content.
+A Kbd sits inline in a sentence.
 
 ```tsx demo
 <Col>
@@ -122,9 +122,9 @@ Kbd elements blend naturally within text content.
 </Col>
 ```
 
-## In heading context
+## Kbd in headings
 
-Kbd uses an em-based geometry pipeline: its font-size, padding, and border-radius all scale proportionally to the surrounding text. The same `<Kbd>` keeps its look at body, subheading, section heading, and page title sizes.
+Kbd sets its font size, padding and corner radius in `em`, so they scale with the surrounding text. The same `<Kbd>` keeps its look at body, subheading, section heading, and page title sizes.
 
 ```tsx demo
 <Col>
@@ -137,7 +137,7 @@ Kbd uses an em-based geometry pipeline: its font-size, padding, and border-radiu
 
 ## Shortcut table
 
-Display a set of keyboard shortcuts in a structured layout.
+In a list of shortcuts, each Row puts the action on one side and its keys on the other.
 
 ```tsx demo
 <Col>

@@ -14,7 +14,7 @@ pnpm add @vaneui/ui
 
 ## CSS setup
 
-VaneUI supports two CSS setup options depending on your project configuration. Use one of them, not both: `@vaneui/ui/css` (Option 2) already contains everything in `@vaneui/ui/vars` (Option 1), so a project that imports both ships the variables and component rules twice.
+There are two CSS setups, depending on whether your project uses Tailwind CSS. Use one of them, not both: `@vaneui/ui/css` (Option 2) already contains everything in `@vaneui/ui/vars` (Option 1), so a project that imports both ships the variables and component rules twice.
 
 ### Option 1: with Tailwind CSS (recommended)
 
@@ -137,7 +137,7 @@ The components work in every evergreen browser: current Chrome, Edge, Firefox an
 
 ## Per-component imports
 
-For better tree-shaking, you can import components directly:
+You can also import a component from its own path:
 
 ```tsx
 import { Button } from '@vaneui/ui/button';
@@ -145,7 +145,7 @@ import { Card } from '@vaneui/ui/card';
 import { useTheme } from '@vaneui/ui/theme';
 ```
 
-This is optional. Importing from `@vaneui/ui` works the same way. Per-component imports can reduce bundle size when using only a few components with bundlers that don't fully tree-shake barrel exports.
+This is optional, and importing from `@vaneui/ui` works the same way. If your bundler does not remove all unused exports and you use only a few components, per-component imports can make the bundle smaller.
 
 Available subpath imports include: `@vaneui/ui/button`, `@vaneui/ui/iconButton`, `@vaneui/ui/icon`, `@vaneui/ui/badge`, `@vaneui/ui/card`, `@vaneui/ui/checkbox`, `@vaneui/ui/chip`, `@vaneui/ui/code`, `@vaneui/ui/divider`, `@vaneui/ui/img`, `@vaneui/ui/input`, `@vaneui/ui/kbd`, `@vaneui/ui/label`, `@vaneui/ui/mark`, `@vaneui/ui/menu`, `@vaneui/ui/modal`, `@vaneui/ui/navLink`, `@vaneui/ui/overlay`, `@vaneui/ui/popup`, `@vaneui/ui/section`, `@vaneui/ui/container`, `@vaneui/ui/row`, `@vaneui/ui/col`, `@vaneui/ui/stack`, `@vaneui/ui/grid`, `@vaneui/ui/typography`, `@vaneui/ui/layout`, `@vaneui/ui/theme`, `@vaneui/ui/props`.
 

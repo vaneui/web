@@ -318,7 +318,7 @@ return (
         <Button
           type="button"
           secondary
-          onClick={() => setStatus('Cancelled. Nothing was submitted.')}
+          onClick={() => setStatus('Canceled. Nothing was submitted.')}
         >
           Cancel
         </Button>
