@@ -250,7 +250,7 @@ Add a `Tfoot` for totals or summary rows. Header cells (`Th`) carry the medium-w
 
 ## Caption
 
-`Caption` renders a `<caption>` element that titles the table for screen readers. Its text follows the table size and accepts its own size to override. The caption sits outside the table's box, so on a filled Table it takes the text color of what the table sits on, such as the page or a Card. A `filled` Caption paints no fill either: with an appearance of its own it has that appearance's text color, or the fill's text color on a filled surface.
+`Caption` renders a `<caption>` element that titles the table for screen readers. Its text follows the table size and accepts its own size to override. The caption sits outside the table's box, so on a filled Table it takes the text color of what the table sits on, such as the page or a Card, whatever the caption's own variant and appearance. A `filled` Caption paints no fill. In an outline or ghost Table it takes its appearance's text color (`secondary` by default), or the fill's text color on a filled surface.
 
 ```tsx demo
 <Table tabularNums>
