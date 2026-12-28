@@ -8,7 +8,7 @@ VaneUI's color system has three layers:
 2. **Direct CSS rules**: when a component emits `data-appearance` (and `data-variant`), a CSS rule fires and sets those variables on the element and its subtree. Every component with a concrete appearance emits these.
 3. **CSS cascade**: inherit-mode components set no variables of their own, so they read them from the nearest ancestor that did.
 
-```
+```text
 :root                           → --text-color: dark, --bg-color: white
   <Card filled primary>         → --text-color: white, --bg-color: dark  (emits attrs, own rule fires)
     <Button>                    → --text-color: dark, --bg-color: white  (emits its own primary-outline attrs)
@@ -26,7 +26,7 @@ Every component with a concrete appearance default emits `data-appearance` and `
 
 A default `<Button>` inside a `<Card filled primary>` renders in its own primary-outline palette (dark text on white), not the Card's white-on-dark. A `<Mark>` inside a `<Card filled danger>` stays warning amber, and a `<Badge>` keeps its secondary colors. An outline or filled Button, IconButton, Badge, Chip, Code, Kbd, Mark, Avatar, field or SegmentedControl, a filled NavLink or MenuItem while it is current, selected or open, and the box of a checked toggle keep their colors this way. Set an explicit appearance to change them.
 
-From `@vaneui/ui` 1.14.0, a component that paints no surface of its own takes the fill's text color inside a filled component (a filled Card, Section, Alert, Row, Col or any other), whatever its appearance. An explicit `filled` Text, Title, SectionTitle, PageTitle or Blockquote is an exception: it paints its appearance's fill and keeps those colors. A `filled` Label, List, MenuLabel, Caption or Spinner paints no fill, so it takes the fill's text color like an outline one. A List with `transparent={false}` is another exception: it paints its own background (the fill when `filled`, the tint when `outline`) and keeps the colors that go with it. The rule covers the typography, Link, Label, List, ListItem, Blockquote, Breadcrumb, MenuLabel, a Table that is not filled and its Caption, Spinner, any `ghost` component but a toggle (from `@vaneui/ui` 1.15.1 a ghost field's placeholder follows the fill too and matches the placeholder of a filled field with the fill's appearance), and an outline NavLink or MenuItem. So `<Button ghost danger>` looks like `<Button ghost>` on a fill. An outline Card or Alert inside the fill starts over with its own colors, and a fill inside it hands its text color on again. That holds two levels deep: a third fill below two outline surfaces (fill, outline Card, fill, outline Card, fill) does not hand its color on.
+From `@vaneui/ui` 1.14.0, a component that paints no surface of its own takes the fill's text color inside a filled component (a filled Card, Section, Alert, Row, Col or any other), whatever its appearance. An explicit `filled` Text, Title, SectionTitle, PageTitle or Blockquote is an exception, and so is a `filled` ListItem with an appearance of its own: each paints its appearance's fill and keeps those colors. A `filled` Label, List, MenuLabel, Caption or Spinner paints no fill, so it takes the fill's text color like an outline one. A List with `transparent={false}` is another exception: it paints its own background (the fill when `filled`, the tint when `outline`) and keeps the colors that go with it. The rule covers the typography, Link, Label, List, ListItem, Blockquote, Breadcrumb, MenuLabel, a Table that is not filled and its Caption, Spinner, any `ghost` component but a toggle (from `@vaneui/ui` 1.15.1 a ghost field's placeholder follows the fill too and matches the placeholder of a filled field with the fill's appearance), and an outline NavLink or MenuItem. So `<Button ghost danger>` looks like `<Button ghost>` on a fill. An outline Card or Alert inside the fill starts over with its own colors, and a fill inside it hands its text color on again. That holds two levels deep: a third fill below two outline surfaces (fill, outline Card, fill, outline Card, fill) does not hand its color on.
 
 ### Components that inherit
 
@@ -119,7 +119,7 @@ VaneUI provides four independent boolean toggle props for this:
 
 When a component has `inheritAppearance` appearance (the default for Text, Title, SectionTitle, PageTitle, Blockquote, Label, List, Divider, and Spinner), VaneUI expands it into color, background, and border inheritance, but **not size**:
 
-```
+```text
 <Text inheritAppearance>
   ↓ expands to:
   inheritColor + inheritBg + inheritBorder
