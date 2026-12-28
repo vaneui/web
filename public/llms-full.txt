@@ -7837,13 +7837,22 @@ Alert shows messages such as a save confirmation, a failed payment or an upload 
 
 ## Basic usage
 
-Alert is a live region: assistive technology announces its content when it appears, without the user having to find it. Use it for messages that result from something the user just did.
+Alert is a live region: assistive technology announces its content when it appears, without the user having to find it. Use it for messages that result from something the user just did. Most need three things: a title that says what happened, a sentence that says what to do next, and a `Button` when there is something to press.
 
 ```tsx demo
-<Alert>Scheduled maintenance starts at 02:00 UTC.</Alert>
+<Alert danger>
+  <CircleExclamationPoint />
+  <Col sm>
+    <Text fontSemibold>Upload failed</Text>
+    <Text>The file is over 10MB. Choose a smaller one and try again.</Text>
+    <Button danger filled>Choose file</Button>
+  </Col>
+</Alert>
 ```
 
-By default it renders `role="alert"`, which interrupts. For a message that can wait for a natural pause, use `polite`, which renders `role="status"`.
+Alert adds no icon of its own. The one here is from the `lucide-react` package, and any SVG works in its place.
+
+By default Alert renders `role="alert"`, which interrupts. For a message that can wait for a natural pause, use `polite`, which renders `role="status"`. A confirmation that leaves the user nothing to do can be one line of text.
 
 ```tsx demo
 <Alert polite success>Your changes were saved.</Alert>
