@@ -9,6 +9,7 @@ import { REFERENCE_BLOCK_NAMES } from '../../../lib/reference/blocks.mjs';
 
 const ColorPalette = dynamic(() => import('./ColorPalette'));
 const ColorTokenTable = dynamic(() => import('./ColorTokenTable'));
+const ChartPalette = dynamic(() => import('./ChartPalette'));
 const AppearanceTokens = dynamic(() => import('./AppearanceTokens'));
 const TypeSpecimen = dynamic(() => import('./TypeSpecimen'));
 const SpacingScale = dynamic(() => import('./SpacingScale'));
@@ -27,6 +28,7 @@ export function ReferenceBlock({ name }: { name: string }) {
     case 'color-roles': return <ColorTokenTable group="roles"/>;
     case 'color-appearances': return <AppearanceTokens/>;
     case 'color-chart': return <ColorTokenTable group="chart"/>;
+    case 'chart-palette': return <ChartPalette/>;
     case 'color-other': return <ColorTokenTable group="other"/>;
     case 'type-specimen': return <TypeSpecimen/>;
     case 'spacing-scale': return <SpacingScale/>;

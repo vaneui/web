@@ -62,7 +62,8 @@ export function Caption({ title, scale, sizes }: { title: string; scale?: number
   return (
     <Row noGap absolute as="figcaption" className="bp-caption">
       <Text xs fontMono fontMedium as="span" aria-hidden="true">{title}</Text>
-      {times && times !== 1 && <Text xs fontMono fontMedium as="span" aria-hidden="true">{times}×</Text>}
+      {/* The enlargement with its words: a bare "2×" does not say what is twice as large */}
+      {times && times !== 1 && <Text xs fontMono fontMedium as="span" aria-hidden="true">drawn at {times}×</Text>}
       <Text srOnly as="span">{title}{drawn}{sizes && `. ${inWords(sizes)}.`}</Text>
     </Row>
   );

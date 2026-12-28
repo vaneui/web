@@ -145,6 +145,22 @@ const pages = {
       { ...LINE, of: '[aria-current=page]' },
     ],
   },
+  // In the sentence it marks: it takes the size of the text around it and pads nothing
+  mark: {
+    width: [12, 12],
+    marks: [
+      { ...TEXT, of: '.vane-mark' },
+      { ...LINE, of: '.vane-text' },
+    ],
+  },
+  skeleton: {
+    width: [15, 12],
+    edges: '.vane-skeleton',
+    marks: [
+      { ...HEIGHT, of: '.vane-skeleton' },
+      { ...CORNER, of: '.vane-skeleton' },
+    ],
+  },
 
   /* ---------- form ---------- */
   input: {
@@ -284,6 +300,14 @@ const pages = {
       { ...LINE, of: '.vane-blockquote' },
     ],
   },
+  // In the sentence it links from: it takes the size of the text around it
+  link: {
+    width: [15, 15],
+    marks: [
+      { ...TEXT, of: '.vane-link' },
+      { ...LINE, of: '.vane-text' },
+    ],
+  },
 
   /* ---------- layout ---------- */
   card: {
@@ -353,6 +377,88 @@ const pages = {
       { word: 'Padding', measure: 'padding-left', of: 'tbody td', side: 'bottom' },
       { ...TEXT, of: 'th + th', side: 'top' },
       { ...LINE, of: 'td:last-child' },
+    ],
+  },
+  container: {
+    width: [12, 12],
+    marks: [
+      { word: 'Gap', measure: 'gap', of: '.vane-text', to: '.vane-text + .vane-text', side: 'left' },
+    ],
+  },
+  section: {
+    width: [15, 13],
+    height: [30, 22.5],
+    edges: '.vane-section',
+    marks: [
+      { word: 'Padding', measure: 'padding-left', of: '.vane-section', side: 'bottom' },
+      { word: 'Gap', measure: 'gap', of: '.vane-title', to: '.vane-text', side: 'left' },
+      { word: 'Title', measure: 'font-size', of: '.vane-title', side: 'right' },
+      { ...TEXT, of: '.vane-text', side: 'right' },
+    ],
+  },
+  // The line in a row with a word before it: as a picture on its own it is one px high
+  divider: {
+    width: [12, 12],
+    marks: [
+      { word: 'Height', measure: 'height', of: '.vane-divider', side: 'right' },
+    ],
+  },
+  /* ---------- overlays, each drawn open in place ---------- */
+  overlay: {
+    width: [15, 12],
+    edges: '.vane-card',
+    marks: [
+      { word: 'Width', measure: 'width', of: '.vane-overlay', side: 'bottom' },
+    ],
+  },
+  // A dialog with a body and a footer: a title in its header sits in a box of no size (display: contents),
+  // which the audit reads as a padding the words run into
+  modal: {
+    width: [18, 14],
+    height: [26.25, 18.75],
+    edges: '.vane-modal',
+    marks: [
+      { word: 'Padding', measure: 'padding-left', of: '.vane-modal-body', side: 'bottom' },
+      { ...CORNER, corner: 'top-right', of: '.vane-modal' },
+      { word: 'Gap', measure: 'gap', of: '.vane-modal-body .vane-text', to: '.vane-modal-body .vane-text + .vane-text', side: 'left' },
+      { ...TEXT, of: '.vane-modal-body .vane-text + .vane-text', side: 'right' },
+    ],
+  },
+  // Its scroll box reaches 4px into the side padding, room for a focus ring: the padding is marked above the title
+  // Below 1024px it pads 10px, so on a phone it is 84px high: a square of 28px divides it, and 7 of them its width
+  popup: {
+    width: [12, 12.25],
+    height: [23.75, 18.75],
+    edges: '.vane-popup',
+    marks: [
+      { word: 'Padding', measure: 'padding-top', of: '.vane-popup', side: 'left', around: true },
+      { ...CORNER, corner: 'top-right', of: '.vane-popup' },
+      { word: 'Gap', measure: 'gap', of: '.vane-title', to: '.vane-text', side: 'left', wide: true },
+      { word: 'Title', measure: 'font-size', of: '.vane-title', side: 'right', wide: true },
+      { ...TEXT, of: '.vane-text', side: 'right' },
+    ],
+  },
+  // An item stands on the squares: the frame's border and padding put the dropdown between their lines
+  menu: {
+    width: [9.875, 9.875],
+    height: [26.25, 18.75],
+    edges: '.vane-menu-item',
+    marks: [
+      { word: 'Row', measure: 'height', of: '.vane-menu-item', side: 'left' },
+      { word: 'Padding', measure: 'padding-left', of: '.vane-menu-item', side: 'bottom' },
+      { ...CORNER, corner: 'top-right', of: '.vane-popup' },
+      { ...TEXT, of: '.vane-menu-item .vane-text-run', side: 'right' },
+    ],
+  },
+  // Its scroll box reaches 4px into the side padding, room for a focus ring, so the padding is marked above the text;
+  // its corner is not, for a circle in gray does not show on its dark fill
+  tooltip: {
+    height: [25, 17.5],
+    edges: '.vane-popup',
+    marks: [
+      { ...HEIGHT, of: '.vane-popup' },
+      { word: 'Padding', measure: 'padding-top', of: '.vane-popup', side: 'right' },
+      { ...TEXT, of: '.vane-popup .vane-text-run', side: 'top' },
     ],
   },
 } satisfies Record<string, BlueprintPage>;

@@ -50,6 +50,19 @@
   background: var(--ref-chip-on, transparent);
   box-shadow: inset 0 0 0 2px var(--ref-chip);
 }
+/* A line on a surface: a rule across the middle of a square of the surface (a divider on a fill),
+   kept off the chip's edges so it reads as a line and not as a frame. Drawn as a box of its own, so
+   the audit reads its color as the chip's paint */
+.ref-chip[data-kind="line"] {
+  background: var(--ref-chip-on, transparent);
+  box-shadow: inset 0 0 0 1px var(--ref-edge);
+}
+.ref-chip[data-kind="line"]::before {
+  content: "";
+  width: 100%;
+  height: 2px;
+  background: var(--ref-chip);
+}
 /* A focus ring: the color around a gap and a control */
 .ref-chip[data-kind="focus"] {
   background: color-mix(in oklab, var(--color-text-primary) 12%, var(--color-bg-primary));

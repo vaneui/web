@@ -26,9 +26,23 @@ export interface ExtractedFence {
   line: number;
 }
 
+/** A `setup` fence: the data and helpers a page's demos share, which the page does not draw */
+export interface SetupFence {
+  /** The fence's code, with the indentation common to its lines removed. */
+  body: string;
+  /** 1-based line number of the opening ``` in the source. */
+  line: number;
+}
+
 export interface ExtractedFences {
+  /** The body of the first `setup` fence, which the demos are built with */
   setup: string | undefined;
   fences: ExtractedFence[];
+  /**
+   * Every `setup` fence, the first and any after it, in document order. Runtime only: the page
+   * pairs each with the fence Markdoc emits for it and draws nothing there (DocsMarkdown.tsx).
+   */
+  setups: SetupFence[];
 }
 
 const FENCE_RE = /^([ \t]*)```([^\n]*)\n([\s\S]*?)\n[ \t]*```/gm;
@@ -62,7 +76,7 @@ function parseInfoString(info: string): ParsedInfo {
 }
 
 export function extractFences(mdSource: string): ExtractedFences {
-  const result: ExtractedFences = { setup: undefined, fences: [] };
+  const result: ExtractedFences = { setup: undefined, fences: [], setups: [] };
   if (!mdSource) return result;
 
   FENCE_RE.lastIndex = 0;
@@ -75,13 +89,13 @@ export function extractFences(mdSource: string): ExtractedFences {
     if (language !== 'tsx' && language !== 'jsx') continue;
 
     const body = dedent(rawBody);
+    const line = (mdSource.slice(0, match.index).match(/\n/g) || []).length + 1;
 
     if (flag === 'setup') {
       if (result.setup === undefined) result.setup = body;
+      result.setups.push({ body, line });
       continue;
     }
-
-    const line = (mdSource.slice(0, match.index).match(/\n/g) || []).length + 1;
 
     if (flag === 'demo' || flag === 'preview' || flag === 'hide') {
       result.fences.push({

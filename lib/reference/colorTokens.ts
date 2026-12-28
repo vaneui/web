@@ -79,12 +79,16 @@ export function formatRatio(ratio: number): string {
 
 /**
  * How a chip shows a token: `text` as the letters "Aa" in its color, `fill` as a painted square,
- * `ring` as an edge and `focus` as a focus ring around a square. `on` is the token painted behind
- * it, when the panel's page color is not the surface the token is read on (text on a fill).
+ * `ring` as an edge, `line` as a line across a square of the surface it is drawn on, and `focus` as
+ * a focus ring around a square. `on` is the token painted behind it, when the panel's page color is
+ * not the surface the token is read on (text or a line on a fill). `paint` gives the color in each
+ * scheme for a token that is declared on no element around the chip (a chart's own tokens, which
+ * only a chart declares); the chip paints the token itself otherwise.
  */
 export interface ChipStyle {
-  kind: 'text' | 'fill' | 'ring' | 'focus';
+  kind: 'text' | 'fill' | 'ring' | 'line' | 'focus';
   on?: string;
+  paint?: Record<Scheme, string>;
 }
 
 /** A surface a text token is read on, for its contrast: the token behind it and a short name */
@@ -97,7 +101,7 @@ export interface ReadOn {
 export interface TokenEntry {
   /** The custom property, `--color-text-accent` */
   token: string;
-  /** Its hex in each scheme, null when the scheme leaves it out */
+  /** Its hex in each scheme (a chart token: its color as the charts stylesheet writes it), null when the scheme leaves it out */
   light: string | null;
   dark: string | null;
   /** Its alpha in each scheme, 1 when opaque */
@@ -260,8 +264,16 @@ export const OTHER_TOKENS: readonly TokenEntry[] = [
   entry('bg-toggle', 'The track of a filled `Switch` (the default) while it is off', { kind: 'fill' }),
   entry('bg-toggle-knob', 'The knob of a filled `Switch`', { kind: 'fill' }),
   entry('divider-segment', 'The divider between the segments of a `SegmentedControl`', { kind: 'ring' }),
-  entry('divider-filled', 'Dividers and table row rules on a filled surface', { kind: 'ring', on: '--color-bg-filled-accent' }),
+  entry('divider-filled', 'Dividers and table row rules on a filled surface', { kind: 'line', on: '--color-bg-filled-accent' }),
 ];
+
+/**
+ * How the token tables draw a color token, for a list that draws every color as a square (All
+ * Tokens): the chip of the role, chart or other token of that name, null for any other token
+ */
+export function chipOf(token: string): ChipStyle | null {
+  return [...ROLE_TOKENS, ...CHART_TOKENS, ...OTHER_TOKENS].find((e) => e.token === token)?.chip ?? null;
+}
 
 /** The token groups a table block shows, by the name of its `group` */
 export type TokenGroup = 'roles' | 'chart' | 'other' | Appearance;

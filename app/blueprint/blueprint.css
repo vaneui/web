@@ -187,3 +187,75 @@
 @media (prefers-reduced-motion: reduce) {
   .bp-lines, .bp-labels { animation: none; }
 }
+
+/* ---------- anatomy pictures ---------- */
+
+/* An `anatomy` fence (app/docs/Anatomy.tsx): the real component on squared paper with each part's name
+   written on it, and the parts listed beside it in the caption. A framed sheet like a drawing's */
+.anatomy {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  margin: 0;
+  border: 1px solid var(--lp-line);
+}
+.anatomy-paper {
+  --bp-side: 1.5rem;
+  --bp-grid: color-mix(in oklab, var(--lp-ink) 7%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 2rem 1.5rem;
+  background:
+    linear-gradient(var(--bp-grid) 1px, transparent 1px) -1px -1px / var(--bp-side) var(--bp-side),
+    linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px) -1px -1px / var(--bp-side) var(--bp-side),
+    var(--color-surface);
+}
+.anatomy-paper > * { width: 100%; max-width: 22rem; }
+.anatomy-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.5rem;
+  border-inline-start: 1px solid var(--lp-line);
+}
+/* On a phone the caption goes under the picture, and the sheet runs through the page's padding to the frame */
+@media (width < 48rem) {
+  .anatomy {
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100% + 2rem);
+    margin-inline: -1rem;
+    border-inline: 0;
+  }
+  .anatomy-paper { --bp-side: 1rem; padding: 1.5rem 1rem; }
+  .anatomy-caption { padding: 1rem; border-inline-start: 0; border-top: 1px solid var(--lp-line); }
+}
+
+/* The name of a part, written on it: in the secondary ink of the surface it lies on, in a dashed box */
+.anatomy-tag {
+  display: inline-block;
+  padding: 0 0.25rem;
+  border: 1px dashed currentColor;
+  border-radius: 0.25rem;
+  color: var(--color-text-secondary);
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1rem;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+.anatomy-tag--end { margin-inline-start: auto; }
+/* An accordion's title takes the row, so the chevron's name stands next to the chevron */
+.anatomy .vane-accordion-title { flex: 1; min-width: 0; }
+.anatomy-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.anatomy-title > .anatomy-tag { align-self: center; }
+/* A menu's dropdown is as wide as its items */
+.anatomy-dropdown { width: max-content; max-width: 100%; }
+/* The column of a table picture that names the rows: notes beside the table, not a column of it */
+.anatomy-note .anatomy-tag + .anatomy-tag { margin-inline-start: 0.25rem; }
+
+/* A picture changes nothing under the pointer and starts no motion of its own */
+.anatomy-paper * { transition: none !important; animation: none !important; }
+@media print { .anatomy { break-inside: avoid; } }

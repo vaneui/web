@@ -85,6 +85,10 @@ export function DocsPageContent(
                 <Link href={`#${pageTitleId}`} id={pageTitleId}>{pageTitle}</Link>
               </PageTitle>
               <Text secondary>{pageData.description}</Text>
+              {/* The @vaneui/ui release the component first shipped in, from the page's frontmatter */}
+              {pageData.frontmatter?.since && (
+                <Text sm secondary tabularNums>Since {pageData.frontmatter.since}</Text>
+              )}
               {pageData.frontmatter && (
                 <MetaStrip
                   frontmatter={pageData.frontmatter}

@@ -21,11 +21,13 @@ interface TokenChipProps {
 /**
  * One token's color as a chip, painted with its custom property, so it is the color the components
  * paint in the scheme around it. A fill falls back to the page color, which is what the surfaces
- * that read a token the scheme leaves out (the raised background in light) paint.
+ * that read a token the scheme leaves out (the raised background in light) paint. A chip with a
+ * `paint` (a chart token, declared on charts only) paints that color instead.
  */
 export function TokenChip({ token, scheme, chip }: TokenChipProps) {
+  const own = chip.kind === 'fill' ? `var(${token}, var(--color-bg-primary))` : `var(${token})`;
   const style = {
-    '--ref-chip': chip.kind === 'fill' ? `var(${token}, var(--color-bg-primary))` : `var(${token})`,
+    '--ref-chip': chip.paint?.[scheme] ?? own,
     ...(chip.on ? { '--ref-chip-on': `var(${chip.on})` } : {}),
   } as React.CSSProperties;
   return (

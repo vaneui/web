@@ -44,6 +44,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Elevation](https://vaneui.com/docs/foundations/elevation.md): Elevation in VaneUI: four layers from page to dialog, flat content in the page, box shadows only for what floats and lighter surfaces in dark mode.
 - [Motion](https://vaneui.com/docs/foundations/motion.md): Motion in VaneUI: one 200ms ease-out transition, what animates and why, reduced motion, scroll effects and the rules for adding your own animation.
 - [Accessibility](https://vaneui.com/docs/foundations/accessibility.md): Accessibility in VaneUI: what components handle (focus, contrast, keyboard, reduced motion) and the checklist of names and labels each screen still needs.
+- [Interaction States](https://vaneui.com/docs/foundations/interaction-states.md): How VaneUI controls look at rest, hovered, pressed, focused, selected, disabled, read-only, invalid and loading, with a live picture of each state.
 - [Writing UI Text](https://vaneui.com/docs/foundations/writing-ui-text.md): UX writing rules for interface text built with VaneUI: sentence case, verbs on buttons, labels and help text, error messages, empty states and links.
 - [Design Tokens](https://vaneui.com/docs/foundations/design-tokens.md): The VaneUI design tokens in code: CSS variables for color, type, spacing, shape, elevation and motion, how to read them in your own CSS and how to change them.
 - [All Tokens](https://vaneui.com/docs/foundations/all-tokens.md): Every VaneUI design token in one list: search by name or value, filter by group and copy the CSS variable for color, type, spacing, shadow and motion.
@@ -111,13 +112,19 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Menu](https://vaneui.com/docs/overlay-components/menu.md): A dropdown menu triggered by a button with full keyboard navigation. Contains MenuItem, Divider, and MenuLabel subcomponents.
 - [Tooltip](https://vaneui.com/docs/overlay-components/tooltip.md): A short ink label that describes its trigger on hover and keyboard focus. Comes in sizes xs to xl and takes Popup props directly.
 
+## Patterns
+
+- [Empty States](https://vaneui.com/docs/patterns/empty-states.md): Empty states in VaneUI: first use, a search with no results and nothing left to do, with code, rules for the words and finished blocks.
+- [Loading](https://vaneui.com/docs/patterns/loading.md): Choose a loading state in VaneUI: the skeleton prop, a loading Button, Spinner or Progress, with code and rules for long waits.
+- [Errors](https://vaneui.com/docs/patterns/errors.md): Show errors in VaneUI: a Field error, an Alert for a failed action, a part of a page that did not load and a whole error page.
+
 ## Customization
 
-- [Theming Overview](https://vaneui.com/docs/customization/theming-overview.md): How VaneUI theming works: ComponentTheme classes, class mappers, ThemeProvider props and data attributes that style every React component via Tailwind CSS.
+- [How Theming Works](https://vaneui.com/docs/customization/theming-overview.md): How VaneUI theming works: ComponentTheme classes, class mappers, ThemeProvider props and data attributes that style every React component via Tailwind CSS.
 - [Using ThemeProvider](https://vaneui.com/docs/customization/using-theme-provider.md): Wrap a React app in VaneUI's ThemeProvider to set default props for every component, add Tailwind CSS classes per prop, override the theme, or nest themes.
-- [Theme & ThemeOverride](https://vaneui.com/docs/customization/theme-and-override.md): Customize themes using ThemeProvider's theme and themeOverride properties (applied to providers, not components).
-- [ThemeDefaults](https://vaneui.com/docs/customization/theme-defaults.md): Set app-wide default props with ThemeProvider themeDefaults, such as a filled VaneUI Button everywhere, and see how defaults merge with component props.
-- [ExtraClasses](https://vaneui.com/docs/customization/extra-classes.md): Attach your own Tailwind CSS classes to VaneUI components when a boolean prop is active, with ThemeProvider extraClasses: hover effects, animations, sizes.
+- [Override a Theme](https://vaneui.com/docs/customization/theme-and-override.md): Customize themes using ThemeProvider's theme and themeOverride properties (applied to providers, not components).
+- [Set Default Props](https://vaneui.com/docs/customization/theme-defaults.md): Set app-wide default props with ThemeProvider themeDefaults, such as a filled VaneUI Button everywhere, and see how defaults merge with component props.
+- [Add Classes per Prop](https://vaneui.com/docs/customization/extra-classes.md): Attach your own Tailwind CSS classes to VaneUI components when a boolean prop is active, with ThemeProvider extraClasses: hover effects, animations, sizes.
 - [CSS Variables](https://vaneui.com/docs/customization/css-variables.md): Change VaneUI colors and sizing with CSS custom properties: the three-tier variable system, color groups, and global or scoped overrides, no component edits.
 - [Dark Mode](https://vaneui.com/docs/customization/dark-mode.md): Use data-theme="dark" on html or a wrapper for dark mode, data-theme="light" for light regions, and light-dark() for colors in both schemes.
 - [Customizing Styles](https://vaneui.com/docs/customization/customizing-styles.md): Override VaneUI React component styles with Tailwind CSS classes in className: which properties win, when a CSS variable or a prop fits better, and pitfalls.
@@ -135,6 +142,8 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 
 - [Common Props](https://vaneui.com/docs/reference/common-props.md): Layout and utility props shared by most VaneUI React components, written as booleans: responsive hide, flex alignment, position, display, overflow and gap.
 - [Tailwind CSS Classes to VaneUI Props](https://vaneui.com/docs/reference/tailwind-to-props.md): Look up the VaneUI boolean prop for a Tailwind CSS class: layout, flex alignment, spacing, typography, borders, shadows, colors and responsive variants.
+- [Browser Support](https://vaneui.com/docs/reference/browser-support.md): Which browsers VaneUI works in, the browser version each newer CSS feature needs, and what other browsers show instead.
+- [Versions and Upgrades](https://vaneui.com/docs/reference/versions-and-upgrades.md): What a patch, minor and major release of @vaneui/ui changes, how long a renamed prop keeps its old name and how to update safely.
 - [Roadmap](https://vaneui.com/docs/reference/roadmap.md): The @vaneui/ui roadmap: planned Tabs, Drawer, Toast, Pagination, Combobox and Date picker components, what shipped recently and how to request a component.
 
 ## Optional

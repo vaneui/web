@@ -23,6 +23,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 import { extractFences } from './lib/extract-fences.mjs';
 import { extractFreeIdentifiers } from './lib/extract-identifiers.mjs';
@@ -42,12 +43,16 @@ import {
 } from './lib/doc-pages.mjs';
 import { displayPath } from '../lib/docs/includes.mjs';
 import { findReferenceFences, isReferenceBlock, REFERENCE_BLOCK_NAMES } from '../lib/reference/blocks.mjs';
+import { ANATOMY_KEYS, findAnatomyFences, isAnatomy } from '../lib/docs/anatomy.mjs';
+import { CHART_PALETTE_NAMES, chartPaletteFrom } from '../lib/reference/chartPalette.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 // scripts/build-examples.mjs -> repo root is one level up.
 const REPO_ROOT = path.resolve(__filename, '..', '..');
 const DATA_DIR = path.join(REPO_ROOT, 'app', 'docs', 'data');
 const OUT_DIR = path.join(REPO_ROOT, 'app', 'docs', '.generated', 'examples');
+// The chart tokens of the installed @vaneui/charts, for the chart-palette block (lib/reference/chartPalette.mjs)
+const CHART_PALETTE_FILE = path.join(REPO_ROOT, 'app', 'docs', '.generated', 'chart-palette.json');
 
 /**
  * Convert an arbitrary string into a filesystem-safe slug fragment. Keeps
@@ -65,8 +70,23 @@ async function resetOutDir() {
   await fs.mkdir(OUT_DIR, { recursive: true });
 }
 
+/**
+ * Write the light and dark color of every token a chart reads, as the installed @vaneui/charts
+ * stylesheet declares them. A token the stylesheet no longer declares fails the build, so the
+ * chart-palette block never shows a color the charts do not paint.
+ */
+async function writeChartPalette() {
+  const css = await fs.readFile(createRequire(import.meta.url).resolve('@vaneui/charts/css'), 'utf8');
+  const palette = chartPaletteFrom(css);
+  const missing = CHART_PALETTE_NAMES.filter((token) => !palette.some((p) => p.token === token));
+  if (missing.length) throw new Error(`The installed @vaneui/charts stylesheet declares no color for ${missing.join(', ')}.`);
+  await fs.mkdir(path.dirname(CHART_PALETTE_FILE), { recursive: true });
+  await fs.writeFile(CHART_PALETTE_FILE, `${JSON.stringify(palette, null, 2)}\n`, 'utf8');
+}
+
 async function main() {
   await resetOutDir();
+  await writeChartPalette();
 
   const symbolTables = loadSymbolTables();
   const mdFiles = await findPageFiles(DATA_DIR);
@@ -93,6 +113,12 @@ async function main() {
       if (isReferenceBlock(fence.name)) continue;
       const own = findReferenceFences(rawSource).find((f) => f.name === fence.name);
       throw new Error(`${displayPath(mdAbs)}${own ? `:${own.line}` : ''}: a \`reference\` fence names "${fence.name}", which is no block. The blocks are ${REFERENCE_BLOCK_NAMES.join(', ')}.`);
+    }
+    // An `anatomy` fence draws a component's parts by key: a key that is no anatomy fails here too
+    for (const fence of findAnatomyFences(mdSource)) {
+      if (isAnatomy(fence.key)) continue;
+      const own = findAnatomyFences(rawSource).find((f) => f.key === fence.key);
+      throw new Error(`${displayPath(mdAbs)}${own ? `:${own.line}` : ''}: an \`anatomy\` fence names "${fence.key}", which is no anatomy. The anatomies are ${ANATOMY_KEYS.join(', ')}.`);
     }
     const { setup, fences } = extractFences(mdSource);
     if (fences.length === 0) continue;

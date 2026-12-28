@@ -6,7 +6,7 @@ import { resolveThemeNode } from '../../app/docs/propTableRows';
 
 /** One props table on a docs page */
 export interface PropsTable {
-  /** The component as exported, shown in the table's heading: `MenuItem` */
+  /** The component as exported, shown in the table's heading: `MenuItem`, or a run of them: `Grid2 to Grid6` */
   name: string;
   /** Theme node the rows come from: a component key (`button`) or one part (`menu.item`) */
   node: string;
@@ -27,13 +27,15 @@ export interface PropsTablesFrontmatter {
   propsTables?: string;
 }
 
-const NAME = /^[A-Za-z]\w*$/;
+/** A component (`MenuItem`) or a run of them named in words (`Grid2 to Grid6`): words that start with a letter, one space apart */
+const NAME = /^[A-Za-z]\w*(?: [A-Za-z]\w*)*$/;
 const NODE = /^[A-Za-z]\w*(\.[A-Za-z]\w*)*$/;
 
 /**
  * Parse the `propsTables` frontmatter value: `Name=theme.node` entries separated by commas,
  * in the order the tables appear. `Menu=menu.popup, MenuItem=menu.item` gives a "Menu Props"
- * table from `menu.popup` and a "MenuItem Props" table from `menu.item`.
+ * table from `menu.popup` and a "MenuItem Props" table from `menu.item`. A name may be several
+ * words, for one node that serves a run of components: `Grid2 to Grid6=grid3`.
  */
 export function parsePropsTables(value: string): PropsTable[] {
   return value
