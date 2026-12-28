@@ -320,7 +320,7 @@ User-provided `className` takes precedence over theme classes (via `twMerge`).
 
 ## Prefer props over Tailwind classes
 
-Most common styling needs have a boolean prop. Use the prop instead of a Tailwind class, so the style follows the theme and the size.
+Most common styling needs [have a boolean prop](/docs/reference/tailwind-to-props). Use the prop instead of a Tailwind class, so the style follows the theme and the size.
 
 ### Common props vs Tailwind classes
 
