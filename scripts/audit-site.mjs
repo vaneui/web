@@ -516,6 +516,22 @@ const WORD_MEASURES = {
   Bar: /^border-(left|right)-width$/,
   Line: /^border-(top|right|bottom|left)-width$/,
   Indent: /^padding-(left|right)$/,
+  // What a component without a size of its own does (NO_SIZE_OF_ITS_OWN): no number, a fact the audit measures
+  Covers: /^covers$/,
+  Centers: /^centers$/,
+};
+/** The measures of what a component does rather than a size it has: a label of one shows a word and no number */
+const DOES = /^(covers|centers)$/;
+/** How far, in the component's px, a part may lie from covering what it covers, or from the middle of what centers it */
+const DOES_SLACK = 0.5;
+/**
+ * The components with no size of their own, by the name of their drawing, each with the reason. A drawing of one
+ * marks what it does (Covers, Centers) where the others mark a size: any size it would show is one of what is in it
+ * or around it, which the example sets. lib/blueprint/__tests__/pages.test.ts holds the data file to this list.
+ * @type {Record<string, string>}
+ */
+export const NO_SIZE_OF_ITS_OWN = {
+  overlay: 'it is as large as what it covers (the screen, or the card it sits in) and sets no padding or gap: it covers that and centers what it holds',
 };
 /** Labels are rounded to a tenth of a pixel, so a number further off is another number */
 const ROUNDING = 0.06;
@@ -526,15 +542,21 @@ const MIDDLE = 16;
 /**
  * Sizes the text of a drawing's own page gives, which the drawing must show too. `says` finds the number
  * in one paragraph of the page (lib/blueprint/__tests__/pages.test.ts checks that it still does). A
- * percentage is of that paragraph's text. The label is `needed`, or may be left out. Only a size the drawing
- * marks and the page gives exactly has an entry: a label shows it to the tenth, so "about 18px" (the Kbd's
- * height in 14px text, 18.4px, which its drawing does not mark) is no claim to hold it to.
- * @type {Record<string, { word: string, says: string, needed?: boolean }[]>}
+ * percentage is of that paragraph's text. A size the drawing marks is held to its label, which is `needed`
+ * or may be left out. A size it does not mark names the part (`of`) and the `measure` the audit reads on the
+ * drawn component instead: the Kbd's height in 14px text is 18.4px, no whole number for a label. A size the
+ * page gives only roughly ("about 18px") is no claim to hold a drawing to, and the page may not give one so.
+ * @type {Record<string, { word: string, says: string, needed?: boolean, of?: string, measure?: 'height' | 'width' | 'font-size' }[]>}
  */
 export const PAGE_SAYS = {
-  kbd: [{ word: 'Text', says: 'key with (\\d+)px text', needed: true }],
+  kbd: [
+    { word: 'Text', says: 'key with ([\\d.]+)px text', needed: true },
+    { word: 'Height', says: '([\\d.]+)px key with [\\d.]+px text', of: '.vane-kbd', measure: 'height' },
+  ],
   code: [{ word: 'Text', says: '([\\d.]+)% of the surrounding text', needed: true }],
 };
+/** Words before a number that make it a rough one: no claim to hold a drawing to */
+export const ROUGHLY = /\b(about|around|roughly|nearly|almost|approximately|some|up to)\s+(an?\s+)?$/i;
 /** Smallest text of a label, in px as painted */
 const MIN_LABEL_FONT = 12;
 /** Most labels a drawing shows */
@@ -648,11 +670,13 @@ function painter() {
  * A label says what it measures: `data-measure` is `height`, `width`, `gap`, `radius` (the plain
  * corner radius), `font-size`, `line-height`, or one side of a padding, margin or border
  * (`padding-left`, `border-left-width`), and `data-of` is a CSS selector of the measured element in
- * the enlarged component (the first match). `gap` is the distance from `data-of` to `data-to`. The number
+ * the enlarged component (the first match). `gap` is the distance from `data-of` to `data-to`. A label of
+ * what a component does has no number: `covers` says `data-of` covers `data-to` (inside its border), and
+ * `centers` that `data-to` lies in the middle of `data-of`; each is measured as how far it is off. The number
  * is an element of its own in the label, as are the numbers of the ruler (`data-blueprint-tick`).
  */
 function readBlueprints(squaresOf, squaresInk, painter) {
-  const MEASURES = /^(width|height|gap|radius|font-size|line-height|(padding|margin)-(top|right|bottom|left)|border-(top|right|bottom|left)-width)$/;
+  const MEASURES = /^(width|height|gap|radius|font-size|line-height|(padding|margin)-(top|right|bottom|left)|border-(top|right|bottom|left)-width|covers|centers)$/;
   const box = (el) => {
     const r = el.getBoundingClientRect();
     return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
@@ -799,14 +823,21 @@ function readBlueprints(squaresOf, squaresInk, painter) {
   };
 
   /** Every line of text in an element, as painted */
+  /** The element that draws the box an element's content is laid out in: itself, or for one of no box (display: contents) the nearest that has one */
+  const drawnBox = (el) => {
+    let box = el;
+    while (box.parentElement && getComputedStyle(box).display === 'contents') box = box.parentElement;
+    return box;
+  };
   const textLines = (el) => {
     const lines = [];
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const node = walker.currentNode;
       const parent = node.parentElement;
-      // text for screen readers only sits in a box of a pixel
-      if (!node.data.trim() || !shown(parent) || parent.offsetWidth === 1 || parent.closest('select')) continue;
+      // text for screen readers only sits in a box of a pixel; text in an element of no box is laid out in the one around it
+      const holder = drawnBox(parent);
+      if (!node.data.trim() || !shown(holder) || holder.offsetWidth === 1 || parent.closest('select')) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       for (const rect of range.getClientRects()) if (rect.width > 0.5) lines.push({ text: node.data.trim(), parent, rect });
@@ -864,6 +895,7 @@ function readBlueprints(squaresOf, squaresInk, painter) {
       for (let box = parent; root.contains(box); box = box.parentElement) {
         const style = getComputedStyle(box);
         if (style.display === 'inline') continue; // its paddings are at the ends of its first and last line only
+        if (style.display === 'contents') continue; // it draws no box: its words lie in the one around it
         const { left, right } = box.getBoundingClientRect();
         const [from, to] = [left + (px(style.borderLeftWidth) + px(style.paddingLeft)) * scale, right - (px(style.borderRightWidth) + px(style.paddingRight)) * scale];
         const into = Math.max(from - rect.left, rect.right - to) / scale;
@@ -994,6 +1026,12 @@ function readBlueprints(squaresOf, squaresInk, painter) {
         return null;
       }
     };
+    /** An element's box inside its border, and with `padding` inside its padding too, on the screen */
+    const innerBox = (el, inside) => {
+      const [r, st] = [el.getBoundingClientRect(), getComputedStyle(el)];
+      const off = (side) => (px(st.getPropertyValue(`border-${side}-width`)) + (inside === 'padding' ? px(st.getPropertyValue(`padding-${side}`)) : 0)) * scale;
+      return { left: r.left + off('left'), top: r.top + off('top'), right: r.right - off('right'), bottom: r.bottom - off('bottom') };
+    };
     /** @returns {number | null} */
     const measure = (what, of, to) => {
       const s = getComputedStyle(of);
@@ -1002,6 +1040,16 @@ function readBlueprints(squaresOf, squaresInk, painter) {
       if (what === 'gap') {
         const t = to.getBoundingClientRect();
         return Math.max(t.left - r.right, r.left - t.right, t.top - r.bottom, r.top - t.bottom) / scale;
+      }
+      // How far the part's edges lie from the inside of the border of what it covers
+      if (what === 'covers') {
+        const inside = innerBox(to, 'border');
+        return Math.max(...['left', 'top', 'right', 'bottom'].map((side) => Math.abs(r[side] - inside[side]))) / scale;
+      }
+      // How far the middle of what it holds lies from the middle of the room inside its border and padding
+      if (what === 'centers') {
+        const [room, t] = [innerBox(of, 'padding'), to.getBoundingClientRect()];
+        return Math.max(Math.abs((room.left + room.right) / 2 - (t.left + t.right) / 2), Math.abs((room.top + room.bottom) / 2 - (t.top + t.bottom) / 2)) / scale;
       }
       if (what === 'radius') {
         const shorter = Math.min(r.width, r.height) / scale;
@@ -1047,6 +1095,22 @@ function readBlueprints(squaresOf, squaresInk, painter) {
       const r = of.getBoundingClientRect();
       const apart = (box, left, top, right, bottom) => Math.max(Math.abs(box.left - left), Math.abs(box.top - top), Math.abs(box.right - right), Math.abs(box.bottom - bottom));
       if (what === 'font-size') return null;
+      // What covers is outlined: a line along each of its four sides, from end to end
+      if (what === 'covers') {
+        const along = (way, at, from, to) => strokes[way].filter(([start, end]) => start <= from + 1 && end >= to - 1)
+          .map(([, , where, el]) => [Math.abs(where - at), el]).toSorted(([a], [b]) => a - b)[0];
+        const sides = [along('across', r.top, r.left, r.right), along('across', r.bottom, r.left, r.right), along('down', r.left, r.top, r.bottom), along('down', r.right, r.top, r.bottom)];
+        return sides.every(Boolean) ? [sides.toSorted(([a], [b]) => b - a)[0]] : [];
+      }
+      // What centers is crossed in its middle: by a line across it and a line down it
+      if (what === 'centers') {
+        const room = innerBox(of, 'padding');
+        const [x, y] = [(room.left + room.right) / 2, (room.top + room.bottom) / 2];
+        const through = (way, along, at) => strokes[way].filter(([start, end]) => start <= along + 1 && end >= along - 1)
+          .map(([, , where, el]) => [Math.abs(where - at), el]).toSorted(([a], [b]) => a - b)[0];
+        const [across, down] = [through('across', x, y), through('down', y, x)];
+        return across && down ? [across[0] >= down[0] ? across : down] : [];
+      }
       // The size ladder outlines its Buttons
       if (figure.getAttribute('data-blueprint') === 'sizes') return strokes.boxes.map((box) => [apart(box, r.left, r.top, r.right, r.bottom), box.el]);
       if (what !== 'radius') {
@@ -1067,12 +1131,15 @@ function readBlueprints(squaresOf, squaresInk, painter) {
       if (!marked) return null;
       const s = getComputedStyle(of);
       const r = of.getBoundingClientRect();
-      const held = [...of.childNodes].flatMap((node) => {
+      // What lies in its box: a child of no box of its own (display: contents) holds its children there
+      const heldBy = (nodes) => nodes.flatMap((node) => {
+        if (node instanceof Element && getComputedStyle(node).display === 'contents') return heldBy([...node.childNodes]);
         if (node instanceof Element) return shown(node) && !/absolute|fixed/.test(getComputedStyle(node).position) ? [node.getBoundingClientRect()] : [];
         const range = document.createRange();
         range.selectNodeContents(node);
         return [...range.getClientRects()].filter((rect) => rect.width > 0.5);
       });
+      const held = heldBy([...of.childNodes]);
       if (!held.length) return null;
       const [left, right] = ['left', 'right'].map((side) => [px(s.getPropertyValue(`border-${side}-width`)) * scale, px(s.getPropertyValue(`padding-${side}`)) * scale]);
       const strips = {
@@ -1182,7 +1249,7 @@ function readBlueprints(squaresOf, squaresInk, painter) {
       if (label.value === null && what === null) return label; // a label with no number only names something
       if (!MEASURES.test(what ?? '')) label.problem = `its data-measure "${what}" is nothing this audit can measure`;
       else if (!of) label.problem = `its data-of "${ofSelector}" is nothing in the component`;
-      else if (what === 'gap' && !to) label.problem = `its data-to "${toSelector}" is nothing in the component`;
+      else if (/^(gap|covers|centers)$/.test(what) && !to) label.problem = `its data-to "${toSelector}" is nothing in the component`;
       else {
         label.measured = measure(what, of, to);
         label.part = box(of);
@@ -1358,7 +1425,9 @@ function colorIssues(r) {
   const lined = numbers.filter((label) => label.off <= LINE_SLACK);
   say('it has numbers in no element of their own', sizes.filter((label) => !label.number && label.text.includes(label.value)).map(({ id }) => id));
   say(`its numbers are not the ink of the page, ${r.ink.join(' ')}`, numbers.filter(({ number }) => number.rgb.some((c, i) => Math.abs(c - r.ink[i]) > 3)).map(({ id, number }) => `${number.rgb.join(' ')} at ${id}`));
-  say(`its lines have a contrast under ${MIN_LINE}:1 on the paper`, lined.filter(({ line }) => line < MIN_LINE).map(({ id, line }) => `${round(line)}:1 at ${id}`));
+  // the lines that show what a component does, too
+  const doing = r.labels.filter((label) => label.value === null && DOES.test(label.measure ?? '') && label.off <= LINE_SLACK).map((label) => ({ ...label, id: `"${label.word}"` }));
+  say(`its lines have a contrast under ${MIN_LINE}:1 on the paper`, [...lined, ...doing].filter(({ line }) => line < MIN_LINE).map(({ id, line }) => `${round(line)}:1 at ${id}`));
   say('its numbers do not stand out from its words and lines', numbers.flatMap((label) => {
     const others = { word: label.ink?.onPaper ?? 0, line: lined.includes(label) ? label.line : 0 };
     return Object.entries(others).filter(([, other]) => other * STANDS_OUT > label.number.onPaper).map(([what, other]) => `${round(label.number.onPaper)}:1 at ${label.id}, its ${what} ${round(other)}:1`);
@@ -1499,8 +1568,12 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
   }
 
   const numbered = r.labels.filter((label) => label.value !== null);
+  const does = r.labels.filter((label) => label.value === null && DOES.test(label.measure ?? ''));
   if (r.labels.length > MAX_LABELS) say(`${r.labels.length} labels, more than ${MAX_LABELS}`);
-  if (!numbered.length) say('no label shows a size');
+  // A component with no size of its own shows what it does instead; any other shows a size
+  if (Object.hasOwn(NO_SIZE_OF_ITS_OWN, r.name) ? !numbered.length && !does.length : !numbered.length) {
+    say(Object.hasOwn(NO_SIZE_OF_ITS_OWN, r.name) ? 'no label shows a size or what the component does (Covers, Centers)' : 'no label shows a size');
+  }
 
   for (const label of [...r.labels, ...r.ticks]) {
     const id = `the ${label.word === 'ruler' ? `ruler's ${label.value}` : `label "${label.word}"`}`;
@@ -1527,6 +1600,10 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
     if (number && rest === label.text) say(`${id} shows "${label.text}", not its number ${number}`);
     else if (!rest || !label.word.toLowerCase().includes(rest.toLowerCase())) say(`${id} shows "${label.text}": the word, or a shorter form of it, and the number without a unit`);
     if (label.problem) say(`${id}: ${label.problem}`);
+    if (DOES.test(label.measure ?? '') && !label.problem) {
+      doesIssues(r, label, id, caption, whole).forEach(say);
+      continue;
+    }
     if (label.value === null || label.problem) continue;
     const value = Number(label.value);
     if (r.name === 'sizes' && SIZE_NAMES.includes(label.word)) {
@@ -1565,6 +1642,30 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
   if (r.name === 'sizes') rulerIssues(r, large).forEach(say);
   colorIssues(r).forEach(say);
   squareIssues(r, { width, whole, large }).forEach(say);
+  return issues;
+}
+
+/**
+ * A label of what a component does (Covers, Centers): it shows the word and no number, the word is the one for
+ * its measure, what it says is so to DOES_SLACK, a line shows it (an outline around what covers, a cross in the
+ * middle of what centers), and the caption says it in words
+ */
+function doesIssues(r, label, id, caption, whole) {
+  const issues = [];
+  if (label.value !== null) issues.push(`${id} gives the number ${label.value} for what the component does: it shows the word alone`);
+  if (!Object.hasOwn(WORD_MEASURES, label.word)) issues.push(`${id}: no measure is known for the word (WORD_MEASURES in scripts/audit-site.mjs)`);
+  else if (!WORD_MEASURES[label.word].test(label.measure)) issues.push(`${id} marks ${label.measure}`);
+  if (label.measured === null || !(label.measured <= DOES_SLACK)) {
+    const off = label.measured === null ? 'nothing can be measured' : `${round(label.measured)}px off`;
+    issues.push(label.measure === 'covers' ? `${id} says it covers what it names, its edges lie ${off}` : `${id} says it holds what it names in its middle, which lies ${off}`);
+  }
+  if (r.lines && !(label.off <= LINE_SLACK)) {
+    const shows = label.measure === 'covers' ? 'an outline along what covers' : 'a line across and a line down through the middle of what centers';
+    issues.push(`no line shows what ${id} marks: ${shows}${Number.isFinite(label.off) ? `, the nearest is ${round(label.off)}px off` : ''}`);
+  }
+  const out = ['left', 'top'].some((side) => label.part[side] < r.box[side] - 1) || ['right', 'bottom'].some((side) => label.part[side] > r.box[side] + 1);
+  if (whole && out) issues.push(`what ${id} marks is out of the drawing`);
+  if (r.caption && !new RegExp(`\\b${label.word}\\b`, 'i').test(caption)) issues.push(`its caption does not say what the label "${label.word}" marks`);
   return issues;
 }
 
@@ -1680,15 +1781,29 @@ function stopIssues(reading, stop) {
 /** Whether a drawing shows the sizes the text of its page gives (PAGE_SAYS) */
 async function claimIssues(page, reading) {
   const issues = [];
-  for (const { word, says, needed } of PAGE_SAYS[reading.name] ?? []) {
-    const said = await page.evaluate((says) => {
+  for (const { word, says, needed, of, measure } of PAGE_SAYS[reading.name] ?? []) {
+    const said = await page.evaluate(({ says, roughly }) => {
       for (const p of document.querySelectorAll('main p:not([data-blueprint] *)')) {
-        const found = new RegExp(says).exec(p.textContent);
-        if (found) return found[0].includes('%') ? parseFloat(getComputedStyle(p).fontSize) * Number(found[1]) / 100 : Number(found[1]);
+        const found = new RegExp(says, 'd').exec(p.textContent);
+        if (!found) continue;
+        if (new RegExp(roughly, 'i').test(p.textContent.slice(0, found.indices[1][0]))) return null;
+        return found[0].includes('%') ? parseFloat(getComputedStyle(p).fontSize) * Number(found[1]) / 100 : Number(found[1]);
       }
       return null;
-    }, says);
+    }, { says, roughly: ROUGHLY.source });
     if (said === null) continue;
+    if (of) {
+      // Measured on the drawn component, with the enlargement divided out
+      const measured = await page.evaluate(({ name, of, measure, scale }) => {
+        const part = document.querySelector(`[data-blueprint="${name}"] [data-blueprint-subject]`)?.querySelector(of);
+        if (!part) return null;
+        return measure === 'font-size' ? parseFloat(getComputedStyle(part).fontSize) : part.getBoundingClientRect()[measure] / scale;
+      }, { name: reading.name, of, measure, scale: reading.scale });
+      if (measured === null || Math.abs(measured - said) > ROUNDING) {
+        issues.push(`blueprint ${reading.name}: the page says the ${word.toLowerCase()} is ${said}px, the component in the drawing ${measured === null ? `has no ${of}` : `measures ${round(measured)}px`}`);
+      }
+      continue;
+    }
     const label = reading.labels.find((label) => label.word === word);
     if (label ? Number(label.value) !== said : needed) issues.push(`blueprint ${reading.name}: ${label ? `the label "${word}" says ${label.value}` : `it has no label "${word}"`}, the page says ${said}px`);
   }

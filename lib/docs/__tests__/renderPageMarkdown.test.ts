@@ -19,7 +19,7 @@ import {
 } from '../renderPageMarkdown';
 import { getPropTableRows } from '../../../app/docs/propTableRows';
 import { docsSectionsMeta, type DocPageMeta, type DocSectionMeta } from '../../../app/docs/docsMetadata';
-import { RENAMED } from './oldPropNames';
+import { oldNamesInMarkdown, RENAMED } from './oldPropNames';
 
 const repoRoot = path.resolve(__dirname, '../../..');
 
@@ -232,20 +232,81 @@ test('real pages: Menu prints the popup props as its own and the MenuItem props 
   assert.doesNotMatch(item, /\| `placeTop` \|/);
 });
 
+/**
+ * The props a rendered page lists, and the old prop names among what it writes there. A props section is
+ * one headed `## Props` or `## <Name> props`: the generated ones at the end of the page, and a page's own
+ * (`## Other props`, `## Advanced props`), each up to the next `##` heading. In it a prop is the first cell
+ * of a table row (`| \`laptopStack\` |`), a name of a generated list item (`- Breakpoint: \`laptopStack\``),
+ * and what the docs finder of oldPropNames.ts takes for a prop: one on a component in a code sample or in
+ * inline code (`<Field radiogroup>`), or a camelCase old name anywhere. A word that only looks like an old
+ * prop is no prop: the ARIA role in `role="radiogroup"`, the theme node in "one flat `popup` node".
+ */
+function propsOfPage(md: string): { listed: string[]; old: string[] } {
+  // Each props section's lines, and whether a line is in a code sample
+  const sections: { text: string; code: boolean }[][] = [];
+  let section: { text: string; code: boolean }[] | null = null;
+  let fence: string | null = null;
+  for (const text of md.split('\n')) {
+    const marker = /^ {0,3}(`{3,}|~{3,})/.exec(text)?.[1];
+    const inFence = fence !== null;
+    if (fence === null && marker) fence = marker;
+    else if (fence !== null && marker && marker[0] === fence[0] && marker.length >= fence.length && text.trim() === marker) fence = null;
+    else if (fence === null && /^## /.test(text)) {
+      section = /^## (?:Props|.+ props)$/.test(text) ? [] : null;
+      if (section) sections.push(section);
+    }
+    section?.push({ text, code: inFence || marker !== undefined });
+  }
+  const listed: string[] = [];
+  const old: string[] = [];
+  for (const lines of sections) {
+    for (const { text, code } of lines) {
+      if (code) continue;
+      const row = /^\| `(\w+)` \|/.exec(text);
+      if (row) listed.push(row[1]);
+      const item = /^- [^`:]+:((?: `\w+`(?: \(default\))?,?)+)$/.exec(text);
+      if (item) listed.push(...[...item[1].matchAll(/`(\w+)`/g)].map((m) => m[1]));
+    }
+    const { code, prose } = oldNamesInMarkdown(lines.map((line) => line.text).join('\n'));
+    old.push(...code.map((f) => f.name), ...prose.map((f) => f.name));
+  }
+  old.push(...listed.filter((name) => Object.hasOwn(RENAMED, name)));
+  return { listed, old: [...new Set(old)] };
+}
+
+test('the props of a rendered page are what its props sections list as props, not the words around them', () => {
+  const page = [
+    '# Radio', '', '## Basic usage', '', 'RadioGroup renders `role="radiogroup"`, so a `radiogroup` is not labelable.', '',
+    '## Other props', '', '| Prop | Default | Description |', '|------|---------|-------------|', '| `name` | generated | Shared name |', '',
+    'The group keeps the `radiogroup` role. Popup has one flat `popup` node.', '',
+    '```tsx demo', '<RadioGroup aria-label="Plan" />', '```', '',
+    '## Customizing', '', 'Popup has one flat `popup` node, and RadioGroup the `radiogroup` role.', '',
+    '## Props', '', '- Breakpoint: `laptopStack`, `tabletStack`, `mobileStack`', '- Size: `xs`, `sm` (default)', '',
+    'Layout and utility props (Breakpoint, Gap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).', '',
+  ].join('\n');
+  assert.deepEqual(propsOfPage(page), { listed: ['name', 'laptopStack', 'tabletStack', 'mobileStack', 'xs', 'sm'], old: [] });
+
+  // An old prop a page lists, in a table, a generated list, a code sample or inline code, still counts
+  const written = (lines: string[]) => propsOfPage(['## Other props', '', ...lines, ''].join('\n')).old;
+  assert.deepEqual(written(['| Prop | Default |', '|---|---|', '| `tag` | `div` |']), ['tag']);
+  assert.deepEqual(written(['| `popup` | | What it shows |']), ['popup']);
+  assert.deepEqual(written(['- Breakpoint: `desktopStack`, `tabletStack`']), ['desktopStack']);
+  assert.deepEqual(written(['```tsx', '<Field radiogroup label="Plan" />', '```']), ['radiogroup']);
+  assert.deepEqual(written(['Pass `<Field radiogroup>` for a set of radios.']), ['radiogroup']);
+  assert.deepEqual(written(['Use `desktopHide` to hide it.']), ['desktopHide']);
+  assert.deepEqual(propsOfPage(['## Advanced props', '', '```md', '## Props', '| `tag` |', '```', '', '## Props', '', '| `as` |'].join('\n')),
+    { listed: ['as'], old: [] }, 'a heading or a row inside a code sample is not one of the page');
+});
+
 test('real pages: the props of the .md route and of llms-full.txt list a renamed prop once, under its new name', () => {
-  const old = Object.keys(RENAMED);
   const pages = docsSectionsMeta.flatMap((s) => s.pages.map((page) => ({ section: s, page })));
   for (const props of ['table', 'list'] as const) {
     const found: string[] = [];
     const seen = new Set<string>();
     for (const { section: s, page } of pages) {
-      const md = renderPageMarkdown(repoRoot, s, page, { props });
-      // The props sections come last: `## Props`, then one per part, `## MenuItem props`
-      const start = md.search(/^## (?:Props|\w+ props)$/m);
-      if (start === -1) continue;
-      const names = [...md.slice(start).matchAll(props === 'table' ? /^\| `(\w+)` \|/gm : /`(\w+)`/g)].map((m) => m[1]);
-      names.forEach((name) => seen.add(name));
-      found.push(...names.filter((name) => old.includes(name)).map((name) => `${s.slug}/${page.slug}: ${name}`));
+      const { listed, old } = propsOfPage(renderPageMarkdown(repoRoot, s, page, { props }));
+      listed.forEach((name) => seen.add(name));
+      found.push(...old.map((name) => `${s.slug}/${page.slug}: ${name}`));
     }
     assert.deepEqual(found, [], `props as a ${props}`);
     // Row's breakpoint props and the control Field renders print in full; the layout props are on Common Props

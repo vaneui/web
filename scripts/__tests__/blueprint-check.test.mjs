@@ -312,6 +312,98 @@ test('a text fits its field when it has room between the paddings', async (t) =>
   }
 });
 
+/** A label of what a component does: the word, and no number */
+const doing = (word, to, at, measure = word.toLowerCase()) => `<span data-blueprint-label="${word}" data-measure="${measure}" data-of=".vane-overlay" data-to="${to}" style="${at}">${word}</span>`;
+const COVERS_LABEL = doing('Covers', '.vane-card', 'left: 400px; top: 100px');
+const CENTERS_LABEL = doing('Centers', '.vane-spinner', 'left: 400px; top: 200px');
+const OUTLINE = '<rect x="140" y="86" width="240" height="160"/>';
+const CROSS = '<path d="M140 166H380M260 86V246"/>';
+const OVERLAY_CAPTION = 'Overlay md, drawn at 4 times its size. It covers the card and centers the spinner.';
+/**
+ * An Overlay drawn open in place over a card of 60 by 40, at 4 times its size from 140, 86 to 380, 246, with a
+ * spinner of 16 in its middle. It has no size of its own, so the drawing marks what it does: an outline along
+ * what it covers, a cross in its middle, and the labels Covers and Centers
+ */
+const overlayPage = (swaps = []) => pageOf(swaps.reduce((figure, [from, to]) => {
+  assert.ok(figure.includes(from), `the sample has no ${from}`);
+  return figure.replace(from, to);
+}, `<figure data-blueprint="overlay" data-drawn>
+<div data-blueprint-subject inert style="transform: translate(140px, 86px) scale(4)"><div class="vane-card" data-size="md" style="position: relative; width: 60px; height: 40px; background: #eee"><div class="vane-overlay" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span class="vane-spinner" data-size="md" style="display: block; width: 16px; height: 16px; border-radius: 50%; background: #888"></span></div></div></div>
+<svg class="lines" aria-hidden="true">${OUTLINE}${CROSS}</svg>
+<div class="labels" aria-hidden="true">${COVERS_LABEL}${CENTERS_LABEL}</div>
+<figcaption class="sr-only">${OVERLAY_CAPTION}</figcaption>
+</figure>`), { title: 'Overlay' });
+
+test('a component with no size of its own may mark what it does instead: it covers what it sits in, and centers what it holds', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  assert.deepEqual(await audit(overlayPage(), { expected: 'overlay' }), []);
+  // one of the two is enough, and a size of its own still may be shown next to them
+  assert.deepEqual(await audit(overlayPage([[CENTERS_LABEL, ''], [CROSS, '']])), []);
+});
+
+test('each way to get what a component does wrong is reported', { timeout: 120_000 }, async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const cases = {
+    'a part that does not cover what it names': [[['inset: 0', 'inset: 4px']], [
+      'blueprint overlay: the label "Covers" says it covers what it names, its edges lie 4px off',
+      'blueprint overlay: no line shows what the label "Covers" marks: an outline along what covers, the nearest is 16px off',
+    ]],
+    'what it holds out of its middle': [[['border-radius: 50%', 'border-radius: 50%; margin-left: 8px']], [
+      'blueprint overlay: the label "Centers" says it holds what it names in its middle, which lies 4px off',
+    ]],
+    'no outline along what covers': [[[OUTLINE, '']], [
+      'blueprint overlay: no line shows what the label "Covers" marks: an outline along what covers, the nearest is 120px off',
+    ]],
+    'no cross in the middle of what centers': [[[CROSS, '<path d="M140 120H380"/>']], [
+      'blueprint overlay: no line shows what the label "Centers" marks: a line across and a line down through the middle of what centers, the nearest is 120px off',
+    ]],
+    'a number for what it does': [[[COVERS_LABEL, COVERS_LABEL.replace('data-measure', 'data-value="60" data-measure').replace('>Covers<', '>Covers <b>60</b><')]], [
+      'blueprint overlay: the label "Covers" gives the number 60 for what the component does: it shows the word alone',
+    ]],
+    'a word for another fact': [[[COVERS_LABEL, doing('Covers', '.vane-card', 'left: 400px; top: 100px', 'centers')]], [
+      'blueprint overlay: the label "Covers" marks centers',
+    ]],
+    'a part that is not in the component': [[[CENTERS_LABEL, CENTERS_LABEL.replace('.vane-spinner', '.vane-icon')]], [
+      'blueprint overlay: the label "Centers": its data-to ".vane-icon" is nothing in the component',
+    ]],
+    'a caption that does not say it': [[[OVERLAY_CAPTION, 'Overlay md, drawn at 4 times its size.']], [
+      'blueprint overlay: its caption does not say what the label "Covers" marks',
+      'blueprint overlay: its caption does not say what the label "Centers" marks',
+    ]],
+    'no label at all': [[[`${COVERS_LABEL}${CENTERS_LABEL}`, '']], ['blueprint overlay: no label shows a size or what the component does (Covers, Centers)']],
+    // A component with sizes of its own shows one of them
+    'only what it does, on a component with sizes': [[['data-blueprint="overlay"', 'data-blueprint="card"']], ['blueprint card: no label shows a size']],
+  };
+  await Promise.all(Object.entries(cases).map(([name, [swaps, expected]]) => t.test(name, async () => {
+    assert.deepEqual(await audit(overlayPage(swaps)), expected);
+  })));
+});
+
+/** The Button's text in an element of no box of its own, as ModalHeader holds its title in a span.contents */
+const RUN = '<span class="vane-text-run">Save</span>';
+const inNoBox = (run, ...also) => change([[RUN, run], ...also]);
+/** The same drawing without its Padding label, which would say the content stands off the padding instead */
+const UNPADDED = [[PADDING, ''], ['Padding 12px, ', '']];
+
+test('words in an element of no box (display: contents) are measured in the box that draws them', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  // An element of no box reads as a box at 0, 0 of no size: words were said to run hundreds of px into its padding,
+  // and what a padded part holds to stand off its padding
+  assert.deepEqual(await audit(inNoBox(`<span class="contents" style="display: contents">${RUN}</span>`, ...UNPADDED)), []);
+  assert.deepEqual(await audit(inNoBox(`<span class="contents" style="display: contents">${RUN}</span>`)), []);
+  assert.deepEqual(await audit(inNoBox('<span class="vane-text-run"><span style="display: contents">Save</span></span>')), []);
+  // Two of them, and the padding marked beside what one holds
+  assert.deepEqual(await audit(inNoBox(`<span style="display: contents"><span style="display: contents">${RUN}</span></span>`)), []);
+});
+
+test('a text in an element of no box that runs out of the box around it is still seen', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  // Its words were left out of the check, for such an element is not shown on its own
+  const issues = await audit(inNoBox('<span class="vane-text-run"><span style="display: contents">Save all of them</span></span>'));
+  assert.ok(issues.length > 0, 'nothing was reported');
+  for (const issue of issues) assert.match(issue, /the component is not whole: "Save all of them" sticks out of the box around it/);
+});
+
 test('a drawing at the size of the component says so, and never "1 times"', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
   // on a phone, where a drawing may have no room to enlarge
@@ -325,11 +417,12 @@ test('a drawing at the size of the component says so, and never "1 times"', asyn
 /**
  * One component of a page that gives its sizes, drawn at 4 times its size with its labels Text and Height
  * (one at null is left out), and after the drawing a paragraph in `size`px text that `says` them. The
- * component is `width`px wide, a whole number of the paper's 4px squares, so its right edge lies on a line of them
+ * component is `width`px wide, a whole number of the paper's 4px squares, so its right edge lies on a line of
+ * them, and as high as its Height label says, or `box` without one
  */
-function drawnOnPage({ name, title, html, family, says, Text = 12, Height = 20, size = 16, width = 28 }) {
+function drawnOnPage({ name, title, html, family, says, Text = 12, Height = 20, size = 16, width = 28, box = 20 }) {
   const text = Text ?? 12;
-  const height = Height ?? 20;
+  const height = Height ?? box;
   const labels = [
     Text !== null && [label('Text', Text, 'left: 300px; top: 10px', `data-measure="font-size" data-of=".vane-${name}"`), `Text ${Text}px`],
     Height !== null && [label('Height', Height, 'left: 20px; top: 138px', `data-measure="height" data-of=".vane-${name}"`), `Height ${Height}px`],
@@ -341,10 +434,12 @@ function drawnOnPage({ name, title, html, family, says, Text = 12, Height = 20, 
     <div class="labels" aria-hidden="true">${labels.map(([shown]) => shown).join('')}</div>
     <figcaption class="sr-only">${title} md, drawn at 4 times its size. ${labels.map(([, said]) => said).join(', ')}.</figcaption></figure><p style="font-size: ${size}px">${says}</p>`, { title });
 }
-// The sentences of the two pages, as they give the sizes: the Kbd's height only roughly, its text exactly
-const KBD_SAYS = 'In 14px UI text it is about an 18px key with 12px text.';
+// The sentences of the two pages, as they give the sizes: the Kbd's height and text exactly; the height roughly, as it was
+const KBD_SAYS = 'In 14px UI text it is an 18.4px key with 12px text.';
+const KBD_ROUGHLY = 'In 14px UI text it is about an 18px key with 12px text.';
 const CODE_SAYS = "At the default md size it renders at ~87.5% of the surrounding text's font-size.";
-const kbdPage = (sizes = {}) => drawnOnPage({ name: 'kbd', title: 'Kbd', html: '<kbd class="vane-kbd" data-size="md">Ctrl</kbd>', family: 'sans-serif', says: KBD_SAYS, ...sizes });
+// The key as the page gives it: 18.4px high, which its drawing does not mark (no whole number for a label)
+const kbdPage = (sizes = {}) => drawnOnPage({ name: 'kbd', title: 'Kbd', html: '<kbd class="vane-kbd" data-size="md">Ctrl</kbd>', family: 'sans-serif', says: KBD_SAYS, Height: null, box: 18.4, ...sizes });
 // Wide enough for "npm" in 21px monospace too
 const codePage = (sizes = {}) => drawnOnPage({ name: 'code', title: 'Code', html: '<code class="vane-code" data-size="md">npm</code>', family: 'monospace', says: CODE_SAYS, Text: 14, width: 40, ...sizes });
 /**
@@ -352,30 +447,47 @@ const codePage = (sizes = {}) => drawnOnPage({ name: 'code', title: 'Code', html
  * gives (87.5% of the paragraph's 16px for Code) and another one
  */
 const CLAIMED = {
-  'kbd Text': { page: kbdPage, gives: 12, wrong: 14 },
+  // The only label of the Kbd's drawing here: without it the drawing marks no size at all
+  'kbd Text': { page: kbdPage, gives: 12, wrong: 14, alone: true },
   'code Text': { page: codePage, gives: 14, wrong: 12 },
+};
+/** Every size PAGE_SAYS holds a drawn component to that its drawing does not mark: the size it has, and another */
+const MEASURED = {
+  'kbd Height': { page: kbdPage, gives: 18.4, sizes: (box) => ({ box }), wrong: 20 },
 };
 
 test('a drawing shows the sizes its page gives, for every size the audit holds a page to', async (t) => {
   // A claim added to PAGE_SAYS, or taken from it, changes what the audit holds the drawings to: it gets its case here
-  assert.deepEqual(Object.entries(PAGE_SAYS).flatMap(([name, claims]) => claims.map(({ word }) => `${name} ${word}`)).sort(), Object.keys(CLAIMED).sort());
+  assert.deepEqual(Object.entries(PAGE_SAYS).flatMap(([name, claims]) => claims.map(({ word }) => `${name} ${word}`)).sort(), [...Object.keys(CLAIMED), ...Object.keys(MEASURED)].sort());
+  assert.deepEqual(Object.entries(PAGE_SAYS).flatMap(([name, claims]) => claims.filter(({ of }) => of).map(({ word }) => `${name} ${word}`)).sort(), Object.keys(MEASURED).sort());
   if (skipWithoutChromium(t, unavailable)) return;
   for (const [name, claims] of Object.entries(PAGE_SAYS)) {
-    for (const { word, needed } of claims) {
-      const { page, gives, wrong } = CLAIMED[`${name} ${word}`];
+    for (const { word, needed, of } of claims) {
+      if (of) {
+        const { page, gives, sizes, wrong } = MEASURED[`${name} ${word}`];
+        assert.deepEqual(await audit(page(sizes(gives))), [], `${name} ${word}: the component is as the page says`);
+        assert.deepEqual(await audit(page(sizes(wrong))), [`blueprint ${name}: the page says the ${word.toLowerCase()} is ${gives}px, the component in the drawing measures ${wrong}px`], `${name} ${word}: the component is not`);
+        assert.deepEqual(await audit(page({ ...sizes(wrong), says: 'A key.' })), [], `${name} ${word}: the page gives no size`);
+        continue;
+      }
+      const { page, gives, wrong, alone } = CLAIMED[`${name} ${word}`];
       assert.deepEqual(await audit(page({ [word]: gives })), [], `${name} ${word}: the label agrees with the page`);
       assert.deepEqual(await audit(page({ [word]: wrong })), [`blueprint ${name}: the label "${word}" says ${wrong}, the page says ${gives}px`], `${name} ${word}: the label disagrees with the page`);
       assert.deepEqual(await audit(page({ [word]: wrong, says: 'A key.' })), [], `${name} ${word}: the page gives no size`);
-      assert.deepEqual(await audit(page({ [word]: null })), needed ? [`blueprint ${name}: it has no label "${word}", the page says ${gives}px`] : [], `${name} ${word}: the drawing has no label of the size`);
+      assert.deepEqual(await audit(page({ [word]: null })), [
+        ...(alone ? [`blueprint ${name}: no label shows a size`] : []),
+        ...(needed ? [`blueprint ${name}: it has no label "${word}", the page says ${gives}px`] : []),
+      ], `${name} ${word}: the drawing has no label of the size`);
     }
   }
 });
 
 test('a size a page gives only roughly holds its drawing to nothing, and a percentage is of the paragraph that gives it', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
-  // "about an 18px key": the Height label is no claim, whatever it says; the Text label still is
-  assert.deepEqual(await audit(kbdPage({ Height: 21 })), []);
-  assert.deepEqual(await audit(kbdPage({ Text: 14, Height: 21 })), ['blueprint kbd: the label "Text" says 14, the page says 12px']);
+  // "about an 18px key": the key's height is no claim, whatever it is and whatever a label says; the Text label still is
+  assert.deepEqual(await audit(kbdPage({ says: KBD_ROUGHLY, box: 21 })), []);
+  assert.deepEqual(await audit(kbdPage({ says: KBD_ROUGHLY, Height: 21 })), []);
+  assert.deepEqual(await audit(kbdPage({ says: KBD_ROUGHLY, Text: 14, Height: 21 })), ['blueprint kbd: the label "Text" says 14, the page says 12px']);
   // 87.5% of a paragraph in 24px text is 21px
   assert.deepEqual(await audit(codePage({ size: 24 })), ['blueprint code: the label "Text" says 14, the page says 21px']);
   assert.deepEqual(await audit(codePage({ Text: 21, size: 24 })), []);

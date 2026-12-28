@@ -193,6 +193,45 @@ export const rest = (page, ms) => within(page, ms, () => false);
 const settle = (page, ms = 0) => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
   .then(() => (ms ? page.waitForTimeout(ms) : undefined));
 
+/** The most a focused control is waited for to stop moving, in ms: a slide in and a busy page after load */
+const STILL_WITHIN = 4_000;
+
+/**
+ * Waits until the focused control stands still: the transitions and animations that move it or a box around
+ * it (a skip link sliding down) have ended, and its box is the same on two frames in a row. The time passes
+ * in the page, so a page busy with long tasks gets it; an endless animation is waited for no longer than
+ * STILL_WITHIN, as is a control that never stops. Returns whether it came to rest.
+ * @param {import('playwright').Page} page
+ * @param {number} [bound]
+ * @returns {Promise<boolean>}
+ */
+export const untilStill = (page, bound = STILL_WITHIN) => page.evaluate(async (bound) => {
+  const el = document.activeElement;
+  if (!el || el === document.body) return true;
+  const end = performance.now() + bound;
+  const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+  const boxOf = () => {
+    const r = el.getBoundingClientRect();
+    return [r.left, r.top, r.right, r.bottom];
+  };
+  // Those that end: on the control or a box around it, running or about to start
+  const moving = () => document.getAnimations().filter((animation) => {
+    const target = animation.effect?.target;
+    return target instanceof Element && target.contains(el) && /running|pending/.test(animation.playState)
+      && Number.isFinite(animation.effect.getComputedTiming().endTime);
+  });
+  let before = null;
+  let still = 0;
+  while (performance.now() < end) {
+    await frame();
+    const now = boxOf();
+    still = before && now.every((edge, i) => Math.abs(edge - before[i]) < 0.5) ? still + 1 : 0;
+    before = now;
+    if (still >= 2 && moving().length === 0) return true;
+  }
+  return false;
+}, bound);
+
 /**
  * Opens a page in a context of its own. With `blockScripts` no script file arrives, so the page
  * stays as the server sent it, which is what a reader sees until React has hydrated it. What the
@@ -412,8 +451,9 @@ async function walk(browser, base, path, { width, theme = 'light', backward = fa
     const opacity = seenOpacity(at.layers);
     if (opacity < MIN_FOCUS_OPACITY) issues.push(`${tag}: keyboard: ${at.name} takes focus at opacity ${opacity.toFixed(2)}`);
     if (at.obscured) {
-      // A control that moves into view on focus (the skip link slides down) is measured where it stops
-      await settle(page, 350);
+      // A control that moves into view on focus (the skip link slides down) is measured where it stops, however
+      // long a busy page makes it take
+      await untilStill(page);
       const moved = await page.evaluate(focusState);
       if (moved.obscured) issues.push(`${tag}: keyboard: ${at.name} takes focus under the sticky header, at y ${moved.top}..${moved.bottom}`);
     }

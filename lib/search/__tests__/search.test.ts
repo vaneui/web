@@ -260,7 +260,7 @@ test('an old prop name typed in the search box finds the list that gives its new
   assert.ok(names.includes('desktopHide') && names.includes('startSection'));
   for (const name of names) {
     const [first] = search(built, name);
-    assert.ok(first?.entry.url.startsWith('/docs/reference/common-props#'), `${name}: ${first?.entry.url}`);
+    assert.ok(first?.entry.url.startsWith('/docs/reference/versions-and-upgrades#'), `${name}: ${first?.entry.url}`);
     assert.match(first.entry.text, new RegExp(`\\b${RENAMED[name]}\\b`), name);
   }
 });
