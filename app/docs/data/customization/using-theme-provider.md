@@ -288,8 +288,8 @@ function MultiSectionApp() {
 
 Each way of changing the theme has its own guide:
 
-- **[How Theming Works](./theming-overview)**: Understand the theme architecture
-- **[Override a Theme](./theme-and-override)**: Replace or modify the theme with `theme` and `themeOverride`
-- **[Set Default Props](./theme-defaults)**: Set application-wide default values
-- **[Add Classes per Prop](./extra-classes)**: Add custom CSS classes
-- **[CSS Variables](./css-variables)**: Customize colors using CSS custom properties
+- **[How Theming Works](/docs/customization/theming-overview)**: Understand the theme architecture
+- **[Override a Theme](/docs/customization/theme-and-override)**: Replace or modify the theme with `theme` and `themeOverride`
+- **[Set Default Props](/docs/customization/theme-defaults)**: Set application-wide default values
+- **[Add Classes per Prop](/docs/customization/extra-classes)**: Add custom CSS classes
+- **[CSS Variables](/docs/customization/css-variables)**: Customize colors using CSS custom properties
