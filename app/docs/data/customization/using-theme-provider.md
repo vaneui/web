@@ -288,9 +288,10 @@ function MultiSectionApp() {
 
 For more detailed information about specific ThemeProvider properties, see these dedicated guides:
 
-- **[Theming Overview](./theming-overview)**: Understand the theme architecture
-- **[ThemeDefaults](./theme-defaults)**: Set application-wide default values
-- **[ExtraClasses](./extra-classes)**: Add custom CSS classes
+- **[How Theming Works](./theming-overview)**: Understand the theme architecture
+- **[Override a Theme](./theme-and-override)**: Replace or modify the theme with `theme` and `themeOverride`
+- **[Set Default Props](./theme-defaults)**: Set application-wide default values
+- **[Add Classes per Prop](./extra-classes)**: Add custom CSS classes
 - **[CSS Variables](./css-variables)**: Customize colors using CSS custom properties
 
 ThemeProvider lets you start with a few overrides and add more as needs grow.

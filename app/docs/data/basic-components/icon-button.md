@@ -69,7 +69,7 @@ Each appearance prop maps to a semantic color from the active theme. `primary` i
 
 ## Variants
 
-IconButton renders as `outline` (default) or `filled`.
+IconButton has three variants: `outline` (default), `filled` and `ghost`. `ghost` has no border, and tints its background only under the pointer or when pressed.
 
 ```tsx demo
 <Col>
@@ -88,6 +88,14 @@ IconButton renders as `outline` (default) or `filled`.
     <IconButton filled danger aria-label="Delete"><Trash /></IconButton>
     <IconButton filled warning aria-label="Notifications"><Bell /></IconButton>
     <IconButton filled info aria-label="Show info"><Info /></IconButton>
+  </Row>
+  <Row flexWrap>
+    <IconButton ghost aria-label="Favorite"><Star /></IconButton>
+    <IconButton ghost secondary aria-label="Like"><Heart /></IconButton>
+    <IconButton ghost success aria-label="Confirm"><Check /></IconButton>
+    <IconButton ghost danger aria-label="Delete"><Trash /></IconButton>
+    <IconButton ghost warning aria-label="Notifications"><Bell /></IconButton>
+    <IconButton ghost info aria-label="Show info"><Info /></IconButton>
   </Row>
 </Col>
 ```
