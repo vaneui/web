@@ -6,8 +6,9 @@ import { textWidth, type Mark, type Side } from './marks';
 
 export interface Shape {
   /** `line` measures, `faint` leads to it, `level` carries a height to the ruler, `edge` outlines a part, `corner` is
-   *  the plain round corner, `round` its circle in dashes, `band` a tinted strip, `zone` a hatched one */
-  look: 'line' | 'faint' | 'level' | 'edge' | 'corner' | 'round' | 'band' | 'zone';
+   *  the plain round corner, `round` its circle in dashes, `band` a tinted strip, `zone` a hatched one; `cover`
+   *  outlines what a part covers, `center` crosses the middle of what holds a part there */
+  look: 'line' | 'faint' | 'level' | 'edge' | 'corner' | 'round' | 'band' | 'zone' | 'cover' | 'center';
   d: string;
   /** Cuts the shape to an outline */
   clip?: string;

@@ -404,24 +404,27 @@ const pages = {
     ],
   },
   /* ---------- overlays, each drawn open in place ---------- */
+  // It has no size of its own: it is as large as what it covers, so it is marked by what it does
   overlay: {
     width: [15, 12],
     edges: '.vane-card',
     marks: [
-      { word: 'Width', measure: 'width', of: '.vane-overlay', side: 'bottom' },
+      { word: 'Covers', measure: 'covers', of: '.vane-overlay', to: '.vane-card' },
+      { word: 'Centers', measure: 'centers', of: '.vane-overlay', to: '.vane-spinner' },
     ],
   },
-  // A dialog with a body and a footer: a title in its header sits in a box of no size (display: contents),
-  // which the audit reads as a padding the words run into
+  // A dialog with a title and a close button in its header, a body and a footer: the parts meet one inset apart.
+  // The title is named above it, for a line to its right would run through the close button. On a phone it is
+  // 148px high, which no square divides: 13.5rem is a whole number of the squares it gets there
   modal: {
-    width: [18, 14],
+    width: [18, 13.5],
     height: [26.25, 18.75],
     edges: '.vane-modal',
     marks: [
       { word: 'Padding', measure: 'padding-left', of: '.vane-modal-body', side: 'bottom' },
       { ...CORNER, corner: 'top-right', of: '.vane-modal' },
-      { word: 'Gap', measure: 'gap', of: '.vane-modal-body .vane-text', to: '.vane-modal-body .vane-text + .vane-text', side: 'left' },
-      { ...TEXT, of: '.vane-modal-body .vane-text + .vane-text', side: 'right' },
+      { word: 'Title', measure: 'font-size', of: '.vane-modal-header .vane-title', side: 'top' },
+      { ...TEXT, of: '.vane-modal-body .vane-text', side: 'right' },
     ],
   },
   // Its scroll box reaches 4px into the side padding, room for a focus ring: the padding is marked above the title

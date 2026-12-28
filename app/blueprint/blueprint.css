@@ -118,8 +118,12 @@
 .bp-level { stroke-width: 1; stroke-opacity: .45; stroke-dasharray: 3 3; }
 .bp-edge { stroke-width: 2; }
 /* These lie on the component, where the gray of the other lines can be too faint */
-.bp-corner, .bp-round { stroke: var(--bp-word); }
+.bp-corner, .bp-round, .bp-cover, .bp-center { stroke: var(--bp-word); }
 .bp-round { stroke-dasharray: 5 4; }
+/* What covers lies along the outline of what it covers: in dashes, so it shows beside that line. Center lines in
+   long and short dashes */
+.bp-cover { stroke-dasharray: 6 3; }
+.bp-center { stroke-width: 1; stroke-dasharray: 12 3 3 3; }
 /* Under them on a photo. It keeps the dashes of its line: a full ring would show as a second one */
 .bp-halo { stroke: var(--bp-paper); stroke-width: 4; }
 /* The system paints the paper in a color of its own then, not in the theme's */

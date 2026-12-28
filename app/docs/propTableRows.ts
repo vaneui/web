@@ -73,7 +73,7 @@ export interface PropRow {
  * The rows of one props table: every prop of every category the theme node takes, with the
  * node's own defaults marked. Categories and defaults both come from the node, so a table
  * documents the element that receives the props. A renamed prop has one row, under its new name:
- * the library lists the old one next to it, and Common Props names them all.
+ * the library lists the old one next to it, and Versions and Upgrades names them all.
  */
 export function getPropTableRows(node: string): PropRow[] {
   const { defaults, categories } = resolveThemeNode(node);

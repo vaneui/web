@@ -6010,7 +6010,7 @@ Each appearance prop maps to a semantic color from the active theme. `primary` i
 
 ## Variants
 
-IconButton renders as `outline` (default) or `filled`.
+IconButton has three variants: `outline` (default), `filled` and `ghost`. `ghost` has no border, and tints its background only under the pointer or when pressed.
 
 ```tsx demo
 <Col>
@@ -6029,6 +6029,14 @@ IconButton renders as `outline` (default) or `filled`.
     <IconButton filled danger aria-label="Delete"><Trash /></IconButton>
     <IconButton filled warning aria-label="Notifications"><Bell /></IconButton>
     <IconButton filled info aria-label="Show info"><Info /></IconButton>
+  </Row>
+  <Row flexWrap>
+    <IconButton ghost aria-label="Favorite"><Star /></IconButton>
+    <IconButton ghost secondary aria-label="Like"><Heart /></IconButton>
+    <IconButton ghost success aria-label="Confirm"><Check /></IconButton>
+    <IconButton ghost danger aria-label="Delete"><Trash /></IconButton>
+    <IconButton ghost warning aria-label="Notifications"><Bell /></IconButton>
+    <IconButton ghost info aria-label="Show info"><Info /></IconButton>
   </Row>
 </Col>
 ```
@@ -7290,7 +7298,7 @@ Kbd shows a key the reader presses, on its own or as part of a shortcut. It rend
 
 ## Basic usage
 
-Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. `border` adds an edge and `fontMono` the monospace font.
+Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. `border` adds an edge and `fontMono` the monospace font. At `md` the text is 6/7 of the surrounding size: in 14px UI text it is about an 18px key with 12px text.
 
 ```tsx demo
 <Row flexWrap>
@@ -7524,6 +7532,8 @@ Use Mark for the words that matter to what the reader is doing right now: the ma
 ## Sizes
 
 A Mark takes the size of the text around it, in body copy, a subheading, a section heading or a page title. The size props (`xs` to `xl`) do not change the text: they only set how round the corners of a `rounded` Mark are.
+
+`noInheritSize` stops a Mark from taking the surrounding font size. The text then follows the nearest size unit set around it, and is 16px where none is set, as in a `PageTitle`, a `SectionTitle` or a `Title` outside a Card. Inside `<Text lg>`, which sets the unit, it is still 18px, so the prop does not give one fixed size everywhere. A size prop does not change that.
 
 ```tsx demo
 <Col>
@@ -8011,7 +8021,7 @@ A `Text` that carries the message, on its own or in a `Col`, `Stack` or `Row` of
 
 | Size | Text | Radius (at `rounded`) | Padding | Gap | Icon |
 |------|------|--------|---------|-----|------|
-| `xs` | 12px | 6px | 8px | 6px | 14px |
+| `xs` | 12px | 6px | 8px | 4px | 14px |
 | `sm` | 14px | 7px | 12px | 6px | 16px |
 | `md` | 14px | 8px | 16px | 8px | 16px |
 | `lg` | 16px | 10px | 20px | 12px | 18px |
@@ -10750,7 +10760,7 @@ The parts of a Field:
 - `description`: the help text under the control.
 - `error`: the error message, which also marks the control invalid.
 
-`Field` is the only component exported here. `FieldLabel`, `FieldControlRow`, `FieldDescription` and `FieldError` in the props tables are its parts, set through the `field` theme node as under [Customizing](#customizing).
+`Field` is the only component exported here. Its parts are set through the `field` theme node, as under [Customizing](#customizing). In the props tables, Label is the `field.label` part, Col is `field.controlRow` and Text is `field.description`. `field.error` takes the same props as the Text table, and is `danger` by default where the help text is `secondary`.
 
 ## Field, Label or Alert: where a field's text goes
 
@@ -11076,7 +11086,7 @@ The message is a `<p>` linked to the control with `aria-describedby`, not a live
 
 Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
-## FieldLabel props
+## Label props
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` (default)
 - Disabled: `disabled`
@@ -11096,7 +11106,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 
 Layout and utility props (Border, Cursor, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
-## FieldControlRow props
+## Col props
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Aspect: `aspectSquare`, `aspectVideo`, `aspectAuto`
@@ -11121,35 +11131,9 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Gap, Height, 
 
 Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
-## FieldDescription props
+## Text props
 
 - Appearance: `primary`, `accent`, `secondary` (default), `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
-- Flex: `flex1`, `flexAuto`, `flexNone`
-- Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
-- Font Style: `italic`, `notItalic`
-- Font Variant Numeric: `tabularNums`, `proportionalNums`
-- Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Inherit Color: `inheritColor`, `noInheritColor`
-- Inherit Size: `inheritSize`, `noInheritSize`
-- Letter Spacing: `trackingTighter`, `trackingTight`, `trackingNormal`, `trackingWide`, `trackingWider`, `trackingWidest`
-- Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin` (default)
-- Shrink: `noShrink`
-- Size: `xs`, `sm` (default), `md`, `lg`, `xl`
-- Skeleton: `skeleton`
-- Sr Only: `srOnly`
-- Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
-- Text Decoration: `underline`, `lineThrough`, `noUnderline`, `overline`
-- Text Transform: `uppercase`, `lowercase`, `capitalize`, `normalCase`
-- Text Wrap: `textBalance`, `textPretty`
-- Truncate: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
-- Variant: `filled`, `outline` (default), `ghost`
-- Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
-
-Layout and utility props (Cursor, Display, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
-
-## FieldError props
-
-- Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger` (default), `warning`, `info`, `inheritAppearance`
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
@@ -13420,7 +13404,7 @@ Title is the `<h3>`: the heading of a card, a dialog or a group of rows inside a
 
 ## Sizes
 
-Titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On the page they run 14, 16, 18, 20 and 24px on desktop (18px at `md`), and from `md` up they step down on phones (`xl` on tablets too). Inside a Card, a Modal, a Popup or an Accordion's content a Title runs 14, 16, 18, 20 and 24px at every width (see [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card)).
+Titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On the page they run 14, 16, 18, 20 and 24px on desktop (18px at `md`). Below 768px they run 14, 15, 16, 18 and 20px, so every size from `sm` up steps down, and below 1024px `xl` is 22px. Inside a Card, a Modal, a Popup or an Accordion's content a Title runs 14, 16, 18, 20 and 24px at every width (see [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card)).
 
 ```tsx demo
 <Col>
@@ -20449,7 +20433,7 @@ A tooltip that only opens on hover is invisible to keyboard users, so Tooltip op
 
 ## Sizes
 
-Tooltip defaults to `sm`. Its text, padding and corner radius follow its own size, `xs` to `xl`. The text runs 11, 12, 13, 14 and 14px, no larger than the text of a Button of the same size, and a one-line tooltip is a little shorter than that Button. The tooltip does not shrink on phones. Text placed directly in the tooltip is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+Tooltip defaults to `sm`. Its text, padding and corner radius follow its own size, `xs` to `xl`. The text runs 11, 12, 13, 14 and 15px, no larger than the text of a Button of the same size, and a one-line tooltip is a little shorter than that Button. The tooltip does not shrink on phones. Text placed directly in the tooltip is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
 
 ```tsx demo
 <Row flexWrap>
@@ -21531,9 +21515,10 @@ function MultiSectionApp() {
 
 For more detailed information about specific ThemeProvider properties, see these dedicated guides:
 
-- **[Theming Overview](./theming-overview)**: Understand the theme architecture
-- **[ThemeDefaults](./theme-defaults)**: Set application-wide default values
-- **[ExtraClasses](./extra-classes)**: Add custom CSS classes
+- **[How Theming Works](./theming-overview)**: Understand the theme architecture
+- **[Override a Theme](./theme-and-override)**: Replace or modify the theme with `theme` and `themeOverride`
+- **[Set Default Props](./theme-defaults)**: Set application-wide default values
+- **[Add Classes per Prop](./extra-classes)**: Add custom CSS classes
 - **[CSS Variables](./css-variables)**: Customize colors using CSS custom properties
 
 ThemeProvider lets you start with a few overrides and add more as needs grow.
