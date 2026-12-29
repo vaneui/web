@@ -93,7 +93,7 @@ This setup:
 
 Do not add `@import "@vaneui/ui/vars"` next to it. The pre-built file already contains the variables and component rules.
 
-The pre-built stylesheet is compiled for VaneUI's own components; it does not contain Tailwind's full utility set. A Tailwind class passed through `className` or `extraClasses` has no effect unless it happens to be in the bundle, and most (`max-w-md`, `p-6`, `size-8`, `ms-auto`, `z-40`) are not. For arbitrary utilities, use Option 1 or the `style` prop.
+The pre-built stylesheet is compiled for VaneUI's own components; it does not contain Tailwind's full utility set. A Tailwind class passed through `className` or `extraClasses` has no effect unless a component uses the same class, and most (`max-w-md`, `p-6`, `size-8`, `ms-auto`, `z-40`) are not. A bare `transition` class in it runs on the components' `--transition-duration` and `--transition-timing`. For arbitrary utilities, use Option 1 or the `style` prop.
 
 ## ThemeProvider setup
 

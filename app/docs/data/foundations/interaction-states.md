@@ -43,7 +43,7 @@ Press `Tab` to move through the controls below. Focus marks where the keyboard i
 </Card>
 ```
 
-A button or link draws a ring around itself, at a contrast of at least 3:1 against what is behind it. A field draws a line along its edge and a halo around it, both in its focus color. From the next `@vaneui/ui` release, the halo of a valid field is drawn at full strength, so it reaches 3:1 too, and the focus color shows at once instead of fading in.
+A button or link draws a ring around itself, at a contrast of at least 3:1 against what is behind it. A field draws a line along its edge and a halo around it, both in its focus color. From `@vaneui/ui` 1.20.0, the halo of a valid field is drawn at full strength, so it reaches 3:1 too, and rings and field focus show at once instead of fading in.
 
 Keep the ring. If you style a control yourself, never remove its outline without putting an equally clear one in its place.
 

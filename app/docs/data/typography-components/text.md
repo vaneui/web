@@ -186,6 +186,10 @@ Align text with `textStart` (the default from `@vaneui/ui` 1.14.0; before, `text
 
 Use `truncate` for single-line ellipsis, or `lineClamp2`/`lineClamp3`/`lineClamp4`/`lineClamp5` for multi-line clamping. From `@vaneui/ui` 1.9.0, `truncate` also caps the Text at the width of its parent, so a long line ends in an ellipsis without `wFull`. Before 1.9.0, add `wFull`. Inside a Row, the flex item that holds the Text takes `minW0`, as in the [Row example](/docs/layout-components/row#shrinking-a-flex-item-with-minw0). In a `Row`, `flex1` makes a Text take the free room and `noShrink` keeps a short label at its own width next to an item that grows (from `@vaneui/ui` 1.12.1, with `flexAuto` and `flexNone`).
 
+From `@vaneui/ui` 1.20.0, truncated and clamped text keeps the marks above its first line, such as the accents of `Å` or `É`, along with its margin and padding. The same holds for the titles, Blockquote, ListItem, Link, Label and a NavLink label. The lines a clamp hides add no room to scroll, and clamped text has no baseline, so in a `Row itemsBaseline` it lines up by its bottom edge. Where the row's text is one size, `itemsStart` lines it up by the top.
+
+A focused clamped link draws its ring outside its box and clips at that box while focused, so tall marks can be cut then. A link on the first line of a clamped Text shows its whole ring. In a browser without `overflow-clip-margin` (Safari), a link at the start or end of that line loses that side of the ring.
+
 ```tsx demo
 <Col>
   <Text truncate>Truncated single line of text that will be cut off with an ellipsis when it exceeds the container width.</Text>

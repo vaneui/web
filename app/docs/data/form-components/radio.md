@@ -45,6 +45,8 @@ Inside a `Field`, the group is labelled by reference with `aria-labelledby`, bec
 
 ## Sizes
 
+The circle is 14, 15, 16, 18 and 20px from `xs` to `xl`.
+
 ```tsx demo
 <Col>
   <Label row itemsCenter xs><Radio name="s-xs" defaultChecked/> Extra small</Label>

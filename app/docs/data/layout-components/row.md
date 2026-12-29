@@ -120,7 +120,7 @@ Control horizontal distribution with `justifyStart`, `justifyEnd`, `justifyCente
 
 ## Items (cross axis)
 
-Control vertical alignment with `itemsStart`, `itemsEnd`, `itemsCenter` (default), `itemsBaseline`, or `itemsStretch`.
+Control vertical alignment with `itemsStart`, `itemsEnd`, `itemsCenter` (default), `itemsBaseline`, or `itemsStretch`. A clamped Text (`lineClamp2` to `lineClamp5`) has no baseline, so with `itemsBaseline` it lines up by its bottom edge (from `@vaneui/ui` 1.20.0).
 
 ```tsx demo
 <Col>
