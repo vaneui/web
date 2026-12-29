@@ -10,7 +10,7 @@ Use Modal when the user has to finish or dismiss a task before returning to the 
 
 ## Basic usage
 
-A controlled modal opened by a Button. The Modal portals to `document.body`, traps focus inside the dialog while open, locks body scroll, and closes on overlay click or `Escape`. This one has no header, so `aria-label` gives the dialog its accessible name.
+A controlled modal opened by a Button. The Modal portals to `document.body`, traps focus inside the dialog while open, locks body scroll, and closes on overlay click or `Escape`. The `title` is also its accessible name, and a Modal without a title needs an `aria-label`.
 
 Modal content defaults: `md`, `primary`, `outline`, `squircle`, `shadow`, `flex column`, `gap`, `wFull`, `overflowAuto`, `relative`, `noPadding` (sub-components own their own padding).
 
@@ -19,16 +19,19 @@ const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Archive project</Button>
-    <Modal open={open} onClose={() => setOpen(false)} aria-label="Archive project">
-      <Stack>
-        <Text fontBold>Archive project</Text>
-        <Text>Archived projects leave your list. You can restore them later.</Text>
+    <Button onClick={() => setOpen(true)}>Publish post</Button>
+    <Modal
+      open={open}
+      onClose={() => setOpen(false)}
+      title="Publish post"
+      footer={
         <Row justifyEnd>
           <Button secondary onClick={() => setOpen(false)}>Cancel</Button>
-          <Button filled onClick={() => setOpen(false)}>Archive project</Button>
+          <Button filled onClick={() => setOpen(false)}>Publish post</Button>
         </Row>
-      </Stack>
+      }
+    >
+      <Text>Readers see the post on your blog right away.</Text>
     </Modal>
   </>
 );
@@ -141,30 +144,7 @@ A passed `onClick` runs before the modal closes, and `event.preventDefault()` in
 
 ## Convenience props
 
-Use the `title`, `footer`, and `withCloseButton` shorthand props to compose a structured modal without writing sub-components. A close button is shown by default regardless of `title` (toggle with `withCloseButton`): with a title it sits in the header, without one it floats top-right. A plain-text `title` renders as a `Title`. Children become the body.
-
-```tsx demo
-const [open, setOpen] = useState(false);
-
-return (
-  <>
-    <Button onClick={() => setOpen(true)}>Publish post</Button>
-    <Modal
-      open={open}
-      onClose={() => setOpen(false)}
-      title="Publish post"
-      footer={
-        <Row justifyEnd>
-          <Button secondary onClick={() => setOpen(false)}>Cancel</Button>
-          <Button filled onClick={() => setOpen(false)}>Publish post</Button>
-        </Row>
-      }
-    >
-      <Text>Readers see the post on your blog right away.</Text>
-    </Modal>
-  </>
-);
-```
+Use the `title`, `footer`, and `withCloseButton` shorthand props to compose a structured modal without writing sub-components. A close button is shown by default regardless of `title` (toggle with `withCloseButton`): with a title it sits in the header, without one it floats top-right. A plain-text `title` renders as a `Title`. Children become the body. The [first example](#basic-usage) uses `title` and `footer`.
 
 ## Confirmation dialog
 

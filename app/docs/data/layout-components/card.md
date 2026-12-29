@@ -14,8 +14,9 @@ Use a Card for one self-contained unit of content, such as a product, a profile 
 
 ```tsx demo
 <Card>
-  <Title>Welcome to VaneUI</Title>
-  <Text>Compose interfaces with ready-to-use components.</Text>
+  <Title>Invite your team</Title>
+  <Text>Team members can see every project and leave comments.</Text>
+  <Button filled>Invite members</Button>
 </Card>
 ```
 

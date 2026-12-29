@@ -9,10 +9,16 @@ Progress shows how much of a task is done, such as a file upload, an import or s
 
 ## Basic usage
 
-`value` fills the bar against `max`, which is 100 by default, and is required unless the bar is `indeterminate`. Give the bar an `aria-label`, since the track itself carries no text.
+`value` fills the bar against `max`, which is 100 by default, and is required unless the bar is `indeterminate`. Give the bar a name, since the track itself carries no text: `aria-labelledby` points at a label on the page, and `aria-label` names a bar that has none.
 
 ```tsx demo
-<Progress value={40} aria-label="Upload"/>
+<Col>
+  <Row justifyBetween>
+    <Text id="upload-label">Uploading photos</Text>
+    <Text secondary tabularNums>40%</Text>
+  </Row>
+  <Progress value={40} aria-labelledby="upload-label"/>
+</Col>
 ```
 
 `md`, `pill`, `transition` and `wFull` are defaults, so a bare `<Progress value={40}/>` is a 6px pill bar across the full width of its parent, with a blue (`accent`) fill.
@@ -170,17 +176,7 @@ Besides the boolean props (`indeterminate` and `scrollProgress` among them):
 
 ## Progress do and don't
 
-**Do:** name the work and show the figure as text beside the bar, because the length of a bar is hard to read exactly.
-
-```tsx demo
-<Col>
-  <Row justifyBetween>
-    <Text sm id="export-label">Exporting invoices</Text>
-    <Text sm secondary tabularNums>42%</Text>
-  </Row>
-  <Progress value={42} aria-labelledby="export-label"/>
-</Col>
-```
+**Do:** name the work and show the figure as text beside the bar, as the [first example](#basic-usage) does, because the length of a bar is hard to read exactly.
 
 **Don't:** show a bar with no name and no figure, because a screen reader announces an unnamed progress bar and a sighted reader has to guess the value.
 

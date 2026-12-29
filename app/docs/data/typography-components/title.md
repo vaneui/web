@@ -12,7 +12,10 @@ Title is the third level of the heading set, used for card headings, dialog titl
 Title renders an `<h3>` heading for subsection headings. It defaults to `fontSemibold` weight, `fontHeading` font family, and `textStart` (text starts at the reading start).
 
 ```tsx demo
-<Title>Subsection heading</Title>
+<Col>
+  <Title>Notifications</Title>
+  <Text>Choose which updates we send to your email.</Text>
+</Col>
 ```
 
 ## Title, another heading level or bold Text: choosing the right one
