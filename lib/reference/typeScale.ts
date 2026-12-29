@@ -1,10 +1,4 @@
-// The type data behind the visual token reference: the scale of Text, Title, SectionTitle and
-// PageTitle at each size and screen width, the steps the type specimen shows, and the control and
-// panel scales. The scale is read from the `typography` group of @vaneui/ui/tokens.json (in px, a
-// rem at 16px, the line height there a share of the font size), so a change in the library reaches
-// the reference; a component, size or width the reference shows that the file does not give fails
-// here, naming it. A browser test renders every component and size (scripts/__tests__/
-// type-scale.test.mjs), and the site audit compares each specimen with its caption.
+// Read from tokens.json, so a change in the library reaches the page. type-scale.test.mjs checks it in a browser.
 
 import tokenFile from '@vaneui/ui/tokens.json' with { type: 'json' };
 
@@ -65,11 +59,7 @@ const round = (n: number, places: number) => {
   return Math.round(n * f) / f || 0;
 };
 
-/**
- * The type scale of a token file: each component at xs to xl, with its size and line height in px
- * at desktop, tablet and phone, its weight and its letter spacing in em. Throws when the file has no
- * entry for a component, a size or a width the reference shows.
- */
+/** Sizes in px, letter spacing in em. Throws when the file lacks a component, a size or a width shown here. */
 export function typeScaleFrom(file: unknown): TypeStyle[] {
   const json = file as Json;
   const group = json?.typography;

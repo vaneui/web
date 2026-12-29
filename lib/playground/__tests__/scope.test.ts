@@ -1,6 +1,4 @@
-// The names a playground snippet can use without an import: VaneUI, every Lucide icon, and the names
-// of the icon set the playground had before, which saved and shared snippets hold. Run with:
-//   npx tsx --test lib/playground/__tests__/scope.test.ts
+// The names of the icon set from before still work, because saved and shared snippets hold them.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

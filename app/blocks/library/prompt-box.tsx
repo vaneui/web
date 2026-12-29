@@ -9,8 +9,7 @@ export function PromptBox(props: CardProps) {
   return (
     <Card as="form" onSubmit={(e) => e.preventDefault()} shadow {...props}>
       <Textarea autosize rows={1} noBorder noInsetRing transparent aria-label="Message" placeholder="Ask about revenue, customers or churn" />
-      {/* Send stays at the bottom end. The tools before it wrap upwards: in a narrow card the Enter hint
-          moves to a line of its own under the field, then the chip */}
+      {/* Send stays at the bottom end; the tools before it wrap upwards in a narrow card. */}
       <Row sm itemsEnd>
         <Row sm flex1 minW0 flexWrapReverse>
           <IconButton type="button" ghost secondary aria-label="Attach a file"><Paperclip size={16} /></IconButton>

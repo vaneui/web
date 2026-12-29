@@ -1,7 +1,6 @@
 'use client';
 
-// The pieces the color blocks share: a chip painted with a live token, the plain text of a "used
-// by" line with its names as code, and the rows of a token table with their copy buttons.
+// What the color blocks share: a chip, the "used by" line and the rows of a token table.
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { Code, Col, IconButton, Row, Text } from '@vaneui/ui';
@@ -18,11 +17,7 @@ interface TokenChipProps {
   chip: ChipStyle;
 }
 
-/**
- * One token's color as a chip, painted with its custom property, so it is the color the components
- * paint in the scheme around it. A fill falls back to the page color, which is what the surfaces
- * that read a token the scheme leaves out (the raised background in light) paint.
- */
+/** Painted with the live property. A fill the scheme leaves out falls back to the page color, as surfaces do. */
 export function TokenChip({ token, scheme, chip }: TokenChipProps) {
   const style = {
     '--ref-chip': chip.kind === 'fill' ? `var(${token}, var(--color-bg-primary))` : `var(${token})`,
@@ -76,11 +71,7 @@ interface TokenRowsProps {
   label: string;
 }
 
-/**
- * One row per token: its name with a copy button and what uses it, then its light and dark cell.
- * The copy button puts `var(--color-...)` on the clipboard and says so in a status line, and keeps
- * focus, like the code block's.
- */
+/** The copy button puts `var(--color-...)` on the clipboard, says so in a status line and keeps focus. */
 export function TokenRows({ entries, label }: TokenRowsProps) {
   const [status, setStatus] = useState('');
   const [copied, setCopied] = useState<string | null>(null);

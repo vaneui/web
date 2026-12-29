@@ -196,8 +196,7 @@ test('bodies lose the indentation common to their lines, as Markdoc renders them
     out.fences.map((f) => ({ id: f.id, kind: f.kind, body: f.body, line: f.line })),
     [
       { id: '0', kind: 'demo', body: '<Row>\n  <Button>One</Button>\n\n</Row>', line: 7 },
-      // The tab after the list item's indentation stays a full tab stop, as
-      // Markdoc keeps it (its content is "<Row>\n\t<Button>Two</Button>\n</Row>\n")
+      // The tab after the list item's indentation stays a full tab stop, as Markdoc keeps it.
       { id: '1', kind: 'hide', body: '<Row>\n    <Button>Two</Button>\n</Row>', line: 16 },
     ],
   );

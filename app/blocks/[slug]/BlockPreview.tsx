@@ -5,8 +5,7 @@ import { Button, Col, Row, Text } from '@vaneui/ui';
 import { useIsDark } from '../../utils/useIsDark';
 import { BLOCK_THEMES, BLOCK_WIDTHS, CARD_WIDTHS, blockPreviewHref, type BlockKind, type BlockTheme } from '../blocks';
 
-// The iframe of a page or section is never shorter than this, so a block that fills the viewport
-// (min-h-dvh) has room. A card's iframe is as tall as the card.
+// Room for a block that fills the viewport (min-h-dvh). A card's iframe is as tall as the card.
 const MIN_HEIGHT = 560;
 // A dialog sits over its page in the middle of the frame, which leaves room for a tall one
 const DIALOG_MIN_HEIGHT = 680;
@@ -21,11 +20,7 @@ const FRAME_BORDER = 2;
 type ThemeLabel = Record<BlockTheme, string>;
 const THEME_LABEL: ThemeLabel = { light: 'Light', dark: 'Dark' };
 
-/**
- * Turns the loading placeholders on or off for everything in the preview (the skeleton prop's
- * attributes). A dialog renders outside the block's root, at the end of the body, so for a dialog
- * the body takes them.
- */
+/** A dialog renders outside the block's root, so there the body takes the skeleton attributes. */
 function setLoading(doc: Document, loading: boolean, kind: BlockKind) {
   const root = kind === 'dialog' ? doc.body : doc.querySelector('[data-block-root]');
   if (!root) return;
@@ -35,13 +30,7 @@ function setLoading(doc: Document, loading: boolean, kind: BlockKind) {
   else root.removeAttribute('aria-busy');
 }
 
-/**
- * The block's preview page in an iframe, so its media queries see the chosen width. A page or a
- * section: the iframe keeps that width and is scaled down with a transform when the column is
- * narrower, on the site's dot grid. A card: the iframe fills the column, so the card sees a real
- * screen, and its page shows the card in a slot of the chosen width on a gray stage. The height
- * follows the content, read from the iframe's document (same origin).
- */
+/** An iframe, so the block's media queries see the chosen width. A card sees a full screen, in a slot of that width. */
 export function BlockPreview({ slug, name, kind, cardWidth }: { slug: string; name: string; kind: BlockKind; cardWidth?: number }) {
   const isCard = kind === 'card';
   const siteDark = useIsDark();
@@ -66,8 +55,7 @@ export function BlockPreview({ slug, name, kind, cardWidth }: { slug: string; na
   const frameRef = useRef<HTMLIFrameElement>(null);
   const src = blockPreviewHref(slug, theme);
 
-  // A new width or theme starts again from the minimum height, so the next measurement starts from
-  // the content and not from the old height (a block with min-h-dvh fills whatever it is given)
+  // Back to the minimum height: a block with min-h-dvh fills the old one and would never shrink.
   const layout = `${width} ${src}`;
   const [measuredLayout, setMeasuredLayout] = useState(layout);
   if (measuredLayout !== layout) {
@@ -95,8 +83,7 @@ export function BlockPreview({ slug, name, kind, cardWidth }: { slug: string; na
     if (isCard) doc.documentElement.style.setProperty('--block-slot', `${width}px`);
   }, [loading, width, isCard, kind]);
 
-  // Re-measured when the content resizes (fonts, a new width) and when the iframe itself does,
-  // which lets the height shrink again after a narrow, tall width
+  // The iframe is watched too, which lets the height shrink again after a narrow, tall width.
   useEffect(() => {
     const frame = frameRef.current;
     if (!frame) return;
@@ -108,8 +95,7 @@ export function BlockPreview({ slug, name, kind, cardWidth }: { slug: string; na
       if (!doc?.body || !win || !doc.URL.endsWith(src)) return;
       setLoading(doc, loadingRef.current, kind);
       if (isCard) doc.documentElement.style.setProperty('--block-slot', `${slotRef.current}px`);
-      // A card's stage is measured itself: the document's scroll height never drops below the
-      // iframe's, so it would keep a height the card has outgrown
+      // The document's scroll height never drops below the iframe's, so a card's stage is measured itself.
       const stage = isCard ? doc.querySelector('[data-block-root]')?.parentElement : null;
       const measure = () => {
         const content = Math.ceil(stage ? stage.getBoundingClientRect().height : doc.documentElement.scrollHeight);
@@ -175,9 +161,7 @@ export function BlockPreview({ slug, name, kind, cardWidth }: { slug: string; na
         {!isCard && <div aria-hidden="true" className="lp-dots lp-dots--soft"/>}
         {!isCard && <Text xs fontMono tertiary relative>{caption}</Text>}
         <div ref={stageRef} className="relative w-full">
-          {/* Without JavaScript nothing measures the column, so the frame below never gets its src:
-              the block shows in a frame as wide as the column instead, in the light theme the page
-              has without the theme script, and the empty box gives way to it */}
+          {/* Without JavaScript nothing sets the frame's src, so this one shows the block as wide as the column. */}
           {scale === null && (
             <noscript>
               <iframe src={blockPreviewHref(slug, 'light')} title={`${name} block preview, light theme`}

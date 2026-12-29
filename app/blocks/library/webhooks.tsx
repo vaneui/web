@@ -29,7 +29,7 @@ function Deliveries({ recent, paused }: { recent: string; paused: boolean }) {
   );
 }
 
-/** Webhook endpoints: the URL, which events it gets, a health badge and a bar per recent delivery, with actions in a menu */
+/** Webhook endpoints, each with a health badge, a bar per recent delivery and a menu of actions. */
 export function Webhooks(props: CardProps) {
   return (
     <Card lg {...props}>

@@ -1,7 +1,4 @@
-// The breakpoints of the visual token reference (`reference` fence breakpoints): a ruler from a
-// small phone (320px) to a wide desktop (1440px) with the three breakpoints marked, the ranges the
-// responsive props act in, and under it each breakpoint with its width, token and the props that
-// act below it.
+// A ruler from 320 to 1440px with the breakpoints, the ranges the responsive props act in, and a table.
 import React from 'react';
 import { Code, Col, Row, Text } from '@vaneui/ui';
 import { BREAKPOINTS, RULER } from '../../../lib/reference/tokens';

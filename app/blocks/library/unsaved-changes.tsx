@@ -3,10 +3,7 @@ import { Button, Col, List, ListItem, Modal, ModalBody, ModalFooter, ModalHeader
 
 const changes = ["Time zone: Lisbon (UTC+0), was Madrid", "Currency: euro, was US dollar", "About: two new sentences"];
 
-/**
- * Asks before leaving a form with unsaved changes. An alert dialog: no close button and no
- * closing on a click outside, so the choice is made with one of the two buttons (or Escape, which keeps editing).
- */
+/** An alert dialog: no close button and no closing on a click outside. Escape keeps editing. */
 export function UnsavedChangesDialog({ open, onKeep, onDiscard }: { open: boolean; onKeep: () => void; onDiscard: () => void }) {
   // The dialog opens on Keep editing, the choice that loses nothing
   const keepButton = useRef<HTMLButtonElement>(null);

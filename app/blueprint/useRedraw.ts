@@ -2,11 +2,7 @@
 
 import { useEffect, type RefObject } from 'react';
 
-/**
- * Calls `draw` once the page's fonts are ready, and again whenever the drawing or the component in it
- * changes its size (a wider screen, another padding at a breakpoint). The enlargement does not count:
- * a transform changes no size.
- */
+/** Again on every change of size. The enlargement is a transform, which changes no size. */
 export function useRedraw(figure: RefObject<HTMLElement | null>, draw: (figure: HTMLElement, subject: HTMLElement) => void) {
   useEffect(() => {
     const el = figure.current;

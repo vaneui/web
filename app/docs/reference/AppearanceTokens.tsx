@@ -1,12 +1,6 @@
 'use client';
 
-// The token tables of the eight appearances (`reference` fence color-appearances): a segmented
-// control picks one, and the choice lives in the URL (`?appearance=accent`), so Back, a reload and
-// a shared link keep it. The page is prerendered without a query, so the server and hydration show
-// primary. Which table shows follows the checked segment in CSS (reference.css), and a small script
-// in the server's HTML checks the URL's segment as the page loads, so a linked or restored choice
-// shows before React hydrates the block. Without a script all eight tables show, one after
-// another, and the control is hidden.
+// The choice lives in the URL. CSS shows the checked segment's table (reference.css), so it works before hydration.
 import React, { useSyncExternalStore } from 'react';
 import { Col, SegmentedControl, SegmentedControlItem, Text } from '@vaneui/ui';
 import { APPEARANCES, APPEARANCE_MEANINGS, appearanceTokens, type Appearance } from '../../../lib/reference/colorTokens';
@@ -30,10 +24,7 @@ const noSubscribe = () => () => {};
 const scriptedNow = () => true;
 const notScripted = () => false;
 
-/**
- * Checks the URL's segment while the page loads, before React hydrates: rendered in the server's
- * HTML and in hydration only, never on a client render, where React would not run it
- */
+/** In the server's HTML and in hydration only: React does not run a script it renders on the client. */
 const CHECK_FROM_URL = `(function(){try{var a=new URLSearchParams(location.search).get(${JSON.stringify(PARAM)});var p=document.currentScript&&document.currentScript.parentElement;if(!a||!p)return;p.querySelectorAll('input[type=radio]').forEach(function(r){if(r.value===a)r.checked=true;});}catch(e){}})();`;
 
 const appearanceIn = (search: string): Appearance => {

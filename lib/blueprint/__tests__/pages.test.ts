@@ -1,9 +1,4 @@
-// Which pages show a blueprint drawing: the data file (app/blueprint/pages.tsx) against the docs
-// pages and the audit's list (BLUEPRINTS in scripts/audit-site.mjs); and the landing's sections, where
-// the zoom drawing is one. What a drawing shows, its sizes and its labels, and what a page with one
-// downloads, is measured in a browser on the built site by scripts/audit-site.mjs.
-// Run with:
-//   npx tsx --test lib/blueprint/__tests__/pages.test.ts
+// app/blueprint/pages.tsx against the docs pages and the audit's list (BLUEPRINTS in scripts/audit-site.mjs).
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -98,8 +93,7 @@ test('the pages still give the sizes the audit holds their drawings to', async (
 test('the audit holds a drawing only to a size it marks and its page gives exactly', async () => {
   const { PAGE_SAYS } = await import('../../../scripts/audit-site.mjs');
   const { blueprintPages } = await import('../../../app/blueprint/pages');
-  // The audit reads a claim only from the drawing's label of that word: a word the drawing does not mark
-  // is checked nowhere (the Kbd page's height in 14px text is no whole number, so its drawing has no Height)
+  // The audit reads a claim from the drawing's label of that word, so a word it does not mark is checked nowhere.
   const unmarked = Object.entries(PAGE_SAYS).flatMap(([slug, claims]) => claims
     .filter(({ word }) => !blueprintPages[slug].marks.some((mark) => mark.word === word))
     .map(({ word }) => `${slug}: "${word}", which its drawing does not mark`));

@@ -21,10 +21,7 @@ const CHROMA_SHAPE: Record<Step, number> = {
 
 export type Scale = Record<Step, Oklch>;
 
-/**
- * The accessible scale: each step at its fixed lightness, with the brand's hue and a share of its
- * chroma, then mapped into sRGB. A muted brand gives a muted scale; a gray gives a gray scale.
- */
+/** The lightness of each step is fixed; hue and a share of the chroma come from the brand, so a gray gives grays. */
 export function buildScale(brand: Oklch): Scale {
   const out = {} as Scale;
   for (const step of STEPS) {
@@ -175,11 +172,7 @@ function roleLines(t: GeneratedTheme, value: (role: Role) => string): string[] {
   return lines;
 }
 
-/**
- * CSS for a VaneUI app, in the pattern the dark-mode docs give: light values on `:root` for pages
- * without `data-theme`, and `light-dark()` pairs on every `data-theme` element. It goes after the
- * VaneUI stylesheet so the pairs win in light regions inside a dark page too.
- */
+/** It goes after the VaneUI stylesheet, so the pairs win in light regions inside a dark page too. */
 export function vaneuiCss(t: GeneratedTheme, format: ColorFormat): string {
   const v = (s: Scheme) => (role: Role) => formatColor(t.roles[s][role], format);
   const pair = (role: Role) => `light-dark(${v('light')(role)}, ${v('dark')(role)})`;

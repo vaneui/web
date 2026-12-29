@@ -1,6 +1,4 @@
-// The demo registry is split per docs page: a page's wrappers are bundled into
-// one module of their own, and the registry only holds a lazy loader per page.
-// A single barrel of static imports shipped every demo to every docs page.
+// One module per docs page, loaded lazily: a single list of imports shipped every demo to every page.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
@@ -82,8 +80,7 @@ test('the registry holds one dynamic loader per page and no static wrapper impor
 });
 
 test('the page modules live in a private folder, so a slug like "icon" or "page" never becomes a route', () => {
-  // app/**/icon.tsx is the icon metadata route and app/**/page.tsx a page; the
-  // App Router skips folders whose name starts with an underscore.
+  // icon.tsx and page.tsx are routes to Next.js, but not in a folder whose name starts with an underscore.
   assert.ok(PAGES_DIR.startsWith('_'));
   assert.ok(!PAGES_DIR.includes('/'));
 });

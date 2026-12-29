@@ -1,19 +1,4 @@
-// Symbol-table loader for the docs build pipeline.
-//
-// Returns a record of four Sets — one per package — listing the *value*
-// exports a fence body may legally reference:
-//
-//   { '@vaneui/ui': Set<string>, '@vaneui/charts': Set<string>,
-//     'lucide-react': Set<string>, 'react': Set<string> }
-//
-// `@vaneui/ui`, `@vaneui/charts` and `lucide-react` are parsed from their bundled .d.ts files
-// using the TypeScript compiler API. Type-only re-exports are filtered out
-// (an `export type { Foo }` declaration, or an individual `type Foo` specifier
-// inside a non-type-only export). `export *` declarations are followed
-// recursively so deep barrels resolve correctly. `lucide-react` keeps its icons,
-// by every name they have, without its other exports (NOT_ICONS).
-//
-// `react` is a hardcoded list — React's .d.ts is huge and most of it is types.
+// The value exports of each package, read from its .d.ts files. React's are a list: its .d.ts is mostly types.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,10 +11,7 @@ const REPO_ROOT = path.resolve(__filename, '..', '..', '..');
 
 const MAX_RECURSION_DEPTH = 5;
 
-/**
- * Common React value exports we expect fences to reference. Anything missing
- * from this list will need to be added here rather than auto-discovered.
- */
+/** A value export of React that is missing here must be added by hand. */
 export const REACT_BUILTINS = new Set([
   // Hooks
   'useState',
@@ -64,21 +46,10 @@ export const REACT_BUILTINS = new Set([
   'startTransition',
 ]);
 
-/**
- * `lucide-react` exports a demo never means. With `icons` in the table, a demo that forgets to
- * declare its own `icons` would import every icon there is instead of failing the type check.
- * `Infinity` in a demo is the number (the icon is `InfinityIcon`). `Icon` is VaneUI's.
- */
+/** Without these a demo that forgets to declare `icons` would import every icon. `Icon` is VaneUI's. */
 const NOT_ICONS = ['Icon', 'icons', 'createLucideIcon', 'LucideProvider', 'useLucideContext', 'Infinity'];
 
-/**
- * Resolve a relative module specifier (e.g. `./components/ui/button`) against
- * the directory of an importing .d.ts file, returning the absolute path of
- * the target .d.ts file. Tries:
- *   1. `<spec>.d.ts`
- *   2. `<spec>/index.d.ts`
- * Returns null if neither exists.
- */
+/** `<spec>.d.ts`, then `<spec>/index.d.ts`; null when neither exists. */
 function resolveDtsModule(fromDir, specifier) {
   const base = path.resolve(fromDir, specifier);
   const candidates = [`${base}.d.ts`, path.join(base, 'index.d.ts')];
@@ -88,10 +59,7 @@ function resolveDtsModule(fromDir, specifier) {
   return null;
 }
 
-/**
- * Walk a single .d.ts file and union its value exports into `out`.
- * `visited` tracks files we've already processed (cycle / dup guard).
- */
+/** `visited` holds the files already read, against cycles. */
 function collectExportsFromDts(filePath, out, visited, depth) {
   if (depth > MAX_RECURSION_DEPTH) return;
   const resolved = path.resolve(filePath);
@@ -103,8 +71,6 @@ function collectExportsFromDts(filePath, out, visited, depth) {
   const fromDir = path.dirname(resolved);
 
   ts.forEachChild(sf, (node) => {
-    // export { Foo, type Bar } from "./mod"   |  export { Foo } from "./mod"
-    // export type { Foo } from "./mod"        |  export { Foo, Bar }
     if (ts.isExportDeclaration(node)) {
       // Whole declaration is `export type { ... }`  ->  skip everything.
       if (node.isTypeOnly) return;
@@ -158,15 +124,10 @@ function collectExportsFromDts(filePath, out, visited, depth) {
       return;
     }
 
-    // export interface Foo {} | export type Foo = ... — types only, skip.
-    // (No-op.)
+    // Interfaces and types are no values.
   });
 }
 
-/**
- * Resolve a package's primary .d.ts file via its package.json `types`/`typings`
- * field, falling back to `dist/index.d.ts` if neither field is present.
- */
 function resolvePackageTypes(packageName) {
   const pkgDir = path.resolve(REPO_ROOT, 'node_modules', packageName);
   const pkgJsonPath = path.join(pkgDir, 'package.json');

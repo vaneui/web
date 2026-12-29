@@ -1,10 +1,4 @@
-// A page with the stage 2 blocks of the visual token reference, built here from tokens.json and the
-// library's own components and stylesheet, for the audit's tests (reference-measure.test.mjs and
-// all-tokens-check.test.mjs). It shares only the hooks the reference fixes with the site:
-// data-reference on a block; data-token (a CSS name or a tokens.json path), data-scheme,
-// data-measure and data-value on a measured item; data-step, data-measure, data-values and a
-// data-step-caption on a size step drawn with the real component; data-token-row on a row of the
-// all-tokens list. `wrong` names the ways a page can go wrong, one test each. Not a test file.
+// Not a test file. It shares only the reference's hooks with the site. `wrong` names a way a page can go wrong.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { createElement } from 'react';

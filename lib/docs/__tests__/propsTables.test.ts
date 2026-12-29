@@ -1,7 +1,3 @@
-// Which props tables a docs page shows: the `propsTables` frontmatter key and the
-// `componentKey` default. Run with:
-//   npx tsx --test lib/docs/__tests__/propsTables.test.ts
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';

@@ -5,7 +5,7 @@ import { AuthFrame, AuthHead, BackToSignIn } from "./_auth";
 
 const LENGTH = 6;
 
-/** The two-step sign-in code: six boxes that move on as you type, take a pasted code, go back on Backspace, and a backup code link */
+/** Six boxes that move on as you type, take a pasted code and go back on Backspace. */
 export function TwoFactor() {
   const [digits, setDigits] = useState<string[]>(Array(LENGTH).fill(""));
   const boxes = useRef<(HTMLInputElement | null)[]>([]);

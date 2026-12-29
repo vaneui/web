@@ -1,9 +1,4 @@
-// The stage 2 blocks of the visual token reference as Markdown (lib/reference/markdown.ts), for the
-// `.md` route, llms-full.txt and search: each block prints a table of the values it draws, read here
-// from @vaneui/ui/tokens.json with a resolver of this file's own (px, ms, the shadow's layers, the
-// curve's points), and all-tokens prints one table per group with every token of the file. The
-// block names are the ones a `reference` fence accepts (lib/reference/blocks.mjs). Run with:
-//   npx tsx --test lib/reference/__tests__/markdown.test.ts
+// Each block prints the values it draws, checked against tokens.json with a resolver of this file's own.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

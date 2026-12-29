@@ -1,14 +1,6 @@
 import { Prism } from 'prism-react-renderer';
 
-/*
- * Two gaps in Prism's JSX/TSX grammars leave tags uncolored (gray component and prop names):
- * - an attribute value is read as part of a tag only up to three braces deep, so
- *   `<ThemeProvider themeDefaults={{ button: { main: { pill: true } } }}>` is not a tag;
- * - in TSX a tag must follow a character it can consume, so in `<Icon><Star /></Icon>` the
- *   `<Star />` right after `<Icon>` is not a tag.
- * Rebuild the tag patterns the way the grammars build them, with deeper nesting and, in TSX, a
- * lookbehind for the character before. Runs once, when CodeBlock is imported.
- */
+/* Prism reads tags only three braces deep, and none right after another in TSX. Rebuilt deeper, once, on import. */
 const DEPTH = 8;
 
 const SPACE = /(?:\s|\/\/.*(?!.)|\/\*(?:[^*]|\*(?!\/))\*\/)/.source;
@@ -36,9 +28,7 @@ function deepen(tag: Rule | undefined, pattern: RegExp) {
 
 const languages = Prism.languages as unknown as Record<string, Record<string, Rule> | undefined>;
 deepen(languages.jsx?.tag, RegExp(TAG));
-// TSX matches a tag only after a non-identifier character (so `useState<T>` stays a generic), as
-// Prism's own TSX grammar does. Its pattern consumes that character, which a tag that ends right
-// before has already taken; a lookbehind sees it instead, where the browser supports one.
+// A TSX tag must follow a character, which the tag before may have taken; a lookbehind sees it all the same.
 let afterToken = '';
 try {
   RegExp('(?<=a)');

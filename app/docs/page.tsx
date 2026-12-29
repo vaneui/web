@@ -5,11 +5,7 @@ import { docsSections } from './docsSections';
 import { JsonLd } from '../components/JsonLd';
 import { docsIndexGraph, SITE_URL } from '../../lib/seo/structuredData';
 
-// This page is a server component so it can own its metadata. The interactive
-// grid lives in the DocsIndex client component. Without a dedicated metadata
-// export the docs hub inherited the root layout's homepage title, description,
-// and canonical ('/') — telling crawlers this page was a duplicate of the
-// homepage.
+// A server component, so it has its own metadata; the root layout's called it a copy of the homepage.
 const title = 'Documentation: React Components for Tailwind CSS v4 | VaneUI';
 const description =
   'VaneUI documentation: installation, 40+ React components, layout, typography and theming guides for Tailwind CSS v4, each with live examples and a props table.';

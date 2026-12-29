@@ -5,12 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 /** Browsers cap history updates (Safari: 100 in 30 seconds), and a slider fires on every pixel */
 const WRITE_DELAY_MS = 300;
 
-/**
- * State a link can carry. The server renders `defaults`; after hydration the query string is read
- * once with `read`, and every change is written back with `write` through `replaceState`, so the
- * address bar always reopens what is on screen. Pass module-level `defaults`, `read` and `write`
- * so the effects run once.
- */
+/** Reads the query string once after hydration and writes each change back. Pass module-level functions. */
 export function useShareableState<T>(
   defaults: T,
   read: (params: URLSearchParams, defaults: T) => T,

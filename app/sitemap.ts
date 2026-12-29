@@ -12,9 +12,7 @@ function entry(url: string, lastModified: Date | undefined): MetadataRoute.Sitem
   return lastModified ? { url, lastModified } : { url };
 }
 
-// Auto-derived from docsSections so new pages appear in the sitemap without
-// manual edits. Each date is the last commit to the files behind the page, never
-// the build time. Google ignores changefreq and priority, so they are left out.
+// Each date is the last commit to the page's files, never the build. Google ignores changefreq and priority.
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     entry(BASE_URL, lastPathsDate(['app/page.tsx', 'app/landing'])),

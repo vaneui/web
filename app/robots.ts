@@ -1,8 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-// Allow all crawlers (including AI: GPTBot, Claude-User, PerplexityBot,
-// Google-Extended) by default. Point them at the auto-generated sitemap. No
-// `host`: it emits a non-standard Host line that Google ignores.
+// AI crawlers are welcome too. No `host`: it writes a line that is no standard and that Google ignores.
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [

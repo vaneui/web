@@ -15,12 +15,7 @@ const MOVE = 1500;
 const HOLD = 2600;
 const ease = (p: number) => (p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2);
 
-/**
- * The landing's drawing: a camera goes from the whole card into its corner, its padding, its text and
- * its buttons, and draws the sizes at each stop. It plays while it is on the screen; Pause or a stop's
- * button ends that. The camera moves the card and the squares of the paper without rendering; between
- * two moves nothing runs but one timer.
- */
+/** Plays while it is on the screen. The camera moves the card and the paper by script, with no React render. */
 export function ZoomDrawing() {
   const reduced = usePrefersReducedMotion();
   const [zoom, setZoom] = useState<Zoom | null>(null);

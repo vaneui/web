@@ -1,8 +1,6 @@
 'use client';
 
-// A token table of the visual token reference: the role tokens, the chart series or every other
-// color, one row per token with its chip and hex in light and dark (`reference` fences
-// color-roles, color-chart and color-other).
+// For the fences color-roles, color-chart and color-other: a chip and a hex in light and dark.
 import React from 'react';
 import { tokenGroup, type TokenGroup } from '../../../lib/reference/colorTokens';
 import { TokenRows } from './parts';

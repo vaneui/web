@@ -6,8 +6,7 @@ import vaneui from '@vaneui/eslint-plugin';
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTypeScript,
-  // VaneUI usage rules: a class where a prop exists, a repeated default, two props of one
-  // category, missing accessible names. `npm run lint` fails on any warning.
+  // `npm run lint` fails on any warning.
   vaneui.configs.recommended,
   globalIgnores([
     '.next/**',

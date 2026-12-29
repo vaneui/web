@@ -1,5 +1,4 @@
-// The stops of the landing's drawing: where the camera looks at each one, what is drawn there, and the
-// small map of the card. All sizes are read from the rendered card, as in the still drawings.
+// Where the camera looks at each stop, and what is drawn there. All sizes are read from the rendered card.
 import { boxOutline, isSquircle, plainRadius, squareFor, type Box, type Camera, type Corner } from '../../lib/blueprint/geometry';
 import { boxesIn, cornerOf, firstLine, inkTop, readMarks, type Mark, type Reading } from './marks';
 import { dimension, extensions, familyOf, labelSize, line, onPaper, penOf, roundCorner, zone, type Label, type Place, type Shape, type Sheet, type Squares } from './sheet';
@@ -16,7 +15,7 @@ export interface Zoom {
   height: number;
   /** One square of the paper in the card's own pixels, at every stop */
   square: number;
-  /** The card, its texts and its buttons as lines, in the card's own pixels; `wide` and `pad` are the map's, in px of the drawing */
+  /** The card as lines, in its own pixels; `wide` and `pad` are the map's, in px of the drawing. */
   map: { card: Box; d: string; viewBox: string; wide: number; pad: number };
 }
 
@@ -115,13 +114,11 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
   const cornerScale = whole(Math.min((width - 2 * edge) / (2 * r), (height - 44) / (letters - card.y), 16));
   // How close the camera comes to the text, and the room beside it for its line height
   const [textRoom, textScale] = narrow ? [4.8 * font, whole(3.4)] : [12 * font, whole(fit(190, 66, 7))];
-  // The buttons with the label of their height beside them, as close as they fit in a view that is 2.44
-  // times as high as they are; a phone shows one button. It starts right under the text, so they stand alone
+  // As close as they fit in a view 2.44 times as high as they are, starting right under the text.
   const [first, buttonsWide] = narrow ? [edit.x, edit.width] : [send.x, edit.x + edit.width - send.x];
   const buttonLabel = (narrow ? 12 : 22) + pen.reach + wideOf(sizes[4][0], narrow);
   const buttonScale = whole(Math.min((width - buttonLabel - (narrow ? 18 : 40)) / buttonsWide, height / (2.44 * send.height), 6.5));
-  // The room left of them puts them in the middle with that label. On a phone it is smaller than the gap to the
-  // other button, so no piece of that one shows: by 1px for the outside half of its outline, and 1px more
+  // On a phone less than the gap to the other button, so no piece of that one shows: 1px for its outline, 1px more.
   const spare = (width - buttonsWide * buttonScale - buttonLabel) / 2;
   const buttonRoom = narrow ? Math.min(spare, (edit.x - send.x - send.width) * buttonScale - 2) : spare + buttonLabel;
   const looks: Camera[] = [

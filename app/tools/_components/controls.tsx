@@ -1,7 +1,6 @@
 'use client';
 
-// Small controls shared by the free tools: a color field, a segmented switch, a copyable value
-// and a tabbed code panel.
+// Shared by the free tools.
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Check, LinkIcon } from 'lucide-react';
 import { Button, Col, Field, Input, Label, Row, Text } from '@vaneui/ui';
@@ -9,11 +8,7 @@ import { CodeBlock } from '../../components/CodeBlock';
 import { CopyButton } from '../../landing/frame';
 import { oklchToRgb, parseColor, toHex, type Oklch } from '../../../lib/color/color';
 
-/**
- * A color typed as any CSS color (hex, rgb(), hsl(), oklch()) or picked with the native picker.
- * The text the person types is kept while they type; it follows `value` when it changes elsewhere.
- * `onChange` also gets the alpha that was typed (1 when opaque); pass `alpha` back to show it.
- */
+/** The text stays as typed while the person types. `onChange` also gets the alpha; pass `alpha` back to show it. */
 export function ColorField({ label, value, alpha = 1, onChange, description, display }: {
   label: string;
   value: Oklch;
@@ -29,8 +24,7 @@ export function ColorField({ label, value, alpha = 1, onChange, description, dis
   const [focused, setFocused] = useState(false);
   const shown = show(value);
 
-  // Follow outside changes (a slider, a preset) unless the person is typing in this field.
-  // Adjusted during render, the pattern React recommends over an effect for derived state.
+  // Follows outside changes unless the person is typing. During render, as React recommends for derived state.
   const [synced, setSynced] = useState(shown);
   if (!focused && shown !== synced) {
     setSynced(shown);
@@ -87,10 +81,7 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
   );
 }
 
-/**
- * A label and a monospace value with a copy button; `dense` fits a narrow column. `mark` adds a dot
- * after the label, read out as its text, and the copy button keeps the plain label as its name.
- */
+/** `dense` fits a narrow column. `mark` adds a dot after the label, read out as its text. */
 export function CopyValue({ label, value, dense, mark }: { label: string; value: string; dense?: boolean; mark?: string }) {
   return (
     <Row justifyBetween borderB sm={dense} className="py-1.5 last:border-b-0">

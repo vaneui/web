@@ -1,9 +1,4 @@
-// The audit's checks of the landing's "Fig. 01" (scripts/audit-site.mjs): a live card on the paper of the drawings,
-// with lines that name its props (auditFigure), its switch (auditFigureModes), the page on paper, where all of its text
-// is read too, as on a page of each other kind (auditPrintedPage), forced colors (auditForcedFigure), the lines drawn
-// one after the other (auditFigureMotion), larger text, other screens and no JavaScript (auditFigureAlone), and the
-// same figure on the share image (shareImageIssues). A small page served here has the figure the right way and passes
-// them all; then it breaks one rule at a time. Needs Chromium (./chromium.mjs): skipped without one, except in CI.
+// A small page with the figure passes every check; then it breaks one rule at a time.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -13,7 +8,7 @@ import { launchChromium, skipWithoutChromium } from './chromium.mjs';
 /** A photo without a white or gray place in it, light and dark */
 const PHOTO = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 190">${Array.from({ length: 361 }, (_, i) => `<path fill="hsl(${30 + (i % 5) * 4} 45% ${30 + ((i * 7) % 5) * 9}%)" d="M${(i % 19) * 10} ${Math.floor(i / 19) * 10}h10v10h-10z"/>`).join('')}</svg>`)}`;
 
-/** Runs in the page: draws a line and a label for each part, one after the other, when the switch is on and the screen has room */
+/** Runs in the page: one after the other, when the switch is on and the screen has room. */
 function draw() {
   const [figure, card, code, control, marks] = ['.figure', '[data-anno=card]', '.panel', '[role=switch]', '.marks'].map((s) => document.querySelector(s));
   const place = () => {
@@ -107,8 +102,7 @@ const PAGE = `<!doctype html><html lang="en"><head><title>Fig. 01</title><meta n
 </main><script>(${draw})()</script></body></html>`;
 
 /**
- * What a page can get wrong at a wide screen in light: a few changes to the page above, and what the check must say.
- * The check may say more, for one mistake can be two: a card that is narrower is beside its squares too
+ * At a wide screen in light: a few changes to the page, and what the check must say, among other things.
  * @type {Record<string, { change: [string | RegExp, string][], says: RegExp, width?: number, dark?: boolean }>}
  */
 const WRONG = {

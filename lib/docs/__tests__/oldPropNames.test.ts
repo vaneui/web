@@ -1,7 +1,4 @@
-// The site teaches the new names of the props @vaneui/ui renamed: `as`, not `tag`; `laptopHide`,
-// not `desktopHide`. The old names keep working in the library, so nothing else fails when one
-// comes back. The names are read from the library's DeprecatedKeys (oldPropNames.ts). Run with:
-//   npx tsx --test lib/docs/__tests__/oldPropNames.test.ts
+// The library keeps the old names working, so nothing else fails when one comes back to the site.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

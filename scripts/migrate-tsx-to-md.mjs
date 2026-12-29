@@ -1,20 +1,5 @@
 #!/usr/bin/env node
-// One-shot migration script for Task 14 of the markdown-first docs refactor.
-//
-// Walks app/docs/data/**/*.tsx (the remaining `*Examples: DocsPagePart[]`
-// files), parses each via the TypeScript AST, and emits a draft `.md` sibling.
-// Authors then hand-edit the draft to fix any compilation issues before
-// deleting the original TSX.
-//
-// Idempotent: skips any target `.md` that already exists. We never overwrite
-// authored markdown.
-//
-// Usage:
-//   node scripts/migrate-tsx-to-md.mjs            # migrate every TSX
-//   node scripts/migrate-tsx-to-md.mjs <abs-tsx>  # migrate one file
-//
-// The pure transform `tsxToMarkdown(tsxSource, slug, name, description)` is
-// exported so the test suite can exercise it without filesystem I/O.
+// Drafts a .md page from each old .tsx one, and never overwrites a .md. `node scripts/migrate-tsx-to-md.mjs [file]`
 
 import ts from 'typescript';
 import fs from 'node:fs/promises';
@@ -26,9 +11,7 @@ const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(REPO_ROOT, 'app', 'docs', 'data');
 
-// ---------------------------------------------------------------------------
 // AST extraction
-// ---------------------------------------------------------------------------
 
 // Find `export const <Name>Examples[: DocsPagePart[]] = [...]`.
 function findExamplesArray(sourceFile) {
@@ -58,8 +41,7 @@ function stringLiteralValue(node) {
   return null;
 }
 
-// Strip the common leading whitespace across lines so extracted JSX doesn't
-// keep its deep indent inside a code fence. First line is left-trimmed.
+// The first line is trimmed too.
 function dedent(text) {
   if (!text) return '';
   const lines = text.split('\n');
@@ -94,8 +76,7 @@ function extractParts(arrayLit, sourceFile) {
       } else if (name === 'md') {
         part.md = stringLiteralValue(prop.initializer);
       } else if (name === 'component') {
-        // Unwrap `component: ( <JSX/> )` to just `<JSX/>` — the parens are
-        // syntactic sugar to let the JSX start on its own line.
+        // `component: ( <JSX/> )` gives `<JSX/>`.
         let init = prop.initializer;
         while (ts.isParenthesizedExpression(init)) init = init.expression;
         part.componentText = dedent(init.getText(sourceFile));
@@ -110,9 +91,7 @@ function extractParts(arrayLit, sourceFile) {
   return parts;
 }
 
-// ---------------------------------------------------------------------------
 // Markdown rendering
-// ---------------------------------------------------------------------------
 
 function renderFrontmatter(slug, name) {
   return [
@@ -187,9 +166,7 @@ export function tsxToMarkdown(tsxSource, slug, name, description) {
   return sections.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 }
 
-// ---------------------------------------------------------------------------
 // CLI runner
-// ---------------------------------------------------------------------------
 
 async function pathExists(p) {
   try {
@@ -210,8 +187,6 @@ async function loadDocsMetadata() {
     true,
     ts.ScriptKind.TS,
   );
-  // Walk every ObjectLiteralExpression that declares a `componentKey` literal
-  // and harvest the slug/name/description/componentKey fields.
   const entries = [];
   function visit(node) {
     if (ts.isObjectLiteralExpression(node)) {
@@ -238,8 +213,7 @@ const FILENAME_TO_COMPONENT_KEY = {
 };
 
 function lookupMeta(metaEntries, tsxAbsPath) {
-  // Match by URL slug derived from filename, then fallback to componentKey
-  // matching the basename. e.g. iconbutton.tsx -> componentKey 'iconButton'.
+  // By the slug from the file name, then by componentKey: iconbutton.tsx -> 'iconButton'.
   const baseName = path.basename(tsxAbsPath, '.tsx');
 
   // Hard-coded special cases first.
@@ -251,14 +225,12 @@ function lookupMeta(metaEntries, tsxAbsPath) {
 
   // Exact slug match (e.g. button, badge, grid2).
   let hit = metaEntries.find((e) => e.slug === baseName);
-  // Filenames are lowercased; metadata slug may be hyphenated (icon-button,
-  // page-title). Compare with hyphens stripped on both sides.
+  // File names have no hyphens, slugs may (icon-button, page-title).
   if (!hit) {
     const alt = baseName.replace(/-/g, '');
     hit = metaEntries.find((e) => e.slug.replace(/-/g, '') === alt);
   }
-  // Last resort: componentKey lowercased equals filename
-  // (e.g. iconbutton -> iconButton, navlink -> navLink, pagetitle -> pageTitle).
+  // Last, the componentKey in lower case: navlink -> navLink.
   if (!hit) {
     hit = metaEntries.find((e) => e.componentKey.toLowerCase() === baseName);
   }

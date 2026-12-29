@@ -20,11 +20,7 @@ function useCurrentHref() {
     .sort((a, b) => b.length - a.length)[0];
 }
 
-/**
- * A nav cell's link. NavLink marks the `active` cell `aria-current="page"`, which is true only on
- * the page the cell links to; on a page inside its section (a docs page under Documentation) the
- * cell is the current section, `aria-current="true"`, and "page" stays with the sidebar link.
- */
+/** "page" only on the page itself. Inside its section the cell is `true`, and "page" stays with the sidebar. */
 const NavCellLink = React.forwardRef<HTMLAnchorElement, React.ComponentPropsWithoutRef<typeof Link>>(
   function NavCellLink(props, ref) {
     const pathname = usePathname();
@@ -42,8 +38,7 @@ export function LandingHeader() {
   const pathname = usePathname();
   return (
     <Row as="header" sticky primary borderB noGap justifyCenter className="lp-chrome top-0 z-40">
-      {/* First Tab stop on every page: jumps past the header and, on docs, the sidebar. Parked above
-          the viewport until the keyboard focuses it. */}
+      {/* The first Tab stop on every page, parked above the viewport until the keyboard focuses it. */}
       <Button filled absolute href={`#${MAIN_CONTENT_ID}`}
               className="top-2 left-2 z-50 -translate-y-[200%] focus-visible:translate-y-0">
         Skip to content
@@ -76,8 +71,7 @@ export function LandingHeader() {
           <ThemeToggle/>
           {/* Below 1024px the nav links are hidden, so they move into a menu */}
           <Row as="nav" aria-label="Main" tabletShow>
-            {/* The current section is marked as in the wide nav: "page" on the page itself, "true"
-                on a page inside the section */}
+            {/* As in the wide nav: "page" on the page itself, "true" on a page inside the section. */}
             <Menu trigger={<IconButton ghost secondary aria-label="Open menu"><MenuIcon aria-hidden="true"/></IconButton>}>
               {NAV.map(item => (
                 <MenuItem key={item.label} as={Link} href={item.href}

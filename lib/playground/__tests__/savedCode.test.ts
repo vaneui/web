@@ -1,6 +1,3 @@
-// The playground's saved snippet: guarded storage access and the `?reset` parameter. Run with:
-//   npx tsx --test lib/playground/__tests__/savedCode.test.ts
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 

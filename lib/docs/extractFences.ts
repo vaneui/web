@@ -1,19 +1,8 @@
-// Runtime port of `scripts/lib/extract-fences.mjs`. Kept in lockstep with the
-// build-time version — both implementations MUST classify a given markdown
-// source identically. The build script runs at compile time to emit per-fence
-// wrapper TSX files; the runtime version runs in the browser inside
-// DocsMarkdown.tsx to pair every Markdoc-emitted fence with its build-time
-// wrapper key (so `<MdFence>` knows whether to render `<LivePreview>`).
-//
-// See `scripts/lib/extract-fences.mjs` for the rules — keep behavior aligned.
-// Both dedent each body with the same helper (lib/docs/fenceBody.mjs).
+// The browser's copy of scripts/lib/extract-fences.mjs: both must read a page alike, or demos pair wrongly.
 
 import { dedent } from './fenceBody.mjs';
 
-/**
- * `demo`: live, with its code under it. `preview`: live, without its code (a
- * picture on the page). `hide`: type-checked only. `inline`: a code sample.
- */
+/** `demo`: live, with its code. `preview`: live, without it. `hide`: type-checked only. `inline`: a code sample. */
 export type FenceKind = 'demo' | 'preview' | 'hide' | 'inline';
 
 export interface ExtractedFence {
@@ -94,9 +83,7 @@ export function extractFences(mdSource: string): ExtractedFences {
       continue;
     }
 
-    // Untagged tsx/jsx fence — illustrative source. Recorded so runtime
-    // renderers can pair Markdoc fence invocations with extractor entries by
-    // index, but build-examples.mjs filters these out (no wrapper emitted).
+    // Listed, so a fence takes its place among those with the same body; build-examples.mjs writes no wrapper for it.
     result.fences.push({
       id: null,
       kind: 'inline',

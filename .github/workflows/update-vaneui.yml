@@ -1,7 +1,6 @@
 name: Update VaneUI packages
 
-# Keeps the site on the newest @vaneui/ui and @vaneui/md releases of the major package.json is on;
-# the push redeploys it on Vercel. A new major is never installed here: the job says so in its log.
+# The push redeploys the site. A new major is never installed here.
 on:
   # Off the top of the hour: GitHub delays or drops scheduled runs at :00 under load.
   schedule:
@@ -48,8 +47,7 @@ jobs:
           before=$(versions)
           ui_major=$(major ui)
           md_major=$(major md)
-          # The newest release of the current major, not @latest: a new major can break the site, and the
-          # push below deploys. npm install with a range, not npm update, so package.json follows.
+          # A range, not @latest: a new major can break the site, and the push below deploys it.
           npm install "@vaneui/ui@^$ui_major" "@vaneui/md@^$md_major"
           after=$(versions)
           echo "Installed: $before -> $after"
@@ -78,8 +76,7 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         run: npm run build
 
-      # A release that passes the build can still break a page in the browser (a label that no
-      # longer fits a phone, a color that fails in dark): the update is not pushed then.
+      # A release that builds can still break a page in the browser, and then it is not pushed.
       - name: Audit Pages
         if: steps.diff.outputs.changed == 'true'
         run: npm run audit

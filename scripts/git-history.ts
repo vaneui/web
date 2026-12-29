@@ -1,6 +1,4 @@
-// Prebuild step: fetch the full git history when the clone is shallow (Vercel
-// clones shallow), so docs page dates come from real commits. Prints one line,
-// and only for a shallow clone; never fails the build.
+// Vercel clones shallow, and docs pages take their dates from the commits. Never fails the build.
 import { ensureFullHistory } from '../lib/docs/gitDate';
 
 const result = ensureFullHistory();

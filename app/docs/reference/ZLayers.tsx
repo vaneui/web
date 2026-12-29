@@ -1,6 +1,4 @@
-// The z-index tokens of the visual token reference (`reference` fence z-layers): the layers drawn
-// stacked, the highest on top, each with its token, value and what sits on it, over the page.
-// The block is its own stacking context, so its layers never rise over the page's header.
+// Its own stacking context, so its layers never rise over the page's header.
 import React from 'react';
 import { Code, Col, Row, Text } from '@vaneui/ui';
 import { Z_DESCRIPTION, Z_LAYERS } from '../../../lib/reference/tokens';

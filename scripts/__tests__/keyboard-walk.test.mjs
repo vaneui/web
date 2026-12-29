@@ -1,8 +1,4 @@
-// The keyboard walk of the interaction audit (scripts/interaction-audit.mjs) in a real Chromium, on
-// small pages served here, so it runs without a build of the site. Needs Playwright's Chromium
-// (`npx playwright install chromium`), or CHROMIUM_PATH pointing at another Chromium binary
-// (./chromium.mjs); the tests are skipped, with the reason, when no Chromium starts, except in CI,
-// where they fail.
+// In a real Chromium, on small pages served here, so it runs without a build of the site.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -28,8 +24,7 @@ ${body}
 const trap = (id) => `document.getElementById('${id}').addEventListener('keydown', (e) => { if (e.key === 'Tab') e.preventDefault(); });`;
 
 const PAGES = {
-  // what /docs/form-components/field shows (two filled date inputs side by side), and the input with
-  // the most segments: datetime-local with milliseconds
+  // Two filled date inputs, as on the Field page, and datetime-local with milliseconds, which has the most segments.
   '/dates': page(`
 <label>Start <input type="date" value="2026-11-20"></label>
 <label>End <input type="date" value="2026-11-10"></label>
@@ -64,8 +59,7 @@ after(async () => {
 
 const stuck = (issues) => issues.filter((issue) => /keyboard: Tab does not get past/.test(issue));
 
-// The five walks of the audit: forward at 1280px in light and dark, forward at 375px, and back with
-// Shift+Tab at 1280 and 375px
+// Forward at 1280px in light and dark and at 375px, then back with Shift+Tab at 1280 and 375px.
 const WALKS = ['1280px', '1280px dark', '1280px Shift+Tab', '375px', '375px Shift+Tab'];
 
 test('Tab through date, time, datetime-local, month and week inputs is not reported as caught', { timeout: 180_000 }, async (t) => {

@@ -1,9 +1,4 @@
-/**
- * Generates /public/llms.txt (compact index, per llmstxt.org) and /public/llms-full.txt
- * (every doc page inlined) from docsSectionsMeta, the page markdown and the installed @vaneui/ui.
- * llms.txt links each page's Markdown version (/docs/<category>/<slug>.md), and llms-full.txt
- * prints every page with the same renderer that serves those files (lib/docs/renderPageMarkdown).
- */
+/** Generates public/llms.txt (the index) and public/llms-full.txt (every page, by the renderer of the .md files). */
 
 import { readFileSync, writeFileSync } from 'fs';
 import { resolve, dirname } from 'path';
@@ -25,9 +20,7 @@ const ROOT = resolve(__dirname, '..');
 const OUTPUT_INDEX = resolve(ROOT, 'public/llms.txt');
 const OUTPUT_FULL = resolve(ROOT, 'public/llms-full.txt');
 const BASE_URL = SITE_URL;
-// Pages llms.txt lists under `## Optional`, which agents may skip when context is short. They stay
-// out of llms-full.txt too: the release notes were a tenth of the file, and agents that write code
-// need the current API, which the other pages describe. Their Markdown URLs remain in both files.
+// Listed under `## Optional` and left out of llms-full.txt: release notes were a tenth of the file.
 const OPTIONAL_PAGES = new Set(['reference/changelog']);
 const isOptional = (section: DocSectionMeta, page: DocPageMeta) => OPTIONAL_PAGES.has(`${section.slug}/${page.slug}`);
 
@@ -131,8 +124,7 @@ function generateCompact(): string {
   return lines.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 }
 
-// Pages print one after another, each under its own `# <page name>`; the props print as one
-// line per category to keep the file small (the .md files carry the full props tables).
+// One line per category of props, to keep the file small; the .md files have the full tables.
 function generateFull(): string {
   const parts = [FULL_INTRO.trimEnd()];
   for (const section of docsSectionsMeta) {

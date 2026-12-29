@@ -14,7 +14,7 @@ const rules = [
 
 const strength = ["Too weak", "Weak", "Fair", "Good", "Strong"];
 
-/** Set a new password: a strength meter and four rules that tick as you type, and a confirm field that checks the match */
+/** A strength meter, four rules that tick as you type, and a confirm field that checks the match. */
 export function ResetPassword() {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");

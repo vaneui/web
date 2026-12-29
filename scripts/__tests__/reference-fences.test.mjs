@@ -1,6 +1,4 @@
-// What the site audit reads from a docs page's Markdown for the visual token reference: the block
-// names of its `reference` fences (scripts/audit-site.mjs), which the layout pass then requires the
-// page to show. No browser.
+// The block names of a page's `reference` fences, which the layout pass then requires the page to show.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { REFERENCE_BLOCKS, REFERENCE_TOKENS, pageReferenceFences, referenceFences, referenceGroups, tokenColor } from '../audit-site.mjs';
@@ -19,8 +17,7 @@ test('a docs path finds its page\'s fences; any other path has none', () => {
 });
 
 test('the audit reads tokens.json itself: aliases followed, a token the light scheme leaves out is null, and every color is in one group', () => {
-  // The library's light scheme names the raised background as the page's own (an alias of
-  // light bg-primary, which is itself an alias of a neutral step); a file that leaves it out has none
+  // In light the raised background is an alias of the page's own; a file that leaves it out has none.
   assert.equal(tokenColor('light', '--color-bg-raised')?.hex, tokenColor('light', '--color-bg-primary')?.hex);
   assert.match(tokenColor('dark', '--color-bg-primary')?.hex ?? '', /^#[0-9a-f]{6}$/);
   const withoutRaised = structuredClone(REFERENCE_TOKENS);

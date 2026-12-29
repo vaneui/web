@@ -1,6 +1,3 @@
-// The rows behind the docs props tables: which theme node a table documents. Run with:
-//   npx tsx --test lib/docs/__tests__/propTableRows.test.ts
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -77,8 +74,7 @@ test('layout and utility categories are marked common, the others are not', () =
 });
 
 test('a description names no default of its own: the table marks the node\'s defaults', () => {
-  // The library describes `md` as "Medium size (default)" and `rounded` as "Medium rounded corners
-  // (default)", next to the tick on `sm` for Button and on `pill` for Avatar
+  // The library calls `md` and `rounded` the default, next to the tick on `sm` for Button and `pill` for Avatar.
   const row = (node: string, prop: string) => getPropTableRows(node).find((r) => r.prop === prop);
   assert.equal(row('button', 'sm')?.isDefault, true);
   assert.equal(row('button', 'md')?.isDefault, false);

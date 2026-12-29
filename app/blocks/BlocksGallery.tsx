@@ -23,9 +23,7 @@ function usesLine(components: string[]) {
 
 const kindLabel = (kind: BlockKind) => BLOCK_KINDS.find(k => k.kind === kind)!.label;
 
-// The filter lives in the URL (`?category=charts`), so Back from a block, a reload and a shared link
-// keep it. The page is prerendered without a query, so the server and hydration show All; a page
-// opened by client navigation (Back) reads the URL in its first render.
+// In the URL, so Back, a reload and a shared link keep the filter. The prerendered page has no query and shows All.
 const FILTER_EVENT = 'blocks-gallery-filter';
 const subscribeToSearch = (onChange: () => void) => {
   window.addEventListener('popstate', onChange);

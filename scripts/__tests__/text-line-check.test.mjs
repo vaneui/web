@@ -1,12 +1,4 @@
-// The text line check of the layout audit (scripts/audit-site.mjs) in a real Chromium, on small pages
-// written here, so it runs without a build of the site: two texts side by side that read as one line
-// share a baseline. The count in a tab or a filter chip of the block gallery sat 1.2px above its label,
-// because a row that centers its children gives two texts of another size or font one middle, not one
-// line. How far apart two baselines are is measured here with an empty inline-block next to each text
-// (its bottom edge is the baseline), which shares no code with the check. The two ends of one row are on
-// one line at any distance: a time at the end of a sentence was 2px above it, and whether the check saw
-// that depended on how wide the browser drew the sentence. What a finding says is in
-// text-line-issues.test.mjs. Needs Chromium (./chromium.mjs): skipped without one, except in CI.
+// Baselines are measured here with an empty inline-block, which shares no code with the check.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { lineIssues, readLines } from '../audit-site.mjs';
@@ -123,7 +115,7 @@ test('a text in a painted box is not on the line, a box that paints nothing chan
   }
 });
 
-/** A name, what is painted between, and a time, a gap of 8px between each two: the texts are far more than 16px apart */
+/** With gaps of 8px, so the two texts are far more than 16px apart. */
 const NAME_BOX_TIME = (between, { row = '', time = '' } = {}) => `<div class="row" style="gap: 8px; ${row}"><span id="b">Fieldnote</span>${between}<span id="a" class="small" style="${time}">9:41 AM</span></div>`;
 const BADGE = '<span style="background: gold; font-size: 12px; padding: 0 10px">App</span>';
 const KBD = '<kbd style="border: 1px solid gray; font-size: 12px; padding: 0 10px">Ctrl</kbd>';

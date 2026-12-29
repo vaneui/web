@@ -1,7 +1,4 @@
-// Hand-rolled YAML frontmatter parser. Flat string-only — no nested keys, no
-// arrays. If the source starts with `---\n`, lines up to the next `---\n` are
-// parsed as `key: value` pairs (whitespace-trimmed values, surrounding single
-// or double quotes stripped). Otherwise returns the original source as `body`.
+// Flat strings only, no nested keys or arrays. Without a leading `---` the whole source is the `body`.
 
 export interface ParsedFrontmatter {
   frontmatter: Record<string, string>;

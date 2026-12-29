@@ -18,8 +18,7 @@ type CopyStatus = 'idle' | 'copying' | 'copied' | 'error';
 
 const WEB_REPO = 'https://github.com/vaneui/web/blob/main';
 
-// Chat apps that open with a prompt prefilled from the `q` query parameter.
-// ChatGPT's `hints=search` turns on web search, so it fetches the page.
+// The prompt is in `q`. `hints=search` turns on web search, so ChatGPT fetches the page.
 const CHAT_APPS = [
   { name: 'ChatGPT', url: 'https://chatgpt.com/?hints=search&q=' },
   { name: 'Claude', url: 'https://claude.ai/new?q=' },
@@ -143,8 +142,7 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
           <ExternalLink className="size-3 opacity-60" aria-hidden="true" />
         </Button>
 
-        {/* The visible text is the name, so it reads "Copied!" while the text says so; the status
-            line tells a screen reader that the copy happened */}
+        {/* The visible text is the name, so it reads "Copied!" too; the status line announces the copy. */}
         <Button
           xs
           secondary

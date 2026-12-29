@@ -1,13 +1,4 @@
-// Docs page discovery and include handling for the examples build.
-//
-// Pages are the .md files under app/docs/data. Files and directories whose
-// name starts with `_` (e.g. `_partials/`) are partials: shared snippets pages
-// pull in with `{% include "../_partials/x.md" %}`, never pages themselves.
-// A partial's fences are extracted as part of every page that includes it.
-//
-// Includes are expanded by lib/docs/includes.mjs, the same helper the page
-// route, the raw .md route, search and llms.txt use, so the wrappers built here
-// pair with the fences DocsMarkdown sees.
+// Finds the docs pages and expands their includes with the helper the site uses, so wrappers and fences pair.
 
 import fs from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
@@ -25,9 +16,7 @@ import { extractFences, quotedFences } from './extract-fences.mjs';
 export { isPartialName };
 
 /**
- * Recursively collect the .md files under `dir` (absolute paths), each marked
- * as a partial when its name or a parent directory's name starts with `_`.
- *
+ * A file is a partial when its name or a folder above it starts with `_`.
  * @param {string} dir
  * @param {boolean} [inPartial]
  * @returns {Promise<Array<{ file: string, partial: boolean }>>}
@@ -75,11 +64,9 @@ export async function findPartialFiles(dir) {
 }
 
 /**
- * The partials no page includes, directly or through another partial. Their
- * demos and previews never reach a wrapper, so they are never type-checked.
- *
- * @param {string[]} partials  absolute paths, from findPartialFiles
- * @param {Iterable<string>} included  absolute paths of every file the pages include
+ * The demos of a partial that no page includes are never type-checked.
+ * @param {string[]} partials absolute paths, from findPartialFiles
+ * @param {Iterable<string>} included absolute paths of every file the pages include
  * @returns {string[]}
  */
 export function unreferencedPartials(partials, included) {
@@ -88,14 +75,11 @@ export function unreferencedPartials(partials, included) {
 }
 
 /**
- * Expand include tags in a page's source. Throws an IncludeError naming the
- * file and line for a missing, cyclic or out-of-root include.
- *
- * @param {string} source  the page's raw markdown
- * @param {string} filePath  absolute path the source was read from
- * @param {string} dataDir  include root (app/docs/data)
- * @returns {{ source: string, includes: string[] }} expanded text (LF line
- *   endings) and the absolute paths of the included files, each once
+ * Throws an IncludeError naming the file and line for a missing, cyclic or out-of-root include.
+ * @param {string} source the page's raw markdown
+ * @param {string} filePath absolute path the source was read from
+ * @param {string} dataDir include root (app/docs/data)
+ * @returns {{ source: string, includes: string[] }} the text with LF line endings, and the absolute paths of the included files
  */
 export function expandPage(source, filePath, dataDir) {
   /** @type {Set<string>} */
@@ -126,11 +110,8 @@ function readSource(file) {
 }
 
 /**
- * Throw when an included file has a `tsx setup` fence. The setup of a page
- * comes from its expanded text, so a partial's setup would become the setup of
- * every page that includes it, or be dropped when the page has its own.
- *
- * @param {string[]} files  absolute paths of the included files
+ * The setup applies to the whole expanded page, so a partial's would reach every page that includes it.
+ * @param {string[]} files absolute paths of the included files
  */
 export function rejectPartialSetup(files) {
   for (const file of files) {
@@ -148,18 +129,14 @@ export function rejectPartialSetup(files) {
  * @typedef {object} FenceOrigin
  * @property {string} path  absolute path of the file that holds the fence
  * @property {number} line  1-based line of the fence's opening in that file
- * @property {number} [includedAt]  for a fence from an included file, the line
- *   of the page's include tag it came through
+ * @property {number} [includedAt]  for a fence of an included file, the line of the page's include tag
  */
 
 /**
- * The include tags written in a file (not in the files it includes): each
- * tag's line, the file it includes and the number of lines it expands to.
- * Expanding the tag line on its own gives both.
- *
- * @param {string[]} lines  the file's lines, LF line endings
- * @param {string} filePath  absolute path of the file
- * @param {string} dataDir  include root (app/docs/data)
+ * Each tag's line, the file it includes and how many lines it expands to, which expanding that line alone gives.
+ * @param {string[]} lines the file's lines, LF line endings
+ * @param {string} filePath absolute path of the file
+ * @param {string} dataDir include root (app/docs/data)
  * @returns {Array<{ tagLine: number, file: string, length: number }>}
  */
 function includeTags(lines, filePath, dataDir) {
@@ -172,11 +149,8 @@ function includeTags(lines, filePath, dataDir) {
 }
 
 /**
- * The blocks of expanded lines the include tags in a page produce, in order:
- * the tag's page line, the file it includes and the expanded lines it fills
- * (`start` to `end`, end exclusive).
- *
- * @param {string[]} lines  the page's lines, LF line endings
+ * The tag's page line, the file it includes and the expanded lines it fills (`end` is exclusive).
+ * @param {string[]} lines the page's lines, LF line endings
  * @param {string} pagePath
  * @param {string} dataDir
  */
@@ -202,11 +176,7 @@ function pageLineOf(blocks, line) {
 }
 
 /**
- * What fences are matched by: kind and body, the body normalized as
- * DocsMarkdown pairs fences (`fenceKey`: line endings, leading tabs, common
- * indentation and trailing whitespace), so a fence under an indented include
- * (inside a list item, say) matches the partial it came from.
- *
+ * The body is normalized as DocsMarkdown pairs fences, so one under an indented include matches its partial.
  * @param {{ kind: string, body: string }} fence
  */
 function matchKey(fence) {
@@ -214,22 +184,10 @@ function matchKey(fence) {
 }
 
 /**
- * Where each fence of an expanded page was written, so a wrapper's
- * `@vane-source` header (and so check-examples diagnostics) point at the page
- * or partial that holds it rather than at a line of the expanded text.
- *
- * A fence outside every include maps back to its own page line. A fence inside
- * the text an include tag produced matches the fences that tag brings in (the
- * included file's own and, through its include tags, those of the files it
- * includes), in document order, by kind and body: the Nth identical fence gets
- * the Nth match, so duplicates and a partial included twice each find their
- * own fence. When nothing matches, the fence points at the include tag in the
- * page.
- *
- * @param {{ path: string, source: string }} page  the page file and its raw text
- * @param {Array<{ kind: string, body: string, line: number }>} fences  fences of
- *   the expanded page (from extractFences), in document order
- * @param {string} dataDir  include root (app/docs/data)
+ * For the `@vane-source` header: the Nth identical fence gets the Nth match, else its include tag.
+ * @param {{ path: string, source: string }} page the page file and its raw text
+ * @param {Array<{ kind: string, body: string, line: number }>} fences fences of the expanded page, in document order
+ * @param {string} dataDir include root (app/docs/data)
  * @returns {FenceOrigin[]}
  */
 export function locateFences(page, fences, dataDir) {
@@ -239,11 +197,9 @@ export function locateFences(page, fences, dataDir) {
   /** @type {Map<string, Array<{ path: string, line: number, key: string }>>} */
   const brought = new Map();
   /**
-   * The fences `file` brings into a page, in document order: its own, and in
-   * place of each of its include tags the fences of the file that tag includes.
-   *
+   * In document order: its own, and in place of each include tag the fences of the file it includes.
    * @param {string} file
-   * @param {string[]} stack  files being expanded, so a cycle stops
+   * @param {string[]} stack files being expanded, so a cycle stops
    * @returns {Array<{ path: string, line: number, key: string }>}
    */
   const fencesBrought = (file, stack) => {
@@ -274,15 +230,10 @@ export function locateFences(page, fences, dataDir) {
 }
 
 /**
- * Throw when the expanded page has a tsx/jsx demo, preview, hide or setup fence
- * inside a blockquote. Fence extraction skips blockquotes, so such a fence would
- * get no wrapper, type check or live preview, and nothing would say so. The
- * message names the page line: the fence's own, or the include tag that brings
- * it in.
- *
- * @param {{ path: string, source: string }} page  the page file and its raw text
- * @param {string} expanded  the page's text with includes expanded (expandPage)
- * @param {string} dataDir  include root (app/docs/data)
+ * Extraction skips blockquotes, so such a fence would get no wrapper, type check or live preview.
+ * @param {{ path: string, source: string }} page the page file and its raw text
+ * @param {string} expanded the page's text with includes expanded (expandPage)
+ * @param {string} dataDir include root (app/docs/data)
  */
 export function rejectQuotedFences(page, expanded, dataDir) {
   const [fence] = quotedFences(expanded);
@@ -308,9 +259,7 @@ export function rejectQuotedFences(page, expanded, dataDir) {
 }
 
 /**
- * A fence origin for messages: `app/docs/data/_partials/x.md:7 (included at
- * app/docs/data/basic/button.md:12)`.
- *
+ * As `app/docs/data/_partials/x.md:7 (included at app/docs/data/basic/button.md:12)`.
  * @param {FenceOrigin} origin
  * @param {string} pagePath
  */
@@ -320,12 +269,7 @@ export function describeOrigin(origin, pagePath) {
 }
 
 /**
- * Track wrapper keys (`${slug}-${id}`) across every page. Two fences with the
- * same key would write the same wrapper twice (a partial with an explicit
- * `id="..."` included twice, or sharing an id with its page, or a demo and a
- * preview given the same id), so the returned function throws naming the key
- * and both fences, by kind (`demo` when the caller gives none).
- *
+ * Two fences with one key would write the same wrapper twice, so the returned function throws and names both.
  * @returns {(key: string, location: string, kind?: string) => void}
  */
 export function wrapperKeyChecker() {

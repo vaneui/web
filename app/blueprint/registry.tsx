@@ -1,8 +1,6 @@
 'use client';
 
-// Loads the drawing of a docs page, on that page only. A drawing brings its component along, so one
-// static import here would put it into the script of every docs page. `next/dynamic` renders it on the
-// server and asks for its script early, as for the live demos.
+// `next/dynamic` per page: one static import here would put that drawing into every docs page.
 import React from 'react';
 import dynamic from 'next/dynamic';
 import type { BlueprintPage, DrawnPage } from './pages';

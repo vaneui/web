@@ -26,3 +26,5 @@ reached readers because no check looked there. A line that does not apply is ski
 - **Generated files.** `llms.txt`, `llms-full.txt` and the examples are rebuilt from their sources,
   never edited by hand.
 - **Outside hosts.** A new script, image or font host is in `lib/security/headers.mjs`.
+- **Comments.** One line of 120 characters at most, saying why, and only where the code cannot
+  (`npm run check:comments`). No history and no retelling of the code or the test name.

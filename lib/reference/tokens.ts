@@ -1,10 +1,4 @@
-// The data behind stage 2 of the visual token reference: spacing, corners, control heights,
-// shadows, motion, z-index and breakpoints, read from @vaneui/ui/tokens.json (lengths in px, a rem
-// at 16px; durations in ms; aliases followed), the size steps of the components (which the file
-// does not hold), and the all-tokens list: every token of the file in one row, by the CSS name the
-// stylesheet declares or else its path. No React: the page's blocks (app/docs/reference/), the `.md`
-// route and search (lib/reference/markdown.ts) all read it here. A token the library adds shows up
-// in the all-tokens list by itself; the tests fail when a group the blocks draw gains one they miss.
+// No React: the page's blocks, the `.md` route and search all read it. Lengths in px, a rem at 16px.
 
 import tokenFile from '@vaneui/ui/tokens.json' with { type: 'json' };
 
@@ -273,13 +267,7 @@ const steps = (values: Steps): Record<Size, Record<Width, number>> => Object.fro
 ) as Record<Size, Record<Width, number>>;
 const same = (xs: number, sm: number, md: number, lg: number, xl: number): Steps => ({ xs: [xs, xs, xs], sm: [sm, sm, sm], md: [md, md, md], lg: [lg, lg, lg], xl: [xl, xl, xl] });
 
-/**
- * The gap and padding of the components at each size and screen width, in px: what the Design
- * Tokens page's "Steps by size" and "Padding on smaller screens" tables gave. tokens.json does not
- * hold them, so they are written here; a browser test (scripts/__tests__/size-steps.test.mjs) and
- * the site audit hold each against the rendered component. `draw` is the component the block
- * draws, and `measure` the CSS property it measures.
- */
+/** tokens.json does not hold them, so they are written here; size-steps.test.mjs and the audit check each one. */
 export const SIZE_STEPS: ReadonlyArray<{
   what: string;
   components: string[];
@@ -376,10 +364,7 @@ export interface TokenRow {
   description: string | null;
   /** Its own descriptions only, which the row prints */
   own: string | null;
-  /**
-   * Where it has no description of its own and its group's says nothing of it: what uses it, in
-   * plain words with names as Markdown inline code (motion, breakpoints, shadows, z-index)
-   */
+  /** What uses the token, where neither its own description nor its group's says so. */
   note: string | null;
   /** The nearest group's description where it has none of its own, and that group's path ('' for the file) */
   inherited: { from: string; text: string } | null;
@@ -409,11 +394,7 @@ function leavesOf(file: Json): Leaf[] {
   return out;
 }
 
-/**
- * The CSS name of a token: the one tokens.json names, else the stylesheet's name of a step of the
- * ramp (`--color-neutral-475`: @vaneui/ui 1.18 declares every step, the tuned ones too), a scheme
- * color or shadow, a transition or a breakpoint
- */
+/** From tokens.json, else as the stylesheet names it (`--color-neutral-475`). */
 export function cssNameOf(path: string, node: Json | undefined = nodeAt(path)): string | null {
   const named = node?.$extensions?.['com.vaneui']?.css;
   if (typeof named === 'string') return named;
@@ -492,10 +473,7 @@ function noteOf(name: string): string | null {
 /** A note as the page shows it: its inline code marks dropped */
 export const plainText = (text: string) => text.replace(/`([^`]+)`/g, '$1');
 
-/**
- * Every token of a file in one row each, in the file's order: a scheme color or shadow is one row
- * for its light and its dark token. A row is named by its CSS name, else by its tokens.json path.
- */
+/** In the file's order. A scheme color or shadow is one row for its light and its dark token. */
 export function allTokenRows(file: unknown = FILE): TokenRow[] {
   const json = file as Json;
   const rows = new Map<string, { leaves: Leaf[]; values: RowValue[]; kind: SampleKind }>();
@@ -535,7 +513,7 @@ export function allTokenGroups(file: unknown = FILE): Array<{ id: TokenGroupId; 
   return ALL_TOKEN_GROUPS.map((group) => ({ ...group, rows: rows.filter((row) => row.group === group.id) })).filter((group) => group.rows.length);
 }
 
-/** The descriptions the rows of a group take from the group they sit in, once each, the file's own and a scheme's left out */
+/** The descriptions of the groups the rows sit in, once each, without the file's own and a scheme's. */
 export function groupLeads(rows: readonly TokenRow[]): Array<{ from: string; text: string }> {
   const leads = new Map<string, string>();
   for (const row of rows) {

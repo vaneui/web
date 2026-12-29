@@ -43,7 +43,7 @@ weeks before the end, when there was little left to save.
 Fieldnote's churn alerts watch all three. You can read [how the alerts decide](/docs/alerts) in the docs.
 `;
 
-/** A blog post page body: breadcrumb, topic, title, standfirst, author with share buttons, cover, and the post in Markdown */
+/** A blog post page: title, author with share buttons, cover, and the post in Markdown. */
 export function Article() {
   return (
     <Section lg>

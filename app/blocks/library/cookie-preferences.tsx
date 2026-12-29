@@ -8,10 +8,7 @@ const kinds = [
   { id: "marketing", label: "Marketing", text: "Measures our ads on other sites. Off unless you turn it on.", count: 5 },
 ];
 
-/**
- * The cookie choices: a switch, a note and a count per kind, with the necessary ones always on.
- * `onClose` dismisses the dialog; `onDone` runs when Accept all or Save my choices answers it.
- */
+/** `onClose` dismisses the dialog; `onDone` runs when Accept all or Save my choices answers it. */
 export function CookiePreferencesDialog({ open, onClose, onDone }: { open: boolean; onClose: () => void; onDone: () => void }) {
   const [allowed, setAllowed] = useState<string[]>(["necessary", "preferences"]);
   const toggle = (id: string) => setAllowed((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id]));

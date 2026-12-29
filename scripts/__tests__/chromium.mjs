@@ -1,12 +1,4 @@
-// Chromium for the browser tests in this folder (keyboard-walk.test.mjs, sidebar-check.test.mjs,
-// code-check.test.mjs):
-// Playwright's Chromium (`npx playwright install chromium`), or CHROMIUM_PATH pointing at another
-// Chromium binary. Not a test file itself: `npm test` runs `*.test.mjs` only.
-//
-// Without a Chromium a browser test is skipped with the reason on a local run, and fails in CI (the
-// CI variable set, as GitHub Actions sets it): a skip there means the test never ran, which is how
-// the keyboard walk's tests went unrun while the workflows installed Chromium after `npm test`
-// (browser-tests-ci.test.mjs checks both).
+// Not a test file. Without a Chromium a browser test is skipped with its reason, and in CI it fails.
 import { chromium } from 'playwright';
 import { browserWith } from '../interaction-audit.mjs';
 
@@ -16,11 +8,9 @@ export function inCI(env = process.env) {
 }
 
 /**
- * Starts Chromium with the letters of a web font drawn one way on every machine (browserWith in
- * interaction-audit.mjs); never throws.
+ * Letters are drawn one way on every machine (browserWith in interaction-audit.mjs). Never throws.
  * @param {'exact' | 'rounded'} [letters]
- * @returns {Promise<{ browser?: import('playwright').Browser, unavailable: string }>} the browser,
- *   or the reason it did not start
+ * @returns {Promise<{ browser?: import('playwright').Browser, unavailable: string }>} the browser, or the reason it did not start
  */
 export async function launchChromium(letters = 'exact') {
   try {
@@ -31,8 +21,7 @@ export async function launchChromium(letters = 'exact') {
 }
 
 /**
- * The browser on a machine `rate` times as slow: all that a page opened with it does takes that much longer. A
- * check that passes a right page here waits on the page, and not on the clock.
+ * `rate` times as slow, so a check that passes here waits on the page and not on the clock.
  * @param {import('playwright').Browser} browser
  * @param {number} rate
  */
@@ -54,8 +43,7 @@ export function slowed(browser, rate) {
 }
 
 /**
- * The first line of a browser test: true when there is no Chromium and the test was skipped (it
- * must return then). In CI it throws instead, so the test fails.
+ * The first line of a browser test, which must return when this is true. In CI it throws instead.
  * @param {import('node:test').TestContext} t
  * @param {string} unavailable the reason from launchChromium, '' when Chromium started
  */

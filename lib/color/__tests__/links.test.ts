@@ -1,6 +1,3 @@
-// Unit tests for colors in the tools' share links. Run with:
-//   npx tsx --test lib/color/__tests__/links.test.ts
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 

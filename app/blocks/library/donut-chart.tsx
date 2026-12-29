@@ -9,7 +9,7 @@ const regions = [
 ];
 const total = regions.reduce((sum, r) => sum + r.value, 0);
 
-/** A donut chart of a total split into a few parts, with the total in the ring and each part's value and share beside it */
+/** A donut chart of a total split into a few parts, with the total in the ring. */
 export function DonutChartCard(props: CardProps) {
   return (
     <Card tabularNums {...props}>

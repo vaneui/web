@@ -1,8 +1,6 @@
 import { resolveThemeNode } from '../../app/docs/propTableRows';
 
-// Which props tables a docs page shows. The page route, the Markdown renderer
-// (the `.md` route and llms-full.txt) and the search index all ask here, so
-// they list the same tables under the same names.
+// One place, so the page route, the Markdown and the search index list the same tables under the same names.
 
 /** One props table on a docs page */
 export interface PropsTable {
@@ -30,11 +28,7 @@ export interface PropsTablesFrontmatter {
 const NAME = /^[A-Za-z]\w*$/;
 const NODE = /^[A-Za-z]\w*(\.[A-Za-z]\w*)*$/;
 
-/**
- * Parse the `propsTables` frontmatter value: `Name=theme.node` entries separated by commas,
- * in the order the tables appear. `Menu=menu.popup, MenuItem=menu.item` gives a "Menu Props"
- * table from `menu.popup` and a "MenuItem Props" table from `menu.item`.
- */
+/** `Menu=menu.popup, MenuItem=menu.item`, in page order. */
 export function parsePropsTables(value: string): PropsTable[] {
   return value
     .split(',')
@@ -49,12 +43,7 @@ export function parsePropsTables(value: string): PropsTable[] {
     });
 }
 
-/**
- * The props tables a page shows, in order. A page that sets `propsTables` in its frontmatter
- * lists them itself, one per component or part. Any other page gets one table for its
- * `componentKey`, named after the page, and one for its secondary component.
- * Throws, naming the page, when an entry is malformed, names no theme node or repeats a name.
- */
+/** The page's own `propsTables`, else one for its `componentKey`. Throws, naming the page, on a bad entry. */
 export function pagePropsTables(page: PropsTablesPage, frontmatter: PropsTablesFrontmatter = {}): PropsTable[] {
   try {
     const tables = frontmatter.propsTables !== undefined

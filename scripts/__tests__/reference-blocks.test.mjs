@@ -1,9 +1,4 @@
-// The parts of the stage 2 reference checks that need no browser: the audit checks the same blocks
-// a `reference` fence accepts (lib/reference/blocks.mjs), the CSS name it gives each token of
-// tokens.json is one the library's stylesheet declares, every token sits in one group of the
-// all-tokens list, the size steps it requires are the rows of the tables the spacing-scale block
-// replaces, and the interaction pass opens the All Tokens page. The checks themselves run in
-// Chromium in reference-measure.test.mjs and all-tokens-check.test.mjs.
+// What needs no browser: the audit's lists agree with the blocks, the tokens and the size steps.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { REFERENCE_BLOCKS, SIZE_STEP_ROWS, allTokenGroups, allTokenRows, cssNameOf, referenceIssues, tokenGroupOf, tokenLeaves } from '../audit-site.mjs';

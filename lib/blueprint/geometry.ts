@@ -1,5 +1,3 @@
-// The geometry of the blueprint drawings (app/blueprint): what a drawn corner stands for, the outline
-// of a box with its real corner curve, the squares of the paper, and the camera's way between two stops.
 // Pure numbers, no DOM.
 
 export interface Box { x: number; y: number; width: number; height: number }
@@ -55,12 +53,7 @@ const MOST = 32;
 /** How far a measured height may be from a whole number of squares, in px */
 const MEASURED = 0.05;
 
-/**
- * The squares of the paper under a box this high that has room for this enlargement. `size` is one of them
- * in px of the component: the smallest that is large enough and divides the height, or only large enough
- * where none does. `drawn` is the same on the screen, in whole px so that all lines have one weight, and
- * `scale` the enlargement that gives it.
- */
+/** `size` is a square in px of the component, `drawn` the same on the screen, in whole px so lines have one weight. */
 export function squareFor(height: number, scale: number): { size: number; drawn: number; scale: number } {
   // A screen can be too narrow for any drawing, but no square is endless
   const room = Math.max(scale, 0.1);
@@ -72,11 +65,7 @@ export function squareFor(height: number, scale: number): { size: number; drawn:
   return { size, drawn, scale: drawn / size };
 }
 
-/**
- * The camera on its way from one stop to the next, `progress` already eased. The zoom changes by the
- * same ratio in every equal step, and the point it looks at moves with the zoom, so the target glides
- * straight in instead of swinging past the middle.
- */
+/** The point it looks at moves with the zoom, so the target glides in instead of swinging past the middle. */
 export function cameraBetween(from: Camera, to: Camera, progress: number): Camera {
   if (progress <= 0) return { ...from };
   if (progress >= 1) return { ...to };

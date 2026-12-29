@@ -1,5 +1,4 @@
-// URLs of the docs pages and their Markdown versions. Pure (no Node APIs), so
-// the client MetaStrip, the Markdown route and the llms.txt generator share it.
+// No Node APIs, so the client, the Markdown route and the llms.txt generator share it.
 
 /** Public site origin. Markdown links are absolute so AI tools can fetch them. */
 export const SITE_URL = 'https://vaneui.com';

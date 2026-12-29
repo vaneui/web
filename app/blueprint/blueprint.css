@@ -1,8 +1,6 @@
-/* Blueprint drawings (landing, component pages, size ladder): squared paper, the enlarged component,
-   its lines and labels. The rest of the page's layout and type comes from VaneUI props */
+/* Only what VaneUI props cannot say: squared paper, the enlarged component, its lines and labels. */
 
-/* On a docs page: a framed sheet. Heights and the widths of the components are in rem, so a drawing
-   grows with a reader's larger text as the component on it does */
+/* Heights and widths are in rem, so a drawing grows with a reader's larger text as its component does. */
 .bp-sheet {
   width: 100%;
   height: var(--bp-high);
@@ -18,9 +16,7 @@
   }
 }
 
-/* The squared paper, and the grays drawn on it: the page's ink (landing.css) mixed into the paper, so a
-   drawing steps back behind its page and the sizes, in the ink itself, stand out. The squares are plain
-   until the script lays them under the component */
+/* The page's ink mixed into the paper, so a drawing steps back and the sizes, in the ink itself, stand out. */
 .bp-figure, .bp-live {
   --bp-paper: var(--color-surface);
   --bp-grid: color-mix(in oklab, var(--lp-ink) 7%, transparent);
@@ -40,9 +36,7 @@
   height: 100%;
 }
 
-/* Paper under a live component at its own size, in the middle of it (Fig. 01 on the landing). The squares need no
-   script: they start at the content of the paper and at its middle, so the corner of a component with a whole
-   number of them on each side of the middle is a crossing */
+/* A line runs down the middle, so a component an even number of squares wide has its corner on a crossing. */
 .bp-live {
   --bp-side: 1.5rem;
   background-origin: content-box;
@@ -61,9 +55,7 @@
 
 /* ---------- the component ---------- */
 
-/* The component stands at its own size in the middle of the paper, until the script puts it at its
-   place with a transform from the upper left corner. In print it goes back: the paper has another
-   width than the screen the lines were drawn for */
+/* The script moves the component from the middle to its place. Print has another width, so there it goes back. */
 .bp-subject {
   position: absolute;
   left: 50%;
@@ -80,10 +72,7 @@
     transform-origin: 0 0;
   }
 }
-/* Where a script will come it waits for its place, so it never shows small and then jumps, and the squares
-   of the paper wait with it. Should the script not come (a lost request), both show after all. A browser that
-   does not know this media feature shows them at once. Nothing moves here, so the landing's rule against
-   motion, which is `!important`, must not end the wait */
+/* Waits for the script, so the component never jumps, and shows without it in the end. Beats the no-motion rule. */
 @media (scripting: enabled) {
   .bp-subject:not([style*="transform"]) { animation: bp-late 4s step-end both !important; }
   .bp-figure:not([style*="background"]) { animation: bp-blank 4s step-end both !important; }
@@ -91,9 +80,7 @@
 @keyframes bp-late { from { visibility: hidden; } to { visibility: visible; } }
 @keyframes bp-blank { from { background-image: none; } }
 
-/* Every letter at its exact width. On a screen with one px per px a browser may round it to a whole px, for
-   small text at its own size: enlarged, the letters stand unevenly, and a component as wide as its words is
-   wider than elsewhere and ends beside its squares. A button and a field do not inherit this, so `*` */
+/* A browser may round small letters to whole px, and enlarged they stand unevenly. A button does not inherit this. */
 .bp-subject, .bp-subject * { text-rendering: geometricPrecision; }
 
 /* A picture changes nothing under the pointer and starts no motion of its own */
@@ -156,8 +143,7 @@
 .bp-caption > [aria-hidden] { padding: 5px 10px; color: var(--bp-word); }
 .bp-caption > [aria-hidden] + [aria-hidden] { border-left: 1px solid var(--lp-line); }
 
-/* The map of the landing's drawing: the card in small, and the part of it the camera sees. zoom.ts sets
-   its width and padding, because it keeps the card clear of it */
+/* zoom.ts sets its width and padding, because it keeps the card clear of the map. */
 .bp-map {
   position: absolute;
   right: 0;

@@ -1,13 +1,8 @@
-// The blocks gallery: one entry per copy-paste block in app/blocks/library/<slug>.tsx.
 // Plain data, no React, so the sitemap, search and llms.txt can import it.
 
 export type BlockCategory = 'Marketing' | 'Auth' | 'App' | 'Forms' | 'Data' | 'Charts' | 'Numbers' | 'E-commerce' | 'Feedback' | 'AI';
 
-/**
- * What a block is: a whole screen, a full-width strip of a page, one box that sits in a grid
- * or a sidebar, or a dialog that opens over a page. A page is built from sections and cards, and
- * a section can hold cards and open dialogs.
- */
+/** A page is built from sections and cards. A section can hold cards and open dialogs. */
 export type BlockKind = 'page' | 'section' | 'card' | 'dialog';
 
 export interface BlockMeta {
@@ -19,10 +14,7 @@ export interface BlockMeta {
   description: string;
   category: BlockCategory;
   kind: BlockKind;
-  /**
-   * The blocks this one imports and is built from, as slugs in the order of its imports. The
-   * page's copy inlines them (lib/blocks/flatten.ts); a test keeps this list equal to the imports.
-   */
+  /** The blocks this one imports, as slugs in the order of its imports. A test keeps the two equal. */
   parts?: string[];
   /** A card's width in a layout, from CARD_WIDTHS: its preview and thumbnail start at it */
   cardWidth?: number;

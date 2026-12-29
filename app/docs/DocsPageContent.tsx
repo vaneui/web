@@ -109,8 +109,7 @@ export function DocsPageContent(
               <ChangelogPager index={sectionIndex} newer={changelog.newer} older={changelog.older}/>
             )}
 
-            {/* Auto-generated props tables; common layout categories collapse into a <details>.
-                Each heading is an h2 like the markdown sections, so it doesn't nest under the last one */}
+            {/* Each heading is an h2 like the markdown sections, so it does not nest under the last one. */}
             {propsTables.map(table => (
               <Col wFull id={table.id} key={table.id}>
                 <Title xl as="h2" className={titleClasses}>
@@ -125,8 +124,7 @@ export function DocsPageContent(
               <Col lg wFull as="nav" aria-label={`More in ${section.name}`}>
                 <Divider/>
                 <Eyebrow index={sectionIndex}>More in {section.name}</Eyebrow>
-                {/* Tiles at least 9rem wide: two across on a phone, one at 320px, where a name like
-                    SegmentedControl does not fit half the width */}
+                {/* Two across on a phone, one at 320px, where SegmentedControl does not fit half the width. */}
                 <Grid3 divided autoFit style={{ '--grid-min': '9rem' } as React.CSSProperties}>
                   {section.pages
                     // An older minor's page links back to the changelog too

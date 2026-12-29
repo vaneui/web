@@ -1,6 +1,3 @@
-// Unit tests for the per-page Schema.org graphs. Run with:
-//   npx tsx --test lib/seo/__tests__/structuredData.test.ts
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 

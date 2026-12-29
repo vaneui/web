@@ -1,8 +1,4 @@
-// untilHydrated (scripts/interaction-audit.mjs) waits until React has hydrated the one control a
-// check is about to press. A locator that matches no element, or several, is a wrong selector, not
-// a slow page: on the Menu page the sidebar check's locator matched the docs menu button and a
-// demo's button named "Menu", Playwright's strict mode threw, and the audit reported "React did not
-// hydrate the control within 30s".
+// No match, or several, is a wrong selector and not a slow page, so the message must say so.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { untilHydrated } from '../interaction-audit.mjs';
@@ -10,11 +6,7 @@ import { untilHydrated } from '../interaction-audit.mjs';
 // What a Playwright locator prints as (String(locator))
 const SELECTOR = "getByRole('button', { name: 'Menu', exact: true })";
 
-/**
- * A Playwright locator that matches `count` elements. Its evaluate fails as Playwright's does then:
- * a strict mode violation for several, a timeout for none; for one it runs, and fails as the
- * page's wait does when React never hydrates the control.
- */
+/** It fails as Playwright's does: a strict mode violation for several, a timeout for none. */
 function fakeLocator(count, { hydrated = true } = {}) {
   const page = { evaluate: async () => {}, waitForTimeout: async () => {} };
   const locator = {

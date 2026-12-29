@@ -1,6 +1,3 @@
-// Unit tests for the free tool and hub page graphs. Run with:
-//   npx tsx --test lib/seo/__tests__/toolGraph.test.ts
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 

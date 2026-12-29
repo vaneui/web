@@ -1,61 +1,7 @@
-/**
- * Keyboard, focus and navigation audit of the built site, in a real browser: what the layout pass
- * of audit-site.mjs cannot see, because it never presses a key or goes back a page.
- *
- * audit-site.mjs runs it after the layout pass, on INTERACTION_PAGES (or on the pages given with
- * --only). Each check skips a page that has nothing for it. A page fails when:
- * - keyboard: Tab forward from the top and Shift+Tab back from the footer, at 1280 and 375px, puts
- *   a focused control entirely under a sticky bar (the site header, the docs menu bar), focuses a
- *   control that is still transparent (a block that has not faded in; a radio or checkbox hidden
- *   inside the label that draws it counts at the label's opacity), or, at 1280px in light and
- *   dark, a focused control changes no pixels around it (a ring the color of its background), or
- *   Tab cannot get past a control (a native date or time input keeps it for each of its segments,
- *   which is not counted);
- * - toc: Enter on an "On this page" link leaves the next Tab in the table of contents instead of the
- *   section it jumped to;
- * - copy: a copy button announces nothing to a screen reader, or drops focus to the page;
- * - token-copy: the copy button of a token row of the visual token reference does not put
- *   `var(--color-...)` of its token on the clipboard, does not say "Copied" in a role="status" line,
- *   or loses keyboard focus, at 1280 and 375px;
- * - appearance-choice: the appearance chosen above the reference's token table is not in the URL,
- *   does not show its ten rows, is lost on Back from another page, or a link that names one opens
- *   on another;
- * - theme-toggle: the header's theme button changes the theme without exposing its state;
- * - editor: Tab stays in a code editor and nothing says how to leave it, or the way it names fails;
- * - phone-menu: at 375px the header menu does not mark the current section with aria-current;
- * - sidebar: the docs sidebar (1280px) or the phone docs menu (375px) opens with the current page
- *   out of view, or at 375px the sidebar is hidden and no "Menu" button opens it;
- * - gallery-filter: a category chosen in the blocks gallery is not in the URL, or Back from a block
- *   does not bring it back;
- * - code: a block page's code of more than 40 lines is not the code box a reader can use, at 1280px
- *   in light, 375px in dark and 320px in light. Collapsed (also until the page's scripts run) it
- *   shows its first 20 lines, fading out, and nothing of the rest: no height, nothing for a screen
- *   reader. Its "Show all 340 lines" / "Show less" button opens and closes it with Enter, Space and
- *   a click, says so (aria-expanded), keeps focus, stays on the screen while the code is, and reads
- *   at 4.5:1; opening does not move the first line, and closing leaves the reader at the code. Copy
- *   takes the whole file either way, a search in the browser opens the collapsed lines, and the page
- *   never scrolls sideways while the code box does. Printed, collapsed or open (also until the page's
- *   scripts run), it gives paper what a page without JavaScript shows: every line once and none faded
- *   out, no button and no empty bar where the button was; after printing the screen is as it was.
- *   Shorter code is only printed, at 1280px. What the check does not see on paper: a line longer than
- *   the sheet is wide, which ends at its edge, and the site's sticky header, which lies over a few
- *   lines when the page is printed from further down;
- * - no-js: with JavaScript off, a block page's preview is not a visible, loaded frame, or its long
- *   code does not show every line, or shows the button or the fade that would do nothing there;
- * - zoom: the landing's drawing that zooms into a card does not play by itself on the screen, moves
- *   off the screen, after Pause, after a stop was chosen or under reduced motion, does not mark its
- *   current stop, moves the card over squares that do not move and grow with it, or a button under it
- *   does nothing, loses focus, shows no ring or one without the site's accent color.
- *
- * Usage (from audit-site.mjs; it can run on its own too):
- *   node scripts/interaction-audit.mjs --base http://localhost:3000 --only /docs/basic-components/button
- */
+/** Presses keys and goes back on the built site in Chromium. audit-site.mjs runs it, on INTERACTION_PAGES or --only. */
 import { parseArgs } from 'node:util';
 
-/**
- * The pages the interaction pass opens in CI: one of each template, picked so every check has a
- * page with something to check (a long docs sidebar, dark code on a light page, an editor).
- */
+/** One page of each template, picked so that every check has a page with something to check. */
 export const INTERACTION_PAGES = [
   '/',
   '/docs/basic-components/button',
@@ -72,19 +18,11 @@ export const INTERACTION_PAGES = [
   '/playground',
 ];
 
-/**
- * The two ways a Chromium draws the letters of a web font. `exact`: each has its own width ("Getting help"
- * at 16px is 96.2px wide), as on a Mac or a screen with two px per px. `rounded`: the width of each is rounded
- * to a whole px (the same words are 100px wide), as on a Linux machine with one. Left alone the browser goes by
- * the machine, and a finding shows on one and not on the other: so whatever the audit or a test starts asks for
- * one of them, and browser-tests-ci.test.mjs holds them to it. All letters of the site come from web fonts; the
- * switch leaves the fonts of the system to the system.
- */
+/** Letter widths round to whole px on some machines, so every browser here asks for one kind. */
 const LETTERS = { exact: '--font-render-hinting=none', rounded: '--font-render-hinting=full' };
 
 /**
- * What to start Chromium with: `chromium.launch(browserWith('exact'))`. CHROMIUM_PATH points at another binary.
- * The edges of letters are gray on every machine: some draw them red and blue, which a check of colors reads as color.
+ * CHROMIUM_PATH points at another binary. Letters get gray edges: some machines draw them red and blue.
  * @param {'exact' | 'rounded'} letters
  */
 export function browserWith(letters) {
@@ -102,14 +40,8 @@ const MIN_RING_PIXELS = 40;
 export const MIN_FOCUS_OPACITY = 0.5;
 
 /**
- * The opacity a reader sees a focused control at: the product of the opacities of the element and
- * its ancestors, so a control in a block that is still fading in counts as faded. A native radio or
- * checkbox inside a <label> is drawn by that label, which shows its choice and its focus (a
- * SegmentedControlItem keeps its radio at opacity 0 over the segment), so it is seen at the
- * opacity of the label and the label's ancestors, not at its own. A text field is never drawn by
- * its label, and a hidden toggle with no label around it is not drawn at all: both keep their own.
- * @param {Array<{ tag: string, type?: string, opacity: number }>} layers the focused element
- *   first, then its ancestors up to <html>
+ * The product of the opacities of the control and its ancestors. A radio in a label is drawn by the label.
+ * @param {Array<{ tag: string, type?: string, opacity: number }>} layers the focused element first, then its ancestors up to <html>
  */
 export function seenOpacity(layers) {
   let from = 0;
@@ -121,13 +53,7 @@ export function seenOpacity(layers) {
   return layers.slice(from).reduce((product, layer) => product * layer.opacity, 1);
 }
 
-/**
- * The most Tab stops a native input whose value is typed in segments takes in Chromium: Tab moves
- * through its segments and then its picker button before it leaves the input, so focus stays on the
- * one element for that many presses. Measured in Chromium 158, forward and backward, empty and
- * filled, in en-US, de-DE, ja-JP and ar-EG. `time` and `datetime-local` gain a seconds segment with
- * step="1" and a milliseconds one with step="0.001"; a read-only input has no picker button.
- */
+/** Tab moves through the segments of a native date or time input, then its picker button (measured in Chromium 158). */
 export const SEGMENTED_INPUT_STOPS = {
   date: 4, // month, day, year, picker
   time: 6, // hour, minute, second, millisecond, AM/PM, picker
@@ -141,10 +67,7 @@ const SEGMENTED_STOPS_ALLOWED = Math.max(...Object.values(SEGMENTED_INPUT_STOPS)
 const SAME_PRESSES_ALLOWED = 2;
 
 /**
- * Whether Tab is caught on the focused control: it stayed on that control for `presses` Tab presses
- * in a row (presses after which focus was still on the element it was on before). A control Tab
- * stops at N times holds focus for N - 1 presses after Tab first reaches it, so a native date,
- * time, datetime-local, month or week input may hold it for each of its segments.
+ * Whether focus stayed on one control for more presses of Tab than its segments explain.
  * @param {{ tag: string, type?: string }} control the element's tagName and, for an input, its type
  * @param {number} presses
  */
@@ -156,11 +79,7 @@ export function keepsTab({ tag, type }, presses) {
 /** The last way out of a wait, by the clock (ms): longer than any machine needs that still gets on */
 const LAST_RESORT = 60_000;
 
-/**
- * Runs in the page: whether `done` holds before the page has had `ms` with nothing to do, or `limit` by the clock.
- * A task of background priority runs when no other waits, so not between two slices of a page React hydrates. (An
- * idle callback would say the same, but does not come while an animation runs without the main thread.)
- */
+/** Runs in the page. A background task runs when no other waits; an idle callback may not come during an animation. */
 async function idleUntil(done, ms, limit) {
   const end = performance.now() + limit;
   for (let idle = 0; !done();) {
@@ -175,10 +94,7 @@ async function idleUntil(done, ms, limit) {
 }
 
 /**
- * Waits until `done` holds in the page, and tells whether it did. `ms` is time in which the page has nothing to
- * do, not time by the clock: a page on a slow machine hydrates, answers a press or draws later, and is busy until
- * then, so it gets the time it needs. One that has nothing left to do and is still not there will not come.
- * Not for a page without JavaScript, where no timer runs.
+ * `ms` is time in which the page has nothing to do, so a slow machine gets the time it needs. Needs JavaScript.
  * @param {import('playwright').Page} page
  * @param {number} ms
  * @param {(arg: any) => unknown} done runs in the page, and knows nothing from here but `arg`
@@ -193,11 +109,7 @@ export const rest = (page, ms) => within(page, ms, () => false);
 const settle = (page, ms = 0) => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
   .then(() => (ms ? page.waitForTimeout(ms) : undefined));
 
-/**
- * Opens a page in a context of its own. With `blockScripts` no script file arrives, so the page
- * stays as the server sent it, which is what a reader sees until React has hydrated it. What the
- * page throws or logs as a warning or an error is added to `problems`.
- */
+/** With `blockScripts` the page stays as the server sent it. Its errors and warnings are added to `problems`. */
 async function open(browser, base, path, { width = 1280, height = 800, theme = 'light', reducedMotion = 'no-preference', javaScriptEnabled = true, clipboard = false, blockScripts = false, init, problems = [] } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion, javaScriptEnabled, colorScheme: theme });
   await context.addInitScript((t) => localStorage.setItem('theme', t), theme);
@@ -215,8 +127,7 @@ async function open(browser, base, path, { width = 1280, height = 800, theme = '
   await page.goto(base + path, { waitUntil: 'load', timeout: 60_000 });
   await page.waitForLoadState('networkidle', { timeout: 8_000 }).catch(() => {});
   await page.evaluate(() => document.fonts?.ready);
-  // A key pressed before React hydrates the header does nothing, which would read as a broken
-  // control on a busy machine. React marks a hydrated element with a __reactProps$ key.
+  // A key pressed before React hydrates does nothing. React marks a hydrated element with a __reactProps$ key.
   if (javaScriptEnabled && !blockScripts) {
     await page.waitForFunction(() => {
       const el = document.querySelector('header button');
@@ -226,13 +137,7 @@ async function open(browser, base, path, { width = 1280, height = 800, theme = '
   return page;
 }
 
-/**
- * Waits until React has hydrated the control (it carries a __reactProps$ key from then on), and
- * the page has done the work that follows, which takes seconds on a slow machine (the rest of the
- * hydration, the effects): a key pressed or a place measured before that tests the server markup,
- * not the page. A locator that matches no element, or several, is a wrong
- * selector, and is reported as that, not as a control React did not hydrate.
- */
+/** A key pressed before that tests the server markup. A locator that finds none or several is a wrong selector. */
 export async function untilHydrated(locator, timeout = 30_000) {
   const count = await locator.count();
   if (count !== 1) throw new Error(`${count ? `${count} elements match` : 'no element matches'} ${locator}, not one control`);
@@ -261,13 +166,11 @@ function focusState() {
   const inHeader = Boolean(el.closest('header'));
   if (el.tagName === 'IFRAME') return { name, iframe: true, inFooter, inHeader };
 
-  // The opacities around it, read in Node by seenOpacity: a control in a block that is still
-  // fading in, or a hidden radio drawn by its label
+  // Read in Node by seenOpacity.
   const layers = [];
   for (let p = el; p; p = p.parentElement) layers.push({ tag: p.tagName, type: p.type ?? '', opacity: Number(getComputedStyle(p).opacity) });
 
-  // Bars that stay on screen while the page scrolls under them, other than the one holding focus
-  // and the ones inside it (a sticky table head in a scroll box)
+  // Bars that stay while the page scrolls, but for the one holding focus and those inside it.
   window.__auditBars ??= [...document.querySelectorAll('body *')].filter((candidate) => /^(sticky|fixed)$/.test(getComputedStyle(candidate).position));
   const bars = [];
   for (const candidate of window.__auditBars) {
@@ -280,9 +183,7 @@ function focusState() {
   const inOverlay = Boolean(el.closest('[role=dialog], [role=menu], [role=listbox], [popover]'));
   let obscured = false;
   if (!inOverlay && box.width > 0 && box.height > 0) {
-    // Every sample point of the box's part on the screen is under a bar, or no part is on the
-    // screen. The points spread over that part only: a box taller than the screen (a props table)
-    // starts in view while most of it is below.
+    // The points spread over the part on the screen only: a box taller than the screen starts in view.
     const left = Math.max(box.left, 0);
     const right = Math.min(box.right, innerWidth);
     const top = Math.max(box.top, 0);
@@ -339,15 +240,9 @@ async function changedPixels(scratch, a, b) {
   }, [a.toString('base64'), b.toString('base64')]);
 }
 
-/**
- * Whether the focused control draws something around itself: focused and blurred screenshots of its
- * box and 6px around it differ. Only the part on the screen counts, at most 400px of it, which holds
- * the top edge of a ring around a tall box and a mark on a part in its middle (a slider's knob).
- */
+/** Whether focused and blurred screenshots of it differ, over at most 400px of the part on the screen. */
 async function ringShows(page, scratch, width, height) {
-  // A screenshot with animations disabled runs a finite animation to its end, which can move the
-  // control (the landing's split slider plays a hint when it scrolls into view), so the box is
-  // measured after one
+  // This screenshot runs animations to their end, which can move the control, so the box is measured after it.
   await page.screenshot({ clip: { x: 0, y: 0, width: 1, height: 1 }, animations: 'disabled' });
   const box = await page.evaluate(() => document.activeElement.getBoundingClientRect().toJSON());
   const x = Math.max(0, box.x - 6);
@@ -363,10 +258,7 @@ async function ringShows(page, scratch, width, height) {
   return (await changedPixels(scratch, focused, blurred)) >= MIN_RING_PIXELS;
 }
 
-/**
- * Walks the page with Tab (forward, from the top) or Shift+Tab (back, from the footer). Every stop
- * is checked for the sticky bars and for opacity; with `rings`, also for a visible focus indicator.
- */
+/** Tab from the top, or Shift+Tab from the footer. With `rings` each stop must also show its focus. */
 async function walk(browser, base, path, { width, theme = 'light', backward = false, rings = false }) {
   const height = 800;
   const page = await open(browser, base, path, { width, theme });
@@ -506,11 +398,7 @@ async function copy(browser, base, path) {
   return issues;
 }
 
-/**
- * The copy button of a token row (the visual token reference): Enter puts `var(--color-...)` of the
- * row's token on the clipboard, says "Copied" in a role="status" line and leaves focus on the
- * button, at 1280 and 375px. A few rows are pressed: the first, one in the middle and the last.
- */
+/** Enter copies `var(--color-...)` or the path, says "Copied" in a role="status" line and keeps focus. */
 export async function tokenCopy(browser, base, path) {
   const issues = [];
   for (const width of [1280, 375]) {
@@ -537,8 +425,7 @@ export async function tokenCopy(browser, base, path) {
         return writeText.call(clipboard, text);
       };
     });
-    // The first, middle and last rows, and the first row named by its tokens.json path, which copies
-    // its path (the ramp's steps, which came first, are named by their custom properties since 1.18)
+    // The first, middle and last rows, and the first row named by its tokens.json path, which copies its path.
     const pathRow = await buttons.evaluateAll((els) => els.findIndex((el) => !el.closest('[data-token-row]').dataset.tokenRow.startsWith('--')));
     for (const i of [...new Set([0, Math.floor(count / 2), count - 1, pathRow])].filter((n) => n >= 0)) {
       const button = buttons.nth(i);
@@ -577,10 +464,7 @@ const appearanceRows = (a) => [
 ].map((name) => `--color-${name}`);
 const APPEARANCES = ['primary', 'secondary', 'tertiary', 'accent', 'success', 'danger', 'warning', 'info'];
 
-/**
- * Idle time (ms, see `within`) a reference block gets to show what its URL names once React has
- * hydrated it: it reads `location.search` only then, so the server markup shows no choice
- */
+/** Idle time (see `within`): a block reads `location.search` only once it is hydrated. */
 const SHOWS_URL_STATE_WITHIN = 15_000;
 
 /** Runs in the page: whether the appearance block shows the ten rows of `want`, with its radio checked */
@@ -593,11 +477,7 @@ function appearanceShown({ want, rows }) {
     && shown.length === rows.length && rows.every((t) => shown.includes(t));
 }
 
-/**
- * The appearance chosen above the token table of the reference (`data-reference="color-appearances"`)
- * goes into the URL (`?appearance=accent`), shows that appearance's ten rows, survives Back from
- * another page, and a URL that names one opens on it
- */
+/** The choice goes into the URL, shows its ten rows, survives Back, and a URL that names one opens on it. */
 export async function appearanceChoice(browser, base, path) {
   const page = await open(browser, base, path);
   const block = page.locator('[data-reference="color-appearances"]');
@@ -700,12 +580,7 @@ function listenToLiveRegions() {
   }).observe(document.body, { subtree: true, childList: true, characterData: true });
 }
 
-/**
- * The all-tokens list (`data-reference="all-tokens"`): typing in its search field filters the rows
- * by name, value and description as the reader types, and says how many show in a polite live
- * region; the group choice shows exactly one group's rows; both go into the URL (`?q=`, `?group=`),
- * survive Back from another page, and a link with them opens filtered
- */
+/** Search and group filter the rows, say how many show, go into the URL, survive Back and open from a link. */
 export async function allTokensSearch(browser, base, path) {
   const page = await open(browser, base, path);
   const block = page.locator('[data-reference="all-tokens"]');
@@ -734,8 +609,7 @@ export async function allTokensSearch(browser, base, path) {
   const words = described.description.toLowerCase().match(/[a-z]{5,}/g).filter((w) => !describedName.toLowerCase().includes(w));
   const allText = tokenLeaves(REFERENCE_TOKENS).map((leaf) => `${leaf.css ?? leaf.path} ${leaf.description ?? ''}`.toLowerCase());
   const word = words.sort((a, b) => allText.filter((t) => t.includes(a)).length - allText.filter((t) => t.includes(b)).length)[0];
-  // A step of the neutral ramp is found by the custom property the stylesheet declares for it
-  // (a tuned one, --color-neutral-475, where the file has it)
+  // A step of the neutral ramp is found by its custom property (a tuned one, --color-neutral-475, where it exists).
   const ramp = tokenLeaves(REFERENCE_TOKENS).filter((leaf) => leaf.path.startsWith('palette.'));
   const rampStep = ramp.find((leaf) => leaf.path === 'palette.neutral.475') ?? ramp[0];
   const queries = [
@@ -845,11 +719,7 @@ function motionSnapshot() {
   }).join('|');
 }
 
-/**
- * The motion block (`data-reference="motion-tokens"`): nothing in it moves on its own; each Play
- * button moves something and keeps keyboard focus, and each measured duration runs as long as it
- * says. With reduced motion a Play button is gone or says the motion is off, and moves nothing.
- */
+/** Nothing moves on its own. Play moves something, keeps focus and takes the time it says. */
 export async function motionPlay(browser, base, path) {
   const issues = [];
   for (const reducedMotion of ['no-preference', 'reduce']) {
@@ -1001,9 +871,7 @@ async function sidebar(browser, base, path) {
   if (!desk) return issues;
 
   page = await open(browser, base, path, { width: 375 });
-  // The phone docs menu: the button named "Menu" that opens a dialog, in the bar above the page's
-  // content. A demo in the content can have a button named "Menu" too (the Menu page's trigger,
-  // which opens a menu), and one that opens a demo dialog comes after the bar.
+  // The "Menu" button that opens a dialog, in the bar above the content: a demo may have a button of that name too.
   const menu = page.getByRole('button', { name: 'Menu', exact: true }).and(page.locator('[aria-haspopup=dialog]')).first();
   if (!(await menu.count())) {
     if (!(await page.locator('nav[aria-label=Documentation]').first().isVisible())) {
@@ -1089,10 +957,7 @@ const REACTS_WITHIN = 4_000;
 /** The button that opens and closes the code; what it says exactly is checked apart */
 const TOGGLE_NAME = /^show (all\b.*\blines|less)$/i;
 
-/**
- * Runs in the page: the code of a block page and the button that opens it, as they are right now, on
- * the screen or, with the print styles on, on paper. null on a page without a code sample.
- */
+/** Runs in the page: its code and the button that opens it, on the screen or as printed. null without a code sample. */
 function codeState() {
   const collapsedLines = 20; // COLLAPSED_LINES, which the page does not have
   const code = document.querySelector('main pre code');
@@ -1122,8 +987,7 @@ function codeState() {
   const isDrawn = (el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
   const buttons = [...document.querySelectorAll('main button, main [role=button]')].filter((el) => /^show (all\b.*\blines|less)$/i.test(nameOf(el)));
   const button = buttons.find(isDrawn);
-  // The biggest box that holds the button and nothing else. It lies over the code while that is open,
-  // so it must not stay behind where the button is not drawn.
+  // The biggest box that holds only the button. It lies over open code, so it must not stay behind without the button.
   let bar = button ?? buttons[0];
   while (bar && bar.parentElement.textContent.trim() === bar.textContent.trim()) bar = bar.parentElement;
   let toggle = null;
@@ -1175,11 +1039,7 @@ async function codeStill(page) {
 const scrollToLine = (page, number) => page.evaluate((i) => document.querySelectorAll('main pre code .token-line')[i]
   .scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }), number - 1);
 
-/**
- * Reads a PNG screenshot in a blank page. `ink`: the biggest difference in lightness (0 to 255)
- * along one row of pixels, so a background that fades from top to bottom counts for nothing.
- * `contrast`: the WCAG ratio of `color`, drawn at `opacity`, on the picture's most common color.
- */
+/** `ink`: the biggest difference in lightness along one row. `contrast`: the WCAG ratio of `color`. */
 async function readPicture(scratch, png, { color = 'black', opacity = 1 } = {}) {
   return scratch.evaluate(async ([data, color, opacity]) => {
     const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
@@ -1215,11 +1075,7 @@ async function readPicture(scratch, png, { color = 'black', opacity = 1 } = {}) 
   }, [png.toString('base64'), color, opacity]);
 }
 
-/**
- * The lines among `numbers` that are faded out. The text of the first line is drawn in the place of
- * each and compared with the first line itself, so a blank or a gray line, the colors of the code
- * and the font do not matter; the line gets its own text back.
- */
+/** The first line's text is drawn in the place of each line and compared, so colors, font and blanks do not matter. */
 async function fadedLines(page, scratch, numbers) {
   const ink = async (number) => {
     await scrollToLine(page, number);
@@ -1241,14 +1097,7 @@ async function fadedLines(page, scratch, numbers) {
   return faded;
 }
 
-/**
- * Prints the page as it is and returns what is wrong with its code on paper. As in a browser's own
- * print, beforeprint fires while the page still has its screen styles and afterprint once it has
- * them back. The page takes its print styles, but no PDF is made: `page.pdf()` runs in headless
- * Chromium only, and the text of a PDF takes a parser of its own to read. What a PDF would add is the
- * page breaks. Chromium can cut a line off at one (the print classes of the frame in CodeBlock.tsx keep
- * it whole), and this check does not see that.
- */
+/** Read with print styles, without a PDF, so a line that a page break cuts is not seen. */
 async function printedCode(page, scratch) {
   const y = await page.evaluate(() => {
     dispatchEvent(new Event('beforeprint'));
@@ -1295,12 +1144,7 @@ async function toggleContrast(page, scratch) {
   return (await readPicture(scratch, await page.screenshot({ clip: label.clip, animations: 'disabled' }), label)).contrast;
 }
 
-/**
- * The code box of a block page whose code is long: how it starts, opening and closing it, and what
- * paper gets of it. The layout pass opens the block's preview in place of this page, so this is where
- * the code box is seen on a phone and in dark. A page whose code is short has no toggle: it is only
- * printed.
- */
+/** How long code starts, opens, closes and prints. The layout pass opens the preview, so this is its only check. */
 export async function longCode(browser, base, path) {
   if (!isBlockPage(path)) return [];
   const issues = [];
@@ -1321,8 +1165,7 @@ export async function longCode(browser, base, path) {
     if (!collapses) break; // the same at every width
   }
 
-  // What a reader sees until React has hydrated the page: the same collapsed code, so hundreds of
-  // lines do not fold away under someone who is already reading
+  // Until React has hydrated the page, a reader sees the same collapsed code.
   if (collapses) {
     const page = await open(browser, base, path, { blockScripts: true });
     const early = await page.evaluate(codeState);
@@ -1448,8 +1291,7 @@ async function exerciseLongCode(page, scratch, start) {
     if (ratio < MIN_TEXT_CONTRAST) report(when, `the button's label has a contrast of ${ratio.toFixed(2)}:1`);
   };
 
-  /** Prints the code as it is; false when the screen is not as it was after that. Focus is left out: a
-   *  button that the print styles hide loses it here, but keeps it in a print of the browser's own. */
+  /** False when the screen is not as it was after that. Focus is left out: only this way of printing loses it. */
   const print = async (open) => {
     const how = open ? 'open' : 'collapsed';
     const before = await state();
@@ -1461,8 +1303,7 @@ async function exerciseLongCode(page, scratch, start) {
     return !moved && now.read.length === before.read.length && now.toggle?.name === before.toggle?.name;
   };
 
-  /** Ctrl+F and a link to a text on the page both use the browser's own search, which a text
-   *  fragment runs without a find bar. The word it looks for is one that only a hidden line has. */
+  /** Ctrl+F and a text fragment use the same search of the browser. The word is one that only a hidden line has. */
   const checkSearch = async () => {
     const target = await page.evaluate((from) => {
       const lines = [...document.querySelectorAll('main pre code .token-line')].map((line) => line.textContent);
@@ -1537,10 +1378,7 @@ async function exerciseLongCode(page, scratch, start) {
   return [...found.values()];
 }
 
-/**
- * With JavaScript off, a block page still shows its preview, a visible frame with the block in it,
- * and all of its code, with no toggle (it could not open anything) and no fade
- */
+/** Without JavaScript the preview shows, and all of the code, with no toggle and no fade. */
 export async function noScript(browser, base, path) {
   if (!isBlockPage(path)) return [];
   const page = await open(browser, base, path, { javaScriptEnabled: false });
@@ -1583,17 +1421,7 @@ export async function noScript(browser, base, path) {
 /** The stops of the landing's zoom drawing, by the names on their buttons, in the order it visits them */
 export const ZOOM_STOPS = ['Whole card', 'Corner', 'Padding', 'Text', 'Button'];
 
-/**
- * Runs in the page: the squares of a blueprint drawing's paper as the browser computes them, null for a
- * paper without squares. This is what the site has to keep to for the audit to see them:
- * - one element paints them: the `<figure data-blueprint>`, an element in it outside the component, or
- *   its parent, with no transform;
- * - the first two layers of its `background-image` are the lines across and down, each a `linear-gradient`
- *   that starts with 1px of the line's color;
- * - both layers have the same `background-size`, one square, and the same `background-position` in px,
- *   a crossing, where a line across and a line down start.
- * `left` and `top` are that crossing on the screen, `x` and `y` the same from the paper's own corner.
- */
+/** Runs in the page. The first two layers of `background-image` must be the lines across and down, of one size. */
 export function squaresOf(figure) {
   const inFigure = [...figure.querySelectorAll('*')].filter((el) => el instanceof HTMLElement && !el.closest('[data-blueprint-subject]'));
   for (const paper of [figure, ...inFigure, figure.parentElement]) {
@@ -1628,12 +1456,7 @@ export function chromaOf(rgb) {
 /** The least chroma of the site's accent, in light and dark */
 export const ACCENT_CHROMA = 0.1;
 
-/**
- * Runs in the page: the zoom drawing now. `camera` is where the enlarged card sits in the drawing and
- * how large, so scrolling the page does not count as a move; `current` the stop buttons marked with
- * aria-current or aria-pressed; `squares` where the card's corner is from a crossing of its paper, and
- * how many squares wide the card is.
- */
+/** Runs in the page. `camera` is the card's place in the drawing, so scrolling the page does not count as a move. */
 function zoomState(stops) {
   const figure = document.querySelector('[data-blueprint=zoom]');
   const subject = figure.querySelector('[data-blueprint-subject]').getBoundingClientRect();
@@ -1678,12 +1501,7 @@ const WATCH_ZOOM = {
 };
 
 /**
- * The landing's zoom drawing: it plays by itself while it is on the screen and only then, Pause stops
- * it (in the middle of a move at once, at the stop it was on its way to) and Play starts it again, a
- * stop button goes to its stop and ends the loop, with the squares of the paper moving and growing under the
- * card, the current stop is marked, a pressed button keeps focus and shows its ring in the site's accent,
- * and under reduced motion nothing moves by itself and a stop is reached in one jump. Skips a page without the drawing (the landing must have
- * one). It watches in real time, for about half a minute.
+ * The drawing plays only on the screen, stops, goes to a chosen stop and keeps focus. In real time, about 30s.
  * @param {{ move?: number, hold?: number }} [timing] how long the camera moves and holds, in ms
  */
 export async function zoomDrawing(browser, base, path, { move = 1500, hold = 2600 } = {}) {
@@ -1704,10 +1522,7 @@ export async function zoomDrawing(browser, base, path, { move = 1500, hold = 260
     if (after.current !== before.current || after.camera !== before.camera) say(`${what} it moves on, from "${before.current}" to "${after.current}"`);
     else if ((after.frames - before.frames) / (watch / 1000) > 10) say(`${what} its frame loop runs on (${after.frames - before.frames} frames in ${watch / 1000}s)`);
   };
-  /**
-   * Presses the focused button and follows the camera until it rests: the places it was seen at, and the time from
-   * before the stop was marked until it was last seen to move
-   */
+  /** Where the camera was seen until it rests, and the time from the press until it was last seen to move. */
   const follow = async (page, stop) => {
     await button(page, stop).focus();
     // read before the key: a jump can be over before the watch below starts
@@ -1785,8 +1600,7 @@ export async function zoomDrawing(browser, base, path, { move = 1500, hold = 260
     if (!(await changes(page, paused.current, watch + 2_000))) say('Play does not start it again');
     if (!/^(play|pause)\b/i.test((await state(page)).focus)) say('the Pause button does not keep focus');
 
-    // In the middle of a move: 100ms after Pause the camera stands at the stop it was on its way to.
-    // Timed in the page, for a press from here comes at no known moment of the move
+    // 100ms after Pause the camera stands at its stop. Timed in the page: a press from here comes at no known moment.
     const halt = await page.evaluate(([stops, rest, move, limit]) => new Promise((resolve) => {
       const get = window.__auditZoom;
       const wait = (ms) => new Promise((done) => { setTimeout(done, ms); });
@@ -1881,14 +1695,11 @@ export async function zoomDrawing(browser, base, path, { move = 1500, hold = 260
   return issues;
 }
 
-/** A check that has not finished by then is reported and its pages are closed: one wait that never
- *  ends (a frame that never comes on a busy machine) must not hold the audit, and the CI job, open.
- *  The longest checks take half a minute, and more than two on a machine 12 times as slow. */
+/** A wait that never ends must not hold the CI job open. The longest checks take half a minute on a usual machine. */
 export const CHECK_TIMEOUT = 300_000;
 
 /**
- * Runs one check and returns its issues. A check that throws, or runs past `timeout`, comes back
- * as one issue; the browser contexts it opened are closed.
+ * A check that throws or runs past `timeout` comes back as one issue, and its browser contexts are closed.
  * @param {{ contexts(): Array<{ close(): Promise<void> }> }} browser
  * @param {string} name
  * @param {() => Promise<string[]>} fn
@@ -1939,7 +1750,7 @@ export async function auditInteractions(browser, base, path) {
   return [...new Set(issues)];
 }
 
-/** The pass on its own (Usage at the top) */
+/** The pass on its own: `node scripts/interaction-audit.mjs --base http://localhost:3000 --only /playground` */
 async function runAlone() {
   const { chromium } = await import('playwright');
   const { values: args } = parseArgs({ options: { base: { type: 'string', default: 'http://localhost:3000' }, only: { type: 'string' } } });
@@ -1955,8 +1766,7 @@ async function runAlone() {
   process.exitCode = failed ? 1 : 0;
 }
 
-// Not awaited, as in audit-site.mjs: the all-tokens check imports audit-site.mjs, which imports this
-// module, and that import waits until this module's top level has run
+// Not awaited: audit-site.mjs imports this module, and an import waits until its top level has run.
 if (import.meta.url === `file://${process.argv[1]}`) {
   runAlone().catch((error) => {
     console.error(error);

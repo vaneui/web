@@ -12,7 +12,7 @@ const services = [
   { name: "Billing sync", status: "Working", ok: true },
 ];
 
-/** A server error page that stands on its own: what happened, a retry, the live status of each service and an error ID to quote */
+/** Stands on its own: what happened, a retry, the status of each service and an error ID to quote. */
 export function ServerError() {
   const [retrying, setRetrying] = useState(false);
   const [copied, setCopied] = useState(false);

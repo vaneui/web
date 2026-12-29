@@ -1,13 +1,4 @@
-// The reference checks of the site audit in a real Chromium, on small pages served here, so they run
-// without a build of the site and before any docs page holds a block: the layout pass's check of the
-// visual token reference (referenceIssues in scripts/audit-site.mjs) and the interaction pass's
-// token-copy and appearance-choice checks (scripts/interaction-audit.mjs). A page that shows the
-// reference as a reader needs it passes; each way it can go wrong is reported. The pages share only
-// the hooks the reference fixes (data-reference, data-token, data-scheme, data-token-row,
-// data-specimen, data-specimen-sample, data-specimen-caption) and the library's own stylesheet and
-// components, so the checks cannot lean on the site's markup. The colors on the pages are painted
-// from the live CSS variables, and the hex they print is read from tokens.json here. Needs Chromium
-// (./chromium.mjs): skipped without one, except in CI.
+// On small pages that share only the reference's hooks with the site, so the checks cannot lean on its markup.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -23,10 +14,7 @@ import { launchChromium, skipWithoutChromium } from './chromium.mjs';
 const require = createRequire(import.meta.url);
 const CSS = fs.readFileSync(require.resolve('@vaneui/ui/css'), 'utf8');
 const tokens = JSON.parse(fs.readFileSync(require.resolve('@vaneui/ui/tokens.json'), 'utf8'));
-/**
- * A token file whose light scheme leaves the raised background out, as the library's did before it
- * named it an alias of the page's own: the rows must then say the light color is the page's
- */
+/** The library once left the raised background out of light: the rows then give the page's color. */
 const WITHOUT_RAISED = structuredClone(tokens);
 delete WITHOUT_RAISED.light.color['bg-raised'];
 let file = tokens;
@@ -100,12 +88,7 @@ ${APPEARANCES.map((a) => `<div class="appearance-table" data-appearance-table="$
 </section>`;
 
 const LONG = 'The quick brown fox jumps over the lazy dog';
-/**
- * A specimen row with the real component, cut with an ellipsis, and its caption. Each step has a
- * sample short enough to show whole at 1280 and 768px; on a phone the long body sample is cut and
- * keeps far more than 8 characters. `cut` gives the big step the long sentence, which is cut at
- * 1280px; `phone-cut` squeezes it on a phone until fewer than 8 characters show.
- */
+/** `cut` gives the big step a sentence that is cut at 1280px; `phone-cut` leaves under 8 characters on a phone. */
 function specimen(component, size, caption, wrong, text) {
   const fake = wrong.has('fake') && component === 'SectionTitle';
   const sample = fake
@@ -239,8 +222,7 @@ test('a page without reference blocks passes, and one whose Markdown places a bl
 test('a row that prints another hex than tokens.json, or says nothing for a scheme that leaves the token out, is reported', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
   reports(await check('/reference?wrong=hex', { widths: [1280] }), new RegExp(`row --color-chart-1: does not print its light hex ${hexOf('light', 'chart-1')}`));
-  // The library's light scheme now names the raised background; a token file that leaves it out
-  // stands for any scheme that leaves a token out
+  // The library names the raised background now; the file without it stands for any token a scheme leaves out.
   assert.deepEqual(await check('/reference?tokens=without-raised', { widths: [1280] }), []);
   reports(await check('/reference?wrong=null&tokens=without-raised', { widths: [1280] }), /row --color-bg-raised: has no light color and does not say it is the page's/);
 });

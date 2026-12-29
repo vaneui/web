@@ -1,8 +1,4 @@
-/* 
- * Code theme styles for prism-react-renderer
- * These styles are now mostly handled by the theme objects in CodeBlock.tsx
- * This file is kept for any additional styling needs
- */
+/* The theme objects are in CodeBlock.tsx. */
 
 /* Ensure proper font family for code blocks */
 pre code {

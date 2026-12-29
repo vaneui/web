@@ -30,10 +30,7 @@ export function ToolsFrame({ children }: { children: React.ReactNode }) {
   );
 }
 
-/**
- * The frame every free tool sits in: a breadcrumb, the page name and summary, the tool, links to
- * the guide and the other tools.
- */
+/** A breadcrumb, the name and summary, the tool, and links to the guide and the other tools. */
 export function ToolShell({ slug, actions, children }: {
   slug: string;
   actions?: React.ReactNode;

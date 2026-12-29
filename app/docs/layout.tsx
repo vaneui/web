@@ -46,9 +46,7 @@ export default function DocsLayout({children}: DocsLayoutProps) {
 
       <Row noGap justifyCenter itemsStretch flex1>
         <Container xl row noGap borderX itemsStretch relative className={FRAME}>
-          {/* Sidebar: a full-height railed column; the list inside sticks below the header. A wrapping
-              column sizes itself to its widest link, so flexNowrap keeps the links (and their ellipsis)
-              inside the 16rem column */}
+          {/* A wrapping column is as wide as its widest link; flexNowrap keeps the links inside the 16rem. */}
           <Col noGap noShrink borderR tabletHide className="w-64">
             <Stack sticky overflowYAuto flexNowrap as="nav" aria-label="Documentation"
                    className="styled-scrollbar top-14 max-h-[calc(100dvh-3.5rem)] px-4 py-8">
@@ -58,8 +56,7 @@ export default function DocsLayout({children}: DocsLayoutProps) {
 
           {/* The skip link's target: focusable from script only, and no ring around the whole region */}
           <Col noGap flex1 as="main" id={MAIN_CONTENT_ID} tabIndex={-1} minW0 className="outline-none">
-            {/* Below 1024px the sidebar is hidden, so a bar under the header opens it; lp-docs-bar
-                makes room for it when the page scrolls something into view (landing.css) */}
+            {/* `lp-docs-bar` makes room for it when the page scrolls something into view (landing.css). */}
             <Row sm sticky primary borderB justifyBetween tabletShow className="lp-docs-bar top-14 z-30 px-2 py-1.5">
               {/* The dialog exists only while open, so that is when aria-controls can point at it */}
               <Button ghost secondary onClick={() => setMenuOpenOn(pathname)}
@@ -78,9 +75,7 @@ export default function DocsLayout({children}: DocsLayoutProps) {
 
       <LandingFooter/>
 
-      {/* Mobile sidebar: a full-screen dialog, so focus moves in and stays, Escape closes it, the page
-          behind is inert and does not scroll, and focus returns to the menu button. It fills the overlay
-          (the visible viewport) and appears at once, like the page it covers. */}
+      {/* A Modal, so focus stays inside, Escape closes it and the page behind does not scroll. */}
       <Modal id={MOBILE_NAV_ID} open={isMobileMenuOpen} onClose={closeMenu} initialFocus={closeButtonRef}
              aria-label="Documentation menu"
              // The body is the whole nav: as a description, screen readers would read every link on open

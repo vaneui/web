@@ -27,12 +27,9 @@ test('@vaneui/ui table includes core value exports (recurses through export *)',
 
 test('@vaneui/ui table filters type-only re-exports', () => {
   const vaneui = tables['@vaneui/ui'];
-  // `ComponentKey` is exported as `type ComponentKey` inside an
-  // `export { ... }` declaration in the root index.d.ts, so it must be
-  // filtered out at the specifier level.
+  // Exported as `type ComponentKey` inside an `export { ... }`, so it goes out at the specifier.
   assert.ok(!vaneui.has('ComponentKey'), 'ComponentKey (type) must NOT be present');
-  // `OverlayProps` is exported via a whole-declaration `export type { ... }`
-  // and must be filtered out at the declaration level.
+  // Exported by a whole `export type { ... }`, so it goes out at the declaration.
   assert.ok(!vaneui.has('OverlayProps'), 'OverlayProps (type) must NOT be present');
   // `ButtonProps` is type-only (interface).
   assert.ok(!vaneui.has('ButtonProps'), 'ButtonProps (type) must NOT be present');
@@ -70,23 +67,17 @@ test('lucide-react table holds the icons, by every name they have, and nothing e
 });
 
 test('symbol tables contain a non-trivial number of entries', () => {
-  // Sanity check: confirms recursion actually fired and we're not just
-  // returning the 30-ish lines of the root index.d.ts.
+  // The root index.d.ts alone has about 30 lines, so this shows that the loader follows its exports.
   assert.ok(tables['@vaneui/ui'].size >= 30, `expected >= 30 vaneui exports, got ${tables['@vaneui/ui'].size}`);
   assert.ok(tables['lucide-react']?.size >= 1000, `expected >= 1000 lucide icons, got ${tables['lucide-react']?.size}`);
 });
 
-// ---- @vaneui/charts ------------------------------------------------------------------------------
-// A docs fence may use the charts of @vaneui/charts (the chart colors page in Foundations), so the
-// table has them, read from the package's type declarations the same way as @vaneui/ui: the value
-// exports, never the types, and never a list kept by hand.
+// ---- @vaneui/charts: read from its type declarations, never from a list kept by hand ----
 
 const REPO = fileURLToPath(new URL('../..', import.meta.url));
 
 /**
- * The value exports of an installed package, by the TypeScript checker from the declarations its
- * package.json names as `types`: an account of the package that does not go through the loader.
- *
+ * By the TypeScript checker, so it does not go through the loader under test.
  * @param {string} name
  */
 function valueExportsOf(name) {
@@ -125,8 +116,7 @@ test('the @vaneui/charts table holds every chart the installed package exports, 
 });
 
 test('the @vaneui/charts table is read from the installed package\'s declarations, not from a list', async () => {
-  // A copy of the loader in a repository whose @vaneui/charts is a package written here, with charts
-  // the real one does not have. Everything else in node_modules is a link to this repository's.
+  // With a stand-in for @vaneui/charts that has charts the real one does not have.
   const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'symbol-tables-')));
   /** @type {string[]} links into this repository, removed before the tree so nothing follows them */
   const links = [];

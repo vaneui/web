@@ -1,7 +1,3 @@
-// Unit tests for the docs include helper and the readers built on it, using
-// Node's built-in test runner. Run with:
-//   npx tsx --test lib/docs/__tests__/includes.test.ts
-
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';

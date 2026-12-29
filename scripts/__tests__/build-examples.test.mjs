@@ -1,13 +1,4 @@
-// The examples build (scripts/build-examples.mjs, and check-examples.mjs around it) run as
-// `npm run build:examples` and `npm run check:examples` run them, on docs pages written here: each
-// test copies the scripts into a temporary repository whose app/docs/data holds its fixture pages
-// (scripts/lib, lib, node_modules and app/docs/demoHeadings.tsx are links to this repository's),
-// runs them with node and reads what they wrote to app/docs/.generated/examples and printed.
-//
-// A `tsx preview` fence (or `jsx preview`) is a live example shown without its code, for the
-// pictures on the Foundations pages. It gets a wrapper like a `demo` fence, so it is type-checked
-// (check-examples runs tsc over everything in app/docs/.generated) and loads in its page's module.
-// The page side (the specimen box without code) is checked in lib/docs/__tests__/previewFence.test.ts.
+// Runs the scripts with node in a temporary repository of fixture pages, and reads what they wrote and printed.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -29,9 +20,7 @@ after(() => {
 });
 
 /**
- * A repository with the build script, links to the code and packages it loads, and `pages`
- * (paths under app/docs/data, each to its lines) as its docs data.
- *
+ * With links to this repository's code and packages. `pages` maps a path under app/docs/data to its lines.
  * @param {Record<string, string[]>} pages
  */
 function repoWith(pages) {
@@ -207,10 +196,7 @@ test('a type error in a preview fence fails check:examples, pointing at the fenc
   assert.match(output, /app\/docs\/data\/foundations\/palette\.md:7:\d+.*notAVaneUIProp/);
 });
 
-// ---- @vaneui/charts in fences ----------------------------------------------------------------------
-// The chart colors page in Foundations shows live charts of @vaneui/charts in `tsx preview` and
-// `tsx demo` fences. Their wrappers import the charts from @vaneui/charts, check:examples type-checks
-// them like any other fence, and a fence that uses no chart gets the wrapper it got before.
+// ---- @vaneui/charts in fences ----
 
 /** A Foundations page with charts in a preview, a demo and a setup, and a fence without a chart */
 const CHART_PAGE = {

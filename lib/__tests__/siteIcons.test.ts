@@ -1,7 +1,4 @@
-// One icon set on the whole site: lucide-react, imported by name. The icons of the blocks have their own
-// test (lib/blocks/__tests__/icons.test.ts), the docs demos too (lib/docs/__tests__/docsIcons.test.ts).
-// Run with:
-//   npx tsx --test lib/__tests__/siteIcons.test.ts
+// lucide-react only, imported by name. The blocks and the docs demos have tests of their own.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

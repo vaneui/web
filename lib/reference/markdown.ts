@@ -1,7 +1,4 @@
-// The blocks of the visual token reference as Markdown, for readers without the page: the public
-// `.md` route and llms-full.txt (lib/docs/renderPageMarkdown.ts) print each `reference` fence as
-// tables of the same data, with hex values for color and px values for type, and search
-// (lib/search/buildIndex.ts) indexes that text under the heading the block sits in.
+// For readers without the page: the `.md` route, llms-full.txt and search.
 
 import { findReferenceFences, isReferenceBlock, REFERENCE_BLOCK_NAMES } from './blocks.mjs';
 import {
@@ -203,10 +200,7 @@ export function referenceBlockMarkdown(name: string): string {
   return BLOCKS[name]();
 }
 
-/**
- * Markdown with each `reference` fence replaced by its block's tables, indented as the fence was.
- * Throws for a fence that names no block, so a misspelled name fails the build.
- */
+/** Indented as the fence was. Throws on an unknown block, so a misspelled name fails the build. */
 export function expandReferenceFences(markdown: string): string {
   const fences = findReferenceFences(markdown);
   let out = '';
