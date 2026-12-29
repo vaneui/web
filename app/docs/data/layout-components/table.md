@@ -173,7 +173,7 @@ Cells sit at the top of their row (`alignTop`, the default). A row with an avata
       <Tr>
         <Td>
           <Row>
-            <Avatar name="Maya Okafor" />
+            <Avatar name="Maya Okafor" alt="" />
             <Col noGap>
               <Text>Maya Okafor</Text>
               <Text sm secondary>maya.okafor@example.com</Text>
@@ -186,7 +186,7 @@ Cells sit at the top of their row (`alignTop`, the default). A row with an avata
       <Tr>
         <Td>
           <Row>
-            <Avatar name="Tomas Lindqvist" />
+            <Avatar name="Tomas Lindqvist" alt="" />
             <Col noGap>
               <Text>Tomas Lindqvist</Text>
               <Text sm secondary>tomas@example.com</Text>

@@ -12,7 +12,10 @@ Spinner stands in for content that is not there yet, while data loads or a job r
 Spinner indicates that something is in progress. Give it an `aria-label` so the busy state has a name, since the ring itself carries no text.
 
 ```tsx demo
-<Spinner aria-label="Loading"/>
+<Row>
+  <Spinner aria-label="Payment pending"/>
+  <Text>Waiting for your bank to confirm the payment…</Text>
+</Row>
 ```
 
 It renders `role="status"` with the `aria-label` as its name. [Spinner keyboard and screen reader support](#spinner-keyboard-and-screen-reader-support) explains when a screen reader reads it.
@@ -100,7 +103,7 @@ Spinner honours `prefers-reduced-motion`: the animation stops for users who ask 
 
 ## Inline with text
 
-Because the ring is sized in em, it matches the surrounding text without any manual tuning.
+Because the ring is sized in em, it matches the text beside it: give the Spinner and the Text the same size prop. In a Card, where a Text without a size prop is 14px, give the Spinner `sm`.
 
 ```tsx demo
 <Row>

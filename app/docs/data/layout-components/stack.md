@@ -12,10 +12,17 @@ Stack holds a group of items and keeps them clear of its own edges: unlike [Col]
 `Stack` defaults to `column`, `flex`, `gap`, `padding`, `flexWrap`, `md`, `noBorder`, `noInsetRing`, `outline`, and `sharp`: you don't need to pass any of these. Pass `href` to render `Stack` as `<a>` instead of `<div>`. A focus-visible outline auto-enables when `href` is set.
 
 ```tsx demo
-<Stack>
-  <Card sm>Item 1</Card>
-  <Card sm>Item 2</Card>
-  <Card sm>Item 3</Card>
+<Stack role="group" aria-labelledby="filters-title">
+  <Title id="filters-title">Filters</Title>
+  <Label row>
+    <Checkbox defaultChecked />
+    In stock
+  </Label>
+  <Label row>
+    <Checkbox />
+    On sale
+  </Label>
+  <Button filled>Show 24 products</Button>
 </Stack>
 ```
 

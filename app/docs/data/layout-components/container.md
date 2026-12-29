@@ -9,12 +9,13 @@ Container sets the width of a page's content column: it renders a `<div>` that f
 
 ## Basic usage
 
-A centered, full-width wrapper that caps content at a readable max-width. `md`, `wFull`, `flex`, `column`, `itemsCenter`, `gap`, `noPadding`, `outline`, and `sharp` are defaults.
+A centered, full-width wrapper that caps content at a readable max-width. `md`, `wFull`, `flex`, `column`, `itemsCenter`, `gap`, `noPadding`, `outline`, and `sharp` are defaults. It centers its children, and `textCenter` on a title or a text also centers the lines when it wraps.
 
 ```tsx demo
-<Container border>
-  <Title>Page content</Title>
-  <Text>Container centers content and constrains width for optimal readability.</Text>
+<Container>
+  <SectionTitle textCenter>Get paid on time</SectionTitle>
+  <Text textCenter>Send an invoice in a minute and see when your client opens it.</Text>
+  <Button filled>Start free trial</Button>
 </Container>
 ```
 
@@ -97,7 +98,7 @@ Use `filled` for solid backgrounds. `outline` is the default. `shadow` adds a dr
   </Container>
   <Container secondary border padding>
     <Title secondary>Outline container (default)</Title>
-    <Text secondary>Border only styling</Text>
+    <Text secondary>Faint background with a border</Text>
   </Container>
   <Container shadow padding>
     <Title>Shadow container</Title>

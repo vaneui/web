@@ -20,7 +20,7 @@ const photo = "/puppy.webp";
 <Row flexWrap itemsStart>
   <Card skeleton className="w-80 max-w-full">
     <Row>
-      <Avatar src={photo} name="Biscuit"/>
+      <Avatar src={photo} name="Biscuit" alt=""/>
       <Col noGap>
         <Title sm>Biscuit</Title>
         <Text sm secondary>Head of snacks</Text>
@@ -34,7 +34,7 @@ const photo = "/puppy.webp";
   </Card>
   <Card className="w-80 max-w-full">
     <Row>
-      <Avatar src={photo} name="Biscuit"/>
+      <Avatar src={photo} name="Biscuit" alt=""/>
       <Col noGap>
         <Title sm>Biscuit</Title>
         <Text sm secondary>Head of snacks</Text>
@@ -73,7 +73,7 @@ return (
     </Label>
     <Card skeleton={loading} className="w-80 max-w-full">
       <Row>
-        <Avatar src={user ? photo : undefined} name={user?.name}/>
+        <Avatar src={user ? photo : undefined} name={user?.name} alt=""/>
         <Col noGap>
           <Title sm>{user?.name}</Title>
           <Text sm secondary>{user?.role}</Text>

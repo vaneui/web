@@ -9,12 +9,13 @@ Use one Section for each band of a page, such as a hero, a feature list or a foo
 
 ## Basic usage
 
-`md`, `wFull`, `flex`, `column`, `itemsStart`, `gap`, `padding`, `outline`, `sharp`, and `responsiveSizing` are defaults. Padding and gap automatically scale at tablet and mobile breakpoints because `responsiveSizing` is on.
+`md`, `wFull`, `flex`, `column`, `itemsStart`, `gap`, `padding`, `outline`, `sharp`, and `responsiveSizing` are defaults. Padding and gap automatically scale at tablet and mobile breakpoints because `responsiveSizing` is on. An appearance such as `secondary` paints a background, and a Section without one paints nothing.
 
 ```tsx demo
-<Section border>
-  <Title>Welcome section</Title>
-  <Text>Sections provide consistent vertical rhythm and full-width backgrounds.</Text>
+<Section secondary>
+  <SectionTitle>Talk to our team</SectionTitle>
+  <Text>Ask a question and get an answer within one working day.</Text>
+  <Button>Contact us</Button>
 </Section>
 ```
 
@@ -64,7 +65,7 @@ Sections support color appearances: `primary`, `secondary`, `success`, `danger`,
 <Col>
   <Section secondary filled>
     <Text fontSemibold>Secondary band</Text>
-    <Text>Subtle background to break up a long page.</Text>
+    <Text>Solid background to break up a long page.</Text>
   </Section>
   <Section primary>
     <Text fontSemibold>Primary section</Text>
@@ -93,7 +94,7 @@ Use `filled` for solid backgrounds (`outline` is the default). `shadow` adds a d
   </Section>
   <Section secondary border>
     <Title secondary>Outline section (default)</Title>
-    <Text secondary>Border-only styling</Text>
+    <Text secondary>Faint background with a border</Text>
   </Section>
   <Section shadow>
     <Title>Shadow section</Title>
@@ -257,7 +258,7 @@ See [Accessibility](/docs/foundations/accessibility) for what every screen needs
 
 ### Why doesn't my Section paint a background?
 
-A Section has no appearance by default, so it paints nothing and shows whatever is behind it. Give it one: `<Section primary>` paints the page surface, which a `data-theme="dark"` wrapper needs, and `<Section secondary filled>` paints a tinted band like the ones under [Appearances](#appearances). Add `border` when the band also needs a line around it.
+A Section has no appearance by default, so it paints nothing and shows whatever is behind it. Give it one: `<Section primary>` paints the page surface, which a `data-theme="dark"` wrapper needs, `<Section secondary>` paints a faint gray band like the [first example](#basic-usage), and `<Section secondary filled>` a strong gray one like the band under [Appearances](#appearances). Add `border` when the band also needs a line around it.
 
 ### How do I change a Section's padding with a class?
 

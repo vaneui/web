@@ -13,8 +13,9 @@ A card container with default styling. `md`, `primary`, `outline`, `squircle`, `
 
 ```tsx demo
 <Card>
-  <Title>Welcome to VaneUI</Title>
-  <Text>Compose interfaces with ready-to-use components.</Text>
+  <Title>Invite your team</Title>
+  <Text>Team members can see every project and leave comments.</Text>
+  <Button filled>Invite members</Button>
 </Card>
 ```
 
