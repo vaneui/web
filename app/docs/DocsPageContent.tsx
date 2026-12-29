@@ -76,7 +76,12 @@ export function DocsPageContent(
         },
       }}>
       <Container>
-        <Row xl relative itemsStart wFull>
+        <Row xl rowReverse relative itemsStart wFull className="[reading-flow:flex-visual]">
+          {/* Before the text, so that the first paint already has both columns */}
+          <Col sticky tabletHide noShrink className="styled-scrollbar top-26 w-52 max-h-[calc(100dvh-8.5rem)]">
+            <OnThisPage sections={sections} />
+          </Col>
+
           {/* Main Content */}
           <Col flex1 minW0>
             <Col>
@@ -135,11 +140,6 @@ export function DocsPageContent(
                 </Grid3>
               </Col>
             )}
-          </Col>
-
-          {/* On This Page Navigation */}
-          <Col sticky tabletHide noShrink className="styled-scrollbar top-26 w-52 max-h-[calc(100dvh-8.5rem)]">
-            <OnThisPage sections={sections} />
           </Col>
         </Row>
       </Container>

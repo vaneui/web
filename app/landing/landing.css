@@ -137,7 +137,7 @@
 
 /* Arrow nudge on linked tiles: the cells that carry brackets */
 .lp-nudge { transition: transform .25s cubic-bezier(.2,.7,.2,1); }
-:has(> .lp-brk):hover .lp-nudge { transform: translate(2px, -2px); }
+:hover > .lp-brk ~ * .lp-nudge { transform: translate(2px, -2px); }
 
 /* ---------- canvases ---------- */
 
