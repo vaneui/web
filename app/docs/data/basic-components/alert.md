@@ -9,13 +9,24 @@ Alert shows messages such as a save confirmation, a failed payment or an upload 
 
 ## Basic usage
 
-Alert is a live region: assistive technology announces its content when it appears, without the user having to find it. Use it for messages that result from something the user just did.
+Alert is a live region: assistive technology announces its content when it appears, without the user having to find it. Use it for messages that result from something the user just did. Most need three things: a title that says what happened, a sentence that says what to do next, and a `Button` when there is something to press.
 
 ```tsx demo
-<Alert>Scheduled maintenance starts at 02:00 UTC.</Alert>
+<Alert danger>
+  <CircleExclamationPoint />
+  <Col>
+    <Col noGap>
+      <Text fontSemibold>Upload failed</Text>
+      <Text>The file is over 10MB. Choose a smaller one.</Text>
+    </Col>
+    <Button danger filled>Choose file</Button>
+  </Col>
+</Alert>
 ```
 
-By default it renders `role="alert"`, which interrupts. For a message that can wait for a natural pause, use `polite`, which renders `role="status"`.
+Alert adds no icon of its own. The one here is from the `lucide-react` package. Any SVG that draws in `currentColor` takes the same size and color (see [Icons](/docs/foundations/icons)).
+
+By default Alert renders `role="alert"`, which interrupts. For a message that can wait for a natural pause, use `polite`, which renders `role="status"`. A confirmation that leaves the user nothing to do can be one line of text.
 
 ```tsx demo
 <Alert polite success>Your changes were saved.</Alert>
@@ -68,7 +79,7 @@ A `Text`, `Col`, `Stack` or `Row` placed directly in an Alert takes the free wid
 </Alert>
 ```
 
-For a message of several lines, or more than one button, put the buttons in the `Col`, under the text.
+Put the buttons in the `Col`, under the text, when the message has several lines, when there is more than one button, or when the Alert has to fit a phone, where a button beside the message leaves the text a narrow column. [Basic usage](#basic-usage) does this with one button.
 
 ```tsx demo
 <Alert danger>
