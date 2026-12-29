@@ -83,8 +83,8 @@
 /* A browser may round small letters to whole px, and enlarged they stand unevenly. A button does not inherit this. */
 .bp-subject, .bp-subject * { text-rendering: geometricPrecision; }
 
-/* A picture changes nothing under the pointer and starts no motion of its own */
-.bp-subject * { transition: none !important; animation: none !important; }
+/* A picture changes nothing under the pointer and starts no motion of its own, but a Spinner is its turning */
+.bp-subject :not(.vane-spinner) { transition: none !important; animation: none !important; }
 
 /* ---------- lines ---------- */
 
