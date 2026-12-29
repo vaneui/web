@@ -513,7 +513,7 @@ export function allTokenGroups(file: unknown = FILE): Array<{ id: TokenGroupId; 
   return ALL_TOKEN_GROUPS.map((group) => ({ ...group, rows: rows.filter((row) => row.group === group.id) })).filter((group) => group.rows.length);
 }
 
-/** Once each, without the file's own and a scheme's. */
+/** The descriptions of the groups the rows sit in, once each, without the file's own and a scheme's. */
 export function groupLeads(rows: readonly TokenRow[]): Array<{ from: string; text: string }> {
   const leads = new Map<string, string>();
   for (const row of rows) {

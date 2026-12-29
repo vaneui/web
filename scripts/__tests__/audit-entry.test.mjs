@@ -1,4 +1,4 @@
-// A check must not import its own entry script: the import waits for that script, which waits for the check.
+// An audit script must not await its run: a check imports that script, and the import waits for its top level.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';

@@ -4,7 +4,7 @@ import type { Box } from '../../lib/blueprint/geometry';
 import { textWidth, type Mark, type Side } from './marks';
 
 export interface Shape {
-  /** `level` leads a height to the ruler, `edge` outlines a part, `round` is a corner, `zone` a hatched strip. */
+  /** `level` leads to the ruler, `edge` outlines a part, `round` is a corner's dashed circle, `zone` a hatched strip. */
   look: 'line' | 'faint' | 'level' | 'edge' | 'corner' | 'round' | 'band' | 'zone';
   d: string;
   /** Cuts the shape to an outline */

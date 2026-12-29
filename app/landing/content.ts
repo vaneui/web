@@ -5,7 +5,7 @@ import { dog as dogData } from './data/dog';
 
 export { PRODUCT };
 
-// 376px, for 200px at 2x. The share image reads public/puppy.png, the source.
+// A 376px WebP, about 2x for photos up to 200px wide. The share image reads the source, public/puppy.png.
 export const dog = { ...dogData, image: '/puppy.webp' };
 
 export const VERSION = pkg.version;

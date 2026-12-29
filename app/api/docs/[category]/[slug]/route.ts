@@ -27,7 +27,7 @@ export async function GET(
     status: 200,
     headers: {
       'Content-Type': 'text/markdown; charset=utf-8',
-      // The page URL can answer with this body too, so a cache must keep it from a browser. The host may drop Vary.
+      // For the page URL, which can answer with this body. Also in next.config.mjs, whose Vary the host may replace.
       Vary: 'Accept',
     },
   });

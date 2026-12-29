@@ -103,7 +103,7 @@ const sourcesIn = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(
 });
 
 /**
- * Under scripts/__tests__ and lib, each with whether it may. Only a test here that loads chromium.mjs may.
+ * Under scripts/__tests__ and lib, each with whether it may: only chromium.mjs, and a test here that loads it.
  * @param {string} root the repository, or a tree laid out like it
  * @returns {{ file: string, allowed: boolean }[]} paths relative to root, sorted
  */

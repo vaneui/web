@@ -37,7 +37,7 @@ export function WorkspaceMenu({ current = "/inbox" }: { current?: string }) {
   );
 }
 
-/** A rail of workspaces and the links of the current one. A page with a header can hold WorkspaceMenu itself. */
+/** A rail of workspaces and the links of the current one. With a header: menuButton={false}, WorkspaceMenu in it. */
 export function WorkspaceSidebar({ current = "/inbox", menuButton = true }: { current?: string; menuButton?: boolean }) {
   return (
     <Row noGap itemsStretch noShrink>

@@ -67,7 +67,7 @@ export function extractFences(mdSource) {
       continue;
     }
 
-    // Kept so that renderers can pair fences by index; it gets no wrapper.
+    // Kept, so a fence takes its place among those with the same body; it gets no wrapper.
     result.fences.push({
       id: null,
       kind: 'inline',

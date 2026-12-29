@@ -13,7 +13,7 @@ export type CompileResult =
   | { ok: true; Component: ComponentType }
   | { ok: false; error: string };
 
-// Runs on every render, so hooks work. The scope wraps the body, so a snippet can declare a name the scope has.
+// The snippet's body runs on every render, so hooks work. The scope wraps it, so it can redeclare a scope name.
 export function compile(code: string): CompileResult {
   try {
     const { code: js } = transform(code, {

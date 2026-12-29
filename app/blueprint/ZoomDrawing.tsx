@@ -15,7 +15,7 @@ const MOVE = 1500;
 const HOLD = 2600;
 const ease = (p: number) => (p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2);
 
-/** Plays while it is on the screen. The camera moves by transform alone, with no React render. */
+/** Plays while it is on the screen. The camera moves the card and the paper by script, with no React render. */
 export function ZoomDrawing() {
   const reduced = usePrefersReducedMotion();
   const [zoom, setZoom] = useState<Zoom | null>(null);

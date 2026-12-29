@@ -1781,7 +1781,7 @@ export async function auditUnknownScripting(browser, url, { width = 1280, ...tim
   return issues.map((issue) => `${width}px: in a browser without the scripting media feature ${issue}`);
 }
 
-/** A component may wait this long for a script that does not come, in the page's own time. */
+/** A component must wait SCRIPT_WAIT for a late script, and may wait LOST_SCRIPT_TIMEOUT for one that never comes. */
 const LOST_SCRIPT_TIMEOUT = 5_000;
 const SCRIPT_WAIT = 3_500;
 
@@ -3272,7 +3272,7 @@ export async function auditFigureModes(page, usual, { width = 1280, timeout } = 
 /** A page of each kind. In both themes: on paper the library is light, and a color of the site's own may stay dark. */
 const PRINTED = ['/', '/docs/basic-components/button', '/blocks/cards', '/tools/contrast-checker', '/playground'];
 
-/** Runs in the page shown as print: texts under 4.5:1 (large 3:1), but for text on a `::before` or a skeleton. */
+/** Runs in the page shown as print: texts under 4.5:1 (large 3:1). It misreads text on a `::before` or a skeleton. */
 function readPrintedText(painter) {
   const { over, ratio } = painter();
   // Else a color is still on its way from the screen's to the printed one
@@ -3519,7 +3519,7 @@ export async function auditShareImage(base) {
 const ROUNDED = 'with letters rounded to whole pixels';
 
 /**
- * Once more with `rounded` letters, which change what stands on its squares. One theme and no other check needs it.
+ * Again with `rounded` letters: a drawing as wide as its text may then leave its squares. One theme is enough.
  * @param {import('playwright').Browser} browser one started with `rounded` letters
  * @param {string} url
  * @param {{ expected?: string, widths?: number[], drawTimeout?: number, redrawTimeout?: number }} [options] `expected`: the drawing the page must have

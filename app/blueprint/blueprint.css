@@ -36,7 +36,7 @@
   height: 100%;
 }
 
-/* The squares start at the middle, so a component a whole number of them wide has its corner on a crossing. */
+/* A line runs down the middle, so a component an even number of squares wide has its corner on a crossing. */
 .bp-live {
   --bp-side: 1.5rem;
   background-origin: content-box;

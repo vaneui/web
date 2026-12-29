@@ -83,7 +83,7 @@ export function extractFences(mdSource: string): ExtractedFences {
       continue;
     }
 
-    // Listed so fences can be paired by index; build-examples.mjs writes no wrapper for it.
+    // Listed, so a fence takes its place among those with the same body; build-examples.mjs writes no wrapper for it.
     result.fences.push({
       id: null,
       kind: 'inline',

@@ -137,7 +137,7 @@ export default async function Page({params}: DocsPageProps) {
     changelog = { kind: 'latest', older: parts.minors.slice(1).map(minor => minorLink(minor, base)) };
     olderMinorSlugs = parts.minors.slice(1).map(minor => minor.slug);
   } else if (docsPage.mdPath) {
-    // Path 2: legacy markdown guide referenced by mdPath.
+    // Legacy guide referenced by `mdPath`.
     const filePath = path.join(process.cwd(), './app/docs/data/', docsSection.slug, docsPage.mdPath);
     let raw: string | null = null;
     try {

@@ -398,7 +398,7 @@ async function copy(browser, base, path) {
   return issues;
 }
 
-/** Enter copies `var(--color-...)`, says "Copied" in a role="status" line and keeps focus. Three rows are pressed. */
+/** Enter copies `var(--color-...)` or the path, says "Copied" in a role="status" line and keeps focus. */
 export async function tokenCopy(browser, base, path) {
   const issues = [];
   for (const width of [1280, 375]) {
@@ -1750,7 +1750,7 @@ export async function auditInteractions(browser, base, path) {
   return [...new Set(issues)];
 }
 
-/** The pass on its own (Usage at the top) */
+/** The pass on its own: `node scripts/interaction-audit.mjs --base http://localhost:3000 --only /playground` */
 async function runAlone() {
   const { chromium } = await import('playwright');
   const { values: args } = parseArgs({ options: { base: { type: 'string', default: 'http://localhost:3000' }, only: { type: 'string' } } });
