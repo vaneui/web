@@ -112,7 +112,7 @@ The ratios are WCAG 2 ratios.
 - **Value text** (field values, labels, body text) reaches 4.5:1 in every appearance and variant, at rest, hovered and pressed, in light and dark, and with any seed.
 - **Placeholders** are lighter on purpose, and some fall under 4.5:1 ([details](/docs/form-components/input#variants)). Give every field a visible label.
 - **Edges and focus** reach 3:1: toggle edges, the line of an outline field, the focus ring against the page and the halo of a focused field. A `ghost` field paints no edge, so use it for inline editing only.
-- **`prefers-contrast: more`** strengthens secondary and tertiary text, borders and the track of a `Switch` that is off, and a `Progress` track turns gray with a 1px edge, so its value stands out.
+- **`prefers-contrast: more`** strengthens secondary and tertiary text, borders and the track of a `Switch` that is off. A `Progress` track also turns gray with a 1px edge, so its value stands out.
 
 Check your own pairs with the [contrast checker](/tools/contrast-checker).
 
@@ -432,7 +432,7 @@ The components read `--transition-duration` and `--transition-timing` for transi
 
 ### What moves by default
 
-The `transition` prop eases colors, borders, shadows and transforms, and the focus color shows at once. `noTransition` turns it off. Controls, fields, `NavLink`, `MenuItem`, `Chip`, `Badge` and `Progress` have it on. `Card`, `Row`, `Col` and `Icon` do not.
+The `transition` prop eases colors, borders, shadows and transforms, and `noTransition` turns it off. The focus color shows at once. Controls, fields, `NavLink`, `MenuItem`, `Chip`, `Badge` and `Progress` have it on. `Card`, `Row`, `Col` and `Icon` do not.
 
 | Effect | Motion | Under reduced motion |
 |--------|--------|----------------------|

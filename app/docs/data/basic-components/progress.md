@@ -56,7 +56,7 @@ Size sets the bar height: 2, 4, 6, 8 and 12px from `xs` to `xl`, with `md` (6px)
 
 ## Appearances
 
-The fill is a filled bar in the appearance color, and the track stays neutral whatever the appearance. Without an appearance, the fill is the blue `accent`. Set `primary` for the near-black ink fill in light mode (near-white in dark mode). Under more contrast (`prefers-contrast: more`) the track is gray with a 1px edge, so it stands out from its surface and the value from the track.
+The fill is a filled bar in the appearance color, and the track stays neutral whatever the appearance. Without an appearance, the fill is the blue `accent`. Set `primary` for the near-black ink fill in light mode (near-white in dark mode). Under more contrast (`prefers-contrast: more`) the track is gray with a 1px edge. This makes the track stand out from its surface, and the value from the track.
 
 ```tsx demo
 <Col>

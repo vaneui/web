@@ -29,7 +29,7 @@ Use Badge for a short status or count that the reader reads and does not act on:
 
 ## Sizes
 
-Badges come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The heights are 16, 20, 24, 28 and 32px from `xs` to `xl`, so the default has 12px text and is 20px tall. The text is 11, 12, 14, 16 and 18px, the same as a Chip of each height. At every size the text is centered by the height of its capital letters. It sits in a `<span class="vane-text-run">`, which [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+Badges come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. From `xs` to `xl`, the heights are 16, 20, 24, 28 and 32px, and the text is 11, 12, 14, 16 and 18px, the same as a Chip of each height. At every size the text is centered by the height of its capital letters. It sits in a `<span class="vane-text-run">`, which [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
 
 ```tsx demo
 <Row flexWrap>
