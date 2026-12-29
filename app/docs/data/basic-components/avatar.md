@@ -86,7 +86,7 @@ The default is a flat gray `secondary` `outline` circle with no border. A `prima
 </Col>
 ```
 
-## Circle or square
+## Shapes
 
 `pill` (a circle) is the default. `squircle` and `rounded` give a square with corners a quarter of the size (`squircle` is the smoother curve where the browser supports `corner-shape`), which suits a team, a workspace or a company logo. `sharp` drops the corners.
 
@@ -149,6 +149,18 @@ AvatarGroup lays avatars out in one row, each overlapping the one before it by a
 ```tsx demo
 <Avatar src={photo} name="Biscuit" imgProps={{ loading: 'lazy', decoding: 'async' }}/>
 ```
+
+## Other props
+
+`Avatar` and `AvatarGroup` take these besides the boolean props.
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `src` |  | Image URL on `Avatar`. When it is missing or fails to load, the avatar shows its children, else the initials of `name`, else a person icon |
+| `name` |  | Name of the person or thing: the accessible name and the source of the initials |
+| `alt` | `name` | Text alternative on `Avatar`. An empty string makes the avatar decorative |
+| `max` |  | Avatars an `AvatarGroup` shows. The rest become one "+N" avatar |
+| `total` |  | Full count on `AvatarGroup` when the children are only the first few. The "+N" counts the rest |
 
 ## Avatar do and don't
 

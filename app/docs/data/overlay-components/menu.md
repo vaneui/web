@@ -3,16 +3,14 @@ componentKey: menu
 propsTables: Menu=menu.popup, MenuItem=menu.item, MenuLabel=menu.label
 importPath: 'import { Menu } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/menu/Menu.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Menu holds actions that apply to one object or view, such as edit, duplicate or share. The dropdown is a Popup with `role="menu"`, each MenuItem is a `<button>` with `role="menuitem"` by default, and the trigger gets `aria-haspopup="menu"` and `aria-expanded`. To pick a value that a form submits, use [Select](/docs/form-components/select); for navigation that stays visible in a sidebar or header, use [NavLink](/docs/basic-components/navlink).
 
 ## Basic usage
 
-A dropdown menu triggered by a button. Pass the trigger as a React element via the `trigger` prop; children are the menu contents. Includes full keyboard navigation (Arrow keys, Enter, Escape, Tab) and focus management with a keyboard-visible outline on each item. Focus returns to the trigger when the menu closes, unless it has moved on to another control (a press outside, or an item's action that focuses a field). `Tab` and `Shift+Tab` close an open menu and move focus to the control after the trigger (or the one before it), from a submenu too. Escape closes only the topmost layer: a submenu before its parent menu, and a menu inside a `Modal` before the dialog. Moving the pointer to another item closes a submenu that is open.
-
-The popup takes its accessible name from the trigger through `aria-labelledby`, and a trigger without an `id` gets a generated one. An `aria-label` or `aria-labelledby` you set on the menu is kept. The item focused last is the menu's one tab stop, and hovering an item focuses it. These need `@vaneui/ui` 1.6.0 or later.
+Pass the trigger as a React element in the `trigger` prop; the children are the menu's contents. The menu works from the keyboard, as listed under [keyboard support](#menu-keyboard-and-screen-reader-support).
 
 The trigger should be a button: a `Button`, an `IconButton`, a `NavLink` without `href`, or a `MenuItem` for a submenu. ARIA allows `aria-haspopup` and `aria-expanded` on none of a `Badge`, an `Avatar`, a `Card` or a text field, so a trigger that renders one of those gets only `aria-controls`, and a development warning names it. A keyboard cannot reach such a trigger either: put the `Avatar` or `Badge` inside an `IconButton` or a `Button`. This needs `@vaneui/ui` 1.13.2 or later; before it, every trigger got both attributes.
 
@@ -32,6 +30,78 @@ A Menu holds actions on one object or view that do not need to stay in sight: re
 - Navigation that stays in view in a sidebar or header is a [NavLink](/docs/basic-components/navlink). A phone header that folds its links into a menu button is the exception, covered in [the current page in a navigation menu](#the-current-page-in-a-navigation-menu).
 - Two or three actions used often are [Buttons](/docs/basic-components/button) in a [Row](/docs/layout-components/row): a menu hides them behind an extra click.
 - A panel with fields, text or a preview is a [Popup](/docs/overlay-components/popup).
+
+## Anatomy
+
+A Menu pairs a trigger with a dropdown that holds labels, items and dividers.
+
+```anatomy
+menu
+```
+
+## Sizes
+
+Set a size on `Menu` (e.g. `<Menu lg>`) and the dropdown popup, every `MenuItem`, `MenuLabel`, and nested `Divider` scale together automatically. No need to repeat the size on every child. A `MenuItem` is as tall as a `Button` of its size (24, 32, 36, 40 and 48px from `xs` to `xl`) with the same text size, a `MenuLabel` takes the same text size, the popup frame adjusts its inner padding, and dividers match. Individual children can still override with their own size prop. At every size the text of a `MenuItem` and a `MenuLabel` is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+
+```tsx demo
+<Row flexWrap>
+  <Menu xs trigger={<Button xs>xs</Button>}>
+    <MenuLabel>Actions</MenuLabel>
+    <MenuItem>Edit</MenuItem>
+    <Divider />
+    <MenuItem danger>Delete</MenuItem>
+  </Menu>
+  <Menu sm trigger={<Button sm>sm</Button>}>
+    <MenuLabel>Actions</MenuLabel>
+    <MenuItem>Edit</MenuItem>
+    <Divider />
+    <MenuItem danger>Delete</MenuItem>
+  </Menu>
+  <Menu md trigger={<Button md>md</Button>}>
+    <MenuLabel>Actions</MenuLabel>
+    <MenuItem>Edit</MenuItem>
+    <Divider />
+    <MenuItem danger>Delete</MenuItem>
+  </Menu>
+  <Menu lg trigger={<Button lg>lg</Button>}>
+    <MenuLabel>Actions</MenuLabel>
+    <MenuItem>Edit</MenuItem>
+    <Divider />
+    <MenuItem danger>Delete</MenuItem>
+  </Menu>
+  <Menu xl trigger={<Button xl>xl</Button>}>
+    <MenuLabel>Actions</MenuLabel>
+    <MenuItem>Edit</MenuItem>
+    <Divider />
+    <MenuItem danger>Delete</MenuItem>
+  </Menu>
+</Row>
+```
+
+## Appearances, variants and shapes
+
+The props you set on `Menu` reach the dropdown frame, so the popup takes the shape, variant and appearance rather than the trigger.
+
+```tsx demo
+<Row flexWrap>
+  <Menu trigger={<Button>squircle, the default</Button>}>
+    <MenuItem>Edit</MenuItem>
+    <MenuItem>Duplicate</MenuItem>
+  </Menu>
+  <Menu sharp trigger={<Button>sharp</Button>}>
+    <MenuItem>Edit</MenuItem>
+    <MenuItem>Duplicate</MenuItem>
+  </Menu>
+  <Menu filled secondary trigger={<Button>filled secondary</Button>}>
+    <MenuItem>Edit</MenuItem>
+    <MenuItem>Duplicate</MenuItem>
+  </Menu>
+  <Menu border info trigger={<Button>info border</Button>}>
+    <MenuItem>Edit</MenuItem>
+    <MenuItem>Duplicate</MenuItem>
+  </Menu>
+</Row>
+```
 
 ## Labels and dividers
 
@@ -89,7 +159,9 @@ Any appearance prop works on `MenuItem` for semantic coloring of individual acti
 </Menu>
 ```
 
-## Disabled items
+## States
+
+### Disabled items
 
 Set `disabled` on a `MenuItem` to prevent interaction. Disabled items are skipped during keyboard navigation and announced via `aria-disabled`.
 
@@ -157,70 +229,6 @@ return (
     </MenuItem>
   </Menu>
 );
-```
-
-## Shape, variant and appearance
-
-The props you set on `Menu` reach the dropdown frame, so the popup takes the shape, variant and appearance rather than the trigger.
-
-```tsx demo
-<Row flexWrap>
-  <Menu trigger={<Button>squircle, the default</Button>}>
-    <MenuItem>Edit</MenuItem>
-    <MenuItem>Duplicate</MenuItem>
-  </Menu>
-  <Menu sharp trigger={<Button>sharp</Button>}>
-    <MenuItem>Edit</MenuItem>
-    <MenuItem>Duplicate</MenuItem>
-  </Menu>
-  <Menu filled secondary trigger={<Button>filled secondary</Button>}>
-    <MenuItem>Edit</MenuItem>
-    <MenuItem>Duplicate</MenuItem>
-  </Menu>
-  <Menu border info trigger={<Button>info border</Button>}>
-    <MenuItem>Edit</MenuItem>
-    <MenuItem>Duplicate</MenuItem>
-  </Menu>
-</Row>
-```
-
-## Sizes
-
-Set a size on `Menu` (e.g. `<Menu lg>`) and the dropdown popup, every `MenuItem`, `MenuLabel`, and nested `Divider` scale together automatically. No need to repeat the size on every child. A `MenuItem` is as tall as a `Button` of its size (24, 32, 36, 40 and 48px from `xs` to `xl`) with the same text size, a `MenuLabel` takes the same text size, the popup frame adjusts its inner padding, and dividers match. Individual children can still override with their own size prop. At every size the text of a `MenuItem` and a `MenuLabel` is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
-
-```tsx demo
-<Row flexWrap>
-  <Menu xs trigger={<Button xs>xs</Button>}>
-    <MenuLabel>Actions</MenuLabel>
-    <MenuItem>Edit</MenuItem>
-    <Divider />
-    <MenuItem danger>Delete</MenuItem>
-  </Menu>
-  <Menu sm trigger={<Button sm>sm</Button>}>
-    <MenuLabel>Actions</MenuLabel>
-    <MenuItem>Edit</MenuItem>
-    <Divider />
-    <MenuItem danger>Delete</MenuItem>
-  </Menu>
-  <Menu md trigger={<Button md>md</Button>}>
-    <MenuLabel>Actions</MenuLabel>
-    <MenuItem>Edit</MenuItem>
-    <Divider />
-    <MenuItem danger>Delete</MenuItem>
-  </Menu>
-  <Menu lg trigger={<Button lg>lg</Button>}>
-    <MenuLabel>Actions</MenuLabel>
-    <MenuItem>Edit</MenuItem>
-    <Divider />
-    <MenuItem danger>Delete</MenuItem>
-  </Menu>
-  <Menu xl trigger={<Button xl>xl</Button>}>
-    <MenuLabel>Actions</MenuLabel>
-    <MenuItem>Edit</MenuItem>
-    <Divider />
-    <MenuItem danger>Delete</MenuItem>
-  </Menu>
-</Row>
 ```
 
 ## Controlled state
@@ -348,7 +356,9 @@ The dropdown is a Popup with `role="menu"` and `aria-orientation="vertical"`, na
 | `Escape` | Closes the topmost level and returns focus to its trigger |
 | `Tab` | Closes the menu |
 
-- **Focus.** Opening the menu focuses an item, and hovering an item focuses it. When the menu closes while focus was inside it or lost, focus goes back to the trigger.
+- **Focus.** Opening the menu focuses an item, and hovering an item focuses it. Each item shows an outline on keyboard focus, and the item focused last is the menu's one tab stop. When the menu closes while focus was inside it or lost, focus goes back to the trigger. It stays where it is if it has moved to another control (a press outside, or an item's action that focuses a field).
+- **Closing levels.** `Tab` and `Shift+Tab` move focus to the control after the trigger (or the one before it), from a submenu too. `Escape` closes a submenu before its parent menu, and a menu inside a `Modal` before the dialog. Moving the pointer to another item closes an open submenu.
+- **Name.** The popup takes its accessible name from the trigger through `aria-labelledby`, and a trigger without an `id` gets a generated one. An `aria-label` or `aria-labelledby` you set on the menu is kept. Naming from the trigger, the single tab stop and focus on hover need `@vaneui/ui` 1.6.0 or later.
 - **What VaneUI adds.** `aria-haspopup="menu"`, `aria-expanded` and `aria-controls` on a button trigger, and `aria-disabled` on a disabled item, which the arrow keys and typeahead skip.
 - **What you add.** A name for an icon-only trigger, `aria-current="page"` on the current item of a navigation menu, and `role="menuitemcheckbox"` or `role="menuitemradio"` with `aria-checked` for a checkable item.
 

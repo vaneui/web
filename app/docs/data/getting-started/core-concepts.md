@@ -2,7 +2,7 @@ VaneUI turns common design decisions into boolean props, and the defaults follow
 
 ## Boolean props API
 
-At its core, VaneUI uses **boolean props** instead of string enums for cleaner JSX:
+VaneUI uses **boolean props** instead of string values, which keeps JSX short:
 
 ```tsx
 // VaneUI approach
@@ -31,7 +31,7 @@ VaneUI components follow a three-layer architecture:
 Each component gets its theme from `ThemeContext` via `useTheme()` and passes props to `ThemedComponent`, which computes the final CSS classes.
 
 ### Layer 2: theme system
-The `ComponentTheme` class orchestrates class generation. It walks a tree of `BaseClassMapper` subclasses (like `FontSizeClassMapper`, `RadiusClassMapper`) that each generate specific CSS classes based on the active props.
+The `ComponentTheme` class turns the active props into CSS classes.
 
 ### Layer 3: CSS variables
 Components output **data attributes** (`data-size`, `data-appearance`, `data-variant`) that CSS rules in `rules.css` use to set CSS variables. These variables are then consumed by Tailwind utility classes.
@@ -56,7 +56,7 @@ When you pass props, VaneUI selects ONE value per category based on priority:
 
 ## Prop combinations
 
-Boolean props can be combined naturally to create the exact styling you need:
+Props from different categories combine on one component:
 
 ```tsx
 <Button primary lg pill shadow>
@@ -80,7 +80,7 @@ VaneUI uses a [three-tier CSS variable system](/docs/customization/css-variables
 Set by component class based on `data-size`:
 ```css
 .vane-button[data-size="md"] {
-  --fs-unit: 8;   /* Font size unit */
+  --fs-unit: 7;   /* Font size unit */
   --py-unit: 2;   /* Padding Y unit */
 }
 ```
@@ -109,7 +109,7 @@ Set by `data-variant` + `data-appearance` attributes:
 
 ## Mixing custom classes
 
-You can always [add your own Tailwind classes](/docs/customization/customizing-styles) via `className` to fine-tune any edge case:
+For what the props do not cover, [add your own Tailwind classes](/docs/customization/customizing-styles) with `className`:
 ```tsx demo
 <Button lg filled className="hover:opacity-80 shadow-xl">
   Get started
@@ -118,7 +118,7 @@ You can always [add your own Tailwind classes](/docs/customization/customizing-s
 
 User-provided `className` takes precedence over theme classes for the same properties (via `twMerge`).
 
-## Customization options
+## Four ways to change the theme
 
 ### CSS variables
 Override colors globally or for any subtree. A `:root` rule sets the light value; a pair on the `data-theme` elements, after the VaneUI stylesheet, covers pages and subtrees that set `data-theme` (the Next.js and Vite setups use `system`):

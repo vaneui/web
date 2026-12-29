@@ -1,13 +1,14 @@
 'use client';
 
-// Search and group live in the URL. The page is prerendered without them, so hydration shows every row first.
+// Search (by row text, or a group's name and description) and group live in the URL; prerendered without them.
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Check, Copy, Search } from 'lucide-react';
 import { Code, Col, IconButton, Input, Label, Row, Select, Text } from '@vaneui/ui';
 import {
-  ALL_TOKEN_GROUPS, allTokenGroups, groupLeads, plainText,
+  ALL_TOKEN_GROUPS, GROUP_DESCRIPTIONS, allTokenGroups, groupLeads, plainText,
   type RowValue, type TokenGroupId, type TokenRow,
 } from '../../../lib/reference/tokens';
+import { chipOf } from '../../../lib/reference/colorTokens';
 import { SCHEME_NAMES, TokenChip, UsedBy } from './parts';
 
 const GROUPS = allTokenGroups();
@@ -69,7 +70,9 @@ function MiniCurve({ points }: { points: readonly number[] }) {
 function Sample({ row, value }: { row: TokenRow; value: RowValue }) {
   if (row.kind === 'color' && value.color) {
     if (row.name.startsWith('--color-') && value.scheme) {
-      return <TokenChip token={row.name} scheme={value.scheme} chip={{ kind: 'fill' }}/>;
+      // A line on a fill is drawn as one, as in its token table; every other color as a square
+      const chip = chipOf(row.name);
+      return <TokenChip token={row.name} scheme={value.scheme} chip={chip?.kind === 'line' ? chip : { kind: 'fill' }}/>;
     }
     const { hex, alpha } = value.color;
     const paint = alpha < 1 ? `color-mix(in srgb, ${hex} ${Math.round(alpha * 1000) / 10}%, transparent)` : hex;
@@ -144,6 +147,13 @@ function TokenListRow({ row, shown, copied, onCopy }: RowProps) {
 
 const TEXTS = new Map(GROUPS.flatMap((g) => g.rows.map((row) => [row.name, rowText(row).toLowerCase()] as const)));
 
+/** A group's own text (name, description): a search it holds shows every row, so "padding" finds the spacing steps. */
+const GROUP_TEXTS = new Map(GROUPS.map((g) => [g.id, [
+  g.label,
+  GROUP_DESCRIPTIONS[g.id],
+  ...groupLeads(g.rows).map((lead) => `${lead.from}: ${lead.text}`),
+].join(' ').replace(/\s+/g, ' ').toLowerCase()] as const));
+
 export default function AllTokens() {
   const search = useSyncExternalStore(subscribe, currentSearch, noSearch);
   const params = new URLSearchParams(search);
@@ -168,7 +178,10 @@ export default function AllTokens() {
   };
 
   const needle = query.toLowerCase();
-  const isShown = (groupId: TokenGroupId, row: TokenRow) => (group === ALL || group === groupId) && (!needle || (TEXTS.get(row.name) ?? '').includes(needle));
+  const found = (groupId: TokenGroupId, row: TokenRow) => !needle
+    || (TEXTS.get(row.name) ?? '').includes(needle)
+    || (GROUP_TEXTS.get(groupId) ?? '').includes(needle);
+  const isShown = (groupId: TokenGroupId, row: TokenRow) => (group === ALL || group === groupId) && found(groupId, row);
   const shownCount = GROUPS.reduce((n, g) => n + g.rows.filter((row) => isShown(g.id, row)).length, 0);
 
   return (
@@ -204,6 +217,7 @@ export default function AllTokens() {
             <div key={g.id} data-token-group={g.id} className="ref-token-group" hidden={!any}>
               <Col sm>
                 <Text fontSemibold>{g.label}</Text>
+                <Text sm secondary>{GROUP_DESCRIPTIONS[g.id]}</Text>
                 {groupLeads(g.rows).map((lead) => (
                   <Text key={lead.from} sm secondary><Code xs>{lead.from}</Code>: {lead.text}</Text>
                 ))}

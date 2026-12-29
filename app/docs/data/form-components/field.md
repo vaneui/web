@@ -3,6 +3,7 @@ componentKey: field
 importPath: 'import { Field } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/field/Field.tsx
 since: 1.1.0
+propsTables: Field=field.main, Label=field.label, Col=field.controlRow, Text=field.description
 ---
 
 Use Field when a control has help text or an error message. A bare [Label](/docs/form-components/label) associates text with a control but links neither message to it, so a screen reader announces that the control is invalid and never says why. For a control that needs a visible name and nothing else, a Label is enough. Field renders a `<div>` that holds a `<label>`, the control, and the help and error text as `<p>` elements. For a whole form built from Fields, with validation, values and submit, see [Forms](/docs/form-components/forms).
@@ -16,6 +17,16 @@ Field wires a control to its label, help text and error message. It generates on
   <Input type="email" placeholder="you@company.com"/>
 </Field>
 ```
+
+## Anatomy
+
+A Field stacks a label, the control, the help text and the error message.
+
+```anatomy
+field
+```
+
+`Field` is the only component exported here. Its parts are set through the `field` theme node, as under [Customizing](#customizing). In the props tables, Label is the `field.label` part, Col is `field.controlRow` and Text is `field.description`. `field.error` takes the same props as the Text table, and is `danger` by default where the help text is `secondary`.
 
 ## Field, Label or Alert: where a field's text goes
 
@@ -48,7 +59,7 @@ In this self-rendering mode, surface props (`appearance`, `variant`, `shape`, `b
 <Field type="text" filled secondary label="Name" description="Filled and secondary route to the input, not the wrapper."/>
 ```
 
-Three details are worth knowing before you reach for them.
+Three details differ from passing the control as a child.
 
 `onChange` is typed for whichever control Field might render, so its event target is the union of an input, a select and a textarea. Reading a property that only one of them has needs a cast:
 
@@ -69,52 +80,6 @@ Three details are worth knowing before you reach for them.
 <Col>
   <Field checkbox label="Subscribe to the newsletter" description="One email a month."/>
   <Field switch label="Beta features"/>
-</Col>
-```
-
-## Error state
-
-Passing `error` renders the message and marks the control invalid, so the danger cue and the message can never disagree. With a message you do not set `invalid` yourself.
-
-```tsx demo
-<Col>
-  <Field label="Display name" error="This name is already taken.">
-    <Input defaultValue="alex.rivera"/>
-  </Field>
-
-  <Field
-    label="Password"
-    description="At least 12 characters."
-    error="Too short."
-  >
-    <Input type="password" defaultValue="short"/>
-  </Field>
-</Col>
-```
-
-When both `description` and `error` are present, the control is described by both, in that order.
-
-An empty string for `error` or `description` means no message, so `error={errors.email ?? ''}` leaves the field valid. This needs `@vaneui/ui` 1.6.0 or later: before that, `error=""` marked the control invalid.
-
-An invalid control gets a danger border and ring plus `aria-invalid="true"`, and on `Input` a trailing alert icon, so the state is never signalled by colour alone.
-
-A control the user has left invalid takes the danger border and ring on its own through `:user-invalid`, without `error` or `invalid`: an emptied `required` field, a wrong `type`, or any invalid field after a submit attempt. An untouched field keeps its look. This applies to Input, Textarea, Select, Checkbox, Radio and Switch from `@vaneui/ui` 1.8.6. The stylesheet adds no `aria-invalid` and no error icon, so a screen reader hears nothing until you pass an `error` or `invalid`. [Forms](/docs/form-components/forms#danger-look-for-fields-the-user-left-invalid) shows an example.
-
-## Invalid without a message
-
-Set `invalid` on the Field when the control is invalid but the reason is reported elsewhere, such as a cross-field check or a server error shown in a banner. The control gets the same danger cue and `aria-invalid` as with an `error`, and no message element is rendered. `error={true}` does the same. The `invalid` prop needs `@vaneui/ui` 1.5.0 or later.
-
-```tsx demo
-<Col>
-  <Text sm danger>The end date is before the start date.</Text>
-  <Row mobileStack>
-    <Field label="Start" invalid>
-      <Input type="date" defaultValue="2026-11-20"/>
-    </Field>
-    <Field label="End" invalid>
-      <Input type="date" defaultValue="2026-11-10"/>
-    </Field>
-  </Row>
 </Col>
 ```
 
@@ -154,7 +119,7 @@ function DateInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
 
 ## Radio groups
 
-A `radiogroup` is not a labelable element, so Field labels it by reference with `aria-labelledby` instead of `htmlFor`, and leaves the individual radios alone.
+An element with `role="radiogroup"` is not a labelable element, so Field labels it by reference with `aria-labelledby` instead of `htmlFor`, and leaves the individual radios alone.
 
 ```tsx demo
 <Field label="Billing period" description="Change it any time.">
@@ -200,9 +165,9 @@ Field's size sets the whole block: the label and the control both take it, and t
 </Col>
 ```
 
-## Shape, variant and appearance
+## Appearances, variants and shapes
 
-Field is a layout wrapper, so it takes the same surface props as `Col`: it paints nothing by default (`sharp`, `outline`, no padding), and an appearance only shows once you give it a surface with `filled` or `border`. Useful for marking a field block that needs attention without touching the control inside it.
+Field is a layout wrapper, so it takes the same surface props as `Col`: it paints nothing by default (`sharp`, `outline`, no padding), and an appearance only shows once you give it a surface with `filled` or `border`. A surface can mark a field block that needs attention without changing the control inside it.
 
 ```tsx demo
 <Col>
@@ -220,7 +185,7 @@ Field is a layout wrapper, so it takes the same surface props as `Col`: it paint
 
 ### On a dark surface
 
-A field's label, help text and error read off the surface they sit on, so putting the block on a filled `Card` or `Row` carries all three with it instead of leaving them in the colours they pin for a light page. `filled` on a self-rendering Field routes to the control, as every surface prop does.
+A field's label, help text and error read off the surface they sit on, so putting the block on a filled `Card` or `Row` carries all three with it instead of leaving them in the colors they pin for a light page. `filled` on a self-rendering Field routes to the control, as every surface prop does.
 
 ```tsx demo
 <Card filled>
@@ -231,17 +196,78 @@ A field's label, help text and error read off the surface they sit on, so puttin
 </Card>
 ```
 
-Only the message text follows the surface. The control keeps its danger border, ring and alert icon, so the error is still marked where it happened. The pinned danger red is tuned for a light page and loses contrast on a dark one.
+The control keeps its danger line and, on an `Input`, its alert icon, so the error is still marked where it happened. The line reaches 3:1 against the field's own background on every surface. Where the plain danger red would fall short, the field draws another tone, such as a lighter one for an outline field on a filled surface in the dark scheme.
+
+## States
+
+### Error state
+
+Passing `error` renders the message and marks the control invalid, so the danger cue and the message can never disagree. With a message you do not set `invalid` yourself.
+
+```tsx demo
+<Col>
+  <Field label="Display name" error="This name is already taken.">
+    <Input defaultValue="alex.rivera"/>
+  </Field>
+
+  <Field
+    label="Password"
+    description="At least 12 characters."
+    error="Too short."
+  >
+    <Input type="password" defaultValue="short"/>
+  </Field>
+</Col>
+```
+
+When both `description` and `error` are present, the control is described by both, in that order.
+
+An empty string for `error` or `description` means no message, so `error={errors.email ?? ''}` leaves the field valid. This needs `@vaneui/ui` 1.6.0 or later: before that, `error=""` marked the control invalid.
+
+An invalid control gets a danger border and ring plus `aria-invalid="true"`, and on `Input` a trailing alert icon, so the state is never signalled by color alone.
+
+A control the user has left invalid takes the danger border and ring on its own through `:user-invalid`, without `error` or `invalid`: an emptied `required` field, a wrong `type`, or any invalid field after a submit attempt. An untouched field keeps its look. This applies to Input, Textarea, Select, Checkbox, Radio and Switch from `@vaneui/ui` 1.8.6. The stylesheet adds no `aria-invalid` and no error icon, so a screen reader hears nothing until you pass an `error` or `invalid`. [Forms](/docs/form-components/forms#danger-look-for-fields-the-user-left-invalid) shows an example.
+
+### Invalid without a message
+
+Set `invalid` on the Field when the control is invalid but the reason is reported elsewhere, such as a cross-field check or a server error shown in a banner. The control gets the same danger cue and `aria-invalid` as with an `error`, and no message element is rendered. `error={true}` does the same. The `invalid` prop needs `@vaneui/ui` 1.5.0 or later.
+
+```tsx demo
+<Col>
+  <Text sm danger>The end date is before the start date.</Text>
+  <Row mobileStack>
+    <Field label="Start" invalid>
+      <Input type="date" defaultValue="2026-11-20"/>
+    </Field>
+    <Field label="End" invalid>
+      <Input type="date" defaultValue="2026-11-10"/>
+    </Field>
+  </Row>
+</Col>
+```
 
 ## Bringing your own id
 
-If the control already carries an `id`, Field adopts it rather than generating one, so the label still points at the right element. Useful with form libraries that own the id.
+If the control already carries an `id`, Field adopts it rather than generating one, so the label still points at the right element. This suits form libraries that own the id.
 
 ```tsx demo
 <Field label="Coupon code" description="Case sensitive.">
   <Input id="coupon" defaultValue="LAUNCH25"/>
 </Field>
 ```
+
+## Other props
+
+Field takes these besides the boolean props. A self-rendering Field also passes native attributes, such as `placeholder`, to its control.
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `label` |  | Text of the label |
+| `description` |  | Help text under the control. An empty string renders nothing |
+| `error` |  | Error message; marks the control invalid. `true` marks it without a message, and an empty string means no error |
+| `type` |  | Control the Field renders: `select`, `textarea`, `checkbox`, `switch`, `radioGroup`, or a native input type such as `email` or `date`. Leave it out to pass the control as a child |
+| `prefix` |  | Content before the text of a rendered `Input` or `Select` |
+| `suffix` |  | Content after the text of a rendered `Input` |
 
 ## Field do and don't
 
@@ -280,6 +306,20 @@ What Field does for you:
 - An `error` or `invalid` sets `aria-invalid="true"` on the control, and `disabled`, `required` and `readOnly` reach it.
 
 The error is not a live region, so a screen reader reads it when focus is on the control: after a failed submit, move focus to the first invalid control, as [Why isn't the error message read out when it appears?](#why-isn-t-the-error-message-read-out-when-it-appears) shows. What you add: a `label` on every Field, and `useFieldControlProps` on a control VaneUI does not ship. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
+
+## Customizing
+
+Set app-wide Field defaults with `ThemeProvider`'s `themeDefaults`. The `field` node has a slot for each part: `main`, `label`, `controlRow`, `description` and `error`. A size on `main` reaches the label, the control and the messages.
+
+```tsx demo
+<ThemeProvider themeDefaults={{
+  field: { main: { md: true } },
+}}>
+  <Field label="Email" description="Every Field in this provider is md">
+    <Input type="email" />
+  </Field>
+</ThemeProvider>
+```
 
 ## Frequently asked questions
 

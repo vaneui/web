@@ -1,8 +1,8 @@
 // How large the component is shown, its dimension lines, and its labels along the four sides.
-import { boxOutline, plainRadius, squareFor, type Corner } from '../../lib/blueprint/geometry';
+import { boxOutline, plainRadius, squareFor, type Box, type Corner } from '../../lib/blueprint/geometry';
 import { lengthOf, spread } from '../../lib/blueprint/labels';
-import { boxesIn, cornerOf, readMarks, type Mark, type Reading, type Side } from './marks';
-import { dimension, extensions, familyOf, labelSize, line, onPaper, penOf, roundCorner, zone, type Label, type Place, type Shape, type Sheet, type Squares } from './sheet';
+import { boxesIn, cornerOf, isDoing, isDoingReading, readMarks, sideOf, type DoingReading, type Mark, type Reading, type Side } from './marks';
+import { dimension, extensions, familyOf, labelSize, line, onPaper, penOf, rect, roundCorner, zone, type Label, type Pen, type Place, type Shape, type Sheet, type Squares } from './sheet';
 
 export interface Still extends Sheet {
   at: Place;
@@ -35,14 +35,14 @@ export function layOut(figure: HTMLElement, subject: HTMLElement, marks: Mark[],
   // What stands on the squares: the first part with an outline, or the whole component
   const { box: stands } = outlined[0] ?? { box: own };
 
-  interface Item extends Reading { shown: string; stacked: boolean; size: { width: number; height: number } }
+  type Item = Reading & { shown: string; stacked: boolean; size: { width: number; height: number } };
   const items = readMarks(subject, pen.narrow ? marks.filter(mark => !mark.wide) : marks).map((reading): Item => {
     const { mark, value } = reading;
     const shown = pen.narrow && mark.short ? mark.short : mark.word;
-    const stacked = pen.narrow && upright(mark.side);
+    const stacked = pen.narrow && upright(sideOf(mark));
     return { ...reading, shown, stacked, size: labelSize({ shown, value, stacked }, pen.font, family) };
   });
-  const on = (side: Side) => items.filter(item => item.mark.side === side);
+  const on = (side: Side) => items.filter(item => sideOf(item.mark) === side);
 
   // Dimension lines that would run into each other lie one lane further out
   const LANE = 3 * pen.tick;
@@ -117,7 +117,11 @@ export function layOut(figure: HTMLElement, subject: HTMLElement, marks: Mark[],
         lines.push({ look: 'faint', d: `M${path.map(([deep, long]) => (along ? `${deep} ${long}` : `${long} ${deep}`)).join('L')}` });
       };
 
-      if (mark.measure === 'radius') {
+      if (isDoingReading(item)) {
+        const { shapes, from } = doingOf(item, at, side, pen);
+        lines.push(...shapes);
+        leader(from, along ? points[i].y : points[i].x, start + out * pen.gutter / 2);
+      } else if (mark.measure === 'radius') {
         const r = plainRadius(drawn(item.corner), part);
         const [right, low] = [mark.corner?.endsWith('right') ?? false, mark.corner?.startsWith('bottom') ?? false];
         const [cx, cy] = [right ? part.x + part.width - r : part.x + r, low ? part.y + part.height - r : part.y + r];
@@ -143,6 +147,7 @@ export function layOut(figure: HTMLElement, subject: HTMLElement, marks: Mark[],
   /** What a label points at, in the drawing */
   function pointOf(item: Item): { x: number; y: number } {
     const { mark } = item;
+    if (isDoingReading(item)) return doingPoint(item, onPaper(item.region, at), sideOf(mark));
     if (mark.measure === 'radius') {
       const part = onPaper(item.part, at);
       return { x: mark.corner?.endsWith('right') ? part.x + part.width : part.x, y: mark.corner?.startsWith('bottom') ? part.y + part.height : part.y };
@@ -155,7 +160,33 @@ export function layOut(figure: HTMLElement, subject: HTMLElement, marks: Mark[],
   return { at, squares, font: pen.font, sizes: items, shapes: [...zones, ...corners, ...outlines, ...lines], labels };
 }
 
-/** A size of text has no ends to measure between: a leader points at the text */
-const hasLine = ({ mark }: Reading) => mark.measure !== 'font-size' && mark.measure !== 'radius';
+/** A size of text has no ends to measure between: a leader points at the text. What a part does has lines of its own */
+const hasLine = ({ mark }: Reading) => mark.measure !== 'font-size' && mark.measure !== 'radius' && !isDoing(mark);
+
+/** Where along a side of what covers its label's leader meets the outline: off the middle, clear of a center line */
+const COVERS_AT = 0.25;
+
+/** What the label of a part that does something points at: the outline of what covers, the middle of what centers */
+function doingPoint(item: DoingReading, region: Box, side: Side): { x: number; y: number } {
+  if (item.mark.measure === 'centers') return { x: region.x + region.width / 2, y: region.y + region.height / 2 };
+  return upright(side)
+    ? { x: side === 'left' ? region.x : region.x + region.width, y: region.y + region.height * COVERS_AT }
+    : { x: region.x + region.width * COVERS_AT, y: side === 'top' ? region.y : region.y + region.height };
+}
+
+/** The lines of what a part does: an outline cut to the corners of what it covers, or a cross in the middle it centers */
+function doingOf(item: DoingReading, at: Place, side: Side, pen: Pen): { shapes: Shape[]; from: number } {
+  const region = onPaper(item.region, at);
+  const [left, top, right, bottom] = [region.x, region.y, region.x + region.width, region.y + region.height];
+  if (item.mark.measure === 'covers') {
+    const covered = boxOutline(onPaper(item.to.box, at), { ...item.to.corner, radius: item.to.corner.radius * at.scale });
+    return { shapes: [{ look: 'cover', d: rect(region), clip: covered }], from: { top, bottom, left, right }[side] };
+  }
+  const [x, y, past] = [(left + right) / 2, (top + bottom) / 2, pen.reach];
+  return {
+    shapes: [{ look: 'center', d: `M${left - past} ${y}H${right + past}M${x} ${top - past}V${bottom + past}` }],
+    from: { top: top - past, bottom: bottom + past, left: left - past, right: right + past }[side],
+  };
+}
 /** Where a size starts and ends along its dimension line */
 const span = ({ region, across }: Reading): [number, number] => (across ? [region.x, region.x + region.width] : [region.y, region.y + region.height]);

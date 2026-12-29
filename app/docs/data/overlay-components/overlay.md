@@ -2,7 +2,7 @@
 componentKey: overlay
 importPath: 'import { Overlay } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/overlay/Overlay.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Use Overlay for a dimmed or transparent backdrop that needs no dialog role. It renders a plain `<div>` with the layout defaults `fixed`, `flex`, `itemsCenter` and `justifyCenter`. For a dialog, use [Modal](/docs/overlay-components/modal), which provides its own backdrop with the same layout defaults; for a panel attached to a trigger, use a [Popup](/docs/overlay-components/popup).
@@ -299,6 +299,23 @@ What you add:
 - A way to reach and close it from the keyboard. The content sits at the end of `<body>`, so Tab from the trigger reaches it last: give its close Button `autoFocus`, or use a Modal, which moves focus for you.
 
 The [Accessibility](/docs/foundations/accessibility) page lists the checks for every screen.
+
+## Customizing
+
+Set app-wide Overlay defaults with `ThemeProvider`'s `themeDefaults`. Overlay has one flat `overlay` node. The backdrop of a Modal is themed through `modal.overlay` instead.
+
+```tsx demo
+const [open, setOpen] = useState(false);
+
+return (
+  <ThemeProvider themeDefaults={{ overlay: { backdropBlur: true } }}>
+    <Button onClick={() => setOpen(true)}>Show overlay</Button>
+    <Overlay open={open} onClose={() => setOpen(false)}>
+      <Card>Every Overlay in this provider blurs the page</Card>
+    </Overlay>
+  </ThemeProvider>
+);
+```
 
 ## Frequently asked questions
 

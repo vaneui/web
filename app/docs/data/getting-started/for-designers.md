@@ -2,7 +2,7 @@ You do not need to write code to design for VaneUI. You need the names of its op
 
 ## Five sizes, eight appearances, three variants, four shapes
 
-VaneUI describes a component with words, and the developer types the same words as [boolean props](/docs/getting-started/core-concepts#boolean-props-api). Each row of the picture below shows one set of choices and the prop name of each option. Buttons start at `sm`, `primary`, `outline` and `squircle`.
+VaneUI describes a component with words, and the developer types the same words as [boolean props](/docs/getting-started/core-concepts#boolean-props-api). Each row of the picture below shows one set of choices and the prop name of each option. Buttons start at `sm`, `primary`, `outline` and `squircle`. `primary` is the neutral ink, not the brand color: blue is `accent`.
 
 ```tsx preview
 <Card>
@@ -43,11 +43,26 @@ VaneUI describes a component with words, and the developer types the same words 
 
 A size sets the text, padding, gap and corners together, so one word replaces several measurements. Defaults differ by component: a `Button` starts at `sm` and a `Card` at `md`.
 
-## Tokens for design tools
+## Import the tokens
 
-The package includes `@vaneui/ui/tokens.json`, in the Design Tokens Community Group (DTCG) format. It holds light and dark colors, the type scale, spacing, corners, control heights, shadows and motion. A tool or script that reads DTCG can turn it into color and text styles.
+VaneUI has no design file library and no Figma kit. You bring its values into your tool from one file, `@vaneui/ui/tokens.json`, in the Design Tokens Community Group (DTCG) format.
 
-VaneUI has no design file library and no Figma kit. A team can build one from `tokens.json`, or design in the browser with the tools below. [Design Tokens](/docs/foundations/design-tokens) explains what each value is for, and [All Tokens](/docs/foundations/all-tokens) lists every one.
+1. **Get the file.** It ships inside the npm package, at `node_modules/@vaneui/ui/dist/tokens.json`. This site has no download link, so ask a developer for it.
+2. **Import it.** Any importer that reads DTCG can read it, whether it is built into your design tool or added as a plugin. Some values point to others, such as a gray that names a step of the neutral ramp, so use an importer that follows these aliases.
+3. **Make styles from the groups:**
+
+| Group in the file | Make into | Notes |
+|-------------------|-----------|-------|
+| `light.color`, `dark.color` | Color styles or variables with a light and a dark mode | Both have the same names. `palette.neutral` is the gray ramp they point to |
+| `typography` | Text styles | The sizes of `Text` and the titles, each for desktop, tablet and phone |
+| `light.shadow`, `dark.shadow` | Effect styles | `raised` for a card with a shadow, `overlay` for menus and popups, `dialog` for a `Modal` |
+| `radius`, `spacing`, `controlHeight` | Number variables | Corners, the spacing base and the height of buttons and fields. `spacing` is in rem, where 1rem is 16px |
+
+**Squircle corners.** The `radius` values are for plain round corners. Buttons, fields and cards are squircles by default, which browsers draw at 2.4 times that radius with a smoother curve. To come close, multiply by 2.4 and turn on corner smoothing if your tool has it. A control stops at half its height. Firefox and older Safari show the plain radius, so that is a fair drawing too.
+
+**The panel scale.** Inside a `Card`, a `Modal`, a `Popup` or an open `Accordion`, text is smaller than on the page. At the default size, a `Title` there is 18px on every screen, and body text is 14px in place of 16px. Use the `sm` text style for body text in your panels. A `Tooltip` is not a panel and has its own sizes.
+
+[Design Tokens](/docs/foundations/design-tokens) explains what each value is for, and [All Tokens](/docs/foundations/all-tokens) lists every one. A team can also design in the browser with the tools below.
 
 ## Tools on this site
 
@@ -59,7 +74,7 @@ VaneUI has no design file library and no Figma kit. A team can build one from `t
 
 ## Name components and props in the spec
 
-Write each element as its component and props, such as `<Button sm accent filled>`. "A small blue button" leaves three choices open. Use size and appearance names in place of pixels and hex values, and say what changes on a phone and in dark mode.
+Write each element as its component and props, such as `<Button accent filled>`. "A small blue button" leaves three choices open. Use size and appearance names in place of pixels and hex values, and say what changes on a phone and in dark mode.
 
 A design usually shows the ideal case. Draw what happens with a long name, and what the screen looks like while its data loads.
 

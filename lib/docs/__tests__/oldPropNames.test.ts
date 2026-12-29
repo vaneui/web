@@ -18,6 +18,8 @@ import {
 
 const ROOT = path.resolve(__dirname, '../../..');
 const COMMON_PROPS = 'app/docs/data/reference/common-props.md';
+/** The page whose one section lists the old names next to their new ones */
+const RENAMES = 'app/docs/data/reference/versions-and-upgrades.md';
 
 /** Files under a folder of the repository, without tests and generated folders (`.generated`) */
 function filesIn(folder: string, extension: RegExp): string[] {
@@ -153,11 +155,11 @@ test('the site\'s own code uses the new prop names', () => {
   assertNone(files.flatMap((file) => places(file, oldNamesInCode(read(file)))), 'app and lib');
 });
 
-/** The old names each docs file holds, without the section of Common Props that lists them */
+/** The old names each docs file holds, without the section of Versions and Upgrades that lists them */
 const docs: { file: string; md: string; names: MarkdownNames }[] = filesIn('app/docs/data', /\.md$/).map((file) => {
   const md = read(file);
   const names = oldNamesInMarkdown(md);
-  if (file !== COMMON_PROPS) return { file, md, names };
+  if (file !== RENAMES) return { file, md, names };
   const section = oldNamesSection(md);
   const outside = ({ line }: OldName) => section.missing.length > 0 || line < section.start || line >= section.end;
   return { file, md, names: { code: names.code.filter(outside), prose: names.prose.filter(outside) } };
@@ -167,7 +169,7 @@ test('the docs demos and code samples use the new prop names', () => {
   assertNone(docs.flatMap(({ file, names }) => places(file, names.code)), 'the code of the docs');
 });
 
-test('the docs text names the new props, and only Common Props lists the old ones', () => {
+test('the docs text names the new props, and only Versions and Upgrades lists the old ones', () => {
   assertNone(docs.flatMap(({ file, names }) => places(file, names.prose)), 'the text of the docs');
 });
 
@@ -196,9 +198,9 @@ test('page, block and tool descriptions name the new props', () => {
   }), 'the descriptions');
 });
 
-test('one section of Common Props lists every old name next to its new one', () => {
-  const section = oldNamesSection(read(COMMON_PROPS));
-  assert.deepEqual(section.missing, [], `${COMMON_PROPS} has no section with every old name; the closest is at line ${section.start}`);
+test('one section of Versions and Upgrades lists every old name next to its new one', () => {
+  const section = oldNamesSection(read(RENAMES));
+  assert.deepEqual(section.missing, [], `${RENAMES} has no section with every old name; the closest is at line ${section.start}`);
   const alone = Object.keys(RENAMED).filter((name) => !section.rows.some((row) => rowPairs(row, name)));
   assert.deepEqual(alone.map((name) => `${name}: ${RENAMED[name]} is not on its row`), []);
 });
@@ -206,8 +208,7 @@ test('one section of Common Props lists every old name next to its new one', () 
 test('Common Props and Tailwind to Props document the renamed on/off props under their new names', () => {
   // radioGroup is a prop of Field alone, on its own page
   const names = Object.values(VaneUI.DeprecatedKeys).filter((name) => name !== 'radioGroup');
-  const section = oldNamesSection(read(COMMON_PROPS));
-  const common = read(COMMON_PROPS).split('\n').filter((_, i) => section.missing.length > 0 || i + 1 < section.start || i + 1 >= section.end).join('\n');
+  const common = read(COMMON_PROPS);
   for (const [page, md] of [['common-props', common], ['tailwind-to-props', read('app/docs/data/reference/tailwind-to-props.md')]]) {
     assert.deepEqual(names.filter((name) => !md.includes(`\`${name}\``)), [], `${page} does not name these`);
   }

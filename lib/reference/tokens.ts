@@ -82,7 +82,7 @@ const requireCss = (path: string) => {
 
 /* ---------- spacing ---------- */
 
-/** `--spacing`, the unit every padding, gap and size multiplies */
+/** `--spacing`, the unit most paddings and gaps multiply (a control's side padding follows its height) */
 export const SPACING_BASE: { px: number; css: string } = { px: lengthAt('spacing.base'), css: requireCss('spacing.base') };
 
 /** The steps of the spacing scale, named by their multiplier (4 is 16px) */
@@ -321,6 +321,20 @@ export const ALL_TOKEN_GROUPS: ReadonlyArray<{ id: TokenGroupId; label: string }
   { id: 'other', label: 'Other' },
 ];
 export type TokenGroupId = 'color' | 'typography' | 'spacing' | 'radius' | 'height' | 'shadow' | 'motion' | 'z-index' | 'breakpoint' | 'other';
+
+/** What each group's tokens are for, in a reader's words: shown under its name, and searched ("padding" finds spacing) */
+export const GROUP_DESCRIPTIONS: Record<TokenGroupId, string> = {
+  color: 'The text, background, border and focus colors of each appearance in light and dark, the role colors for your own elements and the neutral ramp the grays are steps of.',
+  typography: 'The font families and weights, and the font size, line height and letter spacing of Text and the titles at each size and screen width.',
+  spacing: 'The steps of the spacing base: most paddings and gaps of the components are one of them.',
+  radius: 'The corner radius of a surface (a Card, a Modal, a Popup) and of a control (a Button, a field) at each size, and the scales that multiply it.',
+  height: 'The height of a Button, an IconButton, a field and an Avatar at each size.',
+  shadow: 'The shadows of the components at each size, and the three levels of elevation: a raised Card, a Popup or Menu dropdown, and a Modal.',
+  motion: 'How long the components take to change, and the curves they change along.',
+  'z-index': 'The stacking order of overlays, modals and popups.',
+  breakpoint: 'The screen widths the responsive props act below.',
+  other: 'The opacity of a disabled control, the border width, the focus ring, the scrim of an overlay and the widths of a Modal.',
+};
 
 /** The group of a token by its path: colors and shadows of both schemes, then the file's own groups */
 export function groupOf(path: string): TokenGroupId {

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 
+import * as vaneui from '@vaneui/ui';
 import { defaultTheme } from '@vaneui/ui';
 import { docsSectionsMeta } from '../../../app/docs/docsMetadata';
 import { resolveThemeNode } from '../../../app/docs/propTableRows';
@@ -24,9 +25,23 @@ test('parsePropsTables reads Name=theme.node entries in order', () => {
 });
 
 test('parsePropsTables rejects an entry that is not Name=theme.node', () => {
-  for (const value of ['menu.popup', 'Menu=', '=menu.popup', 'Menu=menu=item', 'Menu Item=menu.item', 'Menu=menu..item', 'Menu=menu.']) {
+  for (const value of ['menu.popup', 'Menu=', '=menu.popup', 'Menu=menu=item', 'Menu=menu..item', 'Menu=menu.', 'Grid2 to Grid6=grid 3', '2Grid=grid3', 'Grid2, to=grid3']) {
     assert.throws(() => parsePropsTables(value), /is not "Name=theme\.node"/, value);
   }
+});
+
+test('a table can be named for a run of components: words separated by spaces', () => {
+  // One theme node serves Grid2 to Grid6, and the heading names the run, not a component `Grid` that does not exist
+  assert.deepEqual(parsePropsTables('Grid2 to Grid6=grid3'), [{ name: 'Grid2 to Grid6', node: 'grid3' }]);
+  assert.deepEqual(parsePropsTables('  Grid2 to Grid6 = grid3 , Card=card.main'), [
+    { name: 'Grid2 to Grid6', node: 'grid3' },
+    { name: 'Card', node: 'card.main' },
+  ]);
+  assert.equal(propsTableTitle({ name: 'Grid2 to Grid6', node: 'grid3' }), 'Grid2 to Grid6 Props');
+  assert.deepEqual(
+    pagePropsTables({ slug: 'grid', name: 'Grid', componentKey: 'grid3' }, { propsTables: 'Grid2 to Grid6=grid3' }),
+    [{ name: 'Grid2 to Grid6', node: 'grid3' }],
+  );
 });
 
 test('a page without propsTables gets one table for its component, named after the page', () => {
@@ -72,6 +87,22 @@ test('a bad list fails with the page slug in the message', () => {
 
 test('propsTableTitle is the heading the page renders', () => {
   assert.equal(propsTableTitle({ name: 'MenuItem', node: 'menu.item' }), 'MenuItem Props');
+});
+
+test('real pages: every props table is named for components a reader can import', () => {
+  const exported = new Set(Object.keys(vaneui));
+  const bad: string[] = [];
+  for (const section of docsSectionsMeta) {
+    for (const page of section.pages) {
+      const { frontmatter } = parseFrontmatter(readPageMarkdown(repoRoot, section, page) ?? '');
+      for (const table of pagePropsTables(page, frontmatter)) {
+        // A component (`MenuItem`) or a run of them (`Grid2 to Grid6`)
+        const names = table.name.split(/\s+to\s+/);
+        if (names.length > 2 || names.some((n) => !exported.has(n))) bad.push(`${section.slug}/${page.slug}: "${propsTableTitle(table)}"`);
+      }
+    }
+  }
+  assert.deepEqual(bad, [], 'a props table is headed with a name @vaneui/ui does not export');
 });
 
 test('real pages: every page lists tables that resolve, and Menu has one per part', () => {

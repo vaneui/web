@@ -4,7 +4,7 @@ The words on a screen are part of the components: they tell people what a click 
 
 A title, a field with help text and two buttons that say what happens.
 
-```tsx preview
+```tsx demo
 <Card>
   <Title>Invite a teammate</Title>
   <Text secondary>They can view and edit every project.</Text>

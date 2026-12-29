@@ -2,7 +2,7 @@
 componentKey: pageTitle
 importPath: 'import { PageTitle } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/typography/pageTitle/PageTitle.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 PageTitle is the heading that names the whole screen, such as an article title, a dashboard name or a hero headline. Long titles wrap into lines of similar length (`text-wrap: balance`), and the font size steps down at tablet and mobile widths. Headings below it belong in [SectionTitle](/docs/typography-components/section-title), which renders `<h2>`, and [Title](/docs/typography-components/title), which renders `<h3>`.
@@ -22,6 +22,16 @@ PageTitle is the one `<h1>` of a page and names what this page is ("Billing", "R
 - A second large heading further down, such as a pricing band on a landing page, is a [SectionTitle](/docs/typography-components/section-title) with `xl`, so the page keeps one `<h1>`.
 - The title of a dialog is the `title` of a [Modal](/docs/overlay-components/modal), which renders a Title and names the dialog.
 - The product name or logo in the header is a [Link](/docs/typography-components/link) to the home page, not a heading: an `<h1>` that repeats on every page names none of them.
+
+Use the three heading components together, so the document outline matches the visual hierarchy.
+
+```tsx demo
+<Col>
+  <PageTitle>Page heading (h1)</PageTitle>
+  <SectionTitle>Section heading (h2)</SectionTitle>
+  <Title>Subsection heading (h3)</Title>
+</Col>
+```
 
 ## Sizes
 
@@ -54,7 +64,7 @@ By default, PageTitle uses the `inheritAppearance` appearance: it inherits color
 
 ## Variants
 
-Headings never paint a background, so the variant only picks which colour of the appearance the heading is painted in. `outline`, the default, uses the appearance's own colour. `filled` uses the "on this fill" colour, for a heading sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline heading takes the fill's text colour, so it reads there with no extra prop.
+`outline`, the default, paints no background and draws the heading in the appearance's own color. An explicit `filled` paints the appearance's fill behind the heading and draws it in the "on this fill" color. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline heading takes the fill's text color, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>
@@ -66,18 +76,6 @@ Headings never paint a background, so the variant only picks which colour of the
   <Card danger filled>
     <PageTitle danger filled>filled danger, on a matching filled Card</PageTitle>
   </Card>
-</Col>
-```
-
-## PageTitle vs SectionTitle vs Title
-
-Three heading components for a clean semantic hierarchy. Use them together so the document outline matches the visual hierarchy.
-
-```tsx demo
-<Col>
-  <PageTitle>Page heading (h1)</PageTitle>
-  <SectionTitle>Section heading (h2)</SectionTitle>
-  <Title>Subsection heading (h3)</Title>
 </Col>
 ```
 
@@ -118,11 +116,11 @@ Use the `italic` prop for italic emphasis.
 
 ## Text alignment
 
-PageTitle is left-aligned by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
+PageTitle starts at the reading start (`textStart`) by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
 
 ```tsx demo
 <Card>
-  <PageTitle wFull>Left aligned (default)</PageTitle>
+  <PageTitle wFull>Start aligned (default)</PageTitle>
   <PageTitle wFull textCenter>Center aligned</PageTitle>
   <PageTitle wFull textRight>Right aligned</PageTitle>
 </Card>
@@ -141,21 +139,19 @@ Override the rendered tag with the `as` prop when the visual style of PageTitle 
 </Col>
 ```
 
-## PageTitle in context
+## Page header pattern
 
-Page titles work well as the main heading of a page, paired with a subtitle.
+A page header can be a PageTitle with a line of Text under it, here inside a Card.
 
 ```tsx demo
 <Card>
   <PageTitle primary>Product documentation</PageTitle>
   <Text secondary>Learn how to use VaneUI components in your projects.</Text>
-  <Text>Get started with our comprehensive guides and examples.</Text>
+  <Text>Get started with our guides and examples.</Text>
 </Card>
 ```
 
-## Page header pattern
-
-Combine PageTitle with Text and Divider for a complete page header.
+A Divider separates the header from the content.
 
 ```tsx demo
 <Col>

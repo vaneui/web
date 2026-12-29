@@ -177,6 +177,65 @@ test('a page shows a preview fence\'s rendered components and none of its source
   }
 });
 
+test('a setup fence is not drawn on the page: its data reaches the demos, not the reader', () => {
+  // A `setup` fence is no example: the page shows neither its code nor its text, and the other fences stay as they were.
+  const html = renderPage([
+    'Intro paragraph.',
+    '',
+    ...fence('tsx setup', ['const setupRows = [{ month: "Setup source Jan", web: 42 }];']),
+    '',
+    ...fence('tsx demo', ['<Button>Demo source text</Button>']),
+    '',
+    '- A step in a list',
+    '',
+    '  ```jsx setup',
+    '  const listedSetup = "Listed setup source";',
+    '  ```',
+    '',
+    ...fence('tsx hide', ['<Button>Hidden source text</Button>']),
+    '',
+    ...fence('tsx', ['<Button>Inline source text</Button>']),
+    '',
+  ].join('\n'));
+  const text = textOf(html);
+  for (const source of ['Setup source Jan', 'setupRows', 'Listed setup source', 'listedSetup']) {
+    assert.ok(!text.includes(source), `the setup fence's source "${source}" is on the page: ${text}`);
+  }
+  assert.ok(text.includes(renderedText(`${SLUG}-0`)), `the demo after a setup fence is not live: ${text}`);
+  for (const shown of ['Demo source text', 'Hidden source text', 'Inline source text']) {
+    assert.ok(text.includes(shown), `"${shown}" is not shown as code`);
+  }
+  // Nothing is left where the setup fence was: one code block for the demo, one for hide, one inline
+  const blocks = html.match(/<pre\b/g) ?? [];
+  assert.equal(blocks.length, 3, `${blocks.length} code blocks: ${text}`);
+});
+
+test('real pages: no page shows the source of its setup fence', async () => {
+  const { docsSectionsMeta } = await import('../../../app/docs/docsMetadata');
+  const { readPageMarkdown } = await import('../pageMarkdown');
+  const { parseFrontmatter } = await import('../frontmatter');
+  const repoRoot = path.resolve(__dirname, '../../..');
+  const shows: string[] = [];
+  let pages = 0;
+  for (const section of docsSectionsMeta) {
+    for (const page of section.pages) {
+      if (page.packageMdPath) continue;
+      const { body } = parseFrontmatter(readPageMarkdown(repoRoot, section, page) ?? '');
+      const { setup } = extractFences(body);
+      if (!setup) continue;
+      pages += 1;
+      const html = renderToStaticMarkup(createElement(DocsMarkdown, { md: body, slug: page.slug }));
+      // Each line of the setup that carries a name or a value, without spaces, as the highlighter splits it into tokens
+      const shown = textOf(html).replace(/\s+/g, '');
+      const lines = setup.split('\n').map((line) => line.trim()).filter((line) => line.length > 12);
+      const leaked = lines.filter((line) => shown.includes(line.replace(/\s+/g, '')));
+      if (leaked.length) shows.push(`${section.slug}/${page.slug}: ${leaked[0]}`);
+    }
+  }
+  assert.ok(pages >= 3, `${pages} pages with a setup fence`);
+  assert.deepEqual(shows, [], 'these pages show their setup fence as code');
+});
+
 test('a preview box adds no tab stop and hides nothing from screen readers', () => {
   const html = renderPage([...fence('tsx preview id="swatch"', ['<Badge success>Swatch source text</Badge>']), ''].join('\n'));
 

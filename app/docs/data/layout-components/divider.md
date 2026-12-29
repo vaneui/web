@@ -2,7 +2,7 @@
 componentKey: divider
 importPath: 'import { Divider } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/divider/Divider.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Use Divider between items that share one surface, such as groups of controls or the rows of a card. It renders a `<div>` with `role="separator"` and an `aria-orientation` that follows the `vertical` prop, so assistive technology reads the line as a separator. Inside a [Menu](/docs/overlay-components/menu), a Divider takes its size and spacing from the menu; to split a page into bands with different backgrounds, use [Section](/docs/layout-components/section) instead.
@@ -224,3 +224,17 @@ Dividers also work as section breaks between larger blocks of content.
 A Divider renders `<div role="separator">` with `aria-orientation="horizontal"`, or `"vertical"` when you pass `vertical`. It takes no focus and handles no keys: a separator that cannot be focused is a static boundary, which a screen reader announces as it reads past it. Props you pass win over these attributes, so `aria-hidden="true"` hides a decorative line from assistive technology.
 
 What you add: headings for structure a reader must find. A line marks where one group ends but names nothing, and screen reader users find the parts of a page by their headings. See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
+
+## Frequently asked questions
+
+### Should every row of a list get its own Divider?
+
+No. Set `divided` on the Col, Row or Stack that holds the rows. It draws the same lines in place of the gap, without an extra element or a separator role between items. Keep Divider for the step from one group to the next, such as between a summary and its details.
+
+### Why does my vertical Divider not show?
+
+A vertical Divider is as tall as its container, so it needs a parent with a height to fill. A Row centers its items by default and sizes itself to its content, which can leave the line with no height. Put the Divider in a Row and give that Row a height, as the toolbar example does.
+
+### How do I keep a decorative line away from screen readers?
+
+Add `aria-hidden="true"` to the Divider. By default it renders `role="separator"`, which assistive technology announces as it reads past. Hide the line when it only decorates, such as between links in a named `nav`, and keep the role when it marks a real boundary between groups of content.

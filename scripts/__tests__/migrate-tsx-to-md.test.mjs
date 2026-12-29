@@ -35,7 +35,8 @@ test('single-part fixture: emits frontmatter, heading, prose, and demo fence', (
     out,
     /sourceUrl: https:\/\/github\.com\/vaneui\/vaneui\/blob\/main\/src\/components\/ui\/example\.tsx/,
   );
-  assert.match(out, /since: 0\.9\.0/);
+  // Every `since` names a released version (lib/docs/__tests__/sinceVersion.test.ts); 1.0.0 is the first
+  assert.match(out, /^since: 1\.0\.0$/m);
   // Frontmatter is closed before any heading.
   const fmEnd = out.indexOf('\n---\n', 4);
   assert.ok(fmEnd > 0, 'frontmatter must be closed');

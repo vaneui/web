@@ -66,10 +66,11 @@ export function formatRatio(ratio: number): string {
   return `${(Math.floor(ratio * 100) / 100).toFixed(2).replace(/\.?0+$/, '')}:1`;
 }
 
-/** `on` is the token painted behind the chip, when the token is not read on the panel's page color. */
+/** `on` is painted behind the chip when the token is not read on the page color; `paint` colors a chart's own token. */
 export interface ChipStyle {
-  kind: 'text' | 'fill' | 'ring' | 'focus';
+  kind: 'text' | 'fill' | 'ring' | 'line' | 'focus';
   on?: string;
+  paint?: Record<Scheme, string>;
 }
 
 /** A surface a text token is read on, for its contrast: the token behind it and a short name */
@@ -82,7 +83,7 @@ export interface ReadOn {
 export interface TokenEntry {
   /** The custom property, `--color-text-accent` */
   token: string;
-  /** Its hex in each scheme, null when the scheme leaves it out */
+  /** Its hex in each scheme (a chart token: its color as the charts stylesheet writes it), null when the scheme leaves it out */
   light: string | null;
   dark: string | null;
   /** Its alpha in each scheme, 1 when opaque */
@@ -245,8 +246,13 @@ export const OTHER_TOKENS: readonly TokenEntry[] = [
   entry('bg-toggle', 'The track of a filled `Switch` (the default) while it is off', { kind: 'fill' }),
   entry('bg-toggle-knob', 'The knob of a filled `Switch`', { kind: 'fill' }),
   entry('divider-segment', 'The divider between the segments of a `SegmentedControl`', { kind: 'ring' }),
-  entry('divider-filled', 'Dividers and table row rules on a filled surface', { kind: 'ring', on: '--color-bg-filled-accent' }),
+  entry('divider-filled', 'Dividers and table row rules on a filled surface', { kind: 'line', on: '--color-bg-filled-accent' }),
 ];
+
+/** The chip of a role, chart or other token of that name, for a list that draws every color as a square; else null */
+export function chipOf(token: string): ChipStyle | null {
+  return [...ROLE_TOKENS, ...CHART_TOKENS, ...OTHER_TOKENS].find((e) => e.token === token)?.chip ?? null;
+}
 
 /** The token groups a table block shows, by the name of its `group` */
 export type TokenGroup = 'roles' | 'chart' | 'other' | Appearance;

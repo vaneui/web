@@ -26,12 +26,30 @@ The `@vaneui/ui` roadmap lists what is planned, in rough order and with no dates
 
 ## How version numbers work
 
-The changelog states the rule:
+A planned component arrives in a minor version, which adds props and components. [Versions and Upgrades](/docs/reference/versions-and-upgrades) explains patch, minor and major releases and how to update.
 
-> The version number tells you what to expect: a patch has fixes, a minor adds props and components, and a major changes an existing prop name, default or rendered element.
+## Contributing and support
 
-A planned component therefore arrives in a minor version. Read the notes of each minor release before you update, including any upgrade steps listed there.
+VaneUI is developed in the open on GitHub, at [vaneui/vaneui](https://github.com/vaneui/vaneui). Questions, bug reports and requests all go to its [issues](https://github.com/vaneui/vaneui/issues). Search the open ones first, and add your case to an issue that already covers it.
 
-## Request a component or a prop
+### Ask a question
 
-Open an issue on [GitHub](https://github.com/vaneui/vaneui/issues). Say what you are building, what you tried with the current components and what is missing. A short example of the code you would like to write helps. If an issue for the same request is already open, add your case to it.
+Say what you want to build and what you have tried. A few lines of code show more than a description.
+
+### Report a bug
+
+Include the version of `@vaneui/ui`, the browser and its version, whether the problem shows in light, dark or both, and the smallest code that shows it. Say what you expected to see. A screenshot helps for anything visual. [Browser Support](/docs/reference/browser-support) tells you whether an older browser is expected to look different.
+
+### Request a component or a prop
+
+A proposal needs:
+
+- What you are building, and who uses it.
+- What you tried with the current components and what is missing.
+- A short example of the code you would like to write.
+
+To change code yourself, read the [contributing guide](https://github.com/vaneui/vaneui/blob/main/CONTRIBUTING.md) first.
+
+## Design tool kit
+
+A kit of components for design tools is not planned for now. The [design tokens file](/docs/getting-started/for-designers#import-the-tokens) is the way to bring VaneUI values into a design tool.

@@ -2,14 +2,14 @@
 componentKey: checkbox
 importPath: 'import { Checkbox } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/checkbox/Checkbox.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Checkbox is for a value that waits for the form to be submitted. For a setting that applies the moment it flips, use [Switch](/docs/form-components/switch); to pick exactly one option from a set, use [Radio](/docs/form-components/radio). Checkbox renders a native `<input type="checkbox">` under a styled box, so the checked state, keyboard focus and form submission come from the browser. The check mark and the indeterminate dash are overlays hidden from screen readers.
 
 ## Basic usage
 
-Checkbox should be used inside a Label with matching `id`/`htmlFor`. `Label` defaults to a stacked column layout, so add `row itemsCenter` to place the checkbox inline with its text. The checkbox takes its size from the Label, so match the Label's size to its text (here `md`) to keep the box centered on the first line of a multi-line label.
+Place a Checkbox inside a Label, here with a matching `id` and `htmlFor`. `Label` defaults to a stacked column layout, so add `row itemsCenter` to place the checkbox inline with its text. The checkbox takes its size from the Label, so match the Label's size to its text (here `md`) to keep the box centered on the first line of a multi-line label.
 
 ```tsx demo
 <Col>
@@ -21,8 +21,8 @@ Checkbox should be used inside a Label with matching `id`/`htmlFor`. `Label` def
   <Label md row itemsCenter htmlFor="emails">
     <Checkbox defaultChecked id="emails"/>
     <Col noGap as="span">
-      <Text>Receive product updates</Text>
-      <Text secondary>Occasional emails about new features</Text>
+      <Text as="span">Receive product updates</Text>
+      <Text as="span" secondary>Occasional emails about new features</Text>
     </Col>
   </Label>
 </Col>
@@ -38,7 +38,7 @@ Checkbox is for a yes or no answer that is sent with a form, such as accepting t
 
 ## Sizes
 
-Checkboxes in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. A `Checkbox` nested inside a `Label` inherits the Label's size automatically. Set it once on the Label and both scale together.
+Checkbox comes in five sizes: `xs`, `sm`, `md`, `lg`, `xl`. A Checkbox is `md` on its own and `sm` inside a `Label` with no size prop, because a `Checkbox` nested inside a `Label` inherits the Label's size automatically. Set it once on the Label and both scale together. The box is 14, 15, 16, 18 and 20px from `xs` to `xl`.
 
 ```tsx demo
 <Row flexWrap>
@@ -48,7 +48,7 @@ Checkboxes in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. A `Checkb
   </Label>
   <Label row itemsCenter htmlFor="size-sm">
     <Checkbox id="size-sm" defaultChecked/>
-    Size: sm (default)
+    Size: sm (Label default)
   </Label>
   <Label row itemsCenter md htmlFor="size-md">
     <Checkbox id="size-md" defaultChecked/>
@@ -65,7 +65,7 @@ Checkboxes in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. A `Checkb
 </Row>
 ```
 
-## Explicit size on the control
+### Explicit size on the control
 
 Setting the size on the Label is the usual route, but the Checkbox takes its own size prop, which wins over the inherited one.
 
@@ -79,7 +79,7 @@ Setting the size on the Label is the usual route, but the Checkbox takes its own
 
 ## Appearances
 
-Different color appearances applied to the Checkbox; always place inside a Label. A checked Checkbox is blue (`accent`) by default, and `primary` gives the near-black ink look. An unchecked box keeps a neutral border whatever its appearance, drawn at 3:1 against the page so it shows where the control is (from `@vaneui/ui` 1.13.0).
+An appearance prop colors the checked box. A checked Checkbox is blue (`accent`) by default, and `primary` gives the near-black ink look. An unchecked box keeps a neutral border whatever its appearance, drawn at 3:1 against the page so it shows where the control is (from `@vaneui/ui` 1.13.0).
 
 ```tsx demo
 <Row flexWrap>
@@ -122,9 +122,21 @@ Different color appearances applied to the Checkbox; always place inside a Label
 </Row>
 ```
 
+## Variants
+
+Checkbox is `filled` by default: the box fills with the appearance color (blue, `accent`, by default) when checked. `outline` and `ghost` keep the box unfilled and draw its border and the mark in the appearance color. Before `@vaneui/ui` 1.6.0, a checked `outline` box lost its border and a checked `ghost` box showed no mark.
+
+```tsx demo
+<Row flexWrap>
+  <Label row itemsCenter><Checkbox defaultChecked/> filled, the default</Label>
+  <Label row itemsCenter><Checkbox outline defaultChecked/> outline</Label>
+  <Label row itemsCenter><Checkbox ghost defaultChecked/> ghost</Label>
+</Row>
+```
+
 ## Shapes
 
-Checkboxes support border radius styles: `squircle` (default), `rounded`, `pill`, and `sharp`.
+Checkbox supports four shapes: `squircle` (default), `rounded`, `pill`, and `sharp`.
 
 ```tsx demo
 <Row flexWrap>
@@ -143,19 +155,9 @@ Checkboxes support border radius styles: `squircle` (default), `rounded`, `pill`
 </Row>
 ```
 
-## Variants
+## States
 
-Checkbox is `filled` by default: the box fills with the appearance colour (blue, `accent`, by default) when checked. `outline` and `ghost` keep the box unfilled and draw its border and the mark in the appearance colour. Before `@vaneui/ui` 1.6.0, a checked `outline` box lost its border and a checked `ghost` box showed no mark.
-
-```tsx demo
-<Row flexWrap>
-  <Label row itemsCenter><Checkbox defaultChecked/> filled, the default</Label>
-  <Label row itemsCenter><Checkbox outline defaultChecked/> outline</Label>
-  <Label row itemsCenter><Checkbox ghost defaultChecked/> ghost</Label>
-</Row>
-```
-
-## Disabled
+### Disabled
 
 Use the `disabled` HTML attribute to prevent interaction.
 
@@ -172,37 +174,7 @@ Use the `disabled` HTML attribute to prevent interaction.
 </Col>
 ```
 
-## Controlled vs uncontrolled
-
-Checkbox forwards every HTML input attribute, so use `defaultChecked` for uncontrolled state and `checked` + `onChange` for controlled state. `ref` points at the `<input>`, so `ref.current.checked` reads the state (`@vaneui/ui` 1.6.0 or later; before that it pointed at the wrapper element).
-
-Uncontrolled: initial value only, the input manages its own state.
-
-```tsx demo
-<Label row itemsCenter htmlFor="uncontrolled">
-  <Checkbox defaultChecked id="uncontrolled"/>
-  Uncontrolled (defaultChecked)
-</Label>
-```
-
-Controlled: parent owns the value via `useState`.
-
-```tsx demo
-const [checked, setChecked] = useState(false);
-
-return (
-  <Label row itemsCenter htmlFor="controlled">
-    <Checkbox
-      id="controlled"
-      checked={checked}
-      onChange={(e) => setChecked(e.target.checked)}
-    />
-    Controlled ({checked ? 'on' : 'off'})
-  </Label>
-);
-```
-
-## Indeterminate state
+### Indeterminate state
 
 Use the `indeterminate` prop for "select all" checkboxes that represent a partially selected group. It is visual only: it renders a dash (the box fills like a checked one) and does not change the `checked` value, so you set it from your own state and manage the real values yourself.
 
@@ -245,9 +217,39 @@ return (
 );
 ```
 
+## Controlled vs uncontrolled
+
+Checkbox forwards every HTML input attribute, so use `defaultChecked` for uncontrolled state and `checked` + `onChange` for controlled state. `ref` points at the `<input>`, so `ref.current.checked` reads the state (`@vaneui/ui` 1.6.0 or later; before that it pointed at the wrapper element).
+
+Uncontrolled: initial value only, the input manages its own state.
+
+```tsx demo
+<Label row itemsCenter htmlFor="uncontrolled">
+  <Checkbox defaultChecked id="uncontrolled"/>
+  Uncontrolled (defaultChecked)
+</Label>
+```
+
+Controlled: parent owns the value via `useState`.
+
+```tsx demo
+const [checked, setChecked] = useState(false);
+
+return (
+  <Label row itemsCenter htmlFor="controlled">
+    <Checkbox
+      id="controlled"
+      checked={checked}
+      onChange={(e) => setChecked(e.target.checked)}
+    />
+    Controlled ({checked ? 'on' : 'off'})
+  </Label>
+);
+```
+
 ## Checkbox group
 
-Multiple labeled checkboxes working together.
+In a set, each Checkbox has its own Label.
 
 ```tsx demo
 <Col>

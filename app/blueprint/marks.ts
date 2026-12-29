@@ -3,7 +3,8 @@ import { plainRadius, type Box, type Corner } from '../../lib/blueprint/geometry
 
 export type Side = 'top' | 'right' | 'bottom' | 'left';
 
-export type Measure =
+/** A size of the component, which its label shows as a number */
+export type Size =
   | 'height' | 'width'
   /** The distance seen between two parts, `of` and `to` */
   | 'gap'
@@ -12,15 +13,26 @@ export type Measure =
   | 'font-size' | 'line-height'
   | `padding-${Side}` | `margin-${Side}` | `border-${Side}-width`;
 
-/** One size of the component: what is measured, on which part, and on which side its label stands */
-export interface Mark {
+/** No size of its own: `covers` says `of` covers `to` inside its border, `centers` that `of` holds `to` in its middle. */
+export type Doing = 'covers' | 'centers';
+
+export type Measure = Size | Doing;
+
+
+interface Marked {
   /** The plain word on the label */
   word: string;
   /** A shorter part of the word for a phone */
   short?: string;
-  measure: Measure;
   /** Selector of the measured part in the component, the first match */
   of: string;
+  /** Left out where the drawing is narrow, as on a phone */
+  wide?: boolean;
+}
+
+/** One size of the component: what is measured, on which part, and on which side its label stands */
+export interface SizeMark extends Marked {
+  measure: Size;
   /** The second part of a `gap` */
   to?: string;
   /** A size across (width, a side padding, a gap in a row) stands above or below, one down stands left or right */
@@ -31,16 +43,29 @@ export interface Mark {
   corner?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
   /** Where along its line of text a leader starts, 0 to 1; the middle if not given */
   along?: number;
-  /** Left out where the drawing is narrow, as on a phone */
-  wide?: boolean;
 }
 
-/** One measured mark. Boxes are in the component's own pixels, whatever the enlargement it is shown at */
-export interface Reading {
-  mark: Mark;
-  /** The size in px, to a tenth */
-  value: number;
-  /** What the size spans: the whole part, the strip of a padding or a gap, a line of text */
+/** What the component does, on which part, and to what: an outline along what covers, a cross in the middle of what centers */
+export interface DoingMark extends Marked {
+  measure: Doing;
+  /** Selector of what the part covers, or holds in its middle, the first match */
+  to: string;
+  /** Where the label stands; on the right if not given, beside the component's height, which a phone has room for */
+  side?: Side;
+  around?: never;
+  corner?: never;
+  along?: never;
+}
+
+export type Mark = SizeMark | DoingMark;
+
+export const isDoing = (mark: Mark): mark is DoingMark => mark.measure === 'covers' || mark.measure === 'centers';
+
+/** The side of the drawing a mark's label stands on */
+export const sideOf = (mark: Mark): Side => mark.side ?? 'right';
+
+interface Read {
+  /** What the size spans: the whole part, a padding or gap strip, a line of text; what covers, the room of what centers */
   region: Box;
   /** The outline of the measured part, which cuts the strip of a padding at its corners */
   part: Box;
@@ -52,6 +77,27 @@ export interface Reading {
   /** The same gap again, between the other parts next to these two */
   repeats?: Box[];
 }
+
+/** One measured mark. Boxes are in the component's own pixels, whatever the enlargement it is shown at */
+export interface SizeReading extends Read {
+  mark: SizeMark;
+  /** The size in px, to a tenth */
+  value: number;
+}
+
+/** What a component was found to do: it covers `to`, or holds it in the middle of its `region` */
+export interface DoingReading extends Read {
+  mark: DoingMark;
+  value?: undefined;
+  /** The part it covers or holds, and that part's corner */
+  to: { box: Box; corner: Corner };
+  /** That part in words, for the caption: "the card" */
+  named: string;
+}
+
+export type Reading = SizeReading | DoingReading;
+
+export const isDoingReading = (reading: Reading): reading is DoingReading => isDoing(reading.mark);
 
 const px = (value: string) => parseFloat(value) || 0;
 
@@ -151,17 +197,54 @@ function between(a: Box, b: Box, room: Box): { region: Box; across: boolean; siz
     : { across: false, size: down, region: { x: room.x, y: upper.y + upper.height, width: room.width, height: down } };
 }
 
-/** Measures the marks on the rendered component; a mark whose part is not there, or is 0, is left out */
+/** How far, in the component's px, a part may lie from covering what it names, or what it holds from its middle */
+const DOING_SLACK = 0.5;
+
+/** A part in words, by the name of its component: `.vane-card` is "the card" */
+function nameOf(el: Element): string {
+  const name = [...el.classList].find(name => name.startsWith('vane-'))?.slice('vane-'.length).replaceAll('-', ' ');
+  return name ? `the ${name}` : `the ${el.localName}`;
+}
+
+/** Covers when its edges lie inside the named part's border; centers when what it holds sits in the middle of its room */
+function readDoing(mark: DoingMark, el: Element, to: Element, toBox: (rect: DOMRect) => Box): DoingReading[] {
+  const part = toBox(el.getBoundingClientRect());
+  const target = toBox(to.getBoundingClientRect());
+  const insideOf = (box: Box, of: Element, padding: boolean) => {
+    const style = getComputedStyle(of);
+    const borders = sizesOf(style, side => `border-${side}-width`);
+    return inner(box, padding ? sizesOf(style, side => `padding-${side}`).map((size, i) => size + borders[i]) : borders);
+  };
+  const reading = (region: Box, off: number): DoingReading[] =>
+    off <= DOING_SLACK ? [{ mark, region, part, to: { box: target, corner: cornerOf(to) }, named: nameOf(to), corner: cornerOf(el), across: true }] : [];
+  if (mark.measure === 'covers') {
+    const inside = insideOf(target, to, false);
+    return reading(part, Math.max(
+      Math.abs(part.x - inside.x), Math.abs(part.y - inside.y),
+      Math.abs(part.x + part.width - inside.x - inside.width), Math.abs(part.y + part.height - inside.y - inside.height),
+    ));
+  }
+  const room = insideOf(part, el, true);
+  const middle = (box: Box) => [box.x + box.width / 2, box.y + box.height / 2];
+  const [[x, y], [atX, atY]] = [middle(room), middle(target)];
+  return reading(room, Math.max(Math.abs(x - atX), Math.abs(y - atY)));
+}
+
+/** Measures the marks on the rendered component, leaving out a part that is missing or 0 and what a part does not do */
+export function readMarks(subject: Element, marks: SizeMark[]): SizeReading[];
+export function readMarks(subject: Element, marks: Mark[]): Reading[];
 export function readMarks(subject: Element, marks: Mark[]): Reading[] {
   const toBox = boxesIn(subject);
   return marks.flatMap((mark): Reading[] => {
     const el = subject.querySelector(mark.of);
     const to = mark.to ? subject.querySelector(mark.to) : null;
-    if (!el || (mark.measure === 'gap' && !to)) return [];
+    if (!el) return [];
+    if (isDoing(mark)) return to ? readDoing(mark, el, to, toBox) : [];
+    if (mark.measure === 'gap' && !to) return [];
     const style = getComputedStyle(el);
     const part = toBox(el.getBoundingClientRect());
     const corner = cornerOf(el);
-    const read = (value: number, region: Box, across = false, more: Pick<Reading, 'hole' | 'repeats'> = {}): Reading[] => {
+    const read = (value: number, region: Box, across = false, more: Pick<SizeReading, 'hole' | 'repeats'> = {}): SizeReading[] => {
       const rounded = Math.round(value * 10) / 10;
       return rounded > 0 ? [{ mark, value: rounded, region, part, corner, across, ...more }] : [];
     };

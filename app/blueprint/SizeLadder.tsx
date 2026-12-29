@@ -4,11 +4,11 @@ import React, { useCallback, useRef, useState } from 'react';
 import { Button, Row } from '@vaneui/ui';
 import { boxOutline, squareFor } from '../../lib/blueprint/geometry';
 import { Caption, Figure } from './Figure';
-import { boxesIn, readMarks, type Mark, type Reading } from './marks';
+import { boxesIn, readMarks, type Reading, type SizeMark } from './marks';
 import { dimension, familyOf, labelSize, line, onPaper, penOf, type Place, type Shape, type Sheet, type Squares } from './sheet';
 import { useRedraw } from './useRedraw';
 
-const MARKS = ['xs', 'sm', 'md', 'lg', 'xl'].map((size): Mark => ({
+const MARKS = ['xs', 'sm', 'md', 'lg', 'xl'].map((size): SizeMark => ({
   word: size, measure: 'height', of: `.vane-button[data-size="${size}"]`, side: 'bottom',
 }));
 
