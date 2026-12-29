@@ -21,8 +21,8 @@ Place a Checkbox inside a Label, here with a matching `id` and `htmlFor`. `Label
   <Label md row itemsCenter htmlFor="emails">
     <Checkbox defaultChecked id="emails"/>
     <Col noGap as="span">
-      <Text>Receive product updates</Text>
-      <Text secondary>Occasional emails about new features</Text>
+      <Text as="span">Receive product updates</Text>
+      <Text as="span" secondary>Occasional emails about new features</Text>
     </Col>
   </Label>
 </Col>

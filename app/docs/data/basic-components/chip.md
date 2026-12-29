@@ -9,7 +9,7 @@ Chip is for values a reader scans as a group, such as the tags on an article or 
 
 ## Basic usage
 
-Chip is a compact token for tags or attributes. Leave a set of tags in the default gray, and keep the colors for a value that needs one. A Chip with no props is `md`, `secondary`, `outline` and `squircle`.
+Leave a set of tags in the default gray, and keep the colors for a value that needs one. A Chip with no props is `md`, `secondary`, `outline` and `squircle`.
 
 ```tsx demo
 <Row flexWrap>
@@ -22,7 +22,7 @@ Chip is a compact token for tags or attributes. Leave a set of tags in the defau
 
 ## Chip, Badge or Button: choosing the right one
 
-Use Chip for a set of values: the tags on an article, the filters applied to a list, the attributes of a product. A Chip can be a link to everything with that value (`href`) or a filter the reader turns on and off (`onClick` with `aria-pressed`). Choose another component when:
+Use Chip for a set of values. A Chip can be a link to everything with that value (`href`) or a filter the reader turns on and off (`onClick` with `aria-pressed`). Choose another component when:
 
 - It shows a status or a count: use a [Badge](/docs/basic-components/badge).
 - A click runs a one-off action, such as "Export": use a [Button](/docs/basic-components/button), which renders a native `<button>`.

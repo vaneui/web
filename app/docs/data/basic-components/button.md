@@ -9,7 +9,7 @@ Button runs an action, such as saving a form, sending an invite or deleting a pr
 
 ## Basic usage
 
-Button triggers an action when the user clicks it. Give the main action of a group `filled`, and leave the others quieter: a `secondary` Button is gray. A Button with no props is `sm`, `primary`, `outline` and `squircle`.
+Give the main action of a group `filled`, and leave the others quieter: a `secondary` Button is gray. A Button with no props is `sm`, `primary`, `outline` and `squircle`.
 
 ```tsx demo
 <Row>

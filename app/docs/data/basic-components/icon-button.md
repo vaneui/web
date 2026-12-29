@@ -207,7 +207,7 @@ import { Settings } from 'lucide-react';
 
 IconButton renders a native `<button>`, or an `<a>` with `href`, so the browser supplies the role and the keys: Enter and Space activate the button, and Enter follows the link. A focus ring shows on keyboard focus, and `disabled` and `loading` behave as on [Button](/docs/basic-components/button#button-keyboard-and-screen-reader-support).
 
-An icon-only button has no visible text, so assistive technology has nothing to announce. Give every `IconButton` an accessible name with `aria-label`. A development build logs a console warning for an IconButton that has no `aria-label`, `aria-labelledby` or `title`.
+A development build logs a console warning for an IconButton that has no `aria-label`, `aria-labelledby` or `title`.
 
 ```tsx demo
 <Row flexWrap>
