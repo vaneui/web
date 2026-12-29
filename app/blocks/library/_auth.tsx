@@ -24,7 +24,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
 /** An icon on an accent tile over the page title and one line under it, centered */
 export function AuthHead({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
-    <Col itemsCenter textCenter>
+    <Col itemsCenter>
       <Col accent rounded itemsCenter justifyCenter noShrink className="size-12">{icon}</Col>
       <Col xs itemsCenter>
         <Title as="h1" xl textCenter>{title}</Title>

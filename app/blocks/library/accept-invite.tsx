@@ -9,7 +9,7 @@ export function AcceptInvite() {
   return (
     <AuthFrame>
       <Col lg>
-        <Col itemsCenter textCenter>
+        <Col itemsCenter>
           <Avatar lg src={face("Kenji Sato")} name="Kenji Sato" />
           <Col xs itemsCenter>
             <Title as="h1" xl textCenter>Kenji invited you to Fieldnote Finance</Title>

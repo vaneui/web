@@ -27,11 +27,11 @@ export const team: Member[] = [
 export function TeamMember({ member = team[1], ...props }: { member?: Member } & CardProps) {
   const m = member;
   return (
-    <Card as="article" itemsCenter textCenter {...props}>
+    <Card as="article" itemsCenter {...props}>
       <Avatar xl src={face(m.name)} name={m.name} alt="" />
       <Col xs noGap itemsCenter>
-        <Title as="h3">{m.name}</Title>
-        <Text sm accent>{m.role}</Text>
+        <Title as="h3" textCenter>{m.name}</Title>
+        <Text sm accent textCenter>{m.role}</Text>
       </Col>
       <Col noGap flex1>
         <Text sm secondary textCenter>{m.bio}</Text>
