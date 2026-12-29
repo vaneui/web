@@ -66,6 +66,11 @@
 @container bp-figure (width < 35rem) { .bp-subject { width: var(--bp-narrow, max-content); } }
 /* A surface's 1px borders put it 2px off the library's 4px steps: its height rounded up to one ends on a square's line */
 .bp-subject .bp-on-steps { height: calc-size(auto, round(up, size, 4px)); }
+/* Without calc-size() a 2px margin under the last part in the flow adds the same 2px, empty at the bottom as well */
+@supports not (height: calc-size(auto, round(up, size, 4px))) {
+  .bp-subject .bp-on-steps > :nth-last-child(1 of :not(.vane-overlay, .vane-popup-scroll)),
+  .bp-subject .bp-on-steps > .vane-popup-scroll > :last-child { margin-block-end: 2px; }
+}
 @media not print {
   .bp-subject[style*="transform"] {
     left: 0;
