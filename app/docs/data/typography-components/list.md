@@ -13,9 +13,9 @@ List renders an unordered list with bullet points by default. Each entry is a `L
 
 ```tsx demo
 <List>
-  <ListItem>First item in the list</ListItem>
-  <ListItem>Second item in the list</ListItem>
-  <ListItem>Third item in the list</ListItem>
+  <ListItem>Passport or ID card</ListItem>
+  <ListItem>Proof of address</ListItem>
+  <ListItem>Two recent photos</ListItem>
 </List>
 ```
 

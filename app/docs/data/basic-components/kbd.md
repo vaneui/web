@@ -9,16 +9,10 @@ Kbd shows a key the reader presses, on its own or as part of a shortcut. It rend
 
 ## Basic usage
 
-Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. In 14px UI text it is about an 18px key with 12px text. `border` adds an edge and `fontMono` the monospace font.
+Wrap each key in a `Kbd` of its own, inside the sentence that names the shortcut. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. In 14px UI text it is about an 18px key with 12px text. `border` adds an edge and `fontMono` the monospace font.
 
 ```tsx demo
-<Row flexWrap>
-  <Kbd>Ctrl</Kbd>
-  <Kbd>Shift</Kbd>
-  <Kbd>Enter</Kbd>
-  <Kbd>Esc</Kbd>
-  <Kbd>Tab</Kbd>
-</Row>
+<Text>Press <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> to search.</Text>
 ```
 
 ## When Kbd fits and when Code does

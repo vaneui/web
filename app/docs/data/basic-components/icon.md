@@ -9,15 +9,12 @@ Icon displays an SVG glyph that is not itself clickable; an icon the user clicks
 
 ## Basic usage
 
-Wrap any SVG inside `Icon` to apply consistent sizing and color inheritance.
+Wrap an SVG in `Icon` to give it a size and a color. The color reaches the parts of the SVG drawn in `currentColor`, as every `lucide-react` icon is.
 
 ```tsx demo
-<Row flexWrap>
-  <Icon><Star /></Icon>
-  <Icon><Heart /></Icon>
-  <Icon><CircleExclamationPoint /></Icon>
-  <Icon><Check /></Icon>
-  <Icon><Info /></Icon>
+<Row>
+  <Icon success><CircleCheck /></Icon>
+  <Text>Your email address is confirmed.</Text>
 </Row>
 ```
 
