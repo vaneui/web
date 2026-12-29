@@ -9,7 +9,7 @@ Use Overlay for a dimmed or transparent backdrop that needs no dialog role. It r
 
 ## Basic usage
 
-A fullscreen semi-transparent backdrop. Click the overlay background to dismiss.
+A fullscreen semi-transparent backdrop. Click the background or press `Escape` to close it.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
