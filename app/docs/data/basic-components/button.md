@@ -2,14 +2,14 @@
 componentKey: button
 importPath: 'import { Button } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/button/Button.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Button runs an action, such as saving a form, sending an invite or deleting a project. It renders a native `<button>`, or an `<a>` when `href` is set. It sets no `type`, so a Button inside a `<form>` submits the form: pass `type="button"` on every button that does anything else, as the [Forms](/docs/form-components/forms) guide shows. A `disabled` or `loading` Button with an `href` drops the `href` but stays focusable, marked with `aria-disabled`.
 
 ## Basic usage
 
-Button triggers an action when the user clicks it. Give the main action of a group `filled`, and leave the others quieter: a `secondary` Button is gray.
+Give the main action of a group `filled`, and leave the others quieter: a `secondary` Button is gray. A Button with no props is `sm`, `primary`, `outline` and `squircle`.
 
 ```tsx demo
 <Row>
@@ -29,7 +29,7 @@ Use Button for an action the reader starts. A Button with `href` suits a call to
 
 ## Sizes
 
-Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. The heights are 24, 32, 36, 40 and 48px from `xs` to `xl`, shared with Input, Select and the SegmentedControl track, and the text is 14px up to `lg` and 16px at `xl`.
+Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. The heights are 24, 32, 36, 40 and 48px from `xs` to `xl`, shared with Input, Select and the SegmentedControl track, and the text is 12px at `xs`, 14px from `sm` to `lg` and 16px at `xl`.
 
 ```tsx demo
 <Row flexWrap>
@@ -43,11 +43,11 @@ Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives 
 
 ## Appearances
 
-Each `appearance` prop maps to a semantic color from the active theme.
+Each `appearance` prop maps to a semantic color from the active theme. `primary` is the default.
 
 ```tsx demo
 <Row flexWrap>
-  <Button primary>primary</Button>
+  <Button>primary</Button>
   <Button accent>accent</Button>
   <Button secondary>secondary</Button>
   <Button tertiary>tertiary</Button>
@@ -95,9 +95,48 @@ Button supports four shapes: `squircle` (default, a smooth corner that matches `
 </Row>
 ```
 
+## States
+
+### Disabled
+
+Use `disabled` to prevent interaction.
+
+```tsx demo
+<Row flexWrap>
+  <Button disabled>Disabled</Button>
+  <Button danger filled disabled>Disabled danger</Button>
+</Row>
+```
+
+### Loading state
+
+Set `loading` to swap the label for a spinner and auto-disable the button. The width is kept, so the layout does not jump when the state flips.
+
+```tsx demo
+<Row flexWrap>
+  <Button loading>Saving</Button>
+  <Button loading filled danger>Deleting</Button>
+  <Button loading lg>Large</Button>
+</Row>
+```
+
+The ring is the `Spinner` component, so there is one spinner in the library and restyling `theme.spinner` restyles both. The button forwards its own size, and the ring inherits the button's text color: a filled button gets a light ring, an outline button a dark one.
+
+It is decorative here rather than a live region. The button already carries `aria-busy`, so the Spinner's `role="status"` is suppressed and the accessible name stays the button's own.
+
+```tsx demo
+const [loading, setLoading] = useState(false);
+
+return (
+  <Button loading={loading} onClick={() => setLoading(true)}>
+    Submit
+  </Button>
+);
+```
+
 ## With icon
 
-Drop an icon directly inside the button. `gap` is on by default, so spacing is automatic.
+Put an icon directly inside the button. `gap` is on by default, so spacing is automatic.
 
 ```tsx demo
 <Row flexWrap>
@@ -110,7 +149,7 @@ Drop an icon directly inside the button. `gap` is on by default, so spacing is a
 
 ## Sizes with icon
 
-The same size matrix paired with an inline icon, which follows the [icon scale for controls](/docs/foundations/icons#controls-size-their-own-icons).
+At every size, an inline icon follows the [icon scale for controls](/docs/foundations/icons#controls-size-their-own-icons).
 
 ```tsx demo
 <Row flexWrap>
@@ -140,43 +179,15 @@ Buttons default to `fontMedium`. Use any of the standard weight props to overrid
 </Row>
 ```
 
-## As Link and disabled
+## As Link
 
-Pass `href` to render the button as an `<a>` for navigation. Use `disabled` to prevent interaction.
+Pass `href` to render the button as an `<a>` for navigation.
 
 ```tsx demo
 <Row flexWrap>
   <Button href="#">Link button</Button>
   <Button success filled href="#">Success link</Button>
-  <Button disabled>Disabled</Button>
-  <Button danger filled disabled>Disabled danger</Button>
 </Row>
-```
-
-## Loading state
-
-Set `loading` to swap the label for a spinner and auto-disable the button. The width is kept, so the layout does not jump when the state flips.
-
-```tsx demo
-<Row flexWrap>
-  <Button loading>Saving</Button>
-  <Button loading filled danger>Deleting</Button>
-  <Button loading lg>Large</Button>
-</Row>
-```
-
-The ring is the `Spinner` component, so there is one spinner in the library and restyling `theme.spinner` restyles both. The button forwards its own size, and the ring inherits the button's text colour: a filled button gets a light ring, an outline button a dark one.
-
-It is decorative here rather than a live region. The button already carries `aria-busy`, so the Spinner's `role="status"` is suppressed and the accessible name stays the button's own.
-
-```tsx demo
-const [loading, setLoading] = useState(false);
-
-return (
-  <Button loading={loading} onClick={() => setLoading(true)}>
-    Submit
-  </Button>
-);
 ```
 
 ## Next.js Link integration

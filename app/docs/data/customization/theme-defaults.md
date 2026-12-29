@@ -1,12 +1,12 @@
 The `themeDefaults` property in VaneUI's [ThemeProvider](/docs/customization/using-theme-provider) allows you to set default [boolean props](/docs/getting-started/core-concepts) for components throughout your application. It establishes consistent defaults while still allowing individual components to override these values.
 
-## Understanding themeDefaults
+## What themeDefaults accepts
 
 ### themeDefaults?: ThemeDefaults
 
 The `themeDefaults` property accepts an object where keys are component names and values are objects with boolean props. These defaults are merged with VaneUI's built-in defaults.
 
-Most components take props directly. **[Components with sub-themes](/docs/customization/theming-overview)** (`button`, `card`, `checkbox`, `field`, `radio`, `switch`, `modal`, `menu`, `navLink`, `table`) take a nested object keyed by sub-theme name (`main`, `content`, `input`, `item`, `root`, etc.).
+Most components take props directly. **[Components with sub-themes](/docs/customization/theming-overview)** (`button`, `card`, `checkbox`, `field`, `radio`, `switch`, `modal`, `menu`, `navLink`, `table`, `progress`, `breadcrumb`, `segmentedControl`, `accordion`) take a nested object keyed by sub-theme name (`main`, `content`, `input`, `item`, `root`, etc.).
 
 ```tsx
 <ThemeProvider themeDefaults={{
@@ -94,7 +94,7 @@ function ConsistentThemeApp() {
 - `ghost`: transparent background, no border, appearance-colored text, tinted hover background
 
 ### Shape props
-- `rounded`, `pill`, `sharp`
+- `squircle`, `rounded`, `pill`, `sharp`
 
 ### Typography props
 - `fontSans`, `fontSerif`, `fontMono`, `fontHeading`
@@ -302,9 +302,9 @@ function MultiSectionApp() {
 
 ### Know VaneUI's built-in defaults
 
-VaneUI components come with sensible built-in defaults. Only set defaults that differ from these:
+Set only the defaults that differ from the built-in ones.
 
-**Built-in defaults you don't need to specify** (cite the component's `{component}Defaults.ts` file as the source of truth when in doubt). Components that tag-switch to `<a>` via `href` (Badge, Card, Chip, Code, Row, Col, Stack) also get `focusVisible: true` auto-injected when `href` is set. Opt out per-instance with `noFocusVisible`.
+**Built-in defaults you don't need to specify.** `Badge`, `Card`, `Chip`, `Code`, `Row`, `Col` and `Stack` render an `<a>` when given `href`, and then also get `focusVisible: true`. Opt out per-instance with `noFocusVisible`.
 
 - **Button**: `sm`, `primary`, `outline`, `squircle`, `fontMedium`, `padding`, `gap`, `insetRing`, `focusVisible`, `cursorPointer`, `transition` (note: defaults to `sm`, not `md`; no `shadow`)
 - **Card**: `md`, `primary`, `outline`, `squircle`, `border`, `padding`, `gap`, `flex`, `column`

@@ -75,7 +75,7 @@ The control is `sm` by default, as are Button and Input, and at every size it is
 </Col>
 ```
 
-## Colors and variants of the selected segment
+## Appearances and variants of the selected segment
 
 The appearance and the variant color the selected segment, and the track stays neutral. `outline`, the default, raises a segment in the page color with a border in the appearance color; `filled` fills it with the appearance color; `ghost` drops the track and tints the selected segment. From `@vaneui/ui` 1.16.0, a segment that is not selected tints its background under the pointer and when pressed.
 
@@ -109,18 +109,6 @@ A segment with its own appearance or variant keeps it, which suits a choice wher
 </SegmentedControl>
 ```
 
-## Sliding selection
-
-Where the browser supports CSS anchor positioning (Safari 26, Firefox 147 and Chrome), the selected surface slides to the segment picked next, and moves at once with reduced motion. The control draws that surface once, and the selected segment's own background turns transparent. A segment with its own appearance, size, variant or shape, or a disabled one, paints its surface itself. Other browsers show the selected segment's own surface. The sliding surface needs `@vaneui/ui` 1.8.6 or later.
-
-```tsx demo
-<SegmentedControl aria-label="Period" defaultValue="week">
-  <SegmentedControlItem value="day">Day</SegmentedControlItem>
-  <SegmentedControlItem value="week">Week</SegmentedControlItem>
-  <SegmentedControlItem value="month">Month</SegmentedControlItem>
-</SegmentedControl>
-```
-
 ## Shapes
 
 `squircle` is the default. `rounded`, `pill` and `sharp` reach the track and the segments together.
@@ -136,6 +124,39 @@ Where the browser supports CSS anchor positioning (Safari 26, Firefox 147 and Ch
     <SegmentedControlItem value="year">Yearly</SegmentedControlItem>
   </SegmentedControl>
 </Col>
+```
+
+## States
+
+### Disabled segments and controls
+
+`disabled` on a segment dims it and the arrow keys skip it. `disabled` on the control dims every segment and keeps the selection.
+
+```tsx demo
+<Col>
+  <SegmentedControl aria-label="Period" defaultValue="week">
+    <SegmentedControlItem value="day">Day</SegmentedControlItem>
+    <SegmentedControlItem value="week">Week</SegmentedControlItem>
+    <SegmentedControlItem value="month" disabled>Month</SegmentedControlItem>
+  </SegmentedControl>
+  <SegmentedControl disabled aria-label="Period, disabled" defaultValue="week">
+    <SegmentedControlItem value="day">Day</SegmentedControlItem>
+    <SegmentedControlItem value="week">Week</SegmentedControlItem>
+    <SegmentedControlItem value="month">Month</SegmentedControlItem>
+  </SegmentedControl>
+</Col>
+```
+
+## Sliding selection
+
+Where the browser supports CSS anchor positioning (Safari 26, Firefox 147 and Chrome), the selected surface slides to the segment picked next, and moves at once with reduced motion. The control draws that surface once, and the selected segment's own background turns transparent. A segment with its own appearance, size, variant or shape, or a disabled one, paints its surface itself. Other browsers show the selected segment's own surface. The sliding surface needs `@vaneui/ui` 1.8.6 or later.
+
+```tsx demo
+<SegmentedControl aria-label="Period" defaultValue="week">
+  <SegmentedControlItem value="day">Day</SegmentedControlItem>
+  <SegmentedControlItem value="week">Week</SegmentedControlItem>
+  <SegmentedControlItem value="month">Month</SegmentedControlItem>
+</SegmentedControl>
 ```
 
 ## Icons in segments
@@ -165,25 +186,6 @@ The control is as wide as its segments, also in a Card, a `Col` or a Field, whic
   <SegmentedControlItem value="month">Monthly</SegmentedControlItem>
   <SegmentedControlItem value="year">Yearly</SegmentedControlItem>
 </SegmentedControl>
-```
-
-## Disabled segments and controls
-
-`disabled` on a segment dims it and the arrow keys skip it. `disabled` on the control dims every segment and keeps the selection.
-
-```tsx demo
-<Col>
-  <SegmentedControl aria-label="Period" defaultValue="week">
-    <SegmentedControlItem value="day">Day</SegmentedControlItem>
-    <SegmentedControlItem value="week">Week</SegmentedControlItem>
-    <SegmentedControlItem value="month" disabled>Month</SegmentedControlItem>
-  </SegmentedControl>
-  <SegmentedControl disabled aria-label="Period, disabled" defaultValue="week">
-    <SegmentedControlItem value="day">Day</SegmentedControlItem>
-    <SegmentedControlItem value="week">Week</SegmentedControlItem>
-    <SegmentedControlItem value="month">Month</SegmentedControlItem>
-  </SegmentedControl>
-</Col>
 ```
 
 ## In a form or a Field
@@ -218,6 +220,21 @@ Inside a [Field](/docs/form-components/field), the control is labelled by the Fi
   <SegmentedControlItem value="closed">Closed</SegmentedControlItem>
 </SegmentedControl>
 ```
+
+## Other props
+
+`SegmentedControl` takes these besides the boolean props. Each `SegmentedControlItem` takes the attributes of a native radio input, and its `value` is what the control matches.
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `value` |  | Value of the selected segment. Makes the control controlled, so pair it with `onChange` |
+| `defaultValue` |  | Value of the segment selected at first, for an uncontrolled control |
+| `onChange` |  | Fires when the selection changes, with `event.target.value` set to the segment's value |
+| `name` | generated | Name shared by the radios, and the key the value is submitted under |
+| `disabled` | `false` | Disables every segment. A segment's own `disabled` wins |
+| `readOnly` | `false` | Keeps the selection. The segments stay focusable |
+| `required` | `false` | Requires a selection when the control is in a form |
+| `invalid` | `false` | Draws a danger ring and sets `aria-invalid` |
 
 ## SegmentedControl do and don't
 
@@ -262,3 +279,17 @@ SegmentedControl has two theme nodes: `segmentedControl.main` for the track and 
   </SegmentedControl>
 </ThemeProvider>
 ```
+
+## Frequently asked questions
+
+### Should I use SegmentedControl for tabs?
+
+Use it when the choice changes how the same data is shown, such as a list or board view, or a filter. It is a radio group, so it has no tab roles and no panels tied to it. When each option is a page of its own, use `NavLink` with `indicatorBottom`, so the URL changes and Back works.
+
+### How many segments fit in one control?
+
+Two to about five short labels. The control never runs past its container: on a narrow screen the segments shrink and a label without room ends in an ellipsis. Check the longest set at 320px, and switch to a `Select` when labels get cut or the list grows with the data.
+
+### Controlled or uncontrolled?
+
+Pass `value` and `onChange` when something else on the screen reads the choice, such as a filtered list. Pass `defaultValue` and a `name` when a form only needs the value on submit, since the radios keep the selection themselves. Both work inside a `Field`.

@@ -36,15 +36,15 @@ Select is for one value from a list too long to show in full, such as a country,
 
 ## The dropdown list
 
-Historically a native `<select>` hands its option list to the operating system, which draws a flat, square, unpadded menu that no page CSS can reach. Only the option's text and background colour land, because the options get no layout box at all.
+A native `<select>` hands its option list to the operating system, which draws a flat, square, unpadded menu. Page CSS reaches only the text and background color of an option, because the options get no layout box.
 
-On engines that support both `appearance: base-select` and `overflow-clip-margin` (Chrome and Edge; Safari has the first but not the second, so it keeps the OS picker) the list becomes real DOM instead, and VaneUI styles it to match a `Menu`: themed surface, border, radius, shadow, padded rows, a hover state, and a checkmark on the selected option. Everywhere else the OS picker still appears, with `option` and `optgroup` carrying the field's surface and text colours so the list at least stays on your palette in both light and dark mode.
+On engines that support both `appearance: base-select` and `overflow-clip-margin` (Chrome and Edge; Safari has the first but not the second, so it keeps the OS picker) the list becomes real DOM instead, and VaneUI styles it to match a `Menu`: themed surface, border, radius, shadow, padded rows, a hover state, and a checkmark on the selected option. Everywhere else the OS picker still appears, with `option` and `optgroup` carrying the field's surface and text colors so the list at least stays on your palette in both light and dark mode.
 
 The list opens below the field when all of it fits there, or at least 12rem of a long list, and above it otherwise (`@vaneui/ui` 1.13.0; before, a field near the bottom of the window opened a list one option tall below it). Browsers default to whichever side has more room, which sends the list upward for any field past the middle of the window even when there is space below it, so VaneUI keeps below first. From 1.13.0, `Escape` on an open list in a Modal closes the list only, and the next `Escape` closes the dialog.
 
-Options are children of the field, so they inherit its colours: the list follows the appearance and variant you set rather than staying pinned to the light surface. A disabled option, typically a placeholder, fades toward the list's own background instead of a fixed grey, so it stays readable on a filled list too.
+Options are children of the field, so they inherit its colors: the list follows the appearance and variant you set rather than staying pinned to the light surface. A disabled option, typically a placeholder, fades toward the list's own background instead of a fixed gray, so it stays readable on a filled list too.
 
-Nothing is required to opt in, and nothing breaks on engines without it: the enhancement sits behind an `@supports` rule and the control is the same `<select>` either way.
+You do not opt in: the styled list sits behind an `@supports` rule, and the control is the same `<select>` either way.
 
 ## Sizes
 
@@ -85,30 +85,6 @@ Selects come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The chevron 
 </Col>
 ```
 
-## States
-
-`invalid` adds a danger border and ring, turns the chevron danger, and emits `aria-invalid`. Pair it with `Field` to attach the message.
-
-```tsx demo
-<Col>
-  <Select aria-label="Currency" defaultValue="eur">
-    <option value="eur">Euro</option>
-    <option value="usd">US dollar</option>
-    <option value="gbp">Pound sterling</option>
-  </Select>
-  <Select aria-label="Currency" invalid placeholder="Select a currency">
-    <option value="eur">Euro</option>
-    <option value="usd">US dollar</option>
-    <option value="gbp">Pound sterling</option>
-  </Select>
-  <Select aria-label="Currency" disabled defaultValue="eur">
-    <option value="eur">Euro</option>
-    <option value="usd">US dollar</option>
-    <option value="gbp">Pound sterling</option>
-  </Select>
-</Col>
-```
-
 ## Appearances
 
 Selects are `primary` by default and take the same appearance props as `Input`.
@@ -136,7 +112,7 @@ Selects are `primary` by default and take the same appearance props as `Input`.
 
 ## Variants
 
-`outline` is the default. The dropdown list takes its colours from the field, so a `filled` Select opens a filled list rather than a light one on a dark control. `ghost` drops the field's own surface but keeps the list opaque, since a see-through popup would render the options unreadable.
+`outline` is the default. The dropdown list takes its colors from the field, so a `filled` Select opens a filled list rather than a light one on a dark control. `ghost` drops the field's own surface but keeps the list opaque, since a see-through popup would render the options unreadable.
 
 ```tsx demo
 <Row flexWrap>
@@ -178,6 +154,32 @@ Selects are `primary` by default and take the same appearance props as `Input`.
 </Row>
 ```
 
+## States
+
+`invalid` adds a danger border and ring, turns the chevron danger, and emits `aria-invalid`. Pair it with `Field` to attach the message.
+
+A Select the user has left invalid (a `required` field with no choice) takes the danger border, ring and chevron through `:user-invalid` without the `invalid` prop, from `@vaneui/ui` 1.8.6. It sets no `aria-invalid`, so pass `invalid` or a Field `error` to announce it.
+
+```tsx demo
+<Col>
+  <Select aria-label="Currency" defaultValue="eur">
+    <option value="eur">Euro</option>
+    <option value="usd">US dollar</option>
+    <option value="gbp">Pound sterling</option>
+  </Select>
+  <Select aria-label="Currency" invalid placeholder="Select a currency">
+    <option value="eur">Euro</option>
+    <option value="usd">US dollar</option>
+    <option value="gbp">Pound sterling</option>
+  </Select>
+  <Select aria-label="Currency" disabled defaultValue="eur">
+    <option value="eur">Euro</option>
+    <option value="usd">US dollar</option>
+    <option value="gbp">Pound sterling</option>
+  </Select>
+</Col>
+```
+
 ## Placeholder
 
 `placeholder` adds a muted first option that prompts for a choice. It is disabled and hidden from the list, so it can't be picked again, and an uncontrolled Select starts on it; with `required`, the empty value fails validation. `multiple` ignores it, and `<Field select placeholder="...">` passes it through. The prop needs `@vaneui/ui` 1.5.0 or later.
@@ -197,7 +199,7 @@ Selects are `primary` by default and take the same appearance props as `Input`.
 </Col>
 ```
 
-## Groups and placeholders
+## Option groups
 
 An `optgroup` labels a run of related options, and the placeholder stays above the groups.
 
@@ -242,8 +244,6 @@ An `optgroup` labels a run of related options, and the placeholder stays above t
 </Row>
 ```
 
-A Select the user has left invalid (a `required` field with no choice) takes the danger border, ring and chevron through `:user-invalid` without the `invalid` prop, from `@vaneui/ui` 1.8.6. It sets no `aria-invalid`, so pass `invalid` or a Field `error` to announce it.
-
 ## Select do and don't
 
 **Do:** start on a `placeholder` such as "Choose a region", with `required`, when the user must make a choice and no option is a safe default.
@@ -272,6 +272,19 @@ Select renders a native `<select>` in a wrapper that draws the chevron, which is
 Which key opens the list (Space, Enter or Alt+Down Arrow) depends on the platform. A Select shows a focus ring from the keyboard. `readOnly`, on the Select or a Field around it, blocks opening and every key but Tab. The `placeholder` option is disabled and hidden from the list, and `invalid` or a Field's `error` sets `aria-invalid`.
 
 What you add: a visible label (Field or Label; several examples on this page use `aria-label` only to stay short), and `required` when a choice is needed. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
+
+## Customizing
+
+Set app-wide Select defaults with `ThemeProvider`'s `themeDefaults`. Select has one flat `select` node.
+
+```tsx demo
+<ThemeProvider themeDefaults={{ select: { md: true } }}>
+  <Select aria-label="Currency" defaultValue="eur">
+    <option value="eur">Euro</option>
+    <option value="usd">US dollar</option>
+  </Select>
+</ThemeProvider>
+```
 
 ## Frequently asked questions
 

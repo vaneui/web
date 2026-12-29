@@ -4,7 +4,7 @@ import { resolveThemeNode } from '../../app/docs/propTableRows';
 
 /** One props table on a docs page */
 export interface PropsTable {
-  /** The component as exported, shown in the table's heading: `MenuItem` */
+  /** The component as exported, shown in the table's heading: `MenuItem`, or a run of them: `Grid2 to Grid6` */
   name: string;
   /** Theme node the rows come from: a component key (`button`) or one part (`menu.item`) */
   node: string;
@@ -25,10 +25,11 @@ export interface PropsTablesFrontmatter {
   propsTables?: string;
 }
 
-const NAME = /^[A-Za-z]\w*$/;
+/** A component (`MenuItem`) or a run named in words (`Grid2 to Grid6`): words that start with a letter, one space apart */
+const NAME = /^[A-Za-z]\w*(?: [A-Za-z]\w*)*$/;
 const NODE = /^[A-Za-z]\w*(\.[A-Za-z]\w*)*$/;
 
-/** `Menu=menu.popup, MenuItem=menu.item`, in page order. */
+/** `Menu=menu.popup, MenuItem=menu.item`, in page order. A name may be several words: `Grid2 to Grid6=grid3`. */
 export function parsePropsTables(value: string): PropsTable[] {
   return value
     .split(',')

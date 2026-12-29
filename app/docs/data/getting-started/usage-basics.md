@@ -20,7 +20,7 @@ Components support five sizes, and a size prop scales padding, gap and radius to
 </Stack>
 ```
 
-> Most components default to `md`. The controls and the dense components default to `sm`: Button, IconButton, Input, Textarea, Select, Field, Label, NavLink, MenuItem, MenuLabel, Tooltip, Badge, and Table.
+> Most components default to `md`. The controls and the dense components default to `sm`: Button, IconButton, Input, Textarea, Select, Field, Label, NavLink, MenuItem, MenuLabel, Tooltip, Badge, Table, Breadcrumb, and SegmentedControl.
 
 ### Appearance props
 
@@ -41,7 +41,7 @@ Control visual appearance with semantic props. What each appearance is for is on
 
 ### Filled and outline variants
 
-All components support `filled`, `outline`, and `ghost` variants. `outline` is the default for most components. `ghost` renders a transparent background with no border and appearance-colored text, plus a tinted hover background:
+Most components support `filled`, `outline`, and `ghost` variants. `outline` is the default for most components. `ghost` renders a transparent background with no border and appearance-colored text, plus a tinted hover background:
 
 ```tsx demo
 <Stack lg>
@@ -97,7 +97,7 @@ Arrange children vertically with consistent spacing:
 
 ### Row and Col
 
-Compose layouts:
+Put `Col` inside `Row` to lay out columns:
 
 ```tsx demo
 <Row>
@@ -129,7 +129,7 @@ Available breakpoint props:
 
 ## Typography
 
-VaneUI provides typography components with consistent hierarchy:
+Three heading components and `Text` cover the hierarchy of a page:
 
 ```tsx demo
 <Stack>
@@ -142,7 +142,7 @@ VaneUI provides typography components with consistent hierarchy:
 
 ### Automatic responsive typography
 
-Typography components (`PageTitle`, `SectionTitle`, `Title`) and layout components (`Section`) automatically scale across breakpoints: no props needed:
+Typography components (`PageTitle`, `SectionTitle`, `Title`) and layout components (`Section`) scale down on smaller screens with no props:
 
 ```tsx demo
 <Section>
@@ -153,9 +153,9 @@ Typography components (`PageTitle`, `SectionTitle`, `Title`) and layout componen
 </Section>
 ```
 
-- `PageTitle` scales: e.g., 24 units on desktop, 21 on tablet, 18 on mobile
-- `SectionTitle` scales: e.g., 18 units on desktop, 16 on tablet, 14 on mobile
-- `Title` scales: e.g., 12 units on desktop, 11 on tablet, 10 on mobile
+- `PageTitle` at `md` is 30px on desktop, 28px on tablet, 24px on mobile
+- `SectionTitle` at `md` is 20px on desktop and tablet, 18px on mobile
+- `Title` at `md` is 18px on desktop and tablet, 16px on mobile
 - `Section` padding/gap scales automatically across breakpoints
 
 ### Typography color inheritance
@@ -320,7 +320,7 @@ User-provided `className` takes precedence over theme classes (via `twMerge`).
 
 ## Prefer props over Tailwind classes
 
-VaneUI provides boolean props for most common styling needs. Use these instead of Tailwind classes to ensure consistent theming and proper integration with the size system.
+Most common styling needs [have a boolean prop](/docs/reference/tailwind-to-props). Use the prop instead of a Tailwind class, so the style follows the theme and the size.
 
 ### Common props vs Tailwind classes
 

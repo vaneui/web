@@ -2,7 +2,7 @@
 componentKey: blockquote
 importPath: 'import { Blockquote } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/typography/blockquote/Blockquote.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Blockquote is for pull quotes, testimonials and excerpts from another source. A status message that follows a user action, such as an error or a saved confirmation, belongs in an [Alert](/docs/basic-components/alert) instead, and a highlighted phrase inside a sentence in a [Mark](/docs/basic-components/mark).
@@ -58,7 +58,7 @@ Apply appearance props to color the blockquote. The default is `inheritAppearanc
 
 ## Variants
 
-Blockquote is `outline` by default: an accent border in the appearance's colour, and no background of its own. `filled` paints no surface either. It switches the quote to the "on this fill" colour and drops the accent border, for a quote sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) the text of an outline quote takes the fill's text colour, so it reads there with no extra prop.
+Blockquote is `outline` by default: an accent border in the appearance's color, and no background of its own. An explicit `filled` paints the appearance's fill behind the quote, draws the text in the "on this fill" color and drops the accent border. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) the text of an outline quote takes the fill's text color, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>
@@ -70,7 +70,7 @@ Blockquote is `outline` by default: an accent border in the appearance's colour,
 </Col>
 ```
 
-To put a surface behind a quote, nest it in a filled `Card` rather than reaching for `filled` on the Blockquote itself.
+For a padded surface with room around the quote, nest the Blockquote in a filled `Card`.
 
 ## Italic
 
@@ -85,7 +85,7 @@ Italic is not a default. Opt in with the `italic` prop for traditional quotation
 
 ## Source attribution
 
-Pass `cite` to set the native `<blockquote cite>` attribute and render a visible source line below the quote. `Blockquote` has a single visual style, the reading-direction-start accent border (the `outline` default); it does not paint a background, so wrap it in a `Card` or `Section` to place a quote on a colored surface.
+Pass `cite` to set the native `<blockquote cite>` attribute and render a visible source line below the quote. The default `outline` quote has the reading-direction-start accent border and no background, so wrap it in a `Card` or `Section` to place it on a colored surface.
 
 ```tsx demo
 <Col>

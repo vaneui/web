@@ -144,7 +144,7 @@ export const CONTROL_SCALE: ReadonlyArray<{ size: Size; fontSize: number; height
 export const PANEL_SCALE: ReadonlyArray<{ component: TextComponent; size: Size } & TypePair> = [
   { component: 'Title', size: 'xs', fontSize: 14, lineHeight: 20 },
   { component: 'Title', size: 'sm', fontSize: 16, lineHeight: 24 },
-  { component: 'Title', size: 'md', fontSize: 18, lineHeight: 26 },
+  { component: 'Title', size: 'md', fontSize: 18, lineHeight: 24 },
   { component: 'Title', size: 'lg', fontSize: 20, lineHeight: 28 },
   { component: 'Title', size: 'xl', fontSize: 24, lineHeight: 32 },
   { component: 'Text', size: 'md', fontSize: 14, lineHeight: 20 },

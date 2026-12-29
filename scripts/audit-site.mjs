@@ -363,10 +363,11 @@ export const BLUEPRINTS = new Map([
   ['/', 'zoom'],
   ['/docs/foundations/spacing-and-layout', 'sizes'],
   ...Object.entries({
-    'basic-components': ['button', 'icon-button', 'navlink', 'badge', 'chip', 'code', 'kbd', 'icon', 'alert', 'spinner', 'progress', 'avatar', 'breadcrumb'],
+    'basic-components': ['button', 'icon-button', 'navlink', 'badge', 'chip', 'code', 'kbd', 'icon', 'alert', 'spinner', 'progress', 'avatar', 'breadcrumb', 'mark', 'skeleton'],
     'form-components': ['input', 'checkbox', 'label', 'field', 'textarea', 'select', 'radio', 'segmented-control', 'switch'],
-    'typography-components': ['text', 'page-title', 'section-title', 'title', 'list', 'blockquote'],
-    'layout-components': ['card', 'row', 'col', 'stack', 'accordion', 'grid', 'img', 'table'],
+    'typography-components': ['text', 'page-title', 'section-title', 'title', 'list', 'blockquote', 'link'],
+    'layout-components': ['card', 'row', 'col', 'stack', 'accordion', 'grid', 'img', 'table', 'container', 'section', 'divider'],
+    'overlay-components': ['overlay', 'modal', 'popup', 'menu', 'tooltip'],
   }).flatMap(([category, slugs]) => slugs.map((slug) => /** @type {[string, string]} */ ([`/docs/${category}/${slug}`, slug]))),
 ]);
 
@@ -390,6 +391,20 @@ const WORD_MEASURES = {
   Bar: /^border-(left|right)-width$/,
   Line: /^border-(top|right|bottom|left)-width$/,
   Indent: /^padding-(left|right)$/,
+  // What a component without a size of its own does (NO_SIZE_OF_ITS_OWN): no number, a fact the audit measures
+  Covers: /^covers$/,
+  Centers: /^centers$/,
+};
+/** The measures of what a component does rather than a size it has: a label of one shows a word and no number */
+const DOES = /^(covers|centers)$/;
+/** How far, in the component's px, a part may lie from covering what it covers, or from the middle of what centers it */
+const DOES_SLACK = 0.5;
+/**
+ * Components with no size of their own, each with the reason: their drawing marks what they do (Covers, Centers).
+ * @type {Record<string, string>}
+ */
+export const NO_SIZE_OF_ITS_OWN = {
+  overlay: 'it is as large as what it covers (the screen, or the card it sits in) and sets no padding or gap: it covers that and centers what it holds',
 };
 /** Labels are rounded to a tenth of a pixel, so a number further off is another number */
 const ROUNDING = 0.06;
@@ -398,13 +413,18 @@ const LINE_SLACK = 2;
 /** How far from the middle of the paper a component without lines may stand: room for the caption under it */
 const MIDDLE = 16;
 /**
- * `says` finds the number in one paragraph. Only a size the page gives exactly, as a label shows it to the tenth.
- * @type {Record<string, { word: string, says: string, needed?: boolean }[]>}
+ * `says` finds the number in one paragraph, given exactly; a size the drawing does not mark names `of` and `measure`.
+ * @type {Record<string, { word: string, says: string, needed?: boolean, of?: string, measure?: 'height' | 'width' | 'font-size' }[]>}
  */
 export const PAGE_SAYS = {
-  kbd: [{ word: 'Text', says: 'key with (\\d+)px text', needed: true }],
+  kbd: [
+    { word: 'Text', says: 'key with ([\\d.]+)px text', needed: true },
+    { word: 'Height', says: '([\\d.]+)px key with [\\d.]+px text', of: '.vane-kbd', measure: 'height' },
+  ],
   code: [{ word: 'Text', says: '([\\d.]+)% of the surrounding text', needed: true }],
 };
+/** Words before a number that make it a rough one: no claim to hold a drawing to */
+export const ROUGHLY = /\b(about|around|roughly|nearly|almost|approximately|some|up to)\s+(an?\s+)?$/i;
 /** Smallest text of a label, in px as painted */
 const MIN_LABEL_FONT = 12;
 /** Most labels a drawing shows */
@@ -487,7 +507,7 @@ function painter() {
 
 /** Runs in the page. Measures the component itself and shares no code with the site, so a wrong drawing shows. */
 function readBlueprints(squaresOf, squaresInk, painter) {
-  const MEASURES = /^(width|height|gap|radius|font-size|line-height|(padding|margin)-(top|right|bottom|left)|border-(top|right|bottom|left)-width)$/;
+  const MEASURES = /^(width|height|gap|radius|font-size|line-height|(padding|margin)-(top|right|bottom|left)|border-(top|right|bottom|left)-width|covers|centers)$/;
   const box = (el) => {
     const r = el.getBoundingClientRect();
     return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
@@ -633,6 +653,12 @@ function readBlueprints(squaresOf, squaresInk, painter) {
     return strokes;
   };
 
+  /** The element that draws an element's box: itself, or for one of no box (display: contents) the nearest that has one */
+  const drawnBox = (el) => {
+    let box = el;
+    while (box.parentElement && getComputedStyle(box).display === 'contents') box = box.parentElement;
+    return box;
+  };
   /** Every line of text in an element, as painted */
   const textLines = (el) => {
     const lines = [];
@@ -640,8 +666,9 @@ function readBlueprints(squaresOf, squaresInk, painter) {
     while (walker.nextNode()) {
       const node = walker.currentNode;
       const parent = node.parentElement;
-      // text for screen readers only sits in a box of a pixel
-      if (!node.data.trim() || !shown(parent) || parent.offsetWidth === 1 || parent.closest('select')) continue;
+      // text for screen readers only sits in a box of a pixel; text in an element of no box is laid out in the one around it
+      const holder = drawnBox(parent);
+      if (!node.data.trim() || !shown(holder) || holder.offsetWidth === 1 || parent.closest('select')) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       for (const rect of range.getClientRects()) if (rect.width > 0.5) lines.push({ text: node.data.trim(), parent, rect });
@@ -696,6 +723,7 @@ function readBlueprints(squaresOf, squaresInk, painter) {
       for (let box = parent; root.contains(box); box = box.parentElement) {
         const style = getComputedStyle(box);
         if (style.display === 'inline') continue; // its paddings are at the ends of its first and last line only
+        if (style.display === 'contents') continue; // it draws no box: its words lie in the one around it
         const { left, right } = box.getBoundingClientRect();
         const [from, to] = [left + (px(style.borderLeftWidth) + px(style.paddingLeft)) * scale, right - (px(style.borderRightWidth) + px(style.paddingRight)) * scale];
         const into = Math.max(from - rect.left, rect.right - to) / scale;
@@ -775,6 +803,14 @@ function readBlueprints(squaresOf, squaresInk, painter) {
       map: map && shown(map) ? box(map) : null,
       caption: caption && {
         text: (caption.textContent ?? '').replace(/\s+/g, ' ').trim(),
+        // What the eye reads in it, and what a screen reader hears
+        shown: [...new Set(textLines(caption).filter(({ parent }) => parent.offsetHeight > 2).map(({ text: t }) => t))].join(' ').replace(/\s+/g, ' ').trim(),
+        heard: (() => {
+          let words = '';
+          const walker = document.createTreeWalker(caption, NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) if (!hiddenFromReaders(walker.currentNode.parentElement)) words += ` ${walker.currentNode.data}`;
+          return words.replace(/\s+/g, ' ').trim();
+        })(),
         read: caption.checkVisibility({ visibilityProperty: true }) && !hiddenFromReaders(caption),
         // a caption for screen readers only is a pixel in size
         box: shown(caption) && caption.offsetWidth > 2 && caption.offsetHeight > 2 ? box(caption) : null,
@@ -818,6 +854,12 @@ function readBlueprints(squaresOf, squaresInk, painter) {
         return null;
       }
     };
+    /** An element's box inside its border, and with `padding` inside its padding too, on the screen */
+    const innerBox = (el, inside) => {
+      const [r, st] = [el.getBoundingClientRect(), getComputedStyle(el)];
+      const off = (side) => (px(st.getPropertyValue(`border-${side}-width`)) + (inside === 'padding' ? px(st.getPropertyValue(`padding-${side}`)) : 0)) * scale;
+      return { left: r.left + off('left'), top: r.top + off('top'), right: r.right - off('right'), bottom: r.bottom - off('bottom') };
+    };
     /** @returns {number | null} */
     const measure = (what, of, to) => {
       const s = getComputedStyle(of);
@@ -826,6 +868,16 @@ function readBlueprints(squaresOf, squaresInk, painter) {
       if (what === 'gap') {
         const t = to.getBoundingClientRect();
         return Math.max(t.left - r.right, r.left - t.right, t.top - r.bottom, r.top - t.bottom) / scale;
+      }
+      // How far the part's edges lie from the inside of the border of what it covers
+      if (what === 'covers') {
+        const inside = innerBox(to, 'border');
+        return Math.max(...['left', 'top', 'right', 'bottom'].map((side) => Math.abs(r[side] - inside[side]))) / scale;
+      }
+      // How far the middle of what it holds lies from the middle of the room inside its border and padding
+      if (what === 'centers') {
+        const [room, t] = [innerBox(of, 'padding'), to.getBoundingClientRect()];
+        return Math.max(Math.abs((room.left + room.right) / 2 - (t.left + t.right) / 2), Math.abs((room.top + room.bottom) / 2 - (t.top + t.bottom) / 2)) / scale;
       }
       if (what === 'radius') {
         const shorter = Math.min(r.width, r.height) / scale;
@@ -871,6 +923,22 @@ function readBlueprints(squaresOf, squaresInk, painter) {
       const r = of.getBoundingClientRect();
       const apart = (box, left, top, right, bottom) => Math.max(Math.abs(box.left - left), Math.abs(box.top - top), Math.abs(box.right - right), Math.abs(box.bottom - bottom));
       if (what === 'font-size') return null;
+      // What covers is outlined: a line along each of its four sides, from end to end
+      if (what === 'covers') {
+        const along = (way, at, from, to) => strokes[way].filter(([start, end]) => start <= from + 1 && end >= to - 1)
+          .map(([, , where, el]) => [Math.abs(where - at), el]).toSorted(([a], [b]) => a - b)[0];
+        const sides = [along('across', r.top, r.left, r.right), along('across', r.bottom, r.left, r.right), along('down', r.left, r.top, r.bottom), along('down', r.right, r.top, r.bottom)];
+        return sides.every(Boolean) ? [sides.toSorted(([a], [b]) => b - a)[0]] : [];
+      }
+      // What centers is crossed in its middle: by a line across it and a line down it
+      if (what === 'centers') {
+        const room = innerBox(of, 'padding');
+        const [x, y] = [(room.left + room.right) / 2, (room.top + room.bottom) / 2];
+        const through = (way, along, at) => strokes[way].filter(([start, end]) => start <= along + 1 && end >= along - 1)
+          .map(([, , where, el]) => [Math.abs(where - at), el]).toSorted(([a], [b]) => a - b)[0];
+        const [across, down] = [through('across', x, y), through('down', y, x)];
+        return across && down ? [across[0] >= down[0] ? across : down] : [];
+      }
       // The size ladder outlines its Buttons
       if (figure.getAttribute('data-blueprint') === 'sizes') return strokes.boxes.map((box) => [apart(box, r.left, r.top, r.right, r.bottom), box.el]);
       if (what !== 'radius') {
@@ -888,12 +956,15 @@ function readBlueprints(squaresOf, squaresInk, painter) {
       if (!marked) return null;
       const s = getComputedStyle(of);
       const r = of.getBoundingClientRect();
-      const held = [...of.childNodes].flatMap((node) => {
+      // What lies in its box: a child of no box of its own (display: contents) holds its children there
+      const heldBy = (nodes) => nodes.flatMap((node) => {
+        if (node instanceof Element && getComputedStyle(node).display === 'contents') return heldBy([...node.childNodes]);
         if (node instanceof Element) return shown(node) && !/absolute|fixed/.test(getComputedStyle(node).position) ? [node.getBoundingClientRect()] : [];
         const range = document.createRange();
         range.selectNodeContents(node);
         return [...range.getClientRects()].filter((rect) => rect.width > 0.5);
       });
+      const held = heldBy([...of.childNodes]);
       if (!held.length) return null;
       const [left, right] = ['left', 'right'].map((side) => [px(s.getPropertyValue(`border-${side}-width`)) * scale, px(s.getPropertyValue(`padding-${side}`)) * scale]);
       const strips = {
@@ -999,7 +1070,7 @@ function readBlueprints(squaresOf, squaresInk, painter) {
       if (label.value === null && what === null) return label; // a label with no number only names something
       if (!MEASURES.test(what ?? '')) label.problem = `its data-measure "${what}" is nothing this audit can measure`;
       else if (!of) label.problem = `its data-of "${ofSelector}" is nothing in the component`;
-      else if (what === 'gap' && !to) label.problem = `its data-to "${toSelector}" is nothing in the component`;
+      else if (/^(gap|covers|centers)$/.test(what) && !to) label.problem = `its data-to "${toSelector}" is nothing in the component`;
       else {
         label.measured = measure(what, of, to);
         label.part = box(of);
@@ -1165,7 +1236,9 @@ function colorIssues(r) {
   const lined = numbers.filter((label) => label.off <= LINE_SLACK);
   say('it has numbers in no element of their own', sizes.filter((label) => !label.number && label.text.includes(label.value)).map(({ id }) => id));
   say(`its numbers are not the ink of the page, ${r.ink.join(' ')}`, numbers.filter(({ number }) => number.rgb.some((c, i) => Math.abs(c - r.ink[i]) > 3)).map(({ id, number }) => `${number.rgb.join(' ')} at ${id}`));
-  say(`its lines have a contrast under ${MIN_LINE}:1 on the paper`, lined.filter(({ line }) => line < MIN_LINE).map(({ id, line }) => `${round(line)}:1 at ${id}`));
+  // the lines that show what a component does, too
+  const doing = r.labels.filter((label) => label.value === null && DOES.test(label.measure ?? '') && label.off <= LINE_SLACK).map((label) => ({ ...label, id: `"${label.word}"` }));
+  say(`its lines have a contrast under ${MIN_LINE}:1 on the paper`, [...lined, ...doing].filter(({ line }) => line < MIN_LINE).map(({ id, line }) => `${round(line)}:1 at ${id}`));
   say('its numbers do not stand out from its words and lines', numbers.flatMap((label) => {
     const others = { word: label.ink?.onPaper ?? 0, line: lined.includes(label) ? label.line : 0 };
     return Object.entries(others).filter(([, other]) => other * STANDS_OUT > label.number.onPaper).map(([what, other]) => `${round(label.number.onPaper)}:1 at ${label.id}, its ${what} ${round(other)}:1`);
@@ -1284,13 +1357,26 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
     if (component && !caption.includes(component)) say(`its caption does not name the component, ${component}: "${caption.slice(0, 80)}"`);
     if (!r.sizes.some((size) => new RegExp(`\\b${size}\\b`).test(caption))) say(`its caption does not name the size (${r.sizes.join(', ')}): "${caption.slice(0, 80)}"`);
     issues.push(...enlargementIssues(caption, r.scale, still).map((issue) => `blueprint ${r.name}: ${issue}`));
+    // A bare "2×" tells the eye nothing: the words beside it say what it is, and a screen reader hears it in words too
+    const shownTimes = /(?<![\d.])(\d+(?:\.\d+)?)\s*(?:×|x\b)/.exec(r.caption.shown ?? '');
+    if (shownTimes && !/\b(drawn|times|size|scale|enlarged|zoom(?:ed)?|magnified)\b/i.test(r.caption.shown ?? '')) {
+      say(`its caption shows "${shownTimes[0].trim()}" with no words for it: say that the drawing is ${shownTimes[1]} times the component's size`);
+    }
+    // What the caption shows the eye it says to a screen reader too, unless it shows no scale or calls it real size
+    if (shownTimes && Math.abs(r.scale - 1) >= 0.05 && !/\breal size\b/.test(caption) && !/\b(?:drawn at|at|enlarged)\s+[\d.]+\s*(?:times|×)/i.test(r.caption.heard ?? caption)) {
+      say(`its caption does not tell a screen reader that the component is drawn at ${Math.round(r.scale * 100) / 100} times its size`);
+    }
     const parts = caption.split(/[,.;:]\s+/).map((part) => part.replace(/\.$/, '')).filter((part) => /^\D+ [\d.]+px$/.test(part));
     for (const twice of new Set(parts.filter((part, i) => parts.indexOf(part) !== i))) say(`its caption says "${twice}" twice`);
   }
 
   const numbered = r.labels.filter((label) => label.value !== null);
+  const does = r.labels.filter((label) => label.value === null && DOES.test(label.measure ?? ''));
   if (r.labels.length > MAX_LABELS) say(`${r.labels.length} labels, more than ${MAX_LABELS}`);
-  if (!numbered.length) say('no label shows a size');
+  // A component with no size of its own shows what it does instead; any other shows a size
+  if (Object.hasOwn(NO_SIZE_OF_ITS_OWN, r.name) ? !numbered.length && !does.length : !numbered.length) {
+    say(Object.hasOwn(NO_SIZE_OF_ITS_OWN, r.name) ? 'no label shows a size or what the component does (Covers, Centers)' : 'no label shows a size');
+  }
 
   for (const label of [...r.labels, ...r.ticks]) {
     const id = `the ${label.word === 'ruler' ? `ruler's ${label.value}` : `label "${label.word}"`}`;
@@ -1317,6 +1403,10 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
     if (number && rest === label.text) say(`${id} shows "${label.text}", not its number ${number}`);
     else if (!rest || !label.word.toLowerCase().includes(rest.toLowerCase())) say(`${id} shows "${label.text}": the word, or a shorter form of it, and the number without a unit`);
     if (label.problem) say(`${id}: ${label.problem}`);
+    if (DOES.test(label.measure ?? '') && !label.problem) {
+      doesIssues(r, label, id, caption, whole).forEach(say);
+      continue;
+    }
     if (label.value === null || label.problem) continue;
     const value = Number(label.value);
     if (r.name === 'sizes' && SIZE_NAMES.includes(label.word)) {
@@ -1355,6 +1445,26 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
   if (r.name === 'sizes') rulerIssues(r, large).forEach(say);
   colorIssues(r).forEach(say);
   squareIssues(r, { width, whole, large }).forEach(say);
+  return issues;
+}
+
+/** A label of what a component does (Covers, Centers): its word and no number, true to DOES_SLACK, drawn and captioned */
+function doesIssues(r, label, id, caption, whole) {
+  const issues = [];
+  if (label.value !== null) issues.push(`${id} gives the number ${label.value} for what the component does: it shows the word alone`);
+  if (!Object.hasOwn(WORD_MEASURES, label.word)) issues.push(`${id}: no measure is known for the word (WORD_MEASURES in scripts/audit-site.mjs)`);
+  else if (!WORD_MEASURES[label.word].test(label.measure)) issues.push(`${id} marks ${label.measure}`);
+  if (label.measured === null || !(label.measured <= DOES_SLACK)) {
+    const off = label.measured === null ? 'nothing can be measured' : `${round(label.measured)}px off`;
+    issues.push(label.measure === 'covers' ? `${id} says it covers what it names, its edges lie ${off}` : `${id} says it holds what it names in its middle, which lies ${off}`);
+  }
+  if (r.lines && !(label.off <= LINE_SLACK)) {
+    const shows = label.measure === 'covers' ? 'an outline along what covers' : 'a line across and a line down through the middle of what centers';
+    issues.push(`no line shows what ${id} marks: ${shows}${Number.isFinite(label.off) ? `, the nearest is ${round(label.off)}px off` : ''}`);
+  }
+  const out = ['left', 'top'].some((side) => label.part[side] < r.box[side] - 1) || ['right', 'bottom'].some((side) => label.part[side] > r.box[side] + 1);
+  if (whole && out) issues.push(`what ${id} marks is out of the drawing`);
+  if (r.caption && !new RegExp(`\\b${label.word}\\b`, 'i').test(caption)) issues.push(`its caption does not say what the label "${label.word}" marks`);
   return issues;
 }
 
@@ -1468,15 +1578,29 @@ function stopIssues(reading, stop) {
 /** Whether a drawing shows the sizes the text of its page gives (PAGE_SAYS) */
 async function claimIssues(page, reading) {
   const issues = [];
-  for (const { word, says, needed } of PAGE_SAYS[reading.name] ?? []) {
-    const said = await page.evaluate((says) => {
+  for (const { word, says, needed, of, measure } of PAGE_SAYS[reading.name] ?? []) {
+    const said = await page.evaluate(({ says, roughly }) => {
       for (const p of document.querySelectorAll('main p:not([data-blueprint] *)')) {
-        const found = new RegExp(says).exec(p.textContent);
-        if (found) return found[0].includes('%') ? parseFloat(getComputedStyle(p).fontSize) * Number(found[1]) / 100 : Number(found[1]);
+        const found = new RegExp(says, 'd').exec(p.textContent);
+        if (!found) continue;
+        if (new RegExp(roughly, 'i').test(p.textContent.slice(0, found.indices[1][0]))) return null;
+        return found[0].includes('%') ? parseFloat(getComputedStyle(p).fontSize) * Number(found[1]) / 100 : Number(found[1]);
       }
       return null;
-    }, says);
+    }, { says, roughly: ROUGHLY.source });
     if (said === null) continue;
+    if (of) {
+      // Measured on the drawn component, with the enlargement divided out
+      const measured = await page.evaluate(({ name, of, measure, scale }) => {
+        const part = document.querySelector(`[data-blueprint="${name}"] [data-blueprint-subject]`)?.querySelector(of);
+        if (!part) return null;
+        return measure === 'font-size' ? parseFloat(getComputedStyle(part).fontSize) : part.getBoundingClientRect()[measure] / scale;
+      }, { name: reading.name, of, measure, scale: reading.scale });
+      if (measured === null || Math.abs(measured - said) > ROUNDING) {
+        issues.push(`blueprint ${reading.name}: the page says the ${word.toLowerCase()} is ${said}px, the component in the drawing ${measured === null ? `has no ${of}` : `measures ${round(measured)}px`}`);
+      }
+      continue;
+    }
     const label = reading.labels.find((label) => label.word === word);
     if (label ? Number(label.value) !== said : needed) issues.push(`blueprint ${reading.name}: ${label ? `the label "${word}" says ${label.value}` : `it has no label "${word}"`}, the page says ${said}px`);
   }
@@ -1871,6 +1995,285 @@ export async function auditUnscripted(browser, url, drawnByWidth) {
   return issues;
 }
 
+/* ---------- a component page's head, its props tables on a phone and its anatomy ---------- */
+
+/** The raw frontmatter of a docs page's own file, as `key: value` pairs; empty for any other path */
+export function pageFrontmatter(path, root = process.cwd()) {
+  const docs = /^\/docs\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(path);
+  if (!docs) return {};
+  let source = '';
+  try { source = fs.readFileSync(`${docsDataDir(root)}/${docs[1]}/${docs[2]}.md`, 'utf8'); } catch { return {}; }
+  const block = /^---\r?\n([\s\S]*?)\r?\n---/.exec(source);
+  if (!block) return {};
+  return Object.fromEntries(block[1].split(/\r?\n/).map((line) => /^([\w-]+):\s*(.*)$/.exec(line)).filter(Boolean)
+    .map(([, key, value]) => [key, value.trim().replace(/^["']|["']$/g, '')]));
+}
+
+/** The version of @vaneui/ui a component page says its component shipped in: the `since` of its frontmatter, or null */
+export const pageSince = (path, root = process.cwd()) => pageFrontmatter(path, root).since || null;
+
+/** Runs in the page: the text of the page's head, from its h1 to the next heading or drawing, `shown` and `unseen` */
+export function readPageHead() {
+  const h1 = document.querySelector('main h1') ?? document.querySelector('h1');
+  if (!h1) return { title: false, shown: '', unseen: '' };
+  const scope = h1.closest('main') ?? document.body;
+  const after = (a, b) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+  const stop = [...scope.querySelectorAll('h2, figure, [data-blueprint], hr, [role=separator]')].find((el) => after(h1, el) && !h1.contains(el));
+  const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+  let shown = '';
+  let unseen = '';
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!h1.contains(node) && !after(h1, node)) continue;
+    if (stop && !after(node, stop)) break;
+    const el = node.parentElement;
+    const r = el.getBoundingClientRect();
+    // text for screen readers only sits in a box of a pixel
+    const seen = el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && r.width > 1 && r.height > 1;
+    if (seen) shown += ` ${node.data}`; else unseen += ` ${node.data}`;
+  }
+  return { title: true, shown: shown.replace(/\s+/g, ' ').trim(), unseen: unseen.replace(/\s+/g, ' ').trim() };
+}
+
+/** What is wrong with a page head that should say which version its component shipped in */
+export function sinceIssues(reading, since) {
+  if (!since) return [];
+  if (!reading.title) return ['the page has no title (h1) to show "Since" under'];
+  const SINCE = /\bSince\s+v?(\d+\.\d+\.\d+)\b/gi;
+  const shown = [...reading.shown.matchAll(SINCE)].map((m) => m[1]);
+  if (shown.includes(since)) return [];
+  if (shown.length) return [`the page head says "Since ${shown[0]}", its frontmatter gives ${since}`];
+  if ([...reading.unseen.matchAll(SINCE)].some((m) => m[1] === since)) return [`the page head says "Since ${since}" only to screen readers`];
+  return [`the page head does not say "Since ${since}", the version of @vaneui/ui its frontmatter gives`];
+}
+
+/** Runs in the page: which of Prop, Default and Description each props table shows past what is in view, and its `cue` */
+export function readPropsTables() {
+  const WANT = ['prop', 'default', 'description'];
+  const screen = document.documentElement.clientWidth;
+  const out = [];
+  for (const table of document.querySelectorAll('table')) {
+    if (!table.checkVisibility({ visibilityProperty: true })) continue;
+    const headRow = table.tHead?.rows[0] ?? table.rows[0];
+    const head = [...(headRow?.cells ?? [])].map((cell) => cell.textContent.replace(/\s+/g, ' ').trim().toLowerCase());
+    if (!WANT.every((name) => head.includes(name))) continue;
+    const scrollers = [];
+    let box = { left: 0, right: screen };
+    for (let p = table.parentElement; p; p = p.parentElement) {
+      const overflow = getComputedStyle(p).overflowX;
+      if (/auto|scroll/.test(overflow)) scrollers.push([p, p.scrollLeft]);
+      if (/auto|scroll|hidden|clip/.test(overflow) && p !== document.documentElement && p !== document.body) {
+        const r = p.getBoundingClientRect();
+        box = { left: Math.max(box.left, r.left), right: Math.min(box.right, r.right) };
+      }
+    }
+    for (const [p] of scrollers) p.scrollLeft = 0;
+    const rows = [...(table.tBodies[0]?.rows ?? [])].slice(0, 3);
+    const outside = [];
+    for (const name of WANT) {
+      const at = head.indexOf(name);
+      for (const row of rows) {
+        const cell = row.cells[at];
+        const r = cell?.getBoundingClientRect();
+        if (!cell || !cell.checkVisibility({ visibilityProperty: true }) || r.width < 1 || r.left < box.left - 1 || r.right > box.right + 1) outside.push(name);
+      }
+    }
+    for (const [p, left] of scrollers) p.scrollLeft = left;
+    // in the table's scroll region or beside it
+    const region = table.closest('[role=region]') ?? table.parentElement;
+    const around = region.parentElement ?? region;
+    const cue = [...around.querySelectorAll('[data-scroll-cue]')].find((el) => {
+      const r = el.getBoundingClientRect();
+      return el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && r.width > 1 && r.height > 1 && el.textContent.trim().length > 0
+        && r.left >= -1 && r.right <= screen + 1;
+    });
+    out.push({
+      label: table.closest('[aria-label]')?.getAttribute('aria-label') ?? table.caption?.textContent.trim() ?? '',
+      outside: [...new Set(outside)],
+      cue: cue ? cue.textContent.replace(/\s+/g, ' ').trim() : null,
+    });
+  }
+  return out;
+}
+
+const COLUMN_NAMES = { prop: 'Prop', default: 'Default', description: 'Description' };
+/** The props tables at a phone's width with Prop, Default or Description out of view and nothing that says so */
+export function propsTableIssues(tables) {
+  return tables.filter((t) => t.outside.length && !t.cue)
+    .map((t) => `the props table${t.label ? ` "${t.label}"` : ''} shows ${t.outside.map((c) => COLUMN_NAMES[c]).join(', ')} past the screen's edge, and nothing says more columns follow`);
+}
+
+/** The named parts an `anatomy` fence draws, by its key */
+export const ANATOMY_PARTS = {
+  card: ['CardHeader', 'CardBody', 'CardFooter'],
+  modal: ['ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton'],
+  field: ['label', 'control', 'description', 'error'],
+  menu: ['trigger', 'MenuLabel', 'MenuItem', 'Divider'],
+  table: ['Caption', 'Thead', 'Tbody', 'Tfoot', 'Tr', 'Th', 'Td'],
+  accordion: ['AccordionItem', 'summary row', 'content', 'chevron'],
+};
+/** The pages that open their parts with an anatomy picture */
+export const ANATOMY_PAGES = new Map([
+  ['/docs/layout-components/card', 'card'],
+  ['/docs/overlay-components/modal', 'modal'],
+  ['/docs/form-components/field', 'field'],
+  ['/docs/overlay-components/menu', 'menu'],
+  ['/docs/layout-components/table', 'table'],
+  ['/docs/layout-components/accordion', 'accordion'],
+]);
+
+/** The keys of the `anatomy` fences in a page's Markdown, in order */
+export function anatomyFences(markdown) {
+  return [...markdown.matchAll(/^[ \t]*(`{3,}|~{3,})anatomy[ \t]*\r?\n([\s\S]*?)\r?\n[ \t]*\1/gm)].map((m) => m[2].trim());
+}
+
+/** The anatomy pictures a docs page must show: those its Markdown places, and its own for the six pages that have one */
+export function pageAnatomy(path, root = process.cwd()) {
+  const keys = new Set(ANATOMY_PAGES.has(path) ? [ANATOMY_PAGES.get(path)] : []);
+  const docs = /^\/docs\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(path);
+  if (docs) {
+    const dataDir = docsDataDir(root);
+    const md = readDocMarkdown(`${dataDir}/${docs[1]}/${docs[2]}.md`, { dataDir });
+    for (const key of md ? anatomyFences(md) : []) keys.add(key);
+  }
+  return [...keys];
+}
+
+/** Runs in the page: each anatomy picture, how far it runs past the screen, and where and how each part name is written */
+export function readAnatomy(parts) {
+  const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const rgba = (css) => {
+    canvas.clearRect(0, 0, 1, 1);
+    canvas.fillStyle = 'rgba(0, 0, 0, 0)';
+    canvas.fillStyle = css;
+    canvas.fillRect(0, 0, 1, 1);
+    return [...canvas.getImageData(0, 0, 1, 1).data];
+  };
+  const luminance = (rgb) => rgb.slice(0, 3).map((c) => c / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+  const backdrop = (el) => {
+    const layers = [];
+    for (let p = el; p; p = p.parentElement) {
+      const c = rgba(getComputedStyle(p).backgroundColor);
+      if (c[3] > 0) layers.push(c);
+      if (c[3] === 255) break;
+    }
+    let under = [255, 255, 255];
+    for (const c of layers.reverse()) under = under.map((u, i) => c[i] * (c[3] / 255) + u * (1 - c[3] / 255));
+    return under;
+  };
+  const screen = document.documentElement.clientWidth;
+  return [...document.querySelectorAll('[data-anatomy]')].map((root) => {
+    const key = root.dataset.anatomy;
+    const r = root.getBoundingClientRect();
+    const shown = root.checkVisibility({ visibilityProperty: true }) && r.width > 0 && r.height > 0;
+    const figure = root.matches('figure') ? root : root.querySelector('figure');
+    const texts = [];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) if (node.data.trim()) texts.push(node);
+    const names = (parts[key] ?? []).map((name) => {
+      const word = new RegExp(`(^|[^\\w])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\w])`, 'i');
+      const at = texts.filter((node) => word.test(node.data)).map((node) => {
+        const el = node.parentElement;
+        const e = el.getBoundingClientRect();
+        const seen = el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && e.width > 1 && e.height > 1;
+        const color = rgba(getComputedStyle(el).color);
+        const under = backdrop(el);
+        const ink = color.slice(0, 3).map((c, i) => c * (color[3] / 255) + under[i] * (1 - color[3] / 255));
+        return {
+          seen,
+          contrast: seen ? ratio(ink, under) : 0,
+          inside: e.left >= r.left - 1 && e.right <= r.right + 1 && e.top >= r.top - 1 && e.bottom <= r.bottom + 1,
+          onScreen: e.left >= -1 && e.right <= screen + 1,
+          read: !el.closest('[aria-hidden="true"], [inert], [hidden]'),
+          listed: Boolean(el.closest('li')?.closest('ul, ol') && root.contains(el.closest('li'))),
+          captioned: Boolean(figure && el.closest('figcaption') && figure.contains(el.closest('figcaption'))),
+        };
+      });
+      return { name, at };
+    });
+    return {
+      key,
+      shown,
+      figure: Boolean(figure && figure.querySelector('figcaption')),
+      offScreen: shown && (r.right > screen + 1 || r.left < -1) ? Math.round(Math.max(r.right - screen, -r.left)) : 0,
+      sideways: root.scrollWidth - root.clientWidth > 1 && /auto|scroll/.test(getComputedStyle(root).overflowX),
+      names,
+    };
+  });
+}
+
+/** What is wrong with the anatomy pictures of a page; `expected` the keys it must show */
+export function anatomyIssues(readings, expected = []) {
+  const issues = [];
+  for (const key of expected) {
+    if (!ANATOMY_PARTS[key]) issues.push(`anatomy: the page's Markdown places "${key}", which is no anatomy`);
+    else if (!readings.some((a) => a.key === key && a.shown)) issues.push(`anatomy ${key}: the page does not show it`);
+  }
+  for (const a of readings.filter((reading) => reading.shown)) {
+    const where = `anatomy ${a.key}`;
+    if (!ANATOMY_PARTS[a.key]) { issues.push(`${where}: no such anatomy`); continue; }
+    if (a.offScreen) issues.push(`${where}: runs past the screen's edge by ${a.offScreen}px`);
+    if (a.sideways) issues.push(`${where}: scrolls sideways`);
+    const structured = a.figure || a.names.every((n) => n.at.some((at) => at.read && at.listed));
+    if (!structured) issues.push(`${where}: is neither a figure with a caption nor a list of its parts`);
+    for (const { name, at } of a.names) {
+      if (!at.length) { issues.push(`${where}: does not name ${name}`); continue; }
+      if (!at.some((x) => x.read)) issues.push(`${where}: names ${name} only where a screen reader does not read it`);
+      const seen = at.filter((x) => x.seen);
+      if (!seen.length) { issues.push(`${where}: names ${name} only where it does not show`); continue; }
+      if (!seen.some((x) => x.inside && x.onScreen)) issues.push(`${where}: the label ${name} lies outside the picture or the screen`);
+      const best = Math.max(...seen.map((x) => x.contrast));
+      if (best < 4.5) issues.push(`${where}: the label ${name} has a contrast of ${Math.round(best * 100) / 100}:1, under 4.5:1`);
+    }
+  }
+  return issues;
+}
+
+/** The color tokens a chip draws as a line on a fill: a divider of a filled surface */
+export const LINE_CHIPS = ['--color-divider-filled'];
+
+/** The line-on-a-fill chips from a screenshot: the line's px must span 60% of a row or column, 4px inside every edge */
+export async function auditLineChips(page, tokens = REFERENCE_TOKENS) {
+  const issues = [];
+  // the chips are scrolled into view to take their picture; the checks after this one (axe) read the page where it was
+  const scrolled = await page.evaluate(() => [window.scrollX, window.scrollY]);
+  for (const token of LINE_CHIPS) {
+    const chips = page.locator(`[data-token="${token}"][data-scheme]:not([data-value]):not([data-measure])`);
+    for (let i = 0; i < await chips.count(); i++) {
+      const chip = chips.nth(i);
+      if (!(await chip.isVisible())) continue;
+      const scheme = await chip.getAttribute('data-scheme');
+      const want = tokenColor(scheme, token, tokens);
+      if (!want) continue;
+      await chip.scrollIntoViewIfNeeded();
+      const picture = pictureFrom(await chip.screenshot({ scale: 'css', animations: 'disabled' }));
+      const { width, height, at } = picture;
+      const where = `chip ${token} (${scheme})`;
+      if (width < 12 || height < 12) { issues.push(`${where}: ${width} by ${height}px, too small to draw a line on a fill`); continue; }
+      const counts = new Map();
+      for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) { const k = at(x, y).join(','); counts.set(k, (counts.get(k) ?? 0) + 1); }
+      const fill = [...counts].sort((a, b) => b[1] - a[1])[0][0].split(',').map(Number);
+      const line = over([...hexChannels(want.hex), Math.round(want.alpha * 255)], fill);
+      const isLine = (px) => px && px.every((c, k) => Math.abs(c - line[k]) <= 6) && !px.every((c, k) => Math.abs(c - fill[k]) <= 2);
+      const INSET = 4;
+      let crosses = false;
+      for (let y = INSET; y < height - INSET && !crosses; y++) {
+        let n = 0;
+        for (let x = 0; x < width; x++) if (isLine(at(x, y))) n++;
+        crosses = n >= 0.6 * width;
+      }
+      for (let x = INSET; x < width - INSET && !crosses; x++) {
+        let n = 0;
+        for (let y = 0; y < height; y++) if (isLine(at(x, y))) n++;
+        crosses = n >= 0.6 * height;
+      }
+      if (!crosses) issues.push(`${where}: draws its color only along the chip's edge, so it reads as a square of the fill, not a line on a fill`);
+    }
+  }
+  await page.evaluate(([x, y]) => window.scrollTo(x, y), scrolled);
+  return issues;
+}
+
 /* ---------- the visual token reference ---------- */
 
 /** What a page prints is checked against the library's own file, never against itself. */
@@ -1878,9 +2281,76 @@ export const REFERENCE_TOKENS = JSON.parse(fs.readFileSync(createRequire(import.
 
 /** The blocks a `reference` fence can place, by name */
 export const REFERENCE_BLOCKS = [
-  'color-palette', 'color-roles', 'color-appearances', 'color-chart', 'color-other', 'type-specimen',
+  'color-palette', 'color-roles', 'color-appearances', 'color-chart', 'chart-palette', 'color-other', 'type-specimen',
   'spacing-scale', 'radius-scale', 'control-heights', 'shadow-scale', 'motion-tokens', 'z-layers', 'breakpoints', 'all-tokens',
 ];
+
+/** The tokens a chart of @vaneui/charts reads, which the chart-palette block shows */
+export const CHART_PALETTE_NAMES = ['1', '2', '3', '4', '5', '6', '7', '8', 'success', 'danger', 'warning', 'info', 'muted'].map((n) => `--chart-${n}`);
+
+/** The light and dark value of each chart token as a charts stylesheet writes them; a token missing from it is left out */
+export function chartPaletteFrom(css) {
+  const callArgs = (text, from) => {
+    const open = text.indexOf('(', from);
+    const args = [];
+    let depth = 0;
+    let start = open + 1;
+    for (let i = open; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === '(') depth += 1;
+      else if (ch === ')') { depth -= 1; if (depth === 0) { args.push(text.slice(start, i).trim()); break; } }
+      else if (ch === ',' && depth === 1) { args.push(text.slice(start, i).trim()); start = i + 1; }
+    }
+    return args;
+  };
+  const unseeded = (v) => (/^var\(\s*--vane-chart-seed-/.test(v.trim()) ? unseeded(callArgs(v, 0)[1] ?? '') : v.trim());
+  const declared = (name) => {
+    const out = [];
+    for (const m of css.matchAll(new RegExp(`(?<![\\w-])${name.replace(/-/g, '\\-')}\\s*:`, 'g'))) {
+      let depth = 0;
+      let i = m.index + m[0].length;
+      const start = i;
+      for (; i < css.length; i++) {
+        const ch = css[i];
+        if (ch === '(') depth += 1;
+        else if (ch === ')') depth -= 1;
+        else if ((ch === ';' || ch === '}') && depth === 0) break;
+      }
+      out.push(css.slice(start, i).trim());
+    }
+    return out;
+  };
+  // A variable's light color and the dark side of its light-dark(), each var(--x) followed to the end of the chain
+  const colorOf = (name, seen = new Set()) => {
+    if (seen.has(name)) return {};
+    seen.add(name);
+    let light;
+    let dark;
+    let pairLight;
+    for (const value of declared(name).map(unseeded)) {
+      const alias = /^var\(\s*(--[\w-]+)\s*\)$/.exec(value)?.[1];
+      if (alias) {
+        const next = colorOf(alias, new Set(seen));
+        light ??= next.light;
+        dark ??= next.dark;
+      } else if (/^light-dark\(/.test(value)) {
+        const [first, second] = callArgs(value, 0);
+        pairLight ??= first;
+        dark ??= second;
+      } else if (value && !/var\(/.test(value)) light ??= value; // a value that still reads a variable is a mix on a fill
+    }
+    return { light: light ?? pairLight, dark };
+  };
+  const palette = {};
+  for (const name of CHART_PALETTE_NAMES) {
+    const { light, dark } = colorOf(name);
+    if (light) palette[name] = { light, dark: dark ?? light };
+  }
+  return palette;
+}
+
+/** The chart palette of the installed @vaneui/charts, the one its charts paint */
+export const CHART_PALETTE = chartPaletteFrom(fs.readFileSync(createRequire(import.meta.url).resolve('@vaneui/charts/css'), 'utf8'));
 const APPEARANCE_NAMES = ['primary', 'secondary', 'tertiary', 'accent', 'success', 'danger', 'warning', 'info'];
 /** The ten tokens of an appearance, as the palette and its table show them */
 export const appearanceTokens = (a) => [
@@ -2078,7 +2548,7 @@ export function pageReferenceFences(path, root = process.cwd()) {
 }
 
 /** Runs in the page: the reference blocks, their chips, token rows and specimen rows, as the screen shows them */
-export function readReference() {
+export function readReference({ colors = [] } = {}) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 1;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -2313,7 +2783,9 @@ export function readReference() {
       block: el.closest('[data-reference]')?.dataset.reference ?? null,
     };
   });
-  return { width: window.innerWidth, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, blocks, chips, rows, specimens, measures };
+  // The colors the audit asks about (the chart palette's values as written), as this screen paints them
+  const painted = Object.fromEntries(colors.map((css) => [css, rgba(css)]));
+  return { width: window.innerWidth, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, blocks, chips, rows, specimens, measures, painted };
 }
 
 const hexChannels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -2410,8 +2882,15 @@ const shadowText = (layers) => layers.map((l) => `${[l.offsetX, l.offsetY, l.blu
  * @param {ReturnType<typeof readReference>} reading
  * @param {{ expected?: string[], scripted?: boolean, tokens?: object }} [options] `expected`: names of the page's `reference` fences. `scripted`: false without JavaScript.
  */
-export function referenceIssues(reading, { expected = [], scripted = true, tokens = REFERENCE_TOKENS } = {}) {
+export function referenceIssues(reading, { expected = [], scripted = true, tokens = REFERENCE_TOKENS, chartPalette = CHART_PALETTE } = {}) {
   const issues = [];
+  /** A chart token's value in a scheme, as the screen paints it: `{ css, hex, alpha }`, or null */
+  const chartColor = (token, scheme) => {
+    const css = chartPalette[token]?.[scheme];
+    const paint = css ? reading.painted?.[css] : undefined;
+    if (!paint) return null;
+    return { css, hex: hexOf([...paint.slice(0, 3), 255]), alpha: paint[3] / 255 };
+  };
   const groups = referenceGroups(tokens);
   const rowsOfFile = allTokenRows(tokens);
   const tier = tierOf(reading.width);
@@ -2447,6 +2926,12 @@ export function referenceIssues(reading, { expected = [], scripted = true, token
     }
     if (block.name === 'color-roles') needRows(groups.roles);
     if (block.name === 'color-chart') needRows(groups.chart);
+    if (block.name === 'chart-palette') {
+      needRows(CHART_PALETTE_NAMES);
+      // The copies of @vaneui/ui are no token a chart reads; the Design Tokens table lists them
+      const copies = [...new Set([...reading.rows.filter((r) => r.block === block.name).map((r) => r.token), ...chipsHere.map((c) => c.token)])].filter((t) => /^--color-chart-/.test(t));
+      if (copies.length) issues.push(`${where}: shows ${list(copies)}, the copies of @vaneui/ui, which no chart reads`);
+    }
     if (block.name === 'color-other') needRows(groups.other);
     if (block.name === 'all-tokens') needRows([...rowsOfFile.keys()]);
     if (block.name === 'color-appearances') {
@@ -2487,7 +2972,11 @@ export function referenceIssues(reading, { expected = [], scripted = true, token
       continue;
     }
     let want = null;
-    if (scheme) {
+    if (/^--chart-/.test(chip.token)) {
+      if (chip.scheme !== 'light' && chip.scheme !== 'dark') { issues.push(`${where}: data-scheme is neither light nor dark`); continue; }
+      want = chartColor(chip.token, chip.scheme);
+      if (!want) { issues.push(`${where}: the installed @vaneui/charts stylesheet has no color by that name`); continue; }
+    } else if (scheme) {
       want = tokenColor(chip.scheme, chip.token, tokens);
       if (!want) continue; // the scheme leaves the token out: the row says what it is instead
     } else {
@@ -2517,6 +3006,20 @@ export function referenceIssues(reading, { expected = [], scripted = true, token
     const text = row.text.toLowerCase();
     // A step of the neutral ramp is a --color-* name too, with one value and no scheme
     const rampStep = rowsOfFile.get(row.token)?.every((path) => path.startsWith('palette.'));
+    if (/^--chart-/.test(row.token)) {
+      // A chart token prints its light and dark value as the stylesheet writes it, or its hex
+      for (const scheme of ['light', 'dark']) {
+        const want = chartColor(row.token, scheme);
+        if (!want) { issues.push(`${where}: the installed @vaneui/charts stylesheet has no ${scheme} color by that name`); continue; }
+        const written = want.css.toLowerCase().replace(/\s+/g, ' ');
+        const hexes = [...text.matchAll(/#[0-9a-f]{6}\b/g)].map((m) => m[0]);
+        if (!text.replace(/\s+/g, ' ').includes(written) && !hexes.some((hex) => sameColor([...hexChannels(hex), 255], { hex: want.hex, alpha: 1 }))) {
+          issues.push(`${where}: does not print its ${scheme} value ${want.css}${want.css.startsWith('#') ? '' : ` (${want.hex})`}`);
+        }
+        if (!row.chips.includes(`${row.token} ${scheme}`)) issues.push(`${where}: has no ${scheme} chip of its own token`);
+      }
+      continue;
+    }
     if (/^--color-/.test(row.token) && !rampStep) {
       for (const scheme of ['light', 'dark']) {
         const want = tokenColor(scheme, row.token, tokens);
@@ -2635,7 +3138,8 @@ export function referenceIssues(reading, { expected = [], scripted = true, token
 
 /** The reference blocks of the page at its current width; `expected` from pageReferenceFences */
 export async function auditReference(page, { expected = [], scripted = true, tokens = REFERENCE_TOKENS } = {}) {
-  return referenceIssues(await page.evaluate(readReference), { expected, scripted, tokens });
+  const colors = [...new Set(Object.values(CHART_PALETTE).flatMap((pair) => [pair.light, pair.dark]))];
+  return referenceIssues(await page.evaluate(readReference, { colors }), { expected, scripted, tokens });
 }
 
 /** Without JavaScript the chips, hex values and specimen show, and every appearance's table, one after another. */
@@ -3641,6 +4145,9 @@ async function auditTarget(browser, base, target, theme, widths, first) {
     // The blocks the page's Markdown places with `reference` fences: each must show on the page
     const referenceExpected = pageReferenceFences(path);
     let hasReference = referenceExpected.length > 0;
+    // A component page says in its head which version its component shipped in, and six draw their parts
+    const since = pageSince(path);
+    const anatomyExpected = pageAnatomy(path);
     await page.goto(base + path, { waitUntil: 'load', timeout: 60_000 });
     const loaded = Date.now();
     // With a limit: a lazy iframe that never loads keeps Playwright's network idle from ever arriving.
@@ -3669,6 +4176,12 @@ async function auditTarget(browser, base, target, theme, widths, first) {
       hasReference ||= (await page.locator('[data-reference]').count()) > 0;
       if (hasReference) {
         for (const issue of await auditReference(page, { expected: i === 0 ? referenceExpected : [] })) issues.push(`${width}px: ${issue}`);
+        if (i === 0) for (const issue of await auditLineChips(page)) issues.push(`${width}px: ${issue}`);
+      }
+      if (since) for (const issue of sinceIssues(await page.evaluate(readPageHead), since)) issues.push(`${width}px: ${issue}`);
+      if (width < 768) for (const issue of propsTableIssues(await page.evaluate(readPropsTables))) issues.push(`${width}px: ${issue}`);
+      if (anatomyExpected.length || (await page.locator('[data-anatomy]').count()) > 0) {
+        for (const issue of anatomyIssues(await page.evaluate(readAnatomy, ANATOMY_PARTS), i === 0 ? anatomyExpected : [])) issues.push(`${width}px: ${issue}`);
       }
       if (i === 0) {
         const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();

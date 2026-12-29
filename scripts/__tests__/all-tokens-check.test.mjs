@@ -47,6 +47,27 @@ test('all-tokens: a search kept out of the URL, by name only, unannounced, or an
   reports(await allTokensSearch(browser, base, '/all-tokens?wrong=search-assertive'), /says the count in an assertive live region/);
 });
 
+test('all-tokens: a search that finds a row by its own text only, and not by what its group is for or a word that means it, is reported', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  // The list before group descriptions and synonyms were searched: "padding" finds no spacing step, "card" no corner
+  const issues = await allTokensSearch(browser, base, '/all-tokens?wrong=search-row-only');
+  reports(issues,
+    /typing "padding" \(a word for what it does\) does not show spacing\.4/,
+    /typing "gap" \(a word for what it does\) does not show spacing\.4/,
+    /typing "corner" \(a word for what it does\) does not show radius\.surface\.md, radius\.control\.md/,
+    /typing "button" \(a word for what it does\) does not show controlHeight\.md/,
+    /typing "line height" \(a word for what it does\) does not show typography\.text\.md\.base/,
+    /typing "elevation" \(a word for what it does\) does not show --shadow-raised, --shadow-overlay, --shadow-dialog/,
+    /typing "card" \(a word for what it does\) does not show --shadow-raised, radius\.surface\.md/,
+    /typing "padding" \(a word for what it does\) hides \d+ rows that hold it or whose group does, such as spacing\./,
+  );
+  // A search that shows the whole list for a word does not narrow it, and shows rows of other groups
+  reports(await allTokensSearch(browser, base, '/all-tokens?wrong=search-too-wide'),
+    /typing "padding" \(a word for what it does\) hides no row/,
+    /typing "elevation" \(a word for what it does\) still shows \d+ rows without it/,
+  );
+});
+
 test('all-tokens: a group choice that filters nothing, or a page that forgets the search on Back or from a link, is reported', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
   reports(await allTokensSearch(browser, base, '/all-tokens?wrong=group-ignored'), /choosing the group "\w+" shows rows of .*, not of one group/);

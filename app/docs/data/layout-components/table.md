@@ -2,7 +2,8 @@
 componentKey: table
 importPath: 'import { Table, Thead, Tbody, Tfoot, Tr, Th, Td, Caption } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/table/Table.tsx
-since: 0.9.0
+since: 1.0.0
+propsTables: Table=table.main, Thead=table.thead, Tbody=table.tbody, Tfoot=table.tfoot, Tr=table.tr, Th=table.th, Td=table.td, Caption=table.caption
 ---
 
 Use Table for data that readers compare across rows and down columns, such as a price list, a schedule or an order summary. To place cards or tiles in columns, use [Grid](/docs/layout-components/grid); for a single run of items, one per line, use [List](/docs/typography-components/list).
@@ -37,6 +38,14 @@ Compose a table from `Table`, `Thead`, `Tbody`, `Tr`, `Th`, and `Td`. Header cel
 </Col>
 ```
 
+## Anatomy
+
+A Table is made of a caption, a head row of header cells, body rows of data cells and an optional foot.
+
+```anatomy
+table
+```
+
 ## Table, Grid or a divided Col: when data needs columns
 
 A Table is for data the reader compares across rows and down columns, under headers that name each column. A screen reader reads it as a table, with the header of each cell. Reach for another component when the job is different:
@@ -48,7 +57,7 @@ A Table is for data the reader compares across rows and down columns, under head
 
 ## Sizes
 
-The size prop scales both text and cell padding, and it cascades from the table to every cell. Set it once on `Table` to size the whole table: `xs`, `sm` (default), `md`, `lg`, `xl`. The default has 14px text, 36px body rows under a 40px header row and 12px cell sides.
+The size prop scales both text and cell padding, and it cascades from the table to every cell. Set it once on `Table` to size the whole table: `xs`, `sm` (default), `md`, `lg`, `xl`. The default has 14px text, body rows about 37px tall under a 40px header row and 12px cell sides.
 
 ```tsx demo
 <Stack>
@@ -77,18 +86,18 @@ The size prop scales both text and cell padding, and it cascades from the table 
 
 ## Appearances and variants
 
-An appearance on `Table` cascades to its rows and cells. `outline` (the default) colours the borders. `filled` fills the surface and draws the row lines in a translucent divider colour that reads on any fill. A cell with its own appearance, such as `<Td danger>`, keeps it. This needs `@vaneui/ui` 1.6.0 or later: before that, an appearance or variant on the Table did not reach the cells. The row lines of a filled Table need 1.6.2. An appearance without a variant on a `Tr`, `Thead`, `Tbody` or `Tfoot`, such as `<Tr danger>`, and a filled cell, such as `<Td success filled>`, need 1.7.2.
+An appearance on `Table` cascades to its rows and cells. `outline` (the default) colors the borders. `filled` fills the surface and draws the row lines in a translucent divider color that reads on any fill. A cell with its own appearance, such as `<Td danger>`, keeps it. This needs `@vaneui/ui` 1.6.0 or later: before that, an appearance or variant on the Table did not reach the cells. The row lines of a filled Table need 1.6.2. An appearance without a variant on a `Tr`, `Thead`, `Tbody` or `Tfoot`, such as `<Tr danger>`, and a filled cell, such as `<Td success filled>`, need 1.7.2.
 
 ```tsx demo
 <Col>
   <Table success>
     <Thead><Tr><Th scope="col">Check</Th><Th scope="col" textRight>Result</Th></Tr></Thead>
-    <Tbody><Tr><Td>outline success</Td><Td textRight>borders take the colour</Td></Tr></Tbody>
+    <Tbody><Tr><Td>outline success</Td><Td textRight>borders take the color</Td></Tr></Tbody>
   </Table>
   <Table filled secondary>
     <Thead><Tr><Th scope="col">Check</Th><Th scope="col" textRight>Result</Th></Tr></Thead>
     <Tbody>
-      <Tr><Td>filled secondary</Td><Td textRight>surface takes the colour</Td></Tr>
+      <Tr><Td>filled secondary</Td><Td textRight>surface takes the color</Td></Tr>
       <Tr><Td>row lines</Td><Td textRight>translucent on the fill</Td></Tr>
     </Tbody>
   </Table>
@@ -241,7 +250,7 @@ Add a `Tfoot` for totals or summary rows. Header cells (`Th`) carry the medium-w
 
 ## Caption
 
-`Caption` renders a `<caption>` element that titles the table for screen readers. Its text follows the table size and accepts its own size to override.
+`Caption` renders a `<caption>` element that titles the table for screen readers. Its text follows the table size and accepts its own size to override. The caption sits outside the table's box, so on a filled Table it takes the text color of what the table sits on, such as the page or a Card, whatever the caption's own variant and appearance. A `filled` Caption paints no fill. In an outline or ghost Table it takes its appearance's text color (`secondary` by default), or the fill's text color on a filled surface.
 
 ```tsx demo
 <Table tabularNums>

@@ -2,14 +2,14 @@
 componentKey: badge
 importPath: 'import { Badge } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/badge/Badge.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Badge adds a short label, such as an unread count, "Live" or "Pro", next to a title or inside a [NavLink](/docs/basic-components/navlink). It renders a `<span>` whose text stays on one line, and switches to `<a>` when `href` is set.
 
 ## Basic usage
 
-Badge highlights a short piece of information such as a count or status, next to the thing it describes. Badge defaults to `sm`, `secondary`, `outline`, `pill`, and `fontMedium` in normal case. A `secondary` outline Badge is ink text on a gray fill with no ring, and a status outline Badge is a tint with its text.
+Badge defaults to `sm`, `secondary`, `outline`, `pill`, and `fontMedium` in normal case. A `secondary` outline Badge is ink text on a gray fill with no ring, and a status outline Badge is a tint with its text.
 
 ```tsx demo
 <Row>
@@ -29,7 +29,7 @@ Use Badge for a short status or count that the reader reads and does not act on:
 
 ## Sizes
 
-Badges come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The heights are 16, 20, 24, 28 and 32px from `xs` to `xl`, so the default has 12px text and is 20px tall. At every size the text is centered by the height of its capital letters. It sits in a `<span class="vane-text-run">`, which [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+Badges come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. From `xs` to `xl`, the heights are 16, 20, 24, 28 and 32px, and the text is 11, 12, 14, 16 and 18px, the same as a Chip of each height. At every size the text is centered by the height of its capital letters. It sits in a `<span class="vane-text-run">`, which [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
 
 ```tsx demo
 <Row flexWrap>
@@ -43,13 +43,13 @@ Badges come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The heights a
 
 ## Appearances
 
-Each `appearance` prop maps to a semantic color from the active theme.
+Each `appearance` prop maps to a semantic color from the active theme. `secondary` is the default.
 
 ```tsx demo
 <Row flexWrap>
   <Badge primary>primary</Badge>
   <Badge accent>accent</Badge>
-  <Badge secondary>secondary</Badge>
+  <Badge>secondary</Badge>
   <Badge tertiary>tertiary</Badge>
   <Badge success>success</Badge>
   <Badge danger>danger</Badge>
@@ -85,19 +85,20 @@ Badges can be styled as `filled`, `outline` (default), or `ghost`.
 
 ## Shapes
 
-Badges support different border radius styles: `squircle`, `rounded`, `pill` (default), and `sharp`.
+Badge supports four shapes: `squircle`, `rounded`, `pill` (default), and `sharp`.
 
 ```tsx demo
 <Row flexWrap>
   <Badge pill>Pro</Badge>
   <Badge sharp>Pro</Badge>
   <Badge rounded>Pro</Badge>
+  <Badge squircle>Pro</Badge>
 </Row>
 ```
 
 ## Font weights
 
-Badges support different font weights.
+`fontMedium` is the default, and the other weight props override it.
 
 ```tsx demo
 <Row flexWrap>
@@ -110,7 +111,7 @@ Badges support different font weights.
 
 ## Status dot
 
-`dot` draws a small dot before the text, in the text color, for a status such as online, away or failing. With no text, the badge itself becomes the dot: an outline or ghost dot takes the text color and a filled one keeps its fill. A dot without text gets `role="img"` when you give it an `aria-label`, so a screen reader reads the status, but on screen it still shows the status by color alone. Keep the word with the dot, as below. `dot` needs `@vaneui/ui` 1.8.0 or later.
+`dot` draws a small dot before the text, in the text color, for a status such as online, away or failing. With no text, the badge itself becomes the dot: an outline or ghost dot takes the text color and a filled one keeps its fill. A dot without text gets `role="img"` when you give it an `aria-label`, so a screen reader reads the status, but on screen it still shows the status by color alone. Keep the word with the dot, as below. From `xs` to `xl` the dot is 6, 6, 7, 8 and 9px before the text, and 7, 8, 9, 10 and 11px on its own. `dot` needs `@vaneui/ui` 1.8.0 or later.
 
 ```tsx demo
 <Row flexWrap>
@@ -145,7 +146,7 @@ Pass `href` to render the badge as an `<a>`, useful for clickable status labels.
 
 ## Status badges in context
 
-Badges work well as status indicators inside cards and other layout components.
+A status Badge can sit at the end of a Card's title row.
 
 ```tsx demo
 <Card>

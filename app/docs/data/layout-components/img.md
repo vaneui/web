@@ -2,7 +2,7 @@
 componentKey: img
 importPath: 'import { Img } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/img/Img.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Img is for photos, screenshots, avatars and other content images. It renders a native `<img>` element and takes no children, so an image that needs a title or caption next to it goes in a [Card](/docs/layout-components/card) or a [Col](/docs/layout-components/col) together with its text. For an icon, use [Icon](/docs/basic-components/icon), which wraps an inline SVG in a `<span>` rather than loading an image file.
@@ -15,7 +15,7 @@ const avatarSrc = "https://placehold.co/120x120/c7d2fe/4338ca?text=Avatar";
 
 ## Basic usage
 
-Render an image with the `Img` component.
+Pass the file in `src` and a description of it in `alt`.
 
 ```tsx demo
 <Img src={placeholderSrc} alt="Sample landscape photo" />
@@ -38,60 +38,6 @@ Always pass a descriptive `alt` attribute. Use an empty `alt=""` for decorative 
 <Row flexWrap>
   <Img src={placeholderSrc} alt="Team standing in front of the office building" />
   <Img src={placeholderSrc} alt="" />
-</Row>
-```
-
-## Shapes
-
-Control border radius with `squircle` (default), `rounded`, `pill` (great for avatars), and `sharp`.
-
-```tsx demo
-<Row flexWrap>
-  <Col itemsCenter>
-    <Img src={placeholderSrc} alt="Squircle image" />
-    <Text sm secondary>squircle (default)</Text>
-  </Col>
-  <Col itemsCenter>
-    <Img pill src={avatarSrc} alt="Avatar" />
-    <Text sm secondary>pill</Text>
-  </Col>
-  <Col itemsCenter>
-    <Img sharp src={placeholderSrc} alt="Sharp image" />
-    <Text sm secondary>sharp</Text>
-  </Col>
-</Row>
-```
-
-## Border and shadow
-
-Add `border` and `shadow` props for visual emphasis.
-
-```tsx demo
-<Row flexWrap>
-  <Col itemsCenter>
-    <Img border src={placeholderSrc} alt="Bordered image" />
-    <Text sm secondary>border</Text>
-  </Col>
-  <Col itemsCenter>
-    <Img shadow src={placeholderSrc} alt="Image with shadow" />
-    <Text sm secondary>shadow</Text>
-  </Col>
-  <Col itemsCenter>
-    <Img border shadow src={placeholderSrc} alt="Bordered image with shadow" />
-    <Text sm secondary>border + shadow</Text>
-  </Col>
-</Row>
-```
-
-## Appearances and variants
-
-Img paints no surface of its own, so an appearance only shows through the border it draws. `filled` gives it a background, which is visible behind a transparent PNG or while the image is still loading.
-
-```tsx demo
-<Row flexWrap>
-  <Img border success src="https://placehold.co/80x60/png" alt="Success border" />
-  <Img border danger src="https://placehold.co/80x60/png" alt="Danger border" />
-  <Img filled secondary className="w-20 h-15" alt="" />
 </Row>
 ```
 
@@ -120,6 +66,60 @@ Images support five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size controls
   <Col itemsCenter>
     <Img xl src={placeholderSrc} alt="xl image" />
     <Text sm secondary>xl</Text>
+  </Col>
+</Row>
+```
+
+## Appearances and variants
+
+Img paints no surface of its own, so an appearance only shows through the border it draws. `filled` gives it a background, which is visible behind a transparent PNG or while the image is still loading.
+
+```tsx demo
+<Row flexWrap>
+  <Img border success src="https://placehold.co/80x60/png" alt="Success border" />
+  <Img border danger src="https://placehold.co/80x60/png" alt="Danger border" />
+  <Img filled secondary className="w-20 h-15" alt="" />
+</Row>
+```
+
+## Shapes
+
+Control border radius with `squircle` (default), `rounded`, `pill`, and `sharp`.
+
+```tsx demo
+<Row flexWrap>
+  <Col itemsCenter>
+    <Img src={placeholderSrc} alt="Squircle image" />
+    <Text sm secondary>squircle (default)</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img pill src={avatarSrc} alt="Avatar" />
+    <Text sm secondary>pill</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img sharp src={placeholderSrc} alt="Sharp image" />
+    <Text sm secondary>sharp</Text>
+  </Col>
+</Row>
+```
+
+## Border and shadow
+
+`border` draws an edge around the image, and `shadow` adds a drop shadow.
+
+```tsx demo
+<Row flexWrap>
+  <Col itemsCenter>
+    <Img border src={placeholderSrc} alt="Bordered image" />
+    <Text sm secondary>border</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img shadow src={placeholderSrc} alt="Image with shadow" />
+    <Text sm secondary>shadow</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img border shadow src={placeholderSrc} alt="Bordered image with shadow" />
+    <Text sm secondary>border + shadow</Text>
   </Col>
 </Row>
 ```

@@ -7,27 +7,29 @@ The size prop, from `xs` to `xl`, sets the room inside a component and the gap b
 ```tsx preview
 <Col>
   <Card xs>
-    <Text>xs</Text>
+    <Text fontSemibold>xs: 8px gap, 12px padding</Text>
     <Text secondary>Tight lists and small tiles</Text>
   </Card>
   <Card sm>
-    <Text>sm</Text>
+    <Text fontSemibold>sm: 12px gap, 16px padding</Text>
     <Text secondary>Compact panels</Text>
   </Card>
   <Card>
-    <Text>md</Text>
+    <Text fontSemibold>md: 16px gap, 24px padding</Text>
     <Text secondary>Most cards</Text>
   </Card>
   <Card lg>
-    <Text>lg</Text>
+    <Text fontSemibold>lg: 24px gap, 32px padding</Text>
     <Text secondary>Roomy panels</Text>
   </Card>
   <Card xl>
-    <Text>xl</Text>
+    <Text fontSemibold>xl: 32px gap, 40px padding</Text>
     <Text secondary>Feature cards on a marketing page</Text>
   </Card>
 </Col>
 ```
+
+The numbers on each card are for a desktop screen.
 
 `Row`, `Col`, `Stack`, `Card` and the grids already have a gap. `Card`, `Stack` and `Section` also have padding, while `Row` and `Col` have none. Padded surfaces tighten on tablets and phones without any prop: a `Card` at `md` pads 24px on a desktop, 20px on a tablet and 16px on a phone.
 
@@ -170,37 +172,30 @@ Controls are 24 to 48px tall. `lg` is 40px and `xl` is 48px, so on a screen made
 
 Give the controls in one row the same size. Fields and buttons share a default, so they line up until you change only one of them.
 
+```tsx demo
+<Card>
+  <Row>
+    <Input flex1 type="email" aria-label="Email" placeholder="you@company.com" />
+    <Button filled>Subscribe</Button>
+  </Row>
+</Card>
+```
+
+**Do:** use one size, so heights and corners match.
+
 ```tsx preview
-<Grid2>
-  <Col>
-    <Card>
-      <Row flexWrap itemsEnd>
-        <Field label="Email">
-          <Input type="email" placeholder="you@company.com" />
-        </Field>
-        <Button filled>Subscribe</Button>
-      </Row>
-    </Card>
-    <Row itemsStart>
-      <Badge success>Do</Badge>
-      <Text sm>Use one size, so heights and corners match.</Text>
+<Col>
+  <Card>
+    <Row>
+      <Input xl flex1 type="email" aria-label="Email address" placeholder="you@company.com" />
+      <Button xs filled>Subscribe</Button>
     </Row>
-  </Col>
-  <Col>
-    <Card>
-      <Row flexWrap itemsEnd>
-        <Field label="Email">
-          <Input xl type="email" placeholder="you@company.com" />
-        </Field>
-        <Button xs filled>Subscribe</Button>
-      </Row>
-    </Card>
-    <Row itemsStart>
-      <Badge danger>Don&apos;t</Badge>
-      <Text sm>Mix a large field with a tiny button.</Text>
-    </Row>
-  </Col>
-</Grid2>
+  </Card>
+  <Row itemsStart>
+    <Badge danger>Don&apos;t</Badge>
+    <Text sm>Mix a large field with a tiny button.</Text>
+  </Row>
+</Col>
 ```
 
 ## Stacking a row on a phone

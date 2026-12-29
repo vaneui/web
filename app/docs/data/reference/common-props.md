@@ -1,6 +1,6 @@
-Layout and utility props shared across most VaneUI components. Documented here once instead of on every component page. Per-component pages link here from the "Layout & utility props" disclosure under their props table.
+Most VaneUI components share these layout and utility props. Each component page links here from "Layout & utility props" under its props table.
 
-Component-specific categories are listed on each component's own page because defaults differ. These include **size** (`xs`/`sm`/`md`/`lg`/`xl`), **appearance** (`primary`/`accent`/`secondary`/`tertiary`/`success`/`danger`/`warning`/`info`/`inheritAppearance`), **variant** (`filled`/`outline`/`ghost`, default `outline`), **shape** (`pill`/`rounded`/`sharp`/`squircle`, default `rounded`; see [Shape](#shape)), **padding** (`padding`/`paddingX`/`paddingY`/`noPadding`), **fontWeight**, and **textAlign**. Default **size** is `md`, except the controls and the dense components, which default to `sm`: `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Field`, `Label`, `NavLink`, `MenuItem`, `MenuLabel`, `Tooltip`, `Badge`, `Table` and `Breadcrumb`. The `ghost` variant renders a transparent background with no border and appearance-colored text, plus a tinted hover background.
+Component-specific categories are listed on each component's own page because defaults differ. These include **size** (`xs`/`sm`/`md`/`lg`/`xl`), **appearance** (`primary`/`accent`/`secondary`/`tertiary`/`success`/`danger`/`warning`/`info`/`inheritAppearance`), **variant** (`filled`/`outline`/`ghost`, default `outline`), **shape** (`pill`/`rounded`/`sharp`/`squircle`, default `squircle` on most components; see [Shape](#shape)), **padding** (`padding`/`paddingX`/`paddingY`/`noPadding`), **fontWeight**, and **textAlign**. Default **size** is `md`, except the controls and the dense components, which default to `sm`: `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Field`, `Label`, `NavLink`, `MenuItem`, `MenuLabel`, `Tooltip`, `Badge`, `Table`, `Breadcrumb` and `SegmentedControl`. The `ghost` variant renders a transparent background with no border and appearance-colored text, plus a tinted hover background.
 
 ## Hide
 
@@ -55,7 +55,7 @@ Main-axis alignment for flex items (justify-content). Controls how flex children
 
 ## Align self
 
-Cross-axis alignment for a single flex or grid item (align-self), overriding the parent's `items` value for that one child.
+Cross-axis alignment for a single flex or grid item (align-self), overriding the parent's `items` value for that one child. These props are on `Popup`, `Tooltip`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` and `Switch`.
 
 | Prop | Description |
 |------|-------------|
@@ -68,7 +68,7 @@ Cross-axis alignment for a single flex or grid item (align-self), overriding the
 
 ## Justify self
 
-Inline-axis alignment for a single grid item within its grid area (justify-self). Useful with CSS anchor positioning.
+Inline-axis alignment for a single grid item within its grid area (justify-self). These props are on `Popup` and `Tooltip`.
 
 | Prop | Description |
 |------|-------------|
@@ -98,17 +98,17 @@ CSS display property values for controlling element layout behavior.
 
 | Prop | Description |
 |------|-------------|
-| `inline` | Inline display - flows with text |
-| `block` | Block display - takes full width, new line |
-| `inlineBlock` | Inline-block display - inline but with block properties |
-| `flex` | Flex display - flexbox container |
-| `inlineFlex` | Inline-flex display - inline flexbox container |
-| `grid` | Grid display - CSS grid container |
-| `inlineGrid` | Inline-grid display - inline grid container |
-| `contents` | Contents display - element's box is removed, children display as if parent didn't exist |
-| `table` | Table display - behaves like table element |
-| `tableCell` | Table-cell display - behaves like td element |
-| `hidden` | Hidden display - element is not visible |
+| `inline` | Inline display: flows with text |
+| `block` | Block display: takes full width, new line |
+| `inlineBlock` | Inline-block display: inline but with block properties |
+| `flex` | Flex display: flexbox container |
+| `inlineFlex` | Inline-flex display: inline flexbox container |
+| `grid` | Grid display: CSS grid container |
+| `inlineGrid` | Inline-grid display: inline grid container |
+| `contents` | Contents display: element's box is removed, children display as if parent didn't exist |
+| `table` | Table display: behaves like table element |
+| `tableCell` | Table-cell display: behaves like td element |
+| `hidden` | Hidden display: element is not visible |
 
 ## Overflow
 
@@ -116,11 +116,11 @@ Overflow behavior for content that exceeds container bounds.
 
 | Prop | Description |
 |------|-------------|
-| `overflowAuto` | Auto overflow - show scrollbars if needed |
-| `overflowHidden` | Hidden overflow - clip content without scrollbars |
-| `overflowClip` | Clip overflow - hard clip without scrollbars |
-| `overflowVisible` | Visible overflow - content extends beyond bounds |
-| `overflowScroll` | Scroll overflow - always show scrollbars |
+| `overflowAuto` | Auto overflow: show scrollbars if needed |
+| `overflowHidden` | Hidden overflow: clip content without scrollbars |
+| `overflowClip` | Clip overflow: hard clip without scrollbars |
+| `overflowVisible` | Visible overflow: content extends beyond bounds |
+| `overflowScroll` | Scroll overflow: always show scrollbars |
 | `overflowXAuto` | Auto overflow on X-axis only |
 | `overflowYAuto` | Auto overflow on Y-axis only |
 | `overflowXHidden` | Hidden overflow on X-axis only |
@@ -251,7 +251,7 @@ Focus-visible outline visibility for keyboard navigation indicators.
 | `focusVisible` | Enable focus-visible outline |
 | `noFocusVisible` | Disable focus-visible outline |
 
-Default on `Button`, `IconButton`, `Link`, `NavLink`, `MenuItem`, and the form controls (`Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `Switch`). Auto-enabled on components that tag-switch to `<a>` via `href` (`Badge`, `Card`, `Chip`, `Code`, `Row`, `Col`, `Stack`).
+Default on `Button`, `IconButton`, `Link`, `NavLink`, `MenuItem`, and the form controls (`Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `Switch`). Also on when these components render as `<a>` because of `href`: `Badge`, `Card`, `Chip`, `Code`, `Row`, `Col` and `Stack`.
 
 ## Cursor
 
@@ -259,13 +259,13 @@ Cursor appearance for interactive elements and states.
 
 | Prop | Description |
 |------|-------------|
-| `cursorPointer` | Pointer cursor - indicates clickable element |
-| `cursorDefault` | Default cursor - standard arrow |
-| `cursorNotAllowed` | Not-allowed cursor - indicates disabled state |
-| `cursorNone` | No cursor - hides the cursor |
-| `cursorText` | Text cursor - indicates selectable text |
-| `cursorMove` | Move cursor - indicates draggable element |
-| `cursorWait` | Wait cursor - indicates loading/processing |
+| `cursorPointer` | Pointer cursor: indicates clickable element |
+| `cursorDefault` | Default cursor: standard arrow |
+| `cursorNotAllowed` | Not-allowed cursor: indicates disabled state |
+| `cursorNone` | No cursor: hides the cursor |
+| `cursorText` | Text cursor: indicates selectable text |
+| `cursorMove` | Move cursor: indicates draggable element |
+| `cursorWait` | Wait cursor: indicates loading/processing |
 
 ## Transition
 
@@ -282,8 +282,8 @@ Text wrapping and whitespace behavior. Typography components and UI elements suc
 
 | Prop | Description |
 |------|-------------|
-| `whitespaceNowrap` | No wrap - text stays on single line |
-| `whitespaceNormal` | Normal wrapping - default browser behavior |
+| `whitespaceNowrap` | No wrap: text stays on single line |
+| `whitespaceNormal` | Normal wrapping: default browser behavior |
 | `whitespacePre` | Preserve whitespace and line breaks |
 | `whitespacePreWrap` | Preserve whitespace, wrap text |
 | `whitespacePreLine` | Preserve line breaks, collapse spaces, wrap text |
@@ -365,7 +365,7 @@ Disable background color, making the component transparent.
 
 | Prop | Description |
 |------|-------------|
-| `transparent` | Disable background color - makes component background transparent |
+| `transparent` | Disable background color: makes component background transparent |
 
 ## Responsive
 
@@ -373,7 +373,7 @@ Enable breakpoint-specific sizing for adaptive layouts.
 
 | Prop | Description |
 |------|-------------|
-| `responsiveSizing` | Enable responsive sizing - uses breakpoint-specific classes for font size, padding, and gap |
+| `responsiveSizing` | Enable responsive sizing: font size, padding and gap change with the screen width |
 
 ## Object fit
 
@@ -381,11 +381,11 @@ Image and video sizing within their containers.
 
 | Prop | Description |
 |------|-------------|
-| `objectCover` | Cover - image covers container, may be cropped |
-| `objectContain` | Contain - image fits inside container, may have letterboxing |
-| `objectFill` | Fill - image stretches to fill container |
-| `objectNone` | None - image displays at natural size |
-| `objectScaleDown` | Scale down - like contain, but never scales up |
+| `objectCover` | Cover: image covers container, may be cropped |
+| `objectContain` | Contain: image fits inside container, may have letterboxing |
+| `objectFill` | Fill: image stretches to fill container |
+| `objectNone` | None: image displays at natural size |
+| `objectScaleDown` | Scale down: like contain, but never scales up |
 
 ## Aspect ratio
 
@@ -466,7 +466,7 @@ Element interactivity with the pointer. `Overlay` and `Popup` take these props, 
 
 | Prop | Description |
 |------|-------------|
-| `pointerEventsNone` | Disable pointer events - clicks pass through the element |
+| `pointerEventsNone` | Disable pointer events: clicks pass through the element |
 | `pointerEventsAuto` | Enable pointer events (default browser behavior) |
 
 ## Constrain width
@@ -496,19 +496,4 @@ Horizontal or vertical layout direction for certain components.
 
 ## Old prop names and their new names
 
-The new names need `@vaneui/ui` 1.17.0 or later. Older code may use the old names below. They still work on a component and in a `ThemeProvider`, TypeScript marks them as deprecated, and the new name wins when both are given. The `desktop*` props are now `laptop*` because they act below 1280px, on laptops and smaller screens, not on a desktop.
-
-For tools, `@vaneui/ui` exports `DeprecatedKeys`, which maps each old on/off prop to its new name.
-
-| Old name | New name | Where |
-|----------|----------|-------|
-| `tag` | `as` | Every component that takes an element |
-| `startSection` | `prefix` | `Input`, `Field`, `Select` |
-| `endSection` | `suffix` | `Input`, `Field` |
-| `popup` | `content` | `PopupTrigger` |
-| `desktopHide` | `laptopHide` | Every component that took `desktopHide` |
-| `desktopShow` | `laptopShow` | Every component that took `desktopShow` |
-| `desktopStack` | `laptopStack` | Every component that took `desktopStack` |
-| `desktopWFull` | `laptopWFull` | Every component that took `desktopWFull` |
-| `flexNoWrap` | `flexNowrap` | Every component that took `flexNoWrap` |
-| `radiogroup`, `type="radiogroup"` | `radioGroup`, `type="radioGroup"` | `Field` |
+The table of renamed props is on [Versions and Upgrades](/docs/reference/versions-and-upgrades#old-prop-names-and-their-new-names).
