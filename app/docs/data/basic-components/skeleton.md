@@ -73,7 +73,7 @@ return (
     </Label>
     <Card skeleton={loading} className="w-80 max-w-full">
       <Row>
-        <Avatar src={user ? photo : undefined} name={user?.name}/>
+        <Avatar src={user ? photo : undefined} name={user?.name} alt=""/>
         <Col noGap>
           <Title sm>{user?.name}</Title>
           <Text sm secondary>{user?.role}</Text>

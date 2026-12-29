@@ -98,7 +98,7 @@ Use `filled` for solid backgrounds. `outline` is the default. `shadow` adds a dr
   </Container>
   <Container secondary border padding>
     <Title secondary>Outline container (default)</Title>
-    <Text secondary>Border only styling</Text>
+    <Text secondary>Faint background with a border</Text>
   </Container>
   <Container shadow padding>
     <Title>Shadow container</Title>

@@ -12,7 +12,7 @@ Use Text for paragraphs, captions and helper copy. It renders a `<p>` element, o
 Text renders a `<p>` for a line or a paragraph of body text.
 
 ```tsx demo
-<Text>We send your invoice on the first day of each month. You can change the billing address at any time.</Text>
+<Text>We send your invoice on the first day of each month. It lists every charge since the last one.</Text>
 ```
 
 ## Text, a heading, a Label or an Alert: choosing the right one

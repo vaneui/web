@@ -94,7 +94,7 @@ Use `filled` for solid backgrounds (`outline` is the default). `shadow` adds a d
   </Section>
   <Section secondary border>
     <Title secondary>Outline section (default)</Title>
-    <Text secondary>Border-only styling</Text>
+    <Text secondary>Faint background with a border</Text>
   </Section>
   <Section shadow>
     <Title>Shadow section</Title>

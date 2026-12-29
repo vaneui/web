@@ -103,7 +103,7 @@ Spinner honours `prefers-reduced-motion`: the animation stops for users who ask 
 
 ## Inline with text
 
-Because the ring is sized in em, it matches the text beside it: give the Spinner and the Text the same size prop.
+Because the ring is sized in em, it matches the text beside it: give the Spinner and the Text the same size prop. In a Card, where a Text without a size prop is 14px, give the Spinner `sm`.
 
 ```tsx demo
 <Row>
