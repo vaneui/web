@@ -1,13 +1,13 @@
 # VaneUI Documentation
 
-> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.19.1),
+> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.20.0),
 > every doc page concatenated into one file. Each page starts with `# <page name>`, its URL and
 > one import line for the `@vaneui/ui` exports its examples use. Component pages end with
 > their props, grouped by category with defaults marked, generated from the installed package.
 
 - Repository: https://github.com/vaneui/vaneui
 - Documentation: https://vaneui.com
-- Package: `@vaneui/ui` 1.19.1
+- Package: `@vaneui/ui` 1.20.0
 - Index: https://vaneui.com/llms.txt
 - Contact: hello@vaneui.com
 
@@ -2101,19 +2101,19 @@ The chart palette is eight CSS variables, `--chart-1` to `--chart-8`, declared o
 
 | Token | Light | Dark | Used by |
 | --- | --- | --- | --- |
-| `--chart-1` | var(--vane-chart-c1) | var(--vane-chart-c1) | Series 1, and a chart with one series in `accent`; follows `--seed-accent` |
-| `--chart-2` | var(--vane-chart-c2) | var(--vane-chart-c2) | Series 2 |
-| `--chart-3` | var(--vane-chart-c3) | var(--vane-chart-c3) | Series 3 |
-| `--chart-4` | var(--vane-chart-c4) | var(--vane-chart-c4) | Series 4 |
-| `--chart-5` | var(--vane-chart-c5) | var(--vane-chart-c5) | Series 5 |
-| `--chart-6` | var(--vane-chart-c6) | var(--vane-chart-c6) | Series 6 |
-| `--chart-7` | var(--vane-chart-c7) | var(--vane-chart-c7) | Series 7 |
-| `--chart-8` | var(--vane-chart-c8) | var(--vane-chart-c8) | Series 8; after it the colors repeat |
-| `--chart-success` | var(--vane-chart-success) | var(--vane-chart-success) | A series or part in `success`; follows `--seed-success` |
-| `--chart-danger` | var(--vane-chart-danger) | var(--vane-chart-danger) | A series or part in `danger`; follows `--seed-danger` |
-| `--chart-warning` | var(--vane-chart-warning) | var(--vane-chart-warning) | A series or part in `warning`; follows `--seed-warning` |
-| `--chart-info` | var(--vane-chart-info) | var(--vane-chart-info) | A series or part in `info`; follows `--seed-info` |
-| `--chart-muted` | var(--vane-chart-muted) | var(--vane-chart-muted) | The gray the bars `highlight` dims and the steps of `monochrome` mix with |
+| `--chart-1` | #155dfc | #2b7fff | Series 1, and a chart with one series in `accent`; follows `--seed-accent` |
+| `--chart-2` | #f54900 | #f54900 | Series 2 |
+| `--chart-3` | #009689 | #00bba7 | Series 3 |
+| `--chart-4` | #bb4d00 | #fe9a00 | Series 4 |
+| `--chart-5` | #f6339a | #f6339a | Series 5 |
+| `--chart-6` | #00a63e | #00a63e | Series 6 |
+| `--chart-7` | #7f22fe | #8e51ff | Series 7 |
+| `--chart-8` | #e7000b | #fb2c36 | Series 8; after it the colors repeat |
+| `--chart-success` | oklch(59.6% .145 163.225) | oklch(69.6% .17 162.48) | A series or part in `success`; follows `--seed-success` |
+| `--chart-danger` | oklch(57.7% .245 27.325) | oklch(63.7% .237 25.331) | A series or part in `danger`; follows `--seed-danger` |
+| `--chart-warning` | oklch(66.6% .179 58.318) | oklch(76.9% .188 70.08) | A series or part in `warning`; follows `--seed-warning` |
+| `--chart-info` | oklch(60.9% .126 221.723) | oklch(71.5% .143 215.221) | A series or part in `info`; follows `--seed-info` |
+| `--chart-muted` | oklch(66% 0 0) | oklch(52% 0 0) | The gray the bars `highlight` dims and the steps of `monochrome` mix with |
 
 A chart takes these colors by itself. To change one series, give it a `color`: an appearance name like `"danger"`, a slot from 1 to 8 or any CSS color, as in `{ key: "store", color: 3 }`.
 
@@ -2363,9 +2363,9 @@ For a legend chip or a status dot outside a chart, `@vaneui/ui` has copies of th
 | Token | Light | Dark | Used by |
 | --- | --- | --- | --- |
 | `--color-chart-1` | #155dfc | #2b7fff | Series 1, for your own elements; follows `--seed-accent` |
-| `--color-chart-2` | #ff6900 | #f54900 | Series 2, for your own elements |
-| `--color-chart-3` | #00bba7 | #009689 | Series 3, for your own elements |
-| `--color-chart-4` | #fe9a00 | #e17100 | Series 4, for your own elements |
+| `--color-chart-2` | #f54900 | #f54900 | Series 2, for your own elements |
+| `--color-chart-3` | #009689 | #00bba7 | Series 3, for your own elements |
+| `--color-chart-4` | #bb4d00 | #fe9a00 | Series 4, for your own elements |
 | `--color-chart-5` | #f6339a | #f6339a | Series 5, for your own elements |
 | `--color-chart-6` | #00a63e | #00a63e | Series 6, for your own elements |
 | `--color-chart-7` | #7f22fe | #8e51ff | Series 7, for your own elements |
@@ -2410,23 +2410,23 @@ Font size and line height in px (`size/line height`). Tablet is below 1024px and
 
 | Style | Desktop | Tablet | Phone | Weight | Letter spacing |
 | --- | --- | --- | --- | --- | --- |
-| `PageTitle xl` | 60/63 | 48/50.4 | 36/37.8 | 600 | -0.025em |
-| `PageTitle lg` | 48/52.8 | 40/44 | 32/35.2 | 600 | -0.025em |
-| `SectionTitle xl` | 36/40 | 32/35.6 | 28/31.1 | 600 | -0.022em |
-| `SectionTitle lg` | 30/36 | 28/33.6 | 24/28.8 | 600 | -0.022em |
-| `PageTitle md` | 30/36 | 28/33.6 | 24/28.8 | 600 | -0.025em |
-| `Title xl` | 24/32 | 22/29.3 | 20/26.7 | 600 | 0 |
-| `PageTitle sm` | 24/32 | 22/29.3 | 20/26.7 | 600 | -0.025em |
+| `PageTitle xl` | 60/64 | 48/52 | 36/40 | 600 | -0.025em |
+| `PageTitle lg` | 48/52 | 40/44 | 32/36 | 600 | -0.025em |
+| `SectionTitle xl` | 36/40 | 32/36 | 28/32 | 600 | -0.022em |
+| `SectionTitle lg` | 30/36 | 28/32 | 24/28 | 600 | -0.022em |
+| `PageTitle md` | 30/36 | 28/32 | 24/28 | 600 | -0.025em |
+| `Title xl` | 24/32 | 22/28 | 20/28 | 600 | 0 |
+| `PageTitle sm` | 24/32 | 22/28 | 20/28 | 600 | -0.025em |
 | `Text xl` | 20/28 | 20/28 | 20/28 | 400 | 0 |
-| `Title lg` | 20/28 | 20/28 | 18/25.2 | 600 | 0 |
-| `SectionTitle md` | 20/28 | 20/28 | 18/25.2 | 600 | -0.022em |
-| `PageTitle xs` | 20/28 | 20/28 | 18/25.2 | 600 | -0.025em |
+| `Title lg` | 20/28 | 20/28 | 18/24 | 600 | 0 |
+| `SectionTitle md` | 20/28 | 20/28 | 18/24 | 600 | -0.022em |
+| `PageTitle xs` | 20/28 | 20/28 | 18/24 | 600 | -0.025em |
 | `Text lg` | 18/28 | 18/28 | 18/28 | 400 | 0 |
-| `Title md` | 18/28 | 18/28 | 16/24.9 | 600 | 0 |
-| `SectionTitle sm` | 18/28 | 18/28 | 16/24.9 | 600 | -0.022em |
+| `Title md` | 18/28 | 18/28 | 16/24 | 600 | 0 |
+| `SectionTitle sm` | 18/28 | 18/28 | 16/24 | 600 | -0.022em |
 | `Text md` | 16/24 | 16/24 | 16/24 | 400 | 0 |
-| `Title sm` | 16/24 | 16/24 | 16/24 | 600 | 0 |
-| `SectionTitle xs` | 16/24 | 16/24 | 16/24 | 600 | -0.022em |
+| `Title sm` | 16/24 | 16/24 | 15/20 | 600 | 0 |
+| `SectionTitle xs` | 16/24 | 16/24 | 15/20 | 600 | -0.022em |
 | `Text sm` | 14/20 | 14/20 | 14/20 | 400 | 0 |
 | `Title xs` | 14/20 | 14/20 | 14/20 | 600 | 0 |
 | `Text xs` | 12/16 | 12/16 | 12/16 | 400 | 0 |
@@ -4686,9 +4686,9 @@ Your own elements can read the colors the components paint by what they are, suc
 | Token | Light | Dark | Used by |
 | --- | --- | --- | --- |
 | `--color-chart-1` | #155dfc | #2b7fff | Series 1, for your own elements; follows `--seed-accent` |
-| `--color-chart-2` | #ff6900 | #f54900 | Series 2, for your own elements |
-| `--color-chart-3` | #00bba7 | #009689 | Series 3, for your own elements |
-| `--color-chart-4` | #fe9a00 | #e17100 | Series 4, for your own elements |
+| `--color-chart-2` | #f54900 | #f54900 | Series 2, for your own elements |
+| `--color-chart-3` | #009689 | #00bba7 | Series 3, for your own elements |
+| `--color-chart-4` | #bb4d00 | #fe9a00 | Series 4, for your own elements |
 | `--color-chart-5` | #f6339a | #f6339a | Series 5, for your own elements |
 | `--color-chart-6` | #00a63e | #00a63e | Series 6, for your own elements |
 | `--color-chart-7` | #7f22fe | #8e51ff | Series 7, for your own elements |
@@ -4781,23 +4781,23 @@ Font size and line height in px (`size/line height`). Tablet is below 1024px and
 
 | Style | Desktop | Tablet | Phone | Weight | Letter spacing |
 | --- | --- | --- | --- | --- | --- |
-| `PageTitle xl` | 60/63 | 48/50.4 | 36/37.8 | 600 | -0.025em |
-| `PageTitle lg` | 48/52.8 | 40/44 | 32/35.2 | 600 | -0.025em |
-| `SectionTitle xl` | 36/40 | 32/35.6 | 28/31.1 | 600 | -0.022em |
-| `SectionTitle lg` | 30/36 | 28/33.6 | 24/28.8 | 600 | -0.022em |
-| `PageTitle md` | 30/36 | 28/33.6 | 24/28.8 | 600 | -0.025em |
-| `Title xl` | 24/32 | 22/29.3 | 20/26.7 | 600 | 0 |
-| `PageTitle sm` | 24/32 | 22/29.3 | 20/26.7 | 600 | -0.025em |
+| `PageTitle xl` | 60/64 | 48/52 | 36/40 | 600 | -0.025em |
+| `PageTitle lg` | 48/52 | 40/44 | 32/36 | 600 | -0.025em |
+| `SectionTitle xl` | 36/40 | 32/36 | 28/32 | 600 | -0.022em |
+| `SectionTitle lg` | 30/36 | 28/32 | 24/28 | 600 | -0.022em |
+| `PageTitle md` | 30/36 | 28/32 | 24/28 | 600 | -0.025em |
+| `Title xl` | 24/32 | 22/28 | 20/28 | 600 | 0 |
+| `PageTitle sm` | 24/32 | 22/28 | 20/28 | 600 | -0.025em |
 | `Text xl` | 20/28 | 20/28 | 20/28 | 400 | 0 |
-| `Title lg` | 20/28 | 20/28 | 18/25.2 | 600 | 0 |
-| `SectionTitle md` | 20/28 | 20/28 | 18/25.2 | 600 | -0.022em |
-| `PageTitle xs` | 20/28 | 20/28 | 18/25.2 | 600 | -0.025em |
+| `Title lg` | 20/28 | 20/28 | 18/24 | 600 | 0 |
+| `SectionTitle md` | 20/28 | 20/28 | 18/24 | 600 | -0.022em |
+| `PageTitle xs` | 20/28 | 20/28 | 18/24 | 600 | -0.025em |
 | `Text lg` | 18/28 | 18/28 | 18/28 | 400 | 0 |
-| `Title md` | 18/28 | 18/28 | 16/24.9 | 600 | 0 |
-| `SectionTitle sm` | 18/28 | 18/28 | 16/24.9 | 600 | -0.022em |
+| `Title md` | 18/28 | 18/28 | 16/24 | 600 | 0 |
+| `SectionTitle sm` | 18/28 | 18/28 | 16/24 | 600 | -0.022em |
 | `Text md` | 16/24 | 16/24 | 16/24 | 400 | 0 |
-| `Title sm` | 16/24 | 16/24 | 16/24 | 600 | 0 |
-| `SectionTitle xs` | 16/24 | 16/24 | 16/24 | 600 | -0.022em |
+| `Title sm` | 16/24 | 16/24 | 15/20 | 600 | 0 |
+| `SectionTitle xs` | 16/24 | 16/24 | 15/20 | 600 | -0.022em |
 | `Text sm` | 14/20 | 14/20 | 14/20 | 400 | 0 |
 | `Title xs` | 14/20 | 14/20 | 14/20 | 600 | 0 |
 | `Text xs` | 12/16 | 12/16 | 12/16 | 400 | 0 |
@@ -5244,6 +5244,8 @@ The text, background, border and focus colors of each appearance in light and da
 
 `palette`: Primitives: the neutral ramp every gray of the schemes is a step of. The steps 50 to 950 are the Tailwind palette's; the others are tuned steps between them.
 
+`light.color dark.color`: The colors of the light scheme. The hover and pressed tints (bg-hover-*, bg-active-*, bg-filled-hover-*, bg-filled-active-*) are the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of its tint and the direction it goes from the rest color: 0.045 hovered and 0.08 pressed in the light scheme, 0.08 and 0.14 in the dark one, and its text moves just enough to keep 4.5:1. The colors of the dark scheme. The hover and pressed tints (bg-hover-*, bg-active-*, bg-filled-hover-*, bg-filled-active-*) are the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of its tint and the direction it goes from the rest color: 0.045 hovered and 0.08 pressed in the light scheme, 0.08 and 0.14 in the dark one, and its text moves just enough to keep 4.5:1.
+
 | Token | Value | Description |
 | --- | --- | --- |
 | `--color-neutral-50` | #fafafa |  |
@@ -5292,22 +5294,22 @@ The text, background, border and focus colors of each appearance in light and da
 | `--color-bg-form` | light #ffffff · dark #0a0a0a |  |
 | `--color-bg-toggle` | light #737373 · dark #646464 |  |
 | `--color-bg-toggle-knob` | light #ffffff · dark #d4d4d4 |  |
-| `--color-bg-hover-primary` | light #f5f5f5 · dark #262626 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-hover-secondary` | light #ededed · dark #2c2c2c | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-hover-tertiary` | light #ededed · dark #2c2c2c | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-hover-accent` | light #dbeafe · dark #192c6b | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-hover-success` | light #d0fae5 · dark #004f3b | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-hover-danger` | light #ffe2e2 · dark #580c0e | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-hover-warning` | light #fef3c6 · dark #733e0a | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-hover-info` | light #cefafe · dark #104e64 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-active-primary` | light #ededed · dark #333333 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-active-secondary` | light #e5e5e5 · dark #404040 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-active-tertiary` | light #e5e5e5 · dark #333333 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-active-accent` | light #bedbff · dark #1a3077 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-active-success` | light #a4f4cf · dark #00543e | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-active-danger` | light #ffc9c9 · dark #600f10 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-active-warning` | light #fee685 · dark #7c430d | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-active-info` | light #a2f4fd · dark #0c546b | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-hover-primary` | light #f5f5f5 · dark #262626 | The hover tint: the fallback without relative colors. |
+| `--color-bg-hover-secondary` | light #ededed · dark #2c2c2c | The hover tint: the fallback without relative colors. |
+| `--color-bg-hover-tertiary` | light #ededed · dark #2c2c2c | The hover tint: the fallback without relative colors. |
+| `--color-bg-hover-accent` | light #dbeafe · dark #192c6b | The hover tint: the fallback without relative colors. |
+| `--color-bg-hover-success` | light #d0fae5 · dark #004f3b | The hover tint: the fallback without relative colors. |
+| `--color-bg-hover-danger` | light #ffe2e2 · dark #580c0e | The hover tint: the fallback without relative colors. |
+| `--color-bg-hover-warning` | light #fef3c6 · dark #733e0a | The hover tint: the fallback without relative colors. |
+| `--color-bg-hover-info` | light #cefafe · dark #104e64 | The hover tint: the fallback without relative colors. |
+| `--color-bg-active-primary` | light #ededed · dark #333333 | The pressed tint: the fallback without relative colors. |
+| `--color-bg-active-secondary` | light #e5e5e5 · dark #404040 | The pressed tint: the fallback without relative colors. |
+| `--color-bg-active-tertiary` | light #e5e5e5 · dark #333333 | The pressed tint: the fallback without relative colors. |
+| `--color-bg-active-accent` | light #bedbff · dark #1a3077 | The pressed tint: the fallback without relative colors. |
+| `--color-bg-active-success` | light #a4f4cf · dark #00543e | The pressed tint: the fallback without relative colors. |
+| `--color-bg-active-danger` | light #ffc9c9 · dark #600f10 | The pressed tint: the fallback without relative colors. |
+| `--color-bg-active-warning` | light #fee685 · dark #7c430d | The pressed tint: the fallback without relative colors. |
+| `--color-bg-active-info` | light #a2f4fd · dark #0c546b | The pressed tint: the fallback without relative colors. |
 | `--color-bg-filled-primary` | light #171717 · dark #e5e5e5 |  |
 | `--color-bg-filled-secondary` | light #525252 · dark #646464 |  |
 | `--color-bg-filled-tertiary` | light #737373 · dark #737373 |  |
@@ -5316,22 +5318,22 @@ The text, background, border and focus colors of each appearance in light and da
 | `--color-bg-filled-danger` | light #e7000b · dark #e7000b |  |
 | `--color-bg-filled-warning` | light #ffd230 · dark #ffd230 |  |
 | `--color-bg-filled-info` | light #007595 · dark #007595 |  |
-| `--color-bg-filled-hover-primary` | light #262626 · dark #d4d4d4 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-filled-hover-secondary` | light #404040 · dark #404040 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-filled-hover-tertiary` | light #646464 · dark #646464 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-filled-hover-accent` | light #1447e6 · dark #1447e6 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-filled-hover-success` | light #006045 · dark #006045 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-filled-hover-danger` | light #c10007 · dark #c10007 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-filled-hover-warning` | light #ffb900 · dark #ffb900 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-filled-hover-info` | light #005f78 · dark #005f78 | The hover tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.045 in the light scheme and 0.08 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-filled-active-primary` | light #333333 · dark #bebebe | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-filled-active-secondary` | light #333333 · dark #333333 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-filled-active-tertiary` | light #525252 · dark #525252 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-filled-active-accent` | light #193cb8 · dark #193cb8 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-filled-active-success` | light #004f3b · dark #004f3b | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-filled-active-danger` | light #9f0712 · dark #9f0712 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-filled-active-warning` | light #fe9a00 · dark #fe9a00 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
-| `--color-bg-filled-active-info` | light #104e64 · dark #104e64 | The pressed tint: the fallback, painted only where the browser has no relative colors. Elsewhere a component moves its own rest background one OKLCH lightness step in the hue of this tint and the direction it goes from the rest color: 0.08 in the light scheme and 0.14 in the dark one, and its text moves just enough to keep 4.5:1 (HOVER AND PRESSED STEPS in rules.css). |
+| `--color-bg-filled-hover-primary` | light #262626 · dark #d4d4d4 | The hover tint: the fallback without relative colors. |
+| `--color-bg-filled-hover-secondary` | light #404040 · dark #404040 | The hover tint: the fallback without relative colors. |
+| `--color-bg-filled-hover-tertiary` | light #646464 · dark #646464 | The hover tint: the fallback without relative colors. |
+| `--color-bg-filled-hover-accent` | light #1447e6 · dark #1447e6 | The hover tint: the fallback without relative colors. |
+| `--color-bg-filled-hover-success` | light #006045 · dark #006045 | The hover tint: the fallback without relative colors. |
+| `--color-bg-filled-hover-danger` | light #c10007 · dark #c10007 | The hover tint: the fallback without relative colors. |
+| `--color-bg-filled-hover-warning` | light #ffb900 · dark #ffb900 | The hover tint: the fallback without relative colors. |
+| `--color-bg-filled-hover-info` | light #005f78 · dark #005f78 | The hover tint: the fallback without relative colors. |
+| `--color-bg-filled-active-primary` | light #333333 · dark #bebebe | The pressed tint: the fallback without relative colors. |
+| `--color-bg-filled-active-secondary` | light #333333 · dark #333333 | The pressed tint: the fallback without relative colors. |
+| `--color-bg-filled-active-tertiary` | light #525252 · dark #525252 | The pressed tint: the fallback without relative colors. |
+| `--color-bg-filled-active-accent` | light #193cb8 · dark #193cb8 | The pressed tint: the fallback without relative colors. |
+| `--color-bg-filled-active-success` | light #004f3b · dark #004f3b | The pressed tint: the fallback without relative colors. |
+| `--color-bg-filled-active-danger` | light #9f0712 · dark #9f0712 | The pressed tint: the fallback without relative colors. |
+| `--color-bg-filled-active-warning` | light #fe9a00 · dark #fe9a00 | The pressed tint: the fallback without relative colors. |
+| `--color-bg-filled-active-info` | light #104e64 · dark #104e64 | The pressed tint: the fallback without relative colors. |
 | `--color-border-primary` | light #e5e5e5 · dark #262626 |  |
 | `--color-border-secondary` | light #e5e5e5 · dark #262626 |  |
 | `--color-border-tertiary` | light #e5e5e5 · dark #262626 |  |
@@ -5364,9 +5366,9 @@ The text, background, border and focus colors of each appearance in light and da
 | `--color-selected` | light #155dfc · dark #155dfc |  |
 | `--color-on-selected` | light #ffffff · dark #ffffff |  |
 | `--color-chart-1` | light #155dfc · dark #2b7fff |  |
-| `--color-chart-2` | light #ff6900 · dark #f54900 |  |
-| `--color-chart-3` | light #00bba7 · dark #009689 |  |
-| `--color-chart-4` | light #fe9a00 · dark #e17100 |  |
+| `--color-chart-2` | light #f54900 · dark #f54900 |  |
+| `--color-chart-3` | light #009689 · dark #00bba7 |  |
+| `--color-chart-4` | light #bb4d00 · dark #fe9a00 |  |
 | `--color-chart-5` | light #f6339a · dark #f6339a |  |
 | `--color-chart-6` | light #00a63e · dark #00a63e |  |
 | `--color-chart-7` | light #7f22fe · dark #8e51ff |  |
@@ -5379,9 +5381,12 @@ The font families and weights, and the font size, line height and letter spacing
 
 `typography`: The type scale of Text, Title, SectionTitle and PageTitle on a page, per size and screen width (base on screens 1024px and up, tablet 768 to 1023px, mobile below 768px); in a Card, a Modal or a Popup a Title and an unsized Text read a step smaller.
 
+`typography.fontSizeUnit`: The font-size unit of each size: Text, Link, List, Label and the table cells of a size are the unit times 2px (16px at md).
+
 | Token | Value | Description |
 | --- | --- | --- |
 | `--font-sans` | ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji |  |
+| `--font-serif` | ui-serif, Georgia, Cambria, Times New Roman, Times, serif |  |
 | `--font-heading` | ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji |  |
 | `--font-mono` | ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace |  |
 | `typography.fontWeight.thin` | 100 |  |
@@ -5393,9 +5398,14 @@ The font families and weights, and the font size, line height and letter spacing
 | `typography.fontWeight.bold` | 700 |  |
 | `typography.fontWeight.extrabold` | 800 |  |
 | `typography.fontWeight.black` | 900 |  |
+| `--fs-unit-xs` | 6 |  |
+| `--fs-unit-sm` | 7 |  |
+| `--fs-unit-md` | 8 |  |
+| `--fs-unit-lg` | 9 |  |
+| `--fs-unit-xl` | 10 |  |
 | `--lh-base` | 1.4286 | The line height of UI text (20 / 14). |
-| `--ls-base` | 0 | In em, a share of the font size: body text, links and Title. |
-| `--ls-display` | -0.022 | In em, a share of the font size: SectionTitle. |
+| `--ls-base` | 0 | In em, a share of the font size: body text, links and Title. Its custom property holds it as a length in em, which calc(var(--ls-base) / 1em) gives as this number. |
+| `--ls-display` | -0.022 | In em, a share of the font size: SectionTitle and PageTitle. Its custom property holds it as a length in em, which calc(var(--ls-display) / 1em) gives as this number. |
 | `typography.text.xs.base` | 12/16px, weight 400 | On screens 1024px and up. |
 | `typography.text.xs.tablet` | 12/16px, weight 400 | On screens 768 to 1023px. |
 | `typography.text.xs.mobile` | 12/16px, weight 400 | On screens below 768px. |
@@ -5416,52 +5426,52 @@ The font families and weights, and the font size, line height and letter spacing
 | `typography.title.xs.mobile` | 14/20px, weight 600 | On screens below 768px. |
 | `typography.title.sm.base` | 16/24px, weight 600 | On screens 1024px and up. |
 | `typography.title.sm.tablet` | 16/24px, weight 600 | On screens 768 to 1023px. |
-| `typography.title.sm.mobile` | 16/24px, weight 600 | On screens below 768px. |
+| `typography.title.sm.mobile` | 15/20px, weight 600 | On screens below 768px. |
 | `typography.title.md.base` | 18/28px, weight 600 | On screens 1024px and up. |
 | `typography.title.md.tablet` | 18/28px, weight 600 | On screens 768 to 1023px. |
-| `typography.title.md.mobile` | 16/24.89px, weight 600 | On screens below 768px. |
+| `typography.title.md.mobile` | 16/24px, weight 600 | On screens below 768px. |
 | `typography.title.lg.base` | 20/28px, weight 600 | On screens 1024px and up. |
 | `typography.title.lg.tablet` | 20/28px, weight 600 | On screens 768 to 1023px. |
-| `typography.title.lg.mobile` | 18/25.2px, weight 600 | On screens below 768px. |
+| `typography.title.lg.mobile` | 18/24px, weight 600 | On screens below 768px. |
 | `typography.title.xl.base` | 24/32px, weight 600 | On screens 1024px and up. |
-| `typography.title.xl.tablet` | 22/29.33px, weight 600 | On screens 768 to 1023px. |
-| `typography.title.xl.mobile` | 20/26.67px, weight 600 | On screens below 768px. |
+| `typography.title.xl.tablet` | 22/28px, weight 600 | On screens 768 to 1023px. |
+| `typography.title.xl.mobile` | 20/28px, weight 600 | On screens below 768px. |
 | `typography.section-title.xs.base` | 16/24px, weight 600, letter spacing -0.022em | On screens 1024px and up. |
 | `typography.section-title.xs.tablet` | 16/24px, weight 600, letter spacing -0.022em | On screens 768 to 1023px. |
-| `typography.section-title.xs.mobile` | 16/24px, weight 600, letter spacing -0.022em | On screens below 768px. |
+| `typography.section-title.xs.mobile` | 15/20px, weight 600, letter spacing -0.022em | On screens below 768px. |
 | `typography.section-title.sm.base` | 18/28px, weight 600, letter spacing -0.022em | On screens 1024px and up. |
 | `typography.section-title.sm.tablet` | 18/28px, weight 600, letter spacing -0.022em | On screens 768 to 1023px. |
-| `typography.section-title.sm.mobile` | 16/24.89px, weight 600, letter spacing -0.022em | On screens below 768px. |
+| `typography.section-title.sm.mobile` | 16/24px, weight 600, letter spacing -0.022em | On screens below 768px. |
 | `typography.section-title.md.base` | 20/28px, weight 600, letter spacing -0.022em | On screens 1024px and up. |
 | `typography.section-title.md.tablet` | 20/28px, weight 600, letter spacing -0.022em | On screens 768 to 1023px. |
-| `typography.section-title.md.mobile` | 18/25.2px, weight 600, letter spacing -0.022em | On screens below 768px. |
+| `typography.section-title.md.mobile` | 18/24px, weight 600, letter spacing -0.022em | On screens below 768px. |
 | `typography.section-title.lg.base` | 30/36px, weight 600, letter spacing -0.022em | On screens 1024px and up. |
-| `typography.section-title.lg.tablet` | 28/33.6px, weight 600, letter spacing -0.022em | On screens 768 to 1023px. |
-| `typography.section-title.lg.mobile` | 24/28.8px, weight 600, letter spacing -0.022em | On screens below 768px. |
+| `typography.section-title.lg.tablet` | 28/32px, weight 600, letter spacing -0.022em | On screens 768 to 1023px. |
+| `typography.section-title.lg.mobile` | 24/28px, weight 600, letter spacing -0.022em | On screens below 768px. |
 | `typography.section-title.xl.base` | 36/40px, weight 600, letter spacing -0.022em | On screens 1024px and up. |
-| `typography.section-title.xl.tablet` | 32/35.56px, weight 600, letter spacing -0.022em | On screens 768 to 1023px. |
-| `typography.section-title.xl.mobile` | 28/31.11px, weight 600, letter spacing -0.022em | On screens below 768px. |
+| `typography.section-title.xl.tablet` | 32/36px, weight 600, letter spacing -0.022em | On screens 768 to 1023px. |
+| `typography.section-title.xl.mobile` | 28/32px, weight 600, letter spacing -0.022em | On screens below 768px. |
 | `typography.page-title.xs.base` | 20/28px, weight 600, letter spacing -0.025em | On screens 1024px and up. |
 | `typography.page-title.xs.tablet` | 20/28px, weight 600, letter spacing -0.025em | On screens 768 to 1023px. |
-| `typography.page-title.xs.mobile` | 18/25.2px, weight 600, letter spacing -0.025em | On screens below 768px. |
+| `typography.page-title.xs.mobile` | 18/24px, weight 600, letter spacing -0.025em | On screens below 768px. |
 | `typography.page-title.sm.base` | 24/32px, weight 600, letter spacing -0.025em | On screens 1024px and up. |
-| `typography.page-title.sm.tablet` | 22/29.33px, weight 600, letter spacing -0.025em | On screens 768 to 1023px. |
-| `typography.page-title.sm.mobile` | 20/26.67px, weight 600, letter spacing -0.025em | On screens below 768px. |
+| `typography.page-title.sm.tablet` | 22/28px, weight 600, letter spacing -0.025em | On screens 768 to 1023px. |
+| `typography.page-title.sm.mobile` | 20/28px, weight 600, letter spacing -0.025em | On screens below 768px. |
 | `typography.page-title.md.base` | 30/36px, weight 600, letter spacing -0.025em | On screens 1024px and up. |
-| `typography.page-title.md.tablet` | 28/33.6px, weight 600, letter spacing -0.025em | On screens 768 to 1023px. |
-| `typography.page-title.md.mobile` | 24/28.8px, weight 600, letter spacing -0.025em | On screens below 768px. |
-| `typography.page-title.lg.base` | 48/52.8px, weight 600, letter spacing -0.025em | On screens 1024px and up. |
+| `typography.page-title.md.tablet` | 28/32px, weight 600, letter spacing -0.025em | On screens 768 to 1023px. |
+| `typography.page-title.md.mobile` | 24/28px, weight 600, letter spacing -0.025em | On screens below 768px. |
+| `typography.page-title.lg.base` | 48/52px, weight 600, letter spacing -0.025em | On screens 1024px and up. |
 | `typography.page-title.lg.tablet` | 40/44px, weight 600, letter spacing -0.025em | On screens 768 to 1023px. |
-| `typography.page-title.lg.mobile` | 32/35.2px, weight 600, letter spacing -0.025em | On screens below 768px. |
-| `typography.page-title.xl.base` | 60/63px, weight 600, letter spacing -0.025em | On screens 1024px and up. |
-| `typography.page-title.xl.tablet` | 48/50.4px, weight 600, letter spacing -0.025em | On screens 768 to 1023px. |
-| `typography.page-title.xl.mobile` | 36/37.8px, weight 600, letter spacing -0.025em | On screens below 768px. |
+| `typography.page-title.lg.mobile` | 32/36px, weight 600, letter spacing -0.025em | On screens below 768px. |
+| `typography.page-title.xl.base` | 60/64px, weight 600, letter spacing -0.025em | On screens 1024px and up. |
+| `typography.page-title.xl.tablet` | 48/52px, weight 600, letter spacing -0.025em | On screens 768 to 1023px. |
+| `typography.page-title.xl.mobile` | 36/40px, weight 600, letter spacing -0.025em | On screens below 768px. |
 
 **Spacing**
 
 The steps of the spacing base: most paddings and gaps of the components are one of them.
 
-`spacing`: The spacing base every padding, gap and size multiplies, and steps of it named by the multiplier, as the spacing utilities are (4 is 16px).
+`spacing`: The spacing base (4px) and steps of it named by the multiplier, as the spacing utilities are (4 is 16px). Most paddings and gaps are the base times a step or a half step; the side padding of a control follows its height and can fall between the steps, and a few sizes, such as the box of a Checkbox, are off them.
 
 | Token | Value | Description |
 | --- | --- | --- |
@@ -5523,6 +5533,9 @@ The shadows of the components at each size, and the three levels of elevation: a
 
 | Token | Value | Description |
 | --- | --- | --- |
+| `--shadow-color` | light #000000 · dark #000000 | The color of every shadow layer. Its custom property holds the color's RGB channels, which a shadow reads as rgb(var(--shadow-color) / var(--shadow-alpha)). |
+| `--shadow-alpha` | light 0.1 · dark 0.4 | The alpha of a shadow's main layer. |
+| `--shadow-alpha-soft` | light 0.06 · dark 0.25 | The alpha of a shadow's soft second layer. |
 | `--shadow-ui-xs` | light 0px 1px 2px 0px #000000 at 10% · dark 0px 1px 2px 0px #000000 at 40% | A control at `xs` with `shadow` (`Button`, `Badge`, `Input`) |
 | `--shadow-ui-sm` | light 0px 1px 3px 0px #000000 at 10% · dark 0px 1px 3px 0px #000000 at 40% | A control at `sm` with `shadow` |
 | `--shadow-ui-md` | light 0px 2px 4px -1px #000000 at 10%, 0px 1px 2px 0px #000000 at 6% · dark 0px 2px 4px -1px #000000 at 40%, 0px 1px 2px 0px #000000 at 25% | A control at `md` with `shadow` |
@@ -5578,17 +5591,73 @@ The screen widths the responsive props act below.
 
 The opacity of a disabled control, the border width, the focus ring, the scrim of an overlay and the widths of a Modal.
 
+`moreContrast`: The colors that change when the system asks for more contrast (prefers-contrast: more), in each scheme: secondary and tertiary text a step stronger, the edges of surfaces, fields and toggles at 3:1 on the page. Every color not listed keeps its scheme value.
+
+`containerWidth`: The max-width of a Container at each size.
+
+`surfacePadding`: The padding of a Card and a Modal on every side, per size and screen width (base on screens 1024px and up, tablet 768 to 1023px, mobile below 768px).
+
 `focusRing`: The keyboard focus ring of a control, drawn outside it in the focus color.
+
+`overlay.background`: The scrim behind a Modal or an Overlay, in each scheme.
 
 `overlay.modalWidth`: The width of a Modal at each size (at most the screen less 2rem).
 
 | Token | Value | Description |
 | --- | --- | --- |
+| `moreContrast.light.color.text-secondary` | #404040 |  |
+| `moreContrast.light.color.text-tertiary` | #525252 |  |
+| `moreContrast.light.color.border-primary` | #737373 |  |
+| `moreContrast.light.color.border-secondary` | #737373 |  |
+| `moreContrast.light.color.border-tertiary` | #737373 |  |
+| `moreContrast.light.color.border-form` | #525252 |  |
+| `moreContrast.light.color.divider-segment` | #525252 |  |
+| `moreContrast.light.color.border-toggle` | #525252 |  |
+| `moreContrast.light.color.bg-toggle` | #525252 |  |
+| `moreContrast.light.color.ink-secondary` | #404040 |  |
+| `moreContrast.light.color.ink-tertiary` | #525252 |  |
+| `moreContrast.light.color.ink-placeholder` | #404040 |  |
+| `moreContrast.light.color.line` | #737373 |  |
+| `moreContrast.light.color.line-strong` | #525252 |  |
+| `moreContrast.dark.color.text-secondary` | #d4d4d4 |  |
+| `moreContrast.dark.color.text-tertiary` | #bebebe |  |
+| `moreContrast.dark.color.border-primary` | #737373 |  |
+| `moreContrast.dark.color.border-secondary` | #737373 |  |
+| `moreContrast.dark.color.border-tertiary` | #737373 |  |
+| `moreContrast.dark.color.border-form` | #a1a1a1 |  |
+| `moreContrast.dark.color.divider-segment` | #737373 |  |
+| `moreContrast.dark.color.border-toggle` | #a1a1a1 |  |
+| `moreContrast.dark.color.bg-toggle` | #737373 |  |
+| `moreContrast.dark.color.ink-secondary` | #d4d4d4 |  |
+| `moreContrast.dark.color.ink-tertiary` | #bebebe |  |
+| `moreContrast.dark.color.ink-placeholder` | #d4d4d4 |  |
+| `moreContrast.dark.color.line` | #737373 |  |
+| `moreContrast.dark.color.line-strong` | #a1a1a1 |  |
+| `--container-3xl` | 768px (48rem) |  |
+| `--container-4xl` | 896px (56rem) |  |
+| `--container-5xl` | 1024px (64rem) |  |
+| `--container-6xl` | 1152px (72rem) |  |
+| `--container-7xl` | 1280px (80rem) |  |
+| `surfacePadding.xs.base` | 12px |  |
+| `surfacePadding.xs.tablet` | 12px |  |
+| `surfacePadding.xs.mobile` | 8px |  |
+| `surfacePadding.sm.base` | 16px |  |
+| `surfacePadding.sm.tablet` | 16px |  |
+| `surfacePadding.sm.mobile` | 12px |  |
+| `surfacePadding.md.base` | 24px |  |
+| `surfacePadding.md.tablet` | 20px |  |
+| `surfacePadding.md.mobile` | 16px |  |
+| `surfacePadding.lg.base` | 32px |  |
+| `surfacePadding.lg.tablet` | 24px |  |
+| `surfacePadding.lg.mobile` | 20px |  |
+| `surfacePadding.xl.base` | 40px |  |
+| `surfacePadding.xl.tablet` | 32px |  |
+| `surfacePadding.xl.mobile` | 24px |  |
 | `--disabled-opacity` | 0.5 | A disabled control is dimmed once, to this opacity. |
 | `borderWidth.default` | 1px | The border of a Card, a field and an outline control. |
 | `focusRing.width` | 2px |  |
 | `focusRing.offset` | 2px |  |
-| `--overlay-bg` | #000000 at 50% | The scrim behind a Modal or an Overlay. |
+| `--overlay-bg` | #000000 at 50% · #000000 at 70% |  |
 | `--overlay-blur` | 4px | The backdrop blur of an Overlay with blur. |
 | `--modal-width-xs` | 320px (20rem) |  |
 | `--modal-width-sm` | 384px (24rem) |  |
@@ -22433,7 +22502,12 @@ The library declares the role, chart, elevation and motion names above in the `t
 - `surfacePadding` and `containerWidth`: the padding of surfaces and the widths of a `Container` by size.
 - `zIndex`, `opacity`, `borderWidth`, `focusRing` and `overlay`, whose `overlay.background.light` and `overlay.background.dark` are the scrim of each scheme.
 
-`palette`, `typography`, `spacing`, `radius`, `controlHeight`, `zIndex`, `opacity`, `borderWidth`, `focusRing` and `overlay` need `@vaneui/ui` 1.18.0 or later.
+`palette`, `typography`, `spacing`, `radius`, `controlHeight`, `zIndex`, `opacity`, `borderWidth`, `focusRing` and `overlay` need `@vaneui/ui` 1.18.0 or later. These need 1.20.0 or later:
+
+- the `moreContrast`, `surfacePadding` and `containerWidth` groups
+- `typography.fontFamily.serif` and the font size steps in `typography.fontSizeUnit`
+- `shadow.color`, `shadow.alpha` and `shadow.alpha-soft` in `light` and `dark`
+- `overlay.background.light` and `overlay.background.dark`. Before 1.20.0, `overlay.background` is a single color, the scrim of the light scheme.
 
 ## Seed colors
 

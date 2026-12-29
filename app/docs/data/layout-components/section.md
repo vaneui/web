@@ -2,7 +2,7 @@
 componentKey: section
 importPath: 'import { Section } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/section/Section.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Use one Section for each band of a page, such as a hero, a feature list or a footer. A [Container](/docs/layout-components/container) nested inside a Section keeps its content at a readable width. For a bordered panel that sits within the content instead of spanning the page, use [Card](/docs/layout-components/card).

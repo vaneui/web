@@ -2,7 +2,7 @@
 componentKey: button
 importPath: 'import { Button } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/button/Button.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Button runs an action, such as saving a form, sending an invite or deleting a project. It renders a native `<button>`, or an `<a>` when `href` is set. It sets no `type`, so a Button inside a `<form>` submits the form: pass `type="button"` on every button that does anything else, as the [Forms](/docs/form-components/forms) guide shows. A `disabled` or `loading` Button with an `href` drops the `href` but stays focusable, marked with `aria-disabled`.

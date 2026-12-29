@@ -156,7 +156,12 @@ The library declares the role, chart, elevation and motion names above in the `t
 - `surfacePadding` and `containerWidth`: the padding of surfaces and the widths of a `Container` by size.
 - `zIndex`, `opacity`, `borderWidth`, `focusRing` and `overlay`, whose `overlay.background.light` and `overlay.background.dark` are the scrim of each scheme.
 
-`palette`, `typography`, `spacing`, `radius`, `controlHeight`, `zIndex`, `opacity`, `borderWidth`, `focusRing` and `overlay` need `@vaneui/ui` 1.18.0 or later.
+`palette`, `typography`, `spacing`, `radius`, `controlHeight`, `zIndex`, `opacity`, `borderWidth`, `focusRing` and `overlay` need `@vaneui/ui` 1.18.0 or later. These need 1.20.0 or later:
+
+- the `moreContrast`, `surfacePadding` and `containerWidth` groups
+- `typography.fontFamily.serif` and the font size steps in `typography.fontSizeUnit`
+- `shadow.color`, `shadow.alpha` and `shadow.alpha-soft` in `light` and `dark`
+- `overlay.background.light` and `overlay.background.dark`. Before 1.20.0, `overlay.background` is a single color, the scrim of the light scheme.
 
 ## Seed colors
 

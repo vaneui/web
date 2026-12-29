@@ -2,7 +2,7 @@
 componentKey: badge
 importPath: 'import { Badge } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/badge/Badge.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Badge adds a short label, such as an unread count, "Live" or "Pro", next to a title or inside a [NavLink](/docs/basic-components/navlink). It renders a `<span>` whose text stays on one line, and switches to `<a>` when `href` is set.

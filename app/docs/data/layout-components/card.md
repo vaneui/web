@@ -2,7 +2,7 @@
 componentKey: card
 importPath: 'import { Card } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/card/Card.tsx
-since: 0.9.0
+since: 1.0.0
 propsTables: Card=card.main, CardHeader=card.header, CardBody=card.body, CardFooter=card.footer
 ---
 

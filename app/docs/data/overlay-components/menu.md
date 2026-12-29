@@ -3,7 +3,7 @@ componentKey: menu
 propsTables: Menu=menu.popup, MenuItem=menu.item, MenuLabel=menu.label
 importPath: 'import { Menu } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/menu/Menu.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Menu holds actions that apply to one object or view, such as edit, duplicate or share. The dropdown is a Popup with `role="menu"`, each MenuItem is a `<button>` with `role="menuitem"` by default, and the trigger gets `aria-haspopup="menu"` and `aria-expanded`. To pick a value that a form submits, use [Select](/docs/form-components/select); for navigation that stays visible in a sidebar or header, use [NavLink](/docs/basic-components/navlink).

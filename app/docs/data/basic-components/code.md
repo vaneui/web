@@ -2,7 +2,7 @@
 componentKey: code
 importPath: 'import { Code } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/code/Code.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Code sets apart the parts of a sentence that a reader would type or copy, such as a package name, a hook or a prop value. It renders a native `<code>` that wraps with the sentence around it, so it suits short snippets rather than multi-line listings.

@@ -2,7 +2,7 @@
 componentKey: mark
 importPath: 'import { Mark } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/mark/Mark.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Mark picks out a search match or a changed value in running text. It renders the native `<mark>` element with no padding and `sharp` corners, so the tint sits flush around the glyphs. In the default `outline` variant, the text keeps the body text color whatever the appearance.

@@ -2,7 +2,7 @@
 componentKey: chip
 importPath: 'import { Chip } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/chip/Chip.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Chip is for values a reader scans as a group, such as the tags on an article or the filters applied to a list. It renders a `<span>`, or an `<a>` when `href` is set, and its label does not wrap.

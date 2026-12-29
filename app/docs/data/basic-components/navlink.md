@@ -2,7 +2,7 @@
 componentKey: navLink
 importPath: 'import { NavLink } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/navLink/NavLink.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 NavLink is one entry in a sidebar or a tab bar and points at one destination. In its `<button>` form (no `href`), NavLink defaults to `type="button"`, so a click inside a `<form>` does not submit the form.

@@ -2,7 +2,7 @@
 componentKey: label
 importPath: 'import { Label } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/label/Label.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Label gives a form control its visible name and renders a native `<label>` element. It links no help text or error message to the control; [Field](/docs/form-components/field) adds both. Text that names no control, such as a hint under a heading, belongs in [Text](/docs/typography-components/text).
