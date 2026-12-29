@@ -1,12 +1,6 @@
 'use client';
 
-// Every token of @vaneui/ui/tokens.json (`reference` fence all-tokens), grouped: one row per token
-// with its CSS name (or its tokens.json path where it has none), a copy button, a sample, its
-// value or its light and dark values, and its own description; a group's own description leads its
-// rows. A search field filters the rows by their text as you type and a select by group; both live
-// in the URL (`?q=`, `?group=`), so Back and a shared link keep them, and the count of rows shown is
-// announced politely. The page is prerendered without a query, so the server and hydration show
-// every row, and without a script every row shows and the controls are hidden.
+// Search and group live in the URL. The page is prerendered without them, so hydration shows every row first.
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Check, Copy, Search } from 'lucide-react';
 import { Code, Col, IconButton, Input, Label, Row, Select, Text } from '@vaneui/ui';
@@ -48,10 +42,7 @@ const isGroup = (value: string | null): value is TokenGroupId => ALL_TOKEN_GROUP
 /** The label a value carries in its row: the scheme of a light and dark pair */
 const valueLabel = (row: TokenRow, value: RowValue) => (row.values.length > 1 && value.scheme ? SCHEME_NAMES[value.scheme] : null);
 
-/**
- * The text of a row, as the browser reads it (textContent): the row renders these strings, in this
- * order, as its only text, with a space between them, so the search finds what the reader sees
- */
+/** The strings the row renders, in the same order, so the search finds what the reader sees. */
 function rowText(row: TokenRow): string {
   const parts = [row.name];
   for (const value of row.values) {
@@ -74,11 +65,7 @@ function MiniCurve({ points }: { points: readonly number[] }) {
   );
 }
 
-/**
- * What a value draws: a chip for a color (a scheme color painted with its live custom property in
- * that scheme, any other with its tokens.json value), a tile for a shadow, a bar for a length or a
- * duration, a corner for a radius, a curve, letters at a type size or in a family
- */
+/** A chip for a color, a tile for a shadow, a bar for a length, a curve for a timing, letters for a type size. */
 function Sample({ row, value }: { row: TokenRow; value: RowValue }) {
   if (row.kind === 'color' && value.color) {
     if (row.name.startsWith('--color-') && value.scheme) {

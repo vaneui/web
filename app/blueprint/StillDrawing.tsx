@@ -12,10 +12,7 @@ export interface StillProps extends Omit<BlueprintPage, 'height'> {
   name: string;
 }
 
-/**
- * One still drawing: the real component (`children`) enlarged on squared paper, with its sizes marked
- * on it. Before script runs the component shows at its own size in the same box, without the lines.
- */
+/** Before script runs the component shows at its own size in the same box, without the lines. */
 function StillDrawing({ slug, name, marks, edges, width, text, children }: StillProps & { children: React.ReactNode }) {
   const figure = useRef<HTMLElement>(null);
   const [still, setStill] = useState<(Still & { size: string }) | null>(null);

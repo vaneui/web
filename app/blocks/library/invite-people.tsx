@@ -1,7 +1,7 @@
 import { Button, Card, Col, Input, Row, Select, Text, Title } from "@vaneui/ui";
 import { Mail } from "lucide-react";
 
-/** Invite by email: several addresses, a role and a send button, in one row; in a narrow card the role and the button move under the field */
+/** Several addresses, a role and a send button in one row; in a narrow card the last two move under the field. */
 export function InvitePeopleCard() {
   return (
     <Card as="form">
@@ -9,8 +9,7 @@ export function InvitePeopleCard() {
         <Title as="h2">Invite people</Title>
         <Text sm secondary>Separate several addresses with commas. Two seats are left on your plan.</Text>
       </Col>
-      {/* The field keeps at least 12rem. Without room for all three, the role and the button wrap
-          together onto a line of their own, at the end */}
+      {/* The field keeps at least 12rem. Without room for all three, the role and the button wrap together. */}
       <Row flexWrap justifyEnd>
         <Input type="email" multiple aria-label="Email addresses" placeholder="name@company.com" prefix={<Mail size={16} />} flex1 className="min-w-48" />
         <Row>

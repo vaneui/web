@@ -1,8 +1,5 @@
 name: Test
 
-# Runs the unit tests, the production build and the browser audit of the built pages for every
-# pull request and every push to main, so a change that breaks any of them is seen before it is
-# merged or deployed.
 on:
   pull_request:
   push:
@@ -48,11 +45,6 @@ jobs:
       - name: Build
         run: npm run build
 
-      # Every page of the build in Chromium, light and dark, at 1280, 768, 375 and 320px: a page
-      # that scrolls sideways, content past the screen's edge, an overlay off the screen, console
-      # warnings, endless animations under reduced motion, and axe's serious and critical
-      # violations, color contrast included (scripts/audit-site.mjs). Then keys pressed on one page
-      # of each template: focus under the sticky header, rings, copy buttons, menus, Back, no
-      # JavaScript (scripts/interaction-audit.mjs).
+      # scripts/audit-site.mjs on every page, then scripts/interaction-audit.mjs on one page of each template.
       - name: Audit Pages
         run: npm run audit

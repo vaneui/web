@@ -1,5 +1,4 @@
-// Helpers the blocks share. Not a block: a block's copy (lib/blocks/flatten.ts) takes in only the
-// declarations it uses, so every copied file stays one self-contained file.
+// Not a block: a block's copy (lib/blocks/flatten.ts) takes in only the declarations it uses.
 import type { ReactNode } from "react";
 import { Card, Col, Text, Title } from "@vaneui/ui";
 

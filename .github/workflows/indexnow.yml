@@ -1,11 +1,6 @@
 name: Submit changed URLs to IndexNow
 
-# After a production deploy, tells Bing and the other IndexNow engines which sitemap URLs are new,
-# changed (their <lastmod> moved) or removed since the previous run (scripts/indexnow.mjs).
-# Vercel's GitHub integration reports each deploy as a deployment status. The previous run's
-# sitemap is kept as the workflow artifact "indexnow-state": the Actions cache refuses
-# deployment_status events, which carry no branch. Without it (first run, or no deploy for 30
-# days) every URL is submitted. Run it by hand with "all" to resubmit every URL.
+# Tells the IndexNow engines which URLs changed. State is an artifact: these events cannot use the Actions cache.
 on:
   deployment_status:
   workflow_dispatch:

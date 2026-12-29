@@ -1,6 +1,3 @@
-// Unit tests for the Markdown editor's exports. Run with:
-//   npx tsx --test lib/markdown/__tests__/exports.test.ts
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parse as parseYaml } from 'yaml';

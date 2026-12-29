@@ -1,6 +1,4 @@
-// Meta descriptions and valid page markup: each page keeps its description short enough for a
-// search result, and its live demos add no second <h1> and no repeated id. Run with:
-//   npx tsx --test lib/seo/__tests__/pageMeta.test.ts
+// Descriptions short enough for a search result, and demos that add no second <h1> and no repeated id.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

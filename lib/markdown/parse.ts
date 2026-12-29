@@ -1,7 +1,4 @@
-// The parse `<Md>` reads a document with, so the editor's exports see the document the preview
-// shows. `@vaneui/md` builds its tree with `parseMarkdown`, which 1.4.2 does not export; this
-// follows it: `include` and `partial` never take children, and a tag left open ends with the
-// paragraph, list item or blockquote it is in instead of swallowing the blocks after it.
+// Follows `parseMarkdown` of `@vaneui/md`, so the exports see the document that the preview shows.
 import Markdoc, { type Node } from '@markdoc/markdoc';
 
 type Token = ReturnType<InstanceType<typeof Markdoc.Tokenizer>['tokenize']>[number];
@@ -36,11 +33,7 @@ function closingToken(open: Token): Token {
   });
 }
 
-/**
- * Closes every tag still open where the content around it ends: a run of inline content, or a
- * container (list item, blockquote). A block tag left open at the top level keeps the rest of
- * the document, as Markdoc reads it.
- */
+/** A tag left open ends with its paragraph, list item or quote. At the top level it keeps the rest, as in Markdoc. */
 function closeOpenTags(tokens: Token[], closeAtEnd: boolean): Token[] {
   const open: Token[] = [];
   const out: Token[] = [];

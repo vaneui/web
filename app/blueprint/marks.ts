@@ -1,5 +1,4 @@
-// What a drawing marks, and how it is read from the rendered component. Every number a drawing shows
-// comes from readMarks; nothing here or in the data file (pages.tsx) holds a size.
+// Every number a drawing shows comes from readMarks; no size is typed here or in pages.tsx.
 import { plainRadius, type Box, type Corner } from '../../lib/blueprint/geometry';
 
 export type Side = 'top' | 'right' | 'bottom' | 'left';
@@ -81,7 +80,7 @@ export function cornerOf(el: Element): Corner {
 }
 
 let canvas: CanvasRenderingContext2D | null = null;
-/** The measures of a text in a CSS `font`, with the letters of the page or those of a component (`.bp-subject` in blueprint.css) */
+/** With the letters of the page or those of a component (`.bp-subject` in blueprint.css). */
 function measureText(text: string, font: string, letters: 'auto' | 'geometricPrecision'): TextMetrics {
   canvas ??= document.createElement('canvas').getContext('2d')!;
   canvas.font = font;
@@ -90,7 +89,7 @@ function measureText(text: string, font: string, letters: 'auto' | 'geometricPre
 }
 /** How wide a text of the page is, such as a label */
 export const textWidth = (text: string, font: string) => measureText(text, font, 'auto').width;
-/** The measures of a text of the component, in the style of its part. Its `font` is empty in forced colors, the longhands are not */
+/** Built from the longhands, because `font` is empty in forced colors. */
 const measureIn = ({ fontStyle, fontWeight, fontSize, fontFamily }: CSSStyleDeclaration, text: string) =>
   measureText(text, `${fontStyle} ${fontWeight} ${fontSize} ${fontFamily}`, 'geometricPrecision');
 

@@ -1,8 +1,4 @@
-/**
- * The blocks gallery keeps its category filter in the URL (`?category=charts`), so Back from a
- * block, a reload and a shared link show the same blocks. The filter is read from and written to
- * the query string here; the gallery itself only renders.
- */
+/** In the URL (`?category=charts`), so Back, a reload and a shared link show the same blocks. */
 
 /** The query parameter that holds the category */
 export const CATEGORY_PARAM = 'category';

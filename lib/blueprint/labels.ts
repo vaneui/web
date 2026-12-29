@@ -1,7 +1,6 @@
 // Where the labels of a blueprint drawing go along one side of it. Pure numbers, no DOM.
 
-/** Moves the middles of labels apart along a line, each as little as it takes: `at` is where each one
- *  points, `size` how long it is. They keep their order, `gap` between them, and stay from `from` to `to`. */
+/** `at` is where a label points, `size` how long it is. They keep their order and `gap`, and stay in `from` to `to`. */
 export function spread(labels: { at: number; size: number }[], { from, to, gap }: { from: number; to: number; gap: number }): number[] {
   const order = labels.map((_, i) => i).sort((a, b) => labels[a].at - labels[b].at || a - b);
   // Labels that touch move as one group, whose middle is the mean of where its labels point

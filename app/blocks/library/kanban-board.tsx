@@ -52,7 +52,7 @@ function DealCard({ deal }: { deal: Deal }) {
   );
 }
 
-/** A renewals board: four stages as columns of account cards with MRR, due date, owner and risk, scrolling sideways on small screens */
+/** Four stages as columns of account cards, scrolling sideways on small screens. */
 export function KanbanBoard() {
   return (
     <Section>

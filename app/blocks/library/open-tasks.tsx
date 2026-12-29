@@ -13,7 +13,7 @@ const initial: Task[] = [
   { id: "t5", account: "Tidewell", reason: "No logins in 21 days", tone: "warning", due: "Fri", owner: "Omar Haddad", done: true },
 ];
 
-/** This week's accounts to call as a checklist: account, why, due day and owner, with a count that follows the checks */
+/** This week's accounts to call as a checklist, with a count that follows the checks. */
 export function OpenTasks(props: CardProps) {
   const [tasks, setTasks] = useState(initial);
   const done = tasks.filter((t) => t.done).length;

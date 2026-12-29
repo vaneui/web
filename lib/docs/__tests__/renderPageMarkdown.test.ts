@@ -1,7 +1,3 @@
-// Unit tests for the docs page Markdown renderer behind /docs/<category>/<slug>.md
-// and llms-full.txt, using Node's built-in test runner. Run with:
-//   npx tsx --test lib/docs/__tests__/renderPageMarkdown.test.ts
-
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';

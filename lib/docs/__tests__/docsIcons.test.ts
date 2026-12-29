@@ -1,6 +1,4 @@
-// The icons in the docs' code: current lucide-react names, in the live demos, the visible code and the
-// prose. Whether each demo compiles is checked by `npm run check:examples`. Run with:
-//   npx tsx --test lib/docs/__tests__/docsIcons.test.ts
+// `npm run check:examples` checks that each demo compiles; this one checks the icons' names.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

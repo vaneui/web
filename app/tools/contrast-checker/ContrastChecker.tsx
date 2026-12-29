@@ -72,8 +72,7 @@ const LEVELS = [
 ];
 
 function PairCard({ scheme, pair, onChange }: { scheme: Scheme; pair: Pair; onChange: (p: Pair) => void }) {
-  // The colors as the screen shows them and their hex writes them, so the ratio is the one the link reopens.
-  // Translucent colors are blended first: the text over the background, the background over the page.
+  // Translucent colors are blended first, so the ratio is the one the shared link reopens.
   const page = PAGE[scheme];
   const { fg: fgRgb, bg: bgRgb } = shownPair(pair.fg, pair.fgAlpha, pair.bg, pair.bgAlpha, page.rgb);
   const ratio = contrastRatio(fgRgb, bgRgb);

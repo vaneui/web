@@ -3,7 +3,7 @@ import { Button, Col, Divider, Link, Text } from "@vaneui/ui";
 import { Mail } from "lucide-react";
 import { AuthFrame, AuthHead } from "./_auth";
 
-/** Verify your email after sign-up: the address, a button to the mail app, a resend button that waits 30 seconds, and a way to fix a typo */
+/** Verify your email after sign-up, with a resend button that waits 30 seconds. */
 export function VerifyEmail({ email = "ana@fieldnote.app" }: { email?: string }) {
   const [wait, setWait] = useState(30);
 

@@ -8,8 +8,7 @@ import { docsPageGraph, SITE_URL } from "../../../../../lib/seo/structuredData";
 import { minorPageText } from "../../../../../lib/docs/changelog";
 import { findMinorPage, minorParams, packageNameOf, type MinorParams } from "../../../../../lib/docs/changelogPages";
 
-// One page per older minor version of the changelog (/docs/reference/changelog/1-7). The newest
-// minor stays on the changelog page; when a new minor ships, the one before it moves here.
+// The newest minor stays on the changelog page; when a new one ships, the one before it moves here.
 
 interface MinorPageProps {
   params: Promise<MinorParams>;

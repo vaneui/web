@@ -1,24 +1,14 @@
-// The audit's checks of a blueprint drawing where something is not as usual (scripts/audit-site.mjs):
-// on paper (auditPrinted), with a larger text size in the browser (auditLargeText), in a browser that
-// does not know the `scripting` media feature (auditUnknownScripting), when the page's scripts never
-// load (auditLostScripts), while the page comes up (auditArrival), in a browser that rounds the width of
-// every letter (auditLetters), and what a docs page downloads (auditDownloads). A small page served here
-// draws a card the right way and passes them all, on a slow machine too; then it breaks one rule at a time.
-// In forced colors its marks must stay where they are (auditForcedMarks). Needs Chromium
-// (./chromium.mjs): skipped without one, except in CI.
+// The drawing where something is not as usual: paper, large text, no script, rounded letters, forced colors.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { WATCH_ARRIVAL, auditArrival, auditBlueprints, auditDownloads, auditForcedMarks, auditLargeText, auditLetters, auditLostScripts, auditPrinted, auditUnknownScripting, hasDrawing, startBrowser } from '../audit-site.mjs';
 import { launchChromium, skipWithoutChromium, slowed } from './chromium.mjs';
 
-/**
- * A font made for these tests, whose letters, digits and spaces are all 0.55em wide: 7.7px at 14px, and 8px with
- * letters rounded to whole pixels. Browsers round the letters of web fonts only; those of the system are the system's
- */
+/** A web font with every letter 0.55em wide, because browsers round the letters of web fonts only. */
 const EVEN = 'd09GRgABAAAAAAJQAAoAAAAAA7gAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAAA9AAAAEcAAABgY1RgwWNtYXAAAAE8AAAAKAAAACwADACxZ2x5ZgAAAWQAAAAkAAAAJAO+BR5oZWFkAAABiAAAAC4AAAA2YTxDoWhoZWEAAAG4AAAAIAAAACQFSAGSaG10eAAAAdgAAAAPAAAAwgImADJsb2NhAAAB6AAAAA4AAADCA2ADYG1heHAAAAH4AAAAFwAAACAAYgAFbmFtZQAAAhAAAAAlAAAAOABHEIhwb3N0AAACOAAAABcAAAAg/58AM3jaY2BhUmOcwMDKwMDUxRTBwMDgDaEZ4xiMGHUYUAEjMifENTiEwYFBgaGOWeG/BQMDswLDCZgaxi9MexgYGBQYGAGr6wnRAHjaHcdBDQAgDASwLuyJiCnFK0qOhP6KshS2Nmj9fxJMkvvvAVEcBroAAQAyAAAB9AK8AAMAAAEBAQEAMgAAAcIAAAAAArwAAP1EAAB42mNgZGBgYGRg+LdddH08v81XBmbmFwzowIiBgfEL0x4GBgYOBiaQAADo4Qb4AAB42mNgZGBgVvhvwcDApMZgxGDE+IWBkQEVMAIAR4UC33jaY1JjMGIY0gAARDoAWwB42mNgYBAa2hAAiOAGwQAAeNpjYGRgYEhgYGEA0QxQEgkAAArrAGgAeNpjYGBgYTBjYGZgZOFkYGRgYmCAspmQ2CxIbDYw2wcAFSUA4AAAAHjaY2BmAIP/cxiMGBgYGBnQAAAqlAHSAA==';
 
-/** What is written on the card. It is as wide as its text in the first two, and has room for 23 letters of 7.7px in the others */
+/** As wide as its text in the first two; the others have room for 23 letters of 7.7px. */
 const WORDS = {
   text: 'Sent to Lisbon', // 155.8px wide, 13 squares, and 160px with 14 letters of 8px
   chance: 'Sent to the whole team in Lisbon today.', // 348.3px wide, 29 squares, and 360px, 30 squares
@@ -28,10 +18,7 @@ const WORDS = {
   crowded: 'Sent to all of the teams',
 };
 
-/**
- * Runs in the page: puts the card in the middle, larger where there is room, and marks its padding and its text.
- * The squares of the paper are 12px of the card, which is 20 of them wide and 6 high
- */
+/** Runs in the page. The paper's squares are 12px of the card, which is 20 of them wide and 6 high. */
 function draw(broken) {
   const [figure, subject, lines, labels, caption] = ['figure', '[data-blueprint-subject]', '.lines path', '.labels', 'figcaption'].map((s) => document.querySelector(s));
   const [card, text] = ['.vane-card', '.vane-text'].map((s) => subject.querySelector(s));
@@ -86,7 +73,7 @@ const page = (broken) => {
   const breaks = (rule) => broken.includes(rule);
   const wrote = Object.keys(WORDS).find(breaks);
   const middle = 'left: 50%; top: 50%; transform: none; translate: -50% -50%;';
-  // How long it waits for its script: as long as the site does, longer than a reader should, or as long as the script needs
+  // As long as the site waits, longer than a reader should, or as long as the script needs.
   const wait = `${breaks('four') ? 4 : breaks('ten') ? 10 : breaks('slow') ? 3.6 : 0.5}s step-end both${breaks('paused') ? ' paused' : ''}`;
   const css = `
   @font-face { font-family: Even; src: url(data:font/woff;base64,${EVEN}) format('woff'); ${breaks('whole') ? 'size-adjust: 181.8182%;' : ''} }

@@ -31,11 +31,7 @@ function Bars({ values }: { values: number[] }) {
   );
 }
 
-/**
- * The reports page while it loads: `skeleton` on the container turns every component inside into a
- * placeholder of the same size, so nothing moves when the data arrives. Charts are not components, so a
- * `Skeleton` box of the same height stands in for each one. The status line tells screen readers to wait.
- */
+/** `skeleton` keeps each component's size, so nothing moves when data arrives. A `Skeleton` stands for a chart. */
 export function ProjectsLoading({ loading = true }: { loading?: boolean }) {
   return (
     <Section>

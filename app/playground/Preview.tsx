@@ -13,8 +13,7 @@ function ErrorNotice({ message }: { message: string }) {
   );
 }
 
-// Keyed by the compiled snippet in Preview, so a new snippet remounts a fresh
-// boundary — that resets any prior render error automatically.
+// Keyed by the snippet, so a new one starts without the last one's error.
 class RenderBoundary extends React.Component<
   { children: React.ReactNode },
   { error: string | null }

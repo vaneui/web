@@ -25,8 +25,7 @@ function layOutLadder(figure: HTMLElement, subject: HTMLElement): Ladder {
   /** The ruler is as high as the tallest Button */
   const top = Math.max(...sizes.map(({ value }) => value));
 
-  // Left of the Buttons the ruler and its numbers, right of them the end of the base line, under them the
-  // labels, clear of the caption
+  // Left the ruler and its numbers, right the end of the base line, below the labels, clear of the caption.
   const [axis, long, over, down] = narrow ? [10, 6, 34, 6] : [24, 9, 48, 12];
   const under = down + labelSize({ shown: 'xl', value: top, stacked: narrow }, font, familyOf(figure)).height + 6;
   const [left, right] = [edge + over + axis, narrow ? 10 : 2 * edge];

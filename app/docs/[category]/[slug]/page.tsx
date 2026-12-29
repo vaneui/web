@@ -22,8 +22,7 @@ interface DocsPageProps {
   params: Promise<{ category: string, slug: string }>
 }
 
-// Pre-render every docs URL at build time. Without this the route is SSR'd
-// on each request and `fs.readFile` runs every time.
+// Otherwise the page is rendered, and its file read, on every request.
 export function generateStaticParams(): { category: string, slug: string }[] {
   return docsSections.flatMap(section =>
     section.pages.map(page => ({ category: section.slug, slug: page.slug }))
@@ -36,11 +35,7 @@ export async function generateMetadata({params}: DocsPageProps): Promise<Metadat
   const docsPage = docsCategory?.pages.find(page => page.slug === slug);
 
   const pageName = docsPage?.name || slug;
-  // Page name first, site name last, within Google's ~60-char cut. Component
-  // titles name React and Tailwind CSS, the terms people search with; guides
-  // carry their own seoTitle. The category stays in the breadcrumb and
-  // articleSection. Fallback description avoids leaking the raw slug into
-  // search snippets.
+  // The page's name first, within Google's cut of about 60 characters. The fallback keeps a raw slug out of results.
   const title = docsPage?.seoTitle
     ?? (docsPage?.componentKey
       ? `${pageName} Component for React + Tailwind CSS | VaneUI`
@@ -51,20 +46,12 @@ export async function generateMetadata({params}: DocsPageProps): Promise<Metadat
 
   const url = `/docs/${category}/${slug}`;
 
-  // Real content dates so the article card exposes accurate freshness
-  // (article:published_time / article:modified_time): git history, or the
-  // release dates for the changelog. The modified time also covers the files
-  // the page includes. A date that is not known (a shallow clone) is left out,
-  // never replaced by the build time. Only for a known page: any other URL
-  // renders the 404, so its slug never reaches the file system or git.
+  // A date that is not known is left out. Only for a known page, so no other slug reaches the file system or git.
   const dates = docsCategory && docsPage ? docPageDates(docsCategory.slug, docsPage) : {};
   const publishedTime = dates.published?.toISOString();
   const modifiedTime = dates.modified?.toISOString();
 
-  // Per-page Open Graph + Twitter. Without these, Next.js leaves every docs
-  // page inheriting the root layout's homepage card (wrong title + url when a
-  // deep link is shared or surfaced by an AI). The og:image is supplied by the
-  // co-located opengraph-image route, so it is intentionally omitted here.
+  // Without these every docs page takes the homepage's card. opengraph-image.tsx supplies the og:image.
   return {
     title,
     description,
@@ -98,11 +85,7 @@ async function readIfExists(filePath: string): Promise<string | null> {
   }
 }
 
-/**
- * Read a docs page whose markdown is owned by an installed package (CHANGELOG.md).
- * Resolved from cwd, not `createRequire(import.meta.url)`: the bundler rewrites
- * import.meta.url into .next, so require.resolve fails at build time.
- */
+/** From cwd: the bundler rewrites import.meta.url into .next, so require.resolve fails at build time. */
 async function readPackageMd(packageMdPath: string): Promise<string | null> {
   const file = path.join(process.cwd(), 'node_modules', packageMdPath);
   const raw = await readIfExists(file);
@@ -133,10 +116,7 @@ export default async function Page({params}: DocsPageProps) {
   let changelog: ChangelogView | undefined;
   let olderMinorSlugs: string[] = [];
 
-  // Path 1: per-component MD file at app/docs/data/<category>/<slug>.md.
-  // Prefer this over a TSX-array page when both exist. Markdown from
-  // app/docs/data has its includes expanded before anything reads it, so the
-  // table of contents and the live demos cover included files too.
+  // Includes are expanded before anything reads the text, so the table of contents and the demos cover them.
   const componentMdPath = path.join(
     process.cwd(),
     'app/docs/data',
@@ -150,7 +130,6 @@ export default async function Page({params}: DocsPageProps) {
     md = parsed.body;
     frontmatter = parsed.frontmatter as DocPageFrontmatter;
   } else if (docsPage.packageMdPath) {
-    // Path 3: markdown owned by an installed package (e.g. @vaneui/ui/CHANGELOG.md).
     // The changelog shows its newest minor version; each older one has a page of its own.
     const parts = splitChangelog((await readPackageMd(docsPage.packageMdPath)) ?? "");
     const base = `/docs/${docsSection.slug}/${docsPage.slug}`;
@@ -174,8 +153,7 @@ export default async function Page({params}: DocsPageProps) {
     }
   }
 
-  // Plumb frontmatter (and any frontmatter-derived componentKey) into the page
-  // data so DocsPageContent renders the existing prop-table for MD-first pages.
+  // The props table reads its `componentKey` from the page, which may get it from the frontmatter.
   const enrichedPage: DocsPage = {
     ...docsPage,
     frontmatter,

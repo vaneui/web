@@ -1,8 +1,4 @@
-// The shadows of the visual token reference (`reference` fence shadow-scale): a light and a dark
-// panel (stacked in a narrow column), each with one surface per elevation token (raised, overlay,
-// dialog) and what casts it, then the `ui-*` and `layout-*` steps as smaller tiles. Each tile's
-// box-shadow is the live variable in its panel's scheme, and the layers printed under it come from
-// tokens.json.
+// Each tile's box-shadow is the live variable in its panel's scheme; the layers under it are from tokens.json.
 import React from 'react';
 import { Code, Col, Text } from '@vaneui/ui';
 import { SHADOWS, colorText, type Scheme, type ShadowLayer } from '../../../lib/reference/tokens';

@@ -5,8 +5,7 @@ import { Col } from '@vaneui/ui';
 import { BLOCK_THEMES, BLOCKS, blockHref, findBlock, isBlockTheme } from '../../../blocks';
 import { BlockRender } from '../../../BlockRender';
 
-// The block alone, for the iframe on its page: no site header or footer, one theme per URL so the
-// page is static (no search params).
+// For the iframe on the block's page. One theme per URL, so the page is static.
 
 interface PreviewPageProps {
   params: Promise<{ slug: string; theme: string }>;
@@ -30,10 +29,7 @@ export async function generateMetadata({ params }: PreviewPageProps): Promise<Me
   };
 }
 
-/**
- * Runs while the page parses: the theme goes on <html> too, so menus that render in a portal and
- * the native controls follow it, and links do not navigate, so the preview stays on the block.
- */
+/** Runs while the page parses. <html> takes the theme for menus in a portal, and links do not navigate. */
 const previewScript = (theme: string) => `
 document.documentElement.dataset.theme = ${JSON.stringify(theme)};
 document.addEventListener('click', function (event) {
@@ -41,11 +37,7 @@ document.addEventListener('click', function (event) {
   if (link && link.getAttribute('href').charAt(0) !== '#') event.preventDefault();
 }, true);`;
 
-/**
- * A dialog opens with its page and moves focus into itself. In a frame it waits until someone is
- * in the frame, so the block page around the preview keeps its focus and scroll position. The
- * gallery's thumbnail (#thumb) is a picture: nothing in it takes focus or the pointer.
- */
+/** In a frame a dialog waits until someone is in the frame, so the page around it keeps its focus and scroll. */
 const dialogScript = `
 if (window.top !== window) {
   var focusElement = HTMLElement.prototype.focus;
@@ -64,14 +56,12 @@ export default async function BlockPreviewPage({ params }: PreviewPageProps) {
     <>
       <script dangerouslySetInnerHTML={{ __html: previewScript(theme) + (block.kind === 'dialog' ? dialogScript : '') }}/>
       {block.kind === 'dialog' ? (
-        // The page behind the dialog: its button in the middle of a gray screen. The open dialog
-        // sits above it in the top layer, outside this root
+        // The page behind the dialog, which sits above it in the top layer, outside this root.
         <Col noGap secondary itemsCenter justifyCenter data-theme={theme} data-block-root minHDvh>
           <BlockRender slug={block.slug}/>
         </Col>
       ) : block.kind === 'card' ? (
-        // A card on a gray stage, in a slot as wide as the preview's chosen width (--block-slot, set
-        // by the block page), with room around it; the slot shrinks with a narrower screen
+        // A slot as wide as the preview's chosen width (--block-slot), which shrinks with a narrower screen.
         <Col noGap secondary itemsCenter data-theme={theme}>
           <div data-block-root className="w-full p-10 max-mobile:p-4"
                style={{ maxWidth: `calc(var(--block-slot, ${block.cardWidth ?? 400}px) + 5rem)` }}>

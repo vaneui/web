@@ -1,6 +1,3 @@
-// The Button the landing's prop demo opens in the playground. Run with:
-//   npx tsx --test lib/playground/__tests__/propsSnippet.test.ts
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 

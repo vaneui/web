@@ -9,17 +9,13 @@ import { ArrowLeft, BookOpen, House } from 'lucide-react';
 /** Where Go Back leads when the tab has no earlier page */
 export const GO_BACK_FALLBACK = '/docs';
 
-/**
- * Go to the previous page, or to the docs when there is none: a dead link opened in a new tab
- * makes the 404 the tab's first page, and `history.back()` then does nothing.
- */
+/** A dead link opened in a new tab has no page before it, so `history.back()` would do nothing. */
 export function goBack(history: Pick<History, 'length' | 'back'>, navigate: (href: string) => void) {
   if (history.length > 1) history.back();
   else navigate(GO_BACK_FALLBACK);
 }
 
-// Client island for not-found.tsx — only the Go Back button needs the browser history,
-// so the rest of the page stays server-rendered (and exports `metadata`).
+// Only this button needs the browser's history, so the rest of the page stays on the server.
 export function NotFoundActions() {
   const router = useRouter();
   return (

@@ -1,12 +1,10 @@
-// The drawing over a component: dimension lines, hatched strips, the round corner, and the labels.
-// Everything is in pixels of the drawing, so a line stays thin whatever the component is enlarged.
+// In pixels of the drawing, so a line stays thin however large the component is shown.
 import React from 'react';
 import type { Box } from '../../lib/blueprint/geometry';
 import { textWidth, type Mark, type Side } from './marks';
 
 export interface Shape {
-  /** `line` measures, `faint` leads to it, `level` carries a height to the ruler, `edge` outlines a part, `corner` is
-   *  the plain round corner, `round` its circle in dashes, `band` a tinted strip, `zone` a hatched one */
+  /** `level` leads a height to the ruler, `edge` outlines a part, `round` is a corner, `zone` a hatched strip. */
   look: 'line' | 'faint' | 'level' | 'edge' | 'corner' | 'round' | 'band' | 'zone';
   d: string;
   /** Cuts the shape to an outline */
@@ -91,7 +89,7 @@ export const zone = (box: Box, clip?: string, hole?: Box): Shape => ({ look: 'zo
 /** With less than this radius, in px, a circle has no room for dashes, its center and a radius */
 const PLAIN_CIRCLE = 10;
 
-/** The plain round corner of a box: its whole circle, the center, and one radius drawn to the corner. A small one is the circle alone, a plain line */
+/** A small corner is the circle alone, a plain line. */
 export function roundCorner(cx: number, cy: number, r: number, right: boolean, low: boolean, tick: number): Shape[] {
   const reach = r * Math.SQRT1_2;
   const cross = Math.min(tick, r / 3);

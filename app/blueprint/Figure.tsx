@@ -1,7 +1,6 @@
 'use client';
 
-// What every drawing is made of: the paper with the component on it, the lines and labels over it, and
-// a caption. The three drawings (StillDrawing, SizeLadder, ZoomDrawing) differ in what they put in it.
+// The paper, the lines and labels over the component, and the caption, shared by the three drawings.
 import React, { useId } from 'react';
 import { Row, Text, ThemeProvider } from '@vaneui/ui';
 import type { Reading } from './marks';
@@ -55,7 +54,7 @@ export function Figure({ ref, name, className = '', width, text, at, squares, sh
   );
 }
 
-/** The caption as the title block of a drawing: the component and its enlargement, if any. Screen readers get the sizes too */
+/** As the title block of a drawing. Screen readers get the sizes too. */
 export function Caption({ title, scale, sizes }: { title: string; scale?: number; sizes?: Pick<Reading, 'mark' | 'value'>[] }) {
   const times = scale && Math.round(scale * 10) / 10;
   const drawn = times && (times === 1 ? ', drawn at its real size' : `, drawn at ${times} times its size`);

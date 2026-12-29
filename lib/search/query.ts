@@ -1,8 +1,4 @@
-/**
- * Client-side docs search over the build-time index: every query word must match the page name,
- * a heading, the text or the reference blocks; matches in names and headings outrank matches in body
- * text, and body text outranks the reference blocks.
- */
+/** Every query word must match. Names and headings outrank body text, and that outranks the reference blocks. */
 
 import type { SearchEntry, SearchIndex, SearchSection } from './types';
 
@@ -112,20 +108,15 @@ const PAGE = [0, 3, 8, 12];
 const HEADING = [0, 2, 7, 10];
 const TRAIL = [0, 1, 3, 5];
 const TEXT = [0, 0.4, 1.2, 2];
-// The reference blocks list every token by name and value, so a match there counts a little less than
-// the same match in the prose: the section that says what a token does comes before the tables
+// A little less than prose, so the section that says what a token does comes before the tables.
 const REFERENCE = [0, 0.3, 0.9, 1.5];
 
-// Points when an entry holds the query exactly as typed (`--br-scale`, `data-theme="dark"`): its
-// words alone are common (`br` starts `brand`), so the page that documents the name must win
+// For the query exactly as typed: its words alone are common (`br` starts `brand`).
 const EXACT_HEADING = 16;
 const EXACT_TEXT = 12;
 const EXACT_REFERENCE = 9;
 
-/**
- * The query as typed (folded, runs of spaces collapsed) when it holds punctuation that splits it
- * into words, as an identifier does; empty for plain words or a query under four characters
- */
+/** Only for a query with punctuation inside, as an identifier has; empty for plain words or under 4 characters. */
 function exactPhrase(query: string): string {
   const phrase = fold(query.trim()).replace(/\s+/g, ' ');
   return phrase.length >= 4 && /[^a-z0-9\u00C0-\u024F ]/.test(phrase) ? phrase : '';

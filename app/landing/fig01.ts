@@ -1,6 +1,4 @@
-// The lines of Fig. 01, the landing's card as a blueprint: its width, and from each named part a line to the
-// props it has in CARD_CODE. The page lays them over the live card (Hero.tsx), the share image over a drawn
-// one (ogHome.tsx).
+// From each named part a line to its props in CARD_CODE, for the live card (Hero.tsx) and the share image (ogHome.tsx).
 import type { Box } from '../../lib/blueprint/geometry';
 import { dimension, extensions, type Label } from '../blueprint/sheet';
 
@@ -26,7 +24,7 @@ const CARD_SQUARES = 24;
 /** In the middle of a px, as the squares are: a thin line between two px would be blurred over both */
 const sharp = (at: number) => Math.floor(at) + 0.5;
 
-/** The lines over a card with these parts, in the order they are drawn. `tick` is half the length of the ticks on the width */
+/** In the order they are drawn. `tick` is half the length of the ticks on the width. */
 export function linesOf({ card, img, chip, more, adopt }: Parts, tick: number): Line[] {
   const square = card.width / CARD_SQUARES;
   const [end, bottom] = [card.x + card.width, card.y + card.height];

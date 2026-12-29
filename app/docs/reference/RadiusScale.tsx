@@ -1,8 +1,4 @@
-// The corners of the visual token reference (`reference` fence radius-scale): a real Card at each
-// size with `rounded` (a surface's corner) and a real Button at each size with `rounded` (a
-// control's), each with its px from tokens.json; then the default `squircle` beside `rounded`, with
-// where the two look the same; then a Card and a Button at `--br-scale` 0, 0.5, 1 and 2, where a
-// control stops changing above about 0.84. The library's own theme, not the docs page's.
+// Real Cards and Buttons in the library's own theme, by size, by shape and by `--br-scale`.
 import React from 'react';
 import { Button, Card, Code, Col, Row, Text, ThemeProvider } from '@vaneui/ui';
 import { CORNER_SCALES, RADII, SQUIRCLE_SUPPORT } from '../../../lib/reference/tokens';

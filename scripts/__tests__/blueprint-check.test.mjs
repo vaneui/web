@@ -1,8 +1,4 @@
-// The audit's check of the blueprint drawings (auditBlueprints and unscriptedIssues in
-// scripts/audit-site.mjs) in a real Chromium, on a small page with one drawing: the drawing passes,
-// and each way to get it wrong is reported, as itself. The same drawing on paper, with larger text, or
-// without its scripts is in blueprint-modes.test.mjs. Needs Chromium (./chromium.mjs): skipped without
-// one, except in CI.
+// A right drawing passes, and each way to get it wrong is reported as itself. The modes are in blueprint-modes.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { PAGE_SAYS, auditBlueprints, auditForcedColors, readDrawings, unscriptedIssues } from '../audit-site.mjs';
@@ -10,9 +6,7 @@ import { launchChromium, skipWithoutChromium } from './chromium.mjs';
 
 const label = (word, value, at, measures, shows = `${word} <b>${value}</b>`) => `<span data-blueprint-label="${word}" data-value="${value}" ${measures} style="${at}">${shows}</span>`;
 
-// A Button sm as @vaneui/ui draws it (32px tall, 12px padding, a squircle of 8px drawn at 2.4 times
-// that) and 80px wide, enlarged four times at 140, 86 in a drawing of 600 by 300: up to 460, 214. The paper's
-// squares are 4px of the Button, 16px on the screen, and cross at its corner: it is 20 of them wide and 8 high
+// A Button sm (32px tall, 12px padding, squircle) 80px wide, enlarged 4 times, on squares of 4 of its px.
 const HEIGHT = label('Height', 32, 'left: 40px; top: 138px', 'data-measure="height" data-of=".vane-button"');
 const PADDING = label('Padding', 12, 'left: 440px; top: 240px', 'data-measure="padding-right" data-of=".vane-button"');
 const GAP = label('Gap', 6, 'left: 240px; top: 40px', 'data-measure="gap" data-of=".vane-button svg" data-to=".vane-text-run"');
@@ -23,7 +17,7 @@ const ICON = label('Icon', 16, 'left: 200px; top: 240px', 'data-measure="width" 
 const CAPTION = '<figcaption class="sr-only">Button sm, drawn at 4 times its size. Height 32px, Padding 12px, Gap 6px, Corner 8px, Line height 20px, Text 14px.</figcaption>';
 
 const COMPONENT = '<div data-blueprint-subject inert style="transform: translate(140px, 86px) scale(4)"><button type="button" class="vane-button" data-size="sm"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 12h18"/></svg><span class="vane-text-run">Save</span></button></div>';
-// The plain round corner, 32px in radius at this enlargement: a dashed circle, in it a cross and one radius, and from there a line to its label
+// Its radius is 32px at this enlargement: a dashed circle, a cross, one radius and a line to its label.
 const CIRCLE = '<circle cx="172" cy="118" r="32" stroke-dasharray="5 4"/>';
 const IN_CIRCLE = '<path d="M167 118h10M172 113v10M172 118L149.4 95.4"/>';
 // These lie on the Button, in the gray of the words
@@ -85,7 +79,7 @@ function change(swaps, options) {
   }, FIGURE), options);
 }
 const moved = (html, left, top) => html.replace(/left: \d+px; top: \d+px/, `left: ${left}px; top: ${top}px`);
-/** A caption for the eye in the lower right corner, from 280 down, and over it a label 22px tall that ends at `bottom` */
+/** A caption in the lower right corner, and over it a label 22px tall that ends at `bottom`. */
 const CORNER_CAPTION = ['class="sr-only"', 'style="position: absolute; right: 0; bottom: 0; width: 290px; height: 20px; overflow: hidden"'];
 const textDownTo = (bottom) => [TEXT, moved(TEXT, 320, bottom - 22)];
 
@@ -114,10 +108,10 @@ const cornered = (lines, corner = 2) => [
 ];
 const SMALL_LEADER = '<path d="M142.3 88.3L138 62"/>';
 const small = (inside, dashes = '') => cornered(`<circle cx="148" cy="94" r="8"${dashes}/>${inside}`);
-/** A label with its word in another color; an outline around the Button, a little softer than its plain round corner, as a squircle is */
+/** A word in another color, and an outline a little softer than the plain round corner, as a squircle is. */
 const painted = (html, color) => html.replace('style="', `style="color: ${color}; `);
 const outlined = (color) => ['<path d="M130 86V214', `<rect x="140" y="86" width="320" height="128" rx="38" stroke="${color}" stroke-width="2"/><path d="M130 86V214`];
-/** The Button with another surface under the lines of its corner: this one is as light and dark as a photo of dry grass */
+/** The Button with another surface under the lines of its corner, as light and dark as a photo of dry grass. */
 const on = (background) => ['data-size="sm"', `data-size="sm" style="background: ${background}"`];
 const GRASS = 'repeating-linear-gradient(40deg, #8d7a55 0 2px, #a8925f 2px 4px, #6f5f40 4px 5px)';
 /** The lines of the corner once more under them, wider and in the color of the paper; here with other changes in it */
@@ -129,15 +123,14 @@ const PHOTO = [
   ['data-size="sm"', 'data-size="sm" style="position: relative; isolation: isolate"'],
   [CORNER, CORNER.replace('.vane-button', '.vane-img')],
 ];
-/** A surface with a stroke of a letter or an icon that the circle crosses, 4px wide on the screen; one with a border. Both are as gray as the lines */
+/** A stroke of a letter that the circle crosses, and a border, both as gray as the lines. */
 const LETTER = 'linear-gradient(90deg, #0000 10px, #696969 10px 11px, #0000 11px), #fff';
 const BORDER = '#fff; box-shadow: inset 0 0 0 1px #7a7a7a';
 const COVERS = /the circle of the label "Corner" covers \d+px of the component or the drawing beside its lines$/;
 /** An entry of WRONG from a list of changes */
 const wrong = (expected, [first, ...also]) => [...first, expected, ...also];
 
-// Each way to get a drawing wrong: what changes in it, the one thing the audit says, and what else has
-// to change with it (the caption of a wrong number agrees with the label)
+// What changes in the drawing, the one thing the audit says, and what else has to change with it.
 const WRONG = {
   'a number that is not the size': [HEIGHT, HEIGHT.replaceAll('32', '33'), /the label "Height" says 33, the component measures 32$/, ['Height 32px', 'Height 33px']],
   'the radius a squircle is drawn at': [CORNER, CORNER.replaceAll('8<', '19.2<').replace('data-value="8"', 'data-value="19.2"'), /the label "Corner" says 19\.2, the component measures 8$/, ['Corner 8px', 'Corner 19.2px']],
@@ -244,7 +237,7 @@ test('a corner circle may lie on hatching that runs around the whole part, or cl
 
 test('a marked corner is seen on the component and leaves it as it is', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
-  // In either gray of the drawing it crosses a letter or an icon, runs along the border, and shares a quarter of its circle with the outline
+  // The circle crosses a letter, runs along the border, or shares a quarter of itself with the outline.
   for (const gray of ['#595959', '#7a7a7a']) for (const also of [on(LETTER), on(BORDER), outlined('#7a7a7a')]) {
     assert.deepEqual(await audit(change([['<g stroke="#595959"', `<g stroke="${gray}"`], also])), [], `${gray} ${also[1]}`);
   }
@@ -305,11 +298,7 @@ test('a drawing at the size of the component says so, and never "1 times"', asyn
   assert.deepEqual(await small('Button sm 1×, drawn at its real size. Height 32px.'), ['blueprint button: its caption says "1×" for no enlargement']);
 });
 
-/**
- * One component of a page that gives its sizes, drawn at 4 times its size with its labels Text and Height
- * (one at null is left out), and after the drawing a paragraph in `size`px text that `says` them. The
- * component is `width`px wide, a whole number of the paper's 4px squares, so its right edge lies on a line of them
- */
+/** A component at 4 times its size, and after it a paragraph that `says` its sizes. A label at null is left out. */
 function drawnOnPage({ name, title, html, family, says, Text = 12, Height = 20, size = 16, width = 28 }) {
   const text = Text ?? 12;
   const height = Height ?? 20;
@@ -330,10 +319,7 @@ const CODE_SAYS = "At the default md size it renders at ~87.5% of the surroundin
 const kbdPage = (sizes = {}) => drawnOnPage({ name: 'kbd', title: 'Kbd', html: '<kbd class="vane-kbd" data-size="md">Ctrl</kbd>', family: 'sans-serif', says: KBD_SAYS, ...sizes });
 // Wide enough for "npm" in 21px monospace too
 const codePage = (sizes = {}) => drawnOnPage({ name: 'code', title: 'Code', html: '<code class="vane-code" data-size="md">npm</code>', family: 'monospace', says: CODE_SAYS, Text: 14, width: 40, ...sizes });
-/**
- * Every size PAGE_SAYS holds a page to, as `<page> <word>`: the drawing of that page, the size its page
- * gives (87.5% of the paragraph's 16px for Code) and another one
- */
+/** Every size of PAGE_SAYS as `<page> <word>`: the size its page gives, and another one. */
 const CLAIMED = {
   'kbd Text': { page: kbdPage, gives: 12, wrong: 14 },
   'code Text': { page: codePage, gives: 14, wrong: 12 },
@@ -381,7 +367,7 @@ test('lines that come late, and a label still fading in, are waited for', async 
 /* ---------- the size ladder ---------- */
 
 const STEPS = { xs: 24, sm: 32, md: 36, lg: 40, xl: 48 };
-/** Five Buttons on one base line, `up` times their size, each with its outline (moved by `aside`), and at the side a ruler from 0 to 48, where the squares cross */
+/** Five Buttons on one base line, `up` times their size, and a ruler from 0 to 48 at the side. */
 function ladder({ steps = STEPS, align = 'flex-end', ruler = [0, 24, 48], shift = 0, up = 5, aside = 0, square = 20, at = [50, 20 + 48 * up] } = {}) {
   const names = Object.keys(steps);
   const tick = (n) => `<span data-blueprint-tick data-value="${n}" style="left: 10px; top: ${20 + (48 - n) * up + (n ? shift : 0)}px; transform: translateY(-50%)">${n}</span>`;
@@ -425,7 +411,7 @@ test('the base line of the size ladder and its ruler lie on lines of the squares
 
 /* ---------- the squares of the paper ---------- */
 
-/** The drawing with other squares, or with a Button of another size, its content so far `inward`, whose lines stay true */
+/** Other squares, or a Button of another size, its content so far `inward` that its lines stay true. */
 const squared = (style, swaps = [], css = '') => change([['<figure', `<figure style="${style}"`], ...swaps], { css });
 const wide = (width, side = 'right', inward = 0) => [
   ['x1="252" y1="74" x2="276"', `x1="${252 + 4 * inward}" y1="74" x2="${276 + 4 * inward}"`],

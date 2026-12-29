@@ -1,7 +1,4 @@
-// The control heights of the visual token reference (`reference` fence control-heights): a real
-// Button, Input and Select at each size side by side on one line, each as tall as `controlHeight`
-// gives, with the height and the text size beside them and the default size marked. The library's
-// own theme, not the docs page's.
+// Real controls side by side, in the library's own theme, not the docs page's.
 import React from 'react';
 import { Badge, Button, Col, Input, Row, Select, Text, ThemeProvider } from '@vaneui/ui';
 import { CONTROL_HEIGHTS, CONTROL_HEIGHTS_DESCRIPTION, DEFAULT_CONTROL_SIZE } from '../../../lib/reference/tokens';

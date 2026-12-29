@@ -1,23 +1,4 @@
-// The browser tests in this folder skip on a machine without Chromium, but never in CI: there a
-// skip means they did not run, and the keyboard walk's tests skipped in every CI run while the
-// workflows installed Chromium after `npm test`. Each browser test file (a *.test.mjs here that
-// loads Playwright or chromium.mjs, by any path) runs here in a child process with a Chromium path
-// that does not exist, once as CI (GitHub Actions sets CI=true) and once as a local run.
-//
-// One rule keeps every browser test among those, and follows no import: under scripts/__tests__
-// and lib, subfolders included, chromium.mjs (by any path) is loaded only by a *.test.mjs file of
-// this folder, and Playwright only by ./chromium.mjs, whose skip fails in CI, and by such a test
-// that loads chromium.mjs itself. Any other source file there that loads either (a helper in any
-// folder, any lib file or lib test) fails here by name: a test that starts the browser through a
-// helper would not be checked. What a file loads is read from its syntax tree, so no spelling
-// hides it (a static or multi-line import in either quotes, `import()`, `require()`). Modules
-// outside those folders are the code under test and are not read: their exports take a browser
-// and start none (audit-site.mjs loads Playwright when imported, so audit-console.test.mjs does
-// too, but it never starts a browser).
-//
-// A second rule holds for every script and every test: a browser is started with the kind of letters
-// it draws (browserWith in ../interaction-audit.mjs). Without it the machine decides how wide a text
-// is, and a check of a size passes on one machine and fails on another.
+// A browser test that skips in CI never ran. A test must load chromium.mjs itself, or this one cannot see it.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -49,10 +30,7 @@ function parse(source, fileName) {
 }
 
 /**
- * The modules a source file loads, read from its syntax tree, so a comment, a string, a template
- * holding sample source or a JSDoc type names none: static imports and re-exports (not `import
- * type`), `import()`, and `require()`, also under another name from `createRequire` or called on
- * its result. A specifier that is not a literal is listed as null.
+ * From the syntax tree, so a comment or a string names none. A specifier that is no literal is listed as null.
  * @param {string} source
  * @param {string} fileName
  * @returns {(string | null)[]}
@@ -91,11 +69,7 @@ function loadedModules(source, fileName) {
 }
 
 /**
- * Whether a source file loads a module whose name matches `pattern` itself. A module loaded by a
- * name computed at run time counts when the file holds a matching string or a part of a template
- * that matches (`import(new URL('./chromium.mjs', import.meta.url).href)`,
- * ``import(`${import.meta.dirname}/chromium.mjs`)``): that over-detects a file that does both for
- * unrelated reasons, which then has to keep to the rule.
+ * A name computed at run time counts when the file holds a string that matches, which can over-detect.
  * @param {string} source
  * @param {string} fileName
  * @param {RegExp} pattern PLAYWRIGHT or HELPER
@@ -129,10 +103,7 @@ const sourcesIn = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(
 });
 
 /**
- * The source files under scripts/__tests__ and lib (subfolders included, node_modules aside) that
- * load Playwright or chromium.mjs themselves, each with whether it may. Only a
- * scripts/__tests__/*.test.mjs file may load chromium.mjs, and only scripts/__tests__/chromium.mjs
- * and such a test that loads it may load Playwright. No import is followed.
+ * Under scripts/__tests__ and lib, each with whether it may. Only a test here that loads chromium.mjs may.
  * @param {string} root the repository, or a tree laid out like it
  * @returns {{ file: string, allowed: boolean }[]} paths relative to root, sorted
  */
@@ -148,8 +119,7 @@ function browserLoaders(root) {
 }
 
 /**
- * The test files of a folder (not of its subfolders, which `npm test` does not run) that drive a
- * browser: they load Playwright or chromium.mjs, by any path
+ * Not of its subfolders, which `npm test` does not run.
  * @param {string} dir
  */
 function browserTests(dir) {
@@ -163,11 +133,7 @@ function browserTests(dir) {
 const STARTS = new Set(['launch', 'launchPersistentContext', 'launchServer', 'connectOverCDP']);
 
 /**
- * Where a source file starts a browser, read from its syntax tree: each mention of one of STARTS as a
- * property (`chromium.launch(...)`, `chromium['launch']`, `const { launch } = chromium`), and whether it
- * asks for the kind of letters. It does when it is called with `browserWith(...)` as an argument, or with an
- * object that spreads it and sets no `args` of its own, which would replace those of browserWith. A kind that
- * is given on (`browserWith(letters)`) counts, since browserWith throws on any other than the two.
+ * Each start must ask for its kind of letters: `browserWith(...)`, or a spread of it with no `args` beside it.
  * @param {string} source
  * @param {string} fileName
  * @returns {{ line: number, asks: boolean }[]}
@@ -283,8 +249,7 @@ test('a test that only names Playwright in a comment, a string or a type does no
 test('the rule names every file that loads Playwright or chromium.mjs outside a browser test of this folder, whatever imports it, and checks every test here that loads either', (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'browser-tests-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  // each file: what the rule says of it, and its source. 'allowed' or 'named': it loads Playwright or
-  // chromium.mjs, and may or may not; 'checked': a test of the folder the child-process checks run on
+  // What the rule says of each file ('allowed', 'named' or 'checked'), and its source.
   const files = {
     // allowed: the helper, and the tests of the folder that load it by any path
     'scripts/__tests__/chromium.mjs': ['allowed', `import { chromium } from 'playwright';\nexport const launchChromium = () => chromium.launch();`],
@@ -307,7 +272,7 @@ test('the rule names every file that loads Playwright or chromium.mjs outside a 
     'lib/blocks/__tests__/page.jsx': ['named', `export const Page = () => <div />;\nexport const open = async () => (await import('playwright')).chromium.launch();`],
     'lib/docs/__tests__/direct.test.ts': ['named', `import { chromium, type Browser } from 'playwright';`],
     'lib/docs/launch.cjs': ['named', `module.exports = () => require('playwright').chromium.launch();`],
-    // named for chromium.mjs alone, by any path: helpers here and in a subfolder that start the browser for a test that is not checked, a lib test
+    // Named for chromium.mjs alone: a helper that starts the browser for a test that is then not checked.
     'scripts/__tests__/page.test.mjs': ['', `import { open } from './page-helper.mjs';`],
     'scripts/__tests__/page-helper.mjs': ['named', `import { launchChromium, skipWithoutChromium } from './chromium.mjs';\nexport const open = launchChromium;`],
     'scripts/__tests__/helpers/browser.mjs': ['named', `export const open = async () => (await import('../chromium.mjs?fresh')).launchChromium();`],

@@ -1,48 +1,8 @@
-// Wrapper emitter for the docs build pipeline.
-//
-// Given a fence body plus a precomputed list of free identifiers and the
-// loaded symbol tables, produces the contents of a per-fence TSX wrapper
-// file. The wrapper is a complete, self-contained client component module:
-//
-//   // @vane-source: <md>:<line>
-//   'use client';
-//   import * as React from 'react';
-//   import { ... } from 'react';            // omitted if empty
-//   import { ... } from 'lucide-react';     // omitted if empty
-//   import { ... } from '@vaneui/ui';       // omitted if empty
-//   import { ... } from '@vaneui/charts';   // omitted if empty
-//   import { ... } from '../../demoHeadings'; // omitted if empty
-//   export default function Demo() {
-//     // setup (verbatim, if provided)
-//     return (
-//       <BODY>
-//     );
-//   }
-//
-// Body-shape detection: parse the fence body as TSX. If the source file has
-// exactly one top-level statement and that statement is an ExpressionStatement
-// whose expression is a JSX element / fragment / self-closing element (or a
-// ParenthesizedExpression around any of those), the body is treated as a
-// single JSX expression and wrapped in `return (<BODY>);`. Otherwise the body
-// is dropped into the function body verbatim and the author is responsible
-// for writing their own `return`.
-//
-// Identifier resolution buckets identifiers by package using the symbol
-// tables. Identifiers not found in any table are silently dropped — tsc on
-// the generated wrapper will catch the resulting "Cannot find name" error
-// and the failure points clearly at the offending fence.
-//
-// The VaneUI headings (PageTitle, SectionTitle, Title) come from the site's
-// heading specimens instead (DEMO_HEADINGS): same classes, but a <div> unless
-// the demo passes its own `as`, so a live demo adds no headings to the docs
-// page outline. The fence, and so the code shown to readers, is unchanged.
+// Writes the module of one demo. An unknown name is left out of the imports, so tsc reports it at the fence.
 
 import ts from 'typescript';
 
-/**
- * @vaneui/ui exports that wrappers import from app/docs/demoHeadings.tsx. The
- * module path is relative to the wrappers' directory, app/docs/.generated/examples/.
- */
+/** The headings of `@vaneui/ui` that wrappers import from app/docs/demoHeadings.tsx instead. */
 export const DEMO_HEADINGS = {
   module: '../../demoHeadings',
   names: new Set(['PageTitle', 'SectionTitle', 'Title']),
@@ -67,12 +27,7 @@ function isJsxLike(expr) {
 }
 
 /**
- * Determine whether the fence body is a single JSX expression that should be
- * wrapped in `return (...)`. Returns `true` if and only if the parsed source
- * file contains exactly one statement, that statement is an
- * ExpressionStatement, and its expression is JSX-like (element, fragment,
- * self-closing element, or parenthesized form thereof).
- *
+ * Whether the body is one JSX expression, which the wrapper then puts in `return (...)`.
  * @param {string} body
  * @returns {boolean}
  */
@@ -93,19 +48,7 @@ function isSingleJsxExpression(body) {
 }
 
 /**
- * Bucket free identifiers into their owning packages using the symbol tables.
- * Resolution priority: react -> @vaneui/ui -> @vaneui/charts -> lucide-react. A @vaneui/ui
- * heading listed in DEMO_HEADINGS goes to the `demoHeadings` bucket. VaneUI wins over
- * lucide-react for the names both have (Code, Link, List, Menu and others) because
- * those are first-class VaneUI components used throughout the docs; the icon
- * has its suffixed name for that (CodeIcon, LinkIcon, ListIcon, MenuIcon). The
- * charts win over lucide-react the same way (BarChart, Gauge: BarChartIcon, GaugeIcon),
- * and a name @vaneui/ui exports too stays VaneUI's. Tables without `@vaneui/charts`
- * resolve as if it were empty.
- * Identifiers not found in any table are silently dropped. The literal name
- * `React` is also dropped from the `react` bucket because we always emit
- * `import * as React from 'react'` unconditionally.
- *
+ * A name that several packages have goes to react, then VaneUI, the charts and lucide-react.
  * @param {string[]} identifiers
  * @param {SymbolTables} symbolTables
  */
@@ -131,8 +74,7 @@ function bucketIdentifiers(identifiers, symbolTables) {
       buckets['lucide-react'].push(id);
       continue;
     }
-    // Drop silently — tsc will fail on the wrapper if the identifier was
-    // actually needed, which is the desired behaviour.
+    // A name left out here fails tsc on the wrapper, at the fence that needs it.
   }
 
   for (const key of Object.keys(buckets)) {
@@ -143,10 +85,6 @@ function bucketIdentifiers(identifiers, symbolTables) {
 }
 
 /**
- * Strip a leading run of blank lines and remove a uniform leading indent
- * shared by every non-blank line. Keeps the body readable when injected into
- * the function body of the wrapper.
- *
  * @param {string} src
  * @returns {string}
  */

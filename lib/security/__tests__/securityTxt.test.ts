@@ -1,7 +1,4 @@
-// /.well-known/security.txt: the fields RFC 9116 requires, the contact address from
-// app/constants.ts and an expiry less than a year after the build.
-// Run with:
-//   npx tsx --test lib/security/__tests__/securityTxt.test.ts
+// The fields RFC 9116 requires, and an expiry less than a year after the build.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

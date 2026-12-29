@@ -1,11 +1,6 @@
 'use client';
 
-// Heading specimens for live demos and the playground preview. They render the
-// VaneUI component with the same classes, but as a <div> by default, so a demo
-// of `<PageTitle>` does not add an h1 to the docs page outline. An explicit
-// `as` from the demo (or `tag`, its old name) still wins, and `href` still
-// renders an <a>. The examples build imports these in place of the @vaneui/ui
-// ones (scripts/lib/emit-wrapper.mjs); the code shown to readers is unchanged.
+// A <div> by default, so a demo of `<PageTitle>` adds no h1 to the page. The code shown to readers is unchanged.
 
 import { forwardRef, type ComponentPropsWithoutRef, type ElementType } from 'react';
 import {

@@ -1,6 +1,4 @@
-// Markdown to JSX and to plain HTML, for the Markdown editor's export tabs. Both read Markdoc's
-// syntax tree, so the JSX names the same VaneUI components, with the same props, that `<Md>`
-// renders the document with.
+// Both read Markdoc's syntax tree, so the JSX names the components and props that `<Md>` renders.
 import Markdoc, { type Node } from '@markdoc/markdoc';
 import { expandShorthand } from '@vaneui/md';
 import { DeprecatedKeys } from '@vaneui/ui';
@@ -46,8 +44,7 @@ function jsxText(text: string): string {
 function attr(name: string, value: unknown): string | null {
   if (DROPPED_PROP.test(name) || value == null) return null;
   if (value === true) return name;
-  // A JSX attribute string has no backslash escapes and decodes `&` entities, so a value that needs
-  // either is written as a string expression
+  // A JSX attribute string has no backslash escapes and decodes `&`, so such a value becomes an expression.
   if (typeof value === 'string') return /["\\&\u0000-\u001f]/.test(value) ? `${name}={${JSON.stringify(value)}}` : `${name}="${value}"`;
   if (typeof value === 'number' || typeof value === 'boolean') return `${name}={${value}}`;
   return null;
@@ -94,11 +91,7 @@ function condition(tag: Node, w: Writer): unknown {
 
 const truthy = (v: unknown) => v !== false && v !== undefined && v !== null;
 
-/**
- * The nodes a Markdoc tag puts in the document, as the preview renders it: the branch an
- * `{% if %}` picks, and the content of any other tag. Null for `include` and `partial`, which
- * the preview cannot fill in either.
- */
+/** The branch an `{% if %}` picks, or a tag's content. Null for `include` and `partial`, which stay empty here. */
 function tagContent(n: Node, w: Writer): Node[] | null {
   if (n.tag === 'include' || n.tag === 'partial') return null;
   if (n.tag === 'else') return [];
@@ -325,10 +318,7 @@ export function markdownToHtml(source: string, options: { parseYaml?: YamlParser
     .trim()}\n`;
 }
 
-/**
- * A standalone HTML page for the document, titled with the text of its first heading as rendered
- * (variables filled in), else the frontmatter `title`, else "Document"
- */
+/** Titled with the first heading as rendered, else the frontmatter `title`, else "Document". */
 export function markdownToHtmlDocument(source: string, options: { parseYaml?: YamlParser } = {}): string {
   const body = markdownToHtml(source, options);
   const heading = /<h1(?: [^>]*)?>([^]*?)<\/h1>/.exec(body)?.[1].replace(/<[^>]*>/g, '').trim();

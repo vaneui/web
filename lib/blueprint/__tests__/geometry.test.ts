@@ -1,9 +1,4 @@
-// The geometry of the blueprint drawings (lib/blueprint/geometry.ts): the plain radius a drawn corner
-// stands for, the outline of a box with its real corner curve, the squares of the paper, and the
-// camera's way between two stops. Pure numbers, no DOM; what the drawings show in a page is checked by
-// scripts/audit-site.mjs.
-// Run with:
-//   npx tsx --test lib/blueprint/__tests__/geometry.test.ts
+// Pure numbers, no DOM: scripts/audit-site.mjs checks what the drawings show in a page.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,8 +6,7 @@ import { boxOutline, cameraBetween, plainRadius, squareFor, type Box, type Camer
 
 type Point = [number, number];
 
-// The corners @vaneui/ui draws, as Chromium computes them: border-top-left-radius in px,
-// corner-top-left-shape, and --squircle-scale (set on every component, whatever its shape)
+// As Chromium computes them: the radius in px, the corner's shape, and --squircle-scale.
 const squircle = (plain: number): Corner => ({ radius: plain * 2.4, shape: 'superellipse(2)', squircleScale: 2.4 });
 const round = (radius: number): Corner => ({ radius, shape: 'superellipse(1)', squircleScale: 2.4 });
 const PILL: Corner = round(3.35544e7); // border-radius: calc(infinity * 1px)
@@ -155,9 +149,7 @@ test('a box of zero size, or a scale of zero, draws no NaN and no Infinity', () 
 
 /* ---------- the squares of the paper ---------- */
 
-// squareFor(height, scale): the squares for a component this high that has room for this enlargement.
-// `size` is one square in px of the component, `drawn` the same on the screen, a whole number, and
-// `scale` the enlargement that gives it, a little less than the one asked for
+// `size` is one square in px of the component, `drawn` the same on the screen, always a whole number.
 
 test('a square is the smallest multiple of 4px of the component that is large enough and divides its height', () => {
   for (const [what, height, scale, size, drawn] of [

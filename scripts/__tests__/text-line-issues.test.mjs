@@ -1,5 +1,4 @@
-// What the layout audit says about two texts on one line whose baselines are apart (lineIssues in
-// scripts/audit-site.mjs). How it finds them in a page is in text-line-check.test.mjs.
+// What a finding says. How the audit finds one in a page is in text-line-check.test.mjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { lineIssues } from '../audit-site.mjs';

@@ -316,6 +316,10 @@ npm run screenshot:clean
 
 Screenshots are saved to `screenshots/` (gitignored). Clean up manually with `npm run screenshot:clean` when done reviewing.
 
+## Comments are one line
+
+A comment has at most 120 characters and says only why, when the code cannot. Make the code clear first: a better name, a small function. No history, no measurements, no retelling of the code; those go in the commit message. A JSDoc has one line for its text and one per tag. `npm run check:comments` (part of `npm test`) fails on a longer one.
+
 ## Third-party UI frameworks
 
 Do not name third-party UI frameworks or component libraries anywhere in this repository, and do not link to them: not in source, comments, docs, FAQs or agent files. Describe the technical behavior generically instead.

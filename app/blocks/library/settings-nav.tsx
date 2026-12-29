@@ -17,10 +17,7 @@ const sections = [
 ];
 const all = sections.flatMap((s) => s.items);
 
-/**
- * The settings sections in two forms: a sticky list grouped by account and workspace, and below
- * 1024px a row of tabs that scrolls sideways. Both sit in the parent's row, so it can stack them.
- */
+/** A sticky list, and below 1024px a row of tabs. Both sit in the parent's row, so it can stack them. */
 export function SettingsNav({ current = "/settings/profile" }: { current?: string }) {
   return (
     <>

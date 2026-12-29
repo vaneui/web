@@ -16,8 +16,7 @@ export const featured: Post = {
 export function FeaturedPost({ post = featured, ...props }: { post?: Post } & CardProps) {
   return (
     <Card as="article" noPadding noGap overflowHidden {...props}>
-      {/* Cover and text sit side by side while each gets 20rem, and stack in a narrower card,
-          where each takes the card's width even when that is less than 20rem */}
+      {/* Side by side while cover and text each get 20rem; in a narrower card they stack at its full width. */}
       <Row noGap itemsStretch flexWrap>
         <Col flex1 className="min-w-[min(20rem,100%)]">
           {/* hFull: beside the text the cover fills the row's height; stacked, it keeps 16:9 */}

@@ -1,6 +1,3 @@
-// Unit tests for reading a docs page's FAQ section. Run with:
-//   npx tsx --test lib/seo/__tests__/faq.test.ts
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';

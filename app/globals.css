@@ -9,10 +9,7 @@
 
 @source "../node_modules/@vaneui/ui";
 
-/* `dark:` utilities follow the site's theme (data-theme on <html>, set by the header toggle, or on
-   an island inside the page) instead of the operating system's scheme, so they agree with the
-   VaneUI tokens around them. A light island inside a dark scope stays light, and on paper they
-   leave a dark page light, as the tokens do. */
+/* `dark:` follows data-theme, not the system, so it agrees with the tokens. On paper everything is light. */
 @custom-variant dark {
   @media screen {
     &:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme="light"], [data-theme="dark"] [data-theme="light"] *)) {
@@ -44,11 +41,7 @@
     scrollbar-gutter: auto;
 }
 
-/* Native range inputs on the free tools: a track painted with what the slider changes, and a
-   round thumb in the page's own colors. VaneUI ships no slider, so these stay plain inputs. They
-   live here, not in a stylesheet of the tools route: every page links to /tools, and the
-   prefetch of that route preloaded its own stylesheet, which the page never used, so the browser
-   logged a warning on nearly every page. */
+/* Here, not in a stylesheet of the tools route: the prefetch of that route preloaded it on nearly every page. */
 .tool-range {
   appearance: none;
   width: 100%;

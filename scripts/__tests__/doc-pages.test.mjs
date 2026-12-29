@@ -248,9 +248,7 @@ test('locateFences matches a tab-indented fence in a partial included under an i
 });
 
 test('locateFences falls back to the include tag in the page when no file holds the fence', () => {
-  // The partial leaves its fence open. The include closes it, so the page's own
-  // backticks then open a stray empty block, and the partial's text has no
-  // closed fence to match.
+  // The partial's fence stays open. The include closes it, so the page's own backticks open a stray empty block.
   write('_partials/open.md', ['```tsx demo', '<Button>Open</Button>']);
   const page = write('dups/fallback.md', [
     '{% include "../_partials/install-note.md" %}',

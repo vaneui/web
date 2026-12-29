@@ -9,12 +9,7 @@ function sameColor(a: Oklch, b: Oklch): boolean {
   return Math.abs(a.l - b.l) < eps && Math.abs(a.c - b.c) < eps && (a.c < 1e-4 || Math.abs(a.h - b.h) < eps);
 }
 
-/**
- * `c=7c3aed` when the color is a hex color (a preset, or hex, rgb() or hsl() input that lands on
- * one), otherwise `oklch=70,0.3,150`: lightness in percent, chroma and hue, with enough digits that
- * the scale built from it comes back the same (a typed value stays as short as it was typed).
- * Chroma is kept as it is, even outside sRGB.
- */
+/** `c=7c3aed` for a hex color, else `oklch=70,0.3,150`, with enough digits to build the same scale again. */
 export function colorParams(c: Oklch): URLSearchParams {
   const hex = toHex(oklchToRgb(c));
   const asHex = parseColor(hex)?.oklch;

@@ -1,16 +1,4 @@
-/**
- * Schema.org structured data for vaneui.com, built as one JSON-LD `@graph` per page.
- *
- * Every page starts with the site nodes (Organization and WebSite). The home page adds the
- * library (SoftwareSourceCode) and a Product with its free offer, the playground repeats the
- * Product, the docs hub lists its pages, and each docs page is an Article with its
- * breadcrumb, plus an FAQPage when the page has an FAQ section. Nodes point at each other by
- * `@id`, so each entity is described once per page.
- *
- * Docs pages use Article, not its TechArticle subtype: AI readiness audits match the Article
- * type exactly and report TechArticle pages as missing it, and search engines treat the two
- * the same.
- */
+/** Docs pages are Article, not TechArticle: AI audits match Article exactly, and search engines treat them alike. */
 
 import { PRODUCT } from '../../app/constants';
 
@@ -191,11 +179,7 @@ function faqPageNode(url: string, faq: { question: string; answer: string }[]): 
   };
 }
 
-/**
- * Docs page: the breadcrumb (VaneUI > Documentation > Page; /docs/<category> has no page of
- * its own, so the category is the Article's articleSection instead), the Article, and an
- * FAQPage when the page has questions.
- */
+/** /docs/<category> has no page of its own, so the category is the Article's articleSection, not a breadcrumb. */
 export function docsPageGraph(args: {
   category: string;
   slug: string;
@@ -252,10 +236,7 @@ export function serializeJsonLd(data: JsonLdGraph): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
-/**
- * A free tool: a WebApplication that runs in the browser at no cost, with its breadcrumb
- * (VaneUI > Free tools > Tool).
- */
+/** With its breadcrumb: VaneUI > Free tools > Tool. */
 export function toolGraph(args: { path: string; name: string; description: string; category: string }): JsonLdGraph {
   const url = `${SITE_URL}${args.path}`;
   return graph(

@@ -1,15 +1,4 @@
-// The interaction pass runs inside an audit script that node runs as the entry point:
-// `node scripts/audit-site.mjs` (npm run audit, CI, the hourly update) or `node
-// scripts/interaction-audit.mjs` on its own. The all-tokens check imports audit-site.mjs for the
-// token helpers, and an import of a module waits until the module's top level has run. A script
-// that awaits its whole run at its top level (`await main()`) is still running its top level while
-// the check runs, so the import waited for the audit, which waited for the check: the all-tokens
-// check timed out at 120s in every audit run, and passed when a test called it.
-//
-// Each script runs here as the entry point with ./auditEntryStub.mjs in place of Playwright: where
-// the script starts the browser, the stub runs the all-tokens check (through runCheck, with a 5s
-// limit) on a stub page that holds the list and no search field. The check must get past its
-// import and report that page. No browser starts.
+// A check must not import its own entry script: the import waits for that script, which waits for the check.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';

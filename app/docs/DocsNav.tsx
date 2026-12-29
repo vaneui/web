@@ -13,11 +13,7 @@ const SectionLink = React.forwardRef<HTMLAnchorElement, React.ComponentPropsWith
   },
 );
 
-/**
- * Scrolls the box the list scrolls in (the sticky sidebar, the phone menu's body), never the page,
- * until the current page's link is in view: a page low in the list would otherwise open with the
- * sidebar at its top and the reader's place out of sight.
- */
+/** Scrolls the sidebar or the phone menu, never the page, so a page low in the list is in sight. */
 function revealCurrent(root: HTMLElement) {
   const link = root.querySelector<HTMLElement>('[aria-current]:not([aria-current="false"])');
   if (!link) return;
@@ -48,8 +44,7 @@ export function DocsNav({currentPath, onMenuItemClickAction}: { currentPath?: st
           <Col noGap>
             {section.pages.map(page => {
               const path = `/docs/${section.slug}/${page.slug}`;
-              // A page's own pages light it up too (an older version under Changelog), as the
-              // current section: `aria-current="true"`, since "page" belongs to the page itself
+              // A page's own pages light it up too, as `true`: "page" belongs to the page itself.
               const isPage = currentPath === path;
               const isActive = isPage || Boolean(currentPath?.startsWith(`${path}/`));
               return (

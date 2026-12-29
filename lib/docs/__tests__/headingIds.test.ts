@@ -1,8 +1,4 @@
-// Every "On this page" link must land on a heading: the table of contents slugs
-// the raw Markdown (extractMarkdownHeadings) while the page slugs the headings
-// Markdoc renders (addHeadingIds, run by DocsMarkdown), so the two must agree.
-// Run with:
-//   npx tsx --test lib/docs/__tests__/headingIds.test.ts
+// The table of contents slugs the raw Markdown and the page slugs what Markdoc renders: the two must agree.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,6 +1,4 @@
-// The "Source" link on a component page points at a file that exists in vaneui/vaneui. The
-// package's dist mirrors the source tree, so the check runs against the installed @vaneui/ui. Run with:
-//   npx tsx --test lib/docs/__tests__/sourceUrl.test.ts
+// The package's dist mirrors the source tree, so this runs against the installed @vaneui/ui.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

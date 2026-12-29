@@ -1,11 +1,8 @@
 import { Plus_Jakarta_Sans, DM_Serif_Display, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-// The site frame's styles, on every page. Loaded here and not only by the layouts that use them:
-// Next.js preloads the stylesheet of the root not-found page (which shows the site header) on every
-// page, so a block preview, which has no site header, preloaded it and never used it.
+// Here, because Next.js preloads the not-found page's stylesheet everywhere, also where nothing used it.
 import './landing/landing.css';
-// The blueprint drawings' styles, here for the same reason: pages that link to the landing or the
-// docs preloaded them and never used them.
+// Here for the same reason: pages that link to the landing or the docs preloaded them.
 import './blueprint/blueprint.css';
 // The visual token reference's layout (the palette, token rows, type specimen), for the same reason
 import './docs/reference/reference.css';
@@ -37,9 +34,7 @@ const jetBrainsMono = JetBrains_Mono({
 const SITE_TITLE = 'VaneUI: React Component Library for Tailwind CSS v4';
 const SITE_DESCRIPTION = 'React component library with a boolean props API, built on Tailwind CSS v4. Write <Button primary lg filled> instead of variant strings.';
 
-// Vercel preview deployments should not be indexed; production is fine.
-// Falls back to allowing indexation everywhere else (self-host, local
-// preview via `next start`).
+// Only production is indexed on Vercel. Elsewhere (self-hosted, local) indexing stays on.
 const shouldNoIndex = process.env.VERCEL_ENV === 'preview';
 
 export const metadata: Metadata = {
@@ -68,10 +63,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     // twitter:image falls back to the og:image from app/opengraph-image.tsx
   },
-  // NOTE: no `alternates.canonical` here. A static canonical on the root layout
-  // is inherited by every page that does not override `alternates`, which would
-  // point non-overriding routes (e.g. /docs) at the homepage. Each page sets its
-  // own self-referential canonical instead.
+  // No `alternates.canonical`: a page without its own would inherit it and point at the homepage.
 };
 
 export const viewport: Viewport = {

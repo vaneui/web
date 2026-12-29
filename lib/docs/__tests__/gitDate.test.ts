@@ -1,6 +1,4 @@
-// Unit tests for the docs page dates (include-aware modified date, shallow
-// history, changelog dates), with git stubbed out. Run with:
-//   npx tsx --test lib/docs/__tests__/gitDate.test.ts
+// With git stubbed out.
 
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -68,12 +66,7 @@ test('files without a date are skipped, and no date at all gives undefined', () 
   assert.equal(modifiedDateWithIncludes(plain, () => undefined, dataDir), undefined);
 });
 
-/**
- * A stub git: `shallow` answers `rev-parse --is-shallow-repository` (a function
- * so a fetch can change it), `log` maps a file to the commit dates `git log`
- * prints for it, newest first, and `fetch` decides whether a fetch from a
- * remote unshallows the repo. Records every call.
- */
+/** `shallow` can be a function, so a fetch can change it. `log` maps a file to its commit dates, newest first. */
 function stubGit(opts: {
   shallow: () => boolean;
   log?: Record<string, string[]>;

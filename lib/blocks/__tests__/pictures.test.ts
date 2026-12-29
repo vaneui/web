@@ -1,6 +1,4 @@
-// The pictures of the blocks: a copied file loads them from vaneui.com, so they show in any project, and
-// an avatar finds its picture by the person's name, or has the address where the markup names one. Run with:
-//   npx tsx --test lib/blocks/__tests__/pictures.test.ts
+// A copied file loads its pictures from vaneui.com, so they show in any project.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -130,7 +128,7 @@ test('the blocks name people, not picture files, and one helper finds the pictur
     for (const { node, text, line } of strings(source)) {
       const at = `${file}:${line}`;
       const name = text.replace(/^.*\//, '').replace(/\.svg$/, '');
-      // A person written into the markup, not into the data, has the address there: <Avatar src="/images/avatars/ana-diaz.svg" />
+      // In markup the address is written out: <Avatar src="/images/avatars/ana-diaz.svg" />.
       if (ts.isJsxAttribute(node.parent) && node.parent.name.getText() === 'src' && files.has(name) && text === `/images/avatars/${name}.svg`) {
         // The right one also in a view that opens after a click, which the test of the avatars does not see
         const person = node.parent.parent.getText().match(/\bname="([^"]+)"/)?.[1];

@@ -1,8 +1,4 @@
-/**
- * Which @vaneui/ui components render a link and a keyboard focus outline, for the llms.txt intro
- * (scripts/generate-llms.ts). The lists are checked against the installed package, by rendering
- * every export, in lib/docs/__tests__/linkComponents.test.ts.
- */
+/** For the intro of llms.txt. linkComponents.test.ts checks both lists against the installed package. */
 
 /** Render an `<a>` when given `href`; Link always does */
 export const HREF_COMPONENTS = [

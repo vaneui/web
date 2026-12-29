@@ -15,8 +15,7 @@ const nextConfig = {
   poweredByHeader: false,
   // Enable Turbopack (Next.js 16 default)
   turbopack: {},
-  // Docs taxonomy change: form controls split out of basic-components, NavLink
-  // absorbed it (navigation-components dissolved), ListItem merged into List.
+  // Old addresses: form controls left basic-components, NavLink moved into it, and ListItem merged into List.
   async redirects() {
     return [
       { source: '/docs/basic-components/input', destination: '/docs/form-components/input', permanent: true },
@@ -32,9 +31,7 @@ const nextConfig = {
       { source: '/docs/layout-components/grid6', destination: '/docs/layout-components/grid', permanent: true },
     ];
   },
-  // Every docs page as Markdown: at its URL plus `.md`, and at the page URL itself
-  // for clients that ask for Markdown first (Claude Code, Cursor, Copilot send
-  // `Accept: text/markdown, ...`). Browsers never send text/markdown, so they get HTML.
+  // Clients that ask for Markdown first (`Accept: text/markdown`) get it at the page's URL too. Browsers never do.
   async rewrites() {
     return {
       beforeFiles: [
@@ -60,11 +57,9 @@ const nextConfig = {
         }),
       },
       { source: '/:path((?!_next/).*)', headers: [{ key: 'Link', value: LLMS_LINK }] },
-      // The page URL answers with HTML or Markdown depending on Accept, so caches must key on it.
-      // (`next start` replaces Vary on rendered pages, so there only the Markdown answer carries it.)
+      // The page URL answers by Accept, so caches must key on it. `next start` replaces Vary on rendered pages.
       { source: DOCS_PAGE, headers: [{ key: 'Vary', value: 'Accept' }] },
-      // Headers match the requested URL, not the rewrite target, so the Markdown answer at the
-      // page URL needs its own canonical link (the /api entry below never matches it).
+      // Headers match the requested URL, not the rewrite's target, so this answer needs its own canonical link.
       {
         source: DOCS_PAGE,
         has: [{ type: 'header', key: 'accept', value: '(.*)text/markdown(.*)' }],

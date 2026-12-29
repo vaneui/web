@@ -38,7 +38,7 @@ function Item({ mark, time, last = false, extra, children }: { mark: ReactNode; 
 // Text for names and objects in an event line
 const B = ({ children }: { children: ReactNode }) => <Text as="span" inheritSize fontMedium>{children}</Text>;
 
-/** A comment box over a timeline grouped by day: people and event icons, a quoted comment, a plan change and a failed payment */
+/** A comment box over a timeline grouped by day. */
 export function ActivityTimelineCard(props: CardProps) {
   return (
     <Card lg {...props}>

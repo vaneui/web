@@ -82,7 +82,7 @@ const mrrReport: Report = {
   href: "/reports/mrr", title: "Monthly recurring revenue", note: "$128,430, up 3.0% this month", kind: "line", owner: "Ana Diaz", updated: "12 min ago", pinned: true,
 };
 
-/** A saved report as a link card: a small chart preview on a tinted band, the title, a note, a pinned badge and the owner */
+/** A saved report as a link card, with a small chart preview. */
 export function ReportCard({ report = mrrReport }: { report?: Report }) {
   return (
     <Card href={report.href} noPadding noGap overflowHidden>

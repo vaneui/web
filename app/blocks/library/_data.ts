@@ -1,5 +1,4 @@
-// Sample data the blocks share, so a page and the cards it is built from show the same numbers.
-// Not a block: a block's copy takes in only the data it uses.
+// Shared, so a page and its cards show the same numbers. A block's copy takes in only the data it uses.
 
 /** Recurring revenue by plan this month, in dollars */
 export const plans = [

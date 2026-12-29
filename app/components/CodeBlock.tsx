@@ -71,8 +71,7 @@ export function CodeBlock({
   const restRef = useRef<HTMLDivElement>(null);
   const restId = useId();
 
-  // Collapsed lines stay findable with Ctrl+F. Set by script: React writes `hidden` without its value,
-  // which would hide them from the search too
+  // `until-found` keeps the lines findable with Ctrl+F. Set by script, because React writes `hidden` without its value.
   useLayoutEffect(() => {
     const rest = restRef.current;
     if (!rest || open) return;
@@ -92,15 +91,13 @@ export function CodeBlock({
     if (open) frameRef.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   };
 
-  /** All the lines, with the ones after the first 20 in a box of their own when the code collapses.
-   *  Paper, like a page without JavaScript, gets every line, no fade and no button. */
+  /** Paper and a page without JavaScript get every line, no fade and no button. */
   const fold = (lines: React.ReactNode[]) => collapsible ? (
     <>
       <div className={open ? undefined : 'not-noscript:not-print:mask-b-from-80%'}>
         {lines.slice(0, COLLAPSED_LINES)}
       </div>
-      {/* The first class hides the lines until the effect above sets `hidden`. The print ones undo
-          `hidden="until-found"`: content-visibility, or display in a browser that does not know the value */}
+      {/* The class hides the lines until the effect sets `hidden`; the print ones undo `hidden="until-found"`. */}
       <div ref={restRef} id={restId} className={open ? undefined
         : 'not-noscript:not-print:not-[[hidden]]:hidden print:block print:[content-visibility:visible]'}>
         {lines.slice(COLLAPSED_LINES)}
@@ -119,9 +116,7 @@ export function CodeBlock({
   const currentTheme = theme === 'dark' || isDark ? darkTheme : lightTheme;
 
   return (
-    // Clipped, not hidden, around the sticky toggle: a hidden overflow is a scroll box, which the toggle
-    // would stick to instead of the screen. On paper it is a block, and the box inside it has no height
-    // of its own: Chromium does not let a flex item grow at a page break, which cut off the last line
+    // Clipped, not hidden: a sticky toggle sticks to a scroll box. Chromium lets no flex item grow at a page break.
     <Col ref={frameRef} xs primary noGap overflowHidden={!collapsible} overflowClip={collapsible} wFull
          rounded={!attached} border={!attached} borderT={attached}
          className={collapsible ? `${className} print:block` : className}>
@@ -152,9 +147,7 @@ export function CodeBlock({
               highlightRanges.some(r => pos >= r.start && pos < r.end);
 
             return (
-              // Focusable so the keyboard can scroll it. The browser's own ring follows the page's
-              // scheme, not this block's (a dark block on a light page hid it), so the ring is the
-              // code's own text color, inset so the clipping frame does not cut it
+              // The browser's ring follows the page's scheme, not this block's, so the ring is the code's own text color.
               <pre
                 className={`m-0 py-4 px-6 flex-1 overflow-visible focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current ${highlightClassName}`}
                 style={style}
@@ -162,8 +155,7 @@ export function CodeBlock({
               >
                 <code className="mono text-sm">
                   {fold(tokens.map((line, lineIndex) => {
-                    // Lines are plain blocks and tokens stay inline: a flex line turns every token into a
-                    // block of its own, so copying a selection put each token on a line of its own
+                    // Tokens stay inline: in a flex line each is a block, and a copied selection put each on a line of its own.
                     const lineResult = (
                       <div key={lineIndex} {...getLineProps({line})}>
                         {line.map((token, tokenIndex) => {

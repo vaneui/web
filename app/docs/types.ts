@@ -5,11 +5,7 @@ import type { ChangelogMinorLink } from "../../lib/docs/changelog";
 export interface DocPageFrontmatter {
   /** Matches @vaneui/ui ComponentKey — drives the auto-generated props table. */
   componentKey?: string;
-  /**
-   * The page's props tables when it documents several components or parts:
-   * `Name=theme.node` entries separated by commas (`Menu=menu.popup, MenuItem=menu.item`).
-   * Replaces the table `componentKey` gives. See lib/docs/propsTables.ts.
-   */
+  /** `Menu=menu.popup, MenuItem=menu.item`: one table per part, in place of the one from `componentKey`. */
   propsTables?: string;
   /** Suggested import line shown in the docs (e.g. `import { Button } from "@vaneui/ui"`). */
   importPath?: string;

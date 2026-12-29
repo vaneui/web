@@ -11,10 +11,7 @@ export interface ShortcutEvent {
   stopPropagation(): void;
 }
 
-/**
- * The formatting action a Cmd/Ctrl shortcut runs, or undefined. The editor owns its shortcuts:
- * the event is marked handled and stops here, so Ctrl+K is Link and does not open the site search.
- */
+/** Marks the event handled, so Ctrl+K is Link here and does not open the site's search. */
 export function takeShortcut<A extends { key?: string }>(e: ShortcutEvent, actions: readonly A[]): A | undefined {
   if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return undefined;
   const action = actions.find(a => a.key !== undefined && a.key === e.key.toLowerCase());
@@ -33,12 +30,7 @@ export function draftNeedsConfirm(text: string, samples: readonly { body: string
 /** The part of a textarea `editText` uses */
 export type EditableText = Pick<HTMLTextAreaElement, 'value' | 'focus' | 'setSelectionRange'>;
 
-/**
- * Replaces the textarea's text with `next` through the browser's own editing command, which puts
- * the change on the field's undo stack (setting `value` from React clears it, so Ctrl+Z did
- * nothing). Only the part that differs is replaced. Returns false when the browser has no such
- * command, and the caller sets the value itself.
- */
+/** The browser's own command keeps the undo stack, which setting `value` clears. False when there is none. */
 export function editText(el: EditableText, next: string, doc: Pick<Document, 'execCommand'> = document): boolean {
   const prev = el.value;
   if (prev === next) return true;

@@ -1,6 +1,3 @@
-// The one-file copy of a block: local parts and shared helpers inlined, imports merged. Run with:
-//   npx tsx --test lib/blocks/__tests__/flatten.test.ts
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, readFileSync, existsSync, readdirSync } from 'fs';

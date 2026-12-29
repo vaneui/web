@@ -1,9 +1,4 @@
-/**
- * The changelog page in parts: the newest minor version stays on /docs/reference/changelog, and
- * each older minor gets a page of its own at /docs/reference/changelog/<major>-<minor>. The
- * Markdown is the package's CHANGELOG.md as the docs show it (packageMarkdownBody); the `.md`
- * route and llms.txt keep serving the whole file.
- */
+/** The newest minor version stays on the changelog page; the `.md` route and llms.txt serve the whole file. */
 import { toHtmlId } from '../../app/utils/stringUtils';
 
 export interface ChangelogRelease {
@@ -118,10 +113,7 @@ export function minorVersionRange(minor: ChangelogMinor): string {
   return first === last ? first : `${first} to ${last}`;
 }
 
-/**
- * Where a link to a release that moved off the changelog page goes: `#id-1-6-0` on the changelog
- * page is now `<base>/1-6#id-1-6-0`. Null for anything else, a release of the newest minor included.
- */
+/** `#id-1-6-0` is now `<base>/1-6#id-1-6-0`. Null for a release of the newest minor and anything else. */
 export function movedReleaseHref(hash: string, base: string, olderSlugs: readonly string[]): string | null {
   const match = hash.replace(/^#/, '').match(/^id-(\d+)-(\d+)-\d+$/);
   if (!match) return null;

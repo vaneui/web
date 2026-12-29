@@ -6,11 +6,7 @@ import { useIsDark } from '../utils/useIsDark';
 import { BlockRender } from './BlockRender';
 import { blockPreviewHref, type BlockMeta } from './blocks';
 
-/**
- * The width a page or section is laid out at. Media queries follow the window, not the box, so
- * below VaneUI's tablet and mobile breakpoints the block already has its smaller layout: it is laid
- * out at the widest width of that layout, where it looks as it does on a real screen.
- */
+/** Media queries follow the window, not the box, so the thumbnail keeps the layout this window gives the block. */
 function layoutWidth() {
   if (window.matchMedia('(width < 48rem)').matches) return 760;
   if (window.matchMedia('(width < 64rem)').matches) return 1000;
@@ -23,13 +19,7 @@ const cardStageWidth = (cardWidth: number) => Math.max(640, cardWidth + 160);
 /** A dialog's screen: tall enough for most dialogs to show whole, narrow enough that the dialog reads */
 const DIALOG_STAGE_WIDTH = 960;
 
-/**
- * A live, scaled-down copy of a block: decoration only, so it is hidden from assistive technology,
- * inert and never takes the pointer. It mounts once the card's width is known and the card comes
- * near the screen, so it never shows at the wrong scale, its demo text stays out of the page's
- * server HTML, and the gallery renders only the blocks someone scrolls to. A page shows in a
- * browser frame, a section edge to edge, and a card centered on the dot grid.
- */
+/** A picture of a block: inert, hidden from assistive technology, and mounted only when it comes near the screen. */
 export function BlockThumb({ block }: { block: BlockMeta }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const [fit, setFit] = useState<{ width: number; height: number; scale: number } | null>(null);
@@ -55,8 +45,7 @@ export function BlockThumb({ block }: { block: BlockMeta }) {
   useEffect(() => {
     const box = boxRef.current;
     if (!box) return;
-    // The box resizes with the window, which is also when the breakpoint can change. Its height is
-    // what is left of the 16:10 card under a page's title bar, so every cell in the grid is as tall
+    // The window's breakpoint can change with the box. The height is what a page's title bar leaves of a 16:10 card.
     const observer = new ResizeObserver(([entry]) => {
       const width = isCard ? cardStageWidth(cardWidth) : isDialog ? DIALOG_STAGE_WIDTH : layoutWidth();
       const scale = entry.contentRect.width / width;
@@ -66,8 +55,7 @@ export function BlockThumb({ block }: { block: BlockMeta }) {
     return () => observer.disconnect();
   }, [isCard, isDialog, cardWidth]);
 
-  // An open dialog sits in the browser's top layer, above everything on the page, so it cannot
-  // render here: it opens in its own preview page, in a frame that is a picture (#thumb)
+  // An open dialog sits in the top layer, above the page, so it opens in a frame of its own (#thumb).
   const scaled = fit !== null && near && isDialog ? (
     <iframe src={`${blockPreviewHref(block.slug, dark ? 'dark' : 'light')}#thumb`} title="" tabIndex={-1} inert
             className="pointer-events-none absolute top-0 left-0 origin-top-left border-0"

@@ -1,18 +1,4 @@
-// Tells Bing and the other IndexNow engines which vaneui.com pages changed, after each production
-// deploy (.github/workflows/indexnow.yml). It compares the live sitemap with the copy saved by the
-// previous run and submits only new pages, pages whose <lastmod> changed and removed pages, as
-// IndexNow asks: resubmitting unchanged pages on every deploy only dilutes the signal.
-//
-//   node scripts/indexnow.mjs [--all]
-//
-// Environment: HOST (vaneui.com), KEY (the IndexNow key, also served at https://HOST/KEY.txt),
-// STATE (file holding the previous run's sitemap, read when present and written after a
-// successful submission). SITEMAP_URL and INDEXNOW_ENDPOINT override where the sitemap is read
-// and where URLs are sent (the tests point both at a local server). --all submits every sitemap page. With no saved state (the first run,
-// or the cache expired) every page is submitted too.
-//
-// Best effort, like a deploy hook should be: a failed fetch or a non-2xx answer prints a GitHub
-// warning and exits 0 without saving the state, so the next run submits the same changes again.
+// Sends IndexNow only the pages that changed since the last run. `--all` sends every page. Never fails a deploy.
 
 import fs from 'node:fs';
 import path from 'node:path';

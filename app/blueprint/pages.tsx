@@ -1,7 +1,4 @@
-// Which docs pages open with a blueprint drawing, and which sizes of the component are marked. A page's
-// slug is its key. A new page needs an entry here, its component in _drawings/<slug>.tsx, and a line in
-// registry.tsx, which loads that module on its own page only: imported here, every docs page would
-// download the components of all drawings.
+// Data only: a component imported here would load on every docs page. registry.tsx loads each on its own page.
 import type { Mark } from './marks';
 
 export interface BlueprintPage {
@@ -9,8 +6,7 @@ export interface BlueprintPage {
   marks: Mark[];
   /** Selector of the parts drawn with their outline */
   edges?: string;
-  /** Width of the component in rem, on a wide and on a narrow drawing; as wide as its content if not given.
-   *  This, or the text in the component, makes it a whole number of squares wide on a laptop and a phone */
+  /** In rem, on a wide and a narrow drawing. Choose it so that the component is a whole number of squares wide. */
   width?: [wide: number, narrow: number];
   /** Height of the drawing in rem, on a wide and on a phone's screen, for a component taller than a control */
   height?: [wide: number, phone: number];

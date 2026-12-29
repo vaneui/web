@@ -1,6 +1,4 @@
-// The pull request workflow: every pull request and every push to main runs
-// the unit tests, the production build and the browser audit of the built pages,
-// read-only and with a time limit.
+// Every pull request and push to main is tested, built and audited, read-only and with a time limit.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -40,8 +38,7 @@ test('runs are grouped per ref and every job has a time limit', () => {
   for (const job of jobs) assert.match(job, /\n {4}timeout-minutes: \d+\n/);
 });
 
-// Chromium is installed before `npm test`: the browser tests in it (scripts/__tests__/chromium.mjs)
-// fail in CI without one, and before they were skipped, so they never ran there.
+// Before `npm test`: its browser tests fail in CI without Chromium.
 test('it installs with npm ci and installs Chromium on Node 24, then tests, builds and audits, with no step skipped', () => {
   const list = steps(workflow);
   const order = ['npm ci', 'npx playwright install --with-deps chromium', 'npm test', 'npm run build', 'npm run audit']

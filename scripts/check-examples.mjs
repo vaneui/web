@@ -1,11 +1,5 @@
 #!/usr/bin/env node
-// Wraps `build-examples.mjs && tsc --noEmit -p tsconfig.examples.json` and
-// rewrites tsc diagnostic paths from the generated wrapper file back to the
-// originating markdown source. The first line of every wrapper is
-// `// @vane-source: <md>:<line>` — we read that header once per offending
-// wrapper and substitute it into matching diagnostic lines.
-//
-// Exits with the inner tsc exit code (build-examples failures bubble up too).
+// Runs build-examples and tsc, and points tsc's errors at the Markdown a wrapper came from.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,8 +10,7 @@ const __filename = fileURLToPath(import.meta.url);
 const REPO_ROOT = path.resolve(__filename, '..', '..');
 
 const VANE_SOURCE_RE = /^\/\/\s*@vane-source:\s*(.+?):(\d+)\s*$/;
-// Matches diagnostic paths that point inside our generated examples dir.
-// Captures: [1]=path-to-wrapper, [2]=line, [3]=col, [4]=remaining tail.
+// [1]=path to the wrapper, [2]=line, [3]=column, [4]=the rest
 const DIAG_RE = /([\w./\\-]*\.generated[\\/]examples[\\/][\w.-]+\.tsx)(?::|\()(\d+)[,:](\d+)\)?(.*)$/;
 
 /** @type {Map<string, { md: string, line: number } | null>} */
@@ -46,11 +39,7 @@ function rewriteLine(line) {
     const abs = path.isAbsolute(p) ? p : path.resolve(REPO_ROOT, p);
     const hdr = readVaneHeader(abs);
     if (!hdr) return full;
-    // Point at the .md and use the fence's opening line. We deliberately don't
-    // try to compute an exact line within the fence — the body lines are
-    // available but folding the offset onto the fence start would still be
-    // approximate (header + setup + JSX wrapping shift the position). The
-    // fence start line is unambiguous and good enough for navigation.
+    // The fence's first line: an exact line inside it would be a guess.
     return `${hdr.md}:${hdr.line}:${col}${tail}`;
   });
 }
@@ -69,16 +58,13 @@ function run(cmd, args, { useShell = false } = {}) {
   return res;
 }
 
-// 1) Build wrappers. Use the same node binary that's running this script — no
-// shell needed (the Windows-spaces-in-path quoting bug only bites under shell).
+// No shell: on Windows it breaks a path with spaces.
 const build = run(process.execPath, ['scripts/build-examples.mjs']);
 process.stdout.write(build.stdout || '');
 process.stderr.write(build.stderr || '');
 if (build.status !== 0) process.exit(build.status ?? 1);
 
-// 2) Typecheck the generated wrappers. `npx` is a .cmd on Windows; use shell:
-// true there so the resolver finds it. spawnSync auto-quotes argv when shell
-// is set (Node 18+).
+// `npx` is a .cmd on Windows, which needs a shell.
 const tsc = run('npx', ['tsc', '--noEmit', '-p', 'tsconfig.examples.json'], {
   useShell: process.platform === 'win32',
 });

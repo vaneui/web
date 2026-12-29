@@ -1,5 +1,4 @@
-// Lays a still drawing out: how large the component is shown, its dimension lines, and its labels
-// along the four sides.
+// How large the component is shown, its dimension lines, and its labels along the four sides.
 import { boxOutline, plainRadius, squareFor, type Corner } from '../../lib/blueprint/geometry';
 import { lengthOf, spread } from '../../lib/blueprint/labels';
 import { boxesIn, cornerOf, readMarks, type Mark, type Reading, type Side } from './marks';

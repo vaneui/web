@@ -11,7 +11,7 @@ function Item({ term, itemsCenter, children }: { term: string; itemsCenter?: boo
   );
 }
 
-/** A customer's details as a description list: plan, revenue, dates, owner, health and tags, under the name and status */
+/** A customer's details as a description list, under the name and status. */
 export function DetailsPanel(props: CardProps) {
   return (
     <Card tabularNums {...props}>

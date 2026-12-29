@@ -1,6 +1,4 @@
-// The llms.txt lists of components that render a link and a focus outline, checked against the
-// installed @vaneui/ui by rendering every component it exports. Run with:
-//   npx tsx --test lib/docs/__tests__/linkComponents.test.ts
+// Checked by rendering every component the installed @vaneui/ui exports.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,5 +1,4 @@
-// What the icon tests share: Lucide's names, and how to find icon imports and hand-drawn icons in a
-// source file. Not a test file.
+// What the icon tests share. Not a test file.
 
 import ts from 'typescript';
 import * as charts from '@vaneui/charts';
@@ -11,10 +10,7 @@ const icons = lucide as unknown as Record<string, { displayName?: string } | und
 /** Names a VaneUI package exports too, so an icon of that name would collide with the component */
 const VANEUI = new Set([...Object.keys(ui), ...Object.keys(charts)]);
 
-/**
- * Lucide's current name of the icon it exports as `name`, or undefined when it exports no such icon.
- * An old name (`Home`, `Edit2`) and a suffixed one (`HouseIcon`) still work and give `House`, `Pen`.
- */
+/** Old names (`Edit2`) and suffixed ones (`HouseIcon`) give the current one; undefined when it is no icon. */
 export const currentName = (name: string): string | undefined => icons[name]?.displayName;
 
 /** The name to import an icon by: its current name, or Lucide's `MenuIcon` form when VaneUI has a `Menu` too */
@@ -96,10 +92,7 @@ export interface Drawing {
   line: number;
 }
 
-/**
- * The icons a file draws itself: an icon-sized <svg>, and shapes outside any <svg> (`icon: <path d="..."/>`
- * in data, or the children of a helper component).
- */
+/** An icon-sized <svg>, and shapes outside any <svg>, as in `icon: <path d="..."/>`. */
 export function handDrawnIcons(source: ts.SourceFile): Drawing[] {
   const found: Drawing[] = [];
   const report = (node: ts.Node) => {
