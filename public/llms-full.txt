@@ -1,13 +1,13 @@
 # VaneUI Documentation
 
-> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.19.0),
+> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.19.1),
 > every doc page concatenated into one file. Each page starts with `# <page name>`, its URL and
 > one import line for the `@vaneui/ui` exports its examples use. Component pages end with
 > their props, grouped by category with defaults marked, generated from the installed package.
 
 - Repository: https://github.com/vaneui/vaneui
 - Documentation: https://vaneui.com
-- Package: `@vaneui/ui` 1.19.0
+- Package: `@vaneui/ui` 1.19.1
 - Index: https://vaneui.com/llms.txt
 - Contact: hello@vaneui.com
 
@@ -118,7 +118,7 @@ This setup:
 
 Do not add `@import "@vaneui/ui/vars"` next to it. The pre-built file already contains the variables and component rules.
 
-The pre-built stylesheet is compiled for VaneUI's own components; it does not contain Tailwind's full utility set. A Tailwind class passed through `className` or `extraClasses` has no effect unless it happens to be in the bundle, and most (`max-w-md`, `p-6`, `size-8`, `ms-auto`, `z-40`) are not. For arbitrary utilities, use Option 1 or the `style` prop.
+The pre-built stylesheet is compiled for VaneUI's own components. It does not contain Tailwind's full utility set. A Tailwind class passed through `className` or `extraClasses` has no effect unless a component uses the same class, and most (`max-w-md`, `p-6`, `size-8`, `ms-auto`, `z-40`) are not. In this stylesheet, a bare `transition` class runs on the components' `--transition-duration` and `--transition-timing`. For arbitrary utilities, use Option 1 or the `style` prop.
 
 ## ThemeProvider setup
 
@@ -2101,19 +2101,19 @@ The chart palette is eight CSS variables, `--chart-1` to `--chart-8`, declared o
 
 | Token | Light | Dark | Used by |
 | --- | --- | --- | --- |
-| `--chart-1` | #155dfc | #2b7fff | Series 1, and a chart with one series in `accent`; follows `--seed-accent` |
-| `--chart-2` | #ff6900 | #f54900 | Series 2 |
-| `--chart-3` | #00bba7 | #009689 | Series 3 |
-| `--chart-4` | #fe9a00 | #e17100 | Series 4 |
-| `--chart-5` | #f6339a | #f6339a | Series 5 |
-| `--chart-6` | #00a63e | #00a63e | Series 6 |
-| `--chart-7` | #7f22fe | #8e51ff | Series 7 |
-| `--chart-8` | #e7000b | #fb2c36 | Series 8; after it the colors repeat |
-| `--chart-success` | oklch(59.6% .145 163.225) | oklch(69.6% .17 162.48) | A series or part in `success`; follows `--seed-success` |
-| `--chart-danger` | oklch(57.7% .245 27.325) | oklch(63.7% .237 25.331) | A series or part in `danger`; follows `--seed-danger` |
-| `--chart-warning` | oklch(76.9% .188 70.08) | oklch(76.9% .188 70.08) | A series or part in `warning`; follows `--seed-warning` |
-| `--chart-info` | oklch(60.9% .126 221.723) | oklch(71.5% .143 215.221) | A series or part in `info`; follows `--seed-info` |
-| `--chart-muted` | oklch(66% 0 0) | oklch(52% 0 0) | The gray the bars `highlight` dims and the steps of `monochrome` mix with |
+| `--chart-1` | var(--vane-chart-c1) | var(--vane-chart-c1) | Series 1, and a chart with one series in `accent`; follows `--seed-accent` |
+| `--chart-2` | var(--vane-chart-c2) | var(--vane-chart-c2) | Series 2 |
+| `--chart-3` | var(--vane-chart-c3) | var(--vane-chart-c3) | Series 3 |
+| `--chart-4` | var(--vane-chart-c4) | var(--vane-chart-c4) | Series 4 |
+| `--chart-5` | var(--vane-chart-c5) | var(--vane-chart-c5) | Series 5 |
+| `--chart-6` | var(--vane-chart-c6) | var(--vane-chart-c6) | Series 6 |
+| `--chart-7` | var(--vane-chart-c7) | var(--vane-chart-c7) | Series 7 |
+| `--chart-8` | var(--vane-chart-c8) | var(--vane-chart-c8) | Series 8; after it the colors repeat |
+| `--chart-success` | var(--vane-chart-success) | var(--vane-chart-success) | A series or part in `success`; follows `--seed-success` |
+| `--chart-danger` | var(--vane-chart-danger) | var(--vane-chart-danger) | A series or part in `danger`; follows `--seed-danger` |
+| `--chart-warning` | var(--vane-chart-warning) | var(--vane-chart-warning) | A series or part in `warning`; follows `--seed-warning` |
+| `--chart-info` | var(--vane-chart-info) | var(--vane-chart-info) | A series or part in `info`; follows `--seed-info` |
+| `--chart-muted` | var(--vane-chart-muted) | var(--vane-chart-muted) | The gray the bars `highlight` dims and the steps of `monochrome` mix with |
 
 A chart takes these colors by itself. To change one series, give it a `color`: an appearance name like `"danger"`, a slot from 1 to 8 or any CSS color, as in `{ key: "store", color: 3 }`.
 
@@ -4080,7 +4080,7 @@ Press `Tab` to move through the controls below. Focus marks where the keyboard i
 </Card>
 ```
 
-A button or link draws a ring around itself, at a contrast of at least 3:1 against what is behind it. A field draws a line along its edge and a halo around it, both in its focus color. From the next `@vaneui/ui` release, the halo of a valid field is drawn at full strength, so it reaches 3:1 too, and the focus color shows at once instead of fading in.
+A button or link draws a ring around itself, at a contrast of at least 3:1 against what is behind it. A field draws a line along its edge and a halo around it, both in its focus color. From `@vaneui/ui` 1.20.0, the halo of a valid field is drawn at full strength, so it reaches 3:1 too. Rings and field focus also show at once instead of fading in.
 
 Keep the ring. If you style a control yourself, never remove its outline without putting an equally clear one in its place.
 
@@ -4748,7 +4748,7 @@ The ratios are WCAG 2 ratios.
 - **Value text** (field values, labels, body text) reaches 4.5:1 in every appearance and variant, at rest, hovered and pressed, in light and dark, and with any seed.
 - **Placeholders** are lighter on purpose, and some fall under 4.5:1 ([details](/docs/form-components/input#variants)). Give every field a visible label.
 - **Edges and focus** reach 3:1: toggle edges, the line of an outline field, the focus ring against the page and the halo of a focused field. A `ghost` field paints no edge, so use it for inline editing only.
-- **`prefers-contrast: more`** strengthens secondary and tertiary text, borders and the track of a `Switch` that is off, and a `Progress` value stands out from its track.
+- **`prefers-contrast: more`** strengthens secondary and tertiary text, borders and the track of a `Switch` that is off. A `Progress` track also turns gray with a 1px edge, so its value stands out.
 
 Check your own pairs with the [contrast checker](/tools/contrast-checker).
 
@@ -5166,7 +5166,7 @@ The components read `--transition-duration` and `--transition-timing` for transi
 
 ### What moves by default
 
-The `transition` prop eases colors, borders, shadows and transforms, and the focus color shows at once. `noTransition` turns it off. Controls, fields, `NavLink`, `MenuItem`, `Chip`, `Badge` and `Progress` have it on. `Card`, `Row`, `Col` and `Icon` do not.
+The `transition` prop eases colors, borders, shadows and transforms, and `noTransition` turns it off. The focus color shows at once. Controls, fields, `NavLink`, `MenuItem`, `Chip`, `Badge` and `Progress` have it on. `Card`, `Row`, `Col` and `Icon` do not.
 
 | Effect | Motion | Under reduced motion |
 |--------|--------|----------------------|
@@ -5609,7 +5609,7 @@ Button runs an action, such as saving a form, sending an invite or deleting a pr
 
 ## Basic usage
 
-Button triggers an action when the user clicks it. Give the main action of a group `filled`, and leave the others quieter: a `secondary` Button is gray. A Button with no props is `sm`, `primary`, `outline` and `squircle`.
+Give the main action of a group `filled`, and leave the others quieter: a `secondary` Button is gray. A Button with no props is `sm`, `primary`, `outline` and `squircle`.
 
 ```tsx demo
 <Row>
@@ -6151,7 +6151,7 @@ import { Settings } from 'lucide-react';
 
 IconButton renders a native `<button>`, or an `<a>` with `href`, so the browser supplies the role and the keys: Enter and Space activate the button, and Enter follows the link. A focus ring shows on keyboard focus, and `disabled` and `loading` behave as on [Button](/docs/basic-components/button#button-keyboard-and-screen-reader-support).
 
-An icon-only button has no visible text, so assistive technology has nothing to announce. Give every `IconButton` an accessible name with `aria-label`. A development build logs a console warning for an IconButton that has no `aria-label`, `aria-labelledby` or `title`.
+A development build logs a console warning for an IconButton that has no `aria-label`, `aria-labelledby` or `title`.
 
 ```tsx demo
 <Row flexWrap>
@@ -6566,7 +6566,7 @@ Badge adds a short label, such as an unread count, "Live" or "Pro", next to a ti
 
 ## Basic usage
 
-Badge highlights a short piece of information such as a count or status, next to the thing it describes. Badge defaults to `sm`, `secondary`, `outline`, `pill`, and `fontMedium` in normal case. A `secondary` outline Badge is ink text on a gray fill with no ring, and a status outline Badge is a tint with its text.
+Badge defaults to `sm`, `secondary`, `outline`, `pill`, and `fontMedium` in normal case. A `secondary` outline Badge is ink text on a gray fill with no ring, and a status outline Badge is a tint with its text.
 
 ```tsx demo
 <Row>
@@ -6586,7 +6586,7 @@ Use Badge for a short status or count that the reader reads and does not act on:
 
 ## Sizes
 
-Badges come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The heights are 16, 20, 24, 28 and 32px from `xs` to `xl`, so the default has 12px text and is 20px tall. At every size the text is centered by the height of its capital letters. It sits in a `<span class="vane-text-run">`, which [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+Badges come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. From `xs` to `xl`, the heights are 16, 20, 24, 28 and 32px, and the text is 11, 12, 14, 16 and 18px, the same as a Chip of each height. At every size the text is centered by the height of its capital letters. It sits in a `<span class="vane-text-run">`, which [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
 
 ```tsx demo
 <Row flexWrap>
@@ -6668,7 +6668,7 @@ Badge supports four shapes: `squircle`, `rounded`, `pill` (default), and `sharp`
 
 ## Status dot
 
-`dot` draws a small dot before the text, in the text color, for a status such as online, away or failing. With no text, the badge itself becomes the dot: an outline or ghost dot takes the text color and a filled one keeps its fill. A dot without text gets `role="img"` when you give it an `aria-label`, so a screen reader reads the status, but on screen it still shows the status by color alone. Keep the word with the dot, as below. `dot` needs `@vaneui/ui` 1.8.0 or later.
+`dot` draws a small dot before the text, in the text color, for a status such as online, away or failing. With no text, the badge itself becomes the dot: an outline or ghost dot takes the text color and a filled one keeps its fill. A dot without text gets `role="img"` when you give it an `aria-label`, so a screen reader reads the status, but on screen it still shows the status by color alone. Keep the word with the dot, as below. From `xs` to `xl` the dot is 6, 6, 7, 8 and 9px before the text, and 7, 8, 9, 10 and 11px on its own. `dot` needs `@vaneui/ui` 1.8.0 or later.
 
 ```tsx demo
 <Row flexWrap>
@@ -6815,7 +6815,7 @@ Chip is for values a reader scans as a group, such as the tags on an article or 
 
 ## Basic usage
 
-Chip is a compact token for tags or attributes. Leave a set of tags in the default gray, and keep the colors for a value that needs one. A Chip with no props is `md`, `secondary`, `outline` and `squircle`.
+Leave a set of tags in the default gray, and keep the colors for a value that needs one. A Chip with no props is `md`, `secondary`, `outline` and `squircle`.
 
 ```tsx demo
 <Row flexWrap>
@@ -6828,7 +6828,7 @@ Chip is a compact token for tags or attributes. Leave a set of tags in the defau
 
 ## Chip, Badge or Button: choosing the right one
 
-Use Chip for a set of values: the tags on an article, the filters applied to a list, the attributes of a product. A Chip can be a link to everything with that value (`href`) or a filter the reader turns on and off (`onClick` with `aria-pressed`). Choose another component when:
+Use Chip for a set of values. A Chip can be a link to everything with that value (`href`) or a filter the reader turns on and off (`onClick` with `aria-pressed`). Choose another component when:
 
 - It shows a status or a count: use a [Badge](/docs/basic-components/badge).
 - A click runs a one-off action, such as "Export": use a [Button](/docs/basic-components/button), which renders a native `<button>`.
@@ -8438,7 +8438,7 @@ Size sets the bar height: 2, 4, 6, 8 and 12px from `xs` to `xl`, with `md` (6px)
 
 ## Appearances
 
-The fill is a filled bar in the appearance color, and the track stays neutral whatever the appearance. Without an appearance, the fill is the blue `accent`. Set `primary` for the near-black ink fill in light mode (near-white in dark mode). Under more contrast (`prefers-contrast: more`) the value stands out from its track.
+The fill is a filled bar in the appearance color, and the track stays neutral whatever the appearance. Without an appearance, the fill is the blue `accent`. Set `primary` for the near-black ink fill in light mode (near-white in dark mode). Under more contrast (`prefers-contrast: more`) the track is gray with a 1px edge. This makes the track stand out from its surface, and the value from the track.
 
 ```tsx demo
 <Col>
@@ -10157,8 +10157,8 @@ Place a Checkbox inside a Label, here with a matching `id` and `htmlFor`. `Label
   <Label md row itemsCenter htmlFor="emails">
     <Checkbox defaultChecked id="emails"/>
     <Col noGap as="span">
-      <Text>Receive product updates</Text>
-      <Text secondary>Occasional emails about new features</Text>
+      <Text as="span">Receive product updates</Text>
+      <Text as="span" secondary>Occasional emails about new features</Text>
     </Col>
   </Label>
 </Col>
@@ -10174,7 +10174,7 @@ Checkbox is for a yes or no answer that is sent with a form, such as accepting t
 
 ## Sizes
 
-Checkbox comes in five sizes: `xs`, `sm`, `md`, `lg`, `xl`. A Checkbox is `md` on its own and `sm` inside a `Label` with no size prop, because a `Checkbox` nested inside a `Label` inherits the Label's size automatically. Set it once on the Label and both scale together.
+Checkbox comes in five sizes: `xs`, `sm`, `md`, `lg`, `xl`. A Checkbox is `md` on its own and `sm` inside a `Label` with no size prop, because a `Checkbox` nested inside a `Label` inherits the Label's size automatically. Set it once on the Label and both scale together. The box is 14, 15, 16, 18 and 20px from `xs` to `xl`.
 
 ```tsx demo
 <Row flexWrap>
@@ -11735,6 +11735,8 @@ Inside a `Field`, the group is labelled by reference with `aria-labelledby`, bec
 
 ## Sizes
 
+The circle is 14, 15, 16, 18 and 20px from `xs` to `xl`.
+
 ```tsx demo
 <Col>
   <Label row itemsCenter xs><Radio name="s-xs" defaultChecked/> Extra small</Label>
@@ -12661,6 +12663,10 @@ Align text with `textStart` (the default from `@vaneui/ui` 1.14.0; before, `text
 ## Truncate and line clamp
 
 Use `truncate` for single-line ellipsis, or `lineClamp2`/`lineClamp3`/`lineClamp4`/`lineClamp5` for multi-line clamping. From `@vaneui/ui` 1.9.0, `truncate` also caps the Text at the width of its parent, so a long line ends in an ellipsis without `wFull`. Before 1.9.0, add `wFull`. Inside a Row, the flex item that holds the Text takes `minW0`, as in the [Row example](/docs/layout-components/row#shrinking-a-flex-item-with-minw0). In a `Row`, `flex1` makes a Text take the free room and `noShrink` keeps a short label at its own width next to an item that grows (from `@vaneui/ui` 1.12.1, with `flexAuto` and `flexNone`).
+
+From `@vaneui/ui` 1.20.0, truncated and clamped text keeps the marks above its first line, such as the accents of `Å` or `É`. Its margin and padding stay as they are. The same holds for the titles, Blockquote, ListItem, Link, Label and a NavLink label. The lines a clamp hides add no room to scroll. Clamped text has no baseline, so in a `Row itemsBaseline` it lines up by its bottom edge. Where the row's text is one size, `itemsStart` lines it up by the top.
+
+A focused clamped link draws its ring outside its box. Its text clips at that box while focused, so tall marks can be cut then. A link on the first line of a clamped Text shows its whole ring. In a browser without `overflow-clip-margin` (Safari), a link at the start or end of that line loses that side of the ring.
 
 ```tsx demo
 <Col>
@@ -15209,7 +15215,7 @@ Control horizontal distribution with `justifyStart`, `justifyEnd`, `justifyCente
 
 ## Items (cross axis)
 
-Control vertical alignment with `itemsStart`, `itemsEnd`, `itemsCenter` (default), `itemsBaseline`, or `itemsStretch`.
+Control vertical alignment with `itemsStart`, `itemsEnd`, `itemsCenter` (default), `itemsBaseline`, or `itemsStretch`. A clamped Text (`lineClamp2` to `lineClamp5`) has no baseline, so with `itemsBaseline` it lines up by its bottom edge (from `@vaneui/ui` 1.20.0).
 
 ```tsx demo
 <Col>
@@ -22060,9 +22066,9 @@ The `extraClasses` property in VaneUI's [ThemeProvider](/docs/customization/usin
 
 ### extraClasses?: ThemeExtraClasses
 
-The `extraClasses` property accepts an object where keys are component names and values map boolean prop names to CSS class strings. When a prop is active, its associated classes are added.
+The `extraClasses` property accepts an object where keys are component names and values map boolean prop names to CSS class strings. When a prop is active, its associated classes are added. The classes need CSS from your own Tailwind build or stylesheet. The prebuilt `@vaneui/ui/css` holds only the utilities VaneUI's components use (see [Installation](/docs/getting-started/installation#css-setup)).
 
-Most components are keyed directly. **Components with sub-themes** (`button`, `card`, `checkbox`, `field`, `radio`, `switch`, `modal`, `menu`, `navLink`, `table`) are nested by sub-theme name (`main`, `content`, `input`, `item`, `root`, etc.). The shape mirrors `themeDefaults`. For example, `Checkbox` keys its box classes under `input`: `extraClasses={{ checkbox: { input: { success: 'ring-2 ring-green-200' } } }}`.
+Most components are keyed directly. **Components with sub-themes** (`button`, `card`, `checkbox`, `field`, `radio`, `switch`, `modal`, `menu`, `navLink`, `table`, `progress`, `breadcrumb`, `segmentedControl`, `accordion`) are nested by sub-theme name (`main`, `content`, `input`, `item`, `root`, etc.). The shape mirrors `themeDefaults`. For example, `Checkbox` keys its box classes under `input`: `extraClasses={{ checkbox: { input: { success: 'ring-2 ring-green-200' } } }}`.
 
 ## Basic usage
 
