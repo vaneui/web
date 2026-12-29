@@ -7,7 +7,7 @@ import zlib from 'node:zlib';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
-import { ACCENT_CHROMA, INTERACTION_PAGES, ON_LINE, ZOOM_STOPS, auditInteractions, browserWith, chromaOf, offLine, rest, squaresOf, untilHydrated, within } from './interaction-audit.mjs';
+import { ACCENT_CHROMA, INTERACTION_PAGES, ON_LINE, ZOOM_STOPS, auditInteractions, browserWith, chromaOf, offLine, onPageNavigation, rest, squaresOf, untilHydrated, within } from './interaction-audit.mjs';
 import { docsDataDir, readDocMarkdown } from '../lib/docs/includes.mjs';
 
 const { values: args } = parseArgs({
@@ -1871,6 +1871,47 @@ export async function auditUnscripted(browser, url, drawnByWidth) {
   return issues;
 }
 
+/* ---------- the on-page navigation of a docs page ---------- */
+
+/** A docs page, or an older minor of the changelog. The docs index has no on-page navigation. */
+const DOCS_PAGE = /^\/docs\/[^/]+\/./;
+
+/**
+ * What a docs page shows at first paint against the whole page. `nav` is null where the navigation does not show.
+ * @typedef {{ x: number, width: number }} Box
+ * @param {{ text: Box, nav: Box | null }} first
+ * @param {{ text: Box, nav: Box | null }} whole
+ * @returns {string[]}
+ */
+export function firstPaintIssues(first, whole) {
+  if (!whole.nav) return ['no on-page navigation ("On this page") is found: this check no longer sees it'];
+  const besideText = ({ text, nav }) => nav !== null && nav.x >= text.x + text.width - 1;
+  if (!besideText(whole)) return [`the on-page navigation is not at the right of the text: it starts at x ${Math.round(whole.nav.x)} and the text ends at x ${Math.round(whole.text.x + whole.text.width)}`];
+  const across = ({ text }) => `${Math.round(text.width)}px wide from x ${Math.round(text.x)}`;
+  const moves = ['x', 'width'].some((side) => Math.abs(first.text[side] - whole.text[side]) > 1);
+  const text = moves ? `: the text column is ${across(first)} at first paint and ${across(whole)} on the whole page` : '';
+  if (!besideText(first)) return [`the on-page navigation arrives after the text${text}`];
+  return moves ? [`the text moves when the rest of the page arrives${text}`] : [];
+}
+
+/** A browser paints before it has the whole page, so the page is also read cut off after its heading. */
+export async function auditFirstPaint(browser, url, { width = 1280 } = {}) {
+  const context = await browser.newContext({ viewport: { width, height: 900 }, javaScriptEnabled: false, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const read = async () => {
+    const nav = onPageNavigation(page);
+    return { text: await page.locator('h1').first().locator('..').boundingBox(), nav: await nav.isVisible() ? await nav.boundingBox() : null };
+  };
+  const html = await (await page.goto(url, { waitUntil: 'load', timeout: 60_000 })).text();
+  const whole = await read();
+  const start = html.slice(0, html.indexOf('</h1>') + '</h1>'.length);
+  await page.route(url, (route) => route.fulfill({ contentType: 'text/html; charset=utf-8', body: start }));
+  await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
+  const issues = firstPaintIssues(await read(), whole);
+  await context.close();
+  return issues.map((issue) => `${width}px: ${issue}`);
+}
+
 /* ---------- the visual token reference ---------- */
 
 /** What a page prints is checked against the library's own file, never against itself. */
@@ -3712,6 +3753,7 @@ async function auditTarget(browser, base, target, theme, widths, first) {
         SCRIPTING_SAMPLE.includes(path) ? auditUnknownScripting(browser, url) : [],
         SCRIPTING_SAMPLE.includes(path) ? auditLostScripts(browser, url) : [],
         DOWNLOAD_SAMPLE.includes(path) ? auditDownloads(browser, url) : [],
+        DOCS_PAGE.test(path) ? auditFirstPaint(browser, url) : [],
         isLanding ? auditFigureAlone(browser, url, figureByWidth) : [],
         isLanding ? auditShareImage(base) : [],
       ])).flat());
