@@ -44,7 +44,7 @@ The layout pass opens a page; the interaction pass (`scripts/interaction-audit.m
 - Tab and Shift+Tab, at 1280 and 375px: focus never stops under a sticky bar, never on a control at opacity below 0.5, never stays on one control, and each kind of control shows a focus ring in light and in dark.
 - A control that changes its own label (copy, theme) also says it in a `role="status"` line or with `aria-pressed`, and keeps keyboard focus (no `disabled` while busy: use `aria-disabled`).
 - A link that scrolls by script moves focus to its target.
-- The "On this page" navigation is the last Tab stop of a docs page's main content, though it comes first in the markup (`reading-flow`).
+- In Chromium the "On this page" navigation is the last Tab stop of a docs page's main content, though it comes first in the markup (`reading-flow`). Firefox and Safari do not know the property and reach it before the text.
 - A component that keeps Tab (a code editor) names its way out, visibly and in its description.
 - Navigation marks the current page with `aria-current` in every form (wide nav, phone menu, sidebar) and shows it without scrolling the page.
 - State a reader chose on a listing (a filter) is in the URL and survives Back.
