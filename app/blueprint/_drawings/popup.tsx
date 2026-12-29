@@ -8,7 +8,7 @@ import { stillOf } from '../StillDrawing';
 function OpenPopup() {
   const anchor = useRef<HTMLElement>(null);
   return (
-    <Popup anchorRef={anchor} keepMounted portal={false} relative wFull className="" aria-label="Saved filters">
+    <Popup anchorRef={anchor} keepMounted portal={false} relative wFull className="bp-on-steps" aria-label="Saved filters">
       <Title>Saved filters</Title>
       <Text>Three saved views.</Text>
     </Popup>
