@@ -13,7 +13,7 @@ type-specimen
 You change size with a prop such as `sm` or `lg`, never with a pixel value. Buttons and fields keep 14px text from `sm` to `lg`, and grow in height and padding instead.
 
 ```tsx demo
-<Col style={{ maxWidth: '22rem' }}>
+<Col>
   <Row>
     <Input flex1 aria-label="Small field" defaultValue="sm: 14px" />
     <Button>Save</Button>
