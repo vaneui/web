@@ -13,9 +13,16 @@ Stack holds a group of items and keeps them clear of its own edges: unlike [Col]
 
 ```tsx demo
 <Stack>
-  <Card sm>Item 1</Card>
-  <Card sm>Item 2</Card>
-  <Card sm>Item 3</Card>
+  <Title>Filters</Title>
+  <Label row>
+    <Checkbox defaultChecked />
+    In stock
+  </Label>
+  <Label row>
+    <Checkbox />
+    On sale
+  </Label>
+  <Button filled>Show 24 products</Button>
 </Stack>
 ```
 

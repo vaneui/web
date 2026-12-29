@@ -13,9 +13,12 @@ A horizontal flex container. `Row` defaults to `gap`, `itemsCenter`, `noPadding`
 
 ```tsx demo
 <Row>
-  <Card xs>Item 1</Card>
-  <Card xs>Item 2</Card>
-  <Card xs>Item 3</Card>
+  <Avatar name="Maya Okafor" />
+  <Col noGap>
+    <Text fontSemibold>Maya Okafor</Text>
+    <Text secondary>Product designer</Text>
+  </Col>
+  <Button>Message</Button>
 </Row>
 ```
 

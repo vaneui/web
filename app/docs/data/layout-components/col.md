@@ -13,9 +13,13 @@ Col stacks content inside a surface that already supplies spacing, such as a Car
 
 ```tsx demo
 <Col>
-  <Card sm>Item 1</Card>
-  <Card sm>Item 2</Card>
-  <Card sm>Item 3</Card>
+  <Field label="Street and number">
+    <Input autoComplete="street-address" />
+  </Field>
+  <Field label="City">
+    <Input autoComplete="address-level2" />
+  </Field>
+  <Button filled>Save address</Button>
 </Col>
 ```
 

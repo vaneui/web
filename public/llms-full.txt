@@ -6133,12 +6133,12 @@ NavLink is one entry in a sidebar or a tab bar and points at one destination. In
 
 ## Basic usage
 
-NavLink renders as an `<a>` when `href` is provided. Defaults to `sm` size, `primary` appearance, `outline` variant, `wFull` and `textStart` layout (from `@vaneui/ui` 1.14.0; start is the left in left-to-right pages and the right under `dir="rtl"`), ideal for stacking inside a sidebar `Col`.
+NavLink renders as an `<a>` when `href` is provided. Mark the link of the current page with `active`. Defaults to `sm` size, `primary` appearance, `outline` variant, `wFull` and `textStart` layout (from `@vaneui/ui` 1.14.0; start is the left in left-to-right pages and the right under `dir="rtl"`), ideal for stacking inside a sidebar `Col`.
 
 ```tsx demo
-<Col noGap className="w-64 max-w-full">
-  <NavLink href="#">Home</NavLink>
-  <NavLink href="#">Dashboard</NavLink>
+<Col as="nav" aria-label="Main" noGap className="w-64 max-w-full">
+  <NavLink href="#" active>Projects</NavLink>
+  <NavLink href="#">Invoices</NavLink>
   <NavLink href="#">Settings</NavLink>
 </Col>
 ```
@@ -6168,16 +6168,7 @@ NavLink supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives
 
 ## Active state
 
-Use the `active` prop to indicate the current page. Active NavLinks get a `data-active` attribute for styling; the `href` (anchor) form also gets `aria-current="page"` (the no-href button form omits it).
-
-```tsx demo
-<Col noGap className="w-64 max-w-full">
-  <NavLink href="#">Home</NavLink>
-  <NavLink href="#" active>Dashboard</NavLink>
-  <NavLink href="#">Settings</NavLink>
-  <NavLink href="#">Profile</NavLink>
-</Col>
-```
+The `active` prop marks the current page, as on "Projects" in the [first example](#basic-usage). Active NavLinks get a `data-active` attribute for styling; the `href` (anchor) form also gets `aria-current="page"` (the no-href button form omits it).
 
 ## With icon
 
@@ -8098,7 +8089,10 @@ Spinner stands in for content that is not there yet, while data loads or a job r
 Spinner indicates that something is in progress. Give it an `aria-label` so the busy state has a name, since the ring itself carries no text.
 
 ```tsx demo
-<Spinner aria-label="Loading"/>
+<Row>
+  <Spinner aria-label="Exporting"/>
+  <Text>Preparing 240 invoices for download…</Text>
+</Row>
 ```
 
 It renders `role="status"` with the `aria-label` as its name. [Spinner keyboard and screen reader support](#spinner-keyboard-and-screen-reader-support) explains when a screen reader reads it.
@@ -8249,10 +8243,16 @@ Progress shows how much of a task is done, such as a file upload, an import or s
 
 ## Basic usage
 
-`value` fills the bar against `max`, which is 100 by default, and is required unless the bar is `indeterminate`. Give the bar an `aria-label`, since the track itself carries no text.
+`value` fills the bar against `max`, which is 100 by default, and is required unless the bar is `indeterminate`. Give the bar a name, since the track itself carries no text: `aria-labelledby` points at a label on the page, and `aria-label` names a bar that has none.
 
 ```tsx demo
-<Progress value={40} aria-label="Upload"/>
+<Col>
+  <Row justifyBetween>
+    <Text id="upload-label">Uploading photos</Text>
+    <Text secondary tabularNums>40%</Text>
+  </Row>
+  <Progress value={40} aria-labelledby="upload-label"/>
+</Col>
 ```
 
 `md`, `pill`, `transition` and `wFull` are defaults, so a bare `<Progress value={40}/>` is a 6px pill bar across the full width of its parent, with a blue (`accent`) fill.
@@ -8401,17 +8401,7 @@ When a visible label names the bar, point `aria-labelledby` at it instead of rep
 
 ## Progress do and don't
 
-**Do:** name the work and show the figure as text beside the bar, because the length of a bar is hard to read exactly.
-
-```tsx demo
-<Col>
-  <Row justifyBetween>
-    <Text sm id="export-label">Exporting invoices</Text>
-    <Text sm secondary tabularNums>42%</Text>
-  </Row>
-  <Progress value={42} aria-labelledby="export-label"/>
-</Col>
-```
+**Do:** name the work and show the figure as text beside the bar, as the [first example](#basic-usage) does, because the length of a bar is hard to read exactly.
 
 **Don't:** show a bar with no name and no figure, because a screen reader announces an unnamed progress bar and a sighted reader has to guess the value.
 
@@ -11045,11 +11035,13 @@ Use Select to pick a value such as a country or a currency from a long list, wit
 Select renders a real `<select>`, so keyboard support, screen-reader semantics, form submission and constraint validation all come from the platform rather than from re-implemented JavaScript.
 
 ```tsx demo
-<Select aria-label="Country">
-  <option>Cyprus</option>
-  <option>Estonia</option>
-  <option>Portugal</option>
-</Select>
+<Field label="Email summary">
+  <Select>
+    <option>Every day</option>
+    <option>Every week</option>
+    <option>Never</option>
+  </Select>
+</Field>
 ```
 
 The native arrow is replaced with a themed chevron that scales with the size prop. The field reserves room for it, so a long option never runs underneath. The selected value stays on one line, and at the same size a Select is as tall as an `Input` or a `Button`. In a `Row`, `noShrink` keeps the Select at its natural width.
@@ -12040,10 +12032,10 @@ Use Text for paragraphs, captions and helper copy. It renders a `<p>` element, o
 
 ## Basic usage
 
-Text renders paragraph text with default styling.
+Text renders a `<p>` for a line or a paragraph of body text.
 
 ```tsx demo
-<Text>Compose interfaces with VaneUI components. Text provides consistent typography across your application.</Text>
+<Text>Your trial ends on 14 February. Add a payment method before then to keep your projects.</Text>
 ```
 
 ## Text, a heading, a Label or an Alert: choosing the right one
@@ -12941,7 +12933,10 @@ Title is the third level of the heading set, used for card headings, dialog titl
 Title renders an `<h3>` heading for subsection headings. It defaults to `fontSemibold` weight, `fontHeading` font family, and left-aligned text.
 
 ```tsx demo
-<Title>Subsection heading</Title>
+<Col>
+  <Title>Notifications</Title>
+  <Text>Choose which updates we send to your email.</Text>
+</Col>
 ```
 
 ## Title, another heading level or bold Text: choosing the right one
@@ -14114,18 +14109,19 @@ Layout and utility props (Border, Cursor, Display, Height, Hide, Items, Justify,
 
 Source: https://vaneui.com/docs/layout-components/container
 
-Import: `import { Container, Col, PageTitle, Section, Text, Title } from "@vaneui/ui"`
+Import: `import { Container, Button, Col, PageTitle, Section, SectionTitle, Text, Title } from "@vaneui/ui"`
 
 Container sets the width of a page's content column: it renders a `<div>` that fills its parent's width until it reaches the max-width set by its size. The full-width background behind it and the vertical spacing around it belong to a [Section](/docs/layout-components/section) wrapped around the Container. For a bordered box around a single piece of content, use [Card](/docs/layout-components/card).
 
 ## Basic usage
 
-A centered, full-width wrapper that caps content at a readable max-width. `md`, `wFull`, `flex`, `column`, `itemsCenter`, `gap`, `noPadding`, `outline`, and `sharp` are defaults.
+A centered, full-width wrapper that caps content at a readable max-width. `md`, `wFull`, `flex`, `column`, `itemsCenter`, `gap`, `noPadding`, `outline`, and `sharp` are defaults. It centers its children, and `textCenter` on a title or a text also centers the lines when it wraps.
 
 ```tsx demo
-<Container border>
-  <Title>Page content</Title>
-  <Text>Container centers content and constrains width for optimal readability.</Text>
+<Container>
+  <SectionTitle textCenter>Get paid on time</SectionTitle>
+  <Text textCenter>Send an invoice in a minute and see when your client opens it.</Text>
+  <Button filled>Start free trial</Button>
 </Container>
 ```
 
@@ -14343,7 +14339,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 
 Source: https://vaneui.com/docs/layout-components/section
 
-Import: `import { Section, Card, Col, Container, PageTitle, SectionTitle, Text, Title } from "@vaneui/ui"`
+Import: `import { Section, Button, Card, Col, Container, PageTitle, SectionTitle, Text, Title } from "@vaneui/ui"`
 
 Use one Section for each band of a page, such as a hero, a feature list or a footer. A [Container](/docs/layout-components/container) nested inside a Section keeps its content at a readable width. For a bordered panel that sits within the content instead of spanning the page, use [Card](/docs/layout-components/card).
 
@@ -14352,9 +14348,10 @@ Use one Section for each band of a page, such as a hero, a feature list or a foo
 `md`, `wFull`, `flex`, `column`, `itemsStart`, `gap`, `padding`, `outline`, `sharp`, and `responsiveSizing` are defaults. Padding and gap automatically scale at tablet and mobile breakpoints because `responsiveSizing` is on.
 
 ```tsx demo
-<Section border>
-  <Title>Welcome section</Title>
-  <Text>Sections provide consistent vertical rhythm and full-width backgrounds.</Text>
+<Section secondary>
+  <SectionTitle>Talk to our team</SectionTitle>
+  <Text>Ask a question and get an answer within one working day.</Text>
+  <Button>Contact us</Button>
 </Section>
 ```
 
@@ -14644,9 +14641,12 @@ A horizontal flex container. `Row` defaults to `gap`, `itemsCenter`, `noPadding`
 
 ```tsx demo
 <Row>
-  <Card xs>Item 1</Card>
-  <Card xs>Item 2</Card>
-  <Card xs>Item 3</Card>
+  <Avatar name="Maya Okafor" />
+  <Col noGap>
+    <Text fontSemibold>Maya Okafor</Text>
+    <Text secondary>Product designer</Text>
+  </Col>
+  <Button>Message</Button>
 </Row>
 ```
 
@@ -15084,7 +15084,7 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible
 
 Source: https://vaneui.com/docs/layout-components/col
 
-Import: `import { Col, Avatar, Badge, Button, Card, NavLink, Row, Text, Title } from "@vaneui/ui"`
+Import: `import { Col, Avatar, Badge, Button, Card, Field, Input, NavLink, Row, Text, Title } from "@vaneui/ui"`
 
 Col stacks content inside a surface that already supplies spacing, such as a Card or a Section, and forms the columns of a [Row](/docs/layout-components/row). It is a vertical flex column with a gap between its children and no padding or border. When the column needs padding of its own, use [Stack](/docs/layout-components/stack). For cells that should all share one column width, a [Grid](/docs/layout-components/grid) component such as Grid3 lays them out without a Col around each one.
 
@@ -15094,9 +15094,13 @@ Col stacks content inside a surface that already supplies spacing, such as a Car
 
 ```tsx demo
 <Col>
-  <Card sm>Item 1</Card>
-  <Card sm>Item 2</Card>
-  <Card sm>Item 3</Card>
+  <Field label="Street and number">
+    <Input autoComplete="street-address" />
+  </Field>
+  <Field label="City">
+    <Input autoComplete="address-level2" />
+  </Field>
+  <Button filled>Save address</Button>
 </Col>
 ```
 
@@ -15545,9 +15549,16 @@ Stack holds a group of items and keeps them clear of its own edges: unlike [Col]
 
 ```tsx demo
 <Stack>
-  <Card sm>Item 1</Card>
-  <Card sm>Item 2</Card>
-  <Card sm>Item 3</Card>
+  <Title>Filters</Title>
+  <Label row>
+    <Checkbox defaultChecked />
+    In stock
+  </Label>
+  <Label row>
+    <Checkbox />
+    On sale
+  </Label>
+  <Button filled>Show 24 products</Button>
 </Stack>
 ```
 
@@ -15995,8 +16006,9 @@ A card container with default styling. `md`, `primary`, `outline`, `squircle`, `
 
 ```tsx demo
 <Card>
-  <Title>Welcome to VaneUI</Title>
-  <Text>Compose interfaces with ready-to-use components.</Text>
+  <Title>Invite your team</Title>
+  <Text>Team members can see every project and leave comments.</Text>
+  <Button filled>Invite members</Button>
 </Card>
 ```
 
@@ -18198,7 +18210,7 @@ Use Modal when the user has to finish or dismiss a task before returning to the 
 
 ## Basic usage
 
-A controlled modal opened by a Button. The Modal portals to `document.body`, traps focus inside the dialog while open, locks body scroll, and closes on overlay click or `Escape`. This one has no header, so `aria-label` gives the dialog its accessible name.
+A controlled modal opened by a Button. The Modal portals to `document.body`, traps focus inside the dialog while open, locks body scroll, and closes on overlay click or `Escape`. The `title` is also its accessible name, and a Modal without a title needs an `aria-label`.
 
 Modal content defaults: `md`, `primary`, `outline`, `squircle`, `shadow`, `flex column`, `gap`, `wFull`, `overflowAuto`, `relative`, `noPadding` (sub-components own their own padding).
 
@@ -18208,15 +18220,18 @@ const [open, setOpen] = useState(false);
 return (
   <>
     <Button onClick={() => setOpen(true)}>Archive project</Button>
-    <Modal open={open} onClose={() => setOpen(false)} aria-label="Archive project">
-      <Stack>
-        <Text fontBold>Archive project</Text>
-        <Text>Archived projects leave your list. You can restore them later.</Text>
+    <Modal
+      open={open}
+      onClose={() => setOpen(false)}
+      title="Archive project"
+      footer={
         <Row justifyEnd>
           <Button secondary onClick={() => setOpen(false)}>Cancel</Button>
           <Button filled onClick={() => setOpen(false)}>Archive project</Button>
         </Row>
-      </Stack>
+      }
+    >
+      <Text>Archived projects leave your list. You can restore them later.</Text>
     </Modal>
   </>
 );
@@ -18321,30 +18336,7 @@ A passed `onClick` runs before the modal closes, and `event.preventDefault()` in
 
 ## Convenience props
 
-Use the `title`, `footer`, and `withCloseButton` shorthand props to compose a structured modal without writing sub-components. A close button is shown by default regardless of `title` (toggle with `withCloseButton`): with a title it sits in the header, without one it floats top-right. A plain-text `title` renders as a `Title`. Children become the body.
-
-```tsx demo
-const [open, setOpen] = useState(false);
-
-return (
-  <>
-    <Button onClick={() => setOpen(true)}>Publish post</Button>
-    <Modal
-      open={open}
-      onClose={() => setOpen(false)}
-      title="Publish post"
-      footer={
-        <Row justifyEnd>
-          <Button secondary onClick={() => setOpen(false)}>Cancel</Button>
-          <Button filled onClick={() => setOpen(false)}>Publish post</Button>
-        </Row>
-      }
-    >
-      <Text>Readers see the post on your blog right away.</Text>
-    </Modal>
-  </>
-);
-```
+Use the `title`, `footer`, and `withCloseButton` shorthand props to compose a structured modal without writing sub-components. A close button is shown by default regardless of `title` (toggle with `withCloseButton`): with a title it sits in the header, without one it floats top-right. A plain-text `title` renders as a `Title`. Children become the body. The [first example](#basic-usage) uses `title` and `footer`.
 
 ## Confirmation dialog
 

@@ -9,10 +9,10 @@ Use Text for paragraphs, captions and helper copy. It renders a `<p>` element, o
 
 ## Basic usage
 
-Text renders paragraph text with default styling.
+Text renders a `<p>` for a line or a paragraph of body text.
 
 ```tsx demo
-<Text>Compose interfaces with VaneUI components. Text provides consistent typography across your application.</Text>
+<Text>Your trial ends on 14 February. Add a payment method before then to keep your projects.</Text>
 ```
 
 ## Text, a heading, a Label or an Alert: choosing the right one

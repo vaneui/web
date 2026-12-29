@@ -12,9 +12,10 @@ Use one Section for each band of a page, such as a hero, a feature list or a foo
 `md`, `wFull`, `flex`, `column`, `itemsStart`, `gap`, `padding`, `outline`, `sharp`, and `responsiveSizing` are defaults. Padding and gap automatically scale at tablet and mobile breakpoints because `responsiveSizing` is on.
 
 ```tsx demo
-<Section border>
-  <Title>Welcome section</Title>
-  <Text>Sections provide consistent vertical rhythm and full-width backgrounds.</Text>
+<Section secondary>
+  <SectionTitle>Talk to our team</SectionTitle>
+  <Text>Ask a question and get an answer within one working day.</Text>
+  <Button>Contact us</Button>
 </Section>
 ```
 
