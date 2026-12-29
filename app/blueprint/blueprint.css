@@ -64,6 +64,13 @@
   translate: -50% -50%;
 }
 @container bp-figure (width < 35rem) { .bp-subject { width: var(--bp-narrow, max-content); } }
+/* A surface's 1px borders put it 2px off the library's 4px steps: its height rounded up to one ends on a square's line */
+.bp-subject .bp-on-steps { height: calc-size(auto, round(up, size, 4px)); }
+/* Without calc-size() a 2px margin under the last part in the flow adds the same 2px, empty at the bottom as well */
+@supports not (height: calc-size(auto, round(up, size, 4px))) {
+  .bp-subject .bp-on-steps > :nth-last-child(1 of :not(.vane-overlay, .vane-popup-scroll)),
+  .bp-subject .bp-on-steps > .vane-popup-scroll > :last-child { margin-block-end: 2px; }
+}
 @media not print {
   .bp-subject[style*="transform"] {
     left: 0;
@@ -105,8 +112,11 @@
 .bp-level { stroke-width: 1; stroke-opacity: .45; stroke-dasharray: 3 3; }
 .bp-edge { stroke-width: 2; }
 /* These lie on the component, where the gray of the other lines can be too faint */
-.bp-corner, .bp-round { stroke: var(--bp-word); }
+.bp-corner, .bp-round, .bp-cover, .bp-center { stroke: var(--bp-word); }
 .bp-round { stroke-dasharray: 5 4; }
+/* What covers is outlined in dashes, so it shows beside the line it lies on; center lines in long and short dashes */
+.bp-cover { stroke-dasharray: 6 3; }
+.bp-center { stroke-width: 1; stroke-dasharray: 12 3 3 3; }
 /* Under them on a photo. It keeps the dashes of its line: a full ring would show as a second one */
 .bp-halo { stroke: var(--bp-paper); stroke-width: 4; }
 /* The system paints the paper in a color of its own then, not in the theme's */
@@ -173,3 +183,74 @@
 @media (prefers-reduced-motion: reduce) {
   .bp-lines, .bp-labels { animation: none; }
 }
+
+/* ---------- anatomy pictures ---------- */
+
+/* An `anatomy` fence (app/docs/Anatomy.tsx): the real component on squared paper with its parts named, framed */
+.anatomy {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  margin: 0;
+  border: 1px solid var(--lp-line);
+}
+.anatomy-paper {
+  --bp-side: 1.5rem;
+  --bp-grid: color-mix(in oklab, var(--lp-ink) 7%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 2rem 1.5rem;
+  background:
+    linear-gradient(var(--bp-grid) 1px, transparent 1px) -1px -1px / var(--bp-side) var(--bp-side),
+    linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px) -1px -1px / var(--bp-side) var(--bp-side),
+    var(--color-surface);
+}
+.anatomy-paper > * { width: 100%; max-width: 22rem; }
+.anatomy-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.5rem;
+  border-inline-start: 1px solid var(--lp-line);
+}
+/* On a phone the caption goes under the picture, and the sheet runs through the page's padding to the frame */
+@media (width < 48rem) {
+  .anatomy {
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100% + 2rem);
+    margin-inline: -1rem;
+    border-inline: 0;
+  }
+  .anatomy-paper { --bp-side: 1rem; padding: 1.5rem 1rem; }
+  .anatomy-caption { padding: 1rem; border-inline-start: 0; border-top: 1px solid var(--lp-line); }
+}
+
+/* The name of a part, written on it: in the secondary ink of the surface it lies on, in a dashed box */
+.anatomy-tag {
+  display: inline-block;
+  padding: 0 0.25rem;
+  border: 1px dashed currentColor;
+  border-radius: 0.25rem;
+  color: var(--color-text-secondary);
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1rem;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+.anatomy-tag--end { margin-inline-start: auto; }
+/* An accordion's title takes the row, so the chevron's name stands next to the chevron */
+.anatomy .vane-accordion-title { flex: 1; min-width: 0; }
+.anatomy-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.anatomy-title > .anatomy-tag { align-self: center; }
+/* A menu's dropdown is as wide as its items */
+.anatomy-dropdown { width: max-content; max-width: 100%; }
+/* The column of a table picture that names the rows: notes beside the table, not a column of it */
+.anatomy-note .anatomy-tag + .anatomy-tag { margin-inline-start: 0.25rem; }
+
+/* A picture changes nothing under the pointer and starts no motion of its own */
+.anatomy-paper * { transition: none !important; animation: none !important; }
+@media print { .anatomy { break-inside: avoid; } }

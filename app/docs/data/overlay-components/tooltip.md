@@ -31,7 +31,7 @@ A Tooltip holds a few words about a control: the action of an icon-only button, 
 - Content with links, buttons or fields is a [Popup](/docs/overlay-components/popup) opened on click.
 - A list of actions is a [Menu](/docs/overlay-components/menu).
 
-## Keyboard and pointer
+## Opening on hover and on keyboard focus
 
 A tooltip that only opens on hover is invisible to keyboard users, so Tooltip opens on focus too. Tab to the second button to see it.
 
@@ -48,7 +48,7 @@ A tooltip that only opens on hover is invisible to keyboard users, so Tooltip op
 
 ## Sizes
 
-Tooltip defaults to `sm`. Its text, padding and corner radius follow its own size, `xs` to `xl`. The text runs 11, 12, 12, 12 and 14px, smaller than the text of a Button of the same size, and a one-line tooltip is a little shorter than that Button. The tooltip does not shrink on phones. Text placed directly in the tooltip is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+Tooltip defaults to `sm`. Its text, padding and corner radius follow its own size, `xs` to `xl`. The text runs 11, 12, 13, 14 and 15px, no larger than the text of a Button of the same size, and a one-line tooltip is a little shorter than that Button. The tooltip does not shrink on phones. Text placed directly in the tooltip is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
 
 ```tsx demo
 <Row flexWrap>
@@ -70,38 +70,7 @@ Tooltip defaults to `sm`. Its text, padding and corner radius follow its own siz
 </Row>
 ```
 
-## Placement
-
-Tooltip opens above its trigger and flips to the other side when there is no room. All twelve `place*` props from Popup work on `Tooltip` directly, and `arrow` adds a pointer. With `arrow`, the gap (`offset`, 4px by default) is measured from the arrow tip, so the tip sits that far from the trigger instead of touching it. Top and bottom tooltips stay on screen when the trigger sits at the edge of the viewport.
-
-```tsx demo
-<Row flexWrap>
-  <Tooltip content="Above">
-    <Button>Top</Button>
-  </Tooltip>
-  <Tooltip placeBottom content="Below">
-    <Button>Bottom</Button>
-  </Tooltip>
-  <Tooltip placeRight content="To the right">
-    <Button>Right</Button>
-  </Tooltip>
-  <Tooltip placeRight arrow content="Points at its trigger">
-    <Button>Arrow</Button>
-  </Tooltip>
-</Row>
-```
-
-## Long hints
-
-A long hint wraps inside a width cap that grows with size, from 16 to 32rem across `xs` to `xl` and 20rem at the default `sm`, instead of running across the page.
-
-```tsx demo
-<Tooltip content="Archiving moves the conversation out of your inbox. Replies bring it back, and nothing is deleted.">
-  <Button secondary>Archive</Button>
-</Tooltip>
-```
-
-## Color and shape
+## Appearances, variants and shapes
 
 Appearance, variant and shape props restyle the label. `secondary` restores the gray look of earlier versions.
 
@@ -134,6 +103,37 @@ To change every tooltip in an app, set the default once on [`ThemeProvider`](/do
 ```
 
 `popupProps` is still supported and is combined with the direct props, which helps when several tooltips share one props object. Pass one value per category (one size, one appearance, and so on) across the two.
+
+## Placement
+
+Tooltip opens above its trigger and flips to the other side when there is no room. All twelve `place*` props from Popup work on `Tooltip` directly, and `arrow` adds a pointer. With `arrow`, the gap (`offset`, 4px by default) is measured from the arrow tip, so the tip sits that far from the trigger instead of touching it. Top and bottom tooltips stay on screen when the trigger sits at the edge of the viewport.
+
+```tsx demo
+<Row flexWrap>
+  <Tooltip content="Above">
+    <Button>Top</Button>
+  </Tooltip>
+  <Tooltip placeBottom content="Below">
+    <Button>Bottom</Button>
+  </Tooltip>
+  <Tooltip placeRight content="To the right">
+    <Button>Right</Button>
+  </Tooltip>
+  <Tooltip placeRight arrow content="Points at its trigger">
+    <Button>Arrow</Button>
+  </Tooltip>
+</Row>
+```
+
+## Long hints
+
+A long hint wraps inside a width cap that grows with size, from 16 to 32rem across `xs` to `xl` and 20rem at the default `sm`, instead of running across the page.
+
+```tsx demo
+<Tooltip content="Archiving moves the conversation out of your inbox. Replies bring it back, and nothing is deleted.">
+  <Button secondary>Archive</Button>
+</Tooltip>
+```
 
 ## Delays
 
@@ -176,6 +176,16 @@ The Tooltip can also wrap the `Menu` or `PopupTrigger` itself. It then moves ont
   </Tooltip>
 </PopupTrigger>
 ```
+
+## Other props
+
+Tooltip takes these besides the boolean [Popup](/docs/overlay-components/popup) props.
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `content` |  | The hint. Required |
+| `openDelay` | `300` | Milliseconds before the tooltip opens on pointer hover. Keyboard focus opens it at once |
+| `closeDelay` | `100` | Milliseconds before it closes after the pointer leaves |
 
 ## Tooltip do and don't
 

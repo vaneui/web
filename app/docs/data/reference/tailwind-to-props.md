@@ -1,4 +1,4 @@
-Most Tailwind CSS utility classes that style a VaneUI component have a boolean prop named after the class in camelCase: `items-center` is `itemsCenter`, `font-semibold` is `fontSemibold`, `flex-1` is `flex1`. A few take a shorter name, such as `pill` for `rounded-full`. The tables below map each class to its prop, grouped by category, for `@vaneui/ui` 1.12.1. A prop works on the components that include its category; each component page lists its props, and [Common Props](/docs/reference/common-props) describes the shared layout props.
+Most Tailwind CSS utility classes that style a VaneUI component have a boolean prop named after the class in camelCase: `items-center` is `itemsCenter`, `font-semibold` is `fontSemibold`, `flex-1` is `flex1`. A few take a shorter name, such as `pill` for `rounded-full`. The tables below map each class to its prop, grouped by category, for `@vaneui/ui`. A prop works on the components that include its category; each component page lists its props, and [Common Props](/docs/reference/common-props) describes the shared layout props.
 
 Rows marked **size-driven** have no fixed value of their own. Gap, padding, margin, border radius, shadow and font size come from the component's size prop, `xs` to `xl`, so `<Card lg>` enlarges its padding, gap and radius together. To change one of those amounts, change the size prop rather than add a class. [Core Concepts](/docs/getting-started/core-concepts) explains the size system.
 
@@ -99,7 +99,7 @@ Row is a flex row by default, and Col, Stack, Card and Section are flex columns,
 | `flex-none` | `flexNone` |
 | `shrink-0` | `noShrink` |
 
-Row centers its children on the cross axis by default, and Section aligns them to the start. `itemsStretch` makes the children of either fill it. The `alignSelf*` and `justifySelf*` props exist only on Popup, Tooltip and the form controls (`alignSelf*` on Input, Select and Textarea, where a sectioned Input and a Select put it on the wrapper around the field); on a Card or Col, `self-*` stays in `className`. `flex1` and `noShrink` are on the layout boxes, the controls, the typography components and Divider.
+Row centers its children on the cross axis by default, and Section aligns them to the start. `itemsStretch` makes the children of either fill it. The `justifySelf*` props exist only on Popup and Tooltip. The `alignSelf*` props exist on those two and on Input, Textarea, Select, Checkbox, Radio and Switch (a Select and an Input with a prefix or suffix put it on the wrapper around the field); on a Card or Col, `self-*` stays in `className`. `flex1` and `noShrink` are on the layout boxes, the controls, the typography components and Divider.
 
 ## Spacing: gap, padding and margin
 
@@ -300,8 +300,8 @@ No prop sets a single background, text or border color. One appearance prop pick
 |--------------|-----------------|
 | Gray, the neutral default | `primary` |
 | Light gray, subtle | `secondary` |
-| Darker gray, muted | `tertiary` |
-| Rose, highlight | `accent` |
+| Gray, the quietest text | `tertiary` |
+| Blue, highlight | `accent` |
 | Green, positive | `success` |
 | Red, error or destructive | `danger` |
 | Amber, caution | `warning` |

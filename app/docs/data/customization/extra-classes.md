@@ -4,9 +4,9 @@ The `extraClasses` property in VaneUI's [ThemeProvider](/docs/customization/usin
 
 ### extraClasses?: ThemeExtraClasses
 
-The `extraClasses` property accepts an object where keys are component names and values map boolean prop names to CSS class strings. When a prop is active, its associated classes are added.
+The `extraClasses` property accepts an object where keys are component names and values map boolean prop names to CSS class strings. When a prop is active, its associated classes are added. The classes need CSS from your own Tailwind build or stylesheet. The prebuilt `@vaneui/ui/css` holds only the utilities VaneUI's components use (see [Installation](/docs/getting-started/installation#css-setup)).
 
-Most components are keyed directly. **Components with sub-themes** (`button`, `card`, `checkbox`, `field`, `radio`, `switch`, `modal`, `menu`, `navLink`, `table`) are nested by sub-theme name (`main`, `content`, `input`, `item`, `root`, etc.). The shape mirrors `themeDefaults`. For example, `Checkbox` keys its box classes under `input`: `extraClasses={{ checkbox: { input: { success: 'ring-2 ring-green-200' } } }}`.
+Most components are keyed directly. **Components with sub-themes** (`button`, `card`, `checkbox`, `field`, `radio`, `switch`, `modal`, `menu`, `navLink`, `table`, `progress`, `breadcrumb`, `segmentedControl`, `accordion`) are nested by sub-theme name (`main`, `content`, `input`, `item`, `root`, etc.). The shape mirrors `themeDefaults`. For example, `Checkbox` keys its box classes under `input`: `extraClasses={{ checkbox: { input: { success: 'ring-2 ring-green-200' } } }}`.
 
 ## Basic usage
 

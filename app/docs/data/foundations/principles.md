@@ -4,7 +4,7 @@ VaneUI's defaults follow a few design principles, so a bare `<Card>`, `<Title>` 
 
 One title, gray supporting text, a status in words, amounts that line up and one solid button.
 
-```tsx preview
+```tsx demo
 <Card>
   <Row justifyBetween flexWrap>
     <Title>Invoice 104</Title>
@@ -70,10 +70,10 @@ Let space group related things and lines separate rows, and keep a `Card` for so
 
 A size prop such as `lg` scales a component as a whole, and controls that share a row take the same size. See [target size and density](/docs/foundations/spacing-and-layout#target-size-and-density).
 
-```tsx preview
+```tsx demo
 <Card sm>
-  <Row flexWrap itemsEnd>
-    <Field label="Email"><Input type="email" placeholder="name@company.com" /></Field>
+  <Row>
+    <Input flex1 type="email" aria-label="Email" placeholder="name@company.com" />
     <Button filled>Subscribe</Button>
   </Row>
 </Card>
@@ -94,7 +94,7 @@ Most of a screen stays gray, and a status color always comes with a word or an i
 
 Cards and buttons sit flat in the page, while menus, popups and dialogs sit above it and bring their own shadow. [Elevation](/docs/foundations/elevation) shows the layers, also in dark mode.
 
-This picture stays light in both themes, because a shadow barely shows in dark mode. Open the menu to see it float over the flat cards.
+This picture stays light in both schemes, because a shadow barely shows in dark mode. Open the menu to see it float over the flat cards.
 
 ```tsx preview
 <Section sm primary rounded itemsStretch data-theme="light">

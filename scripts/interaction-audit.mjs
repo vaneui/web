@@ -109,6 +109,42 @@ export const rest = (page, ms) => within(page, ms, () => false);
 const settle = (page, ms = 0) => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
   .then(() => (ms ? page.waitForTimeout(ms) : undefined));
 
+/** The most a focused control is waited for to stop moving, in ms: a slide in and a busy page after load */
+const STILL_WITHIN = 4_000;
+
+/**
+ * Waits, in page time, until the focused control and the boxes around it stop moving; returns whether they did.
+ * @param {import('playwright').Page} page
+ * @param {number} [bound]
+ * @returns {Promise<boolean>}
+ */
+export const untilStill = (page, bound = STILL_WITHIN) => page.evaluate(async (bound) => {
+  const el = document.activeElement;
+  if (!el || el === document.body) return true;
+  const end = performance.now() + bound;
+  const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+  const boxOf = () => {
+    const r = el.getBoundingClientRect();
+    return [r.left, r.top, r.right, r.bottom];
+  };
+  // Those that end: on the control or a box around it, running or about to start
+  const moving = () => document.getAnimations().filter((animation) => {
+    const target = animation.effect?.target;
+    return target instanceof Element && target.contains(el) && /running|pending/.test(animation.playState)
+      && Number.isFinite(animation.effect.getComputedTiming().endTime);
+  });
+  let before = null;
+  let still = 0;
+  while (performance.now() < end) {
+    await frame();
+    const now = boxOf();
+    still = before && now.every((edge, i) => Math.abs(edge - before[i]) < 0.5) ? still + 1 : 0;
+    before = now;
+    if (still >= 2 && moving().length === 0) return true;
+  }
+  return false;
+}, bound);
+
 /** With `blockScripts` the page stays as the server sent it. Its errors and warnings are added to `problems`. */
 async function open(browser, base, path, { width = 1280, height = 800, theme = 'light', reducedMotion = 'no-preference', javaScriptEnabled = true, clipboard = false, blockScripts = false, init, problems = [] } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion, javaScriptEnabled, colorScheme: theme });
@@ -304,8 +340,8 @@ async function walk(browser, base, path, { width, theme = 'light', backward = fa
     const opacity = seenOpacity(at.layers);
     if (opacity < MIN_FOCUS_OPACITY) issues.push(`${tag}: keyboard: ${at.name} takes focus at opacity ${opacity.toFixed(2)}`);
     if (at.obscured) {
-      // A control that moves into view on focus (the skip link slides down) is measured where it stops
-      await settle(page, 350);
+      // A control that moves into view on focus (a skip link) is measured where it stops, however long a busy page takes
+      await untilStill(page);
       const moved = await page.evaluate(focusState);
       if (moved.obscured) issues.push(`${tag}: keyboard: ${at.name} takes focus under the sticky header, at y ${moved.top}..${moved.bottom}`);
     }
@@ -539,23 +575,51 @@ function allTokensState() {
   const rows = [...root.querySelectorAll('[data-token-row]')];
   const on = (r) => r.checkVisibility({ visibilityProperty: true });
   const field = root.querySelector('input[type=search], [role=searchbox]');
+  /** The words of a row's group that are no row's: its label and its description */
+  const groupTexts = new Map();
+  const groupText = (row) => {
+    const group = row.closest('[data-token-group]');
+    if (!group) return '';
+    if (!groupTexts.has(group)) {
+      const walker = document.createTreeWalker(group, NodeFilter.SHOW_TEXT);
+      let text = '';
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) if (!node.parentElement.closest('[data-token-row]')) text += ` ${node.textContent}`;
+      groupTexts.set(group, text.replace(/\s+/g, ' ').trim().toLowerCase());
+    }
+    return groupTexts.get(group);
+  };
   return {
     shown: rows.filter(on).map((r) => r.dataset.tokenRow),
     shownText: rows.filter(on).map((r) => r.textContent.toLowerCase()),
-    hidden: rows.filter((r) => !on(r)).map((r) => [r.dataset.tokenRow, r.textContent.toLowerCase()]),
+    shownGroupText: rows.filter(on).map(groupText),
+    hidden: rows.filter((r) => !on(r)).map((r) => [r.dataset.tokenRow, r.textContent.toLowerCase(), groupText(r)]),
     field: field?.value ?? null,
     search: location.search,
   };
 }
 
-/** Runs in the page: whether the all-tokens field holds `q` and the list shows only rows that hold it */
+/** Searches of All Tokens for what a token does, the rows each must show, and the groups whose rows it may show too */
+export const ALL_TOKENS_SYNONYMS = [
+  { q: 'padding', rows: ['spacing.4'], groups: ['spacing'] },
+  { q: 'gap', rows: ['spacing.4'], groups: ['spacing'] },
+  { q: 'radius', rows: ['radius.surface.md', 'radius.control.md'], groups: ['radius'] },
+  { q: 'corner', rows: ['radius.surface.md', 'radius.control.md'], groups: ['radius'] },
+  { q: 'height', rows: ['controlHeight.md'], groups: ['height', 'typography'] },
+  { q: 'button', rows: ['controlHeight.md'], groups: ['height', 'radius', 'spacing'] },
+  { q: 'line height', rows: ['--lh-base', 'typography.text.md.base'], groups: ['typography'] },
+  { q: 'shadow', rows: ['--shadow-raised'], groups: ['shadow'] },
+  { q: 'elevation', rows: ['--shadow-raised', '--shadow-overlay', '--shadow-dialog'], groups: ['shadow'] },
+  { q: 'card', rows: ['--shadow-raised', 'radius.surface.md'], groups: ['shadow', 'radius', 'spacing'] },
+];
+
+/** Runs in the page: whether the all-tokens field holds `q` and the list has narrowed for it */
 function allTokensFiltered(q) {
   const root = document.querySelector('[data-reference="all-tokens"]');
   const field = root?.querySelector('input[type=search], [role=searchbox]');
   if (!field || field.value !== q) return false;
   const rows = [...root.querySelectorAll('[data-token-row]')];
   const on = (r) => r.checkVisibility({ visibilityProperty: true });
-  return rows.some((r) => !on(r)) && rows.filter(on).every((r) => r.textContent.toLowerCase().includes(q.toLowerCase()));
+  return rows.some((r) => !on(r)) && rows.some(on);
 }
 
 /** Records what live regions say from now on, with how politely, in window.__said */
@@ -613,30 +677,37 @@ export async function allTokensSearch(browser, base, path) {
   const ramp = tokenLeaves(REFERENCE_TOKENS).filter((leaf) => leaf.path.startsWith('palette.'));
   const rampStep = ramp.find((leaf) => leaf.path === 'palette.neutral.475') ?? ramp[0];
   const queries = [
-    { by: 'name', q: 'duration-slow', row: '--transition-duration-slow' },
-    { by: 'name', q: rampStep.css, row: rampStep.css },
-    { by: 'value', q: tokenColor('light', '--color-chart-1', REFERENCE_TOKENS).hex, row: '--color-chart-1' },
-    { by: 'description', q: word, row: describedName },
+    { by: 'name', q: 'duration-slow', rows: ['--transition-duration-slow'], groups: [] },
+    { by: 'name', q: rampStep.css, rows: [rampStep.css], groups: [] },
+    { by: 'value', q: tokenColor('light', '--color-chart-1', REFERENCE_TOKENS).hex, rows: ['--color-chart-1'], groups: [] },
+    { by: 'description', q: word, rows: [describedName], groups: [] },
+    ...ALL_TOKENS_SYNONYMS.map((s) => ({ by: 'word for what it does', ...s })),
   ];
-  for (const { by, q, row } of queries) {
+  for (const { by, q, rows: want, groups: near } of queries) {
     await field.fill('');
     await page.evaluate(() => { window.__said = []; });
     await field.focus();
     await page.keyboard.type(q, { delay: 20 });
-    await page.waitForFunction((query) => {
+    // Until every row it must find shows and the list has hidden some
+    await page.waitForFunction((names) => {
       const root = document.querySelector('[data-reference="all-tokens"]');
       const rows = [...root.querySelectorAll('[data-token-row]')];
-      return rows.some((r) => !r.checkVisibility({ visibilityProperty: true }))
-        && rows.filter((r) => r.checkVisibility({ visibilityProperty: true })).every((r) => r.textContent.toLowerCase().includes(query));
-    }, q.toLowerCase(), { timeout: REACTS_WITHIN }).catch(() => {});
+      const on = (r) => r.checkVisibility({ visibilityProperty: true });
+      return rows.some((r) => !on(r)) && names.every((name) => rows.some((r) => r.dataset.tokenRow === name && on(r)));
+    }, want, { timeout: REACTS_WITHIN }).catch(() => {});
     await settle(page, 300);
     const now = await page.evaluate(allTokensState);
     const where = `all-tokens: typing "${q}" (a ${by})`;
-    if (!now.shown.includes(row)) issues.push(`${where} does not show ${row}`);
-    const stray = now.shown.filter((_, i) => !now.shownText[i].includes(q.toLowerCase()));
+    const lower = q.toLowerCase();
+    const missing = want.filter((name) => !now.shown.includes(name));
+    if (missing.length) issues.push(`${where} does not show ${missing.join(', ')}`);
+    if (!now.hidden.length) issues.push(`${where} hides no row: the search does not narrow the list`);
+    // A row may show when it holds the query, when its group's label or description does, or its group's word stands for it
+    const stray = now.shown.filter((name, i) => !now.shownText[i].includes(lower) && !now.shownGroupText[i].includes(lower)
+      && !near.includes(tokenGroupOf(rowsOf.get(name)?.[0] ?? '')));
     if (stray.length) issues.push(`${where} still shows ${stray.length} rows without it, such as ${stray[0]}`);
-    const missed = now.hidden.filter(([, text]) => text.includes(q.toLowerCase()));
-    if (missed.length) issues.push(`${where} hides ${missed.length} rows that hold it, such as ${missed[0][0]}`);
+    const missed = now.hidden.filter(([, text, groupText]) => text.includes(lower) || groupText.includes(lower));
+    if (missed.length) issues.push(`${where} hides ${missed.length} rows that hold it or whose group does, such as ${missed[0][0]}`);
     if (new URLSearchParams(now.search).get('q') !== q) issues.push(`${where} does not put ?q=${q} in the URL (${now.search || 'no query'})`);
     const said = await page.evaluate(() => window.__said);
     const count = new RegExp(`(^|\\D)${now.shown.length}(\\D|$)`);

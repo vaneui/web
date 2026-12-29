@@ -41,45 +41,51 @@ const headCellClasses =
 
 function PropsTable({ rows, label }: { rows: PropRow[]; label: string }) {
   return (
-    // A tab stop, so a keyboard can scroll it. `relative` clips the hidden "yes" spans, which widened the page.
-    <div className="relative overflow-x-auto w-full" tabIndex={0} role="region" aria-label={label}>
-      <table className={tableClasses}>
-        <thead>
-          <tr>
-            <th scope="col" className={headCellClasses}>Prop</th>
-            <th scope="col" className={headCellClasses}>Category</th>
-            <th scope="col" className={headCellClasses}>Default</th>
-            <th scope="col" className={headCellClasses}>Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={`${row.categoryKey}:${row.prop}`}>
-              <td className={narrowCellClasses}>
-                <Code>{row.prop}</Code>
-              </td>
-              <td className={narrowCellClasses}>
-                <Text sm secondary>{row.category}</Text>
-              </td>
-              <td className={narrowCellClasses}>
-                {row.isDefault ? (
-                  // An aria-label on a paragraph is not read out: the tick is hidden and the cell says yes
-                  <Text sm>
-                    <span aria-hidden="true">{'✓'}</span>
-                    <Text srOnly as="span">yes</Text>
-                  </Text>
-                ) : null}
-              </td>
-              <td className={cellClasses}>
-                {row.description ? (
-                  <Text sm>{renderDescription(row.description)}</Text>
-                ) : null}
-              </td>
+    // Below 768px the last two columns start past the screen's edge, so a line above the table says it scrolls.
+    <Col xs wFull>
+      <Text xs secondary mobileShow data-scroll-cue>
+        Scroll the table sideways for the Default and Description columns.
+      </Text>
+      {/* A tab stop, so a keyboard can scroll it. `relative` clips the hidden "yes" spans, which widened the page. */}
+      <div className="relative overflow-x-auto w-full" tabIndex={0} role="region" aria-label={label}>
+        <table className={tableClasses}>
+          <thead>
+            <tr>
+              <th scope="col" className={headCellClasses}>Prop</th>
+              <th scope="col" className={headCellClasses}>Category</th>
+              <th scope="col" className={headCellClasses}>Default</th>
+              <th scope="col" className={headCellClasses}>Description</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={`${row.categoryKey}:${row.prop}`}>
+                <td className={narrowCellClasses}>
+                  <Code>{row.prop}</Code>
+                </td>
+                <td className={narrowCellClasses}>
+                  <Text sm secondary>{row.category}</Text>
+                </td>
+                <td className={narrowCellClasses}>
+                  {row.isDefault ? (
+                    // An aria-label on a paragraph is not read out: the tick is hidden and the cell says yes
+                    <Text sm>
+                      <span aria-hidden="true">{'✓'}</span>
+                      <Text srOnly as="span">yes</Text>
+                    </Text>
+                  ) : null}
+                </td>
+                <td className={cellClasses}>
+                  {row.description ? (
+                    <Text sm>{renderDescription(row.description)}</Text>
+                  ) : null}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Col>
   );
 }
 

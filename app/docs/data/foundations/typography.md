@@ -12,6 +12,23 @@ type-specimen
 
 You change size with a prop such as `sm` or `lg`, never with a pixel value. Buttons and fields keep 14px text from `sm` to `lg`, and grow in height and padding instead.
 
+```tsx demo
+<Col style={{ maxWidth: '22rem' }}>
+  <Row>
+    <Input flex1 aria-label="Small field" defaultValue="sm: 14px" />
+    <Button>Save</Button>
+  </Row>
+  <Row>
+    <Input md flex1 aria-label="Medium field" defaultValue="md: 14px" />
+    <Button md>Save</Button>
+  </Row>
+  <Row>
+    <Input lg flex1 aria-label="Large field" defaultValue="lg: 14px" />
+    <Button lg>Save</Button>
+  </Row>
+</Col>
+```
+
 ## Weight and color carry hierarchy before size
 
 Titles are semibold, buttons and labels are medium, and body text is regular. Those weights, plus `secondary` for quieter text, are usually enough to show what matters. A bigger size is the last thing to reach for.
@@ -144,13 +161,13 @@ On an app screen, leave the three headings at their default size. `lg` and `xl` 
 
 ## Panel scale inside cards, dialogs and popups
 
-A panel has less room than a page, so its text is set smaller for you. In a `Card`, `Modal`, `Popup` or open `Accordion` item, `Text` with no size prop is 14px instead of 16px, and a `Title` 18px on every screen width. A `Tooltip` has its own sizes.
+A panel has less room than a page, so its body text is set smaller for you. In a `Card`, `Modal`, `Popup` or open `Accordion` item, `Text` with no size prop is 14px instead of 16px. A `Title` there keeps 18px at every screen width. On a phone a page `Title` is 16px, so head a section of the page with `SectionTitle`, which is never smaller than a card's title. A `Tooltip` has its own sizes.
 
 ```tsx preview
 <Grid2>
   <Col>
     <Text xs secondary>On the page</Text>
-    <Title as="div">Storage</Title>
+    <SectionTitle as="div">Storage</SectionTitle>
     <Text>You have used 6 of 10GB. Old exports take up most of it.</Text>
   </Col>
   <Col>

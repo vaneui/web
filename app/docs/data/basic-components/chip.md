@@ -2,14 +2,14 @@
 componentKey: chip
 importPath: 'import { Chip } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/chip/Chip.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Chip is for values a reader scans as a group, such as the tags on an article or the filters applied to a list. It renders a `<span>`, or an `<a>` when `href` is set, and its label does not wrap.
 
 ## Basic usage
 
-Chip is a compact token for tags or attributes. Leave a set of tags in the default gray, and keep the colors for a value that needs one.
+Leave a set of tags in the default gray, and keep the colors for a value that needs one. A Chip with no props is `md`, `secondary`, `outline` and `squircle`.
 
 ```tsx demo
 <Row flexWrap>
@@ -22,7 +22,7 @@ Chip is a compact token for tags or attributes. Leave a set of tags in the defau
 
 ## Chip, Badge or Button: choosing the right one
 
-Use Chip for a set of values: the tags on an article, the filters applied to a list, the attributes of a product. A Chip can be a link to everything with that value (`href`) or a filter the reader turns on and off (`onClick` with `aria-pressed`). Choose another component when:
+Use Chip for a set of values. A Chip can be a link to everything with that value (`href`) or a filter the reader turns on and off (`onClick` with `aria-pressed`). Choose another component when:
 
 - It shows a status or a count: use a [Badge](/docs/basic-components/badge).
 - A click runs a one-off action, such as "Export": use a [Button](/docs/basic-components/button), which renders a native `<button>`.
@@ -45,7 +45,7 @@ Chips come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size drives fo
 
 ## Appearances
 
-Each `appearance` prop maps to a semantic color from the active theme.
+Each `appearance` prop maps to a semantic color from the active theme. `secondary` is the default.
 
 ```tsx demo
 <Row flexWrap>
@@ -112,7 +112,7 @@ Chips default to `fontSans` at weight 500 (`fontMedium`). Override the family wi
 
 ## With icon
 
-Drop an icon directly inside the chip. `gap` is on by default, so spacing is automatic.
+Put an icon directly inside the chip. `gap` is on by default, so spacing is automatic.
 
 ```tsx demo
 <Row flexWrap>
@@ -124,7 +124,7 @@ Drop an icon directly inside the chip. `gap` is on by default, so spacing is aut
 
 ## Tag lists
 
-The canonical chip pattern: a wrapping row of tokens that label or categorize content. Chip is presentational, so for clickable tags give it an `href` (see As Link) or wire your own `onClick` (see Clickable chips).
+A tag list is a wrapping row of Chips that label or categorize content. Chip is presentational, so give a clickable tag an `href` (see [As Link](#as-link)) or an `onClick` (see [Clickable chips](#clickable-chips)).
 
 ```tsx demo
 <Card>

@@ -6,7 +6,7 @@ import { Title } from '../docs/demoHeadings';
 /** A card with a title, a line of text and two buttons: a surface, its type and its controls */
 export function ReportCard() {
   return (
-    <Card>
+    <Card className="bp-on-steps">
       <Title>Weekly report</Title>
       <Text>Sent to the whole team every Monday morning.</Text>
       <Row sm>

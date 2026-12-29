@@ -31,6 +31,64 @@ Progress is for a task the user waits on whose end is known, or will be: an uplo
 - **Content loading into a known layout:** the `skeleton` prop ([Skeleton](/docs/basic-components/skeleton)).
 - **A level that is not a task**, such as storage used or the strength of a password: Progress can draw it, but pass `role="meter"`, since a `progressbar` tells a screen reader that work is under way. Your `role` replaces the default.
 
+## Sizes
+
+Size sets the bar height: 2, 4, 6, 8 and 12px from `xs` to `xl`, with `md` (6px) as the default. In a [Row](/docs/layout-components/row), `flex1` lets the bar take the space its label leaves.
+
+```tsx demo
+<Col>
+  <Row>
+    <Text sm secondary className="w-8">xs</Text>
+    <Progress xs flex1 value={60} aria-label="Progress xs"/>
+  </Row>
+  <Row>
+    <Text sm secondary className="w-8">sm</Text>
+    <Progress sm flex1 value={60} aria-label="Progress sm"/>
+  </Row>
+  <Row>
+    <Text sm secondary className="w-8">md</Text>
+    <Progress flex1 value={60} aria-label="Progress md"/>
+  </Row>
+  <Row>
+    <Text sm secondary className="w-8">lg</Text>
+    <Progress lg flex1 value={60} aria-label="Progress lg"/>
+  </Row>
+  <Row>
+    <Text sm secondary className="w-8">xl</Text>
+    <Progress xl flex1 value={60} aria-label="Progress xl"/>
+  </Row>
+</Col>
+```
+
+## Appearances
+
+The fill is a filled bar in the appearance color, and the track stays neutral whatever the appearance. Without an appearance, the fill is the blue `accent`. Set `primary` for the near-black ink fill in light mode (near-white in dark mode). Under more contrast (`prefers-contrast: more`) the track is gray with a 1px edge. This makes the track stand out from its surface, and the value from the track.
+
+```tsx demo
+<Col>
+  <Progress value={70} aria-label="Primary"/>
+  <Progress accent value={70} aria-label="Accent"/>
+  <Progress secondary value={70} aria-label="Secondary"/>
+  <Progress tertiary value={70} aria-label="Tertiary"/>
+  <Progress success value={70} aria-label="Success"/>
+  <Progress danger value={70} aria-label="Danger"/>
+  <Progress warning value={70} aria-label="Warning"/>
+  <Progress info value={70} aria-label="Info"/>
+</Col>
+```
+
+## Shapes
+
+`pill` is the default. `squircle`, `rounded` and `sharp` square the ends off, and the fill follows the shape of the track.
+
+```tsx demo
+<Col>
+  <Progress lg value={45} aria-label="Pill progress"/>
+  <Progress lg rounded value={45} aria-label="Rounded progress"/>
+  <Progress lg sharp value={45} aria-label="Sharp progress"/>
+</Col>
+```
+
 ## Setting the range with max
 
 Set `max` when the value counts something other than percent, such as steps or megabytes. `value` is clamped to the range 0 to `max`: a value above `max` shows a full bar and reports `max` in `aria-valuenow`, and a negative value shows an empty one.
@@ -65,64 +123,6 @@ To pin the bar to the top of the window as a reading indicator, fix its position
 
 ```tsx
 <Progress scrollProgress xs sharp style={{ position: 'fixed', top: 0, left: 0, right: 0 }}/>
-```
-
-## Sizes
-
-Size sets the bar height: 2, 4, 6, 8 and 12px from `xs` to `xl`, with `md` (6px) as the default. In a [Row](/docs/layout-components/row), `flex1` lets the bar take the space its label leaves.
-
-```tsx demo
-<Col>
-  <Row>
-    <Text sm secondary className="w-8">xs</Text>
-    <Progress xs flex1 value={60} aria-label="Progress xs"/>
-  </Row>
-  <Row>
-    <Text sm secondary className="w-8">sm</Text>
-    <Progress sm flex1 value={60} aria-label="Progress sm"/>
-  </Row>
-  <Row>
-    <Text sm secondary className="w-8">md</Text>
-    <Progress flex1 value={60} aria-label="Progress md"/>
-  </Row>
-  <Row>
-    <Text sm secondary className="w-8">lg</Text>
-    <Progress lg flex1 value={60} aria-label="Progress lg"/>
-  </Row>
-  <Row>
-    <Text sm secondary className="w-8">xl</Text>
-    <Progress xl flex1 value={60} aria-label="Progress xl"/>
-  </Row>
-</Col>
-```
-
-## Appearances
-
-The fill is a filled bar in the appearance color, and the track stays neutral whatever the appearance. Without an appearance, the fill is the blue `accent`. Set `primary` for the near-black ink fill in light mode (near-white in dark mode).
-
-```tsx demo
-<Col>
-  <Progress value={70} aria-label="Primary"/>
-  <Progress accent value={70} aria-label="Accent"/>
-  <Progress secondary value={70} aria-label="Secondary"/>
-  <Progress tertiary value={70} aria-label="Tertiary"/>
-  <Progress success value={70} aria-label="Success"/>
-  <Progress danger value={70} aria-label="Danger"/>
-  <Progress warning value={70} aria-label="Warning"/>
-  <Progress info value={70} aria-label="Info"/>
-</Col>
-```
-
-## Shapes
-
-`pill` is the default. `squircle`, `rounded` and `sharp` square the ends off, and the fill follows the shape of the track.
-
-```tsx demo
-<Col>
-  <Progress lg value={45} aria-label="Pill progress"/>
-  <Progress lg rounded value={45} aria-label="Rounded progress"/>
-  <Progress lg sharp value={45} aria-label="Sharp progress"/>
-</Col>
 ```
 
 ## Animating the progress bar to a new value
@@ -165,6 +165,15 @@ When a visible label names the bar, point `aria-labelledby` at it instead of rep
 </Col>
 ```
 
+## Other props
+
+Besides the boolean props (`indeterminate` and `scrollProgress` among them):
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `value` |  | Current value, clamped to 0 to `max`. Required unless `indeterminate` or `scrollProgress` is set |
+| `max` | `100` | Upper bound of the range |
+
 ## Progress do and don't
 
 **Do:** name the work and show the figure as text beside the bar, as the [first example](#basic-usage) does, because the length of a bar is hard to read exactly.
@@ -204,3 +213,17 @@ Progress has two theme nodes for [themeDefaults](/docs/customization/theme-defau
   <Progress value={65} aria-label="Import"/>
 </ThemeProvider>
 ```
+
+## Frequently asked questions
+
+### Should I show a percentage or a count?
+
+Show what the reader can act on. A count such as "3 of 8 files" says how much work is left and fits steps and file batches. A percentage fits a single large task, such as one upload. Put the figure as text beside the bar, and set `aria-valuetext` to the same wording when it is a count.
+
+### When should I use `indeterminate`?
+
+Use it while the total is unknown, such as waiting for a server to start an import, and switch to a `value` as soon as you know it. Do not fake a value that creeps toward the end: readers take it as real. For a short wait next to text or inside a button, a Spinner is smaller.
+
+### How do I tell screen reader users the task finished?
+
+The bar has no live region, so a change of `value` is not announced on its own. When the work ends, render a message such as `<Alert success polite>Upload complete</Alert>`, or update a visible status text that is already a live region. Changing the bar to `success` alone tells a screen reader nothing.

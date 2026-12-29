@@ -2,14 +2,15 @@
 componentKey: card
 importPath: 'import { Card } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/card/Card.tsx
-since: 0.9.0
+since: 1.0.0
+propsTables: Card=card.main, CardHeader=card.header, CardBody=card.body, CardFooter=card.footer
 ---
 
 Use a Card for one self-contained unit of content, such as a product, a profile or a group of settings, that should read as its own panel. A set of cards usually goes in a [Grid](/docs/layout-components/grid), so each card gets the same column width. When the content needs padding and spacing but no border, use [Stack](/docs/layout-components/stack); for a full-width band with its own background, use [Section](/docs/layout-components/section).
 
 ## Basic usage
 
-A card container with default styling. `md`, `primary`, `outline`, `squircle`, `border`, `padding`, `gap`, `flex`, and `column` are all defaults: no need to specify them. A `md` Card has a 16px gap between its children.
+`md`, `primary`, `outline`, `squircle`, `border`, `padding`, `gap`, `flex`, and `column` are all defaults, so a bare Card needs none of them. A `md` Card has a 16px gap between its children.
 
 ```tsx demo
 <Card>
@@ -17,6 +18,14 @@ A card container with default styling. `md`, `primary`, `outline`, `squircle`, `
   <Text>Team members can see every project and leave comments.</Text>
   <Button filled>Invite members</Button>
 </Card>
+```
+
+## Anatomy
+
+A Card built from parts stacks a header, a body and a footer on one bordered surface.
+
+```anatomy
+card
 ```
 
 ## Card, Alert or Accordion: when content needs its own surface
@@ -59,7 +68,7 @@ Cards come in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size also
 
 ### Type sizes inside a Card
 
-A card reads one step smaller than the page (a `Modal`, a `Popup` and an `Accordion`'s content use the same scale). A `Title` placed in the Card, in one of its parts or in a `Col`, `Stack`, `Row` or `Grid` wrapper there, at any depth, runs 14, 16, 18, 20 and 24px from `xs` to `xl`, 18px by default, at every screen width. An unsized `Text`, `List` or `Blockquote` there is 14px, the size of `<Text sm>`. One with `xs`, `sm`, `lg` or `xl` keeps its size, so give a figure that should stand out a larger size (`<Title xl>` for a 24px stat). Text placed straight in the Card, without a `Text`, is 14px too, since 1.10 (it kept the page size before). Before `@vaneui/ui` 1.8.3 a Title in a Card was 24px and a Text 16px, the sizes of page headings and page copy. Before 1.8.6 the sizes reached only four wrappers deep, and a browser without `@scope` (before Safari 26.4 and Firefox 146) shows the page sizes inside wrappers.
+A card reads one step smaller than the page (a `Modal`, a `Popup` and an `Accordion`'s content use the same scale). A `Title` placed in the Card, in one of its parts or in a `Col`, `Stack`, `Row` or `Grid` wrapper there, at any depth, runs 14, 16, 18, 20 and 24px from `xs` to `xl`, 18px by default, at every screen width. An unsized `Text`, `List` or `Blockquote` there is 14px, the size of `<Text sm>`. One with `xs`, `sm`, `lg` or `xl` keeps its size, so give a figure that should stand out a larger size (`<Title xl>` for a 24px stat). Text placed straight in the Card, without a `Text`, is 14px too, since 1.10 (it kept the page size before). Before `@vaneui/ui` 1.8.3 a Title in a Card was 24px and a Text 16px, the sizes of page headings and page copy. Before 1.8.6 the sizes reached only four wrappers deep, and a browser without `@scope` (before Safari 17.4 and Firefox 146) shows the page sizes inside wrappers.
 
 | Element in a Card | `xs` | `sm` | `md` (default) | `lg` | `xl` |
 |---|---|---|---|---|---|

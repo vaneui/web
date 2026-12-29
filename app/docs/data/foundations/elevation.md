@@ -4,11 +4,11 @@ Elevation shows what sits above what. VaneUI keeps the page flat and saves shado
 
 Each layer adds one signal to the one below it. The page uses space and lines. A card adds a border and its own surface. A menu or popup adds a shadow. A dialog also dims everything behind it.
 
-The shadow pictures on this page stay light in both themes, because a shadow barely shows in dark mode.
+The shadow pictures on this page stay light in both schemes, because a shadow barely shows in dark mode.
 
 ```tsx preview
-<Section sm primary rounded noPadding relative overflowHidden itemsStretch data-theme="light">
-  <Col sm noGap padding style={{ paddingBottom: '9rem' }}>
+<Section sm primary rounded noPadding noGap overflowHidden itemsStretch data-theme="light">
+  <Col sm noGap padding>
     <Text sm fontSemibold>1. Page</Text>
     <Text sm secondary>Invoices, 12 this month</Text>
     <Card sm>
@@ -24,7 +24,7 @@ The shadow pictures on this page stay light in both themes, because a shadow bar
       </Card>
     </Row>
   </Col>
-  <Col sm padding itemsCenter justifyEnd style={{ position: 'absolute', inset: 0, background: 'color-mix(in oklab, black 35%, transparent)' }}>
+  <Col sm padding itemsCenter style={{ background: 'color-mix(in oklab, black 35%, transparent)' }}>
     <Card sm style={{ width: '13rem', maxWidth: '100%', boxShadow: 'var(--shadow-dialog)' }}>
       <Text sm fontSemibold>4. Dialog over a scrim</Text>
       <Text sm>Delete file?</Text>
@@ -44,42 +44,37 @@ A shadow says "this is above the page". That is false for a card in a grid, and 
 
 Group content inside one card with lines, not with a second card: see [Grouping without nesting cards](/docs/foundations/spacing-and-layout#grouping-without-nesting-cards).
 
+```tsx demo
+<Col>
+  <Card sm>
+    <Text fontSemibold>Storage</Text>
+    <Text sm secondary>42GB of 100GB used</Text>
+  </Card>
+  <Card sm>
+    <Text fontSemibold>Members</Text>
+    <Text sm secondary>8 seats in use</Text>
+  </Card>
+</Col>
+```
+
+**Do:** separate cards with their borders and the space between them.
+
 ```tsx preview
 <Section sm primary rounded itemsStretch data-theme="light">
-  <Grid2>
-    <Col>
-      <Col>
-        <Card sm>
-          <Text fontSemibold>Storage</Text>
-          <Text sm secondary>42GB of 100GB used</Text>
-        </Card>
-        <Card sm>
-          <Text fontSemibold>Members</Text>
-          <Text sm secondary>8 seats in use</Text>
-        </Card>
-      </Col>
-      <Row itemsStart>
-        <Badge success>Do</Badge>
-        <Text sm>Separate cards with their borders and the space between them.</Text>
-      </Row>
-    </Col>
-    <Col>
-      <Col>
-        <Card sm shadow>
-          <Text fontSemibold>Storage</Text>
-          <Text sm secondary>42GB of 100GB used</Text>
-        </Card>
-        <Card sm shadow>
-          <Text fontSemibold>Members</Text>
-          <Text sm secondary>8 seats in use</Text>
-        </Card>
-      </Col>
-      <Row itemsStart>
-        <Badge danger>Don&apos;t</Badge>
-        <Text sm>Shadow every card, so that all of them claim to float.</Text>
-      </Row>
-    </Col>
-  </Grid2>
+  <Col>
+    <Card sm shadow>
+      <Text fontSemibold>Storage</Text>
+      <Text sm secondary>42GB of 100GB used</Text>
+    </Card>
+    <Card sm shadow>
+      <Text fontSemibold>Members</Text>
+      <Text sm secondary>8 seats in use</Text>
+    </Card>
+  </Col>
+  <Row itemsStart>
+    <Badge danger>Don&apos;t</Badge>
+    <Text sm>Shadow every card, so that all of them claim to float.</Text>
+  </Row>
 </Section>
 ```
 

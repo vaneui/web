@@ -28,6 +28,14 @@ The items of an Accordion share a generated `name`, so opening one closes the ot
 
 `name` on the Accordion sets the group name yourself, for two Accordions that should share one open item.
 
+## Anatomy
+
+An Accordion is a bordered group of items, each with a summary row, a chevron and its content.
+
+```anatomy
+accordion
+```
+
 ## Accordion, Card or SegmentedControl: when to hide content behind a row
 
 Accordion fits content that some readers need and others skip, such as FAQ answers, advanced settings or the details of an order line. The titles stay in view, so the reader scans them and opens only what applies. Reach for another component when the job is different:
@@ -74,42 +82,6 @@ return (
 );
 ```
 
-## Disabled items
-
-`disabled` on an item keeps it closed and out of reach of the keyboard. The row keeps the pointer and shows `not-allowed` (from `@vaneui/ui` 1.15.0), and a click does nothing.
-
-```tsx demo
-<Accordion>
-  <AccordionItem title="Available">
-    <Text>This item opens.</Text>
-  </AccordionItem>
-  <AccordionItem title="Locked" disabled>
-    <Text>This content is not reachable.</Text>
-  </AccordionItem>
-</Accordion>
-```
-
-## Variants
-
-The variant goes on the Accordion. `outline` (default) draws the border and the dividers, `ghost` keeps the dividers only, and `filled` tints the group.
-
-```tsx demo
-<Col>
-  <Accordion>
-    <AccordionItem title="Outline" defaultOpen><Text>Border and dividers.</Text></AccordionItem>
-    <AccordionItem title="Second row"><Text>More content.</Text></AccordionItem>
-  </Accordion>
-  <Accordion ghost>
-    <AccordionItem title="Ghost" defaultOpen><Text>Dividers only.</Text></AccordionItem>
-    <AccordionItem title="Second row"><Text>More content.</Text></AccordionItem>
-  </Accordion>
-  <Accordion filled>
-    <AccordionItem title="Filled" defaultOpen><Text>A tinted group.</Text></AccordionItem>
-    <AccordionItem title="Second row"><Text>More content.</Text></AccordionItem>
-  </Accordion>
-</Col>
-```
-
 ## Sizes
 
 Accordion comes in `xs`, `sm`, `md` (default), `lg` and `xl`. The items follow the size of the Accordion, so you set it once. Text in an item runs on the [panel scale](/docs/foundations/typography#panel-scale-inside-cards-dialogs-and-popups): an unsized `Text` is 14px.
@@ -136,17 +108,70 @@ From `@vaneui/ui` 1.16.0, a row and its content take the inline padding of a `Ca
 </Col>
 ```
 
-## Appearances and shapes
+## Appearances
 
-Accordion takes the appearance props (`accent`, `success`, `danger` and the rest) and the shape props (`pill`, `sharp`, `squircle`) like [Card](/docs/layout-components/card).
+Accordion takes the appearance props (`accent`, `success`, `danger` and the rest) like [Card](/docs/layout-components/card).
 
 ```tsx demo
-<Accordion accent sharp>
-  <AccordionItem title="Accent and sharp" defaultOpen>
+<Accordion accent>
+  <AccordionItem title="Accent" defaultOpen>
     <Text>The border and the focus ring take the accent color.</Text>
   </AccordionItem>
   <AccordionItem title="Second row">
     <Text>More content.</Text>
+  </AccordionItem>
+</Accordion>
+```
+
+## Variants
+
+The variant goes on the Accordion. `outline` (default) draws the border and the dividers, `ghost` keeps the dividers only, and `filled` tints the group.
+
+```tsx demo
+<Col>
+  <Accordion>
+    <AccordionItem title="Outline" defaultOpen><Text>Border and dividers.</Text></AccordionItem>
+    <AccordionItem title="Second row"><Text>More content.</Text></AccordionItem>
+  </Accordion>
+  <Accordion ghost>
+    <AccordionItem title="Ghost" defaultOpen><Text>Dividers only.</Text></AccordionItem>
+    <AccordionItem title="Second row"><Text>More content.</Text></AccordionItem>
+  </Accordion>
+  <Accordion filled>
+    <AccordionItem title="Filled" defaultOpen><Text>A tinted group.</Text></AccordionItem>
+    <AccordionItem title="Second row"><Text>More content.</Text></AccordionItem>
+  </Accordion>
+</Col>
+```
+
+## Shapes
+
+`squircle` is the default. `rounded`, `pill` and `sharp` change the corners of the group, as on [Card](/docs/layout-components/card).
+
+```tsx demo
+<Accordion sharp>
+  <AccordionItem title="Sharp corners" defaultOpen>
+    <Text>The group has no radius.</Text>
+  </AccordionItem>
+  <AccordionItem title="Second row">
+    <Text>More content.</Text>
+  </AccordionItem>
+</Accordion>
+```
+
+## States
+
+### Disabled items
+
+`disabled` on an item keeps it closed and out of reach of the keyboard. The row keeps the pointer and shows `not-allowed` (from `@vaneui/ui` 1.15.0), and a click does nothing.
+
+```tsx demo
+<Accordion>
+  <AccordionItem title="Available">
+    <Text>This item opens.</Text>
+  </AccordionItem>
+  <AccordionItem title="Locked" disabled>
+    <Text>This content is not reachable.</Text>
   </AccordionItem>
 </Accordion>
 ```
@@ -170,6 +195,20 @@ The whole row is the toggle, so a button or link inside `title` would trigger bo
   </AccordionItem>
 </Accordion>
 ```
+
+## Other props
+
+`AccordionItem` and `Accordion` take these besides the boolean props.
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `title` |  | Content of the summary row on `AccordionItem` |
+| `defaultOpen` | `false` | Opens the item at first, for an uncontrolled item |
+| `open` |  | Open state of a controlled item. Pair it with `onOpenChange` |
+| `onOpenChange` |  | Called with the new state when the user opens or closes the item |
+| `disabled` | `false` | Keeps the item as it is and takes its row out of the Tab order |
+| `multiple` | `false` | On `Accordion`: lets several items be open at once |
+| `name` | generated | On `Accordion`: group name the items share. Ignored with `multiple` |
 
 ## Accordion do and don't
 
@@ -202,3 +241,17 @@ What you add:
 - Content wrapped in `Text` and other components, with buttons and links in the content, never in `title` (see [Keep controls out of the title](#keep-controls-out-of-the-title)).
 
 See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
+
+## Frequently asked questions
+
+### Should more than one item be open at once?
+
+Keep the default, one at a time, when each item answers a separate question, such as an FAQ, so the list stays short. Add `multiple` when readers compare items or fill in several of them, such as filter groups or settings, because closing one item to open the next loses their place.
+
+### Should an Accordion hide required form fields?
+
+Better not. A field in a closed item is out of sight, so a user can submit without knowing it exists and then miss the error. Keep required fields on the page. Put optional settings in an item, and if one can fail validation, control its `open` state and open it when it has an error.
+
+### Does a closed item hide its content from search?
+
+No. The content stays in the DOM inside a native `<details>` element, so search engines can read it and find-in-page in a browser that supports it opens the matching item. People who skim still see only the titles, so keep anything every reader needs outside the Accordion.

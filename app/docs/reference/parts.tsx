@@ -17,10 +17,11 @@ interface TokenChipProps {
   chip: ChipStyle;
 }
 
-/** Painted with the live property. A fill the scheme leaves out falls back to the page color, as surfaces do. */
+/** Painted with the live property, or the chip's `paint`; a fill the scheme leaves out takes the page color. */
 export function TokenChip({ token, scheme, chip }: TokenChipProps) {
+  const own = chip.kind === 'fill' ? `var(${token}, var(--color-bg-primary))` : `var(${token})`;
   const style = {
-    '--ref-chip': chip.kind === 'fill' ? `var(${token}, var(--color-bg-primary))` : `var(${token})`,
+    '--ref-chip': chip.paint?.[scheme] ?? own,
     ...(chip.on ? { '--ref-chip-on': `var(${chip.on})` } : {}),
   } as React.CSSProperties;
   return (

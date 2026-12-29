@@ -89,7 +89,7 @@ export default function SpacingScale() {
         <Col lg>
           <Col sm>
             <Text sm secondary>
-              <Code sm>{SPACING_BASE.css}</Code> is {SPACING_BASE.px}px. A step is named by how many times it holds it.
+              <Code sm>{SPACING_BASE.css}</Code> is {SPACING_BASE.px}px. A step is named by how many times it holds it. Most paddings and gaps are a step, while the side padding of a control follows the control&apos;s height.
             </Text>
             <Col as="ul" role="list" aria-label="Spacing steps" noGap className="ref-bars">
               {SPACING_STEPS.map((s) => (

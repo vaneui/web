@@ -40,9 +40,21 @@ A Switch inside a Label inherits the Label's size, so set it once.
 </Col>
 ```
 
+### Explicit size on the control
+
+The Switch takes its own size prop, which wins over the size inherited from the Label.
+
+```tsx demo
+<Col>
+  <Label row itemsCenter lg><Switch xs defaultChecked/> xs track, lg label</Label>
+  <Label row itemsCenter lg><Switch defaultChecked/> inherited lg</Label>
+  <Label row itemsCenter lg><Switch xl defaultChecked/> xl track, lg label</Label>
+</Col>
+```
+
 ## Appearances
 
-The appearance colours the track when the switch is on, and the focus ring. A Switch is blue (`accent`) by default. A filled Switch that is off is a gray track with a white knob, and the default `md` track is 32x18px.
+The appearance colors the track when the switch is on, and the focus ring. A Switch is blue (`accent`) by default. A filled Switch that is off is a gray track with a white knob, and the track is 32x18px on its own (`md`) and about 28x16px inside a `Label` (`sm`).
 
 ```tsx demo
 <Row flexWrap>
@@ -57,6 +69,18 @@ The appearance colours the track when the switch is on, and the focus ring. A Sw
 </Row>
 ```
 
+## Variants
+
+Switch is `filled` by default: the track fills with the appearance color when on. `outline` and `ghost` look the same here: both keep the track unfilled and draw its border and the knob in the appearance color when on.
+
+```tsx demo
+<Col>
+  <Label row itemsCenter><Switch defaultChecked/> filled, the default</Label>
+  <Label row itemsCenter><Switch outline defaultChecked/> outline</Label>
+  <Label row itemsCenter><Switch ghost defaultChecked/> ghost</Label>
+</Col>
+```
+
 ## Shapes
 
 Switch is `pill` by default. The shape applies to the track and the knob together: the knob's corner radius insets from the track's by the track padding, so the two stay concentric instead of a round knob sitting in a square track.
@@ -69,33 +93,9 @@ Switch is `pill` by default. The shape applies to the track and the knob togethe
 </Col>
 ```
 
-## Variants
-
-Switch is `filled` by default: the track fills with the appearance colour when on. `outline` keeps the track transparent and colours its border instead.
-
-```tsx demo
-<Col>
-  <Label row itemsCenter><Switch defaultChecked/> filled, the default</Label>
-  <Label row itemsCenter><Switch outline defaultChecked/> outline</Label>
-  <Label row itemsCenter><Switch ghost defaultChecked/> ghost</Label>
-</Col>
-```
-
-## Explicit size on the control
-
-The Switch takes its own size prop, which wins over the size inherited from the Label.
-
-```tsx demo
-<Col>
-  <Label row itemsCenter lg><Switch xs defaultChecked/> xs track, lg label</Label>
-  <Label row itemsCenter lg><Switch defaultChecked/> inherited lg</Label>
-  <Label row itemsCenter lg><Switch xl defaultChecked/> xl track, lg label</Label>
-</Col>
-```
-
 ## States
 
-A `readOnly` switch keeps its value when clicked and keeps its colours, with the default cursor; `Checkbox` and `Radio` behave the same way. Before `@vaneui/ui` 1.14.0 they faded like a read-only text field, which now turns gray instead.
+A `readOnly` switch keeps its value when clicked and keeps its colors, with the default cursor; `Checkbox` and `Radio` behave the same way. Before `@vaneui/ui` 1.14.0 they faded like a read-only text field, which now turns gray instead.
 
 ```tsx demo
 <Col>
@@ -133,6 +133,19 @@ Switch renders a native `<input type="checkbox">` with `role="switch"`, under a 
 A Switch shows a focus ring from the keyboard. `readOnly` cancels the click, so Space and a pointer leave it as it is, and adds `aria-readonly`; `invalid` adds `aria-invalid`. A Switch smaller than 24px takes the pointer in an invisible area around the track, up to 24px.
 
 What you add: the setting name as text inside a Label, or an `aria-label` (see the questions below), and a visible message when the change does something elsewhere on the screen. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
+
+## Customizing
+
+Set app-wide Switch defaults with `ThemeProvider`'s `themeDefaults`. The control is `switch.input`; `switch.thumb` is the knob and `switch.wrapper` the element around them.
+
+```tsx demo
+<ThemeProvider themeDefaults={{ switch: { input: { lg: true } } }}>
+  <Label row itemsCenter>
+    <Switch defaultChecked/>
+    Every Switch in this provider is lg
+  </Label>
+</ThemeProvider>
+```
 
 ## Frequently asked questions
 

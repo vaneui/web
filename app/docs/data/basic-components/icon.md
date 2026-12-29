@@ -2,7 +2,7 @@
 componentKey: icon
 importPath: 'import { Icon } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/icon/Icon.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Icon displays an SVG glyph that is not itself clickable; an icon the user clicks belongs in an [IconButton](/docs/basic-components/icon-button), or inside a [Button](/docs/basic-components/button) next to its label. It wraps the SVG in an inline-flex `<span>` that centers the glyph and keeps it from shrinking in a flex row. Without an accessible name the wrapper gets `aria-hidden`, so screen readers skip it; with `aria-label`, `aria-labelledby` or `title` it gets `role="img"` and is announced.
@@ -180,7 +180,7 @@ Add `padding` to give the icon a sized box, then combine `filled`, `border`, `in
 
 `transparent` drops the container's background and changes nothing else. It only has an effect on `filled`, since every other variant is already background-less.
 
-That leaves the glyph in the "on this fill" colour with no fill of its own, so it belongs on a filled surface of the same appearance, where that colour is the readable one. On a plain surface, use the default `outline` variant instead.
+That leaves the glyph in the "on this fill" color with no fill of its own, so it belongs on a filled surface of the same appearance, where that color is the readable one. On a plain surface, use the default `outline` variant instead.
 
 ```tsx demo
 <Row flexWrap>

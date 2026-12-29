@@ -2,7 +2,7 @@
 componentKey: iconButton
 importPath: 'import { IconButton } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/iconButton/IconButton.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 IconButton is for a toolbar action or a dismiss control that has no room for a text label. It renders a `<button>` with the same `sm` default size as [Button](/docs/basic-components/button), so it lines up with a Button placed beside it. Like Button, IconButton sets no `type`, so inside a `<form>` it submits the form unless it has `type="button"` (see [Forms](/docs/form-components/forms)).
@@ -58,7 +58,7 @@ IconButton supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size dri
 
 ## Appearances
 
-Each `appearance` prop maps to a semantic color from the active theme.
+Each `appearance` prop maps to a semantic color from the active theme. `primary` is the default.
 
 ```tsx demo
 <Row flexWrap>
@@ -73,7 +73,7 @@ Each `appearance` prop maps to a semantic color from the active theme.
 
 ## Variants
 
-IconButton renders as `outline` (default) or `filled`.
+IconButton has three variants: `outline` (default), `filled` and `ghost`. `ghost` has no border, and tints its background only under the pointer or when pressed.
 
 ```tsx demo
 <Col>
@@ -93,12 +93,20 @@ IconButton renders as `outline` (default) or `filled`.
     <IconButton filled warning aria-label="Notifications"><Bell /></IconButton>
     <IconButton filled info aria-label="Show info"><Info /></IconButton>
   </Row>
+  <Row flexWrap>
+    <IconButton ghost aria-label="Favorite"><Star /></IconButton>
+    <IconButton ghost secondary aria-label="Like"><Heart /></IconButton>
+    <IconButton ghost success aria-label="Confirm"><Check /></IconButton>
+    <IconButton ghost danger aria-label="Delete"><Trash /></IconButton>
+    <IconButton ghost warning aria-label="Notifications"><Bell /></IconButton>
+    <IconButton ghost info aria-label="Show info"><Info /></IconButton>
+  </Row>
 </Col>
 ```
 
 ## Shapes
 
-IconButton supports `squircle` (default), `rounded`, `pill`, and `sharp`. `pill` is especially well suited to icon-only buttons.
+IconButton supports `squircle` (default), `rounded`, `pill`, and `sharp`. `pill` makes a round button.
 
 ```tsx demo
 <Row flexWrap>
@@ -117,9 +125,46 @@ IconButton supports `squircle` (default), `rounded`, `pill`, and `sharp`. `pill`
 </Row>
 ```
 
-## As Link and disabled
+## States
 
-Pass `href` to render the IconButton as an `<a>` for navigation. Use `disabled` to prevent interaction.
+### Disabled
+
+Use `disabled` to prevent interaction.
+
+```tsx demo
+<Row flexWrap>
+  <IconButton disabled aria-label="Favorite"><Star /></IconButton>
+  <IconButton filled danger disabled aria-label="Delete"><Trash /></IconButton>
+</Row>
+```
+
+### Loading state
+
+Set `loading` to replace the icon with a spinner and auto-disable the button.
+
+```tsx demo
+<Row flexWrap>
+  <IconButton loading aria-label="Refreshing"><RefreshCw /></IconButton>
+  <IconButton loading filled danger aria-label="Deleting"><Trash /></IconButton>
+  <IconButton loading lg aria-label="Saving"><Star /></IconButton>
+</Row>
+```
+
+The ring is the `Spinner` component, sized from the button and colored by the button's own text color, so it reads correctly on every variant. Keep the `aria-label` describing the action: the button carries `aria-busy` while it spins, and the Spinner itself is decorative here.
+
+```tsx demo
+const [loading, setLoading] = useState(false);
+
+return (
+  <IconButton loading={loading} onClick={() => setLoading(true)} aria-label="Favorite">
+    <Star />
+  </IconButton>
+);
+```
+
+## As Link
+
+Pass `href` to render the IconButton as an `<a>` for navigation.
 
 ```tsx demo
 <Row flexWrap>
@@ -133,8 +178,6 @@ Pass `href` to render the IconButton as an `<a>` for navigation. Use `disabled` 
   <IconButton filled success href="#" aria-label="Open the changelog">
     <ExternalLink />
   </IconButton>
-  <IconButton disabled aria-label="Favorite"><Star /></IconButton>
-  <IconButton filled danger disabled aria-label="Delete"><Trash /></IconButton>
 </Row>
 ```
 
@@ -148,30 +191,6 @@ import { IconButton } from '@vaneui/ui';
 import { Settings } from 'lucide-react';
 
 <IconButton href="/settings" as={Link} aria-label="Settings"><Settings /></IconButton>
-```
-
-## Loading state
-
-Set `loading` to replace the icon with a spinner and auto-disable the button.
-
-```tsx demo
-<Row flexWrap>
-  <IconButton loading aria-label="Refreshing"><RefreshCw /></IconButton>
-  <IconButton loading filled danger aria-label="Deleting"><Trash /></IconButton>
-  <IconButton loading lg aria-label="Saving"><Star /></IconButton>
-</Row>
-```
-
-The ring is the `Spinner` component, sized from the button and coloured by the button's own text colour, so it reads correctly on every variant. Keep the `aria-label` describing the action: the button carries `aria-busy` while it spins, and the Spinner itself is decorative here.
-
-```tsx demo
-const [loading, setLoading] = useState(false);
-
-return (
-  <IconButton loading={loading} onClick={() => setLoading(true)} aria-label="Favorite">
-    <Star />
-  </IconButton>
-);
 ```
 
 ## IconButton do and don't
@@ -188,7 +207,7 @@ return (
 
 IconButton renders a native `<button>`, or an `<a>` with `href`, so the browser supplies the role and the keys: Enter and Space activate the button, and Enter follows the link. A focus ring shows on keyboard focus, and `disabled` and `loading` behave as on [Button](/docs/basic-components/button#button-keyboard-and-screen-reader-support).
 
-An icon-only button has no visible text, so assistive technology has nothing to announce. Give every `IconButton` an accessible name with `aria-label`. A development build logs a console warning for an IconButton that has no `aria-label`, `aria-labelledby` or `title`.
+A development build logs a console warning for an IconButton that has no `aria-label`, `aria-labelledby` or `title`.
 
 ```tsx demo
 <Row flexWrap>

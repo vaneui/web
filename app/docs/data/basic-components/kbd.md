@@ -2,14 +2,14 @@
 componentKey: kbd
 importPath: 'import { Kbd } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/kbd/Kbd.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
-Kbd shows a key the reader presses, on its own or as part of a shortcut. It renders the native `<kbd>` element, with a font one step smaller than Code at the same size. It is a flat gray key with no border.
+Kbd shows a key the reader presses, on its own or as part of a shortcut. It renders the native `<kbd>` element, with a font slightly smaller than Code at the same size. It is a flat gray key with no border.
 
 ## Basic usage
 
-Wrap each key in a `Kbd` of its own, inside the sentence that names the shortcut. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. In 14px UI text it is about an 18px key with 12px text. `border` adds an edge and `fontMono` the monospace font.
+Wrap each key in a `Kbd` of its own, inside the sentence that names the shortcut. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. `border` adds an edge and `fontMono` the monospace font. At `md` the text is 6/7 of the surrounding size: in 14px UI text it is an 18.4px key with 12px text.
 
 ```tsx demo
 <Text>Press <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> to search.</Text>
@@ -24,7 +24,7 @@ Use Kbd for each key the reader presses, in an instruction ("Press Esc to close"
 
 ## Sizes
 
-Kbd elements in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
+Kbd comes in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
 
 ```tsx demo
 <Row flexWrap itemsEnd>
@@ -53,7 +53,7 @@ Kbd elements in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
 
 ## Appearances
 
-Different color appearances for keyboard keys.
+An appearance prop colors the key.
 
 ```tsx demo
 <Row flexWrap>
@@ -68,17 +68,6 @@ Different color appearances for keyboard keys.
 </Row>
 ```
 
-## Shapes
-
-```tsx demo
-<Row flexWrap>
-  <Kbd>squircle, the default</Kbd>
-  <Kbd rounded>rounded</Kbd>
-  <Kbd sharp>sharp</Kbd>
-  <Kbd pill>pill</Kbd>
-</Row>
-```
-
 ## Variants
 
 Kbd is `outline` by default, a flat gray key. `filled` paints a solid block.
@@ -88,6 +77,17 @@ Kbd is `outline` by default, a flat gray key. `filled` paints a solid block.
   <Kbd>outline, the default</Kbd>
   <Kbd filled>filled</Kbd>
   <Kbd ghost>ghost</Kbd>
+</Row>
+```
+
+## Shapes
+
+```tsx demo
+<Row flexWrap>
+  <Kbd>squircle, the default</Kbd>
+  <Kbd rounded>rounded</Kbd>
+  <Kbd sharp>sharp</Kbd>
+  <Kbd pill>pill</Kbd>
 </Row>
 ```
 
@@ -104,9 +104,9 @@ Combine multiple `Kbd` elements to show keyboard shortcuts.
 </Col>
 ```
 
-## In text context
+## Kbd in running text
 
-Kbd elements blend naturally within text content.
+A Kbd sits inline in a sentence.
 
 ```tsx demo
 <Col>
@@ -116,9 +116,9 @@ Kbd elements blend naturally within text content.
 </Col>
 ```
 
-## In heading context
+## Kbd in headings
 
-Kbd uses an em-based geometry pipeline: its font-size, padding, and border-radius all scale proportionally to the surrounding text. The same `<Kbd>` keeps its look at body, subheading, section heading, and page title sizes.
+Kbd sets its font size, padding and corner radius in `em`, so they scale with the surrounding text. The same `<Kbd>` keeps its look at body, subheading, section heading, and page title sizes.
 
 ```tsx demo
 <Col>
@@ -131,7 +131,7 @@ Kbd uses an em-based geometry pipeline: its font-size, padding, and border-radiu
 
 ## Shortcut table
 
-Display a set of keyboard shortcuts in a structured layout.
+In a list of shortcuts, each Row puts the action on one side and its keys on the other.
 
 ```tsx demo
 <Col>
@@ -167,3 +167,17 @@ What you add belongs on the control the shortcut runs, not on the Kbd:
 - A way to turn off or change a shortcut that is a single letter, number or symbol key with no modifier, or to limit it to when its control has focus. WCAG 2.1.4 requires one of the three, so that speech input does not set it off by accident.
 
 The checklist for every component is on the [Accessibility](/docs/foundations/accessibility) page.
+
+## Frequently asked questions
+
+### Should a whole shortcut go in one Kbd?
+
+No. Use one Kbd for each key and join them with " + " in the text. Kbd keeps its text on one line, so a long shortcut inside a single element cannot wrap on a narrow screen. Separate elements also show the reader how many keys to press.
+
+### Which key names should a cross-platform app show?
+
+Show the names printed on the reader's own keyboard: "Cmd" and "Option" on macOS, "Ctrl" and "Alt" on Windows and Linux. When the platform is unknown, as on a static page, write both. Prefer words to symbols, since some readers do not know the Mac symbols.
+
+### Does adding a Kbd register the keyboard shortcut?
+
+No. Kbd only displays a key: it handles no events and takes no focus. Add the key handler to your application, set `aria-keyshortcuts` on the control the shortcut runs, and keep a visible control for the same action, so people without a hardware keyboard can still use it.

@@ -2,7 +2,7 @@
 componentKey: text
 importPath: 'import { Text } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/typography/text/Text.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Use Text for paragraphs, captions and helper copy. It renders a `<p>` element, or an `<a>` when `href` is set. Headings belong in [Title](/docs/typography-components/title) and its siblings, which render `<h1>` to `<h3>` elements. For a link inside a sentence, nest a [Link](/docs/typography-components/link) in the Text: it keeps the link color and matches the size of the text around it.
@@ -77,7 +77,7 @@ Text supports explicit color appearances: `primary`, `accent`, `secondary`, `ter
 
 ## Variants
 
-Text never paints a background, so the variant does one thing here: it picks which colour of the appearance the text is painted in. `outline`, the default, uses the appearance's own colour, for text on a plain surface. `filled` uses the "on this fill" colour, for text sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline text takes the fill's text colour, so it reads there with no extra prop.
+`outline`, the default, paints no background and draws the text in the appearance's own color, for a plain surface. An explicit `filled` paints the appearance's fill behind the text and draws it in the "on this fill" color. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline text takes the fill's text color, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>
@@ -92,7 +92,7 @@ Text never paints a background, so the variant does one thing here: it picks whi
 </Col>
 ```
 
-Use `filled` on a plain page and the text takes the colour meant to sit on the fill, which is close to the page itself. Wrap it in a matching surface, or leave the default `inheritAppearance` on and let it take the colour from whatever it sits in.
+For text on a surface that is already filled, leave `filled` off: the text takes the fill's text color by itself. For a padded surface behind the words, wrap the text in a filled `Card`.
 
 ## Inherit appearance (default)
 
@@ -110,13 +110,13 @@ Text defaults to the `inheritAppearance` appearance: it picks up its color from 
   </Card>
   <Card border secondary>
     <Text fontBold>On a plain surface</Text>
-    <Text>Inherits the Card's own colour.</Text>
+    <Text>Inherits the Card's own color.</Text>
     <Text danger>Explicit danger overrides inherit.</Text>
   </Card>
 </Row>
 ```
 
-Off a fill, an explicit appearance stops inheriting, so it has to read on the surface it lands on. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other), `<Text danger>` takes the fill's text colour whatever its appearance, because Text paints no surface of its own. An outline Card or Alert inside the fill starts over, so the text in it keeps its own colour, and a fill inside that hands its colour on again. That holds two levels deep: a third fill below two outline surfaces (fill, outline Card, fill, outline Card, fill) does not hand its colour on, so do not nest fills more than two deep inside outline surfaces.
+Off a fill, an explicit appearance stops inheriting, so it has to read on the surface it lands on. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other), `<Text danger>` takes the fill's text color whatever its appearance, because Text paints no surface of its own. An outline Card or Alert inside the fill starts over, so the text in it keeps its own color, and a fill inside that hands its color on again. That holds two levels deep: a third fill below two outline surfaces (fill, outline Card, fill, outline Card, fill) does not hand its color on, so do not nest fills more than two deep inside outline surfaces.
 
 ## Font weights
 
@@ -184,7 +184,11 @@ Align text with `textStart` (the default from `@vaneui/ui` 1.14.0; before, `text
 
 ## Truncate and line clamp
 
-Use `truncate` for single-line ellipsis, or `lineClamp2`/`lineClamp3`/`lineClamp4`/`lineClamp5` for multi-line clamping. From `@vaneui/ui` 1.9.0, `truncate` also caps the Text at the width of its parent, so a long line ends in an ellipsis without `wFull`. Before 1.9.0, add `wFull`. Inside a Row, the flex item that holds the Text takes `minW0`, as in the [Row example](/docs/layout-components/row#shrinking-a-flex-item-with-minw0).
+Use `truncate` for single-line ellipsis, or `lineClamp2`/`lineClamp3`/`lineClamp4`/`lineClamp5` for multi-line clamping. From `@vaneui/ui` 1.9.0, `truncate` also caps the Text at the width of its parent, so a long line ends in an ellipsis without `wFull`. Before 1.9.0, add `wFull`. Inside a Row, the flex item that holds the Text takes `minW0`, as in the [Row example](/docs/layout-components/row#shrinking-a-flex-item-with-minw0). In a `Row`, `flex1` makes a Text take the free room and `noShrink` keeps a short label at its own width next to an item that grows (from `@vaneui/ui` 1.12.1, with `flexAuto` and `flexNone`).
+
+From `@vaneui/ui` 1.20.0, truncated and clamped text keeps the marks above its first line, such as the accents of `Å` or `É`. Its margin and padding stay as they are. The same holds for the titles, Blockquote, ListItem, Link, Label and a NavLink label. The lines a clamp hides add no room to scroll. Clamped text has no baseline, so in a `Row itemsBaseline` it lines up by its bottom edge. Where the row's text is one size, `itemsStart` lines it up by the top.
+
+A focused clamped link draws its ring outside its box. Its text clips at that box while focused, so tall marks can be cut then. A link on the first line of a clamped Text shows its whole ring. In a browser without `overflow-clip-margin` (Safari), a link at the start or end of that line loses that side of the ring.
 
 ```tsx demo
 <Col>
@@ -196,7 +200,7 @@ Use `truncate` for single-line ellipsis, or `lineClamp2`/`lineClamp3`/`lineClamp
 
 ## Even line lengths with textBalance
 
-`textBalance` gives a heading or a short centred line lines of even length, and `textPretty` keeps a single word off the last line of a paragraph. Both set CSS `text-wrap` (from `@vaneui/ui` 1.12.1), and a browser without it wraps the text as usual. The titles, Link, Blockquote and ListItem take them too.
+`textBalance` gives a heading or a short centered line lines of even length, and `textPretty` keeps a single word off the last line of a paragraph. Both set CSS `text-wrap` (from `@vaneui/ui` 1.12.1), and a browser without it wraps the text as usual. The titles, Link, Blockquote and ListItem take them too.
 
 ```tsx demo
 <Col className="max-w-sm">
@@ -205,23 +209,27 @@ Use `truncate` for single-line ellipsis, or `lineClamp2`/`lineClamp3`/`lineClamp
 </Col>
 ```
 
-In a `Row`, `flex1` makes a Text take the free room and `noShrink` keeps a short label at its own width next to an item that grows (also from 1.12.1, with `flexAuto` and `flexNone`).
-
 ## Word break
 
 Control how long unbreakable strings behave when they would overflow the container. `breakWords` wraps a long word onto the next line (`overflow-wrap: break-word`), `breakAll` breaks between any two characters, `breakKeep` prevents breaks in CJK text, and `breakNormal` sets `overflow-wrap: normal` so the string overflows. By default Text already wraps long strings (`overflow-wrap: anywhere`). This is the opposite of `truncate`: instead of hiding the overflow, the text wraps to fit.
 
 ```tsx demo
 <Col>
-  <Text breakNormal className="w-48 border border-gray-300 p-2">
-    breakNormal: https://vaneui.com/docs/typography-components/text overflows.
-  </Text>
-  <Text breakWords className="w-48 border border-gray-300 p-2">
-    breakWords: https://vaneui.com/docs/typography-components/text wraps.
-  </Text>
-  <Text breakAll className="w-48 border border-gray-300 p-2">
-    breakAll: https://vaneui.com/docs/typography-components/text wraps.
-  </Text>
+  <Card sm className="w-48">
+    <Text breakNormal>
+      breakNormal: https://vaneui.com/docs/typography-components/text overflows.
+    </Text>
+  </Card>
+  <Card sm className="w-48">
+    <Text breakWords>
+      breakWords: https://vaneui.com/docs/typography-components/text wraps.
+    </Text>
+  </Card>
+  <Card sm className="w-48">
+    <Text breakAll>
+      breakAll: https://vaneui.com/docs/typography-components/text wraps.
+    </Text>
+  </Card>
 </Col>
 ```
 
@@ -277,7 +285,7 @@ Block typography (`Text`, `Title`, `SectionTitle`, `PageTitle`, `Blockquote`) ac
 
 ## Text in context
 
-Combining text properties for real-world use cases.
+A product summary combines size, appearance and weight props.
 
 ```tsx demo
 <Col>

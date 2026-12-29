@@ -186,9 +186,25 @@ test('a CSS variable a docs section documents is found there before the token ta
   }
 });
 
-test('--br-scale finds the CSS variables section that documents it first', () => {
+test('--br-scale finds the sections that document it first, before pages that only mention it', () => {
   const built = prepareIndex(buildSearchIndex(ROOT));
-  assert.equal(search(built, '--br-scale')[0]?.entry.url, '/docs/customization/css-variables#corner-radius-for-the-whole-library');
+  // The two sections that say what the variable does come first, in either order, before pages that only name it
+  const prose = proseByUrl();
+  const order = search(built, '--br-scale').map((h) => h.entry.url);
+  const pageOf = (url: string) => url.split('#')[0];
+  assert.deepEqual(
+    order.slice(0, 2).map(pageOf).toSorted(),
+    ['/docs/customization/css-variables', '/docs/foundations/shape'],
+    `the first hits are ${order.slice(0, 4).join(', ')}`,
+  );
+  for (const url of order.slice(0, 2)) assert.ok(prose.get(url)?.includes('--br-scale'), `${url} does not say what --br-scale does`);
+  for (const after of ['/docs/reference/common-props#shape', '/docs/foundations/all-tokens']) {
+    const at = order.indexOf(after);
+    assert.ok(at === -1 || at >= 2, `${after} comes at ${at}, before a section that documents --br-scale`);
+  }
+  for (const [i, url] of order.entries()) {
+    if (url.startsWith('/docs/foundations/design-tokens#')) assert.ok(i >= 2, `the Design Tokens table ${url} comes at ${i}`);
+  }
 });
 
 test('the built index covers every docs page with unique anchors per page', () => {
@@ -232,7 +248,7 @@ test('an old prop name typed in the search box finds the list that gives its new
   assert.ok(names.includes('desktopHide') && names.includes('startSection'));
   for (const name of names) {
     const [first] = search(built, name);
-    assert.ok(first?.entry.url.startsWith('/docs/reference/common-props#'), `${name}: ${first?.entry.url}`);
+    assert.ok(first?.entry.url.startsWith('/docs/reference/versions-and-upgrades#'), `${name}: ${first?.entry.url}`);
     assert.match(first.entry.text, new RegExp(`\\b${RENAMED[name]}\\b`), name);
   }
 });

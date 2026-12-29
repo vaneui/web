@@ -99,7 +99,7 @@ function renderFrontmatter(slug, name) {
     `componentKey: ${slug}`,
     `importPath: 'import { ${name} } from "@vaneui/ui"'`,
     `sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/${slug}.tsx`,
-    'since: 0.9.0',
+    'since: 1.0.0',
     '---',
   ].join('\n');
 }

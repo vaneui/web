@@ -110,7 +110,7 @@ function buildRamp(brandHex: string): Record<number, string> {
 
 ## Map ramp steps to roles: VaneUI's accent tokens
 
-A theme does not use steps directly. It assigns each role a step per color scheme, and each assignment is a `light-dark()` pair. VaneUI's accent appearance in `@vaneui/ui` 1.15.0 assigns these:
+A theme does not use steps directly. It assigns each role a step per color scheme, and each assignment is a `light-dark()` pair. VaneUI's accent appearance assigns these:
 
 | Role | Token | Light | Dark |
 |------|-------|-------|------|
@@ -156,7 +156,7 @@ VaneUI's default accent with both schemes side by side:
 
 From `@vaneui/ui` 1.8.6, a single `--seed-accent` color builds an equivalent set of roles in OKLCH for both schemes, which suits a brand color that needs no hand-tuned ramp; see [seed colors](/docs/customization/css-variables#seed-colors). The ramp below stays the route when you want to choose each step.
 
-To apply the generated blue ramp, write the light steps on `:root` and the pairs on the `data-theme` elements, after the VaneUI stylesheet. [Dark Mode Tokens with light-dark() and Tailwind CSS v4](/docs/guides/light-dark-tailwind-v4) explains the selectors:
+To apply the generated blue ramp, write the light steps on `:root` and the pairs on the `data-theme` elements, after the VaneUI stylesheet. The filled tokens have no dark pair, so the `:root` rule covers them. [Dark Mode Tokens with light-dark() and Tailwind CSS v4](/docs/guides/light-dark-tailwind-v4) explains the selectors:
 
 ```css
 :root {
@@ -177,15 +177,12 @@ To apply the generated blue ramp, write the light steps on `:root` and the pairs
   --color-bg-accent: light-dark(oklch(97% 0.014 262.9), oklch(27% 0.107 262.9));
   --color-bg-hover-accent: light-dark(oklch(93% 0.033 262.9), oklch(32% 0.123 262.9));
   --color-bg-active-accent: light-dark(oklch(91% 0.043 262.9), oklch(34% 0.129 262.9));
-  --color-bg-filled-accent: light-dark(oklch(56% 0.215 262.9), oklch(49% 0.193 262.9));
-  --color-bg-filled-hover-accent: light-dark(oklch(49% 0.193 262.9), oklch(43% 0.167 262.9));
-  --color-bg-filled-active-accent: light-dark(oklch(43% 0.167 262.9), oklch(37% 0.139 262.9));
   --color-border-accent: light-dark(oklch(80% 0.100 262.9), oklch(49% 0.193 262.9));
   --color-focus-accent: light-dark(oklch(56% 0.215 262.9), oklch(71% 0.150 262.9));
 }
 ```
 
-In the dark pairs the tint tokens rise from 27% (rest) to 32% (hover) and 34% (pressed), so the pressed step goes on in the same direction as the hover step. The light pressed step is 91% lightness, a little lighter than step 200, because a pressed outline Button in a browser without relative colors paints the pressed token mixed with 6% of its text color, and the ratio is measured on that paint, not on the token alone. At 91% the accent text measures 4.61:1 on that paint; step 200 (87%) would give 4.09:1. With this ramp, accent text measures 6.52:1 on white and 7.61:1 on VaneUI's neutral-950 dark page, and white text measures 4.84:1 on the light fill and 6.52:1 on the dark one. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
+In the dark pairs the tint tokens rise from 27% (rest) to 32% (hover) and 34% (pressed), so the pressed step goes on in the same direction as the hover step. The light pressed step is 91% lightness, a little lighter than step 200, because a pressed outline Button in a browser without relative colors paints the pressed token mixed with 6% of its text color, and the ratio is measured on that paint, not on the token alone. At 91% the accent text measures 4.61:1 on that paint; step 200 (87%) would give 4.09:1. With this ramp, accent text measures 6.52:1 on white and 7.61:1 on VaneUI's neutral-950 dark page, and white text measures 4.84:1 on the fill in both schemes. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
 
 ## Convert a hex brand color to OKLCH
 

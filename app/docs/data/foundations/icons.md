@@ -1,6 +1,6 @@
 VaneUI ships no icon set. Bring any set of SVG icons that draw in `currentColor`, and the components size and color them. The examples on this site use lucide-react.
 
-```tsx preview
+```tsx demo
 <Card>
   <Row flexWrap>
     <Button filled><Plus /> New project</Button>
@@ -171,3 +171,7 @@ One CSS rule mirrors every icon you mark with a class, such as `<ArrowRight clas
 ```
 
 The [Accessibility](/docs/foundations/accessibility) page lists the names and labels each screen needs.
+
+## Icon tokens and code
+
+Icons have no color token of their own, because they take the text color around them. Their size comes from the `--icon-size` variable, which [CSS variables](/docs/customization/css-variables#icon-sizing-decoupled-from-font-size) explains. The [Icon](/docs/basic-components/icon) page lists the props of `Icon`, and [theme defaults](/docs/customization/theme-defaults) change its default size. [All Tokens](/docs/foundations/all-tokens) lists every token by name.

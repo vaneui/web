@@ -2,7 +2,7 @@
 componentKey: input
 importPath: 'import { Input } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/input/Input.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Input takes a single-line value, such as a name, an email address or a search query, and renders a native `<input>`. With `invalid` set, it adds `aria-invalid="true"` and a trailing alert icon that screen readers skip. Text that runs over several lines needs a [Textarea](/docs/form-components/textarea), and a [Field](/docs/form-components/field) around an Input links its label, help text and error message.
@@ -29,7 +29,7 @@ Input takes one line of text that the user types: a name, an email address, a nu
 
 ## Sizes
 
-Inputs come in different sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. At the same size an Input is as tall as a `Button` (24, 32, 36, 40 and 48px from `xs` to `xl`) and has the same corner radius. Both default to `sm`, so a field and a button with no size prop line up. When you size one, give the other the same prop.
+Input comes in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. At the same size an Input is as tall as a `Button` (24, 32, 36, 40 and 48px from `xs` to `xl`) and has the same corner radius. Both default to `sm`, so a field and a button with no size prop line up. When you size one, give the other the same prop.
 
 ```tsx demo
 <Row itemsEnd>
@@ -50,6 +50,18 @@ Inputs come in different sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. At the s
 </Col>
 ```
 
+## Appearances
+
+Input is `primary` by default. A status appearance colors the line and the focus ring; it says nothing to a screen reader, so use `invalid` or a Field `error` for an error.
+
+```tsx demo
+<Col>
+  <Field label="Primary, the default"><Input placeholder="name@company.com" /></Field>
+  <Field label="Success"><Input success placeholder="name@company.com" /></Field>
+  <Field label="Warning"><Input warning placeholder="name@company.com" /></Field>
+</Col>
+```
+
 ## Variants
 
 Inputs are `outline` by default. Use `filled` for solid backgrounds.
@@ -65,11 +77,11 @@ Inputs are `outline` by default. Use `filled` for solid backgrounds.
 </Grid3>
 ```
 
-A filled field's placeholder is lighter than a value (from `@vaneui/ui` 1.13.0). On the primary and secondary fills it is the text color mixed 35% and 15% toward the fill, which reaches 4.5:1. A status or tertiary fill has text of 4.51 to 5.24:1, so its placeholder is the text color mixed 20% toward the fill, about 3.5 to 4:1; the dark danger fill is the exception, with text at 6.42:1 and a placeholder at 4.70:1. A seeded fill (a `--seed-*` color) is the seed with white or black text and the same 20% placeholder, so its ratio follows the seed (`#7c3aed`: text 5.69:1, placeholder 4.28:1). From `@vaneui/ui` 1.15.1, an outline or ghost field of an appearance other than `primary` shows its placeholder in a tone of its own text color, and a read-only field's placeholder reaches 4.5:1 on the read-only gray. The label tells the user what the field asks for. Prefer `outline` fields where an empty field should look empty.
+A filled field's placeholder is lighter than a value (from `@vaneui/ui` 1.13.0). On the primary and secondary fills it is the text color mixed 35% and 15% toward the fill, which reaches 4.5:1. A status or tertiary fill other than `warning` has text of 4.5 to 5.24:1, so its placeholder is the text color mixed 20% toward the fill, about 3.5 to 4:1. The light amber `warning` fill takes dark text, which has more contrast. A seeded fill (a `--seed-*` color) is the seed with white or black text and the same 20% placeholder, so its ratio follows the seed (`#7c3aed`: text 5.69:1, placeholder 4.28:1). From `@vaneui/ui` 1.15.1, an outline or ghost field of an appearance other than `primary` shows its placeholder in a tone of its own text color, and a read-only field's placeholder reaches 4.5:1 on the read-only gray. The label tells the user what the field asks for. Prefer `outline` fields where an empty field should look empty.
 
 ## Shapes
 
-Inputs support border radius styles: `squircle` (default), `rounded`, `pill`, and `sharp`.
+Input supports four shapes: `squircle` (default), `rounded`, `pill`, and `sharp`.
 
 ```tsx demo
 <Grid3>
@@ -78,6 +90,22 @@ Inputs support border radius styles: `squircle` (default), `rounded`, `pill`, an
   <Field label="Sharp"><Input sharp placeholder="name@company.com" /></Field>
 </Grid3>
 ```
+
+## States
+
+Use appearance props (`success`, `danger`) for visual feedback, or the `invalid` validity prop for form validation state. `invalid` layers a danger border and ring over the current appearance.
+
+```tsx demo
+<Col>
+  <Field label="Default"><Input placeholder="name@company.com" /></Field>
+  <Field label="Disabled"><Input disabled defaultValue="maya@company.com" /></Field>
+  <Field label="Success"><Input success defaultValue="maya@company.com" /></Field>
+  <Field label="Danger"><Input danger defaultValue="maya@company.com" /></Field>
+  <Field label="Invalid (validity)"><Input invalid defaultValue="maya@company" /></Field>
+</Col>
+```
+
+Input renders a wrapper `<span>` around the `<input>`. While the input is valid and has no section, the wrapper is `display: contents`, so it adds no box, and `ref`, `className` and `style` go to the `<input>`. The `<input>` stays the same node when `invalid` changes, so the field keeps focus and its text while it is validated as the user types. Before `@vaneui/ui` 1.6.0 the wrapper was rendered only while the input was invalid. A selector that expects the `<input>` as a direct child of its parent, such as `.form > input`, does not match.
 
 ## Types
 
@@ -95,7 +123,7 @@ The `type` HTML attribute passes through to the underlying `<input>` element.
 
 ## With labels
 
-Pair inputs with labels for accessibility and better UX. When the `Input` is nested inside a `Label`, it inherits the Label's size. Set it once on the Label.
+A Label around an Input names it. When the `Input` is nested inside a `Label`, it inherits the Label's size. Set it once on the Label.
 
 ```tsx demo
 <Col>
@@ -109,22 +137,6 @@ Pair inputs with labels for accessibility and better UX. When the `Input` is nes
   </Label>
 </Col>
 ```
-
-## States
-
-Different input states: disabled, readonly, and validation feedback. Use appearance props (`success`, `danger`) for visual feedback, or the `invalid` validity prop for form validation state. `invalid` layers a danger border and ring over the current appearance.
-
-```tsx demo
-<Col>
-  <Field label="Default"><Input placeholder="name@company.com" /></Field>
-  <Field label="Disabled"><Input disabled defaultValue="maya@company.com" /></Field>
-  <Field label="Success"><Input success defaultValue="maya@company.com" /></Field>
-  <Field label="Danger"><Input danger defaultValue="maya@company.com" /></Field>
-  <Field label="Invalid (validity)"><Input invalid defaultValue="maya@company" /></Field>
-</Col>
-```
-
-Input renders a wrapper `<span>` around the `<input>`. While the input is valid and has no section, the wrapper is `display: contents`, so it adds no box, and `ref`, `className` and `style` go to the `<input>`. The `<input>` stays the same node when `invalid` changes, so the field keeps focus and its text while it is validated as the user types. Before `@vaneui/ui` 1.6.0 the wrapper was rendered only while the input was invalid. A selector that expects the `<input>` as a direct child of its parent, such as `.form > input`, does not match.
 
 ## Danger look after the user leaves a bad value
 
@@ -225,7 +237,7 @@ What you add: a visible label (Field or Label), or an `aria-label` where the des
 
 The default outline `primary` field paints `--color-bg-form`, as `Textarea`, `Select` and the toggles do. From `@vaneui/ui` 1.16.0, `--color-bg-primary` does not recolor it, so set `--color-bg-form`.
 
-Set app-wide Input defaults with `ThemeProvider`'s `themeDefaults` and set the focus colour (the border and halo of a focused field) with `extraClasses`:
+Set app-wide Input defaults with `ThemeProvider`'s `themeDefaults` and set the focus color (the border and halo of a focused field) with `extraClasses`:
 
 ```tsx demo
 <ThemeProvider

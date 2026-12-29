@@ -1,4 +1,4 @@
-The ThemeProvider is the foundation of VaneUI's theming system. It wraps your application and provides theme context to all child components, enabling consistent styling and customization throughout your app.
+`ThemeProvider` wraps your application and passes the theme to every component inside it. Use it to set default props, add classes or change the theme.
 
 ## Basic setup
 
@@ -51,7 +51,7 @@ function App() {
 }
 ```
 
-Most components take props directly. **Components with sub-themes** (`button`, `card`, `checkbox`, `field`, `radio`, `switch`, `modal`, `menu`, `navLink`, `table`) are nested by sub-theme name (`main`, `content`, `input`, `item`, `root`, etc.). For example, `Checkbox` keeps its box props under `input`: `themeDefaults={{ checkbox: { input: { lg: true, success: true } } }}` makes every checkbox large and green.
+Most components take props directly. **Components with sub-themes** (`button`, `card`, `checkbox`, `field`, `radio`, `switch`, `modal`, `menu`, `navLink`, `table`, `progress`, `breadcrumb`, `segmentedControl`, `accordion`) are nested by sub-theme name (`main`, `content`, `input`, `item`, `root`, etc.). For example, `Checkbox` keeps its box props under `input`: `themeDefaults={{ checkbox: { input: { lg: true, success: true } } }}` makes every checkbox large and green.
 
 ## ThemeProvider props
 
@@ -284,13 +284,12 @@ function MultiSectionApp() {
 }
 ```
 
-## Advanced customization
+## Guides for each part of the theme
 
-For more detailed information about specific ThemeProvider properties, see these dedicated guides:
+Each way of changing the theme has its own guide:
 
-- **[Theming Overview](./theming-overview)**: Understand the theme architecture
-- **[ThemeDefaults](./theme-defaults)**: Set application-wide default values
-- **[ExtraClasses](./extra-classes)**: Add custom CSS classes
-- **[CSS Variables](./css-variables)**: Customize colors using CSS custom properties
-
-ThemeProvider lets you start with a few overrides and add more as needs grow.
+- **[How Theming Works](/docs/customization/theming-overview)**: Understand the theme architecture
+- **[Override a Theme](/docs/customization/theme-and-override)**: Replace or modify the theme with `theme` and `themeOverride`
+- **[Set Default Props](/docs/customization/theme-defaults)**: Set application-wide default values
+- **[Add Classes per Prop](/docs/customization/extra-classes)**: Add custom CSS classes
+- **[CSS Variables](/docs/customization/css-variables)**: Customize colors using CSS custom properties

@@ -3,6 +3,7 @@ componentKey: radio
 importPath: 'import { Radio, RadioGroup } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/radio/Radio.tsx
 since: 1.1.0
+propsTables: Radio=radio.input, RadioGroup=radioGroup
 ---
 
 Radio fits a short set of choices that should all stay visible. Each one is a native `<input type="radio">`, so the browser moves the selection with the arrow keys inside a group. RadioGroup takes `value`, `defaultValue` and `onChange` for the whole set and matches each option by its `value` prop. For a long list, use a [Select](/docs/form-components/select); for a few short options shown side by side, such as a filter, use a [SegmentedControl](/docs/form-components/segmented-control); when more than one option can be on, use [Checkbox](/docs/form-components/checkbox).
@@ -44,6 +45,8 @@ Inside a `Field`, the group is labelled by reference with `aria-labelledby`, bec
 
 ## Sizes
 
+The circle is 14, 15, 16, 18 and 20px from `xs` to `xl`.
+
 ```tsx demo
 <Col>
   <Label row itemsCenter xs><Radio name="s-xs" defaultChecked/> Extra small</Label>
@@ -54,9 +57,21 @@ Inside a `Field`, the group is labelled by reference with `aria-labelledby`, bec
 </Col>
 ```
 
+### Explicit size on the control
+
+The Radio takes its own size prop, which wins over the size inherited from the Label.
+
+```tsx demo
+<Row flexWrap>
+  <Label row itemsCenter lg><Radio xs name="sz-a" defaultChecked/> xs dot, lg label</Label>
+  <Label row itemsCenter lg><Radio name="sz-b" defaultChecked/> inherited lg</Label>
+  <Label row itemsCenter lg><Radio xl name="sz-c" defaultChecked/> xl dot, lg label</Label>
+</Row>
+```
+
 ## Appearances
 
-Radio takes the same appearance props as Checkbox: the appearance colours the box border, the selected fill and the focus ring. A selected Radio is blue (`accent`) by default, and an unselected one keeps a neutral border. Set it on the `Label` too when you want the text to match.
+Radio takes the same appearance props as Checkbox: the appearance colors the box border, the selected fill and the focus ring. A selected Radio is blue (`accent`) by default, and an unselected one keeps a neutral border. Set it on the `Label` too when you want the text to match.
 
 ```tsx demo
 <Row flexWrap>
@@ -68,6 +83,18 @@ Radio takes the same appearance props as Checkbox: the appearance colours the bo
   <Label row itemsCenter danger><Radio danger name="a-danger" defaultChecked/> danger</Label>
   <Label row itemsCenter warning><Radio warning name="a-warning" defaultChecked/> warning</Label>
   <Label row itemsCenter info><Radio info name="a-info" defaultChecked/> info</Label>
+</Row>
+```
+
+## Variants
+
+Radio is `filled` by default: the box fills with the appearance color (`accent` by default) when selected. `outline` and `ghost` look the same here: both keep the box unfilled and draw its border and the dot in the appearance color when selected.
+
+```tsx demo
+<Row flexWrap>
+  <Label row itemsCenter><Radio name="v-filled" defaultChecked/> filled, the default</Label>
+  <Label row itemsCenter><Radio outline name="v-outline" defaultChecked/> outline</Label>
+  <Label row itemsCenter><Radio ghost name="v-ghost" defaultChecked/> ghost</Label>
 </Row>
 ```
 
@@ -83,30 +110,6 @@ Radio is `pill` by default, which is what distinguishes it from a Checkbox at a 
 </Row>
 ```
 
-## Variants
-
-Radio is `filled` by default: the box fills with the appearance colour (`accent` by default) when selected. `outline` keeps the box transparent and colours the dot instead.
-
-```tsx demo
-<Row flexWrap>
-  <Label row itemsCenter><Radio name="v-filled" defaultChecked/> filled, the default</Label>
-  <Label row itemsCenter><Radio outline name="v-outline" defaultChecked/> outline</Label>
-  <Label row itemsCenter><Radio ghost name="v-ghost" defaultChecked/> ghost</Label>
-</Row>
-```
-
-## Explicit size on the control
-
-The Radio takes its own size prop, which wins over the size inherited from the Label.
-
-```tsx demo
-<Row flexWrap>
-  <Label row itemsCenter lg><Radio xs name="sz-a" defaultChecked/> xs dot, lg label</Label>
-  <Label row itemsCenter lg><Radio name="sz-b" defaultChecked/> inherited lg</Label>
-  <Label row itemsCenter lg><Radio xl name="sz-c" defaultChecked/> xl dot, lg label</Label>
-</Row>
-```
-
 ## States
 
 ```tsx demo
@@ -117,7 +120,7 @@ The Radio takes its own size prop, which wins over the size inherited from the L
 </RadioGroup>
 ```
 
-## Group state props
+### Group state props
 
 `RadioGroup` takes `disabled`, `readOnly`, `required` and `invalid`. Each one reaches every `Radio` in the group, and a `Radio`'s own prop wins. The group element also gets the matching `aria-disabled`, `aria-readonly`, `aria-required` and `aria-invalid` attributes. These props need `@vaneui/ui` 1.5.0 or later.
 
@@ -149,6 +152,17 @@ The Radio takes its own size prop, which wins over the size inherited from the L
 ```
 
 Inside a [Field](/docs/form-components/field), the Field's own `disabled`, `readOnly`, `required` and `error` reach the group the same way.
+
+## Other props
+
+`RadioGroup` takes these besides the boolean props. A `Radio` takes the attributes of a native radio input, and its `value` is what the group matches.
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `value` |  | Value of the selected Radio. Makes the group controlled, so pair it with `onChange` |
+| `defaultValue` |  | Value of the Radio selected at first, for an uncontrolled group |
+| `onChange` |  | Fires when any Radio in the group changes, with `event.target.value` set to its value |
+| `name` | generated | Name shared by the Radios, and the key the value is submitted under |
 
 ## Radio do and don't
 
@@ -195,6 +209,22 @@ A Radio shows a focus ring from the keyboard. `readOnly` cancels the click that 
 
 What you add: a group name (a Field label, or `aria-label` or `aria-labelledby` on the RadioGroup), a text inside each option's Label, and a `name` in a form that is submitted. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
 
+## Customizing
+
+Set app-wide defaults with `ThemeProvider`'s `themeDefaults`. The box is `radio.input`, and `RadioGroup` has its own `radioGroup` node.
+
+```tsx demo
+<ThemeProvider themeDefaults={{
+  radio: { input: { lg: true } },
+  radioGroup: { row: true },
+}}>
+  <RadioGroup name="themed-plan" defaultValue="pro" aria-label="Plan">
+    <Label row itemsCenter><Radio value="free"/> Free</Label>
+    <Label row itemsCenter><Radio value="pro"/> Pro</Label>
+  </RadioGroup>
+</ThemeProvider>
+```
+
 ## Frequently asked questions
 
 ### How do I lay out radio options in a row?
@@ -205,7 +235,7 @@ Add `row` to the RadioGroup. It is a flex column by default and takes the layout
 
 Give the group a way back, because a native radio cannot be unchecked by clicking it again. Add an option such as "None" with its own `value`, or a reset button. In a controlled group, set `value` to an empty string: no Radio matches it, so none is checked. In an uncontrolled form, a `type="reset"` button restores the group's `defaultValue`.
 
-### How do I build a colour picker from radios?
+### How do I build a color picker from radios?
 
 Pass `srOnly` to each Radio and put it inside the label that draws the swatch, such as `<Col as="label" cursorPointer>`. `srOnly` hides the whole control and keeps its input in the tab order, so the arrow keys still move the choice. Give the label an outline on `:has(:checked)` and `:has(:focus-visible)` so the choice and the keyboard focus still show. Checkbox and Switch take `srOnly` the same way (from `@vaneui/ui` 1.12.1).
 

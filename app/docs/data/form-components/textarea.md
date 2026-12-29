@@ -19,6 +19,14 @@ Textarea is an Input that wraps lines. It shares the Input size ramp and appeara
 
 It resizes vertically by default and has a minimum height of three lines, so an empty textarea never collapses to a single row.
 
+A Field adds help text under the box.
+
+```tsx demo
+<Field label="Release notes" description="Markdown is supported.">
+  <Textarea rows={3} placeholder="What changed?"/>
+</Field>
+```
+
 ## Textarea or Input: one line or several
 
 Textarea is for text that runs over several lines: a comment, a description, release notes. Enter starts a new line in it. For other values, use another control:
@@ -39,9 +47,21 @@ Textarea is for text that runs over several lines: a comment, a description, rel
 </Col>
 ```
 
+## Appearances
+
+Textarea is `primary` by default and takes the same appearance props as [Input](/docs/form-components/input). A status appearance colors the line and the focus ring; it says nothing to a screen reader, so use `invalid` or a Field `error` for an error.
+
+```tsx demo
+<Col>
+  <Textarea aria-label="Default note" placeholder="Primary, the default"/>
+  <Textarea success aria-label="Success note" placeholder="Success"/>
+  <Textarea warning aria-label="Warning note" placeholder="Warning"/>
+</Col>
+```
+
 ## Variants
 
-Textarea is `outline` by default. Use `filled` for a solid background, and the appearance props for status colour.
+Textarea is `outline` by default. Use `filled` for a solid background.
 
 ```tsx demo
 <Grid3>
@@ -70,7 +90,7 @@ A filled field's placeholder is lighter than a value (from `@vaneui/ui` 1.13.0).
 
 `invalid` paints a danger border and ring and emits `aria-invalid="true"`. Unlike `Input`, a Textarea shows no overlaid alert icon: a single-line field has one obvious place to put one, a box that grows does not. The border is therefore the only *visual* cue on its own, so pair `invalid` with a `Field` and let the `error` message carry the reason. It renders in danger text below the box and is linked with `aria-describedby`.
 
-Note that the value itself never turns red. Colouring what the user typed hurts readability and says nothing about what is wrong.
+The value itself never turns red: coloring what the user typed hurts readability and says nothing about what is wrong.
 
 ```tsx demo
 <Col>
@@ -104,14 +124,6 @@ The default `resizeY` lets the user drag the box taller. `resizeNone` removes th
 </Col>
 ```
 
-## With a label and help text
-
-```tsx demo
-<Field label="Release notes" description="Markdown is supported.">
-  <Textarea rows={3} placeholder="What changed?"/>
-</Field>
-```
-
 ## Textarea do and don't
 
 **Do:** give the Textarea a visible label, and state a length limit in the help text before the user starts writing.
@@ -143,6 +155,16 @@ Textarea renders a native `<textarea>`. VaneUI adds no keys: Enter starts a new 
 `invalid`, or an `error` on the Field around it, sets `aria-invalid="true"`. A Textarea shows no alert icon, so the message in the Field's `error` is the reason a user sees and hears; the Field links it, and the help text, with `aria-describedby`. A screen reader reads the help text when the field takes focus, so a character count placed there is heard too.
 
 What you add: a visible label (Field or Label), help text for a limit or a format, and `maxLength` when the limit is strict. See the [accessibility foundations](/docs/foundations/accessibility) for the checks on a whole screen.
+
+## Customizing
+
+Set app-wide Textarea defaults with `ThemeProvider`'s `themeDefaults`. Textarea has one flat `textarea` node.
+
+```tsx demo
+<ThemeProvider themeDefaults={{ textarea: { md: true } }}>
+  <Textarea aria-label="Comment" placeholder="Every Textarea in this provider is md"/>
+</ThemeProvider>
+```
 
 ## Frequently asked questions
 

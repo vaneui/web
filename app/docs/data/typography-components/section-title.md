@@ -2,14 +2,14 @@
 componentKey: sectionTitle
 importPath: 'import { SectionTitle } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/typography/sectionTitle/SectionTitle.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 SectionTitle opens each major part of a page, such as features, pricing or FAQ. Like the other heading components, its font size steps down at tablet and mobile widths, and passing `href` renders an `<a>` in place of the `<h2>`. Keep [PageTitle](/docs/typography-components/page-title) for the `<h1>` that names the page, and use [Title](/docs/typography-components/title) for headings inside a section, such as card titles.
 
 ## Basic usage
 
-SectionTitle renders an `<h2>` heading for major section headings. It defaults to `fontSemibold` weight, `fontHeading` font family, `inheritAppearance` appearance, and left-aligned text.
+SectionTitle renders an `<h2>` heading for major section headings. It defaults to `fontSemibold` weight, `fontHeading` font family, `inheritAppearance` appearance, and `textStart` (text starts at the reading start).
 
 ```tsx demo
 <SectionTitle>Getting started</SectionTitle>
@@ -22,6 +22,16 @@ SectionTitle is the `<h2>`: one per major part of a page, such as pricing, a set
 - The heading that names the page is a [PageTitle](/docs/typography-components/page-title) (`<h1>`).
 - The heading of a card, a dialog or a group inside a section is a [Title](/docs/typography-components/title) (`<h3>`), even when the design wants it large: give the Title a size prop instead.
 - A short label above a heading (an eyebrow) is a [Text](/docs/typography-components/text) with `xs`, `uppercase` and `secondary`, which adds nothing to the outline.
+
+The three heading components map to three levels of the outline.
+
+```tsx demo
+<Col>
+  <PageTitle>Page heading (h1)</PageTitle>
+  <SectionTitle>Section heading (h2)</SectionTitle>
+  <Title>Subsection heading (h3)</Title>
+</Col>
+```
 
 ## Sizes
 
@@ -54,7 +64,7 @@ By default, SectionTitle uses the `inheritAppearance` appearance: it inherits co
 
 ## Variants
 
-Headings never paint a background, so the variant only picks which colour of the appearance the heading is painted in. `outline`, the default, uses the appearance's own colour. `filled` uses the "on this fill" colour, for a heading sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline heading takes the fill's text colour, so it reads there with no extra prop.
+`outline`, the default, paints no background and draws the heading in the appearance's own color. An explicit `filled` paints the appearance's fill behind the heading and draws it in the "on this fill" color. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline heading takes the fill's text color, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>
@@ -66,18 +76,6 @@ Headings never paint a background, so the variant only picks which colour of the
   <Card danger filled>
     <SectionTitle danger filled>filled danger, on a matching filled Card</SectionTitle>
   </Card>
-</Col>
-```
-
-## PageTitle vs SectionTitle vs Title
-
-Three heading components for a clean semantic hierarchy.
-
-```tsx demo
-<Col>
-  <PageTitle>Page heading (h1)</PageTitle>
-  <SectionTitle>Section heading (h2)</SectionTitle>
-  <Title>Subsection heading (h3)</Title>
 </Col>
 ```
 
@@ -126,11 +124,11 @@ Use the `uppercase` prop to render the title in all caps. Capitals are slower to
 
 ## Text alignment
 
-SectionTitle is left-aligned by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
+SectionTitle starts at the reading start (`textStart`) by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
 
 ```tsx demo
 <Col>
-  <SectionTitle wFull>Left aligned (default)</SectionTitle>
+  <SectionTitle wFull>Start aligned (default)</SectionTitle>
   <SectionTitle wFull textCenter>Center aligned</SectionTitle>
   <SectionTitle wFull textRight>Right aligned</SectionTitle>
 </Col>

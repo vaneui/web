@@ -5,7 +5,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/alert/Al
 since: 1.1.0
 ---
 
-Alert shows messages such as a save confirmation, a failed payment or an upload error. It renders a full-width `<div>` laid out as a flex row, in the `primary` appearance (light gray with a border) unless another is set. A status appearance tints the Alert and colors its border, its leading icon and its title, the first `Text` of the message block (a `Col` or `Stack`, also one nested inside a `Row` or `Col` of the message), and the `Text` after the title is secondary. A plain message with neither takes the status color itself.
+Alert shows messages such as a save confirmation, a failed payment or an upload error. It renders a full-width `<div>` laid out as a flex row, in the `primary` appearance (light gray with a border) unless another is set. A status appearance tints the Alert and colors its border, leading icon and title, and the `Text` after the title is secondary. The title is the first `Text` of the message block (a `Col` or `Stack`, also one nested inside a `Row` or `Col` of the message). A plain message with neither an icon nor such a block takes the status color itself.
 
 ## Basic usage
 
@@ -43,6 +43,32 @@ Alert is for a message about something that just happened, often as a result of 
 - **A choice the user must make before continuing:** a [Modal](/docs/overlay-components/modal).
 - **A status word on an item in a list**, such as "Paid" or "Overdue": a [Badge](/docs/basic-components/badge).
 
+## Sizes
+
+The size prop sets the text, radius, padding, gap and icon together. Alert text runs one step below body text, so `md` renders 14px text, and the corners are tighter than those of a Card of the same size. Text placed directly in the Alert is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+
+A `Text` that carries the message, on its own or in a `Col`, `Stack` or `Row` of the message (at any depth: a `Col` of title and description above a `Row` of buttons counts), follows the Alert's size too: an unsized `Text` takes the Alert's text size, and `<Text sm>` sits one step below it (12px at `md`, too small for a description). Give the title and the description the same size and set the title apart with `fontSemibold`, as in the examples on this page. This needs `@vaneui/ui` 1.7.2 or later. Before it, such a `Text` stayed at 16px at every Alert size. From `@vaneui/ui` 1.13.0 the wrappers count at any depth; before it only a `Text` one wrapper deep took the Alert's size, title color and secondary description. Browsers without `@scope` (Firefox before 146) keep the one-wrapper rule.
+
+| Size | Text | Radius (at `rounded`) | Padding | Gap | Icon |
+|------|------|--------|---------|-----|------|
+| `xs` | 12px | 6px | 8px | 4px | 14px |
+| `sm` | 14px | 7px | 12px | 6px | 16px |
+| `md` | 14px | 8px | 16px | 8px | 16px |
+| `lg` | 16px | 10px | 20px | 12px | 18px |
+| `xl` | 18px | 12px | 24px | 16px | 20px |
+
+The Padding column shows the desktop value, the same as a `Popup`'s. It steps down to 8, 10, 12, 16 and 20px below 1024px and to 6, 8, 10, 12 and 16px below 768px (from `xs` to `xl`).
+
+```tsx demo
+<Col>
+  <Alert xs>Extra small</Alert>
+  <Alert sm>Small</Alert>
+  <Alert>Medium, the default</Alert>
+  <Alert lg>Large</Alert>
+  <Alert xl>Extra large</Alert>
+</Col>
+```
+
 ## Appearances
 
 `accent`, `success`, `danger`, `warning` and `info` paint a tint of their color with a border of that color (a dark tint in dark mode, lighter than the page). Leave the color out for a message with no status: the Alert is then gray with the neutral border, as it is with `secondary` or `tertiary`.
@@ -65,9 +91,21 @@ Alert is for a message about something that just happened, often as a result of 
 </Col>
 ```
 
+## Shapes
+
+Alert is `squircle` by default (`rounded` draws plain round corners). `sharp` suits an alert pinned to the edge of a panel, where a radius would leave a gap against the edge.
+
+```tsx demo
+<Col>
+  <Alert>Squircle, the default</Alert>
+  <Alert sharp>Sharp</Alert>
+  <Alert pill>Pill</Alert>
+</Col>
+```
+
 ## With a title and actions
 
-A `Text`, `Col`, `Stack` or `Row` placed directly in an Alert takes the free width of the row, so a `Button` after the message sits at the end edge. `itemsCenter` centres the button on a short message.
+A `Text`, `Col`, `Stack` or `Row` placed directly in an Alert takes the free width of the row, so a `Button` after the message sits at the end edge. `itemsCenter` centers the button on a short message.
 
 ```tsx demo
 <Alert warning itemsCenter>
@@ -115,43 +153,13 @@ Alert text renders in the sans font (`fontSans`, the default) on its own line he
 <Alert danger fontMono>Error 503: upstream connect error</Alert>
 ```
 
-## Shapes
+## Other props
 
-Alert is `squircle` by default (`rounded` draws plain round corners). `sharp` suits an alert pinned to the edge of a panel, where a radius would leave a gap against the edge.
+Besides the boolean props and the native `<div>` attributes:
 
-```tsx demo
-<Col>
-  <Alert>Squircle, the default</Alert>
-  <Alert sharp>Sharp</Alert>
-  <Alert pill>Pill</Alert>
-</Col>
-```
-
-## Sizes
-
-The size prop sets the text, radius, padding, gap and icon together. Alert text runs one step below body text, so `md` renders 14px text, and the corners are tighter than those of a Card of the same size. Text placed directly in the Alert is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
-
-A `Text` that carries the message, on its own or in a `Col`, `Stack` or `Row` of the message (at any depth: a `Col` of title and description above a `Row` of buttons counts), follows the Alert's size too: an unsized `Text` takes the Alert's text size, and `<Text sm>` sits one step below it (12px at `md`, too small for a description). Give the title and the description the same size and set the title apart with `fontSemibold`, as in the examples above. This needs `@vaneui/ui` 1.7.2 or later. Before it, such a `Text` stayed at 16px at every Alert size. From `@vaneui/ui` 1.13.0 the wrappers count at any depth; before it only a `Text` one wrapper deep took the Alert's size, title color and secondary description. Browsers without `@scope` (Firefox before 146) keep the one-wrapper rule.
-
-| Size | Text | Radius | Padding | Gap | Icon |
-|------|------|--------|---------|-----|------|
-| `xs` | 12px | 6px | 8px | 6px | 14px |
-| `sm` | 14px | 7px | 12px | 6px | 16px |
-| `md` | 14px | 8px | 16px | 8px | 16px |
-| `lg` | 16px | 10px | 20px | 12px | 18px |
-| `xl` | 18px | 12px | 24px | 16px | 20px |
-
-The Padding column shows the desktop value, the same as a `Popup`'s. It steps down to 8, 10, 12, 16 and 20px below 1024px and to 6, 8, 10, 12 and 16px below 768px (from `xs` to `xl`).
-
-```tsx demo
-<Col>
-  <Alert xs>Extra small</Alert>
-  <Alert sm>Small</Alert>
-  <Alert>Medium, the default</Alert>
-  <Alert lg>Large</Alert>
-  <Alert xl>Extra large</Alert>
-</Col>
-```
+| Prop | Default | Description |
+|------|---------|-------------|
+| `polite` | `false` | Renders `role="status"`, which waits for a pause, instead of `role="alert"`, which interrupts |
 
 ## Alert do and don't
 
