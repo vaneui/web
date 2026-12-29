@@ -2320,15 +2320,31 @@ export function chartPaletteFrom(css) {
     }
     return out;
   };
+  // A variable's light color and the dark side of its light-dark(), each var(--x) followed to the end of the chain
+  const colorOf = (name, seen = new Set()) => {
+    if (seen.has(name)) return {};
+    seen.add(name);
+    let light;
+    let dark;
+    let pairLight;
+    for (const value of declared(name).map(unseeded)) {
+      const alias = /^var\(\s*(--[\w-]+)\s*\)$/.exec(value)?.[1];
+      if (alias) {
+        const next = colorOf(alias, new Set(seen));
+        light ??= next.light;
+        dark ??= next.dark;
+      } else if (/^light-dark\(/.test(value)) {
+        const [first, second] = callArgs(value, 0);
+        pairLight ??= first;
+        dark ??= second;
+      } else if (value && !/var\(/.test(value)) light ??= value; // a value that still reads a variable is a mix on a fill
+    }
+    return { light: light ?? pairLight, dark };
+  };
   const palette = {};
   for (const name of CHART_PALETTE_NAMES) {
-    const inner = declared(name).map((v) => /^var\(\s*(--vane-chart-[\w-]+)\s*\)$/.exec(v)?.[1]).find(Boolean);
-    if (!inner) continue;
-    const values = declared(inner).map(unseeded);
-    const pair = values.find((v) => /^light-dark\(/.test(v));
-    const light = values.find((v) => !/^light-dark\(/.test(v)) ?? (pair ? callArgs(pair, 0)[0] : undefined);
-    if (!light) continue;
-    palette[name] = { light, dark: pair ? callArgs(pair, 0)[1] : light };
+    const { light, dark } = colorOf(name);
+    if (light) palette[name] = { light, dark: dark ?? light };
   }
   return palette;
 }

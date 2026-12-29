@@ -55,17 +55,35 @@ function declarations(name: string): string[] {
   return out;
 }
 
-/** A chart token's light and dark value, as the stylesheet writes them */
+/** A variable's light color and the dark side of its light-dark(), each `var(--x)` followed to the end of the chain */
+function colorOf(name: string, seen: Set<string> = new Set()): { light?: string; dark?: string } {
+  if (seen.has(name)) return {};
+  seen.add(name);
+  let light: string | undefined;
+  let dark: string | undefined;
+  let pairLight: string | undefined;
+  for (const value of declarations(name).map(unseeded)) {
+    const alias = /^var\(\s*(--[\w-]+)\s*\)$/.exec(value)?.[1];
+    if (alias) {
+      const next = colorOf(alias, new Set(seen));
+      light ??= next.light;
+      dark ??= next.dark;
+    } else if (/^light-dark\(/.test(value)) {
+      const [first, second] = argsAt(value, 0).args;
+      pairLight ??= first;
+      dark ??= second;
+    } else if (value && !/var\(/.test(value)) light ??= value; // a value that still reads a variable is a mix on a fill
+  }
+  return { light: light ?? pairLight, dark };
+}
+
+/** A chart token's light and dark color, as the stylesheet writes them at the end of its var() chain */
 function palette(name: string): { light: string; dark: string } {
-  // The chart token names the internal variable that holds the color (`--chart-1: var(--vane-chart-c1)`)
-  const inner = declarations(name).map((v) => /^var\(\s*(--vane-chart-[\w-]+)\s*\)$/.exec(v)?.[1]).find(Boolean);
-  assert.ok(inner, `the stylesheet does not declare ${name} as one of its colors`);
-  const values = declarations(inner).map(unseeded);
-  const pair = values.find((v) => /^light-dark\(/.test(v));
-  const light = values.find((v) => !/^light-dark\(/.test(v)) ?? (pair ? argsAt(pair, 0).args[0] : undefined);
-  assert.ok(light, `no light value for ${name}`);
+  assert.ok(declarations(name).length > 0, `the stylesheet does not declare ${name}`);
+  const { light, dark } = colorOf(name);
+  assert.ok(light, `no light color at the end of the chain of ${name}`);
   // A token with no dark step (warning) is the same color in both schemes
-  return { light, dark: pair ? argsAt(pair, 0).args[1] : light };
+  return { light, dark: dark ?? light };
 }
 
 /** The forms a printed value may take: as written, its hex mapped into sRGB, its hex clipped */
