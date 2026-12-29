@@ -13,8 +13,8 @@ Spinner indicates that something is in progress. Give it an `aria-label` so the 
 
 ```tsx demo
 <Row>
-  <Spinner aria-label="Exporting"/>
-  <Text>Preparing 240 invoices for download…</Text>
+  <Spinner aria-label="Payment pending"/>
+  <Text>Waiting for your bank to confirm the payment…</Text>
 </Row>
 ```
 
@@ -103,7 +103,7 @@ Spinner honours `prefers-reduced-motion`: the animation stops for users who ask 
 
 ## Inline with text
 
-Because the ring is sized in em, it matches the surrounding text without any manual tuning.
+Because the ring is sized in em, it matches the text beside it: give the Spinner and the Text the same size prop.
 
 ```tsx demo
 <Row>

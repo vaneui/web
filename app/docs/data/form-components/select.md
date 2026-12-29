@@ -12,11 +12,14 @@ Use Select to pick a value such as a country or a currency from a long list, wit
 Select renders a real `<select>`, so keyboard support, screen-reader semantics, form submission and constraint validation all come from the platform rather than from re-implemented JavaScript.
 
 ```tsx demo
-<Field label="Email summary">
-  <Select>
-    <option>Every day</option>
-    <option>Every week</option>
-    <option>Never</option>
+<Field label="Country">
+  <Select placeholder="Choose a country">
+    <option>Austria</option>
+    <option>Cyprus</option>
+    <option>Estonia</option>
+    <option>Ireland</option>
+    <option>Japan</option>
+    <option>Portugal</option>
   </Select>
 </Field>
 ```
@@ -268,7 +271,7 @@ Select renders a native `<select>` in a wrapper that draws the chevron, which is
 
 Which key opens the list (Space, Enter or Alt+Down Arrow) depends on the platform. A Select shows a focus ring from the keyboard. `readOnly`, on the Select or a Field around it, blocks opening and every key but Tab. The `placeholder` option is disabled and hidden from the list, and `invalid` or a Field's `error` sets `aria-invalid`.
 
-What you add: a visible label (Field or Label; the examples on this page use `aria-label` only to stay short), and `required` when a choice is needed. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
+What you add: a visible label (Field or Label; several examples on this page use `aria-label` only to stay short), and `required` when a choice is needed. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
 
 ## Frequently asked questions
 

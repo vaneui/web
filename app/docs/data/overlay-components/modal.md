@@ -18,19 +18,19 @@ const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Archive project</Button>
+    <Button onClick={() => setOpen(true)}>Publish post</Button>
     <Modal
       open={open}
       onClose={() => setOpen(false)}
-      title="Archive project"
+      title="Publish post"
       footer={
         <Row justifyEnd>
           <Button secondary onClick={() => setOpen(false)}>Cancel</Button>
-          <Button filled onClick={() => setOpen(false)}>Archive project</Button>
+          <Button filled onClick={() => setOpen(false)}>Publish post</Button>
         </Row>
       }
     >
-      <Text>Archived projects leave your list. You can restore them later.</Text>
+      <Text>Readers see the post on your blog right away.</Text>
     </Modal>
   </>
 );

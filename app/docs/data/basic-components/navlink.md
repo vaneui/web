@@ -9,10 +9,10 @@ NavLink is one entry in a sidebar or a tab bar and points at one destination. In
 
 ## Basic usage
 
-NavLink renders as an `<a>` when `href` is provided. Mark the link of the current page with `active`. Defaults to `sm` size, `primary` appearance, `outline` variant, `wFull` and `textStart` layout (from `@vaneui/ui` 1.14.0; start is the left in left-to-right pages and the right under `dir="rtl"`), ideal for stacking inside a sidebar `Col`.
+NavLink renders as an `<a>` when `href` is provided. Mark the link of the current page with `active`. NavLink defaults to `sm` size, `primary` appearance, `outline` variant, `wFull` and `textStart` layout (from `@vaneui/ui` 1.14.0; start is the left in left-to-right pages and the right under `dir="rtl"`), ideal for stacking inside a sidebar `Col`.
 
 ```tsx demo
-<Col as="nav" aria-label="Main" noGap className="w-64 max-w-full">
+<Col as="nav" aria-label="Workspace" noGap className="w-64 max-w-full">
   <NavLink href="#" active>Projects</NavLink>
   <NavLink href="#">Invoices</NavLink>
   <NavLink href="#">Settings</NavLink>

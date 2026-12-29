@@ -14,7 +14,7 @@ Col stacks content inside a surface that already supplies spacing, such as a Car
 ```tsx demo
 <Col>
   <Field label="Street and number">
-    <Input autoComplete="street-address" />
+    <Input autoComplete="address-line1" />
   </Field>
   <Field label="City">
     <Input autoComplete="address-level2" />
@@ -300,7 +300,7 @@ A Col that holds a long name or email, inside a [Row](/docs/layout-components/ro
 ```tsx demo
 <Card sm style={{ width: 240, maxWidth: '100%' }}>
   <Row>
-    <Avatar name="Tomas Lindqvist" />
+    <Avatar name="Tomas Lindqvist" alt="" />
     <Col noGap minW0>
       <Text truncate>Tomas Lindqvist</Text>
       <Text sm secondary truncate>tomas.lindqvist@northwind.example</Text>

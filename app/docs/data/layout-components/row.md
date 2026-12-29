@@ -13,7 +13,7 @@ A horizontal flex container. `Row` defaults to `gap`, `itemsCenter`, `noPadding`
 
 ```tsx demo
 <Row>
-  <Avatar name="Maya Okafor" />
+  <Avatar name="Maya Okafor" alt="" />
   <Col noGap>
     <Text fontSemibold>Maya Okafor</Text>
     <Text secondary>Product designer</Text>
@@ -302,7 +302,7 @@ A flex item does not shrink below its content's width, so a `Col` holding a long
 ```tsx demo
 <Card sm style={{ width: 240, maxWidth: '100%' }}>
   <Row>
-    <Avatar name="Maya Okafor" />
+    <Avatar name="Maya Okafor" alt="" />
     <Col noGap minW0>
       <Text truncate>Maya Okafor</Text>
       <Text sm secondary truncate>maya.okafor@halcyon-labs.example</Text>
