@@ -265,21 +265,21 @@ Use `filled` or `outline` with appearance props for styled containers. Stack def
 
 ## Text alignment
 
-Use `textLeft`, `textCenter`, `textRight`, or `textJustify` to control text alignment within the stack.
+A Text sets its own alignment, so `textCenter` on the Stack does not reach it. Use `itemsCenter` or `itemsEnd` on the Stack to move its children, and `textCenter` or `textRight` on each Text to align its lines when it wraps.
 
 ```tsx demo
 <Row itemsStart flexWrap>
-  <Stack textLeft flex1 border className="min-w-40">
-    <Text fontSemibold>Left aligned</Text>
-    <Text>Content aligned to the left.</Text>
+  <Stack flex1 border className="min-w-40">
+    <Text fontSemibold>Start aligned</Text>
+    <Text>Every line starts at the same edge, which is the default.</Text>
   </Stack>
-  <Stack textCenter flex1 border className="min-w-40">
-    <Text fontSemibold>Center aligned</Text>
-    <Text>Content centered within the stack.</Text>
+  <Stack itemsCenter flex1 border className="min-w-40">
+    <Text fontSemibold textCenter>Center aligned</Text>
+    <Text textCenter>Every line sits in the middle of the stack, also when it wraps.</Text>
   </Stack>
-  <Stack textRight flex1 border className="min-w-40">
-    <Text fontSemibold>Right aligned</Text>
-    <Text>Content aligned to the right.</Text>
+  <Stack itemsEnd flex1 border className="min-w-40">
+    <Text fontSemibold textRight>Right aligned</Text>
+    <Text textRight>Every line ends at the right edge, also when it wraps.</Text>
   </Stack>
 </Row>
 ```
