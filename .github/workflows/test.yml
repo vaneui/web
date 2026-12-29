@@ -16,7 +16,8 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # the page audit alone takes 30 to 40 minutes
+    timeout-minutes: 60
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
