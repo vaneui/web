@@ -1,9 +1,4 @@
-// What the site audit reads from the repository before it opens a page (scripts/audit-site.mjs): the
-// chart tokens of the installed @vaneui/charts stylesheet, which the chart-palette block must show
-// (CHART_PALETTE, chartPaletteFrom), the `since` of a component page's frontmatter, which its head
-// must show (pageSince), and the anatomy pictures a page must show (ANATOMY_PAGES, pageAnatomy,
-// anatomyFences). The checks that use them run in a browser in chart-palette-check.test.mjs and
-// page-head-check.test.mjs.
+// What the site audit reads from the repository before it opens a page: chart tokens, a page's `since`, its anatomies.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

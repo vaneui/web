@@ -78,7 +78,7 @@ const sections = [
   },
 ];
 
-/** A legal document: tabs for the other documents, the short version on top, and numbered sections with a sticky table of contents */
+/** The short version on top, then numbered sections with a sticky table of contents. */
 export function LegalDoc() {
   const [current, setCurrent] = useState(sections[0].id);
 

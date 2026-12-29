@@ -1,7 +1,4 @@
-// Which docs pages open with a blueprint drawing, and which sizes of the component are marked. A page's
-// slug is its key. A new page needs an entry here, its component in _drawings/<slug>.tsx, and a line in
-// registry.tsx, which loads that module on its own page only: imported here, every docs page would
-// download the components of all drawings.
+// Data only: a component imported here would load on every docs page. registry.tsx loads each on its own page.
 import type { Mark } from './marks';
 
 export interface BlueprintPage {
@@ -9,8 +6,7 @@ export interface BlueprintPage {
   marks: Mark[];
   /** Selector of the parts drawn with their outline */
   edges?: string;
-  /** Width of the component in rem, on a wide and on a narrow drawing; as wide as its content if not given.
-   *  This, or the text in the component, makes it a whole number of squares wide on a laptop and a phone */
+  /** In rem, on a wide and a narrow drawing. Choose it so that the component is a whole number of squares wide. */
   width?: [wide: number, narrow: number];
   /** Height of the drawing in rem, on a wide and on a phone's screen, for a component taller than a control */
   height?: [wide: number, phone: number];
@@ -404,6 +400,7 @@ const pages = {
     ],
   },
   /* ---------- overlays, each drawn open in place ---------- */
+
   // It has no size of its own: it is as large as what it covers, so it is marked by what it does
   overlay: {
     width: [15, 12],
@@ -413,9 +410,7 @@ const pages = {
       { word: 'Centers', measure: 'centers', of: '.vane-overlay', to: '.vane-spinner' },
     ],
   },
-  // A dialog with a title and a close button in its header, a body and a footer: the parts meet one inset apart.
-  // The title is named above it, for a line to its right would run through the close button. On a phone it is
-  // 148px high, which no square divides: 13.5rem is a whole number of the squares it gets there
+  // The title is named above, as a line to its right would cross the close button; 13.5rem fits the squares on a phone.
   modal: {
     width: [18, 13.5],
     height: [26.25, 18.75],
@@ -427,8 +422,7 @@ const pages = {
       { ...TEXT, of: '.vane-modal-body .vane-text', side: 'right' },
     ],
   },
-  // Its scroll box reaches 4px into the side padding, room for a focus ring: the padding is marked above the title
-  // Below 1024px it pads 10px, so on a phone it is 84px high: a square of 28px divides it, and 7 of them its width
+  // The scroll box reaches 4px into the side padding, so the padding is marked above the title; 84px high on a phone.
   popup: {
     width: [12, 12.25],
     height: [23.75, 18.75],
@@ -453,8 +447,7 @@ const pages = {
       { ...TEXT, of: '.vane-menu-item .vane-text-run', side: 'right' },
     ],
   },
-  // Its scroll box reaches 4px into the side padding, room for a focus ring, so the padding is marked above the text;
-  // its corner is not, for a circle in gray does not show on its dark fill
+  // The padding is marked above the text, clear of the scroll box; the corner is not, as gray does not show on the fill.
   tooltip: {
     height: [25, 17.5],
     edges: '.vane-popup',

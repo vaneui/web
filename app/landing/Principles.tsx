@@ -14,9 +14,7 @@ import { DEMO_PROPS, propsHref, toggleProp, type DemoProp } from '../../lib/play
 
 type PropKey = DemoProp;
 
-// Each step adds or swaps one prop; `sharp` replaces `pill` because a group holds one value.
-// No appearance prop: this page recolors `accent`, and the playground the demo links to shows
-// the stock colors. `ghost` is a toggle only.
+// `sharp` replaces `pill`, because a group holds one value. No appearance prop: this page recolors `accent`.
 const STEPS: { props: PropKey[]; changed?: PropKey }[] = [
   { props: [] },
   { props: ['filled'], changed: 'filled' },
@@ -44,8 +42,7 @@ function PropDemo() {
   const reduced = usePrefersReducedMotion();
   const [step, setStep] = useState(0);
   const [userPaused, setUserPaused] = useState<boolean | null>(null);
-  // Set once the visitor toggles a prop: the demo stops and shows their combination.
-  // `n` counts the clicks, so the highlight replays when the same prop comes back on.
+  // Set by the visitor's first click, which stops the demo. `n` replays the highlight for the same prop.
   const [own, setOwn] = useState<{ props: PropKey[]; changed?: PropKey; n: number } | null>(null);
   const paused = own != null || (userPaused ?? reduced);
 

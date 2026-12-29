@@ -1,5 +1,4 @@
-// Schema.org graphs for the blocks gallery and the block pages, in the shape of
-// lib/seo/structuredData.ts: the site nodes first, then the page's own.
+// The site nodes first, then the page's own, as in lib/seo/structuredData.ts.
 import { VERSION } from '../landing/content';
 import { homeGraph, IDS, SITE_URL, type JsonLdGraph, type JsonLdNode } from '../../lib/seo/structuredData';
 import { blockHref, type BlockMeta } from './blocks';

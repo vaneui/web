@@ -14,12 +14,11 @@ const first = steps[0].value;
 const worst = steps.slice(1).reduce((w, s, i) => (steps[i].value - s.value > w.lost ? { step: s, lost: steps[i].value - s.value } : w),
   { step: steps[1], lost: 0 });
 
-/** A funnel as columns: each step's share of the first above its bar, the step before behind it, and the step that loses the most */
+/** A funnel as columns, with the step before behind each bar, and the step that loses the most. */
 export function FunnelChartCard(props: CardProps) {
   return (
     <Card tabularNums {...props}>
-      {/* The figure sits at the end beside the title. Below the width where it runs out of room it goes
-          under the title, lined up with its start edge (a container query: the row's own width) */}
+      {/* The figure goes under the title where the row (a container query) runs out of room. */}
       <Row justifyBetween itemsStart flexWrap className="@container">
         <Col xs noGap>
           <Title>Trial to paid</Title>

@@ -3,16 +3,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { docIncludes } from './includes.mjs';
 
-// Shared date helpers for docs pages. Used by the sitemap (lastModified) and
-// the [slug] route (TechArticle datePublished/dateModified + OG article times).
-// The modified date also covers the files a page includes. Runs at build time
-// during static generation.
-//
-// A date is a real commit date or nothing. In a shallow clone (Vercel clones
-// shallow by default) `git log` reports the boundary commit's date for every
-// file older than it, so while the history is shallow every git date is left
-// out instead of shipping a wrong one. `npm run build` first tries to fetch the
-// full history (ensureFullHistory, run by scripts/git-history.ts in prebuild).
+// A real commit date or none: in a shallow clone git gives the oldest commit's date to every older file.
 
 /** Runs git with the given arguments and returns its stdout lines, or [] when git fails */
 export type GitRunner = (args: string[], options?: { timeout?: number }) => string[];
@@ -40,11 +31,7 @@ function isShallowRepository(git: GitRunner): boolean {
 const PUBLIC_REMOTE = 'https://github.com/vaneui/web.git';
 const FETCH_TIMEOUT_MS = 60_000;
 
-/**
- * Fetches the full git history when the checkout is shallow, trying the
- * clone's origin and then the public repo. Never throws: when both fetches
- * fail, the build goes on and the page dates are left out.
- */
+/** Tries the clone's origin, then the public repo. Never throws: without the history the dates are left out. */
 export function ensureFullHistory(git: GitRunner = runGit): 'full' | 'unshallowed' | 'shallow' {
   if (!isShallowRepository(git)) return 'full';
   for (const remote of ['origin', PUBLIC_REMOTE]) {
@@ -54,11 +41,7 @@ export function ensureFullHistory(git: GitRunner = runGit): 'full' | 'unshallowe
   return 'shallow';
 }
 
-/**
- * The latest `dateOf(file)` among a docs page file and every file it includes,
- * skipping files without a date. lastModifiedDate passes git commit dates;
- * tests pass a stub.
- */
+/** The latest date among a page and the files it includes. Files without a date are skipped. */
 export function modifiedDateWithIncludes(
   filePath: string,
   dateOf: (file: string) => Date | undefined,
@@ -93,19 +76,12 @@ export function createGitDates(git: GitRunner = runGit) {
     return memo(`last:${filePath}`, () => commitDates(['log', '-1', '--format=%cI', '--', filePath])[0]);
   }
 
-  /**
-   * First commit date for a file (when the doc was created), following renames
-   * so the .md-first migration does not reset every page's creation date.
-   */
+  /** Follows renames, so a moved page keeps the day it was created. */
   function firstGitDate(filePath: string): Date | undefined {
     return memo(`first:${filePath}`, () => commitDates(['log', '--follow', '--format=%cI', '--', filePath]).at(-1));
   }
 
-  /**
-   * Last modified date of a docs page: the latest commit date among the page
-   * file and the files it includes, so editing a shared partial refreshes each
-   * page that pulls it in.
-   */
+  /** With the files the page includes, so an edit to a shared partial refreshes every page that uses it. */
   function lastModifiedDate(filePath: string): Date | undefined {
     return memo(`modified:${filePath}`, () => modifiedDateWithIncludes(filePath, lastGitDate));
   }
@@ -120,19 +96,13 @@ export function createGitDates(git: GitRunner = runGit) {
 
 export const { lastGitDate, firstGitDate, lastModifiedDate, lastPathsDate } = createGitDates();
 
-// Resolve the on-disk markdown file backing a docs page. Mirrors the resolution
-// order in the [slug] route: data/<section>/<slug>.md first, then a legacy
-// mdPath.
+// In the order of the page route: data/<section>/<slug>.md, then `mdPath`.
 export function docFilePath(sectionSlug: string, pageSlug: string, mdPath?: string): string {
   const base = path.join(process.cwd(), 'app/docs/data', sectionSlug);
   return mdPath ? path.join(base, mdPath) : path.join(base, `${pageSlug}.md`);
 }
 
-/**
- * The first and latest release dates in a changelog that puts each date on its
- * own line under the version heading, as `@vaneui/ui`'s CHANGELOG.md does:
- * a line holding only `2026-10-10` in backticks.
- */
+/** Each date is on its own line under the version, in backticks, as in the CHANGELOG.md of `@vaneui/ui`. */
 export function changelogDates(markdown: string): { first?: Date; last?: Date } {
   const dates = [...markdown.matchAll(/^`(\d{4}-\d{2}-\d{2})`\s*$/gm)]
     .map(match => new Date(`${match[1]}T00:00:00Z`))
@@ -150,11 +120,7 @@ function packageMdDates(packageMdPath: string): { first?: Date; last?: Date } {
   }
 }
 
-/**
- * Published and modified dates of a docs page. A page backed by a package's
- * changelog uses its first and latest release dates; any other page uses git.
- * A date is undefined when it is not known.
- */
+/** From a changelog's release dates or from git. Undefined when a date is not known. */
 export function docPageDates(
   sectionSlug: string,
   page: { slug: string; mdPath?: string; packageMdPath?: string },

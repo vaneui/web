@@ -1,10 +1,4 @@
-// The pages of stage 2 of the visual token reference: the Design Tokens page places the new blocks
-// in its spacing, shape, elevation and motion sections in place of the value tables they replace
-// (tables that hold no values may stay), a new Foundations page "All Tokens" comes right after it
-// with the all-tokens list, and the Spacing and Layout, Shape, Elevation and Motion pages link to
-// their section of Design Tokens and to All Tokens. Read from the page Markdown, includes expanded,
-// as the page route reads it. Run with:
-//   npx tsx --test lib/docs/__tests__/referencePages.test.ts
+// Read from the page Markdown with its includes, as the page route reads it.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -44,11 +38,7 @@ function tableRows(text: string): string[] {
   }
   return rows;
 }
-/**
- * A table row that prints what a block now draws: three or more px values, a shadow, z-index or
- * motion token of tokens.json with a value, or a breakpoint with its width. The shadow inputs
- * (`--shadow-color`, `--shadow-alpha`) and a table that only names a token's use may stay.
- */
+/** A row that prints values a block draws now. A table that only names a token's use may stay. */
 const valueRow = (row: string) => (row.match(/\d+(?:\.\d+)?\s*px\b/g) ?? []).length >= 3
   || /`--(shadow-(raised|overlay|dialog|ui-[\w-]+|layout-[\w-]+)|z-[\w-]+|transition-[\w-]+)`[^|]*\|[^|]*\d/.test(row)
   || /\|\s*`(mobile|tablet|desktop)`\s*\|\s*\d+\s*px/.test(row);

@@ -4,9 +4,7 @@ import { DEMO_HEADINGS, emitWrapper } from '../lib/emit-wrapper.mjs';
 import { loadSymbolTables } from '../lib/load-symbol-tables.mjs';
 import { extractFreeIdentifiers } from '../lib/extract-identifiers.mjs';
 
-// Stand-in symbol tables sufficient for these unit tests. The real loader is
-// covered by load-symbol-tables.test.mjs; here we just need predictable
-// resolution buckets.
+// Enough for these tests. load-symbol-tables.test.mjs covers the real loader.
 const symbolTables = {
   '@vaneui/ui': new Set(['Button', 'Row', 'Foo']),
   'lucide-react': new Set(['House', 'ExternalLink']),
@@ -326,11 +324,7 @@ test('14. the demo heading module path resolves from the wrappers directory', as
   for (const name of DEMO_HEADINGS.names) assert.match(source, new RegExp(`export const ${name}\\b`));
 });
 
-// ---- @vaneui/charts ------------------------------------------------------------------------------
-// A fence that uses a chart of @vaneui/charts imports it from there, on the line after the
-// @vaneui/ui import. A name @vaneui/ui exports too stays VaneUI's; a name Lucide has too is the
-// chart, and the icon goes by its suffixed name (BarChartIcon, GaugeIcon), as with VaneUI's Menu.
-// A fence that uses no chart is written exactly as it was before the charts table existed.
+// ---- @vaneui/charts: a name @vaneui/ui has too stays VaneUI's; one Lucide has too is the chart ----
 
 const withCharts = {
   '@vaneui/ui': new Set(['Button', 'Card', 'PageTitle', 'SectionTitle', 'Text', 'Title']),

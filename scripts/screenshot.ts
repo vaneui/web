@@ -1,18 +1,4 @@
-/**
- * Take full-height and section-by-section screenshots of the vaneui-web site.
- *
- * Requires: playwright (npm devDependency) + chromium browser
- *   npx playwright install chromium
- *
- * Usage:
- *   npx tsx scripts/screenshot.ts                              # screenshot localhost:3000 landing page
- *   npx tsx scripts/screenshot.ts --url http://localhost:3000/docs  # specific page
- *   npx tsx scripts/screenshot.ts --width 768                  # mobile viewport
- *   npx tsx scripts/screenshot.ts --sections 4                 # split into N viewport-height sections
- *   npx tsx scripts/screenshot.ts --clean                      # delete existing screenshots
- *
- * Screenshots are saved to screenshots/ (gitignored).
- */
+/** Screenshots of a page. `npx tsx scripts/screenshot.ts [--url URL] [--width 768] [--sections 4] [--clean]` */
 
 import { chromium } from 'playwright';
 import { existsSync, mkdirSync, readdirSync, unlinkSync } from 'fs';

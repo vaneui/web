@@ -1,9 +1,4 @@
-// Unit tests for the type data behind the visual token reference (lib/reference/typeScale.ts): the
-// scale of Text, Title, SectionTitle and PageTitle, the steps the specimen shows, and the control
-// and panel scales kept for later stages. The values themselves are checked against the rendered
-// @vaneui/ui components in a browser (scripts/__tests__/type-scale.test.mjs) and on the pages that
-// show the specimen (the reference check of scripts/audit-site.mjs). Run with:
-//   npx tsx --test lib/reference/__tests__/typeScale.test.ts
+// The values themselves are checked in a browser: type-scale.test.mjs and the audit.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -26,10 +21,7 @@ function resolve(file: Json, value: unknown, depth = 0): unknown {
   if (!alias || depth > 10) return value;
   return resolve(file, alias[1].split('.').reduce<Json | undefined>((n, k) => n?.[k], file)?.$value, depth + 1);
 }
-/**
- * What tokens.json gives a component at a size and width: font size and line height in px (the
- * line height is a ratio of the size there), the weight, and the letter spacing in em
- */
+/** Size and line height in px (a ratio of the size in the file), the weight, and the letter spacing in em. */
 function fromFile(file: Json, component: string, size: string, width: keyof typeof TIER) {
   const v = file.typography[KEY[component]][size][TIER[width]].$value as { fontSize: Dim; lineHeight: number; fontWeight: string; letterSpacing: Dim };
   const fontSize = pxOf(v.fontSize);

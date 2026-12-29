@@ -3,10 +3,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Col, NavLink, Text } from '@vaneui/ui';
 
-/**
- * The anchor of a TOC entry. NavLink marks an `active` link `aria-current="page"`, but the entry in
- * view is a location in this page: "page" belongs to the sidebar link, so it becomes "location".
- */
+/** NavLink writes "page", which belongs to the sidebar's link; this one is a place in the page. */
 export const TocAnchor = React.forwardRef<HTMLAnchorElement, React.ComponentPropsWithoutRef<'a'>>(
   function TocAnchor(props, ref) {
     return <a ref={ref} {...props} aria-current={props['aria-current'] ? 'location' : undefined}/>;
@@ -106,9 +103,7 @@ export function OnThisPage({sections}: OnThisPageProps) {
       // The scroll padding on <html> (landing.css) stops it below the sticky header
       element.scrollIntoView({behavior: 'auto', block: 'start'});
       window.history.pushState(null, '', `#${sectionId}`);
-      // The click is not a native jump to the anchor, so move focus as one would: the next Tab
-      // goes into the section, and a screen reader reads its heading. A heading's id sits on its
-      // own anchor link; a props table's on the box around its heading link.
+      // Not a native jump, so focus moves by hand: to a heading's own anchor, or into a props table's box.
       const target = element.matches(FOCUSABLE) ? element : element.querySelector<HTMLElement>(`a[href="#${CSS.escape(sectionId)}"]`) ?? element;
       if (!target.matches(FOCUSABLE)) target.setAttribute('tabindex', '-1');
       target.focus({preventScroll: true});
@@ -121,9 +116,7 @@ export function OnThisPage({sections}: OnThisPageProps) {
   };
 
   return (
-    // The scroller clips at its padding edge, and the links fill its width: the padding makes room for
-    // their focus ring (2px at a 2px offset), and the negative margin keeps them where they were. The
-    // scroll padding does the same for a link that focus scrolls to the top or bottom edge
+    // Room for the links' focus ring (2px at a 2px offset), which the scroller would clip.
     // eslint-disable-next-line @vaneui/no-theme-classes -- p-1.5 with -m-1.5 is the focus ring room described above
     <Col ref={containerRef} overflowYAuto sm hFit className="lp-chrome -m-1.5 p-1.5 scroll-py-2">
       <Text xs fontMono uppercase trackingWider tertiary>On this page</Text>

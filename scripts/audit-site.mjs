@@ -1,91 +1,4 @@
-/**
- * Layout and accessibility audit of the built site, in a real browser.
- *
- * Every page in the sitemap, and every block preview in place of its block page, in light and
- * dark, at 1280, 768, 375 and 320px. A page fails when:
- * - it scrolls sideways (the document is wider than the screen),
- * - an element reaches past the screen's edge with no scrolling or clipping box around it,
- * - an open dialog, menu or popover sits partly off the screen,
- * - two texts that read as one line (a count next to its label, a time at the other end of a row) do not
- *   share a baseline: one sits half a pixel or more above or below the other (readLines, lineIssues),
- * - axe finds a serious or critical violation (color contrast included), checked at 1280px,
- * - an animation runs forever although the visitor asked for reduced motion,
- * - the page throws, logs a warning or an error to the console (a preload warning only when the
- *   page never uses the file), or a request to the site fails,
- * - it is one of BLUEPRINTS and has no blueprint drawing, or a drawing (`<figure data-blueprint>`,
- *   on any page) says a size the component in it does not measure or its example sets, has a line
- *   beside what it measures, has a label that is cut off, covered, too small, too faint or more than
- *   the sixth, lets focus or a screen reader into the component, or has no caption with the sizes, or
- *   is not drawn in the page's gray with the numbers in its ink, or lies beside the squares of its paper,
- *   or has words that run into a padding, or a marked corner that is lost on the component or covers it
- *   beside its lines (readBlueprints, blueprintIssues, colorIssues, squareIssues and cornerIssues list
- *   the rules). Drawings are checked at 1024px too, the landing's and the size ladder at 720px, and the
- *   landing's at 580px. A corner marked on a photo is also read in forced colors (auditForcedColors),
- * - it holds a block of the visual token reference (`data-reference`, placed by a `reference` fence)
- *   and a chip (`data-token`, `data-scheme`) does not show its token's color from
- *   @vaneui/ui/tokens.json, is too small or cannot be told from what is behind it, a token row
- *   (`data-token-row`) does not print the token's hex in both schemes, a specimen row
- *   (`data-specimen`) renders another size than its caption gives for the current width or is not
- *   the component it names, a block scrolls sideways, runs past its own edge or lets text spill out
- *   of a box, the palette has a tab stop, or the page's Markdown places a block the page does not
- *   show (referenceIssues lists the rules). Without JavaScript the blocks show in full, every
- *   appearance's table included (auditReferenceUnscripted),
- * - it is a component page and its head does not show "Since <version>", the `since` of its frontmatter
- *   (sinceIssues); below 768px a props table shows Prop, Default or Description past the screen's edge with
- *   no `[data-scroll-cue]` that says more columns follow (propsTableIssues); an anatomy picture
- *   (`data-anatomy`, placed by an `anatomy` fence, and on the six pages of ANATOMY_PAGES) does not name its
- *   parts as text a screen reader reads, in a figure with a caption or a list, at 4.5:1 and inside the
- *   screen (anatomyIssues); a chip of a line on a fill (LINE_CHIPS) shows a square of the fill
- *   (auditLineChips),
- * - it is the landing, and its Fig. 01 (a live card with lines that name its props) does not lie on the squares
- *   of its paper, is not drawn in the grays of the drawings, or has a line that ends beside its part, a label
- *   that is cut off, covered or names a prop its code sample does not have there, or a width the card is not, or
- *   its card or code panel comes too close to the frame or past it (figureIssues). Its lines, labels and switch are
- *   for screens from 1024px on. It is read at the widths of the drawings, and the image a shared link shows is read
- *   from its px (shareImageIssues),
- * - it is one of PRINTED, a page of each kind, and has text on paper that cannot be read (auditPrintedPage): the
- *   library prints every page in its light colors, whatever the theme, but colors of the site's own may stay dark.
- * A page with a drawing is also opened once, in the first theme, as other readers get it: with
- * JavaScript off, printed (auditPrinted), in forced colors, where its marks must stay in their places
- * (auditForcedMarks), and with 24px as the browser's font size, the landing with 20px and 32px too
- * (auditLargeText). While it loads, its squares must come with the component (auditArrival).
- * A sample of pages is opened in a browser that does not know the `scripting` media feature
- * (auditUnknownScripting) and with scripts that never load (auditLostScripts), and another sample is
- * watched for the drawings and components it downloads and does not show (auditDownloads).
- * Fig. 01 is also read with its switch off and on again (auditFigureModes), printed from both themes
- * (auditPrintedPage), in forced colors (auditForcedFigure), and with motion, on wider screens and one more phone,
- * with larger text and without JavaScript (auditFigureAlone).
- * The unit tests and the build cannot see any of these; they are what a phone or a dark page shows.
- *
- * What a page is waited for is counted in time the page has nothing to do, or on its own animations, not by
- * the clock (`within`): a machine that is busy or slow makes no right page wrong.
- *
- * Browsers draw letters in two ways, each at its exact width or rounded to a whole px, by the machine they
- * run on. This pass asks for exact widths, so it says the same on every machine. Then the letters pass opens
- * each page with a drawing again with rounded ones (auditLetters), at the widths and with the larger text
- * above: a drawing whose width, or the room for its words, comes from how wide one machine draws the letters
- * is wrong with the others. The labels of Fig. 01 are read once more there too.
- *
- * Then the interaction pass (scripts/interaction-audit.mjs) presses keys on a sample of pages, one
- * of each template (INTERACTION_PAGES), or on the pages given with --only: focus under the sticky
- * header, focus rings that do not show, the table of contents, copy buttons, the code editor, the
- * current page in the menus, the gallery filter after Back, a block page's long code opening,
- * closing and printed (also at 375 and 320px and in dark, since the layout pass opens the block's
- * preview in place of that page), a block page without JavaScript, and the landing's zoom drawing
- * with its Pause, Play and stop buttons.
- *
- * Usage:
- *   node scripts/audit-site.mjs --start                    # starts `next start` on the build, audits, stops it
- *   node scripts/audit-site.mjs --base http://localhost:3000
- *   node scripts/audit-site.mjs --start --only /docs/basic-components/button,/blocks/pricing-plan
- *   node scripts/audit-site.mjs --start --report audit-report.json
- *   node scripts/audit-site.mjs --start --checks interaction   # the interaction pass only
- *   node scripts/audit-site.mjs --start --checks letters   # only the drawings, with rounded letters
- * Options: --widths 1280,768,375,320  --themes light,dark  --concurrency 4  --checks layout,letters,interaction
- * Needs a production build (`npm run build`) and Playwright's Chromium (`npx playwright install
- * chromium`); CHROMIUM_PATH points it at another Chromium binary. Only Chromium on Linux rounds letters when asked:
- * elsewhere the audit runs with --checks layout,interaction.
- */
+/** Audits every built page in Chromium (see CLAUDE.md). `node scripts/audit-site.mjs --start --only /docs` */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -111,8 +24,7 @@ const { values: args } = parseArgs({
 });
 
 /**
- * Findings that are left alone on purpose, each with its reason. `path` matches the start of the
- * audited path, `issue` the start of the issue's text.
+ * Left alone on purpose, each with its reason. `path` and `issue` match the start of the page and of the finding.
  * @type {{ path: string, issue: string, reason: string }[]}
  */
 export const ALLOWED = [
@@ -192,8 +104,7 @@ function layoutIssues() {
     const r = el.getBoundingClientRect();
     if (r.right <= vw + 1 && r.left >= -1) continue;
     if (getComputedStyle(el).position === 'fixed' && (r.right < 0 || r.left > vw)) continue; // parked off screen
-    // Fine inside a box that scrolls or clips on screen. A clipping box that is off screen itself
-    // (an icon's svg in a table that scrolls) is checked as an element of its own.
+    // Fine inside a box that scrolls or clips. A clipping box off the screen is checked as an element of its own.
     let clipped = false;
     for (let p = el.parentElement; p && p !== document.documentElement && !clipped; p = p.parentElement) {
       if (!clipsX(p)) continue;
@@ -219,33 +130,8 @@ function layoutIssues() {
 }
 
 /**
- * Runs in the page: every two texts a reader takes for one line, with how far their baselines are apart,
- * as facts lineIssues judges. In a flex row two texts are on one line at any distance, when no other text and
- * no field stands between them (an icon or a Badge may): how far a time is from the sentence before it depends
- * on how wide the browser draws the sentence. The exceptions are texts that belong to something of their own:
- * - the words of a button, a link or a label with a padding, centered in a box that may show under the pointer only,
- * - the words under or over a picture,
- * - two texts that are each centered in a column of their own.
- * Those, and texts anywhere else (in a sentence, in cells of a grid), are on one line when they stand side by
- * side: at most SIDE px apart, or up to COLUMN px when one has a column of its own that reaches this close to
- * the other (a list of labels and values). Painted boxes with a text between the two (a Badge, a Kbd, a Chip)
- * carry the line on: a name, a badge and a time are side by side however wide the badge is, when each gap on
- * the way, from edge to edge, is at most SIDE px. Left out are:
- * - what a reader does not see (hidden, see-through, cut away by its box, for screen readers only), and
- *   what is no text of the page's own (in an svg or a field, a check mark or a dot without a letter),
- * - a text of several lines, a column of several texts (a name over its details), whose first line is often a
- *   heading of its own and not the start of the row's line, and texts that are not level (a row that wrapped),
- * - a text in a painted box (a Badge, a Kbd), which stands on the line as an icon does, and a <sup> or
- *   <sub>, which leaves the line on purpose.
- *
- * The baseline is measured without touching the page's own elements: where it lies in a line of text
- * depends on the font alone, so it is read once for each font, from a letter and an empty inline-block (its
- * bottom edge is the baseline) in an element that is gone again before the browser paints. Everything is in
- * px of the text's own size, so a block drawn smaller (a thumbnail) reads as it does on its own page.
- *
- * @returns {{ text: { words: string, size: number }, next: { words: string, size: number }, offset: number, where: string, path: string }[]}
- *   `text` is the smaller of the two, or the second; `offset` is how far it sits below (above, when negative)
- *   the baseline of `next`; `where` names the element around both, `path` where on the page that is
+ * Runs in the page: every two texts a reader takes for one line, with how far their baselines are apart.
+ * @returns {{ text: { words: string, size: number }, next: { words: string, size: number }, offset: number, where: string, path: string }[]} `offset` is how far `text`, the smaller or the second, sits below the baseline of `next` (negative: above).
  */
 export function readLines() {
   /** The widest gap in a line, 16px, and half a pixel for fractions */
@@ -314,7 +200,7 @@ export function readLines() {
     }
     return widest;
   };
-  /** Whether two texts in one flex row are its two ends, at any distance: `between` is what else there is to read on it */
+  /** At any distance. `between` is what else there is to read on the row. */
   const twoEnds = (first, second, a, b, between) => {
     const centered = ({ texts, left, right }) => Math.min(...texts.map((text) => text.left)) - left > 1 && right - Math.max(...texts.map((text) => text.right)) > 1;
     return first.inRow && second.inRow && !a.ofItsOwn && !b.ofItsOwn && !(centered(first) && centered(second))
@@ -327,7 +213,7 @@ export function readLines() {
     const apart = (b.left - a.right) / scale;
     if (apart < -1 || !level(a, b)) return;
     if (widestGap(a, b, boxed) / scale > SIDE && !twoEnds(first, second, a, b, between)) {
-      // The empty room of each text's column between the two: a label leaves some, its value none. Names centered in two cells both do
+      // A label leaves room in its column and its value none. Names centered in two cells both leave some.
       const [some, none] = [first.right - a.right, b.left - second.left].map((room) => room / scale).toSorted((m, n) => n - m);
       if (apart > COLUMN || none > 1 || apart - some > SIDE) return;
     }
@@ -353,7 +239,7 @@ export function readLines() {
       top, bottom, left: Math.min(...rects.map((r) => r.left)), right: Math.max(...rects.map((r) => r.right)),
     }];
   };
-  /** One child on the line around it: its texts, whether it is an item of a flex row, and where the column it is ends, when it holds nothing but text */
+  /** Its texts, whether it is an item of a flex row, and where its column ends when it holds nothing but text. */
   const placeOf = (child, line, inRow) => {
     const texts = line.filter((text) => !text.box);
     const place = { texts, inRow, left: Math.min(...line.map((text) => text.left)), right: Math.max(...line.map((text) => text.right)) };
@@ -367,13 +253,13 @@ export function readLines() {
     place.right = Math.max(place.right, box.right - px(style.borderRightWidth) - px(style.paddingRight));
     return place;
   };
-  /** Whether the texts of an element belong to it and not to the row around it: it is a control with a padding, or they stand under or over something else in it */
+  /** The words of a control with a padding, or those under or over something else in it, are not the row's. */
   const holdsItsOwn = (el, style, texts) => (el.matches('a, button, summary, label') && px(style.paddingLeft) > 0 && px(style.paddingRight) > 0)
     || [...el.children].some((child) => {
       const box = child.getBoundingClientRect();
       return Math.min(box.width, box.height) > 2 && texts.every((text) => box.bottom < text.top + 1 || box.top > text.bottom - 1) && child.checkVisibility({ visibilityProperty: true, opacityProperty: true });
     });
-  /** The texts in a node, which stand on one line: [] for none, null for more than one line. A text in a painted box has the edges of that box as `box`. Compares them on the way */
+  /** [] for no text, null for more than one line. A text in a painted box has that box's edges as `box`. */
   const lineOf = (node) => {
     if (node.nodeType === Node.TEXT_NODE) return textOf(node);
     if (node.nodeType !== Node.ELEMENT_NODE || node instanceof SVGElement || node.matches(SKIP)) return [];
@@ -421,9 +307,7 @@ export function readLines() {
 const SAME_LINE = 0.5;
 
 /**
- * The texts that do not stand on the line of the text next to them, from what readLines returns. A list
- * says it once: the rows in one place of the page, with the same sizes and the same distance, are one
- * mistake, named by the first of them.
+ * Rows of one place with the same sizes and the same distance are one mistake, named by the first of them.
  * @param {ReturnType<typeof readLines>} pairs
  * @returns {string[]}
  */
@@ -463,11 +347,7 @@ export function unusedPreload(text) {
   return /^The resource (\S+) was preloaded using link preload but not used/.exec(text)?.[1] ?? null;
 }
 
-/**
- * Runs in the page: the preloaded URLs no stylesheet or script of the page uses by now. A preload
- * used late (a script inserted after hydration on a busy machine) also gets the warning; one never
- * used is a download the page wastes.
- */
+/** Runs in the page. A preload used late also gets the browser's warning; one never used is a wasted download. */
 function stillUnused(urls) {
   const used = new Set([...document.querySelectorAll('link[rel=stylesheet][href], script[src]')].map((el) => el.href || el.src));
   return urls.filter((url) => !used.has(url));
@@ -476,9 +356,7 @@ function stillUnused(urls) {
 /* ---------- blueprint drawings ---------- */
 
 /**
- * The pages that show a blueprint drawing, and its name in `data-blueprint`: the zoom into a card on
- * the landing, the Button sizes on one ruler, and one drawing per component page. The pages left out
- * on purpose are in lib/blueprint/__tests__/pages.test.ts, which holds this list to the data file.
+ * By page, its name in `data-blueprint`. The pages left out are in lib/blueprint/__tests__/pages.test.ts.
  * @type {Map<string, string>}
  */
 export const BLUEPRINTS = new Map([
@@ -496,10 +374,7 @@ export const BLUEPRINTS = new Map([
 /** What the two drawings that are not on a component's own page draw; the others draw the page's component */
 const DRAWN_COMPONENT = { zoom: 'Card', sizes: 'Button' };
 const SIZE_NAMES = ['xs', 'sm', 'md', 'lg', 'xl'];
-/**
- * What a word on a label must measure. A word that is not here fails, so a new one is added on purpose,
- * with the measure it stands for. The size ladder's xs to xl are the heights of the Buttons of that size.
- */
+/** A word that is not here fails, so a new one is added with its measure. xs to xl are the size ladder's. */
 const WORD_MEASURES = {
   Height: /^height$/,
   Width: /^width$/,
@@ -525,9 +400,7 @@ const DOES = /^(covers|centers)$/;
 /** How far, in the component's px, a part may lie from covering what it covers, or from the middle of what centers it */
 const DOES_SLACK = 0.5;
 /**
- * The components with no size of their own, by the name of their drawing, each with the reason. A drawing of one
- * marks what it does (Covers, Centers) where the others mark a size: any size it would show is one of what is in it
- * or around it, which the example sets. lib/blueprint/__tests__/pages.test.ts holds the data file to this list.
+ * Components with no size of their own, each with the reason: their drawing marks what they do (Covers, Centers).
  * @type {Record<string, string>}
  */
 export const NO_SIZE_OF_ITS_OWN = {
@@ -540,12 +413,7 @@ const LINE_SLACK = 2;
 /** How far from the middle of the paper a component without lines may stand: room for the caption under it */
 const MIDDLE = 16;
 /**
- * Sizes the text of a drawing's own page gives, which the drawing must show too. `says` finds the number
- * in one paragraph of the page (lib/blueprint/__tests__/pages.test.ts checks that it still does). A
- * percentage is of that paragraph's text. A size the drawing marks is held to its label, which is `needed`
- * or may be left out. A size it does not mark names the part (`of`) and the `measure` the audit reads on the
- * drawn component instead: the Kbd's height in 14px text is 18.4px, no whole number for a label. A size the
- * page gives only roughly ("about 18px") is no claim to hold a drawing to, and the page may not give one so.
+ * `says` finds the number in one paragraph, given exactly; a size the drawing does not mark names `of` and `measure`.
  * @type {Record<string, { word: string, says: string, needed?: boolean, of?: string, measure?: 'height' | 'width' | 'font-size' }[]>}
  */
 export const PAGE_SAYS = {
@@ -563,55 +431,35 @@ const MIN_LABEL_FONT = 12;
 const MAX_LABELS = 6;
 /** Boxes closer than this, in px of the screen, read as one: a label at the caption, the card at the small map */
 const APART = 4;
-/**
- * The plain round corner is a dashed circle with a cross in its middle and one radius drawn. With less than
- * this radius, in px of the screen, these run together: such a circle is one plain line, and nothing in it
- */
+/** In px of the screen. Below it the dashes, the cross and the radius run together, so the circle is one plain line. */
 const PLAIN_CIRCLE = 10;
-/**
- * A drawing steps back behind its page: gray lines and words, and the numbers in the page's ink. A color may
- * be as cool or warm as that ink (the heading above the drawing) or the paper, and no more: this much is rounding
- */
+/** How far a gray may be from the ink or the paper in chroma: rounding, and no more. */
 const GRAY_SLACK = 0.01;
 /** The numbers stand out: they have at least this many times the contrast of the words and lines on the paper */
 const STANDS_OUT = 2;
-/** The least contrast of an outline or a dimension line on the paper, and of a marked corner to what is beside its line */
+/** Of a line on the paper, and of a marked corner to what is beside it. */
 const MIN_LINE = 3;
-/**
- * A marked corner lies on the component. Its circle, cross and radius may be under MIN_LINE along this share of
- * their line, and under LOST for at most this many px on end: a dash of the circle and a part of the next, where it
- * crosses a letter or an icon. Two dashes in a row are a hole in it
- */
+/** A corner's line may be under MIN_LINE along this share, where it crosses a letter or an icon. */
 const LOST_SHARE = 0.1;
 const LOST = 2.5;
 const HOLE = 7;
-/** Beside its lines only their soft edges, this wide in px, may change what is there; on a photo also a halo, this wide on each side */
+/** In px: the soft edge of a line, and on a photo the halo on each side of it. */
 const SOFT_EDGE = 0.4;
 const HALO = 1.5;
-/**
- * A marked corner is read from pictures this many times as large as the screen. There a line of 1px is four wide:
- * the middle of it has its color alone, and so has what is beside it. At the screen's own size the two are mixed at
- * the line's edges, more or less from one px to the next, so the result would hang on where the line happens to lie
- */
+/** At this size the middle of a 1px line has its color alone; on the screen its edges mix it with what is beside it. */
 const CLOSE_UP = 4;
 /** How much ink the squares of the paper take, in percent: they stay as faint as they were */
 const SQUARES_INK = 7;
 
-/**
- * The squares of the paper have the component's scale: one is a multiple of 4 of its px, and its upper left
- * corner lies on a crossing (squaresOf in interaction-audit.mjs says what the audit takes for the squares).
- * The size on the screen, in px: a whole drawing's squares are neither dense nor huge
- */
+/** A square is a multiple of 4px of the component. The rest is its size on the screen, neither dense nor huge. */
 const STEP = 4;
 const SQUARE = { least: 12, most: 36 };
-/** A square this large on the screen that divides the component's height must be the one drawn (squareFor in lib/blueprint/geometry.ts) */
+/** A square this large that divides the component's height must be the one drawn (squareFor in geometry.ts). */
 const FITTING = { least: 14, most: 32 };
 /** The most the words of a component made wider for the squares stand off the padding marked beside them, in its px */
 const ASTRAY = 1.5;
 /**
- * The drawings whose lower edge lies on no line at 1280px, by their name, each with the reason: a size of the
- * library that no fitting square divides. The left, the upper and the right edge lie on lines in every
- * drawing, since a width is the example's choice. A height that a square does fit is still held to it.
+ * At 1280px, each with its reason: no fitting square divides the height, which is a size of the library.
  * @type {Record<string, string>}
  */
 export const OFF_LINES = {
@@ -627,17 +475,12 @@ export const OFF_LINES = {
   switch: 'its track is 18px high',
   table: 'its rows and the lines between them are 115px high',
 };
-/** A drawing has this long to draw its lines after the page loaded, and to redraw after a change, not counting the time the page is busy (within) */
+/** To draw after the page loaded, and again after a change, not counting the time the page is busy. */
 const DRAW_TIMEOUT = 15_000;
 const REDRAW_TIMEOUT = 3_000;
 /** The narrowest screen that still shows the docs sidebar: drawings are checked there too, for they have little room */
 const SIDEBAR_WIDTH = 1024;
-/**
- * Screens between a phone and a tablet, and the drawings checked on them. At 720px the paper is as low as a
- * phone's and as wide as a tablet's: the landing's card and the size ladder have the least room there for the
- * small map and the caption in the corner. At 580px the landing's drawing is still laid out for a phone, with
- * one of the card's two buttons in view, and has the most room beside it
- */
+/** At 720px the paper is as low as a phone's; at 580px the landing's has the most room beside its one button. */
 const BETWEEN = [{ width: 720, drawings: ['zoom', 'sizes'] }, { width: 580, drawings: ['zoom'] }];
 const betweenFor = (names) => BETWEEN.filter(({ drawings }) => drawings.some((name) => names.has(name))).map(({ width }) => width);
 
@@ -662,19 +505,7 @@ function painter() {
   return { canvas, over, ratio, opaque };
 }
 
-/**
- * Runs in the page: every blueprint drawing (`<figure data-blueprint>`), as facts blueprintIssues
- * judges. Sizes are measured here from the component itself, with the enlargement divided out, and
- * share no code with the site, so a drawing that measures wrong does not agree with itself.
- *
- * A label says what it measures: `data-measure` is `height`, `width`, `gap`, `radius` (the plain
- * corner radius), `font-size`, `line-height`, or one side of a padding, margin or border
- * (`padding-left`, `border-left-width`), and `data-of` is a CSS selector of the measured element in
- * the enlarged component (the first match). `gap` is the distance from `data-of` to `data-to`. A label of
- * what a component does has no number: `covers` says `data-of` covers `data-to` (inside its border), and
- * `centers` that `data-to` lies in the middle of `data-of`; each is measured as how far it is off. The number
- * is an element of its own in the label, as are the numbers of the ruler (`data-blueprint-tick`).
- */
+/** Runs in the page. Measures the component itself and shares no code with the site, so a wrong drawing shows. */
 function readBlueprints(squaresOf, squaresInk, painter) {
   const MEASURES = /^(width|height|gap|radius|font-size|line-height|(padding|margin)-(top|right|bottom|left)|border-(top|right|bottom|left)-width|covers|centers)$/;
   const box = (el) => {
@@ -778,7 +609,7 @@ function readBlueprints(squaresOf, squaresInk, painter) {
   /** The shapes of the drawing itself */
   const shapesOf = (figure) => [...figure.querySelectorAll('svg :is(path, line, polyline, polygon, rect, circle, ellipse)')]
     .filter((el) => !el.closest('[data-blueprint-subject], [data-blueprint-map], defs') && Math.max(el.getBoundingClientRect().width, el.getBoundingClientRect().height) > 1);
-  /** The straight strokes of the drawing across and down (from, to, where, its shape), and the box of each shape, as painted */
+  /** From, to, where and shape of each stroke, and the box of each shape, as painted. */
   const strokesOf = (figure) => {
     const strokes = { across: [], down: [], boxes: [] };
     const extent = (points, axis) => [Math.min(...points.map((p) => p[axis])), Math.max(...points.map((p) => p[axis]))];
@@ -822,13 +653,13 @@ function readBlueprints(squaresOf, squaresInk, painter) {
     return strokes;
   };
 
-  /** Every line of text in an element, as painted */
-  /** The element that draws the box an element's content is laid out in: itself, or for one of no box (display: contents) the nearest that has one */
+  /** The element that draws an element's box: itself, or for one of no box (display: contents) the nearest that has one */
   const drawnBox = (el) => {
     let box = el;
     while (box.parentElement && getComputedStyle(box).display === 'contents') box = box.parentElement;
     return box;
   };
+  /** Every line of text in an element, as painted */
   const textLines = (el) => {
     const lines = [];
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -853,7 +684,7 @@ function readBlueprints(squaresOf, squaresInk, painter) {
     return canvas.measureText(value);
   };
 
-  /** What of the component a reader does not get whole: a text its box cuts, a part that sticks out of the box around it */
+  /** A text that its box cuts, and a part that sticks out of the box around it. */
   const cutsOf = (root, scale) => {
     const cuts = new Set();
     const slack = scale + 0.5;
@@ -882,10 +713,7 @@ function readBlueprints(squaresOf, squaresInk, painter) {
     return [...cuts];
   };
 
-  /**
-   * How the words of a component lie in it, for each text (a Textarea's is its value): the lines it takes, and how
-   * far it runs into the padding of a box around it, in the component's px, with the name of that box
-   */
+  /** In the component's px: the lines a text takes, and how far it runs into which box's padding. */
   const wordsOf = (root, scale) => {
     const words = new Map();
     for (const { text, parent, rect } of textLines(root)) {
@@ -1090,7 +918,7 @@ function readBlueprints(squaresOf, squaresInk, painter) {
       return [[side === 'right' ? 'across' : 'down', r[side] - inset - size, r[side] - inset]];
     };
     const strokes = strokesOf(figure);
-    /** How far each line of the drawing is from the edges a label measures, with its shape; null for a size of text, which has no edges */
+    /** Null for a size of text, which has no edges. */
     const nearOf = (what, of, to, measured) => {
       const r = of.getBoundingClientRect();
       const apart = (box, left, top, right, bottom) => Math.max(Math.abs(box.left - left), Math.abs(box.top - top), Math.abs(box.right - right), Math.abs(box.bottom - bottom));
@@ -1122,10 +950,7 @@ function readBlueprints(squaresOf, squaresInk, painter) {
         .flatMap(([left, top]) => strokes.boxes.map((box) => [apart(box, left, top, left + d, top + d), box.el]));
     };
     const hatches = shapesOf(figure).filter((el) => el instanceof SVGGeometryElement && getComputedStyle(el).fill.startsWith('url('));
-    /**
-     * How far what a part holds stands off the padding a label measures at its side, in the component's px, and
-     * off the one on the other side if that is hatched too. Null for a field, whose text is no node of the page
-     */
+    /** In the component's px, on the measured side and on the other if that is hatched too. Null for a field. */
     const astrayOf = (what, of) => {
       const marked = /^padding-(left|right)$/.exec(what)?.[1];
       if (!marked) return null;
@@ -1160,11 +985,7 @@ function readBlueprints(squaresOf, squaresInk, painter) {
         hatched: hatches.some((el) => disc.filter(([x, y]) => el.isPointInFill(new DOMPoint(cx + x * radius, cy + y * radius).matrixTransform(el.getScreenCTM().inverse()))).length > disc.length / 10),
       }));
     };
-    /**
-     * How the circle of a corner is painted, in whichever corner of the part it is: its radius on the screen,
-     * whether its line has gaps, whether anything is drawn in it (a cross, a radius), and whether a line leads
-     * from it to its label. The line of another size may run through it and on
-     */
+    /** How a corner's circle is painted: its radius on the screen, gaps in its line, a cross, a line to its label. */
     const circleOf = (of, measured, label) => {
       const r = of.getBoundingClientRect();
       const radius = measured * scale;
@@ -1200,7 +1021,7 @@ function readBlueprints(squaresOf, squaresInk, painter) {
 
     reading.scale = scale;
     reading.component = component ? { box: box(component), shown: shown(component) } : null;
-    // The box that stands on the squares: the first part with an outline around it, else the component; on the landing always the card
+    // The box that stands on the squares: the first part with an outline, else the component; on the landing the card.
     const outlines = strokes.boxes.filter(({ el }) => getComputedStyle(el).stroke !== 'none');
     const outlineOf = (el) => outlines.find((o) => ['left', 'top', 'right', 'bottom'].every((side) => Math.abs(o[side] - el.getBoundingClientRect()[side]) < 1));
     const stands = reading.name === 'zoom' ? component : [...subject.querySelectorAll('[class*="vane-"]')].find(outlineOf) ?? component;
@@ -1209,7 +1030,7 @@ function readBlueprints(squaresOf, squaresInk, painter) {
     // The ruler of the size ladder is its longest line down, left of the Buttons
     const longest = Math.max(...strokes.down.map(([from, to]) => to - from));
     reading.axis = strokes.down.filter(([from, to]) => to - from > longest - 1).map(([, , at]) => at).toSorted((a, b) => a - b)[0] ?? null;
-    // How the words lie and how wide that box is; then the same with letters at their exact widths, whatever kind the browser draws
+    // How the words lie and how wide that box is; then the same with letters at their exact widths.
     const laid = () => ({ words: component ? wordsOf(component, scale) : [], width: stands ? stands.getBoundingClientRect().width / scale : 0 });
     const exactly = document.createElement('style');
     exactly.textContent = '[data-blueprint-subject], [data-blueprint-subject] * { text-rendering: geometricPrecision !important; }';
@@ -1279,10 +1100,7 @@ function readBlueprints(squaresOf, squaresInk, painter) {
 /** The page's drawings as facts, one reading for each */
 export const readDrawings = (page) => page.evaluate(`(${readBlueprints})(${squaresOf}, ${SQUARES_INK}, ${painter})`);
 
-/**
- * Runs in the page: brings a marked corner on the screen and finds its lines, those in the `box` of its circle. One
- * under another of the same shape is a halo. Places are in px of the page
- */
+/** Runs in the page: the lines in the `box` of a corner's circle, in px of the page, and which are halos. */
 async function findCorner({ name, box }) {
   const figure = document.querySelector(`[data-blueprint="${name}"]`);
   await Promise.all([...figure.querySelectorAll('img')].map((img) => img.decode().catch(() => {})));
@@ -1302,11 +1120,7 @@ async function findCorner({ name, box }) {
   return { figure, ring, inRing, lines, others: strokes.filter((line) => !inRing.includes(line)), clip: { x, y, width: Math.max(x1 - x, 1), height: Math.max(y1 - y, 1) } };
 }
 
-/**
- * Runs in the page: how a corner from findCorner is painted, from two pictures of it: without its lines, and with
- * them. Places are in px of the pictures. The color of a line is that of its middle there, not of its style: so it
- * is what a reader gets, whatever its opacity or something over it leaves of it
- */
+/** Runs in the page: how a corner is painted, from two pictures. A line's color is that of its middle. */
 async function readCorner({ figure, ring: [left, top, right, bottom], lines, others, clip }, { pngs, scale, into, photo, paper, closeUp, softEdge, halo }) {
   const [bare, drawn] = await Promise.all(pngs.map(async (png) => {
     const picture = await createImageBitmap(new Blob([Uint8Array.from(atob(png), (c) => c.charCodeAt(0))]));
@@ -1338,7 +1152,7 @@ async function readCorner({ figure, ring: [left, top, right, bottom], lines, oth
     return { el, stroke, matrix, zoom, inverse: matrix.inverse(), half: (parseFloat(strokeWidth) / 2) * zoom };
   }));
   const on = (strokes, [x, y]) => strokes.some(({ el, inverse }) => el.isPointInStroke(inverse.transformPoint({ x, y })));
-  /** The places on these strokes, had they this many px of the screen more on each side and at the ends of their dashes */
+  /** The places on these strokes, had they this many px of the screen more at each side and dash end. */
   const onWider = (strokes, wider, places) => {
     for (const { el, zoom, half } of strokes) Object.assign(el.style, { strokeWidth: `${(2 * (half + wider * closeUp)) / zoom}px`, strokeLinecap: 'square' });
     const found = new Set(places.filter((at) => on(strokes, at)));
@@ -1350,10 +1164,7 @@ async function readCorner({ figure, ring: [left, top, right, bottom], lines, oth
   const rims = photo ? [] : [[into[0] > 0 ? left : right, (top + bottom) / 2, into[0], 0], [(left + right) / 2, into[1] > 0 ? top : bottom, 0, into[1]]]
     .map(([x, y, across, down]) => [0.5, 1.5].map((deep) => bare([(x + across * deep * scale - clip.x) * closeUp, (y + down * deep * scale - clip.y) * closeUp])))
     .flatMap(([rim, next]) => (apart(rim, next) > alike ? [rim] : []));
-  /**
-   * The weaker contrast of each px of a line to what is on either side of it: null between two dashes and past the
-   * edge of the picture, Infinity where another line or the border is
-   */
+  /** The weaker contrast of each px of a line to its two sides: null in a gap, Infinity where another line is. */
   const seen = own.map(({ el, matrix, zoom, half }) => Array.from({ length: Math.floor((el.getTotalLength() * zoom) / closeUp) }, (_, i) => {
     const ends = [i + 0.1, i + 0.9].map((at) => el.getPointAtLength((at * closeUp) / zoom));
     const [a, b] = ends.map((end) => matrix.transformPoint(end));
@@ -1435,10 +1246,7 @@ function colorIssues(r) {
   return issues;
 }
 
-/**
- * A marked corner: a reader sees its circle, cross and radius on whatever is under them, they are lines like the
- * drawing's others, and beside them the component is as it was. In `forced` colors only the last is asked
- */
+/** A corner's lines can be seen and spare the component beside them. In `forced` colors only the last is asked. */
 function cornerIssues(r, forced = false) {
   return (r.labels ?? []).filter((label) => label.circle?.painted).flatMap((label) => {
     const { seen, alike, covered } = label.circle.painted;
@@ -1500,9 +1308,7 @@ const between = (a, b) => Math.max(b.left - a.right, a.left - b.right, b.top - a
 /**
  * What is wrong with one drawing, from the facts readBlueprints returns.
  * @param {any} r a reading
- * @param {{ width?: number, whole?: boolean, large?: boolean }} [options] `width`: the screen's.
- *   `whole`: the drawing shows the component as a whole (every drawing but the landing's close-ups).
- *   `large`: the reader's text is larger than usual, and the component with it
+ * @param {{ width?: number, whole?: boolean, large?: boolean }} [options] `whole`: all but the landing's close-ups. `large`: the reader's text is larger than usual.
  * @returns {string[]}
  */
 export function blueprintIssues(r, { width = 0, whole = true, large = false } = {}) {
@@ -1551,15 +1357,12 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
     if (component && !caption.includes(component)) say(`its caption does not name the component, ${component}: "${caption.slice(0, 80)}"`);
     if (!r.sizes.some((size) => new RegExp(`\\b${size}\\b`).test(caption))) say(`its caption does not name the size (${r.sizes.join(', ')}): "${caption.slice(0, 80)}"`);
     issues.push(...enlargementIssues(caption, r.scale, still).map((issue) => `blueprint ${r.name}: ${issue}`));
-    // An enlargement shown as a bare "2×" tells the eye nothing: the words beside it say what it is,
-    // and a screen reader hears it in words too
+    // A bare "2×" tells the eye nothing: the words beside it say what it is, and a screen reader hears it in words too
     const shownTimes = /(?<![\d.])(\d+(?:\.\d+)?)\s*(?:×|x\b)/.exec(r.caption.shown ?? '');
     if (shownTimes && !/\b(drawn|times|size|scale|enlarged|zoom(?:ed)?|magnified)\b/i.test(r.caption.shown ?? '')) {
       say(`its caption shows "${shownTimes[0].trim()}" with no words for it: say that the drawing is ${shownTimes[1]} times the component's size`);
     }
-    // What the caption shows the eye it says to a screen reader too. A caption that shows no scale (the
-    // zoom drawing, which says it moves from the whole card into its details) and one that calls the
-    // enlargement its real size (reported above) are left to those rules
+    // What the caption shows the eye it says to a screen reader too, unless it shows no scale or calls it real size
     if (shownTimes && Math.abs(r.scale - 1) >= 0.05 && !/\breal size\b/.test(caption) && !/\b(?:drawn at|at|enlarged)\s+[\d.]+\s*(?:times|×)/i.test(r.caption.heard ?? caption)) {
       say(`its caption does not tell a screen reader that the component is drawn at ${Math.round(r.scale * 100) / 100} times its size`);
     }
@@ -1645,11 +1448,7 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
   return issues;
 }
 
-/**
- * A label of what a component does (Covers, Centers): it shows the word and no number, the word is the one for
- * its measure, what it says is so to DOES_SLACK, a line shows it (an outline around what covers, a cross in the
- * middle of what centers), and the caption says it in words
- */
+/** A label of what a component does (Covers, Centers): its word and no number, true to DOES_SLACK, drawn and captioned */
 function doesIssues(r, label, id, caption, whole) {
   const issues = [];
   if (label.value !== null) issues.push(`${id} gives the number ${label.value} for what the component does: it shows the word alone`);
@@ -1701,8 +1500,7 @@ function rulerIssues(r, large) {
 }
 
 /**
- * What is wrong with a drawing before any script ran: the component must already show in its box, and
- * the box must have the height it keeps, or everything under it jumps.
+ * What is wrong before any script ran: the component must show, in a box of the height it keeps.
  * @param {any} plain the reading without JavaScript
  * @param {any} drawn the reading with its lines, at the same screen width
  */
@@ -1737,8 +1535,7 @@ export function aloneIssues(r) {
 }
 
 /**
- * Reads the page's drawings until nothing is wrong with them twice in a row, or they had their time:
- * lines come after hydration, fonts and a resize, and a label fades in.
+ * Until nothing is wrong twice in a row, or the time is up: lines come after hydration, fonts and a resize.
  * @returns {Promise<{ readings: any[], issues: string[] }>}
  */
 async function settledBlueprints(page, options, { drawTimeout = DRAW_TIMEOUT, redrawTimeout = REDRAW_TIMEOUT } = {}) {
@@ -1811,10 +1608,7 @@ async function claimIssues(page, reading) {
 }
 
 /**
- * Checks the drawings of the open page at its current width: on a page that has none nothing, unless
- * one is `expected`. The landing's drawing is checked at each of its stops, which reduced motion
- * makes it jump to; its box keeps its height at all of them. Its reading then has `shows`, the sizes
- * its stops show together.
+ * Checks the open page's drawings at its width, the landing's at each stop. None is fine unless one is `expected`.
  * @param {import('playwright').Page} page
  * @param {{ expected?: string, width?: number, large?: boolean, drawTimeout?: number, redrawTimeout?: number }} [options]
  * @returns {Promise<{ readings: any[], issues: string[] }>}
@@ -1866,10 +1660,7 @@ export async function auditBlueprints(page, { expected, width = 0, large = false
   return { readings, issues: [...new Set(issues)] };
 }
 
-/**
- * Runs in the page before its scripts: notes on every frame, until its drawing has been drawn for a while,
- * whether the component shows, whether it has its place (enlarged), the squares in px of the component, and the time
- */
+/** Runs before the page's scripts: notes on every frame if the component shows and has its place, and the squares. */
 export const WATCH_ARRIVAL = {
   content: `(() => {
   const squaresOf = ${squaresOf};
@@ -1900,9 +1691,7 @@ export const WATCH_ARRIVAL = {
 };
 
 /**
- * What a reader saw of the paper while the page came up, on a page opened with WATCH_ARRIVAL: no squares while
- * the component waits for its place, and under a component in its place no others than the ones that stay.
- * Only a component whose script is late (SCRIPT_WAIT) may stand on plain squares.
+ * On a page opened with WATCH_ARRIVAL: no squares while the component waits, and none that change under it later.
  * @param {import('playwright').Page} page
  * @returns {Promise<string[]>}
  */
@@ -1919,10 +1708,7 @@ export async function auditArrival(page) {
   return issues.map((issue) => `blueprint ${name}: while the page loads ${issue}`);
 }
 
-/**
- * Runs in the page while it is shown as print: a printer lays the page out for its paper after the last
- * script ran, so each drawing is made narrower and read before any script can answer.
- */
+/** Runs in the page shown as print. Each drawing is narrowed and read at once, before any script can answer. */
 function readPrinted() {
   const visible = (el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && el.getBoundingClientRect().width > 1;
   return [...document.querySelectorAll('[data-blueprint]')].map((figure) => {
@@ -1960,8 +1746,7 @@ function readPrinted() {
 }
 
 /**
- * Prints the open page, on paper narrower than the window its lines were drawn for: each drawing is the
- * component alone, at its own size in the middle, and is not broken across two pages.
+ * On paper, each drawing is the component alone, at its own size in the middle and on one page.
  * @param {import('playwright').Page} page
  * @returns {Promise<string[]>}
  */
@@ -1979,8 +1764,7 @@ export async function auditPrinted(page) {
 }
 
 /**
- * In forced colors the paper is the system's, light or dark, whatever the site's theme: the halo of a corner marked
- * on a photo has its color. Checks the open page with the system set against the theme.
+ * In forced colors the paper is the system's, whatever the site's theme, and the halo of a corner has its color.
  * @param {import('playwright').Page} page
  * @param {string} theme `light` or `dark`
  * @returns {Promise<string[]>}
@@ -2022,11 +1806,7 @@ function movedMarks(usual, now) {
 }
 
 /**
- * In forced colors a drawing has its marks where they are without them: the colors change, the component does not.
- * A script that asks the browser for a whole font there gets nothing (the `font` of a computed style is empty), so
- * one that measures a text with it finds another width and another first line. Checks the drawings of the open
- * page, the landing's at each stop: a drawing is drawn when its size changes, so they are made narrower and wide
- * again in forced colors, and must come back to the same marks.
+ * A computed `font` is empty in forced colors, so a script that measures with it moves a mark.
  * @param {import('playwright').Page} page
  * @param {{ redrawTimeout?: number }} [timeouts]
  * @returns {Promise<string[]>}
@@ -2074,19 +1854,12 @@ export async function auditForcedMarks(page, { redrawTimeout = REDRAW_TIMEOUT } 
   return issues.map((issue) => `in forced colors ${issue}`);
 }
 
-/**
- * The text size of a reader who set their browser to a larger one, in place of 16px, and the screens the
- * drawings are checked on with it. The labels of the landing's drawing stand beside the card, where the
- * room runs out at some sizes only: a tablet with a slightly larger text, a laptop with twice the size.
- */
+/** A reader's larger browser text, in place of 16px. The landing's labels run out of room at some sizes only. */
 const LARGE_TEXTS = [{ text: 24, widths: [1280, 375] }];
 const ZOOM_LARGE_TEXTS = [...LARGE_TEXTS, { text: 20, widths: [768] }, { text: 32, widths: [1280] }];
 
 /**
- * Opens a page in a browser whose own font size is larger, as a reader sets it in the browser's settings
- * (rem and em follow it, a zoom or a style on the page is not the same), and checks its drawings there.
- * The labels must be larger than at the usual size, and the landing's drawing must still show each size
- * somewhere: for want of room it may leave out a name, not a size.
+ * A larger font size of the browser itself, not a zoom. The landing may then leave out a name, not a size.
  * @param {Map<number, any[]>} drawnByWidth the drawings at the usual text size, by the screen's width
  */
 export async function auditLargeText(browser, url, drawnByWidth, timeouts = {}) {
@@ -2117,10 +1890,7 @@ export async function auditLargeText(browser, url, drawnByWidth, timeouts = {}) 
   return issues;
 }
 
-/**
- * Checks the drawings in a browser that does not know the `scripting` media feature, which came to
- * Chrome and Edge 120 and Safari 17: every query for it is unknown there, so false.
- */
+/** Before Chrome and Edge 120 and Safari 17, every query for the `scripting` media feature is false. */
 export async function auditUnknownScripting(browser, url, { width = 1280, ...timeouts } = {}) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
   await context.route('**/*', async (route) => {
@@ -2135,14 +1905,11 @@ export async function auditUnknownScripting(browser, url, { width = 1280, ...tim
   return issues.map((issue) => `${width}px: in a browser without the scripting media feature ${issue}`);
 }
 
-/** A component may wait this long for a script that does not come, in the page's own time, and must wait for one this long */
+/** A component must wait SCRIPT_WAIT for a late script, and may wait LOST_SCRIPT_TIMEOUT for one that never comes. */
 const LOST_SCRIPT_TIMEOUT = 5_000;
 const SCRIPT_WAIT = 3_500;
 
-/**
- * Runs in the page: takes its animations to where they are after `time`, for one that has not come so far. One
- * that is paused stays where it stands, and so does one that goes with the scrolling
- */
+/** Runs in the page: takes its animations to where they are after `time`, but for paused and scroll-driven ones. */
 function runTo(time) {
   for (const animation of document.getAnimations()) {
     if (animation.timeline !== document.timeline || animation.playState !== 'running' || animation.currentTime >= time) continue;
@@ -2151,11 +1918,7 @@ function runTo(time) {
   }
 }
 
-/**
- * Opens a page whose scripts never load: the component shows after all, in the middle at its own size. How long
- * that takes is read on the page's animations, which are taken to LOST_SCRIPT_TIMEOUT: by the clock they start
- * late and run on a slow machine as they do on any other, and a wait there would find the machine slow, not the page.
- */
+/** With no script loaded the component still shows. The wait is read on the page's animations, not by the clock. */
 export async function auditLostScripts(browser, url, { width = 1280 } = {}) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
   await context.route('**/*', (route) => (route.request().resourceType() === 'script' ? route.abort() : route.fallback()));
@@ -2174,19 +1937,10 @@ export async function auditLostScripts(browser, url, { width = 1280 } = {}) {
   return issues.map((issue) => `${width}px: when the page's scripts do not load ${issue}`);
 }
 
-/**
- * Components a docs page loads only when it shows them: nothing in the header, the sidebar, the search
- * or the Markdown renderer uses them, and no other component of the library is built from them. On a
- * page that shows none of them, one that is loaded comes from another page's drawing.
- */
+/** Used on a docs page only where it shows them; one that is loaded elsewhere comes from another page's drawing. */
 const ONLY_SHOWN = ['Accordion', 'Alert', 'Avatar', 'Blockquote', 'Breadcrumb', 'Chip', 'Progress', 'SegmentedControl'];
 
-/**
- * What a docs page downloads. The library names each component in its code (`displayName`), and the code
- * that draws a label holds the name of its attribute, whatever file the build puts them in: so this
- * finds the components and the drawing code in the scripts the browser loaded, without the size or the
- * name of any file. What Next.js loads ahead for the links of the page is left out.
- */
+/** Finds components by their `displayName` in the scripts loaded, but not in what Next.js loads ahead for links. */
 export async function auditDownloads(browser, url) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   await context.route(/[?&]_rsc=/, (route) => route.abort());
@@ -2213,7 +1967,7 @@ export async function auditDownloads(browser, url) {
   return issues.map((issue) => `downloads: ${issue}`);
 }
 
-/** Pages of different shapes for the two checks of a browser that lacks something: they share one stylesheet and one script */
+/** Pages of different shapes, for a browser that lacks something. They share one stylesheet and script. */
 const SCRIPTING_SAMPLE = ['/', '/docs/foundations/spacing-and-layout', '/docs/basic-components/button', '/docs/basic-components/code', '/docs/layout-components/card'];
 /** A guide and a component page without a drawing, and two pages with one */
 const DOWNLOAD_SAMPLE = ['/docs/getting-started/installation', '/docs/basic-components/mark', '/docs/basic-components/button', '/docs/layout-components/accordion'];
@@ -2243,7 +1997,7 @@ export async function auditUnscripted(browser, url, drawnByWidth) {
 
 /* ---------- a component page's head, its props tables on a phone and its anatomy ---------- */
 
-/** The raw frontmatter of a docs page's own file (`/docs/<category>/<slug>`), as `key: value` pairs; empty for any other path */
+/** The raw frontmatter of a docs page's own file, as `key: value` pairs; empty for any other path */
 export function pageFrontmatter(path, root = process.cwd()) {
   const docs = /^\/docs\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(path);
   if (!docs) return {};
@@ -2258,10 +2012,7 @@ export function pageFrontmatter(path, root = process.cwd()) {
 /** The version of @vaneui/ui a component page says its component shipped in: the `since` of its frontmatter, or null */
 export const pageSince = (path, root = process.cwd()) => pageFrontmatter(path, root).since || null;
 
-/**
- * Runs in the page: the text of the page's head, from its h1 to the first heading or drawing after it,
- * as the eye reads it (`shown`) and what only a screen reader gets (`unseen`)
- */
+/** Runs in the page: the text of the page's head, from its h1 to the next heading or drawing, `shown` and `unseen` */
 export function readPageHead() {
   const h1 = document.querySelector('main h1') ?? document.querySelector('h1');
   if (!h1) return { title: false, shown: '', unseen: '' };
@@ -2295,13 +2046,7 @@ export function sinceIssues(reading, since) {
   return [`the page head does not say "Since ${since}", the version of @vaneui/ui its frontmatter gives`];
 }
 
-/**
- * Runs in the page: every props table it shows (a table whose head names Prop, Default and
- * Description), and which of those columns the first rows show outside what the reader can see
- * without scrolling sideways: the screen, cut by each box around the table that clips. Read at the
- * start of each scroller, as the page opens. `cue` is a visible `[data-scroll-cue]` with words near
- * the table, which tells the reader that more columns follow.
- */
+/** Runs in the page: which of Prop, Default and Description each props table shows past what is in view, and its `cue` */
 export function readPropsTables() {
   const WANT = ['prop', 'default', 'description'];
   const screen = document.documentElement.clientWidth;
@@ -2351,7 +2096,7 @@ export function readPropsTables() {
 }
 
 const COLUMN_NAMES = { prop: 'Prop', default: 'Default', description: 'Description' };
-/** What is wrong with the props tables of a page at a phone's width: Prop, Default or Description out of view, and nothing that says so */
+/** The props tables at a phone's width with Prop, Default or Description out of view and nothing that says so */
 export function propsTableIssues(tables) {
   return tables.filter((t) => t.outside.length && !t.cue)
     .map((t) => `the props table${t.label ? ` "${t.label}"` : ''} shows ${t.outside.map((c) => COLUMN_NAMES[c]).join(', ')} past the screen's edge, and nothing says more columns follow`);
@@ -2393,11 +2138,7 @@ export function pageAnatomy(path, root = process.cwd()) {
   return [...keys];
 }
 
-/**
- * Runs in the page: every anatomy picture (`[data-anatomy]`), whether it is a figure with a caption
- * or a list, how far it runs past the screen, and for each part name of its key where the name is
- * written: shown to the eye at what contrast, inside the picture, read by a screen reader, in a list item
- */
+/** Runs in the page: each anatomy picture, how far it runs past the screen, and where and how each part name is written */
 export function readAnatomy(parts) {
   const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   const rgba = (css) => {
@@ -2491,13 +2232,7 @@ export function anatomyIssues(readings, expected = []) {
 /** The color tokens a chip draws as a line on a fill: a divider of a filled surface */
 export const LINE_CHIPS = ['--color-divider-filled'];
 
-/**
- * The chips of a line drawn on a fill (LINE_CHIPS), from a screenshot of each: the line must cross
- * the chip, not only run along its edge, so it reads as a line on the fill and not as a square of the
- * fill's color. Line px are the token's color over the fill (the color the chip shows most), each
- * channel within 6; a line crosses when, at least 4px inside every edge, the line px of a row or
- * column span 60% of the chip.
- */
+/** The line-on-a-fill chips from a screenshot: the line's px must span 60% of a row or column, 4px inside every edge */
 export async function auditLineChips(page, tokens = REFERENCE_TOKENS) {
   const issues = [];
   // the chips are scrolled into view to take their picture; the checks after this one (axe) read the page where it was
@@ -2541,10 +2276,7 @@ export async function auditLineChips(page, tokens = REFERENCE_TOKENS) {
 
 /* ---------- the visual token reference ---------- */
 
-/**
- * @vaneui/ui/tokens.json, read here: a chip, a printed hex and a contrast are checked against the
- * library's own file, never against what the page prints
- */
+/** What a page prints is checked against the library's own file, never against itself. */
 export const REFERENCE_TOKENS = JSON.parse(fs.readFileSync(createRequire(import.meta.url).resolve('@vaneui/ui/tokens.json'), 'utf8'));
 
 /** The blocks a `reference` fence can place, by name */
@@ -2556,13 +2288,7 @@ export const REFERENCE_BLOCKS = [
 /** The tokens a chart of @vaneui/charts reads, which the chart-palette block shows */
 export const CHART_PALETTE_NAMES = ['1', '2', '3', '4', '5', '6', '7', '8', 'success', 'danger', 'warning', 'info', 'muted'].map((n) => `--chart-${n}`);
 
-/**
- * The light and dark value of each chart token, read from a charts stylesheet as it is written:
- * `--chart-1: var(--vane-chart-c1)`, the internal variable's plain value for light (a seed's
- * fallback taken) and the second side of its `light-dark()` pair for dark, or the light value when
- * the stylesheet gives it no pair (warning). Values are CSS colors as written (`#155dfc`,
- * `oklch(59.6% .145 163.225)`); the page paints them to compare. A token missing from the sheet is left out.
- */
+/** The light and dark value of each chart token as a charts stylesheet writes them; a token missing from it is left out */
 export function chartPaletteFrom(css) {
   const callArgs = (text, from) => {
     const open = text.indexOf('(', from);
@@ -2622,11 +2348,7 @@ export function tokenNode(path, tokens = REFERENCE_TOKENS) {
   return String(path).split('.').reduce((node, key) => (node && typeof node === 'object' ? node[key] : undefined), tokens);
 }
 
-/**
- * A token's `$value` with its aliases followed, across the whole file (`{dark.color.bg-raised}`,
- * `{palette.neutral.950}`, `{transition.timing}`); undefined for a path that is no token or an
- * alias that leads nowhere
- */
+/** A token's `$value` with its aliases followed; undefined for a path or an alias that leads nowhere. */
 export function resolvedValue(path, tokens = REFERENCE_TOKENS, depth = 0) {
   const node = tokenNode(path, tokens);
   if (!node || typeof node !== 'object' || !('$value' in node) || depth > 10) return undefined;
@@ -2635,10 +2357,7 @@ export function resolvedValue(path, tokens = REFERENCE_TOKENS, depth = 0) {
   return alias ? resolvedValue(alias[1], tokens, depth + 1) : value;
 }
 
-/**
- * A token's color in a scheme, aliases followed (across schemes and into the neutral ramp):
- * `{ hex, alpha }`, or null when the scheme leaves it out
- */
+/** `{ hex, alpha }` with aliases followed, or null when the scheme leaves the token out. */
 export function tokenColor(scheme, token, tokens = REFERENCE_TOKENS) {
   const value = resolvedValue(`${scheme}.color.${token.replace(/^--color-/, '')}`, tokens);
   if (!value || typeof value !== 'object' || typeof value.hex !== 'string') return null;
@@ -2661,11 +2380,7 @@ export function durationMs(value) {
   return null;
 }
 
-/**
- * Every token of tokens.json: a node with a `$value`, wherever it sits, in the file's order. Each
- * with its path, its `$type` (its own or the nearest group's), its own `$description`, its CSS name
- * and its value with aliases followed.
- */
+/** Every node of tokens.json with a `$value`, in the file's order. `$type` is its own or the nearest group's. */
 const leafCache = new WeakMap();
 export function tokenLeaves(tokens = REFERENCE_TOKENS) {
   if (leafCache.has(tokens)) return leafCache.get(tokens);
@@ -2690,14 +2405,7 @@ export function tokenLeaves(tokens = REFERENCE_TOKENS) {
   return out;
 }
 
-/**
- * The CSS custom property of a token: the one tokens.json names in `$extensions["com.vaneui"].css`,
- * else the name the stylesheet declares for a step of the neutral ramp (`palette.neutral.475` is
- * `--color-neutral-475`: @vaneui/ui 1.18 declares every step, the tuned ones too), a scheme color
- * (`--color-*`), a scheme shadow (`--shadow-*`), a transition (`--transition-*`) or a breakpoint
- * (`--breakpoint-*`); null for a token with no custom property of its own, which the reference names
- * by its path
- */
+/** The name in `$extensions["com.vaneui"].css`, else the one the stylesheet declares; null for a token without one. */
 export function cssNameOf(path, node = tokenNode(path)) {
   const named = node?.$extensions?.['com.vaneui']?.css;
   if (typeof named === 'string') return named;
@@ -2708,9 +2416,7 @@ export function cssNameOf(path, node = tokenNode(path)) {
 }
 
 /**
- * The rows of the all-tokens block, by the name each is known by: a scheme color or shadow is one
- * row for its light and dark token, every other token a row of its own. A row is named by its CSS
- * name, or by its tokens.json path where it has none.
+ * A scheme color or shadow is one row for light and dark. A token without a CSS name goes by its path.
  * @returns {Map<string, string[]>} row name to the paths it shows
  */
 export function allTokenRows(tokens = REFERENCE_TOKENS) {
@@ -2722,11 +2428,7 @@ export function allTokenRows(tokens = REFERENCE_TOKENS) {
   return rows;
 }
 
-/**
- * The groups of the all-tokens block, as tokens.json groups its tokens: colors (the neutral ramp
- * and each scheme pair), typography, spacing, radius, control heights, shadows (each scheme pair),
- * motion, z-index, breakpoints, and the rest
- */
+/** As tokens.json groups its tokens, with each scheme pair as one. */
 export const TOKEN_GROUPS = ['color', 'typography', 'spacing', 'radius', 'height', 'shadow', 'motion', 'z-index', 'breakpoint', 'other'];
 export function tokenGroupOf(path) {
   const [top, second] = path.split('.');
@@ -2741,10 +2443,7 @@ export function allTokenGroups(tokens = REFERENCE_TOKENS) {
   return groups;
 }
 
-/**
- * The token a reference item names in `data-token`: a CSS name or a tokens.json path. A scheme
- * token (a color, a shadow) is read in `scheme`. Null for a name that is no token.
- */
+/** The token in `data-token`, a CSS name or a path; a color or shadow is read in `scheme`. Null for no token. */
 export function namedToken(name, scheme = 'light', tokens = REFERENCE_TOKENS) {
   const leaves = tokenLeaves(tokens);
   const byPath = leaves.find((leaf) => leaf.path === name);
@@ -2756,9 +2455,7 @@ export function namedToken(name, scheme = 'light', tokens = REFERENCE_TOKENS) {
 const trimNumber = (n) => String(Math.round(n * 1000) / 1000);
 
 /**
- * What a row of the all-tokens block must print for one token: strings that must appear in its
- * text (a hex, a family name) and numbers that must appear among its numbers (a px value, a
- * duration, the points of a curve, a shadow's offsets), each as the alternatives that count
+ * What a row must print for one token: strings and numbers, each as the alternatives that count.
  * @returns {{ strings: string[], numbers: Array<{ any: number[], slack: number }> }}
  */
 export function expectedValue(leaf) {
@@ -2798,7 +2495,7 @@ export function expectedValue(leaf) {
 /** The numbers in a text: `-0.022`, `16`, `1.4286`, `.5` */
 const numbersIn = (text) => [...text.matchAll(/-?\d*\.?\d+/g)].map((m) => Number(m[0]));
 
-/** What a row's text leaves out of what it must print for a token: one line per missing value, empty when it prints all */
+/** One line per missing value, empty when the row prints all. */
 export function missingValues(text, leaf) {
   const lower = text.toLowerCase();
   const found = numbersIn(lower);
@@ -2849,7 +2546,7 @@ export function readReference({ colors = [] } = {}) {
   };
   const COLOR = /(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^()]*\)/g;
   const shown = (el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
-  /** The colors an element paints: its fill, its own text, its edges, outline and shadows, and those of ::before and ::after */
+  /** The colors of its fill, its own text, its edges, outline and shadows, and of ::before and ::after. */
   const paints = (el) => {
     const out = [];
     const styles = [[getComputedStyle(el), [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())]];
@@ -2932,10 +2629,7 @@ export function readReference({ colors = [] } = {}) {
 
   const kebab = (name) => name.replace(/[A-Z]/g, (c, i) => `${i ? '-' : ''}${c.toLowerCase()}`);
 
-  /**
-   * Whether the text of an element is cut where the screen shows it (an ellipsis, a clamp, a box
-   * that clips it), and how many of its characters show before the cut
-   */
+  /** Whether the text of an element is cut where the screen shows it, and how many characters show before the cut. */
   const cutText = (el, stop) => {
     const text = el.textContent;
     let right = document.documentElement.clientWidth;
@@ -2996,8 +2690,7 @@ export function readReference({ colors = [] } = {}) {
     };
   });
 
-  /* Measured items: a token drawn at its size (data-token, data-value, data-measure) and the size
-     steps of a component (data-step, data-measure, data-values) */
+  /* Measured items: a token drawn at its size (data-token), and the size steps of a component (data-step). */
   const lengthOf = (css) => {
     const n = parseFloat(css);
     return Number.isFinite(n) ? n : 0;
@@ -3090,7 +2783,7 @@ const ratio = (a, b) => {
 };
 /** `top` drawn over an opaque `under`, as the screen blends it */
 const over = (top, under) => top.slice(0, 3).map((c, i) => c * (top[3] / 255) + under[i] * (1 - top[3] / 255));
-/** Whether a painted 8-bit color is the token's: each channel within 1 (2 under an alpha, which canvas rounds twice), alpha within a 255th */
+/** Each channel within 1 (2 under an alpha, which canvas rounds twice), alpha within a 255th. */
 const sameColor = (painted, { hex, alpha }) => {
   const slack = alpha < 1 ? 2 : 1;
   return hexChannels(hex).every((c, i) => Math.abs(c - painted[i]) <= slack) && Math.abs(painted[3] / 255 - alpha) <= 1.5 / 255;
@@ -3118,11 +2811,7 @@ const MEASURE_UNITS = {
 export const SPECIMEN_MIN_CHARS = 8;
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'];
 const LAYOUT_BOXES = ['Row', 'Col', 'Stack', 'Card', 'Grid2', 'Grid3', 'Grid4', 'Grid5', 'Grid6'];
-/**
- * The size steps the spacing-scale block draws with real components, one row of each at xs to xl:
- * what the Design Tokens page's "Steps by size" and "Padding on smaller screens" tables gave. The
- * values are the library's own (not in tokens.json); each item is held against the component it draws.
- */
+/** These values are not in tokens.json, so each item is held against the component it draws. */
 export const SIZE_STEP_ROWS = [
   { what: 'the gap of a layout box', components: LAYOUT_BOXES, measures: ['gap'] },
   { what: 'the padding of a Card or Modal', components: ['Card', 'Modal'], measures: ['padding-block', 'padding-inline'] },
@@ -3141,10 +2830,7 @@ function tokenNumber(leaf) {
   return typeof v === 'number' ? v : null;
 }
 
-/**
- * The measured items each new block must hold, from tokens.json: [path, measure] pairs (measure
- * null for a value printed without a measure), the count each needs and what the issue calls it
- */
+/** [path, measure] pairs from tokens.json, the count each block needs and what the issue calls it. */
 function requiredMeasures(name, tokens) {
   const leaves = tokenLeaves(tokens);
   const under = (prefix) => leaves.filter((leaf) => leaf.path.startsWith(prefix)).map((leaf) => leaf.path);
@@ -3176,16 +2862,9 @@ function sameShadow(rendered, layers) {
 const shadowText = (layers) => layers.map((l) => `${[l.offsetX, l.offsetY, l.blur, l.spread].map((x) => `${lengthPx(x)}px`).join(' ')} ${l.color.hex} at ${Math.round((l.color.alpha ?? 1) * 100)}%`).join(', ');
 
 /**
- * What is wrong with the reference blocks in a reading of a page: a chip that does not show its
- * token's color, a row that does not print its value, a measured item (a bar, a corner, a height, a
- * shadow, a duration) that is not its token's value from tokens.json or does not render it, a size
- * step that does not render what it prints, a specimen whose caption is not what it renders or whose
- * sample is cut, a block that scrolls sideways or runs past its own edge, and blocks the page's
- * Markdown places that the page does not show.
+ * What is wrong with the reference blocks: a chip, value, measure, size step or caption that is not the library's.
  * @param {ReturnType<typeof readReference>} reading
- * @param {{ expected?: string[], scripted?: boolean, tokens?: object }} [options] `expected`: the
- *   block names of the page's `reference` fences; `scripted`: false for a page opened without
- *   JavaScript, where the appearance tables all show
+ * @param {{ expected?: string[], scripted?: boolean, tokens?: object }} [options] `expected`: names of the page's `reference` fences. `scripted`: false without JavaScript.
  */
 export function referenceIssues(reading, { expected = [], scripted = true, tokens = REFERENCE_TOKENS, chartPalette = CHART_PALETTE } = {}) {
   const issues = [];
@@ -3447,10 +3126,7 @@ export async function auditReference(page, { expected = [], scripted = true, tok
   return referenceIssues(await page.evaluate(readReference, { colors }), { expected, scripted, tokens });
 }
 
-/**
- * A page with reference blocks opened without JavaScript: the chips, the hex values and the
- * specimen are in the server's HTML, and every appearance's table shows, one after another
- */
+/** Without JavaScript the chips, hex values and specimen show, and every appearance's table, one after another. */
 export async function auditReferenceUnscripted(browser, url, { expected = [], widths = [1280, 375], tokens = REFERENCE_TOKENS } = {}) {
   const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' });
   const page = await context.newPage();
@@ -3467,14 +3143,7 @@ export async function auditReferenceUnscripted(browser, url, { expected = [], wi
 
 /* ---------- the landing's Fig. 01: a live card with lines that name its props ---------- */
 
-/**
- * The figure under the landing's headline stands on the paper of the drawings, in their grays, but is none of them
- * (no `[data-blueprint]`): its card is live and at its own size, and its labels name props, not sizes. It is found by
- * its card: the smallest box around `[data-anno="card"]` that also holds the code (`pre`) and the caption "Fig. 01".
- * The card and its named parts have `data-anno`. A line with its dot (a `<circle>`) is in one `data-anno-lead`, and a
- * label, the element on the patch of paper itself, is one `data-anno-label`: both hold the name of the part, or
- * `width` for the line over the card.
- */
+/** Fig. 01 is no `[data-blueprint]` drawing: its card is live and its labels name props. It is found by `data-anno`. */
 const FIGURE_PATH = '/';
 const FIGURE_PARTS = ['img', 'card', 'chip', 'more', 'adopt'];
 /** Its card in px, at full width: a phone's is narrower and as high as its text makes it */
@@ -3508,7 +3177,7 @@ function findFigure() {
   return figure;
 }
 
-/** Runs in the page: what the figure holds, and where: boxes and points are in px from its upper left corner, which is on whole px */
+/** Runs in the page. Boxes and points are in px from the figure's upper left corner, which is on whole px. */
 function readFigure(findFigure, painter, squaresInk) {
   const figure = findFigure();
   if (!figure) return null;
@@ -3682,10 +3351,7 @@ function paperOf({ rgb }, free) {
   return [color >> 16, (color >> 8) & 255, color & 255];
 }
 
-/**
- * The squares of the paper as they are painted, whatever style paints them: the places of their lines, the side of
- * one, their color, and the edges of the picture where they fade out. Null for a paper without squares
- */
+/** The squares as painted: their lines, side, color and faded edges. Null for a paper without squares. */
 function gridOf(picture, free) {
   const { width, height, gray } = picture;
   const sides = [
@@ -3740,7 +3406,7 @@ function gridOf(picture, free) {
   };
 }
 
-/** How the edge of a card is painted: the weakest color of its outline on each side, and whether that turns its corners square */
+/** The weakest color of a card's outline on each side, and whether that turns its corners square. */
 function outlineOf(picture, card, paper) {
   const [left, top, right, bottom] = [card.left, card.top, card.right, card.bottom].map(Math.round);
   const strongest = (places) => places.map(([x, y]) => picture.at(x, y)).filter(Boolean).toSorted((a, b) => contrastOf(b, paper) - contrastOf(a, paper))[0];
@@ -3849,7 +3515,7 @@ function propsInCode(code, component, text = '') {
   return tag ? tag[1].replace(/=(\{[^}]*\}|"[^"]*")/g, '').split(/[\s/]+/).filter(Boolean) : null;
 }
 
-/** The paper of the figure and the card on it (points that hold at every width, with and without JavaScript, and printed) */
+/** Points that hold at every width, with and without JavaScript, and printed. */
 function paperIssues(r, { width, large }) {
   const issues = [];
   const card = r.parts.find(({ part }) => part === 'card').box;
@@ -3876,7 +3542,7 @@ function paperIssues(r, { width, large }) {
   return issues;
 }
 
-/** What is painted in the figure at every width: the card flat on the paper, in the grays of the drawings, and one blue square */
+/** At every width: the card flat on the paper, in the grays of the drawings, and one blue square. */
 function drawnIssues(r) {
   const issues = [];
   const most = Math.max(chromaOf(r.ink), chromaOf(r.laid)) + GRAY_SLACK;
@@ -4003,8 +3669,7 @@ const markedStill = (r, { control = false } = {}) => Object.entries({ 'its lines
 /**
  * What is wrong with the landing's figure, from the facts pictureFigure returns.
  * @param {any} r a reading
- * @param {{ width?: number, large?: boolean }} [options] `width`: the screen's. `large`: the reader's text is larger
- *   than usual, so the figure may leave its lines out where they have no room, all of them and the switch
+ * @param {{ width?: number, large?: boolean }} [options] `large`: the reader's text is larger than usual, so all lines and the switch may be left out.
  * @returns {string[]}
  */
 function figureIssues(r, { width = 1280, large = false } = {}) {
@@ -4019,7 +3684,7 @@ function figureIssues(r, { width = 1280, large = false } = {}) {
   return issues;
 }
 
-/** Reads the figure until `judge` finds nothing, or the page had time enough: lines are drawn after hydration, fonts and a resize */
+/** Reads the figure until `judge` finds nothing or the time is up: lines come after hydration, fonts and a resize. */
 async function settledFigure(page, judge, timeout = REDRAW_TIMEOUT) {
   for (let rested = 0, pause = 100; ;) {
     const reading = await pictureFigure(page);
@@ -4092,19 +3757,10 @@ export async function auditFigureModes(page, usual, { width = 1280, timeout } = 
   return issues;
 }
 
-/**
- * A page of each kind to print: the landing, the docs, the blocks, the tools and the playground. In both themes: on
- * paper the library is light, and a color of the site's own that stays dark is on a dark page or in a dark part of a
- * light one
- */
+/** A page of each kind. In both themes: on paper the library is light, and a color of the site's own may stay dark. */
 const PRINTED = ['/', '/docs/basic-components/button', '/blocks/cards', '/tools/contrast-checker', '/playground'];
 
-/**
- * Runs in the page while it is shown as print: the texts under 4.5:1 there (large ones 3:1), by their color and the
- * one under them, which is that of the boxes around a text on white paper. Squares, dots and hatches count for nothing:
- * they are too faint. Text that is disabled may be faint, as on the screen. It cannot read a text on a surface that a
- * `::before` paints (a filled SegmentedControl) nor one drawn as a skeleton: the pages in PRINTED have none
- */
+/** Runs in the page shown as print: texts under 4.5:1 (large 3:1). It misreads text on a `::before` or a skeleton. */
 function readPrintedText(painter) {
   const { over, ratio } = painter();
   // Else a color is still on its way from the screen's to the printed one
@@ -4144,8 +3800,7 @@ function readPrintedText(painter) {
 }
 
 /**
- * Prints the open page: all of its text can be read, and on the landing (`figure`) Fig. 01 is the card alone on its
- * squares, in the grays of the drawings. A reader must get the same from both themes, so both are printed.
+ * All text can be read, and Fig. 01 (`figure`) is the card alone. Both themes, since a reader must get the same.
  * @param {import('playwright').Page} page
  * @param {{ figure?: boolean, width?: number, timeout?: number }} [options]
  * @returns {Promise<string[]>}
@@ -4162,8 +3817,7 @@ export async function auditPrintedPage(page, { figure = false, width = 1280, tim
 }
 
 /**
- * In forced colors, on a system that is light where the page is dark and the other way around, the lines and labels
- * of the open page's figure show, and lie where they do without them.
+ * With a system that is light where the page is dark, and the other way around, lines and labels stay in place.
  * @param {import('playwright').Page} page
  * @param {any} usual the reading of auditFigure
  * @param {string} theme `light` or `dark`
@@ -4184,7 +3838,7 @@ export async function auditForcedFigure(page, usual, theme, { timeout } = {}) {
   return inFigure(issues, 'in forced colors ');
 }
 
-/** Runs in the page before its scripts: notes when each line of the figure starts and ends to be drawn, as soon as it is there */
+/** Runs before the page's scripts: notes when each line of the figure starts and ends to be drawn. */
 export const WATCH_FIGURE = {
   content: `(() => {
   const drawn = window.__auditFigure = {};
@@ -4200,7 +3854,7 @@ export const WATCH_FIGURE = {
 })();`,
 };
 
-/** Whether the lines were drawn one after the other when the page loaded, or at once for a reader who asked for less motion. For a page opened with WATCH_FIGURE */
+/** One after the other, or at once under reduced motion. For a page opened with WATCH_FIGURE. */
 export async function auditFigureMotion(page, { reduced }) {
   const drawn = Object.values(await page.evaluate(() => window.__auditFigure ?? {}));
   if (!drawn.length) return [];
@@ -4209,7 +3863,7 @@ export async function auditFigureMotion(page, { reduced }) {
   return new Set(drawn.map(({ from }) => from)).size < FIGURE_PARTS.length ? inFigure(['its lines are not drawn one after the other when the page loads']) : [];
 }
 
-/** What a page printed before it was scrolled leaves out: a block that waits for the scroll is see-through. For a page with motion */
+/** A block that waits for the scroll is see-through on a page printed before that. For a page with motion. */
 export async function auditPrintedUnread(page) {
   await page.emulateMedia({ media: 'print' });
   const missing = await page.evaluate(() => {
@@ -4223,8 +3877,7 @@ export async function auditPrintedUnread(page) {
 }
 
 /**
- * Opens the landing in contexts of its own, for what its figure is to other readers: with motion and on other
- * screens, with a larger browser text, and without JavaScript, where the paper and the card must lie where they do with it.
+ * The figure for other readers: with motion, on other screens, with larger text, and without JavaScript.
  * @param {import('playwright').Browser} browser
  * @param {string} url
  * @param {Map<number, any>} usualByWidth the readings of auditFigure, by the screen's width
@@ -4282,13 +3935,12 @@ export async function auditFigureAlone(browser, url, usualByWidth, { timeout } =
   return issues;
 }
 
-/** The part of the share image the figure is in, under the headline and between the rails, and its corner a site lays its address over */
+/** The part of the share image the figure is in, and its corner a site lays its address over. */
 const SHARED = { left: 49, top: 301, right: 1152, bottom: 630 };
 const ADDRESS = { left: 0, top: 540, right: 260, bottom: 630 };
 
 /**
- * What is wrong with the figure on the share image of the landing, from its px: it draws the same figure as the page.
- * Its words are checked where they are written (lib/seo/__tests__/shareImage.test.ts)
+ * It draws the same figure as the page. Its words are checked in lib/seo/__tests__/shareImage.test.ts.
  * @param {Buffer} png
  * @returns {string[]}
  */
@@ -4311,8 +3963,7 @@ export function shareImageIssues(png) {
     }
     return best;
   };
-  // The card: its upper and lower edge are the first and last long lines across, the left and right one the outer
-  // ones down, where the dot of a line may lie on the edge with its halo
+  // The first and last long lines across and the outer ones down; the dot of a line may lie on the edge with its halo.
   const across = Array.from({ length: height }, (_, y) => longest(width, (x) => y * width + x)).flatMap((run, y) => (run > 400 ? [y] : []));
   const down = Array.from({ length: width }, (_, x) => longest(height, (y) => y * width + x, 14)).flatMap((run, x) => (run > 120 ? [x] : []));
   if (across.length < 2 || down.length < 2) return ['its card has no outline'];
@@ -4356,16 +4007,10 @@ export async function auditShareImage(base) {
 const ROUNDED = 'with letters rounded to whole pixels';
 
 /**
- * Checks the drawings of a page once more in a browser that draws `rounded` letters (browserWith), as a Linux
- * machine with one px per px does: at each width a drawing is checked at, and with the larger text sizes.
- * A component as wide as its text, or words with little room, stand on their squares with one kind of letters and
- * beside them with the other. That is all this pass is for: the light theme is enough, since a theme changes
- * colors and no letter's width, and so are the pages with a drawing, since no other page stands on squares.
- * What JavaScript, print or a lost script does to a drawing does not depend on its letters either.
+ * Again with `rounded` letters: a drawing as wide as its text may then leave its squares. One theme is enough.
  * @param {import('playwright').Browser} browser one started with `rounded` letters
  * @param {string} url
- * @param {{ expected?: string, widths?: number[], drawTimeout?: number, redrawTimeout?: number }} [options]
- *   `expected`: the drawing the page must have
+ * @param {{ expected?: string, widths?: number[], drawTimeout?: number, redrawTimeout?: number }} [options] `expected`: the drawing the page must have
  * @returns {Promise<string[]>}
  */
 export async function auditLetters(browser, url, { expected, widths = [1280, 375], ...timeouts } = {}) {
@@ -4396,10 +4041,7 @@ export async function auditLetters(browser, url, { expected, widths = [1280, 375
 /** Whether a page has a drawing: one that should have one, or whose server sends one, as it does before any script */
 export const hasDrawing = (path, html) => BLUEPRINTS.has(path) || /\sdata-blueprint="/.test(html);
 
-/**
- * Runs in the page: the kind of letters its font is drawn with. A few letters at five sizes in a row are no whole
- * px wide each by chance.
- */
+/** A few letters at five sizes in a row are no whole px wide each by chance. */
 function lettersOf() {
   const canvas = document.createElement('canvas').getContext('2d');
   const whole = [13, 14, 15, 16, 17].every((size) => {
@@ -4413,8 +4055,7 @@ function lettersOf() {
 }
 
 /**
- * Starts a browser with one kind of letters, and makes sure on a page of the site that it draws them: a wrapper
- * around Chromium may ask for the other kind after us, and Chromium on a Mac cannot round.
+ * Makes sure the browser draws the letters asked for: a wrapper may ask otherwise, and a Mac cannot round them.
  * @param {'exact' | 'rounded'} letters
  * @param {string} url
  */
@@ -4493,8 +4134,7 @@ async function auditTarget(browser, base, target, theme, widths, first) {
     const anatomyExpected = pageAnatomy(path);
     await page.goto(base + path, { waitUntil: 'load', timeout: 60_000 });
     const loaded = Date.now();
-    // Images and late requests, within limits: a lazy iframe that never loads (the dialog
-    // thumbnails) keeps Playwright's network idle from ever arriving.
+    // With a limit: a lazy iframe that never loads keeps Playwright's network idle from ever arriving.
     await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {});
     await page.evaluate(() => document.fonts.ready);
     const drawnByWidth = new Map();
@@ -4663,9 +4303,7 @@ async function main() {
   }
 }
 
-// Not awaited: the interaction pass imports this module again (the all-tokens check reads its token
-// helpers), and an import waits until the module's top level has run, so an awaited main() made the
-// check wait for the audit, which waited for the check. A failure still ends the run with its error.
+// Not awaited: the interaction pass imports this module, and that import would wait for the audit that waits for it.
 if (import.meta.url === `file://${process.argv[1]}`) {
   main().catch((error) => {
     console.error(error);

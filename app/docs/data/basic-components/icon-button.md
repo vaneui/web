@@ -9,10 +9,14 @@ IconButton is for a toolbar action or a dismiss control that has no room for a t
 
 ## Basic usage
 
-Put an icon directly inside the `IconButton` and name the action with `aria-label`.
+Drop an icon directly inside the `IconButton`, and name the action in `aria-label`: the icon alone gives a screen reader nothing to read.
 
 ```tsx demo
-<IconButton aria-label="Favorite"><Star /></IconButton>
+<Row>
+  <Text>Quarterly report.pdf</Text>
+  <IconButton aria-label="Download report"><Download /></IconButton>
+  <IconButton danger aria-label="Delete report"><Trash /></IconButton>
+</Row>
 ```
 
 ## When an IconButton fits and when a Button with text does
@@ -54,7 +58,7 @@ IconButton supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size dri
 
 ## Appearances
 
-Each appearance prop maps to a semantic color from the active theme. `primary` is the default.
+Each `appearance` prop maps to a semantic color from the active theme. `primary` is the default.
 
 ```tsx demo
 <Row flexWrap>

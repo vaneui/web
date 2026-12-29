@@ -1,7 +1,3 @@
-// Unit tests for the fence body helpers the page route and the examples build
-// share. Run with:
-//   npx tsx --test lib/docs/__tests__/fenceBody.test.ts
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -18,8 +14,7 @@ test('expandLeadingTabs expands leading tabs to the next multiple of 4 columns',
 
 test('dedent removes the indentation common to the non-blank lines', () => {
   assert.equal(dedent('   <Row>\n     <A/>\n\n   </Row>'), '<Row>\n  <A/>\n\n</Row>');
-  // A tab after the common indentation stays a full tab stop, as in Markdoc,
-  // which keeps it when it strips a list item's indentation
+  // Markdoc keeps a tab after the indentation it strips, so it stays a full tab stop.
   assert.equal(dedent('  <Row>\n  \t<A/>\n  </Row>'), '<Row>\n    <A/>\n</Row>');
   assert.equal(dedent('   <Row>\n   \t<A/>\n   </Row>'), '<Row>\n    <A/>\n</Row>');
   // A tab that straddles the cut leaves the rest of its width as spaces

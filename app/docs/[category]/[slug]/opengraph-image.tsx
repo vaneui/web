@@ -3,8 +3,7 @@ import { docsSections } from '../../docsSections';
 import { OG_SIZE, ogFonts } from '../../../components/og';
 import { PageCard } from '../../../components/ogPage';
 
-// Per-page social card. Co-locating this route makes Next.js emit the og:image meta for every
-// docs page, replacing the site-wide card with one that names the actual page.
+// By its place here Next.js gives every docs page a card that names it, not the site-wide one.
 
 type Params = { category: string; slug: string };
 

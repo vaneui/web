@@ -1,16 +1,4 @@
-// An `anatomy` fence draws a labelled picture of a component's named parts, in place of a code block:
-//
-//     ```anatomy
-//     card
-//     ```
-//
-// The body is one key: card, modal, field, menu, table or accordion. Every part name of the key is
-// text a screen reader reads (a figure with a figcaption, or a list), and the key alone is never
-// shown as code. The .md route and llms-full.txt print the parts as text, so a reader of the
-// Markdown gets them too. How the picture looks in light and dark and that it fits a 320px screen
-// are checked in a browser by scripts/audit-site.mjs (anatomyIssues). Run with (the registry
-// stubbed below must exist, so build the examples first):
-//   npm run build:examples && npx tsx --test lib/docs/__tests__/anatomy.test.ts
+// Every part an `anatomy` fence names is text a screen reader reads; run `npm run build:examples` first.
 
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -74,10 +62,7 @@ function elementAt(html: string, open: RegExp): string | null {
   return null;
 }
 
-/**
- * The text a screen reader reads in a fragment, and what it hears inside list items: each text node
- * outside an element that is aria-hidden, hidden or inert
- */
+/** The text a screen reader reads in a fragment: text outside an aria-hidden, hidden or inert element, and in list items */
 function readable(fragment: string): { read: string; listed: string } {
   const stack: { name: string; hides: boolean; li: boolean }[] = [];
   let read = '';

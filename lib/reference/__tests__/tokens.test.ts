@@ -1,11 +1,4 @@
-// Unit tests for the token data behind stage 2 of the visual token reference (lib/reference/tokens.ts):
-// spacing, corners, control heights, shadows, motion, z-index, breakpoints, the size steps of the
-// components, and the all-tokens list. Every value is checked against @vaneui/ui/tokens.json, read
-// here with a resolver of this file's own (rem at 16px, aliases followed), so neither the module nor
-// a page can print a value the library does not have. The coverage test fails when the library adds
-// a token the list does not show. The module is loaded by a path TypeScript does not resolve, so the
-// site type-checks before it exists; each test then fails, saying so. Run with:
-//   npx tsx --test lib/reference/__tests__/tokens.test.ts
+// Checked against tokens.json with a resolver of its own. Fails when the library adds a token the list misses.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -216,8 +209,7 @@ test('allTokenRows: every token of tokens.json in exactly one row, named by its 
   }
   assert.deepEqual(rows.find((r) => r.name === '--color-bg-primary')?.paths, ['light.color.bg-primary', 'dark.color.bg-primary']);
   assert.deepEqual(rows.find((r) => r.name === '--shadow-raised')?.paths, ['light.shadow.raised', 'dark.shadow.raised']);
-  // The neutral ramp: @vaneui/ui 1.18 declares every step as --color-neutral-N, the tuned ones (475)
-  // too, so each row is named, found and copied by that custom property, never by its tokens.json path
+  // Every step, the tuned ones too, is a --color-neutral-N in the library, so rows go by that name.
   const steps = leaves().map(([path]) => path).filter((path) => path.startsWith('palette.neutral.'));
   assert.ok(steps.length >= 17 && steps.includes('palette.neutral.475'), `${steps.length} steps of the ramp, 475 among them`);
   for (const path of steps) {

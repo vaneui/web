@@ -1,11 +1,4 @@
-// The chart palette block of the visual token reference (`reference` fence chart-palette): the
-// tokens a chart of @vaneui/charts reads, `--chart-1` to `--chart-8` and the status tokens
-// `--chart-success`, `--chart-danger`, `--chart-warning`, `--chart-info` and `--chart-muted`, each
-// with its light and dark value. The values are read here from the installed @vaneui/charts
-// stylesheet with a parser of this file's own, so a copy by hand that drifts from the package fails.
-// The `color-chart` block (the `--color-chart-*` copies of @vaneui/ui) stays for Design Tokens.
-// Run with:
-//   npx tsx --test lib/reference/__tests__/chartPalette.test.ts
+// Reads the chart tokens from the installed @vaneui/charts stylesheet, so a copy by hand that drifts fails.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

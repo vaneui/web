@@ -1,11 +1,4 @@
-// The stage 2 checks of the visual token reference (referenceIssues in scripts/audit-site.mjs), in a
-// real Chromium on pages built here (./referenceFixture.mjs) from tokens.json and the library's own
-// components: each measured item (a spacing bar, a corner, a control's height, a shadow, a duration,
-// a curve, a z-index, a breakpoint) must render its data-value and that value must be tokens.json's;
-// each size step must render the px it prints for the reader's width; the all-tokens list must hold a
-// row for every token that prints its value. A page drawn as a reader needs it passes at every width;
-// each way it can go wrong is reported. Needs Chromium (./chromium.mjs): skipped without one,
-// except in CI. The parts that need no browser are in reference-blocks.test.mjs.
+// Each item must render its data-value, and that value must be tokens.json's. Each way to go wrong is reported.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';

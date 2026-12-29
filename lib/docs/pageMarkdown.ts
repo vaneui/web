@@ -3,12 +3,7 @@ import { resolve } from 'path';
 import type { DocPageMeta, DocSectionMeta } from '../../app/docs/docsMetadata';
 import { expandDocIncludes } from './includes.mjs';
 
-/**
- * Read a docs page's markdown in the route's order: component file, package file, then mdPath.
- * `root` is the repository root. Files under app/docs/data have their includes expanded, as in
- * the route. A package file goes through packageMarkdownBody, as in the route. Returns null when
- * the page has no markdown source.
- */
+/** In the order of the page route: component file, package file, then mdPath. Null when there is none. */
 export function readPageMarkdown(root: string, section: DocSectionMeta, page: DocPageMeta): string | null {
   const dataDir = resolve(root, 'app/docs/data');
   const candidates = [
@@ -31,12 +26,7 @@ export function readPageMarkdown(root: string, section: DocSectionMeta, page: Do
   return null;
 }
 
-/**
- * A package-owned Markdown file (CHANGELOG.md) as the docs show it. The page renders its own
- * title, so the file's leading H1 goes. An empty "Unreleased" section goes too: the changelog
- * keeps that heading waiting for the next release, and on the site it reads as if the release
- * under it had not shipped. An Unreleased section with entries stays.
- */
+/** Its H1 goes, because the page has a title, and so does an "Unreleased" section with no entries. */
 export function packageMarkdownBody(md: string): string {
   return md
     .replace(/\r\n/g, '\n')

@@ -11,10 +11,7 @@ import { EDITOR_HINT_ID } from './editorHint';
 import { browserStorage, clearSavedCode, loadSavedCode, withoutReset, writeSavedCode } from '../../lib/playground/savedCode';
 import { parseDemoProps, propsSnippet, withoutProps } from '../../lib/playground/propsSnippet';
 
-/**
- * The starter code with line numbers, laid out like the editor, until CodeMirror loads. It is
- * also what the server renders, so the page's HTML carries the code instead of a loading notice.
- */
+/** The server renders it too, so the page's HTML holds the code instead of a loading notice. */
 function EditorFallback() {
   return (
     <Row noGap itemsStretch flex1 overflowHidden className="font-[monospace] text-sm leading-[1.4]">
@@ -32,8 +29,7 @@ const CodeEditor = dynamic(() => import('./CodeEditor').then((m) => m.CodeEditor
   loading: EditorFallback,
 });
 
-// The preview brings every icon there is. A chunk of its own loads when the playground renders, so a
-// page that links here and prefetches it does not load them; the server still renders the preview.
+// It brings every icon, so it is a chunk of its own, which a prefetch of the page does not load.
 const Preview = dynamic(() => import('./Preview').then((m) => m.Preview));
 
 const DEBOUNCE_MS = 400;
@@ -69,10 +65,7 @@ export function Playground() {
     return () => clearTimeout(t);
   }, [code]);
 
-  // Saved only after the snippet rendered: Preview calls this from an effect, once React has
-  // committed the snippet and run its own effects. A snippet that never finishes rendering (an
-  // endless loop) is therefore never saved, and the next visit starts from the last one that did
-  // render. The linked Button is not saved as it is, so following the link keeps an earlier snippet.
+  // Runs after the snippet rendered, so one with an endless loop is never saved and the next visit starts well.
   const save = React.useCallback((rendered: string) => {
     if (loaded && rendered !== linked.current) writeSavedCode(browserStorage(), rendered);
   }, [loaded]);
@@ -100,8 +93,7 @@ export function Playground() {
               <Col noGap flex1 overflowHidden>
                 <CodeEditor value={code} onChange={setCode} />
               </Col>
-              {/* Tab indents in the editor, so it says how to move on; the editor points at this
-                  line with aria-describedby */}
+              {/* Tab indents in the editor, so this line says how to move on (aria-describedby). */}
               <Row noShrink borderT className="px-4 py-1.5">
                 <Text xs secondary id={EDITOR_HINT_ID}>Tab indents. Press Esc, then Tab, to leave the editor.</Text>
               </Row>

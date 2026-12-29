@@ -1,6 +1,4 @@
-// Drawing kit for the generated social cards (Open Graph / Twitter) in the landing's blueprint style.
-// ImageResponse renders with Satori: inline styles and flexbox only, no stylesheets, so VaneUI
-// components can't render here. Colors are the landing tokens as hex (Satori has no oklch).
+// Satori draws inline styles and flexbox only, so no VaneUI components, and it has no oklch, so hex colors.
 import React from 'react';
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -25,8 +23,7 @@ export const RAIL_L = 48;
 export const RAIL_R = OG_SIZE.width - RAIL_L;
 export const HEADER_H = 72;
 
-// Font files are fetched from Google Fonts at build time (next/font/google already needs that
-// network access). Satori takes TTF/OTF, which Google serves to a plain fetch.
+// Fetched at build time. Satori takes TTF or OTF, which Google serves to a plain fetch.
 async function googleFont(family: string, weight: number): Promise<ArrayBuffer> {
   const css = await fetch(
     `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, '+')}:wght@${weight}`,
@@ -116,10 +113,7 @@ export function Eyebrow({ children, size = 15 }: { children: string; size?: numb
   );
 }
 
-/**
- * The page skeleton every card shares: white canvas, rails, the header row with the logo and
- * the site address, and the hairline under it.
- */
+/** The canvas, rails and header row that every card shares. */
 export function Frame({ children, right = 'vaneui.com' }: { children: React.ReactNode; right?: string }) {
   return (
     <div style={{

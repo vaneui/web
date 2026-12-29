@@ -1,5 +1,4 @@
-// Helpers the blog blocks share (the post type and the author line). Not a block: a block's copy
-// (lib/blocks/flatten.ts) takes in only the declarations it uses.
+// Not a block: a block's copy (lib/blocks/flatten.ts) takes in only the declarations it uses.
 import { Avatar, Col, Row, Text } from "@vaneui/ui";
 import { face } from "./_shared";
 

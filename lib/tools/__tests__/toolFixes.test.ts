@@ -1,8 +1,4 @@
-// Regression tests for bugs fixed in the free tools and the blocks gallery. The rules behind the
-// Markdown editor's key presses, its undo-friendly edits and its sample dialog run here as plain
-// functions; the rest is checked in the rendered markup.
-// Run with:
-//   npx tsx --test lib/tools/__tests__/toolFixes.test.ts
+// The editor's key presses, edits and sample dialog run here as plain functions; the rest as rendered markup.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,11 +1,4 @@
-// Stands in for Playwright when audit-entry.test.mjs runs an audit script as the entry point
-// (`node --import ./auditEntryStub.mjs scripts/audit-site.mjs ...`). Loaded with --import, it
-// points the script's own `playwright` import at this file. Its chromium.launch() is called where
-// the script would start the browser, while the script is still running as the entry point, as it
-// is during the interaction pass: it runs the all-tokens check there, through runCheck with a 5s
-// limit as auditInteractions runs it, on a stub browser whose one page holds the all-tokens list and
-// no search field, prints the issues after ENTRY_MARK and ends the process. No browser starts.
-// Not a test file itself: `npm test` runs `*.test.mjs` only.
+// Stands in for Playwright when audit-entry.test.mjs runs an audit as the entry point, and starts no browser.
 import { registerHooks } from 'node:module';
 
 /** The line the issues follow on stdout */
@@ -20,8 +13,7 @@ registerHooks({
 });
 
 /**
- * An object whose methods resolve to nothing, but for the ones given (and no `then`, so awaiting it
- * gives the object)
+ * Every method resolves to nothing, but for those given. No `then`, so awaiting it gives the object.
  * @param {Record<string, unknown>} methods
  */
 const stub = (methods) => new Proxy(methods, { get: (target, key) => (key in target ? target[key] : key === 'then' ? undefined : async () => {}) });
@@ -55,8 +47,7 @@ function stubBrowser() {
 
 export const chromium = {
   async launch() {
-    // When interaction-audit.mjs is the entry point, this import waits for its entry code as the
-    // check's own import of audit-site.mjs does (audit-site.mjs imports it), so it gets 5s too
+    // When interaction-audit.mjs is the entry point, this import waits for it too, so it gets 5s as well.
     const audit = await Promise.race([import('../interaction-audit.mjs'), new Promise((resolve) => setTimeout(resolve, 5_000))]);
     const browser = stubBrowser();
     const issues = audit

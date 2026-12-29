@@ -16,7 +16,7 @@ const members: { name: string; email: string; role: Role; active: string; twoSte
   { name: "Omar Haddad", email: "omar@fieldnote.app", role: "viewer", active: "Dec 2", twoStep: true },
   { name: "Priya Shah", email: "priya@fieldnote.app", role: "viewer", active: "Nov 28", twoStep: true },
 ];
-/** Team members in a table card: role filter, search, a role picker per member, two-step status and a menu of actions */
+/** Team members with a role filter, search, a role picker each and a menu of actions. */
 export function MembersTable() {
   return (
     <Card noPadding noGap>

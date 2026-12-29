@@ -1,6 +1,4 @@
-// IndexNow submissions (scripts/indexnow.mjs and .github/workflows/indexnow.yml): after a deploy
-// only new, changed and removed sitemap URLs are sent, and the state that tells them apart is
-// saved only when the engines accepted the submission.
+// Only new, changed and removed URLs are sent, and the state is saved only when the engines accepted them.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -173,8 +171,7 @@ test('the workflow runs after production deploys, read-only, one run at a time',
 });
 
 test('the workflow restores the last saved state, runs the script, then saves the state as an artifact', () => {
-  // The Actions cache refuses deployment_status events ("not tied to a branch or tag ref"), so a
-  // cache step would never restore or save anything and every deploy would resubmit every URL
+  // The Actions cache refuses deployment_status events, so every deploy would send every URL again.
   assert.doesNotMatch(workflow, /actions\/cache/);
 
   const list = steps();

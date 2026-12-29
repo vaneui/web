@@ -1,9 +1,4 @@
-// The code check of the interaction audit (scripts/interaction-audit.mjs) in a real Chromium, on
-// small block pages served here, so it runs without a build of the site: a page whose long code
-// opens, closes and prints as a reader needs passes, and each way it can go wrong is reported. The
-// page below is written without the site's markup or classes, so the check cannot lean on either: it
-// shares only `.token-line`, the class the highlighter gives a line of code. Needs Chromium
-// (./chromium.mjs): skipped without one, except in CI.
+// The page shares only `.token-line` with the site, so the check cannot lean on the site's markup.
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -21,8 +16,7 @@ const codeLines = (count) => Array.from({ length: count }, (_, i) => {
 
 const drawn = (lines) => lines.map((line) => `<div class="token-line"><span>${line || '\n'}</span></div>`).join('');
 
-// Collapsed by the stylesheet until the script has run, open without JavaScript and on paper. The
-// code is dark in both schemes, as on the site; the bar with the button follows the scheme.
+// Collapsed until the script has run, but open without JavaScript and on paper. The code is dark in both schemes.
 const CSS = `
   body { margin: 0; font: 16px/1.5 sans-serif; background: #fff; color: #111; }
   header { position: sticky; top: 0; z-index: 2; height: 56px; background: #eee; }
@@ -53,8 +47,7 @@ const NO_BAR_ON_PAPER = '.bar { display: none; }';
 const NO_FADE_ON_PAPER = '.frame:not([data-open=true]) pre { mask-image: none; }';
 const ON_PAPER = [ALL_ON_PAPER, NO_BAR_ON_PAPER, NO_FADE_ON_PAPER];
 
-// Served as a file, so the check can hold it back as it holds back the site's. `wrong` names what
-// this page does wrong.
+// A file of its own, so the check can hold it back. `wrong` names what this page does wrong.
 const SCRIPT = `(() => {
   // Stands in for React's hydration: the audit waits for a __reactProps$ key on a control
   for (const el of document.querySelectorAll('a, button')) el.__reactProps$test = {};

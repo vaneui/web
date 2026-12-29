@@ -16,7 +16,7 @@ const events: { id: string; name: string; text: string; on: [boolean, boolean, b
   { id: "mentions", name: "Mentions", text: "Someone mentions you on a report", on: [true, false, true] },
 ];
 
-/** Notification settings as a grid: one row per event and a checkbox per channel, with a switch to pause alerts at weekends */
+/** One row per event and a checkbox per channel, with a switch to pause alerts at weekends. */
 export function NotificationMatrix(props: CardProps) {
   return (
     <Card lg {...props}>

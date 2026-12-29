@@ -1,8 +1,4 @@
-/**
- * The playground's saved snippet. Every access is guarded: `localStorage` throws
- * when the browser blocks storage (the property itself, not only its methods)
- * and when the quota is full, and the playground must still work then.
- */
+/** `localStorage` itself throws when storage is blocked, and its methods when the quota is full. */
 
 export const STORAGE_KEY = 'vaneui-playground-code';
 
@@ -61,11 +57,7 @@ export function withoutReset(href: string): string {
   return url.pathname + url.search + url.hash;
 }
 
-/**
- * What the playground starts from: the saved snippet, or null when nothing is
- * saved. With `?reset` the saved snippet is cleared and never returned, so a
- * snippet that hangs the page cannot run again.
- */
+/** Null when nothing is saved. `?reset` clears it, so a snippet that hangs the page cannot run again. */
 export function loadSavedCode(search: string, storage: CodeStorage | null): { code: string | null; reset: boolean } {
   if (wantsReset(search)) {
     clearSavedCode(storage);

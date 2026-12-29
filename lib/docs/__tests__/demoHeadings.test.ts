@@ -1,7 +1,4 @@
-// The heading components of the live demos (app/docs/demoHeadings.tsx): a <div>, so a demo adds
-// no heading to the page outline, unless the demo names the element itself. `as` is the prop's
-// name in @vaneui/ui and `tag` its old one; a demo can use either. Run with:
-//   npx tsx --test lib/docs/__tests__/demoHeadings.test.ts
+// A <div>, so a demo adds no heading to the page's outline, unless it names the element with `as` or `tag`.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

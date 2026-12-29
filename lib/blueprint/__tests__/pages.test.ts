@@ -1,9 +1,4 @@
-// Which pages show a blueprint drawing: the data file (app/blueprint/pages.tsx) against the docs
-// pages and the audit's list (BLUEPRINTS in scripts/audit-site.mjs); and the landing's sections, where
-// the zoom drawing is one. What a drawing shows, its sizes and its labels, and what a page with one
-// downloads, is measured in a browser on the built site by scripts/audit-site.mjs.
-// Run with:
-//   npx tsx --test lib/blueprint/__tests__/pages.test.ts
+// app/blueprint/pages.tsx against the docs pages and the audit's list (BLUEPRINTS in scripts/audit-site.mjs).
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,8 +15,7 @@ import { docsSectionsMeta } from '../../../app/docs/docsMetadata';
 (Module as unknown as { _extensions: Record<string, (m: { exports: unknown }) => void> })
   ._extensions['.css'] = (m) => { m.exports = {}; };
 
-/** The component pages with a drawing, and the ones of the same categories without one on purpose */
-// Every page of a component opens with its drawing; only the Forms guide, which is no component, has none
+/** Every component page opens with its drawing; only the Forms guide, which is no component, has none */
 const DRAWN: Record<string, string[]> = {
   'basic-components': ['button', 'icon-button', 'navlink', 'badge', 'chip', 'code', 'kbd', 'icon', 'alert', 'spinner', 'progress', 'avatar', 'breadcrumb', 'mark', 'skeleton'],
   'form-components': ['input', 'checkbox', 'label', 'field', 'textarea', 'select', 'radio', 'segmented-control', 'switch'],
@@ -135,9 +129,7 @@ test('the audit holds a drawing only to a size it marks or measures, and its pag
   const { blueprintPages } = await import('../../../app/blueprint/pages');
   type Claim = { word: string; says: string; of?: string; measure?: string };
   const claimsOf = Object.entries(PAGE_SAYS as Record<string, Claim[]>);
-  // The audit reads a claim from the drawing's label of that word, or, for a claim that names the part it
-  // is of, from that part as drawn (the Kbd's height in 14px text is no whole number for a label): a word
-  // the drawing neither marks nor measures is checked nowhere
+  // The audit reads a claim from the label of its word, or from the part it names (`of`): else it is checked nowhere.
   const unmarked = claimsOf.flatMap(([slug, claims]) => claims
     .filter(({ word, of, measure }) => !(of && measure) && !blueprintPages[slug].marks.some((mark) => mark.word === word))
     .map(({ word }) => `${slug}: "${word}", which its drawing does not mark`));

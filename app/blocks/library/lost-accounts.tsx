@@ -9,8 +9,7 @@ const lost = [
 /** The accounts behind a drop: name, lost MRR and the reason they gave, in a small table */
 export function LostAccounts(props: CardProps) {
   return (
-    // In a card narrower than the table, the table scrolls sideways (a tab stop, so a keyboard can scroll
-    // it) and its edges fade; row makes the fade run along the scroll
+    // A tab stop, so a keyboard can scroll the table. row makes the fade run along the scroll.
     <Card sm noPadding row overflowXAuto scrollFade tabIndex={0} role="region" aria-label="Lost accounts" {...props}>
       <Table alignMiddle tabularNums>
         <Thead>

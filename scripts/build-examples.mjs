@@ -1,24 +1,5 @@
 #!/usr/bin/env node
-// Orchestrator that composes Tasks 2-5 (extract-fences, extract-identifiers,
-// load-symbol-tables, emit-wrapper) into a runnable build step.
-//
-// Walks app/docs/data/**/*.md, extracts every demo, preview and hide fence,
-// emits a per-fence wrapper TSX into app/docs/.generated/examples/, one module
-// per page that bundles that page's wrappers (_pages/<slug>.tsx), and a registry
-// that loads each page's module with next/dynamic (scripts/lib/emit-registry.mjs),
-// so a docs page downloads its own demos only.
-//
-// Pages have their `{% include %}` tags expanded first (lib/docs/includes.mjs,
-// through scripts/lib/doc-pages.mjs), so fences from an included file get
-// wrappers keyed by the including page, matching what DocsMarkdown pairs at
-// runtime. Partials (`_`-prefixed files and directories) are not pages and are
-// skipped; one that no page includes gets a warning, since its demos are never
-// type-checked. A `tsx setup` fence in an included file, a tsx/jsx demo,
-// preview, hide or setup fence inside a blockquote (fence extraction skips
-// blockquotes) and two fences with the same wrapper key fail the build, naming
-// the files and lines.
-//
-// The .generated/ directory is gitignored — every run wipes and rebuilds it.
+// Turns every demo fence of the docs into a wrapper module, plus one module per page and a registry.
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -54,27 +35,16 @@ const OUT_DIR = path.join(REPO_ROOT, 'app', 'docs', '.generated', 'examples');
 // The chart tokens of the installed @vaneui/charts, for the chart-palette block (lib/reference/chartPalette.mjs)
 const CHART_PALETTE_FILE = path.join(REPO_ROOT, 'app', 'docs', '.generated', 'chart-palette.json');
 
-/**
- * Convert an arbitrary string into a filesystem-safe slug fragment. Keeps
- * alphanumerics, dash, and underscore; collapses everything else into `-`.
- */
 function safeSlug(s) {
   return String(s).replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
-/**
- * Reset the output directory so each run is hermetic.
- */
 async function resetOutDir() {
   await fs.rm(OUT_DIR, { recursive: true, force: true });
   await fs.mkdir(OUT_DIR, { recursive: true });
 }
 
-/**
- * Write the light and dark color of every token a chart reads, as the installed @vaneui/charts
- * stylesheet declares them. A token the stylesheet no longer declares fails the build, so the
- * chart-palette block never shows a color the charts do not paint.
- */
+/** Writes each chart token's light and dark color from the installed stylesheet; one it no longer declares fails */
 async function writeChartPalette() {
   const css = await fs.readFile(createRequire(import.meta.url).resolve('@vaneui/charts/css'), 'utf8');
   const palette = chartPaletteFrom(css);
@@ -107,8 +77,7 @@ async function main() {
     rejectPartialSetup(includes);
     // A demo or preview fence in a blockquote (say, from `> {% include %}`) is never extracted.
     rejectQuotedFences({ path: mdAbs, source: rawSource }, mdSource, DATA_DIR);
-    // A `reference` fence places a block of the token reference by name: a name that is no block fails here, before the page build
-    // (included files too; the line is the page's own when the fence is in the page)
+    // A name that is no block fails here, before the page build.
     for (const fence of findReferenceFences(mdSource)) {
       if (isReferenceBlock(fence.name)) continue;
       const own = findReferenceFences(rawSource).find((f) => f.name === fence.name);
@@ -126,19 +95,13 @@ async function main() {
 
     const slug = safeSlug(path.basename(mdAbs, '.md'));
 
-    // Inline fences (illustrative-only) are tracked by extractFences for
-    // runtime fence-index pairing, but skipped here — only `demo`, `preview`
-    // and `hide` get wrappers and registry entries.
     const extractable = fences.filter((f) => f.kind !== 'inline');
-    // Fence lines in the expanded text are off once a page includes a file, so
-    // locate each fence in the page or partial that holds it.
+    // A page's line numbers shift once it includes a file, so find each fence in the file that holds it.
     const origins = locateFences({ path: mdAbs, source: rawSource }, extractable, DATA_DIR);
 
     for (let i = 0; i < extractable.length; i += 1) {
       const fence = extractable[i];
-      // Identifiers used in the fence may be DECLARED in the setup block. Run
-      // the extractor over the concatenation so setup-declared names don't get
-      // mistakenly flagged as free.
+      // The setup block may declare what the fence uses.
       const combined = setup ? `${setup}\n${fence.body}` : fence.body;
       const identifiers = extractFreeIdentifiers(combined);
 

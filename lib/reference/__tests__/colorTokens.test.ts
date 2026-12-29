@@ -1,8 +1,4 @@
-// Unit tests for the color data behind the visual token reference (lib/reference/colorTokens.ts):
-// the palette of chips, the token tables and the contrast they print. Every value is checked
-// against @vaneui/ui/tokens.json, read here with a resolver of this file's own, so neither the
-// module nor a page can print a color the library does not paint. Run with:
-//   npx tsx --test lib/reference/__tests__/colorTokens.test.ts
+// Checked against tokens.json with a resolver of its own, so no page prints a color the library does not paint.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,10 +30,7 @@ function nodeAt(path: string): unknown {
   return path.split('.').reduce<unknown>((node, key) => (node && typeof node === 'object' ? (node as Record<string, unknown>)[key] : undefined), tokens);
 }
 
-/**
- * A token's hex in a scheme, aliases followed wherever they point (the other scheme, the neutral
- * ramp of `palette`); null when the scheme leaves it out
- */
+/** Follows aliases into the other scheme and `palette`; null when the scheme leaves the token out. */
 function hexOf(scheme: Scheme, name: string): string | null {
   let path = `${scheme}.color.${name}`;
   for (let depth = 0; ; depth++) {

@@ -1,7 +1,6 @@
 'use client';
 
-// The blocks as rendered on the site: the gallery thumbnails and the preview pages. A client
-// module, so the library files stay exactly as they are copied (event handlers and all).
+// A client module, so the library files stay exactly as they are copied, event handlers and all.
 import React from 'react';
 import { AboutPage } from './library/about-page';
 import { AcceptInvite } from './library/accept-invite';

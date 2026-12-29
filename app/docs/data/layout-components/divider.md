@@ -9,13 +9,23 @@ Use Divider between items that share one surface, such as groups of controls or 
 
 ## Basic usage
 
-A Divider is horizontal by default.
+A 1px horizontal line between two groups, such as the items of an order and their total.
 
 ```tsx demo
-<Col>
-  <Text>Content above the divider</Text>
+<Col tabularNums>
+  <Row justifyBetween>
+    <Text>Subtotal</Text>
+    <Text>$48.00</Text>
+  </Row>
+  <Row justifyBetween>
+    <Text>Shipping</Text>
+    <Text>$6.00</Text>
+  </Row>
   <Divider />
-  <Text>Content below the divider</Text>
+  <Row justifyBetween>
+    <Text fontSemibold>Total</Text>
+    <Text fontSemibold>$54.00</Text>
+  </Row>
 </Col>
 ```
 

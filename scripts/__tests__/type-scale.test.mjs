@@ -1,10 +1,4 @@
-// The type data of the visual token reference (lib/reference/typeScale.ts) against the installed
-// @vaneui/ui, in a real Chromium: every component and size of TYPE_SCALE is rendered with the
-// library's own stylesheet at desktop, tablet and phone widths, and its font size, line height,
-// weight and letter spacing must be the ones the module gives, so the specimen and the .md route
-// cannot drift from the library when it changes a size. The control and panel scales are checked
-// the same way (a Button; a Title and a Text inside a Card). Needs Chromium (./chromium.mjs):
-// skipped without one, except in CI.
+// Every component and size is rendered, so the specimen cannot drift from the library when it changes a size.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

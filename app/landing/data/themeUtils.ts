@@ -1,8 +1,5 @@
 import { ThemeDefaults } from '@vaneui/ui';
 
-/**
- * Converts a ThemeDefaults object to a formatted TypeScript code string
- */
 export function serializeDefaults(defaults: ThemeDefaults): string {
   const lines: string[] = ['const themeDefaults: ThemeDefaults = {'];
 
@@ -33,9 +30,6 @@ export function serializeDefaults(defaults: ThemeDefaults): string {
   return lines.join('\n');
 }
 
-/**
- * Converts CSS variables string to a formatted CSS code block
- */
 export function serializeCssVars(cssVars: string): string {
   const rootVars: string[] = [];
   const nestedRules: string[] = [];

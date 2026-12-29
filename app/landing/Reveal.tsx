@@ -28,8 +28,7 @@ export function Reveal({ children, delay = 0, className = '' }: {
     return () => io.disconnect();
   }, []);
 
-  // Keyboard focus reveals the block for good (landing.css shows it at once while it has focus),
-  // also when it stops in the bottom tenth of the screen, where the observer does not count it
+  // Focus reveals the block for good, also in the bottom tenth of the screen, which the observer does not count.
   return (
     <div ref={ref} data-reveal={state} className={className} style={{ '--reveal-delay': `${delay}ms` } as React.CSSProperties}
          onFocus={() => setState('in')}>

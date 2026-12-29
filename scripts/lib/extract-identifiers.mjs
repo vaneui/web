@@ -1,19 +1,4 @@
-// Free-identifier extractor for fence bodies in the docs build pipeline.
-// Parses a TSX fragment and returns a deduplicated, alphabetically sorted
-// list of identifiers that are referenced but not declared locally.
-//
-// Excluded from collection:
-//   - PropertyAccessExpression.name (`foo.bar` -> only `foo`).
-//   - JsxAttribute.name (`<X foo="y"/>` -> not `foo`).
-//   - PropertyAssignment.name (`{ foo: bar }` -> not `foo`).
-//   - BindingElement.propertyName (`{ a: b } = obj` -> not `a`).
-//   - JSX intrinsic tags (lowercase `<div>`).
-//
-// JSX tag names that are property-access chains collect only the leftmost
-// segment: `<Foo.Bar.Baz/>` -> `Foo`.
-//
-// Computed property names (`{ [key]: ... }`) ARE collected — `key` is the
-// expression of a ComputedPropertyName, not a key alias.
+// The names a TSX fragment uses but does not declare, sorted. Property and attribute names and `<div>` do not count.
 
 import ts from 'typescript';
 
@@ -36,8 +21,7 @@ export function extractFreeIdentifiers(body) {
   const free = new Set();
   /** @type {Array<Set<string>>} */
   const scopes = [new Set()];
-  // Stack of indices into `scopes` representing function-or-source-file scopes.
-  // `var` declarations hoist to the topmost of these, not the enclosing block.
+  // Indices into `scopes` of the function and file scopes, where `var` declarations hoist to.
   /** @type {Array<number>} */
   const fnScopeStack = [0];
 
@@ -54,19 +38,15 @@ export function extractFreeIdentifiers(body) {
     } else if (ts.isObjectBindingPattern(name) || ts.isArrayBindingPattern(name)) {
       for (const el of name.elements) {
         if (ts.isOmittedExpression(el)) continue;
-        // Walk default initializer in CURRENT scope BEFORE declaring this
-        // element's name so `let { x = x } = obj` resolves outer `x` rightly.
+        // Before its name is declared, so `let { x = x } = obj` resolves the outer `x`.
         if (el.initializer) visit(el.initializer);
-        // BindingElement.propertyName is the source key (don't declare it);
-        // BindingElement.name is the local binding.
+        // `propertyName` is the source key, so it is not declared.
         collectBindingNames(el.name);
       }
     }
   }
 
-  // Pre-pass for a Block / SourceFile: hoist function/class declarations and
-  // let/const bindings into the current scope; `var` bindings hoist to the
-  // nearest enclosing function scope.
+  // Functions, classes, let and const go in the current scope, `var` in the nearest function's.
   function hoistDeclarations(stmts) {
     for (const node of stmts) {
       if (ts.isFunctionDeclaration(node) && node.name) {
@@ -88,8 +68,7 @@ export function extractFreeIdentifiers(body) {
     }
   }
 
-  // Like collectBindingNames, but declares names in the function scope and
-  // still walks default initializers in the current scope.
+  // As collectBindingNames, but in the function scope; default initializers stay in the current one.
   function collectVarNames(name) {
     if (ts.isIdentifier(name)) {
       declareInFnScope(name.text);
@@ -159,17 +138,12 @@ export function extractFreeIdentifiers(body) {
       ts.isMethodDeclaration(node)
     ) {
       pushFnScope();
-      // FunctionExpression's name is local; FunctionDeclaration's name is
-      // already hoisted into the OUTER scope.
+      // A FunctionDeclaration's name is already hoisted into the outer scope.
       if (ts.isFunctionExpression(node) && node.name) declareHere(node.name.text);
       for (const param of node.parameters) {
-        // collectBindingNames walks per-element default initializers BEFORE
-        // declaring each binding name (so `({a = ext}) =>` collects `ext`).
+        // It walks each default initializer before the name, so `({a = ext}) =>` collects `ext`.
         collectBindingNames(param.name);
-        // The parameter's OWN default initializer (`function f(x = y)` or
-        // `function f({a} = src)`) is walked here. By now the params declared
-        // so far are in scope; bindings declared by this parameter shadow
-        // their own initializer references — close enough to JS semantics.
+        // The parameter's own default. A name it declares hides the same name in it, which is close enough to JS.
         if (param.initializer) visit(param.initializer);
         if (param.type) visit(param.type);
       }

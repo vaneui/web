@@ -1,9 +1,4 @@
-// The size data of stage 2 of the visual token reference (lib/reference/tokens.ts) against the
-// installed @vaneui/ui, in a real Chromium: the steps by size (gap and padding of each component the
-// spacing-scale block draws, which tokens.json does not hold) and the control heights are rendered
-// with the library's own stylesheet at desktop, tablet and phone widths, and each must be what the
-// module gives, so the block and the .md route cannot drift from the library. Needs Chromium
-// (./chromium.mjs): skipped without one, except in CI.
+// tokens.json does not hold the gap and padding of each size, so they are read from the rendered components.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

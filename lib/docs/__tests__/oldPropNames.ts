@@ -1,11 +1,4 @@
-// Finds the old names of renamed @vaneui/ui props in code and in Markdown, for the guard in
-// oldPropNames.test.ts and the tests of what the site exports. The on/off props come from the
-// library's own DeprecatedKeys, so a prop it renames later is found without a change here.
-//
-// Code is read with the TypeScript parser and Markdown with Markdoc's. A camelCase name such as
-// `desktopHide` exists for one reason only, so it counts on any component (a wrapper of the site
-// passes it on) and as a word a reader sees. `tag`, `popup` and `radiogroup` are ordinary words
-// too: they count only where they are a prop of an @vaneui/ui component.
+// `desktopHide` counts anywhere. `tag`, `popup` and `radiogroup` count only as a prop of an @vaneui/ui component.
 
 import Markdoc, { type Node as MarkdocNode } from '@markdoc/markdoc';
 import * as VaneUI from '@vaneui/ui';
@@ -72,10 +65,7 @@ const unwrap = (node: ts.Expression): ts.Expression =>
   ts.isParenthesizedExpression(node) || ts.isAsExpression(node) || ts.isSatisfiesExpression(node) || ts.isNonNullExpression(node)
     ? unwrap(node.expression) : node;
 
-/**
- * The old prop names in a piece of TSX or TypeScript. With `ambient`, a component the code neither
- * imports nor declares is the library's, as in a docs demo, whose imports the examples build adds.
- */
+/** With `ambient`, a component the code neither imports nor declares is the library's, as in a docs demo. */
 export function oldNamesInCode(source: string, { ambient = false }: { ambient?: boolean } = {}): OldName[] {
   const file = ts.createSourceFile('code.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const found: OldName[] = [];

@@ -5,13 +5,7 @@ import NextLink from 'next/link';
 import { Code, Col, Text, Link as VaneLink } from '@vaneui/ui';
 import { getPropTableRows, type PropRow } from './propTableRows';
 
-/**
- * Render a prop description, turning markdown-style `inline code` backtick
- * spans into <Code> elements. PropDescriptions come from @vaneui/ui JSDoc,
- * which uses backticks for class names and CSS values (e.g. `flex-1`).
- * The chips stay on one line: the table scrolls sideways on a phone, and a
- * chip that wraps lets the Description column shrink to a narrow strip.
- */
+/** The chips stay on one line: one that wraps lets the Description column shrink to a narrow strip. */
 function renderDescription(text: string): React.ReactNode {
   return text.split(/(`[^`]+`)/g).map((part, i) =>
     part.length > 1 && part.startsWith('`') && part.endsWith('`') ? (
@@ -40,24 +34,19 @@ const tableClasses =
   'w-full text-left border-collapse text-sm';
 const cellClasses =
   'border-b border-gray-200 dark:border-gray-800 py-2 pr-4 align-top';
-// Text sets overflow-wrap:anywhere, which lets these columns collapse below their
-// longest word and break it mid-word; only Description should ever wrap.
+// Text sets overflow-wrap: anywhere, which would break these columns mid-word; only Description may wrap.
 const narrowCellClasses = `${cellClasses} whitespace-nowrap`;
 const headCellClasses =
   'border-b border-gray-200 dark:border-gray-800 py-2 pr-4 font-semibold text-sm text-gray-700 dark:text-gray-300';
 
 function PropsTable({ rows, label }: { rows: PropRow[]; label: string }) {
   return (
-    // Below 768px the Default and Description columns start past the screen's edge, so a line above
-    // the table says that it scrolls (`data-scroll-cue`); it sits next to the scroller, in one Col.
+    // Below 768px the last two columns start past the screen's edge, so a line above the table says it scrolls.
     <Col xs wFull>
       <Text xs secondary mobileShow data-scroll-cue>
         Scroll the table sideways for the Default and Description columns.
       </Text>
-      {/* The table scrolls sideways on a phone: the scroller takes focus so the keyboard can scroll it,
-          and its name says what the focus landed on. `relative` makes it the containing block of the
-          visually hidden "yes" spans (position: absolute), so the scroller clips them; without it they
-          sat past the table's end and widened the page */}
+      {/* A tab stop, so a keyboard can scroll it. `relative` clips the hidden "yes" spans, which widened the page. */}
       <div className="relative overflow-x-auto w-full" tabIndex={0} role="region" aria-label={label}>
         <table className={tableClasses}>
           <thead>
@@ -116,8 +105,7 @@ export function DocsPropsTable({ node, title }: PropsTableProps) {
       {componentRows.length > 0 && <PropsTable rows={componentRows} label={title}/>}
       {commonRows.length > 0 && (
         <details className="mt-4">
-          {/* A summary is one control, so the Common Props link goes in the body: inside the
-              summary it was a link nested in a button that some screen readers never reach */}
+          {/* A summary is one control, so the Common Props link goes in the body. */}
           <summary className="cursor-pointer">
             <Text sm secondary as="span">
               Layout &amp; utility props (gap, padding, hide, items, justify, ...)

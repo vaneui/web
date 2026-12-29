@@ -1,5 +1,4 @@
-// The blocks gallery's category filter in the URL, so Back from a block brings it back. Run with:
-//   npx tsx --test lib/blocks/__tests__/galleryFilter.test.ts
+// In the URL, so Back from a block brings the filter back.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

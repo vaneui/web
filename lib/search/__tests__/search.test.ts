@@ -1,6 +1,3 @@
-// Unit tests for the docs search index and query, using Node's built-in test runner. Run with:
-//   npx tsx --test lib/search/__tests__/search.test.ts
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { resolve } from 'path';
@@ -122,11 +119,7 @@ test('an identifier typed whole ranks the entry that holds it above entries that
   assert.equal(search(ids, 'brand scale')[0]?.entry.url, '/docs/g/oklch#hex');
 });
 
-// A `reference` fence (a block of the visual token reference) is indexed as the tables the `.md` route
-// prints for it (expandReferenceFences). Those tables list every token by name and value, so an entry
-// keeps their text apart from its prose: `text` is what the section says in words, and
-// `SearchEntry.reference` is the text of the reference blocks in the section (or on the page, before
-// its first heading), which buildIndex fills. Both are searched; only the prose documents a name.
+// `text` is what a section says in words, `reference` the text of its blocks, which list every token by name.
 test('an identifier typed whole finds the prose that documents it before the reference tables that list it', () => {
   const ids = prepareIndex({
     sections: [{ name: 'Foundations', index: '01' }, { name: 'Guides', index: '05' }, { name: 'Customization', index: '07' }],
@@ -150,8 +143,7 @@ test('an identifier typed whole finds the prose that documents it before the ref
   const tables = ['/docs/f/design-tokens#radius-by-size', '/docs/f/all-tokens'];
   for (const q of ['--br-scale', 'br-scale', ' --BR-scale ']) {
     const order = search(ids, q).map((h) => h.entry.url);
-    // The section that says what it does, then the tables that give its value, then pages that only
-    // share its words (`br` starts `brand`)
+    // First the section that says what it does, then the tables with its value, then pages that only share its words.
     assert.equal(order[0], prose, q);
     assert.deepEqual(order.slice(1, 3).toSorted(), tables.toSorted(), q);
     assert.equal(order[3], '/docs/g/oklch#hex', q);
@@ -165,7 +157,7 @@ test('an identifier typed whole finds the prose that documents it before the ref
   assert.deepEqual(search(ids, 'multiplies').map((h) => h.entry.url).toSorted(), tables.toSorted());
 });
 
-/** What each docs entry says in words: its page's Markdown split as the index splits it, the `reference` fences left out */
+/** Split as the index splits it, with the `reference` fences left out. */
 function proseByUrl(): Map<string, string> {
   const prose = new Map<string, string>();
   for (const section of docsSectionsMeta) {
@@ -185,8 +177,7 @@ function proseByUrl(): Map<string, string> {
 test('a CSS variable a docs section documents is found there before the token tables that list it', () => {
   const built = prepareIndex(buildSearchIndex(ROOT));
   const prose = proseByUrl();
-  // Each of these ties on the identifier alone with a Design Tokens table and the All Tokens list, which
-  // come first in the sidebar
+  // Each ties on the name alone with the token tables, which come first in the sidebar.
   for (const name of ['--br-scale', '--shadow-raised', '--shadow-overlay', '--shadow-dialog']) {
     const hits = search(built, name);
     assert.ok(prose.get(hits[0]?.entry.url ?? '')?.includes(name), `${name}: ${hits[0]?.entry.url} only lists it in a table`);
@@ -197,9 +188,7 @@ test('a CSS variable a docs section documents is found there before the token ta
 
 test('--br-scale finds the sections that document it first, before pages that only mention it', () => {
   const built = prepareIndex(buildSearchIndex(ROOT));
-  // Two sections say what the variable does and how to set it: the CSS variables guide and the
-  // Shape foundation. Either may come first; both come before a page that names it in passing (the
-  // shape row of Common Props) and before the token tables that list its value.
+  // The two sections that say what the variable does come first, in either order, before pages that only name it
   const prose = proseByUrl();
   const order = search(built, '--br-scale').map((h) => h.entry.url);
   const pageOf = (url: string) => url.split('#')[0];
@@ -254,8 +243,7 @@ test('the props tables in the built index list a renamed prop under its new name
 
 test('an old prop name typed in the search box finds the list that gives its new name first', () => {
   const built = prepareIndex(buildSearchIndex(ROOT));
-  // `tag`, `popup` and `radiogroup` are ordinary words, which many pages use, and the search does
-  // not tell `flexNoWrap` from `flexNowrap`
+  // `tag` and `popup` are ordinary words, and the search does not tell `flexNoWrap` from `flexNowrap`.
   const names = Object.keys(RENAMED).filter((n) => /[A-Z]/.test(n) && n.toLowerCase() !== RENAMED[n].toLowerCase());
   assert.ok(names.includes('desktopHide') && names.includes('startSection'));
   for (const name of names) {

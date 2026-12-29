@@ -14,7 +14,7 @@ import { linesOf, PARTS, type Line, type Parts } from './fig01';
 import { Reveal } from './Reveal';
 import { FrameRow, InstallBox } from './frame';
 
-/** The lines and labels over the card. They are drawn one after the other: 450ms after the page came, then every 260ms */
+/** One after the other: 450ms after the page came, then every 260ms. */
 function Blueprint({ lines, font }: { lines: Line[]; font: number }) {
   const start = (i: number) => ({ '--d': `${450 + 260 * i}ms` }) as React.CSSProperties;
   return (
@@ -109,9 +109,7 @@ export function Hero() {
         </Stack>
       </FrameRow>
 
-      {/* Stage: the live card over the code that builds it, drawn as a blueprint. Where there is no room for the
-          lines there is no switch either, and the paper stays. isolate: the switch and the lines stack inside the
-          stage, so the sticky header (z-40, earlier in the page) stays on top when they scroll under it */}
+      {/* isolate: the lines stack inside the stage, so the sticky header stays on top when they scroll under it. */}
       <FrameRow label="Live example: a card and the code that builds it">
         <Stack ref={stage} xl flexNowrap itemsCenter relative
                className={`isolate pt-20 pb-16 max-tablet:pt-16 max-mobile:pt-14 max-mobile:pb-12 ${blueprint || !drawing ? 'bp-live' : ''}`}>

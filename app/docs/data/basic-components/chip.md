@@ -9,10 +9,15 @@ Chip is for values a reader scans as a group, such as the tags on an article or 
 
 ## Basic usage
 
-A Chip with no props is `md`, `secondary`, `outline` and `squircle`.
+Chip is a compact token for tags or attributes. Leave a set of tags in the default gray, and keep the colors for a value that needs one. A Chip with no props is `md`, `secondary`, `outline` and `squircle`.
 
 ```tsx demo
-<Chip>typescript</Chip>
+<Row flexWrap>
+  <Text secondary>Skills</Text>
+  <Chip>Research</Chip>
+  <Chip>Writing</Chip>
+  <Chip>Photography</Chip>
+</Row>
 ```
 
 ## Chip, Badge or Button: choosing the right one
@@ -40,7 +45,7 @@ Chips come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size drives fo
 
 ## Appearances
 
-Each appearance prop maps to a semantic color from the active theme. `secondary` is the default.
+Each `appearance` prop maps to a semantic color from the active theme. `secondary` is the default.
 
 ```tsx demo
 <Row flexWrap>

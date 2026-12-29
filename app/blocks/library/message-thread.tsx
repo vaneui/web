@@ -60,7 +60,7 @@ function Bubble({ m }: { m: Message }) {
   );
 }
 
-/** A support conversation: customer and team messages, an internal note, an event line, attachments and the reply box */
+/** A support conversation with an internal note, attachments and the reply box. */
 export function MessageThread({ to = "Maya" }: { to?: string }) {
   return (
     <Stack lg flex1 minW0 flexNowrap>

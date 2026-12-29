@@ -1,8 +1,4 @@
-// The spacing scale of the visual token reference (`reference` fence spacing-scale): one bar per
-// step of `--spacing`, as long as the step (the live variable, so it is what the library computes),
-// with the step's name and px; then the steps by size of the components, each drawn with the real
-// component at xs to xl, its padding or gap tinted, and the px at desktop, tablet and phone below it
-// (the reader's width marked). The library's own theme, not the docs page's.
+// Each bar is as long as its live variable. The components are real, in the library's own theme.
 import React from 'react';
 import { Save } from 'lucide-react';
 import { Alert, Button, Card, Code, Col, Row, Section, Stack, Text, ThemeProvider } from '@vaneui/ui';

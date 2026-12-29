@@ -1,8 +1,4 @@
-// The scheduled update workflow must run the unit tests before it builds and
-// pushes a new @vaneui release: lib/docs/includes.mjs rewraps the library's
-// include error messages, and only the tests notice when their format changes.
-// It must also stay inside the major package.json is on: the push deploys, so
-// a new major is upgraded by hand.
+// Only the tests notice when the library's include errors change. A new major is never installed: the push deploys.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -31,8 +27,7 @@ test('the update workflow runs the unit tests before it builds and pushes an upd
   assert.equal(list[tests].if, list[build].if);
 });
 
-// The browser tests in `npm test` (scripts/__tests__/chromium.mjs) fail in CI without Chromium;
-// before, they were skipped, so an update was tested without them.
+// The browser tests in `npm test` fail in CI without Chromium.
 test('the update workflow installs Chromium before the unit tests, under the same condition', () => {
   const list = steps(workflow);
   const update = list.findIndex((step) => step.id === 'diff');
@@ -68,8 +63,7 @@ function updateScript() {
   return body.replace(/^ {10}/gm, '');
 }
 
-// Stands in for npm: logs each call, `install` writes the versions the registry would resolve
-// into node_modules, and `view <name> version` prints the registry's latest version.
+// Stands in for npm: `install` writes what the registry would resolve, `view <name> version` its latest version.
 const FAKE_NPM = `#!/usr/bin/env node
 const fs = require('node:fs');
 const fake = JSON.parse(process.env.FAKE_NPM);
@@ -85,12 +79,7 @@ if (args[0] === 'install') {
 }
 `;
 
-/**
- * Run the update step in a scratch project, as GitHub runs it (`bash -e -o pipefail`).
- * `ranges` are the package.json ranges, `installed` the versions in node_modules before the
- * step, `resolved` what the install leaves there, and `latest` the registry's newest versions
- * (null: the registry cannot be reached).
- */
+/** As GitHub runs it (`bash -e -o pipefail`). `latest: null` stands for a registry that cannot be reached. */
 function runUpdate(t, { ranges, installed, resolved = installed, latest = resolved }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'update-step-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));

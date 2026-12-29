@@ -9,17 +9,16 @@ Use Overlay for a dimmed or transparent backdrop that needs no dialog role. It r
 
 ## Basic usage
 
-A fullscreen semi-transparent backdrop. Click the overlay background to dismiss.
-
+A fullscreen semi-transparent backdrop. Click the background or press `Escape` to close it.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Show overlay</Button>
+    <Button onClick={() => setOpen(true)}>View photo</Button>
     <Overlay open={open} onClose={() => setOpen(false)}>
-      <Text>Click the background to close</Text>
+      <Img src="/puppy.webp" alt="A puppy on the grass" />
     </Overlay>
   </>
 );

@@ -17,8 +17,7 @@ export function ThemeToggle() {
     }
   };
 
-  // A toggle with a fixed name and its state: a screen reader says "Dark theme, pressed" after a
-  // press, where a name that flips is not read again while the button keeps focus
+  // A fixed name and a state: a name that flips is not read again while the button keeps focus.
   return (
     <IconButton ghost aria-label="Dark theme" aria-pressed={dark} onClick={toggle}>
       {dark ? <Sun aria-hidden="true"/> : <Moon aria-hidden="true"/>}

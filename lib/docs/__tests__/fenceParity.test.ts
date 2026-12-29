@@ -1,7 +1,4 @@
-// Parity test: the page route and the examples build must see the same fences
-// in a page, or a live demo pairs with the wrong wrapper, and every demo fence
-// Markdoc renders must find its extractor entry, or it never goes live. Run with:
-//   npx tsx --test lib/docs/__tests__/fenceParity.test.ts
+// The page route and the examples build must see the same fences, or a demo pairs with the wrong wrapper.
 
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -150,8 +147,7 @@ test('every tsx demo fence Markdoc renders finds its extractor entry, as DocsMar
   assert.deepEqual(demos.map((d) => d.paired?.id), ['0', 'outer', '2', 'inner', 'step']);
 });
 
-// A page with `preview` fences (a live example shown without its code): written in the page, in a
-// list item, through an include and through a nested include under a list item, between demos
+// `preview` fences between demos: in the page, in a list item, and through an include and a nested one.
 write('_partials/nested/preview-inner.md', [
   '```tsx preview',
   '<Row>',

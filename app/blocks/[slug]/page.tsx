@@ -63,8 +63,7 @@ export default async function BlockPage({ params }: BlockPageProps) {
   const block = findBlock(slug);
   if (!block) notFound();
 
-  // The one file to copy: the block with the parts and shared helpers it imports inlined
-  // (scripts/build-blocks.ts writes it from app/blocks/library before the build)
+  // Written by scripts/build-blocks.ts before the build, with the parts and helpers it imports inlined.
   const source = await fs.readFile(path.join(process.cwd(), 'app/blocks/.generated', `${block.slug}.tsx`), 'utf8');
   const handler = source.match(EVENT_HANDLER)?.[0].trim().replace(/=\{$/, '');
   const usesIcons = source.includes('from "lucide-react"');

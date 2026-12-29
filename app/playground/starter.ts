@@ -1,5 +1,4 @@
-// Default snippet shown on first visit. Demonstrates the contract: write a
-// component body ending in a return; hooks and all @vaneui/ui components are in scope.
+// Shows the contract: a component body that ends in a return, with every @vaneui/ui component in scope.
 export const STARTER_CODE = `// Write a component body and end with a return.
 // In scope: every @vaneui/ui component, lucide-react icons, and React hooks
 // (useState, useEffect, useRef, useMemo, useCallback). No imports needed.

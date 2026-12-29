@@ -6,13 +6,7 @@ export interface MarkdownHeading {
   level: number;
 }
 
-/**
- * Heading ids must be unique within a page, and repeated heading text is normal:
- * the changelog repeats "Added" and "Fixed" under every version. Returns a
- * stateful slugger that suffixes repeats (`added`, `added-2`, ...). Callers must
- * walk headings in document order, and the markdown body and its table of
- * contents must each use their own fresh slugger so the two agree.
- */
+/** Suffixes repeats (`added`, `added-2`). The body and its table of contents each need a fresh one. */
 export function createHeadingSlugger(): (title: string) => string {
   const seen = new Map<string, number>();
   return (title: string) => {
@@ -23,11 +17,7 @@ export function createHeadingSlugger(): (title: string) => string {
   };
 }
 
-/**
- * Inline markdown to the text a reader sees: link and image text, code without
- * its backticks, no emphasis marks or escapes. A heading's table-of-contents label
- * and id come from this text, and so does its rendered id (`renderedText`).
- */
+/** A heading's label in the table of contents and its id both come from this text. */
 export function inlineMarkdownToText(line: string): string {
   return line
     .replace(/\{%[^%]*%\}/g, ' ')
@@ -78,11 +68,7 @@ function isTag(node: unknown): node is Tag {
   return typeof node === 'object' && node !== null && (node as { $$mdtype?: unknown }).$$mdtype === 'Tag';
 }
 
-/**
- * Text of a rendered Markdoc node. Inline code keeps its text in the `content`
- * attribute and has no children, so it is read from there; otherwise a heading
- * like "Uncontrolled with `defaultOpen`" would lose its code.
- */
+/** Inline code keeps its text in the `content` attribute, not in children. */
 export function renderedText(node: RenderableTreeNode | RenderableTreeNode[]): string {
   if (typeof node === 'string') return node;
   if (Array.isArray(node)) return node.map(renderedText).join('');
@@ -93,12 +79,7 @@ export function renderedText(node: RenderableTreeNode | RenderableTreeNode[]): s
   return '';
 }
 
-/**
- * Give each heading in a rendered Markdoc tree an id slugged from its text,
- * unless it already has one, matching the ids `extractMarkdownHeadings` gives
- * the table of contents. Builds a fresh slugger on each call, so running it twice
- * over the same content gives the same ids.
- */
+/** The same ids as `extractMarkdownHeadings`. A fresh slugger on each call, so a second run gives the same ids. */
 export function addHeadingIds<T extends RenderableTreeNode>(tree: T, name = 'MdHeading'): T {
   const slug = createHeadingSlugger();
   const walk = (node: RenderableTreeNode) => {

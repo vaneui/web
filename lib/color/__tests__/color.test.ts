@@ -1,6 +1,3 @@
-// Unit tests for the color math behind the free tools. Run with:
-//   npx tsx --test lib/color/__tests__/color.test.ts
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 

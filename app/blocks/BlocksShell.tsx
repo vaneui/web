@@ -5,10 +5,7 @@ import { LandingHeader, MAIN_CONTENT_ID } from '../landing/LandingHeader';
 import { LandingFooter } from '../landing/LandingFooter';
 import { FRAME } from '../landing/frame';
 
-/**
- * The site frame around the gallery and each block page: header, the railed 80rem column and
- * footer. Not a layout.tsx, so the bare preview pages under /blocks/<slug>/preview stay without it.
- */
+/** Not a layout.tsx, so the bare preview pages under /blocks/<slug>/preview stay without it. */
 export function BlocksShell({ children }: { children: React.ReactNode }) {
   return (
     <Col noGap primary className="lp-site min-h-screen">

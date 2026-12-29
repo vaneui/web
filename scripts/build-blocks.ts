@@ -1,10 +1,4 @@
-/**
- * Writes app/blocks/.generated/<slug>.tsx for every block: the one file its page shows and copies.
- * A page imports the sections and cards it is built from, and blocks share helpers and sample data
- * (app/blocks/library/_shared.tsx, _data.ts); lib/blocks/flatten.ts inlines all of that. The files
- * are type-checked with the rest of the app (`npm run typecheck`), so a copy that would not compile
- * fails the build.
- */
+/** Writes the one file a block's page shows and copies, with its imports inlined. The typecheck covers it. */
 
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'fs';
 import { dirname, resolve } from 'path';

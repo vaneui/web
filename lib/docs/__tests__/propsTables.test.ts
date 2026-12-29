@@ -1,7 +1,3 @@
-// Which props tables a docs page shows: the `propsTables` frontmatter key and the
-// `componentKey` default. Run with:
-//   npx tsx --test lib/docs/__tests__/propsTables.test.ts
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -35,8 +31,7 @@ test('parsePropsTables rejects an entry that is not Name=theme.node', () => {
 });
 
 test('a table can be named for a run of components: words separated by spaces', () => {
-  // One theme node serves Grid2 to Grid6, and the heading names the run, not a component that does
-  // not exist (`Grid`)
+  // One theme node serves Grid2 to Grid6, and the heading names the run, not a component `Grid` that does not exist
   assert.deepEqual(parsePropsTables('Grid2 to Grid6=grid3'), [{ name: 'Grid2 to Grid6', node: 'grid3' }]);
   assert.deepEqual(parsePropsTables('  Grid2 to Grid6 = grid3 , Card=card.main'), [
     { name: 'Grid2 to Grid6', node: 'grid3' },

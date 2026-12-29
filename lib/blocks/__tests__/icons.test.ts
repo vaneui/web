@@ -1,6 +1,4 @@
-// The icons of the blocks: imported from lucide-react, never drawn by hand, and the same icon for the
-// same idea in every block. Run with:
-//   npx tsx --test lib/blocks/__tests__/icons.test.ts
+// From lucide-react, never drawn by hand, and the same icon for the same idea in every block.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,10 +11,7 @@ import { currentName, handDrawnIcons, iconImports, importName, parse } from '../
 
 const LIBRARY = resolve(__dirname, '../../../app/blocks/library');
 
-/**
- * Small drawings that are not interface icons and stay drawn: "file name-of-the-function-or-const",
- * or the name alone for one that any block may draw. Everything else comes from lucide-react.
- */
+/** No interface icons, so they stay drawn: "file name-of-the-function", or the name alone for any block. */
 const STAYS_DRAWN: Record<string, string> = {
   // Lucide has no company marks, and an icon that only looks like one (X for the company X) is wrong
   GoogleIcon: 'company mark',
@@ -89,10 +84,7 @@ test('a copied file imports its icons once, by their current names, and uses eac
   assert.ok(withIcons > BLOCKS.length / 2, `${withIcons} of ${BLOCKS.length} copies import icons from lucide-react`);
 });
 
-/**
- * What the icons of a copied file stand for: `{ label: "Reports", icon: X }` in data, an icon-only
- * control's `aria-label`, and the text right next to an icon.
- */
+/** `{ label: "Reports", icon: X }` in data, an icon-only control's `aria-label`, and the text next to an icon. */
 function ideas(source: ts.SourceFile): { idea: string; icon: string }[] {
   const icons = new Set(iconImports(source).flatMap(i => i.names.map(n => n.local)));
   const declared = new Map<string, ts.Node>();

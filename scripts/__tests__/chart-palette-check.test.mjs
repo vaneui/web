@@ -1,12 +1,4 @@
-// The chart palette block of the visual token reference (`reference` fence chart-palette), as the
-// layout pass of the site audit checks it (referenceIssues in scripts/audit-site.mjs), on small
-// pages served here. The block lists the tokens a chart of @vaneui/charts reads (`--chart-1` to
-// `--chart-8`, `--chart-success`, `--chart-danger`, `--chart-warning`, `--chart-info`,
-// `--chart-muted`), each a row with a light and a dark chip that paint the color and print its value.
-// The values come from the audit (CHART_PALETTE, read from the installed @vaneui/charts stylesheet;
-// its reader is tested in audit-page-data.test.mjs), so the page is held to the package, not to a copy. The
-// pages share only the hooks of the reference (data-reference, data-token, data-scheme,
-// data-token-row). Needs Chromium (./chromium.mjs): skipped without one, except in CI.
+// The chart palette block as the audit checks it, against the colors of the installed charts stylesheet. Needs Chromium.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';

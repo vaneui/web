@@ -1,7 +1,3 @@
-// Hand-rolled unit tests for parseFrontmatter using Node's built-in test
-// runner. Run with:
-//   npx tsx --test lib/docs/__tests__/frontmatter.test.ts
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 

@@ -1,9 +1,4 @@
-// The type specimen of the visual token reference (`reference` fence type-specimen): one row per
-// step of the type scale, a line set with the real component and size of the step's first use, so it
-// is the size a reader sees at their width, and beside it the numbers: the uses, the size and line
-// height at desktop, tablet and phone (the reader's width marked), the weight and letter spacing.
-// The library's own theme, not the docs page's (which tightens SectionTitle), and no Card around it,
-// which would set its titles on the smaller panel scale.
+// In the library's own theme, and in no Card, which would set its titles on the smaller panel scale.
 import React from 'react';
 import { Col, PageTitle, SectionTitle, Text, ThemeProvider, Title } from '@vaneui/ui';
 import {
@@ -13,11 +8,7 @@ import {
 
 const COMPONENTS: Record<TextComponent, React.ElementType> = { Text, Title, SectionTitle, PageTitle };
 
-/**
- * The sample of a step, by its desktop size: short enough that it is whole in the docs column at
- * 1280 and 768px, where the caption sits beside it, and starts with at least 8 characters a phone
- * shows when it cuts it
- */
+/** Short enough to be whole beside its caption, and it starts with 8 characters or more for a phone that cuts it. */
 const sampleFor = (fontSize: number) => (fontSize >= 48 ? 'Ship it' : fontSize >= 30 ? 'Ship on Friday' : 'Ship the release on Friday');
 
 /** What another use of a step does apart from its sample: its own pairs, weight and letter spacing */

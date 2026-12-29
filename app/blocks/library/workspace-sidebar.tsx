@@ -37,12 +37,7 @@ export function WorkspaceMenu({ current = "/inbox" }: { current?: string }) {
   );
 }
 
-/**
- * A two-level sidebar: a rail of workspaces with their names in tooltips, then the current
- * workspace's links, favorites, a trial card and the user. Both levels stay in view while the page scrolls.
- * Below 1024px both hide and a slim strip shows the menu button; a page that has a header can
- * pass menuButton={false} and put WorkspaceMenu in the header instead.
- */
+/** A rail of workspaces and the links of the current one. With a header: menuButton={false}, WorkspaceMenu in it. */
 export function WorkspaceSidebar({ current = "/inbox", menuButton = true }: { current?: string; menuButton?: boolean }) {
   return (
     <Row noGap itemsStretch noShrink>

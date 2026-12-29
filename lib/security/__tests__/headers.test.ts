@@ -1,9 +1,4 @@
-// The security headers: every route sends them, and the Content-Security-Policy allows each
-// outside host the site's own code loads a script, a request or an image from.
-// Which hosts a page really loads, and that it loads them without a policy violation, is
-// checked in a browser against `next start`; these tests pin the policy that check passed with.
-// Run with:
-//   npx tsx --test lib/security/__tests__/headers.test.ts
+// The policy that a browser check against `next start` passed with: every outside host the code loads from.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -77,8 +72,7 @@ test('a page on another site may show the pictures: a copied block loads them fr
   assert.deepEqual(values.filter((value) => value !== 'cross-origin'), []);
 });
 
-// Features browsers have dropped: a current Chrome logs "Unrecognized feature" for each one in the
-// console of every page (interest-cohort since FLoC ended, browsing-topics since Chrome 160).
+// Chrome logs "Unrecognized feature" for each of these on every page.
 const RETIRED_FEATURES = ['browsing-topics', 'interest-cohort'];
 
 test('the Permissions-Policy names no feature browsers have dropped', () => {

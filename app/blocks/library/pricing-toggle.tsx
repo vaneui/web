@@ -83,8 +83,7 @@ export function PricingToggle() {
             </Row>
           </Row>
 
-          {/* Below 768px the table scrolls inside its card (a tab stop, so a keyboard can scroll it) and the
-              edges fade; the feature column stays readable. row makes the fade run along the scroll */}
+          {/* A tab stop, so a keyboard can scroll the table. row makes the fade run along the scroll. */}
           <Card noPadding relative row overflowXAuto scrollFade tabIndex={0} role="region" aria-label="Plan comparison">
             <Table md alignMiddle tabularNums className="min-w-[680px]">
               <Thead>

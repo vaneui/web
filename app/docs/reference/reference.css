@@ -1,20 +1,12 @@
-/* The visual token reference (app/docs/reference/): the palette of chips, the token rows and the
-   type specimen. The colors are the VaneUI tokens of the scheme a panel or a cell sets with
-   data-theme, read live, so a chip is always the color the components paint. Layout only: the type
-   and the surfaces come from VaneUI props. Loaded with the site's stylesheet, like blueprint.css, so
-   no page preloads a sheet it does not use. */
+/* Layout only: colors are live tokens. Loaded on every page, so none preloads a sheet it does not use. */
 
-/* A block sizes its own layout by the width it is given, not the screen's: the docs column is
-   narrower than the screen beside the sidebar */
+/* By the block's own width: beside the sidebar, the docs column is narrower than the screen. */
 .ref-block {
   container: ref-block / inline-size;
   width: 100%;
   min-width: 0;
 }
-/* Code in a block's text wraps with the sentence. VaneUI draws each line piece of it with its own
-   padding (clone), and Chromium leaves the end padding out when it breaks a token inside the Code,
-   so that piece ran past the block by its padding at some widths (a name ending a note on a
-   phone). Sliced, the padding sits only at the two ends of the token. */
+/* Cloned padding ran past the block where Chromium breaks a token; sliced, it sits only at the token's two ends. */
 .ref-block .vane-code {
   -webkit-box-decoration-break: slice;
   box-decoration-break: slice;
@@ -50,9 +42,7 @@
   background: var(--ref-chip-on, transparent);
   box-shadow: inset 0 0 0 2px var(--ref-chip);
 }
-/* A line on a surface: a rule across the middle of a square of the surface (a divider on a fill),
-   kept off the chip's edges so it reads as a line and not as a frame. Drawn as a box of its own, so
-   the audit reads its color as the chip's paint */
+/* A line across a square of the surface, off its edges so it reads as a line; a box of its own, so the audit reads it */
 .ref-chip[data-kind="line"] {
   background: var(--ref-chip-on, transparent);
   box-shadow: inset 0 0 0 1px var(--ref-edge);
@@ -155,9 +145,7 @@
   .ref-scheme-head { flex-direction: column; align-items: flex-start; }
 }
 
-/* The appearance tables: with a script the checked segment above them picks one (also a segment
-   the browser restores on Back, or the page's first script checks from the URL, before React
-   hydrates); without a script, all show */
+/* CSS alone picks the checked segment's table, so it works before hydration. Without a script all show. */
 @media (scripting: enabled) {
   .ref-appearances:not(:has(input[value="primary"]:checked)) [data-appearance-table="primary"],
   .ref-appearances:not(:has(input[value="secondary"]:checked)) [data-appearance-table="secondary"],

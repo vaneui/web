@@ -1,7 +1,3 @@
-// Unit tests for the changelog split: the newest minor version on the changelog page, each older
-// minor on a page of its own. Run with:
-//   npx tsx --test lib/docs/__tests__/changelog.test.ts
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

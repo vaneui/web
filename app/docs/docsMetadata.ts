@@ -4,19 +4,10 @@ export interface DocPageMeta {
   slug: string;
   name: string;
   description: string;
-  /**
-   * The `<title>` and Open Graph title of a guide page. Component pages (with a
-   * componentKey) get "<name> Component for React + Tailwind CSS | VaneUI"; a guide
-   * without one falls back to "<name> | VaneUI".
-   */
+  /** For a guide page. Component pages get "<name> Component for React + Tailwind CSS | VaneUI". */
   seoTitle?: string;
   mdPath?: string;
-  /**
-   * Markdown sourced from an installed package instead of app/docs/data, given as
-   * `<package>/<file>` under node_modules. Used for files the library repo owns
-   * (CHANGELOG.md), so the docs site renders them without keeping a second copy.
-   * A leading H1 is stripped: DocsPageContent renders the page title itself.
-   */
+  /** `<package>/<file>` under node_modules, for a file the library owns (CHANGELOG.md). Its H1 is stripped. */
   packageMdPath?: string;
   componentKey?: ComponentKey;
   /** Subcomponent documented on the same page; renders a second props table. */

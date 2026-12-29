@@ -1,9 +1,4 @@
-// Builds the one file a block page offers to copy. In the repo a page imports the sections and
-// cards it is built from, and every block imports helpers and sample data from the shared modules
-// (`_shared.tsx`, `_data.ts`). The copy is a single file anyway: the local modules are inlined in
-// dependency order, the shared modules contribute only the declarations the block uses, and the
-// package imports are merged and trimmed to the names the file still uses. The site's own pictures
-// get their full address, so the copy shows them in any project.
+// The copy is one file: local modules are inlined, and shared ones give only the declarations it uses.
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
@@ -46,11 +41,7 @@ function parse(file: string, text = fs.readFileSync(file, 'utf8')): ts.SourceFil
   return ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 }
 
-/**
- * The same file with the site's address before every `/images/` that starts an address in a string or a
- * template: at its start, or after a `(`, a quote, a comma or a space (`url(...)`, a `srcSet`). JSX text,
- * and a path that goes on from another host or folder, stay as they are.
- */
+/** Only where an address starts in a string or a template. JSX text and paths on another host stay as they are. */
 function withFullAddresses(source: ts.SourceFile): ts.SourceFile {
   let text = '';
   let end = 0;
@@ -94,10 +85,7 @@ function mentionedNames(node: ts.Node): Set<string> {
   return names;
 }
 
-/**
- * The statement's text with the comments right above it, minus a leading `export` keyword. A comment
- * parted from the statement by a blank line (a file's header) stays out.
- */
+/** With the comments right above it. One parted by a blank line, a file's header, stays out. */
 function statementText(statement: ts.Statement, source: ts.SourceFile, keepExport: boolean): string {
   const start = statement.getStart(source);
   let leading = source.text.slice(statement.getFullStart(), start);
@@ -116,11 +104,7 @@ function statementText(statement: ts.Statement, source: ts.SourceFile, keepExpor
   return (leading + body).replace(/\s+$/, '');
 }
 
-/**
- * The block `entry` (a file in the library) as one self-contained module. Throws when two
- * inlined modules declare the same top-level name, or when a part uses an export form the
- * inliner does not handle.
- */
+/** Throws when two modules declare the same name, or when a part uses an export form it cannot inline. */
 export function flattenBlock(entry: string): string {
   const order: string[] = [];
   const sources = new Map<string, ts.SourceFile>();
@@ -192,8 +176,7 @@ export function flattenBlock(entry: string): string {
     }
   }
 
-  // Keep every statement of the blocks, and from the shared modules only what they reach. A name a
-  // block declares itself is its own, so a shared helper of the same name is not pulled in for it
+  // A name that a block declares itself is its own, so a shared helper of that name stays out.
   const kept = new Set(chunks.filter(c => !c.shared));
   const ownNames = new Set([...kept].flatMap(c => c.declares));
   const needed = new Set<string>();

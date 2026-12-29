@@ -1,5 +1,4 @@
-// Lays a still drawing out: how large the component is shown, its dimension lines, and its labels
-// along the four sides.
+// How large the component is shown, its dimension lines, and its labels along the four sides.
 import { boxOutline, plainRadius, squareFor, type Box, type Corner } from '../../lib/blueprint/geometry';
 import { lengthOf, spread } from '../../lib/blueprint/labels';
 import { boxesIn, cornerOf, isDoing, isDoingReading, readMarks, sideOf, type DoingReading, type Mark, type Reading, type Side } from './marks';
@@ -164,7 +163,7 @@ export function layOut(figure: HTMLElement, subject: HTMLElement, marks: Mark[],
 /** A size of text has no ends to measure between: a leader points at the text. What a part does has lines of its own */
 const hasLine = ({ mark }: Reading) => mark.measure !== 'font-size' && mark.measure !== 'radius' && !isDoing(mark);
 
-/** Along a side of what covers, the leader to its label meets the outline this share from the start: in the middle it would run on from a line through the middle */
+/** Where along a side of what covers its label's leader meets the outline: off the middle, clear of a center line */
 const COVERS_AT = 0.25;
 
 /** What the label of a part that does something points at: the outline of what covers, the middle of what centers */
@@ -175,11 +174,7 @@ function doingPoint(item: DoingReading, region: Box, side: Side): { x: number; y
     : { x: region.x + region.width * COVERS_AT, y: side === 'top' ? region.y : region.y + region.height };
 }
 
-/**
- * The lines of what a part does, and where on them the leader to the label starts: what covers is outlined
- * along its four sides, cut to the corners of what it covers, which cut it too; what centers is crossed in the
- * middle of its room by a line across and a line down, each a little past it, as center lines are
- */
+/** The lines of what a part does: an outline cut to the corners of what it covers, or a cross in the middle it centers */
 function doingOf(item: DoingReading, at: Place, side: Side, pen: Pen): { shapes: Shape[]; from: number } {
   const region = onPaper(item.region, at);
   const [left, top, right, bottom] = [region.x, region.y, region.x + region.width, region.y + region.height];

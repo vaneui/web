@@ -1,17 +1,12 @@
 'use client';
 
-// The picture an `anatomy` fence draws (lib/docs/anatomy.mjs): the real component with each of its
-// named parts labelled, on the squared paper of the blueprint drawings, and the parts listed in the
-// caption. The component is a picture: nothing in it takes focus or is read out (inert), so a screen
-// reader reads the parts once, from the caption.
+// The picture an `anatomy` fence draws: the real component, inert, with its parts named, read once from the caption.
 import React from 'react';
 import dynamic from 'next/dynamic';
 import { Code, List, ListItem, Text, ThemeProvider } from '@vaneui/ui';
 import { anatomyOf, type AnatomyKey } from '../../lib/docs/anatomy.mjs';
 
-// Each picture brings its component along (an Accordion, a Field with its controls), so one static
-// import here would put all six into the script of every docs page. `next/dynamic` renders the picture
-// on the server and loads its script on the page that shows it, as the blueprint drawings do.
+// `next/dynamic`, so each picture's component loads only on the page that shows it, as the blueprint drawings do.
 const PICTURES: Record<AnatomyKey, React.ComponentType> = {
   accordion: dynamic(() => import('./_anatomy/accordion')),
   card: dynamic(() => import('./_anatomy/card')),

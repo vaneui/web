@@ -9,10 +9,13 @@ Badge adds a short label, such as an unread count, "Live" or "Pro", next to a ti
 
 ## Basic usage
 
-Badge defaults to `sm`, `secondary`, `outline`, `pill`, and `fontMedium` in normal case. A `secondary` outline Badge is ink text on a gray fill with no ring, and a status outline Badge is a tint with its text.
+Badge highlights a short piece of information such as a count or status, next to the thing it describes. Badge defaults to `sm`, `secondary`, `outline`, `pill`, and `fontMedium` in normal case. A `secondary` outline Badge is ink text on a gray fill with no ring, and a status outline Badge is a tint with its text.
 
 ```tsx demo
-<Badge>Beta</Badge>
+<Row>
+  <Text>Invoice 1042</Text>
+  <Badge success>Paid</Badge>
+</Row>
 ```
 
 ## When a Badge fits and when a Chip does
@@ -40,7 +43,7 @@ Badges come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The heights a
 
 ## Appearances
 
-Each appearance prop maps to a semantic color from the active theme. `secondary` is the default.
+Each `appearance` prop maps to a semantic color from the active theme. `secondary` is the default.
 
 ```tsx demo
 <Row flexWrap>

@@ -1,8 +1,4 @@
-/**
- * The questions and answers of a docs page's FAQ section, as plain text for the FAQPage node
- * of its structured data. A page's FAQ is the `## Frequently asked questions` section: each
- * H3 inside it is a question, and the text under that H3 is its answer.
- */
+/** Each H3 under `## Frequently asked questions` is a question, and the text under it is the answer. */
 
 import { splitMarkdown } from '../search/buildIndex';
 
@@ -14,12 +10,7 @@ export interface FaqEntry {
   answer: string;
 }
 
-/**
- * Read the FAQ from page markdown (frontmatter removed, includes expanded). Headings and text
- * come from splitMarkdown, the splitter the search index uses, so code fences are skipped and
- * links, code spans and emphasis turn into their text. A heading below an H3 adds its title
- * and text to that answer. No FAQ section, or one without questions, gives an empty list.
- */
+/** Read with splitMarkdown, so code fences are skipped. A heading below an H3 adds its text to that answer. */
 export function faqEntries(md: string): FaqEntry[] {
   const { sections } = splitMarkdown(md);
   const start = sections.findIndex(s => s.level === 2 && s.title === FAQ_HEADING);

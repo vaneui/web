@@ -1,11 +1,4 @@
-// The interaction pass's checks of the stage 2 reference (scripts/interaction-audit.mjs), in a real
-// Chromium on the pages of ./referenceFixture.mjs: the all-tokens list's search (filters by name,
-// value and description as the reader types, says the count politely, keeps ?q= and ?group= in the
-// URL across Back, opens filtered from a link), its group choice, its copy buttons (a CSS name copies
-// var(--name), a token with no CSS name its tokens.json path), and the motion block's Play buttons
-// (nothing moves on its own, Play moves and keeps focus, reduced motion moves nothing). A page that
-// does each as a reader needs passes; each way it can go wrong is reported. Needs Chromium
-// (./chromium.mjs): skipped without one, except in CI.
+// In a real Chromium: a page that does each thing right passes, and each way it can go wrong is reported.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -56,8 +49,7 @@ test('all-tokens: a search kept out of the URL, by name only, unannounced, or an
 
 test('all-tokens: a search that finds a row by its own text only, and not by what its group is for or a word that means it, is reported', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
-  // The site's list before the group descriptions and synonyms were searched: "padding" finds no
-  // spacing step, "elevation" no shadow, "card" no Card corner
+  // The list before group descriptions and synonyms were searched: "padding" finds no spacing step, "card" no corner
   const issues = await allTokensSearch(browser, base, '/all-tokens?wrong=search-row-only');
   reports(issues,
     /typing "padding" \(a word for what it does\) does not show spacing\.4/,

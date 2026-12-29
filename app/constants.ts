@@ -10,11 +10,7 @@ export const PRODUCT = {
   copyright: `© ${new Date().getFullYear()} VaneUI. All rights reserved.`
 } as const;
 
-/**
- * Open Graph fields every route shares. A route that sets its own `openGraph`
- * replaces the layout's object rather than merging into it, so each one spreads
- * this to keep og:site_name and og:locale.
- */
+/** A route's own `openGraph` replaces the layout's, so each spreads this to keep og:site_name and og:locale. */
 export const BASE_OPEN_GRAPH = {
   siteName: 'VaneUI',
   locale: 'en_US',

@@ -1,8 +1,4 @@
-// The keyboard walk of the interaction audit (scripts/interaction-audit.mjs) in a real Chromium, on
-// small pages served here, so it runs without a build of the site. Needs Playwright's Chromium
-// (`npx playwright install chromium`), or CHROMIUM_PATH pointing at another Chromium binary
-// (./chromium.mjs); the tests are skipped, with the reason, when no Chromium starts, except in CI,
-// where they fail.
+// In a real Chromium, on small pages served here, so it runs without a build of the site.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -24,10 +20,7 @@ ${body}
 </body>
 </html>`;
 
-/**
- * A page whose sticky header holds a skip link as its first Tab stop, parked above the screen until it takes
- * focus: then it comes down to 8px from the top (or to `focused`), moved by `motion`
- */
+/** A sticky header whose first Tab stop, a skip link, slides down from above the screen on focus, moved by `motion` */
 const skipPage = (motion, script = '', focused = 'translate: 0 0') => `<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Skip link</title><link rel="icon" href="data:,"><style>
@@ -46,10 +39,7 @@ const skipPage = (motion, script = '', focused = 'translate: 0 0') => `<!doctype
 </body>
 </html>`;
 
-/**
- * A page that gets busy three frames after the skip link takes focus, for a second, as one still hydrating and
- * prefetching does: the slide has begun, and no frame moves it on until the long task ends
- */
+/** A page busy for a second from three frames after the skip link takes focus, as one hydrating and prefetching is */
 const busyOnFocus = `document.querySelector('.skip').addEventListener('focus', () => {
   const frames = (n, then) => (n ? requestAnimationFrame(() => frames(n - 1, then)) : then());
   frames(3, () => setTimeout(() => { const end = performance.now() + 1000; while (performance.now() < end); }));
@@ -59,8 +49,7 @@ const busyOnFocus = `document.querySelector('.skip').addEventListener('focus', (
 const trap = (id) => `document.getElementById('${id}').addEventListener('keydown', (e) => { if (e.key === 'Tab') e.preventDefault(); });`;
 
 const PAGES = {
-  // what /docs/form-components/field shows (two filled date inputs side by side), and the input with
-  // the most segments: datetime-local with milliseconds
+  // Two filled date inputs, as on the Field page, and datetime-local with milliseconds, which has the most segments.
   '/dates': page(`
 <label>Start <input type="date" value="2026-11-20"></label>
 <label>End <input type="date" value="2026-11-10"></label>
@@ -70,9 +59,7 @@ const PAGES = {
 <label>Sprint <input type="week" value="2026-W51"></label>`),
   '/text-trap': page('<input id="trap" type="text" aria-label="Trap">', trap('trap')),
   '/date-trap': page('<input id="trap" type="date" aria-label="Trap date" value="2026-11-20">', trap('trap')),
-  // A skip link parked above the screen, in a sticky header, that slides down on focus. The site's slides in 200ms,
-  // and a page busy after load (the Popup page has 580ms of long tasks then, and prefetches at the first Tab) holds
-  // it back: here the slide is slow, starts late, or the page is busy while it runs
+  // The skip link's slide is slow, starts late, or runs on a busy page, as on the Popup page with 580ms of long tasks
   '/slow-skip': skipPage('transition: translate 2400ms linear;'),
   '/late-skip': skipPage('transition: translate 200ms ease-out 900ms;'),
   '/busy-skip': skipPage('transition: translate 200ms ease-out;', busyOnFocus),
@@ -107,8 +94,7 @@ after(async () => {
 
 const stuck = (issues) => issues.filter((issue) => /keyboard: Tab does not get past/.test(issue));
 
-// The five walks of the audit: forward at 1280px in light and dark, forward at 375px, and back with
-// Shift+Tab at 1280 and 375px
+// Forward at 1280px in light and dark and at 375px, then back with Shift+Tab at 1280 and 375px.
 const WALKS = ['1280px', '1280px dark', '1280px Shift+Tab', '375px', '375px Shift+Tab'];
 
 test('Tab through date, time, datetime-local, month and week inputs is not reported as caught', { timeout: 180_000 }, async (t) => {

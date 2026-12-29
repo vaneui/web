@@ -1,11 +1,6 @@
 'use client';
 
-// The motion tokens of the visual token reference (`reference` fence motion-tokens): each duration
-// as a bar as long as its ms, each timing as its curve drawn from the cubic-bezier points, and a
-// Play button per row that moves a dot across its track with that duration and curve (the live
-// variables). Nothing moves on its own; under reduced motion the dots carry no transition, the
-// buttons are hidden and a line says the motion is off; without a script the bars and curves show
-// and the buttons are hidden.
+// Nothing moves on its own. Without a script, or under reduced motion, the Play buttons are hidden.
 import React, { useState } from 'react';
 import { Button, Code, Col, Text } from '@vaneui/ui';
 import { DURATIONS, TIMINGS, curveText } from '../../../lib/reference/tokens';

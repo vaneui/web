@@ -1,10 +1,4 @@
-// The words on the landing's share image (app/components/ogHome.tsx, served at /opengraph-image). Its figure is the
-// landing's "Fig. 01", drawn again for a picture, so its labels say the same: the width of the card, and for each
-// part the component and the props the code sample gives it. What is drawn around them (the squares, the lines, the
-// card's outline and size) is read from the pixels of the built image by the audit (shareImageIssues in
-// scripts/audit-site.mjs), which cannot read words.
-// Run with:
-//   npx tsx --test lib/seo/__tests__/shareImage.test.ts
+// The labels of the share image say what Fig. 01 says. The audit checks what is drawn around them.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

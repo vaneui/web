@@ -16,8 +16,7 @@ const accents = [
   { value: "#db2777", label: "Pink" },
 ];
 
-// A tiny window: a sidebar, a title bar and an accent button, drawn in the theme it sits in. In a narrow
-// card it keeps its sidebar and cuts its end, so the Auto card still shows a light and a dark half
+// A tiny window in the theme it sits in. In a narrow card its end is cut, so the Auto card still shows both halves.
 function Window({ theme }: { theme: "light" | "dark" }) {
   return (
     <Row data-theme={theme} noGap itemsStretch primary flex1 minW0 overflowHidden className="h-16">
@@ -31,7 +30,7 @@ function Window({ theme }: { theme: "light" | "dark" }) {
   );
 }
 
-/** Appearance settings: theme cards that preview light and dark, accent swatches that recolor the card, density and number format */
+/** Theme cards that preview light and dark, accent swatches that recolor the card, density and number format. */
 export function AppearanceSettings(props: CardProps) {
   const [accent, setAccent] = useState(accents[0].value);
   return (
@@ -64,7 +63,7 @@ export function AppearanceSettings(props: CardProps) {
         <Text as="legend" sm fontMedium marginB>Accent color</Text>
         <Row sm flexWrap className="py-1">
           {accents.map((a) => (
-            // The swatch is the label: its radio is hidden but keeps the keyboard, and the outline shows checked and focus (py-1 on the row gives it room)
+            // The swatch is the label: its hidden radio keeps the keyboard, and the outline shows checked and focus.
             <Col key={a.value} as="label" noGap pill noShrink
                  cursorPointer className="size-8 outline-offset-2 has-checked:outline-2 has-checked:outline-current has-focus-visible:outline-2 has-focus-visible:outline-current"
                  style={{ background: a.value, color: a.value }}>

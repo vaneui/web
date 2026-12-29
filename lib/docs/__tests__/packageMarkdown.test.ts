@@ -1,6 +1,3 @@
-// Unit tests for how a package-owned Markdown file (CHANGELOG.md) reaches the docs. Run with:
-//   npx tsx --test lib/docs/__tests__/packageMarkdown.test.ts
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 

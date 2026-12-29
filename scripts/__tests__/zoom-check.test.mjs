@@ -1,8 +1,4 @@
-// The checks of the landing's zoom drawing in a real Chromium, on a small page served here:
-// zoomDrawing (scripts/interaction-audit.mjs) plays with it, and auditBlueprints and auditLargeText
-// (scripts/audit-site.mjs) read its labels at each stop. The page draws a card, moves its camera
-// from stop to stop and passes, also when it is slow; then it breaks one rule at a time, and each is reported. Needs
-// Chromium (./chromium.mjs): skipped without one, except in CI.
+// A small page plays the drawing and passes, also when it is slow; then it breaks one rule at a time.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -12,27 +8,18 @@ import { launchChromium, skipWithoutChromium } from './chromium.mjs';
 
 /** How long the sample moves and holds: shorter than the site's, so the tests are quick */
 const TIMING = { move: 300, hold: 500 };
-/**
- * The same with a longer move, for the pages that go wrong at a Pause in the middle of one. The audit
- * reads the camera there about 200ms and 0.3 of the move after it set off: 10ms before the end of the
- * quick move, so on a busy machine the camera had arrived and nothing was seen. Here half of the move
- * is left.
- */
+/** The audit reads the camera about 200ms after it set off, so on a busy machine a quick move is over by then. */
 const LONG_MOVE = { ...TIMING, move: 1000 };
 /** The timing of the page that breaks these rules */
 const timingOf = (broken) => (broken.some((rule) => ['pause travels', 'pause elsewhere'].includes(rule)) ? LONG_MOVE : TIMING);
 
-/**
- * Runs in the sample page: a camera on a card of 240 by 160, as a component would drive it, over squares
- * of 16px of the card, which move and grow with it. `broken` names the rules it breaks.
- */
+/** Runs in the page: a camera on a card of 240 by 160, over squares of 16px. `broken` names the rules it breaks. */
 function drive({ move, hold }, broken) {
   const breaks = (rule) => broken.includes(rule);
   const [figure, subject, lines, round, inRound, outline, labels, status] = ['figure', '[data-blueprint-subject]', '.lines path', '.round', '.in-round', '.outline', '.labels', '[role=status]'].map((s) => document.querySelector(s));
   const [play, ...buttons] = document.querySelectorAll('[data-blueprint-controls] button');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // The middle of the view on the card, its enlargement, and the sizes shown there: the word, the number,
-  // what it measures, and where that starts and ends in the card, across (h) or down (v), beside or under it
+  // The middle of the view, its enlargement, and each size: word, number, measure, start, end, and across or down.
   const [padding, corner, line, text, height] = [
     ['Padding', 24, 'padding-left', '.vane-card', '', 'h', 0, 24, 80],
     ['Corner', 12, 'radius', '.vane-card', '', 'circle', 0, 24, 0],
@@ -62,7 +49,7 @@ function drive({ move, hold }, broken) {
   let camera = views[0];
   let playing = !reduced || breaks('reduced plays');
   let seen = false;
-  // `slow`: 4s of work go by before it plays, and from the moment a stop is chosen no frame is drawn until the camera is there
+  // `slow`: 4s of work before it plays, and no frame is drawn from a choice of stop until the camera is there.
   let ready = !breaks('slow');
   const block = (ms) => { const until = performance.now() + ms; while (performance.now() < until); };
   let timer = 0;
@@ -371,7 +358,7 @@ test('at the whole card the small map stands clear of the card, and at the butto
 test('at the buttons each button in view is whole, and so is its text', { timeout: 60_000 }, async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
   const [other, outline, cut] = await Promise.all(['other button', 'other outline', 'cut button'].map(async (broken) => (await readStops(broken, [1280])).issues));
-  // 12px of the next button at the edge, up to where its text starts; and the next button right past the edge, half of its 2px outline before it
+  // 12px of the next button at the edge, and then half of its 2px outline.
   for (const issues of [other, outline]) assert.deepEqual(issues, ['blueprint zoom: at Button only a part of the button "Later" is in view']);
   assert.deepEqual(cut, ['blueprint zoom: at Button only a part of the button "Upgrade" is in view', 'blueprint zoom: at Button its edge cuts through the text "Upgrade"']);
 });

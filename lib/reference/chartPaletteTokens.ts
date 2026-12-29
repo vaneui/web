@@ -1,9 +1,4 @@
-// The chart-palette block's rows: the tokens a chart of @vaneui/charts reads, with the light and dark
-// color the installed charts stylesheet declares for each. The examples build reads them from the
-// stylesheet (lib/reference/chartPalette.mjs) into app/docs/.generated/chart-palette.json, so the
-// page block (app/docs/reference/ChartPalette.tsx), the `.md` route and search
-// (lib/reference/markdown.ts) all show the package's colors. Those tokens are declared on a
-// chart's root only, so each chip paints the color itself.
+// The chart-palette rows, read by the examples build from the installed stylesheet; each chip paints its color itself.
 
 import palette from '../../app/docs/.generated/chart-palette.json' with { type: 'json' };
 import { CHART_PALETTE_NAMES, CHART_PALETTE_USES } from './chartPalette.mjs';

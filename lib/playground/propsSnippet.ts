@@ -1,8 +1,4 @@
-/**
- * The Button the landing page's prop demo hands to the playground. The demo links to
- * `/playground?props=filled,pill`, and the playground builds the code from these names only,
- * so a link can choose props but never inject code.
- */
+/** Built from known names only, so a link can choose props but never inject code. */
 
 /** The demo's props, in the order the code lists them */
 export const DEMO_PROPS = ['filled', 'ghost', 'pill', 'sharp', 'xl'] as const;

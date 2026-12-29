@@ -1,9 +1,4 @@
-// The `reference` fence of the visual token reference, outside the page: what the public `.md`
-// route and llms-full.txt print in its place (renderPageMarkdown), what search indexes, that an
-// unknown block name fails loudly, and that the examples build and the fence pairing ignore it.
-// Readers without the page (and AI tools) must get the real values: every color is checked against
-// @vaneui/ui/tokens.json, read here, never against what the module or the page prints. Run with:
-//   npx tsx --test lib/docs/__tests__/referenceFences.test.ts
+// Readers without the page get the real values: each color is checked against tokens.json, not what is printed.
 
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -26,10 +21,7 @@ type Scheme = 'light' | 'dark';
 type TokenValue = string | { hex: string; alpha?: number };
 const tokens = JSON.parse(readFileSync(require.resolve('@vaneui/ui/tokens.json'), 'utf8')) as Record<Scheme, { color: Record<string, { $value: TokenValue } | string> }>;
 
-/**
- * A token's hex in a scheme, aliases followed wherever they point (the other scheme, the neutral
- * ramp of `palette`); null when the scheme leaves it out
- */
+/** Follows aliases into the other scheme and `palette`; null when the scheme leaves the token out. */
 function hexOf(scheme: Scheme, name: string): string | null {
   let path = `${scheme}.color.${name}`;
   for (let depth = 0; depth < 10; depth++) {

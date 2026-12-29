@@ -1,8 +1,4 @@
-// The color data behind the visual token reference: every color of @vaneui/ui/tokens.json, in the
-// groups the reference shows (the palette of the eight appearances, the role tokens for a page's
-// own elements, the chart series and the rest), with its hex in the light and the dark scheme, what
-// uses it, how to draw its chip and the contrast it reaches. No React: the page's blocks
-// (app/docs/reference/), the `.md` route and search (lib/reference/markdown.ts) all read it here.
+// No React: the page's blocks, the `.md` route and search all read the colors here.
 
 import tokenFile from '@vaneui/ui/tokens.json' with { type: 'json' };
 import { contrastRatio as wcagRatio, oklchToRgb, parseColor } from '../color/color';
@@ -29,11 +25,7 @@ export interface TokenColor {
 const bare = (token: string) => token.replace(/^--color-/, '');
 const varName = (name: string) => `--color-${bare(name)}`;
 
-/**
- * A color at a tokens.json path, aliases followed wherever they point (the other scheme,
- * `{dark.color.bg-raised}`, or the neutral ramp, `{palette.neutral.950}`). Null for a path that is
- * no token, or an alias that leads to none.
- */
+/** Follows aliases. Null for a path that is no token. */
 export function colorAt(path: string): TokenColor | null {
   let at = path;
   for (let depth = 0; depth <= 10; depth++) {
@@ -48,10 +40,7 @@ export function colorAt(path: string): TokenColor | null {
   throw new Error(`tokens.json: the aliases from ${path} run in a loop`);
 }
 
-/**
- * A token's color in a scheme, aliases followed (across schemes and into the neutral ramp). Null
- * when the scheme leaves the token out; the surfaces that read such a token take the page color.
- */
+/** Follows aliases. Null when the scheme leaves the token out; a surface that reads it takes the page color. */
 export function tokenColor(scheme: Scheme, token: string): TokenColor | null {
   return colorAt(`${scheme}.color.${bare(token)}`);
 }
@@ -77,14 +66,7 @@ export function formatRatio(ratio: number): string {
   return `${(Math.floor(ratio * 100) / 100).toFixed(2).replace(/\.?0+$/, '')}:1`;
 }
 
-/**
- * How a chip shows a token: `text` as the letters "Aa" in its color, `fill` as a painted square,
- * `ring` as an edge, `line` as a line across a square of the surface it is drawn on, and `focus` as
- * a focus ring around a square. `on` is the token painted behind it, when the panel's page color is
- * not the surface the token is read on (text or a line on a fill). `paint` gives the color in each
- * scheme for a token that is declared on no element around the chip (a chart's own tokens, which
- * only a chart declares); the chip paints the token itself otherwise.
- */
+/** `on` is painted behind the chip when the token is not read on the page color; `paint` colors a chart's own token. */
 export interface ChipStyle {
   kind: 'text' | 'fill' | 'ring' | 'line' | 'focus';
   on?: string;
@@ -136,7 +118,7 @@ function entry(token: string, usedBy: string, chip: ChipStyle, readOn: ReadOn[] 
   };
 }
 
-/** The contrast of an entry's color on each surface it is read on; the page color stands in for a token a scheme leaves out */
+/** The page color stands in for a token that a scheme leaves out. */
 export function contrastOf(e: TokenEntry): ContrastLine[] {
   const ratio = (scheme: Scheme, on: string) => {
     const fg = e[scheme];
@@ -267,10 +249,7 @@ export const OTHER_TOKENS: readonly TokenEntry[] = [
   entry('divider-filled', 'Dividers and table row rules on a filled surface', { kind: 'line', on: '--color-bg-filled-accent' }),
 ];
 
-/**
- * How the token tables draw a color token, for a list that draws every color as a square (All
- * Tokens): the chip of the role, chart or other token of that name, null for any other token
- */
+/** The chip of a role, chart or other token of that name, for a list that draws every color as a square; else null */
 export function chipOf(token: string): ChipStyle | null {
   return [...ROLE_TOKENS, ...CHART_TOKENS, ...OTHER_TOKENS].find((e) => e.token === token)?.chip ?? null;
 }

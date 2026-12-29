@@ -1,10 +1,4 @@
-// The sidebar check of the interaction audit (scripts/interaction-audit.mjs) in a real Chromium, on
-// small docs pages served here, so it runs without a build of the site. At 375px the check opens
-// the phone docs menu, a button named "Menu" in the bar above the page's content; a demo in the
-// content can have a button with that name too (the Menu page shows
-// `<Menu trigger={<Button>Menu</Button>}>`), and there the check stopped with "the check could not
-// run: React did not hydrate the control". Needs Chromium (./chromium.mjs): skipped without one,
-// except in CI.
+// The phone menu's button is named "Menu", and a demo in the content can have a button of that name too.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -16,8 +10,7 @@ const links = (count, current) => Array.from({ length: count }, (_, i) => (i + 1
   ? '<a href="/docs/current" aria-current="page">Current page</a>'
   : `<a href="/docs/page-${i + 1}">Page ${i + 1}</a>`)).join('');
 
-// The phone docs menu button: shown below 1024px, where the sidebar is hidden; it opens the docs
-// nav in a dialog
+// Shown below 1024px, where the sidebar is hidden; it opens the docs nav in a dialog.
 const PHONE_MENU = '<button type="button" class="docs-menu" aria-haspopup="dialog" aria-expanded="false">Menu</button>';
 
 // What the Menu page shows: a menu whose trigger is a button named "Menu", with a current item
@@ -30,11 +23,9 @@ const MENU_DEMO = `<div>
 const DIALOG_DEMO = '<button type="button" class="demo-dialog" aria-haspopup="dialog">Menu</button>';
 
 /**
- * A docs page laid out as the site lays it out: a sidebar that is hidden below 1024px, and there a
- * phone docs menu button that opens the docs nav, 60 links long, in a full-screen dialog.
+ * The site's layout: a sidebar, and below 1024px a button that opens the nav, 60 links long, in a dialog.
  * @param {object} options
- * @param {'bar' | 'header' | 'none'} [options.phoneMenu] where the phone docs menu button is: in a
- *   bar above the page's content (as on the site), in the header, or nowhere
+ * @param {'bar' | 'header' | 'none'} [options.phoneMenu] where the button is: in a bar above the content (as here), in the header, or nowhere
  * @param {number} [options.dialogCurrent] the place of the current page in the dialog's nav
  * @param {string} options.content the page's content
  */
@@ -143,8 +134,7 @@ test('a demo button named "Menu" in the page does not keep the check from openin
   if (skipWithoutChromium(t, unavailable)) return;
   const issues = await auditInteractions(browser, base, '/docs/menu');
   assert.deepEqual(sidebar(issues), []);
-  // and every other check ran too, and found nothing on the page (a check that could not run is an
-  // issue too)
+  // No other check may find anything either: one that could not run is an issue too.
   assert.deepEqual(issues, []);
 });
 

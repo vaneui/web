@@ -8,17 +8,12 @@ test('simple JSX element returns its tag', () => {
 
 test('arrow params shadow free identifiers; PropertyAccess + JsxAttribute names skipped', () => {
   const body = '<Row>{items.map((item) => <Mark key={item.id}>{item.label}</Mark>)}</Row>';
-  // - Row, Mark: JSX tag names (free).
-  // - items: free (used outside lambda).
-  // - item: lambda parameter, shadowed.
-  // - key: JsxAttribute.name, skipped.
-  // - id, label: PropertyAccess.name, skipped.
+  // Row, Mark and items are free. item is a parameter; key, id and label are names of an attribute or a property.
   assert.deepEqual(extractFreeIdentifiers(body), ['Mark', 'Row', 'items']);
 });
 
 test('computed property name expression is collected; lambda param shadows', () => {
-  // Inside the lambda, `key` is the parameter -> shadowed even when used as a
-  // computed key. Collected: AppearanceKey (type ref), arr (free).
+  // `key` is the parameter, also as a computed key. AppearanceKey and arr are free.
   const body = 'arr.map((key: AppearanceKey) => ({...{[key]: true}}))';
   const out = extractFreeIdentifiers(body);
   assert.ok(!out.includes('key'), `key should be shadowed: ${JSON.stringify(out)}`);
@@ -68,8 +63,7 @@ test('intrinsic JSX (lowercase tag) is not collected', () => {
 
 test('let/const declarations in a block scope shadow', () => {
   const body = '{ const Button = makeBtn(); <Button/> }';
-  // Button is locally declared inside the block, NOT free.
-  // makeBtn IS free.
+  // Button is declared inside the block, so only makeBtn is free.
   const out = extractFreeIdentifiers(body);
   assert.ok(!out.includes('Button'), `Button should be local: ${JSON.stringify(out)}`);
   assert.ok(out.includes('makeBtn'), `makeBtn should be free: ${JSON.stringify(out)}`);

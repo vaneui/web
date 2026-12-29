@@ -74,8 +74,7 @@ export function Eyebrow({ index, tight = false, tag, children }: {
     <Row xs>
       <span aria-hidden="true" className="lp-sq"/>
       {tag ? (
-        // As a heading, the index sits beside it, so the heading's text is only the name.
-        // The no-break space keeps the gap of the plain label's space.
+        // The index sits beside the heading, so the heading's text is only the name.
         <Row noGap>
           <Text as="span" aria-hidden="true" {...text}>[{index}]{'\u00a0'}</Text>
           <Text as={tag} {...text}>{children}</Text>
@@ -137,11 +136,7 @@ export function CopyButton({ value, label, md }: { value: string; label: string;
   );
 }
 
-/**
- * `$ npm install @vaneui/ui` in an outlined mono pill with a copy button. It sits next to `md`
- * Buttons, so it takes their height at every width: the pill is as tall as its `md` copy button,
- * with no padding, and its outline is an inset ring, which adds no height.
- */
+/** As tall as its `md` copy button, so it lines up with the `md` Buttons next to it. */
 export function InstallBox({ command }: { command: string }) {
   return (
     <Row xs pill insetRing primary justifyBetween className="pl-4">

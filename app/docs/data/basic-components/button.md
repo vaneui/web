@@ -9,10 +9,13 @@ Button runs an action, such as saving a form, sending an invite or deleting a pr
 
 ## Basic usage
 
-A Button with no props is `sm`, `primary`, `outline` and `squircle`.
+Button triggers an action when the user clicks it. Give the main action of a group `filled`, and leave the others quieter: a `secondary` Button is gray. A Button with no props is `sm`, `primary`, `outline` and `squircle`.
 
 ```tsx demo
-<Button>Save changes</Button>
+<Row>
+  <Button secondary>Cancel</Button>
+  <Button filled>Save changes</Button>
+</Row>
 ```
 
 ## Button, Link or NavLink: choosing the right one
@@ -40,7 +43,7 @@ Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives 
 
 ## Appearances
 
-Each appearance prop maps to a semantic color from the active theme. `primary` is the default.
+Each `appearance` prop maps to a semantic color from the active theme. `primary` is the default.
 
 ```tsx demo
 <Row flexWrap>
@@ -229,8 +232,8 @@ A browser centers the line box of a font, and that box is rarely even around the
 
 ```tsx demo
 <Row>
-  <Button secondary>Cancel</Button>
-  <Button filled>Save changes</Button>
+  <Button secondary>Save draft</Button>
+  <Button filled>Publish</Button>
 </Row>
 ```
 

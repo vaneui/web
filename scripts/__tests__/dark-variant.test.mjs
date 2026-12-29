@@ -1,7 +1,4 @@
-// `dark:` utilities must follow the site's theme toggle, which sets data-theme on
-// <html>. Tailwind's default `dark` variant follows the operating system's scheme
-// instead, so a visitor whose toggle and system disagree got dark-mode colours on
-// a light page (and the reverse) in the props tables and code blocks.
+// Tailwind's own `dark` variant follows the system, not the site's toggle, so the two could disagree.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

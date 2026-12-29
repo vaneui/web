@@ -9,14 +9,7 @@ import { pagePropsTables } from './propsTables';
 import { expandReferenceFences } from '../reference/markdown';
 import { expandAnatomyFences } from './anatomy.mjs';
 
-// The one Markdown renderer for a docs page: the public `.md` route
-// (/docs/<category>/<slug>.md) and llms-full.txt both print pages with it.
-// The page body comes from readPageMarkdown, so includes are expanded through
-// lib/docs/includes.mjs, and the props come from the data the site's props
-// tables use (pagePropsTables for which tables, getPropTableRows for their rows).
-// A `reference` fence (a block of the visual token reference) prints as tables
-// of the block's data (lib/reference/markdown.ts), and an `anatomy` fence as
-// the list of the parts its picture names (lib/docs/anatomy.mjs).
+// For the public `.md` route and llms-full.txt, from the same data as the site's props tables.
 
 export const PACKAGE_NAME = '@vaneui/ui';
 
@@ -26,10 +19,7 @@ const COMMON_PROPS_URL = docsMarkdownUrl('reference', 'common-props');
 const VANEUI_EXPORTS = new Set(Object.keys(VaneUI));
 
 export interface PageMarkdownOptions {
-  /**
-   * How the props print. `table` (default) repeats the page's props table with
-   * descriptions; `list` is one line per category, for the all-in-one llms-full.txt.
-   */
+  /** `table` repeats the page's props table; `list` is one line per category, for llms-full.txt. */
   props?: 'table' | 'list';
 }
 
@@ -61,12 +51,7 @@ function namesInImportPath(importPath: string | undefined): string[] {
   return names;
 }
 
-/**
- * @vaneui/ui exports a page's code examples use: JSX tags and names imported
- * from the package or its subpaths that are real exports of the package root.
- * A name a fence imports from elsewhere (`import Link from 'next/link'`) or
- * declares itself does not count in that fence.
- */
+/** JSX tags and imports that are real exports. A name a fence imports from elsewhere or declares does not count. */
 export function vaneuiNamesInExamples(body: string): string[] {
   const { setup, fences } = extractFences(body);
   const names = new Set<string>();
@@ -90,11 +75,7 @@ export function vaneuiNamesInExamples(body: string): string[] {
   return [...names];
 }
 
-/**
- * One `import { ... } from "@vaneui/ui"` line for a page: the components its
- * frontmatter `importPath` names first, then the other exports its examples
- * use, alphabetically. Null when there are none.
- */
+/** The components `importPath` names first, then the other exports the examples use. Null when there are none. */
 export function combinedImportLine(importPath: string | undefined, body: string): string | null {
   const primary = namesInImportPath(importPath);
   const others = vaneuiNamesInExamples(body)
@@ -116,13 +97,7 @@ function byCategory(rows: PropRow[]): Array<[string, PropRow[]]> {
   return [...groups].sort(([a], [b]) => a.localeCompare(b));
 }
 
-/**
- * A component's props as a Markdown section, from the rows behind the page's
- * props table. `node` is the table's theme node: a component key (`button`) or
- * one part (`menu.item`). Component-specific props print in full; the layout
- * and utility categories the page folds away are named, with a link to Common
- * Props. Empty when the component has no props.
- */
+/** `node` is a component key (`button`) or a part (`menu.item`). Layout categories are only named, with a link. */
 export function propsMarkdown(heading: string, node: string, style: 'table' | 'list' = 'table'): string {
   const rows = getPropTableRows(node);
   const own = byCategory(rows.filter((r) => !r.isCommon));
@@ -148,12 +123,7 @@ export function propsMarkdown(heading: string, node: string, style: 'table' | 'l
   return blocks.join('\n\n');
 }
 
-/**
- * A docs page as Markdown: `# Name`, the description, the page URL, one import
- * line for the @vaneui/ui exports the page uses, the body with includes
- * expanded and frontmatter removed, and the props of the page's components.
- * `root` is the repository root.
- */
+/** `root` is the repository root. */
 export function renderPageMarkdown(
   root: string,
   section: DocSectionMeta,
@@ -172,8 +142,7 @@ export function renderPageMarkdown(
   // A misspelled block name or anatomy key throws here, so `npm run llms` fails the build
   blocks.push(md ? expandAnatomyFences(expandReferenceFences(body)).trim() : 'For interactive examples, visit the source URL above.');
 
-  // The component the page is named after prints as "Props"; every other component or part
-  // the page documents (ListItem on List, MenuItem on Menu) carries its name
+  // The page's own component prints as "Props"; every other one (MenuItem on Menu) carries its name.
   for (const table of pagePropsTables(page, frontmatter)) {
     const heading = table.name === page.name ? 'Props' : `${table.name} props`;
     blocks.push(propsMarkdown(heading, table.node, options.props));

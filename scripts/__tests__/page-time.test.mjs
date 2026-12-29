@@ -1,7 +1,4 @@
-// The audits wait by the time a page has nothing to do (`within`, `rest` in scripts/interaction-audit.mjs),
-// not by the clock: a page on a slow machine is busy for longer before it hydrates, draws or answers a press,
-// and is as right as on a fast one. One that has nothing left to do and is still not there is wrong. In a real
-// Chromium, on pages written here. Needs Chromium (./chromium.mjs): skipped without one, except in CI.
+// A slow machine is busy for longer and just as right, so the audits wait for a page to have nothing to do.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as audit from '../interaction-audit.mjs';
@@ -12,7 +9,7 @@ let unavailable = '';
 before(async () => { ({ browser, unavailable } = await launchChromium()); });
 after(async () => { await browser?.close(); });
 
-/** `work(ms, then)` runs in the page: no moment is free for `ms`, but it comes in short pieces, as React hydrates a page */
+/** No moment is free for `ms`, but the work comes in short pieces, as React hydrates a page. */
 const WORK = `const work = (ms, then) => {
   const [until, { port1, port2 }] = [performance.now() + ms, new MessageChannel()];
   port1.onmessage = () => {

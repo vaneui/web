@@ -1,9 +1,4 @@
-// The stage 2 blocks of the visual token reference as Markdown (lib/reference/markdown.ts), for the
-// `.md` route, llms-full.txt and search: each block prints a table of the values it draws, read here
-// from @vaneui/ui/tokens.json with a resolver of this file's own (px, ms, the shadow's layers, the
-// curve's points), and all-tokens prints one table per group with every token of the file. The
-// block names are the ones a `reference` fence accepts (lib/reference/blocks.mjs). Run with:
-//   npx tsx --test lib/reference/__tests__/markdown.test.ts
+// Each block prints the values it draws, checked against tokens.json with a resolver of this file's own.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -73,9 +68,7 @@ test('spacing-scale: every spacing step with its px, then the steps by size of e
 test('spacing-scale: the opening sentence claims no more than the scale holds (side padding follows a control\'s height)', async () => {
   const md = await block('spacing-scale');
   const prose = md.split('\n').filter((line) => line.trim() && !/^\s*\|/.test(line)).join(' ');
-  // Most paddings and gaps are steps of the base, but not all: a control's side padding is set from
-  // its height (a Button's is not a step of 4px at every size), so a sentence that says every padding,
-  // gap and size is a step of it tells a reader something the next table contradicts
+  // A control's side padding comes from its height, so a sentence that says every padding is a step misleads
   for (const claim of [
     /\b(every|all|each)\b[^.]*\b(padding|paddings|gap|gaps|size|sizes)\b[^.]*\b(step|steps|multiple|multiples)\b/i,
     /\b(padding|paddings|gap|gaps)\b[^.]*\b(always|without exception)\b[^.]*\b(step|multiple)\b/i,

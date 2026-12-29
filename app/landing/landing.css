@@ -2,8 +2,7 @@
 
 /* ---------- tokens ---------- */
 
-/* Light: the page, and any light island inside a dark page. On paper a dark island too, where the rules for
-   dark below do not hold: the library prints every page light, and light letters are lost on white */
+/* On paper a dark island is light too: the library prints every page light, and light letters are lost on white. */
 .landing,
 .landing [data-theme] {
   /* ink */
@@ -267,9 +266,7 @@
 
 /* ---------- docs ---------- */
 
-/* Whatever the page scrolls into view stops below the sticky header (and the docs menu bar below
-   1024px): an anchored heading, and the control keyboard focus moves to, which has no id. Only on
-   pages with the site header: the block previews in iframes keep their own top. */
+/* Below the sticky header. Not in a block preview, which has none and keeps its own top. */
 html:has(header.lp-chrome) { scroll-padding-top: 5.5rem; }
 @media (max-width: 1023.98px) { html:has(.lp-docs-bar) { scroll-padding-top: 8.5rem; } }
 

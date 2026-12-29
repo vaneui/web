@@ -5,8 +5,7 @@ import { dog as dogData } from './data/dog';
 
 export { PRODUCT };
 
-// Every landing section shows the photo at 200px or less, so they share a 376px WebP (2x for
-// high-density screens). public/puppy.png stays as the source the social card renderer reads.
+// A 376px WebP, about 2x for photos up to 200px wide. The share image reads the source, public/puppy.png.
 export const dog = { ...dogData, image: '/puppy.webp' };
 
 export const VERSION = pkg.version;
@@ -22,8 +21,7 @@ export const INSTALL = 'npm install @vaneui/ui';
 export const MCP_COMMAND = 'claude mcp add vaneui -- npx -y @vaneui/mcp';
 export const MCP_URL = 'https://www.npmjs.com/package/@vaneui/mcp';
 
-// The hero sample, written the way you would type it (no Tailwind classes). Keep its props in
-// step with the card in Hero.tsx; only alt, fetchPriority and the blueprint hooks are left out.
+// Keep its props in step with the card in Hero.tsx; only alt, fetchPriority and the blueprint hooks are left out.
 export const CARD_CODE = `<Card sm row mobileStack noPadding noGap overflowHidden>
   <Img sm sharp src="/puppy.webp" width={190} height={190} mobileWFull/>
   <Stack sm>

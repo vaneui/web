@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import { Col, Container, Grid6, Link, Row, Section, Text } from "@vaneui/ui";
 
-// Made-up companies. Each mark is one color (currentColor), so the logos follow light and dark mode,
-// and each wordmark has its own type, the way real logos differ.
+// Made-up companies. Each mark is one color (currentColor), so it follows light and dark mode.
 const logos: { name: string; mark: ReactNode; word: Record<string, boolean> }[] = [
   {
     name: "Halcyon Labs",

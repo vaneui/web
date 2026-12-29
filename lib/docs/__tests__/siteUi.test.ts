@@ -1,10 +1,4 @@
-// Rendered markup of the site's own UI: the docs page parts, the code sample, the block pages' long
-// code, the 404 page and the landing page's install box.
-// What only a browser shows (page width, copied text, focus rings) is checked by hand with
-// Playwright; these tests pin the markup those checks depend on. Opening, closing and printing a block
-// page's long code is checked in a browser by the audit (the "code" check of scripts/interaction-audit.mjs).
-// Run with:
-//   npx tsx --test lib/docs/__tests__/siteUi.test.ts
+// Pins the markup that the browser checks depend on; the audit opens, closes and prints a block's long code.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,8 +19,7 @@ import { LivePreview } from '../../../app/docs/LivePreview';
 import { OnThisPage, TocAnchor } from '../../../app/docs/OnThisPage';
 import { goBack, GO_BACK_FALLBACK } from '../../../app/not-found-actions';
 
-// The layouts import their stylesheets, which Node cannot load: they read as empty modules here.
-// Modules that do are imported inside their test, after this hook is in place.
+// Node cannot load the layouts' stylesheets, so they are empty here. Set before those modules are imported.
 (Module as unknown as { _extensions: Record<string, (m: { exports: unknown }) => void> })
   ._extensions['.css'] = (m) => { m.exports = {}; };
 
@@ -132,8 +125,7 @@ for (const count of [41, 340]) {
     const controls = attr(toggle.tag, 'aria-controls');
     assert.ok(controls, 'the button names what it opens (aria-controls)');
     assert.deepEqual(codeLines(innerOf(code, controls)), source.slice(20), 'aria-controls names the element with the lines after the 20th');
-    // `hidden` is display: none !important in the site's stylesheet, so in the server's markup it
-    // would keep the lines from a reader without JavaScript for good
+    // The site's stylesheet makes `hidden` final, so in the server's markup it would hide the lines for good.
     const attributes = code.replace(/\shidden="until-found"/g, '').replace(/="[^"]*"/g, '=""');
     assert.doesNotMatch(attributes, /<[^>]*\shidden[\s=>]/, 'the server markup has no bare hidden attribute');
   });
@@ -282,8 +274,7 @@ test('a demo frame does not wrap, so a Col or a truncated Text in a demo takes t
   const html = renderToStaticMarkup(createElement(LivePreview, { id: '0', slug: 'no-such-page' }));
   const frame = html.match(/<div\b[^>]*class="(vane-stack\b[^"]*)"/)?.[1].split(/\s+/);
   assert.ok(frame, 'the demo frame is a Stack');
-  // A wrapping column sizes its line to the widest child: `<Text wFull truncate>` never cut and
-  // the first Skeleton demo ran 292px past the frame at 1024px
+  // A wrapping column is as wide as its widest child, so `truncate` never cut and a demo ran past the frame.
   assert.ok(frame.includes('flex-nowrap'), `demo frame classes: ${frame.join(' ')}`);
   assert.ok(!frame.includes('flex-wrap'), 'the demo frame must not wrap');
 });
@@ -346,8 +337,7 @@ test('the "On this page" scroller leaves room for its links\' focus ring', () =>
   }));
   const scroller = html.match(/<div\b[^>]*class="([^"]*\boverflow-y-auto\b[^"]*)"/)?.[1].split(/\s+/);
   assert.ok(scroller, 'the TOC scroller is rendered');
-  // The links are as wide as the scroller, which clips at its padding edge: the 2px ring at a 2px
-  // offset needs at least 4px of padding on every side, and as much scroll padding at top and bottom
+  // The links fill the scroller, which clips their 2px ring at a 2px offset without 4px of padding.
   const spacing = (prefixes: string[]) => Math.max(0, ...scroller
     .map((c) => c.match(/^(-?)([a-z-]+)-(\d+(?:\.\d+)?)$/))
     .filter((m): m is RegExpMatchArray => !!m && !m[1] && prefixes.includes(m[2]))
@@ -374,9 +364,7 @@ test('the install box is as tall as the Get started button next to it, at every 
   const html = renderAt(createElement(Hero), '/');
   const button = openingTagBefore(html, 'Get started', 'a');
   const copy = openingTagBefore(html, 'aria-label="Copy install command"', 'button');
-  // The box was a padded, bordered Stack around an xs copy button: 42px tall next to the
-  // 37px md Button (34px on a phone, where the Stack's padding shrinks). Now nothing but its
-  // copy button sets its height, and that button takes the size of the Button.
+  // The copy button alone sets the box's height, so it takes the size of the Button next to it.
   assert.equal(attr(copy, 'data-size'), attr(button, 'data-size'));
   const box = openingTagBefore(html, 'aria-label="Copy install command"', 'div');
   const classes = (attr(box, 'class') ?? '').split(/\s+/);

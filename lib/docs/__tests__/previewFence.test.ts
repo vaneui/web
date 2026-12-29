@@ -1,14 +1,4 @@
-// A `tsx preview` fence (or `jsx preview`, with an optional id="..." like `demo`) is a live example
-// shown without its code: the pictures on the Foundations pages (a palette, a scale, a do and a
-// don't side by side), built from real VaneUI components. The page shows the rendered components
-// in the specimen box a demo uses, with no code block under it; the page's Markdown (the .md
-// route and llms-full.txt) keeps the fence as written, so machines and LLM readers still get the
-// code. Run with (the registry stubbed below must exist, so build the examples first):
-//   npm run build:examples && npx tsx --test lib/docs/__tests__/previewFence.test.ts
-//
-// The examples build (wrappers, blockquotes, wrapper keys) is checked in
-// scripts/__tests__/build-examples.test.mjs, and the pairing of every fence Markdoc renders in
-// lib/docs/__tests__/fenceParity.test.ts.
+// Needs `npm run build:examples` first, because the registry stubbed below must exist.
 
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -27,9 +17,7 @@ import { splitMarkdown } from '../../search/buildIndex';
 import { extractFences as extractBuildFences } from '../../../scripts/lib/extract-fences.mjs';
 import type { DocPageMeta, DocSectionMeta } from '../../../app/docs/docsMetadata';
 
-// The page's live examples come from the registry the examples build writes. Here one page,
-// SLUG, has a module that renders a Badge naming the wrapper key it was asked for, so the HTML
-// shows which fence went live under which key. Set before DocsMarkdown loads LivePreview.
+// A stand-in for the registry, set before DocsMarkdown loads LivePreview. Its Badge names the wrapper key.
 const SLUG = 'preview-fixture';
 const renderedText = (key: string) => `Rendered ${key}`;
 function FixturePageDemos({ id, fallback = null }: { id: string; fallback?: ReactNode }) {
@@ -190,9 +178,7 @@ test('a page shows a preview fence\'s rendered components and none of its source
 });
 
 test('a setup fence is not drawn on the page: its data reaches the demos, not the reader', () => {
-  // A `setup` fence holds the data and helpers the page's demos share (a chart's rows). It is no
-  // example, so the page shows neither a code block nor its text, in a list item or not, before or
-  // after the demos; the demos, a hide fence and a plain code sample keep showing what they did
+  // A `setup` fence is no example: the page shows neither its code nor its text, and the other fences stay as they were.
   const html = renderPage([
     'Intro paragraph.',
     '',
@@ -239,8 +225,7 @@ test('real pages: no page shows the source of its setup fence', async () => {
       if (!setup) continue;
       pages += 1;
       const html = renderToStaticMarkup(createElement(DocsMarkdown, { md: body, slug: page.slug }));
-      // Each line of the setup that carries a name or a value: none of them is page text
-      // (compared without spaces: the highlighter splits a line into tokens)
+      // Each line of the setup that carries a name or a value, without spaces, as the highlighter splits it into tokens
       const shown = textOf(html).replace(/\s+/g, '');
       const lines = setup.split('\n').map((line) => line.trim()).filter((line) => line.length > 12);
       const leaked = lines.filter((line) => shown.includes(line.replace(/\s+/g, '')));
@@ -254,12 +239,10 @@ test('real pages: no page shows the source of its setup fence', async () => {
 test('a preview box adds no tab stop and hides nothing from screen readers', () => {
   const html = renderPage([...fence('tsx preview id="swatch"', ['<Badge success>Swatch source text</Badge>']), ''].join('\n'));
 
-  // A demo box's tab stops are its code block's (the Copy button and the scrolling code); a
-  // preview box has neither, and the Badge inside it takes no focus
+  // A demo's tab stops belong to its code block, which a preview does not have.
   assert.doesNotMatch(html, TAB_STOP, 'the preview box puts a tab stop on the page');
 
-  // The components' own text reaches screen readers: no element around it hides it, or gives it a
-  // role that stands for its content (an image) or drops it (presentation)
+  // No element around the text hides it or gives it a role that stands for its content.
   const around = ancestorsOf(html, renderedText(`${SLUG}-swatch`));
   assert.ok(around.length > 0);
   for (const tag of around) {
@@ -271,8 +254,7 @@ test('a preview box adds no tab stop and hides nothing from screen readers', () 
   }
 });
 
-// The page's Markdown: the .md route and llms-full.txt print it with renderPageMarkdown, and the
-// search index reads it with splitMarkdown. A preview fence is kept for them as it is written.
+// The .md route, llms-full.txt and the search index keep a preview fence as it is written.
 const root = realpathSync(mkdtempSync(path.join(tmpdir(), 'docs-preview-')));
 const dataDir = docsDataDir(root);
 after(() => rmSync(root, { recursive: true, force: true }));

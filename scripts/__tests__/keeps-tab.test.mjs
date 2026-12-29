@@ -2,16 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { keepsTab } from '../interaction-audit.mjs';
 
-// keepsTab(control, presses): `presses` counts the Tab presses in a row that left focus on the
-// control it was already on. A control Tab stops at N times holds focus for N - 1 presses after Tab
-// first reaches it.
+// `presses` counts the Tab presses in a row that left focus where it was: one less than the control's stops.
 const held = (stops) => stops - 1;
 const input = (type) => ({ tag: 'INPUT', type });
 
-// The most Tab stops each native input with segments takes in Chromium 158, measured forward and
-// backward, empty and filled, in en-US, de-DE, ja-JP and ar-EG: one per segment and one for the
-// picker button. `time` and `datetime-local` gain a seconds segment with step="1" and a
-// milliseconds segment with step="0.001"; a read-only input has no picker button, so one stop less.
+// In Chromium 158, in four locales: one stop per segment and one for the picker, which a read-only input lacks.
 const MEASURED = {
   date: 4, // month, day, year, picker
   time: 6, // hour, minute, second, millisecond, AM/PM, picker

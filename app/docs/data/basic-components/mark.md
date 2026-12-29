@@ -9,14 +9,10 @@ Mark picks out a search match or a changed value in running text. It renders the
 
 ## Basic usage
 
-Mark defaults to the `warning` (amber) appearance, like a highlighter pen.
+Wrap the words to highlight in `Mark`, inside the sentence they belong to. Mark defaults to the `warning` (amber) appearance, like a highlighter pen.
 
 ```tsx demo
-<Row flexWrap>
-  <Mark>Highlighted text</Mark>
-  <Mark>Important</Mark>
-  <Mark>Key term</Mark>
-</Row>
+<Text>The deadline is now <Mark>15 January</Mark>, moved from 8 January.</Text>
 ```
 
 ## Mark, Code or Badge: choosing the right one

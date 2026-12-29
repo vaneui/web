@@ -9,10 +9,13 @@ Label gives a form control its visible name and renders a native `<label>` eleme
 
 ## Basic usage
 
-A `Label` defaults to `sm` size and `inheritAppearance` appearance, so it picks up text color from its surroundings.
+Put the control inside the `Label`: the text names it, and a click on the text focuses it. No `htmlFor` or `id` is needed. A `Label` defaults to `sm` size and `inheritAppearance` appearance, so it picks up text color from its surroundings.
 
 ```tsx demo
-<Label>Email address</Label>
+<Label>
+  Email address
+  <Input type="email" autoComplete="email" />
+</Label>
 ```
 
 ## Label, Field or Text: naming a control
@@ -92,19 +95,6 @@ Label never paints a surface. `outline`, the default, uses the appearance's own 
 ```
 
 The dimming applies once: a disabled control inside a dimmed Label is not faded a second time.
-
-## With Input
-
-A `Label` around an `Input` names it, and a click on the text focuses it, with no `htmlFor` or `id`.
-
-```tsx demo
-<Col noGap>
-  <Label>
-    Email
-    <Input placeholder="you@example.com" />
-  </Label>
-</Col>
-```
 
 ## With Checkbox
 

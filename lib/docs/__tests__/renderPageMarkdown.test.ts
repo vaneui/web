@@ -1,7 +1,3 @@
-// Unit tests for the docs page Markdown renderer behind /docs/<category>/<slug>.md
-// and llms-full.txt, using Node's built-in test runner. Run with:
-//   npx tsx --test lib/docs/__tests__/renderPageMarkdown.test.ts
-
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
@@ -232,15 +228,7 @@ test('real pages: Menu prints the popup props as its own and the MenuItem props 
   assert.doesNotMatch(item, /\| `placeTop` \|/);
 });
 
-/**
- * The props a rendered page lists, and the old prop names among what it writes there. A props section is
- * one headed `## Props` or `## <Name> props`: the generated ones at the end of the page, and a page's own
- * (`## Other props`, `## Advanced props`), each up to the next `##` heading. In it a prop is the first cell
- * of a table row (`| \`laptopStack\` |`), a name of a generated list item (`- Breakpoint: \`laptopStack\``),
- * and what the docs finder of oldPropNames.ts takes for a prop: one on a component in a code sample or in
- * inline code (`<Field radiogroup>`), or a camelCase old name anywhere. A word that only looks like an old
- * prop is no prop: the ARIA role in `role="radiogroup"`, the theme node in "one flat `popup` node".
- */
+/** The props of a page's `## Props` sections, and the old prop names it writes there, as oldPropNames.ts finds them. */
 function propsOfPage(md: string): { listed: string[]; old: string[] } {
   // Each props section's lines, and whether a line is in a code sample
   const sections: { text: string; code: boolean }[][] = [];

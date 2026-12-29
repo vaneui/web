@@ -41,11 +41,7 @@ const HEADING = /^\s{0,3}(#{1,6})\s+(.*?)(?:\s+#+)?\s*$/;
 const TABLE_RULE = /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
 const THEMATIC_BREAK = /^\s{0,3}([-*_])(\s*\1){2,}\s*$/;
 
-/**
- * Split page markdown (frontmatter already removed) into the intro before the first heading and
- * one section per heading. Code fences are skipped. Heading ids come from the same slugger the
- * rendered page uses (DocsMarkdown's addHeadingIds), so `#id` links land on the heading.
- */
+/** Skips code fences. Ids come from the slugger the page uses, so `#id` links land on the heading. */
 export function splitMarkdown(md: string): { intro: string; sections: MarkdownSection[] } {
   const slug = createHeadingSlugger();
   const headings: Omit<MarkdownSection, 'text'>[] = [];
@@ -114,12 +110,7 @@ function readPages(root: string): PageSource[] {
   }));
 }
 
-/**
- * The text of the blocks of the visual token reference in each part of a page (0 is the intro, then
- * one per heading, as splitMarkdown counts them), read as the tables the `.md` route prints for each
- * block (expandReferenceFences), so its token names and values are found under the heading it sits in.
- * splitMarkdown skips the fences themselves, as it skips any code fence.
- */
+/** Index 0 is the intro, then one per heading, as splitMarkdown counts them. It skips the fences itself. */
 function referenceTexts(body: string): string[] {
   const parts: string[] = [];
   for (const fence of findReferenceFences(body)) {
@@ -131,10 +122,7 @@ function referenceTexts(body: string): string[] {
   return parts;
 }
 
-/**
- * Props that only some components take (`loading`, `tabletStack`, `textInput`). Size, appearance and
- * variant props are on nearly every component, so listing them would match every props table.
- */
+/** Size, appearance and variant are on nearly every component, so listing them would match every table. */
 function distinctiveProps(pages: PageSource[]): Set<string> {
   const nodes = [...new Set(pages.flatMap((p) => p.tables.map((t) => t.node)))];
   const counts = new Map<string, number>();
@@ -153,10 +141,7 @@ function propsEntry(base: Omit<SearchEntry, 'path' | 'text'>, table: PropsTable,
   return { ...base, url: `${base.url}#${toHtmlId(title)}`, path: [title], text: props.join(' ') };
 }
 
-/**
- * A page's own entry and one per heading, each heading linked by the id its page gives it; `references`
- * holds the reference block text of each part (referenceTexts)
- */
+/** One entry for the page and one per heading. `references` holds the block text of each part. */
 function markdownEntries(base: Omit<SearchEntry, 'path' | 'text'>, description: string, body: string, references: string[] = []): SearchEntry[] {
   const { intro, sections } = splitMarkdown(body);
   const trails = headingTrails(sections);
@@ -191,7 +176,6 @@ function pageEntries({ sectionIndex, page, body, tables }: PageSource, distinct:
   return entries;
 }
 
-/** Every docs page, its headings and its props tables, in sidebar order */
 /** The free tools and the UI blocks, one entry per page, in a section after the docs categories */
 function toolAndBlockEntries(section: number): SearchEntry[] {
   return [
@@ -200,6 +184,7 @@ function toolAndBlockEntries(section: number): SearchEntry[] {
   ];
 }
 
+/** Every docs page, its headings and its props tables, in sidebar order */
 export function buildSearchIndex(root: string): SearchIndex {
   const pages = readPages(root);
   const distinct = distinctiveProps(pages);

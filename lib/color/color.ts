@@ -1,5 +1,4 @@
-// Color math for the free tools: CSS color parsing, sRGB <-> OKLab/OKLCH, gamut mapping and WCAG contrast.
-// Pure functions with no DOM access, so they run in tests, on the server and in the browser alike.
+// No DOM access, so it runs in tests, on the server and in the browser.
 
 /** sRGB channels, gamma-encoded, 0 to 1 */
 export interface Rgb { r: number; g: number; b: number }
@@ -178,11 +177,7 @@ function parseHex(s: string): { rgb: Rgb; alpha: number } | null {
   };
 }
 
-/**
- * The three arguments of a CSS color function and its alpha token, from the modern syntax
- * (`rgb(0 0 0 / 50%)`, commas or spaces) or, with `legacyAlpha`, the comma syntax with a fourth
- * argument (`rgba(0, 0, 0, 0.5)`)
- */
+/** Modern syntax (`rgb(0 0 0 / 50%)`) or, with `legacyAlpha`, a fourth argument (`rgba(0, 0, 0, 0.5)`). */
 function fnArgs(s: string, names: string[], legacyAlpha = false): { parts: string[]; alpha: string | null } | null {
   const m = /^([a-z]+)\(\s*(.*?)\s*\)$/i.exec(s);
   if (!m || !names.includes(m[1].toLowerCase())) return null;
@@ -235,11 +230,7 @@ const NAMED: Record<string, string> = { white: '#ffffff', black: '#000000' };
 /** A parsed color: the color itself and its alpha, 0 (transparent) to 1 (opaque) */
 export type ParsedColor = { oklch: Oklch; alpha: number; source: 'hex' | 'rgb' | 'hsl' | 'oklch' };
 
-/**
- * Parses hex (3, 4, 6 or 8 digits), `rgb()`/`rgba()`, `hsl()`/`hsla()` and `oklch()`, in the
- * modern syntax or the legacy comma syntax, with or without an alpha, plus `white` and `black`.
- * Returns null for anything else. OKLCH input keeps its own values, even outside sRGB.
- */
+/** Null for anything it does not know. OKLCH input keeps its own values, even outside sRGB. */
 export function parseColor(input: string): ParsedColor | null {
   const s = input.trim().toLowerCase();
   if (!s) return null;
@@ -298,11 +289,7 @@ export function relativeLuminance({ r, g, b }: Rgb): number {
 /** An alpha in 255ths, as 8-digit hex stores it */
 export const toAlpha8 = (alpha: number) => Math.round(clamp01(alpha) * 255) / 255;
 
-/**
- * Text and its background as an 8-bit screen shows them: a translucent background blended over
- * `page` first, then translucent text over that background. WCAG contrast applies to these. The
- * alphas count in 255ths too, so a color and its 8-digit hex give the same result.
- */
+/** The background is blended over `page` first, then the text over it. Alphas in 255ths, as an 8-digit hex has them. */
 export function shownPair(fg: Oklch, fgAlpha: number, bg: Oklch, bgAlpha: number, page: Rgb): { fg: Rgb; bg: Rgb } {
   const back = toRgb8(composite(oklchToRgb(bg), toAlpha8(bgAlpha), page));
   return { fg: toRgb8(composite(oklchToRgb(fg), toAlpha8(fgAlpha), back)), bg: back };
@@ -332,12 +319,7 @@ export const WCAG = {
   largeAAA: 4.5,
 } as const;
 
-/**
- * The closest color to `fg` (same hue and chroma, lightness moved) that reaches `target` against
- * `bg` however it is written: as its hex (the 8-bit color a screen shows), as `toOklchString` writes
- * it, and as the value itself. Pass `bg` as the screen shows it too (`toRgb8`). Returns `fg` when it
- * already passes, and null when no lightness in either direction gets there.
- */
+/** Moves lightness only, until every way the color is written passes. Null when no lightness does. */
 export function fixContrast(fg: Oklch, bg: Rgb, target: number): Oklch | null {
   const reaches = (rgb: Rgb) => contrastRatio(rgb, bg) >= target && contrastRatio(toRgb8(rgb), bg) >= target;
   const passes = (c: Oklch) => {

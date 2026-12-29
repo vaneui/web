@@ -1,5 +1,4 @@
-// What a drawing marks, and how it is read from the rendered component. Every number a drawing shows
-// comes from readMarks; nothing here or in the data file (pages.tsx) holds a size.
+// Every number a drawing shows comes from readMarks; no size is typed here or in pages.tsx.
 import { plainRadius, type Box, type Corner } from '../../lib/blueprint/geometry';
 
 export type Side = 'top' | 'right' | 'bottom' | 'left';
@@ -14,11 +13,7 @@ export type Size =
   | 'font-size' | 'line-height'
   | `padding-${Side}` | `margin-${Side}` | `border-${Side}-width`;
 
-/**
- * What a component with no size of its own does, which its label shows as a word and no number: an Overlay
- * is as large as what it covers. `covers` says `of` covers `to` inside its border, `centers` that `of` holds
- * `to` in its middle
- */
+/** No size of its own: `covers` says `of` covers `to` inside its border, `centers` that `of` holds `to` in its middle. */
 export type Doing = 'covers' | 'centers';
 
 export type Measure = Size | Doing;
@@ -70,7 +65,7 @@ export const isDoing = (mark: Mark): mark is DoingMark => mark.measure === 'cove
 export const sideOf = (mark: Mark): Side => mark.side ?? 'right';
 
 interface Read {
-  /** What the size spans: the whole part, the strip of a padding or a gap, a line of text; what covers, the room of what centers */
+  /** What the size spans: the whole part, a padding or gap strip, a line of text; what covers, the room of what centers */
   region: Box;
   /** The outline of the measured part, which cuts the strip of a padding at its corners */
   part: Box;
@@ -131,7 +126,7 @@ export function cornerOf(el: Element): Corner {
 }
 
 let canvas: CanvasRenderingContext2D | null = null;
-/** The measures of a text in a CSS `font`, with the letters of the page or those of a component (`.bp-subject` in blueprint.css) */
+/** With the letters of the page or those of a component (`.bp-subject` in blueprint.css). */
 function measureText(text: string, font: string, letters: 'auto' | 'geometricPrecision'): TextMetrics {
   canvas ??= document.createElement('canvas').getContext('2d')!;
   canvas.font = font;
@@ -140,7 +135,7 @@ function measureText(text: string, font: string, letters: 'auto' | 'geometricPre
 }
 /** How wide a text of the page is, such as a label */
 export const textWidth = (text: string, font: string) => measureText(text, font, 'auto').width;
-/** The measures of a text of the component, in the style of its part. Its `font` is empty in forced colors, the longhands are not */
+/** Built from the longhands, because `font` is empty in forced colors. */
 const measureIn = ({ fontStyle, fontWeight, fontSize, fontFamily }: CSSStyleDeclaration, text: string) =>
   measureText(text, `${fontStyle} ${fontWeight} ${fontSize} ${fontFamily}`, 'geometricPrecision');
 
@@ -211,10 +206,7 @@ function nameOf(el: Element): string {
   return name ? `the ${name}` : `the ${el.localName}`;
 }
 
-/**
- * What a part does, if it does: it covers what it names when its edges lie on the inside of that one's border,
- * and centers what it holds when the middle of that lies in the middle of its room, inside its border and padding
- */
+/** Covers when its edges lie inside the named part's border; centers when what it holds sits in the middle of its room */
 function readDoing(mark: DoingMark, el: Element, to: Element, toBox: (rect: DOMRect) => Box): DoingReading[] {
   const part = toBox(el.getBoundingClientRect());
   const target = toBox(to.getBoundingClientRect());
@@ -238,7 +230,7 @@ function readDoing(mark: DoingMark, el: Element, to: Element, toBox: (rect: DOMR
   return reading(room, Math.max(Math.abs(x - atX), Math.abs(y - atY)));
 }
 
-/** Measures the marks on the rendered component; a mark whose part is not there, or is 0, is left out, and so is what a part does not do */
+/** Measures the marks on the rendered component, leaving out a part that is missing or 0 and what a part does not do */
 export function readMarks(subject: Element, marks: SizeMark[]): SizeReading[];
 export function readMarks(subject: Element, marks: Mark[]): Reading[];
 export function readMarks(subject: Element, marks: Mark[]): Reading[] {

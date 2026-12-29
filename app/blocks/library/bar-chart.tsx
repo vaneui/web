@@ -15,8 +15,7 @@ const money = (v: number) => `$${(v / 1000).toFixed(1)}k`;
 export function BarChartCard(props: CardProps) {
   return (
     <Card tabularNums {...props}>
-      {/* The figure sits at the end beside the title. Below the width where it runs out of room it goes
-          under the title, lined up with its start edge (a container query: the row's own width) */}
+      {/* The figure goes under the title where the row (a container query) runs out of room. */}
       <Row justifyBetween itemsStart flexWrap className="@container">
         <Col xs noGap>
           <Text sm secondary>New MRR, 2026</Text>
