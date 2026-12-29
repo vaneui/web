@@ -9,7 +9,7 @@ const visits = [
 ];
 ```
 
-```tsx preview
+```tsx demo
 <Card>
   <Title as="div">Orders by channel</Title>
   <BarChart data={visits} x="month" aria-label="Orders by channel" />
@@ -21,10 +21,10 @@ const visits = [
 The chart palette is eight CSS variables, `--chart-1` to `--chart-8`, declared on every chart with a light and a dark value each. Their order was checked for color-blind separation in both modes, so neighbors in a chart stay apart. The status colors `success`, `danger`, `warning` and `info` have chart values of their own.
 
 ```reference
-color-chart
+chart-palette
 ```
 
-A chart reads these colors by itself. A series can name another one with `color`: an appearance such as `"danger"`, a slot from 1 to 8 or any CSS color.
+A chart takes these colors by itself. To change one series, give it a `color`: an appearance name like `"danger"`, a slot from 1 to 8 or any CSS color, as in `{ key: "store", color: 3 }`.
 
 ## One series takes one color
 
@@ -269,6 +269,10 @@ The first slot follows the [`--seed-accent` seed color](/docs/customization/css-
 
 For a legend chip or a status dot outside a chart, `@vaneui/ui` has copies of the palette, `--color-chart-1` to `--color-chart-8`.
 
+```reference
+color-chart
+```
+
 ```tsx
 <Row
   rounded
@@ -282,4 +286,8 @@ For a legend chip or a status dot outside a chart, `@vaneui/ui` has copies of th
 />
 ```
 
-A chart reads its own tokens, so setting a `--color-chart-*` token recolors no chart. See the [chart tokens in Design Tokens](/docs/foundations/design-tokens#role-tokens-for-your-own-elements) and the full list in [All Tokens](/docs/foundations/all-tokens). For charts in complete cards, browse the [chart blocks](/blocks?category=charts).
+A chart reads its own `--chart-*` tokens, so setting a `--color-chart-*` token recolors no chart.
+
+## Chart color tokens and code
+
+The [role tokens section of Design Tokens](/docs/foundations/design-tokens#role-tokens-for-your-own-elements) covers the copies for your own elements, and [All Tokens](/docs/foundations/all-tokens) lists every value by name. To set your brand color, see [seed colors](/docs/customization/css-variables#seed-colors). For charts in complete cards, browse the [chart blocks](/blocks?category=charts).

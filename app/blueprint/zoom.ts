@@ -1,6 +1,6 @@
 // Where the camera looks at each stop, and what is drawn there. All sizes are read from the rendered card.
 import { boxOutline, isSquircle, plainRadius, squareFor, type Box, type Camera, type Corner } from '../../lib/blueprint/geometry';
-import { boxesIn, cornerOf, firstLine, inkTop, readMarks, type Mark, type Reading } from './marks';
+import { boxesIn, cornerOf, firstLine, inkTop, readMarks, type Reading, type SizeMark } from './marks';
 import { dimension, extensions, familyOf, labelSize, line, onPaper, penOf, roundCorner, zone, type Label, type Place, type Shape, type Sheet, type Squares } from './sheet';
 
 export const STOPS = ['Whole card', 'Corner', 'Padding', 'Text', 'Button'] as const;
@@ -41,7 +41,7 @@ export function viewOf({ x, y, scale }: Camera, { width, height, map: { card } }
 }
 
 const [SEND, EDIT] = ['.vane-button', '.vane-button + .vane-button'];
-const MARKS: Mark[][] = [
+const MARKS: SizeMark[][] = [
   [
     { word: 'Title', measure: 'font-size', of: '.vane-title', side: 'right' },
     { word: 'Gap', measure: 'gap', of: '.vane-text', to: '.vane-row', side: 'left' },

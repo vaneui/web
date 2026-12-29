@@ -2,7 +2,7 @@
 componentKey: popup
 importPath: 'import { Popup } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/popup/Popup.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Popup holds content that floats beside the element that opened it, and Menu and Tooltip are built on it. It renders a `<div>` with `role="dialog"` unless `role` says otherwise. For a short hover hint, use a [Tooltip](/docs/overlay-components/tooltip); for a dialog that blocks the page, use a [Modal](/docs/overlay-components/modal). Its surface defaults are `md`, `flex column`, `padding`, `gap`, `squircle`, `border`, `shadow`, `primary`, `outline`, `wFit` and `placeBottom`.
@@ -132,7 +132,7 @@ When the requested placement would overflow the viewport, a popup aligned to an 
 
 ## Popups taller than the room
 
-A popup taller than the room on both sides of its anchor takes the roomier side and scrolls inside itself, placed by the browser. A popup that fits on its own side or the other one goes there as before. Every popup gets this, not only a [Menu](/docs/overlay-components/menu), so a long popup no longer runs off the screen. Popups centred beside their anchor (`placeLeft`, `placeRight`) are excepted. This needs `@vaneui/ui` 1.8.6 or later; before it, Popup measured the room beside a menu's trigger on every scroll and resize and wrote it to `--popup-scroll-max-height`, a variable that no longer exists.
+A popup taller than the room on both sides of its anchor takes the roomier side and scrolls inside itself, placed by the browser. A popup that fits on its own side or the other one goes there as before. Every popup gets this, not only a [Menu](/docs/overlay-components/menu), so a long popup no longer runs off the screen. Popups centered beside their anchor (`placeLeft`, `placeRight`) are excepted. This needs `@vaneui/ui` 1.8.6 or later; before it, Popup measured the room beside a menu's trigger on every scroll and resize and wrote it to `--popup-scroll-max-height`, a variable that no longer exists.
 
 Add `scrollFade` to fade the edges of the scrolling content where more is scrolled away (`@vaneui/ui` 1.8.6 or later, in browsers with scroll-driven animations: Chrome 115, Safari 26, Firefox 159). Menu dropdowns fade by default.
 
@@ -216,7 +216,7 @@ return (
 
 ## Tooltip pattern
 
-Pair `triggerOnHover` with `arrow` for a classic tooltip. The arrow auto-rotates to match the resolved placement.
+For a hint on a control, use [Tooltip](/docs/overlay-components/tooltip). To build one from `PopupTrigger`, pair `triggerOnHover` with `arrow`. The arrow rotates to match the resolved placement.
 
 ```tsx demo
 <PopupTrigger
@@ -231,7 +231,7 @@ Pair `triggerOnHover` with `arrow` for a classic tooltip. The arrow auto-rotates
 
 ## Dropdown via Popup
 
-Popup is a low-level primitive. For action menus with keyboard navigation, focus management, and item semantics, prefer the dedicated [`Menu`](./menu) component. It wraps Popup and adds `MenuItem`/`MenuLabel` with full arrow-key navigation. Reach for raw `Popup` only when you need a non-menu surface (filter panels, custom autocompletes, info cards).
+Popup is a low-level primitive. For action menus with keyboard navigation, focus management, and item semantics, prefer the dedicated [`Menu`](/docs/overlay-components/menu) component. It wraps Popup and adds `MenuItem`/`MenuLabel` with full arrow-key navigation. Reach for raw `Popup` only when you need a non-menu surface (filter panels, custom autocompletes, info cards).
 
 ```tsx demo
 <PopupTrigger content={
@@ -290,7 +290,9 @@ return (
 );
 ```
 
-## Disabled trigger
+## States
+
+### Disabled trigger
 
 Set `disabled` on `Popup` (or `PopupTrigger`) to suppress opening regardless of `open` state. Useful for conditional UI where the trigger remains rendered but inactive.
 
@@ -315,6 +317,8 @@ Set `disabled` on `Popup` (or `PopupTrigger`) to suppress opening regardless of 
 | `noAnimation` | `false` | Disable enter/exit transitions |
 | `transitionDuration` | `200` | Animation duration in ms |
 | `disabled` | `false` | Prevent popup from opening |
+| `modal` | `false` | Trap `Tab` focus inside, move focus in on open and back on close, and set `aria-modal` |
+| `autoFocus` | `false` | Move focus into the popup when it opens (implied by `modal`; a click-mode PopupTrigger sets it) |
 | `hideWhenDetached` | `false` | Hide when anchor scrolls out of view (uses `IntersectionObserver`) |
 | `role` | `"dialog"` | ARIA role (set `"tooltip"` for tooltip patterns) |
 | `arrow` | `false` | Render arrow pointer |
@@ -395,11 +399,23 @@ Popup renders a `<div>` with `role="dialog"`, or the `role` you pass, through a 
 
 [Accessibility](/docs/foundations/accessibility) covers focus and naming across the library.
 
+## Customizing
+
+Set app-wide Popup defaults with `ThemeProvider`'s `themeDefaults`. Popup has one flat `popup` node. Menu dropdowns and tooltips have their own `menu.popup` and `tooltip` nodes.
+
+```tsx demo
+<ThemeProvider themeDefaults={{ popup: { sm: true } }}>
+  <PopupTrigger content={<Text>Every Popup in this provider is sm</Text>}>
+    <Button>Open popup</Button>
+  </PopupTrigger>
+</ThemeProvider>
+```
+
 ## Frequently asked questions
 
 ### Does focus move into a Popup when it opens?
 
-Only when you ask for it. `PopupTrigger` in click mode moves focus to the first focusable element inside, but a Popup used on its own leaves focus on its trigger unless you set `autoFocus`. From `@vaneui/ui` 1.14.0 an open Popup's content comes right after its trigger in the Tab order, although it renders at the end of `<body>`: `Tab` from the trigger goes into it, and `Tab` from its last control goes on to the control after the trigger. `modal` also traps `Tab` inside the Popup, returns focus on close and sets `aria-modal`.
+It depends on how you open it. `PopupTrigger` in click mode moves focus to the first focusable element inside, but a Popup used on its own leaves focus on its trigger unless you set `autoFocus` or `modal`. From `@vaneui/ui` 1.14.0 an open Popup's content comes right after its trigger in the Tab order, although it renders at the end of `<body>`: `Tab` from the trigger goes into it, and `Tab` from its last control goes on to the control after the trigger. `modal` also traps `Tab` inside the Popup, returns focus on close and sets `aria-modal`.
 
 ### Why don't the styles of the surrounding element reach my Popup?
 

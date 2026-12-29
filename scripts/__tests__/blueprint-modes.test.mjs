@@ -43,7 +43,8 @@ function draw(broken) {
     const label = (word, value, measure, of, left) => `<span data-blueprint-label="${word}" data-value="${value}" data-measure="${measure}" data-of="${of}" style="left: ${left}px; top: 8px">${word} <b>${value}</b></span>`;
     labels.innerHTML = label('Padding', padding, 'padding-left', '.vane-card', 8) + label('Text', size, 'font-size', '.vane-text', broken.includes('measured') || broken.includes('shorthand') ? 8 + written() : 8 + 7 * rem);
     labels.style.fontSize = broken.includes('labels') ? '14px' : `${0.875 * rem}px`;
-    const times = scale === 1 ? '' : `${scale}×`;
+    // The enlargement shown with its words, as a reader needs it ("drawn at 1.5×", not a bare "1.5×")
+    const times = scale === 1 ? '' : `drawn at ${scale}×`;
     caption.innerHTML = `<span aria-hidden="true">Card md</span> <span aria-hidden="true" class="times">${times}</span><span class="sr-only">Card md, drawn at ${times ? `${scale} times its size` : 'its real size'}. Padding ${padding}px, Text ${size}px.</span>`;
     figure.toggleAttribute('data-drawn', true);
   };
@@ -177,7 +178,7 @@ test('on paper a drawing is the component alone, at its own size in the middle, 
   const [right, lines, enlargement, place, pages] = await Promise.all(['', 'lines', 'enlargement', 'place', 'pages'].map(printed));
   assert.deepEqual(right, []);
   assert.deepEqual(lines, ['blueprint card: in print the lines still show', 'blueprint card: in print the labels still show']);
-  assert.deepEqual(enlargement, ['blueprint card: in print its caption still gives the enlargement: "Card md 1.5×"']);
+  assert.deepEqual(enlargement, ['blueprint card: in print its caption still gives the enlargement: "Card md drawn at 1.5×"']);
   assert.deepEqual(place, ['blueprint card: in print the component is 1.5 times its size']);
   assert.deepEqual(pages, ['blueprint card: in print it can break across two pages (break-inside)']);
 });

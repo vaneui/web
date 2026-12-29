@@ -44,7 +44,7 @@ Motion earns its place when it answers a question: where did this come from, wha
 
 On a navigation list, `glide` slides one highlight from link to link, so the eye can follow it.
 
-```tsx preview
+```tsx demo
 <Card>
   <Col as="nav" aria-label="Settings" noGap glide>
     <NavLink href="#move-only-to-explain-a-change" active>Profile</NavLink>
@@ -54,7 +54,7 @@ On a navigation list, `glide` slides one highlight from link to link, so the eye
 </Card>
 ```
 
-A spinner answers the last of those questions, so it belongs only where work is running.
+A spinner answers whether the app is still working, so it belongs only where work is running.
 
 ```tsx preview
 <Grid2>
@@ -157,7 +157,7 @@ The same goes for results. A saved form needs a message such as "Changes saved",
 
 ## Give your own animation the same timing
 
-A toast or a custom panel feels like part of the product when it moves like the components around it. Start from the library's duration and easing tokens instead of picking new numbers. Animate fading and moving rather than width or height, which can stutter on a phone. Avoid loops, except as a loading cue that stops under reduced motion.
+A toast or a custom panel feels like part of the product when it moves like the components around it. Start from the library's duration and easing tokens instead of picking new numbers: `--transition-duration` and `--transition-timing`, which the components use, and `--transition-duration-fast`, `--transition-duration-slow`, `--transition-timing-enter` and `--transition-timing-exit` for your own. Animate fading and moving rather than width or height, which can stutter on a phone. Avoid loops, except as a loading cue that stops under reduced motion.
 
 ## Effects that follow the scroll
 

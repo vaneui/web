@@ -3,7 +3,7 @@
 // The paper, the lines and labels over the component, and the caption, shared by the three drawings.
 import React, { useId } from 'react';
 import { Row, Text, ThemeProvider } from '@vaneui/ui';
-import type { Reading } from './marks';
+import { isDoingReading, type Reading } from './marks';
 import { Labels, Lines, type Place, type Sheet, type Squares } from './sheet';
 
 /** The transform that puts the component at its place on the paper */
@@ -12,8 +12,12 @@ export const placed = ({ x, y, scale }: Place) => `translate(${x}px, ${y}px) sca
 /** The style that lays the squares of the paper */
 export const squared = ({ x, y, side }: Squares) => ({ backgroundPosition: `${x}px ${y}px`, backgroundSize: `${side}px ${side}px` });
 
-/** Measured sizes as words for the caption, each once: `Height 32px, Padding 12px` */
-export const inWords = (sizes: Pick<Reading, 'mark' | 'value'>[]) => [...new Set(sizes.map(({ mark, value }) => `${mark.word} ${value}px`))].join(', ');
+/** Measured sizes as words for the caption, each once (`Height 32px`), then what the component does as a sentence. */
+export function inWords(sizes: Reading[]): string {
+  const numbers = [...new Set(sizes.flatMap(size => (isDoingReading(size) ? [] : [`${size.mark.word} ${size.value}px`])))].join(', ');
+  const does = sizes.filter(isDoingReading).map(({ mark, named }) => `${mark.measure} ${named}`);
+  return [numbers, does.length ? `It ${does.join(' and ')}` : ''].filter(Boolean).join('. ');
+}
 
 export function Figure({ ref, name, className = '', width, text, at, squares, sheet, component, children }: {
   ref: React.Ref<HTMLElement>;
@@ -55,13 +59,14 @@ export function Figure({ ref, name, className = '', width, text, at, squares, sh
 }
 
 /** As the title block of a drawing. Screen readers get the sizes too. */
-export function Caption({ title, scale, sizes }: { title: string; scale?: number; sizes?: Pick<Reading, 'mark' | 'value'>[] }) {
+export function Caption({ title, scale, sizes }: { title: string; scale?: number; sizes?: Reading[] }) {
   const times = scale && Math.round(scale * 10) / 10;
   const drawn = times && (times === 1 ? ', drawn at its real size' : `, drawn at ${times} times its size`);
   return (
     <Row noGap absolute as="figcaption" className="bp-caption">
       <Text xs fontMono fontMedium as="span" aria-hidden="true">{title}</Text>
-      {times && times !== 1 && <Text xs fontMono fontMedium as="span" aria-hidden="true">{times}×</Text>}
+      {/* The enlargement with its words: a bare "2×" does not say what is twice as large */}
+      {times && times !== 1 && <Text xs fontMono fontMedium as="span" aria-hidden="true">drawn at {times}×</Text>}
       <Text srOnly as="span">{title}{drawn}{sizes && `. ${inWords(sizes)}.`}</Text>
     </Row>
   );

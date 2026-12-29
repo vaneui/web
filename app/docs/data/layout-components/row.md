@@ -2,7 +2,7 @@
 componentKey: row
 importPath: 'import { Row } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/row/Row.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Row suits content that sits side by side at its natural width: a toolbar, a set of tags, an icon beside its label. When the children should share equal column widths instead, a [Grid](/docs/layout-components/grid) component such as Grid3 sizes them. For a vertical group, use [Col](/docs/layout-components/col), or [Stack](/docs/layout-components/stack) when the group also needs its own padding.
@@ -123,7 +123,7 @@ Control horizontal distribution with `justifyStart`, `justifyEnd`, `justifyCente
 
 ## Items (cross axis)
 
-Control vertical alignment with `itemsStart`, `itemsEnd`, `itemsCenter` (default), `itemsBaseline`, or `itemsStretch`.
+Control vertical alignment with `itemsStart`, `itemsEnd`, `itemsCenter` (default), `itemsBaseline`, or `itemsStretch`. A clamped Text (`lineClamp2` to `lineClamp5`) has no baseline, so with `itemsBaseline` it lines up by its bottom edge (from `@vaneui/ui` 1.20.0).
 
 ```tsx demo
 <Col>
@@ -258,7 +258,7 @@ A Text in a Row is as wide as its words and sets its own alignment, so `textCent
 
 ## Inside a Card
 
-Row composes naturally inside a Card to lay out header actions, button groups, or any horizontal cluster.
+A Row inside a Card lays out header actions, button groups or any horizontal group.
 
 ```tsx demo
 <Card>
@@ -318,9 +318,9 @@ A flex item does not shrink below its content's width, so a `Col` holding a long
 
 ```tsx demo
 <Row as="nav" aria-label="Sections" glide flexWrap>
-  <NavLink href="#glide" active wFit>Overview</NavLink>
-  <NavLink href="#glide" wFit>Reviews</NavLink>
-  <NavLink href="#glide" wFit>Shipping</NavLink>
+  <NavLink href="#sliding-pill-with-glide" active wFit>Overview</NavLink>
+  <NavLink href="#sliding-pill-with-glide" wFit>Reviews</NavLink>
+  <NavLink href="#sliding-pill-with-glide" wFit>Shipping</NavLink>
 </Row>
 ```
 

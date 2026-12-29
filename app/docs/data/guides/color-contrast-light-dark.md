@@ -45,7 +45,7 @@ OKLCH lightness is not WCAG luminance. The 600 steps of three ramps built with t
 
 ## Why each color scheme needs its own check
 
-A `light-dark()` token holds two colors, and in dark mode the text and the surface under it both change. A pairing that passes in one scheme says nothing about the other. As an example, blue-700 text measures 6.83:1 on white, but on VaneUI's neutral-950 dark page it measures 2.89:1. That is why `--color-text-accent` moves from blue at 47.8% lightness (from 1.15.0) in light mode to blue-400 in dark mode.
+A `light-dark()` token holds two colors, and in dark mode the text and the surface under it both change. A pairing that passes in one scheme says nothing about the other. As an example, blue-700 text measures 6.83:1 on white, but on VaneUI's neutral-950 dark page it measures 2.89:1. That is why `--color-text-accent` is blue at 47.8% lightness in light mode (from 1.15.0) and blue-400 in dark mode.
 
 VaneUI's accent pairs, checked per scheme:
 
@@ -73,8 +73,8 @@ function checkPair(text: Pair, surface: Pair, minimum = 4.5) {
 }
 
 // --color-text-accent on --color-bg-primary, as sRGB hex
-checkPair(['#c70036', '#ff637e'], ['#ffffff', '#030712']);
-// [{ scheme: 'light', ratio: 6.03, pass: true }, { scheme: 'dark', ratio: 7.03, pass: true }]
+checkPair(['#1143e2', '#51a2ff'], ['#ffffff', '#0a0a0a']);
+// [{ scheme: 'light', ratio: 7.17, pass: true }, { scheme: 'dark', ratio: 7.5, pass: true }]
 ```
 
 Pass `minimum = 3` for large text, borders that identify a control, and focus rings. In a running app, set `data-theme` on `<html>`, inspect a text element, and read the ratio in the browser dev tools color picker; then switch the attribute and read it again.
@@ -112,7 +112,7 @@ Filled buttons of each appearance in both schemes, with their default text token
 
 The formula fixes where white stops working. White text reaches 4.5:1 on a fill whose luminance is 0.183 or less, and black text on a fill of 0.175 or more, so every fill passes with one of the two. A dark gray is a different case: gray-900 text (luminance 0.009) needs a fill of 0.216 or more. A fill between 0.183 and 0.216 passes with neither white nor gray-900. Move the fill out of that band, or use a darker text color such as gray-950, which passes from 0.185.
 
-VaneUI's filled text tokens follow the same rule: each is the lightest text that keeps 4.5:1 on its fill. That gives near-white (neutral-50) on the ink primary fill and on the secondary and tertiary fills, white on the accent and danger fills, and a 100-level tint on the others, such as emerald-100 on emerald-700 (4.72:1) and amber-100 on amber-700 (4.51:1).
+VaneUI's filled text tokens keep 4.5:1 on their fills. The dark fills take light text: near-white (neutral-50) on the ink primary fill and on the secondary and tertiary fills, white on the accent and danger fills, and a 100-level tint on success and info, such as emerald-100 on emerald-700 (4.72:1). The warning fill is a light amber-300, so it takes dark amber-950 text.
 
 A light brand color reverses the choice. A yellow fill, `#facc15`, gives white text 1.53:1 and gray-900 text 11.58:1. To use it as the accent fill, set the fill steps in both schemes and switch the filled text to dark gray:
 

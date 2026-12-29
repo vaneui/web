@@ -2,7 +2,7 @@
 componentKey: col
 importPath: 'import { Col } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/col/Col.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Col stacks content inside a surface that already supplies spacing, such as a Card or a Section, and forms the columns of a [Row](/docs/layout-components/row). It is a vertical flex column with a gap between its children and no padding or border. When the column needs padding of its own, use [Stack](/docs/layout-components/stack). For cells that should all share one column width, a [Grid](/docs/layout-components/grid) component such as Grid3 lays them out without a Col around each one.
@@ -197,7 +197,7 @@ A Text sets its own alignment, so `textCenter` on the Col does not reach it. Use
 
 ## Nested in Row
 
-Col is commonly used inside Row to create multi-column layouts. Use `flex1` so each column shares the available width equally.
+Cols inside a Row make a multi-column layout. Use `flex1` so each column shares the available width equally.
 
 ```tsx demo
 <Row itemsStart flexWrap>
@@ -224,7 +224,7 @@ Col is commonly used inside Row to create multi-column layouts. Use `flex1` so e
 
 ## Inside a Card
 
-Col composes naturally inside a Card to lay out a vertical cluster: labelled fields, key/value pairs, or a list of actions.
+A Col inside a Card lays out a vertical group: labelled fields, key/value pairs, or a list of actions.
 
 ```tsx demo
 <Card>
@@ -256,11 +256,11 @@ Col is a natural container for a vertical stack of `NavLink`s in a sidebar. Give
 
 ```tsx demo
 <Col as="nav" aria-label="Workspace" noGap border padding className="w-56 max-w-full">
-  <NavLink href="#" active>Dashboard</NavLink>
-  <NavLink href="#">Projects</NavLink>
-  <NavLink href="#">Team</NavLink>
-  <NavLink href="#">Billing</NavLink>
-  <NavLink href="#">Settings</NavLink>
+  <NavLink href="#as-a-navigation-column" active>Dashboard</NavLink>
+  <NavLink href="#as-a-navigation-column">Projects</NavLink>
+  <NavLink href="#as-a-navigation-column">Team</NavLink>
+  <NavLink href="#as-a-navigation-column">Billing</NavLink>
+  <NavLink href="#as-a-navigation-column">Settings</NavLink>
 </Col>
 ```
 
@@ -316,9 +316,9 @@ A Col that holds a long name, inside a [Row](/docs/layout-components/row), does 
 
 ```tsx demo
 <Col as="nav" aria-label="Settings" noGap glide className="w-56 max-w-full">
-  <NavLink href="#glide" active>Profile</NavLink>
-  <NavLink href="#glide">Billing</NavLink>
-  <NavLink href="#glide">Notifications</NavLink>
+  <NavLink href="#sliding-pill-with-glide" active>Profile</NavLink>
+  <NavLink href="#sliding-pill-with-glide">Billing</NavLink>
+  <NavLink href="#sliding-pill-with-glide">Notifications</NavLink>
 </Col>
 ```
 

@@ -2,7 +2,7 @@
 componentKey: list
 importPath: 'import { List } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/typography/list/List.tsx
-since: 0.9.0
+since: 1.0.0
 ---
 
 Use List for sibling items that read as one group, such as a feature list, the steps in a procedure or a checklist. Rows that compare several values belong in a [Table](/docs/layout-components/table), and a dropdown of actions in a [Menu](/docs/overlay-components/menu), whose items get `role="menuitem"` and arrow-key navigation.
@@ -81,13 +81,18 @@ Lists use `inheritAppearance` appearance by default: they inherit color from the
 
 ## Variants
 
-List is `outline` and transparent by default, so an appearance colours the text and the list paints nothing behind it. List (like `ListItem`) is a typography component that still wires a background mapper, so clearing `transparent` lets `filled` paint the appearance's surface behind the whole list. Left alone, `filled` only switches the text to the "on this fill" colour, for a list sitting on a filled surface of the same appearance. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline list takes the fill's text colour, so it reads there with no extra prop.
+List is `outline` and transparent by default, so an appearance colors the text and the list paints nothing behind it. By default a `filled` list paints no surface either: it has the color an `outline` one has, which is the appearance's text color on the page and the fill's text color on a fill. With `transparent={false}`, a `filled` list paints its appearance's fill behind the whole list and keeps the fill's text color, and an outline list paints its tint and keeps its own colors, also on a fill. For a surface behind the whole list, put it in a filled `Card`. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) a transparent outline list takes the fill's text color, so it reads there with no extra prop.
 
 ```tsx demo
 <Col>
   <List info>
     <ListItem>outline info, on the page surface</ListItem>
   </List>
+  <Card danger filled>
+    <List>
+      <ListItem>a filled Card gives the list its surface</ListItem>
+    </List>
+  </Card>
   <List danger filled transparent={false}>
     <ListItem>filled danger, with the surface switched on</ListItem>
   </List>
@@ -152,7 +157,7 @@ List supports six marker types: `listDisc` (default for unordered), `listDecimal
 
 ## Marker position (inside vs outside)
 
-Use `listOutside` (the default) to hang markers outside the content box so multi-line items align under the first character. Use `listInside` to place markers inline with text. Compact, but wrapped lines flow under the marker.
+Use `listOutside` (the default) to hang markers outside the content box so multi-line items align under the first character. Use `listInside` to place markers inline with text, which is more compact, but wrapped lines flow under the marker.
 
 ```tsx demo
 <Col>
@@ -160,7 +165,7 @@ Use `listOutside` (the default) to hang markers outside the content box so multi
     <Text fontSemibold>outside (default)</Text>
     <List listOutside className="w-64 max-w-full">
       <ListItem>A short item.</ListItem>
-      <ListItem>A much longer item that wraps onto a second line so you can see the hanging marker behaviour.</ListItem>
+      <ListItem>A much longer item that wraps onto a second line so you can see the hanging marker behavior.</ListItem>
     </List>
   </div>
   <div>
@@ -354,3 +359,17 @@ What you add:
 - The full text of a truncated item somewhere a sighted reader can reach it, such as the page it links to.
 
 The [Accessibility](/docs/foundations/accessibility) page lists the checks for every screen.
+
+## Frequently asked questions
+
+### Should steps use a numbered or a bulleted list?
+
+Use `listDecimal` when the reader follows the items in order, such as installation steps, or when the text refers to them by number. It renders an `<ol>`, so screen readers get the order too. Keep the default bullets for items with no sequence, such as a list of features.
+
+### How do I replace the bullet with a checkmark?
+
+Pass an `icon` node to each ListItem that needs one. The icon takes the place of the native marker on that item only and scales with the list size. It is hidden from screen readers, so when a checkmark means "done", write that word in the item as well.
+
+### Can one item use a different size or color from the list?
+
+Yes. ListItem has no size or appearance default, so both come from the parent List. Set the prop on a single item to override it for that row only. Use this sparingly: a row in another color reads as a status, so give it words that say what the status is.

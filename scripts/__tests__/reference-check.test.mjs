@@ -98,10 +98,32 @@ function specimen(component, size, caption, wrong, text) {
   return `<div data-specimen="${component} ${size}" class="specimen"><div data-specimen-sample${squeeze} style="min-width:0">${sample}</div><p data-specimen-caption>${caption}</p></div>`;
 }
 
+/** A step of the installed library's type scale at desktop, tablet and phone: size/line height, weight, spacing */
+function scaleOf(key, size) {
+  const tiers = ['base', 'tablet', 'mobile'].map((tier) => tokens.typography[key][size][tier].$value);
+  const pairs = tiers.map(({ fontSize, lineHeight }) => [fontSize.value, +(fontSize.value * lineHeight).toFixed(1)]);
+  const { fontSize, letterSpacing, fontWeight } = tiers[0];
+  const weight = valueAt(/^\{([\w.-]+)\}$/.exec(fontWeight)?.[1] ?? '') ?? fontWeight;
+  return { pairs, weight, em: +(letterSpacing.value / fontSize.value).toFixed(3) };
+}
+
+/** The caption the site writes for a specimen, from tokens.json; `pairs` replaces the size and line height pairs */
+function captionOf(names, key, size, pairs) {
+  const scale = scaleOf(key, size);
+  const shown = (pairs ?? scale.pairs).map((pair) => pair.join('/')).join(' · ');
+  return `${names} · ${shown} · weight ${scale.weight}${scale.em ? ` · ${scale.em}em` : ''}`;
+}
+
+/** A caption whose desktop pair is not what SectionTitle lg renders */
+const wrongDesktop = () => {
+  const [[size, line], ...rest] = scaleOf('section-title', 'lg').pairs;
+  return [[size + 2, line + 4], ...rest];
+};
+
 const specimens = (wrong) => `<section data-reference="type-specimen">
-${specimen('PageTitle', 'lg', 'PageTitle lg · 48/52.8 · 40/44 · 32/35.2 · weight 600 · -0.025em', wrong, wrong.has('cut') ? LONG + ' twice over' : 'Ship it today')}
-${specimen('SectionTitle', 'lg', `SectionTitle lg, PageTitle md · ${wrong.has('caption') ? '32/40' : '30/36'} · 28/33.6 · 24/28.8 · weight 600 · -0.022em`, wrong, 'Release notes')}
-${specimen('Text', 'md', 'Text md, Title sm, SectionTitle xs · 16/24 · 16/24 · 16/24 · weight 400', wrong, LONG)}
+${specimen('PageTitle', 'lg', captionOf('PageTitle lg', 'page-title', 'lg'), wrong, wrong.has('cut') ? LONG + ' twice over' : 'Ship it today')}
+${specimen('SectionTitle', 'lg', captionOf('SectionTitle lg', 'section-title', 'lg', wrong.has('caption') ? wrongDesktop() : undefined), wrong, 'Release notes')}
+${specimen('Text', 'md', captionOf('Text md', 'text', 'md'), wrong, LONG)}
 </section>`;
 
 /** The page's script: hydration marks, copy buttons, the appearance choice in the URL */
@@ -248,7 +270,8 @@ test('the palette is a picture: a tab stop in it is reported', async (t) => {
 test('a specimen whose caption is not what it renders, or whose sample is not the component it names, is reported', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
   const caption = await check('/reference?wrong=caption');
-  reports(caption, /1280px: specimen SectionTitle lg: renders 30\/36 at 1280px, the caption says 32\/40 for desktop/);
+  const [renders, says] = [scaleOf('section-title', 'lg').pairs[0], wrongDesktop()[0]].map((pair) => pair.join('\\/'));
+  reports(caption, new RegExp(`1280px: specimen SectionTitle lg: renders ${renders} at 1280px, the caption says ${says} for desktop`));
   assert.ok(!caption.some((issue) => /^(768|375|320)px: specimen SectionTitle lg: renders/.test(issue)), `the tablet and phone pairs are right:\n${caption.join('\n')}`);
   reports(await check('/reference?wrong=fake', { widths: [1280] }), /specimen SectionTitle lg: the sample is not a SectionTitle lg/);
 });

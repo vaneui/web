@@ -30,8 +30,12 @@ async function block(name: string): Promise<string> {
 const tableRows = (text: string) => text.split('\n').filter((line) => /^\s*\|.*\|\s*$/.test(line) && !/^\s*\|[\s|:-]+\|\s*$/.test(line));
 const numbersIn = (text: string) => [...text.matchAll(/-?\d*\.?\d+/g)].map((m) => Number(m[0]));
 const prints = (text: string, n: number, slack = 0.01) => numbersIn(text).some((m) => Math.abs(m - n) <= slack);
-/** The row that names `name` as a whole word (`md` not inside `--shadow-md-x`) */
-const rowNaming = (rows: string[], name: string) => rows.find((line) => new RegExp(`(?<![\\w.-])${name.replace(/[.]/g, '\\.')}(?![\\w-])`).test(line));
+/** The row whose name cell (its first) is `name`, not one that mentions it in a description */
+const rowNamed = (rows: string[], name: string) => rows.find((line) => {
+  const first = line.trim().replace(/^\|/, '').split('|')[0].trim();
+  const spans = [...first.matchAll(/`([^`]+)`/g)].map((m) => m[1].trim());
+  return (spans.length ? spans : [first]).includes(name);
+});
 
 test('a reference fence can place each stage 2 block', () => {
   for (const name of NEW_BLOCKS) assert.ok((REFERENCE_BLOCK_NAMES as readonly string[]).includes(name), `REFERENCE_BLOCK_NAMES has ${name}`);
@@ -65,17 +69,36 @@ test('spacing-scale: every spacing step with its px, then the steps by size of e
   }
 });
 
+test('spacing-scale: the opening sentence claims no more than the scale holds (side padding follows a control\'s height)', async () => {
+  const md = await block('spacing-scale');
+  const prose = md.split('\n').filter((line) => line.trim() && !/^\s*\|/.test(line)).join(' ');
+  // A control's side padding comes from its height, so a sentence that says every padding is a step misleads
+  for (const claim of [
+    /\b(every|all|each)\b[^.]*\b(padding|paddings|gap|gaps|size|sizes)\b[^.]*\b(step|steps|multiple|multiples)\b/i,
+    /\b(padding|paddings|gap|gaps)\b[^.]*\b(always|without exception)\b[^.]*\b(step|multiple)\b/i,
+  ]) {
+    assert.doesNotMatch(prose, claim, 'the block says every padding, gap and size is a step of the base');
+  }
+  // What is true: most paddings and gaps are steps, and the side padding follows the control's height
+  assert.match(prose, /\b(most|many)\b[^.]*\b(padding|paddings|gap|gaps)\b/i, 'the block does not say which paddings and gaps are steps');
+  assert.match(
+    prose,
+    /\b(side|inline|horizontal|left and right)\b[^.]*\bpadding\b[^.]*\bheight\b|\bheight\b[^.]*\b(side|inline|horizontal|left and right)\b[^.]*\bpadding\b/i,
+    "the block does not say that a control's side padding follows its height",
+  );
+});
+
 test('radius-scale: surface and control corners at each size, the base, the corner scale and the squircle scale', async () => {
   const md = await block('radius-scale');
   const rows = tableRows(md);
   for (const size of SIZES) {
-    const line = rowNaming(rows, size);
+    const line = rowNamed(rows, size);
     assert.ok(line, `no row for ${size}`);
     assert.ok(prints(line, px(valueAt(`radius.surface.${size}`))) && prints(line, px(valueAt(`radius.control.${size}`))), `${size}: the surface and control radius are not both printed\n${line}`);
   }
   for (const path of ['radius.base', 'radius.scale', 'radius.squircleScale']) {
     const css = nodeAt(path)?.$extensions?.['com.vaneui']?.css as string;
-    const line = rows.find((l) => l.includes(css));
+    const line = rowNamed(rows, css);
     assert.ok(line, `no row names ${css}`);
     const value = valueAt(path);
     assert.ok(prints(line, typeof value === 'number' ? value : px(value)), `${css} does not print its value\n${line}`);
@@ -86,17 +109,17 @@ test('radius-scale: surface and control corners at each size, the base, the corn
 test('control-heights: each size with the height of a Button, an Input and a Select, the default marked', async () => {
   const rows = tableRows(await block('control-heights'));
   for (const size of SIZES) {
-    const line = rowNaming(rows, size);
+    const line = rowNamed(rows, size);
     assert.ok(line && prints(line, px(valueAt(`controlHeight.${size}`))), `${size}: no row with ${px(valueAt(`controlHeight.${size}`))}px`);
   }
-  assert.match(rowNaming(rows, 'sm') ?? '', /default/i, 'the default size is marked');
+  assert.match(rowNamed(rows, 'sm') ?? '', /default/i, 'the default size is marked');
 });
 
 test('shadow-scale: each shadow with its light and dark layers (offset, blur, spread, alpha)', async () => {
   const rows = tableRows(await block('shadow-scale'));
   const names = ['raised', 'overlay', 'dialog', ...SIZES.map((s) => `ui-${s}`), ...SIZES.map((s) => `layout-${s}`)];
   for (const name of names) {
-    const line = rowNaming(rows, `--shadow-${name}`);
+    const line = rowNamed(rows, `--shadow-${name}`);
     assert.ok(line, `no row names --shadow-${name}`);
     for (const scheme of ['light', 'dark']) {
       for (const layer of valueAt(`${scheme}.shadow.${name}`) as Array<Record<string, unknown>>) {
@@ -111,11 +134,11 @@ test('shadow-scale: each shadow with its light and dark layers (offset, blur, sp
 test('motion-tokens: the durations in ms and each curve\'s points', async () => {
   const rows = tableRows(await block('motion-tokens'));
   for (const name of ['duration-fast', 'duration', 'duration-slow']) {
-    const line = rowNaming(rows, `--transition-${name}`);
+    const line = rowNamed(rows, `--transition-${name}`);
     assert.ok(line && prints(line, (valueAt(`transition.${name}`) as Dim).value), `--transition-${name}: no row with its ms`);
   }
   for (const name of ['timing', 'timing-enter', 'timing-exit']) {
-    const line = rowNaming(rows, `--transition-${name}`);
+    const line = rowNamed(rows, `--transition-${name}`);
     assert.ok(line, `no row names --transition-${name}`);
     for (const p of valueAt(`transition.${name}`) as number[]) assert.ok(prints(line, p, 0.0005), `--transition-${name}: no point ${p}\n${line}`);
   }
@@ -125,7 +148,7 @@ test('z-layers and breakpoints: each token with its value, the breakpoints with 
   const z = tableRows(await block('z-layers'));
   for (const name of keys(tokens.zIndex)) {
     const css = nodeAt(`zIndex.${name}`)?.$extensions?.['com.vaneui']?.css as string;
-    const line = rowNaming(z, css);
+    const line = rowNamed(z, css);
     assert.ok(line && prints(line, valueAt(`zIndex.${name}`) as number), `${css}: no row with its value`);
   }
   const b = tableRows(await block('breakpoints'));
@@ -153,8 +176,8 @@ test('all-tokens: one table per group, every token named by its CSS name or path
     // A step of the neutral ramp is the custom property the stylesheet declares: --color-neutral-475
     const step = /^palette\.([\w-]+)\.([\w-]+)$/.exec(path);
     const name = node.$extensions?.['com.vaneui']?.css ?? (step ? `--color-${step[1]}-${step[2]}` : m ? `--${m[1] ?? m[2]}-${m[3]}` : path);
-    const line = rowNaming(rows, name);
-    assert.ok(line, `no row names ${name}`);
+    const line = rowNamed(rows, name);
+    assert.ok(line, `no row names ${name} in its name cell`);
     const value = valueAt(path);
     if (value && typeof value === 'object' && 'hex' in value) assert.ok(line.toLowerCase().includes((value as { hex: string }).hex.toLowerCase()), `${name} (${path}): no hex`);
     else if (value && typeof value === 'object' && 'unit' in value) assert.ok(prints(line, (value as Dim).unit === 'ms' ? (value as Dim).value : px(value)), `${name} (${path}): no value\n${line}`);

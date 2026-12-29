@@ -31,7 +31,7 @@ Spinner is for a short wait of unknown length in a small space: a panel that ref
 
 ## Sizes
 
-The ring is one em square, so it scales with the size prop and lines up with text of the same size.
+The ring is 12, 14, 16, 20 and 24px from `xs` to `xl`, with `md` the default.
 
 ```tsx demo
 <Row flexWrap>
@@ -45,7 +45,7 @@ The ring is one em square, so it scales with the size prop and lines up with tex
 
 ## Appearances
 
-The ring is drawn in the current text colour, so an appearance prop colours it directly.
+The ring is drawn in the current text color, so on a plain surface an appearance prop colors it directly.
 
 ```tsx demo
 <Row flexWrap>
@@ -62,9 +62,9 @@ The ring is drawn in the current text colour, so an appearance prop colours it d
 
 ## Variants
 
-An appearance only becomes a colour through a variant, so Spinner carries the same `outline` / `filled` / `ghost` axis as everything else. It has no background of its own, so the variant does one thing here: it picks which colour of the appearance the ring paints in.
+Spinner takes `outline` (the default), `filled` and `ghost`, but it paints no surface of its own, so no variant draws a background behind the ring. A `filled` Spinner paints no fill, so its ring has the color an `outline` one has, as with a `filled` [Label](/docs/form-components/label).
 
-`outline`, the default, uses the appearance's own colour, for a spinner on a plain surface. `filled` uses the "on this fill" colour, for a spinner sitting on a filled surface of the same appearance.
+On a filled surface (a filled Card, Section or Alert), a Spinner of any appearance takes the fill's text color, as text does.
 
 ```tsx demo
 <Col>
@@ -74,14 +74,14 @@ An appearance only becomes a colour through a variant, so Spinner carries the sa
     <Spinner info aria-label="Loading"/>
   </Row>
   <Row flexWrap>
-    <Card danger filled wFit><Spinner danger filled aria-label="Loading"/></Card>
-    <Card success filled wFit><Spinner success filled aria-label="Loading"/></Card>
-    <Card info filled wFit><Spinner info filled aria-label="Loading"/></Card>
+    <Card danger filled wFit><Spinner danger aria-label="Loading"/></Card>
+    <Card success filled wFit><Spinner success aria-label="Loading"/></Card>
+    <Card secondary filled wFit><Spinner secondary aria-label="Loading"/></Card>
   </Row>
 </Col>
 ```
 
-Most of the time you do not need either. With no appearance prop the Spinner inherits the colour of whatever it sits in, which is what makes it readable inside a filled Badge, Card or Button without being told anything.
+Most of the time you need neither an appearance nor a variant. With no appearance prop the Spinner inherits the color of whatever it sits in, which is what makes it readable inside a filled Badge, Card or Button without being told anything.
 
 ```tsx demo
 <Row flexWrap>
@@ -95,15 +95,13 @@ Most of the time you do not need either. With no appearance prop the Spinner inh
 </Row>
 ```
 
-Setting an appearance that matches the surface you are on is the one thing to avoid: `<Spinner secondary>` inside a `secondary filled` Card resolves to the outline colour, which is the surface's own colour, so the ring disappears.
-
 `Button` and `IconButton` render this same component for their `loading` prop, so there is one spinner in the library and restyling `theme.spinner` restyles both. That state is documented where it is used, on [Button](/docs/basic-components/button) and [IconButton](/docs/basic-components/icon-button).
 
-Spinner honours `prefers-reduced-motion`: the animation stops for users who ask for less motion.
+Spinner honors `prefers-reduced-motion`: the animation stops for users who ask for less motion.
 
 ## Inline with text
 
-Because the ring is sized in em, it matches the text beside it: give the Spinner and the Text the same size prop. In a Card, where a Text without a size prop is 14px, give the Spinner `sm`.
+Give the Spinner the same size prop as the text beside it, so the ring stays in proportion with the line. In a Card, where a Text without a size prop is 14px, give the Spinner `sm`.
 
 ```tsx demo
 <Row>
@@ -143,3 +141,17 @@ Spinner renders a `<span role="status">` with no text of its own. It takes no fo
 - **In a Button:** with `loading`, the Button renders the Spinner with no role and hidden from assistive technology, and sets `aria-busy="true"` and `disabled` on itself, so the button keeps its own label as its name.
 
 See [Accessibility](/docs/foundations/accessibility).
+
+## Frequently asked questions
+
+### Should a loading Button contain its own Spinner?
+
+No. Set `loading` on the Button instead. It draws the Spinner, keeps the button's size and accessible name, sets `aria-busy="true"` and blocks a second click. A Spinner placed by hand leaves the button clickable and makes it grow when the ring appears, which can shift the controls beside it.
+
+### When is a skeleton better than a Spinner?
+
+Use the `skeleton` prop when the layout of the coming content is known, such as a profile card or a table, so nothing jumps when the data arrives. Use a Spinner for a short wait of unknown length in a small space. When the total amount of work is known, use Progress.
+
+### Why does my Spinner lose its color on a filled surface?
+
+A Spinner paints no surface of its own, so on a filled Card, Section or Alert it takes the fill's text color whatever its appearance. That keeps the ring visible on the fill. To show the appearance color, place the Spinner on a surface that is not filled.

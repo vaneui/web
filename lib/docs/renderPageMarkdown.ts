@@ -7,6 +7,7 @@ import { docsMarkdownUrl, docsPageUrl } from './markdownUrls';
 import { readPageMarkdown } from './pageMarkdown';
 import { pagePropsTables } from './propsTables';
 import { expandReferenceFences } from '../reference/markdown';
+import { expandAnatomyFences } from './anatomy.mjs';
 
 // For the public `.md` route and llms-full.txt, from the same data as the site's props tables.
 
@@ -138,8 +139,8 @@ export function renderPageMarkdown(
   const importLine = page.packageMdPath ? null : combinedImportLine(frontmatter.importPath, body);
   if (importLine) blocks.push(`Import: \`${importLine}\``);
 
-  // A misspelled block name throws here, so `npm run llms` fails the build
-  blocks.push(md ? expandReferenceFences(body).trim() : 'For interactive examples, visit the source URL above.');
+  // A misspelled block name or anatomy key throws here, so `npm run llms` fails the build
+  blocks.push(md ? expandAnatomyFences(expandReferenceFences(body)).trim() : 'For interactive examples, visit the source URL above.');
 
   // The page's own component prints as "Props"; every other one (MenuItem on Menu) carries its name.
   for (const table of pagePropsTables(page, frontmatter)) {

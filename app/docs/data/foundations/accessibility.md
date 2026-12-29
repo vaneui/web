@@ -26,7 +26,7 @@ Press Tab through this form. Every control shows where you are, the arrow keys c
 
 ## What the components handle for you
 
-- **Focus:** keyboard users see a focus ring or a highlighted field edge.
+- **Focus:** keyboard users see [a focus ring or a highlighted field edge](/docs/foundations/interaction-states#focus).
 - **Contrast:** in the default colors, text reaches 4.5:1 and the edges of outline fields and toggles 3:1, in light and dark. Placeholders are fainter on purpose (see [placeholder colors](/docs/form-components/input#variants)).
 - **Keyboard:** buttons, checkboxes, switches, segments and accordions are native elements.
 - **Overlays:** a `Modal` keeps focus inside, closes on Escape and hands focus back. Menus and popups close on Escape too.
@@ -38,14 +38,14 @@ This still picture draws the focus ring on a button, a field and a navigation li
 ```tsx preview
 <Row flexWrap inert>
   <Button style={{ outline: '2px solid var(--focus-color)', outlineOffset: '2px' }}>Button</Button>
-  <Input aria-label="Field drawn as focused" defaultValue="Input" style={{ width: '10rem', boxShadow: 'inset 0 0 0 1px var(--focus-color), 0 0 0 3px color-mix(in oklab, var(--focus-color) 50%, transparent)' }} />
+  <Input aria-label="Field drawn as focused" defaultValue="Input" style={{ width: '10rem', boxShadow: 'inset 0 0 0 1px var(--focus-color), 0 0 0 3px var(--focus-color)' }} />
   <NavLink wFit style={{ outline: '2px solid var(--focus-color)', outlineOffset: '2px' }}>NavLink</NavLink>
 </Row>
 ```
 
 A `Field` also ties its label, help text and error to the control, so a screen reader reads them together.
 
-```tsx preview
+```tsx demo
 <Card>
   <Field label="Work email" description="Used for sign-in and receipts." error="Enter an address like name@example.com">
     <Input type="email" defaultValue="maya" />

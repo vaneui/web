@@ -5,11 +5,12 @@ import {
   APPEARANCES, APPEARANCE_MEANINGS, APPEARANCE_ROLES, CHART_TOKENS, OTHER_TOKENS, ROLE_TOKENS, SAME_AS_PAGE,
   appearanceTokens, contrastOf, formatRatio, hexText, paletteRows, type Scheme, type TokenEntry,
 } from './colorTokens';
+import { CHART_PALETTE_TOKENS } from './chartPaletteTokens';
 import { CONTROL_SCALE, WIDTHS, WIDTH_LABELS, pairText, spacingText, styleName, typeSteps } from './typeScale';
 import {
   BREAKPOINTS, CONTROL_HEIGHTS, CONTROL_HEIGHTS_DESCRIPTION, DEFAULT_CONTROL_SIZE, DURATIONS, RADII, SHADOWS,
   SIZES, SIZE_STEPS, SPACING_BASE, SPACING_STEPS, TIMINGS, Z_DESCRIPTION, Z_LAYERS,
-  SQUIRCLE_SUPPORT, allTokenGroups, curveText, groupLeads, shadowText, stepsText, type TokenRow,
+  GROUP_DESCRIPTIONS, SQUIRCLE_SUPPORT, allTokenGroups, curveText, groupLeads, shadowText, stepsText, type TokenRow,
 } from './tokens';
 
 /** Escape a table cell: pipes split cells and newlines end the row */
@@ -89,7 +90,7 @@ function spacingScale(): string {
   ]));
   const notes = SIZE_STEPS.filter((row) => row.note).map((row) => `${row.what}: ${row.note!.charAt(0).toLowerCase()}${row.note!.slice(1)}`);
   return [
-    `\`${SPACING_BASE.css}\` is ${SPACING_BASE.px}px, and every padding, gap and size is a step of it, named by the multiplier.`,
+    `\`${SPACING_BASE.css}\` is ${SPACING_BASE.px}px. Most paddings and gaps are a step of it, named by the multiplier, while the side padding of a control follows the control's height.`,
     steps,
     'Steps by size, in px at desktop · tablet (below 1024px) · phone (below 768px):',
     bySize,
@@ -170,6 +171,7 @@ const valueCell = (row: TokenRow) => row.values.map((v) => (row.values.length > 
 function allTokens(): string {
   return allTokenGroups().flatMap((group) => [
     `**${group.label}**`,
+    GROUP_DESCRIPTIONS[group.id],
     ...groupLeads(group.rows).map((lead) => `\`${lead.from}\`: ${lead.text}`),
     table(['Token', 'Value', 'Description'], group.rows.map((row) => [`\`${row.name}\``, valueCell(row), row.own ?? row.note ?? ''])),
   ]).join('\n\n');
@@ -180,6 +182,7 @@ const BLOCKS: Record<(typeof REFERENCE_BLOCK_NAMES)[number], () => string> = {
   'color-roles': () => tokenTable(ROLE_TOKENS),
   'color-appearances': appearances,
   'color-chart': () => tokenTable(CHART_TOKENS),
+  'chart-palette': () => tokenTable(CHART_PALETTE_TOKENS),
   'color-other': () => tokenTable(OTHER_TOKENS),
   'type-specimen': typeSpecimen,
   'spacing-scale': spacingScale,
