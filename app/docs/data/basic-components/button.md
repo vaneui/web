@@ -9,19 +9,12 @@ Button runs an action, such as saving a form, sending an invite or deleting a pr
 
 ## Basic usage
 
-Button triggers an action when the user clicks it; each `appearance` prop maps to a semantic color from the active theme.
+Button triggers an action when the user clicks it. Give the main action of a group `filled`, and leave the others quieter: a `secondary` Button is gray.
 
 ```tsx demo
-<Row flexWrap>
-  <Button primary>primary</Button>
-  <Button accent>accent</Button>
-  <Button secondary>secondary</Button>
-  <Button tertiary>tertiary</Button>
-  <Button success>success</Button>
-  <Button danger>danger</Button>
-  <Button warning>warning</Button>
-  <Button info>info</Button>
-  <Button inheritAppearance>inheritAppearance</Button>
+<Row>
+  <Button secondary>Cancel</Button>
+  <Button filled>Save changes</Button>
 </Row>
 ```
 
@@ -45,6 +38,24 @@ Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives 
   <Button md>md</Button>
   <Button lg>lg</Button>
   <Button xl>xl</Button>
+</Row>
+```
+
+## Appearances
+
+Each `appearance` prop maps to a semantic color from the active theme.
+
+```tsx demo
+<Row flexWrap>
+  <Button primary>primary</Button>
+  <Button accent>accent</Button>
+  <Button secondary>secondary</Button>
+  <Button tertiary>tertiary</Button>
+  <Button success>success</Button>
+  <Button danger>danger</Button>
+  <Button warning>warning</Button>
+  <Button info>info</Button>
+  <Button inheritAppearance>inheritAppearance</Button>
 </Row>
 ```
 
@@ -210,8 +221,8 @@ A browser centers the line box of a font, and that box is rarely even around the
 
 ```tsx demo
 <Row>
-  <Button secondary>Cancel</Button>
-  <Button filled>Save changes</Button>
+  <Button secondary>Save draft</Button>
+  <Button filled>Publish</Button>
 </Row>
 ```
 

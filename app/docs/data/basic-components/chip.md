@@ -9,19 +9,14 @@ Chip is for values a reader scans as a group, such as the tags on an article or 
 
 ## Basic usage
 
-Chip is a compact token for tags or attributes, and each `appearance` prop maps to a semantic color from the active theme.
+Chip is a compact token for tags or attributes. Leave a set of tags in the default gray, and keep the colors for a value that needs one.
 
 ```tsx demo
 <Row flexWrap>
-  <Chip primary>primary</Chip>
-  <Chip accent>accent</Chip>
-  <Chip>secondary</Chip>
-  <Chip tertiary>tertiary</Chip>
-  <Chip success>success</Chip>
-  <Chip danger>danger</Chip>
-  <Chip warning>warning</Chip>
-  <Chip info>info</Chip>
-  <Chip inheritAppearance>inheritAppearance</Chip>
+  <Text secondary>Skills</Text>
+  <Chip>Research</Chip>
+  <Chip>Writing</Chip>
+  <Chip>Photography</Chip>
 </Row>
 ```
 
@@ -45,6 +40,24 @@ Chips come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size drives fo
   <Chip>md</Chip>
   <Chip lg>lg</Chip>
   <Chip xl>xl</Chip>
+</Row>
+```
+
+## Appearances
+
+Each `appearance` prop maps to a semantic color from the active theme.
+
+```tsx demo
+<Row flexWrap>
+  <Chip primary>primary</Chip>
+  <Chip accent>accent</Chip>
+  <Chip>secondary</Chip>
+  <Chip tertiary>tertiary</Chip>
+  <Chip success>success</Chip>
+  <Chip danger>danger</Chip>
+  <Chip warning>warning</Chip>
+  <Chip info>info</Chip>
+  <Chip inheritAppearance>inheritAppearance</Chip>
 </Row>
 ```
 

@@ -9,16 +9,13 @@ IconButton is for a toolbar action or a dismiss control that has no room for a t
 
 ## Basic usage
 
-Drop an icon directly inside the `IconButton`. Each `appearance` prop maps to a semantic color from the active theme.
+Drop an icon directly inside the `IconButton`, and name the action in `aria-label`: the icon alone gives a screen reader nothing to read.
 
 ```tsx demo
-<Row flexWrap>
-  <IconButton aria-label="Favorite"><Star /></IconButton>
-  <IconButton secondary aria-label="Like"><Heart /></IconButton>
-  <IconButton success aria-label="Confirm"><Check /></IconButton>
-  <IconButton danger aria-label="Delete"><Trash /></IconButton>
-  <IconButton warning aria-label="Notifications"><Bell /></IconButton>
-  <IconButton info aria-label="Show info"><Info /></IconButton>
+<Row>
+  <Text>Quarterly report.pdf</Text>
+  <IconButton aria-label="Download report"><Download /></IconButton>
+  <IconButton danger aria-label="Delete report"><Trash /></IconButton>
 </Row>
 ```
 
@@ -56,6 +53,21 @@ IconButton supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size dri
     <IconButton xl aria-label="Favorite"><Star /></IconButton>
     <Text sm secondary>xl</Text>
   </Col>
+</Row>
+```
+
+## Appearances
+
+Each `appearance` prop maps to a semantic color from the active theme.
+
+```tsx demo
+<Row flexWrap>
+  <IconButton aria-label="Favorite"><Star /></IconButton>
+  <IconButton secondary aria-label="Like"><Heart /></IconButton>
+  <IconButton success aria-label="Confirm"><Check /></IconButton>
+  <IconButton danger aria-label="Delete"><Trash /></IconButton>
+  <IconButton warning aria-label="Notifications"><Bell /></IconButton>
+  <IconButton info aria-label="Show info"><Info /></IconButton>
 </Row>
 ```
 

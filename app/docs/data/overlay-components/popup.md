@@ -19,9 +19,15 @@ const anchorRef = useRef<HTMLButtonElement>(null);
 
 return (
   <>
-    <Button ref={anchorRef} onClick={() => setOpen(!open)}>Toggle</Button>
-    <Popup open={open} onClose={() => setOpen(false)} anchorRef={anchorRef} aria-label="Popup content">
-      <Text>Popup content</Text>
+    <Button ref={anchorRef} onClick={() => setOpen(!open)}>What is included?</Button>
+    <Popup
+      open={open}
+      onClose={() => setOpen(false)}
+      anchorRef={anchorRef}
+      placeBottomStart
+      aria-label="What the Team plan includes"
+    >
+      <Text>The Team plan has 10 seats, unlimited projects and email support.</Text>
     </Popup>
   </>
 );
@@ -366,7 +372,7 @@ return (
 </PopupTrigger>
 ```
 
-**Do:** use `PopupTrigger` in click mode for a panel with controls, because it moves focus into the popup and back to the trigger on close. **Don't:** open a standalone Popup with controls and no `autoFocus`, because it renders at the end of `<body>` and `Tab` from the trigger never reaches it (see [the focus question below](#does-focus-move-into-a-popup-when-it-opens)).
+**Do:** use `PopupTrigger` in click mode for a panel with controls, because it moves focus into the popup and back to the trigger on close. **Don't:** open a standalone Popup with controls and no `autoFocus`, because focus stays on the trigger when it opens and is lost when it closes (see [the focus question below](#does-focus-move-into-a-popup-when-it-opens)).
 
 **Do:** give a standalone Popup an `aria-label` or `aria-labelledby`, because a screen reader announces a dialog by its name. **Don't:** leave it unnamed; PopupTrigger names its popup after the trigger, but a Popup on its own cannot.
 

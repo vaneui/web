@@ -14,16 +14,16 @@ The Grid family renders equal-width column layouts: `Grid2` through `Grid6` for 
 ```tsx demo
 <Grid3>
   <Card>
-    <Title>Item 1</Title>
-    <Text>Three-column layout</Text>
+    <Title>Invoices</Title>
+    <Text>Send a bill and see when it is paid.</Text>
   </Card>
   <Card>
-    <Title>Item 2</Title>
-    <Text>Equal widths</Text>
+    <Title>Reports</Title>
+    <Text>Compare this month with the last one.</Text>
   </Card>
   <Card>
-    <Title>Item 3</Title>
-    <Text>Wraps to next row</Text>
+    <Title>Team</Title>
+    <Text>Invite people and choose what they can edit.</Text>
   </Card>
 </Grid3>
 ```
