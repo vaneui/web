@@ -57,7 +57,7 @@ export interface PropRow {
   isCommon: boolean;
 }
 
-/** Defaults and categories come from the theme node, the element that takes the props. A renamed prop has one row. */
+/** Defaults and categories come from the theme node of the element that takes the props. A renamed prop has one row. */
 export function getPropTableRows(node: string): PropRow[] {
   const { defaults, categories } = resolveThemeNode(node);
   return categories.flatMap((catKey) => {

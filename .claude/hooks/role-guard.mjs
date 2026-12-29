@@ -1204,7 +1204,7 @@ function hash(file) {
   return createHash('sha1').update(readFileSync(file)).digest('hex');
 }
 
-/** Hashes every file from the disk: git's stat cache, an index flag or a .gitignore would hide a change. */
+/** Hashes files as they are on disk: git's stat cache, an index flag or a .gitignore would hide a change. */
 function walk() {
   /** @type {Record<string, string>} */
   const files = {};
