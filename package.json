@@ -35,7 +35,7 @@
     "@uiw/react-codemirror": "^4.25.11",
     "@vaneui/charts": "^0.5.0",
     "@vaneui/md": "^1.7.2",
-    "@vaneui/ui": "^1.20.0",
+    "@vaneui/ui": "^1.20.1",
     "@vercel/analytics": "^1.6.1",
     "autoprefixer": "^10.4.19",
     "lucide-react": "^1.96.0",
