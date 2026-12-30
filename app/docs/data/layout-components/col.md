@@ -176,21 +176,21 @@ Use `filled` with an appearance prop for a filled background. Col defaults to `s
 
 ## Text alignment
 
-Use `textLeft`, `textCenter`, `textRight`, or `textJustify` to control text alignment within the column.
+A Text sets its own alignment, so `textCenter` on the Col does not reach it. Use `itemsCenter` or `itemsEnd` on the Col to move its children, and `textCenter` or `textRight` on each Text to align its lines when it wraps.
 
 ```tsx demo
 <Row itemsStart flexWrap>
-  <Col textLeft flex1 border padding className="min-w-40">
-    <Text fontSemibold>Left aligned</Text>
-    <Text>Content aligned to the left.</Text>
+  <Col flex1 border padding className="min-w-40">
+    <Text fontSemibold>Start aligned</Text>
+    <Text>Every line starts at the same edge, which is the default.</Text>
   </Col>
-  <Col textCenter flex1 border padding className="min-w-40">
-    <Text fontSemibold>Center aligned</Text>
-    <Text>Content centered within the column.</Text>
+  <Col itemsCenter flex1 border padding className="min-w-40">
+    <Text fontSemibold textCenter>Center aligned</Text>
+    <Text textCenter>Every line sits in the middle of the column, also when it wraps.</Text>
   </Col>
-  <Col textRight flex1 border padding className="min-w-40">
-    <Text fontSemibold>Right aligned</Text>
-    <Text>Content aligned to the right.</Text>
+  <Col itemsEnd flex1 border padding className="min-w-40">
+    <Text fontSemibold textRight>Right aligned</Text>
+    <Text textRight>Every line ends at the right edge, also when it wraps.</Text>
   </Col>
 </Row>
 ```
@@ -295,16 +295,17 @@ The line goes on every child after the first in the markup, so a hidden first ch
 
 ## Shrinking inside a Row with minW0
 
-A Col that holds a long name or email, inside a [Row](/docs/layout-components/row), does not shrink below its content and pushes the row wider. `minW0` lets it shrink, and a `truncate` Text inside it ends in an ellipsis. See the [Row example](/docs/layout-components/row#shrinking-a-flex-item-with-minw0). Needs `@vaneui/ui` 1.9.0 or later.
+A Col that holds a long name, inside a [Row](/docs/layout-components/row), does not shrink below its content and pushes the row wider. `minW0` lets it shrink, and a `truncate` Text inside it ends in an ellipsis. `flex1` gives the Col the free width, so the Button stays at the end. See the [Row example](/docs/layout-components/row#shrinking-a-flex-item-with-minw0). Needs `@vaneui/ui` 1.9.0 or later.
 
 ```tsx demo
-<Card sm style={{ width: 240, maxWidth: '100%' }}>
+<Card sm>
   <Row>
-    <Avatar name="Tomas Lindqvist" alt="" />
-    <Col noGap minW0>
-      <Text truncate>Tomas Lindqvist</Text>
-      <Text sm secondary truncate>tomas.lindqvist@northwind.example</Text>
+    <Icon secondary><FileText /></Icon>
+    <Col flex1 noGap minW0>
+      <Text truncate>Northwind Traders consolidated revenue report, October 2026, final version.pdf</Text>
+      <Text sm secondary>2.4MB</Text>
     </Col>
+    <Button>Download</Button>
   </Row>
 </Card>
 ```
