@@ -1,75 +1,14 @@
-/* Landing blueprint decoration, motion and token re-declarations; layout and type come from VaneUI props */
+/* The site's frame, blueprint decoration and motion; colors, layout and type come from VaneUI */
 
-/* ---------- tokens ---------- */
+/* ---------- drawing colors ---------- */
 
-/* On paper a dark island is light too: the library prints every page light, and light letters are lost on white. */
-.landing,
-.landing [data-theme] {
-  /* ink */
-  --color-text-primary: oklch(13% 0.028 261.692);              /* gray-950 */
-  --color-bg-filled-primary: oklch(13% 0.028 261.692);         /* gray-950 */
-  --color-bg-filled-hover-primary: oklch(27.8% 0.033 256.848); /* gray-800 */
-  --color-bg-filled-active-primary: oklch(37.3% 0.034 259.733);/* gray-700 */
-
-  /* accent: electric blue */
-  --color-text-accent: oklch(48.8% 0.243 264.376);             /* blue-700 */
-  --color-bg-accent: oklch(97% 0.014 254.604);                 /* blue-50 */
-  --color-bg-hover-accent: oklch(93.2% 0.032 255.585);         /* blue-100 */
-  --color-bg-active-accent: oklch(88.2% 0.059 254.128);        /* blue-200 */
-  --color-border-accent: oklch(80.9% 0.105 251.813);           /* blue-300 */
-  --color-bg-filled-accent: oklch(54.6% 0.245 262.881);        /* blue-600 */
-  --color-bg-filled-hover-accent: oklch(48.8% 0.243 264.376);  /* blue-700 */
-  --color-bg-filled-active-accent: oklch(42.4% 0.199 265.638); /* blue-800 */
-  --color-text-filled-accent: oklch(100% 0 0);                 /* white */
-  --color-focus-accent: oklch(54.6% 0.245 262.881);            /* blue-600 */
-}
-
-/* Dark: the page in dark mode, and any dark island inside the light page */
-@media screen {
-  [data-theme="dark"] .landing,
-  .landing [data-theme="dark"] {
-    --color-text-primary: oklch(98.5% 0.002 247.839);            /* gray-50 */
-    --color-bg-filled-primary: oklch(96.7% 0.003 264.542);       /* gray-100 */
-    --color-bg-filled-hover-primary: oklch(92.8% 0.006 264.531); /* gray-200 */
-    --color-bg-filled-active-primary: oklch(87.2% 0.01 258.338); /* gray-300 */
-
-    --color-text-accent: oklch(70.7% 0.165 254.624);             /* blue-400 */
-    --color-bg-accent: oklch(28.2% 0.091 267.935);               /* blue-950 */
-    --color-bg-hover-accent: oklch(37.9% 0.146 265.522);         /* blue-900 */
-    --color-bg-active-accent: oklch(28.2% 0.091 267.935);        /* blue-950, press-dim bounce */
-    --color-border-accent: oklch(48.8% 0.243 264.376);           /* blue-700 */
-    --color-bg-filled-accent: oklch(54.6% 0.245 262.881);        /* blue-600 */
-    --color-bg-filled-hover-accent: oklch(48.8% 0.243 264.376);  /* blue-700 */
-    --color-bg-filled-active-accent: oklch(42.4% 0.199 265.638); /* blue-800 */
-    --color-text-filled-accent: oklch(100% 0 0);                 /* white */
-    --color-focus-accent: oklch(70.7% 0.165 254.624);            /* blue-400 */
-  }
-}
-
-/* Docs and playground: same frame drawing, VaneUI tokens untouched so examples show real defaults */
-.lp-site {
-  --lp-mark: oklch(54.6% 0.245 262.881);                       /* blue-600 */
-}
-@media screen {
-  [data-theme="dark"] .lp-site {
-    --lp-mark: oklch(70.7% 0.165 254.624);                     /* blue-400 */
-  }
-}
-/* Docs chrome (header, nav, search) marks the current item in the site accent */
-.lp-chrome {
-  --color-focus-accent: var(--lp-mark);
-}
-
-/* Derived drawing colors; recomputed on every theme root so islands get their own */
-.landing,
-.landing [data-theme] {
-  --lp-mark: var(--color-focus-accent);
-}
+/* From VaneUI's tokens, on every theme root of the landing, so a dark island gets its own */
 .landing,
 .landing [data-theme],
 .lp-site {
   --lp-ink: var(--color-text-primary);
   --lp-line: var(--color-border-primary);
+  --lp-mark: var(--color-focus-accent);
   --lp-cross: color-mix(in oklab, var(--lp-ink) 40%, transparent);
   --lp-hatch: color-mix(in oklab, var(--lp-ink) 9%, transparent);
   --lp-dot: color-mix(in oklab, var(--lp-ink) 22%, transparent);

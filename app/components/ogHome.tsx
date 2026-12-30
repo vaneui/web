@@ -52,7 +52,7 @@ function DogCard({ image }: { image: string }) {
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: GAP, marginTop: 'auto' }}>
           <div style={{
             ...ADOPT, display: 'flex', alignItems: 'center', justifyContent: 'center',
-            borderRadius: 8, background: C.ink, color: C.white, fontSize: 15, fontWeight: 500,
+            borderRadius: 8, background: C.text, color: C.white, fontSize: 15, fontWeight: 500,
           }}>Adopt</div>
           <div style={{
             ...MORE, display: 'flex', alignItems: 'center', justifyContent: 'center',
