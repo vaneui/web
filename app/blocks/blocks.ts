@@ -472,7 +472,7 @@ export const BLOCKS: BlockMeta[] = [
     category: 'Marketing',
     kind: 'section',
     seoTitle: 'Timeline for React + Tailwind CSS | VaneUI',
-    components: ['Section', 'Container', 'Divider', 'Badge', 'Avatar', 'AvatarGroup', 'SectionTitle', 'Title', 'Text'],
+    components: ['Section', 'Container', 'Divider', 'Badge', 'Avatar', 'AvatarGroup', 'SectionTitle', 'Title', 'Text', 'Icon'],
     adapts: [
       'The year, the dot and the first line of the title share one line, also when the title wraps on a phone.',
       'The line runs from dot to dot and stops at the last milestone.',
@@ -1132,7 +1132,7 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'card',
     cardWidth: 600,
     seoTitle: 'Pending Invites Card for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Badge', 'Button', 'Row', 'Col', 'Title', 'Text'],
+    components: ['Card', 'Badge', 'Button', 'Row', 'Col', 'Title', 'Text', 'Avatar'],
     adapts: [
       'Below 768px each invite stacks, with its buttons under the email.',
       'Long emails end in an ellipsis instead of pushing the buttons out.',
@@ -2463,7 +2463,7 @@ export const BLOCKS: BlockMeta[] = [
     category: 'Data',
     kind: 'dialog',
     seoTitle: 'Export Dialog for React + Tailwind CSS | VaneUI',
-    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'Field', 'SegmentedControl', 'Checkbox', 'Label', 'Grid2', 'Progress', 'Button', 'Title', 'Text', 'Row', 'Col'],
+    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'Field', 'SegmentedControl', 'Checkbox', 'Label', 'Grid2', 'Progress', 'Button', 'Title', 'Text', 'Row', 'Col', 'Avatar'],
     adapts: [
       '768px and up: the dialog is 512px wide with the columns in two rows of checkboxes.',
       'Below 768px: the dialog fills the width with a small margin and keeps the two columns of checkboxes.',

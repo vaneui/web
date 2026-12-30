@@ -7,11 +7,11 @@ type Tone = "success" | "danger" | "accent" | "warning" | "tertiary";
 
 // The mark on the timeline: a person, or an event icon on a soft tint of its tone
 function Mark({ name, icon: EventIcon, tone }: { name?: string; icon?: LucideIcon; tone?: Tone }) {
-  if (name) return <Avatar sm src={face(name)} name={name} alt="" />;
+  if (name) return <Avatar src={face(name)} name={name} alt="" />;
   return (
-    <Col noGap noShrink itemsCenter justifyCenter pill className="size-8" success={tone === "success"} danger={tone === "danger"} accent={tone === "accent"} warning={tone === "warning"} tertiary={tone === "tertiary"}>
-      {EventIcon ? <EventIcon size={15} /> : null}
-    </Col>
+    <Avatar alt="" success={tone === "success"} danger={tone === "danger"} accent={tone === "accent"} warning={tone === "warning"} tertiary={tone === "tertiary"}>
+      {EventIcon ? <EventIcon /> : null}
+    </Avatar>
   );
 }
 
@@ -20,11 +20,11 @@ function Item({ mark, time, last = false, extra, children }: { mark: ReactNode; 
     <Row as="li" itemsStretch>
       <Col noGap itemsCenter noShrink>
         {mark}
-        {last ? null : <Divider vertical flex1 className="my-1" />}
+        {last ? null : <Divider vertical flex1 />}
       </Col>
       <Col lg gapSm flex1 minW0 marginB={!last}>
-        {/* A line of text and this padding are as tall as a mark, so the first line stays level with it */}
-        <Row justifyBetween itemsBaseline className="py-1.5">
+        {/* A line of text with this padding is as tall as an Avatar, so the first line stays level with the mark */}
+        <Row xs paddingY justifyBetween itemsBaseline>
           <Text sm>{children}</Text>
           <Text xs tertiary whitespaceNowrap>{time}</Text>
         </Row>

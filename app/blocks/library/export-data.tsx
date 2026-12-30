@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button, Checkbox, Col, Field, Grid2, Label, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Progress, Row,
+import { Avatar, Button, Checkbox, Col, Field, Grid2, Label, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Progress, Row,
   SegmentedControl, SegmentedControlItem, Text, Title } from "@vaneui/ui";
 import { Check, Download } from "lucide-react";
 
@@ -69,9 +69,7 @@ export function ExportDataDialog({ open, onClose }: { open: boolean; onClose: ()
       ) : (
         <ModalBody>
           <Row itemsStart>
-            <Col success={done} tertiary={!done} pill itemsCenter justifyCenter noShrink className="size-10">
-              {done ? <Check size={16} /> : <Download size={16} />}
-            </Col>
+            <Avatar lg success={done} tertiary={!done} alt="">{done ? <Check /> : <Download />}</Avatar>
             <Col xs noGap flex1 minW0>
               <Text fontMedium truncate>{file}</Text>
               <Text sm secondary aria-live="polite">{done ? "Ready. The link works for 24 hours." : "Preparing 1,284 rows..."}</Text>

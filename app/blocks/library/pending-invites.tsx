@@ -1,4 +1,4 @@
-import { Badge, Button, Card, Col, Row, Text, Title } from "@vaneui/ui";
+import { Avatar, Badge, Button, Card, Col, Row, Text, Title } from "@vaneui/ui";
 import { Mail } from "lucide-react";
 
 const invites = [
@@ -18,7 +18,7 @@ export function PendingInvitesCard() {
         {invites.map((inv) => (
           <Row key={inv.email} justifyBetween paddingY flexWrap>
             <Row minW0 flex1 className="min-w-52">
-              <Col tertiary noGap noShrink itemsCenter justifyCenter pill className="size-9"><Mail size={16} /></Col>
+              <Avatar tertiary alt=""><Mail /></Avatar>
               <Col xs minW0>
                 <Row xs>
                   <Text sm fontMedium truncate>{inv.email}</Text>
