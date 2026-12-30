@@ -2,7 +2,7 @@ import {
   Avatar, Badge, Col, IconButton, Input, NavLink, Row, SegmentedControl, SegmentedControlItem, Text, Title, type ColProps,
 } from "@vaneui/ui";
 import { PenLine, Search } from "lucide-react";
-import { ACCENT, face } from "./_shared";
+import { face } from "./_shared";
 
 export const conversations = [
   { id: "m1", name: "Maya Okafor", company: "Halcyon Labs", subject: "Board pack shows last month's churn", preview: "Perfect, thank you! Can we make it refresh on its own before each board meeting?", time: "9:40", tag: "Bug", unread: true },
@@ -41,8 +41,7 @@ export function ConversationList({ selectedId, ...props }: { selectedId?: string
                 <Text sm fontMedium={!c.unread} fontSemibold={c.unread} primary truncate>{c.name}</Text>
                 <Row xs noShrink>
                   <Text xs tertiary>{c.time}</Text>
-                  {/* The size class keeps the dot at 8px: a NavLink gives any other svg the size of its icons */}
-                  {c.unread ? <svg width="8" height="8" className="size-2" role="img" aria-label="Unread"><circle cx="4" cy="4" r="4" style={{ fill: ACCENT }} /></svg> : null}
+                  {c.unread ? <Badge accent filled dot role="img" aria-label="Unread" /> : null}
                 </Row>
               </Row>
               <Text sm primary truncate wFull>{c.subject}</Text>

@@ -1,4 +1,4 @@
-import { Button, Card, Col, Divider, Progress, Row, Text, Title, type CardProps } from "@vaneui/ui";
+import { Avatar, Button, Card, Col, Divider, Progress, Row, Text, Title, type CardProps } from "@vaneui/ui";
 import { Clock } from "lucide-react";
 
 const built = [
@@ -13,7 +13,7 @@ export function TrialEnds({ daysLeft = 3, ...props }: { daysLeft?: number } & Ca
   return (
     <Card lg {...props}>
       <Row itemsStart>
-        <Col accent rounded itemsCenter justifyCenter noShrink className="size-10"><Clock size={20} /></Col>
+        <Avatar lg accent rounded alt=""><Clock /></Avatar>
         <Col xs>
           <Title as="h2">Your trial ends in {daysLeft} days</Title>
           <Text sm secondary>Pick a plan by Dec 17 to keep your reports, alerts and the history Fieldnote rebuilt.</Text>

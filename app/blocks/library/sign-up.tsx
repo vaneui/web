@@ -28,13 +28,13 @@ export function SignUp() {
             <Col>
               <Badge accent>14-day free trial, no card needed</Badge>
               <PageTitle lg>Know your revenue by Monday morning</PageTitle>
-              <Text lg secondary className="max-w-lg">Connect your billing and see where growth comes from, and where it leaks, in ten minutes.</Text>
+              <Text lg secondary textBalance>Connect your billing and see where growth comes from, and where it leaks, in ten minutes.</Text>
             </Col>
             <Col lg as="ul">
               {perks.map((p) => (
                 <Row key={p.title} as="li" itemsStart>
-                  <Col accent pill itemsCenter justifyCenter noShrink className="size-9"><p.icon size={16} /></Col>
-                  <Col xs noGap className="max-w-md">
+                  <Avatar accent alt=""><p.icon /></Avatar>
+                  <Col xs noGap>
                     <Text fontSemibold>{p.title}</Text>
                     <Text sm secondary>{p.text}</Text>
                   </Col>

@@ -1,4 +1,5 @@
-import { Badge, Button, Card, Code, Col, IconButton, Menu, MenuItem, Row, Text, Title, type CardProps } from "@vaneui/ui";
+import { Badge, Button, Card, Code, Col, Grid2, IconButton, Menu, MenuItem, Row, Text, Title, type CardProps } from "@vaneui/ui";
+import { StatusTracker, type StatusTrackerItem } from "@vaneui/charts";
 import { Ellipsis, Plus } from "lucide-react";
 
 type Endpoint = { url: string; events: string; status: "healthy" | "failing" | "paused"; note: string; recent: string };
@@ -6,7 +7,7 @@ type Endpoint = { url: string; events: string; status: "healthy" | "failing" | "
 // The last 24 deliveries, oldest first: o = delivered, x = failed
 const endpoints: Endpoint[] = [
   { url: "https://api.halcyonlabs.com/hooks/fieldnote", events: "churn.risk, payment.failed", status: "healthy", note: "Last delivery 3 minutes ago", recent: "oooooooooooooooooooooooo" },
-  { url: "https://hooks.kettle.co/revenue", events: "All events", status: "failing", note: "5 of the last 24 failed with 503", recent: "ooooooooooooooooooxoxxox" },
+  { url: "https://hooks.kettle.co/revenue", events: "All events", status: "failing", note: "5 of the last 24 failed with 503", recent: "oooooooooooooooooxxoxxox" },
   { url: "https://staging.brightwave.io/webhooks", events: "plan.changed", status: "paused", note: "Paused by Ana Diaz on Dec 2", recent: "oooooooooooooooooooooooo" },
 ];
 
@@ -16,18 +17,13 @@ const look = {
   paused: { secondary: true, label: "Paused" },
 } as const;
 
-// One small bar per delivery, so a run of failures stands out at a glance
-function Deliveries({ recent, paused }: { recent: string; paused: boolean }) {
-  const failed = [...recent].filter((r) => r === "x").length;
-  return (
-    // eslint-disable-next-line @vaneui/no-theme-classes -- 2px between the delivery ticks, below the smallest gap step
-    <Row noGap role="img" aria-label={`Last ${recent.length} deliveries: ${failed} failed`} className="gap-0.5">
-      {[...recent].map((r, i) => (
-        <Col key={i} noGap rounded filled className="h-5 w-1.5" success={r === "o" && !paused} danger={r === "x"} tertiary={paused && r === "o"} />
-      ))}
-    </Row>
-  );
-}
+// The words of the table that screen readers get for the bars
+const words = { period: "Delivery", success: "Delivered", danger: "Failed", neutral: "Delivered" };
+
+// One block per delivery, so a run of failures stands out at a glance
+const deliveries = ({ recent, status }: Endpoint): StatusTrackerItem[] => [...recent].map((r, i) => (
+  { label: `Delivery ${i + 1}`, status: r === "x" ? "danger" : status === "paused" ? "neutral" : "success" }
+));
 
 /** Webhook endpoints, each with a health badge, a bar per recent delivery and a menu of actions. */
 export function Webhooks(props: CardProps) {
@@ -44,11 +40,12 @@ export function Webhooks(props: CardProps) {
       <Col as="ul" noGap divided>
         {endpoints.map((e) => {
           const { label, ...tone } = look[e.status];
+          const failed = e.recent.split("x").length - 1;
           return (
             <Col as="li" key={e.url} sm paddingY>
               <Row justifyBetween itemsStart>
                 <Col xs minW0>
-                  <Code truncate className="max-w-full">{e.url}</Code>
+                  <Code truncate minW0>{e.url}</Code>
                   <Text xs secondary>{e.events}</Text>
                 </Col>
                 <Row xs noShrink>
@@ -61,10 +58,11 @@ export function Webhooks(props: CardProps) {
                   </Menu>
                 </Row>
               </Row>
-              <Row justifyBetween flexWrap>
-                <Deliveries recent={e.recent} paused={e.status === "paused"} />
-                <Text xs secondary={e.status !== "failing"} danger={e.status === "failing"}>{e.note}</Text>
-              </Row>
+              <Grid2 sm itemsCenter>
+                <StatusTracker xs noXAxis noTooltip data={deliveries(e)} strings={words}
+                               aria-label={`Last ${e.recent.length} deliveries to ${e.url}: ${failed} failed`} />
+                <Text xs secondary={e.status !== "failing"} danger={e.status === "failing"} wFull textRight>{e.note}</Text>
+              </Grid2>
             </Col>
           );
         })}

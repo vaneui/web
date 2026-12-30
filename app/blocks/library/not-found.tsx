@@ -1,4 +1,4 @@
-import { Button, Card, Col, Container, Grid2, Input, Link, PageTitle, Row, Section, Text, Title } from "@vaneui/ui";
+import { Avatar, Button, Card, Col, Container, Grid2, Input, Link, PageTitle, Row, Section, Text, Title } from "@vaneui/ui";
 import { Activity, BookText, ListIcon, Search, Tag } from "lucide-react";
 import { Navbar } from "./navbar";
 import { Footer } from "./footer";
@@ -17,11 +17,11 @@ export function NotFound() {
       <Section as="main" lg>
         <Container itemsStretch>
           <Col xl>
-            <Col lg itemsCenter className="py-12 max-mobile:py-4">
+            <Col xl gapLg itemsCenter paddingY>
               <Col itemsCenter>
                 <Text fontMono fontSemibold accent>Error 404</Text>
-                <PageTitle lg textCenter className="max-w-2xl">We can&apos;t find that page</PageTitle>
-                <Text lg secondary textCenter textBalance className="max-w-xl">
+                <PageTitle lg textCenter>We can&apos;t find that page</PageTitle>
+                <Text lg secondary textCenter textBalance>
                   The link may be old, or the address has a typo. Search for what you need, or start from one of the pages below.
                 </Text>
               </Col>
@@ -34,7 +34,7 @@ export function NotFound() {
             <Grid2>
               {places.map((p) => (
                 <Card key={p.href} href={p.href} row itemsStart>
-                  <Col accent rounded itemsCenter justifyCenter noShrink className="size-10"><p.icon size={18} /></Col>
+                  <Avatar lg accent rounded alt=""><p.icon /></Avatar>
                   <Col xs noGap>
                     <Title as="h2">{p.title}</Title>
                     <Text secondary>{p.text}</Text>

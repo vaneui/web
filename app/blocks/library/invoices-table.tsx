@@ -29,7 +29,7 @@ export function InvoicesTable() {
               <Th secondary>Description</Th>
               <Th secondary textRight>Amount</Th>
               <Th secondary>Status</Th>
-              <Th className="w-12"><Text srOnly>Download</Text></Th>
+              <Th><Text srOnly>Download</Text></Th>
             </Tr>
           </Thead>
           <Tbody>

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Button, Card, Col, Field, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Radio, Text, Title } from "@vaneui/ui";
+import { Avatar, Button, Card, Col, Field, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Radio, Text, Title } from "@vaneui/ui";
 import { File, FileText, type LucideIcon, TrendingDown } from "lucide-react";
 
 const templates: { id: string; name: string; text: string; icon: LucideIcon }[] = [
@@ -32,7 +32,7 @@ export function NewReportDialog({ open, onClose }: { open: boolean; onClose: () 
             {templates.map((t) => (
               <Card key={t.id} as="label" sm row itemsCenter cursorPointer
                     className="has-checked:outline-2 has-checked:-outline-offset-1 has-checked:outline-[color:var(--seed-accent,var(--color-bg-filled-accent))]">
-                <Col accent rounded itemsCenter justifyCenter noShrink className="size-9"><t.icon size={16} /></Col>
+                <Avatar accent rounded alt=""><t.icon /></Avatar>
                 <Col xs noGap flex1 minW0>
                   <Text sm fontMedium>{t.name}</Text>
                   <Text sm secondary>{t.text}</Text>

@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { Button, Card, Col, Field, Grid2, Link, Row, Text, Title, type CardProps } from "@vaneui/ui";
+import { Avatar, Button, Card, Col, Field, Grid2, Link, Row, Text, Title, type CardProps } from "@vaneui/ui";
 import { Send } from "lucide-react";
 
 /** A sales form: name, work email, company, revenue band and a message. Sending it shows a thank-you in its place. */
@@ -9,11 +9,11 @@ export function ContactForm(props: CardProps) {
   if (sentTo) {
     return (
       <Card lg itemsCenter justifyCenter {...props}>
-        <Col itemsCenter className="max-w-sm">
-          <Col success pill itemsCenter justifyCenter noShrink className="size-12"><Send size={20} /></Col>
+        <Col itemsCenter>
+          <Avatar xl success alt=""><Send /></Avatar>
           <Col xs noGap itemsCenter role="status">
             <Title as="h2" lg textCenter>Thanks, we have it</Title>
-            <Text secondary textCenter>Sofia from our sales team will write to {sentTo} within one working day.</Text>
+            <Text secondary textCenter textBalance>Sofia from our sales team will write to {sentTo} within one working day.</Text>
           </Col>
           <Button type="button" secondary onClick={() => setSentTo("")}>Send another message</Button>
         </Col>
@@ -42,12 +42,10 @@ export function ContactForm(props: CardProps) {
       </Field>
       <Field textarea label="What should we know?" name="message" rows={4}
              placeholder="Your billing system, how many products and currencies, and what you report on today." />
-      <Row justifyBetween flexWrap>
-        <Col flex1 className="min-w-48">
-          <Text xs tertiary>
-            We use your details to answer you, nothing else. <Link href="/legal/privacy">Privacy policy</Link>
-          </Text>
-        </Col>
+      <Row justifyBetween mobileStack>
+        <Text xs tertiary flex1 mobileWFull>
+          We use your details to answer you, nothing else. <Link href="/legal/privacy">Privacy policy</Link>
+        </Text>
         <Button type="submit" filled md noShrink mobileWFull>Send message</Button>
       </Row>
     </Card>

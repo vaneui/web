@@ -1,4 +1,4 @@
-import { Badge, Card, Col, Img, Link, Row, Text, Title, type CardProps } from "@vaneui/ui";
+import { Badge, Card, Col, Img, Link, Row, Stack, Text, Title, type CardProps } from "@vaneui/ui";
 import { Byline, type Post } from "./_blog";
 
 export const featured: Post = {
@@ -22,7 +22,7 @@ export function FeaturedPost({ post = featured, ...props }: { post?: Post } & Ca
           {/* hFull: beside the text the cover fills the row's height; stacked, it keeps 16:9 */}
           <Img src={post.cover} alt="" width={1200} height={675} sharp wFull hFull aspectVideo />
         </Col>
-        <Col lg flex1 justifyCenter padding className="min-w-[min(20rem,100%)] tablet:p-10">
+        <Stack xl gapLg flexNowrap flex1 justifyCenter className="min-w-[min(20rem,100%)]">
           <Col>
             <Row sm>
               <Badge accent>{post.category}</Badge>
@@ -34,7 +34,7 @@ export function FeaturedPost({ post = featured, ...props }: { post?: Post } & Ca
             <Text secondary>{post.excerpt}</Text>
           </Col>
           <Byline post={post} />
-        </Col>
+        </Stack>
       </Row>
     </Card>
   );

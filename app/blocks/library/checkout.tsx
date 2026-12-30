@@ -98,9 +98,9 @@ export function Checkout() {
             <Col as="fieldset" minW0 aria-labelledby="payment-title">
               <Row justifyBetween itemsBaseline>
                 <Title id="payment-title" as="h2">Payment</Title>
-                <Row xs>
-                  <Text as="span" xs tertiary><Lock size={14} /></Text>
-                  <Text xs tertiary className="self-baseline">Encrypted, never stored</Text>
+                <Row xs itemsBaseline>
+                  <Text as="span" xs tertiary><Lock size={12} /></Text>
+                  <Text xs tertiary>Encrypted, never stored</Text>
                 </Row>
               </Row>
               <Field type="text" label="Card number" name="cardNumber" inputMode="numeric" autoComplete="cc-number"

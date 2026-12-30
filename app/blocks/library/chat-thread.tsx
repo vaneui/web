@@ -8,11 +8,11 @@ import { LostAccounts } from "./lost-accounts";
 export function ChatThread(props: SectionProps) {
   return (
     <Section as="main" {...props}>
-      <Container>
-        <Col xl wFull className="max-w-3xl">
+      <Container xs itemsStretch>
+        <Col xl>
           {/* The question */}
           <Row justifyEnd itemsStart sm>
-            <Card sm secondary className="max-w-lg">
+            <Card sm secondary>
               <Text>Why did MRR drop in November? Break it down by plan.</Text>
             </Card>
             <Avatar sm src="/images/avatars/ana-diaz.svg" name="Ana Diaz" alt="" />

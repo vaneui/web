@@ -10,7 +10,7 @@ export function CtaBand() {
         {/* data-theme="dark" makes the band a dark island in a light page: the card, text and buttons take the dark colors */}
         <Card data-theme="dark" noPadding noGap overflowHidden shadow>
           <Row noGap itemsStretch tabletStack>
-            <Col xl justifyCenter flex1 padding className="tablet:p-14">
+            <Col xl justifyCenter flex1 padding>
               <Col>
                 <SectionTitle xl>Your next board meeting, already prepared</SectionTitle>
                 <Text lg secondary>

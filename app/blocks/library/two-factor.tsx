@@ -30,7 +30,7 @@ export function TwoFactor() {
   return (
     <AuthFrame>
       <Col as="form" lg onSubmit={(e) => e.preventDefault()}>
-        <AuthHead icon={<Smartphone size={22} />} title="Enter your code">
+        <AuthHead icon={<Smartphone />} title="Enter your code">
           Open your authenticator app and type the six digits it shows for Fieldnote.
         </AuthHead>
 

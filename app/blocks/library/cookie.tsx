@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Card, Col, Link, Row, Section, Text, Title } from "@vaneui/ui";
+import { Avatar, Button, Card, Col, Link, Row, Section, Text, Title } from "@vaneui/ui";
 import { Cookie } from "lucide-react";
 import { CookiePreferencesDialog } from "./cookie-preferences";
 
@@ -14,7 +14,7 @@ export function CookieConsent() {
     <Section fixed pointerEventsNone className="bottom-0 z-40">
       <Card as="section" aria-labelledby="cookie-title" lg shadow wFull pointerEventsAuto className="max-w-md">
         <Row itemsStart>
-          <Col accent pill itemsCenter justifyCenter noShrink className="size-10"><Cookie size={20} /></Col>
+          <Avatar lg accent alt=""><Cookie /></Avatar>
           <Col xs>
             <Title id="cookie-title" as="h2">A few cookies, your choice</Title>
             <Text secondary>

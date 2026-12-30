@@ -23,8 +23,8 @@ export function RevenueDashboard({ current = "/dashboard" }: { current?: string 
     <Row noGap itemsStretch secondary minHDvh style={{ "--seed-accent": "#2f5bea" } as CSSProperties}>
       <AppSidebar current={current} laptopHide />
       <Card as="main" flex1 noPadding noGap minW0 className="m-2 ml-0 max-desktop:ml-2">
-        <Row paddingX justifyBetween borderB className="h-14">
-          <Row sm minW0>
+        <Row paddingX justifyBetween borderB>
+          <Row sm paddingY minW0>
             <Menu trigger={<IconButton laptopShow ghost secondary aria-label="Open navigation"><MenuIcon size={16} /></IconButton>}>
               {[...nav, ...workspace].map((item) => (
                 <MenuItem key={item.href} href={item.href} aria-current={item.href === current ? "page" : undefined}>{item.label}</MenuItem>

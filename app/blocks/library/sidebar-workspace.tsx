@@ -10,8 +10,8 @@ export function SidebarWorkspace({ current = "/inbox" }: { current?: string }) {
 
       {/* The page */}
       <Col as="main" flex1 minW0 noGap primary borderL>
-        <Row paddingX justifyBetween borderB className="h-14">
-          <Row sm>
+        <Row paddingX justifyBetween borderB>
+          <Row sm paddingY>
             <WorkspaceMenu current={current} />
             <Title as="h1">Inbox</Title>
             <Badge accent>5 new</Badge>

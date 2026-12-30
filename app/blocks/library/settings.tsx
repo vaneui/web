@@ -8,8 +8,8 @@ import { Logo } from "./_shared";
 export function SettingsPage({ current = "/settings/profile" }: { current?: string }) {
   return (
     <Col noGap secondary minHDvh>
-      <Row as="header" paddingX justifyBetween primary borderB className="h-14">
-        <Row sm>
+      <Row as="header" paddingX justifyBetween primary borderB>
+        <Row sm paddingY>
           <Logo />
           <Text fontSemibold>Fieldnote</Text>
           <Text tertiary aria-hidden="true">/</Text>

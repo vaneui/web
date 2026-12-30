@@ -22,7 +22,7 @@ function Waterfall() {
   const y = (v: number) => H * (1 - (v - min) / (max - min));
   return (
     <Col xs>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" aria-hidden="true">
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" aria-hidden="true">
         {steps.map((s, i) => {
           const top = s.kind === "total" ? s.value : s.kind === "up" ? s.base + s.value : s.base;
           const bottom = s.kind === "total" ? min : s.kind === "up" ? s.base : s.base - s.value;
@@ -64,7 +64,7 @@ function CohortGrid() {
           <Text xs tertiary className="w-8">{["Jun", "Jul", "Aug", "Sep", "Oct"][r]}</Text>
           <Row xs flex1>
             {Array.from({ length: 6 }, (_, c) => (
-              <Col key={c} xs flex1 itemsCenter justifyCenter rounded className="h-7"
+              <Col key={c} xs paddingY flex1 itemsCenter rounded
                    style={{ background: row[c] ? tint(Math.round((row[c] - 72) * 2.4)) : "transparent" }}>
                 {row[c] ? <Text xs whitespaceNowrap>{row[c]}</Text> : null}
               </Col>
@@ -86,7 +86,7 @@ const segments = [
 function Forecast() {
   const W = 260, H = 120;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" aria-hidden="true">
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" aria-hidden="true">
       <path d="M150 52 C180 44 215 30 260 14 L260 58 C215 66 180 70 150 64 Z" style={{ fill: tint(18) }} />
       <path d="M0 98 C30 92 55 90 80 80 S125 64 150 58" fill="none" style={{ stroke: ACCENT }} strokeWidth="2.5" strokeLinecap="round" />
       <path d="M150 58 C180 54 215 46 260 36" fill="none" style={{ stroke: ACCENT }} strokeWidth="2.5" strokeLinecap="round" strokeDasharray="5 5" />
@@ -124,7 +124,7 @@ export function FeaturesBento() {
     <Section lg>
       <Container itemsStretch>
         <Col xl>
-          <Col className="max-w-2xl">
+          <Col>
             <SectionTitle xl>Your revenue, explained line by line</SectionTitle>
             <Text lg secondary>Each tile below is a screen in Fieldnote, drawn with the same components you get in this block.</Text>
           </Col>

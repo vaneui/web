@@ -17,15 +17,15 @@ export const appTabs = [
 export function AppHeader({ current = "/reports" }: { current?: string }) {
   return (
     <Col as="header" noGap primary borderB sticky className="z-10">
-      <Row paddingX justifyBetween className="h-14">
-        <Row sm minW0>
+      <Row paddingX justifyBetween>
+        <Row sm paddingY minW0>
           <Logo />
           <Text fontSemibold mobileHide>Fieldnote</Text>
           <Text tertiary mobileHide aria-hidden="true">/</Text>
-          {/* min-w-0 lets the button shrink on a narrow phone, and its label ends in an ellipsis */}
+          {/* overflowHidden lets the button shrink on a narrow phone, and its label ends in an ellipsis */}
           <Menu trigger={
-            <Button ghost secondary className="min-w-0">
-              <span className="vane-text-run truncate">Growth team</span>
+            <Button ghost secondary overflowHidden>
+              <Text as="span" inheritSize truncate>Growth team</Text>
               <ChevronsUpDown size={14} />
             </Button>
           }>

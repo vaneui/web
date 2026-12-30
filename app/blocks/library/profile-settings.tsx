@@ -11,7 +11,7 @@ export function ProfileSettingsCard() {
       </Col>
       <Row lg flexWrap>
         <Avatar xl src="/images/avatars/ana-diaz.svg" name="Ana Diaz" />
-        <Col sm flex1 className="min-w-48">
+        <Col sm flexAuto>
           <Row sm flexWrap>
             <Button secondary type="button">Upload a photo</Button>
             <Button ghost secondary type="button">Remove</Button>

@@ -1,4 +1,4 @@
-import { Avatar, Button, Card, Col, Container, Grid3, PageTitle, Row, Section, Text, Title } from "@vaneui/ui";
+import { Avatar, Button, Card, Col, Container, PageTitle, Row, Section, Text, Title } from "@vaneui/ui";
 import { Check } from "lucide-react";
 import { PricingPlan, plans } from "./pricing-plan";
 
@@ -11,14 +11,14 @@ export function Pricing() {
         <Col xl>
           <Col itemsCenter>
             <PageTitle lg textCenter>Pay for the revenue you track, not the seats you add</PageTitle>
-            <Text lg secondary textCenter textBalance className="max-w-2xl">
+            <Text lg secondary textCenter textBalance>
               Every plan has unlimited seats, so the whole company can read the numbers. Prices are per month, billed yearly.
             </Text>
           </Col>
 
-          <Grid3 itemsStretch className="max-tablet:grid-cols-1">
-            {plans.map((p) => <PricingPlan key={p.name} plan={p} />)}
-          </Grid3>
+          <Row tabletStack itemsStretch>
+            {plans.map((p) => <PricingPlan key={p.name} plan={p} flex1 />)}
+          </Row>
 
           <Card lg>
             <Row justifyBetween tabletStack itemsStretch>
@@ -26,7 +26,7 @@ export function Pricing() {
                 <Avatar lg src="/images/avatars/kenji-sato.svg" name="Kenji Sato" />
                 <Col xs>
                   <Title>Enterprise</Title>
-                  <Text secondary className="max-w-xl">
+                  <Text secondary>
                     Over $5M a month, custom contracts or your own data region? Kenji and the team set up a plan
                     with a named analyst and a review every quarter.
                   </Text>

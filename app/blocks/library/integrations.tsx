@@ -18,7 +18,7 @@ export function Integrations() {
         <Col xl>
           <Col>
             <SectionTitle xl>Works with the tools you already pay for</SectionTitle>
-            <Text lg secondary className="max-w-2xl">
+            <Text lg secondary textBalance>
               Connect billing once and Fieldnote rebuilds your history. The rest send alerts where your team reads them and copy the
               numbers to your warehouse and your books.
             </Text>

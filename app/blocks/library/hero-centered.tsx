@@ -6,7 +6,7 @@ const readers = ["Maya Okafor", "Jonas Lindqvist", "Lucía Fernández", "Kenji S
 
 function Stars() {
   return (
-    <Text as="span" warning inlineFlex itemsCenter className="h-6 gap-0.5">
+    <Text as="span" warning inlineFlex>
       {[0, 1, 2, 3, 4].map((i) => <Star key={i} size={16} fill="currentColor" strokeWidth={0} />)}
     </Text>
   );
@@ -17,7 +17,7 @@ export function HeroCentered() {
     <Section lg>
       <Container itemsStretch>
         <Col xl itemsCenter>
-          <Col lg itemsCenter className="max-w-3xl">
+          <Container xs gapLg>
             <Badge href="/changelog/forecasts" md whitespaceNormal>
               <Badge accent filled xs>New</Badge> Forecasts: see next quarter&apos;s revenue today <ArrowRight size={14} />
             </Badge>
@@ -39,10 +39,10 @@ export function HeroCentered() {
                 <Text sm secondary>4.9 from 1,200 finance and growth teams</Text>
               </Col>
             </Row>
-          </Col>
+          </Container>
 
           {/* The product picture: a screenshot of the app, with a dark one for dark mode */}
-          <Card secondary sm wFull className="max-w-6xl">
+          <Card secondary sm wFull>
             <Img src="/images/blocks/fieldnote-dashboard-light.webp" width={1920} height={1200} wFull border shadow
                  alt="The Fieldnote revenue dashboard: four stat cards, a revenue chart and a customer table" className="dark:hidden" />
             <Img src="/images/blocks/fieldnote-dashboard-dark.webp" width={1920} height={1200} wFull border shadow

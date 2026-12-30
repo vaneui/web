@@ -5,7 +5,7 @@ import { SURFACE, tint } from "./_shared";
 /** The banner of the profile card: a soft wash of the accent with a rising line */
 function Cover() {
   return (
-    <svg viewBox="0 0 320 88" preserveAspectRatio="none" className="w-full h-22 block" aria-hidden="true">
+    <svg viewBox="0 0 320 88" preserveAspectRatio="none" width="100%" height="88" aria-hidden="true">
       <rect width="320" height="88" style={{ fill: tint(14) }} />
       <path d="M0 70 C40 66 60 52 96 56 S150 40 184 44 S250 20 320 14 V88 H0 Z" style={{ fill: tint(16) }} />
       <path d="M0 70 C40 66 60 52 96 56 S150 40 184 44 S250 20 320 14" fill="none" style={{ stroke: tint(70) }} strokeWidth="2" />

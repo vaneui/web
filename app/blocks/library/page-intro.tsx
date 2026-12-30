@@ -27,8 +27,8 @@ export function PageIntro({
               <BreadcrumbItem>{page}</BreadcrumbItem>
             </Breadcrumb>
             <Col>
-              <PageTitle lg className="max-w-3xl">{title}</PageTitle>
-              <Text lg secondary className="max-w-2xl">{text}</Text>
+              <PageTitle lg textBalance>{title}</PageTitle>
+              <Text lg secondary textBalance>{text}</Text>
             </Col>
           </Col>
           <Grid4>

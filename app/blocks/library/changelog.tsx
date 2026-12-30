@@ -34,7 +34,7 @@ export function Changelog({ titleTag = "h2" }: { titleTag?: "h1" | "h2" }) {
   return (
     <Section lg>
       <Container itemsStretch>
-        <Col xl className="max-w-4xl">
+        <Col xl>
           <Row justifyBetween itemsEnd flexWrap>
             <Col>
               <SectionTitle as={titleTag} xl>What changed in Fieldnote</SectionTitle>

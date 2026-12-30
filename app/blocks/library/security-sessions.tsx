@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Badge, Button, Card, Col, Divider, Row, Text, Title, type CardProps } from "@vaneui/ui";
+import { Avatar, Badge, Button, Card, Col, Divider, Row, Text, Title, type CardProps } from "@vaneui/ui";
 import { Laptop, ShieldCheck, Smartphone } from "lucide-react";
 
 type Session = { id: string; device: "laptop" | "phone"; name: string; place: string; active: string; current?: boolean };
@@ -25,7 +25,7 @@ export function SecuritySessions(props: CardProps) {
 
       <Row itemsStart flexWrap>
         <Row itemsStart flex1 minW0 className="min-w-56">
-          <Col success rounded itemsCenter justifyCenter noShrink className="size-10"><ShieldCheck size={20} /></Col>
+          <Avatar lg success rounded alt=""><ShieldCheck /></Avatar>
           <Col xs minW0>
             <Row xs flexWrap>
               <Text sm fontMedium>Two-step sign-in</Text>

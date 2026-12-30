@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Badge, Button, Card, Col, Container, Divider, Grid3, Progress, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
+import { Badge, Button, Card, Col, Container, Divider, Progress, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
 import { TrendingUp } from "lucide-react";
 import { Logo } from "./_shared";
 
@@ -85,12 +85,12 @@ export function HowItWorks() {
         <Col xl>
           <Col itemsCenter>
             <SectionTitle xl textCenter>From billing data to a Monday email in ten minutes</SectionTitle>
-            <Text lg secondary textCenter textBalance className="max-w-2xl">No spreadsheet to clean first and no analyst to hire. Three steps, and the first two run once.</Text>
+            <Text lg secondary textCenter textBalance>No spreadsheet to clean first and no analyst to hire. Three steps, and the first two run once.</Text>
           </Col>
 
-          <Grid3 as="ol" lg itemsStretch className="max-tablet:grid-cols-1">
+          <Row as="ol" lg tabletStack itemsStretch>
             {steps.map((s, i) => (
-              <Col as="li" key={s.title} lg>
+              <Col as="li" key={s.title} lg flex1>
                 {/* The panels are pictures of the product: inert keeps them out of the tab order and away from screen readers */}
                 <Card secondary justifyCenter inert className="min-h-52 max-tablet:min-h-0">
                   <Card sm>{s.panel}</Card>
@@ -105,7 +105,7 @@ export function HowItWorks() {
                 </Col>
               </Col>
             ))}
-          </Grid3>
+          </Row>
         </Col>
       </Container>
     </Section>

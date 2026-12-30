@@ -12,12 +12,12 @@ export function StatsBand() {
     <Section lg>
       <Container itemsStretch>
         <Col xl>
-          <Row justifyBetween itemsEnd flexWrap>
-            <Col className="max-w-2xl">
+          <Row justifyBetween itemsEnd mobileStack>
+            <Col>
               <SectionTitle xl>The numbers behind 2,400 subscription companies</SectionTitle>
               <Text lg secondary>Measured every hour from the billing data our customers connect, not from a survey.</Text>
             </Col>
-            <Button href="/report-2026" secondary md>Read the 2026 report</Button>
+            <Button href="/report-2026" secondary md noShrink mobileWFull>Read the 2026 report</Button>
           </Row>
 
           <Grid4 divided tabularNums>

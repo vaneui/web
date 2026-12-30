@@ -18,9 +18,7 @@ export function NotificationListCard() {
         {inbox.map((n) => (
           <Row key={n.text} sm padding itemsStart>
             {"icon" in n ? (
-              <Col danger={n.tone === "danger"} success={n.tone === "success"} accent={n.tone === "accent"} noGap noShrink itemsCenter justifyCenter pill className="size-8">
-                <n.icon size={16} />
-              </Col>
+              <Avatar sm danger={n.tone === "danger"} success={n.tone === "success"} accent={n.tone === "accent"} alt=""><n.icon /></Avatar>
             ) : (
               <Avatar sm src={face(n.who)} name={n.who} />
             )}

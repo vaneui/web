@@ -93,7 +93,7 @@ export function Subscriptions() {
             <Table hoverable alignMiddle tabularNums>
               <Thead>
                 <Tr secondary>
-                  <Th className="w-10">
+                  <Th>
                     <Checkbox aria-label="Select all" checked={allOn} onChange={() => setSelected(allOn ? [] : rows.map((r) => r.id))} />
                   </Th>
                   <Th secondary>Customer</Th>
@@ -104,7 +104,7 @@ export function Subscriptions() {
                   <Th secondary>Health</Th>
                   <Th secondary>Renews</Th>
                   <Th secondary>Owner</Th>
-                  <Th className="w-12"><Text srOnly>Actions</Text></Th>
+                  <Th><Text srOnly>Actions</Text></Th>
                 </Tr>
               </Thead>
               <Tbody>

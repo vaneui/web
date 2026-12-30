@@ -11,7 +11,7 @@ function ChangeBar({ value }: { value: number }) {
   const W = 160, mid = W * 0.72, scale = (W * 0.7) / 9820;
   const w = Math.abs(value) * scale;
   return (
-    <svg viewBox={`0 0 ${W} 14`} preserveAspectRatio="none" className="block w-full h-3.5" aria-hidden="true">
+    <svg viewBox={`0 0 ${W} 14`} preserveAspectRatio="none" width="100%" height="14" aria-hidden="true">
       <line x1={mid} x2={mid} y1="0" y2="14" stroke="currentColor" strokeOpacity="0.25" vectorEffect="non-scaling-stroke" />
       {value >= 0
         ? <rect x={mid} y="2" width={w} height="10" rx="2" style={{ fill: ACCENT }} />

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Button, Col, Field, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Row, Text, Title } from "@vaneui/ui";
+import { Avatar, Button, Col, Field, Modal, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Row, Text, Title } from "@vaneui/ui";
 import { Trash } from "lucide-react";
 
 const report = { name: "Q4 board pack", views: 214, shares: 6, schedule: "every Monday at 8:00" };
@@ -16,9 +16,7 @@ export function DeleteReportDialog({ open, onClose }: { open: boolean; onClose: 
     <Modal open={open} onClose={close} initialFocus={confirmField}>
       <ModalHeader itemsStart>
         <Row itemsStart>
-          <Col danger pill itemsCenter justifyCenter noShrink className="size-10">
-            <Trash size={18} />
-          </Col>
+          <Avatar lg danger alt=""><Trash /></Avatar>
           <Col xs noGap>
             <Title>Delete this report?</Title>
             <Text sm secondary>{report.name} goes for everyone in Halcyon Labs. You cannot undo this.</Text>

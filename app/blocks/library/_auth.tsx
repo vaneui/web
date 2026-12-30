@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Card, Col, Link, Row, Section, Text, Title } from "@vaneui/ui";
+import { Avatar, Card, Col, Link, Row, Section, Text, Title } from "@vaneui/ui";
 import { ArrowLeft } from "lucide-react";
 import { Logo } from "./_shared";
 
@@ -25,7 +25,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
 export function AuthHead({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
     <Col itemsCenter>
-      <Col accent rounded itemsCenter justifyCenter noShrink className="size-12">{icon}</Col>
+      <Avatar xl accent rounded alt="">{icon}</Avatar>
       <Col xs itemsCenter>
         <Title as="h1" xl textCenter>{title}</Title>
         <Text secondary textCenter>{children}</Text>

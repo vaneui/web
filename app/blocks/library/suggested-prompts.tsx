@@ -19,8 +19,8 @@ export function SuggestedPrompts() {
 
   return (
     <Section as="main" justifyCenter minHDvh>
-      <Container>
-        <Col xl wFull className="max-w-3xl">
+      <Container xs itemsStretch>
+        <Col xl>
           <Col itemsCenter>
             <Logo size={44} />
             <Col xs itemsCenter>

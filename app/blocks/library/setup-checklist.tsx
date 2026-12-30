@@ -49,14 +49,14 @@ export function SetupChecklist({ onDismiss, ...props }: { onDismiss?: () => void
           const isNext = t === next;
           return (
             <Row key={t.id} as="li" sm itemsStart paddingY borderT>
-              {/* A column one title line tall centres the checkbox on the first line */}
-              <Col justifyCenter noShrink className="h-6">
+              {/* In a Text the checkbox sits in the middle of a line of text, level with the title */}
+              <Text as="span" sm noShrink>
                 <Checkbox id={`task-${t.id}`} checked={isDone} onChange={() => toggle(t.id)} />
-              </Col>
+              </Text>
               <Col sm flex1 minW0>
                 <Row justifyBetween itemsBaseline={!isDone}>
-                  <Label md htmlFor={`task-${t.id}`}>
-                    <Text as="span" fontMedium secondary={isDone} lineThrough={isDone}>{t.title}</Text>
+                  <Label htmlFor={`task-${t.id}`}>
+                    <Text as="span" sm fontMedium secondary={isDone} lineThrough={isDone}>{t.title}</Text>
                   </Label>
                   {isDone
                     ? <Badge success>Done</Badge>

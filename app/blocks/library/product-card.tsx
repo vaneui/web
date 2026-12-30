@@ -35,7 +35,7 @@ export function ProductCard({ product = products[2], ...props }: { product?: Pro
       <Col relative noGap>
         <Img src={shot(p.img)} width={800} height={800} wFull aspectSquare alt={`${p.name} in ${p.detail.split(",")[0].toLowerCase()}`} />
         {(p.was || p.isNew) && (
-          <Row absolute xs className="top-3 left-3">
+          <Row absolute sm gapXs padding>
             {p.was && <Badge danger filled>Save ${p.was - p.price}</Badge>}
             {p.isNew && <Badge filled>New</Badge>}
           </Row>

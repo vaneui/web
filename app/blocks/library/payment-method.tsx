@@ -4,7 +4,7 @@ import { ACCENT } from "./_shared";
 // A card picture drawn in SVG: the accent hue with the text color on top
 function PaymentCard() {
   return (
-    <svg viewBox="0 0 320 196" className="w-full h-auto" role="img" aria-label="Visa card ending in 4242, expires 09/28">
+    <svg viewBox="0 0 320 196" width="100%" role="img" aria-label="Visa card ending in 4242, expires 09/28">
       <defs>
         <linearGradient id="billing-card" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" style={{ stopColor: ACCENT }} />
