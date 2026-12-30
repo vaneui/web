@@ -1777,27 +1777,37 @@ export async function auditForcedColors(page, theme) {
   return readings.flatMap((r) => cornerIssues(r, true)).map((issue) => `in forced colors ${issue}`);
 }
 
-/** Runs in the page: where in its box each drawing has its component, its labels and its lines */
+/** Runs in the page: where in its box each drawing has its component, its labels with their values, and its lines */
 function marksOf() {
   return [...document.querySelectorAll('[data-blueprint]')].map((figure) => {
     const from = figure.getBoundingClientRect();
     const place = (el) => (({ left, top, right, bottom }) => [left - from.left, top - from.top, right - from.left, bottom - from.top])(el.getBoundingClientRect());
+    /** A turned element has a wider box. An important style sets it upright and leaves its animation running */
+    const upright = (el) => {
+      const style = el.getAttribute('style');
+      for (const name of ['transform', 'rotate']) el.style.setProperty(name, 'none', 'important');
+      const placed = place(el);
+      if (style === null) el.removeAttribute('style');
+      else el.setAttribute('style', style);
+      return placed;
+    };
     const subject = figure.querySelector('[data-blueprint-subject]');
+    const component = [...subject.querySelectorAll('*')].find((el) => [...el.classList].some((c) => c.startsWith('vane-'))) ?? subject;
     return {
       name: figure.getAttribute('data-blueprint'),
-      component: place([...subject.querySelectorAll('*')].find((el) => [...el.classList].some((c) => c.startsWith('vane-'))) ?? subject),
-      labels: [...figure.querySelectorAll('[data-blueprint-label], [data-blueprint-tick]')].map((el) => [el.getAttribute('data-blueprint-label') ?? el.textContent.trim(), place(el)]),
+      component: component.matches('.vane-spinner') ? upright(component) : place(component),
+      labels: [...figure.querySelectorAll('[data-blueprint-label], [data-blueprint-tick]')].map((el) => [el.getAttribute('data-blueprint-label') ?? el.textContent.trim(), place(el), el.getAttribute('data-value')]),
       lines: [...figure.querySelectorAll('svg :is(path, line, polyline, polygon, rect, circle, ellipse)')].filter((el) => !el.closest('[data-blueprint-subject], [data-blueprint-map], defs')).map(place),
     };
   });
 }
 
 /** What of a drawing's marks lies elsewhere than in `usual`, by more than a pixel */
-function movedMarks(usual, now) {
+function movedMarks(usual, now, usually = 'without them') {
   const far = (a, b) => Math.max(...a.map((n, i) => Math.abs(n - b[i])));
-  const moved = (what, px) => (px > 1 ? [`${what} lies ${Math.round(px)}px from where it lies without them`] : []);
-  if (usual.labels.map(([word]) => word).join() !== now.labels.map(([word]) => word).join()) return [`it shows ${now.labels.map(([word]) => word).join(', ') || 'no label'}, and ${usual.labels.map(([word]) => word).join(', ')} without them`];
-  if (usual.lines.length !== now.lines.length) return [`it has ${now.lines.length} lines, and ${usual.lines.length} without them`];
+  const moved = (what, px) => (px > 1 ? [`${what} lies ${Math.round(px)}px from where it lies ${usually}`] : []);
+  if (usual.labels.map(([word]) => word).join() !== now.labels.map(([word]) => word).join()) return [`it shows ${now.labels.map(([word]) => word).join(', ') || 'no label'}, and ${usual.labels.map(([word]) => word).join(', ')} ${usually}`];
+  if (usual.lines.length !== now.lines.length) return [`it has ${now.lines.length} lines, and ${usual.lines.length} ${usually}`];
   return [
     ...moved('the component', far(usual.component, now.component)),
     ...usual.labels.flatMap(([word, place], i) => moved(`the label "${word}"`, far(place, now.labels[i][1]))),
@@ -1935,6 +1945,85 @@ export async function auditLostScripts(browser, url, { width = 1280 } = {}) {
   }
   await context.close();
   return issues.map((issue) => `${width}px: when the page's scripts do not load ${issue}`);
+}
+
+/** Runs in the page: how far the Spinner of each drawing is turned, in degrees, and what turns it */
+function ringsOf() {
+  return [...document.querySelectorAll('[data-blueprint-subject] .vane-spinner')].map((ring) => {
+    const { transform, rotate, animation } = getComputedStyle(ring);
+    const { a, b } = new DOMMatrixReadOnly(transform);
+    const ends = ring.getAnimations().map((turn) => turn.effect.getComputedTiming().endTime);
+    return {
+      name: ring.closest('[data-blueprint]').getAttribute('data-blueprint'),
+      angle: Math.atan2(b, a) * 180 / Math.PI + (parseFloat(rotate) || 0),
+      stops: ends.length > 0 && ends.every(Number.isFinite),
+      animation,
+    };
+  });
+}
+
+/** Runs in the page: holds the Spinner of each drawing at 45 degrees, where its box is 1.41 times as wide */
+function holdTurned() {
+  for (const turn of [...document.querySelectorAll('[data-blueprint-subject] .vane-spinner')].flatMap((ring) => ring.getAnimations())) {
+    turn.pause();
+    turn.currentTime = turn.effect.getComputedTiming().duration / 8;
+  }
+}
+
+/**
+ * Where motion is allowed the Spinner in a drawing turns, and the drawing is still the one of a reader without motion.
+ * @returns {Promise<string[]>}
+ */
+export async function auditTurning(browser, url, { widths = [1280, 375], drawTimeout = DRAW_TIMEOUT, redrawTimeout = REDRAW_TIMEOUT } = {}) {
+  const pages = await Promise.all(['reduce', 'no-preference'].map(async (reducedMotion) => {
+    const context = await browser.newContext({ viewport: { width: widths[0], height: 900 }, reducedMotion });
+    const page = await context.newPage();
+    await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
+    await within(page, drawTimeout, () => !document.querySelector('[data-blueprint]:not([data-drawn])'));
+    await page.evaluate(() => document.querySelector('[data-blueprint-subject] .vane-spinner').scrollIntoView({ block: 'center', behavior: 'instant' }));
+    return page;
+  }));
+  const [, turning] = pages;
+  const allowed = 'where motion is allowed';
+  const issues = [];
+
+  const from = await turning.evaluate(ringsOf);
+  const turns = await within(turning, redrawTimeout, `(from) => (${ringsOf})().every(({ angle }, i) => Math.abs(angle - from[i].angle) > 1)`, from);
+  for (const [i, { name, angle, stops, animation }] of (await turning.evaluate(ringsOf)).entries()) {
+    const say = (issue) => issues.push(`${widths[0]}px: ${allowed} blueprint ${name}: ${issue}`);
+    if (!turns && Math.abs(angle - from[i].angle) <= 1) say(`its Spinner stands still (animation: ${animation})`);
+    else if (stops) say(`its Spinner stops turning (animation: ${animation})`);
+  }
+
+  let before = null;
+  for (const width of widths) {
+    if (before) {
+      await turning.evaluate(holdTurned);
+      await Promise.all(pages.map((page) => page.setViewportSize({ width, height: 900 })));
+    }
+    const how = before ? 'drawn again while its Spinner is at 45 degrees' : allowed;
+    for (let rested = 0; ; rested += 100) {
+      const [usual, now] = await Promise.all(pages.map((page) => page.evaluate(marksOf)));
+      const found = usual.flatMap((drawing, i) => {
+        if (before && !movedMarks(before[i], drawing).length) return [`blueprint ${drawing.name}: it is not drawn again: this check no longer sees it`];
+        const moved = movedMarks(drawing, now[i], 'with reduced motion');
+        const values = drawing.labels.flatMap(([word, , value], at) => {
+          const said = now[i].labels[at]?.[2];
+          return said === value ? [] : [`the label "${word}" says ${said}, and ${value} with reduced motion`];
+        });
+        return (values.length ? values : moved).map((issue) => `blueprint ${drawing.name}: ${issue}`);
+      });
+      if (found.length && rested < redrawTimeout) {
+        await Promise.all(pages.map((page) => rest(page, 100)));
+        continue;
+      }
+      issues.push(...found.map((issue) => `${width}px: ${how} ${issue}`));
+      before = usual;
+      break;
+    }
+  }
+  await Promise.all(pages.map((page) => page.context().close()));
+  return issues;
 }
 
 /** Used on a docs page only where it shows them; one that is loaded elsewhere comes from another page's drawing. */
@@ -4259,9 +4348,11 @@ async function auditTarget(browser, base, target, theme, widths, first) {
     // None of these depends on the theme, so one theme is enough
     if (first) {
       const url = base + path;
+      const spins = await page.locator('[data-blueprint-subject] .vane-spinner').count() > 0;
       issues.push(...(await Promise.all([
         drawnByWidth.size ? auditUnscripted(browser, url, drawnByWidth) : [],
         drawnByWidth.size ? auditLargeText(browser, url, drawnByWidth) : [],
+        spins ? auditTurning(browser, url) : [],
         hasReference ? auditReferenceUnscripted(browser, url, { expected: referenceExpected }) : [],
         SCRIPTING_SAMPLE.includes(path) ? auditUnknownScripting(browser, url) : [],
         SCRIPTING_SAMPLE.includes(path) ? auditLostScripts(browser, url) : [],

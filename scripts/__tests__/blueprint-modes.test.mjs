@@ -2,7 +2,7 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { WATCH_ARRIVAL, auditArrival, auditBlueprints, auditDownloads, auditForcedMarks, auditLargeText, auditLetters, auditLostScripts, auditPrinted, auditUnknownScripting, hasDrawing, startBrowser } from '../audit-site.mjs';
+import { WATCH_ARRIVAL, auditArrival, auditBlueprints, auditDownloads, auditForcedMarks, auditLargeText, auditLetters, auditLostScripts, auditPrinted, auditTurning, auditUnknownScripting, hasDrawing, startBrowser } from '../audit-site.mjs';
 import { launchChromium, skipWithoutChromium, slowed } from './chromium.mjs';
 
 /** A web font with every letter 0.55em wide, because browsers round the letters of web fonts only. */
@@ -112,6 +112,30 @@ const page = (broken) => {
 </figure><h2>Basic usage</h2></main><script${breaks('sheet') ? ' async' : ''} src="/${broken.join()}.js"></script></body></html>` };
 };
 
+/** A Spinner of 16px, enlarged. Its script measures the turned box in `turned` and `shifted`. */
+const spinnerPage = (broken) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Spinner</title><link rel="icon" href="data:,"><style>
+  figure { position: relative; margin: 0; height: 18rem; }
+  [data-blueprint-subject] { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .vane-spinner { box-sizing: border-box; width: 16px; height: 16px; border: 2px solid; border-right-color: transparent; border-radius: 50%; animation: ${{ still: 'none', stops: 'turn .6s linear 10' }[broken] ?? 'turn .6s linear infinite'}; }
+  .measured .vane-spinner { animation: none; }
+  @keyframes turn { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .vane-spinner { animation: none; } }
+  [data-blueprint-label] { position: absolute; left: 0; }
+</style></head><body><main><figure data-blueprint="spinner"><div data-blueprint-subject><div class="vane-spinner"></div></div><b data-blueprint-label="Height"></b></figure></main><script>
+  const [figure, subject, ring, label] = ['figure', '[data-blueprint-subject]', '.vane-spinner', 'b'].map((s) => document.querySelector(s));
+  const boxOf = () => ring.getBoundingClientRect().height / (new DOMMatrixReadOnly(getComputedStyle(subject).transform).a || 1);
+  new ResizeObserver(() => {
+    const scale = figure.clientWidth < 600 ? 2 : 3;
+    figure.classList.toggle('measured', ${broken === 'held'});
+    const [size, room] = [${['turned', 'held'].includes(broken)} ? boxOf() : ring.offsetHeight, ${broken === 'shifted'} ? boxOf() : ring.offsetHeight];
+    figure.classList.remove('measured');
+    subject.style.transform = 'translate(' + (figure.clientWidth - room * scale) / 2 + 'px, 100px) scale(' + scale + ')';
+    label.dataset.value = label.textContent = Math.round(size * 10) / 10;
+    label.style.top = 100 + 16 * scale + 'px';
+    figure.toggleAttribute('data-drawn', true);
+  }).observe(figure);
+</script></body></html>`;
+
 /** What a docs page loads: the library names its components, the drawing code its labels */
 const component = (name) => `export const ${name} = () => {}; ${name}.displayName = "${name}";\n`;
 const DOWNLOADS = {
@@ -139,7 +163,7 @@ before(async () => {
     const sample = page(name.replace('drawing/', '').split(',').filter(Boolean));
     const [type, body] = ending === '.css' ? ['text/css', sample.css]
       : ending === '.js' ? ['text/javascript', docs ? docs.script : `(${draw})(${JSON.stringify(name.split(','))})`]
-        : ['text/html', docs ? `<!doctype html><html lang="en"><title>Docs</title><main>${docs.body}</main><script type="module" src="/${name}.js"></script></html>` : sample.html];
+        : ['text/html', docs ? `<!doctype html><html lang="en"><title>Docs</title><main>${docs.body}</main><script type="module" src="/${name}.js"></script></html>` : name.startsWith('spinner/') ? spinnerPage(name.slice(8)) : sample.html];
     response.writeHead(200, { 'content-type': type });
     // `sheet`: the stylesheet takes a while, as on a slow machine, and what it animates starts then
     setTimeout(() => response.end(body), ending === '.css' && name.includes('sheet') ? 2_500 : 0);
@@ -247,6 +271,21 @@ test('in forced colors a drawing has its marks where they are without them', { t
   assert.equal(shorthand.length, 1, shorthand.join('\n'));
   assert.match(shorthand[0], /^in forced colors blueprint card: the label "Text" lies [4-9]\dpx from where it lies without them$/);
   assert.deepEqual(once, ['in forced colors blueprint card: it is not drawn again when it is narrower: this check no longer sees it']);
+});
+
+test('a Spinner in a drawing turns, and the drawing is the one of a reader with reduced motion', { timeout: 60_000 }, async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const turning = (broken) => auditTurning(browser, `${base}/spinner/${broken}`, TIMEOUTS);
+  const [right, held, still, stops, turned, shifted] = await Promise.all(['', 'held', 'still', 'stops', 'turned', 'shifted'].map(turning));
+  assert.deepEqual(right, []);
+  // It stops the ring while it measures, which is as good as measuring without the box
+  assert.deepEqual(held, []);
+  assert.deepEqual(still, ['1280px: where motion is allowed blueprint spinner: its Spinner stands still (animation: none)']);
+  assert.deepEqual(stops, ['1280px: where motion is allowed blueprint spinner: its Spinner stops turning (animation: 0.6s linear 10 turn)']);
+  // At 1280px the angle is any, so only the second drawing is wrong every time
+  const again = '375px: drawn again while its Spinner is at 45 degrees blueprint spinner:';
+  assert.deepEqual(turned.filter((issue) => !issue.startsWith('1280px')), [`${again} the label "Height" says 22.6, and 16 with reduced motion`]);
+  assert.deepEqual(shifted.filter((issue) => !issue.startsWith('1280px')), [`${again} the component lies 7px from where it lies with reduced motion`]);
 });
 
 test('the squares of the paper come with the component, and are the right ones from the start', { timeout: 60_000 }, async (t) => {
