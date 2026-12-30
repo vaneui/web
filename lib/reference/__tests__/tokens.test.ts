@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 type Width = 'desktop' | 'tablet' | 'phone';
 interface Layer { offsetX: number; offsetY: number; blur: number; spread: number; color: { hex: string; alpha: number } }
-interface Row { group: string; name: string; paths: string[]; values: Array<{ path: string; text: string }>; description: string | null; copy: string }
+interface Row { group: string; name: string; paths: string[]; values: Array<{ path: string; text: string }>; copy: string }
 /** What lib/reference/tokens.ts exports, as the blocks, the Markdown printer and these tests read it */
 interface TokensModule {
   SPACING_BASE: { px: number; css: string };
@@ -218,8 +218,8 @@ test('allTokenRows: every token of tokens.json in exactly one row, named by its 
     assert.ok(CSS.includes(`${name}:`), `the stylesheet declares ${name}`);
     assert.equal(row?.name, name, `${path} is named ${name}, not by its path`);
     assert.equal(row?.copy, `var(${name})`, `${path} copies var(${name}), which is CSS`);
-    // The list's search reads a row's name, values and description, as the reader sees them
-    const found = rows.filter((r) => [r.name, ...r.values.map((v) => v.text), r.description ?? ''].join(' ').toLowerCase().includes(name));
+    // The list's search reads a row's name and values, as the reader sees them
+    const found = rows.filter((r) => [r.name, ...r.values.map((v) => v.text)].join(' ').toLowerCase().includes(name));
     assert.ok(found.some((r) => r.paths.includes(path)), `searching ${name} finds ${path} (found ${found.map((r) => r.name).join(', ') || 'nothing'})`);
   }
   // The groups, as the file groups its tokens
@@ -234,9 +234,9 @@ test('allTokenRows: every token of tokens.json in exactly one row, named by its 
   for (const row of rows) assert.equal(row.group, groupOf(row.paths[0]), `${row.name} is in ${groupOf(row.paths[0])}`);
 });
 
-test('allTokenRows: each row prints its value as tokens.json gives it, and its description', async () => {
+// What the page says of a token is in the site's own words: allTokensWording.test.ts
+test('allTokenRows: each row prints its value as tokens.json gives it', async () => {
   const { allTokenRows } = await load();
-  const byPath = new Map(leaves().map(([path, own, group]) => [path, { own, group }]));
   for (const row of allTokenRows()) {
     assert.deepEqual(row.values.map((v) => v.path), row.paths, `${row.name}: one value per path`);
     for (const { path, text } of row.values) {
@@ -266,11 +266,6 @@ test('allTokenRows: each row prints its value as tokens.json gives it, and its d
       } else if (typeof value === 'number') {
         assert.ok(prints(text, value, 0.00005), `${where} gives no ${value}`);
       }
-    }
-    for (const path of row.paths) {
-      const { own, group } = byPath.get(path)!;
-      const want = own ?? group;
-      if (want) assert.ok(row.description?.includes(want), `${row.name}: the description of ${path} ("${want.slice(0, 50)}") is missing`);
     }
   }
 });

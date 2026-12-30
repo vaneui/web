@@ -324,6 +324,134 @@ export function lineIssues(pairs) {
 }
 
 /**
+ * A part of a row against `next`, the row's name: px below it by the first lines, and by the other ways to be level.
+ * @typedef {{ words: string, next: string, table: boolean, line: number, baseline?: number, sample?: number, whole?: number, path: string }} RowReading
+ */
+
+/**
+ * Runs in the page: the rows of its tables and of its token lists, whose items open with a name in code.
+ * @returns {RowReading[]}
+ */
+export function readRows() {
+  const middle = ({ top, bottom }) => (top + bottom) / 2;
+  const around = (parts) => ({
+    top: Math.min(...parts.map((p) => p.top)), bottom: Math.max(...parts.map((p) => p.bottom)),
+    left: Math.min(...parts.map((p) => p.left)), right: Math.max(...parts.map((p) => p.right)),
+  });
+  const boxOf = (el) => around([el.getBoundingClientRect()]);
+  const beside = (a, b) => (a.left > b.right - 1 || b.left > a.right - 1) && Math.min(a.bottom, b.bottom) > Math.max(a.top, b.top);
+  const shown = (el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+  const clear = (color) => color === 'transparent' || /^rgba\(.*,\s*0\)$|\/\s*0%?\)$/.test(color);
+  const paints = (el) => {
+    const style = getComputedStyle(el);
+    return el.matches('svg, img') || !clear(style.backgroundColor) || style.backgroundImage !== 'none'
+      || (parseFloat(style.borderTopWidth) > 0 && !clear(style.borderTopColor)) || /[1-9]\d*px/.test(style.boxShadow);
+  };
+  const pen = document.createElement('canvas').getContext('2d');
+  /** The share of a line in this font that is above its baseline */
+  const aboveBaseline = (style) => {
+    pen.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const { fontBoundingBoxAscent: up, fontBoundingBoxDescent: down } = pen.measureText('x');
+    return up / (up + down);
+  };
+  const linesOf = (text) => {
+    const style = getComputedStyle(text.parentElement);
+    if (style.writingMode !== 'horizontal-tb' || clear(style.color)) return [];
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    return [...range.getClientRects()].filter((r) => r.width > 0.1)
+      .map((r) => ({ ...around([r]), kind: 'text', words: text.data.trim(), baseline: r.top + r.height * aboveBaseline(style) }));
+  };
+  /** What a reader sees in an element, in its order: lines of text, samples, and buttons that show an icon alone */
+  const partsOf = (el) => {
+    if (!shown(el)) return [];
+    const box = boxOf(el);
+    if (getComputedStyle(el).display !== 'contents' && Math.min(box.right - box.left, box.bottom - box.top) <= 2) return [];
+    if (el.matches('button, a') && !el.innerText.trim()) return [{ ...box, kind: 'button', words: el.getAttribute('aria-label') ?? '', el }];
+    if (el.matches('input, select, textarea, :has(> input)')) return [];
+    if (el.matches('svg, img, [aria-hidden=true]')) return [el, ...el.querySelectorAll('*')].some(paints) ? [{ ...box, kind: 'sample', words: 'the sample', el }] : [];
+    return [...el.childNodes].flatMap((node) => {
+      if (node.nodeType === Node.ELEMENT_NODE) return partsOf(node);
+      return node.nodeType === Node.TEXT_NODE && node.data.trim() ? linesOf(node) : [];
+    });
+  };
+  const textsOf = (parts) => parts.filter(({ kind }) => kind === 'text');
+  const stacked = (texts) => texts.some((text) => texts.some((other) => middle(text) > other.bottom));
+  /** A picture or a drawing of several lines is no sample on the line */
+  const small = (part, text) => part.bottom - part.top <= 2 * (text.bottom - text.top);
+  const cellsOf = (row) => [...row.children].flatMap((cell) => (getComputedStyle(cell).display === 'contents' ? cellsOf(cell) : [cell]))
+    .filter((cell) => !/^(absolute|fixed)$/.test(getComputedStyle(cell).position));
+  const pathOf = (el) => (el && el !== document.body ? `${pathOf(el.parentElement)} > ${el.tagName.toLowerCase()}` : '');
+  const opensWithCode = (item) => [...item.querySelectorAll('code')].some((code) => shown(code) && item.innerText.trim().startsWith(code.innerText.trim()));
+  const inColumns = (row) => /table-row|grid|flex/.test(getComputedStyle(row).display);
+  const rows = [...document.querySelectorAll('tr, [role=row], li, [role=listitem]')]
+    .filter((row) => shown(row) && inColumns(row) && (row.matches('tr, [role=row]') || opensWithCode(row)));
+
+  const readings = [];
+  for (const row of rows) {
+    const table = row.matches('tr');
+    const cells = cellsOf(row).map((el) => ({ el, size: getComputedStyle(el).fontSize, parts: partsOf(el) })).filter(({ parts }) => parts.length);
+    const name = cells.find(({ parts }) => textsOf(parts).length);
+    if (!name) continue;
+    const [first] = textsOf(name.parts);
+    const read = (part, next, more) => readings.push({ words: part.words, next: next.words, table, line: middle(part) - middle(next), path: `${pathOf(row)} ${part.kind}`, ...more });
+
+    for (const { el, size, parts } of cells) {
+      // A demo that gives one cell another size sets it off its row on purpose
+      if (el === name.el || !beside(around(parts), around(name.parts)) || (table && size !== name.size)) continue;
+      const [text] = textsOf(parts);
+      const part = text ?? parts.find((other) => other.kind === 'sample' && small(other, first));
+      if (!part) continue;
+      const more = {};
+      if (text) more.baseline = text.baseline - first.baseline;
+      if (stacked(textsOf(parts))) {
+        const beforeIt = parts.find((other) => other.kind === 'sample' && beside(other, text));
+        if (beforeIt) more.sample = middle(beforeIt) - middle(first);
+      }
+      // A table centers its cells as a whole; next to a name in a list only a card is centered
+      if (table ? stacked(textsOf([...parts, ...name.parts])) : paints(el)) more.whole = middle(around(parts)) - middle(around(name.parts));
+      read(part, first, more);
+    }
+
+    for (const { parts } of cells) {
+      for (const part of parts.filter(({ kind, words }) => kind === 'sample' || (kind === 'button' && /^copy\b/i.test(words)))) {
+        let holder = part.el.parentElement;
+        while (holder !== row && !textsOf(partsOf(holder)).length) holder = holder.parentElement;
+        const texts = holder === row ? [] : textsOf(partsOf(holder));
+        if (!texts.length || !beside(part, around(texts))) continue;
+        if (part.kind === 'button') read(part, texts[0]); // it belongs to the first line of a name that wraps
+        else if (small(part, texts[0])) read(part, texts[0], { whole: middle(part) - middle(around(texts)) });
+      }
+    }
+  }
+  return readings;
+}
+
+/** How far apart, in px, the first lines of a token's row can be and read as one line */
+const LEVEL = 1;
+/** In a table a cell can hold a text of another size, and what is centered as a whole has lines of its own height */
+const NEARLY_LEVEL = 2;
+
+/**
+ * Rows of one place that are off by the same distance are one mistake, named by the first of them.
+ * @param {RowReading[]} readings
+ * @returns {string[]}
+ */
+export function rowIssues(readings) {
+  const within = (offset, slack) => offset !== undefined && Math.abs(offset) <= slack;
+  const kinds = new Map();
+  for (const reading of readings) {
+    const { table, line, baseline, sample, whole, path } = reading;
+    if (within(line, table ? NEARLY_LEVEL : LEVEL) || within(baseline, SAME_LINE) || within(sample, LEVEL) || within(whole, NEARLY_LEVEL)) continue;
+    const kind = `${path}|${line.toFixed(0)}`;
+    kinds.set(kind, [...(kinds.get(kind) ?? []), reading]);
+  }
+  const short = (words) => (words === 'the sample' ? words : `"${words.slice(0, 40)}"`);
+  return [...kinds.values()].map(([{ words, next, line }, ...more]) => `${short(words)} sits ${Math.round(Math.abs(line) * 10) / 10}px `
+    + `${line < 0 ? 'above' : 'below'} the middle of ${short(next)} in its row${more.length ? ` (and ${more.length} more like it)` : ''}`);
+}
+
+/**
  * Runs in the page: every mark on a vertical line through a list (a timeline), with the first line of text on each side.
  * @returns {{ words: string, offset: number, wide: number }[]} `offset`: how far the mark's middle sits below the line's
  */
@@ -4355,7 +4483,7 @@ async function auditTarget(browser, base, target, theme, widths, first) {
     };
     for (const [i, width] of widths.entries()) {
       if (i > 0) await resize(width);
-      for (const issue of [...await page.evaluate(layoutIssues), ...lineIssues(await page.evaluate(readLines)), ...timelineIssues(await page.evaluate(readTimelineMarks))]) issues.push(`${width}px: ${issue}`);
+      for (const issue of [...await page.evaluate(layoutIssues), ...lineIssues(await page.evaluate(readLines)), ...timelineIssues(await page.evaluate(readTimelineMarks)), ...rowIssues(await page.evaluate(readRows))]) issues.push(`${width}px: ${issue}`);
       hasReference ||= (await page.locator('[data-reference]').count()) > 0;
       if (hasReference) {
         for (const issue of await auditReference(page, { expected: i === 0 ? referenceExpected : [] })) issues.push(`${width}px: ${issue}`);
