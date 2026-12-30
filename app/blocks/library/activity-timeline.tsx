@@ -7,7 +7,7 @@ type Tone = "success" | "danger" | "accent" | "warning" | "secondary";
 
 // The mark on the timeline: a person, or an event icon on a soft tint of its tone
 function Mark({ name, icon: EventIcon, tone }: { name?: string; icon?: LucideIcon; tone?: Tone }) {
-  if (name) return <Avatar src={face(name)} name={name} alt="" />;
+  if (name) return <Avatar sm src={face(name)} name={name} alt="" />;
   return (
     <Col noGap noShrink itemsCenter justifyCenter pill className="size-8" success={tone === "success"} danger={tone === "danger"} accent={tone === "accent"} warning={tone === "warning"} secondary={tone === "secondary"}>
       {EventIcon ? <EventIcon size={15} /> : null}

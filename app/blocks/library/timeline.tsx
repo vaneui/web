@@ -44,17 +44,21 @@ export function Timeline() {
             {milestones.map((m, i) => {
               const last = i === milestones.length - 1;
               return (
-                <Row as="li" key={m.title} lg itemsBaseline>
-                  <Col xs noGap noShrink itemsEnd className="w-24 max-mobile:w-16" tabularNums>
-                    <Text sm fontSemibold accent={m.now}>{m.year}</Text>
+                <Row as="li" key={m.title} lg itemsStretch>
+                  {/* The year and the dot sit in rows as tall as the title's first line, so the three line up */}
+                  <Col noGap noShrink className="w-10" tabularNums>
+                    <Row className="h-7 max-mobile:h-6">
+                      <Text sm fontSemibold accent={m.now}>{m.year}</Text>
+                    </Row>
                     <Text xs secondary>{m.month}</Text>
                   </Col>
-                  <Col noGap itemsCenter noShrink className="self-stretch">
-                    {/* The dot sits on the line; the current milestone is filled */}
-                    <Col noGap noShrink pill accent filled={m.now} border strongBorder className="size-3.5 mt-1" />
-                    {last ? null : <Divider vertical flex1 className="my-1" />}
+                  <Col noGap itemsCenter noShrink>
+                    <Row className="h-7 max-mobile:h-6">
+                      <Col noGap noShrink pill accent filled={m.now} border strongBorder className="size-3.5" />
+                    </Row>
+                    {last ? null : <Divider vertical flex1 />}
                   </Col>
-                  <Col sm flex1 minW0 marginB={!last}>
+                  <Col lg gapXs flex1 minW0 marginB={!last}>
                     <Row sm flexWrap>
                       <Title as="h3">{m.title}</Title>
                       {m.now ? <Badge accent>Now</Badge> : null}
