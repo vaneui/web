@@ -45,7 +45,7 @@ export function Timeline() {
               const last = i === milestones.length - 1;
               return (
                 <Row as="li" key={m.title} lg itemsBaseline>
-                  <Col xs noGap noShrink textRight className="w-24 max-mobile:w-16" tabularNums>
+                  <Col xs noGap noShrink itemsEnd className="w-24 max-mobile:w-16" tabularNums>
                     <Text sm fontSemibold accent={m.now}>{m.year}</Text>
                     <Text xs secondary>{m.month}</Text>
                   </Col>

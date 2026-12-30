@@ -240,18 +240,18 @@ Use `filled` or `outline` with appearance props for styled rows. Row uses `sharp
 
 ## Text alignment
 
-Use `textCenter`, `textLeft`, `textRight`, or `textJustify` to control text alignment within the row.
+A Text in a Row is as wide as its words and sets its own alignment, so `textCenter` on the Row does not move it. Give the Text `wFull`, so it fills the Row, and put `textCenter`, `textRight` or `textJustify` on the Text itself. To move the whole group of children, use `justifyCenter` or `justifyEnd` on the Row, as in [Justify](#justify-main-axis).
 
 ```tsx demo
 <Col>
-  <Row textLeft border padding>
-    <Text>Left aligned content in a row.</Text>
+  <Row border padding>
+    <Text>Start aligned (default)</Text>
   </Row>
-  <Row textCenter border padding>
-    <Text>Center aligned content in a row.</Text>
+  <Row border padding>
+    <Text wFull textCenter>Center aligned</Text>
   </Row>
-  <Row textRight border padding>
-    <Text>Right aligned content in a row.</Text>
+  <Row border padding>
+    <Text wFull textRight>Right aligned</Text>
   </Row>
 </Col>
 ```
@@ -297,16 +297,17 @@ A Row inside a Card lays out header actions, button groups or any horizontal gro
 
 ## Shrinking a flex item with minW0
 
-A flex item does not shrink below its content's width, so a `Col` holding a long name in a Row pushes the row wider. `minW0` lets the Col shrink, and a `truncate` Text inside it ends in an ellipsis. `Col`, `Stack`, `Card`, the Grids, `Section` and `Container` take `minW0` too. Needs `@vaneui/ui` 1.9.0 or later.
+A flex item does not shrink below its content's width, so a `Col` holding a long line in a Row pushes the row wider. `minW0` lets the Col shrink, and a `truncate` Text inside it ends in an ellipsis. In this message row, `flex1` also gives the Col the free width, so the time stays at the end. `Col`, `Stack`, `Card`, the Grids, `Section` and `Container` take `minW0` too. Needs `@vaneui/ui` 1.9.0 or later.
 
 ```tsx demo
-<Card sm style={{ width: 240, maxWidth: '100%' }}>
+<Card sm>
   <Row>
     <Avatar name="Maya Okafor" alt="" />
-    <Col noGap minW0>
-      <Text truncate>Maya Okafor</Text>
-      <Text sm secondary truncate>maya.okafor@halcyon-labs.example</Text>
+    <Col flex1 noGap minW0>
+      <Text fontSemibold truncate>Maya Okafor</Text>
+      <Text sm secondary truncate>The October invoice is ready. I split the storage costs by team, so please check your part before Friday.</Text>
     </Col>
+    <Text sm secondary>9:41</Text>
   </Row>
 </Card>
 ```

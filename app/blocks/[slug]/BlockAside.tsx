@@ -126,15 +126,15 @@ export function BlockPager({ prev, next }: { prev: BlockMeta; next: BlockMeta })
           <Text sm tertiary>{kindOf(prev.kind).label} · {prev.category}</Text>
         </Col>
       </Stack>
-      <Stack xl flexNowrap primary relative itemsEnd textRight as={NextLink} href={blockHref(next.slug)}>
+      <Stack xl flexNowrap primary relative itemsEnd as={NextLink} href={blockHref(next.slug)}>
         <Brackets/>
         <Row xs>
           <Text xs fontMono uppercase trackingWider tertiary>Next</Text>
           <ArrowRight aria-hidden="true" className="size-4 shrink-0 opacity-50"/>
         </Row>
         <Col noGap itemsEnd>
-          <Text fontMedium>{next.name}</Text>
-          <Text sm tertiary>{kindOf(next.kind).label} · {next.category}</Text>
+          <Text fontMedium textRight>{next.name}</Text>
+          <Text sm tertiary textRight>{kindOf(next.kind).label} · {next.category}</Text>
         </Col>
       </Stack>
     </Grid2>

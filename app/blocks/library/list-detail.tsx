@@ -34,11 +34,11 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
 
               {/* The customer, from 1280px */}
               <Col as="aside" aria-label="Customer" lg padding gapMd noShrink borderL laptopHide className="w-72">
-                <Col sm itemsCenter textCenter>
+                <Col sm itemsCenter>
                   <Avatar xl src={face(selected.name)} name={selected.name} />
                   <Col noGap itemsCenter>
-                    <Text fontMedium>{selected.name}</Text>
-                    <Text sm secondary>VP Finance, {selected.company}</Text>
+                    <Text fontMedium textCenter>{selected.name}</Text>
+                    <Text sm secondary textCenter>VP Finance, {selected.company}</Text>
                   </Col>
                 </Col>
                 <Col noGap divided tabularNums>
@@ -65,8 +65,8 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
             </Row>
           </>
         ) : (
-          <Col lg padding flex1 itemsCenter justifyCenter textCenter>
-            <Text secondary>Pick a conversation to read it.</Text>
+          <Col lg padding flex1 itemsCenter justifyCenter>
+            <Text secondary textCenter>Pick a conversation to read it.</Text>
           </Col>
         )}
       </Col>

@@ -46,30 +46,30 @@ Pick the component for the number of columns you need, from `Grid2` to `Grid6`. 
 <Col>
   <Text fontSemibold>Grid2</Text>
   <Grid2>
-    <Card><Text textCenter>1</Text></Card>
-    <Card><Text textCenter>2</Text></Card>
+    <Card itemsCenter><Text>1</Text></Card>
+    <Card itemsCenter><Text>2</Text></Card>
   </Grid2>
   <Text fontSemibold>Grid3</Text>
   <Grid3>
-    <Card><Text textCenter>1</Text></Card>
-    <Card><Text textCenter>2</Text></Card>
-    <Card><Text textCenter>3</Text></Card>
+    <Card itemsCenter><Text>1</Text></Card>
+    <Card itemsCenter><Text>2</Text></Card>
+    <Card itemsCenter><Text>3</Text></Card>
   </Grid3>
   <Text fontSemibold>Grid4</Text>
   <Grid4>
-    <Card><Text textCenter>1</Text></Card>
-    <Card><Text textCenter>2</Text></Card>
-    <Card><Text textCenter>3</Text></Card>
-    <Card><Text textCenter>4</Text></Card>
+    <Card itemsCenter><Text>1</Text></Card>
+    <Card itemsCenter><Text>2</Text></Card>
+    <Card itemsCenter><Text>3</Text></Card>
+    <Card itemsCenter><Text>4</Text></Card>
   </Grid4>
   <Text fontSemibold>Grid6</Text>
   <Grid6>
-    <Card><Text textCenter>1</Text></Card>
-    <Card><Text textCenter>2</Text></Card>
-    <Card><Text textCenter>3</Text></Card>
-    <Card><Text textCenter>4</Text></Card>
-    <Card><Text textCenter>5</Text></Card>
-    <Card><Text textCenter>6</Text></Card>
+    <Card itemsCenter><Text>1</Text></Card>
+    <Card itemsCenter><Text>2</Text></Card>
+    <Card itemsCenter><Text>3</Text></Card>
+    <Card itemsCenter><Text>4</Text></Card>
+    <Card itemsCenter><Text>5</Text></Card>
+    <Card itemsCenter><Text>6</Text></Card>
   </Grid6>
 </Col>
 ```

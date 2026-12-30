@@ -9,11 +9,11 @@ export function ContactForm(props: CardProps) {
   if (sentTo) {
     return (
       <Card lg itemsCenter justifyCenter {...props}>
-        <Col itemsCenter textCenter className="max-w-sm">
+        <Col itemsCenter className="max-w-sm">
           <Col success pill itemsCenter justifyCenter noShrink className="size-12"><Send size={20} /></Col>
           <Col xs noGap itemsCenter role="status">
-            <Title as="h2" lg>Thanks, we have it</Title>
-            <Text secondary>Sofia from our sales team will write to {sentTo} within one working day.</Text>
+            <Title as="h2" lg textCenter>Thanks, we have it</Title>
+            <Text secondary textCenter>Sofia from our sales team will write to {sentTo} within one working day.</Text>
           </Col>
           <Button type="button" secondary onClick={() => setSentTo("")}>Send another message</Button>
         </Col>
