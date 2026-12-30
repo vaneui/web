@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parse as parseYaml } from 'yaml';
 import ts from 'typescript';
+import { defaultRegistry } from '@vaneui/md/registry';
 
 import { markdownToHtml, markdownToHtmlDocument, markdownToJsx, textStats } from '../exports';
 import { SAMPLES } from '../../../app/tools/markdown-editor/samples';
@@ -95,30 +96,28 @@ function fenceJsx(...yaml: string[]): string[] {
   return lines.slice(lines.indexOf('<Col>') + 1, lines.lastIndexOf('</Col>'));
 }
 
-/** A component that takes the prop: only PopupTrigger has `popup` */
-const componentWith = (old: string) => (old === 'popup' ? 'PopupTrigger' : 'Field');
+/** `popup` is a name of PopupTrigger alone, which the preview does not draw */
+const RENAMED_IN_FENCES = Object.entries(RENAMED).filter(([old]) => old !== 'popup');
 
 test('a vaneui fence that uses the old name of a prop exports the new one, on nested components too', () => {
-  for (const [old, now] of Object.entries(RENAMED)) {
-    const name = componentWith(old);
+  for (const [old, now] of RENAMED_IN_FENCES) {
     assert.deepEqual(
-      fenceJsx(`${name}:`, `  ${old}: x`, '  children:', `    - ${name} ${old}: Text`),
-      [`<${name} ${now}="x">`, `<${name} ${now}>Text</${name}>`, `</${name}>`],
+      fenceJsx('Card:', `  ${old}: x`, '  children:', `    - Card ${old}: Text`),
+      [`<Card ${now}="x">`, `<Card ${now}>Text</Card>`, '</Card>'],
       `${old}, write ${now}`,
     );
   }
 });
 
 test('a vaneui fence with both names of a prop exports it once, with the value of the new name', () => {
-  for (const [old, now] of Object.entries(RENAMED)) {
-    const name = componentWith(old);
-    const once = [`<${name} ${now}="new"/>`];
-    assert.deepEqual(fenceJsx(`${name}:`, `  ${old}: old`, `  ${now}: new`), once, `${old}, then ${now}`);
-    assert.deepEqual(fenceJsx(`${name}:`, `  ${now}: new`, `  ${old}: old`), once, `${now}, then ${old}`);
+  for (const [old, now] of RENAMED_IN_FENCES) {
+    const once = [`<Card ${now}="new"/>`];
+    assert.deepEqual(fenceJsx('Card:', `  ${old}: old`, `  ${now}: new`), once, `${old}, then ${now}`);
+    assert.deepEqual(fenceJsx('Card:', `  ${now}: new`, `  ${old}: old`), once, `${now}, then ${old}`);
   }
   // The new name wins when it turns the prop off, as in the library
   assert.deepEqual(fenceJsx('Row desktopHide:', '  laptopHide: false'), ['<Row laptopHide={false}/>']);
-  // Every other prop is written as it was: `popup` off PopupTrigger, a name every object inherits
+  // Every other prop is written as it was: `popup`, a name every object inherits
   assert.deepEqual(
     fenceJsx('Card primary:', '  popup: x', '  constructor: y', '  title: tag', '  href: /a'),
     ['<Card primary popup="x" constructor="y" title="tag" href="/a"/>'],
@@ -131,6 +130,16 @@ test('markdownToHtml writes plain HTML, one block per line', () => {
   assert.ok(html.includes('&lt;b&gt;'));
   assert.ok(html.includes('<ul>\n<li>a</li>\n<li>b</li>\n</ul>'));
   assert.ok(!html.includes('<article>'));
+});
+
+test('markdownToHtml keeps the blank lines of a code block, and folds those between blocks', () => {
+  const code = 'const a = 1;\n\n\nconst b = 2;\n\nif (a < b) {\n\n  a();\n}';
+  const md = `Before\n\n\n\n\`\`\`js\n${code}\n\`\`\`\n\nAfter\n\n- item\n\n  \`\`\`\n  one\n\n  two\n  \`\`\`\n\n\`\`\`\nlast\n\n\n\`\`\`\n`;
+  const html = markdownToHtml(md);
+  const blocks = [...html.matchAll(/<pre[^>]*>([^]*?)<\/pre>/g)].map(m => m[1].replace(/&lt;/g, '<').replace(/\n$/, ''));
+  assert.deepEqual(blocks, [code, 'one\n\ntwo', 'last\n\n'], html);
+  assert.doesNotMatch(html.replace(/<pre[^]*?<\/pre>/g, '<pre></pre>'), /\n{2,}/);
+  assert.ok(markdownToHtmlDocument(md).includes(blocks[0].replace('<', '&lt;')), 'the downloaded page too');
 });
 
 test('textStats counts words without the frontmatter', () => {
@@ -174,6 +183,39 @@ test('an include keeps the content after it, and a tag exports its content like 
   assert.ok(jsx.includes('<Text>Inside a callout</Text>'));
   assert.ok(!jsx.includes('left out'));
   assert.ok(markdownToHtml(md, { parseYaml }).includes('<p>Beta on</p>'));
+});
+
+test('a vaneui fence exports a child written as a map, and a number as text', () => {
+  assert.deepEqual(fenceJsx('Card primary:', '  children:', '    Text: hi'), ['<Card primary>', '<Text>hi</Text>', '</Card>']);
+  assert.deepEqual(fenceJsx('Text:', '  text: 1200'), ['<Text>1200</Text>']);
+  assert.deepEqual(fenceJsx('Card:', '  - Badge: a', '  - Text:', '      children:', '        Code: b'),
+    ['<Card>', '<Badge>a</Badge>', '<Text>', '<Code>b</Code>', '</Text>', '</Card>']);
+});
+
+test('a vaneui fence exports only the components the preview draws', () => {
+  for (const name of ['Foo', 'Modal', 'Menu', 'Input']) {
+    assert.ok(!Object.hasOwn(defaultRegistry, name), `${name} is in the registry of the preview`);
+    assert.deepEqual(fenceJsx(`${name}: a`), [], name);
+    assert.deepEqual(fenceJsx('Card:', `  - ${name}:`, '      children:', '        - Text: inside', '  - Text: hi'), ['<Card>', '<Text>hi</Text>', '</Card>'], name);
+    const jsx = markdownToJsx(`\`\`\`vaneui\n${name}: a\n\`\`\`\n`, { parseYaml });
+    assert.doesNotMatch(jsx, new RegExp(`\\b${name}\\b`), 'nor its import');
+  }
+  for (const name of Object.keys(defaultRegistry)) assert.equal(fenceJsx(`${name} sm: a`)[0], `<${name} sm>a</${name}>`);
+});
+
+test('whatever a vaneui fence holds, the export compiles and imports exactly what it renders', () => {
+  const fences = [
+    ['Card primary:', '  children:', '    Text: hi'], ['Text:', '  text: 1200'], ['Card:', '  children: 3'], ['Card:', '  children: true'],
+    ['Card:', '  - Badge: a', '  - children:', '      a: 1'], ['Card:', '  - Badge: a', '  - - Text: b'], ['Card:', '  text:', '    a: 1'],
+    ['Badge: [a, 1, true, null]'], ['Card:', '  - Badge: a', '  - Text: [', '      b'], ['just text'], ['12'], ['Foo: a'], ['Card:', '  children:', '    - Foo: a'],
+  ];
+  for (const yaml of fences) {
+    const jsx = markdownToJsx(['Para', '', '```vaneui', ...yaml, '```', '', '- after'].join('\n'), { parseYaml });
+    renderedProps(jsx);
+    const imported = /^import \{ (.*) \} from '@vaneui\/ui';/.exec(jsx)?.[1].split(', ');
+    const rendered = new Set([...jsx.matchAll(/<([A-Z]\w*)/g)].map(m => m[1]));
+    assert.deepEqual(imported, [...rendered].sort(), jsx);
+  }
 });
 
 /** Compiles exported JSX and returns the props of every element it renders */

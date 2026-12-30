@@ -2610,12 +2610,12 @@ export function cssNameOf(path, node = tokenNode(path)) {
   if (typeof named === 'string') return named;
   const step = /^palette\.([\w-]+)\.([\w-]+)$/.exec(path);
   if (step) return `--color-${step[1]}-${step[2]}`;
-  const m = /^(?:(?:light|dark)\.(color|shadow)|(transition|breakpoint))\.([\w-]+)$/.exec(path);
+  const m = /^(?:(?:moreContrast\.)?(?:light|dark)\.(color|shadow)|(transition|breakpoint))\.([\w-]+)$/.exec(path);
   return m ? `--${m[1] ?? m[2]}-${m[3]}` : null;
 }
 
 /**
- * A scheme color or shadow is one row for light and dark. A token without a CSS name goes by its path.
+ * A scheme color or shadow is one row, for light, dark and more contrast. A token without a CSS name goes by its path.
  * @returns {Map<string, string[]>} row name to the paths it shows
  */
 export function allTokenRows(tokens = REFERENCE_TOKENS) {
@@ -2630,7 +2630,7 @@ export function allTokenRows(tokens = REFERENCE_TOKENS) {
 /** As tokens.json groups its tokens, with each scheme pair as one. */
 export const TOKEN_GROUPS = ['color', 'typography', 'spacing', 'radius', 'height', 'shadow', 'motion', 'z-index', 'breakpoint', 'other'];
 export function tokenGroupOf(path) {
-  const [top, second] = path.split('.');
+  const [top, second] = path.replace(/^moreContrast\./, '').split('.');
   if (top === 'palette' || ((top === 'light' || top === 'dark') && second === 'color')) return 'color';
   if ((top === 'light' || top === 'dark') && second === 'shadow') return 'shadow';
   return { typography: 'typography', spacing: 'spacing', radius: 'radius', controlHeight: 'height', transition: 'motion', zIndex: 'z-index', breakpoint: 'breakpoint' }[top] ?? 'other';
@@ -3213,6 +3213,13 @@ export function referenceIssues(reading, { expected = [], scripted = true, token
         if (!text.includes(want.hex)) issues.push(`${where}: does not print its ${scheme} hex ${want.hex}`);
         if (!row.chips.includes(`${row.token} ${scheme}`)) issues.push(`${where}: has no ${scheme} chip of its own token`);
       }
+      // The list of every token also gives what the color becomes when the system asks for more contrast
+      const stronger = row.block === 'all-tokens' ? (rowsOfFile.get(row.token) ?? []).filter((path) => path.startsWith('moreContrast.')) : [];
+      for (const path of stronger) {
+        const missing = missingValues(row.text, tokenLeaves(tokens).find((leaf) => leaf.path === path));
+        if (missing.length) issues.push(`${where}: does not print its ${path.split('.')[1]} value under more contrast (${missing.join(', ')} from ${path})`);
+      }
+      if (stronger.length && !/more contrast/.test(text)) issues.push(`${where}: does not say which values are for more contrast`);
       continue;
     }
     const paths = rowsOfFile.get(row.token);

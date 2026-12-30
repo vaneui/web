@@ -84,8 +84,9 @@ const SCRIPT = `(() => {
   }
   document.querySelector('.copy').addEventListener('click', () => {
     const taken = lines().filter((line) => wrong !== 'short-copy' || line.checkVisibility());
+    const say = (text) => { document.querySelector('[role=status]').textContent = text; };
     navigator.clipboard.writeText(taken.map((line) => line.textContent.replace(/\\n$/, '')).join('\\n') + '\\n')
-      .then(() => { document.querySelector('[role=status]').textContent = 'Code copied'; });
+      .then(() => say('Code copied'), () => say('Could not copy'));
   });
 })();`;
 

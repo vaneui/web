@@ -26,10 +26,12 @@ test('the CSS name the audit gives a token is one the stylesheet declares, and e
   assert.equal(new Set(all).size, all.length);
   for (const [path, group] of [['palette.neutral.500', 'color'], ['dark.color.bg-primary', 'color'], ['light.shadow.raised', 'shadow'], ['typography.text.md.base', 'typography'],
     ['spacing.4', 'spacing'], ['radius.control.md', 'radius'], ['controlHeight.md', 'height'], ['transition.timing-exit', 'motion'], ['zIndex.popup', 'z-index'],
-    ['breakpoint.tablet', 'breakpoint'], ['opacity.disabled', 'other'], ['overlay.background', 'other']]) assert.equal(tokenGroupOf(path), group, path);
+    ['breakpoint.tablet', 'breakpoint'], ['opacity.disabled', 'other'], ['overlay.background', 'other'], ['moreContrast.dark.color.text-secondary', 'color']]) assert.equal(tokenGroupOf(path), group, path);
   // A scheme pair is one row that shows both values
   assert.deepEqual(allTokenRows().get('--shadow-raised'), ['light.shadow.raised', 'dark.shadow.raised']);
   assert.deepEqual(allTokenRows().get('spacing.4'), ['spacing.4']);
+  // What more contrast changes stands in the row of the color it changes
+  assert.deepEqual(allTokenRows().get('--color-text-secondary'), ['light', 'dark', 'moreContrast.light', 'moreContrast.dark'].map((scheme) => `${scheme}.color.text-secondary`));
   // Every step of the neutral ramp, the tuned 475 too, is a row by the custom property the stylesheet declares
   const steps = leaves.filter((leaf) => leaf.path.startsWith('palette.neutral.'));
   assert.ok(steps.length >= 17, `${steps.length} steps of the ramp`);

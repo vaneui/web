@@ -107,6 +107,8 @@ test('an all-tokens list that leaves a token out, prints another value, or names
   if (skipWithoutChromium(t, unavailable)) return;
   reports(await check('/all-tokens?wrong=all-missing', { widths: [1280] }), /reference all-tokens: no row for --z-popup/);
   reports(await check('/all-tokens?wrong=all-value', { widths: [1280] }), /row spacing\.4: does not print its value \(16 from spacing\.4\)/);
+  reports(await check('/all-tokens?wrong=all-contrast-value', { widths: [1280] }), /row --color-text-secondary: does not print its light value under more contrast \(#[0-9a-f]{6} from moreContrast\.light\.color\.text-secondary\)/);
+  reports(await check('/all-tokens?wrong=all-contrast-label', { widths: [1280] }), /row --color-text-secondary: does not say which values are for more contrast/);
   reports(await check('/all-tokens?wrong=all-unknown', { widths: [1280] }), /row --no-such-token: tokens\.json has no token by that name or path/);
 });
 

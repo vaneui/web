@@ -60,6 +60,20 @@ test('parseColor reads every supported syntax', () => {
   }
 });
 
+test('a number with a typo in it is no color, whichever syntax holds it', () => {
+  for (const bad of [
+    'rgb(12abc,0,0)', 'rgb(0 0x10 0)', 'rgb(1.2.3 0 0)', 'rgb(50%% 0 0)', 'rgba(0, 0, 0, 0.5x)', 'rgb(0 0 0 / 5o%)', '12abcg',
+    'hsl(1.2.3deg 50% 50%)', 'hsl(120 5o% 50%)', 'hsl(120 50% 50x%)',
+    'oklch(70x% 0.1 30)', 'oklch(0.7 0.1f 30)', 'oklch(0.7 0.1 30..5)',
+  ]) {
+    const read = parseColor(bad);
+    assert.equal(read && toHex(oklchToRgb(read.oklch), read.alpha), null, bad);
+  }
+  // What CSS calls a number is still one
+  assert.equal(hexOf('rgb(+255 .0 1e1)'), '#ff000a');
+  assert.equal(hexOf('hsl(-120 100% 50%)'), '#0000ff');
+});
+
 test('parseColor reads the alpha of every syntax, including the legacy comma form', () => {
   const alpha = (s: string) => {
     const p = parseColor(s);

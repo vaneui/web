@@ -301,12 +301,25 @@ test('a props table scrolls sideways in a labelled region the keyboard can focus
   assert.deepEqual(scrollers.map((s) => attr(s, 'aria-label')), ['Button Props', 'Button Props: layout and utility']);
 });
 
+test('a props table is drawn with the Table of @vaneui/ui, and keeps its headers and its closed second table', () => {
+  const html = renderToStaticMarkup(createElement(DocsPropsTable, { node: 'button', title: 'Button Props' }));
+  const parts = [...html.matchAll(/<(table|thead|tbody|tr|th|td)\b[^>]*>/g)].map((m) => ({ tag: m[1], open: m[0] }));
+  const drawnBySite = parts.filter(({ open }) => !/\bvane-table\b/.test(attr(open, 'class') ?? '')).map(({ tag }) => tag);
+  assert.deepEqual([...new Set(drawnBySite)], [], 'the parts that are not the Table of the library');
+  const headers = parts.filter(({ tag }) => tag === 'th');
+  assert.equal(headers.length, 8, 'four headers in each of the two tables');
+  for (const { open } of headers) assert.equal(attr(open, 'scope'), 'col', open);
+  const details = html.match(/<details\b[^>]*>/g) ?? [];
+  assert.equal(details.length, 1, 'the layout and utility props are in one <details>');
+  assert.doesNotMatch(details[0], /\sopen\b/, 'which starts closed');
+});
+
 test('a default in a props table reads as yes, with no aria-label on a paragraph', () => {
   const html = renderToStaticMarkup(createElement(DocsPropsTable, { node: 'button', title: 'Button Props' }));
   assert.doesNotMatch(html, /<p\b[^>]*\saria-label=/, 'aria-label is not allowed on a <p>');
-  const row = html.match(/<tr>(?:(?!<\/tr>).)*<code\b[^>]*>sm<\/code>(?:(?!<\/tr>).)*<\/tr>/s)?.[0];
+  const row = html.match(/<tr\b[^>]*>(?:(?!<\/tr>).)*<code\b[^>]*>sm<\/code>(?:(?!<\/tr>).)*<\/tr>/s)?.[0];
   assert.ok(row, 'the sm row is in the table');
-  assert.match(row, /<span aria-hidden="true">✓<\/span>/);
+  assert.match(row, /<(\w+)\b[^>]*\saria-hidden="true"[^>]*>✓<\/\1>/);
   assert.match(row, /<span\b[^>]*\bsr-only\b[^>]*>yes<\/span>/);
 });
 

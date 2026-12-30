@@ -3,11 +3,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import Module from 'node:module';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 type Width = 'desktop' | 'tablet' | 'phone';
 interface Layer { offsetX: number; offsetY: number; blur: number; spread: number; color: { hex: string; alpha: number } }
-interface Row { group: string; name: string; paths: string[]; values: Array<{ path: string; text: string }>; description: string | null; copy: string }
+interface Row { group: string; name: string; paths: string[]; values: Array<{ path: string; text: string }>; description: string | null; own: string | null; note: string | null; copy: string }
 /** What lib/reference/tokens.ts exports, as the blocks, the Markdown printer and these tests read it */
 interface TokensModule {
   SPACING_BASE: { px: number; css: string };
@@ -28,7 +31,10 @@ interface TokensModule {
   BREAKPOINTS: ReadonlyArray<{ name: string; css: string; px: number; description: string | null }>;
   SIZE_STEPS: ReadonlyArray<{ what: string; components: string[]; measure: string; values: Record<Size, Record<Width, number>> }>;
   ALL_TOKEN_GROUPS: ReadonlyArray<{ id: string; label: string }>;
+  GROUP_DESCRIPTIONS: Record<string, string>;
   allTokenRows: (file?: unknown) => Row[];
+  allTokenGroups: (file?: unknown) => Array<{ id: string; label: string; rows: Row[] }>;
+  groupLeads: (rows: readonly Row[]) => Array<{ from: string; text: string }>;
 }
 
 const MODULE: string = '../tokens';
@@ -200,8 +206,8 @@ test('allTokenRows: every token of tokens.json in exactly one row, named by its 
   for (const row of rows) {
     for (const path of row.paths) {
       const css = cssOf(path) ?? (/^palette\./.test(path) ? `--color-${path.replace(/^palette\./, '').replace(/\./g, '-')}`
-        : /^(?:light|dark)\.(?:color|shadow)\.|^transition\.|^breakpoint\./.test(path)
-          ? `--${path.replace(/^(?:light|dark)\./, '').replace('.', '-')}` : null);
+        : /^(?:moreContrast\.)?(?:light|dark)\.(?:color|shadow)\.|^transition\.|^breakpoint\./.test(path)
+          ? `--${path.replace(/^(?:moreContrast\.)?(?:light|dark)\./, '').replace('.', '-')}` : null);
       assert.equal(row.name, css ?? path, `${path} is named ${css ?? path}`);
     }
     assert.equal(row.copy, row.name.startsWith('--') ? `var(${row.name})` : row.name, `${row.name} copies var(--name), or its path`);
@@ -209,6 +215,8 @@ test('allTokenRows: every token of tokens.json in exactly one row, named by its 
   }
   assert.deepEqual(rows.find((r) => r.name === '--color-bg-primary')?.paths, ['light.color.bg-primary', 'dark.color.bg-primary']);
   assert.deepEqual(rows.find((r) => r.name === '--shadow-raised')?.paths, ['light.shadow.raised', 'dark.shadow.raised']);
+  // What more contrast makes of a color stands in the row of that color, not under a path no stylesheet knows
+  assert.deepEqual(rows.find((r) => r.name === '--color-text-secondary')?.paths, ['light', 'dark', 'moreContrast.light', 'moreContrast.dark'].map((scheme) => `${scheme}.color.text-secondary`));
   // Every step, the tuned ones too, is a --color-neutral-N in the library, so rows go by that name.
   const steps = leaves().map(([path]) => path).filter((path) => path.startsWith('palette.neutral.'));
   assert.ok(steps.length >= 17 && steps.includes('palette.neutral.475'), `${steps.length} steps of the ramp, 475 among them`);
@@ -289,4 +297,65 @@ test('allTokenRows: a token the library adds shows up in the list, a new group o
   assert.deepEqual(row('--color-bg-new')?.paths, ['light.color.bg-new', 'dark.color.bg-new']);
   assert.equal(row('cornerShape.squircle')?.group, 'other');
   assert.equal(rows.length, allTokenRows().length + 3);
+});
+
+/** What a reader sees before each value of a row: `Light`, `Dark, more contrast`, or nothing */
+function labelsOf(text: string, row: Row): string[] {
+  let from = 0;
+  return row.values.map(({ path, text: value }) => {
+    const at = text.indexOf(value, from);
+    assert.ok(at >= 0, `${row.name}: no ${value} (${path}) in "${text}"`);
+    const label = text.slice(from, at);
+    from = at + value.length;
+    return label.replace(/[^a-z]+/gi, ' ').trim().toLowerCase();
+  });
+}
+
+test('a row with several values says of each whether it is for light or dark, and for more contrast, on the page and in Markdown', async () => {
+  // The list's stylesheet reads as an empty module here
+  (Module as unknown as { _extensions: Record<string, (m: { exports: unknown }) => void> })._extensions['.css'] = (m) => { m.exports = {}; };
+  const { allTokenRows } = await load();
+  const { default: AllTokens } = await import('../../../app/docs/reference/AllTokens');
+  const { referenceBlockMarkdown } = await import('../markdown');
+  const html = renderToStaticMarkup(createElement(AllTokens));
+  const items = new Map([...html.matchAll(/<li data-token-row="([^"]+)"[^>]*>(.*?)<\/li>/gs)].map((m) => [m[1], m[2]]));
+  const lines = new Map([...referenceBlockMarkdown('all-tokens').matchAll(/^\| `([^`]+)` \| (.*?) \|/gm)].map((m) => [m[1], m[2]]));
+  const several = allTokenRows().filter((row) => row.values.length > 1);
+  const wrong: string[] = [];
+  for (const row of several) {
+    const item = items.get(row.name) ?? '';
+    const text = item.replace(/^.*?<\/button>/s, '').replace(/<[^>]+>/g, ' ');
+    for (const [where, shown] of [['the page', text], ['the Markdown', lines.get(row.name) ?? '']]) {
+      labelsOf(shown, row).forEach((label, i) => {
+        const { path } = row.values[i];
+        const scheme = /(?:^|\.)(light|dark)(?:\.|$)/.exec(path)![1];
+        const right = label.includes(scheme) && !label.includes(scheme === 'light' ? 'dark' : 'light') && /more contrast/.test(label) === path.startsWith('moreContrast.');
+        if (!right) wrong.push(`${where}: ${row.name}: "${label}" before the value of ${path}`);
+      });
+    }
+    // A sample painted with the live property shows the normal color, whatever its label says
+    const live = [...item.matchAll(/style="([^"]*)"/g)].filter((m) => m[1].includes(`var(${row.name}`)).length;
+    assert.ok(live <= 2, `${row.name}: ${live} samples of the live property for one light and one dark color`);
+  }
+  assert.ok(several.some((row) => row.name === '--overlay-bg'), 'the scrim has a light and a dark value');
+  assert.deepEqual(wrong, []);
+});
+
+test('the text of a group names what is in it, and describes each group of the file once, under its own path', async () => {
+  const { GROUP_DESCRIPTIONS, allTokenGroups, groupLeads } = await load();
+  /** How a reader names a group of the file, where its key read as words is not it */
+  const words: Record<string, RegExp[]> = { focusRing: [/focus ring/i], containerWidth: [/container/i, /width/i], surfacePadding: [/padding/i], overlay: [/scrim|overlay/i] };
+  const other = allTokenGroups().find((g) => g.id === 'other')!;
+  const unnamed = [...new Set(other.rows.map((row) => row.paths[0].split('.')[0]))].filter((key) => {
+    const names = words[key] ?? [new RegExp(key.replace(/([A-Z])/g, ' $1'), 'i')];
+    return !names.every((name) => name.test(GROUP_DESCRIPTIONS.other));
+  });
+  assert.deepEqual(unnamed, [], `"${GROUP_DESCRIPTIONS.other}" names every group of the file under it`);
+  // A lead may join a pair of paths ("light.color dark.color"), but says of each path one thing, once
+  for (const { id, rows } of allTokenGroups()) {
+    const leads = groupLeads(rows);
+    for (const { from, text } of leads) assert.equal([...new Set(from.split(' ').map((path) => nodeAt(path)?.$description))].join(' '), text, `${id}: the lead under "${from}"`);
+    const paths = leads.flatMap(({ from }) => from.split(' '));
+    assert.deepEqual(paths.filter((path, i) => paths.indexOf(path) !== i), [], `${id}: paths described twice`);
+  }
 });

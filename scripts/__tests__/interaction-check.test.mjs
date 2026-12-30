@@ -20,6 +20,11 @@ test('the pages the audit opens include a block page whose long code collapses',
   assert.ok(INTERACTION_PAGES.includes('/blocks/careers-page'), INTERACTION_PAGES.join(', '));
 });
 
+test('the pages the audit opens include both text editors and a block whose preview holds a form', () => {
+  // The draft, snippet, mac-keys, deep-text and preview-form checks have nothing to do on the other pages
+  for (const path of ['/tools/markdown-editor', '/playground', '/blocks/footer']) assert.ok(INTERACTION_PAGES.includes(path), `${path} is not in ${INTERACTION_PAGES.join(', ')}`);
+});
+
 test('a check returns its issues', async () => {
   const browser = fakeBrowser();
   assert.deepEqual(await runCheck(browser, 'copy', async () => ['copy: silent']), ['copy: silent']);
