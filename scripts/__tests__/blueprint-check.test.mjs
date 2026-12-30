@@ -1,7 +1,7 @@
 // A right drawing passes, and each way to get it wrong is reported as itself. The modes are in blueprint-modes.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PAGE_SAYS, auditBlueprints, auditForcedColors, readDrawings, unscriptedIssues } from '../audit-site.mjs';
+import { PAGE_SAYS, auditBlueprints, readDrawings, unscriptedIssues } from '../audit-site.mjs';
 import { launchChromium, skipWithoutChromium } from './chromium.mjs';
 
 const label = (word, value, at, measures, shows = `${word} <b>${value}</b>`) => `<span data-blueprint-label="${word}" data-value="${value}" ${measures} style="${at}">${shows}</span>`;
@@ -10,22 +10,31 @@ const label = (word, value, at, measures, shows = `${word} <b>${value}</b>`) => 
 const HEIGHT = label('Height', 32, 'left: 40px; top: 138px', 'data-measure="height" data-of=".vane-button"');
 const PADDING = label('Padding', 12, 'left: 440px; top: 240px', 'data-measure="padding-right" data-of=".vane-button"');
 const GAP = label('Gap', 6, 'left: 240px; top: 40px', 'data-measure="gap" data-of=".vane-button svg" data-to=".vane-text-run"');
-const CORNER = label('Corner', 8, 'left: 100px; top: 40px', 'data-measure="radius" data-of=".vane-button"');
+const cornerLabel = (word, value) => label(word, value, 'left: 130px; top: 40px', 'data-measure="radius" data-of=".vane-button"');
+const CORNER = cornerLabel('Squircle', 12);
 const LINE = label('Line height', 20, 'left: 490px; top: 138px', 'data-measure="line-height" data-of=".vane-text-run"', 'Line <b>20</b>');
 const TEXT = label('Text', 14, 'left: 320px; top: 240px', 'data-measure="font-size" data-of=".vane-text-run"');
 const ICON = label('Icon', 16, 'left: 200px; top: 240px', 'data-measure="width" data-of=".vane-button svg"');
-const CAPTION = '<figcaption class="sr-only">Button sm, drawn at 4 times its size. Height 32px, Padding 12px, Gap 6px, Corner 8px, Line height 20px, Text 14px.</figcaption>';
+const CAPTION = '<figcaption class="sr-only">Button sm, drawn at 4 times its size. Height 32px, Padding 12px, Gap 6px, Squircle 12px, Line height 20px, Text 14px.</figcaption>';
 
 const COMPONENT = '<div data-blueprint-subject inert style="transform: translate(140px, 86px) scale(4)"><button type="button" class="vane-button" data-size="sm"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 12h18"/></svg><span class="vane-text-run">Save</span></button></div>';
-// Its radius is 32px at this enlargement: a dashed circle, a cross, one radius and a line to its label.
-const CIRCLE = '<circle cx="172" cy="118" r="32" stroke-dasharray="5 4"/>';
-const IN_CIRCLE = '<path d="M167 118h10M172 113v10M172 118L149.4 95.4"/>';
-// These lie on the Button, in the gray of the words
-const IN_WORDS = `<g stroke="#595959">${CIRCLE}${IN_CIRCLE}</g>`;
-const LEADER = '<path d="M149.4 95.4L138 62"/>';
-// In the order of the labels: the height, the padding, the gap, the plain round corner and a line of the text
+/** The curve |x|^bend + |y|^bend = 1 of the corner at `x`, 86, on the screen: 4 for a squircle, 2 for a round corner */
+const curveOf = (reach, bend, { x = 140, right = 1, part = 1 } = {}) => `M${Array.from({ length: 33 }, (_, i) => {
+  const angle = (i / 32) * part * (Math.PI / 2);
+  const [u, v] = [Math.cos(angle), Math.sin(angle)].map((n) => Math.abs(n) ** (2 / bend));
+  return `${x + right * reach * (1 - u)} ${86 + reach * (1 - v)}`;
+}).join('L')}`;
+/** What marks a corner: the square corner it cuts off, the curve, and its size on a line above */
+const squareOf = (reach) => `<path stroke-opacity=".45" stroke-dasharray="3 3" d="M${140 + reach} 86H140V${86 + reach}"/>`;
+const curved = (d) => `<path stroke="#595959" stroke-width="3" d="${d}"/>`;
+const ledTo = (reach) => `<path stroke-opacity=".45" d="M140 86V66M${140 + reach} 86V66"/>`;
+const sizeOf = (reach) => `<path d="M140 66H${140 + reach}"/>`;
+const cornerOf = (reach, bend) => `${squareOf(reach)}${curved(curveOf(reach, bend))}${ledTo(reach)}${sizeOf(reach)}`;
+// The painted radius of 12px is 48px at this enlargement
+const [SQUARE, CURVE, LED, SIZE] = [squareOf(48), curved(curveOf(48, 4)), ledTo(48), sizeOf(48)];
+// In the order of the labels: the height, the padding, the gap, the corner and a line of the text
 const LINES = `<svg class="lines" aria-hidden="true"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 3H6"/></pattern></defs>
-<path d="M130 86V214M126 86H134M126 214h8"/><path d="M412 226H460"/><line x1="252" y1="74" x2="276" y2="74"/>${IN_WORDS}${LEADER}<path d="M462 110v80"/></svg>`;
+<path d="M130 86V214M126 86H134M126 214h8"/><path d="M412 226H460"/><line x1="252" y1="74" x2="276" y2="74"/>${cornerOf(48, 4)}<path d="M462 110v80"/></svg>`;
 
 const FIGURE = `<figure data-blueprint="button" data-drawn>
 ${COMPONENT}
@@ -47,7 +56,7 @@ const pageOf = (figure, { title = 'Button', css = '' } = {}) => `<!doctype html>
   .labels b, .labels [data-blueprint-tick] { color: #000; }
   .bare span:first-child { background: none; }
   .vane-button { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 32px; white-space: nowrap; padding: 0 12px; border: 0; margin: 0; font: 14px/20px sans-serif;
-    --squircle-scale: 2.4; border-radius: 19.2px; corner-shape: squircle; background: #eee; }
+    --squircle-scale: 2.4; border-radius: 12px; corner-shape: squircle; background: #eee; }
   .vane-text-run { width: 34px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   ${css}
@@ -64,7 +73,6 @@ async function audit(html, options = {}) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   try {
     await page.setContent(html);
-    if (options.forced) return await auditForcedColors(page, options.forced);
     return (await auditBlueprints(page, { width: 1280, drawTimeout: 300, redrawTimeout: 300, ...options })).issues;
   } finally {
     await page.close();
@@ -87,7 +95,7 @@ test('a drawing with true sizes and readable labels passes', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
   assert.deepEqual(await audit(pageOf(FIGURE), { expected: 'button' }), []);
   // a label without a number names something, and a visible caption sits beside the labels
-  const named = '<span data-blueprint-label="Our softer curve" style="left: 200px; top: 8px">Our softer curve</span>';
+  const named = '<span data-blueprint-label="Main action" style="left: 240px; top: 8px">Main action</span>';
   assert.deepEqual(await audit(change([[GAP, named]])), []);
   assert.deepEqual(await audit(change([['class="sr-only"', 'style="position: absolute; left: 0; bottom: 0; font-size: 12px; width: 280px"']])), []);
   assert.deepEqual(await audit(change([textDownTo(276), CORNER_CAPTION])), []);
@@ -100,85 +108,84 @@ test('a drawing with true sizes and readable labels passes', async (t) => {
 const hatched = (d) => ['<path d="M130 86V214', `<path style="fill: url(#hatch); fill-rule: evenodd" stroke="none" d="${d}"/><path d="M130 86V214`];
 const sized = (word, value, measure) => label(word, value, 'left: 260px; top: 40px', `data-measure="${measure}" data-of=".vane-button"`);
 
-/** The Button with a corner of 2px, so with a circle of 8px in radius, drawn as `lines`; or of another size */
-const cornered = (lines, corner = 2) => [
-  [`${IN_WORDS}${LEADER}`, lines],
-  [CORNER, CORNER.replace('"8"', `"${corner}"`).replace('>8<', `>${corner}<`)], ['Corner 8px', `Corner ${corner}px`],
-  ['<div class="labels"', `<style>.vane-button { border-radius: ${2.4 * corner}px; }</style><div class="labels"`],
+/** The Button with another corner, `painted` as large as half its height at most, and the mark that belongs to it */
+const cornered = ({ css, painted, bend = 4, word = bend === 4 ? 'Squircle' : 'Corner' }) => [
+  [cornerOf(48, 4), cornerOf(4 * painted, bend)],
+  [CORNER, cornerLabel(word, Math.round(painted * 10) / 10)], ['Squircle 12px', `${word} ${Math.round(painted * 10) / 10}px`],
+  ['<div class="labels"', `<style>.vane-button { ${css} }</style><div class="labels"`],
 ];
-const SMALL_LEADER = '<path d="M142.3 88.3L138 62"/>';
-const small = (inside, dashes = '') => cornered(`<circle cx="148" cy="94" r="8"${dashes}/>${inside}`);
-/** A word in another color, and an outline a little softer than the plain round corner, as a squircle is. */
+/** A word in another color, and an outline of the Button */
 const painted = (html, color) => html.replace('style="', `style="color: ${color}; `);
 const outlined = (color) => ['<path d="M130 86V214', `<rect x="140" y="86" width="320" height="128" rx="38" stroke="${color}" stroke-width="2"/><path d="M130 86V214`];
-/** The Button with another surface under the lines of its corner, as light and dark as a photo of dry grass. */
-const on = (background) => ['data-size="sm"', `data-size="sm" style="background: ${background}"`];
-const GRASS = 'repeating-linear-gradient(40deg, #8d7a55 0 2px, #a8925f 2px 4px, #6f5f40 4px 5px)';
-/** The lines of the corner once more under them, wider and in the color of the paper; here with other changes in it */
-const halo = (how = 'stroke: #fff; stroke-width: 3.5') => [CIRCLE, `<g class="halo" style="${how}">${CIRCLE}${IN_CIRCLE}</g>${CIRCLE}`];
-/** The marked corner on a photo that fills the Button */
-const GRASS_PHOTO = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="32"><linearGradient id="g" gradientUnits="userSpaceOnUse" x2="3" y2="4" spreadMethod="repeat"><stop stop-color="#6f5f40"/><stop offset="1" stop-color="#a8925f"/></linearGradient><rect width="80" height="32" fill="url(#g)"/></svg>');
-const PHOTO = [
-  ['<svg viewBox', `<img class="vane-img" alt="" style="position: absolute; z-index: -1; inset: 0; border-radius: inherit; corner-shape: inherit" src="data:image/svg+xml,${GRASS_PHOTO}"><svg viewBox`],
-  ['data-size="sm"', 'data-size="sm" style="position: relative; isolation: isolate"'],
-  [CORNER, CORNER.replace('.vane-button', '.vane-img')],
-];
-/** A stroke of a letter that the circle crosses, and a border, both as gray as the lines. */
-const LETTER = 'linear-gradient(90deg, #0000 10px, #696969 10px 11px, #0000 11px), #fff';
-const BORDER = '#fff; box-shadow: inset 0 0 0 1px #7a7a7a';
-const COVERS = /the circle of the label "Corner" covers \d+px of the component or the drawing beside its lines$/;
+const NO_CURVE = /no line of its own follows the curve that the label "Squircle" measures, from one end to the other$/;
+const NO_SQUARE = /no faint dashes show the square corner that the curve of the label "Squircle" cuts off$/;
+const IN_COMPONENT = /a part of the mark of the label "Squircle" lies inside the component$/;
+const or = (...issues) => new RegExp(issues.join('|'));
+/** What the audit says of the corner when the whole drawing is off its component */
+const MARK_OFF = 'no line of its own follows the curve|no faint dashes show the square corner|no two lines lead from the ends of the corner';
 /** An entry of WRONG from a list of changes */
 const wrong = (expected, [first, ...also]) => [...first, expected, ...also];
 
 /** A caption in the corner of the paper: `shown` is hidden from screen readers, as the site's are, which hear `heard`. */
-const SHOWN_CAPTION = (shown, heard = 'Button sm, drawn at 4 times its size. Height 32px, Padding 12px, Gap 6px, Corner 8px, Line height 20px, Text 14px.') => '<figcaption style="position: absolute; left: 0; bottom: 0; font-size: 12px; width: 280px">'
+const SHOWN_CAPTION = (shown, heard = 'Button sm, drawn at 4 times its size. Height 32px, Padding 12px, Gap 6px, Squircle 12px, Line height 20px, Text 14px.') => '<figcaption style="position: absolute; left: 0; bottom: 0; font-size: 12px; width: 280px">'
   + `<span aria-hidden="true">Button sm</span> <span aria-hidden="true">${shown}</span><span class="sr-only">${heard}</span></figcaption>`;
 
 // What changes in the drawing, the one thing the audit says, and what else has to change with it.
 const WRONG = {
   'a number that is not the size': [HEIGHT, HEIGHT.replaceAll('32', '33'), /the label "Height" says 33, the component measures 32$/, ['Height 32px', 'Height 33px']],
-  'the radius a squircle is drawn at': [CORNER, CORNER.replaceAll('8<', '19.2<').replace('data-value="8"', 'data-value="19.2"'), /the label "Corner" says 19\.2, the component measures 8$/, ['Corner 8px', 'Corner 19.2px']],
+  'the radius a squircle would have if it were round': [CORNER, cornerLabel('Squircle', 5), /the label "Squircle" says 5, the component measures 12$/, ['Squircle 12px', 'Squircle 5px']],
   'a number that is only near the size': [HEIGHT, HEIGHT, /the label "Height" says 32, the component measures 31\.89$/, ['<div class="labels"', '<style>.vane-button { height: 31.9px; }</style><div class="labels"']],
   'a number that is no whole or half one': [HEIGHT, HEIGHT.replaceAll('32', '32.2'), /the label "Height" says 32\.2, not a whole or a half number/, ['Height 32px', 'Height 32.2px'], ['<div class="labels"', '<style>.vane-button { height: 32.2px; }</style><div class="labels"']],
   'an icon as tall as the box around its drawing': [TEXT, ICON.replace('"width"', '"height"').replaceAll('16', '20'), /the label "Icon" says 20, the icon is drawn 16 by 16/, ['Text 14px', 'Icon 20px'], ['height="16"', 'height="20"'], ['<path d="M462', '<path d="M196 110v80"/><path d="M462']],
   'a word no measure is known for': [GAP, GAP.replaceAll('Gap', 'Space'), /the label "Space": no measure is known for the word/, ['Gap 6px', 'Space 6px']],
   'a width written on the example': [GAP, sized('Width', 92, 'width'), /the label "Width" is a size the example sets/, [PADDING, ''], ['Gap 6px', 'Width 92px'], ['data-size="sm"', 'data-size="sm" style="width: 92px"'], ['M130', 'M140 74h368M130']],
   'a width that follows the room around it': [GAP, sized('Width', 80, 'width'), /the label "Width" is a size the example sets/, ['Gap 6px', 'Width 80px'], ['data-size="sm"', 'data-size="sm" style="flex: 1"'], ['scale(4)', 'scale(4); display: flex; width: 80px'], ['M130', 'M140 74h320M130']],
-  'a component beside its lines': ['class="lines"', 'class="lines" style="left: 5px; top: -4px"', /no line lies along what the label "(Height|Padding|Gap|Corner|Line height)" measures: the nearest is [45](\.\d+)?px off/],
+  'a component beside its lines': ['class="lines"', 'class="lines" style="left: 5px; top: -4px"', or('no line lies along what the label "(Height|Padding|Gap|Squircle|Line height)" measures: the nearest is [45](\\.\\d+)?px off', MARK_OFF)],
   'a size without its line': ['<path d="M412 226H460"/>', '', /no line lies along what the label "Padding" measures/],
-  'a corner circle on the hatching': [...hatched('M140 86h48v128h-48z'), /the circle of the label "Corner" lies on the hatching, and another corner is free of it/],
-  'a small corner circle with dashes': wrong(/the circle of the label "Corner" is 8px in radius and dashed: under 10px it is one plain line$/, small(SMALL_LEADER, ' stroke-dasharray="5 4"')),
-  'a small corner circle with a cross': wrong(/the circle of the label "Corner" is 8px in radius and has a cross or a radius drawn in it: under 10px it is empty$/, small(`<path d="M145.3 94h5.4M148 91.3v5.4"/>${SMALL_LEADER}`)),
-  'a small corner circle with a radius that runs on to the label': wrong(/the circle of the label "Corner" is 8px in radius and has a cross or a radius drawn in it: under 10px it is empty$/, small('<path d="M148 94L142.3 88.3L138 62"/>')),
-  'a large corner circle without dashes': [' stroke-dasharray="5 4"', '', /the circle of the label "Corner" is 32px in radius and not dashed with a cross in it: it looks like a line of the component$/],
-  'a large corner circle with nothing in it': [IN_CIRCLE, '', /the circle of the label "Corner" is 32px in radius and not dashed with a cross in it: it looks like a line of the component$/],
-  'a corner circle with no line to its label': [LEADER, '', /no line leads from the label "Corner" to its circle$/],
+  'the word of a round corner on a squircle': [CORNER, cornerLabel('Corner', 12), /the label "Corner" is on a squircle: its word is "Squircle"$/, ['Squircle 12px', 'Corner 12px']],
+  'the word of a squircle on a round corner': wrong(/the label "Squircle" is on a round corner: its word is "Corner"$/, cornered({ css: 'corner-shape: round', painted: 12, bend: 2, word: 'Squircle' })),
+  'the corner of a pill': wrong(/the label "Corner" is on a pill: its ends are half its height, no size of their own$/, cornered({ css: 'corner-shape: round; border-radius: 99px', painted: 16, bend: 2 })),
+  'a squircle that no label marks': [CORNER, '', /its component is a squircle, and no label marks the corner$/, ['Squircle 12px, ', '']],
+  'a corner without its size on a line': [SIZE, '', /no line lies along what the label "Squircle" measures/],
+  'a line as long as the corner would be if it were round': [SIZE, sizeOf(20), /no line lies along what the label "Squircle" measures: the nearest is 28px off$/],
+  'a line that nothing leads to': [LED, '', /no two lines lead from the ends of the corner to the line of the label "Squircle"$/],
+  'a corner without its curve': [CURVE, '', NO_CURVE],
+  'a round curve on a squircle': [CURVE, curved(curveOf(48, 2)), or(NO_CURVE.source, IN_COMPONENT.source)],
+  'a curve that ends on its way': [CURVE, curved(curveOf(48, 4, { part: 0.6 })), NO_CURVE],
+  'the curve of the corner beside': [CURVE, curved(curveOf(48, 4, { x: 460, right: -1 })), NO_CURVE],
+  'a curve as thin as an outline': [CURVE, CURVE.replace('"3"', '"2"'), /the curve of the label "Squircle" is no heavier than the other lines$/, outlined('#7a7a7a')],
+  'a curve in the fainter gray': [CURVE, CURVE.replace('#595959', '#7a7a7a'), /the curve of the label "Squircle" is not in the gray of the words: 4\.29:1 on the paper, the words 7:1$/],
+  'a corner without the square one it cuts off': [SQUARE, '', NO_SQUARE],
+  'a square corner in full lines': [SQUARE, SQUARE.replace(' stroke-dasharray="3 3"', ''), NO_SQUARE],
+  'a square corner as strong as the curve': [SQUARE, SQUARE.replace('stroke-opacity=".45"', 'stroke="#595959"'), NO_SQUARE],
+  'the circle of a round corner in a squircle': [CURVE, `${CURVE}<circle cx="160" cy="106" r="20"/>`, IN_COMPONENT],
+  'a radius in the component': [CURVE, `${CURVE}<path d="M160 106L146 92"/>`, IN_COMPONENT],
   'a number the label does not show': [GAP, GAP.replace('<b>6</b>', '<b>7</b>'), /the label "Gap" shows "Gap 7", not its number 6/],
   'a number with a unit': [GAP, GAP.replace('<b>6</b>', '<b>6px</b>'), /the label "Gap" shows "Gap 6px": the word, or a shorter form of it, and the number without a unit/],
   'a word that names another measure': [PADDING, PADDING.replace('padding-right', 'height').replace('"12"', '"32"').replace('<b>12', '<b>32'), /the label "Padding" measures height/, ['Padding 12px', 'Padding 32px']],
   'a part that is not in the component': [TEXT, TEXT.replace('data-of=".vane-text-run"', 'data-of=".vane-title"'), /the label "Text": its data-of "\.vane-title" is nothing in the component/],
   'a prop name for a word': ['data-blueprint-label="Gap"', 'data-blueprint-label="gapSm"', /the label "gapSm"( is not plain words|: no measure is known for the word)/, ['Gap 6px', 'gapSm 6px']],
   'a label past the edge of the drawing': [LINE, moved(LINE, 570, 138), /the label "Line height" runs out of the drawing/],
-  'two labels on one another': [CORNER, moved(CORNER, 215, 45), /the labels "Gap 6" and "Corner 8" cover each other/, ['L138 62', 'L230 67']],
+  'two labels on one another': [CORNER, moved(CORNER, 200, 45), /the labels "Gap 6" and "Squircle 12" cover each other/],
   'text under 12px': [TEXT, TEXT.replace('style="', 'style="font-size: 11px; '), /the label "Text" is 11px text, under 12px/],
   'text under 12px as painted': [TEXT, TEXT.replace('style="', 'style="transform: scale(.75); '), /the label "Text" is 10\.5\d*px text, under 12px/],
   'a faint label': [TEXT, TEXT.replace('style="', 'style="color: #a0a0a0; '), /the label "Text" has a contrast of 2\.\d+:1/],
   'a label that is faint on the component under it': [HEIGHT, moved(HEIGHT, 300, 138), /the label "Height" has a contrast of 1:1/, ['class="vane-text-run"', 'class="vane-text-run" style="background: #595959"'], ['class="labels"', 'class="labels bare"']],
   'a label that is still fading in': [TEXT, TEXT.replace('style="', 'style="opacity: .5; '), /the label "Text" is see-through \(opacity 0\.5\)/],
   'a seventh label': [TEXT, `${TEXT}<span data-blueprint-label="Icon" style="left: 8px; top: 8px">Icon</span>`, /7 labels, more than 6/],
-  'no label with a size': [`${HEIGHT}${PADDING}${GAP}${CORNER}${LINE}${TEXT}`, '<span data-blueprint-label="Button" style="left: 8px; top: 8px">Button</span>', /no label shows a size/],
+  'no label with a size': [`${HEIGHT}${PADDING}${GAP}${CORNER}${LINE}${TEXT}`, '<span data-blueprint-label="Button" style="left: 8px; top: 8px">Button</span>', /no label shows a size|no label marks the corner/],
   'labels read out next to the caption': ['class="labels" aria-hidden="true"', 'class="labels"', /is read out next to the caption/],
   'no lines': [LINES, '', /it has no lines/],
   'a component read as a live control': ['data-blueprint-subject inert', 'data-blueprint-subject', /is not a picture: a screen reader reads it|takes focus: button "Save"/],
   'a hidden component that still takes focus': ['data-blueprint-subject inert', 'data-blueprint-subject aria-hidden="true"', /the component in it takes focus: button "Save"/],
-  'a component cut off by the drawing': ['translate(140px, 86px)', 'translate(428px, 86px)', /the component runs out of the drawing|what the label ".+" measures is out of the drawing|no line lies along/],
-  'a component that is not enlarged': ['scale(4)', 'scale(1)', /the component is not enlarged \(1 times its size\)|its caption (says "4 times"|does not say)|no line lies along/],
+  'a component cut off by the drawing': ['translate(140px, 86px)', 'translate(428px, 86px)', or('the component runs out of the drawing', 'what the label ".+" measures is out of the drawing', 'no line lies along', 'its lines have a contrast', MARK_OFF)],
+  'a component that is not enlarged': ['scale(4)', 'scale(1)', or('the component is not enlarged \\(1 times its size\\)', 'its caption (says "4 times"|does not say)', 'no line lies along', MARK_OFF)],
   'no component': [COMPONENT, '<div data-blueprint-subject inert><img alt="" src="data:,"></div>', /it shows no VaneUI component/],
   'no caption': [CAPTION, '', /it has no <figcaption>/],
   'a caption nobody can read': ['<figcaption class="sr-only"', '<figcaption hidden', /its caption is hidden from screen readers/],
   'a caption without the component': ['Button sm', 'A drawing, sm', /its caption does not name the component, Button/],
   'a caption without the size': ['Button sm', 'Button', /its caption does not name the size \(sm\)/],
-  'a caption with another number': ['Corner 8px', 'Corner 19px', /its caption does not say "Corner 8px"/],
+  'a caption with another number': ['Squircle 12px', 'Squircle 29px', /its caption does not say "Squircle 12px"/],
   'a size twice in the caption': ['Gap 6px', 'Gap 6px, Padding 12px', /its caption says "Padding 12px" twice/],
   'a caption with another enlargement': ['drawn at 4 times', 'drawn at 3.8 times', /its caption says "3\.8 times", the component is drawn at 4 times its size/],
   'a caption that calls an enlargement real': ['drawn at 4 times its size', 'at its real size', /its caption says "real size", the component is drawn at 4 times its size/],
@@ -201,23 +208,6 @@ const WRONG = {
   'a line as strong as its number': ['<path d="M130 86V214', '<path stroke="#333" d="M130 86V214', /its numbers do not stand out from its words and lines: 21:1 at "Height", its line 12\.63:1$/],
   'a faint dimension line': ['<path d="M130 86V214', '<path stroke-opacity=".5" d="M130 86V214', /its lines have a contrast under 3:1 on the paper: 1\.\d+:1 at "Height"$/],
   'a faint outline': [...outlined('#aaa'), /the outline of its component has a contrast of 2\.32:1 on the paper, under 3:1$/],
-  'a corner on a photo': [...on(GRASS), /the circle of the label "Corner" is lost on what is beside its line: under 3:1 along \d\d% of it, and under 2\.5:1 for \d\d+px on end$/],
-  'a corner on a surface as gray as its lines': [...on('#8a8a8a'), /the circle of the label "Corner" is lost on what is beside its line: under 3:1 along \d\d% of it, and under 2\.5:1 for \d\d+px on end$/],
-  'a corner a little too faint all along': [...on('#a3a3a3'), /the circle of the label "Corner" is lost on what is beside its line: under 3:1 along \d\d% of it$/],
-  'a corner that is lost on a part of the component': [...on('linear-gradient(90deg, #eee 9px, #999 9px)'), /the circle of the label "Corner" is lost on what is beside its line/],
-  'a corner whose cross and radius alone are lost': [...on('radial-gradient(circle at 8px 8px, #888 6px, #eee 6px)'), /the circle of the label "Corner" is lost on what is beside its line/],
-  'a corner circle with a hole of two dashes': [...on('linear-gradient(#999, #999) 0 4.5px / 2px 6.5px no-repeat, #eee'), /the circle of the label "Corner" is lost on what is beside its line: under 3:1 along \d% of it, and under 2\.5:1 for \d+px on end$/],
-  'a small corner circle on a surface as gray as it is': wrong(/the circle of the label "Corner" is lost on what is beside its line/, [...small(SMALL_LEADER), on('#8a8a8a')]),
-  'a corner in a color of its own': [CIRCLE, CIRCLE.replace('r="32"', 'r="32" stroke="#5a5a5a"'), /the circle of the label "Corner" is not drawn like the other lines/],
-  'a corner in heavier lines': [CIRCLE, CIRCLE.replace('r="32"', 'r="32" stroke-width="3"'), /the circle of the label "Corner" is not drawn like the other lines/],
-  'a corner on a photo with nothing to set it off': wrong(/the circle of the label "Corner" is lost on what is beside its line/, PHOTO),
-  'a halo on the surface of the component': wrong(COVERS, [halo()]),
-  'a halo on a surface almost as light as the paper': wrong(COVERS, [halo(), on('#f3f3f3')]),
-  'a halo on an icon': wrong(COVERS, [halo(), on(LETTER)]),
-  'a halo on the border': wrong(COVERS, [halo(), on(BORDER)]),
-  'a small corner circle with a halo': wrong(COVERS, [...small(SMALL_LEADER), ['<circle cx="148"', '<circle cx="148" cy="94" r="8" style="stroke: #fff; stroke-width: 4"/><circle cx="148"']]),
-  'a halo on a photo wider than it may be': wrong(COVERS, [...PHOTO, halo('stroke: #fff; stroke-width: 7')]),
-  'a halo on a photo that cuts the outline': wrong(COVERS, [...PHOTO, outlined('#7a7a7a'), halo()]),
   'a faint caption': ['class="sr-only"', 'style="position: absolute; left: 0; bottom: 0; font-size: 12px; width: 280px; color: #999"', /its caption has a contrast of 2\.85:1$/],
   'an accent that went gray with the drawing': ['<div class="labels"', '<style>:root { --lp-mark: #595959; }</style><div class="labels"', /the site's accent \(--lp-mark\) around it is 89 89 89, no longer a color$/],
   'squares that are not as faint as they were': ['<figure', '<figure style="--grid: rgb(0 0 0 / .2)"', /the lines of its squares are 204 204 204 on the paper, not 237 237 237$/],
@@ -225,7 +215,7 @@ const WRONG = {
   // The caption the eye reads gives the enlargement as a bare "4×", the words for it only to a screen reader
   'an enlargement shown with no words for it': [CAPTION, SHOWN_CAPTION('4×'), /its caption shows "4×" with no words for it: say that the drawing is 4 times the component's size/],
   // The words are there for the eye, and a screen reader hears no enlargement at all
-  'an enlargement a screen reader is not told': [CAPTION, SHOWN_CAPTION('drawn at 4×', 'Button sm. Height 32px, Padding 12px, Gap 6px, Corner 8px, Line height 20px, Text 14px.'), /its caption does not tell a screen reader that the component is drawn at 4 times its size/],
+  'an enlargement a screen reader is not told': [CAPTION, SHOWN_CAPTION('drawn at 4×', 'Button sm. Height 32px, Padding 12px, Gap 6px, Squircle 12px, Line height 20px, Text 14px.'), /its caption does not tell a screen reader that the component is drawn at 4 times its size/],
 };
 
 test('a caption that shows its enlargement in words to the eye and to a screen reader passes', async (t) => {
@@ -243,48 +233,16 @@ test('each way to get a drawing wrong is reported, and nothing else', { timeout:
   })));
 });
 
-test('a corner circle may lie on hatching that runs around the whole part, or clear of it', async (t) => {
+test('a corner of any size is marked where the browser paints it, under the word for its shape', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
-  assert.deepEqual(await audit(change([hatched('M140 86h320v128h-320zM188 126h224v48h-224z')])), []);
-  assert.deepEqual(await audit(change([hatched('M412 86h48v128h-48z')])), []);
-});
-
-test('a marked corner is seen on the component and leaves it as it is', async (t) => {
-  if (skipWithoutChromium(t, unavailable)) return;
-  // The circle crosses a letter, runs along the border, or shares a quarter of itself with the outline.
-  for (const gray of ['#595959', '#7a7a7a']) for (const also of [on(LETTER), on(BORDER), outlined('#7a7a7a')]) {
-    assert.deepEqual(await audit(change([['<g stroke="#595959"', `<g stroke="${gray}"`], also])), [], `${gray} ${also[1]}`);
-  }
-  // Nothing is painted past the screen's edge, where a part of the circle lies here
-  assert.deepEqual(await audit(change([], { css: 'main { margin-left: -158px; }' })), []);
-});
-
-test('on a photo a halo sets a marked corner off, in the color of the paper', async (t) => {
-  if (skipWithoutChromium(t, unavailable)) return;
-  assert.deepEqual(await audit(change([...PHOTO, halo()])), []);
-  // Under the outline of the photo it cuts nothing out of that
-  const [line, outline] = outlined('#7a7a7a');
-  assert.deepEqual(await audit(change([...PHOTO, halo(), ['<path d="M462 110v80"/>', `<path d="M462 110v80"/>${outline.replace(line, '')}`]])), []);
-  // The lines are found where they are painted when the drawing lies between two px of the page
-  assert.deepEqual(await audit(change([...PHOTO, halo()], { css: 'main { padding: 10.6px 0 0 5.4px; }' })), []);
-  // In forced colors the paper is the system's: black here under a light page, white under a dark one
-  const photo = (css) => change([...PHOTO, halo('stroke-width: 3.5')], { css });
-  for (const [theme, color] of [['light', '#fff'], ['dark', '#000']]) {
-    const [issue, ...more] = await audit(photo(`.halo { stroke: ${color}; }`), { forced: theme });
-    assert.match(issue, /^in forced colors blueprint button: the circle of the label "Corner" covers \d+px of/);
-    assert.deepEqual(more, []);
-    assert.deepEqual(await audit(photo(`.halo { stroke: ${color}; } @media (forced-colors: active) { .halo { stroke: Canvas; } }`), { forced: theme }), []);
-  }
-});
-
-test('a corner circle under 10px in radius is a plain line, also where the line of another size runs through it', async (t) => {
-  if (skipWithoutChromium(t, unavailable)) return;
-  assert.deepEqual(await audit(change(small(SMALL_LEADER))), []);
-  // the ends of a line of text led out to the right, as in a field: one starts in the circle, near its middle
-  assert.deepEqual(await audit(change(small(`${SMALL_LEADER}<path d="M146 95H480M146 190H480"/>`))), []);
-  // from 10px on it keeps its dashes and its cross
-  const ten = '<circle cx="150" cy="96" r="10" stroke-dasharray="5 4"/><path d="M146.7 96h6.6M150 92.7v6.6M150 96L142.9 88.9"/><path d="M142.9 88.9L138 62"/>';
-  assert.deepEqual(await audit(change(cornered(ten, 2.5))), []);
+  for (const [what, corner] of Object.entries({
+    'at most half the height': { css: 'border-radius: 19.2px', painted: 16 },
+    'to a tenth of a px': { css: 'border-radius: 10.75px', painted: 10.75 },
+    'a round one': { css: 'corner-shape: round', painted: 12, bend: 2 },
+  })) assert.deepEqual(await audit(change(cornered(corner))), [], what);
+  // and beside the Button, for a label that stands on its left
+  const beside = '<path stroke-opacity=".45" d="M140 86H120M140 134H120"/><path d="M120 86V134"/>';
+  assert.deepEqual(await audit(change([[`${LED}${SIZE}`, beside]])), []);
 });
 
 test('a text fits its field when it has room between the paddings', async (t) => {

@@ -92,7 +92,7 @@ const page = (broken) => {
   }
   @keyframes late { from { visibility: hidden; } }
   @keyframes blank { from { background-image: none; } }
-  .vane-card { box-sizing: border-box; padding: 1.5rem; background: #eee; }
+  .vane-card { box-sizing: border-box; padding: 1.5rem; background: #eee; ${breaks('squircle') ? 'border-radius: 12px; corner-shape: squircle;' : ''} }
   .vane-text { margin: 0; font-size: .875rem; line-height: 1.5rem; white-space: ${breaks('wraps') || breaks('area') ? 'normal' : 'nowrap'}; ${breaks('room') || breaks('crowded') ? 'width: max-content;' : ''} }
   textarea { display: block; box-sizing: border-box; width: 100%; field-sizing: content; border: 0; padding: 0; resize: none; overflow: hidden; background: none; font-family: inherit; }
   .lines, .labels { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #7a7a7a; }
@@ -220,7 +220,18 @@ test('the component sits inside its lines without the scripting media feature, w
   if (skipWithoutChromium(t, unavailable)) return;
   const [right, scripting] = await Promise.all(['', 'scripting'].map((broken) => auditUnknownScripting(browser, url(broken), TIMEOUTS)));
   assert.deepEqual(right, []);
-  assert.ok(scripting.some((issue) => /^1280px: in a browser without the scripting media feature blueprint card: no line lies along what the label "Padding" measures: the nearest is \d/.test(issue)), scripting.join('\n'));
+  assert.ok(scripting.some((issue) => /^1280px: in a browser without the scripting media feature and corner-shape blueprint card: no line lies along what the label "Padding" measures: the nearest is \d/.test(issue)), scripting.join('\n'));
+});
+
+test('a browser without corner-shape draws a round corner, and the audit reads it as one', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  // The page marks no corner, which only a squircle must have
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(url('squircle'));
+  const { issues } = await auditBlueprints(page, { expected: 'card', width: 1280, ...TIMEOUTS });
+  await page.close();
+  assert.deepEqual(issues, ['blueprint card: its component is a squircle, and no label marks the corner']);
+  assert.deepEqual(await auditUnknownScripting(browser, url('squircle'), TIMEOUTS), []);
 });
 
 test('when the scripts never load the component shows in the middle, at its own size', { timeout: 60_000 }, async (t) => {

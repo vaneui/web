@@ -2,13 +2,13 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { boxOutline, cameraBetween, plainRadius, squareFor, type Box, type Camera, type Corner } from '../geometry';
+import { boxOutline, cameraBetween, cornerCurve, paintedRadius, squareFor, type Box, type Camera, type Corner } from '../geometry';
 
 type Point = [number, number];
 
-// As Chromium computes them: the radius in px, the corner's shape, and --squircle-scale.
-const squircle = (plain: number): Corner => ({ radius: plain * 2.4, shape: 'superellipse(2)', squircleScale: 2.4 });
-const round = (radius: number): Corner => ({ radius, shape: 'superellipse(1)', squircleScale: 2.4 });
+// As Chromium computes them: the radius in px and the corner's shape.
+const squircle = (radius: number): Corner => ({ radius, shape: 'superellipse(2)' });
+const round = (radius: number): Corner => ({ radius, shape: 'superellipse(1)' });
 const PILL: Corner = round(3.35544e7); // border-radius: calc(infinity * 1px)
 
 const BUTTON: Box = { x: 0, y: 0, width: 100, height: 32 };
@@ -17,51 +17,31 @@ const CARD: Box = { x: 10, y: 20, width: 320, height: 200 };
 const near = (actual: number, expected: number, tolerance: number, what: string) =>
   assert.ok(Math.abs(actual - expected) <= tolerance, `${what}: ${actual} instead of ${expected}`);
 
-/* ---------- the plain radius ---------- */
+/* ---------- the painted radius ---------- */
 
-test('a squircle stands for its radius divided by --squircle-scale: 8 for a Button sm, 12 for a Card', () => {
-  near(plainRadius(squircle(8), BUTTON), 8, 1e-9, 'Button sm');
-  near(plainRadius(squircle(12), CARD), 12, 1e-9, 'Card md');
-  // another scale, set by an app or a later release
-  near(plainRadius({ radius: 14.4, shape: 'superellipse(2)', squircleScale: 1.8 }, CARD), 8, 1e-9, 'a scale of 1.8');
-  // the keyword, should a browser compute it as that
-  near(plainRadius({ radius: 19.2, shape: 'squircle', squircleScale: 2.4 }, BUTTON), 8, 1e-9, 'the keyword');
+test('a corner has the radius the browser computes, whatever its shape: 28.8 for a Card, not 12', () => {
+  assert.equal(paintedRadius(squircle(28.8), CARD), 28.8);
+  assert.equal(paintedRadius(squircle(19.2), { width: 240, height: 74 }), 19.2); // an Alert
+  assert.equal(paintedRadius(round(12), CARD), 12);
+  // a browser without corner-shape computes nothing for it
+  assert.equal(paintedRadius({ radius: 12, shape: '' }, CARD), 12);
+  assert.equal(paintedRadius(round(0), CARD), 0);
 });
 
-test('a squircle whose drawn corner is taller than half the box still stands for its plain radius', () => {
-  // a Checkbox: 16px tall, drawn at 9.6px, more than half of it
-  near(plainRadius(squircle(4), { width: 16, height: 16 }), 4, 1e-9, 'Checkbox');
-});
-
-test('a round corner is drawn at its own radius, whatever --squircle-scale says', () => {
-  near(plainRadius(round(8), BUTTON), 8, 1e-9, 'round');
-  near(plainRadius({ ...round(8), shape: 'round' }, BUTTON), 8, 1e-9, 'the keyword');
-  // a browser without corner-shape computes nothing for it, and draws the plain radius
-  near(plainRadius({ ...round(8), shape: '' }, BUTTON), 8, 1e-9, 'no corner-shape');
-});
-
-test('a pill is half its shorter side, and a sharp corner is 0', () => {
-  near(plainRadius(PILL, BUTTON), 16, 1e-9, 'a wide pill');
-  near(plainRadius(PILL, { width: 20, height: 48 }), 10, 1e-9, 'a tall pill');
-  assert.equal(plainRadius(round(0), BUTTON), 0);
-  assert.equal(plainRadius({ radius: 0, shape: 'superellipse(2)', squircleScale: 2.4 }, BUTTON), 0);
-});
-
-test('a box or a scale of zero gives a radius, not NaN or Infinity', () => {
-  for (const corner of [squircle(8), round(8), PILL, { radius: 0, shape: 'superellipse(2)', squircleScale: 0 }, { radius: 19.2, shape: 'superellipse(2)', squircleScale: 0 }]) {
-    for (const box of [BUTTON, { width: 0, height: 0 }, { width: 0, height: 20 }]) {
-      const r = plainRadius(corner, box);
-      assert.ok(Number.isFinite(r) && r >= 0, `${JSON.stringify(corner)} in ${JSON.stringify(box)}: ${r}`);
-    }
-  }
+test('it is painted at most half the shorter side of its box', () => {
+  assert.equal(paintedRadius(squircle(19.2), BUTTON), 16);
+  assert.equal(paintedRadius(squircle(9.6), { width: 16, height: 16 }), 8); // a Checkbox
+  assert.equal(paintedRadius(PILL, BUTTON), 16);
+  assert.equal(paintedRadius(PILL, { width: 20, height: 48 }), 10);
+  for (const corner of [squircle(19.2), round(8), PILL]) assert.equal(paintedRadius(corner, { width: 0, height: 20 }), 0);
 });
 
 /* ---------- the outline ---------- */
 
-/** The vertices of an outline: a closed polyline of absolute M, L, H and V commands */
-function vertices(d: string): Point[] {
+/** The vertices of a polyline of absolute M, L, H and V commands: a closed outline, or an open curve */
+function vertices(d: string, closed = true): Point[] {
   assert.doesNotMatch(d, /NaN|Infinity|undefined/);
-  assert.match(d.trim(), /^M.*Z$/is, 'the path starts with M and is closed with Z');
+  assert.match(d.trim(), closed ? /^M.*Z$/is : /^M[^MZ]*$/is, `the path starts with M and is ${closed ? 'closed with Z' : 'one open line'}`);
   const points: Point[] = [];
   let at: Point = [0, 0];
   for (const [, command, rest] of d.matchAll(/([a-z])([^a-z]*)/gi)) {
@@ -116,9 +96,9 @@ function checkOutline(box: Box, corner: Corner, { reach, exponent }: { reach: nu
   }
 }
 
-test('a squircle is drawn as a superellipse of exponent 4 at --squircle-scale times the plain radius', () => {
-  checkOutline(CARD, squircle(12), { reach: 28.8, exponent: 4 });
-  checkOutline(CARD, { radius: 28.8, shape: 'squircle', squircleScale: 2.4 }, { reach: 28.8, exponent: 4 });
+test('a squircle is drawn as a superellipse of exponent 4 at its own radius', () => {
+  checkOutline(CARD, squircle(28.8), { reach: 28.8, exponent: 4 });
+  checkOutline(CARD, { radius: 28.8, shape: 'squircle' }, { reach: 28.8, exponent: 4 });
 });
 
 test('a round corner is drawn as a circle at its own radius', () => {
@@ -127,7 +107,7 @@ test('a round corner is drawn as a circle at its own radius', () => {
 });
 
 test('a corner reaches at most half the shorter side of its box', () => {
-  checkOutline(BUTTON, squircle(8), { reach: 16, exponent: 4 }); // a Button sm: 19.2px in 32px
+  checkOutline(BUTTON, squircle(19.2), { reach: 16, exponent: 4 }); // a Button sm
   checkOutline(BUTTON, PILL, { reach: 16, exponent: 2 });
   checkOutline({ x: 5, y: 5, width: 20, height: 48 }, PILL, { reach: 10, exponent: 2 });
 });
@@ -138,13 +118,39 @@ test('a sharp box is its four corners', () => {
   for (const p of points) assert.ok(Math.min(...[[10, 20], [330, 20], [330, 220], [10, 220]].map(([x, y]) => Math.hypot(p[0] - x, p[1] - y))) < 1e-3, `${p} is no corner`);
 });
 
-test('a box of zero size, or a scale of zero, draws no NaN and no Infinity', () => {
+test('a box of zero size draws no NaN and no Infinity', () => {
   for (const box of [{ x: 3, y: 4, width: 0, height: 0 }, { x: 3, y: 4, width: 40, height: 0 }]) {
-    for (const corner of [squircle(8), round(8), PILL, round(0)]) {
+    for (const corner of [squircle(19.2), round(8), PILL, round(0)]) {
       for (const [x, y] of vertices(boxOutline(box, corner))) assert.ok(Number.isFinite(x) && Number.isFinite(y));
     }
   }
-  for (const [x, y] of vertices(boxOutline(BUTTON, { radius: 19.2, shape: 'superellipse(2)', squircleScale: 0 }))) assert.ok(Number.isFinite(x) && Number.isFinite(y));
+});
+
+/* ---------- the curve of one corner ---------- */
+
+test('the curve of a corner runs along the outline from where one edge stops being straight to where the next one starts', () => {
+  for (const [corner, box, reach, exponent] of [[squircle(28.8), CARD, 28.8, 4], [squircle(19.2), BUTTON, 16, 4], [round(12), CARD, 12, 2]] as const) {
+    for (const right of [false, true]) for (const low of [false, true]) {
+      const what = `${corner.shape} at the ${low ? 'lower' : 'upper'} ${right ? 'right' : 'left'}`;
+      // From the box's two edges at this corner, into the box
+      const points = vertices(cornerCurve(box, corner, right, low), false)
+        .map(([x, y]): Point => [right ? box.x + box.width - x : x - box.x, low ? box.y + box.height - y : y - box.y]);
+      const ends = [points[0], points.at(-1)!].toSorted((a, b) => b[0] - a[0]);
+      ends.forEach(([x, y], i) => near(Math.hypot(x - [reach, 0][i], y - [0, reach][i]), 0, 0.01, `an end of the ${what}`));
+      const across = ([x, y]: Point) => (Math.abs(1 - x / reach) ** exponent + Math.abs(1 - y / reach) ** exponent) ** (1 / exponent);
+      points.forEach((point, i) => {
+        near(across(point), 1, 0.005, `the ${what}, at ${point}`);
+        const next = points[i + 1];
+        if (next) near(across([(point[0] + next[0]) / 2, (point[1] + next[1]) / 2]), 1, 0.005, `the ${what}, after ${point}`);
+      });
+    }
+  }
+});
+
+test('the curve of a corner without a size stays at the corner, with no NaN', () => {
+  for (const [box, corner] of [[{ x: 3, y: 4, width: 0, height: 0 }, squircle(19.2)], [{ x: 3, y: 4, width: 20, height: 20 }, round(0)]] as const) {
+    for (const [x, y] of vertices(cornerCurve(box, corner, false, false), false)) near(Math.hypot(x - 3, y - 4), 0, 0.01, `${x} ${y}`);
+  }
 });
 
 /* ---------- the squares of the paper ---------- */

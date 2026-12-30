@@ -433,6 +433,8 @@ const WORD_MEASURES = {
   Width: /^width$/,
   Padding: /^padding-/,
   Gap: /^gap$/,
+  // By the curve the browser paints, so a label with the other word of the two is wrong
+  Squircle: /^radius$/,
   Corner: /^radius$/,
   'Line height': /^line-height$/,
   Text: /^font-size$/,
@@ -484,23 +486,12 @@ const MIN_LABEL_FONT = 12;
 const MAX_LABELS = 6;
 /** Boxes closer than this, in px of the screen, read as one: a label at the caption, the card at the small map */
 const APART = 4;
-/** In px of the screen. Below it the dashes, the cross and the radius run together, so the circle is one plain line. */
-const PLAIN_CIRCLE = 10;
 /** How far a gray may be from the ink or the paper in chroma: rounding, and no more. */
 const GRAY_SLACK = 0.01;
 /** The numbers stand out: they have at least this many times the contrast of the words and lines on the paper */
 const STANDS_OUT = 2;
-/** Of a line on the paper, and of a marked corner to what is beside it. */
+/** The least contrast of a line on the paper */
 const MIN_LINE = 3;
-/** A corner's line may be under MIN_LINE along this share, where it crosses a letter or an icon. */
-const LOST_SHARE = 0.1;
-const LOST = 2.5;
-const HOLE = 7;
-/** In px: the soft edge of a line, and on a photo the halo on each side of it. */
-const SOFT_EDGE = 0.4;
-const HALO = 1.5;
-/** At this size the middle of a 1px line has its color alone; on the screen its edges mix it with what is beside it. */
-const CLOSE_UP = 4;
 /** How much ink the squares of the paper take, in percent: they stay as faint as they were */
 const SQUARES_INK = 7;
 
@@ -523,10 +514,18 @@ export const OFF_LINES = {
   grid: 'its cards are 70px high, with their borders',
   kbd: 'its box is as high as its font makes it, 18.4px',
   label: 'its line of text, gap and field are 58px high',
+  menu: 'its items, padding and borders are 146px high',
   progress: 'its bar is 6px high',
   'section-title': 'its line is 28px high, and there is no room to draw squares of 4 large enough',
   switch: 'its track is 18px high',
   table: 'its rows and the lines between them are 115px high',
+};
+/** Drawings of a squircle that need no label on its corner, each with the reason */
+const NO_CORNER_MARK = {
+  icon: 'its box paints nothing, so its corner cannot be seen',
+  sizes: 'it compares the heights of the Buttons',
+  grid: 'the Grid holds the Cards it outlines',
+  overlay: 'the Overlay covers the Card it outlines',
 };
 /** To draw after the page loaded, and again after a change, not counting the time the page is busy. */
 const DRAW_TIMEOUT = 15_000;
@@ -559,7 +558,7 @@ function painter() {
 }
 
 /** Runs in the page. Measures the component itself and shares no code with the site, so a wrong drawing shows. */
-function readBlueprints(squaresOf, squaresInk, painter) {
+function readBlueprints(squaresOf, squaresInk, slack, painter) {
   const MEASURES = /^(width|height|gap|radius|font-size|line-height|(padding|margin)-(top|right|bottom|left)|border-(top|right|bottom|left)-width|covers|centers)$/;
   const box = (el) => {
     const r = el.getBoundingClientRect();
@@ -935,10 +934,7 @@ function readBlueprints(squaresOf, squaresInk, painter) {
       if (what === 'radius') {
         const shorter = Math.min(r.width, r.height) / scale;
         const css = s.borderTopLeftRadius.split(' ')[0];
-        const drawn = css.endsWith('%') ? (parseFloat(css) / 100) * shorter : parseFloat(css);
-        const shape = s.getPropertyValue('corner-top-left-shape');
-        const squircle = shape === 'squircle' || shape === 'superellipse(2)';
-        return Math.min(drawn / (squircle ? parseFloat(s.getPropertyValue('--squircle-scale')) || 1 : 1), shorter / 2);
+        return Math.min(css.endsWith('%') ? (parseFloat(css) / 100) * shorter : parseFloat(css), shorter / 2);
       }
       const value = getComputedStyle(/^(font|line)/.test(what) ? holderOf(of) : of).getPropertyValue(what);
       return value.endsWith('px') ? parseFloat(value) : null;
@@ -994,13 +990,7 @@ function readBlueprints(squaresOf, squaresInk, painter) {
       }
       // The size ladder outlines its Buttons
       if (figure.getAttribute('data-blueprint') === 'sizes') return strokes.boxes.map((box) => [apart(box, r.left, r.top, r.right, r.bottom), box.el]);
-      if (what !== 'radius') {
-        return spansOf(what, of, to, measured).flatMap(([way, from, to]) => strokes[way].map(([start, end, , el]) => [Math.max(Math.abs(start - from), Math.abs(end - to)), el]));
-      }
-      // The whole circle of the plain round corner, in one of the part's corners
-      const d = 2 * measured * scale;
-      return [[r.left, r.top], [r.right - d, r.top], [r.left, r.bottom - d], [r.right - d, r.bottom - d]]
-        .flatMap(([left, top]) => strokes.boxes.map((box) => [apart(box, left, top, left + d, top + d), box.el]));
+      return spansOf(what, of, to, measured).flatMap(([way, from, to]) => strokes[way].map(([start, end, , el]) => [Math.max(Math.abs(start - from), Math.abs(end - to)), el]));
     };
     const hatches = shapesOf(figure).filter((el) => el instanceof SVGGeometryElement && getComputedStyle(el).fill.startsWith('url('));
     /** In the component's px, on the measured side and on the other if that is hatched too. Null for a field. */
@@ -1027,49 +1017,50 @@ function readBlueprints(squaresOf, squaresInk, painter) {
       const hatched = (x) => hatches.some((el) => el.isPointInFill(new DOMPoint(x, (r.top + r.bottom) / 2).matrixTransform(el.getScreenCTM().inverse())));
       return Math.max(...Object.entries(strips).filter(([side, [middle]]) => side === marked || hatched(middle)).map(([, [, off]]) => Math.abs(off) / scale));
     };
-    /** Whether a corner circle of this size lies on a hatched strip, in each corner of the part */
-    const hatchedCorners = (of, measured) => {
+    const isSquircle = (el) => /^(squircle|superellipse\(2\))$/.test(getComputedStyle(el).getPropertyValue('corner-top-left-shape'));
+    /** The mark of a part's corner, at the corner where most of it is right */
+    const cornerOf = (of, measured) => {
       const r = of.getBoundingClientRect();
-      const radius = measured * scale;
-      const steps = [-0.8, -0.4, 0, 0.4, 0.8];
-      const disc = steps.flatMap((x) => steps.map((y) => [x, y])).filter(([x, y]) => Math.hypot(x, y) < 0.95);
-      return [[r.left + radius, r.top + radius], [r.right - radius, r.top + radius], [r.left + radius, r.bottom - radius], [r.right - radius, r.bottom - radius]].map(([cx, cy]) => ({
-        circle: strokes.boxes.some((b) => Math.abs(b.width - 2 * radius) < 2 && Math.abs(b.height - 2 * radius) < 2 && Math.hypot(b.left + radius - cx, b.top + radius - cy) < 3),
-        hatched: hatches.some((el) => disc.filter(([x, y]) => el.isPointInFill(new DOMPoint(cx + x * radius, cy + y * radius).matrixTransform(el.getScreenCTM().inverse()))).length > disc.length / 10),
-      }));
-    };
-    /** How a corner's circle is painted: its radius on the screen, gaps in its line, a cross, a line to its label. */
-    const circleOf = (of, measured, label) => {
-      const r = of.getBoundingClientRect();
-      const radius = measured * scale;
-      const stroked = shapesOf(figure).filter((el) => el instanceof SVGGeometryElement && getComputedStyle(el).stroke !== 'none');
-      const centerOf = (b) => [(b.left + b.right) / 2, (b.top + b.bottom) / 2];
-      const circles = stroked.filter((el) => {
-        const b = box(el);
-        const [x, y] = centerOf(b);
-        return Math.abs(b.width - 2 * radius) < 2 && Math.abs(b.height - 2 * radius) < 2
-          && [r.left + radius, r.right - radius].some((cx) => [r.top + radius, r.bottom - radius].some((cy) => Math.hypot(x - cx, y - cy) < 3));
-      });
-      if (!circles.length) return null;
-      /** Whether a shape's line covers the point this far from a middle, at this angle */
-      const covers = (el, [x, y], far, angle) => el.isPointInStroke(new DOMPoint(x + far * Math.cos(angle), y + far * Math.sin(angle)).matrixTransform(el.getScreenCTM().inverse()));
-      const around = Array.from({ length: 72 }, (_, i) => (i / 36) * Math.PI);
-      const ring = box(circles[0]);
-      const others = stroked.filter((el) => !circles.includes(el));
-      const within = (a, b, slack) => a.left > b.left - slack && a.right < b.right + slack && a.top > b.top - slack && a.bottom < b.bottom + slack;
-      const meet = (a, b, slack) => a.left < b.right + slack && a.right > b.left - slack && a.top < b.bottom + slack && a.bottom > b.top - slack;
-      return {
-        radius,
-        box: ring,
-        // Which way the part lies from this corner, across and down
-        into: centerOf(r).map((middle, i) => Math.sign(middle - centerOf(ring)[i]) || 1),
-        photo: of instanceof HTMLImageElement,
-        // The outline of a round part lies on its circle: then one of the two has the gaps
-        dashed: circles.some((el) => around.filter((angle) => covers(el, centerOf(box(el)), box(el).width / 2, angle)).length < 0.95 * around.length),
-        filled: others.some((el) => within(box(el), ring, 1)
-          || [1, 3, 5, 7].some((eighth) => [0.35, 0.65].every((part) => covers(el, centerOf(ring), part * radius, (eighth / 4) * Math.PI)))),
-        led: others.some((el) => meet(box(el), ring, 0) && meet(box(el), label, 2)),
+      const reach = measured * scale;
+      const bend = isSquircle(of) ? 4 : 2;
+      /** How far inside the painted outline a point lies; less than 0 outside it */
+      const deep = ({ x, y }) => {
+        const [u, v] = [Math.min(x - r.left, r.right - x), Math.min(y - r.top, r.bottom - y)].map((from) => Math.max(0, reach - from));
+        const curve = (u ** bend + v ** bend) ** (1 / bend);
+        return curve ? Math.hypot(u, v) * (reach / curve - 1) : reach;
       };
+      const stroked = shapesOf(figure).filter((el) => getComputedStyle(el).stroke !== 'none').map((el) => {
+        const [matrix, length] = [el.getScreenCTM(), el.getTotalLength()];
+        const points = Array.from({ length: 65 }, (_, i) => el.getPointAtLength((i / 64) * length).matrixTransform(matrix));
+        return { el, points, thick: px(getComputedStyle(el).strokeWidth) * Math.hypot(matrix.a, matrix.b), contrast: lineOf(el, figure, paper) };
+      });
+      const marks = [[r.left, r.top, 1, 1], [r.right, r.top, -1, 1], [r.left, r.bottom, 1, -1], [r.right, r.bottom, -1, -1]].map(([x, y, right, down]) => {
+        // From here on in px of the screen from the two edges that meet in this corner, into the part
+        const lieWithin = (points, far) => points.every((point) => [(point.x - x) * right, (point.y - y) * down].every((from) => from > -slack && from < far + slack));
+        const endsAt = (point, across, along) => Math.hypot((point.x - x) * right - across, (point.y - y) * down - along) <= slack;
+        const curve = stroked.find(({ points: [first, ...rest] }) => [first, ...rest].every((point) => Math.abs(deep(point)) <= slack)
+          && [[first, rest.at(-1)], [rest.at(-1), first]].some(([a, b]) => endsAt(a, reach, 0) && endsAt(b, 0, reach)));
+        const runs = (way, start, edge, inwards, inside) => strokes[way].map(([a, b, at, el]) => {
+          const [from, to] = [(a - start) * inwards, (b - start) * inwards].toSorted((m, n) => m - n);
+          return { from, to, at: (at - edge) * inside, off: Math.max(Math.abs(from), Math.abs(to - reach)), el };
+        });
+        const [across, along] = [runs('across', x, y, right, down), runs('down', y, x, down, right)];
+        const sizes = [[across, along], [along, across]].flatMap(([lines, others]) => lines.filter(({ at }) => at < -2 * slack).map((line) => ({
+          ...line,
+          led: [0, reach].every((end) => others.some(({ from, to, at }) => Math.abs(at - end) <= slack && from <= line.at / 2 && to >= line.at / 2)),
+        }))).toSorted((a, b) => a.off - b.off);
+        const dashed = ({ off, at, el }) => off <= slack && Math.abs(at) <= slack && getComputedStyle(el).strokeDasharray !== 'none' && lineOf(el, figure, paper) < (curve?.contrast ?? Infinity);
+        const others = stroked.filter((shape) => shape !== curve);
+        return {
+          size: sizes[0],
+          curve: curve && { box: box(curve.el), contrast: curve.contrast, heavier: others.every(({ thick }) => curve.thick > thick) },
+          square: across.some(dashed) && along.some(dashed),
+          inside: others.some(({ points }) => lieWithin(points, 2 * reach) && points.some((point) => deep(point) > slack)),
+        };
+      });
+      const missing = ({ size, curve, square }) => [size?.off <= slack, curve, square].filter((there) => !there).length;
+      const [mark] = marks.toSorted((a, b) => missing(a) - missing(b) || (a.size?.off ?? Infinity) - (b.size?.off ?? Infinity));
+      return { ...mark, word: bend === 4 ? 'Squircle' : 'Corner', pill: bend === 2 && reach >= Math.min(r.width, r.height) / 2 - 0.01 };
     };
 
     reading.scale = scale;
@@ -1079,7 +1070,7 @@ function readBlueprints(squaresOf, squaresInk, painter) {
     const outlineOf = (el) => outlines.find((o) => ['left', 'top', 'right', 'bottom'].every((side) => Math.abs(o[side] - el.getBoundingClientRect()[side]) < 1));
     const stands = reading.name === 'zoom' ? component : [...subject.querySelectorAll('[class*="vane-"]')].find(outlineOf) ?? component;
     const outline = stands && outlineOf(stands);
-    reading.stands = stands ? { box: box(stands), line: outline ? lineOf(outline.el, figure, paper) : null } : null;
+    reading.stands = stands ? { box: box(stands), line: outline ? lineOf(outline.el, figure, paper) : null, squircle: isSquircle(stands) } : null;
     // The ruler of the size ladder is its longest line down, left of the Buttons
     const longest = Math.max(...strokes.down.map(([from, to]) => to - from));
     reading.axis = strokes.down.filter(([from, to]) => to - from > longest - 1).map(([, , at]) => at).toSorted((a, b) => a - b)[0] ?? null;
@@ -1130,12 +1121,12 @@ function readBlueprints(squaresOf, squaresInk, painter) {
         label.size = of.getAttribute('data-size');
         label.byExample = (what === 'width' || what === 'height') && setByExample(subject, of, what);
         label.astray = astrayOf(what, of);
-        const near = label.measured === null ? null : nearOf(what, of, to, label.measured);
+        if (what === 'radius') label.corner = cornerOf(of, label.measured);
+        const near = label.measured === null ? null : label.corner ? [label.corner.size].filter(Boolean).map(({ off, el }) => [off, el]) : nearOf(what, of, to, label.measured);
         if (near) {
           label.off = Math.min(...near.map(([off]) => off));
           label.line = Math.max(1, ...near.filter(([off]) => off < label.off + 0.5).map(([, el]) => lineOf(el, figure, paper)));
         }
-        if (what === 'radius') Object.assign(label, { corners: hatchedCorners(of, label.measured), circle: circleOf(of, label.measured, label.box) });
         if (of instanceof SVGSVGElement) {
           // The picture in an svg keeps its shape: its box may be larger than what is drawn
           const { width, height } = of.viewBox.baseVal;
@@ -1151,123 +1142,7 @@ function readBlueprints(squaresOf, squaresInk, painter) {
 }
 
 /** The page's drawings as facts, one reading for each */
-export const readDrawings = (page) => page.evaluate(`(${readBlueprints})(${squaresOf}, ${SQUARES_INK}, ${painter})`);
-
-/** Runs in the page: the lines in the `box` of a corner's circle, in px of the page, and which are halos. */
-async function findCorner({ name, box }) {
-  const figure = document.querySelector(`[data-blueprint="${name}"]`);
-  await Promise.all([...figure.querySelectorAll('img')].map((img) => img.decode().catch(() => {})));
-  const sidesOf = ({ left, top, right, bottom }) => [left + scrollX, top + scrollY, right + scrollX, bottom + scrollY];
-  const ring = sidesOf(box);
-  const [left, top, right, bottom] = ring;
-  // A click on a stop may have scrolled it off the screen, and with large text a page may be wider than a phone
-  scrollTo({ left: (left + right - innerWidth) / 2, top: (top + bottom - innerHeight) / 2, behavior: 'instant' });
-  const strokes = [...figure.querySelectorAll('svg :is(path, line, polyline, polygon, rect, circle, ellipse)')]
-    .filter((el) => !el.closest('[data-blueprint-subject], [data-blueprint-map], defs') && getComputedStyle(el).stroke !== 'none')
-    .map((el) => ({ el, sides: sidesOf(el.getBoundingClientRect()) }));
-  const inRing = strokes.filter(({ sides }) => sides.every((side, i) => (i < 2 ? side > ring[i] - 1 : side < ring[i] + 1)));
-  const lines = inRing.filter((line, i) => !inRing.slice(i + 1).some((later) => line.sides.every((side, j) => Math.abs(side - later.sides[j]) < 1)));
-  // The picture shows a little more than the circle, and ends where the drawing or the screen does
-  const [sheet, screen] = [sidesOf(lines[0].el.ownerSVGElement.getBoundingClientRect()).map(Math.round), [scrollX, scrollY, scrollX + innerWidth, scrollY + innerHeight]];
-  const [x, y, x1, y1] = ring.map((side, i) => (i < 2 ? Math.max(Math.floor(side) - 4, sheet[i], screen[i]) : Math.min(Math.ceil(side) + 4, sheet[i], screen[i])));
-  return { figure, ring, inRing, lines, others: strokes.filter((line) => !inRing.includes(line)), clip: { x, y, width: Math.max(x1 - x, 1), height: Math.max(y1 - y, 1) } };
-}
-
-/** Runs in the page: how a corner is painted, from two pictures. A line's color is that of its middle. */
-async function readCorner({ figure, ring: [left, top, right, bottom], lines, others, clip }, { pngs, scale, into, photo, paper, closeUp, softEdge, halo }) {
-  const [bare, drawn] = await Promise.all(pngs.map(async (png) => {
-    const picture = await createImageBitmap(new Blob([Uint8Array.from(atob(png), (c) => c.charCodeAt(0))]));
-    const canvas = new OffscreenCanvas(picture.width, picture.height).getContext('2d');
-    canvas.drawImage(picture, 0, 0);
-    const { data } = canvas.getImageData(0, 0, picture.width, picture.height);
-    return ([x, y]) => data.subarray(4 * (Math.floor(y) * picture.width + Math.floor(x))).subarray(0, 3);
-  }));
-  /** How far two colors are apart, of 255. Up to `alike` they are one: the browser may round a mixed one another way */
-  const apart = (a, b) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
-  const alike = 8;
-  const contrast = (...places) => {
-    const [a, b] = places.map((at) => [0.2126, 0.7152, 0.0722].reduce((sum, part, i) => {
-      const c = drawn(at)[i] / 255;
-      return sum + part * (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-    }, 0.05));
-    return Math.max(a, b) / Math.min(a, b);
-  };
-
-  // The browser lays the box of an svg on whole px, so a line in it may be up to half a px from where its geometry has it
-  const sheet = lines[0].el.ownerSVGElement.getBoundingClientRect();
-  const [x0, y0, x1, y1] = [sheet.left, sheet.top, sheet.right, sheet.bottom].map(Math.round);
-  const toPicture = new DOMMatrix().scale(closeUp).translate(x0 + scrollX - clip.x, y0 + scrollY - clip.y)
-    .scale((x1 - x0) / sheet.width, (y1 - y0) / sheet.height).translate(-sheet.left, -sheet.top);
-  const [own, rest] = [lines, others].map((strokes) => strokes.map(({ el }) => {
-    const { stroke, strokeWidth } = getComputedStyle(el);
-    const matrix = toPicture.multiply(el.getScreenCTM());
-    const zoom = Math.hypot(matrix.a, matrix.b);
-    return { el, stroke, matrix, zoom, inverse: matrix.inverse(), half: (parseFloat(strokeWidth) / 2) * zoom };
-  }));
-  const on = (strokes, [x, y]) => strokes.some(({ el, inverse }) => el.isPointInStroke(inverse.transformPoint({ x, y })));
-  /** The places on these strokes, had they this many px of the screen more at each side and dash end. */
-  const onWider = (strokes, wider, places) => {
-    for (const { el, zoom, half } of strokes) Object.assign(el.style, { strokeWidth: `${(2 * (half + wider * closeUp)) / zoom}px`, strokeLinecap: 'square' });
-    const found = new Set(places.filter((at) => on(strokes, at)));
-    for (const { el } of strokes) Object.assign(el.style, { strokeWidth: '', strokeLinecap: '' });
-    return found;
-  };
-
-  // The color of the component's border: of the first px in where the circle touches its edges, when the next has another
-  const rims = photo ? [] : [[into[0] > 0 ? left : right, (top + bottom) / 2, into[0], 0], [(left + right) / 2, into[1] > 0 ? top : bottom, 0, into[1]]]
-    .map(([x, y, across, down]) => [0.5, 1.5].map((deep) => bare([(x + across * deep * scale - clip.x) * closeUp, (y + down * deep * scale - clip.y) * closeUp])))
-    .flatMap(([rim, next]) => (apart(rim, next) > alike ? [rim] : []));
-  /** The weaker contrast of each px of a line to its two sides: null in a gap, Infinity where another line is. */
-  const seen = own.map(({ el, matrix, zoom, half }) => Array.from({ length: Math.floor((el.getTotalLength() * zoom) / closeUp) }, (_, i) => {
-    const ends = [i + 0.1, i + 0.9].map((at) => el.getPointAtLength((at * closeUp) / zoom));
-    const [a, b] = ends.map((end) => matrix.transformPoint(end));
-    const [x, y, far] = [(a.x + b.x) / 2, (a.y + b.y) / 2, Math.hypot(b.x - a.x, b.y - a.y)];
-    if (far > closeUp || !ends.every((end) => el.isPointInStroke(end)) || [[x, clip.width], [y, clip.height]].some(([at, size]) => at < 2 * closeUp || at > (size - 2) * closeUp)) return null;
-    const sides = [-1, 1].map((side) => [0.4, 0.65, 0.9].map((off) => side * (half + off * closeUp)).map((off) => [x - ((b.y - a.y) / far) * off, y + ((b.x - a.x) / far) * off]));
-    if (sides.flat().some((at) => on(own, at)) || [[x, y], ...sides.flat()].some((at) => on(rest, at) || rims.some((rim) => apart(rim, bare(at)) <= alike))) return Infinity;
-    // The middle one of three, so one that is mixed with the end of a halo does not count
-    return Math.min(...sides.map((places) => places.map((at) => contrast([x, y], at)).toSorted((m, n) => m - n)[1]));
-  }));
-
-  let changed = [];
-  for (let y = 0.5; y < clip.height * closeUp; y++) for (let x = 0.5; x < clip.width * closeUp; x++) if (apart(bare([x, y]), drawn([x, y])) > alike) changed.push([x, y]);
-  const lined = onWider(own, softEdge, changed);
-  changed = changed.filter((at) => !lined.has(at));
-  if (photo) {
-    // A halo in the paper's color takes no px further from it, and it covers no other line
-    const [near, cut] = [onWider(own, halo + softEdge, changed), onWider(rest, -softEdge, changed)];
-    changed = changed.filter((at) => !near.has(at) || cut.has(at) || [0, 1, 2].some((i) => Math.abs(drawn(at)[i] - paper[i]) > Math.abs(bare(at)[i] - paper[i]) + alike));
-  }
-  const grays = [...rest.map(({ stroke }) => stroke), getComputedStyle(figure.querySelector('[data-blueprint-label]')).color];
-  return {
-    seen,
-    alike: own.every(({ stroke, half }) => grays.includes(stroke) && rest.some((other) => other.half >= half)),
-    covered: changed.length / closeUp ** 2,
-  };
-}
-
-/** Hides what lies over a drawing while its corner is pictured */
-const CORNER_ALONE = 'body :not(:has([data-blueprint]), [data-blueprint], [data-blueprint] *), [data-blueprint] :is([data-blueprint-label], [data-blueprint-map], figcaption) { visibility: hidden !important; }';
-
-/** Adds to the reading of each marked corner how it is painted */
-async function pictureCorners(page, readings) {
-  const corners = readings.flatMap(({ name, scale, paper, labels }) => (labels ?? []).filter(({ circle }) => circle).map(({ circle }) => ({ name, scale, paper, circle })));
-  if (!corners.length) return;
-  const session = await page.context().newCDPSession(page);
-  const alone = await page.addStyleTag({ content: CORNER_ALONE });
-  for (const { name, scale, paper, circle } of corners) {
-    const corner = await page.evaluateHandle(findCorner, { name, box: circle.box });
-    const clip = { ...await corner.evaluate((found) => found.clip), scale: CLOSE_UP };
-    const pngs = [];
-    for (const visibility of ['hidden', '']) {
-      await corner.evaluate(({ inRing }, visibility) => { for (const { el } of inRing) el.style.visibility = visibility; }, visibility);
-      pngs.push((await session.send('Page.captureScreenshot', { format: 'png', clip })).data);
-    }
-    circle.painted = await corner.evaluate(readCorner, { ...circle, scale, paper, pngs, closeUp: CLOSE_UP, softEdge: SOFT_EDGE, halo: HALO });
-  }
-  await alone.evaluate((style) => style.remove());
-  await session.detach();
-}
+export const readDrawings = (page) => page.evaluate(`(${readBlueprints})(${squaresOf}, ${SQUARES_INK}, ${LINE_SLACK}, ${painter})`);
 
 const round = (n) => Math.round(n * 100) / 100;
 
@@ -1297,24 +1172,6 @@ function colorIssues(r) {
     return Object.entries(others).filter(([, other]) => other * STANDS_OUT > label.number.onPaper).map(([what, other]) => `${round(label.number.onPaper)}:1 at ${label.id}, its ${what} ${round(other)}:1`);
   }));
   return issues;
-}
-
-/** A corner's lines can be seen and spare the component beside them. In `forced` colors only the last is asked. */
-function cornerIssues(r, forced = false) {
-  return (r.labels ?? []).filter((label) => label.circle?.painted).flatMap((label) => {
-    const { seen, alike, covered } = label.circle.painted;
-    const id = `blueprint ${r.name}: the circle of the label "${label.word}"`;
-    const issues = covered > 1 ? [`${id} covers ${Math.round(covered)}px of the component or the drawing beside its lines`] : [];
-    if (forced) return issues;
-    const lines = seen.map((line) => line.filter((contrast) => contrast !== null));
-    const share = lines.flat().filter((contrast) => contrast < MIN_LINE).length / lines.flat().length;
-    /** The longest stretch under LOST, in px. A gap between two dashes does not end one */
-    const lost = Math.max(...lines.flatMap((line) => line.map((contrast) => (contrast < LOST ? 'x' : ' ')).join('').split(' ')).map((run) => run.length));
-    if (!lines.flat().length) issues.push(`${id} is nowhere on the paper`);
-    else if (share > LOST_SHARE || lost > HOLE) issues.push(`${id} is lost on what is beside its line: under ${MIN_LINE}:1 along ${Math.round(share * 100)}% of it${lost > HOLE ? `, and under ${LOST}:1 for ${lost}px on end` : ''}`);
-    if (!alike) issues.push(`${id} is not drawn like the other lines: it has neither of the drawing's two grays, or is heavier than they are`);
-    return issues;
-  });
 }
 
 /** The squares of the paper: the component's own px, enlarged with it, and lying where it stands */
@@ -1468,8 +1325,8 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
     else if (!WORD_MEASURES[label.word].test(label.measure)) say(`${id} measures ${label.measure}`);
     if (label.measured === null || !Number.isFinite(value) || Math.abs(value - label.measured) > ROUNDING) {
       say(`${id} says ${label.value}, the component measures ${label.measured === null ? 'nothing' : round(label.measured)}`);
-    } else if (still && !large && width >= 1280 && value % 0.5) {
-      // At another text size, or on a phone, a font may well come out at a fraction
+    } else if (still && !large && width >= 1280 && value % 0.5 && !label.corner) {
+      // At another text size, or on a phone, a font may well come out at a fraction, and a corner anywhere
       say(`${id} says ${label.value}, not a whole or a half number: leave it out, or draw the component at a size that gives one`);
     }
     const drawing = label.drawing ?? [label.part.width / r.scale, label.part.height / r.scale];
@@ -1477,27 +1334,38 @@ export function blueprintIssues(r, { width = 0, whole = true, large = false } = 
     if (label.astray > ASTRAY + 0.05) say(`the content beside ${id} is ${round(label.astray)}px from the padding marked there: more than ${ASTRAY}px`);
     if (label.byExample) say(`${id} is a size the example sets, not one of the component`);
     if (r.lines && label.off > LINE_SLACK) say(`no line lies along what ${id} measures${Number.isFinite(label.off) ? `: the nearest is ${round(label.off)}px off` : ''}`);
-    const corner = label.corners?.findIndex((at) => at.circle && at.hatched) ?? -1;
-    if (corner >= 0 && label.corners.some((at) => !at.hatched)) say(`the circle of ${id} lies on the hatching, and another corner is free of it`);
-    if (label.circle) {
-      const { radius, dashed, filled, led } = label.circle;
-      const circle = `the circle of ${id} is ${round(radius)}px in radius and`;
-      // A radius of 10px may come out a hair off: at the limit both are fine
-      if (radius < PLAIN_CIRCLE - 0.1 && dashed) say(`${circle} dashed: under ${PLAIN_CIRCLE}px it is one plain line`);
-      if (radius < PLAIN_CIRCLE - 0.1 && filled) say(`${circle} has a cross or a radius drawn in it: under ${PLAIN_CIRCLE}px it is empty`);
-      if (radius > PLAIN_CIRCLE + 0.1 && !(dashed && filled)) say(`${circle} not dashed with a cross in it: it looks like a line of the component`);
-      // On the landing the label stands on the line that measures the radius
-      if (still && !led) say(`no line leads from ${id} to its circle`);
-    }
+    if (label.corner && r.lines) cornerIssues(label, id, r.box).forEach(say);
     if (whole ? !within(label.part, r.box, 1) : !cover(label.part, r.box)) say(`what ${id} measures is out of the drawing`);
     if (r.caption && !new RegExp(`${label.word} ${label.value.replaceAll('.', '\\.')}px(?![\\w.]*\\d)`).test(caption)) {
       say(`its caption does not say "${label.word} ${label.value}px"`);
     }
   }
 
+  if (still && !large && width >= 1280 && r.stands.squircle && !Object.hasOwn(NO_CORNER_MARK, r.name) && !r.labels.some((label) => label.corner)) {
+    say('its component is a squircle, and no label marks the corner');
+  }
+
   if (r.name === 'sizes') rulerIssues(r, large).forEach(say);
   colorIssues(r).forEach(say);
   squareIssues(r, { width, whole, large }).forEach(say);
+  return issues;
+}
+
+/** A label of a corner: its word, the painted curve, the square corner it cuts off, and nothing in the component */
+function cornerIssues({ word, corner, ink }, id, view) {
+  if (corner.pill) return [`${id} is on a pill: its ends are half its height, no size of their own`];
+  const issues = [];
+  if (word !== corner.word) issues.push(`${id} is on a ${corner.word === 'Squircle' ? 'squircle' : 'round corner'}: its word is "${corner.word}"`);
+  const { size, curve, square, inside } = corner;
+  if (size?.off <= LINE_SLACK && !size.led) issues.push(`no two lines lead from the ends of the corner to the line of ${id}`);
+  if (!curve) issues.push(`no line of its own follows the curve that ${id} measures, from one end to the other`);
+  else {
+    if (!curve.heavier) issues.push(`the curve of ${id} is no heavier than the other lines`);
+    if (ink && Math.abs(curve.contrast - ink.onPaper) > 0.1) issues.push(`the curve of ${id} is not in the gray of the words: ${round(curve.contrast)}:1 on the paper, the words ${round(ink.onPaper)}:1`);
+    if (curve.box.left < view.left - 0.5 || curve.box.right > view.right + 0.5) issues.push(`the curve of ${id} is not whole in view across`);
+  }
+  if (!square) issues.push(`no faint dashes show the square corner that the curve of ${id} cuts off`);
+  if (inside) issues.push(`a part of the mark of ${id} lies inside the component`);
   return issues;
 }
 
@@ -1598,10 +1466,7 @@ async function settledBlueprints(page, options, { drawTimeout = DRAW_TIMEOUT, re
     const readings = await readDrawings(page);
     const issues = readings.flatMap((r) => (r.drawn ? blueprintIssues(r, options) : [`blueprint ${r.name}: its lines are never drawn (no data-drawn)`]));
     clean = issues.length ? 0 : clean + 1;
-    if (clean === 2 || !drawn || rested >= redrawTimeout) {
-      await pictureCorners(page, readings);
-      return { readings, issues: [...issues, ...readings.flatMap((r) => cornerIssues(r))] };
-    }
+    if (clean === 2 || !drawn || rested >= redrawTimeout) return { readings, issues };
     // Longer each time, so a wrong drawing is not read again and again until its time is over
     pause = clean ? 100 : Math.min(2 * pause, redrawTimeout - rested);
     await rest(page, pause);
@@ -1616,15 +1481,20 @@ function stopIssues(reading, stop) {
     const words = reading.labels.filter((label) => label.value !== null).map((label) => label.word).toSorted();
     return words.join() === 'Gap,Title' ? [] : [`at ${stop} it shows ${words.join(', ') || 'no size'}, not Title and Gap`];
   }
-  const cutTexts = (texts) => texts.filter((line) => line.cut).map((line) => `at ${stop} its edge cuts through the text "${line.text.slice(0, 30)}"`);
-  if (stop === 'Corner') return cutTexts(reading.texts);
+  if (stop === 'Corner') {
+    const words = reading.labels.map((label) => label.word);
+    return [
+      ...(words.length === 1 && reading.labels[0].corner ? [] : [`at ${stop} it shows ${words.join(', ') || 'no size'}, not the size of the corner alone`]),
+      ...reading.texts.map((line) => `at ${stop} the text "${line.text.slice(0, 30)}" is in view`),
+    ];
+  }
   if (stop !== 'Button') return [];
   return [
     // The buttons alone: a line of the card's text over them, whole or in part, is only in the way
     ...reading.texts.filter((line) => !line.inButton).map((line) => `at ${stop} a line of the text "${line.text.slice(0, 30)}" above the buttons is in view`),
     // A phone has room for one of the two: the other is out of view, not a piece of it at the edge
     ...reading.buttons.filter((button) => button.cut).map((button) => `at ${stop} only a part of the button "${button.text}" is in view`),
-    ...cutTexts(reading.texts.filter((line) => line.inButton)),
+    ...reading.texts.filter((line) => line.inButton && line.cut).map((line) => `at ${stop} its edge cuts through the text "${line.text.slice(0, 30)}"`),
   ];
 }
 
@@ -1816,20 +1686,6 @@ export async function auditPrinted(page) {
   });
 }
 
-/**
- * In forced colors the paper is the system's, whatever the site's theme, and the halo of a corner has its color.
- * @param {import('playwright').Page} page
- * @param {string} theme `light` or `dark`
- * @returns {Promise<string[]>}
- */
-export async function auditForcedColors(page, theme) {
-  await page.emulateMedia({ forcedColors: 'active', colorScheme: theme === 'dark' ? 'light' : 'dark' });
-  const readings = await readDrawings(page);
-  await pictureCorners(page, readings);
-  await page.emulateMedia({ forcedColors: 'none', colorScheme: theme });
-  return readings.flatMap((r) => cornerIssues(r, true)).map((issue) => `in forced colors ${issue}`);
-}
-
 /** Runs in the page: where in its box each drawing has its component, its labels with their values, and its lines */
 function marksOf() {
   return [...document.querySelectorAll('[data-blueprint]')].map((figure) => {
@@ -1953,19 +1809,19 @@ export async function auditLargeText(browser, url, drawnByWidth, timeouts = {}) 
   return issues;
 }
 
-/** Before Chrome and Edge 120 and Safari 17, every query for the `scripting` media feature is false. */
+/** An older browser: it answers no query for the `scripting` media feature, and draws round corners for squircles. */
 export async function auditUnknownScripting(browser, url, { width = 1280, ...timeouts } = {}) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
   await context.route('**/*', async (route) => {
     if (!['stylesheet', 'document'].includes(route.request().resourceType())) return route.fallback();
     const response = await route.fetch();
-    return route.fulfill({ response, body: (await response.text()).replace(/\(\s*scripting\b/g, '(x-scripting') });
+    return route.fulfill({ response, body: (await response.text()).replace(/\(\s*scripting\b/g, '(x-scripting').replace(/\bcorner-shape\b/g, 'x-corner-shape') });
   });
   const page = await context.newPage();
   await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
   const { issues } = await auditBlueprints(page, { width, ...timeouts });
   await context.close();
-  return issues.map((issue) => `${width}px: in a browser without the scripting media feature ${issue}`);
+  return issues.map((issue) => `${width}px: in a browser without the scripting media feature and corner-shape ${issue}`);
 }
 
 /** A component must wait SCRIPT_WAIT for a late script, and may wait LOST_SCRIPT_TIMEOUT for one that never comes. */
@@ -4378,7 +4234,6 @@ async function auditTarget(browser, base, target, theme, widths, first) {
         }
       }
       await checkDrawings(width, i === 0 ? BLUEPRINTS.get(path) : undefined);
-      if (i === 0 && drawnByWidth.get(width)?.some((r) => r.labels.some((label) => label.circle?.photo))) issues.push(...(await auditForcedColors(page, theme)).map((issue) => `${width}px: ${issue}`));
       if (isLanding && i === 0) {
         const usual = figureByWidth.get(width);
         const others = [...(first ? [...await auditFigureMotion(page, { reduced: true }), ...await auditFigureModes(page, usual, { width })] : []), ...await auditForcedFigure(page, usual, theme)];
