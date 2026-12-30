@@ -1809,17 +1809,24 @@ export async function auditLargeText(browser, url, drawnByWidth, timeouts = {}) 
   return issues;
 }
 
-/** An older browser: it answers no query for the `scripting` media feature, and draws round corners for squircles. */
-export async function auditUnknownScripting(browser, url, { width = 1280, ...timeouts } = {}) {
+/**
+ * An older browser: it answers no query for the `scripting` media feature, and draws round corners for squircles.
+ * @param {import('playwright').Browser} browser
+ * @param {string} url
+ * @param {{ expected?: string, width?: number, drawTimeout?: number, redrawTimeout?: number }} [options] `expected`: the drawing the page must have
+ * @returns {Promise<string[]>}
+ */
+export async function auditUnknownScripting(browser, url, { expected, width = 1280, ...timeouts } = {}) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
   await context.route('**/*', async (route) => {
     if (!['stylesheet', 'document'].includes(route.request().resourceType())) return route.fallback();
     const response = await route.fetch();
-    return route.fulfill({ response, body: (await response.text()).replace(/\(\s*scripting\b/g, '(x-scripting').replace(/\bcorner-shape\b/g, 'x-corner-shape') });
+    // Words of the same length: React reads the texts in a document by their length
+    return route.fulfill({ response, body: (await response.text()).replace(/(?<=\(\s*)scripting\b/g, 'scriptinx').replace(/\bcorner-shape\b/g, 'corner-shapx') });
   });
   const page = await context.newPage();
   await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
-  const { issues } = await auditBlueprints(page, { width, ...timeouts });
+  const { issues } = await auditBlueprints(page, { expected, width, ...timeouts });
   await context.close();
   return issues.map((issue) => `${width}px: in a browser without the scripting media feature and corner-shape ${issue}`);
 }
@@ -4152,7 +4159,7 @@ function keptIssues(path, issues) {
   return [...new Set(issues)].filter((issue) => !ALLOWED.some((a) => path.startsWith(a.path) && issue.replace(bare, '').startsWith(a.issue)));
 }
 
-async function auditTarget(browser, base, target, theme, widths, first) {
+export async function auditTarget(browser, base, target, theme, widths, first) {
   const path = target.path.replace('{theme}', theme);
   const themed = target.path.includes('{theme}');
   const context = await browser.newContext({ viewport: { width: widths[0], height: 900 }, reducedMotion: 'reduce', colorScheme: theme === 'dark' ? 'dark' : 'light' });
@@ -4262,7 +4269,7 @@ async function auditTarget(browser, base, target, theme, widths, first) {
         drawnByWidth.size ? auditLargeText(browser, url, drawnByWidth) : [],
         spins ? auditTurning(browser, url) : [],
         hasReference ? auditReferenceUnscripted(browser, url, { expected: referenceExpected }) : [],
-        SCRIPTING_SAMPLE.includes(path) ? auditUnknownScripting(browser, url) : [],
+        SCRIPTING_SAMPLE.includes(path) ? auditUnknownScripting(browser, url, { expected: BLUEPRINTS.get(path) }) : [],
         SCRIPTING_SAMPLE.includes(path) ? auditLostScripts(browser, url) : [],
         DOWNLOAD_SAMPLE.includes(path) ? auditDownloads(browser, url) : [],
         DOCS_PAGE.test(path) ? auditFirstPaint(browser, url) : [],

@@ -2,7 +2,7 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { WATCH_ARRIVAL, auditArrival, auditBlueprints, auditDownloads, auditForcedMarks, auditLargeText, auditLetters, auditLostScripts, auditPrinted, auditTurning, auditUnknownScripting, hasDrawing, startBrowser } from '../audit-site.mjs';
+import { WATCH_ARRIVAL, auditArrival, auditBlueprints, auditDownloads, auditForcedMarks, auditLargeText, auditLetters, auditLostScripts, auditPrinted, auditTarget, auditTurning, auditUnknownScripting, hasDrawing, startBrowser } from '../audit-site.mjs';
 import { launchChromium, skipWithoutChromium, slowed } from './chromium.mjs';
 
 /** A web font with every letter 0.55em wide, because browsers round the letters of web fonts only. */
@@ -17,6 +17,9 @@ const WORDS = {
   area: 'Sent to the whole team.',
   crowded: 'Sent to all of the teams',
 };
+
+/** A text whose length the page is told, as in what React reads from a document. */
+const COUNTED = '@media (scripting: enabled) { corner-shape: squircle }';
 
 /** Runs in the page. The paper's squares are 12px of the card, which is 20 of them wide and 6 high. */
 function draw(broken) {
@@ -109,7 +112,7 @@ const page = (broken) => {
 <body><main><h1>Card</h1><figure data-blueprint="card">
 <div class="subject" data-blueprint-subject inert><div class="vane-card" data-size="md">${breaks('area') ? `<textarea class="vane-text">${WORDS.area}</textarea>` : `<p class="vane-text">${WORDS[wrote] ?? 'Sent to the whole team'}</p>`}</div></div>
 <svg class="lines" aria-hidden="true"><path d=""/></svg><div class="labels" aria-hidden="true"></div><figcaption>Card md</figcaption>
-</figure><h2>Basic usage</h2></main><script${breaks('sheet') ? ' async' : ''} src="/${broken.join()}.js"></script></body></html>` };
+</figure><h2>Basic usage</h2></main>${breaks('counted') ? `<script>if ('${COUNTED}'.length !== ${COUNTED.length}) document.querySelector('main').textContent = 'This page could not load';</script>` : ''}<script${breaks('sheet') ? ' async' : ''} src="/${broken.join()}.js"></script></body></html>` };
 };
 
 /** A Spinner of 16px, enlarged. Its script measures the turned box in `turned` and `shifted`. */
@@ -218,7 +221,7 @@ test('with a larger text size the component stays whole and the labels grow with
 
 test('the component sits inside its lines without the scripting media feature, which may only hide it until then', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
-  const [right, scripting] = await Promise.all(['', 'scripting'].map((broken) => auditUnknownScripting(browser, url(broken), TIMEOUTS)));
+  const [right, scripting] = await Promise.all(['', 'scripting'].map((broken) => auditUnknownScripting(browser, url(broken), { expected: 'card', ...TIMEOUTS })));
   assert.deepEqual(right, []);
   assert.ok(scripting.some((issue) => /^1280px: in a browser without the scripting media feature and corner-shape blueprint card: no line lies along what the label "Padding" measures: the nearest is \d/.test(issue)), scripting.join('\n'));
 });
@@ -231,7 +234,21 @@ test('a browser without corner-shape draws a round corner, and the audit reads i
   const { issues } = await auditBlueprints(page, { expected: 'card', width: 1280, ...TIMEOUTS });
   await page.close();
   assert.deepEqual(issues, ['blueprint card: its component is a squircle, and no label marks the corner']);
-  assert.deepEqual(await auditUnknownScripting(browser, url('squircle'), TIMEOUTS), []);
+  assert.deepEqual(await auditUnknownScripting(browser, url('squircle'), { expected: 'card', ...TIMEOUTS }), []);
+});
+
+test('a page without the drawing it must have fails in a browser without the scripting media feature', { timeout: 60_000 }, async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const said = '1280px: in a browser without the scripting media feature and corner-shape blueprint';
+  assert.deepEqual(await auditUnknownScripting(browser, `${base}/docs/plain`, { expected: 'chip', ...TIMEOUTS }), [`${said} chip: the page has no drawing`]);
+  // The layout pass asks for the drawing of the path, and the server draws a card there
+  const { issues } = await auditTarget(browser, base, { path: '/docs/basic-components/button' }, 'light', [1280], true);
+  assert.ok(issues.includes(`${said} button: the page draws card`), issues.join('\n'));
+});
+
+test('a page that counts the letters of its text still draws in a browser without the scripting media feature', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  assert.deepEqual(await auditUnknownScripting(browser, url('counted'), { expected: 'card', ...TIMEOUTS }), []);
 });
 
 test('when the scripts never load the component shows in the middle, at its own size', { timeout: 60_000 }, async (t) => {
