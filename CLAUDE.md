@@ -186,7 +186,7 @@ app/
     content.ts            # Landing copy and data (features, frameworks, AI clients, nav)
     demos.tsx             # Live component demos for the component grid
     Reveal.tsx            # Scroll-in reveal wrapper, usePrefersReducedMotion
-    landing.css           # Frame decoration and motion (lp- prefix) in VaneUI's own colors; never re-declare a `--color-*` token here
+    landing.css           # Frame decoration and motion (lp- prefix), `lp-site` on the other pages; colors come from VaneUI, never re-declare a `--color-*` token
     data/                 # Theming demo data (themes.ts, balanced.ts, playful.ts, strict.ts)
 
   blueprint/              # Blueprint drawings: a real component enlarged, with its sizes marked

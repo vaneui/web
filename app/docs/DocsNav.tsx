@@ -37,7 +37,7 @@ export function DocsNav({currentPath, onMenuItemClickAction}: { currentPath?: st
   }, [currentPath]);
 
   return (
-    <Col ref={ref} lg className="lp-chrome">
+    <Col ref={ref} lg>
       {docsSections.map((section, i) => (
         <Col sm key={section.slug}>
           <Eyebrow tight index={String(i + 1).padStart(2, '0')}>{section.name}</Eyebrow>

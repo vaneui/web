@@ -2,7 +2,7 @@
 
 /* ---------- drawing colors ---------- */
 
-/* From VaneUI's tokens, on every theme root of the landing, so a dark island gets its own */
+/* From VaneUI's tokens. `.lp-site` is every page but the landing; a dark island of the landing gets its own. */
 .landing,
 .landing [data-theme],
 .lp-site {
