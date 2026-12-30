@@ -67,10 +67,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // The page background in each scheme: white, and VaneUI's dark --color-bg-primary (gray-950)
+  // The page background in each scheme: white, and VaneUI's dark --color-bg-primary (neutral-950)
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#030712' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
   ],
   width: 'device-width',
   initialScale: 1,
