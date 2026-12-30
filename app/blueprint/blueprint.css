@@ -111,13 +111,14 @@
 .bp-faint { stroke-width: 1; stroke-opacity: .45; }
 .bp-level { stroke-width: 1; stroke-opacity: .45; stroke-dasharray: 3 3; }
 .bp-edge { stroke-width: 2; }
+/* Over the outline, so it is heavier than that */
+.bp-curve { stroke: var(--bp-word); stroke-width: 3.5; }
 /* These lie on the component, where the gray of the other lines can be too faint */
-.bp-corner, .bp-round, .bp-cover, .bp-center { stroke: var(--bp-word); }
-.bp-round { stroke-dasharray: 5 4; }
+.bp-cover, .bp-center { stroke: var(--bp-word); }
 /* What covers is outlined in dashes, so it shows beside the line it lies on; center lines in long and short dashes */
 .bp-cover { stroke-dasharray: 6 3; }
 .bp-center { stroke-width: 1; stroke-dasharray: 12 3 3 3; }
-/* Under them on a photo. It keeps the dashes of its line: a full ring would show as a second one */
+/* Under a line of Fig. 01 that lies on a photo */
 .bp-halo { stroke: var(--bp-paper); stroke-width: 4; }
 /* The system paints the paper in a color of its own then, not in the theme's */
 @media (forced-colors: active) { .bp-halo { stroke: Canvas; } }

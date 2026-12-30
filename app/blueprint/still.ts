@@ -1,8 +1,8 @@
 // How large the component is shown, its dimension lines, and its labels along the four sides.
-import { boxOutline, plainRadius, squareFor, type Box, type Corner } from '../../lib/blueprint/geometry';
+import { boxOutline, squareFor, type Box, type Corner } from '../../lib/blueprint/geometry';
 import { lengthOf, spread } from '../../lib/blueprint/labels';
 import { boxesIn, cornerOf, isDoing, isDoingReading, readMarks, sideOf, type DoingReading, type Mark, type Reading, type Side } from './marks';
-import { dimension, extensions, familyOf, labelSize, line, onPaper, penOf, rect, roundCorner, zone, type Label, type Pen, type Place, type Shape, type Sheet, type Squares } from './sheet';
+import { dimension, extensions, familyOf, labelSize, markedCorner, onPaper, penOf, rect, zone, type Label, type Pen, type Place, type Shape, type Sheet, type Squares } from './sheet';
 
 export interface Still extends Sheet {
   at: Place;
@@ -78,7 +78,6 @@ export function layOut(figure: HTMLElement, subject: HTMLElement, marks: Mark[],
   const drawn = (corner: Corner): Corner => ({ ...corner, radius: corner.radius * scale });
 
   const zones: Shape[] = [];
-  const corners: Shape[] = [];
   const lines: Shape[] = [];
   const labels: Label[] = [];
   for (const side of SIDES) {
@@ -121,20 +120,11 @@ export function layOut(figure: HTMLElement, subject: HTMLElement, marks: Mark[],
         const { shapes, from } = doingOf(item, at, side, pen);
         lines.push(...shapes);
         leader(from, along ? points[i].y : points[i].x, start + out * pen.gutter / 2);
-      } else if (mark.measure === 'radius') {
-        const r = plainRadius(drawn(item.corner), part);
-        const [right, low] = [mark.corner?.endsWith('right') ?? false, mark.corner?.startsWith('bottom') ?? false];
-        const [cx, cy] = [right ? part.x + part.width - r : part.x + r, low ? part.y + part.height - r : part.y + r];
-        const round = roundCorner(cx, cy, r, right, low, pen.tick);
-        // No gray shows on all of a photo: there each line has a halo, and one under the outline cuts nothing out of it
-        if (subject.querySelector(mark.of) instanceof HTMLImageElement) corners.push(...round.map(shape => ({ ...shape, halo: true })));
-        corners.push(...round);
-        const [tipX, tipY] = [cx + (right ? r : -r) * Math.SQRT1_2, cy + (low ? r : -r) * Math.SQRT1_2];
-        lines.push(along ? line(tipX, tipY, labelAt, target(points[i].y)) : line(tipX, tipY, target(points[i].x), labelAt));
       } else if (!hasLine(item)) {
         const from = { top: region.y, bottom: region.y + region.height, left: region.x - pen.reach, right: region.x + region.width + pen.reach }[side];
         leader(from, along ? points[i].y : points[i].x, start + out * pen.gutter / 2);
       } else {
+        if (mark.measure === 'radius') lines.push(...markedCorner(part, drawn(item.corner), mark.corner?.endsWith('right'), mark.corner?.startsWith('bottom')));
         const lineAt = start + out * (pen.gutter + LANE * lanes.get(item)!);
         const [from, to] = along ? [region.y, region.y + region.height] : [region.x, region.x + region.width];
         const edge = { top: region.y, bottom: region.y + region.height, left: region.x, right: region.x + region.width }[side];
@@ -146,22 +136,17 @@ export function layOut(figure: HTMLElement, subject: HTMLElement, marks: Mark[],
 
   /** What a label points at, in the drawing */
   function pointOf(item: Item): { x: number; y: number } {
-    const { mark } = item;
-    if (isDoingReading(item)) return doingPoint(item, onPaper(item.region, at), sideOf(mark));
-    if (mark.measure === 'radius') {
-      const part = onPaper(item.part, at);
-      return { x: mark.corner?.endsWith('right') ? part.x + part.width : part.x, y: mark.corner?.startsWith('bottom') ? part.y + part.height : part.y };
-    }
     const region = onPaper(item.region, at);
-    return { x: region.x + region.width * (hasLine(item) ? 0.5 : mark.along ?? 0.5), y: region.y + region.height / 2 };
+    if (isDoingReading(item)) return doingPoint(item, region, sideOf(item.mark));
+    return { x: region.x + region.width * (hasLine(item) ? 0.5 : item.mark.along ?? 0.5), y: region.y + region.height / 2 };
   }
 
   const outlines = outlined.map(({ box, corner }): Shape => ({ look: 'edge', d: boxOutline(onPaper(box, at), drawn(corner)) }));
-  return { at, squares, font: pen.font, sizes: items, shapes: [...zones, ...corners, ...outlines, ...lines], labels };
+  return { at, squares, font: pen.font, sizes: items, shapes: [...zones, ...outlines, ...lines], labels };
 }
 
 /** A size of text has no ends to measure between: a leader points at the text. What a part does has lines of its own */
-const hasLine = ({ mark }: Reading) => mark.measure !== 'font-size' && mark.measure !== 'radius' && !isDoing(mark);
+const hasLine = ({ mark }: Reading) => mark.measure !== 'font-size' && !isDoing(mark);
 
 /** Where along a side of what covers its label's leader meets the outline: off the middle, clear of a center line */
 const COVERS_AT = 0.25;
