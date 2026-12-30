@@ -182,7 +182,12 @@ For a component that VaneUI has, prefer the component with `skeleton` over a box
 
 ## Pulse and reduced motion
 
-The placeholders pulse between two shades of the fill. The pulse runs on the outermost element with `skeleton`, so every placeholder inside it pulses in step, and the surface of the container stays still. With `prefers-reduced-motion: reduce`, the placeholders do not move.
+The placeholders fade to about half their strength and back, while the surfaces, borders and dividers around them stay as they are. Only the `opacity` changes, so the fade stays smooth on a busy page. With `prefers-reduced-motion: reduce` or in forced colors, the placeholders do not move.
+
+The fade uses the element's own `opacity`, so two things need care:
+
+- **Sticky header:** give it a `z-index`, or the placeholders show above it when the page scrolls.
+- **Hidden parts:** hide a part with `visibility`, or leave it out while loading. The fade replaces an `opacity` set in `style`.
 
 ## Placeholder color and dark mode
 
