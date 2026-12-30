@@ -57,7 +57,7 @@ export function Timeline() {
                   </Col>
                   <Col lg gapXs flex1 minW0 marginB={!last}>
                     <Row sm flexWrap>
-                      <Title as="h3" sm responsiveSizing={false}>{m.title}</Title>
+                      <Title sm responsiveSizing={false}>{m.title}</Title>
                       {m.now ? <Badge accent>Now</Badge> : null}
                     </Row>
                     <Text secondary>{m.text}</Text>
