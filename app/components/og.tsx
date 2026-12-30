@@ -4,18 +4,18 @@ import React from 'react';
 export const OG_SIZE = { width: 1200, height: 630 };
 
 export const C = {
-  ink: '#030712',        // gray-950, --color-text-primary on the landing
-  text: '#101828',       // gray-900
-  muted: '#4a5565',      // gray-600
-  subtle: '#6a7282',     // gray-500
-  line: '#e5e7eb',       // gray-200, rails and hairlines
-  soft: '#f3f4f6',       // gray-100
+  ink: '#0a0a0a',        // neutral-950, --color-text-primary
+  text: '#171717',       // neutral-900, a filled Button
+  muted: '#525252',      // neutral-600
+  subtle: '#737373',     // neutral-500
+  line: '#e5e5e5',       // neutral-200, rails and hairlines
+  soft: '#f5f5f5',       // neutral-100
   white: '#ffffff',
-  cross: 'rgba(3, 7, 18, 0.4)',  // --lp-cross
+  cross: 'rgba(10, 10, 10, 0.4)', // --lp-cross
   mark: '#155dfc',       // blue-600, --lp-mark
-  square: 'rgba(3, 7, 18, 0.07)', // --bp-grid, the squares of a blueprint
-  lead: '#777b83',       // --bp-line, its lines
-  word: '#535862',       // --bp-word, its words
+  square: 'rgba(10, 10, 10, 0.07)', // --bp-grid, the squares of a blueprint
+  lead: '#7d7d7d',       // --bp-line, its lines
+  word: '#5b5b5b',       // --bp-word, its words
 };
 
 /** Frame geometry: rails and the header hairline */

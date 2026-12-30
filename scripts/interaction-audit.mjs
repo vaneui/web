@@ -364,6 +364,27 @@ async function walk(browser, base, path, { width, theme = 'light', backward = fa
   return issues;
 }
 
+/** The "On this page" list of a docs page. A match is its title's parent, which holds the links too. */
+export const onPageNavigation = (page) => page.getByText('On this page', { exact: true }).locator('..').filter({ has: page.locator('a[href^="#"]') }).first();
+
+/** The on-page navigation is the last Tab stop of the main content, wherever the markup has it. */
+export async function tocOrder(browser, base, path) {
+  const page = await open(browser, base, path);
+  const issues = [];
+  const nav = onPageNavigation(page);
+  if (await nav.isVisible()) {
+    const stopIsInNav = async (from, key) => {
+      await from.focus();
+      await page.keyboard.press(key);
+      return nav.evaluate((el) => el.contains(document.activeElement));
+    };
+    if (await stopIsInNav(page.locator('main'), 'Tab')) issues.push('toc: 1280px: Tab reaches the on-page navigation before the first link of the text');
+    if (!(await stopIsInNav(page.locator('footer a').first(), 'Shift+Tab'))) issues.push('toc: 1280px: Tab does not reach the on-page navigation after the text');
+  }
+  await page.context().close();
+  return issues;
+}
+
 /** Enter on an "On this page" link: the next Tab goes into that section, not to the next link */
 async function toc(browser, base, path) {
   const page = await open(browser, base, path);
@@ -1805,6 +1826,7 @@ export async function auditInteractions(browser, base, path) {
   await run('keyboard', () => walk(browser, base, path, { width: 375 }));
   await run('keyboard', () => walk(browser, base, path, { width: 375, backward: true }));
   if (path.startsWith('/docs/')) await run('toc', () => toc(browser, base, path));
+  if (path.startsWith('/docs/')) await run('toc-order', () => tocOrder(browser, base, path));
   await run('copy', () => copy(browser, base, path));
   await run('token-copy', () => tokenCopy(browser, base, path));
   await run('appearance-choice', () => appearanceChoice(browser, base, path));
