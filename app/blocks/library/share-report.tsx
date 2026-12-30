@@ -73,11 +73,7 @@ export function ShareReportDialog({ open, onClose }: { open: boolean; onClose: (
         <Col sm>
           <Text sm fontMedium>General access</Text>
           <Row itemsStart>
-            <Col secondary pill itemsCenter justifyCenter noShrink className="size-9">
-              {general === "invited"
-                ? <Lock size={16} />
-                : <Globe size={16} />}
-            </Col>
+            <Avatar tertiary alt="">{general === "invited" ? <Lock /> : <Globe />}</Avatar>
             <Col xs flex1 minW0>
               <Select autosize aria-label="Who can open the link" value={general} onChange={(e) => setGeneral(e.target.value as Access)}>
                 {(Object.keys(access) as Access[]).map((a) => <option key={a} value={a}>{access[a].label}</option>)}

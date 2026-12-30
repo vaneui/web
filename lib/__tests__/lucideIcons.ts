@@ -66,9 +66,11 @@ function literal(tag: ts.JsxOpeningLikeElement, name: string): string | undefine
   return ts.isJsxExpression(value) && value.expression && ts.isNumericLiteral(value.expression) ? value.expression.text : undefined;
 }
 
-/** At most 40 units tall and written out: an icon's grid. Charts and illustrations are taller, or computed */
+/** At most 40 units tall and written out: an icon's grid. Charts and illustrations are taller, computed or wide bars */
 function iconSized(tag: ts.JsxOpeningLikeElement): boolean {
-  const height = literal(tag, 'viewBox')?.split(/[\s,]+/)[3] ?? literal(tag, 'height');
+  const box = literal(tag, 'viewBox')?.split(/[\s,]+/);
+  if (literal(tag, 'width') === '100%' && !(box && box[2] === box[3])) return false;
+  const height = box?.[3] ?? literal(tag, 'height');
   return height != null && Number(height) <= 40;
 }
 

@@ -1,4 +1,4 @@
-import { Card, Col, Text, type CardProps } from "@vaneui/ui";
+import { Avatar, Card, Col, Text, type CardProps } from "@vaneui/ui";
 import { ArrowUp, FileText, type LucideIcon, TrendingDown, TrendingUp } from "lucide-react";
 
 type Prompt = { title: string; text: string; icon: LucideIcon };
@@ -18,7 +18,7 @@ export const prompts: Prompt[] = [
 export function StarterPrompt({ prompt = prompts[0], ...props }: { prompt?: Prompt } & CardProps) {
   return (
     <Card as="button" sm row itemsStart cursorPointer focusVisible {...props}>
-      <Col accent pill itemsCenter justifyCenter noShrink className="size-8"><prompt.icon size={16} /></Col>
+      <Avatar sm accent alt=""><prompt.icon /></Avatar>
       <Col xs noGap>
         <Text as="span" sm fontSemibold>{prompt.title}</Text>
         <Text as="span" sm secondary>{prompt.text}</Text>

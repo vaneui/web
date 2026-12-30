@@ -323,6 +323,59 @@ export function lineIssues(pairs) {
     + `${offset < 0 ? 'above' : 'below'} the line of ${short(next.words)} in ${where}${more.length ? ` (and ${more.length} more like it)` : ''}`);
 }
 
+/**
+ * Runs in the page: every mark on a vertical line through a list (a timeline), with the first line of text on each side.
+ * @returns {{ words: string, offset: number, wide: number }[]} `offset`: how far the mark's middle sits below the line's
+ */
+export function readTimelineMarks() {
+  const shown = (el) => el.checkVisibility({ visibilityProperty: true }) && el.getBoundingClientRect().height > 0;
+  const isLine = (el) => { const { width, height } = el.getBoundingClientRect(); return width > 0 && width <= 2 && height > 8; };
+  const paints = (el) => {
+    const { backgroundColor, borderTopWidth } = getComputedStyle(el);
+    return el.matches('img, svg') || parseFloat(borderTopWidth) > 0 || !/^rgba\(0, 0, 0, 0\)$|^transparent$/.test(backgroundColor);
+  };
+  const markOf = (el) => { let mark = el; while (mark && !paints(mark)) mark = mark.firstElementChild; return mark; };
+  const firstLine = (el) => {
+    const texts = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      if (!texts.currentNode.data.trim() || !shown(texts.currentNode.parentElement)) continue;
+      const range = document.createRange();
+      range.selectNodeContents(texts.currentNode);
+      return { words: texts.currentNode.data.trim(), rect: range.getClientRects()[0] };
+    }
+    return null;
+  };
+  const middle = ({ top, bottom }) => (top + bottom) / 2;
+  const marks = [];
+  for (const list of document.querySelectorAll('ol, ul')) {
+    const items = [...list.children].filter(shown);
+    const at = items.map((item) => [...item.children].findIndex((column) => column.children.length > 1 && isLine(column.lastElementChild))).find((i) => i >= 0);
+    if (at === undefined) continue;
+    for (const item of items) {
+      const mark = item.children[at] && markOf(item.children[at].firstElementChild);
+      if (!mark) continue;
+      const box = mark.getBoundingClientRect();
+      for (const column of [...item.children].filter((el) => el !== item.children[at])) {
+        const line = firstLine(column);
+        if (line) marks.push({ words: line.words, offset: middle(box) - middle(line.rect), wide: Math.round(box.width) });
+      }
+    }
+  }
+  return marks;
+}
+
+/** Closer than this, in px, a mark and a line of text share one middle to the eye */
+const SAME_MIDDLE = 1.25;
+
+/**
+ * @param {ReturnType<typeof readTimelineMarks>} marks
+ * @returns {string[]}
+ */
+export function timelineIssues(marks) {
+  return marks.filter(({ offset }) => Math.abs(offset) > SAME_MIDDLE).map(({ words, offset, wide }) => `the ${wide}px mark on the line sits `
+    + `${Math.round(Math.abs(offset) * 10) / 10}px ${offset < 0 ? 'above' : 'below'} the middle of "${words.slice(0, 40)}"`);
+}
+
 /** Runs in the page: animations that never end and still run, under prefers-reduced-motion: reduce */
 function endlessAnimations() {
   return document.getAnimations()
@@ -4302,7 +4355,7 @@ async function auditTarget(browser, base, target, theme, widths, first) {
     };
     for (const [i, width] of widths.entries()) {
       if (i > 0) await resize(width);
-      for (const issue of [...await page.evaluate(layoutIssues), ...lineIssues(await page.evaluate(readLines))]) issues.push(`${width}px: ${issue}`);
+      for (const issue of [...await page.evaluate(layoutIssues), ...lineIssues(await page.evaluate(readLines)), ...timelineIssues(await page.evaluate(readTimelineMarks))]) issues.push(`${width}px: ${issue}`);
       hasReference ||= (await page.locator('[data-reference]').count()) > 0;
       if (hasReference) {
         for (const issue of await auditReference(page, { expected: i === 0 ? referenceExpected : [] })) issues.push(`${width}px: ${issue}`);

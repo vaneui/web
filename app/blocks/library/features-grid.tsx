@@ -39,14 +39,14 @@ export function FeaturesGrid() {
     <Section lg>
       <Container itemsStretch>
         <Col xl>
-          <Row justifyBetween itemsEnd flexWrap>
-            <Col className="max-w-2xl">
+          <Row justifyBetween itemsEnd mobileStack>
+            <Col>
               <SectionTitle xl>Every number your board asks for, already worked out</SectionTitle>
               <Text lg secondary>
                 Connect your billing system once. Fieldnote keeps the metrics, the history behind them and the reasons they changed.
               </Text>
             </Col>
-            <Button href="/product" secondary md noShrink>See how it works</Button>
+            <Button href="/product" secondary md noShrink mobileWFull>See how it works</Button>
           </Row>
 
           <Grid3 divided>

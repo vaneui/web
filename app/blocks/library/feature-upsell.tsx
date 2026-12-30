@@ -20,13 +20,13 @@ const gets = ["The next four quarters with a likely range", "Each range explaine
 export function FeatureUpsell(props: CardProps) {
   return (
     <Card lg {...props}>
-      <Col sm secondary rounded padding relative overflowHidden>
+      <Col sm secondary rounded padding>
+        <Row justifyEnd><Badge accent filled><Lock size={12} /> Growth</Badge></Row>
         <ForecastPreview />
         <Row xs justifyBetween>
           <Text xs secondary>Dec</Text>
           <Text xs secondary>Jun 2027</Text>
         </Row>
-        <Badge accent filled absolute className="top-3 right-3"><Lock size={12} /> Growth</Badge>
       </Col>
       <Col xs>
         <Title as="h2">See where revenue goes next</Title>

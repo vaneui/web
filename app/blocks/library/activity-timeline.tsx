@@ -3,15 +3,15 @@ import { Avatar, AvatarGroup, Badge, Button, Card, Col, Divider, Input, Row, Tex
 import { ArrowRight, CircleMinus, CreditCardX, FileText, type LucideIcon, TrendingUp, UserPlus } from "lucide-react";
 import { face } from "./_shared";
 
-type Tone = "success" | "danger" | "accent" | "warning" | "secondary";
+type Tone = "success" | "danger" | "accent" | "warning" | "tertiary";
 
 // The mark on the timeline: a person, or an event icon on a soft tint of its tone
 function Mark({ name, icon: EventIcon, tone }: { name?: string; icon?: LucideIcon; tone?: Tone }) {
   if (name) return <Avatar src={face(name)} name={name} alt="" />;
   return (
-    <Col noGap noShrink itemsCenter justifyCenter pill className="size-8" success={tone === "success"} danger={tone === "danger"} accent={tone === "accent"} warning={tone === "warning"} secondary={tone === "secondary"}>
-      {EventIcon ? <EventIcon size={15} /> : null}
-    </Col>
+    <Avatar alt="" success={tone === "success"} danger={tone === "danger"} accent={tone === "accent"} warning={tone === "warning"} tertiary={tone === "tertiary"}>
+      {EventIcon ? <EventIcon /> : null}
+    </Avatar>
   );
 }
 
@@ -20,14 +20,13 @@ function Item({ mark, time, last = false, extra, children }: { mark: ReactNode; 
     <Row as="li" itemsStretch>
       <Col noGap itemsCenter noShrink>
         {mark}
-        {last ? null : <Divider vertical flex1 className="my-1" />}
+        {last ? null : <Divider vertical flex1 />}
       </Col>
       <Col lg gapSm flex1 minW0 marginB={!last}>
-        <Row className="min-h-8">
-          <Row flex1 justifyBetween itemsBaseline>
-            <Text sm>{children}</Text>
-            <Text xs tertiary whitespaceNowrap>{time}</Text>
-          </Row>
+        {/* A line of text with this padding is as tall as an Avatar, so the first line stays level with the mark */}
+        <Row xs paddingY justifyBetween itemsBaseline>
+          <Text sm>{children}</Text>
+          <Text xs tertiary whitespaceNowrap>{time}</Text>
         </Row>
         {extra}
       </Col>
@@ -100,7 +99,7 @@ export function ActivityTimelineCard(props: CardProps) {
           <Item mark={<Mark name="Sofia Rossi" />} time="14:05">
             <B>Sofia Rossi</B> closed the conversation <B>Card declined on renewal</B>
           </Item>
-          <Item mark={<Mark icon={FileText} tone="secondary" />} time="8:00" last>
+          <Item mark={<Mark icon={FileText} tone="tertiary" />} time="8:00" last>
             The <B>weekly summary</B> went to 8 members
           </Item>
         </Col>

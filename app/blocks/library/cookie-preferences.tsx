@@ -35,10 +35,10 @@ export function CookiePreferencesDialog({ open, onClose, onDone }: { open: boole
                   <Text sm secondary>{k.text}</Text>
                   <Text xs tertiary>{k.count} cookies</Text>
                 </Col>
-                {/* A column one title line tall keeps the switch beside the kind's name */}
-                <Col justifyCenter noShrink className="h-6">
+                {/* In a Text the switch sits in the middle of a line of text, level with the kind's name */}
+                <Text as="span" noShrink>
                   <Switch checked={k.locked || allowed.includes(k.id)} disabled={k.locked} onChange={() => toggle(k.id)} />
-                </Col>
+                </Text>
               </Label>
             </Row>
           ))}

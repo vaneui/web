@@ -11,9 +11,7 @@ export function AnnouncementBar() {
     <Section as="aside" aria-label="Announcement" xs accent paddingX>
       <Container>
         <Row xs wFull paddingY justifyBetween>
-          {/* An empty box as wide as the close button keeps the message in the middle */}
-          <Row noShrink mobileHide className="size-7" aria-hidden="true" />
-          <Row sm flexWrap justifyCenter>
+          <Row sm flexWrap justifyCenter flex1>
             <Badge accent filled>New</Badge>
             <Text sm primary textCenter>Forecasts now show a likely range for the next four quarters.</Text>
             <Link href="/changelog" sm fontMedium>See what changed</Link>

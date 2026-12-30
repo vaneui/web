@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, Badge, Button, Card, Code, Col, Divider, IconButton, Menu, MenuItem, Row, Text, Title, type CardProps } from "@vaneui/ui";
+import { Alert, Avatar, Badge, Button, Card, Code, Col, Divider, IconButton, Menu, MenuItem, Row, Text, Title, type CardProps } from "@vaneui/ui";
 import { Copy, Ellipsis, Key, Plus } from "lucide-react";
 
 type ApiKey = { id: string; name: string; prefix: string; scope: "Read" | "Read and write"; created: string; used: string; stale?: boolean };
@@ -48,7 +48,7 @@ export function ApiKeys(props: CardProps) {
         {keys.map((k) => (
           <Row as="li" key={k.id} paddingY justifyBetween itemsStart>
             <Row sm itemsStart minW0>
-              <Col secondary rounded border itemsCenter justifyCenter noShrink className="size-9"><Key size={16} /></Col>
+              <Avatar tertiary rounded alt=""><Key /></Avatar>
               <Col xs minW0>
                 <Row xs flexWrap>
                   <Text sm fontMedium>{k.name}</Text>

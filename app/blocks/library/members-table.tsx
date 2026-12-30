@@ -36,7 +36,7 @@ export function MembersTable() {
               <Th secondary>Role</Th>
               <Th secondary><Text as="span" inheritSize inheritColor whitespaceNowrap>Two-step</Text></Th>
               <Th secondary>Last active</Th>
-              <Th className="w-12"><Text srOnly>Actions</Text></Th>
+              <Th><Text srOnly>Actions</Text></Th>
             </Tr>
           </Thead>
           <Tbody>

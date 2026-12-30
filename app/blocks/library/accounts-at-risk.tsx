@@ -22,7 +22,7 @@ export function AccountsAtRiskCard() {
       <Col noGap divided borderT>
         {atRisk.map((a) => (
           <Row key={a.company} sm padding justifyBetween flexWrap>
-            <Row minW0 flex1 className="min-w-48">
+            <Row flex1 className="min-w-48">
               <Avatar sm src={face(a.contact)} name={a.contact} />
               <Col noGap minW0>
                 <Text sm fontMedium truncate>{a.company}</Text>

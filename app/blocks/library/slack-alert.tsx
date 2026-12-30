@@ -8,7 +8,7 @@ function Spark() {
   const W = 240, H = 48, min = 96, max = 106;
   const pts = DAYS.map((v, i) => `${(i * W) / (DAYS.length - 1)},${H - ((v - min) / (max - min)) * H}`);
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-12" preserveAspectRatio="none" aria-hidden="true">
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" width="100%" height="48" aria-hidden="true">
       <polyline points={pts.join(" ")} fill="none" style={{ stroke: ACCENT }} strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
     </svg>
   );

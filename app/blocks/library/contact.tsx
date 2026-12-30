@@ -1,4 +1,4 @@
-import { Col, Container, Divider, Link, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
+import { Avatar, Col, Container, Divider, Link, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
 import { Clock, LifeBuoy, Mail, MapPin, Newspaper } from "lucide-react";
 import { ContactForm } from "./contact-form";
 
@@ -23,7 +23,7 @@ export function Contact({ titleTag = "h2" }: { titleTag?: "h1" | "h2" }) {
             <Col lg as="ul" aria-label="Ways to reach us">
               {channels.map((c) => (
                 <Row key={c.title} as="li" itemsStart>
-                  <Col accent rounded itemsCenter justifyCenter noShrink className="size-10"><c.icon size={16} /></Col>
+                  <Avatar lg accent rounded alt=""><c.icon /></Avatar>
                   <Col xs noGap minW0>
                     <Title sm as="h3">{c.title}</Title>
                     <Text sm secondary>{c.text}</Text>

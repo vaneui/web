@@ -15,7 +15,7 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
       <Col as="main" flex1 minW0 noGap tabletHide={!selected}>
         {selected ? (
           <>
-            <Row padding justifyBetween borderB flexWrap className="min-h-16">
+            <Row padding justifyBetween borderB flexWrap>
               <Row sm minW0>
                 <IconButton href="/support" tabletShow ghost secondary aria-label="Back to conversations"><ChevronLeft size={16} /></IconButton>
                 <Col noGap minW0>

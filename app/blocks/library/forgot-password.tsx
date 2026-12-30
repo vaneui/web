@@ -12,7 +12,7 @@ export function ForgotPassword() {
     <AuthFrame>
       {sentTo ? (
         <Col lg role="status">
-          <AuthHead icon={<Mail size={16} />} title="Check your inbox">
+          <AuthHead icon={<Mail />} title="Check your inbox">
             We sent a reset link to <Text as="span" inheritSize primary fontMedium>{sentTo}</Text>. It works for the next 30 minutes.
           </AuthHead>
           <Button href="mailto:" filled md wFull>Open your email</Button>
@@ -29,7 +29,7 @@ export function ForgotPassword() {
           e.preventDefault();
           setSentTo(e.currentTarget.querySelector<HTMLInputElement>("input[name=email]")?.value || "your email");
         }}>
-          <AuthHead icon={<Key size={22} />} title="Forgot your password?">
+          <AuthHead icon={<Key />} title="Forgot your password?">
             Enter the email you sign in with and we&apos;ll send a link to set a new one.
           </AuthHead>
           <Field md type="email" label="Work email" name="email" autoComplete="email" placeholder="ana@fieldnote.app" required />

@@ -26,8 +26,8 @@ export function AiChat() {
 
       {/* The prompt box stays at the bottom of the screen */}
       <Section sm sticky primary className="bottom-0">
-        <Container>
-          <PromptBox wFull className="max-w-3xl" />
+        <Container xs itemsStretch>
+          <PromptBox />
         </Container>
       </Section>
     </Col>

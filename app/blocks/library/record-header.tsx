@@ -1,7 +1,4 @@
-import {
-  Avatar, Badge, Breadcrumb, BreadcrumbItem, Button, Card, Col, Container, Divider, IconButton, Menu, MenuItem, NavLink, Row,
-  Text, Title,
-} from "@vaneui/ui";
+import { Avatar, Badge, Breadcrumb, BreadcrumbItem, Button, Col, Container, Divider, IconButton, Menu, MenuItem, NavLink, Row, Stack, Text, Title } from "@vaneui/ui";
 import { Calendar, Ellipsis, Globe, Mail, MapPin, Plus } from "lucide-react";
 
 // The customer's own logo; it takes the text color, so it follows light and dark
@@ -34,7 +31,7 @@ export function RecordHeader({ current = "/customers/halcyon-labs" }: { current?
   return (
     <Col as="header" noGap primary borderB>
       <Container itemsStretch>
-        <Col className="px-6 pt-6 max-mobile:px-4 max-mobile:pt-4">
+        <Stack lg gapMd flexNowrap paddingX marginT>
           <Breadcrumb>
             <BreadcrumbItem href="/customers">Customers</BreadcrumbItem>
             <BreadcrumbItem href="/customers?plan=enterprise">Enterprise</BreadcrumbItem>
@@ -43,14 +40,14 @@ export function RecordHeader({ current = "/customers/halcyon-labs" }: { current?
 
           <Row justifyBetween itemsStart tabletStack>
             <Row lg itemsStart minW0>
-              <Card sm noShrink itemsCenter justifyCenter className="size-16"><HalcyonMark /></Card>
+              <Avatar xl primary rounded border alt=""><HalcyonMark /></Avatar>
               <Col xs minW0>
                 <Row sm flexWrap>
                   <Title as="h1" xl>Halcyon Labs</Title>
                   <Badge success dot>Active</Badge>
                   <Badge accent>Enterprise</Badge>
                 </Row>
-                <Row flexWrap className="gap-y-1">
+                <Row sm flexWrap>
                   {meta.map((m) => (
                     <Row key={m.text} xs>
                       <Text as="span" tertiary inheritSize><m.icon size={14} /></Text>
@@ -85,7 +82,7 @@ export function RecordHeader({ current = "/customers/halcyon-labs" }: { current?
               </NavLink>
             ))}
           </Row>
-        </Col>
+        </Stack>
       </Container>
     </Col>
   );

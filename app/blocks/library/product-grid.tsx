@@ -29,7 +29,7 @@ export function ProductGrid() {
           <Col xs>
             <Text sm fontMedium secondary>Fernlow ceramics</Text>
             <SectionTitle lg>Stoneware for every day</SectionTitle>
-            <Text secondary className="max-w-xl">Thrown by hand in our Porto studio, glazed in small batches. Safe in the dishwasher, oven and microwave.</Text>
+            <Text secondary>Thrown by hand in our Porto studio, glazed in small batches. Safe in the dishwasher, oven and microwave.</Text>
           </Col>
 
           <Row justifyBetween flexWrap>

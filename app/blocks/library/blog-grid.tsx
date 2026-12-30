@@ -10,7 +10,7 @@ export function BlogGrid({ titleTag = "h2" }: { titleTag?: "h1" | "h2" }) {
       <Container itemsStretch>
         <Col xl>
           <Row justifyBetween itemsEnd flexWrap>
-            <Col className="max-w-2xl">
+            <Col>
               <SectionTitle as={titleTag} xl>Notes on subscription revenue</SectionTitle>
               <Text lg secondary>Research, guides and product news from the Fieldnote team.</Text>
             </Col>

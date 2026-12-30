@@ -25,7 +25,7 @@ const reports = [
 
 function Bars({ values }: { values: number[] }) {
   return (
-    <svg viewBox="0 0 160 72" preserveAspectRatio="none" className="w-full h-28 block" aria-hidden="true">
+    <svg viewBox="0 0 160 72" preserveAspectRatio="none" width="100%" height="112" aria-hidden="true">
       {values.map((v, i) => <rect key={i} x={4 + i * 20} y={72 - v} width="14" height={v} rx="3" style={{ fill: tint(i === values.length - 1 ? 100 : 35) }} />)}
     </svg>
   );

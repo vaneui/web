@@ -21,7 +21,7 @@ export function Dashboard({ current = "/retention" }: { current?: string }) {
       <IconRail current={current} tabletHide />
 
       <Card as="main" flex1 noPadding noGap minW0 className="m-2 tablet:ml-0">
-        <Row sm padding justifyBetween borderB flexWrap className="min-h-14">
+        <Row sm padding justifyBetween borderB flexWrap>
           <Row sm>
             <Menu trigger={<IconButton tabletShow ghost secondary aria-label="Open navigation"><MenuIcon size={16} /></IconButton>}>
               {railNav.map((item) => (

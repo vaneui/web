@@ -1,4 +1,5 @@
-import { Avatar, AvatarGroup, Badge, Col, Container, Divider, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
+import { Avatar, AvatarGroup, Badge, Col, Container, Divider, Icon, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui";
+import { CircleSmall } from "lucide-react";
 import { face } from "./_shared";
 
 type Milestone = { year: string; month: string; title: string; text: string; people?: string[]; now?: boolean };
@@ -33,8 +34,8 @@ const milestones: Milestone[] = [
 export function Timeline() {
   return (
     <Section lg>
-      <Container>
-        <Col xl wFull className="max-w-3xl">
+      <Container xs>
+        <Col xl wFull>
           <Col>
             <SectionTitle xl>How a spreadsheet became Fieldnote</SectionTitle>
             <Text lg secondary>Five years, from a script two analysts wrote for themselves to the numbers 1,900 companies read on Monday.</Text>
@@ -44,19 +45,19 @@ export function Timeline() {
             {milestones.map((m, i) => {
               const last = i === milestones.length - 1;
               return (
-                <Row as="li" key={m.title} lg itemsBaseline>
-                  <Col xs noGap noShrink itemsEnd className="w-24 max-mobile:w-16" tabularNums>
-                    <Text sm fontSemibold accent={m.now}>{m.year}</Text>
+                <Row as="li" key={m.title} lg itemsStretch>
+                  <Col noGap noShrink>
+                    <Text fontSemibold tabularNums accent={m.now}>{m.year}</Text>
                     <Text xs secondary>{m.month}</Text>
                   </Col>
-                  <Col noGap itemsCenter noShrink className="self-stretch">
-                    {/* The dot sits on the line; the current milestone is filled */}
-                    <Col noGap noShrink pill accent filled={m.now} border strongBorder className="size-3.5 mt-1" />
-                    {last ? null : <Divider vertical flex1 className="my-1" />}
+                  {/* An Icon lg is as tall as a line of the year and of the title, so the three line up */}
+                  <Col noGap itemsCenter noShrink>
+                    <Icon lg accent><CircleSmall fill={m.now ? "currentColor" : "none"} /></Icon>
+                    {last ? null : <Divider vertical flex1 />}
                   </Col>
-                  <Col sm flex1 minW0 marginB={!last}>
+                  <Col lg gapXs flex1 minW0 marginB={!last}>
                     <Row sm flexWrap>
-                      <Title as="h3">{m.title}</Title>
+                      <Title sm responsiveSizing={false}>{m.title}</Title>
                       {m.now ? <Badge accent>Now</Badge> : null}
                     </Row>
                     <Text secondary>{m.text}</Text>

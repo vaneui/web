@@ -67,7 +67,7 @@ export function KanbanBoard() {
           </Row>
 
           {/* Columns share the width down to 15rem each; below that the board scrolls sideways */}
-          <Row as="section" aria-label="Renewal stages" itemsStart overflowXAuto className="pb-2">
+          <Row as="section" aria-label="Renewal stages" itemsStart overflowXAuto>
             {stages.map((s) => (
               <Col key={s.name} sm secondary rounded padding flex1 className="min-w-60">
                 <Row justifyBetween>

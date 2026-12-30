@@ -202,7 +202,7 @@ export const BLOCKS: BlockMeta[] = [
     seoTitle: 'Announcement Bar for React + Tailwind CSS | VaneUI',
     components: ['Section', 'Container', 'Badge', 'Link', 'IconButton', 'Text', 'Row'],
     adapts: [
-      'The message stays in the middle of the bar, with the close button at the end.',
+      'The message is centered in the room beside the close button.',
       'On a phone the badge, line and link wrap onto two lines, still centred.',
       'The close button hides the bar and is named for screen readers.',
     ],
@@ -228,7 +228,7 @@ export const BLOCKS: BlockMeta[] = [
     category: 'App',
     kind: 'section',
     seoTitle: 'Record Header for React + Tailwind CSS | VaneUI',
-    components: ['Breadcrumb', 'BreadcrumbItem', 'NavLink', 'Badge', 'Card', 'Avatar', 'Button', 'IconButton', 'Menu', 'MenuItem', 'Divider', 'Row', 'Col', 'Title', 'Text'],
+    components: ['Breadcrumb', 'BreadcrumbItem', 'NavLink', 'Badge', 'Avatar', 'Button', 'IconButton', 'Menu', 'MenuItem', 'Divider', 'Stack', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
       'Below 1024px the actions move under the name.',
       'The details wrap onto more lines on a narrow screen.',
@@ -244,7 +244,7 @@ export const BLOCKS: BlockMeta[] = [
     seoTitle: 'Centered Hero Section Block for React + Tailwind CSS | VaneUI',
     components: ['PageTitle', 'Img', 'Badge', 'Button', 'AvatarGroup', 'Avatar', 'Card', 'Section', 'Container', 'Row', 'Col', 'Text'],
     adapts: [
-      '1024px and up: the screenshot shows the whole dashboard at up to 1152px wide under the centered text.',
+      '1024px and up: the screenshot shows the whole dashboard, up to 990px wide, under the centered text.',
       'Below 1024px: the screenshot scales down with the column and keeps its frame.',
       'Below 768px: the buttons stack and fill the width, and the rating wraps under the avatars.',
     ],
@@ -273,7 +273,7 @@ export const BLOCKS: BlockMeta[] = [
     components: ['Section', 'Container', 'Breadcrumb', 'PageTitle', 'SectionTitle', 'Grid4', 'Text', 'Col'],
     adapts: [
       'The four facts sit in one row on a wide screen and in two rows of two below 1024px, phones included.',
-      'The title balances its lines and stops at about 50 characters a line.',
+      'The title and the text under it balance their lines.',
       'A rule under the section closes it off from the page below.',
     ],
   },
@@ -326,7 +326,7 @@ export const BLOCKS: BlockMeta[] = [
     category: 'Marketing',
     kind: 'section',
     seoTitle: 'How It Works for React + Tailwind CSS | VaneUI',
-    components: ['Section', 'Container', 'Grid3', 'Card', 'Badge', 'Progress', 'Button', 'Divider', 'SectionTitle', 'Title', 'Text'],
+    components: ['Section', 'Container', 'Card', 'Badge', 'Progress', 'Button', 'Divider', 'SectionTitle', 'Title', 'Text'],
     adapts: [
       'Three steps in a row on a wide screen, one under another below 1024px.',
       'The pictures are inert, so they never take focus and screen readers skip them.',
@@ -472,9 +472,9 @@ export const BLOCKS: BlockMeta[] = [
     category: 'Marketing',
     kind: 'section',
     seoTitle: 'Timeline for React + Tailwind CSS | VaneUI',
-    components: ['Section', 'Container', 'Divider', 'Badge', 'Avatar', 'AvatarGroup', 'SectionTitle', 'Title', 'Text'],
+    components: ['Section', 'Container', 'Divider', 'Badge', 'Avatar', 'AvatarGroup', 'SectionTitle', 'Title', 'Text', 'Icon'],
     adapts: [
-      'The date column narrows on a phone, so the story keeps most of the width.',
+      'The year, the dot and the first line of the title share one line, also when the title wraps on a phone.',
       'The line runs from dot to dot and stops at the last milestone.',
       'The milestones are an ordered list, oldest first.',
     ],
@@ -487,7 +487,7 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'section',
     parts: ['pricing-plan'],
     seoTitle: 'Pricing Section Block for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Badge', 'Button', 'Avatar', 'Divider', 'Grid3', 'PageTitle', 'SectionTitle', 'Section', 'Container', 'Row', 'Col', 'Title', 'Text'],
+    components: ['Card', 'Badge', 'Button', 'Avatar', 'Divider', 'PageTitle', 'SectionTitle', 'Section', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
       '1024px and up: three cards of equal height, with the buttons on one line.',
       'Below 1024px: the cards stack and each fills the width; the Enterprise row stacks its text over the buttons.',
@@ -545,7 +545,7 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'section',
     parts: ['contact-form'],
     seoTitle: 'Contact for React + Tailwind CSS | VaneUI',
-    components: ['Section', 'Container', 'Card', 'Field', 'Button', 'Divider', 'Link', 'SectionTitle', 'Title', 'Text'],
+    components: ['Section', 'Container', 'Card', 'Field', 'Avatar', 'Button', 'Divider', 'Link', 'SectionTitle', 'Title', 'Text'],
     adapts: [
       'The form moves under the addresses below 1024px.',
       'Each address is a mail link, under a line on what it is for.',
@@ -560,7 +560,7 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'card',
     cardWidth: 600,
     seoTitle: 'Contact Form Card for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Field', 'Grid2', 'Button', 'Link', 'Title', 'Text', 'Row', 'Col'],
+    components: ['Card', 'Field', 'Grid2', 'Avatar', 'Button', 'Link', 'Title', 'Text', 'Row', 'Col'],
     adapts: [
       'The four short fields sit two by two, and in one column on a phone.',
       'Required fields are checked by the browser before the form sends.',
@@ -647,10 +647,10 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'section',
     parts: ['featured-post', 'blog-post'],
     seoTitle: 'Blog Grid Block for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Img', 'Badge', 'Avatar', 'Button', 'Link', 'Grid3', 'SectionTitle', 'Section', 'Container', 'Row', 'Col', 'Title', 'Text'],
+    components: ['Card', 'Img', 'Badge', 'Avatar', 'Button', 'Link', 'Grid3', 'SectionTitle', 'Section', 'Container', 'Stack', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
-      '1024px and up: the featured post shows its cover beside the text, over three posts in a row.',
-      'Below 1024px: the featured cover moves above its text and the posts go to two per row.',
+      '1024px and up: three posts in a row, under a featured post with its cover beside the text.',
+      'Below 1024px: two posts per row. The featured cover moves above its text where the two no longer fit side by side.',
       'Below 768px: one post per row. Each title is a link, so a screen reader lists each post once.',
     ],
   },
@@ -662,9 +662,9 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'card',
     cardWidth: 960,
     seoTitle: 'Featured Post Card for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Img', 'Badge', 'Title', 'Link', 'Avatar', 'Text', 'Row', 'Col'],
+    components: ['Card', 'Img', 'Badge', 'Title', 'Link', 'Avatar', 'Text', 'Stack', 'Row', 'Col'],
     adapts: [
-      'Cover and text sit side by side, and stack with the cover on top below 1024px.',
+      'Cover and text sit side by side, and stack with the cover on top where the card is too narrow for both.',
       'The cover keeps a 16:9 shape at any width.',
       'The text column centres itself against the cover\'s height.',
     ],
@@ -777,7 +777,7 @@ export const BLOCKS: BlockMeta[] = [
     category: 'Auth',
     kind: 'page',
     seoTitle: 'Forgot Password for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Field', 'Button', 'Link', 'Section', 'Title', 'Text'],
+    components: ['Card', 'Field', 'Avatar', 'Button', 'Link', 'Section', 'Title', 'Text'],
     adapts: [
       'The card stops at 448px wide and sits in the middle of the window at every width.',
       'After sending, the card turns into a status message that names the address.',
@@ -791,7 +791,7 @@ export const BLOCKS: BlockMeta[] = [
     category: 'Auth',
     kind: 'page',
     seoTitle: 'Reset Password for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Field', 'Grid4', 'Button', 'Link', 'Section', 'Title', 'Text'],
+    components: ['Card', 'Field', 'Progress', 'Avatar', 'Button', 'Link', 'Section', 'Title', 'Text'],
     adapts: [
       'The meter and the rules follow each key press; the strength word is a live region.',
       'A confirm password that differs shows an error under the field.',
@@ -805,7 +805,7 @@ export const BLOCKS: BlockMeta[] = [
     category: 'Auth',
     kind: 'page',
     seoTitle: 'Verify Email for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Button', 'Divider', 'Link', 'Section', 'Title', 'Text'],
+    components: ['Card', 'Avatar', 'Button', 'Divider', 'Link', 'Section', 'Title', 'Text'],
     adapts: [
       'The resend button counts down and turns back on at zero.',
       'Both buttons take the card\'s full width, so they are easy to tap on a phone.',
@@ -819,7 +819,7 @@ export const BLOCKS: BlockMeta[] = [
     category: 'Auth',
     kind: 'page',
     seoTitle: 'Two-Step Code for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Input', 'Checkbox', 'Label', 'Button', 'Link', 'Section', 'Title', 'Text'],
+    components: ['Card', 'Input', 'Checkbox', 'Label', 'Avatar', 'Button', 'Link', 'Section', 'Title', 'Text'],
     adapts: [
       'Pasting the code fills all six boxes; the first box takes the code the phone suggests.',
       'The boxes narrow on a phone, so all six stay on one line.',
@@ -848,7 +848,7 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'section',
     parts: ['setup-checklist', 'book-call', 'product-tour'],
     seoTitle: 'Onboarding Checklist Block for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Progress', 'Checkbox', 'Label', 'Button', 'Badge', 'IconButton', 'Avatar', 'Img', 'Section', 'Container', 'Row', 'Col', 'Title', 'Text'],
+    components: ['Card', 'Progress', 'Checkbox', 'Label', 'Icon', 'Button', 'Badge', 'IconButton', 'Avatar', 'Img', 'Section', 'Container', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
       '1024px and up: the steps beside a 320px column with the setup call and the tour.',
       'Below 1024px: the call and the tour move under the steps.',
@@ -893,7 +893,7 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'card',
     cardWidth: 320,
     seoTitle: 'Product Tour Card for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Img', 'Text', 'Row', 'Col'],
+    components: ['Card', 'Img', 'Icon', 'Text', 'Row', 'Col'],
     adapts: [
       'The still switches to the dark screenshot in dark mode.',
       'The whole card is one link to the video.',
@@ -1030,7 +1030,7 @@ export const BLOCKS: BlockMeta[] = [
     components: ['Card', 'Field', 'Avatar', 'Button', 'Grid2', 'Divider', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
       'The fields sit in two columns and stack into one on a phone.',
-      'Below 768px the photo buttons move under the avatar.',
+      'On a narrow phone the photo buttons move under the avatar.',
       'The save row wraps, keeping the buttons together at the end.',
     ],
   },
@@ -1102,7 +1102,7 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'card',
     cardWidth: 600,
     seoTitle: 'Security and Sessions for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Badge', 'Button', 'Divider', 'Title', 'Text'],
+    components: ['Card', 'Badge', 'Avatar', 'Button', 'Divider', 'Title', 'Text'],
     adapts: [
       'Signing out a device removes its row, and the device count updates for screen readers.',
       'This device is marked and cannot be signed out from here.',
@@ -1132,9 +1132,9 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'card',
     cardWidth: 600,
     seoTitle: 'Pending Invites Card for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Badge', 'Button', 'Row', 'Col', 'Title', 'Text'],
+    components: ['Card', 'Badge', 'Button', 'Row', 'Col', 'Title', 'Text', 'Avatar'],
     adapts: [
-      'Below 768px each invite stacks, with its buttons under the email.',
+      'In a card too narrow for both, the buttons of every invite move under its email.',
       'Long emails end in an ellipsis instead of pushing the buttons out.',
       'Rows are divided by thin lines.',
     ],
@@ -1147,7 +1147,7 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'card',
     cardWidth: 600,
     seoTitle: 'API Keys for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Alert', 'Code', 'Badge', 'Menu', 'MenuItem', 'IconButton', 'Button', 'Title', 'Text'],
+    components: ['Card', 'Alert', 'Code', 'Badge', 'Menu', 'MenuItem', 'IconButton', 'Avatar', 'Button', 'Title', 'Text'],
     adapts: [
       'Create key adds a row and an alert with the full key and a copy button.',
       'A key unused for 90 days says so in the warning color.',
@@ -1162,9 +1162,9 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'card',
     cardWidth: 600,
     seoTitle: 'Webhooks for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Code', 'Badge', 'Menu', 'MenuItem', 'IconButton', 'Button', 'Title', 'Text'],
+    components: ['Card', 'Code', 'Badge', 'Menu', 'MenuItem', 'IconButton', 'Grid2', 'StatusTracker', 'Button', 'Title', 'Text'],
     adapts: [
-      'The delivery bars read as one image with the number that failed.',
+      'The delivery bars of an endpoint are named with its address and the number that failed, and screen readers get them as a table.',
       'A long URL ends in an ellipsis instead of widening the card.',
       'The note under a failing endpoint turns red.',
     ],
@@ -1683,7 +1683,7 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'card',
     cardWidth: 400,
     seoTitle: 'Trial Ends for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Progress', 'Divider', 'Button', 'Title', 'Text', 'Row', 'Col'],
+    components: ['Card', 'Progress', 'Avatar', 'Divider', 'Button', 'Title', 'Text', 'Row', 'Col'],
     adapts: [
       'The days left come from one prop, and the bar and the text follow it.',
       'The three numbers share the width with a line between them.',
@@ -1698,7 +1698,7 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'card',
     cardWidth: 400,
     seoTitle: 'Usage Limit for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Progress', 'Button', 'Title', 'Text', 'Row', 'Col'],
+    components: ['Card', 'Progress', 'Avatar', 'Button', 'Title', 'Text', 'Row', 'Col'],
     adapts: [
       'The percentage and the bar are worked out from the used and limit props.',
       'The texts stay neutral on the warning tint, so they keep their contrast.',
@@ -1805,7 +1805,7 @@ export const BLOCKS: BlockMeta[] = [
     seoTitle: 'Accounts at Risk Card for React + Tailwind CSS | VaneUI',
     components: ['Card', 'Avatar', 'Badge', 'Button', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
-      'Below 768px each row stacks: the account on top, its numbers and button under it.',
+      'In a card too narrow for both, the numbers and button of an account move under its name.',
       'Long company names and signals end in an ellipsis.',
       'Rows are divided by thin lines, and the owner\'s avatar hides on a phone.',
     ],
@@ -2297,7 +2297,7 @@ export const BLOCKS: BlockMeta[] = [
     seoTitle: 'No Reports Empty State for React + Tailwind CSS | VaneUI',
     components: ['Card', 'Button', 'Title', 'Text', 'Row', 'Col'],
     adapts: [
-      'The card is at least 384px tall and centers its content; the drawing takes the accent and text colors, so it follows dark mode.',
+      'The card centers its content; the drawing takes the accent and text colors, so it follows dark mode.',
       'In a narrow slot the two buttons wrap and stay centered.',
     ],
   },
@@ -2311,7 +2311,7 @@ export const BLOCKS: BlockMeta[] = [
     seoTitle: 'No Results Empty State for React + Tailwind CSS | VaneUI',
     components: ['Card', 'Chip', 'Button', 'Title', 'Text', 'Row', 'Col'],
     adapts: [
-      'The card is at least 384px tall and centers its content; the drawing takes the accent and text colors, so it follows dark mode.',
+      'The card centers its content; the drawing takes the accent and text colors, so it follows dark mode.',
       'Each filter chip is a button named for the filter it removes.',
     ],
   },
@@ -2325,7 +2325,7 @@ export const BLOCKS: BlockMeta[] = [
     seoTitle: 'Connect Integration Empty State for React + Tailwind CSS | VaneUI',
     components: ['Card', 'Button', 'Link', 'Title', 'Text', 'Row', 'Col'],
     adapts: [
-      'The card is at least 384px tall and centers its content; the drawing takes the accent and text colors, so it follows dark mode.',
+      'The card centers its content; the drawing takes the accent and text colors, so it follows dark mode.',
       'The buttons stop at 256px wide, so they keep their shape in a wide slot.',
     ],
   },
@@ -2339,8 +2339,8 @@ export const BLOCKS: BlockMeta[] = [
     seoTitle: 'All Caught Up Empty State for React + Tailwind CSS | VaneUI',
     components: ['Card', 'Button', 'Title', 'Text', 'Col'],
     adapts: [
-      'The card is at least 384px tall and centers its content; the drawing takes the accent and text colors, so it follows dark mode.',
-      'The text stops at 384px wide, so the lines stay short in a wide slot.',
+      'The card centers its content; the drawing takes the accent and text colors, so it follows dark mode.',
+      'The text is balanced, so its lines are about as long as each other.',
     ],
   },
   {
@@ -2365,7 +2365,7 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'page',
     parts: ['navbar', 'footer'],
     seoTitle: '404 Page for React + Tailwind CSS | VaneUI',
-    components: ['PageTitle', 'Input', 'Button', 'Grid4', 'Card', 'Link', 'NavLink', 'Menu', 'Section', 'Container', 'Row', 'Col', 'Text', 'Title'],
+    components: ['PageTitle', 'Input', 'Avatar', 'Button', 'Grid4', 'Card', 'Link', 'NavLink', 'Menu', 'Section', 'Container', 'Row', 'Col', 'Text', 'Title'],
     adapts: [
       '1024px and up: the four places to go sit in one row under the search.',
       'Below 1024px: the places go to two per row and the navbar links move into a menu button.',
@@ -2393,7 +2393,7 @@ export const BLOCKS: BlockMeta[] = [
     category: 'App',
     kind: 'dialog',
     seoTitle: 'Delete Confirmation Dialog for React + Tailwind CSS | VaneUI',
-    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'Field', 'Button', 'Title', 'Text', 'Row', 'Col'],
+    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'Field', 'Avatar', 'Button', 'Title', 'Text', 'Row', 'Col'],
     adapts: [
       '768px and up: the dialog is 448px wide in the middle of the screen.',
       'Below 768px: the dialog fills the width, with a small margin, and keeps Cancel and Delete side by side.',
@@ -2435,7 +2435,7 @@ export const BLOCKS: BlockMeta[] = [
     category: 'App',
     kind: 'dialog',
     seoTitle: 'Create Dialog with Radio Cards for React + Tailwind CSS | VaneUI',
-    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'Card', 'Radio', 'Field', 'Button', 'Title', 'Text', 'Row', 'Col'],
+    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'Card', 'Radio', 'Field', 'Avatar', 'Button', 'Title', 'Text', 'Col'],
     adapts: [
       '768px and up: the dialog is 512px wide with the templates stacked as full-width cards.',
       'Below 768px: the dialog fills the width with a small margin; the template text wraps under the name.',
@@ -2463,7 +2463,7 @@ export const BLOCKS: BlockMeta[] = [
     category: 'Data',
     kind: 'dialog',
     seoTitle: 'Export Dialog for React + Tailwind CSS | VaneUI',
-    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'Field', 'SegmentedControl', 'Checkbox', 'Label', 'Grid2', 'Progress', 'Button', 'Title', 'Text', 'Row', 'Col'],
+    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'Field', 'SegmentedControl', 'Checkbox', 'Label', 'Grid2', 'Progress', 'Button', 'Title', 'Text', 'Row', 'Col', 'Avatar'],
     adapts: [
       '768px and up: the dialog is 512px wide with the columns in two rows of checkboxes.',
       'Below 768px: the dialog fills the width with a small margin and keeps the two columns of checkboxes.',
@@ -2534,7 +2534,7 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'section',
     parts: ['cookie-preferences'],
     seoTitle: 'Cookie Consent Banner Block for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Button', 'Badge', 'Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'Switch', 'Label', 'Link', 'Section', 'Row', 'Col', 'Title', 'Text'],
+    components: ['Card', 'Avatar', 'Button', 'Badge', 'Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'Switch', 'Label', 'Link', 'Section', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
       '768px and up: the card sits in the bottom left corner, at most 448px wide.',
       'Below 768px: the card fills the width at the bottom of the screen.',
@@ -2564,7 +2564,7 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'page',
     parts: ['starter-prompt', 'what-moved'],
     seoTitle: 'AI Prompt Suggestions Block for React + Tailwind CSS | VaneUI',
-    components: ['Textarea', 'Card', 'Chip', 'Badge', 'IconButton', 'Link', 'Grid2', 'Grid3', 'PageTitle', 'Section', 'Container', 'Row', 'Col', 'Title', 'Text'],
+    components: ['Textarea', 'Card', 'Chip', 'Badge', 'IconButton', 'Link', 'Grid2', 'Grid3', 'PageTitle', 'Section', 'Container', 'Avatar', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
       '768px and up: the numbers in a row of three and the prompts in two columns.',
       'Below 768px: one number and one prompt per row.',
@@ -2609,7 +2609,7 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'card',
     cardWidth: 320,
     seoTitle: 'Starter Prompt Card for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Text', 'Col'],
+    components: ['Card', 'Avatar', 'Text', 'Col'],
     adapts: [
       'The text wraps beside the icon, and the icon stays at the top.',
       'The whole card is one button with a focus ring.',

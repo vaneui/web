@@ -27,7 +27,7 @@ export function Careers() {
         <Col xl>
           <Col>
             <SectionTitle xl>Open roles</SectionTitle>
-            <Text lg secondary className="max-w-2xl">
+            <Text lg secondary textBalance>
               Every role lists its pay range. Interviews take three conversations and one paid task, and you hear back within a week.
             </Text>
           </Col>

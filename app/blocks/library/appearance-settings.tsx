@@ -19,14 +19,14 @@ const accents = [
 // A tiny window in the theme it sits in. In a narrow card its end is cut, so the Auto card still shows both halves.
 function Window({ theme }: { theme: "light" | "dark" }) {
   return (
-    <Row data-theme={theme} noGap itemsStretch primary flex1 minW0 overflowHidden className="h-16">
-      <Col xs secondary paddingY noShrink className="w-5" />
-      <Col xs padding flex1>
-        <Col tertiary pill className="h-1.5 w-3/4" />
-        <Col tertiary pill className="h-1.5 w-1/2" />
-        <Col accent filled pill className="mt-auto h-2.5 w-8" />
-      </Col>
-    </Row>
+    <Col data-theme={theme} noGap primary flex1 minW0>
+      <svg width="100%" height="64" aria-hidden="true">
+        <rect width="20" height="64" style={{ fill: "var(--color-bg-secondary)" }} />
+        <rect x="28" y="8" width="45%" height="6" rx="3" style={{ fill: "var(--color-bg-tertiary)" }} />
+        <rect x="28" y="22" width="30%" height="6" rx="3" style={{ fill: "var(--color-bg-tertiary)" }} />
+        <rect x="28" y="46" width="32" height="10" rx="5" style={{ fill: "var(--seed-accent)" }} />
+      </svg>
+    </Col>
   );
 }
 
@@ -61,7 +61,7 @@ export function AppearanceSettings(props: CardProps) {
 
       <Col as="fieldset" sm minW0>
         <Text as="legend" sm fontMedium marginB>Accent color</Text>
-        <Row sm flexWrap className="py-1">
+        <Row sm flexWrap>
           {accents.map((a) => (
             // The swatch is the label: its hidden radio keeps the keyboard, and the outline shows checked and focus.
             <Col key={a.value} as="label" noGap pill noShrink

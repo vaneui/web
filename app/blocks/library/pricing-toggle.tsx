@@ -69,12 +69,12 @@ export function PricingToggle() {
     <Section lg>
       <Container itemsStretch>
         <Col xl>
-          <Row justifyBetween itemsEnd flexWrap>
-            <Col className="max-w-2xl">
+          <Row justifyBetween itemsEnd mobileStack>
+            <Col>
               <SectionTitle xl>Compare plans</SectionTitle>
               <Text lg secondary>Every plan has unlimited seats and a 14-day trial. Pay yearly and two months are free.</Text>
             </Col>
-            <Row sm>
+            <Row sm noShrink mobileWFull>
               <SegmentedControl md aria-label="Billing period" value={billing} onChange={(e) => setBilling(e.target.value as Billing)}>
                 <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
                 <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
@@ -111,8 +111,8 @@ export function PricingToggle() {
                 {groups.map((g) => (
                   <Fragment key={g.name}>
                     <Tr>
-                      <Th colSpan={4} scope="colgroup" className="pt-6">
-                        <Text sm fontSemibold>{g.name}</Text>
+                      <Th colSpan={4} scope="colgroup">
+                        <Col sm paddingY><Text sm fontSemibold>{g.name}</Text></Col>
                       </Th>
                     </Tr>
                     {g.rows.map(([feature, values]) => (

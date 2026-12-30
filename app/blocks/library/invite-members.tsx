@@ -86,8 +86,8 @@ export function InviteMembersDialog({ open, onClose }: { open: boolean; onClose:
           <LinkIcon size={14} />
           {copied ? "Link copied" : "Copy invite link"}
         </Button>
-        {/* ms-auto keeps the two buttons at the end when the footer wraps on a phone */}
-        <Row sm className="ms-auto">
+        {/* flexAuto and justifyEnd keep the two buttons at the end when the footer wraps on a phone */}
+        <Row sm flexAuto justifyEnd>
           <Button secondary onClick={onClose}>Cancel</Button>
           <Button filled disabled={emails.length === 0 || seats > seatsLeft} onClick={onClose}>
             {emails.length === 1 ? "Send invite" : `Send ${emails.length} invites`}

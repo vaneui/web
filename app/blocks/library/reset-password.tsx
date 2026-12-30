@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Col, Field, Grid4, Row, Text } from "@vaneui/ui";
+import { Button, Col, Field, Progress, Row, Text } from "@vaneui/ui";
 import { Check, CircleSmall, Lock } from "lucide-react";
 import { AuthFrame, AuthHead, BackToSignIn } from "./_auth";
 
@@ -24,23 +24,17 @@ export function ResetPassword() {
   return (
     <AuthFrame>
       <Col as="form" lg onSubmit={(e) => e.preventDefault()}>
-        <AuthHead icon={<Lock size={22} />} title="Set a new password">
+        <AuthHead icon={<Lock />} title="Set a new password">
           For ana@fieldnote.app. You will be signed out on your other devices.
         </AuthHead>
 
         <Col sm>
           <Field md type="password" label="New password" name="password" autoComplete="new-password" required
                  value={password} onChange={(e) => setPassword(e.target.value)} />
-          {/* Four segments fill with the rules met; the word says the same for screen readers */}
-          <Row sm>
-            <Grid4 xs flex1 noCollapse aria-hidden="true">
-              {[0, 1, 2, 3].map((i) => (
-                <Col key={i} noGap pill filled className="h-1.5"
-                     danger={i < passed && passed <= 1} warning={i < passed && passed === 2} success={i < passed && passed >= 3} tertiary={i >= passed} />
-              ))}
-            </Grid4>
-            <Text xs secondary textRight aria-live="polite" className="w-16">{strength[passed]}</Text>
-          </Row>
+          {/* The bar fills with the rules met, and the word under it says how far */}
+          <Progress value={passed} max={4} aria-label="Password strength"
+                    danger={passed === 1} warning={passed === 2} success={passed > 2} />
+          <Text xs secondary aria-live="polite">{strength[passed]}</Text>
           <Col as="ul" xs>
             {rules.map((r) => {
               const ok = r.test(password);
