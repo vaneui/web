@@ -69,7 +69,7 @@ export function ExportDataDialog({ open, onClose }: { open: boolean; onClose: ()
       ) : (
         <ModalBody>
           <Row itemsStart>
-            <Col success={done} secondary={!done} pill itemsCenter justifyCenter noShrink className="size-10">
+            <Col success={done} tertiary={!done} pill itemsCenter justifyCenter noShrink className="size-10">
               {done ? <Check size={16} /> : <Download size={16} />}
             </Col>
             <Col xs noGap flex1 minW0>

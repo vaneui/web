@@ -474,7 +474,7 @@ export const BLOCKS: BlockMeta[] = [
     seoTitle: 'Timeline for React + Tailwind CSS | VaneUI',
     components: ['Section', 'Container', 'Divider', 'Badge', 'Avatar', 'AvatarGroup', 'SectionTitle', 'Title', 'Text'],
     adapts: [
-      'The date, the dot and the title share one line, also when a title wraps on a phone.',
+      'The year, the dot and the first line of the title share one line, also when the title wraps on a phone.',
       'The line runs from dot to dot and stops at the last milestone.',
       'The milestones are an ordered list, oldest first.',
     ],

@@ -73,7 +73,7 @@ export function ShareReportDialog({ open, onClose }: { open: boolean; onClose: (
         <Col sm>
           <Text sm fontMedium>General access</Text>
           <Row itemsStart>
-            <Col secondary pill itemsCenter justifyCenter noShrink className="size-9">
+            <Col tertiary pill itemsCenter justifyCenter noShrink className="size-9">
               {general === "invited"
                 ? <Lock size={16} />
                 : <Globe size={16} />}

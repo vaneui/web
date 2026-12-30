@@ -18,7 +18,7 @@ export function PendingInvitesCard() {
         {invites.map((inv) => (
           <Row key={inv.email} justifyBetween paddingY flexWrap>
             <Row minW0 flex1 className="min-w-52">
-              <Col secondary noGap noShrink itemsCenter justifyCenter pill className="size-9"><Mail size={16} /></Col>
+              <Col tertiary noGap noShrink itemsCenter justifyCenter pill className="size-9"><Mail size={16} /></Col>
               <Col xs minW0>
                 <Row xs>
                   <Text sm fontMedium truncate>{inv.email}</Text>
