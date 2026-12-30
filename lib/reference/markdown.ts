@@ -10,7 +10,7 @@ import { CONTROL_SCALE, WIDTHS, WIDTH_LABELS, pairText, spacingText, styleName, 
 import {
   BREAKPOINTS, CONTROL_HEIGHTS, CONTROL_HEIGHTS_DESCRIPTION, DEFAULT_CONTROL_SIZE, DURATIONS, RADII, SHADOWS,
   SIZES, SIZE_STEPS, SPACING_BASE, SPACING_STEPS, TIMINGS, Z_DESCRIPTION, Z_LAYERS,
-  GROUP_DESCRIPTIONS, SQUIRCLE_SUPPORT, allTokenGroups, curveText, groupLeads, shadowText, stepsText, type TokenRow,
+  GROUP_DESCRIPTIONS, SQUIRCLE_SUPPORT, allTokenGroups, curveText, shadowText, stepsText, type TokenRow,
 } from './tokens';
 
 /** Escape a table cell: pipes split cells and newlines end the row */
@@ -172,8 +172,7 @@ function allTokens(): string {
   return allTokenGroups().flatMap((group) => [
     `**${group.label}**`,
     GROUP_DESCRIPTIONS[group.id],
-    ...groupLeads(group.rows).map((lead) => `\`${lead.from}\`: ${lead.text}`),
-    table(['Token', 'Value', 'Description'], group.rows.map((row) => [`\`${row.name}\``, valueCell(row), row.own ?? row.note ?? ''])),
+    table(['Token', 'Value', 'Description'], group.rows.map((row) => [`\`${row.name}\``, valueCell(row), row.note ?? ''])),
   ]).join('\n\n');
 }
 

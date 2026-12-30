@@ -226,7 +226,7 @@ Icons work naturally alongside text and inside buttons.
 **Do:** give an icon that carries meaning on its own an `aria-label`, such as a check in a feature table, because an Icon with no name is hidden from screen readers.
 
 ```tsx demo
-<Table>
+<Table alignMiddle>
   <Thead><Tr><Th>Feature</Th><Th>Team plan</Th></Tr></Thead>
   <Tbody>
     <Tr><Td>Audit log</Td><Td><Icon success aria-label="Included"><Check /></Icon></Td></Tr>

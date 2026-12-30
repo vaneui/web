@@ -90,7 +90,7 @@ From lowest to highest priority:
 | 2 | `themeOverride` | Provider subtree | Modify theme internals programmatically |
 | 3 | `themeDefaults` | Provider subtree | Change defaults for all components in a section |
 | 4 | `extraClasses` | Provider subtree | Add classes based on active props |
-| 5 | **`className`** | Single instance | One-off style adjustments |
+| 5 | `className` | Single instance | One-off style adjustments |
 | 6 | `style` | Single instance | Runtime-computed values that can't be a class |
 
 Inside one `ThemeProvider`, the [`themeOverride`](/docs/customization/theme-and-override) function runs first, and `themeDefaults` and `extraClasses` are applied to the theme it returns. A default set in `themeDefaults` therefore wins over a default that `themeOverride` set in the same category:

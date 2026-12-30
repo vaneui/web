@@ -184,11 +184,11 @@ export const APPEARANCE_ROLES: readonly AppearanceRole[] = [
   role('text', 'Text', 'text', 'Text and icons of an outline or ghost component', () => ({ kind: 'text' }),
     (a) => [{ token: 'bg-primary', label: 'page' }, { token: `bg-${a}`, label: 'tint' }]),
   role('tint', 'Tint', 'bg', 'The background of an outline surface, such as a `Card`', () => ({ kind: 'fill' })),
-  role('hover', 'Hover', 'bg-hover', 'The hue of the step under the pointer on an outline or ghost component', () => ({ kind: 'fill' })),
-  role('pressed', 'Pressed', 'bg-active', 'The hue of the pressed step on an outline or ghost component', () => ({ kind: 'fill' })),
+  role('hover', 'Hover', 'bg-hover', 'Hover background for your own outline or ghost elements; most components take only its hue', () => ({ kind: 'fill' })),
+  role('pressed', 'Pressed', 'bg-active', 'Pressed background for your own outline or ghost elements; most components take only its hue', () => ({ kind: 'fill' })),
   role('filled', 'Filled', 'bg-filled', 'The background of a filled component', () => ({ kind: 'fill' })),
-  role('filled-hover', 'Filled hover', 'bg-filled-hover', 'The hue of the step under the pointer on a filled component', () => ({ kind: 'fill' })),
-  role('filled-pressed', 'Filled pressed', 'bg-filled-active', 'The hue of the pressed step on a filled component', () => ({ kind: 'fill' })),
+  role('filled-hover', 'Filled hover', 'bg-filled-hover', 'Hover background for your own filled elements; most components take only its hue', () => ({ kind: 'fill' })),
+  role('filled-pressed', 'Filled pressed', 'bg-filled-active', 'Pressed background for your own filled elements; most components take only its hue', () => ({ kind: 'fill' })),
   role('text-filled', 'Text on filled', 'text-filled', 'Text and icons on the filled background', (a) => ({ kind: 'text', on: `--color-bg-filled-${a}` }),
     (a) => [{ token: `bg-filled-${a}`, label: 'fill' }]),
   role('border', 'Border', 'border', 'The edge of an outline surface or control', () => ({ kind: 'ring' })),
@@ -239,15 +239,20 @@ export const CHART_TOKENS: readonly TokenEntry[] = Array.from({ length: 8 }, (_,
 export const OTHER_TOKENS: readonly TokenEntry[] = [
   entry('text-link', 'The text of a `Link`, apart from the accent', { kind: 'text' }, onPage),
   entry('text-filled-link', 'Link text on a filled surface, for your own elements: a `Link` on a fill takes the fill\'s text color', { kind: 'fill' }),
-  entry('bg-raised', 'A primary `Card`, `Modal`, `Popup`, the open `Select` list and an outline `Button` in dark mode. Light mode leaves it unset, so they take the page color', { kind: 'fill' }),
+  entry('bg-raised', 'A primary `Card`, `Modal`, `Popup`, the open `Select` list and an outline `Button` in dark mode; in light mode they take the page color', { kind: 'fill' }),
   entry('bg-form', 'An outline `primary` `Input`, `Textarea` and `Select`, the box of a `Checkbox` or `Radio` and the track of an outline or ghost `Switch`', { kind: 'fill' }),
-  entry('border-form', 'The 3:1 line of an outline `Input`, `Textarea` or `Select` in a neutral appearance', { kind: 'ring' }),
-  entry('border-toggle', 'The 3:1 edge of an unchecked `Checkbox`, `Radio` or `Switch`, and the knob of an outline `Switch`', { kind: 'ring' }),
+  entry('border-form', 'The line of an outline `Input`, `Textarea` or `Select` in a neutral appearance', { kind: 'ring' }),
+  entry('border-toggle', 'The edge of an unchecked `Checkbox`, `Radio` or `Switch`, and the knob of an outline `Switch`', { kind: 'ring' }),
   entry('bg-toggle', 'The track of a filled `Switch` (the default) while it is off', { kind: 'fill' }),
   entry('bg-toggle-knob', 'The knob of a filled `Switch`', { kind: 'fill' }),
   entry('divider-segment', 'The divider between the segments of a `SegmentedControl`', { kind: 'ring' }),
   entry('divider-filled', 'Dividers and table row rules on a filled surface', { kind: 'line', on: '--color-bg-filled-accent' }),
 ];
+
+/** What paints each color of the schemes, by its custom property */
+export const COLOR_USES: ReadonlyMap<string, string> = new Map(
+  [...ROLE_TOKENS, ...CHART_TOKENS, ...OTHER_TOKENS, ...APPEARANCES.flatMap(appearanceTokens)].map((e) => [e.token, e.usedBy]),
+);
 
 /** The chip of a role, chart or other token of that name, for a list that draws every color as a square; else null */
 export function chipOf(token: string): ChipStyle | null {
