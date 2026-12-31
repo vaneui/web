@@ -2,45 +2,47 @@
 
 export interface Box { x: number; y: number; width: number; height: number }
 
-/** A corner as the browser computes it: `border-top-left-radius` in px, `corner-top-left-shape`, `--squircle-scale` */
-export interface Corner { radius: number; shape: string; squircleScale: number }
+/** A corner as the browser computes it: `border-top-left-radius` in px and `corner-top-left-shape` */
+export interface Corner { radius: number; shape: string }
 
 /** What the drawing looks at: a point of the component, in its own pixels, and the enlargement */
 export interface Camera { x: number; y: number; scale: number }
 
 export const isSquircle = (shape: string) => shape === 'squircle' || shape === 'superellipse(2)';
-const half = (box: Pick<Box, 'width' | 'height'>) => Math.max(0, Math.min(box.width, box.height) / 2);
 
-/** The radius a corner is called by: a squircle is drawn at `--squircle-scale` times it, a round corner at it */
-export function plainRadius({ radius, shape, squircleScale }: Corner, box: Pick<Box, 'width' | 'height'>): number {
-  const plain = isSquircle(shape) && squircleScale > 0 ? radius / squircleScale : radius;
-  return Math.min(Math.max(0, plain), half(box));
-}
+/** The radius a corner is painted with: from the corner of the box to where its edge is straight */
+export const paintedRadius = ({ radius }: Corner, { width, height }: Pick<Box, 'width' | 'height'>) =>
+  Math.max(0, Math.min(radius, width / 2, height / 2));
 
 /** Points on each corner: enough that no flat side shows when the corner is enlarged 16 times */
 const CORNER_STEPS = 32;
 
-/** The outline of a box as one closed path, each corner on its own curve |x|^p + |y|^p = 1 */
-export function boxOutline(box: Box, corner: Corner): string {
-  const { x, y, width, height } = box;
-  const reach = Math.min(Math.max(0, corner.radius), half(box));
+/** One corner of a box on its curve |x|^p + |y|^p = 1, from the edge at its side to the one above or below */
+function cornerPoints(box: Box, corner: Corner, right: boolean, low: boolean): string[] {
+  const reach = paintedRadius(corner, box);
   const bend = 2 / (isSquircle(corner.shape) ? 4 : 2);
-  // The centers of the four corners, clockwise from the lower right, where the angle starts at 0
-  const centers = [
-    [x + width - reach, y + height - reach, 1, 1],
-    [x + reach, y + height - reach, -1, 1],
-    [x + reach, y + reach, -1, -1],
-    [x + width - reach, y + reach, 1, -1],
-  ];
-  const points = centers.flatMap(([cx, cy, sx, sy], quarter) => Array.from({ length: CORNER_STEPS + 1 }, (_, i) => {
-    const step = quarter % 2 ? CORNER_STEPS - i : i;
+  const [cx, cy] = [right ? box.x + box.width - reach : box.x + reach, low ? box.y + box.height - reach : box.y + reach];
+  return Array.from({ length: CORNER_STEPS + 1 }, (_, step) => {
     const angle = (step / CORNER_STEPS) * (Math.PI / 2);
     // The ends are exact, so the straight edges stay straight
     const u = step === CORNER_STEPS ? 0 : Math.cos(angle) ** bend;
     const v = step === 0 ? 0 : Math.sin(angle) ** bend;
-    return `${round(cx + sx * reach * u)} ${round(cy + sy * reach * v)}`;
-  }));
-  return `M${points.join('L')}Z`;
+    return `${round(cx + (right ? reach : -reach) * u)} ${round(cy + (low ? reach : -reach) * v)}`;
+  });
+}
+
+/** The curve of one corner alone, as an open path */
+export const cornerCurve = (box: Box, corner: Corner, right: boolean, low: boolean) => `M${cornerPoints(box, corner, right, low).join('L')}`;
+
+/** The outline of a box as one closed path, clockwise from its lower right corner */
+export function boxOutline(box: Box, corner: Corner): string {
+  const points = [
+    cornerPoints(box, corner, true, true),
+    cornerPoints(box, corner, false, true).reverse(),
+    cornerPoints(box, corner, false, false),
+    cornerPoints(box, corner, true, false).reverse(),
+  ];
+  return `M${points.flat().join('L')}Z`;
 }
 
 const round = (n: number) => Math.round(n * 1000) / 1000;

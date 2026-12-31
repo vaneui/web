@@ -148,7 +148,7 @@ From `@vaneui/ui` 1.8.6, an open Popup sits in the browser's top layer, as a man
 
 ## Size, shape, variant and appearance
 
-Popup is `md`, `squircle`, `outline` and `primary` by default. Size drives the frame's padding, gap and radius together: from `xs` to `xl` it pads 8, 12, 16, 20 and 24px on a desktop (less below 1024px), with 8, 10, 12, 14 and 16px corners.
+Popup is `md`, `squircle`, `outline` and `primary` by default. Size drives the frame's padding, gap and radius together: from `xs` to `xl` it pads 8, 12, 16, 20 and 24px on a desktop (less below 1024px). Its corners are 8, 10, 12, 14 and 16px at the `rounded` radius, and the default squircle is drawn at [2.4 times it](/docs/customization/css-variables#corner-radius-for-the-whole-library) where the browser supports `corner-shape`.
 
 From `@vaneui/ui` 1.16.0, text in a Popup (not a `Tooltip`) reads on the [panel scale](/docs/foundations/typography#panel-scale-inside-cards-dialogs-and-popups): an unsized `Text`, `List` or `Blockquote` is 14px and a `Title` at its default size 18px.
 

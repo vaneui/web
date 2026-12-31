@@ -39,7 +39,7 @@ A Card is a surface for one object the reader treats as a unit: a product, a pro
 
 ## Sizes
 
-Cards come in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size also scales padding, gap, and border-radius. From `xs` to `xl` a Card pads 12, 16, 24, 32 and 40px on a desktop, 12, 16, 20, 24 and 32px below 1024px and 8, 12, 16, 20 and 24px below 768px, and its corners are 8, 10, 12, 14 and 16px at the rounded radius. A `Modal` and the parts of both (`CardHeader`, `CardBody`, `CardFooter` and the Modal versions) pad on the same curve.
+Cards come in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size also scales padding, gap, and border-radius. From `xs` to `xl` a Card pads 12, 16, 24, 32 and 40px on a desktop, 12, 16, 20, 24 and 32px below 1024px and 8, 12, 16, 20 and 24px below 768px, and its corners are 8, 10, 12, 14 and 16px at the `rounded` radius. The default squircle is drawn at [2.4 times it](/docs/customization/css-variables#corner-radius-for-the-whole-library) where the browser supports `corner-shape`, so there it is 28.8px at `md`. A `Modal` and the parts of both (`CardHeader`, `CardBody`, `CardFooter` and the Modal versions) pad on the same curve.
 
 ```tsx demo
 <Row flexWrap itemsStart>

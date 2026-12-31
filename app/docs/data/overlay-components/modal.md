@@ -215,7 +215,7 @@ return (
 
 ## Sizes
 
-Size props control modal content width via `--modal-width`. Padding, gap, and border-radius scale with it: the parts pad on the [Card curve](/docs/layout-components/card#sizes), 12, 16, 24, 32 and 40px from `xs` to `xl` on a desktop, with 8, 10, 12, 14 and 16px corners. The text inside follows the [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card): a `Title` in the `ModalHeader` is 18px and an unsized `Text` in the `ModalBody` 14px, at every Modal size. That holds inside `Col`, `Stack`, `Row` and `Grid` wrappers at any depth from `@vaneui/ui` 1.8.6 (earlier releases stopped at four wrappers). A browser without `@scope` (before Safari 17.4 and Firefox 146) shows the page sizes there.
+Size props control modal content width via `--modal-width`. Padding, gap, and border-radius scale with it: the parts pad on the [Card curve](/docs/layout-components/card#sizes), 12, 16, 24, 32 and 40px from `xs` to `xl` on a desktop. The corners are 8, 10, 12, 14 and 16px at the `rounded` radius, and the default squircle is drawn at [2.4 times it](/docs/customization/css-variables#corner-radius-for-the-whole-library) where the browser supports `corner-shape`. The text inside follows the [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card): a `Title` in the `ModalHeader` is 18px and an unsized `Text` in the `ModalBody` 14px, at every Modal size. That holds inside `Col`, `Stack`, `Row` and `Grid` wrappers at any depth from `@vaneui/ui` 1.8.6 (earlier releases stopped at four wrappers). A browser without `@scope` (before Safari 17.4 and Firefox 146) shows the page sizes there.
 
 ```tsx demo
 const [size, setSize] = useState('');

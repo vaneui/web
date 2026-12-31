@@ -1,16 +1,14 @@
 // In pixels of the drawing, so a line stays thin however large the component is shown.
 import React from 'react';
-import type { Box } from '../../lib/blueprint/geometry';
+import { cornerCurve, paintedRadius, type Box, type Corner } from '../../lib/blueprint/geometry';
 import { textWidth, type Mark, type Side } from './marks';
 
 export interface Shape {
-  /** `level` leads to the ruler, `round` is a corner's dashed circle, `cover` what a part covers, `center` its middle. */
-  look: 'line' | 'faint' | 'level' | 'edge' | 'corner' | 'round' | 'band' | 'zone' | 'cover' | 'center';
+  /** `level` is faint and dashed, `curve` a marked corner, `cover` what a part covers, `center` its middle. */
+  look: 'line' | 'faint' | 'level' | 'edge' | 'curve' | 'band' | 'zone' | 'cover' | 'center';
   d: string;
   /** Cuts the shape to an outline */
   clip?: string;
-  /** Wider and in the color of the paper, to lie under the line it sets off */
-  halo?: boolean;
 }
 
 export interface Label {
@@ -86,18 +84,13 @@ export const rect = ({ x, y, width, height }: Box) => `M${x} ${y}h${width}v${hei
 /** A hatched strip, cut to the outline of the part it belongs to, and open where it has a `hole` */
 export const zone = (box: Box, clip?: string, hole?: Box): Shape => ({ look: 'zone', d: rect(box) + (hole ? rect(hole) : ''), clip });
 
-/** With less than this radius, in px, a circle has no room for dashes, its center and a radius */
-const PLAIN_CIRCLE = 10;
-
-/** A small corner is the circle alone, a plain line. */
-export function roundCorner(cx: number, cy: number, r: number, right: boolean, low: boolean, tick: number): Shape[] {
-  const reach = r * Math.SQRT1_2;
-  const cross = Math.min(tick, r / 3);
-  const circle = `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
-  if (r < PLAIN_CIRCLE) return [{ look: 'corner', d: circle }];
+/** The curve of a part's corner, and in dashes the square corner it cuts off */
+export function markedCorner(part: Box, corner: Corner, right = false, low = false): Shape[] {
+  const reach = paintedRadius(corner, part);
+  const [x, y] = [right ? part.x + part.width : part.x, low ? part.y + part.height : part.y];
   return [
-    { look: 'round', d: circle },
-    { look: 'corner', d: `M${cx - cross} ${cy}H${cx + cross}M${cx} ${cy - cross}V${cy + cross}M${cx} ${cy}L${cx + (right ? reach : -reach)} ${cy + (low ? reach : -reach)}` },
+    { look: 'level', d: `M${x + (right ? -reach : reach)} ${y}H${x}V${y + (low ? -reach : reach)}` },
+    { look: 'curve', d: cornerCurve(part, corner, right, low) },
   ];
 }
 
@@ -112,14 +105,14 @@ export function Lines({ shapes, id }: { shapes: Shape[]; id: string }) {
         </pattern>
         {clips.map((d, i) => <clipPath key={d} id={`${id}-${i}`}><path d={d}/></clipPath>)}
       </defs>
-      {shapes.map(({ look, d, clip, halo }, i) => {
+      {shapes.map(({ look, d, clip }, i) => {
         const clipPath = clip && `url(#${id}-${clips.indexOf(clip)})`;
         return look === 'zone' ? (
           <g key={i} clipPath={clipPath} fillRule="evenodd">
             <path className="bp-band" d={d}/>
             <path style={{ fill: `url(#${id}-hatch)` }} stroke="none" d={d}/>
           </g>
-        ) : <path key={i} className={`bp-${look}${halo ? ' bp-halo' : ''}`} d={d} clipPath={clipPath}/>;
+        ) : <path key={i} className={`bp-${look}`} d={d} clipPath={clipPath}/>;
       })}
     </svg>
   );

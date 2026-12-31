@@ -1,5 +1,5 @@
 // Every number a drawing shows comes from readMarks; no size is typed here or in pages.tsx.
-import { plainRadius, type Box, type Corner } from '../../lib/blueprint/geometry';
+import { isSquircle, paintedRadius, type Box, type Corner } from '../../lib/blueprint/geometry';
 
 export type Side = 'top' | 'right' | 'bottom' | 'left';
 
@@ -8,7 +8,7 @@ export type Size =
   | 'height' | 'width'
   /** The distance seen between two parts, `of` and `to` */
   | 'gap'
-  /** The plain corner radius: a squircle is drawn wider than the radius it is called by */
+  /** The corner radius the browser paints; a squircle's mark takes that word in place of its own */
   | 'radius'
   | 'font-size' | 'line-height'
   | `padding-${Side}` | `margin-${Side}` | `border-${Side}-width`;
@@ -65,7 +65,7 @@ export const isDoing = (mark: Mark): mark is DoingMark => mark.measure === 'cove
 export const sideOf = (mark: Mark): Side => mark.side ?? 'right';
 
 interface Read {
-  /** What the size spans: the whole part, a padding or gap strip, a line of text; what covers, the room of what centers */
+  /** What the size spans: the whole part, its corner, a strip, a line of text; what covers, the room of what centers */
   region: Box;
   /** The outline of the measured part, which cuts the strip of a padding at its corners */
   part: Box;
@@ -118,11 +118,7 @@ export function boxesIn(subject: Element) {
 
 export function cornerOf(el: Element): Corner {
   const style = getComputedStyle(el);
-  return {
-    radius: px(style.borderTopLeftRadius),
-    shape: style.getPropertyValue('corner-top-left-shape'),
-    squircleScale: px(style.getPropertyValue('--squircle-scale')) || 1,
-  };
+  return { radius: px(style.borderTopLeftRadius), shape: style.getPropertyValue('corner-top-left-shape') };
 }
 
 let canvas: CanvasRenderingContext2D | null = null;
@@ -244,14 +240,23 @@ export function readMarks(subject: Element, marks: Mark[]): Reading[] {
     const style = getComputedStyle(el);
     const part = toBox(el.getBoundingClientRect());
     const corner = cornerOf(el);
-    const read = (value: number, region: Box, across = false, more: Pick<SizeReading, 'hole' | 'repeats'> = {}): SizeReading[] => {
+    const read = (value: number, region: Box, across = false, more: Partial<Pick<SizeReading, 'mark' | 'hole' | 'repeats'>> = {}): SizeReading[] => {
       const rounded = Math.round(value * 10) / 10;
       return rounded > 0 ? [{ mark, value: rounded, region, part, corner, across, ...more }] : [];
     };
     switch (mark.measure) {
       case 'width': return read(part.width, part, true);
       case 'height': return read(part.height, part);
-      case 'radius': return read(plainRadius(corner, part), part);
+      case 'radius': {
+        const size = paintedRadius(corner, part);
+        const region = {
+          x: mark.corner?.endsWith('right') ? part.x + part.width - size : part.x,
+          y: mark.corner?.startsWith('bottom') ? part.y + part.height - size : part.y,
+          width: size,
+          height: size,
+        };
+        return read(size, region, mark.side === 'top' || mark.side === 'bottom', isSquircle(corner.shape) ? { mark: { ...mark, word: 'Squircle' } } : {});
+      }
       case 'font-size': return read(px(style.fontSize), firstLine(el, toBox));
       case 'line-height': return read(px(style.lineHeight), firstLine(el, toBox));
       case 'gap': {

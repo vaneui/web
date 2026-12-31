@@ -1,7 +1,7 @@
 // Where the camera looks at each stop, and what is drawn there. All sizes are read from the rendered card.
-import { boxOutline, isSquircle, plainRadius, squareFor, type Box, type Camera, type Corner } from '../../lib/blueprint/geometry';
+import { boxOutline, paintedRadius, squareFor, type Box, type Camera, type Corner } from '../../lib/blueprint/geometry';
 import { boxesIn, cornerOf, firstLine, inkTop, readMarks, type Reading, type SizeMark } from './marks';
-import { dimension, extensions, familyOf, labelSize, line, onPaper, penOf, roundCorner, zone, type Label, type Place, type Shape, type Sheet, type Squares } from './sheet';
+import { dimension, extensions, familyOf, labelSize, line, markedCorner, onPaper, penOf, zone, type Label, type Place, type Shape, type Sheet, type Squares } from './sheet';
 
 export const STOPS = ['Whole card', 'Corner', 'Padding', 'Text', 'Button'] as const;
 
@@ -109,9 +109,9 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
 
   // At every stop a square of the paper is whole px, so all its lines have one weight
   const whole = (scale: number) => Math.floor(scale * square) / square;
-  // The corner is as close as its whole circle fits, with its label over it and the title still out of sight
-  const [r, letters] = [plainRadius(corner, card), inkTop(titleEl, title)];
-  const cornerScale = whole(Math.min((width - 2 * edge) / (2 * r), (height - 44) / (letters - card.y), 16));
+  // The corner is as close as its curve and a piece of the straight edge fit, with the title still out of sight
+  const [reach, letters] = [paintedRadius(corner, card), inkTop(titleEl, title)];
+  const cornerScale = whole(Math.min((width - 2 * edge) / (1.25 * reach), (height - 44) / (letters - card.y), 16));
   // How close the camera comes to the text, and the room beside it for its line height
   const [textRoom, textScale] = narrow ? [4.8 * font, whole(3.4)] : [12 * font, whole(fit(190, 66, 7))];
   // As close as they fit in a view 2.44 times as high as they are, starting right under the text.
@@ -123,7 +123,7 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
   const buttonRoom = narrow ? Math.min(spare, (edit.x - send.x - send.width) * buttonScale - 2) : spare + buttonLabel;
   const looks: Camera[] = [
     { x: card.x + card.width / 2, y: card.y + card.height / 2 + lift / cardScale, scale: cardScale },
-    { x: card.x + (narrow ? r : Math.min(20, (width / 2 - edge) / cornerScale)), y: Math.min(card.y + 11, letters - height / 2 / cornerScale), scale: cornerScale },
+    { x: card.x + reach / 2, y: Math.min(card.y + 11, letters - height / 2 / cornerScale), scale: cornerScale },
     { x: card.x + (narrow ? 30 : 44), y: card.y + (narrow ? 24 : 30), scale: whole(fit(narrow ? 70 : 100, narrow ? 58 : 68, 9)) },
     { x: middleFrom(text.x, textRoom, textScale), y: middleAt(text.y + firstOfText.height, textScale), scale: textScale },
     { x: middleFrom(first, buttonRoom, buttonScale), y: text.y + text.height + height / 2 / buttonScale, scale: buttonScale },
@@ -136,18 +136,17 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
     const at = placeOf(camera, { width, height });
     const shapes: Shape[] = [];
     const labels: Label[] = [];
-    const outline = (box: Box, { radius, ...rest }: Corner) => boxOutline(onPaper(box, at), { ...rest, radius: radius * at.scale });
-    const put = (label: Omit<Label, 'x' | 'y' | 'stands'>, x: number, y: number, stands: Label['stands']) => {
-      // It keeps clear of the drawing's sides
-      const half = labelSize(label, font, family).width / 2;
-      const inside = stands === 'left' || stands === 'right' ? x : Math.max(edge + half, Math.min(width - edge - half, x));
-      labels.push({ ...label, x: inside, y, stands });
-    };
-    const label = (mark: number, x: number, y: number, stands: Label['stands'], stacked = false) => {
-      const reading = sizes[i][mark];
+    const drawn = (corner: Corner): Corner => ({ ...corner, radius: corner.radius * at.scale });
+    const outline = (box: Box, corner: Corner) => boxOutline(onPaper(box, at), drawn(corner));
+    const label = (index: number, x: number, y: number, stands: Label['stands'], stacked = false) => {
+      const reading = sizes[i][index];
       if (!reading) return;
-      const { word, short } = reading.mark;
-      put({ word, shown: narrow && short ? short : word, value: reading.value, mark: reading.mark, stacked }, x, y, stands);
+      const { mark, value } = reading;
+      const shown = narrow && mark.short ? mark.short : mark.word;
+      // It keeps clear of the drawing's sides
+      const half = labelSize({ shown, value, stacked }, font, family).width / 2;
+      const inside = stands === 'left' || stands === 'right' ? x : Math.max(edge + half, Math.min(width - edge - half, x));
+      labels.push({ word: mark.word, shown, value, mark, stacked, x: inside, y, stands });
     };
     const surface = onPaper(card, at);
     const [right, low] = [surface.x + surface.width, surface.y + surface.height];
@@ -167,25 +166,11 @@ export function planZoom(figure: HTMLElement, subject: HTMLElement): Zoom {
         break;
       }
       case 'Corner': {
-        const drawn = r * at.scale;
+        const { x, width: wide } = onPaper(sizes[i][0].region, at);
         const above = surface.y - 30;
-        const [cx, cy] = [surface.x + drawn, surface.y + drawn];
-        const curve = surface.x + 1.9 * drawn;
-        shapes.push(border, ...roundCorner(cx, cy, drawn, false, false, tick),
-          line(surface.x, cy, surface.x, above), line(cx, cy, cx, above), dimension(surface.x, cx, above, true, tick));
-        label(0, surface.x + drawn / 2, above, 'middle');
-        // A browser without `corner-shape` draws the card with the plain round corner: one curve, nothing to tell apart
-        if (!isSquircle(corner.shape)) break;
-        shapes.push(line(curve, surface.y, curve, above));
-        const name = (word: string, ...place: [x: number, y: number, stands: Label['stands']]) => put({ word, shown: word }, ...place);
-        name('Our softer curve', curve, above, narrow ? 'middle' : 'right');
-        // Where it has no room beside the circle, as on a phone, in it and clear of the map
-        const plain = labelSize({ shown: 'Plain round corner' }, font, family);
-        if (narrow || cx + drawn + 14 + plain.width > width - edge) {
-          name('Plain round corner', cx - drawn / 6, Math.min(cy + drawn / 2, height - plain.height), 'middle');
-        } else {
-          name('Plain round corner', cx + drawn + 14, cy, 'right');
-        }
+        shapes.push(border, ...markedCorner(surface, drawn(corner)),
+          extensions(x, x + wide, surface.y, above, true), dimension(x, x + wide, above, true, tick));
+        label(0, x + wide / 2, above, 'middle');
         break;
       }
       case 'Padding': {
