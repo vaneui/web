@@ -1,10 +1,8 @@
 // Real Cards and Buttons in the library's own theme, by size, by shape and by `--br-scale`.
 import React from 'react';
 import { Button, Card, Code, Col, Row, Text, ThemeProvider } from '@vaneui/ui';
-import { CORNER_SCALES, RADII, SQUIRCLE_SUPPORT } from '../../../lib/reference/tokens';
+import { CORNER_SCALES, RADII, RADIUS_BASE_USE, SQUIRCLE_SUPPORT } from '../../../lib/reference/tokens';
 import { UsedBy } from './parts';
-
-const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
 /** A caption under a picture */
 function Caption({ children }: { children: React.ReactNode }) {
@@ -18,7 +16,7 @@ export default function RadiusScale() {
         <Col lg>
           <Col sm>
             <Text sm fontSemibold>Surfaces</Text>
-            <Text sm secondary>{RADII.surfaceDescription}</Text>
+            <Text sm secondary>A Card, a Modal, a Popup and an Accordion in the <Code>rounded</Code> shape. An Alert has tighter corners.</Text>
             {/* Pictures: out of the tab order and the accessibility tree; the captions carry the numbers */}
             <div className="ref-tiles">
               {RADII.surface.map((r) => (
@@ -42,7 +40,7 @@ export default function RadiusScale() {
           </Col>
           <Col sm>
             <Text sm fontSemibold>Controls</Text>
-            <Text sm secondary>{RADII.controlDescription}</Text>
+            <Text sm secondary>A Button, an IconButton and a field in the <Code>rounded</Code> shape: a quarter of the height.</Text>
             <div className="ref-tiles">
               {RADII.control.map((r) => (
                 <div key={r.size} className="ref-tile">
@@ -91,10 +89,13 @@ export default function RadiusScale() {
                 </div>
               ))}
             </div>
-            <Text sm secondary>{RADII.scale.description}</Text>
-            <Text sm secondary>
-              <Code sm>{RADII.base.css}</Code> is {RADII.base.px}px, the unit a corner multiplies, and <Code sm>{RADII.squircleScale.css}</Code> is {RADII.squircleScale.value}, {lowerFirst(RADII.squircleScale.description ?? '')}
-            </Text>
+            <Text sm secondary><UsedBy text={RADII.scale.description}/></Text>
+            <Text sm secondary>In most browsers a Button does not get rounder above 1: its corners already take up half its height.</Text>
+          </Col>
+          <Col sm>
+            <Text sm fontSemibold>Two more variables</Text>
+            <Text sm secondary><Code>{RADII.base.css}: {RADII.base.px}px</Code> <UsedBy text={RADIUS_BASE_USE}/></Text>
+            <Text sm secondary><Code>{RADII.squircleScale.css}: {RADII.squircleScale.value}</Code> <UsedBy text={RADII.squircleScale.description}/></Text>
           </Col>
         </Col>
       </div>

@@ -1,8 +1,8 @@
-VaneUI components share a boolean props API for size, appearance, variant, and layout. This page covers the core usage patterns: size and appearance props, layout components, responsive breakpoints, typography, icons, images, overlays, and when to prefer props over Tailwind classes.
+Read this page once VaneUI is [installed](/docs/getting-started/installation). It shows the patterns most screens need: sizes and colors, layout, screen widths, text, images, icons, dialogs and custom classes.
 
 ## Component props
 
-VaneUI components use boolean props for styling. Most components support size, appearance, and layout props.
+VaneUI components use boolean props for styling. Most components support size, appearance, and layout props. [Core Concepts](/docs/getting-started/core-concepts) has the rules for which prop wins.
 
 The examples on this page show the JSX only. Every component in them is a named export of `@vaneui/ui`, for example `import { Button } from '@vaneui/ui'`.
 
@@ -100,12 +100,14 @@ Arrange children vertically with consistent spacing:
 Put `Col` inside `Row` to lay out columns:
 
 ```tsx demo
-<Row>
+<Row itemsStart>
   <Col>
-    <Card>Column 1</Card>
+    <Title>Plan</Title>
+    <Card>Team</Card>
   </Col>
   <Col>
-    <Card>Column 2</Card>
+    <Title>Seats</Title>
+    <Card>12 people</Card>
   </Col>
 </Row>
 ```
@@ -123,9 +125,9 @@ Use breakpoint props to change layout on different screen sizes:
 ```
 
 Available breakpoint props:
-- `mobileStack`: Column on mobile and below (below 48rem)
-- `tabletStack`: Column on tablet and below (below 64rem)
-- `laptopStack`: Column on a laptop and smaller (below 80rem)
+- `mobileStack`: a column on phones (below 768px)
+- `tabletStack`: a column on tablets and phones (below 1024px)
+- `laptopStack`: a column on laptops and smaller screens (below 1280px)
 
 ## Typography
 
@@ -153,14 +155,11 @@ Typography components (`PageTitle`, `SectionTitle`, `Title`) and layout componen
 </Section>
 ```
 
-- `PageTitle` at `md` is 30px on desktop, 28px on tablet, 24px on mobile
-- `SectionTitle` at `md` is 20px on desktop and tablet, 18px on mobile
-- `Title` at `md` is 18px on desktop and tablet, 16px on mobile
-- `Section` padding/gap scales automatically across breakpoints
+The three titles get smaller on phones, and `PageTitle` on tablets too. `Section` padding and gap shrink the same way. [Typography](/docs/foundations/typography#the-type-scale-on-real-titles-and-text) lists every size.
 
 ### Typography color inheritance
 
-List items inherit appearance from their parent List component via CSS variables:
+List items take the color of their parent `List`:
 
 ```tsx demo
 <Stack lg>
@@ -205,7 +204,7 @@ Wrap any SVG with the [Icon](/docs/basic-components/icon) component to inherit t
 
 ### Icon container mode
 
-By default `Icon` renders as a bare glyph that inherits color from its parent. Adding any of `padding`, `border`, `insetRing`, `shadow`, or `filled` switches it into *container mode*: the icon gains a sized box that shape props (`squircle`, `rounded`, `pill`, `sharp`) can act on:
+By default `Icon` is only the drawing, in the color of the text around it. Add `padding`, `border`, `insetRing`, `shadow`, or `filled` with a color prop, and it switches to *container mode*. The icon then has a sized box that shape props (`squircle`, `rounded`, `pill`, `sharp`) can act on:
 
 ```tsx demo
 <Row>
@@ -219,7 +218,7 @@ Padding and radius scale with the size prop, so the same composition works acros
 
 ## Overlays and modals
 
-Use `Modal` for dialogs that require user attention. Modals include focus trapping, scroll lock, and ARIA attributes by default. Modal provides sub-components for structured layout: `ModalHeader`, `ModalBody`, `ModalFooter`, and `ModalCloseButton`.
+Use `Modal` for dialogs that require user attention. While it is open, keyboard focus stays inside it and the page behind does not scroll. It also tells screen readers that it is a dialog. Lay it out with its parts: `ModalHeader`, `ModalBody`, `ModalFooter`, and `ModalCloseButton`.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
@@ -248,14 +247,14 @@ return (
 Use `PopupTrigger` as a convenience wrapper that manages open/close state for `Popup` automatically. Pass the popup content via the `content` prop and the trigger element as children:
 
 ```tsx demo
-<PopupTrigger content={<Card sm shadow><Text sm>Popup content</Text></Card>}>
-  <Button>Toggle Popup</Button>
+<PopupTrigger content={<Text>Only people you invite can open this project.</Text>}>
+  <Button>Who can see this?</Button>
 </PopupTrigger>
 ```
 
 `PopupTrigger` selects its trigger mode with three boolean props: `triggerOnClick` (the default when none is set), `triggerOnHover`, and `triggerOnFocus`.
 
-`Popup` positions itself relative to its anchor through a placement prop: `placeTop`, `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, and `placeRightEnd`. A `Popup` rendered on its own also needs an `anchorRef` that points at its anchor element. `PopupTrigger` sets the anchor itself and passes placement, like any other `Popup` prop, through `popupProps`:
+Choose the side with one prop, such as `placeTop` or `placeBottomStart`, and pass it through `popupProps`. [Popup](/docs/overlay-components/popup) lists all twelve.
 
 ```tsx demo
 <PopupTrigger
@@ -266,7 +265,7 @@ Use `PopupTrigger` as a convenience wrapper that manages open/close state for `P
 </PopupTrigger>
 ```
 
-See the [Overlay Components](/docs/overlay-components/overlay) section for `Overlay`, `Modal`, and `Popup` documentation.
+For every option, see [Modal](/docs/overlay-components/modal), [Popup](/docs/overlay-components/popup) and [Overlay](/docs/overlay-components/overlay), the dimmed layer behind a dialog.
 
 ## Responsive visibility
 
@@ -275,11 +274,11 @@ Hide components below a breakpoint, or show them only below one:
 ```tsx demo
 <Stack>
   <Text>Always visible</Text>
-  <Text mobileHide>Hidden on mobile (below 48rem)</Text>
-  <Text tabletHide>Hidden on tablet (below 64rem)</Text>
-  <Text laptopHide>Hidden on a laptop and smaller (below 80rem)</Text>
-  <Text mobileShow>Shown only on mobile (below 48rem)</Text>
-  <Text tabletShow>Shown only below tablet width (64rem)</Text>
+  <Text mobileHide>Hidden on mobile (below 768px)</Text>
+  <Text tabletHide>Hidden on tablet (below 1024px)</Text>
+  <Text laptopHide>Hidden on a laptop and smaller (below 1280px)</Text>
+  <Text mobileShow>Shown only on mobile (below 768px)</Text>
+  <Text tabletShow>Shown only below tablet width (1024px)</Text>
 </Stack>
 ```
 
@@ -288,21 +287,24 @@ Make a component full width below a breakpoint while it keeps its own width abov
 ```tsx demo
 <Row mobileStack>
   <Button mobileWFull>Full width on mobile</Button>
-  <Button mobileWFull>Fit width from 48rem</Button>
+  <Button mobileWFull>Fit width from 768px</Button>
 </Row>
 ```
 
 ## Custom HTML tags
 
-Use the `as` prop to render different HTML elements:
+Use the `as` prop to choose the HTML element a component renders, so the page has the right structure:
 
 ```tsx hide
-<div>
-  <Text as="h1">Heading rendered as h1</Text>
-  <Text as="span">Text rendered as span</Text>
-  <Button as="a" href="/link">Button rendered as anchor</Button>
-</div>
+<Card as="article">
+  <Row as="header">
+    <Title>Release notes</Title>
+  </Row>
+  <Text>What changed this week.</Text>
+</Card>
 ```
+
+A link needs no `as`: `href` alone makes a `Button` or `Card` render a link.
 
 ## Combining with custom classes
 
@@ -316,7 +318,7 @@ Add custom Tailwind classes via `className`:
 </Card>
 ```
 
-User-provided `className` takes precedence over theme classes (via `twMerge`).
+Your class wins over the theme's class for the same CSS property. This needs your own Tailwind build (option 1 in [Installation](/docs/getting-started/installation#css-setup)). With the prebuilt stylesheet, use the `style` prop.
 
 ## Prefer props over Tailwind classes
 
@@ -353,7 +355,7 @@ Most common styling needs [have a boolean prop](/docs/reference/tailwind-to-prop
 
 ### Gap is controlled by size props
 
-Don't use Tailwind gap classes. Gap is controlled by the size prop system (`xs`, `sm`, `md`, `lg`, `xl`) and is enabled by default on layout components.
+Don't use Tailwind gap classes. The gap follows the size of the component. To change the gap alone, use `gapXs` to `gapXl`, or `noGap`.
 
 ```tsx
 // Good: Size prop controls gap
@@ -388,11 +390,11 @@ Background colors are controlled by appearance + variant props. Only use `bg-*` 
 Typography components have built-in letter spacing, line height, and other typographic properties. Avoid overriding these with Tailwind classes.
 
 ```tsx
-// Good: Built-in typography styling
-<Badge uppercase>STATUS</Badge>
+// Good: built-in styling, changed with props
+<Text uppercase trackingWide>Status</Text>
 <Title>Properly styled heading</Title>
 
-// Avoid: Manual typography overrides
-<Badge className="tracking-wider">STATUS</Badge>
+// Avoid: Tailwind classes for typography
+<Text className="uppercase tracking-wide">Status</Text>
 <Title className="leading-tight">Overridden heading</Title>
 ```

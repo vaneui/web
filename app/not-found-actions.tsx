@@ -21,15 +21,15 @@ export function NotFoundActions() {
   return (
     <Row sm flexWrap justifyCenter>
       <Button onClick={() => goBack(window.history, href => router.push(href))} secondary>
-        <ArrowLeft className="size-5" />
+        <ArrowLeft aria-hidden="true"/>
         Go Back
       </Button>
       <Button href="/" as={Link}>
-        <House className="size-5" />
+        <House aria-hidden="true"/>
         Go Home
       </Button>
       <Button href="/docs" as={Link}>
-        <BookOpen className="size-5" />
+        <BookOpen aria-hidden="true"/>
         Browse the Docs
       </Button>
     </Row>

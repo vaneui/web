@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Button, Col, Row, Text } from '@vaneui/ui';
+import { Button, Col, Row, Stack, Text } from '@vaneui/ui';
 import { useIsDark } from '../../utils/useIsDark';
 import { BLOCK_THEMES, BLOCK_WIDTHS, CARD_WIDTHS, blockPreviewHref, type BlockKind, type BlockTheme } from '../blocks';
 
@@ -92,7 +92,8 @@ export function BlockPreview({ slug, name, kind, cardWidth }: { slug: string; na
       observer?.disconnect();
       const doc = frame.contentDocument;
       const win = frame.contentWindow as (Window & typeof globalThis) | null;
-      if (!doc?.body || !win || !doc.URL.endsWith(src)) return;
+      // A block may change the query or the hash of its own page, which is still the preview
+      if (!doc?.body || win?.location.pathname !== src) return;
       setLoading(doc, loadingRef.current, kind);
       if (isCard) doc.documentElement.style.setProperty('--block-slot', `${slotRef.current}px`);
       // The document's scroll height never drops below the iframe's, so a card's stage is measured itself.
@@ -156,11 +157,10 @@ export function BlockPreview({ slug, name, kind, cardWidth }: { slug: string; na
       </Row>
 
       {/* A page or a section on the site's dot-grid canvas; a card on its own page's gray stage */}
-      {/* eslint-disable-next-line @vaneui/no-theme-classes -- the preview canvas inset (24px, 12px on phones), not a component size */}
-      <Col sm relative itemsCenter className={isCard ? undefined : 'p-6 max-mobile:p-3'}>
+      <Stack lg gapSm flexNowrap relative itemsCenter noPadding={isCard}>
         {!isCard && <div aria-hidden="true" className="lp-dots lp-dots--soft"/>}
         {!isCard && <Text xs fontMono tertiary relative>{caption}</Text>}
-        <div ref={stageRef} className="relative w-full">
+        <Col ref={stageRef} noGap relative wFull>
           {/* Without JavaScript nothing sets the frame's src, so this one shows the block as wide as the column. */}
           {scale === null && (
             <noscript>
@@ -177,8 +177,8 @@ export function BlockPreview({ slug, name, kind, cardWidth }: { slug: string; na
                     className="block shrink-0 origin-top-left border-0"
                     style={{ width: frameWidth, height, transform: scale === null || scale === 1 ? undefined : `scale(${scale})` }}/>
           </Col>
-        </div>
-      </Col>
+        </Col>
+      </Stack>
     </Col>
   );
 }

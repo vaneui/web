@@ -3,14 +3,14 @@
 import { findReferenceFences, isReferenceBlock, REFERENCE_BLOCK_NAMES } from './blocks.mjs';
 import {
   APPEARANCES, APPEARANCE_MEANINGS, APPEARANCE_ROLES, CHART_TOKENS, OTHER_TOKENS, ROLE_TOKENS, SAME_AS_PAGE,
-  appearanceTokens, contrastOf, formatRatio, hexText, paletteRows, type Scheme, type TokenEntry,
+  appearanceTokens, hexText, paletteRows, readability, sharedReadability, type Scheme, type TokenEntry,
 } from './colorTokens';
 import { CHART_PALETTE_TOKENS } from './chartPaletteTokens';
 import { CONTROL_SCALE, WIDTHS, WIDTH_LABELS, pairText, spacingText, styleName, typeSteps } from './typeScale';
 import {
   BREAKPOINTS, CONTROL_HEIGHTS, CONTROL_HEIGHTS_DESCRIPTION, DEFAULT_CONTROL_SIZE, DURATIONS, RADII, SHADOWS,
-  SIZES, SIZE_STEPS, SPACING_BASE, SPACING_STEPS, TIMINGS, Z_DESCRIPTION, Z_LAYERS,
-  GROUP_DESCRIPTIONS, SQUIRCLE_SUPPORT, allTokenGroups, curveText, groupLeads, shadowText, stepsText, type TokenRow,
+  SIZES, SIZE_STEPS, SPACING_BASE, SPACING_STEPS, SPACING_USE, TIMINGS, Z_DESCRIPTION, Z_LAYERS,
+  GROUP_DESCRIPTIONS, RADIUS_BASE_USE, SQUIRCLE_SUPPORT, allTokenGroups, shadowText, stepsText, valueLabel, type TokenRow,
 } from './tokens';
 
 /** Escape a table cell: pipes split cells and newlines end the row */
@@ -22,25 +22,26 @@ const table = (head: string[], rows: string[][]) => [
   ...rows.map((row) => `| ${row.map(cell).join(' | ')} |`),
 ].join('\n');
 
-/** A token's color in one scheme, with its contrast on each surface it is read on */
-function schemeCell(e: TokenEntry, scheme: Scheme): string {
+/** A token's color in one scheme and, unless the table says it once for all, how well it reads as text */
+function schemeCell(e: TokenEntry, scheme: Scheme, saysReads: boolean): string {
   const hex = hexText(e, scheme);
   if (!hex) return `${SAME_AS_PAGE.toLowerCase()} (unset)`;
-  const contrast = contrastOf(e).flatMap((line) => {
-    const ratio = line[scheme];
-    return ratio === null ? [] : [`${formatRatio(ratio)} on ${line.label}`];
-  });
-  return contrast.length ? `${hex} (${contrast.join(', ')})` : hex;
+  const reads = saysReads ? readability(e, scheme) : null;
+  return reads ? `${hex} (${reads.toLowerCase()})` : hex;
 }
 
 /** A table of tokens: name, light, dark and what uses it */
+const tokenRows = (entries: readonly TokenEntry[], saysReads: boolean) => table(['Token', 'Light', 'Dark', 'Used by'], entries.map((e) => [
+  `\`${e.token}\``,
+  schemeCell(e, 'light', saysReads),
+  schemeCell(e, 'dark', saysReads),
+  e.usedBy,
+]));
+
+/** The table under one line for its text colors, where they all read alike */
 function tokenTable(entries: readonly TokenEntry[]): string {
-  return table(['Token', 'Light', 'Dark', 'Used by'], entries.map((e) => [
-    `\`${e.token}\``,
-    schemeCell(e, 'light'),
-    schemeCell(e, 'dark'),
-    e.usedBy,
-  ]));
+  const shared = sharedReadability(entries);
+  return shared ? `${shared}\n\n${tokenRows(entries, false)}` : tokenRows(entries, true);
 }
 
 function palette(): string {
@@ -60,10 +61,14 @@ function palette(): string {
 }
 
 function appearances(): string {
-  return APPEARANCES.flatMap((appearance) => [
-    `**${appearance}**: ${APPEARANCE_MEANINGS[appearance].toLowerCase()}`,
-    tokenTable(appearanceTokens(appearance)),
-  ]).join('\n\n');
+  const shared = sharedReadability(APPEARANCES.flatMap(appearanceTokens));
+  return [
+    ...(shared ? [shared] : []),
+    ...APPEARANCES.flatMap((appearance) => [
+      `**${appearance}**: ${APPEARANCE_MEANINGS[appearance].toLowerCase()}`,
+      shared ? tokenRows(appearanceTokens(appearance), false) : tokenTable(appearanceTokens(appearance)),
+    ]),
+  ].join('\n\n');
 }
 
 function typeSpecimen(): string {
@@ -90,7 +95,7 @@ function spacingScale(): string {
   ]));
   const notes = SIZE_STEPS.filter((row) => row.note).map((row) => `${row.what}: ${row.note!.charAt(0).toLowerCase()}${row.note!.slice(1)}`);
   return [
-    `\`${SPACING_BASE.css}\` is ${SPACING_BASE.px}px. Most paddings and gaps are a step of it, named by the multiplier, while the side padding of a control follows the control's height.`,
+    SPACING_USE,
     steps,
     'Steps by size, in px at desktop · tablet (below 1024px) · phone (below 768px):',
     bySize,
@@ -112,9 +117,9 @@ function radiusScale(): string {
     `\`${size}\``, `${RADII.surface[i].px}px`, `${RADII.control[i].px}px`,
   ]));
   const scales = table(['Token', 'Value', 'What it does'], [
-    [`\`${RADII.base.css}\``, `${RADII.base.px}px`, 'The unit a radius multiplies.'],
+    [`\`${RADII.base.css}\``, `${RADII.base.px}px`, RADIUS_BASE_USE],
     [`\`${RADII.scale.css}\``, String(RADII.scale.value), RADII.scale.description],
-    [`\`${RADII.squircleScale.css}\``, String(RADII.squircleScale.value), RADII.squircleScale.description ?? ''],
+    [`\`${RADII.squircleScale.css}\``, String(RADII.squircleScale.value), RADII.squircleScale.description],
   ]);
   return [
     'The corner radius at the `rounded` shape, at each size:',
@@ -131,7 +136,7 @@ function controlHeights(): string {
     `${CONTROL_SCALE.find((c) => c.size === h.size)?.fontSize ?? ''}px`,
   ]);
   return [
-    `${CONTROL_HEIGHTS_DESCRIPTION ?? ''} A \`Button\`, an \`Input\` and a \`Select\` of one size are the same height.`.trim(),
+    CONTROL_HEIGHTS_DESCRIPTION,
     table(['Size', 'Height', 'Text size'], rows),
   ].join('\n\n');
 }
@@ -145,15 +150,15 @@ function shadowScale(): string {
 function motionTokens(): string {
   return [
     table(['Token', 'Duration', 'Used for'], DURATIONS.map((d) => [`\`${d.css}\``, `${d.ms}ms`, d.description ?? ''])),
-    table(['Token', 'Curve', 'Used for'], TIMINGS.map((t) => [`\`${t.css}\``, `\`${curveText(t.points)}\``, t.description ?? ''])),
+    table(['Token', 'Points of its `cubic-bezier()` curve', 'Used for'], TIMINGS.map((t) => [`\`${t.css}\``, t.points.join(', '), t.description ?? ''])),
   ].join('\n\n');
 }
 
 function zLayers(): string {
   return [
-    Z_DESCRIPTION ?? '',
-    table(['Token', 'Value', 'Layer'], Z_LAYERS.map((z) => [`\`${z.css}\``, String(z.value), z.usedBy ?? z.description ?? ''])),
-  ].filter(Boolean).join('\n\n');
+    Z_DESCRIPTION,
+    table(['Token', 'Value', 'Layer'], Z_LAYERS.map((z) => [`\`${z.css}\``, String(z.value), z.usedBy ?? ''])),
+  ].join('\n\n');
 }
 
 function breakpoints(): string {
@@ -165,15 +170,14 @@ function breakpoints(): string {
   ].join('\n\n');
 }
 
-/** A row's value cell: one value, or the light and the dark one */
-const valueCell = (row: TokenRow) => row.values.map((v) => (row.values.length > 1 && v.scheme ? `${v.scheme} ${v.text}` : v.text)).join(' · ');
+/** A row's value cell: one value, or each value after what it is for */
+const valueCell = (row: TokenRow) => row.values.map((v) => [valueLabel(row, v)?.toLowerCase(), v.text].filter(Boolean).join(' ')).join(' · ');
 
 function allTokens(): string {
   return allTokenGroups().flatMap((group) => [
     `**${group.label}**`,
     GROUP_DESCRIPTIONS[group.id],
-    ...groupLeads(group.rows).map((lead) => `\`${lead.from}\`: ${lead.text}`),
-    table(['Token', 'Value', 'Description'], group.rows.map((row) => [`\`${row.name}\``, valueCell(row), row.own ?? row.note ?? ''])),
+    table(['Token', 'Value', 'Description'], group.rows.map((row) => [`\`${row.name}\``, valueCell(row), row.note ?? ''])),
   ]).join('\n\n');
 }
 

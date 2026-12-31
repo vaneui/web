@@ -1,6 +1,7 @@
 // No React: the page's blocks, the `.md` route and search all read it. Lengths in px, a rem at 16px.
 
 import tokenFile from '@vaneui/ui/tokens.json' with { type: 'json' };
+import { COLOR_USES } from './colorTokens';
 
 export type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 export const SIZES: readonly Size[] = ['xs', 'sm', 'md', 'lg', 'xl'];
@@ -90,10 +91,17 @@ export const SPACING_STEPS: ReadonlyArray<{ step: number; px: number; path: stri
   .filter((key) => /^\d+$/.test(key))
   .map((key) => ({ step: Number(key), px: lengthAt(`spacing.${key}`), path: `spacing.${key}` }));
 
-/** What the spacing group says of itself */
-export const SPACING_DESCRIPTION = descriptionAt('spacing');
+/** How the scale is used, for the picture and the table of it (Markdown inline code for names) */
+export const SPACING_USE = `Most paddings and gaps are a step of \`${SPACING_BASE.css}\`, which is ${SPACING_BASE.px}px: step 4 is four times it, ${4 * SPACING_BASE.px}px. The side padding of a control follows the control's height instead.`;
 
 /* ---------- corners ---------- */
+
+/** What each corner variable changes, in plain words (Markdown inline code for names) */
+const RADIUS_USES = {
+  base: 'The base of the corners of a `Card`, `Accordion`, `Alert`, `Modal` and `Popup`. A control such as a `Button` does not follow it.',
+  scale: 'Below 1 corners are sharper (0 is square), above 1 a `Card`, `Modal` and `Popup` are rounder. A `pill` keeps its shape.',
+  squircleScale: 'The radius of the default `squircle` shape as a multiple of the `rounded` one, in browsers that draw squircles',
+};
 
 const radiusSteps = (group: 'surface' | 'control') => SIZES.map((size) => ({ size, px: lengthAt(`radius.${group}.${size}`), path: `radius.${group}.${size}` }));
 
@@ -102,17 +110,16 @@ export const RADII = {
   surface: radiusSteps('surface'),
   /** A control (Button, IconButton, the fields) at the rounded shape */
   control: radiusSteps('control'),
-  surfaceDescription: descriptionAt('radius.surface'),
-  controlDescription: descriptionAt('radius.control'),
   base: { px: lengthAt('radius.base'), css: requireCss('radius.base') },
-  /** `--br-scale`: multiplies every corner; its description says where a control stops changing */
-  scale: { value: numberAt('radius.scale'), css: requireCss('radius.scale'), description: descriptionAt('radius.scale') ?? '' },
+  /** `--br-scale`: multiplies every corner */
+  scale: { value: numberAt('radius.scale'), css: requireCss('radius.scale'), description: RADIUS_USES.scale },
   /** `--squircle-scale`: a squircle's radius as a multiple of the rounded one */
-  squircleScale: { value: numberAt('radius.squircleScale'), css: requireCss('radius.squircleScale'), description: descriptionAt('radius.squircleScale') },
+  squircleScale: { value: numberAt('radius.squircleScale'), css: requireCss('radius.squircleScale'), description: RADIUS_USES.squircleScale },
 };
+export const RADIUS_BASE_USE = RADIUS_USES.base;
 
 /** Where the default squircle and `rounded` look the same (Markdown inline code for names) */
-export const SQUIRCLE_SUPPORT = 'The default shape, `squircle`, draws `corner-shape: squircle` at 2.4 times the radius. Browsers without `corner-shape` (Firefox, and Safari before 27.3) draw a squircle exactly like `rounded`.';
+export const SQUIRCLE_SUPPORT = 'The default shape, `squircle`, is a softer curve that begins further from the corner. Firefox and older versions of Safari draw it like `rounded`.';
 
 /** The corner scales the radius block draws a Card and a Button at */
 export const CORNER_SCALES: readonly number[] = [0, 0.5, 1, 2];
@@ -124,7 +131,8 @@ export const CONTROL_HEIGHTS: ReadonlyArray<{ size: Size; px: number; path: stri
   px: lengthAt(`controlHeight.${size}`),
   path: `controlHeight.${size}`,
 }));
-export const CONTROL_HEIGHTS_DESCRIPTION = descriptionAt('controlHeight');
+/** Which components stand level in a row (Markdown inline code for names) */
+export const CONTROL_HEIGHTS_DESCRIPTION = 'Controls of one size are the same height: a `Button`, an `IconButton`, a field, a `NavLink`, a `MenuItem` and an `Avatar`.';
 /** Button, IconButton, Input, Textarea and Select default to sm */
 export const DEFAULT_CONTROL_SIZE: Size = 'sm';
 
@@ -165,21 +173,18 @@ export function shadowText(layers: readonly ShadowLayer[]): string {
 
 /** What casts each shadow, in plain words (Markdown inline code for names) */
 const SHADOW_USES: Record<string, string> = {
-  raised: 'A `<Card shadow>` at `md`; for your own raised elements',
-  overlay: 'A `Popup`, the Menu dropdown, a `Tooltip` and the open `Select` list; for your own floating elements',
-  dialog: 'A `Modal`; for your own dialogs',
-  'ui-xs': 'A control at `xs` with `shadow` (`Button`, `Badge`, `Input`)',
-  'ui-sm': 'A control at `sm` with `shadow`',
-  'ui-md': 'A control at `md` with `shadow`',
-  'ui-lg': 'A control at `lg` with `shadow`',
-  'ui-xl': 'A control at `xl` with `shadow`',
-  'layout-xs': 'A surface at `xs` with `shadow` (`Card`, `Modal`, `Popup`)',
-  'layout-sm': 'A surface at `sm` with `shadow`',
-  'layout-md': 'A surface at `md` with `shadow`',
-  'layout-lg': 'A surface at `lg` with `shadow`',
-  'layout-xl': 'A surface at `xl` with `shadow`',
-  popup: 'A `Popup`, the Menu dropdown, a `Tooltip` and the open `Select` list; `--shadow-overlay` names it',
-  modal: 'A `Modal`; `--shadow-dialog` names it',
+  color: 'The color of every shadow, set as its red, green and blue numbers (0 0 0 is black)',
+  alpha: 'How strong the first layer of a shadow is',
+  'alpha-soft': 'How strong the second, smaller layer of a shadow is',
+  raised: 'The shadow of a `<Card shadow>` at `md`, for your own raised elements',
+  overlay: 'The shadow of a `Popup`, the Menu dropdown, a `Tooltip` and the open `Select` list, for your own floating elements',
+  dialog: 'The shadow of a `Modal`, for your own dialogs',
+  ...Object.fromEntries(SIZES.flatMap((size) => [
+    [`ui-${size}`, `A \`Button\`, \`Badge\` or \`Input\` at \`${size}\` with \`shadow\`, and the selected part of a \`SegmentedControl\``],
+    [`layout-${size}`, `A \`Card\`, \`Accordion\`, \`Alert\` or \`Section\` at \`${size}\` with \`shadow\``],
+  ])),
+  popup: 'A `Popup`, the Menu dropdown, a `Tooltip` and the open `Select` list; for your own elements use `--shadow-overlay`',
+  modal: 'A `Modal`; for your own dialogs use `--shadow-dialog`',
 };
 
 /** The elevation tokens first, then the `ui-*` and `layout-*` steps, light and dark */
@@ -197,13 +202,13 @@ export const SHADOWS: ReadonlyArray<{ name: string; css: string; light: ShadowLa
 
 const DURATION_USES: Record<string, string> = {
   'duration-fast': 'A hover, a toggle or a tooltip, for your own animation',
-  duration: 'Every transition of the components: overlays opening and closing, the Accordion, the `SegmentedControl` slide',
+  duration: 'Most transitions of the components, such as the Accordion and the `SegmentedControl` slide. A Menu keeps its own 150ms. For a `Modal`, `Popup` or `Overlay`, set the `transitionDuration` prop to the same time.',
   'duration-slow': 'A panel or a sheet that crosses the screen, for your own animation',
 };
 const TIMING_USES: Record<string, string> = {
-  timing: 'The ease-out curve every transition of the components runs on',
+  timing: 'Every transition of the components: it starts fast and slows down',
   'timing-enter': 'Something coming in, for your own animation: the same curve as `--transition-timing`',
-  'timing-exit': 'Something leaving, for your own animation: an ease-in',
+  'timing-exit': 'Something leaving, for your own animation: it starts slowly and speeds up',
 };
 
 export const DURATIONS: ReadonlyArray<{ name: string; css: string; ms: number; description: string | null }> = ['duration-fast', 'duration', 'duration-slow'].map((name) => {
@@ -224,19 +229,18 @@ export const curveText = (points: readonly number[]) => `cubic-bezier(${points.j
 /* ---------- z-index and breakpoints ---------- */
 
 const Z_USES: Record<string, string> = {
-  overlay: 'An `Overlay` scrim',
+  overlay: 'An `Overlay`, the backdrop over the page',
   modal: 'A `Modal`',
   popup: 'A `Popup`, the Menu dropdown and a `Tooltip`',
 };
 
-export const Z_LAYERS: ReadonlyArray<{ name: string; css: string; value: number; description: string | null; usedBy: string | null }> = keysOf(FILE.zIndex).map((name) => ({
+export const Z_LAYERS: ReadonlyArray<{ name: string; css: string; value: number; usedBy: string | null }> = keysOf(FILE.zIndex).map((name) => ({
   name,
   css: requireCss(`zIndex.${name}`),
   value: numberAt(`zIndex.${name}`),
-  description: descriptionAt(`zIndex.${name}`),
   usedBy: Z_USES[name] ?? null,
 }));
-export const Z_DESCRIPTION = descriptionAt('zIndex');
+export const Z_DESCRIPTION = 'A layer with a higher number covers one with a lower number. Of two open overlays, the one opened last is on top.';
 
 /** The props that act below each breakpoint */
 export const BREAKPOINT_PROPS: Record<string, string[]> = {
@@ -245,16 +249,15 @@ export const BREAKPOINT_PROPS: Record<string, string[]> = {
   desktop: ['laptopStack', 'laptopHide', 'laptopShow', 'laptopWFull'],
 };
 
-export const BREAKPOINTS: ReadonlyArray<{ name: string; css: string; px: number; description: string | null; props: string[] }> = ['mobile', 'tablet', 'desktop'].map((name) => ({
+export const BREAKPOINTS: ReadonlyArray<{ name: string; css: string; px: number; props: string[] }> = ['mobile', 'tablet', 'desktop'].map((name) => ({
   name,
   css: `--breakpoint-${name}`,
   px: lengthAt(`breakpoint.${name}`),
-  description: descriptionAt(`breakpoint.${name}`),
   props: BREAKPOINT_PROPS[name],
 }));
 
 /** The ruler of the breakpoints block runs from a small phone to a wide desktop */
-export const RULER = { from: 320, to: 1440 };
+export const RULER = { from: 320, to: 1600 };
 
 /* ---------- the size steps of the components ---------- */
 
@@ -280,7 +283,7 @@ export const SIZE_STEPS: ReadonlyArray<{
   {
     what: 'Padding of a Card or Modal', components: ['Card', 'Modal'], draw: 'Card', measure: 'padding-block',
     values: steps({ xs: [12, 12, 8], sm: [16, 16, 12], md: [24, 20, 16], lg: [32, 24, 20], xl: [40, 32, 24] }),
-    note: 'The parts of a Card or Modal pad on the same curve, and an Accordion row takes its inline padding.',
+    note: 'The parts of a Card or Modal have the same padding, and a row of an Accordion has the same side padding.',
   },
   {
     what: 'Padding of a Popup or Alert', components: ['Popup', 'Alert'], draw: 'Alert', measure: 'padding-block',
@@ -293,7 +296,7 @@ export const SIZE_STEPS: ReadonlyArray<{
   {
     what: 'Padding of a Section', components: ['Section'], draw: 'Section', measure: 'padding-block',
     values: steps({ xs: [24, 12, 8], sm: [36, 18, 12], md: [48, 24, 16], lg: [72, 36, 24], xl: [96, 48, 32] }),
-    note: 'The top and bottom padding. At lg and xl the side padding stops at 32px below 1024px and 16px below 768px.',
+    note: 'At lg and xl the side padding is at most 32px on a tablet and 16px on a phone.',
   },
   {
     what: 'Gap in a Section', components: ['Section'], draw: 'Section', measure: 'gap',
@@ -324,21 +327,21 @@ export type TokenGroupId = 'color' | 'typography' | 'spacing' | 'radius' | 'heig
 
 /** What each group's tokens are for, in a reader's words: shown under its name, and searched ("padding" finds spacing) */
 export const GROUP_DESCRIPTIONS: Record<TokenGroupId, string> = {
-  color: 'The text, background, border and focus colors of each appearance in light and dark, the role colors for your own elements and the neutral ramp the grays are steps of.',
-  typography: 'The font families and weights, and the font size, line height and letter spacing of Text and the titles at each size and screen width.',
-  spacing: 'The steps of the spacing base: most paddings and gaps of the components are one of them.',
-  radius: 'The corner radius of a surface (a Card, a Modal, a Popup) and of a control (a Button, a field) at each size, and the scales that multiply it.',
-  height: 'The height of a Button, an IconButton, a field and an Avatar at each size.',
+  color: 'The text, background, border and focus colors of each appearance in light and dark, the role and chart colors for your own elements, and the ramp of neutral grays. To change a gray of the components, change the token that uses it, not the ramp. The values for a system set to higher contrast have their own label.',
+  typography: 'The font families and weights, and the font size, line height and letter spacing of Text and the titles at each size and screen width. In a Card, a Modal or a Popup, a Text without a size is 14px.',
+  spacing: 'The steps that most paddings and gaps of the components are taken from. A step is named by how many times the base it is.',
+  radius: 'The corner radius of a surface (a Card, a Modal, a Popup) and of a control (a Button, a field) at each size in the rounded shape, and the scales that make corners rounder or sharper.',
+  height: 'The height of a Button, an IconButton, a field, a NavLink, a MenuItem and an Avatar at each size.',
   shadow: 'The shadows of the components at each size, and the three levels of elevation: a raised Card, a Popup or Menu dropdown, and a Modal.',
   motion: 'How long the components take to change, and the curves they change along.',
   'z-index': 'The stacking order of overlays, modals and popups.',
   breakpoint: 'The screen widths the responsive props act below.',
-  other: 'The opacity of a disabled control, the border width, the focus ring, the scrim of an overlay and the widths of a Modal.',
+  other: 'The widths of a Container and a Modal, the padding of a Card, the focus ring, the border width, the backdrop of an overlay and the opacity of a disabled control.',
 };
 
 /** The group of a token by its path: colors and shadows of both schemes, then the file's own groups */
 export function groupOf(path: string): TokenGroupId {
-  const [top, second] = path.split('.');
+  const [top, second] = path.replace(/^moreContrast\./, '').split('.');
   if (top === 'palette' || ((top === 'light' || top === 'dark') && second === 'color')) return 'color';
   if ((top === 'light' || top === 'dark') && second === 'shadow') return 'shadow';
   const byTop: Record<string, TokenGroupId> = { typography: 'typography', spacing: 'spacing', radius: 'radius', controlHeight: 'height', transition: 'motion', zIndex: 'z-index', breakpoint: 'breakpoint' };
@@ -351,8 +354,10 @@ export type SampleKind = 'color' | 'shadow' | 'length' | 'duration' | 'curve' | 
 /** One value of a row: a token at one path, as text and as what its sample draws */
 export interface RowValue {
   path: string;
-  /** The scheme of a scheme color or shadow */
+  /** The scheme of a scheme color or shadow, and of the overlay's backdrop */
   scheme: Scheme | null;
+  /** What a color becomes when the system asks for more contrast */
+  moreContrast: boolean;
   text: string;
   /** A color: its hex and alpha */
   color?: { hex: string; alpha: number };
@@ -371,17 +376,11 @@ export interface TokenRow {
   group: TokenGroupId;
   /** The CSS name the stylesheet declares, else the token's tokens.json path */
   name: string;
-  /** The tokens.json paths it shows: a light and a dark one for a scheme color or shadow */
+  /** The tokens.json paths it shows: a light and a dark one for a scheme color or shadow, then those of more contrast */
   paths: string[];
   values: RowValue[];
-  /** What tokens.json says of it: its own description, else the nearest group's */
-  description: string | null;
-  /** Its own descriptions only, which the row prints */
-  own: string | null;
-  /** What uses the token, where neither its own description nor its group's says so. */
+  /** What the token is for, in the site's words; null for one the site does not know yet */
   note: string | null;
-  /** The nearest group's description where it has none of its own, and that group's path ('' for the file) */
-  inherited: { from: string; text: string } | null;
   /** What the copy button copies: `var(--name)`, or the path */
   copy: string;
   kind: SampleKind;
@@ -389,22 +388,21 @@ export interface TokenRow {
   css: string | null;
 }
 
-interface Leaf { path: string; node: Json; type: string | null; own: string | null; inherited: { from: string; text: string } | null }
+interface Leaf { path: string; node: Json; type: string | null }
 
-/** Every token of a file, in the file's order, with its `$type` and descriptions */
+/** Every token of a file, in the file's order, with its `$type` */
 function leavesOf(file: Json): Leaf[] {
   const out: Leaf[] = [];
-  const visit = (node: Json, path: string[], type: string | null, inherited: { from: string; text: string } | null) => {
+  const visit = (node: Json, path: string[], type: string | null) => {
     if (!node || typeof node !== 'object' || Array.isArray(node)) return;
     const ownType = typeof node.$type === 'string' ? node.$type : type;
     if ('$value' in node) {
-      out.push({ path: path.join('.'), node, type: ownType, own: typeof node.$description === 'string' ? node.$description : null, inherited });
+      out.push({ path: path.join('.'), node, type: ownType });
       return;
     }
-    const here = typeof node.$description === 'string' ? { from: path.join('.'), text: node.$description } : inherited;
-    for (const key of keysOf(node)) visit(node[key], [...path, key], ownType, here);
+    for (const key of keysOf(node)) visit(node[key], [...path, key], ownType);
   };
-  visit(file, [], null, null);
+  visit(file, [], null);
   return out;
 }
 
@@ -414,7 +412,7 @@ export function cssNameOf(path: string, node: Json | undefined = nodeAt(path)): 
   if (typeof named === 'string') return named;
   const step = /^palette\.([\w-]+)\.([\w-]+)$/.exec(path);
   if (step) return `--color-${step[1]}-${step[2]}`;
-  const m = /^(?:(?:light|dark)\.(color|shadow)|(transition|breakpoint))\.([\w-]+)$/.exec(path);
+  const m = /^(?:(?:moreContrast\.)?(?:light|dark)\.(color|shadow)|(transition|breakpoint))\.([\w-]+)$/.exec(path);
   return m ? `--${m[1] ?? m[2]}-${m[3]}` : null;
 }
 
@@ -424,8 +422,8 @@ const round = (n: number, places = 2) => Math.round(n * 10 ** places) / 10 ** pl
 
 /** A token's value at a path, as text and as what a sample draws */
 function rowValue(leaf: Leaf, file: Json): { value: RowValue; kind: SampleKind } {
-  const scheme = /^(light|dark)\./.exec(leaf.path)?.[1] as Scheme | undefined ?? null;
-  const base = { path: leaf.path, scheme };
+  const schemed = /^(moreContrast\.)?(light|dark)\.|^overlay\.background\.(light|dark)$/.exec(leaf.path);
+  const base = { path: leaf.path, scheme: (schemed?.[2] ?? schemed?.[3] ?? null) as Scheme | null, moreContrast: Boolean(schemed?.[1]) };
   const raw = resolve(leaf.node.$value, file);
   if (raw && typeof raw === 'object' && !Array.isArray(raw) && typeof (raw as RawColor).hex === 'string') {
     const color = { hex: (raw as RawColor).hex.toLowerCase(), alpha: (raw as RawColor).alpha ?? 1 };
@@ -461,33 +459,99 @@ function rowValue(leaf: Leaf, file: Json): { value: RowValue; kind: SampleKind }
     if (px === null) return { value: { ...base, text: `${d.value}${d.unit}` }, kind: 'none' };
     return { value: { ...base, text: d.unit === 'px' ? `${px}px` : `${px}px (${d.value}${d.unit})`, amount: px }, kind: 'length' };
   }
+  // tokens.json gives a letter spacing as a number; the stylesheet declares it in em
+  if (typeof raw === 'number' && leaf.path.startsWith('typography.letterSpacing.')) return { value: { ...base, text: `${raw}em` }, kind: 'none' };
   if (typeof raw === 'number' || typeof raw === 'string' || typeof raw === 'boolean') {
     return { value: { ...base, text: String(raw) }, kind: 'none' };
   }
   return { value: { ...base, text: JSON.stringify(raw) ?? '' }, kind: 'none' };
 }
 
-const unique = (texts: Array<string | null>) => {
-  const list = [...new Set(texts.filter((t): t is string => Boolean(t)))];
-  return list.length ? list.join(' ') : null;
+/** What each step of the neutral ramp paints */
+const NEUTRAL_USES: Record<string, string> = {
+  50: 'Primary text in dark mode, and the secondary background in light mode',
+  100: 'Tertiary background in light mode',
+  150: 'The secondary and tertiary hover background in light mode, for your own elements',
+  200: 'Borders in light mode, and the filled primary background in dark mode',
+  300: 'The divider of a `SegmentedControl` in light mode, and in dark mode the knob of a `Switch` that is off',
+  325: 'Secondary text in dark mode',
+  400: 'Tertiary text in dark mode',
+  475: 'The line of an outline field in dark mode',
+  500: 'The line of an outline field in light mode, and the edge of an unchecked `Checkbox` in light and dark mode',
+  550: 'Tertiary text in light mode, and the filled secondary background in dark mode',
+  600: 'Secondary text and the filled secondary background in light mode',
+  700: 'The secondary pressed background in dark mode, for your own elements',
+  750: 'The divider of a `SegmentedControl` in dark mode, and the primary and tertiary pressed background there for your own elements',
+  775: 'The secondary and tertiary hover background in dark mode, for your own elements',
+  800: 'Borders and the tertiary background in dark mode',
+  900: 'The filled primary background in light mode, and a `Card` in dark mode',
+  950: 'Primary text in light mode, and the page in dark mode',
 };
 
-/** What uses a token the file describes only by its group, from the data the blocks draw */
-function noteOf(name: string): string | null {
-  const shadow = /^--shadow-(.+)$/.exec(name);
-  if (shadow) return SHADOW_USES[shadow[1]] ?? null;
-  const transition = /^--transition-(.+)$/.exec(name);
-  if (transition) return DURATION_USES[transition[1]] ?? TIMING_USES[transition[1]] ?? null;
-  const breakpoint = BREAKPOINTS.find((b) => b.css === name);
-  if (breakpoint) return `Below ${breakpoint.px}px: ${breakpoint.props.map((p) => `\`${p}\``).join(', ')}`;
-  const z = Z_LAYERS.find((layer) => layer.css === name);
-  return z?.usedBy ?? null;
+/** The tokens that no block of the Design Tokens page describes, by their tokens.json path */
+const TOKEN_USES: Record<string, string> = {
+  'typography.fontFamily.sans': 'Text, buttons and fields, and the titles too until you set `--font-heading`',
+  'typography.fontFamily.serif': 'Text with `fontSerif`',
+  'typography.fontFamily.heading': 'A `Title`, `SectionTitle` and `PageTitle`',
+  'typography.fontFamily.mono': '`Code`, and text with `fontMono`',
+  'typography.lineHeight.base': 'The line height of a `Link` that has a size, such as `<Link sm>`',
+  'typography.letterSpacing.base': 'The letter spacing of body text, links and a `Title`',
+  'typography.letterSpacing.display': 'The letter spacing of a `SectionTitle`',
+  'spacing.base': 'The base that every spacing step multiplies',
+  ...Object.fromEntries(Object.entries(RADIUS_USES).map(([name, use]) => [`radius.${name}`, use])),
+  'opacity.disabled': 'How faint a disabled control looks',
+  'borderWidth.default': 'The border of a `Card`, a field and an outline control',
+  'focusRing.width': 'How thick the ring around a focused `Button`, `Checkbox` or `Link` is',
+  'focusRing.offset': 'The space between a focused `Button`, `Checkbox` or `Link` and its ring',
+  'overlay.background.light': 'The backdrop behind a `Modal` or an `Overlay`',
+  'overlay.background.dark': 'The backdrop behind a `Modal` or an `Overlay`',
+  'overlay.blur': 'How much an `Overlay` with `backdropBlur` blurs the page behind it',
+  'overlay.modalWidth.default': 'The width of a `Modal` at `md`, for your own dialogs. A `Modal` reads the width of its own size.',
+};
+
+const SCREENS: Record<string, string> = { base: 'screens from 1024px up', tablet: 'screens from 768 to 1023px', mobile: 'screens below 768px' };
+
+/** The tokens of one family, whose name says the size, the mode or the screen */
+const FAMILY_USES: ReadonlyArray<[RegExp, (...parts: string[]) => string | null | undefined]> = [
+  [/^palette\.neutral\.(\d+)$/, (step) => NEUTRAL_USES[step]],
+  [/^(?:moreContrast\.)?(?:light|dark)\.color\.(.+)$/, (name) => COLOR_USES.get(`--color-${name}`)],
+  [/^(?:light|dark)\.shadow\.(.+)$/, (name) => SHADOW_USES[name]],
+  [/^typography\.fontWeight\.(\w)(\w+)$/, (first, rest) => `Text with \`font${first.toUpperCase()}${rest}\``],
+  [/^typography\.fontSizeUnit\.(\w+)$/, (size) => `The font size of \`Text\`, a \`Link\`, a \`List\` and a \`Table\` at \`${size}\`${size === DEFAULT_CONTROL_SIZE ? ', and by default of a `Label`, a `NavLink` and a `MenuItem`' : ''}, as a multiple of 2px`],
+  [/^typography\.[\w-]+\.\w+\.(base|tablet|mobile)$/, (screen) => `On ${SCREENS[screen]}`],
+  [/^radius\.surface\.(\w+)$/, (size) => `The \`rounded\` corner of a \`Card\`, \`Modal\`, \`Popup\` and \`Accordion\` at \`${size}\``],
+  [/^(radius\.control|controlHeight)\.(\w+)$/, (group, size) => `The ${group === 'controlHeight' ? 'height' : '`rounded` corner'} of a \`Button\`, \`IconButton\` and field at \`${size}\`${size === DEFAULT_CONTROL_SIZE ? ', the default size' : ''}`],
+  [/^transition\.(.+)$/, (name) => DURATION_USES[name] ?? TIMING_USES[name]],
+  [/^zIndex\.(.+)$/, (name) => Z_USES[name]],
+  [/^breakpoint\.(.+)$/, (name) => {
+    const breakpoint = BREAKPOINTS.find((b) => b.name === name);
+    return breakpoint && `Below ${breakpoint.px}px: ${breakpoint.props.map((p) => `\`${p}\``).join(', ')}`;
+  }],
+  [/^containerWidth\.(\w+)$/, (size) => `The widest a \`Container\` gets at \`${size}\``],
+  [/^surfacePadding\.(\w+)\.(base|tablet|mobile)$/, (size, screen) => `The padding of a \`Card\` and a \`Modal\` at \`${size}\`, on ${SCREENS[screen]}`],
+  [/^overlay\.modalWidth\.(\w+)$/, (size) => `A \`Modal\` at \`${size}\``],
+];
+
+/** In the site's words: tokens.json explains to a library author how a value was chosen, so its text is not shown. */
+function noteOf(path: string): string | null {
+  if (path in TOKEN_USES) return TOKEN_USES[path];
+  for (const [pattern, note] of FAMILY_USES) {
+    const match = pattern.exec(path);
+    if (match) return note(...match.slice(1)) ?? null;
+  }
+  return null;
 }
 
 /** A note as the page shows it: its inline code marks dropped */
 export const plainText = (text: string) => text.replace(/`([^`]+)`/g, '$1');
 
-/** In the file's order. A scheme color or shadow is one row for its light and its dark token. */
+/** What a value of a row with several is for: `Light`, or `Dark, more contrast`; null for the only value of a row */
+export function valueLabel(row: TokenRow, { scheme, moreContrast }: RowValue): string | null {
+  if (!scheme || (row.values.length === 1 && !moreContrast)) return null;
+  return `${scheme === 'light' ? 'Light' : 'Dark'}${moreContrast ? ', more contrast' : ''}`;
+}
+
+/** In the file's order. The tokens of one CSS name are one row: light, dark and what more contrast makes of them. */
 export function allTokenRows(file: unknown = FILE): TokenRow[] {
   const json = file as Json;
   const rows = new Map<string, { leaves: Leaf[]; values: RowValue[]; kind: SampleKind }>();
@@ -500,41 +564,20 @@ export function allTokenRows(file: unknown = FILE): TokenRow[] {
     row.values.push(value);
     rows.set(name, row);
   }
-  return [...rows].map(([name, { leaves, values, kind }]) => {
-    const own = unique(leaves.map((leaf) => leaf.own));
-    const inheritedLeaves = leaves.filter((leaf) => !leaf.own && leaf.inherited);
-    return {
-      group: groupOf(leaves[0].path),
-      name,
-      paths: leaves.map((leaf) => leaf.path),
-      values,
-      description: unique(leaves.map((leaf) => leaf.own ?? leaf.inherited?.text ?? null)),
-      own,
-      note: own ? null : noteOf(name),
-      inherited: inheritedLeaves.length
-        ? { from: unique(inheritedLeaves.map((leaf) => leaf.inherited!.from)) ?? '', text: unique(inheritedLeaves.map((leaf) => leaf.inherited!.text))! }
-        : null,
-      copy: name.startsWith('--') ? `var(${name})` : name,
-      kind,
-      css: name.startsWith('--') ? name : null,
-    };
-  });
+  return [...rows].map(([name, { leaves, values, kind }]) => ({
+    group: groupOf(leaves[0].path),
+    name,
+    paths: leaves.map((leaf) => leaf.path),
+    values,
+    note: noteOf(leaves[0].path),
+    copy: name.startsWith('--') ? `var(${name})` : name,
+    kind,
+    css: name.startsWith('--') ? name : null,
+  }));
 }
 
 /** The rows of each group, in the order of ALL_TOKEN_GROUPS; a group the file has no token of is left out */
 export function allTokenGroups(file: unknown = FILE): Array<{ id: TokenGroupId; label: string; rows: TokenRow[] }> {
   const rows = allTokenRows(file);
   return ALL_TOKEN_GROUPS.map((group) => ({ ...group, rows: rows.filter((row) => row.group === group.id) })).filter((group) => group.rows.length);
-}
-
-/** The descriptions of the groups the rows sit in, once each, without the file's own and a scheme's. */
-export function groupLeads(rows: readonly TokenRow[]): Array<{ from: string; text: string }> {
-  const leads = new Map<string, string>();
-  for (const row of rows) {
-    if (!row.inherited || row.own) continue;
-    const { from, text } = row.inherited;
-    if (!from || /^(light|dark)( (light|dark))?$/.test(from)) continue;
-    leads.set(from, text);
-  }
-  return [...leads].map(([from, text]) => ({ from, text }));
 }

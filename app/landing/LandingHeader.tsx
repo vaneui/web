@@ -83,7 +83,7 @@ export function LandingHeader() {
           </Row>
           <Button pill ghost as="a" href={PRODUCT.githubUrl} target="_blank" rel="noopener noreferrer"
                   aria-label="VaneUI on GitHub (opens in a new tab)">
-            <GitHubMark className="size-3.5"/>
+            <GitHubMark/>
             <Text as="span" inheritSize mobileHide>GitHub</Text>
           </Button>
         </Row>

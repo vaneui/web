@@ -1,11 +1,13 @@
 'use client';
 
 // Shared by the free tools.
-import React, { useEffect, useId, useRef, useState } from 'react';
-import { Check, LinkIcon } from 'lucide-react';
+import React, { useId, useState } from 'react';
+import { LinkIcon } from 'lucide-react';
 import { Button, Col, Field, Input, Label, Row, Text } from '@vaneui/ui';
 import { CodeBlock } from '../../components/CodeBlock';
+import { CopyIcon } from '../../components/CopyIcon';
 import { CopyButton } from '../../landing/frame';
+import { useCopy } from '../../utils/useCopy';
 import { oklchToRgb, parseColor, toHex, type Oklch } from '../../../lib/color/color';
 
 /** The text stays as typed while the person types. `onChange` also gets the alpha; pass `alpha` back to show it. */
@@ -88,7 +90,7 @@ export function CopyValue({ label, value, dense, mark }: { label: string; value:
       <Row flex1 itemsBaseline minW0 sm={dense}>
         <Text sm secondary noShrink className={dense ? 'w-10' : 'w-16'}>
           {label}
-          {mark && <><span aria-hidden="true"> ●</span><span className="sr-only">, {mark}</span></>}
+          {mark && <><span aria-hidden="true"> ●</span><Text as="span" srOnly>, {mark}</Text></>}
         </Text>
         <Text sm={!dense} xs={dense} fontMono flex1 className="min-w-0">{value}</Text>
       </Row>
@@ -118,24 +120,17 @@ export function CodeTabs({ tabs, label }: {
 
 /** A button that copies a link to what is on screen, built from the tool's own state */
 export function CopyLinkButton({ query, label = 'Copy link' }: { query: URLSearchParams; label?: string }) {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
-  const copy = () => {
-    const url = `${window.location.origin}${window.location.pathname}?${query}`;
-    navigator.clipboard?.writeText(url).then(() => {
-      setCopied(true);
-      clearTimeout(timer.current);
-      timer.current = setTimeout(() => setCopied(false), 1600);
-    }).catch(() => {});
-  };
+  const { state, copy } = useCopy();
+  const copied = state === 'copied';
+  const said = copied ? 'Link copied' : state === 'failed' ? 'Copy failed' : '';
   return (
     <>
-      <Button type="button" secondary={!copied} success={copied} onClick={copy}>
-        {copied ? <Check aria-hidden="true"/> : <LinkIcon aria-hidden="true"/>}
-        {copied ? 'Link copied' : label}
+      <Button type="button" secondary={!copied} success={copied}
+              onClick={() => copy(`${window.location.origin}${window.location.pathname}?${query}`)}>
+        <CopyIcon state={state} idle={LinkIcon}/>
+        {said || label}
       </Button>
-      <span role="status" className="sr-only">{copied ? 'Link copied' : ''}</span>
+      <Text as="span" srOnly role="status">{said}</Text>
     </>
   );
 }

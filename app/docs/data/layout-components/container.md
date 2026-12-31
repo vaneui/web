@@ -1,7 +1,6 @@
 ---
 componentKey: container
 importPath: 'import { Container } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/container/Container.tsx
 since: 1.0.0
 ---
 
@@ -9,7 +8,7 @@ Container sets the width of a page's content column: it renders a `<div>` that f
 
 ## Basic usage
 
-A centered, full-width wrapper that caps content at a readable max-width. `md`, `wFull`, `flex`, `column`, `itemsCenter`, `gap`, `noPadding`, `outline`, and `sharp` are defaults. It centers its children, and `textCenter` on a title or a text also centers the lines when it wraps.
+A Container places its children in a centered column with a gap between them. `textCenter` on a title or a text also centers its lines when it wraps.
 
 ```tsx demo
 <Container>
@@ -21,40 +20,28 @@ A centered, full-width wrapper that caps content at a readable max-width. `md`, 
 
 ## Container, Section or Card: choosing the wrapper
 
-Container is the inner layer of a page band: it caps the width of the content and centers it, and paints nothing by default. Reach for another component when the job is different:
+A Container goes inside a page band and has no background by default. Use another component when the job is different:
 
 - A band with a full-width background, padding or a border: wrap the Container in a [Section](/docs/layout-components/section), which owns those.
 - One piece of content in its own bordered panel: [Card](/docs/layout-components/card).
 - A padded group with no width cap: [Stack](/docs/layout-components/stack).
-- A paragraph at a reading width: the 64rem of an `md` Container suits a layout, not running text, so keep text to 45 to 75 characters a line ([line length](/docs/foundations/typography#line-length-for-reading-text)).
+- Long text to read: a default Container is too wide for it. Keep lines to 45 to 75 characters ([line length](/docs/foundations/typography#line-length-for-reading-text)).
 
 ## Sizes
 
-Sizes (`xs`, `sm`, `md` default, `lg`, `xl`) control the max-width: `max-w-3xl` through `max-w-7xl`. Resize the viewport to see narrower containers stop growing before wider ones do.
+The size sets how wide the content can get. Use the same size on the whole page, so the edges line up.
 
-```tsx demo
-<Col>
-  <Container xs border>
-    <Text fontSemibold>xs: max-w-3xl</Text>
-  </Container>
-  <Container sm border>
-    <Text fontSemibold>sm: max-w-4xl</Text>
-  </Container>
-  <Container border>
-    <Text fontSemibold>md (default): max-w-5xl</Text>
-  </Container>
-  <Container lg border>
-    <Text fontSemibold>lg: max-w-6xl</Text>
-  </Container>
-  <Container xl border>
-    <Text fontSemibold>xl: max-w-7xl</Text>
-  </Container>
-</Col>
-```
+| Size | Widest the content gets |
+|------|-------------------------|
+| `xs` | 768px |
+| `sm` | 896px |
+| `md` (default) | 1024px |
+| `lg` | 1152px |
+| `xl` | 1280px |
 
 ## Padding
 
-Container defaults to `noPadding`: the parent Section usually owns vertical rhythm. Pass `padding` to opt in to size-driven internal padding.
+A Container has no padding by default, because the Section around it usually pads. Pass `padding` to add it; the amount follows the size. Inside a padded Section it doubles the space at the edges.
 
 ```tsx demo
 <Col>
@@ -71,13 +58,13 @@ Container defaults to `noPadding`: the parent Section usually owns vertical rhyt
 
 ## Appearances
 
-Containers support color appearances: `primary`, `secondary`, `success`, `danger`, etc.
+Container takes the appearance props, such as `primary`, `secondary`, `success` and `danger`.
 
 ```tsx demo
 <Col>
   <Container primary border>
     <Text fontSemibold>Primary container</Text>
-    <Text>Highlighted content area</Text>
+    <Text>Same color as the page, for a sticky header</Text>
   </Container>
   <Container success border>
     <Text fontSemibold>Success container</Text>
@@ -88,13 +75,13 @@ Containers support color appearances: `primary`, `secondary`, `success`, `danger
 
 ## Variants
 
-Use `filled` for solid backgrounds. `outline` is the default. `shadow` adds a drop shadow, which belongs on a Container that sticks or floats above the page, not on one in the page flow (see [Elevation](/docs/foundations/elevation)).
+`outline` is the default. Add an appearance and `filled` for a solid background, such as `info filled`. `shadow` adds a drop shadow, which belongs on a Container that sticks or floats above the page, not on one in the page flow (see [Elevation](/docs/foundations/elevation)).
 
 ```tsx demo
 <Col>
   <Container filled primary padding>
-    <Title filled primary>Filled container</Title>
-    <Text filled primary>Solid background with primary color</Text>
+    <Title>Filled container</Title>
+    <Text>Solid background with primary color</Text>
   </Container>
   <Container secondary border padding>
     <Title secondary>Outline container (default)</Title>
@@ -109,7 +96,7 @@ Use `filled` for solid backgrounds. `outline` is the default. `shadow` adds a dr
 
 ## Shapes
 
-Containers support different border radius styles. `sharp` is the default (no radius).
+A Container has square corners (`sharp`) by default. `rounded` and `pill` round them.
 
 ```tsx demo
 <Col>
@@ -144,40 +131,36 @@ Container is a flex column by default. Use `row` to flow horizontally on desktop
 
 ## Page layout pattern
 
-The canonical page layout: a Section owns vertical padding and full-width background, the Container nested inside caps reading width and centers the content.
+Most page bands are a Container in a Section. The Section draws the full-width background and adds padding, and the Container limits the content width.
 
 ```tsx demo
 <Section secondary>
   <Container>
     <PageTitle>Getting started</PageTitle>
-    <Text>The Section handles the full-bleed background and outer padding. The Container constrains the inner content to a comfortable reading width.</Text>
+    <Text>The Section handles the full-bleed background and outer padding. The Container keeps the inner content at page width.</Text>
   </Container>
 </Section>
 ```
 
 ## Shadow when the page scrolls
 
-`scrollShadow` fades a drop shadow in over the first 32px of page scroll, so a sticky Container lifts off the content under it. Give it an appearance such as `primary`, so content does not show through. `--scroll-shadow` sets the shadow. It uses CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them draws no scroll shadow. Needs `@vaneui/ui` 1.8.6 or later.
+`scrollShadow` adds a drop shadow as the page starts to scroll, so a sticky Container stands out from the content under it. Give it an appearance such as `primary`, so content does not show through. The `--scroll-shadow` CSS variable changes the shadow. Where the browser cannot do the effect, no shadow shows ([Browser support](/docs/reference/browser-support)).
 
 ```tsx demo
-<Container sticky primary scrollShadow padding className="z-10">
+<Container sticky primary scrollShadow padding style={{ zIndex: 10 }}>
   <Text fontSemibold>Sticky container</Text>
 </Container>
 ```
 
 ## Numbers and narrow containers
 
-`tabularNums` gives every digit the same width in the text inside the Container (the setting is inherited), and `minW0` lets a Container in a flex row shrink below its content. Both need `@vaneui/ui` 1.9.0 or later.
+`tabularNums` gives every digit inside the Container the same width. `minW0` lets a Container in a flex row shrink below its content.
 
 ## Container do and don't
 
 **Do:** give every band the same Container size, so the content of the whole page lines up on one column as the reader scrolls.
 
 **Don't:** pick a size per band without a reason, because the left edge of the content then jumps from band to band.
-
-**Do:** let the Section around the Container pad the page edges, one inset per surface ([Spacing and layout](/docs/foundations/spacing-and-layout#one-inset-per-surface)).
-
-**Don't:** add `padding` to a Container inside a padded Section, because the content then sits twice as far from the edge as the bands around it.
 
 **Do:** keep a Container in the page flow flat, and lift it only while it sticks: `sticky primary scrollShadow`.
 
@@ -190,7 +173,7 @@ Container renders a `<div>` with no role and handles no keys, so a screen reader
 - `as="main"` on the Container, or on the Section around it, that holds the page's main content, once per page, so screen reader users can jump to it.
 - `as="nav"` with an `aria-label` on a Container that holds navigation links. The label tells two navigations on one page apart, such as "Main" and "Footer".
 
-Keep the markup in the order the content is read. A reversed direction or a class that reorders items changes only what is seen, so the Tab order and what a screen reader reads stop matching the screen. See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
+Keep the markup in the order the content is read. A reversed direction or a class that reorders items changes only what is seen, so the Tab order and what a screen reader reads stop matching the screen. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 
@@ -200,7 +183,7 @@ Container centers its children on the cross axis (`itemsCenter` is a default), s
 
 ### Why does my content touch the screen edges on a phone?
 
-Container has no padding by default: it only caps the width. The [Section](/docs/layout-components/section) around it supplies the padding and scales it down on tablet and mobile, as in the [page layout pattern](#page-layout-pattern). Without a Section, add `padding` to the Container, which also shrinks on smaller screens because `responsiveSizing` is on by default.
+Container has no padding by default: it only limits the width. Put it in a [Section](/docs/layout-components/section), which pads and uses less padding on tablets and phones, as in the [page layout pattern](#page-layout-pattern). Without a Section, add `padding` to the Container. That padding also gets smaller on small screens.
 
 ### How do I set a max-width between two sizes?
 

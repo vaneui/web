@@ -1,4 +1,4 @@
-// The copy is one file: local modules are inlined, and shared ones give only the declarations it uses.
+// The copy is one file: the local modules a block imports are inlined, with only the declarations it uses.
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
@@ -176,21 +176,20 @@ export function flattenBlock(entry: string): string {
     }
   }
 
-  // A name that a block declares itself is its own, so a shared helper of that name stays out.
-  const kept = new Set(chunks.filter(c => !c.shared));
-  const ownNames = new Set([...kept].flatMap(c => c.declares));
+  const kept = new Set(chunks.filter(c => c.file === entry));
+  // A name that a block or a part of it declares is its own, so a shared helper of that name stays out.
+  const ownNames = new Set(chunks.filter(c => !c.shared).flatMap(c => c.declares));
   const needed = new Set<string>();
   const queue = [...kept];
   while (queue.length) {
     const chunk = queue.pop()!;
     for (const name of chunk.mentions) {
-      if (needed.has(name) || ownNames.has(name)) continue;
+      if (needed.has(name)) continue;
       needed.add(name);
       for (const candidate of chunks) {
-        if (candidate.shared && !kept.has(candidate) && candidate.declares.includes(name)) {
-          kept.add(candidate);
-          queue.push(candidate);
-        }
+        if (kept.has(candidate) || !candidate.declares.includes(name) || (candidate.shared && ownNames.has(name))) continue;
+        kept.add(candidate);
+        queue.push(candidate);
       }
     }
   }

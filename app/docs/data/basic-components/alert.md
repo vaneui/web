@@ -1,11 +1,10 @@
 ---
 componentKey: alert
 importPath: 'import { Alert } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/alert/Alert.tsx
 since: 1.1.0
 ---
 
-Alert shows messages such as a save confirmation, a failed payment or an upload error. It renders a full-width `<div>` laid out as a flex row, in the `primary` appearance (light gray with a border) unless another is set. A status appearance tints the Alert and colors its border, leading icon and title, and the `Text` after the title is secondary. The title is the first `Text` of the message block (a `Col` or `Stack`, also one nested inside a `Row` or `Col` of the message). A plain message with neither an icon nor such a block takes the status color itself.
+Alert shows a message such as a saved form, a failed payment or an upload error. It is a full-width strip, gray by default. A status prop (`success`, `danger`, `warning`, `info`) sets its color.
 
 ## Basic usage
 
@@ -45,9 +44,9 @@ Alert is for a message about something that just happened, often as a result of 
 
 ## Sizes
 
-The size prop sets the text, radius, padding, gap and icon together. Alert text runs one step below body text, so `md` renders 14px text, and the corners are tighter than those of a Card of the same size. Text placed directly in the Alert is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+The size prop sets the text, corners, padding, gap and icon together. Alert text is one step smaller than body text.
 
-A `Text` that carries the message, on its own or in a `Col`, `Stack` or `Row` of the message (at any depth: a `Col` of title and description above a `Row` of buttons counts), follows the Alert's size too: an unsized `Text` takes the Alert's text size, and `<Text sm>` sits one step below it (12px at `md`, too small for a description). Give the title and the description the same size and set the title apart with `fontSemibold`, as in the examples on this page. This needs `@vaneui/ui` 1.7.2 or later. Before it, such a `Text` stayed at 16px at every Alert size. From `@vaneui/ui` 1.13.0 the wrappers count at any depth; before it only a `Text` one wrapper deep took the Alert's size, title color and secondary description. Browsers without `@scope` (Firefox before 146) keep the one-wrapper rule.
+Text inside an Alert follows the Alert's size, so give it no size prop. Make the title `fontSemibold` and leave the description plain, as in the examples on this page.
 
 | Size | Text | Radius (at `rounded`) | Padding | Gap | Icon |
 |------|------|--------|---------|-----|------|
@@ -57,7 +56,7 @@ A `Text` that carries the message, on its own or in a `Col`, `Stack` or `Row` of
 | `lg` | 16px | 10px | 20px | 12px | 18px |
 | `xl` | 18px | 12px | 24px | 16px | 20px |
 
-The Padding column shows the desktop value, the same as a `Popup`'s. It steps down to 8, 10, 12, 16 and 20px below 1024px and to 6, 8, 10, 12 and 16px below 768px (from `xs` to `xl`).
+The Padding column shows the desktop value. Padding is smaller on tablets and phones.
 
 ```tsx demo
 <Col>
@@ -71,7 +70,7 @@ The Padding column shows the desktop value, the same as a `Popup`'s. It steps do
 
 ## Appearances
 
-`accent`, `success`, `danger`, `warning` and `info` paint a tint of their color with a border of that color (a dark tint in dark mode, lighter than the page). Leave the color out for a message with no status: the Alert is then gray with the neutral border, as it is with `secondary` or `tertiary`.
+`accent`, `success`, `danger`, `warning` and `info` give the Alert a soft background and a border in that color, in light and dark mode. Leave the color out for a message with no status: the Alert is then gray, as it is with `secondary` or `tertiary`.
 
 ```tsx demo
 <Col>
@@ -93,11 +92,12 @@ The Padding column shows the desktop value, the same as a `Popup`'s. It steps do
 
 ## Shapes
 
-Alert is `squircle` by default (`rounded` draws plain round corners). `sharp` suits an alert pinned to the edge of a panel, where a radius would leave a gap against the edge.
+Alert is `squircle` by default, and `rounded` draws plain round corners. `sharp` suits an alert pinned to the edge of a panel, where round corners would leave a gap.
 
 ```tsx demo
 <Col>
   <Alert>Squircle, the default</Alert>
+  <Alert rounded>Rounded</Alert>
   <Alert sharp>Sharp</Alert>
   <Alert pill>Pill</Alert>
 </Col>
@@ -105,7 +105,9 @@ Alert is `squircle` by default (`rounded` draws plain round corners). `sharp` su
 
 ## With a title and actions
 
-A `Text`, `Col`, `Stack` or `Row` placed directly in an Alert takes the free width of the row, so a `Button` after the message sits at the end edge. `itemsCenter` centers the button on a short message.
+Put the title and the text in a `Col`. In a status Alert, the first `Text` takes the status color and the text after it is gray. A one-line message with no icon takes the status color as a whole.
+
+A `Text`, `Col`, `Stack` or `Row` placed directly in an Alert takes the free width, so a `Button` after the message sits at the end. `itemsCenter` centers the button on a short message.
 
 ```tsx demo
 <Alert warning itemsCenter>
@@ -117,7 +119,7 @@ A `Text`, `Col`, `Stack` or `Row` placed directly in an Alert takes the free wid
 </Alert>
 ```
 
-Put the buttons in the `Col`, under the text, when the message has several lines, when there is more than one button, or when the Alert has to fit a phone, where a button beside the message leaves the text a narrow column. [Basic usage](#basic-usage) does this with one button.
+Put the buttons in the `Col`, under the text, when the message has several lines or there is more than one button. Do the same when the Alert has to fit a phone, where a button beside the message leaves little room for the text. [Basic usage](#basic-usage) does this with one button.
 
 ```tsx demo
 <Alert danger>
@@ -136,7 +138,7 @@ Put the buttons in the `Col`, under the text, when the message has several lines
 
 ## With an icon
 
-A leading icon spans one text line, so it centers on the first line of the message. The Alert sets the icon's width from the size prop: 16px at `md`. An icon with a `size-*` class keeps that size.
+A leading icon sits level with the first line of the message. The Alert sets its size, as the [table above](#sizes) shows. An icon with a `size-*` class keeps its own size.
 
 ```tsx demo
 <Alert info>
@@ -147,7 +149,7 @@ A leading icon spans one text line, so it centers on the first line of the messa
 
 ## Font family
 
-Alert text renders in the sans font (`fontSans`, the default) on its own line height (16, 20, 20, 24 and 28px lines from `xs` to `xl`), even when the page uses another font. Pass `fontMono` for a machine-style message.
+Alert text is in the sans font (`fontSans`, the default), even when the page uses another font. Pass `fontMono` for a machine-style message.
 
 ```tsx demo
 <Alert danger fontMono>Error 503: upstream connect error</Alert>
@@ -196,7 +198,13 @@ Alert renders a `<div>` with `role="alert"`, or `role="status"` with `polite`. T
 - **Announcements:** the screen reader reads the Alert's text when the Alert is added or its text changes, at once with `role="alert"` and at the next pause with `role="status"`. Text present on first paint is not read out (see [Basic usage](#basic-usage)).
 - **Icon and color:** a leading icon and the status color carry no words, so the message itself says what happened.
 
-What you add: render the Alert at the moment its message appears, do not remove an Alert that holds an action on a timer, since a keyboard user may not reach the action in time, and give a dismiss `IconButton` an `aria-label`, plus `type="button"` inside a form (see [How do I make an Alert dismissible?](#how-do-i-make-an-alert-dismissible)). See [Accessibility](/docs/foundations/accessibility).
+What you add:
+
+- Render the Alert at the moment its message appears.
+- Do not remove an Alert that holds an action on a timer. A keyboard user may not reach the action in time.
+- Give a dismiss `IconButton` an `aria-label`, and `type="button"` inside a form (see [How do I make an Alert dismissible?](#how-do-i-make-an-alert-dismissible)).
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 

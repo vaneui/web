@@ -1,11 +1,9 @@
-import { PartialTheme, ThemeDefaults } from '@vaneui/ui';
+import type { ThemeDefaults } from '@vaneui/ui';
+import type { CssVars } from './themeUtils';
 
-export const balancedTheme: PartialTheme = {
+export const balancedCssVars: CssVars = {
+  '--br-scale': '1.5',
 };
-
-export const balancedCssVars = `
-  [--br-unit:5]
-`;
 
 export const balancedDefaults: ThemeDefaults = {
   img: {

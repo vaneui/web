@@ -102,13 +102,6 @@ function assertTokenRow(text: string, name: string, where: string) {
 const rgb = (hex: string) => oklchToRgb(parseColor(hex)!.oklch);
 const ratioOf = (fg: string, bg: string) => contrastRatio(rgb(fg), rgb(bg));
 
-/** The row prints this contrast: close to it, and never on the passing side of 4.5:1 or 3:1 when it is not */
-function assertPrintsRatio(row: string, expected: number, what: string) {
-  const printed = [...row.matchAll(/(\d+(?:\.\d+)?)\s*:\s*1\b/g)].map((m) => Number(m[1]));
-  const honest = (p: number) => Math.abs(p - expected) <= 0.1 && !(p >= 4.5 && expected < 4.5) && !(p >= 3 && expected < 3);
-  assert.ok(printed.some(honest), `${what}: expected ${expected.toFixed(2)}:1, the row prints ${printed.map((p) => `${p}:1`).join(', ') || 'no ratio'}\n${row}`);
-}
-
 test('the .md route prints no reference fence: each block becomes its data as Markdown tables', () => {
   assert.doesNotMatch(md, /```reference/);
   for (const heading of ['Palette', 'Roles', 'Appearances', 'Chart', 'Other', 'Type']) {
@@ -159,18 +152,26 @@ test('color-appearances: the tables of all eight appearances, without a page scr
   }
 });
 
-test('color-appearances: a text token prints its contrast on the page and on its own tint, text on filled on its fill', () => {
+test('color-appearances: says in words that every text color is readable, and each one is', () => {
   const block = sectionOf(md, 'Appearances');
+  const says = block.split('\n').find((line) => /^every text color/i.test(line));
+  assert.equal(says, 'Every text color here is readable on the backgrounds it is used on, in light and in dark mode.');
+  assert.doesNotMatch(block, /\d:1\b/, 'a contrast ratio means nothing to a reader');
   for (const appearance of APPEARANCES) {
-    const text = rowsOf(block, `text-${appearance}`).join('\n');
-    const onFill = rowsOf(block, `text-filled-${appearance}`).join('\n');
     for (const scheme of ['light', 'dark'] as const) {
       const ink = hexOf(scheme, `text-${appearance}`)!;
-      assertPrintsRatio(text, ratioOf(ink, hexOf(scheme, 'bg-primary')!), `--color-text-${appearance} on the ${scheme} page`);
-      assertPrintsRatio(text, ratioOf(ink, hexOf(scheme, `bg-${appearance}`)!), `--color-text-${appearance} on its ${scheme} tint`);
-      assertPrintsRatio(onFill, ratioOf(hexOf(scheme, `text-filled-${appearance}`)!, hexOf(scheme, `bg-filled-${appearance}`)!), `--color-text-filled-${appearance} on its ${scheme} fill`);
+      for (const [text, background] of [
+        [ink, hexOf(scheme, 'bg-primary')!],
+        [ink, hexOf(scheme, `bg-${appearance}`)!],
+        [hexOf(scheme, `text-filled-${appearance}`)!, hexOf(scheme, `bg-filled-${appearance}`)!],
+      ]) assert.ok(ratioOf(text, background) >= 4.5, `${appearance}, ${scheme}: ${text} on ${background}`);
     }
   }
+});
+
+test('no reference block prints a word the style rules of the docs ban', () => {
+  const banned = /\b(powerful|robust|blazing fast|easy|simple|intuitive|beautiful|elegant|seamless|effortless)\b/i;
+  assert.deepEqual([...new Set(md.split('\n').filter((line) => banned.test(line)))], []);
 });
 
 test('type-specimen: every component and size with its font size and line height at desktop, tablet and phone', async () => {

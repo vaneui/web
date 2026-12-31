@@ -3,7 +3,7 @@ import React from 'react';
 import { Save } from 'lucide-react';
 import { Alert, Button, Card, Code, Col, Row, Section, Stack, Text, ThemeProvider } from '@vaneui/ui';
 import {
-  SIZES, SIZE_STEPS, SPACING_BASE, SPACING_STEPS, WIDTHS,
+  SIZES, SIZE_STEPS, SPACING_STEPS, SPACING_USE, WIDTHS,
   type Size, type Width,
 } from '../../../lib/reference/tokens';
 import { WIDTH_LABELS } from '../../../lib/reference/typeScale';
@@ -49,13 +49,22 @@ function Tiers({ values }: { values: Record<Width, number> }) {
   );
 }
 
+const NAMES = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
+
+/** What a step measures, and on which component it is drawn where it holds for several */
+function drawnText({ measure, components, draw }: Step) {
+  const names = NAMES.format(components.map((name) => `\`${name}\``));
+  const drawn = components.length > 1 ? `, drawn on ${/^[AEIOU]/.test(draw) ? 'an' : 'a'} \`${draw}\`` : '';
+  return `${measure === 'gap' ? 'The gap' : 'The top and bottom padding'} of ${names}${drawn}.`;
+}
+
 function StepRow({ step }: { step: Step }) {
   return (
     <Col sm>
       <Col noGap>
         <Text sm fontSemibold>{step.what}</Text>
         <Text sm secondary>
-          <UsedBy text={`${step.measure === 'gap' ? 'The gap' : 'The top and bottom padding'} of ${step.components.map((c) => `\`${c}\``).join(', ')}, drawn on a \`${step.draw}\`.`}/>
+          <UsedBy text={drawnText(step)}/>
           {step.note ? ` ${step.note}` : ''}
         </Text>
       </Col>
@@ -89,7 +98,7 @@ export default function SpacingScale() {
         <Col lg>
           <Col sm>
             <Text sm secondary>
-              <Code sm>{SPACING_BASE.css}</Code> is {SPACING_BASE.px}px. A step is named by how many times it holds it. Most paddings and gaps are a step, while the side padding of a control follows the control&apos;s height.
+              <UsedBy text={SPACING_USE}/>
             </Text>
             <Col as="ul" role="list" aria-label="Spacing steps" noGap className="ref-bars">
               {SPACING_STEPS.map((s) => (

@@ -1,7 +1,6 @@
 ---
 componentKey: code
 importPath: 'import { Code } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/code/Code.tsx
 since: 1.0.0
 ---
 
@@ -9,7 +8,7 @@ Code sets apart the parts of a sentence that a reader would type or copy, such a
 
 ## Basic usage
 
-Inline code snippets with default styling. `Code` aligns to the surrounding text's baseline, so it lines up with the text it's inlined in. Pass `href` to render `Code` as `<a>` instead of `<code>`. A focus-visible outline auto-enables when `href` is set.
+Wrap the words in `Code`, inside the sentence. It sits on the same baseline as the text around it.
 
 ```tsx demo
 <Col>
@@ -28,7 +27,7 @@ Use Code for text the reader types, copies or looks for in source: a command, a 
 
 ## Sizes
 
-Code elements in different sizes: `xs`, `sm`, `md`, `lg`, `xl`.
+A size prop sets the size of the snippet: `xs`, `sm`, `md` (default), `lg` or `xl`.
 
 ```tsx demo
 <Col>
@@ -42,7 +41,7 @@ Code elements in different sizes: `xs`, `sm`, `md`, `lg`, `xl`.
 
 ## Appearances
 
-Different appearance colors for inline code.
+An appearance prop colors the snippet. `secondary` (gray) is the default.
 
 ```tsx demo
 <Row flexWrap>
@@ -60,7 +59,7 @@ Different appearance colors for inline code.
 
 ## Variants
 
-Code defaults to `outline` variant. Use `filled` for stronger visual emphasis.
+Code is `outline` by default. `filled` paints a solid block behind the snippet.
 
 ```tsx demo
 <Col>
@@ -72,19 +71,18 @@ Code defaults to `outline` variant. Use `filled` for stronger visual emphasis.
 
 ## Shapes
 
-Code supports `squircle` (default), `rounded`, `pill`, and `sharp` border-radius styles.
+Code supports four shapes: `squircle` (default), `rounded`, `pill` and `sharp`.
 
 ```tsx demo
 <Row flexWrap>
+  <Code>squircle</Code>
   <Code rounded>rounded</Code>
   <Code pill>pill</Code>
   <Code sharp>sharp</Code>
 </Row>
 ```
 
-## Code in context
-
-Code elements used within text content.
+## Code inside sentences
 
 ```tsx demo
 <Col>
@@ -92,10 +90,10 @@ Code elements used within text content.
     To create a new React component, use <Code>{"function Component() {}"}</Code> or
     the arrow function syntax <Code>{"const Component = () => {}"}</Code>.
   </Text>
-  <p>
+  <Text>
     Install the package with <Code primary>npm i @vaneui/ui</Code> and then
     import it using <Code>{'import { Button } from "@vaneui/ui"'}</Code>.
-  </p>
+  </Text>
   <Text>
     The <Code info>useState</Code> hook returns an array with two elements:
     the current state value and a setter function like <Code info>[state, setState]</Code>.
@@ -103,9 +101,9 @@ Code elements used within text content.
 </Col>
 ```
 
-## In heading context
+## Code inside headings
 
-Code uses an em-based geometry pipeline: at the default `md` size it renders at ~87.5% of the surrounding text's font-size, with padding and border-radius scaling proportionally. The same `<Code>` looks right inside body copy, a subheading, a section heading, or a page title.
+Code scales with the text around it, so the same `<Code>` fits body text, a heading and a page title. At the default size it is 87.5% of the surrounding text.
 
 ```tsx demo
 <Col>
@@ -116,9 +114,9 @@ Code uses an em-based geometry pipeline: at the default `md` size it renders at 
 </Col>
 ```
 
-## As Link
+## Link with href
 
-Add `href` to render the `Code` element as an `<a>` tag. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`.
+Add `href` to render `Code` as a link (`<a>`). It shows a focus ring on keyboard focus.
 
 ```tsx demo
 <Col>
@@ -141,6 +139,8 @@ import { Code, Text } from '@vaneui/ui';
 </Text>
 ```
 
+In a Server Component, pass the link from a small client file, as [client-side links with next/link](/docs/getting-started/nextjs#client-side-links-with-next-link) shows.
+
 ## Code do and don't
 
 **Do:** say in the sentence what the code is: "Set the `size` prop to `lg`", "Run the command `npm install`".
@@ -159,9 +159,9 @@ import { Code, Text } from '@vaneui/ui';
 
 Code renders the native `<code>` element, which takes no focus and handles no keys. A screen reader reads its text as part of the sentence, usually without saying it is code and, at its default settings, without some of the punctuation.
 
-With `href`, Code renders an `<a>`: Tab reaches it, Enter follows it, and a focus ring shows on keyboard focus (`noFocusVisible` removes it). A linked Code does not add the hidden "(opens in new window)" note that [Link](/docs/typography-components/link) adds for `target="_blank"`, so say it in the sentence when the link opens a new tab.
+With `href`, Code renders an `<a>`: Tab reaches it, Enter follows it, and a focus ring shows on keyboard focus. `noFocusVisible` leaves the browser's own focus ring instead. A linked Code does not add the hidden "(opens in new window)" note that [Link](/docs/typography-components/link) adds for `target="_blank"`. Say it in the sentence when the link opens a new tab.
 
-What you add: a sentence that reads well aloud, and link text that names the destination, as for any link (see [Writing UI text](/docs/foundations/writing-ui-text#link-text-names-the-destination)). The checklist for every component is on the [Accessibility](/docs/foundations/accessibility) page.
+What you add: a sentence that reads well aloud, and link text that names the destination, as for any link (see [Writing UI text](/docs/foundations/writing-ui-text#link-text-names-the-destination)). The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 
@@ -169,10 +169,10 @@ What you add: a sentence that reads well aloud, and link text that names the des
 
 Code is for inline snippets: it renders an inline `<code>`. For a listing of several lines, render a `<pre>` through your own syntax highlighter, or a `Text` with `as="pre"` and `fontMono` for plain output such as a log. With [@vaneui/md](/docs/getting-started/markdown), a fenced code block in Markdown renders as a code block on its own.
 
-### Why does inline code overflow its container on a phone?
+### How do I keep inline code on one line?
 
-Code wraps with its sentence: it breaks at its spaces, a token longer than the line (a key, a hash) breaks anywhere, and every line keeps the chip's padding and corners. Pass `whitespaceNowrap` to keep a short command on one line. Before `@vaneui/ui` 1.13.0 Code defaulted to `whitespaceNowrap`, so a long snippet ran past a narrow column. In a table cell a token keeps its whole width, so a column of prop names or keys is as wide as its longest one (from `@vaneui/ui` 1.13.1). Code takes the same `whitespace` and `wordBreak` props as the other inline components. To keep it on one line in a `Row` instead, pass `truncate minW0`: the Code shrinks with the row and ends in an ellipsis (from `@vaneui/ui` 1.12.1).
+Code wraps like the text around it, and a long key breaks to fit. Pass `whitespaceNowrap` to keep a short command on one line. In a `Row`, pass `truncate minW0` to cut a long key with an ellipsis. In a table cell, a name or key is not broken, so the column is as wide as the longest one.
 
 ### Why is inline code gray when I set no appearance?
 
-Code defaults to the `secondary` appearance, a neutral tint. Pass another appearance, such as `info` or `success`, on a snippet that should stand out, as in [Appearances](#appearances). To change the default for an app, set `themeDefaults={{ code: { info: true } }}` on a `ThemeProvider`; Code has a flat theme node.
+Code defaults to the `secondary` appearance, a light gray background. Pass another appearance, such as `info` or `success`, on a snippet that should stand out, as in [Appearances](#appearances). To change the default for an app, set `themeDefaults={{ code: { info: true } }}` on a `ThemeProvider`; Code has a flat theme node.

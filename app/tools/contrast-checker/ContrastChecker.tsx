@@ -10,6 +10,7 @@ import {
   contrastRatio, fixContrast, formatRatio, oklchToRgb, parseColor, rgbToOklch, shownPair, toHex, toOklchString, toRgb8,
   WCAG, type Oklch, type Rgb,
 } from '../../../lib/color/color';
+import { PAGE as LIBRARY_PAGE } from '../../../lib/color/theme';
 
 type Scheme = 'light' | 'dark';
 /** Text and background colors, each with its alpha (1 is opaque) */
@@ -19,8 +20,8 @@ interface Settings { light: Pair; dark: Pair; both: boolean }
 const color = (hex: string) => parseColor(hex)!.oklch;
 
 const DEFAULTS: Settings = {
-  light: { fg: color('#6d28d9'), bg: color('#ffffff'), fgAlpha: 1, bgAlpha: 1 },
-  dark: { fg: color('#a78bfa'), bg: color('#030712'), fgAlpha: 1, bgAlpha: 1 },
+  light: { fg: color('#6d28d9'), bg: color(LIBRARY_PAGE.light.hex), fgAlpha: 1, bgAlpha: 1 },
+  dark: { fg: color('#a78bfa'), bg: color(LIBRARY_PAGE.dark.hex), fgAlpha: 1, bgAlpha: 1 },
   both: true,
 };
 
@@ -35,7 +36,7 @@ const PARAMS: Record<Scheme, { fg: string; bg: string }> = {
   dark: { fg: 'dfg', bg: 'dbg' },
 };
 
-/** `?fg=6d28d9&bg=ffffff&dfg=a78bfa&dbg=030712` (8 digits with an alpha), and `dark=0` for one scheme only */
+/** `?fg=6d28d9&bg=ffffff&dfg=a78bfa&dbg=0a0a0a` (8 digits with an alpha), and `dark=0` for one scheme only */
 function readSettings(params: URLSearchParams, d: Settings): Settings {
   const pick = (key: string, fallback: Oklch, fallbackAlpha: number) => {
     const raw = hexParam(params.get(key));

@@ -8,7 +8,7 @@ import { FRAME } from '../landing/frame';
 /** Not a layout.tsx, so the bare preview pages under /blocks/<slug>/preview stay without it. */
 export function BlocksShell({ children }: { children: React.ReactNode }) {
   return (
-    <Col noGap primary className="lp-site min-h-screen">
+    <Col noGap primary minHDvh className="lp-site">
       <LandingHeader/>
       <Row noGap justifyCenter itemsStretch flex1>
         {/* The skip link's target: focusable from script only, and no ring around the whole region */}

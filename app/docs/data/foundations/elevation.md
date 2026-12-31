@@ -167,7 +167,7 @@ There is only one raised step. A menu over a card has the same color as the card
 
 ## Give a sticky header a surface and a scroll shadow
 
-A header that stays at the top needs its own background, or the content shows through. Add `scrollShadow` and it stays flat at the top of the page, then gains a shadow as content scrolls under it. Browsers without scroll-driven animations show no scroll shadow.
+A header that stays at the top needs its own background, or the content shows through. Add `scrollShadow` and it stays flat at the top of the page, then gains a shadow as content scrolls under it. Some browsers show no scroll shadow ([Browser support](/docs/reference/browser-support)).
 
 `scrollShadow` follows the page scroll, so the picture draws the two states with `shadow` off and on.
 

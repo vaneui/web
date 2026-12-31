@@ -13,6 +13,12 @@ export type CompileResult =
   | { ok: true; Component: ComponentType }
   | { ok: false; error: string };
 
+/** What a snippet threw, in words. It can throw anything, also an error without a message. */
+export function errorText(err: unknown): string {
+  const message = err instanceof Error ? err.message : typeof err === 'object' ? '' : String(err);
+  return message || 'Error without a message';
+}
+
 // The snippet's body runs on every render, so hooks work. The scope wraps it, so it can redeclare a scope name.
 export function compile(code: string): CompileResult {
   try {
@@ -25,6 +31,6 @@ export function compile(code: string): CompileResult {
     const Component = (() => body()) as ComponentType;
     return { ok: true, Component };
   } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : String(err) };
+    return { ok: false, error: errorText(err) };
   }
 }

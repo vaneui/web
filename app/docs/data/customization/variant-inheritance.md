@@ -1,60 +1,63 @@
-VaneUI has two color behaviors. Components with their own appearance (Button, Card, Badge, and most others) emit `data-appearance`/`data-variant` and paint their own colors, except that on a filled surface whatever paints no surface of its own takes the fill's text color. Inherit-mode components (most typography components, plus Icon) emit nothing and read their colors from the nearest ancestor through native [CSS custom-property cascade](/docs/customization/css-variables). This page explains the split, how the cascade works, and how to control it.
+Some components have their own colors. A `Button` or a `Badge` looks the same wherever you put it on a page. Others borrow their colors from what they sit in: a `Text` inside a dark `Card` turns light without any props.
+
+This page shows which is which, and how to change it. The colors travel through [CSS variables](/docs/customization/css-variables).
 
 ## How variants and appearances cascade through nesting
 
-VaneUI's color system has three layers:
-
-1. **`:root` fallbacks**: set `--text-color`, `--bg-color`, `--border-color` etc. to the primary outline palette (dark text, white background, light border). Inherit-mode components fall back to these when no ancestor sets colors.
-2. **Direct CSS rules**: when a component emits `data-appearance` (and `data-variant`), a CSS rule fires and sets those variables on the element and its subtree. Every component with a concrete appearance emits these.
-3. **CSS cascade**: inherit-mode components set no variables of their own, so they read them from the nearest ancestor that did.
+A component with an appearance, such as `primary` or `danger`, sets color variables for itself and everything inside it. A component without one reads the variables of its nearest ancestor. With no ancestor, it reads the page's colors.
 
 ```text
-:root                           → --text-color: dark, --bg-color: white
-  <Card filled primary>         → --text-color: white, --bg-color: dark  (emits attrs, own rule fires)
-    <Button>                    → --text-color: dark, --bg-color: white  (emits its own primary-outline attrs)
-    <Text>                      → inherits white text from Card          (inherit mode, no attrs)
-    <Mark>                      → --text-color: amber (warning)          (emits its own warning attrs)
+:root                    dark text on white
+  <Card filled primary>  sets its own: white text on dark
+    <Button>             sets its own: dark text on white
+    <Text>               borrows the white text of the Card
+    <Mark>               sets its own: dark text on amber
 ```
 
 ## Which components set vs. inherit
 
 ### Components that paint their own colors
 
-Every component with a concrete appearance default emits `data-appearance` and `data-variant`, so its own CSS rule fires. Where it paints a surface of its own, it keeps its colors on a page, a tinted Card and a filled one alike:
+`Button`, `IconButton`, `Card`, `Badge`, `Chip`, `Code`, `Kbd`, `Mark`, `Avatar`, `Input` and the other fields, and `SegmentedControl` come with their own colors. To change them, set an appearance or a variant on the component: `<Button danger filled>`.
 
-**Button, IconButton, Card, Badge, Chip, Code, Kbd, Mark, Avatar, Input and the other fields, SegmentedControl** in their outline and filled variants, and the box or track of a checked Checkbox, Radio or Switch.
+A filled component, such as `<Card filled>`, `<Section primary filled>` or `<Alert filled>`, has a solid background, called its fill. Parts with a background of their own keep their colors on it. Text and `ghost` buttons take the fill's text color, so they stay readable.
 
-A default `<Button>` inside a `<Card filled primary>` renders in its own primary-outline palette (dark text on white), not the Card's white-on-dark. A `<Mark>` inside a `<Card filled danger>` stays warning amber, and a `<Badge>` keeps its secondary colors. An outline or filled Button, IconButton, Badge, Chip, Code, Kbd, Mark, Avatar, field or SegmentedControl, a filled NavLink or MenuItem while it is current, selected or open, and the box of a checked toggle keep their colors this way. Set an explicit appearance to change them.
+| Inside a filled `Card` | What happens | Examples |
+|------------------------|--------------|----------|
+| Keeps its own colors | It paints its own background | Outline and filled `Button`, `Badge`, `Chip`, `Code`, `Kbd`, `Mark`, `Avatar`, fields, `SegmentedControl`, `Accordion`, checked toggles, `filled` `Text` and titles |
+| Takes the fill's text color | It has no background, so your appearance does not show | `Text`, titles, `Link`, `Label`, `Breadcrumb`, `Spinner`, unfilled `Table`, `ghost` buttons |
+| Starts over | It is a new surface | An outline `Card` or `Alert` and everything in it |
 
-From `@vaneui/ui` 1.14.0, a component that paints no surface of its own takes the fill's text color inside a filled component (a filled Card, Section, Alert, Row, Col or any other), whatever its appearance. An explicit `filled` Text, Title, SectionTitle, PageTitle or Blockquote is an exception, and so is a `filled` ListItem with an appearance of its own: each paints its appearance's fill and keeps those colors. A `filled` Label, List, MenuLabel, Caption or Spinner paints no fill, so it takes the fill's text color like an outline one. A List with `transparent={false}` is another exception: it paints its own background (the fill when `filled`, the tint when `outline`) and keeps the colors that go with it. The rule covers the typography, Link, Label, List, ListItem, Blockquote, Breadcrumb, MenuLabel, a Table that is not filled and its Caption, Spinner, any `ghost` component but a toggle (from `@vaneui/ui` 1.15.1 a ghost field's placeholder follows the fill too and matches the placeholder of a filled field with the fill's appearance), and an outline NavLink or MenuItem. So `<Button ghost danger>` looks like `<Button ghost>` on a fill. An outline Card or Alert inside the fill starts over with its own colors, and a fill inside it hands its text color on again. That holds two levels deep: a third fill below two outline surfaces (fill, outline Card, fill, outline Card, fill) does not hand its color on.
+So `<Button ghost danger>` looks like `<Button ghost>` on a filled card. For a red message there, use a `Badge danger` or an outline `Button`.
 
 ### Components that inherit
 
-Two kinds of components emit no `data-appearance`, so they read colors from the nearest ancestor that set them:
+These set no colors by default:
 
-- **Inherit mode**: `Text`, `Title`, `SectionTitle`, `PageTitle`, `Blockquote`, `Label`, `List`, `Divider`, and `Spinner` default to `inheritAppearance`. This is how a `<Text>` inside a `<Card filled primary>` gets white text with no props.
-- **Icon**: has no appearance default at all, so it inherits `currentColor` from its surroundings. `ListItem` also has no appearance default and inherits its parent List's colors.
+- `Text`, `Title`, `SectionTitle`, `PageTitle`, `Blockquote`, `Label`, `List`, `Divider` and `Spinner` default to the `inheritAppearance` prop. They use the colors of the nearest ancestor that has some.
+- `Icon` has no appearance by default, so it uses the text color around it.
+- `ListItem` has none either and uses the colors of its `List`.
 
-## Explicit props win off a fill
+## A color you set wins outside a filled component
 
-When you explicitly set an appearance or variant on a component, VaneUI emits data attributes and the component's own CSS rule fires, overriding any inherited values. That holds on the page and on a tinted surface such as the info Card below; on a filled surface, a component that paints no surface of its own takes the fill's text color instead:
+On the page, or on a card that is not `filled` (such as the light blue `<Card info>`), an appearance you set on a component always shows:
 
 ```tsx demo
 <Card info>
   {/* Inherits from Card: the info text color on its tint */}
-  <Text>I'm blue, like the Card</Text>
+  <Text>I'm cyan, like the Card</Text>
 
-  {/* Explicit appearance: own CSS rule fires, ignoring this tinted Card */}
+  {/* A color you set replaces the Card's */}
   <Text warning>I'm amber</Text>
   <Text success>I'm green</Text>
 </Card>
 ```
 
-Off a fill, an explicit appearance opts out of inheritance, so pick one that reads on the surface you are on. The status text colors suit the page and tinted surfaces such as the info Card above. From `@vaneui/ui` 1.14.0, on a `filled primary` Card, `<Text warning>`, `<Text success>` and `<Text primary outline>` all take the Card's text color, so they stay readable but no longer show their appearance. For a colored message on a fill, use a component with a surface of its own, such as a Badge or an outline Button. A third fill below two outline surfaces (fill, outline Card, fill, outline Card, fill) does not hand its text color on, so what sits in it keeps its own appearance and can fall below 4.5:1: do not nest fills more than two deep inside outline surfaces, or give what sits in the innermost fill an appearance that reads on it. Fills nested directly in each other hand their text color on at any depth.
+Pick a color that is readable on the surface behind it. On a filled card, `<Text warning>` takes the card's text color instead. For a colored message there, use a `Badge` or an outline `Button`.
 
 ## Nested layouts
 
-When multiple layout components are nested, each child inherits from its **nearest ancestor** that sets variables, not from the outermost ancestor:
+A component takes its colors from the **nearest** ancestor that sets them, not the outermost one:
 
 ```tsx demo
 <Card filled primary>
@@ -62,7 +65,7 @@ When multiple layout components are nested, each child inherits from its **neare
 
   <Stack outline primary>
     {/* Stack sets its own: --text-color = dark, --bg-color = white */}
-    {/* (explicit outline primary → own CSS rule fires) */}
+    {/* (outline primary, so it paints its own background) */}
 
     <Text>I'm dark (inherits from Stack, not Card)</Text>
   </Stack>
@@ -77,7 +80,7 @@ When multiple layout components are nested, each child inherits from its **neare
 
 ## Default appearances from ThemeProvider
 
-`ThemeProvider.themeDefaults` sets a component's [default appearance](/docs/customization/theme-defaults) for a subtree. A concrete appearance emits data attributes and pins the color; giving an inherit-mode component a concrete appearance makes it stop inheriting:
+`themeDefaults` on a `ThemeProvider` sets a [default appearance](/docs/customization/theme-defaults) for everything below it. A component with a default appearance has its own colors, so it stops borrowing:
 
 ```tsx
 {/* All Badges in this subtree default to danger */}
@@ -89,44 +92,28 @@ When multiple layout components are nested, each child inherits from its **neare
 </ThemeProvider>
 ```
 
-## The emission rule
+## Which components write data attributes
 
-One rule decides whether a component sets the data attributes:
+A component with its own colors writes two attributes on its element, `data-appearance` and `data-variant`. The stylesheet reads them. A component that borrows writes neither.
 
-> **Emit `data-appearance` and `data-variant` for any concrete (non-`inheritAppearance`) appearance.** They are suppressed only in inherit mode (`inheritAppearance`, which activates `inheritColor`) or when a component has no appearance at all (Icon, ListItem).
-
-This means:
-- `<Button>` → primary → attrs emitted → own primary-outline colors
-- `<Button filled>` → primary + filled → attrs emitted → own rule
-- `<Badge>` → secondary → attrs emitted → own colors
-- `<Text>` → inheritAppearance → no attrs → inherits from the nearest ancestor
-- `<Icon>` → no appearance → no attrs → inherits `currentColor`
+| You write | Appearance in use | Attributes | Colors |
+|-----------|-------------------|------------|--------|
+| `<Button>` | `primary` | Yes | Its own |
+| `<Button filled>` | `primary`, filled | Yes | Its own |
+| `<Badge>` | `secondary` | Yes | Its own |
+| `<Text>` | `inheritAppearance` | No | Borrowed |
+| `<Icon>` | None | No | Borrowed |
 
 ## Granular inheritance props
 
-By default, the `inheritAppearance` appearance keyword inherits color, background, and border (but not size) from the nearest ancestor. But sometimes you need selective inheritance: a `Link` inside a `Title` should inherit font-size (so the link matches the heading size) but keep its own link-blue color.
+`inheritAppearance` borrows the colors around it, but not the size. Two props let you choose each one:
 
-VaneUI provides four independent boolean toggle props for this:
+| Prop | What it takes from the parent | Opposite |
+|------|-------------------------------|----------|
+| `inheritSize` | Font size and line height | `noInheritSize` |
+| `inheritColor` | Text color | `noInheritColor` |
 
-| Prop | What it inherits | Negative toggle |
-|------|-----------------|-----------------|
-| `inheritSize` | Font-size and line-height from parent | `noInheritSize` |
-| `inheritColor` | Text color via CSS variable cascade | `noInheritColor` |
-| `inheritBg` | Background color via CSS variable cascade | `noInheritBg` |
-| `inheritBorder` | Border color via CSS variable cascade | `noInheritBorder` |
-
-### How `inheritAppearance` expands
-
-When a component has `inheritAppearance` appearance (the default for Text, Title, SectionTitle, PageTitle, Blockquote, Label, List, Divider, and Spinner), VaneUI expands it into color, background, and border inheritance, but **not size**:
-
-```text
-<Text inheritAppearance>
-  ↓ expands to:
-  inheritColor + inheritBg + inheritBorder
-  (NOT inheritSize: size uses own --fs variable so <Text sm> works as expected)
-```
-
-Size inheritance is separate. Only Link and Mark have `inheritSize: true` in their defaults (Code and Kbd achieve the same effect via em-relative geometry, described below). You can also set it explicitly:
+Add `inheritSize` when the text should also match the size around it:
 
 ```tsx demo
 <Card filled primary>
@@ -140,7 +127,7 @@ Size inheritance is separate. Only Link and Mark have `inheritSize: true` in the
 
 ### Link, Mark: exact size inheritance via `inheritSize`
 
-[Link](/docs/typography-components/link) and Mark are not `inheritAppearance`-default components (Link sets no appearance and renders its own link-blue, Mark defaults to `warning`), so the `inheritAppearance` expansion does NOT fire. Instead, they have `inheritSize: true` set explicitly in their defaults. They render at the *exact* font-size of the nearest typography ancestor.
+[Link](/docs/typography-components/link) and `Mark` have `inheritSize` on by default, so they match the text around them. Both keep their own colors: a link stays blue and a mark stays amber.
 
 ```tsx demo
 <Title lg>
@@ -148,12 +135,9 @@ Size inheritance is separate. Only Link and Mark have `inheritSize: true` in the
 </Title>
 ```
 
-- **Link** renders at the Title's `lg` font-size (inherited 1:1) but stays **link-blue** (its own link color)
-- **Mark** renders at parent size with its own warning highlight color
+### Code and Kbd scale with the surrounding text
 
-### Code, Kbd: em-relative geometry
-
-[Code](/docs/basic-components/code) and Kbd use a different mechanism: their `.vane-code` / `.vane-kbd` rules override `--spacing` locally (`0.25em` on Code, `2/7em` on Kbd, which makes a `md` key 6/7 of the text around it), so the entire geometry pipeline (font-size, padding, border-radius, gap) resolves in em, proportional to the parent's font-size.
+[Code](/docs/basic-components/code) and `Kbd` also follow the text around them, but stay a little smaller. Their padding, corners and gap scale with them.
 
 ```tsx demo
 <Title lg>
@@ -161,14 +145,15 @@ Size inheritance is separate. Only Link and Mark have `inheritSize: true` in the
 </Title>
 ```
 
-- **Code** renders at 87.5% of Title's `lg` font-size (Code's default `md` ratio = 0.875×)
-- The size prop adjusts the ratio: `xs` = 0.625, `sm` = 0.75, `md` = 0.875 (default), `lg` = 1 (matches parent), `xl` = 1.125
+The size prop sets how large `Code` is compared with the surrounding text:
 
-So inline Code feels right-sized in every context: in 14px or 16px body text, in an 18px or 20px heading, and in a 48px or 60px hero title.
+| `xs` | `sm` | `md` (default) | `lg` | `xl` |
+|------|------|----------------|------|------|
+| 62.5% | 75% | 87.5% | 100% | 112.5% |
 
 ### Opting out (Link, Mark)
 
-Use `noInheritSize` to stop a `Link` or `Mark` from taking the parent's size:
+Use `noInheritSize` to stop a `Link` or `Mark` from matching its parent:
 
 ```tsx demo
 <Title lg>
@@ -176,8 +161,17 @@ Use `noInheritSize` to stop a `Link` or `Mark` from taking the parent's size:
 </Title>
 ```
 
-The `Link` renders at its default `md` size while the `Title` is `lg`. A `Mark` behaves differently because it sets no size of its own: with `noInheritSize` it takes the nearest size around it, which is 16px where none is set and 18px inside `<Text lg>`. For Code/Kbd, the size prop already controls the ratio: pass any of `xs` / `sm` / `md` / `lg` / `xl` to adjust.
+The `Link` stays at its `md` size inside the large `Title`. With `noInheritSize`, a `Mark` in a title is 16px. In a `Text` it keeps the text's size. For `Code` and `Kbd`, change the size prop instead.
 
 ### Responsive overrides `inheritSize`
 
-Title, PageTitle, and SectionTitle have `responsiveSizing: true` in their defaults. Responsive sizing takes priority over `inheritSize`: a responsive heading always uses its viewport-scaled size, even if `inheritSize` is set.
+`Title`, `SectionTitle` and `PageTitle` change size with the screen width. That wins over `inheritSize`.
+
+## Lists and nested fills on a filled surface
+
+Most screens never need these rules.
+
+- A `filled` `Label`, `List`, `MenuLabel`, `Spinner` or table `Caption` paints no background, so it takes the fill's text color too.
+- A `filled` `ListItem` with an appearance of its own paints that fill and keeps those colors. So does a `List` with `transparent={false}`, filled or outline.
+- A filled `NavLink` or `MenuItem` keeps its colors while it is current, selected or open. At rest it takes the fill's colors, as outline ones do.
+- Fills placed directly inside each other work at any depth. With an outline `Card` between each pair, the third fill no longer passes its text color on, and text there can be hard to read. Avoid nesting that deep, or give the text an appearance that is readable there.

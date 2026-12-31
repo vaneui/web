@@ -220,7 +220,7 @@
 
 /* Below the sticky header. Not in a block preview, which has none and keeps its own top. */
 html:has(header.lp-chrome) { scroll-padding-top: 5.5rem; }
-@media (max-width: 1023.98px) { html:has(.lp-docs-bar) { scroll-padding-top: 8.5rem; } }
+@media (max-width: 1023.98px) { html:has(header.lp-chrome):has(.lp-docs-bar) { scroll-padding-top: 8.5rem; } }
 
 /* ---------- motion ---------- */
 

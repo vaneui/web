@@ -19,18 +19,18 @@ sets application-wide defaults, extra classes and theme overrides.
 
 Defaults keep JSX short: Button is `sm` + `primary` + `squircle` + `outline`; Card is `md` + `primary` + `squircle` + `outline`; Text is `md` + `inheritAppearance` + `outline`; Row is `md` + `sharp` + `outline`.
 
-Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem, BreadcrumbItem, Text, Title, SectionTitle and PageTitle render an `<a>` when given `href`; Link always does. Button, IconButton, NavLink, MenuItem, BreadcrumbItem, AccordionItem, Link and the form controls show a keyboard focus-visible outline by default. Badge, Code, Card, Row, Col and Stack add it when given `href`, and Chip also when it has `onClick` or `as="button"`. `noFocusVisible` opts out.
+Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem, BreadcrumbItem, Text, Title, SectionTitle and PageTitle render an `<a>` when given `href`; Link always does. Button, IconButton, NavLink, MenuItem, BreadcrumbItem, AccordionItem, Link and the form controls show a keyboard focus-visible outline by default. Badge, Code, Card, Row, Col and Stack add it when given `href`, and Chip also when it has `onClick` or `as="button"`. With `noFocusVisible`, which AccordionItem does not take, the browser draws its own focus ring instead.
 
 ## Getting Started
 
 - [Installation](https://vaneui.com/docs/getting-started/installation.md): Install @vaneui/ui with npm, yarn or pnpm, add its CSS through Tailwind CSS v4 or the prebuilt bundle, and wrap your React app in ThemeProvider.
-- [Core Concepts](https://vaneui.com/docs/getting-started/core-concepts.md): How VaneUI's boolean props API works in React: one prop per category, how props become Tailwind CSS classes and CSS variables, and where custom classes fit.
-- [For Designers](https://vaneui.com/docs/getting-started/for-designers.md): Design for VaneUI without code: size, appearance, variant and shape names, design tokens in DTCG format, tools for color and a handoff review checklist.
-- [Usage Basics](https://vaneui.com/docs/getting-started/usage-basics.md): Core VaneUI patterns in React: boolean size and appearance props, layout components, responsive visibility, typography, icons, images and overlays.
 - [Next.js](https://vaneui.com/docs/getting-started/nextjs.md): Set up VaneUI in a Next.js App Router project: add the Tailwind CSS v4 imports, render ThemeProvider in the root layout, and add dark mode without a flash.
 - [Vite](https://vaneui.com/docs/getting-started/vite.md): Set up VaneUI in a Vite React project: the Tailwind CSS v4 plugin and CSS imports, ThemeProvider, dark mode without a flash, and links with React Router.
-- [AI Assistants](https://vaneui.com/docs/getting-started/ai-assistants.md): Connect Claude Code, Cursor or VS Code to the VaneUI MCP server, or point any AI assistant at llms.txt and Markdown docs, so it writes correct React props.
+- [Usage Basics](https://vaneui.com/docs/getting-started/usage-basics.md): Core VaneUI patterns in React: boolean size and appearance props, layout components, responsive visibility, typography, icons, images and overlays.
+- [Core Concepts](https://vaneui.com/docs/getting-started/core-concepts.md): How VaneUI's boolean props API works in React: one prop per category, which prop wins, colors taken from around a component, custom classes and theming.
 - [Markdown Rendering](https://vaneui.com/docs/getting-started/markdown.md): Render Markdown as VaneUI components with @vaneui/md: Md in server and client components, vaneui fences, a style per element, and untrusted content.
+- [AI Assistants](https://vaneui.com/docs/getting-started/ai-assistants.md): Connect Claude Code, Cursor or VS Code to the VaneUI MCP server, or point any AI assistant at llms.txt and Markdown docs, so it writes correct React props.
+- [For Designers](https://vaneui.com/docs/getting-started/for-designers.md): Design for VaneUI without code: size, appearance, variant and shape names, design tokens in DTCG format, tools for color and a handoff review checklist.
 
 ## Foundations
 
@@ -59,9 +59,9 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 - [Code](https://vaneui.com/docs/basic-components/code.md): Renders inline code snippets in a themed monospace surface. Use for commands, file paths, or technical terms in prose; renders as an anchor when given href.
 - [Kbd](https://vaneui.com/docs/basic-components/kbd.md): A flat gray key in the UI font for keyboard keys and shortcuts. The border prop adds an edge, and fontMono the monospace font.
 - [Mark](https://vaneui.com/docs/basic-components/mark.md): Highlights text with a background color for emphasis. Defaults to warning (amber) appearance for a natural highlighter effect.
-- [Icon](https://vaneui.com/docs/basic-components/icon.md): A lightweight SVG wrapper that provides consistent sizing, color inheritance, and themed appearances for icons.
+- [Icon](https://vaneui.com/docs/basic-components/icon.md): Icon shows an SVG icon at one of five sizes, in the color of the text around it. Use it for an icon that stands on its own, as in an empty state.
 - [Alert](https://vaneui.com/docs/basic-components/alert.md): Alert is a live region for messages that follow a user action. It announces itself when it appears, assertively by default or politely on request.
-- [Spinner](https://vaneui.com/docs/basic-components/spinner.md): Spinner indicates that something is in progress. The ring is sized in em, so it scales with the size prop and lines up with text.
+- [Spinner](https://vaneui.com/docs/basic-components/spinner.md): Spinner is a turning ring for a short wait, such as a search that is still running. It comes in five sizes and lines up with text.
 - [Progress](https://vaneui.com/docs/basic-components/progress.md): Progress is a role="progressbar" bar for a task such as an upload or a setup step: a fill that grows with value, or a sliding fill when the length is unknown.
 - [Avatar](https://vaneui.com/docs/basic-components/avatar.md): Avatar is a picture of a person or a team: an image, the initials of the name when there is none, or a person icon. AvatarGroup overlaps several in one row.
 - [Breadcrumb](https://vaneui.com/docs/basic-components/breadcrumb.md): Breadcrumb shows where a page sits in the site: a labelled nav with an ordered list of links that ends at the current page, marked with aria-current.
@@ -70,11 +70,11 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 ## Form Components
 
 - [Forms](https://vaneui.com/docs/form-components/forms.md): Build a React form with VaneUI: Field and native validation, controlled and uncontrolled inputs, error messages, control values, submit, reset and button types.
-- [Input](https://vaneui.com/docs/form-components/input.md): Input lets users enter text, numbers, and other data. A form element with support for various types, validation states, and styling options.
+- [Input](https://vaneui.com/docs/form-components/input.md): Input takes one line of text, such as a name, an email or a search. It can show an icon or a unit inside and marks a wrong value.
 - [Checkbox](https://vaneui.com/docs/form-components/checkbox.md): Allows users to select one or more options from a set. Checkboxes are ideal for binary choices and multiple selections within forms.
 - [Label](https://vaneui.com/docs/form-components/label.md): Label associates text with a form control. Wrap an Input or Checkbox to make the label clickable, or use htmlFor when the control sits outside.
 - [Field](https://vaneui.com/docs/form-components/field.md): Field wires a control to its label, help text and error message. It owns the id, points the label at the control, and links both messages with aria-describedby.
-- [Textarea](https://vaneui.com/docs/form-components/textarea.md): Textarea captures multi-line input. It shares the Input size ramp and appearance props, resizes vertically, and never collapses below three lines.
+- [Textarea](https://vaneui.com/docs/form-components/textarea.md): Textarea is for text of several lines, such as a comment. It takes the sizes and colors of Input, starts at three lines and can grow with the text.
 - [Select](https://vaneui.com/docs/form-components/select.md): Select presents a list of options using the native dropdown, so it stays keyboard and screen-reader correct and behaves as expected on mobile.
 - [Radio](https://vaneui.com/docs/form-components/radio.md): Radio selects exactly one option from a set. RadioGroup shares a name across its options and exposes them as a single labelled group.
 - [SegmentedControl](https://vaneui.com/docs/form-components/segmented-control.md): SegmentedControl picks one option out of a few short ones shown side by side, such as a status filter or a view switch. Each segment is a native radio.
@@ -83,34 +83,34 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 ## Typography Components
 
 - [Text](https://vaneui.com/docs/typography-components/text.md): The primary component for rendering all text content. It provides props to control typographic properties like size, weight, color, and alignment.
-- [PageTitle](https://vaneui.com/docs/typography-components/page-title.md): A specialized component for the primary heading of a page. It ensures consistent styling for top-level titles across your application.
-- [SectionTitle](https://vaneui.com/docs/typography-components/section-title.md): A component for rendering headings of major sections within a page. It helps to create a clear and accessible document structure.
+- [PageTitle](https://vaneui.com/docs/typography-components/page-title.md): PageTitle is the h1 heading that names a screen, such as Settings or Projects. Use one per page.
+- [SectionTitle](https://vaneui.com/docs/typography-components/section-title.md): SectionTitle is the h2 heading that starts a part of a page, such as Billing on a settings screen.
 - [Title](https://vaneui.com/docs/typography-components/title.md): An h3 heading for cards, dialogs and subsections, one level below SectionTitle, with size, color and weight props.
 - [Link](https://vaneui.com/docs/typography-components/link.md): Renders an accessible and themeable anchor link for navigation. Use this to direct users to other pages or external websites.
-- [List](https://vaneui.com/docs/typography-components/list.md): A container for displaying a series of related items in an ordered or unordered fashion. Documents both List and its ListItem entries.
-- [Blockquote](https://vaneui.com/docs/typography-components/blockquote.md): Displays quoted content with an accent border on the start side. Inherits appearance from the parent by default, so it blends into themed containers.
+- [List](https://vaneui.com/docs/typography-components/list.md): List shows bulleted or numbered items, such as the features of a plan or the steps of a setup. Each item is a ListItem.
+- [Blockquote](https://vaneui.com/docs/typography-components/blockquote.md): Blockquote shows a quote with a line beside it. It takes its color from the Card or section around it.
 
 ## Layout Components
 
-- [Container](https://vaneui.com/docs/layout-components/container.md): Manages the main content area by centering it and applying a max-width. It ensures a consistent and readable layout across different screen sizes.
-- [Section](https://vaneui.com/docs/layout-components/section.md): Groups related content and owns the outer padding and background of a page band. Renders as a plain wrapper by default; pass as="section" for a landmark.
+- [Container](https://vaneui.com/docs/layout-components/container.md): Container centers the content of a page and limits its width. Size props from xs to xl set that maximum width.
+- [Section](https://vaneui.com/docs/layout-components/section.md): Section groups related content into one band of a page, with its own padding and background. Pass as="section" and name it to make it a landmark.
 - [Row](https://vaneui.com/docs/layout-components/row.md): A flex row that places its children side by side, centered vertically with a gap, for toolbars, button groups and side-by-side columns.
 - [Col](https://vaneui.com/docs/layout-components/col.md): A vertical flex column with a gap and no padding, for content inside a Row, Card or Section. See when to use Stack.
-- [Stack](https://vaneui.com/docs/layout-components/stack.md): A padded, wrapping column or row with even gaps, set by boolean props. See when to use Col, Row or Card instead.
-- [Card](https://vaneui.com/docs/layout-components/card.md): Card is a container that groups related content with consistent styling. It can contain text, images, and other components.
+- [Stack](https://vaneui.com/docs/layout-components/stack.md): Stack puts items under each other, with a gap between them and padding around them. For a column without padding, use Col.
+- [Card](https://vaneui.com/docs/layout-components/card.md): Card is a bordered box for one thing, such as a product, a profile or a group of settings.
 - [Accordion](https://vaneui.com/docs/layout-components/accordion.md): Accordion shows titled rows that expand to reveal their content. Each item is a native details element, with one open at a time or several with multiple.
 - [Grid](https://vaneui.com/docs/layout-components/grid.md): Grid2 through Grid6 render two to six equal-width columns that reduce on smaller screens. They share one API and differ only in column count.
-- [Divider](https://vaneui.com/docs/layout-components/divider.md): Renders a thin line to separate content and create a clear visual hierarchy. Dividers can be used to group related items in lists and layouts.
+- [Divider](https://vaneui.com/docs/layout-components/divider.md): Divider draws one thin line between two groups on the same surface, such as order items and their total.
 - [Img](https://vaneui.com/docs/layout-components/img.md): Displays images with VaneUI styling support including sizes, shapes, borders, shadows, and object-fit options.
 - [Table](https://vaneui.com/docs/layout-components/table.md): Table renders semantic table markup with Thead, Tbody, Tfoot, Tr, Th, Td and Caption. The size prop reaches every cell, and a row or cell can override it.
 
 ## Overlay Components
 
-- [Overlay](https://vaneui.com/docs/overlay-components/overlay.md): A fullscreen backdrop overlay for creating modal backgrounds, loading screens, and lightbox effects. Renders via portal with click-to-close and optional blur.
+- [Overlay](https://vaneui.com/docs/overlay-components/overlay.md): Overlay covers the page with a dimmed layer for a photo viewer, a drawer or a loading state. A click outside the content or Escape can close it.
 - [Modal](https://vaneui.com/docs/overlay-components/modal.md): Modal is an accessible dialog with focus trapping, scroll lock and keyboard navigation, rendered in a portal with role="dialog" and aria-modal="true".
 - [Popup](https://vaneui.com/docs/overlay-components/popup.md): A floating element anchored to a trigger element using CSS Anchor Positioning. Supports 12 placement options, width matching, and click-outside dismissal.
-- [Menu](https://vaneui.com/docs/overlay-components/menu.md): A dropdown menu triggered by a button with full keyboard navigation. Contains MenuItem, Divider, and MenuLabel subcomponents.
-- [Tooltip](https://vaneui.com/docs/overlay-components/tooltip.md): A short ink label that describes its trigger on hover and keyboard focus. Comes in sizes xs to xl and takes Popup props directly.
+- [Menu](https://vaneui.com/docs/overlay-components/menu.md): Menu opens a list of actions from a button. It works with the arrow keys and takes labels, dividers and submenus.
+- [Tooltip](https://vaneui.com/docs/overlay-components/tooltip.md): Tooltip shows a few words about a button or link when the user points at it or reaches it with the keyboard.
 
 ## Patterns
 
@@ -122,11 +122,11 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 
 - [How Theming Works](https://vaneui.com/docs/customization/theming-overview.md): How VaneUI theming works: ComponentTheme classes, class mappers, ThemeProvider props and data attributes that style every React component via Tailwind CSS.
 - [Using ThemeProvider](https://vaneui.com/docs/customization/using-theme-provider.md): Wrap a React app in VaneUI's ThemeProvider to set default props for every component, add Tailwind CSS classes per prop, override the theme, or nest themes.
-- [Override a Theme](https://vaneui.com/docs/customization/theme-and-override.md): Customize themes using ThemeProvider's theme and themeOverride properties (applied to providers, not components).
+- [Override a Theme](https://vaneui.com/docs/customization/theme-and-override.md): Use the themeOverride function of ThemeProvider to change base classes and defaults that themeDefaults and extraClasses cannot reach.
 - [Set Default Props](https://vaneui.com/docs/customization/theme-defaults.md): Set app-wide default props with ThemeProvider themeDefaults, such as a filled VaneUI Button everywhere, and see how defaults merge with component props.
 - [Add Classes per Prop](https://vaneui.com/docs/customization/extra-classes.md): Attach your own Tailwind CSS classes to VaneUI components when a boolean prop is active, with ThemeProvider extraClasses: hover effects, animations, sizes.
 - [CSS Variables](https://vaneui.com/docs/customization/css-variables.md): Change VaneUI colors and sizing with CSS custom properties: the three-tier variable system, color groups, and global or scoped overrides, no component edits.
-- [Dark Mode](https://vaneui.com/docs/customization/dark-mode.md): Use data-theme="dark" on html or a wrapper for dark mode, data-theme="light" for light regions, and light-dark() for colors in both schemes.
+- [Dark Mode](https://vaneui.com/docs/customization/dark-mode.md): Dark mode with data-theme: "system" follows the device, "dark" is always dark, "light" makes a light region, and light-dark() sets both colors.
 - [Customizing Styles](https://vaneui.com/docs/customization/customizing-styles.md): Override VaneUI React component styles with Tailwind CSS classes in className: which properties win, when a CSS variable or a prop fits better, and pitfalls.
 - [Variant Inheritance](https://vaneui.com/docs/customization/variant-inheritance.md): Which VaneUI React components paint their own colors and which inherit them from a parent, why explicit props win, and how inheritAppearance works.
 
@@ -134,7 +134,7 @@ Button, IconButton, Badge, Chip, Code, Card, Row, Col, Stack, NavLink, MenuItem,
 
 - [Dark Mode Tokens with light-dark() and Tailwind CSS v4](https://vaneui.com/docs/guides/light-dark-tailwind-v4.md): Build dark mode tokens with CSS light-dark() and Tailwind CSS v4: how color-scheme picks a value, where VaneUI declares pairs, and how to override them.
 - [OKLCH Color Scales for UI Themes](https://vaneui.com/docs/guides/oklch-color-scales.md): Build an 11-step OKLCH color scale for a UI theme: lightness targets, chroma per step, sRGB gamut limits, hex conversion and mapping steps to VaneUI roles.
-- [Checking Color Contrast in Light and Dark Mode](https://vaneui.com/docs/guides/color-contrast-light-dark.md): Check color contrast in light and dark mode against WCAG 2.2 AA: the luminance formula, testing light-dark() pairs, and choosing text for filled buttons.
+- [Checking Color Contrast in Light and Dark Mode](https://vaneui.com/docs/guides/color-contrast-light-dark.md): Check color contrast in light and dark mode against WCAG 2.2 AA: how to measure a pair, testing light-dark() pairs, and choosing text for filled buttons.
 - [Render Markdown as React Components](https://vaneui.com/docs/guides/markdown-react-components.md): Render Markdown as React components with @vaneui/md: Server Components or the client entry, frontmatter, vaneui fences, rendererTheme and untrustedPreset.
 - [Responsive Page Sections Without Breakpoint Classes](https://vaneui.com/docs/guides/responsive-sections.md): Build responsive page sections in React without breakpoint classes: mobileStack, tabletStack, hide and show props, responsive padding and a pricing example.
 

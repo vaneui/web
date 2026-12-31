@@ -1,15 +1,14 @@
 ---
 componentKey: stack
 importPath: 'import { Stack } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/stack/Stack.tsx
 since: 1.0.0
 ---
 
-Stack holds a group of items and keeps them clear of its own edges: unlike [Col](/docs/layout-components/col), it comes with `padding` and `flexWrap`. It has no border and square corners, so when the group needs a visible border and rounded corners, use [Card](/docs/layout-components/card), which has both by default. For a single line of items that should not wrap, use [Row](/docs/layout-components/row).
+A Stack is a column of items with padding around them. Use it for a form, a sidebar or a panel that sits on the page with no border.
 
 ## Basic usage
 
-`Stack` defaults to `column`, `flex`, `gap`, `padding`, `flexWrap`, `md`, `noBorder`, `noInsetRing`, `outline`, and `sharp`: you don't need to pass any of these. Pass `href` to render `Stack` as `<a>` instead of `<div>`. A focus-visible outline auto-enables when `href` is set.
+A Stack leaves a gap between its children. It also wraps by default: with a fixed height, extra items move into a second column (see [the question below](#why-do-the-items-of-my-stack-sit-in-two-columns)). With `href` it becomes a [link](#as-link).
 
 ```tsx demo
 <Stack role="group" aria-labelledby="filters-title">
@@ -28,21 +27,14 @@ Stack holds a group of items and keeps them clear of its own edges: unlike [Col]
 
 ## Stack, Card or Col: choosing a padded group
 
-Stack is a padded group with no border or background of its own: the outer column of a form, a sidebar or a panel that sits on the page. Reach for another component when the job is different:
+A Stack has no background of its own either. Use another component when the job is different:
 
-- A group inside a surface that already pads, such as a Card or a Section: [Col](/docs/layout-components/col), so the insets do not add up.
+- A group inside a box that already has padding, such as a Card or a Section: [Col](/docs/layout-components/col), so the paddings do not add up.
 - A group that reads as one object, with a border and rounded corners: [Card](/docs/layout-components/card).
 - One line of items that should not wrap: [Row](/docs/layout-components/row).
 - Tiles of equal width: [Grid](/docs/layout-components/grid).
 
-## Stack vs Col
-
-`Stack` and `Col` are both vertical flex columns. The difference is opinion:
-
-- **`Stack`** = `padding: true` + `flexWrap: true`: a padded, wrap-friendly container.
-- **`Col`** = `noPadding`: a bare structural column you compose inside other surfaces.
-
-Use `Stack` when the column owns its own breathing room. Use `Col` when an outer `Card` / `Section` / `Container` already supplies the padding.
+A Stack pads its content and a Col does not:
 
 ```tsx demo
 <Row itemsStart>
@@ -65,7 +57,7 @@ Use `Stack` when the column owns its own breathing room. Use `Col` when an outer
 
 ## Direction
 
-Use `row` for horizontal layout. Default is `column` (vertical).
+A Stack is a column by default. Add `row` to place the items side by side.
 
 ```tsx demo
 <Row itemsStart>
@@ -88,7 +80,7 @@ Use `row` for horizontal layout. Default is `column` (vertical).
 
 ## Spacing
 
-Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to scale gap and padding together, or `noGap` to remove the gap.
+The size sets the gap and the padding: `<Stack lg>`. To change only the gap, use `gapXs` to `gapXl`, or `noGap` for none.
 
 ```tsx demo
 <Row sm itemsStart flexWrap>
@@ -122,7 +114,7 @@ Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to scale gap and padding together,
 
 ## Padding sizes
 
-`padding` is on by default. The padding value scales with the size prop. Use `noPadding` to remove it entirely.
+A Stack has padding by default, and the size sets how much. Use `noPadding` to remove it. The examples use classes such as `min-w-40` and `h-56`, which need [your own Tailwind build](/docs/getting-started/installation#css-setup).
 
 ```tsx demo
 <Row itemsStart flexWrap>
@@ -155,7 +147,7 @@ Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to scale gap and padding together,
 
 ## Items (cross axis)
 
-Stack has no `items` default, so children stretch to fill the width. Override with `itemsStart`, `itemsCenter`, `itemsEnd`, `itemsBaseline`, or `itemsStretch`.
+The cross axis of a column Stack runs from left to right. Children stretch to the full width unless you add `itemsStart`, `itemsCenter`, `itemsEnd` or `itemsBaseline`. `itemsStretch` stretches them again.
 
 ```tsx demo
 <Row itemsStart flexWrap>
@@ -184,7 +176,7 @@ Stack has no `items` default, so children stretch to fill the width. Override wi
 
 ## Justify (main axis)
 
-Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, or `justifyEvenly`. The Stack needs a fixed height for these to have any effect, and `flexNowrap`: a Stack wraps by default, so a child that does not fit the height moves into a second column.
+The main axis of a column Stack runs from top to bottom. Place the children along it with `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround` or `justifyEvenly`. These work only when the Stack is taller than its content. Add `flexNowrap` too, or a child that does not fit moves into a second column.
 
 ```tsx demo
 <Row itemsStart flexWrap>
@@ -223,32 +215,34 @@ Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`
 
 ## Wrap behavior
 
-`flexWrap` is on by default. In a horizontal Stack, items wrap to the next line when they would overflow the container. Use `flexNowrap` to force everything onto a single line: the items shrink as far as their content allows, and `overflowXAuto` scrolls the rest.
+With `row`, items that do not fit go to the next line. To keep them on one line and scroll sideways, use `flexNowrap overflowXAuto`.
 
 ```tsx demo
-<Col>
-  <Text fontSemibold>flexWrap (default): items wrap when they overflow</Text>
-  <Stack row border className="max-w-xs">
-    <Card xs>Item 1</Card>
-    <Card xs>Item 2</Card>
-    <Card xs>Item 3</Card>
-    <Card xs>Item 4</Card>
-    <Card xs>Item 5</Card>
-  </Stack>
-  <Text fontSemibold>flexNowrap: items shrink to fit one line</Text>
-  <Stack row flexNowrap overflowXAuto tabIndex={0} role="region" aria-label="Items on one line" border className="max-w-xs">
-    <Card xs>Item 1</Card>
-    <Card xs>Item 2</Card>
-    <Card xs>Item 3</Card>
-    <Card xs>Item 4</Card>
-    <Card xs>Item 5</Card>
-  </Stack>
-</Col>
+<Grid2>
+  <Col>
+    <Text fontSemibold>flexWrap (default): items wrap when they overflow</Text>
+    <Stack row border>
+      <Card xs>Item 1</Card>
+      <Card xs>Item 2</Card>
+      <Card xs>Item 3</Card>
+      <Card xs>Item 4</Card>
+      <Card xs>Item 5</Card>
+    </Stack>
+    <Text fontSemibold>flexNowrap: items stay on one line</Text>
+    <Stack row flexNowrap overflowXAuto tabIndex={0} role="region" aria-label="Items on one line" border>
+      <Card xs noShrink>Item 1</Card>
+      <Card xs noShrink>Item 2</Card>
+      <Card xs noShrink>Item 3</Card>
+      <Card xs noShrink>Item 4</Card>
+      <Card xs noShrink>Item 5</Card>
+    </Stack>
+  </Col>
+</Grid2>
 ```
 
 ## Variants
 
-Use `filled` or `outline` with appearance props for styled containers. Stack defaults to `sharp`: pair with `rounded` or `pill` for curved corners.
+Add an appearance and `filled` for a solid background, or `border` for a visible outline. A Stack has square corners by default: add `rounded` or `pill` to round them.
 
 ```tsx demo
 <Row itemsStart flexWrap>
@@ -286,7 +280,7 @@ A Text sets its own alignment, so `textCenter` on the Stack does not reach it. U
 
 ## Responsive layout
 
-Use `mobileStack` or `tabletStack` on a horizontal Stack to switch back to a column on narrower viewports.
+Use `mobileStack` or `tabletStack` on a horizontal Stack to switch back to a column on tablets and phones.
 
 ```tsx demo
 <Stack row tabletStack>
@@ -303,37 +297,37 @@ Use `mobileStack` or `tabletStack` on a horizontal Stack to switch back to a col
 
 ## As a form container
 
-Stack's built-in padding makes it a natural container for a form: each `Label` stacks its text above its input, and the Stack provides the vertical rhythm and outer breathing room without any extra wrapper.
+A Stack with `as="form"` spaces and pads a form with no extra wrapper. Enter in a field then submits it. Each `Label` puts its text above its input.
 
 ```tsx demo
-<Stack border rounded className="max-w-sm">
-  <Title>Sign in</Title>
-  <Label>
-    Email
-    <Input type="email" placeholder="you@example.com" />
-  </Label>
-  <Label>
-    Password
-    <Input type="password" placeholder="********" />
-  </Label>
-  <Label row itemsCenter>
-    <Checkbox />
-    Remember me
-  </Label>
-  <Button filled>Sign in</Button>
-</Stack>
+<Grid2>
+  <Stack as="form" border rounded onSubmit={(event) => event.preventDefault()}>
+    <Title>Sign in</Title>
+    <Label>
+      Email
+      <Input type="email" placeholder="you@example.com" />
+    </Label>
+    <Label>
+      Password
+      <Input type="password" placeholder="********" />
+    </Label>
+    <Label row itemsCenter>
+      <Checkbox />
+      Remember me
+    </Label>
+    <Button type="submit" filled>Sign in</Button>
+  </Stack>
+</Grid2>
 ```
 
-## As Link
+## As link
 
-Add `href` to render the Stack as an `<a>` tag, useful for hero cards and large clickable surfaces. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`. A button-styled label inside the link takes `as="span"`: a `<button>` inside an `<a>` is invalid HTML, and the inner control cannot be reached.
+Add `href` to make the whole Stack a link. It renders as an `<a>` and shows a focus ring from the keyboard. `noFocusVisible` leaves the browser's own focus ring instead. Keep the content to a title and a line, with no button or link inside.
 
 ```tsx demo
-<Stack href="/docs/getting-started/installation" border rounded itemsStart className="max-w-md">
-  <Zap size={28} />
-  <PageTitle>Get started in minutes</PageTitle>
-  <Text>Install the package, drop in ThemeProvider, and start shipping.</Text>
-  <Button as="span" filled>Read the guide</Button>
+<Stack href="/docs/getting-started/installation" border rounded>
+  <Title>Installation</Title>
+  <Text>Add the package and one stylesheet.</Text>
 </Stack>
 ```
 
@@ -343,18 +337,19 @@ Use the `as` prop to render the Stack as a Next.js `Link` for client-side naviga
 
 ```tsx
 import Link from 'next/link';
-import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
+import { Stack, Title, Text } from '@vaneui/ui';
 
-<Stack href="/docs/getting-started/installation" as={Link} border rounded itemsStart>
-  <PageTitle>Get started in minutes</PageTitle>
-  <Text>Install the package, drop in ThemeProvider, and start shipping.</Text>
-  <Button as="span" filled>Read the guide</Button>
+<Stack href="/docs/getting-started/installation" as={Link} border rounded>
+  <Title>Installation</Title>
+  <Text>Add the package and one stylesheet.</Text>
 </Stack>
 ```
 
+In a Server Component, see [Client-side links with next/link](/docs/getting-started/nextjs#client-side-links-with-next-link).
+
 ## Lines between children with divided
 
-`divided` draws a 1px line in the divider color between the children in place of the gap, and the children bring their own padding. Add `noPadding` to the Stack so only the lines separate the rows. A Stack wraps by default, and a wrapping Stack draws a line at the start of each new line, so give it `flexNowrap` when its items may wrap. Needs `@vaneui/ui` 1.9.0 or later, and `Row`, `Col` and the Grids take `divided` too.
+`divided` puts a thin line between the children, in place of the gap. The children then need padding of their own. Add `noPadding` to the Stack, so the lines reach its edges. Add `flexNowrap` too: a Stack that wraps leaves a stray line at the start of each new column or row.
 
 ```tsx demo
 <Stack divided noPadding flexNowrap>
@@ -375,19 +370,23 @@ import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 
 ## Scroll shadow and edge fade
 
-`scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky Stack with a surface such as `primary`. `scrollFade` masks the edges of a scrolling Stack where more content is scrolled away. The Stack needs a height, `overflowYAuto` and `flexNowrap`, because a Stack wraps by default. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Stack as without the props. Both need `@vaneui/ui` 1.8.6 or later. A scroll box with no link or control inside takes `tabIndex={0}`, so a keyboard can scroll it, with `role="region"` and an `aria-label` that name it.
+`scrollShadow` adds a drop shadow as the page starts to scroll, for a sticky Stack with an appearance such as `primary`. `scrollFade` fades the edges of a scrolling Stack where more content is hidden. It needs a height, `overflowYAuto` and `flexNowrap`. Where the browser cannot do these effects, the Stack looks as it does without them ([Browser support](/docs/reference/browser-support)).
+
+If there is no link or button inside a scrolling Stack, add `tabIndex={0}`, `role="region"` and an `aria-label` yourself, so that people can scroll it with the keyboard.
 
 ```tsx demo
-<Stack scrollFade overflowYAuto flexNowrap noPadding tabIndex={0} role="region" aria-label="Items" className="h-40 w-56 max-w-full">
-  <Text>Item 1</Text>
-  <Text>Item 2</Text>
-  <Text>Item 3</Text>
-  <Text>Item 4</Text>
-  <Text>Item 5</Text>
-  <Text>Item 6</Text>
-  <Text>Item 7</Text>
-  <Text>Item 8</Text>
-</Stack>
+<Grid2>
+  <Stack scrollFade overflowYAuto flexNowrap noPadding tabIndex={0} role="region" aria-label="Items" className="h-40">
+    <Text>Item 1</Text>
+    <Text>Item 2</Text>
+    <Text>Item 3</Text>
+    <Text>Item 4</Text>
+    <Text>Item 5</Text>
+    <Text>Item 6</Text>
+    <Text>Item 7</Text>
+    <Text>Item 8</Text>
+  </Stack>
+</Grid2>
 ```
 
 ## Stack do and don't
@@ -414,13 +413,13 @@ What you add:
 - `tabIndex={0}`, `role="region"` and an `aria-label` on a Stack that scrolls with nothing focusable inside, as under [Scroll shadow and edge fade](#scroll-shadow-and-edge-fade).
 - Markup in reading order: `row` with `tabletStack` keeps the order of the children.
 
-See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 
 ### Why does my Stack have less padding on a phone?
 
-`responsiveSizing` is on by default, so a Stack scales its padding and gap down below 1024px and again below 768px, and nested Stacks do not use up a narrow screen. Pass `responsiveSizing={false}` to keep one value at every width, or a smaller size prop to tighten it everywhere. `Section`, `Card`, `Container` and `Modal` scale their padding the same way.
+`responsiveSizing` is on by default, so a Stack has less padding below 1024px and less again below 768px. The gap stays the same. Pass `responsiveSizing={false}` to keep the desktop padding, or a smaller size prop to tighten it everywhere. `Section`, `Card`, `Container` and `Modal` reduce their padding the same way.
 
 ### Why do the items of my Stack sit in two columns?
 
@@ -428,4 +427,4 @@ See [Accessibility](/docs/foundations/accessibility) for what every screen needs
 
 ### How do I pad only the sides or only the top and bottom of a Stack?
 
-Use `paddingX` for the left and right sides or `paddingY` for the top and bottom; both scale with the size prop like `padding`. For a single side, such as the top, a class like `pt-6` applies on desktop, and below 1024px the theme's own padding returns on that side. `noPadding` removes all of it.
+Use `paddingX` for the left and right sides or `paddingY` for the top and bottom; both scale with the size prop like `padding`. For a single side, a class such as `pt-6` from your own Tailwind build works on desktop only: below 1024px the theme's padding returns on that side. `noPadding` removes all of it.

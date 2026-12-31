@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { ThemeProvider, Col, Text } from '@vaneui/ui';
-import { compile } from './compile';
+import { compile, errorText } from './compile';
 
 function ErrorNotice({ message }: { message: string }) {
   return (
@@ -20,10 +20,10 @@ class RenderBoundary extends React.Component<
 > {
   state = { error: null as string | null };
   static getDerivedStateFromError(err: unknown) {
-    return { error: err instanceof Error ? err.message : String(err) };
+    return { error: errorText(err) };
   }
   render() {
-    if (this.state.error) return <ErrorNotice message={this.state.error} />;
+    if (this.state.error !== null) return <ErrorNotice message={this.state.error} />;
     return this.props.children;
   }
 }

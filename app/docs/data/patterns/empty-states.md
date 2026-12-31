@@ -61,7 +61,7 @@ A short table or list inside a larger page does not need the icon or the centere
 ```tsx preview
 <Card>
   <Text label>Recent comments</Text>
-  <Text secondary>No comments yet. Add the first one below.</Text>
+  <Text secondary>No comments yet. <Link href="#rules-for-empty-states">Write the first one</Link>.</Text>
 </Card>
 ```
 

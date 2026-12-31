@@ -3,13 +3,14 @@ import React from 'react';
 import { Badge, Button, Col, Input, Row, Select, Text, ThemeProvider } from '@vaneui/ui';
 import { CONTROL_HEIGHTS, CONTROL_HEIGHTS_DESCRIPTION, DEFAULT_CONTROL_SIZE } from '../../../lib/reference/tokens';
 import { CONTROL_SCALE } from '../../../lib/reference/typeScale';
+import { UsedBy } from './parts';
 
 export default function ControlHeights() {
   return (
     <ThemeProvider mergeStrategy="replace">
       <div data-reference="control-heights" className="ref-block">
         <Col>
-          {CONTROL_HEIGHTS_DESCRIPTION && <Text sm secondary>{CONTROL_HEIGHTS_DESCRIPTION}</Text>}
+          <Text sm secondary><UsedBy text={CONTROL_HEIGHTS_DESCRIPTION}/></Text>
           <Col as="ul" role="list" aria-label="Control heights" noGap divided>
             {CONTROL_HEIGHTS.map((h) => {
               const measured = { [h.size]: true, 'data-token': h.path, 'data-value': h.px, 'data-measure': 'height' };

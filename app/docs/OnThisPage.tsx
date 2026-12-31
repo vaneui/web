@@ -137,6 +137,8 @@ export function OnThisPage({sections}: OnThisPageProps) {
                 'pl-12'
               }`}
               onClick={(e: React.MouseEvent) => {
+                // A new tab or window opens at the section by its address
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
                 handleClick(section.id);
               }}

@@ -1,30 +1,12 @@
-`ThemeProvider` wraps your application and passes the theme to every component inside it. Use it to set default props, add classes or change the theme.
+`ThemeProvider` changes how components look across your app, or in one part of it. Use it to set default props, add classes or edit the theme. You need it only to change something: without it, components use the built-in theme.
 
 ## Basic setup
 
-### Minimal ThemeProvider
-
-The most basic setup requires no configuration. Components use their built-in defaults:
-
-```tsx
-import { ThemeProvider, Button, Badge, Card } from '@vaneui/ui';
-
-function App() {
-  return (
-    <ThemeProvider>
-      <div>
-        <Button>Default Button</Button>
-        <Badge>Default Badge</Badge>
-        <Card>Default Card</Card>
-      </div>
-    </ThemeProvider>
-  );
-}
-```
+Wrap the part of your app that you want to change.
 
 ### Setting default props
 
-Configure default [boolean props](/docs/getting-started/core-concepts) for all components:
+Set default [boolean props](/docs/getting-started/core-concepts) for every component inside:
 
 ```tsx
 import { ThemeProvider, Button, Card } from '@vaneui/ui';
@@ -51,7 +33,9 @@ function App() {
 }
 ```
 
-Most components take props directly. **Components with sub-themes** (`button`, `card`, `checkbox`, `field`, `radio`, `switch`, `modal`, `menu`, `navLink`, `table`, `progress`, `breadcrumb`, `segmentedControl`, `accordion`) are nested by sub-theme name (`main`, `content`, `input`, `item`, `root`, etc.). For example, `Checkbox` keeps its box props under `input`: `themeDefaults={{ checkbox: { input: { lg: true, success: true } } }}` makes every checkbox large and green.
+Most components take props directly, such as `badge: { success: true }`. Some have parts, and their props go under the part name: `button: { main: … }`.
+
+These components have parts: `button`, `card`, `checkbox`, `field`, `radio`, `switch`, `modal`, `menu`, `navLink`, `table`, `progress`, `breadcrumb`, `segmentedControl` and `accordion`. Part names include `main`, `content`, `input`, `item` and `root`. For example, `themeDefaults={{ checkbox: { input: { lg: true, success: true } } }}` makes every checkbox large and green.
 
 ## ThemeProvider props
 
@@ -62,7 +46,7 @@ Set default boolean props per component type:
 ```tsx
 <ThemeProvider themeDefaults={{
   button: { main: { md: true, filled: true } }, // nested under `main`
-  badge: { success: true, sm: true },
+  badge: { success: true, lg: true },
   card: { main: { secondary: true } },          // nested under `main`
   text: { primary: true },
 }}>
@@ -72,38 +56,35 @@ Set default boolean props per component type:
 
 ### extraClasses
 
-Add additional CSS classes based on active props:
+Add CSS classes when a prop is on. [Add Classes per Prop](/docs/customization/extra-classes) covers it in full:
 
 ```tsx demo
 <ThemeProvider extraClasses={{
   button: {
     main: {
-      primary: 'shadow-lg hover:shadow-xl transition-shadow',
-      danger: 'motion-safe:animate-pulse',
+      primary: 'shadow-lg hover:shadow-xl',
+      danger: 'ring-2 ring-red-300',
     },
   },
-  card: {
-    main: { filled: 'backdrop-blur-sm' },
-  },
 }}>
-  <Button primary>Button with shadow</Button>
-  <Button danger>Pulsing danger button</Button>
+  <Button>Button with shadow</Button>
+  <Button danger>Danger button with a ring</Button>
 </ThemeProvider>
 ```
 
 ### themeOverride
 
-A function with [direct access to the full theme](/docs/customization/theme-and-override), for changes the declarative options can't express (like appending to a component's base classes):
+A function with [direct access to the full theme](/docs/customization/theme-and-override). Use it for changes that the other props cannot express, such as adding to a component's base classes. Base classes are the ones a component always has:
 
 ```tsx
 <ThemeProvider themeOverride={(theme) => {
   // Modify base classes
-  theme.button.main.base += ' uppercase tracking-wide';
+  theme.button.main.base += ' active:scale-95';
 
   // Modify default props
   theme.button.main.defaults = {
     ...theme.button.main.defaults,
-    fontBold: true, // wins over the built-in fontMedium (from 1.14.0)
+    fontBold: true, // wins over the built-in fontMedium
   };
 
   return theme;
@@ -135,7 +116,7 @@ Control how nested ThemeProviders combine (`'merge'` or `'replace'`):
 
 ## Nested theming
 
-Override themes for specific sections of your app:
+Change the theme for one section of your app:
 
 ```tsx
 import { ThemeProvider, Button, Badge, Section } from '@vaneui/ui';
@@ -143,7 +124,8 @@ import { ThemeProvider, Button, Badge, Section } from '@vaneui/ui';
 function NestedThemeApp() {
   return (
     <ThemeProvider themeDefaults={{
-      button: { main: { fontBold: true } } // bold buttons across the app
+      button: { main: { fontBold: true } }, // bold buttons across the app
+      badge: { success: true },
     }}>
       <div>
         <Button>Bold Primary Outline Button</Button>
@@ -165,25 +147,22 @@ function NestedThemeApp() {
 
 ## Accessing theme context
 
-Use the `useTheme` hook to access theme values in custom components:
+Use the `useTheme` hook when your own component should follow the app's theme. This tag is a pill when the app made its buttons pills:
 
 ```tsx
-import { useTheme } from '@vaneui/ui';
+import { Chip, useTheme } from '@vaneui/ui';
 
-function CustomComponent() {
+function FilterTag({ children }: { children: React.ReactNode }) {
   const theme = useTheme();
 
-  // Compound themes are nested by sub-part
-  const buttonTheme = theme?.button.main;
-  const cardTheme = theme?.card.main;
-
-  return <div>Custom component</div>;
+  // Components with parts keep them by name, such as button.main
+  return <Chip pill={theme?.button.main.defaults.pill}>{children}</Chip>;
 }
 ```
 
 ## Custom colors
 
-VaneUI uses CSS variables for colors. Override them globally or for specific sections:
+VaneUI uses CSS variables for colors. Set them for the whole page or for one section:
 
 ```css
 /* Global color override, after the VaneUI stylesheet */
@@ -198,6 +177,7 @@ VaneUI uses CSS variables for colors. Override them globally or for specific sec
 [data-theme]:not(:root) {
   --color-text-primary: light-dark(#6d28d9, #c4b5fd);
   --color-bg-primary: light-dark(#f5f3ff, #2e1065);
+  --color-bg-raised: light-dark(#f5f3ff, #2e1065);
   --color-border-primary: light-dark(#c4b5fd, #6d28d9);
 }
 
@@ -208,14 +188,20 @@ VaneUI uses CSS variables for colors. Override them globally or for specific sec
 }
 ```
 
-A scoped value needs a `light-dark()` pair to switch with the color scheme, and `light-dark()` needs `color-scheme`, which the `data-theme` attribute sets. A page without `data-theme` takes the light side. Components that tint under the pointer take the hue of their hover and pressed colors from `--color-bg-hover-info` and `--color-bg-active-info` (a light outline `Button` also rests on the hover token), which keep the library's values unless you set them too. The default fields and toggles paint `--color-bg-form`, not `--color-bg-primary`, so set that token as well to recolor them.
+To make a scoped color work in light and dark, give it two values with `light-dark()`. The page needs a `data-theme` attribute for this. Without one, you get the light value.
+
+Some other tokens often need setting too:
+
+- Hover and pressed colors take their hue from `--color-bg-hover-info` and `--color-bg-active-info`. In light mode an outline info `Button` also uses the hover color at rest. Set them too if they should match.
+- The default fields, `Checkbox` and `Radio` paint `--color-bg-form`, not `--color-bg-primary`.
+- In dark mode, a `Card`, a dialog and an outline `Button` paint `--color-bg-raised`, not `--color-bg-primary`.
 
 ```tsx
 function App() {
   return (
     <ThemeProvider>
-      <Button primary>Uses CSS variable colors</Button>
-      
+      <Button>Uses CSS variable colors</Button>
+
       <div className="marketing-section">
         <Button info>Uses scoped info colors</Button>
       </div>
@@ -228,21 +214,21 @@ function App() {
 
 ### Consistent appearance theme
 
-Apply one appearance across components for a consistent look:
+Apply one appearance to several components. For navigation, use [NavLink](/docs/basic-components/navlink), not `Button`:
 
 ```tsx
 function ConsistentThemeApp() {
   return (
     <ThemeProvider themeDefaults={{
-      button: { main: { info: true, filled: true } },
+      navLink: { root: { info: true } },
       card: { main: { info: true } },
       badge: { info: true },
     }}>
-      <nav>
-        <Button>Home</Button>
-        <Button>About</Button>
+      <Row as="nav" aria-label="Main">
+        <NavLink href="/" wFit active>Home</NavLink>
+        <NavLink href="/about" wFit>About</NavLink>
         <Badge>New</Badge>
-      </nav>
+      </Row>
     </ThemeProvider>
   );
 }
@@ -250,7 +236,7 @@ function ConsistentThemeApp() {
 
 ### Section-specific styling
 
-Different themes for different areas:
+Use a different theme for each area:
 
 ```tsx
 function MultiSectionApp() {
@@ -288,8 +274,11 @@ function MultiSectionApp() {
 
 Each way of changing the theme has its own guide:
 
-- **[How Theming Works](/docs/customization/theming-overview)**: Understand the theme architecture
-- **[Override a Theme](/docs/customization/theme-and-override)**: Replace or modify the theme with `theme` and `themeOverride`
-- **[Set Default Props](/docs/customization/theme-defaults)**: Set application-wide default values
-- **[Add Classes per Prop](/docs/customization/extra-classes)**: Add custom CSS classes
-- **[CSS Variables](/docs/customization/css-variables)**: Customize colors using CSS custom properties
+- **[How Theming Works](/docs/customization/theming-overview)**: how the theme is put together
+- **[Override a Theme](/docs/customization/theme-and-override)**: edit the whole theme with `themeOverride`
+- **[Set Default Props](/docs/customization/theme-defaults)**: set defaults for the whole app
+- **[Add Classes per Prop](/docs/customization/extra-classes)**: add your own CSS classes
+- **[Customizing Styles](/docs/customization/customizing-styles)**: change one element with `className`
+- **[CSS Variables](/docs/customization/css-variables)**: change colors with CSS custom properties
+- **[Dark Mode](/docs/customization/dark-mode)**: light, dark and system themes
+- **[Variant Inheritance](/docs/customization/variant-inheritance)**: which colors children take from their parent

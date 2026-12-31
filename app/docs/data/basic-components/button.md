@@ -1,7 +1,6 @@
 ---
 componentKey: button
 importPath: 'import { Button } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/button/Button.tsx
 since: 1.0.0
 ---
 
@@ -29,7 +28,12 @@ Use Button for an action the reader starts. A Button with `href` suits a call to
 
 ## Sizes
 
-Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. The heights are 24, 32, 36, 40 and 48px from `xs` to `xl`, shared with Input, Select and the SegmentedControl track, and the text is 12px at `xs`, 14px from `sm` to `lg` and 16px at `xl`.
+Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. A size sets the height, text, padding, gap and corners together. Input, Select and SegmentedControl use the same heights.
+
+| Size | `xs` | `sm` | `md` | `lg` | `xl` |
+|------|------|------|------|------|------|
+| Height | 24px | 32px | 36px | 40px | 48px |
+| Text | 12px | 14px | 14px | 14px | 16px |
 
 ```tsx demo
 <Row flexWrap>
@@ -43,7 +47,7 @@ Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives 
 
 ## Appearances
 
-Each `appearance` prop maps to a semantic color from the active theme. `primary` is the default.
+One prop sets the color, such as `<Button danger>`. Without one, a Button is `primary`.
 
 ```tsx demo
 <Row flexWrap>
@@ -85,13 +89,14 @@ Buttons can be styled as `filled`, `outline` (default), or `ghost`.
 
 ## Shapes
 
-Button supports four shapes: `squircle` (default, a smooth corner that matches `rounded` in browsers without `corner-shape`), `rounded`, `pill`, and `sharp`.
+Button supports four shapes: `squircle` (default), `rounded`, `pill` and `sharp`. A squircle is a smooth corner. Where the browser cannot draw it, it looks like `rounded` ([Browser support](/docs/reference/browser-support)).
 
 ```tsx demo
 <Row flexWrap>
-  <Button pill>Subscribe</Button>
-  <Button sharp>Subscribe</Button>
-  <Button rounded>Subscribe</Button>
+  <Button>Squircle</Button>
+  <Button rounded>Rounded</Button>
+  <Button pill>Pill</Button>
+  <Button sharp>Sharp</Button>
 </Row>
 ```
 
@@ -110,7 +115,7 @@ Use `disabled` to prevent interaction.
 
 ### Loading state
 
-Set `loading` to swap the label for a spinner and auto-disable the button. The width is kept, so the layout does not jump when the state flips.
+`loading` shows a spinner over the label and disables the button. The width stays the same, so the layout does not jump. Screen readers hear the button as busy and still read its label.
 
 ```tsx demo
 <Row flexWrap>
@@ -120,16 +125,20 @@ Set `loading` to swap the label for a spinner and auto-disable the button. The w
 </Row>
 ```
 
-The ring is the `Spinner` component, so there is one spinner in the library and restyling `theme.spinner` restyles both. The button forwards its own size, and the ring inherits the button's text color: a filled button gets a light ring, an outline button a dark one.
-
-It is decorative here rather than a live region. The button already carries `aria-busy`, so the Spinner's `role="status"` is suppressed and the accessible name stays the button's own.
+Turn `loading` on when the action starts and off when it ends. Here a one-second wait stands in for the request.
 
 ```tsx demo
 const [loading, setLoading] = useState(false);
 
+const save = async () => {
+  setLoading(true);
+  await new Promise((resolve) => setTimeout(resolve, 1000));
+  setLoading(false);
+};
+
 return (
-  <Button loading={loading} onClick={() => setLoading(true)}>
-    Submit
+  <Button loading={loading} onClick={save}>
+    Save changes
   </Button>
 );
 ```
@@ -163,23 +172,17 @@ At every size, an inline icon follows the [icon scale for controls](/docs/founda
 
 ## Font weights
 
-Buttons default to `fontMedium`. Use any of the standard weight props to override.
+A Button label is `fontMedium`. Any weight prop changes it, such as `fontNormal` or `fontBold`.
 
 ```tsx demo
 <Row flexWrap>
-  <Button fontThin>Submit</Button>
-  <Button fontExtralight>Submit</Button>
-  <Button fontLight>Submit</Button>
-  <Button fontNormal>Submit</Button>
-  <Button fontMedium>Submit</Button>
-  <Button fontSemibold>Submit</Button>
-  <Button fontBold>Submit</Button>
-  <Button fontExtrabold>Submit</Button>
-  <Button fontBlack>Submit</Button>
+  <Button fontNormal>fontNormal</Button>
+  <Button>fontMedium (default)</Button>
+  <Button fontBold>fontBold</Button>
 </Row>
 ```
 
-## As Link
+## Link with href
 
 Pass `href` to render the button as an `<a>` for navigation.
 
@@ -201,26 +204,14 @@ import { Button } from '@vaneui/ui';
 <Button href="/docs" as={Link}>Documentation</Button>
 ```
 
+In a Server Component, pass the link from a small client file, as [client-side links with next/link](/docs/getting-started/nextjs#client-side-links-with-next-link) shows.
+
 ## How Button centers its label
 
-A browser centers the line box of a font, and that box is rarely even around the letters. A label therefore sits a fraction of a pixel above or below the middle of its button, in a direction that depends on the font. Since 1.7.0, Button renders each run of its own text in a `<span class="vane-text-run">`, and the stylesheet trims that span to the height of the capital letters with `text-box`. The label sits in the middle with any font, and the button keeps its size.
+Button wraps its label in a `<span class="vane-text-run">`, so the text sits in the middle with any font. Where the browser cannot do this, the label sits where the font places it. [IconButton](/docs/basic-components/icon-button), [Badge](/docs/basic-components/badge), [Chip](/docs/basic-components/chip), [Alert](/docs/basic-components/alert), [Tooltip](/docs/overlay-components/tooltip) and [Menu](/docs/overlay-components/menu) items wrap their text the same way.
 
-```tsx
-<Button><Download/> Download</Button>
-```
-
-```html
-<button class="vane-button ...">
-  <svg></svg>
-  <span class="vane-text-run"> Download</span>
-</button>
-```
-
-[IconButton](/docs/basic-components/icon-button), [Badge](/docs/basic-components/badge), [Chip](/docs/basic-components/chip), [Alert](/docs/basic-components/alert), [Tooltip](/docs/overlay-components/tooltip) and the items and labels of a [Menu](/docs/overlay-components/menu) wrap their text the same way. [NavLink](/docs/basic-components/navlink) trims the label span it already renders. The markup has three consequences:
-
-- In a test, find the component by its role or its class, for example `getByRole('button', { name: 'Download' })`. `getByText('Download')` returns the span, not the button.
-- Text passed as an element (a translation component, a fragment, a `<span>` of your own) is not wrapped and renders where the line box of the font puts it. Give your own span `className="vane-text-run"` to center it the same way.
-- The trim needs the CSS `text-box` property: Chrome and Edge 133, Safari 18.2 or Firefox 154. An older browser renders the span without the trim, so the text stays where it was before 1.7.0.
+- In a test, find the button by its role, as in `getByRole('button', { name: 'Download' })`. `getByText('Download')` returns the span, not the button.
+- Text you pass as an element, such as your own `<span>` or a translation component, is not wrapped. Give your span `className="vane-text-run"` to center it the same way.
 
 ## Button do and don't
 
@@ -262,8 +253,9 @@ Button renders a native `<button>`, or an `<a>` with `href`, so the browser supp
 
 What VaneUI does for you:
 
-- A 2px focus ring shows on keyboard focus (`:focus-visible`), and not after a mouse click.
-- `disabled` sets the native attribute, so the Button leaves the tab order. A disabled Button with `href` instead renders an `<a>` without `href`, with `role="link"` and `aria-disabled="true"`: it stays in the tab order and ignores clicks, Enter and Space. From `@vaneui/ui` 1.15.0 a disabled or loading Button keeps the pointer and shows `not-allowed` instead of letting it through to the page, so a [Tooltip](/docs/overlay-components/tooltip) around it opens on hover and can say why.
+- A focus ring shows on keyboard focus, and not after a mouse click.
+- `disabled` sets the native attribute, so the Button leaves the tab order. A disabled Button with `href` instead renders an `<a>` without `href`, with `role="link"` and `aria-disabled="true"`: it stays in the tab order and ignores clicks, Enter and Space.
+- A disabled or loading Button shows a `not-allowed` cursor and still takes the pointer, so a [Tooltip](/docs/overlay-components/tooltip#tooltip-on-a-disabled-button) around it can explain why.
 - `loading` disables the Button and sets `aria-busy="true"`, and the label stays the accessible name (see [Loading state](#loading-state)).
 
 What you add:
@@ -272,7 +264,7 @@ What you add:
 - A message when a slow action finishes. Not every screen reader announces `aria-busy`, so say "Changes saved" in a `polite` [Alert](/docs/basic-components/alert).
 - The reason a Button is disabled, in text next to it. A disabled `<button>` takes no focus, so a keyboard user never lands on it to find out why.
 
-The rules every screen shares are on the [Accessibility](/docs/foundations/accessibility) page.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
@@ -280,32 +272,33 @@ Set app-wide Button defaults with `ThemeProvider`'s `themeDefaults`:
 
 ```tsx demo
 <ThemeProvider themeDefaults={{
-  button: { main: { primary: true, lg: true, filled: true } },
+  button: { main: { lg: true, filled: true } },
 }}>
-  <Button>Submit</Button>
+  <Button>Save changes</Button>
 </ThemeProvider>
 ```
 
-Add prop-conditional classes with `extraClasses`, applied whenever the matching boolean prop is active. For compound themes like Button, nest the prop-class map under the sub-theme name (`main` for Button's primary surface):
+`extraClasses` adds a class to every Button that has a given prop. Button's theme is split into parts, so name the part first: `main` is the button itself.
 
 ```tsx demo
 <ThemeProvider extraClasses={{
   button: {
     main: {
-      primary: 'shadow-lg hover:shadow-xl transition-shadow',
-      danger: 'motion-safe:animate-pulse',
+      filled: 'hover:-translate-y-0.5',
     },
   },
 }}>
-  <Button primary>Glowing primary</Button>
+  <Button filled>Lifts on hover</Button>
 </ThemeProvider>
 ```
+
+These are Tailwind classes, so they need your own Tailwind build. The prebuilt stylesheet does not contain them.
 
 ## Frequently asked questions
 
 ### Why do my Button theme defaults have no effect?
 
-Button's theme has sub-themes, so its defaults sit one level down, under `main`: write `themeDefaults={{ button: { main: { filled: true } } }}`, not `{ button: { filled: true } }`. The flat form matches no theme node and does nothing, and a development build logs a console warning about it. `IconButton` has a theme node of its own, `iconButton`, so set both when the two should match.
+Button's theme is split into parts, so its defaults sit one level down, under `main`. Write `themeDefaults={{ button: { main: { filled: true } } }}`, not `{ button: { filled: true } }`. The flat form matches no theme node and does nothing, and a development build logs a console warning about it. `IconButton` has a theme node of its own, `iconButton`, so set both when the two should match.
 
 ### How do I make a Button full width?
 

@@ -1,18 +1,17 @@
 ---
 componentKey: navLink
 importPath: 'import { NavLink } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/navLink/NavLink.tsx
 since: 1.0.0
 ---
 
-NavLink is one entry in a sidebar or a tab bar and points at one destination. In its `<button>` form (no `href`), NavLink defaults to `type="button"`, so a click inside a `<form>` does not submit the form.
+NavLink is one line in a sidebar or one tab in a tab bar. The link of the current page is highlighted with `active`. For a link inside a sentence use [Link](/docs/typography-components/link), and for an action use [Button](/docs/basic-components/button).
 
 ## Basic usage
 
-NavLink renders as an `<a>` when `href` is provided. Mark the link of the current page with `active`. NavLink defaults to `sm` size, `primary` appearance, `outline` variant, `wFull` and `textStart` layout (from `@vaneui/ui` 1.14.0; start is the left in left-to-right pages and the right under `dir="rtl"`), ideal for stacking inside a sidebar `Col`.
+NavLink renders an `<a>` when you pass `href`. Mark the link of the current page with `active`. A NavLink fills the width of its column, so put several in a `Col` to make a sidebar.
 
 ```tsx demo
-<Col as="nav" aria-label="Workspace" noGap className="w-64 max-w-full">
+<Col as="nav" aria-label="Workspace" noGap wFit>
   <NavLink href="#" active>Projects</NavLink>
   <NavLink href="#">Invoices</NavLink>
   <NavLink href="#">Settings</NavLink>
@@ -30,45 +29,45 @@ Use NavLink for the entries of a sidebar, a tab bar or a table of contents: each
 
 ## Sizes
 
-NavLink supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. A NavLink is as tall as a `Button` of its size (24, 32, 36, 40 and 48px from `xs` to `xl`) and sets the same text size. At every size the label is centered by the height of its capital letters: NavLink trims its label span (`vane-nav-link-label`) the way [Button trims its text](/docs/basic-components/button#how-button-centers-its-label).
+NavLink supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. A NavLink is as tall as a [Button](/docs/basic-components/button#sizes) of the same size and has the same text size.
 
 ```tsx demo
-<Col noGap className="w-72 max-w-full">
-  <NavLink xs href="#"><House size={12} /> xs</NavLink>
-  <NavLink href="#"><House size={14} /> sm</NavLink>
-  <NavLink md href="#"><House size={16} /> md</NavLink>
-  <NavLink lg href="#"><House size={18} /> lg</NavLink>
-  <NavLink xl href="#"><House size={20} /> xl</NavLink>
+<Col noGap wFit>
+  <NavLink xs href="#"><House /> xs</NavLink>
+  <NavLink href="#"><House /> sm</NavLink>
+  <NavLink md href="#"><House /> md</NavLink>
+  <NavLink lg href="#"><House /> lg</NavLink>
+  <NavLink xl href="#"><House /> xl</NavLink>
 </Col>
 ```
 
 ## With icon
 
-Put an icon directly inside the NavLink. `gap` is on by default, so spacing is automatic. React elements rendered before any text become the leading icon; text is auto-wrapped in a label span with truncation; elements after text become trailing accessories.
+Put an icon before the text. The icon takes the size of the NavLink. Anything after the text, such as a Badge, sits at the end. A label too long for the line ends in an ellipsis.
 
 ```tsx demo
-<Col noGap className="w-64 max-w-full">
-  <NavLink href="#"><House size={16} /> Home</NavLink>
-  <NavLink href="#" active><FileText size={16} /> Documents</NavLink>
-  <NavLink href="#"><Users size={16} /> Team</NavLink>
-  <NavLink href="#"><Settings size={16} /> Settings</NavLink>
+<Col noGap wFit>
+  <NavLink href="#"><House /> Home</NavLink>
+  <NavLink href="#" active><FileText /> Documents</NavLink>
+  <NavLink href="#"><Users /> Team</NavLink>
+  <NavLink href="#"><Settings /> Settings</NavLink>
 </Col>
 ```
 
 ## Appearances and variants
 
-NavLinks default to `primary outline`. Use `filled` for solid backgrounds. Active state works with all appearances.
+NavLinks default to `primary outline`. Add `filled` to give the active link a solid background. Active state works with all appearances.
 
 ```tsx demo
 <Row flexWrap>
-  <Col className="w-48 max-w-full">
+  <Col wFit>
     <Text sm fontSemibold secondary>Outline (default)</Text>
     <NavLink href="#" active>Primary</NavLink>
     <NavLink href="#" success active>Success</NavLink>
     <NavLink href="#" danger active>Danger</NavLink>
     <NavLink href="#" secondary active>Secondary</NavLink>
   </Col>
-  <Col className="w-48 max-w-full">
+  <Col wFit>
     <Text sm fontSemibold secondary>Filled</Text>
     <NavLink href="#" filled active>Primary</NavLink>
     <NavLink href="#" success filled active>Success</NavLink>
@@ -80,13 +79,14 @@ NavLinks default to `primary outline`. Use `filled` for solid backgrounds. Activ
 
 ## Shapes
 
-NavLink is `squircle` by default (`rounded` draws plain round corners). `sharp` fits a full-bleed sidebar where the item runs to the panel edge; `pill` suits a horizontal nav.
+NavLink is `squircle` by default, and `rounded` draws plain round corners. `sharp` fits a sidebar where the link runs to the panel edge. `pill` suits a horizontal nav. The shape shows on the link's background, so the links below are `active`.
 
 ```tsx demo
-<Col noGap className="w-72 max-w-full">
-  <NavLink href="#">Squircle, the default</NavLink>
-  <NavLink sharp href="#">Sharp</NavLink>
-  <NavLink pill href="#">Pill</NavLink>
+<Col noGap wFit>
+  <NavLink href="#" active>Squircle, the default</NavLink>
+  <NavLink rounded href="#" active>Rounded</NavLink>
+  <NavLink sharp href="#" active>Sharp</NavLink>
+  <NavLink pill href="#" active>Pill</NavLink>
 </Col>
 ```
 
@@ -94,18 +94,18 @@ NavLink is `squircle` by default (`rounded` draws plain round corners). `sharp` 
 
 ### Active state
 
-The `active` prop marks the current page, as on "Projects" in the [first example](#basic-usage). Active NavLinks get a `data-active` attribute for styling; the `href` (anchor) form also gets `aria-current="page"` (the no-href button form omits it).
+The `active` prop marks the current page, as on "Projects" in the [first example](#basic-usage). An active NavLink gets a `data-active` attribute for styling. With `href` it also gets `aria-current="page"`. Without `href` it does not.
 
 ### Disabled state
 
-Use `disabled` to prevent interaction. When `disabled` is combined with `href`, the `href` is dropped and it renders as a non-navigable anchor (`role="link"`, `aria-disabled="true"`) that stays focusable but cannot be followed.
+Use `disabled` to turn a NavLink off. With `href`, it renders an `<a>` without the `href`, with `role="link"` and `aria-disabled="true"`. The keyboard can still reach it, but it cannot be followed.
 
 ```tsx demo
-<Col noGap className="w-64 max-w-full">
-  <NavLink href="#"><House size={16} /> Enabled link</NavLink>
-  <NavLink href="#" disabled><Lock size={16} /> Disabled link</NavLink>
-  <NavLink href="#" active><Settings size={16} /> Current page</NavLink>
-  <NavLink href="#" disabled><Users size={16} /> Restricted</NavLink>
+<Col noGap wFit>
+  <NavLink href="#"><House /> Enabled link</NavLink>
+  <NavLink href="#" disabled><Lock /> Disabled link</NavLink>
+  <NavLink href="#" active><Settings /> Current page</NavLink>
+  <NavLink href="#" disabled><Users /> Restricted</NavLink>
 </Col>
 ```
 
@@ -114,18 +114,18 @@ Use `disabled` to prevent interaction. When `disabled` is combined with `href`, 
 Without `href`, NavLink renders as a `<button>`, useful for menu items that trigger actions instead of navigating.
 
 ```tsx demo
-<Col noGap className="w-64 max-w-full">
-  <NavLink onClick={() => alert('Profile')}><User size={16} /> Profile</NavLink>
-  <NavLink onClick={() => alert('Sign out')}><LogOut size={16} /> Sign out</NavLink>
+<Col noGap wFit>
+  <NavLink onClick={() => alert('Profile')}><User /> Profile</NavLink>
+  <NavLink onClick={() => alert('Sign out')}><LogOut /> Sign out</NavLink>
 </Col>
 ```
 
 ## Sidebar navigation
 
-This sidebar combines icons, an active item, dividers and trailing badges. The active item is semibold on a tinted background, the label takes the free space so a trailing `Badge` sits at the row's end, and icons take the NavLink's size. The active item's text, and any secondary or tertiary Text inside it, is drawn a step closer to the primary text color, so it keeps 4.5:1 on the tint in every appearance (from `@vaneui/ui` 1.13.0).
+This sidebar combines icons, an active item, dividers and badges. The active item is semibold on a tinted background. A `Badge` after the label sits at the end of the row, and icons take the NavLink's size.
 
 ```tsx demo
-<Card className="w-64 max-w-full" noGap>
+<Card wFit noGap>
   <Text sm fontSemibold secondary>Navigation</Text>
   <Divider />
   <NavLink href="#"><House /> Home</NavLink>
@@ -153,17 +153,27 @@ NavLink is `wFull` so sidebar items fill the column. In a horizontal nav or a ta
 
 ## Indicator lines with indicatorStart and indicatorBottom
 
-To mark the current item with a line as well as a tint, add `indicatorStart` or `indicatorBottom`. `indicatorStart` draws a 1px rail on the start edge of every link, and on the `active` link it turns into a 2px mark in the accent color. Stacked links join their rails into one line down the sidebar.
+To mark the current item with a line as well as a tint, add `indicatorStart` or `indicatorBottom`. `indicatorStart` puts a short accent bar inside the active link, at its start edge.
 
 ```tsx demo
-<Col noGap className="w-56 max-w-full">
+<Col noGap wFit>
+  <NavLink href="#" indicatorStart secondary>Billing</NavLink>
+  <NavLink href="#" indicatorStart active>Team</NavLink>
+  <NavLink href="#" indicatorStart secondary>Integrations</NavLink>
+</Col>
+```
+
+For one line down the whole sidebar, make the links `sharp`. Every link then draws a thin line at its edge, and the active one an accent mark.
+
+```tsx demo
+<Col noGap wFit>
   <NavLink href="#" indicatorStart ghost sharp secondary>Installation</NavLink>
   <NavLink href="#" indicatorStart ghost sharp active>Core concepts</NavLink>
   <NavLink href="#" indicatorStart ghost sharp secondary>Theming</NavLink>
 </Col>
 ```
 
-`indicatorBottom` draws an accent bar under the active link, or under a link with `aria-selected="true"` such as a `role="tab"` tab, for a tab bar. Put the tabs in a [Row](/docs/layout-components/row) with `noGap` and `borderB`, so the bar sits on the row's bottom border. On a narrow screen `overflowXAuto` on the Row and `noShrink` on the tabs let the bar scroll sideways instead of cutting the labels.
+For a tab bar, `indicatorBottom` draws an accent bar under the active link. A link with `aria-selected="true"`, such as a `role="tab"` tab, gets it too. Put the tabs in a [Row](/docs/layout-components/row) with `noGap` and `borderB`, so a `sharp` link's bar sits on the row's bottom border. On a narrow screen, `overflowXAuto` on the Row and `noShrink` on the tabs let the row scroll sideways instead of cutting the labels.
 
 ```tsx demo
 <Row noGap borderB overflowXAuto>
@@ -173,53 +183,54 @@ To mark the current item with a line as well as a tint, add `indicatorStart` or 
 </Row>
 ```
 
-The rail and the bottom bar sit on the edge of a `sharp` link. On a rounded, pill or squircle link (`squircle` is the default) the mark is a straight bar inside the link instead: `indicatorStart` draws a 3px accent bar half the link's height, 4px in from the start edge, and `indicatorBottom` a 2px bar under the label. Inactive rounded links draw no rail.
+Neither indicator changes the size of the link, so the text does not move when the active item changes. Inside a `dir="rtl"` container, the start line and bar move to the right edge.
 
-```tsx demo
-<Col noGap className="w-56 max-w-full">
-  <NavLink href="#" indicatorStart secondary>Billing</NavLink>
-  <NavLink href="#" indicatorStart active>Team</NavLink>
-  <NavLink href="#" indicatorStart secondary>Integrations</NavLink>
-</Col>
-```
-
-Neither indicator changes the size of the link, so the text does not move when the active item changes. Inside a `dir="rtl"` container, the start rail and the start bar move to the right edge. The edge examples pair the indicators with `ghost` and `sharp`, so the lines meet square corners, and with `secondary` on the inactive links. The indicator props need `@vaneui/ui` 1.4.5 or later, and the `aria-selected` bar on `indicatorBottom` needs 1.5.0. Before 1.9.0 a rounded link drew the edge rail and mark too, bent along its corners.
-
-`glide` on the [Row](/docs/layout-components/row#sliding-pill-with-glide) or [Col](/docs/layout-components/col#sliding-pill-with-glide) that holds the links replaces their individual hover tints with one pill that slides between them and rests on the active link. It needs `@vaneui/ui` 1.8.6 or later.
+`glide` on the [Row](/docs/layout-components/row#sliding-pill-with-glide) or [Col](/docs/layout-components/col#sliding-pill-with-glide) that holds the links draws one pill that slides between them and rests on the active link. Where the browser cannot slide it, each link shows its own tint ([Browser support](/docs/reference/browser-support)).
 
 ## Selected options in a listbox
 
-A NavLink with `aria-selected="true"` takes the hover fill, so the highlighted option in a listbox, such as a search result picked with the arrow keys, stays visible while the pointer is elsewhere. Give the container `role="listbox"` and each NavLink `role="option"`. With `indicatorStart`, the selected option also gets the accent mark.
+A NavLink with `aria-selected="true"` takes the background it has under the pointer. So the highlighted option in a listbox, such as a search result picked with the arrow keys, stays visible while the pointer is elsewhere. Give the container `role="listbox"` and each NavLink `role="option"`. With `indicatorStart`, the selected option also gets the accent mark.
 
 ```tsx demo
-<Col noGap role="listbox" aria-label="Search results" className="w-56 max-w-full">
+<Col noGap role="listbox" aria-label="Search results" wFit>
   <NavLink role="option" aria-selected="true" indicatorStart ghost sharp>Button</NavLink>
   <NavLink role="option" aria-selected="false" indicatorStart ghost sharp secondary>Badge</NavLink>
   <NavLink role="option" aria-selected="false" indicatorStart ghost sharp secondary>Card</NavLink>
 </Col>
 ```
 
-In a search box built as a combobox, keyboard focus stays in the input, and `aria-activedescendant` on the input names the selected option's `id`. `MenuItem` takes the same fill for `aria-selected="true"`, but its default `role="menuitem"` has no selected state, so use NavLink for options.
+In a search box built as a combobox, keyboard focus stays in the input, and `aria-activedescendant` on the input names the selected option's `id`. `MenuItem` takes the same background for `aria-selected="true"`, but its default `role="menuitem"` has no selected state, so use NavLink for options.
 
 ## Next.js Link integration
 
-Use the `as` prop to render NavLink as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render NavLink as a Next.js `Link` for client-side navigation. `usePathname` gives the path of the current page. It works only in a client file, so the file starts with `'use client'`.
 
 ```tsx
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { NavLink } from '@vaneui/ui';
 
-<NavLink href="/docs" as={Link} active={pathname === '/docs'}>
-  Documentation
-</NavLink>
+export function DocsLink() {
+  const pathname = usePathname();
+
+  return (
+    <NavLink href="/docs" as={Link} active={pathname === '/docs'}>
+      Documentation
+    </NavLink>
+  );
+}
 ```
+
+A Server Component can render `DocsLink`. For a NavLink written in the Server Component itself, see [client-side links with next/link](/docs/getting-started/nextjs#client-side-links-with-next-link).
 
 ## NavLink do and don't
 
 **Do:** mark the current page with `active`. The link gets `aria-current="page"`, so a screen reader says "current page", and it turns semibold on a tint, so it does not rely on color alone.
 
 ```tsx demo
-<Col noGap className="w-56 max-w-full">
+<Col noGap wFit>
   <NavLink href="#">Profile</NavLink>
   <NavLink href="#" active>Billing</NavLink>
   <NavLink href="#">Notifications</NavLink>
@@ -255,7 +266,8 @@ NavLink renders an `<a>` with `href` and a `<button type="button">` without it, 
 
 What VaneUI does for you:
 
-- A focus ring shows on keyboard focus. `noFocusVisible` removes it; keep it unless you draw your own.
+- The button form is `type="button"`, so a click inside a `<form>` does not submit it.
+- A focus ring shows on keyboard focus. `noFocusVisible` leaves the browser's own focus ring instead.
 - `active` adds `aria-current="page"` to the link form only, so an action in the button form is not announced as the current page. An `aria-current` you pass wins, such as `"location"` for an entry in a table of contents.
 - A disabled link stays in the tab order with `aria-disabled="true"`, as [Disabled state](#disabled-state) shows. A disabled button form sets the native attribute and leaves the tab order.
 
@@ -265,7 +277,7 @@ What you add:
 - Arrow keys, if you need them. NavLink handles none: Tab is the expected key in a sidebar, but links you give `role="tab"` or `role="option"` need the arrow-key handling of that pattern from your code.
 - Words for a bare count. A trailing Badge is read as part of the name ("Messages 3"), so give the link an `aria-label` that starts with its visible text, such as "Messages, 3 unread".
 
-See [Accessibility](/docs/foundations/accessibility) for the checks every screen needs.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
@@ -279,8 +291,8 @@ Set app-wide NavLink defaults with `ThemeProvider`'s `themeDefaults`. Style the 
 
 ```css
 .vane-nav-link[data-active] {
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: var(--color-bg-info);
+  color: var(--color-text-info);
   font-weight: 600;
 }
 ```

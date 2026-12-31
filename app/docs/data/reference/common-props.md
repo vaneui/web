@@ -1,498 +1,531 @@
-Most VaneUI components share these layout and utility props. Each component page links here from "Layout & utility props" under its props table.
+These props work on many components. Each one is a boolean, such as `<Row itemsStart>`. Props in the same table usually exclude each other, so pass one. Each component page links here from "Layout & utility props" under its props table.
 
-Component-specific categories are listed on each component's own page because defaults differ. These include **size** (`xs`/`sm`/`md`/`lg`/`xl`), **appearance** (`primary`/`accent`/`secondary`/`tertiary`/`success`/`danger`/`warning`/`info`/`inheritAppearance`), **variant** (`filled`/`outline`/`ghost`, default `outline`), **shape** (`pill`/`rounded`/`sharp`/`squircle`, default `squircle` on most components; see [Shape](#shape)), **padding** (`padding`/`paddingX`/`paddingY`/`noPadding`), **fontWeight**, and **textAlign**. Default **size** is `md`, except the controls and the dense components, which default to `sm`: `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Field`, `Label`, `NavLink`, `MenuItem`, `MenuLabel`, `Tooltip`, `Badge`, `Table`, `Breadcrumb` and `SegmentedControl`. The `ghost` variant renders a transparent background with no border and appearance-colored text, plus a tinted hover background.
+Find the group you need:
 
-## Hide
+- **[Size and spacing](#size-and-spacing):** [gap](#gap), [margin](#margin), [width](#width), [height](#height), [aspect ratio](#aspect-ratio)
+- **[Layout](#layout):** [display](#display), [position](#position), [alignment](#items), [flex](#flex), [overflow](#overflow), [dividers](#divided)
+- **[Text](#text):** [whitespace](#whitespace), [numbers](#numbers), [text wrap](#text-wrap), [screen reader only](#screen-reader-only)
+- **[Look](#look):** [shape](#shape), [border](#border), [shadow](#shadow), [ring](#ring)
+- **[Screen sizes](#screen-sizes):** [hide](#hide), [show](#show), [full width](#responsive-width), [responsive sizing](#responsive)
+- **[Interaction and state](#interaction-and-state):** [focus](#focus-visible), [cursor](#cursor), [scroll effects](#scroll-effects), [loading placeholder](#skeleton)
 
-Hide elements at specific breakpoint sizes for responsive layouts.
+## Size, color and style props
 
-| Prop | Description |
-|------|-------------|
-| `mobileHide` | Hide below 768px (48rem); the 768px boundary itself stays visible |
-| `tabletHide` | Hide below 1024px (64rem); the 1024px boundary itself stays visible |
-| `laptopHide` | Hide below 1280px (80rem); the 1280px boundary itself stays visible |
+The defaults of these props differ by component, so each component page lists its own.
 
-Breakpoints are exclusive (width `<` the boundary). Combining several `*Hide` props resolves to the widest, so `mobileHide tabletHide` hides below 1024px.
+| Kind | Props |
+|------|-------|
+| Size | `xs`, `sm`, `md`, `lg`, `xl` |
+| Appearance (color) | `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` |
+| Variant | `filled`, `outline` (default), `ghost` |
+| Shape | `pill`, `rounded`, `sharp`, `squircle` (default on most components) |
+| Padding | `padding`, `paddingX`, `paddingY`, `noPadding` |
+| Font weight and text alignment | `fontThin` to `fontBlack`; `textStart`, `textCenter`, `textEnd` and others |
 
-## Show
+The default size is `md`. These components default to `sm`: `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Field`, `Label`, `NavLink`, `MenuItem`, `MenuLabel`, `Tooltip`, `Badge`, `Table`, `Breadcrumb` and `SegmentedControl`.
 
-Show elements only below a breakpoint, the reverse of the hide props.
+A `ghost` component has no background or border. Its text takes the appearance color, and a light background shows on hover.
 
-| Prop | Description |
-|------|-------------|
-| `mobileShow` | Show only below 768px (48rem); hidden from 768px up |
-| `tabletShow` | Show only below 1024px (64rem); hidden from 1024px up |
-| `laptopShow` | Show only below 1280px (80rem); hidden from 1280px up |
+Tailwind classes named on this page, such as `top-*`, need your own Tailwind build: see [Installation](/docs/getting-started/installation). [Tailwind to Props](/docs/reference/tailwind-to-props) finds the prop for a class.
 
-Show and hide are separate categories, so they combine: `mobileHide tabletShow` shows an element only from 768 to 1024px. A mobile menu button that disappears once the full navigation fits is `<IconButton tabletShow aria-label="Menu">`.
+## Size and spacing
 
-## Items
+### Gap
 
-Cross-axis alignment for flex items (align-items). Controls how flex children align perpendicular to the flex direction.
-
-| Prop | Description |
-|------|-------------|
-| `itemsStart` | Align items to start (top/left) |
-| `itemsEnd` | Align items to end (bottom/right) |
-| `itemsCenter` | Align items to center |
-| `itemsBaseline` | Align items to baseline |
-| `itemsStretch` | Stretch items to fill container |
-
-## Justify
-
-Main-axis alignment for flex items (justify-content). Controls how flex children distribute along the flex direction.
+Spacing between flex or grid items.
 
 | Prop | Description |
 |------|-------------|
-| `justifyStart` | Pack items toward the start of the main axis |
-| `justifyEnd` | Pack items toward the end of the main axis |
-| `justifyCenter` | Center items along the main axis |
-| `justifyBetween` | Distribute items with space between them |
-| `justifyAround` | Distribute items with space around them |
-| `justifyEvenly` | Distribute items with equal space around them |
-| `justifyStretch` | Stretch items to fill the main axis |
-| `justifyBaseline` | Align items along their baseline on main axis |
-
-## Align self
-
-Cross-axis alignment for a single flex or grid item (align-self), overriding the parent's `items` value for that one child. These props are on `Popup`, `Tooltip`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` and `Switch`.
-
-| Prop | Description |
-|------|-------------|
-| `alignSelfAuto` | Use the parent's align-items value (`align-self: auto`) |
-| `alignSelfStart` | Align this item to the start of the cross axis |
-| `alignSelfEnd` | Align this item to the end of the cross axis |
-| `alignSelfCenter` | Center this item on the cross axis |
-| `alignSelfStretch` | Stretch this item to fill the cross axis |
-| `alignSelfBaseline` | Align this item to its baseline |
-
-## Justify self
-
-Inline-axis alignment for a single grid item within its grid area (justify-self). These props are on `Popup` and `Tooltip`.
-
-| Prop | Description |
-|------|-------------|
-| `justifySelfAuto` | Use the parent's justify-items value (`justify-self: auto`) |
-| `justifySelfStart` | Align this item to the start of the inline axis |
-| `justifySelfEnd` | Align this item to the end of the inline axis |
-| `justifySelfCenter` | Center this item on the inline axis |
-| `justifySelfStretch` | Stretch this item to fill the inline axis |
-
-## Position
-
-CSS positioning property values for controlling element position behavior.
-
-| Prop | Description |
-|------|-------------|
-| `relative` | Relative positioning |
-| `absolute` | Absolute positioning |
-| `fixed` | Fixed positioning |
-| `sticky` | Sticky positioning; sticks at the top edge with no `top-*` class |
-| `static` | Static positioning |
-
-`sticky` sticks at the top edge (`top: 0`) on its own. Set the `--sticky-top` CSS variable on the element or an ancestor to stick below a fixed header, for example `--sticky-top: 4rem`. A `top-*` class still wins, and an element with a `bottom-*` class gets no top. The default top edge needs `@vaneui/ui` 1.5.0 or later.
-
-## Display
-
-CSS display property values for controlling element layout behavior.
-
-| Prop | Description |
-|------|-------------|
-| `inline` | Inline display: flows with text |
-| `block` | Block display: takes full width, new line |
-| `inlineBlock` | Inline-block display: inline but with block properties |
-| `flex` | Flex display: flexbox container |
-| `inlineFlex` | Inline-flex display: inline flexbox container |
-| `grid` | Grid display: CSS grid container |
-| `inlineGrid` | Inline-grid display: inline grid container |
-| `contents` | Contents display: element's box is removed, children display as if parent didn't exist |
-| `table` | Table display: behaves like table element |
-| `tableCell` | Table-cell display: behaves like td element |
-| `hidden` | Hidden display: element is not visible |
-
-## Overflow
-
-Overflow behavior for content that exceeds container bounds.
-
-| Prop | Description |
-|------|-------------|
-| `overflowAuto` | Auto overflow: show scrollbars if needed |
-| `overflowHidden` | Hidden overflow: clip content without scrollbars |
-| `overflowClip` | Clip overflow: hard clip without scrollbars |
-| `overflowVisible` | Visible overflow: content extends beyond bounds |
-| `overflowScroll` | Scroll overflow: always show scrollbars |
-| `overflowXAuto` | Auto overflow on X-axis only |
-| `overflowYAuto` | Auto overflow on Y-axis only |
-| `overflowXHidden` | Hidden overflow on X-axis only |
-| `overflowYHidden` | Hidden overflow on Y-axis only |
-| `overflowXClip` | Clip overflow on X-axis only |
-| `overflowYClip` | Clip overflow on Y-axis only |
-| `overflowXVisible` | Visible overflow on X-axis only |
-| `overflowYVisible` | Visible overflow on Y-axis only |
-| `overflowXScroll` | Scroll overflow on X-axis only |
-| `overflowYScroll` | Scroll overflow on Y-axis only |
-
-## Wrap
-
-Flex item wrapping behavior for multiline layouts.
-
-| Prop | Description |
-|------|-------------|
-| `flexWrap` | Allow flex items to wrap to new lines when container is too narrow |
-| `flexNowrap` | Force flex items to stay on single line (may overflow) |
-| `flexWrapReverse` | Wrap flex items in reverse order (last items wrap first) |
-
-## Gap
-
-Spacing between flex/grid items.
-
-| Prop | Description |
-|------|-------------|
-| `gap` | Enable gap spacing between children; the gap follows the size prop |
-| `noGap` | Disable gap spacing |
+| `gap` | Spacing between children that follows the size prop |
+| `noGap` | No spacing |
 | `gapXs` | Fixed extra-small gap: 8px on layout components, 4px on the others |
 | `gapSm` | Fixed small gap: 12px on layout components, 6px on the others |
 | `gapMd` | Fixed medium gap: 16px on layout components, 8px on the others |
 | `gapLg` | Fixed large gap: 24px on layout components, 10px on the others |
 | `gapXl` | Fixed extra-large gap: 32px on layout components, 12px on the others |
 
-A fixed step stays the same at every size and every screen width, where `gap` grows with the size prop and, with `responsiveSizing`, shrinks on tablet and mobile. `<Row lg gapSm>` keeps the large text and padding of `lg` with a 12px gap. The fixed steps need `@vaneui/ui` 1.8.0 or later.
+A fixed gap stays the same at every size and screen width. `gap` grows with the size prop. The gap of a `Section` also gets smaller on tablets and phones. `<Row lg gapSm>` keeps the large text and padding of `lg` with a small gap.
 
-## Flex direction
+### Margin
 
-Flex layout direction for arranging children.
-
-| Prop | Description |
-|------|-------------|
-| `row` | Flex direction row (horizontal) |
-| `column` | Flex direction column (vertical) |
-| `rowReverse` | Flex direction row-reverse |
-| `columnReverse` | Flex direction column-reverse |
-
-## Flex
-
-Flex-grow / flex-shrink shorthand for distributing space along the main axis. Mutually exclusive: only one value can be active.
+Outer spacing that follows the size prop, on layout components and block typography. Side props combine: `marginT marginB` applies both. `noMargin` wins over all. Block typography starts with `noMargin`.
 
 | Prop | Description |
 |------|-------------|
-| `flex1` | Take up remaining space (`flex: 1 1 0%`); the standard "fill the rest" behavior |
-| `flexAuto` | Grow but respect intrinsic content size (`flex: 1 1 auto`) |
-| `flexNone` | Don't grow and don't shrink (`flex: none`); fixed-size in a flex container |
+| `margin` | Margin on all sides |
+| `marginX` | Margin on left and right |
+| `marginY` | Margin on top and bottom |
+| `marginT` | Margin on top |
+| `marginB` | Margin on bottom |
+| `noMargin` | No margin |
 
-## Shrink
-
-Flex-shrink override. Independent toggle so it can be combined with `flex1`/`flexAuto` or used standalone.
-
-| Prop | Description |
-|------|-------------|
-| `noShrink` | Prevent the item from shrinking below its content size (`shrink-0`); typical for fixed-width sidebars in a flex row |
-
-## Border
-
-Border visibility on component sides. Side props compose: `borderT borderL` applies both. `noBorder` resets and wins.
+### Width
 
 | Prop | Description |
 |------|-------------|
-| `border` | Enable border on all sides |
-| `borderT` | Enable border on top |
-| `borderB` | Enable border on bottom |
-| `borderL` | Enable border on left |
-| `borderR` | Enable border on right |
-| `borderX` | Enable border on left and right |
-| `borderY` | Enable border on top and bottom |
-| `borderStart` | Enable border on the inline-start side (flips under `dir="rtl"`) |
-| `borderEnd` | Enable border on the inline-end side (flips under `dir="rtl"`) |
-| `noBorder` | Disable all borders |
+| `wFull` | 100% wide |
+| `wFit` | As wide as the content |
+| `wAuto` | Automatic width |
+| `wScreen` | As wide as the screen (100vw), with no maximum width |
 
-The layout components (`Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card` and `Section`) also take `strongBorder`, which keeps the border sides as set and paints them in the appearance's strong color, the one its focus ring uses. A `filled` Card, whose border is otherwise transparent, shows it too. It is listed in each of those components' own props tables, and the [Card strong border example](/docs/layout-components/card#strong-border-for-a-selected-card) shows it on a row of plans. `strongBorder` needs `@vaneui/ui` 1.4.5 or later.
-
-## Margin
-
-External spacing that scales with the component's size prop, available on layout components and block typography. Side props compose: `marginT marginB` applies both. `noMargin` resets and wins. Block typography defaults to `noMargin`.
+### Min width
 
 | Prop | Description |
 |------|-------------|
-| `margin` | Enable margin on all sides |
-| `marginX` | Enable margin on left and right |
-| `marginY` | Enable margin on top and bottom |
-| `marginT` | Enable margin on top |
-| `marginB` | Enable margin on bottom |
-| `noMargin` | Disable all margins |
+| `minW0` | Let the box shrink below the width of its content |
 
-## Shadow
+A flex item does not shrink below its content. So a `Col` with a long name makes its `Row` wider. With `minW0` it shrinks, and a `truncate` Text inside it ends in an ellipsis. See [Row](/docs/layout-components/row#shrinking-a-flex-item-with-minw0).
 
-Drop shadow visibility and size. `shadow` follows the component's size prop. `shadowXs` to `shadowXl` fix the size whatever the component's size, on the component's own ramp: compact for UI components such as `Button` and `Input`, deeper for layout components such as `Card`, `Modal` and `Popup`. All seven props share one category, so set one at a time. The fixed sizes need `@vaneui/ui` 1.4.5 or later.
+On `Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`, `Section`, `Container` and `Code`.
+
+### Height
 
 | Prop | Description |
 |------|-------------|
-| `shadow` | Enable drop shadow at the component's size |
-| `shadowXs` | Extra-small drop shadow, whatever the component's size |
-| `shadowSm` | Small drop shadow, whatever the component's size |
-| `shadowMd` | Medium drop shadow, whatever the component's size |
-| `shadowLg` | Large drop shadow, whatever the component's size |
-| `shadowXl` | Extra-large drop shadow, whatever the component's size |
-| `noShadow` | Disable drop shadow |
+| `hFit` | As tall as the content |
+| `hFull` | 100% tall |
+| `hAuto` | Automatic height |
+| `hScreen` | As tall as the screen (100vh), with no maximum height |
+| `hDvh` | Exactly as tall as the visible screen, also on a phone |
+| `minHDvh` | At least as tall as the visible screen |
 
-## Ring
+On a phone, the browser's bars cover part of a `hScreen` box. `hDvh` and `minHDvh` fit the part you can see. `minHDvh` is on `Row`, `Col`, `Stack`, `Card`, the Grids, `Section` and `Container`.
 
-Inset ring visibility. `insetRing` is an always-on decorative inset ring, not the keyboard focus indicator (that is `focusVisible`, in the Focus visible section).
+### Aspect ratio
 
-| Prop | Description |
-|------|-------------|
-| `insetRing` | Enable the inset ring |
-| `noInsetRing` | Disable the inset ring |
-
-## Focus visible
-
-Focus-visible outline visibility for keyboard navigation indicators.
+A fixed ratio of width to height, on `Img`, `Skeleton`, `Card`, `Row`, `Col` and `Stack`. Set the width, and the height follows.
 
 | Prop | Description |
 |------|-------------|
-| `focusVisible` | Enable focus-visible outline |
-| `noFocusVisible` | Disable focus-visible outline |
+| `aspectSquare` | Square |
+| `aspectVideo` | 16:9, as for video |
+| `aspectAuto` | The element's own ratio |
 
-Default on `Button`, `IconButton`, `Link`, `NavLink`, `MenuItem`, and the form controls (`Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `Switch`). Also on when these components render as `<a>` because of `href`: `Badge`, `Card`, `Chip`, `Code`, `Row`, `Col` and `Stack`.
+## Layout
 
-## Cursor
+### Display
 
-Cursor appearance for interactive elements and states.
-
-| Prop | Description |
-|------|-------------|
-| `cursorPointer` | Pointer cursor: indicates clickable element |
-| `cursorDefault` | Default cursor: standard arrow |
-| `cursorNotAllowed` | Not-allowed cursor: indicates disabled state |
-| `cursorNone` | No cursor: hides the cursor |
-| `cursorText` | Text cursor: indicates selectable text |
-| `cursorMove` | Move cursor: indicates draggable element |
-| `cursorWait` | Wait cursor: indicates loading/processing |
-
-## Transition
-
-Animation effects for state changes.
+How the element sits in the page.
 
 | Prop | Description |
 |------|-------------|
-| `transition` | Enable smooth transitions between states |
-| `noTransition` | Disable transitions for instant state changes |
+| `inline` | Flows with the text |
+| `block` | Takes the full width, on its own line |
+| `inlineBlock` | Flows with the text and takes a size |
+| `flex` | A flex container |
+| `inlineFlex` | A flex container that flows with the text |
+| `grid` | A grid container |
+| `inlineGrid` | A grid container that flows with the text |
+| `contents` | No box of its own: the children sit as if the element were not there |
+| `table` | Behaves like a table |
+| `tableCell` | Behaves like a table cell |
+| `hidden` | Not shown |
 
-## Whitespace
-
-Text wrapping and whitespace behavior. Typography components and UI elements such as `Button`, `Badge`, `Code` and `Input` take these props, and from `@vaneui/ui` 1.4.5 so do the layout components `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card` and `Section`. `white-space` is inherited, so `<Row whitespaceNowrap>` keeps every line of text inside the row from wrapping, as in the [Img noShrink example](/docs/layout-components/img#keeping-its-size-in-a-row-with-noshrink).
-
-| Prop | Description |
-|------|-------------|
-| `whitespaceNowrap` | No wrap: text stays on single line |
-| `whitespaceNormal` | Normal wrapping: default browser behavior |
-| `whitespacePre` | Preserve whitespace and line breaks |
-| `whitespacePreWrap` | Preserve whitespace, wrap text |
-| `whitespacePreLine` | Preserve line breaks, collapse spaces, wrap text |
-| `whitespaceBreakSpaces` | Preserve whitespace including trailing spaces, wrap text (`white-space: break-spaces`) |
-
-## Width
-
-Component width sizing.
+### Position
 
 | Prop | Description |
 |------|-------------|
-| `wFull` | Set width to 100% |
-| `wFit` | Set width to fit-content |
-| `wAuto` | Set width to auto |
-| `wScreen` | Set width to 100vw (viewport width), removes max-width constraint |
+| `relative` | Relative positioning |
+| `absolute` | Absolute positioning |
+| `fixed` | Fixed positioning |
+| `sticky` | Sticks to the top edge when the page scrolls |
+| `static` | Static positioning |
 
-## Min width
+`sticky` needs no `top-*` class. To stick below a fixed header, set the `--sticky-top` CSS variable on the element or a parent, such as `--sticky-top: 4rem`. A `top-*` class still wins, and an element with a `bottom-*` class gets no top.
 
-| Prop | Description |
-|------|-------------|
-| `minW0` | Let the box shrink below its content's width (`min-width: 0`) |
-
-On `Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`, `Section` and `Container`. A flex item does not shrink below its content, so a `Col` holding a long name in a `Row` pushes the row wider; with `minW0` it shrinks and a `truncate` Text inside it ends in an ellipsis. See [Row](/docs/layout-components/row#shrinking-a-flex-item-with-minw0). Needs `@vaneui/ui` 1.9.0 or later.
-
-## Responsive width
-
-Full width below a breakpoint, on top of the component's base width.
+### Flex direction
 
 | Prop | Description |
 |------|-------------|
-| `mobileWFull` | Full width below 768px (48rem); base width from 768px up |
-| `tabletWFull` | Full width below 1024px (64rem); base width from 1024px up |
-| `laptopWFull` | Full width below 1280px (80rem); base width from 1280px up |
+| `row` | Children side by side |
+| `column` | Children on top of each other |
+| `rowReverse` | Side by side, in reverse order |
+| `columnReverse` | On top of each other, in reverse order |
 
-`<Button mobileWFull>` fills a row that `mobileStack` turns into a column on a phone, and keeps its fit width on wider screens.
-
-## Height
-
-Component height sizing.
+### Wrap
 
 | Prop | Description |
 |------|-------------|
-| `hFit` | Set height to fit-content |
-| `hFull` | Set height to 100% |
-| `hAuto` | Set height to auto |
-| `hScreen` | Set height to 100vh (viewport height), removes max-height constraint |
+| `flexWrap` | Items move to a new line when the container is too narrow |
+| `flexNowrap` | Items stay on one line and may overflow |
+| `flexWrapReverse` | Items wrap, with new lines going upward |
 
-## Numbers
+### Items
 
-| Prop | Description |
-|------|-------------|
-| `tabularNums` | Give every digit the same width (`font-variant-numeric: tabular-nums`), so amounts in a column line up and a counter does not shift |
-| `proportionalNums` | Undo `tabularNums` under an ancestor that set it |
-
-On `Text`, `Title`, `SectionTitle`, `PageTitle`, `Link`, `List`, `ListItem`, `Blockquote`, `Badge`, `Table`, `Th`, `Td`, `Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`, `Section` and `Container`. The setting is inherited, so `<Table tabularNums>` or `<Card tabularNums>` reaches the text inside. Needs `@vaneui/ui` 1.9.0 or later.
-
-## Divided
+How children line up across the direction of the container (`align-items`).
 
 | Prop | Description |
 |------|-------------|
-| `divided` | A 1px line in the divider color between the children, in place of the gap |
+| `itemsStart` | At the start (top or left) |
+| `itemsEnd` | At the end (bottom or right) |
+| `itemsCenter` | In the middle |
+| `itemsBaseline` | On their text baseline |
+| `itemsStretch` | Stretched to fill the container |
 
-On `Row`, `Col` and `Stack`, and on `Grid2` to `Grid6`, where it also draws lines around the cells. The children bring their own padding. A `Row` with `mobileStack`, `tabletStack` or `laptopStack` turns its lines horizontal below that width. The line goes on every child after the first in the markup. `Row`, `Col` and `Stack` need `@vaneui/ui` 1.9.0 or later. See [Row](/docs/layout-components/row#lines-between-children-with-divided), [Col](/docs/layout-components/col#lines-between-children-with-divided) and [Grid](/docs/layout-components/grid#divided-grid-with-1px-lines).
+### Justify
 
-## Cell alignment
+How children spread along the direction of the container (`justify-content`).
+
+| Prop | Description |
+|------|-------------|
+| `justifyStart` | Packed at the start |
+| `justifyEnd` | Packed at the end |
+| `justifyCenter` | Packed in the middle |
+| `justifyBetween` | Space between them |
+| `justifyAround` | Space around each one |
+| `justifyEvenly` | Equal space around each one |
+| `justifyStretch` | Stretched to fill the space |
+| `justifyBaseline` | On their baseline |
+
+### Align self
+
+Line up one child differently from its siblings (`align-self`). These props are on `Popup`, `Tooltip`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` and `Switch`.
+
+| Prop | Description |
+|------|-------------|
+| `alignSelfAuto` | Follow the parent |
+| `alignSelfStart` | At the start |
+| `alignSelfEnd` | At the end |
+| `alignSelfCenter` | In the middle |
+| `alignSelfStretch` | Stretched |
+| `alignSelfBaseline` | On the baseline |
+
+### Justify self
+
+Line up one grid item inside its cell (`justify-self`). These props are on `Popup` and `Tooltip`.
+
+| Prop | Description |
+|------|-------------|
+| `justifySelfAuto` | Follow the parent |
+| `justifySelfStart` | At the start |
+| `justifySelfEnd` | At the end |
+| `justifySelfCenter` | In the middle |
+| `justifySelfStretch` | Stretched |
+
+### Flex
+
+How an item shares the free space.
+
+| Prop | Description |
+|------|-------------|
+| `flex1` | Takes the remaining space |
+| `flexAuto` | Grows, starting from the size of its content |
+| `flexNone` | Keeps its size: no growing or shrinking |
+
+### Shrink
+
+You can combine this with `flex1` or `flexAuto`.
+
+| Prop | Description |
+|------|-------------|
+| `noShrink` | The item keeps its full width when the row runs out of room, as for a fixed sidebar |
+
+### Overflow
+
+What happens to content that does not fit.
+
+| Prop | Description |
+|------|-------------|
+| `overflowAuto` | Scrollbars when needed |
+| `overflowHidden` | Cut off, with no scrollbars |
+| `overflowClip` | Cut off, and cannot be scrolled by script either |
+| `overflowVisible` | Shown outside the box |
+| `overflowScroll` | Scrollbars always |
+| `overflowXAuto` | Sideways scrollbar when needed |
+| `overflowYAuto` | Vertical scrollbar when needed |
+| `overflowXHidden` | Cut off sideways |
+| `overflowYHidden` | Cut off vertically |
+| `overflowXClip` | Clipped sideways |
+| `overflowYClip` | Clipped vertically |
+| `overflowXVisible` | Shown outside the box sideways |
+| `overflowYVisible` | Shown outside the box vertically |
+| `overflowXScroll` | Sideways scrollbar always |
+| `overflowYScroll` | Vertical scrollbar always |
+
+### Divided
+
+| Prop | Description |
+|------|-------------|
+| `divided` | A thin line between the children, in place of the gap |
+
+On `Row`, `Col`, `Stack` and `Grid2` to `Grid6`. A Grid also draws lines around its cells. The children bring their own padding. A `Row` with `mobileStack`, `tabletStack` or `laptopStack` turns its lines horizontal when it stacks. The line goes on every child after the first in the code. See [Row](/docs/layout-components/row#lines-between-children-with-divided), [Col](/docs/layout-components/col#lines-between-children-with-divided) and [Grid](/docs/layout-components/grid#divided-grid-with-1px-lines).
+
+### Cell alignment
 
 | Prop | Description |
 |------|-------------|
 | `alignTop` | Cells sit at the top of their row (default) |
 | `alignMiddle` | Cells sit in the middle of their row |
 | `alignBottom` | Cells sit at the bottom of their row |
-| `alignBaseline` | Cells align on their text baseline |
+| `alignBaseline` | Cells line up on their text baseline |
 
-On `Table`, `Thead`, `Tbody`, `Tfoot`, `Tr`, `Th` and `Td`. Set it once on the `Table` and every cell follows; the nearest part or cell with its own value wins, and a table nested in a cell starts at the top again. See [Table](/docs/layout-components/table#vertical-alignment-of-cells). Needs `@vaneui/ui` 1.9.0 or later.
+On `Table`, `Thead`, `Tbody`, `Tfoot`, `Tr`, `Th` and `Td`. Set it once on the `Table` and every cell follows. A part or cell with its own value wins, and a table inside a cell starts at the top again. See [Table](/docs/layout-components/table#vertical-alignment-of-cells).
 
-## Transparent
+### Orientation
 
-Disable background color, making the component transparent.
-
-| Prop | Description |
-|------|-------------|
-| `transparent` | Disable background color: makes component background transparent |
-
-## Responsive
-
-Enable breakpoint-specific sizing for adaptive layouts.
+`Divider` only: draws the line across or down.
 
 | Prop | Description |
 |------|-------------|
-| `responsiveSizing` | Enable responsive sizing: font size, padding and gap change with the screen width |
+| `horizontal` | A horizontal line (default) |
+| `vertical` | A vertical line |
 
-## Object fit
+## Text
 
-Image and video sizing within their containers.
+### Whitespace
 
-| Prop | Description |
-|------|-------------|
-| `objectCover` | Cover: image covers container, may be cropped |
-| `objectContain` | Contain: image fits inside container, may have letterboxing |
-| `objectFill` | Fill: image stretches to fill container |
-| `objectNone` | None: image displays at natural size |
-| `objectScaleDown` | Scale down: like contain, but never scales up |
-
-## Aspect ratio
-
-Fixed width-to-height ratio. `Img`, `Card`, `Row`, `Col` and `Stack` take these props from `@vaneui/ui` 1.8.0. Set the width, and the height follows.
+How text wraps and how spaces are kept.
 
 | Prop | Description |
 |------|-------------|
-| `aspectSquare` | 1:1 (`aspect-ratio: 1 / 1`) |
-| `aspectVideo` | 16:9 (`aspect-ratio: 16 / 9`) |
-| `aspectAuto` | The element's own ratio (`aspect-ratio: auto`) |
+| `whitespaceNowrap` | Text stays on one line |
+| `whitespaceNormal` | Normal wrapping |
+| `whitespacePre` | Keeps spaces and line breaks |
+| `whitespacePreWrap` | Keeps spaces and wraps |
+| `whitespacePreLine` | Keeps line breaks, joins spaces and wraps |
+| `whitespaceBreakSpaces` | Keeps spaces, also at line ends, and wraps |
 
-## Screen reader only
+On typography, on controls such as `Button`, `Badge`, `Code` and `Input`, and on `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card` and `Section`. The setting is inherited, so `<Row whitespaceNowrap>` keeps every line of text in the row from wrapping.
 
-| Prop | Description |
-|------|-------------|
-| `srOnly` | Hide the element visually and keep it in the accessibility tree, so screen readers still read it |
-
-`Text`, `Title`, `SectionTitle`, `PageTitle`, `Link`, `List`, `ListItem`, `Blockquote` and `Label` take `srOnly` from `@vaneui/ui` 1.8.0. It wins over the component's own width, padding and margin, so the text stays hidden whatever other props it has.
-
-## Shape
-
-Corner style, one value per component. `squircle` is the default on most components.
+### Numbers
 
 | Prop | Description |
 |------|-------------|
-| `rounded` | Rounded corners, scaled by the size prop |
-| `pill` | Fully rounded corners |
-| `sharp` | No corner radius |
-| `squircle` | Smooth squircle corners at `--squircle-scale` (2.4) times the `rounded` radius, the default |
+| `tabularNums` | Every digit has the same width, so amounts line up and a counter does not jump |
+| `proportionalNums` | Undo `tabularNums` set by a parent |
 
-`squircle` uses `corner-shape: squircle` where the browser supports it (Chrome 139, Safari 27.3). Elsewhere it looks exactly like `rounded`. `--br-scale` reaches it like the other shapes. `rounded` comes before `squircle` in the canonical order, so `<Button rounded squircle>` stays `rounded`. `squircle` needs `@vaneui/ui` 1.8.6 or later, and is the default shape from 1.10.0 (before that, 1.8.6 to 1.9, `rounded` was the default and the factor a fixed 1.8).
+On `Text`, `Title`, `SectionTitle`, `PageTitle`, `Link`, `List`, `ListItem`, `Blockquote`, `Badge`, `Table`, `Th`, `Td`, `Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`, `Section` and `Container`. The setting is inherited, so `<Table tabularNums>` reaches the text inside.
 
-## Glide
+### Text wrap
 
 | Prop | Description |
 |------|-------------|
-| `glide` | On `Row` and `Col`: one pill slides between the `NavLink`s that are direct children and rests on the current one |
+| `textBalance` | Makes the lines of a heading about equally long |
+| `textPretty` | Avoids a single word on the last line of a paragraph |
 
-See [Row](/docs/layout-components/row#sliding-pill-with-glide). `glide` needs `@vaneui/ui` 1.8.6 or later and CSS anchor positioning; other browsers show each link's own tint.
+On `Text`, `Title`, `SectionTitle`, `PageTitle`, `Link`, `Blockquote` and `ListItem`.
 
-## Scroll effects
-
-| Prop | Description |
-|------|-------------|
-| `scrollShadow` | Fade a drop shadow in over the first 32px of page scroll (`Section`, `Container`, `Row`, `Col`, `Stack`, `Card`) |
-| `scrollFade` | Fade the edges of a scroll box where more content is scrolled away (`Col`, `Stack`, `Row`, `Card`, `ModalBody`, `Popup`) |
-
-Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the component as without the prop. `scrollFade` needs a box with a height and overflow. Both need `@vaneui/ui` 1.8.6 or later. See [Row](/docs/layout-components/row#shadow-when-the-page-scrolls) and [Col](/docs/layout-components/col#fading-the-edges-of-a-scrolling-column).
-
-## Multiple
+### Screen reader only
 
 | Prop | Description |
 |------|-------------|
-| `multiple` | On `Accordion`: every item opens and closes on its own instead of one at a time |
+| `srOnly` | Hidden on screen, still read by screen readers |
 
-See [Accordion](/docs/layout-components/accordion#several-items-open-with-multiple). `multiple` needs `@vaneui/ui` 1.8.6 or later.
+`Text`, `Title`, `SectionTitle`, `PageTitle`, `Link`, `ListItem`, `Blockquote`, `Label`, `Checkbox`, `Radio` and `Switch` take `srOnly`. It wins over the component's own width, padding and margin. On a `Checkbox`, `Radio` or `Switch` it hides the whole control, which can still be reached with Tab.
 
-## Skeleton
+## Look
 
-| Prop | Description |
-|------|-------------|
-| `skeleton` | Show the component as a loading placeholder in its own layout. On a container it reaches every component inside |
+### Shape
 
-Every component takes `skeleton` from `@vaneui/ui` 1.8.0. Text turns into bars as long as each line (one 12-character bar while it is empty), the box components (buttons, badges, fields, avatars, images, icons) into solid shapes of their own size, and a container keeps its surface and border. The element gets `aria-busy="true"` and `inert`. See [Skeleton](/docs/basic-components/skeleton).
-
-## Blur
-
-Backdrop blur effect for overlays and visual effects.
+Corner style, one per component. `squircle` is the default on most components.
 
 | Prop | Description |
 |------|-------------|
-| `backdropBlur` | Enable backdrop blur effect |
-| `noBackdropBlur` | Disable backdrop blur effect |
+| `rounded` | Round corners that follow the size prop |
+| `pill` | Fully round ends |
+| `sharp` | Square corners |
+| `squircle` | A smoother, softer corner (default) |
 
-## Pointer events
+`--squircle-scale` sets how soft a squircle is. A browser that cannot draw squircles shows them like `rounded`; see [Browser support](/docs/reference/browser-support). If you pass both `rounded` and `squircle`, `rounded` wins.
 
-Element interactivity with the pointer. `Overlay` and `Popup` take these props, and from `@vaneui/ui` 1.4.5 so do the layout components `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card` and `Section`. `pointer-events` is inherited: a layer with `pointerEventsNone` lets clicks through to the page behind it, and a child with `pointerEventsAuto` inside it, such as a floating toolbar, takes clicks again.
+### Border
 
-| Prop | Description |
-|------|-------------|
-| `pointerEventsNone` | Disable pointer events: clicks pass through the element |
-| `pointerEventsAuto` | Enable pointer events (default browser behavior) |
-
-## Constrain width
-
-Minimum width constraint for popup and floating components.
+Side props combine: `borderT borderL` applies both. `noBorder` wins over all.
 
 | Prop | Description |
 |------|-------------|
-| `constrainWidth` | Apply size-dependent minimum width (uses --popup-min-w CSS variable) |
+| `border` | Border on all sides |
+| `borderT` | Top border |
+| `borderB` | Bottom border |
+| `borderL` | Left border |
+| `borderR` | Right border |
+| `borderX` | Left and right borders |
+| `borderY` | Top and bottom borders |
+| `borderStart` | Border on the side where text starts (flips under `dir="rtl"`) |
+| `borderEnd` | Border on the side where text ends (flips under `dir="rtl"`) |
+| `noBorder` | No borders |
 
-## Clamp height
+`strongBorder` draws strong borders: blue by default and on `secondary` or `tertiary`, and a stronger shade of the color on the other appearances. It works on `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card`, `Section` and `Accordion`, also on a `filled` Card. See the [strong border example](/docs/layout-components/card#strong-border-for-a-selected-card) on a row of plans.
 
-Maximum height constraint for components.
+### Shadow
 
 | Prop | Description |
 |------|-------------|
-| `clampHeight` | Apply size-dependent maximum height (uses --max-height CSS variable) |
+| `shadow` | A shadow that follows the component's size |
+| `shadowXs` | Extra-small shadow |
+| `shadowSm` | Small shadow |
+| `shadowMd` | Medium shadow |
+| `shadowLg` | Large shadow |
+| `shadowXl` | Extra-large shadow |
+| `noShadow` | No shadow |
 
-## Orientation
+Pass one of these. `shadowXs` to `shadowXl` stay the same whatever the component's size. Layout components such as `Card` cast deeper shadows than controls such as `Button`. A `Modal` and a `Popup` keep one `shadow` at every size.
 
-Horizontal or vertical layout direction for certain components.
+### Ring
+
+A thin line drawn inside the edge. It is decoration, not the keyboard focus ring (see [Focus visible](#focus-visible)).
 
 | Prop | Description |
 |------|-------------|
-| `horizontal` | Display as a horizontal line (default) |
-| `vertical` | Display as a vertical line instead of horizontal |
+| `insetRing` | Show the inner ring |
+| `noInsetRing` | No inner ring |
+
+### Transparent
+
+| Prop | Description |
+|------|-------------|
+| `transparent` | No background color |
+
+### Object fit
+
+How an image or video fills its box.
+
+| Prop | Description |
+|------|-------------|
+| `objectCover` | Fills the box; parts may be cut off |
+| `objectContain` | Fits inside the box; may leave empty bands |
+| `objectFill` | Stretched to fill the box |
+| `objectNone` | Its natural size |
+| `objectScaleDown` | Like contain, but never enlarged |
+
+### Blur
+
+On `Overlay`: blur what is behind it.
+
+| Prop | Description |
+|------|-------------|
+| `backdropBlur` | Blur the page behind |
+| `noBackdropBlur` | No blur |
+
+## Screen sizes
+
+A prop for a screen size applies **below** that width. A screen exactly that wide counts as the larger one.
+
+### Hide
+
+| Prop | Description |
+|------|-------------|
+| `mobileHide` | Hide below 768px (48rem) |
+| `tabletHide` | Hide below 1024px (64rem) |
+| `laptopHide` | Hide below 1280px (80rem) |
+
+With several `*Hide` props, the widest wins, so `mobileHide tabletHide` hides below 1024px.
+
+### Show
+
+The reverse of hide: the element shows only below the width.
+
+| Prop | Description |
+|------|-------------|
+| `mobileShow` | Show only below 768px (48rem) |
+| `tabletShow` | Show only below 1024px (64rem) |
+| `laptopShow` | Show only below 1280px (80rem) |
+
+Show and hide combine: `mobileHide tabletShow` shows an element only from 768 to 1024px. A menu button for small screens is `<IconButton tabletShow aria-label="Menu">`.
+
+### Responsive width
+
+Full width below the breakpoint, and the usual width above it.
+
+| Prop | Description |
+|------|-------------|
+| `mobileWFull` | Full width below 768px (48rem) |
+| `tabletWFull` | Full width below 1024px (64rem) |
+| `laptopWFull` | Full width below 1280px (80rem) |
+
+`<Button mobileWFull>` fills the column that `mobileStack` makes on a phone.
+
+### Responsive
+
+| Prop | Description |
+|------|-------------|
+| `responsiveSizing` | Padding, title sizes and the gap of a `Section` change with the screen width |
+
+## Interaction and state
+
+### Focus visible
+
+The outline that keyboard users see.
+
+| Prop | Description |
+|------|-------------|
+| `focusVisible` | Show the outline on keyboard focus |
+| `noFocusVisible` | Leave the browser's own focus ring instead |
+
+It is on by default for `Button`, `IconButton`, `Link`, `NavLink`, `MenuItem`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` and `Switch`. It is also on when `Badge`, `Card`, `Chip`, `Code`, `Row`, `Col` or `Stack` renders a link with `href`.
+
+### Cursor
+
+| Prop | Description |
+|------|-------------|
+| `cursorPointer` | Pointing hand: this is clickable |
+| `cursorDefault` | Standard arrow |
+| `cursorNotAllowed` | Not allowed: this is disabled |
+| `cursorNone` | Hidden cursor |
+| `cursorText` | Text can be selected |
+| `cursorMove` | Can be dragged |
+| `cursorWait` | Busy |
+
+### Pointer events
+
+| Prop | Description |
+|------|-------------|
+| `pointerEventsNone` | Clicks pass through the element |
+| `pointerEventsAuto` | The element takes clicks (default) |
+
+On `Overlay`, `Popup`, `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card` and `Section`. The setting is inherited. A layer with `pointerEventsNone` lets clicks reach the page behind it, and a child with `pointerEventsAuto`, such as a floating toolbar, takes clicks again.
+
+### Transition
+
+| Prop | Description |
+|------|-------------|
+| `transition` | Smooth changes between states |
+| `noTransition` | Instant changes |
+
+### Scroll effects
+
+| Prop | Description |
+|------|-------------|
+| `scrollShadow` | A shadow fades in as the page starts to scroll (`Section`, `Container`, `Row`, `Col`, `Stack`, `Card`) |
+| `scrollFade` | The edges of a scroll box fade where more content is hidden (`Col`, `Stack`, `Row`, `Card`, `ModalBody`, `Popup`) |
+
+`scrollFade` needs a box with a height and overflow. A browser without scroll effects shows the component without them. See [Row](/docs/layout-components/row#shadow-when-the-page-scrolls) and [Col](/docs/layout-components/col#fading-the-edges-of-a-scrolling-column).
+
+### Glide
+
+| Prop | Description |
+|------|-------------|
+| `glide` | On `Row` and `Col`: one highlight slides between the `NavLink`s that are direct children and rests on the current one |
+
+Where the browser cannot slide it, each link shows its own tint. See [Row](/docs/layout-components/row#sliding-pill-with-glide).
+
+### Multiple
+
+| Prop | Description |
+|------|-------------|
+| `multiple` | On `Accordion`: items open and close on their own instead of one at a time |
+
+See [Accordion](/docs/layout-components/accordion#several-items-open-with-multiple).
+
+### Skeleton
+
+| Prop | Description |
+|------|-------------|
+| `skeleton` | Show the component as a loading placeholder in its own layout |
+
+Every component takes `skeleton`, and on a container it reaches everything inside. Text turns into bars as long as each line, or one short bar while it is empty. Buttons, badges, fields, avatars, images and icons turn into solid shapes of their own size. A container keeps its background and border. The element gets `aria-busy="true"` and `inert`. See [Skeleton](/docs/basic-components/skeleton).
+
+### Constrain width
+
+| Prop | Description |
+|------|-------------|
+| `constrainWidth` | `Popup`, `Tooltip` and `Menu` only: a minimum width that follows the size (`--popup-min-w`) |
+
+### Clamp height
+
+| Prop | Description |
+|------|-------------|
+| `clampHeight` | `Popup`, `Tooltip` and `Menu` only: a maximum height that follows the size (`--max-height`) |
 
 ## Old prop names and their new names
 

@@ -41,7 +41,7 @@ export default function DocsLayout({children}: DocsLayoutProps) {
   }, [isMobileMenuOpen]);
 
   return (
-    <Col noGap primary className="lp-site min-h-screen">
+    <Col noGap primary minHDvh className="lp-site">
       <LandingHeader/>
 
       <Row noGap justifyCenter itemsStretch flex1>

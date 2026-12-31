@@ -41,6 +41,12 @@
     scrollbar-gutter: auto;
 }
 
+/* On a phone the cells stand closer, so a name that stays on one line leaves the words beside it in sight. */
+@media (width < 48rem) {
+  .docs-table :is(th, td) { padding-inline: 0.375rem; }
+  .docs-table :is(th, td):first-child { padding-inline-start: 0; }
+}
+
 /* Here, not in a stylesheet of the tools route: the prefetch of that route preloaded it on nearly every page. */
 .tool-range {
   appearance: none;

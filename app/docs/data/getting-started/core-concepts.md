@@ -1,127 +1,84 @@
-VaneUI turns common design decisions into boolean props, and the defaults follow the [design principles](/docs/foundations/principles). Instead of memorizing property names and values, you compose intent: `primary`, `lg`, `outline`, `rounded`. This page covers the boolean props API, the three-layer component architecture, prop extraction priority, and the three-tier CSS variable system. [For Designers](/docs/getting-started/for-designers) shows the same size, appearance, variant and shape options without code.
+You style a VaneUI component with short on/off props, such as `lg` for large or `filled` for a solid color. Each component already looks finished without any. This page covers how to write the props, which one wins, how to add your own classes and how to change the theme. [For Designers](/docs/getting-started/for-designers) shows the same options without code.
 
 ## Boolean props API
 
-VaneUI uses **boolean props** instead of string values, which keeps JSX short:
+A boolean prop is a prop you switch on by naming it. You write `lg`, not `size="lg"`:
 
 ```tsx
-// VaneUI approach
-<Button primary lg filled>Submit</Button>
-
-// Instead of traditional
-<Button appearance="primary" size="lg" variant="filled">Submit</Button>
-```
-
-Props are organized into **categories**:
-- **size**: `xs`, `sm`, `md`, `lg`, `xl`
-- **appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
-- **variant**: `filled`, `outline`, `ghost` (`ghost`: transparent background, no border, appearance-colored text, tinted hover background)
-- **shape**: `squircle` (default), `rounded`, `pill`, `sharp`
-- **typography**: `fontSans`, `fontSerif`, `fontMono`, `fontSemibold`, `fontBold`, etc.
-- **layout**: `flex`, `column`, `itemsCenter`, `justifyBetween`, etc.
-- **inheritance**: `inheritSize`, `inheritColor`, `inheritBg`, `inheritBorder` (and `noInherit*` toggles)
-
-Text, Title, SectionTitle, PageTitle, Blockquote, Label, List, Divider, and Spinner default to `inheritAppearance`, which means they [inherit colors from their parent element](/docs/customization/variant-inheritance) via CSS variable cascade rather than setting their own color. Link and Mark default to `inheritSize`, so they inherit font-size from their parent while keeping their own appearance color; Code and Kbd achieve the same effect through em-relative geometry.
-
-## Three-layer component architecture
-
-VaneUI components follow a three-layer architecture:
-
-### Layer 1: React component
-Each component gets its theme from `ThemeContext` via `useTheme()` and passes props to `ThemedComponent`, which computes the final CSS classes.
-
-### Layer 2: theme system
-The `ComponentTheme` class turns the active props into CSS classes.
-
-### Layer 3: CSS variables
-Components output **data attributes** (`data-size`, `data-appearance`, `data-variant`) that CSS rules in `rules.css` use to set CSS variables. These variables are then consumed by Tailwind utility classes.
-
-## Prop extraction
-
-When you pass props, VaneUI selects ONE value per category based on priority:
-
-```tsx
-// Button defaults: { sm: true, primary: true, outline: true, ... }
-// User props:     { lg: true, filled: true }
-
+// VaneUI
 <Button lg filled>Submit</Button>
-// Result: size='lg' (prop overrides default sm),
-//         appearance='primary' (default kept),
-//         variant='filled' (prop overrides default outline)
+
+// Not VaneUI: these string props do nothing
+<Button size="lg" variant="filled">Submit</Button>
 ```
 
-**Priority order**:
-1. Props explicitly set to `true`
-2. Defaults set to `true` (unless explicitly set to `false` in props)
+Props are grouped into **categories**. These are the ones you use most:
 
-## Prop combinations
+- **size**: `xs`, `sm`, `md`, `lg`, `xl`
+- **appearance** (the color): `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **variant** (how the color is painted): `filled`, `outline`, `ghost`. `ghost` has no border, and a light background only while you point at it
+- **shape** (the corners): `squircle` (soft corners), `rounded`, `pill`, `sharp`
+- **font family**: `fontSans`, `fontSerif`, `fontMono`
+- **font weight**: `fontMedium`, `fontSemibold`, `fontBold`
+- **alignment in a row or column**: `itemsCenter`, `itemsStart` and, as a separate category, `justifyBetween`, `justifyCenter`
 
-Props from different categories combine on one component:
+## Which prop wins
+
+Every component has defaults. A `Button` is already `sm`, `primary` and `outline`, so you only write what you want to change:
 
 ```tsx
-<Button primary lg pill shadow>
-  Large primary pill button with shadow
+<Button lg filled>Submit</Button>
+// size: lg (your prop replaces the default sm)
+// appearance: primary (the default stays)
+// variant: filled (your prop replaces the default outline)
+```
+
+To switch a default off, pass `false`, as in `<Card border={false}>`.
+
+Pass one prop per category. If you pass two, VaneUI picks by a fixed order, not by the order you typed them, and warns in development: `<Button lg sm>` is `sm`.
+
+## Combining props
+
+Props from different categories work together:
+
+```tsx
+<Button lg pill shadow>
+  Large pill button with a shadow
 </Button>
 
 <Card secondary filled>
   Filled secondary card
 </Card>
 
-<Stack itemsCenter>
-  Stack with centered items (column, gap, padding, and flexWrap are defaults)
-</Stack>
+<Text fontMono fontBold>Bold monospace text</Text>
 ```
 
-## CSS variable system
+## Colors and sizes a component takes from around it
 
-VaneUI uses a [three-tier CSS variable system](/docs/customization/css-variables):
+Text and titles take the color of the box they sit in. A `Text` in a filled red `Card` is readable without a color prop. Give a `Text` its own color, such as `danger`, to change it. [Variant Inheritance](/docs/customization/variant-inheritance) lists which components do this.
 
-### Tier 1: unit variables
-Set by component class based on `data-size`:
-```css
-.vane-button[data-size="md"] {
-  --fs-unit: 7;   /* Font size unit */
-  --py-unit: 2;   /* Padding Y unit */
-}
-```
+`Link`, `Mark`, `Code` and `Kbd` follow the size of the text around them, so they fit inside a sentence. The `inheritSize` prop switches this on elsewhere.
 
-### Tier 2: computed variables
-Calculated from unit variables using base multipliers:
-```css
-[data-size] {
-  --fs: calc(var(--fs-unit) * var(--fs-base));  /* --fs-base = 0.125rem */
-  --py: calc(var(--py-unit) * var(--spacing));  /* --spacing = 0.25rem */
-  --px: calc(var(--aspect-ratio) * var(--py-unit) * var(--spacing));
-  --br: calc(var(--br-unit) * var(--br-base) * var(--br-scale));  /* --br-base = 0.25rem, --br-scale = 1 */
-  --gap: calc(var(--gap-unit) * var(--spacing));
-}
-```
-
-### Tier 3: semantic color variables
-Set by `data-variant` + `data-appearance` attributes:
-```css
-[data-variant="outline"][data-appearance="primary"] {
-  --text-color: var(--color-text-primary);
-  --bg-color: var(--color-bg-primary);
-  --border-color: var(--color-border-primary);
-}
-```
+Behind the scenes, props become data attributes and CSS classes. You can use the library without knowing this. [CSS variables](/docs/customization/css-variables) explains it.
 
 ## Mixing custom classes
 
-For what the props do not cover, [add your own Tailwind classes](/docs/customization/customizing-styles) with `className`:
+For what the props do not cover, add your own Tailwind classes with `className`:
+
 ```tsx demo
-<Button lg filled className="hover:opacity-80 shadow-xl">
+<Button lg filled className="hover:opacity-80">
   Get started
 </Button>
 ```
 
-User-provided `className` takes precedence over theme classes for the same properties (via `twMerge`).
+Your class wins over the theme's class for the same CSS property. This needs your own Tailwind build (option 1 in [Installation](/docs/getting-started/installation#css-setup)). With the prebuilt stylesheet, use the `style` prop. See [Usage Basics](/docs/getting-started/usage-basics#combining-with-custom-classes) for examples.
 
 ## Four ways to change the theme
 
 ### CSS variables
-Override colors globally or for any subtree. A `:root` rule sets the light value; a pair on the `data-theme` elements, after the VaneUI stylesheet, covers pages and subtrees that set `data-theme` (the Next.js and Vite setups use `system`):
+
+Change a color for the whole app or for one part of a page. A `:root` rule sets the light value. A second rule sets both values for pages that use `data-theme`, as the Next.js and Vite setups do. Put both after the VaneUI stylesheet:
+
 ```css
 /* After the VaneUI stylesheet */
 :root {
@@ -133,34 +90,43 @@ Override colors globally or for any subtree. A `:root` rule sets the light value
   --color-text-primary: light-dark(#6d28d9, #c4b5fd);
 }
 ```
-See [Changing a color in both schemes](/docs/customization/dark-mode#changing-a-color-in-both-schemes) for why the pair is needed.
+
+See [Changing a color in both schemes](/docs/customization/dark-mode#changing-a-color-in-both-schemes) for why the second rule is needed.
 
 ### ThemeProvider defaults
-[Set default prop values](/docs/customization/theme-defaults) for all components, including overlay components (Overlay, Modal, Popup):
+
+[Set default props](/docs/customization/theme-defaults) once for every component of a kind. `Button` and `Card` have parts, so their defaults go under `main`:
+
 ```tsx demo
 <ThemeProvider themeDefaults={{
-  button: { main: { pill: true, lg: true } }, // button is compound; defaults nest under `main`
-  card: { main: { primary: true } }            // card is compound too
+  button: { main: { pill: true, lg: true } },
+  card: { main: { shadow: true } }
 }}>
-  <Button>Large pill button by default</Button>
+  <Card>
+    <Button>Large pill button by default</Button>
+  </Card>
 </ThemeProvider>
 ```
 
 ### Extra classes
-Add additional CSS classes based on active props:
+
+Add your own CSS classes to every component that has a certain prop:
+
 ```tsx demo
 <ThemeProvider extraClasses={{
-  button: { main: { primary: 'shadow-lg hover:shadow-xl' } }
+  button: { main: { primary: 'hover:opacity-80' } }
 }}>
-  <Button primary>Button with extra shadow</Button>
+  <Button>Fades a little on hover</Button>
 </ThemeProvider>
 ```
 
 ### Theme override function
-A function that receives the resolved theme and returns it modified. Unlike `themeDefaults` (which sets default props) and `extraClasses` (which adds classes keyed by active prop), it has direct access to the whole theme tree, including each component's always-on base classes:
+
+A function that receives the whole theme and returns a changed one. Use it for what the two options above cannot reach, such as the classes a component always has:
+
 ```tsx
 <ThemeProvider themeOverride={(theme) => {
-  // Modify base classes
+  // Change the base classes of every Button
   theme.button.main.base += ' uppercase tracking-wide';
   return theme;
 }}>

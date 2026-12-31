@@ -733,7 +733,7 @@ export const BLOCKS: BlockMeta[] = [
     category: 'Auth',
     kind: 'page',
     seoTitle: 'Sign-In Form Block for React + Tailwind CSS | VaneUI',
-    components: ['Field', 'Button', 'Checkbox', 'Label', 'Link', 'Divider', 'Grid2', 'Avatar', 'Img', 'Section', 'Row', 'Col', 'Title', 'Text'],
+    components: ['Field', 'Button', 'Checkbox', 'Label', 'Link', 'Divider', 'Avatar', 'Img', 'Section', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
       '1024px and up: the form on the left, the quote and the screenshot on the right, cut off by the window edges.',
       'Below 1024px: the product side hides and the form fills the window.',
@@ -748,7 +748,7 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'page',
     parts: ['sign-up-form'],
     seoTitle: 'Sign-Up Form Block for React + Tailwind CSS | VaneUI',
-    components: ['Field', 'Button', 'Progress', 'Badge', 'Avatar', 'AvatarGroup', 'Divider', 'Grid2', 'Link', 'Card', 'Section', 'Container', 'PageTitle', 'Row', 'Col', 'Title', 'Text'],
+    components: ['Field', 'Button', 'Progress', 'Badge', 'Avatar', 'AvatarGroup', 'Divider', 'Link', 'Card', 'Section', 'Container', 'PageTitle', 'Row', 'Col', 'Title', 'Text'],
     adapts: [
       '1024px and up: the pitch on the left and the 440px form card on the right.',
       'Below 1024px: the form card moves under the pitch at full width.',
@@ -763,7 +763,7 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'card',
     cardWidth: 400,
     seoTitle: 'Sign-Up Form Card for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Field', 'Button', 'Progress', 'Grid2', 'Divider', 'Link', 'Title', 'Text', 'Row', 'Col'],
+    components: ['Card', 'Field', 'Button', 'Progress', 'Divider', 'Link', 'Title', 'Text', 'Row', 'Col'],
     adapts: [
       'The social buttons stay side by side, also on a phone.',
       'The strength bar turns from red to amber to green as the password gets longer and more mixed.',
@@ -1222,7 +1222,7 @@ export const BLOCKS: BlockMeta[] = [
     kind: 'card',
     cardWidth: 320,
     seoTitle: 'Profile Card for React + Tailwind CSS | VaneUI',
-    components: ['Card', 'Avatar', 'Badge', 'Button', 'Grid3', 'Grid2', 'Title', 'Text', 'Row', 'Col'],
+    components: ['Card', 'Avatar', 'Badge', 'Button', 'Grid3', 'Title', 'Text', 'Row', 'Col'],
     adapts: [
       'Name, role, place, bio and status come in as props, so a form can preview the card live.',
       'The photo overlaps the cover with a ring in the card\'s own surface colour, light or dark.',
@@ -2449,7 +2449,7 @@ export const BLOCKS: BlockMeta[] = [
     category: 'App',
     kind: 'dialog',
     seoTitle: 'Upgrade Plan Dialog for React + Tailwind CSS | VaneUI',
-    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'SegmentedControl', 'Card', 'List', 'Badge', 'Divider', 'Link', 'Button', 'Title', 'Text', 'Row', 'Col'],
+    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'SegmentedControl', 'Card', 'Badge', 'Divider', 'Link', 'Button', 'Title', 'Text', 'Row', 'Col'],
     adapts: [
       '768px and up: the dialog is 512px wide with the amounts aligned to the right edge.',
       'Below 768px: the dialog fills the width with a small margin; the yearly badge stays in its segment.',
@@ -2491,7 +2491,7 @@ export const BLOCKS: BlockMeta[] = [
     category: 'Feedback',
     kind: 'dialog',
     seoTitle: 'Feedback Dialog for React + Tailwind CSS | VaneUI',
-    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'SegmentedControl', 'Field', 'Checkbox', 'Label', 'Avatar', 'Button', 'Title', 'Text', 'Row', 'Col'],
+    components: ['Modal', 'ModalHeader', 'ModalBody', 'ModalFooter', 'ModalCloseButton', 'SegmentedControl', 'Field', 'Checkbox', 'Label', 'Avatar', 'Button', 'Title', 'Text', 'Col'],
     adapts: [
       '768px and up: the dialog is 512px wide with the four answers in one row.',
       'Below 768px: the dialog fills the width with a small margin and the answers share the row in smaller segments.',

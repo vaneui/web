@@ -1,7 +1,6 @@
 ---
 componentKey: iconButton
 importPath: 'import { IconButton } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/iconButton/IconButton.tsx
 since: 1.0.0
 ---
 
@@ -23,13 +22,14 @@ Drop an icon directly inside the `IconButton`, and name the action in `aria-labe
 
 Use IconButton for an action whose icon readers know without a label: close, search, menu, more actions, and the edit and delete actions repeated on every row of a table. Choose another component when:
 
-- [The icon is not one readers know](/docs/foundations/icons#a-word-beside-an-icon-that-is-not-obvious) (an arrow, a bolt, a glyph of your own), or the action is the main one of its region: use a [Button](/docs/basic-components/button) with text, and keep the icon beside the text if it helps.
+- [The icon is not one readers know](/docs/foundations/icons#a-word-beside-an-icon-that-is-not-obvious), such as an arrow, a bolt or a symbol of your own: use a [Button](/docs/basic-components/button) with text. Keep the icon beside the text if it helps.
+- The action is the main one of its area: use a Button with text.
 - The icon only illustrates and does nothing on click: use [Icon](/docs/basic-components/icon).
 - The icon opens a list of actions: make the IconButton the trigger of a [Menu](/docs/overlay-components/menu), which gives it `aria-haspopup` and `aria-expanded`.
 
 ## Sizes
 
-IconButton supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives the button's dimensions, padding, and border-radius; the aspect ratio stays square at every size. The sides are 24, 32, 36, 40 and 48px from `xs` to `xl`, the same heights as Button.
+IconButtons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. It is square at every size, and as tall as a Button of the same size.
 
 ```tsx demo
 <Row flexWrap itemsEnd>
@@ -58,7 +58,7 @@ IconButton supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size dri
 
 ## Appearances
 
-Each `appearance` prop maps to a semantic color from the active theme. `primary` is the default.
+One prop sets the color, such as `<IconButton danger>`. Without one, an IconButton is `primary`.
 
 ```tsx demo
 <Row flexWrap>
@@ -73,7 +73,7 @@ Each `appearance` prop maps to a semantic color from the active theme. `primary`
 
 ## Variants
 
-IconButton has three variants: `outline` (default), `filled` and `ghost`. `ghost` has no border, and tints its background only under the pointer or when pressed.
+IconButton has three variants: `outline` (default), `filled` and `ghost`. `ghost` has no border, and gets a light background only under the pointer or when pressed.
 
 ```tsx demo
 <Col>
@@ -140,7 +140,7 @@ Use `disabled` to prevent interaction.
 
 ### Loading state
 
-Set `loading` to replace the icon with a spinner and auto-disable the button.
+`loading` swaps the icon for a spinner and disables the button.
 
 ```tsx demo
 <Row flexWrap>
@@ -150,7 +150,7 @@ Set `loading` to replace the icon with a spinner and auto-disable the button.
 </Row>
 ```
 
-The ring is the `Spinner` component, sized from the button and colored by the button's own text color, so it reads correctly on every variant. Keep the `aria-label` describing the action: the button carries `aria-busy` while it spins, and the Spinner itself is decorative here.
+The spinner takes the button's size and text color, so it is readable on every variant. Keep an `aria-label` that names the action: screen readers read it and are told that the button is busy.
 
 ```tsx demo
 const [loading, setLoading] = useState(false);
@@ -162,7 +162,7 @@ return (
 );
 ```
 
-## As Link
+## Link with href
 
 Pass `href` to render the IconButton as an `<a>` for navigation.
 
@@ -183,7 +183,7 @@ Pass `href` to render the IconButton as an `<a>` for navigation.
 
 ## Next.js Link integration
 
-Use the `as` prop to render the IconButton as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render the IconButton as a Next.js `Link` for client-side navigation. In a Server Component, follow [Client-side links with `next/link`](/docs/getting-started/nextjs#client-side-links-with-next-link).
 
 ```tsx
 import Link from 'next/link';
@@ -222,7 +222,7 @@ What you add besides the label:
 - `type="button"` on an IconButton inside a `<form>`, such as the remove control of a row, or the click submits the form.
 - `aria-pressed` on an IconButton that toggles a setting, such as bold in a text toolbar, together with a visible change such as `filled`. VaneUI sets neither for you, and the label stays the same in both states.
 
-The wider rules are on the [Accessibility](/docs/foundations/accessibility) foundations page.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 

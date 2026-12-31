@@ -3,7 +3,7 @@
 import React from 'react';
 import NextLink from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { Card, Chip, Col, Grid2, Link, PageTitle, Row, Text, Title } from '@vaneui/ui';
+import { Card, Chip, Col, Grid2, Icon, Link, PageTitle, Row, Text, Title } from '@vaneui/ui';
 import { ToolsFrame } from './ToolShell';
 import { TOOLS, toolHref } from './tools';
 
@@ -17,7 +17,7 @@ function ToolCard({ href, name, category, summary }: { href: string; name: strin
     <Card as={NextLink} href={href}>
       <Row justifyBetween>
         <Chip sm>{category}</Chip>
-        <ArrowUpRight aria-hidden="true" className="lp-nudge size-4 shrink-0 opacity-50"/>
+        <Icon sm secondary className="lp-nudge"><ArrowUpRight/></Icon>
       </Row>
       <Title as="h2">{name}</Title>
       <Text secondary>{summary}</Text>

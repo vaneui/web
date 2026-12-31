@@ -1,4 +1,4 @@
-Most Tailwind CSS utility classes that style a VaneUI component have a boolean prop named after the class in camelCase: `items-center` is `itemsCenter`, `font-semibold` is `fontSemibold`, `flex-1` is `flex1`. A few take a shorter name, such as `pill` for `rounded-full`. The tables below map each class to its prop, grouped by category, for `@vaneui/ui`. A prop works on the components that include its category; each component page lists its props, and [Common Props](/docs/reference/common-props) describes the shared layout props.
+Most Tailwind CSS utility classes that style a VaneUI component have a boolean prop named after the class in camelCase: `items-center` is `itemsCenter`, `font-semibold` is `fontSemibold`, `flex-1` is `flex1`. A few take a shorter name, such as `pill` for `rounded-full`. The tables below map each class to its prop in `@vaneui/ui`. Not every component takes every prop. Each component page lists its props, and [Common Props](/docs/reference/common-props) describes the shared layout props.
 
 Rows marked **size-driven** have no fixed value of their own. Gap, padding, margin, border radius, shadow and font size come from the component's size prop, `xs` to `xl`, so `<Card lg>` enlarges its padding, gap and radius together. To change one of those amounts, change the size prop rather than add a class. [Core Concepts](/docs/getting-started/core-concepts) explains the size system.
 
@@ -8,11 +8,13 @@ A row of badges that stacks on phones, written with classes and then with props:
 // Classes
 <div className="flex flex-col md:flex-row items-stretch gap-6">
   <span className="rounded-full border px-2 font-medium uppercase">Active</span>
+  <span className="rounded-full border px-2 font-medium uppercase">Paid</span>
 </div>
 
 // Props: Badge is already a pill and medium weight
 <Row mobileStack itemsStretch lg>
   <Badge uppercase>Active</Badge>
+  <Badge uppercase>Paid</Badge>
 </Row>
 ```
 
@@ -99,7 +101,15 @@ Row is a flex row by default, and Col, Stack, Card and Section are flex columns,
 | `flex-none` | `flexNone` |
 | `shrink-0` | `noShrink` |
 
-Row centers its children on the cross axis by default, and Section aligns them to the start. `itemsStretch` makes the children of either fill it. The `justifySelf*` props exist only on Popup and Tooltip. The `alignSelf*` props exist on those two and on Input, Textarea, Select, Checkbox, Radio and Switch (a Select and an Input with a prefix or suffix put it on the wrapper around the field); on a Card or Col, `self-*` stays in `className`. `flex1` and `noShrink` are on the layout boxes, the controls, the typography components and Divider.
+Row centers its children on the cross axis by default, and Section aligns them to the start. `itemsStretch` makes the children of either fill it. Some props work on a few components only:
+
+| Props | Works on |
+|-------|----------|
+| `justifySelf*` | Popup and Tooltip |
+| `alignSelf*` | Popup, Tooltip, Input, Textarea, Select, Checkbox, Radio and Switch |
+| `flex1`, `noShrink` | Layout boxes, controls, typography components and Divider |
+
+On other components, such as a Card or Col, use the class `self-*` in `className`. On a Select, or an Input with a prefix or suffix, `alignSelf*` moves the whole field.
 
 ## Spacing: gap, padding and margin
 
@@ -129,7 +139,7 @@ On Row, Col and Grid the size prop lands on Tailwind's spacing scale, so a gap c
 | `gap-6` (24px) | `lg` |
 | `gap-8` (32px) | `xl` |
 
-Section, Card, Stack and Container set their own padding and gap for each size and step them down on tablets and phones. A `gap-4` or `p-6` class in `className` overrides the size-driven value at every width, which also turns that step-down off.
+Section, Card and Stack set their own padding and gap for each size. The padding gets smaller on tablets and phones, and so does the gap of a Section. A `gap-4` or `p-6` class in `className` replaces the value at every width.
 
 ## Width and height
 
@@ -143,11 +153,13 @@ Section, Card, Stack and Container set their own padding and gap for each size a
 | `h-fit` | `hFit` |
 | `h-auto` | `hAuto` |
 | `h-screen max-h-none` | `hScreen` |
-| `h-dvh max-h-none` | `hDvh` (1.12.1) |
+| `h-dvh max-h-none` | `hDvh` |
 | `min-w-0` | `minW0` |
-| `min-h-dvh` | `minHDvh` (1.12.1) |
+| `min-h-dvh` | `minHDvh` |
 
-Button, Badge and Text are `wFit`; Input, NavLink, Section and Container are `wFull`. `hDvh` and `minHDvh` follow the visible viewport of a phone, whose browser bars `hScreen` runs under; `minHDvh` and `minW0` are on Row, Col, Stack, Card, Section, Container and the Grids, and `minW0` on Code too.
+Button, Badge and Text are `wFit` by default. Input, NavLink, Section and Container are `wFull`.
+
+On a phone, the browser's bars cover part of a `hScreen` box; `hDvh` and `minHDvh` fit the part you can see. `minHDvh` and `minW0` are on Row, Col, Stack, Card, Section, Container and the Grids, and `minW0` is on Code too.
 
 ## Typography: size, weight, case and wrapping
 
@@ -206,15 +218,17 @@ The titles, Button, Badge and the other components keep their own scales, and on
 | `text-start` | `textStart` |
 | `text-end` | `textEnd` |
 
-`textStart` and `textEnd` follow the reading direction and flip under `dir="rtl"`; `textLeft` and `textRight` never flip. From `@vaneui/ui` 1.14.0, Text, the title components, NavLink, MenuItem, MenuLabel, Th, Td and Caption are `textStart` by default (the left in left-to-right pages, the right under `dir="rtl"`), so `textCenter` on a parent does not center their lines: put it on the Text itself.
+`textStart` and `textEnd` follow the reading direction and flip under `dir="rtl"`. `textLeft` and `textRight` never flip.
+
+Text, the title components, NavLink, MenuItem, MenuLabel, Th, Td and Caption are `textStart` by default. So `textCenter` on a parent does not center their lines: put it on the Text itself.
 
 ### Truncation, letter spacing and wrapping
 
 | Tailwind CSS class | VaneUI prop |
 |--------------------|-------------|
 | `truncate` | `truncate` |
-| `text-balance` | `textBalance` (1.12.1) |
-| `text-pretty` | `textPretty` (1.12.1) |
+| `text-balance` | `textBalance` |
+| `text-pretty` | `textPretty` |
 | `line-clamp-2` | `lineClamp2` |
 | `line-clamp-3` | `lineClamp3` |
 | `line-clamp-4` | `lineClamp4` |
@@ -270,7 +284,7 @@ The letter spacing and text wrap props are on Text, the title components, Link a
 | `rounded-full` | `pill` | |
 | `rounded-none` | `sharp` | |
 
-Side props combine: `borderT borderB` draws both lines, and `noBorder` removes every side. A border color class has no prop; `strongBorder` switches to the stronger border color of the component's appearance.
+Side props combine: `borderT borderB` draws both lines, and `noBorder` removes every side. A border color class has no prop. `strongBorder` draws a strong border: blue by default and on `secondary` or `tertiary`, and a stronger shade of the color on the other appearances.
 
 ## Shadows, rings and focus outlines
 
@@ -282,7 +296,7 @@ Side props combine: `borderT borderB` draws both lines, and `noBorder` removes e
 | `ring-1 ring-inset` | `insetRing` | Width from the `--rw` variable |
 | `ring-0` | `noInsetRing` | |
 | `focus-visible:outline-2 focus-visible:outline-offset-2` | `focusVisible` | Default on Button, Input, Link and the other controls |
-| none | `noFocusVisible` | Leaves out the outline classes of `focusVisible` |
+| none | `noFocusVisible` | Leaves out the outline classes of `focusVisible`, so the browser's own focus ring shows |
 
 ## Colors and appearance
 
@@ -298,7 +312,7 @@ No prop sets a single background, text or border color. One appearance prop pick
 
 | Color family | Appearance prop |
 |--------------|-----------------|
-| Gray, the neutral default | `primary` |
+| Black (white in dark), the default | `primary` |
 | Light gray, subtle | `secondary` |
 | Gray, the quietest text | `tertiary` |
 | Blue, highlight | `accent` |
@@ -328,8 +342,8 @@ VaneUI's `mobile`, `tablet` and `desktop` breakpoints sit at 48rem, 64rem and 80
 | `max-lg:w-full` | `tabletWFull` |
 | `max-xl:w-full` | `laptopWFull` |
 | `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3` | `Grid3`, with no prop |
-| `grid grid-cols-3` at every width | `Grid3 noCollapse` (1.12.0) |
-| `grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]` | `Grid4 autoFit`, at most 4 columns; `--grid-min` sets the 12rem (1.12.0) |
+| `grid grid-cols-3` at every width | `Grid3 noCollapse` |
+| `grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]` | `Grid4 autoFit`, at most 4 columns; `--grid-min` sets the 12rem |
 | `p-4 md:p-6 lg:p-12 gap-4 md:gap-6 lg:gap-8` | `Section`, with no prop |
 
 The stack props only change row-direction components, which in practice means Row. A Tailwind CSS v4 build needs `@import "@vaneui/ui/tokens"` for these props to emit any CSS, as the [Installation](/docs/getting-started/installation) page shows. [Responsive Page Sections Without Breakpoint Classes](/docs/guides/responsive-sections) builds a full section with them.
@@ -360,14 +374,27 @@ The stack props only change row-direction components, which in practice means Ro
 | `resize-x` | `resizeX` |
 | `resize` | `resize` |
 | `resize-none` | `resizeNone` |
-| `field-sizing-content` | `autosize` on Textarea, with a script fallback |
+| `field-sizing-content` | `autosize` on Input, Select and Textarea |
 | `transition` | `transition`, with duration and easing from theme variables |
 | `transition-none` | `noTransition` |
 | `backdrop-blur-*` | `backdropBlur`, with the amount from `--overlay-blur` |
 | `h-px w-full` on a rule | Divider, horizontal by default |
 | `w-px h-full` on a rule | `vertical` on Divider |
 
-The cursor props are on Button, Badge, Card, Row, Col, Stack, the typography components and the form controls. The transition props are on the controls, `object*` on Img and `backdropBlur` on Overlay. The `aspect*` props are on Img, Card, Row, Col and Stack, `srOnly` on the typography components and Label (on Checkbox, Radio and Switch it hides the whole control and keeps its input in the tab order), and the resize props and `autosize` on Textarea.
+These props work on some components only:
+
+| Props | Works on |
+|-------|----------|
+| `cursor*` | Button, Badge, Card, Row, Col, Stack, typography components and form controls |
+| `transition`, `noTransition` | Controls |
+| `object*` | Img |
+| `backdropBlur` | Overlay |
+| `aspect*` | Img, Skeleton, Card, Row, Col and Stack |
+| `srOnly` | Text, the title components, Link, ListItem, Blockquote, Label, Checkbox, Radio and Switch |
+| resize props | Textarea |
+| `autosize` | Input, Select and Textarea |
+
+On a Checkbox, Radio or Switch, `srOnly` hides the whole control, which can still be reached with Tab.
 
 ## Classes with no prop
 
@@ -380,4 +407,4 @@ These stay in `className`:
 - Gradients, opacity and aspect ratios other than square and 16:9: `aspect-[4/3]`.
 - `hover:` and `focus:` styles beyond the states a component already has.
 
-A class you add wins over the theme's class for the same property. The prebuilt `@vaneui/ui/css` stylesheet contains only the utilities VaneUI's own components use, so most of these classes work only in a project with its own Tailwind CSS v4 build; without one, use the `style` prop.
+A class you add wins over the theme's class for the same property. The prebuilt `@vaneui/ui/css` stylesheet contains only the utilities VaneUI's own components use, so most of these classes work only in a project with its own Tailwind CSS v4 build. Without one, use the `style` prop. [Installation](/docs/getting-started/installation) covers both setups.

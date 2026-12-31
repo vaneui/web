@@ -27,7 +27,7 @@ Press Tab through this form. Every control shows where you are, the arrow keys c
 ## What the components handle for you
 
 - **Focus:** keyboard users see [a focus ring or a highlighted field edge](/docs/foundations/interaction-states#focus).
-- **Contrast:** in the default colors, text reaches 4.5:1 and the edges of outline fields and toggles 3:1, in light and dark. Placeholders are fainter on purpose (see [placeholder colors](/docs/form-components/input#variants)).
+- **Contrast:** in the default colors, text and the edges of outline fields and toggles meet the WCAG AA minimums, in light and dark. Placeholders are fainter on purpose (see [placeholder colors](/docs/form-components/input#variants)).
 - **Keyboard:** buttons, checkboxes, switches, segments and accordions are native elements.
 - **Overlays:** a `Modal` keeps focus inside, closes on Escape and hands focus back. Menus and popups close on Escape too.
 - **Messages:** `Alert`, `Spinner` and `Progress` tell screen readers what they are.
@@ -135,7 +135,7 @@ These depend on how you build the screen.
 html { scroll-padding-top: 4rem; }
 ```
 
-**Give targets room ([2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).** Buttons, fields and navigation links are at least 24px tall at every size, and a small checkbox, radio or switch takes clicks on an area around it, up to 24px. Keep space around an `xs` segment, a linked `Badge` below `md` and a linked `Chip` below `md`.
+**Give targets room ([2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).** Buttons, fields and navigation links are at least 24px tall at every size. A small checkbox, radio or switch also takes clicks just around it, to make up 24px. An `xs` segment and a linked `Badge` or `Chip` below `md` are smaller, so leave space around them.
 
 **Do not ask twice ([3.3.7](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html)).** Fill in what the user already gave, or offer a "Same as shipping address" checkbox.
 

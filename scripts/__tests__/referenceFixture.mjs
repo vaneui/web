@@ -50,7 +50,7 @@ export function cssName(path, node) {
   // A step of the neutral ramp: the stylesheet declares palette.neutral.475 as --color-neutral-475
   const step = /^palette\.([\w-]+)\.([\w-]+)$/.exec(path);
   if (step) return `--color-${step[1]}-${step[2]}`;
-  const m = /^(?:(?:light|dark)\.(color|shadow)|(transition|breakpoint))\.([\w-]+)$/.exec(path);
+  const m = /^(?:(?:moreContrast\.)?(?:light|dark)\.(color|shadow)|(transition|breakpoint))\.([\w-]+)$/.exec(path);
   return m ? `--${m[1] ?? m[2]}-${m[3]}` : null;
 }
 /** What a value reads as, written the way a reader expects it */
@@ -199,7 +199,9 @@ function allTokens(wrong) {
       let text = valueText(path, row.type);
       if (wrong.has('all-value') && path === 'spacing.4') text = '15px';
       const chip = /^--color-/.test(row.name) && /^(light|dark)\./.test(path) ? `<span data-token="${row.name}" data-scheme="${path.split('.')[0]}" data-theme="${path.split('.')[0]}" style="display:inline-block;width:16px;height:16px;background:var(${row.name}, var(--color-bg-primary));box-shadow:inset 0 0 0 1px rgb(128 128 128 / 0.5)"></span>` : '';
-      const scheme = /^(light|dark)\./.test(path) ? `${path.split('.')[0]} ` : '';
+      const [, stronger, name] = /^(moreContrast\.)?(light|dark)\./.exec(path) ?? [];
+      const scheme = name ? `${name}${stronger && !wrong.has('all-contrast-label') ? ', more contrast' : ''} ` : '';
+      if (stronger && wrong.has('all-contrast-value')) text = '#010203';
       return `<span class="value">${chip}${scheme}${esc(text)}</span>`;
     }).join(' ');
     return `<div data-token-row="${esc(row.name)}" class="token-row"><code style="overflow-wrap:anywhere">${esc(row.name)}</code><button type="button" class="copy" aria-label="Copy ${esc(row.name)}">Copy</button>${values}<span class="desc">${esc(row.descriptions.join(' '))}</span></div>`;

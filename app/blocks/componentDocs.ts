@@ -2,8 +2,21 @@ import { docsSectionsMeta } from '../docs/docsMetadata';
 
 // Components documented on another component's page: parts and numbered variants
 const DOCS_PAGE_OF: Record<string, string> = {
+  AccordionItem: 'Accordion',
+  AvatarGroup: 'Avatar',
+  BreadcrumbItem: 'Breadcrumb',
+  Caption: 'Table',
+  CardBody: 'Card',
+  CardFooter: 'Card',
+  CardHeader: 'Card',
   MenuItem: 'Menu',
   MenuLabel: 'Menu',
+  ModalBody: 'Modal',
+  ModalCloseButton: 'Modal',
+  ModalFooter: 'Modal',
+  ModalHeader: 'Modal',
+  RadioGroup: 'Radio',
+  SegmentedControlItem: 'SegmentedControl',
   ListItem: 'List',
   Grid2: 'Grid',
   Grid3: 'Grid',

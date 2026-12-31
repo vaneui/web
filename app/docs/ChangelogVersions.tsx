@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Col, Divider, Grid2, Row, Text, Title } from '@vaneui/ui';
+import { Col, Divider, Grid2, Icon, Row, Text, Title } from '@vaneui/ui';
 import { ArrowRight } from 'lucide-react';
 import { Eyebrow } from '../landing/frame';
 import { DocsTile } from './DocsTile';
@@ -26,7 +26,7 @@ export function ChangelogEarlierVersions({ id, title, versions }: { id: string; 
               <Title as="span">{v.minor}</Title>
               <Text as="span" sm secondary>{v.summary}</Text>
             </Row>
-            <ArrowRight aria-hidden="true" className="lp-nudge size-4 shrink-0 opacity-50"/>
+            <Icon sm secondary className="lp-nudge"><ArrowRight/></Icon>
           </Row>
         ))}
       </Col>

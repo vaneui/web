@@ -33,7 +33,7 @@ export function useShareableState<T>(
   return [value, setValue] as const;
 }
 
-/** A color from the query string: `7c3aed`, `#7c3aed` or any CSS color, URL-encoded */
+/** A color from the query string: `7c3aed`, `#7c3aed`, or rgb(), hsl() or oklch() URL-encoded */
 export function hexParam(raw: string | null): string | null {
   if (!raw) return null;
   return /^[0-9a-f]{3,8}$/i.test(raw) ? `#${raw}` : raw;

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import NextLink from 'next/link';
-import { Code, Col, Text, Link as VaneLink } from '@vaneui/ui';
+import { Code, Col, Link as VaneLink, Table, Tbody, Td, Text, Th, Thead, Tr } from '@vaneui/ui';
 import { getPropTableRows, type PropRow } from './propTableRows';
 
 /** The chips stay on one line: one that wraps lets the Description column shrink to a narrow strip. */
@@ -30,14 +30,7 @@ interface PropsTableProps {
   title: string;
 }
 
-const tableClasses =
-  'w-full text-left border-collapse text-sm';
-const cellClasses =
-  'border-b border-gray-200 dark:border-gray-800 py-2 pr-4 align-top';
-// Text sets overflow-wrap: anywhere, which would break these columns mid-word; only Description may wrap.
-const narrowCellClasses = `${cellClasses} whitespace-nowrap`;
-const headCellClasses =
-  'border-b border-gray-200 dark:border-gray-800 py-2 pr-4 font-semibold text-sm text-gray-700 dark:text-gray-300';
+const HEADINGS = ['Prop', 'Category', 'Default', 'Description'];
 
 function PropsTable({ rows, label }: { rows: PropRow[]; label: string }) {
   return (
@@ -47,26 +40,20 @@ function PropsTable({ rows, label }: { rows: PropRow[]; label: string }) {
         Scroll the table sideways for the Default and Description columns.
       </Text>
       {/* A tab stop, so a keyboard can scroll it. `relative` clips the hidden "yes" spans, which widened the page. */}
-      <div className="relative overflow-x-auto w-full" tabIndex={0} role="region" aria-label={label}>
-        <table className={tableClasses}>
-          <thead>
-            <tr>
-              <th scope="col" className={headCellClasses}>Prop</th>
-              <th scope="col" className={headCellClasses}>Category</th>
-              <th scope="col" className={headCellClasses}>Default</th>
-              <th scope="col" className={headCellClasses}>Description</th>
-            </tr>
-          </thead>
-          <tbody>
+      <Col noGap relative overflowXAuto wFull tabIndex={0} role="region" aria-label={label}>
+        <Table className="docs-table">
+          <Thead>
+            <Tr>
+              {HEADINGS.map((heading) => <Th key={heading} scope="col">{heading}</Th>)}
+            </Tr>
+          </Thead>
+          <Tbody>
             {rows.map((row) => (
-              <tr key={`${row.categoryKey}:${row.prop}`}>
-                <td className={narrowCellClasses}>
-                  <Code>{row.prop}</Code>
-                </td>
-                <td className={narrowCellClasses}>
-                  <Text sm secondary>{row.category}</Text>
-                </td>
-                <td className={narrowCellClasses}>
+              // Text and Code break anywhere, which would cut these columns mid-word; only Description may wrap.
+              <Tr key={`${row.categoryKey}:${row.prop}`}>
+                <Td><Code whitespaceNowrap>{row.prop}</Code></Td>
+                <Td><Text sm secondary whitespaceNowrap>{row.category}</Text></Td>
+                <Td>
                   {row.isDefault ? (
                     // An aria-label on a paragraph is not read out: the tick is hidden and the cell says yes
                     <Text sm>
@@ -74,17 +61,13 @@ function PropsTable({ rows, label }: { rows: PropRow[]; label: string }) {
                       <Text srOnly as="span">yes</Text>
                     </Text>
                   ) : null}
-                </td>
-                <td className={cellClasses}>
-                  {row.description ? (
-                    <Text sm>{renderDescription(row.description)}</Text>
-                  ) : null}
-                </td>
-              </tr>
+                </Td>
+                <Td>{row.description ? <Text sm>{renderDescription(row.description)}</Text> : null}</Td>
+              </Tr>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </Tbody>
+        </Table>
+      </Col>
     </Col>
   );
 }
@@ -104,14 +87,12 @@ export function DocsPropsTable({ node, title }: PropsTableProps) {
     <>
       {componentRows.length > 0 && <PropsTable rows={componentRows} label={title}/>}
       {commonRows.length > 0 && (
-        <details className="mt-4">
+        <details>
           {/* A summary is one control, so the Common Props link goes in the body. */}
-          <summary className="cursor-pointer">
-            <Text sm secondary as="span">
-              Layout &amp; utility props (gap, padding, hide, items, justify, ...)
-            </Text>
-          </summary>
-          <Col sm className="mt-3">
+          <Text sm secondary cursorPointer as="summary">
+            Layout &amp; utility props (gap, padding, hide, items, justify, ...)
+          </Text>
+          <Col sm paddingY>
             <Text sm secondary>
               Documented on{' '}
               <VaneLink href="/docs/reference/common-props" as={NextLink}>

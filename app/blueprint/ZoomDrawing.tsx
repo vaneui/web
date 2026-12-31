@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Button, IconButton, Row, Text } from '@vaneui/ui';
+import { Button, Col, IconButton, Text } from '@vaneui/ui';
 import { Pause, Play } from 'lucide-react';
 import { cameraBetween, type Camera } from '../../lib/blueprint/geometry';
+import { CellRow } from '../landing/frame';
 import { usePrefersReducedMotion } from '../landing/Reveal';
 import { Figure, inWords, placed, squared } from './Figure';
 import { ReportCard } from './ReportCard';
@@ -121,7 +122,7 @@ export function ZoomDrawing() {
         </Text>
       </Figure>
 
-      <Row xs flexWrap borderT role="group" aria-label="Drawing" data-blueprint-controls className="px-8 py-4 max-tablet:px-6 max-mobile:px-4">
+      <CellRow gapXs paddingY flexWrap borderT role="group" aria-label="Drawing" data-blueprint-controls>
         <IconButton ghost secondary pill onClick={playPause} aria-label={paused ? 'Play' : 'Pause'}>
           {paused ? <Play aria-hidden="true"/> : <Pause aria-hidden="true"/>}
         </IconButton>
@@ -131,12 +132,12 @@ export function ZoomDrawing() {
           </Button>
         ))}
         {/* How long the camera stays at this stop, while it plays */}
-        <div aria-hidden="true" className="lp-track ml-6 max-mobile:hidden">
+        <Col aria-hidden="true" mobileHide className="lp-track ml-6">
           {running && <div key={at} className="lp-progress" style={{ '--lp-step': `${HOLD}ms` } as React.CSSProperties}/>}
-        </div>
+        </Col>
         {/* Screen readers do not announce a focused button's new name, or what a stop shows */}
         <Text srOnly as="span" role="status">{said}</Text>
-      </Row>
+      </CellRow>
     </>
   );
 }

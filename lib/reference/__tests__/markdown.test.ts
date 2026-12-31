@@ -103,7 +103,7 @@ test('radius-scale: surface and control corners at each size, the base, the corn
     const value = valueAt(path);
     assert.ok(prints(line, typeof value === 'number' ? value : px(value)), `${css} does not print its value\n${line}`);
   }
-  assert.match(md, /0\.84/, 'says that a control stops changing above about 0.84');
+  assert.match(rowNamed(rows, '--br-scale') ?? '', /below 1 .*sharper.*above 1 .*rounder/i, 'says which way the scale goes');
 });
 
 test('control-heights: each size with the height of a Button, an Input and a Select, the default marked', async () => {
@@ -172,7 +172,7 @@ test('all-tokens: one table per group, every token named by its CSS name or path
   };
   visit(tokens, []);
   for (const [path, node] of leaves) {
-    const m = /^(?:(?:light|dark)\.(color|shadow)|(transition|breakpoint))\.([\w-]+)$/.exec(path);
+    const m = /^(?:(?:moreContrast\.)?(?:light|dark)\.(color|shadow)|(transition|breakpoint))\.([\w-]+)$/.exec(path);
     // A step of the neutral ramp is the custom property the stylesheet declares: --color-neutral-475
     const step = /^palette\.([\w-]+)\.([\w-]+)$/.exec(path);
     const name = node.$extensions?.['com.vaneui']?.css ?? (step ? `--color-${step[1]}-${step[2]}` : m ? `--${m[1] ?? m[2]}-${m[3]}` : path);

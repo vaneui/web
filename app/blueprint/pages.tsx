@@ -85,7 +85,7 @@ const pages = {
       { ...TEXT, of: '.vane-code', along: 0.4 },
     ],
   },
-  // In the 14px text its page describes; its padding and height are no whole numbers there
+  // In 14px text, where its letters are 12px; its padding and height are no whole numbers there
   kbd: {
     text: 0.875,
     edges: '.vane-kbd',

@@ -2,11 +2,11 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Grid4, Col, Row, Stack, Text, PageTitle, IconButton, Link as VaneLink } from '@vaneui/ui';
+import { Grid4, Col, Icon, Row, Stack, Text, PageTitle, IconButton, Link as VaneLink } from '@vaneui/ui';
 import { ArrowUpRight } from 'lucide-react';
 import { GALLERY_TILES } from './demos';
 import { Reveal } from './Reveal';
-import { Brackets, FrameRow, SectionHead } from './frame';
+import { Brackets, CellRow, FrameRow, SectionHead } from './frame';
 
 // Placement on the 4-column grid: Forms 2x2, Data 2x1, the rest 1x1, then the count cell 2x1
 const LAYOUT: Record<string, { cell: string; demo: string; label: string; canvas?: boolean }> = {
@@ -39,7 +39,7 @@ export function ComponentsBento() {
                   {tile.demo}
                 </Reveal>
               </Stack>
-              <Row justifyBetween borderT className="px-8 py-3 max-tablet:px-6 max-mobile:px-4">
+              <CellRow sm paddingY justifyBetween borderT>
                 <Col noGap>
                   <Text xs fontMono uppercase trackingWider>{l.label}</Text>
                   {/* Each component the tile shows links to its own docs page */}
@@ -55,7 +55,7 @@ export function ComponentsBento() {
                 <IconButton xs ghost secondary as={Link} href={tile.href} aria-label={`${tile.name} docs`}>
                   <ArrowUpRight aria-hidden="true" className="lp-nudge"/>
                 </IconButton>
-              </Row>
+              </CellRow>
             </Col>
           );
         })}
@@ -65,7 +65,7 @@ export function ComponentsBento() {
           <Brackets/>
           <Row justifyBetween itemsStart>
             <Text xs fontMono uppercase trackingWider tertiary>Catalog</Text>
-            <ArrowUpRight aria-hidden="true" className="lp-nudge size-5"/>
+            <Icon className="lp-nudge"><ArrowUpRight/></Icon>
           </Row>
           <Reveal delay={tiles.length * 50}>
             <Row lg itemsEnd justifyBetween mobileStack className="max-mobile:items-start">

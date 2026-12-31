@@ -11,6 +11,7 @@ import { prismHighlighter } from '@vaneui/md/prism';
 import {
   Alert, Button, Card, Col, IconButton, Modal, ModalBody, ModalFooter, ModalHeader, Row, Text, Textarea, Title,
 } from '@vaneui/ui';
+import { isApple, useApple } from '../../utils/useApple';
 import { ToolShell } from '../ToolShell';
 import { Segmented } from '../_components/controls';
 import { CodeBlock } from '../../components/CodeBlock';
@@ -19,7 +20,7 @@ import { darkTheme, lightTheme } from '../../components/themes';
 import '../../components/prismLanguages';
 import { markdownToHtml, markdownToHtmlDocument, markdownToJsx, textStats } from '../../../lib/markdown/exports';
 import { SAMPLES, type Sample } from './samples';
-import { draftNeedsConfirm, editText, takeShortcut } from './editing';
+import { draftNeedsConfirm, editText, insertBlock, prefixLines, takeShortcut, wrap, type Edit } from './editing';
 import { PREVIEW_CONFIG } from './previewHeading';
 
 const STORAGE_KEY = 'vaneui-markdown-editor';
@@ -41,35 +42,6 @@ const SCHEMES = [
   { value: 'light', label: 'Light' },
   { value: 'dark', label: 'Dark' },
 ] as const;
-
-interface Selection { value: string; start: number; end: number }
-
-/** Wraps the selection in `before` and `after`, or inserts `placeholder` between them */
-const wrap = (before: string, after: string, placeholder: string) => ({ value, start, end }: Selection): Selection => {
-  const picked = value.slice(start, end) || placeholder;
-  return {
-    value: value.slice(0, start) + before + picked + after + value.slice(end),
-    start: start + before.length,
-    end: start + before.length + picked.length,
-  };
-};
-
-/** Puts `prefix` before every line the selection touches */
-const prefixLines = (prefix: (i: number) => string) => ({ value, start, end }: Selection): Selection => {
-  const from = value.lastIndexOf('\n', start - 1) + 1;
-  const to = value.indexOf('\n', end) === -1 ? value.length : value.indexOf('\n', end);
-  const lines = value.slice(from, to).split('\n').map((line, i) => prefix(i) + line);
-  const block = lines.join('\n');
-  return { value: value.slice(0, from) + block + value.slice(to), start: from, end: from + block.length };
-};
-
-/** Inserts a block on its own lines at the caret */
-const insertBlock = (block: string) => ({ value, start }: Selection): Selection => {
-  const before = value.slice(0, start);
-  const lead = before === '' || before.endsWith('\n\n') ? '' : before.endsWith('\n') ? '\n' : '\n\n';
-  const text = `${lead}${block}\n`;
-  return { value: before + text + value.slice(start), start: start + lead.length, end: start + text.length - 1 };
-};
 
 const TABLE = '| Column | Column |\n|:--|:--|\n| Cell | Cell |';
 
@@ -99,6 +71,17 @@ class PreviewBoundary extends React.Component<{ children: React.ReactNode; reset
       : this.props.children;
   }
 }
+
+/** An export, or null: marks nested thousands deep do not fit the browser's call stack */
+function tryExport(run: () => string): string | null {
+  try {
+    return run();
+  } catch {
+    return null;
+  }
+}
+
+const TOO_DEEP = 'Some marks or values in this text are nested too deeply to write out. Remove a few levels and try again.';
 
 function mdSnippet(text: string): string {
   const frontmatter = /^---\n[\s\S]*?\n---/.test(text);
@@ -149,7 +132,7 @@ export function MarkdownEditor() {
       // Storage blocked: start from the sample
     }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- browser storage lives outside React and is read once, after hydration
-    if (saved) setText(saved);
+    if (saved !== null) setText(saved);
     loaded.current = true;
   }, []);
 
@@ -165,7 +148,7 @@ export function MarkdownEditor() {
     return () => clearTimeout(t);
   }, [text]);
 
-  const apply = (run: (s: Selection) => Selection) => {
+  const apply = (run: Edit) => {
     const el = area.current;
     if (!el) return;
     const next = run({ value: el.value, start: el.selectionStart, end: el.selectionEnd });
@@ -181,7 +164,7 @@ export function MarkdownEditor() {
     });
   };
 
-  // A sample replaces the text as an edit, so Ctrl+Z brings the draft back
+  // A sample replaces the text as an edit, so undo brings the draft back
   const replaceWith = (sample: Sample) => {
     const el = area.current;
     if (el && editText(el, sample.body)) {
@@ -210,18 +193,28 @@ export function MarkdownEditor() {
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     // The editor owns its shortcuts: Ctrl+K is Link here, not the site search
-    const action = takeShortcut(e, ACTIONS);
+    const action = takeShortcut(e, ACTIONS, isApple());
     if (action) apply(action.run);
   };
 
   const output = useMemo(() => {
-    if (tab === 'html') return { language: 'html', fileName: 'document.html', code: markdownToHtml(deferred, { parseYaml: parseYamlFrontmatter }) };
-    if (tab === 'jsx') return { language: 'tsx', fileName: 'Content.tsx', code: markdownToJsx(deferred, { parseYaml: parseYamlFrontmatter }) };
+    if (tab === 'html') return { language: 'html', fileName: 'document.html', code: tryExport(() => markdownToHtml(deferred, { parseYaml: parseYamlFrontmatter })) };
+    if (tab === 'jsx') return { language: 'tsx', fileName: 'Content.tsx', code: tryExport(() => markdownToJsx(deferred, { parseYaml: parseYamlFrontmatter })) };
     if (tab === 'md') return { language: 'tsx', fileName: 'Content.tsx', code: mdSnippet(deferred) };
     return null;
   }, [tab, deferred]);
 
+  // The text whose .html could not be written, so the message goes with the next change
+  const [notDownloaded, setNotDownloaded] = useState<string | null>(null);
+  const downloadHtml = () => {
+    const html = tryExport(() => markdownToHtmlDocument(text, { parseYaml: parseYamlFrontmatter }));
+    setNotDownloaded(html === null ? text : null);
+    if (html !== null) download('document.html', 'text/html', html);
+  };
+
   const stats = textStats(text);
+  const modifier = useApple() ? 'Cmd' : 'Ctrl';
+  const nameOf = (action: typeof ACTIONS[number]) => action.key ? `${action.label} (${modifier}+${action.key.toUpperCase()})` : action.label;
 
   return (
     <ToolShell slug="markdown-editor" actions={
@@ -229,17 +222,17 @@ export function MarkdownEditor() {
         <Button type="button" secondary onClick={() => download('document.md', 'text/markdown', text)}>
           <Download aria-hidden="true"/> Download .md
         </Button>
-        <Button type="button" secondary onClick={() => download('document.html', 'text/html', markdownToHtmlDocument(text, { parseYaml: parseYamlFrontmatter }))}>
+        <Button type="button" secondary onClick={downloadHtml}>
           <Download aria-hidden="true"/> Download .html
         </Button>
       </>
     }>
+      {notDownloaded === text && <Alert danger><Text>{TOO_DEEP}</Text></Alert>}
       <Row justifyBetween flexWrap>
         <Row xs flexWrap role="group" aria-label="Formatting">
           {ACTIONS.map(a => (
             <IconButton key={a.label} ghost secondary type="button" onClick={() => apply(a.run)}
-                        aria-label={a.key ? `${a.label} (Ctrl+${a.key.toUpperCase()})` : a.label}
-                        title={a.key ? `${a.label} (Ctrl+${a.key.toUpperCase()})` : a.label}>
+                        aria-label={nameOf(a)} title={nameOf(a)}>
               <a.icon aria-hidden="true"/>
             </IconButton>
           ))}
@@ -269,19 +262,21 @@ export function MarkdownEditor() {
             {tab === 'preview' && <Segmented label="Preview scheme" options={SCHEMES} value={scheme} onChange={setScheme}/>}
           </Row>
           {output ? (
-            <div className="h-[37.5rem] w-full min-w-0 overflow-auto max-tablet:h-auto">
-              <CodeBlock code={output.code} language={output.language} fileName={output.fileName}/>
-            </div>
+            <Col noGap block wFull minW0 overflowAuto className="h-[37.5rem] max-tablet:h-auto">
+              {output.code === null
+                ? <Alert danger><Text>{TOO_DEEP}</Text></Alert>
+                : <CodeBlock code={output.code} language={output.language} fileName={output.fileName}/>}
+            </Col>
           ) : (
-            <div data-theme={scheme} className="h-[37.5rem] w-full min-w-0 max-tablet:h-auto">
-              <Card hFull overflowAuto tabIndex={0} aria-label="Preview">
+            <Col noGap wFull minW0 data-theme={scheme} className="h-[37.5rem] max-tablet:h-auto">
+              <Card hFull overflowAuto tabIndex={0} role="region" aria-label="Preview">
                 <PreviewBoundary resetKey={deferred}>
                   {/* Headings render one level down, so the page keeps a single <h1> */}
                   <Md content={deferred} parseFrontmatter={parseYamlFrontmatter} components={defaultRegistry}
                       sanitize={strictSanitizePolicy} highlight={highlight[scheme]} config={PREVIEW_CONFIG}/>
                 </PreviewBoundary>
               </Card>
-            </div>
+            </Col>
           )}
         </Col>
       </Row>
@@ -294,7 +289,7 @@ export function MarkdownEditor() {
         <ModalBody>
           <Text sm>
             The {confirm?.sample.label} sample replaces your text. Your draft is kept only in this browser:
-            to get it back, press Ctrl+Z in the editor.
+            to get it back, press {modifier}+Z in the editor.
           </Text>
         </ModalBody>
         <ModalFooter>

@@ -14,7 +14,7 @@ export function WorksWith() {
           <Text xs fontMono uppercase trackingWidest tertiary whitespaceNowrap>Works with</Text>
         </Row>
         {FRAMEWORKS.map(f => (
-          <Row key={f.name} sm justifyCenter primary relative className="h-16 px-3">
+          <Row key={f.name} sm paddingX justifyCenter primary relative className="h-16">
             <BrandMark path={f.path}/>
             <Text sm fontMedium whitespaceNowrap>{f.name}</Text>
           </Row>

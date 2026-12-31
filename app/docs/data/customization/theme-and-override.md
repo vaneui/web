@@ -1,27 +1,31 @@
-The `themeOverride` property is a function that receives the theme and returns it modified. Use it for changes the declarative options can't express, like adding [base classes](/docs/customization/theming-overview) or changing defaults for any subtree of your application.
+`themeOverride` is a function on [ThemeProvider](/docs/customization/using-theme-provider). It receives the theme, you change it, and you return it. Use it for changes the other options cannot express, such as adding [base classes](/docs/customization/theming-overview#theme-architecture).
+
+To change default props, use [`themeDefaults`](/docs/customization/theme-defaults) instead.
 
 ## Basic usage
 
 ### Modifying base classes
 
-Add CSS classes that apply to all instances of a component:
+Base classes apply to every instance of a component, whatever its props:
 
 ```tsx demo
 <ThemeProvider themeOverride={(theme) => {
   // Compound themes are nested by sub-part: Button is `button.main`,
   // Card is `card.main`. Single-target themes (Badge, Chip, etc.) sit at the top level.
-  theme.button.main.base += ' uppercase tracking-wide';
-  theme.card.main.base += ' shadow-sm';
+  theme.button.main.base += ' tracking-wide';
+  theme.card.main.base += ' hover:shadow-md';
   return theme;
 }}>
-  <Button primary>Uppercase Button</Button>
-  <Card>Card with Shadow</Card>
+  <Button primary>Wide letter spacing</Button>
+  <Card>Card with a shadow on hover</Card>
 </ThemeProvider>
 ```
 
+With the prebuilt `@vaneui/ui/css` stylesheet, a class works only if a VaneUI component uses it too. Classes such as `min-w-48` need your own Tailwind build: see [Installation](/docs/getting-started/installation).
+
 ### Modifying default props
 
-Change the default boolean props for components:
+The function can also edit defaults. Do this when the new value depends on the theme it receives:
 
 ```tsx demo
 <ThemeProvider themeOverride={(theme) => {
@@ -36,7 +40,7 @@ Change the default boolean props for components:
 </ThemeProvider>
 ```
 
-Note: For changing defaults, prefer using `themeDefaults` instead. It uses fewer pieces and the public `ThemeDefaults` type:
+For fixed values like these, `themeDefaults` is shorter and type-checked with the public `ThemeDefaults` type:
 
 ```tsx
 // Preferred approach for defaults
@@ -47,7 +51,7 @@ Note: For changing defaults, prefer using `themeDefaults` instead. It uses fewer
 
 ## Combining with other props
 
-Use `themeOverride` alongside `themeDefaults` and `extraClasses`:
+One provider can take all three options:
 
 ```tsx demo
 <ThemeProvider
@@ -66,26 +70,26 @@ Use `themeOverride` alongside `themeDefaults` and `extraClasses`:
 
 ## Nested ThemeProviders
 
-Child overrides build on parent modifications:
+A provider inside another one starts from the outer changes and adds its own:
 
 ```tsx demo
 <ThemeProvider themeOverride={(theme) => {
-  theme.button.main.base += ' uppercase';
+  theme.button.main.base += ' tracking-widest';
   return theme;
 }}>
-  <Button>Uppercase</Button>
+  <Button>Wide spacing</Button>
 
   <ThemeProvider themeOverride={(theme) => {
-    theme.button.main.base += ' tracking-widest';
+    theme.button.main.base += ' min-w-48';
     return theme;
   }}>
-    <Button>Plus wide tracking</Button>
+    <Button>Also a minimum width</Button>
   </ThemeProvider>
 </ThemeProvider>
 ```
 
 ## When to use themeOverride
 
-- **Use `themeOverride`** when you need to add base CSS classes to all component instances
-- **Use `themeDefaults`** when you want to [change default boolean props](/docs/customization/theme-defaults) (smaller surface)
-- **Use `extraClasses`** when you want to [add classes based on active props](/docs/customization/extra-classes)
+- **`themeOverride`**: add base CSS classes to every instance of a component.
+- **`themeDefaults`**: [change default props](/docs/customization/theme-defaults).
+- **`extraClasses`**: [add classes when a prop is on](/docs/customization/extra-classes).

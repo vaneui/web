@@ -13,8 +13,12 @@ export const INTERACTION_PAGES = [
   '/blocks/cards',
   '/blocks/pricing-plan',
   '/blocks/careers-page',
+  // Its preview holds a form that a reader can send
+  '/blocks/footer',
   '/tools/contrast-checker',
   '/tools/theme-generator',
+  // A text editor: a draft kept in the browser, shortcuts and three kinds of output
+  '/tools/markdown-editor',
   '/playground',
 ];
 
@@ -145,14 +149,15 @@ export const untilStill = (page, bound = STILL_WITHIN) => page.evaluate(async (b
   return false;
 }, bound);
 
-/** With `blockScripts` the page stays as the server sent it. Its errors and warnings are added to `problems`. */
-async function open(browser, base, path, { width = 1280, height = 800, theme = 'light', reducedMotion = 'no-preference', javaScriptEnabled = true, clipboard = false, blockScripts = false, init, problems = [] } = {}) {
+/** `blockScripts`: the page as the server sent it. `refuse`: requests that fail. `problems` takes its errors and warnings. */
+async function open(browser, base, path, { width = 1280, height = 800, theme = 'light', reducedMotion = 'no-preference', javaScriptEnabled = true, clipboard = false, blockScripts = false, refuse, init, problems = [] } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion, javaScriptEnabled, colorScheme: theme });
   await context.addInitScript((t) => localStorage.setItem('theme', t), theme);
   if (init) await context.addInitScript(init);
   await context.route(/analytics\.ahrefs\.com|\/_vercel\//, (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
   if (clipboard) await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base });
   if (blockScripts) await context.route(/\.js(\?|$)/, (route) => route.abort());
+  if (refuse) await context.route(refuse, (route) => route.abort());
   const page = await context.newPage();
   page.on('pageerror', (error) => problems.push(`the page throws: ${error.message.replace(/\s+/g, ' ').slice(0, 160)}`));
   page.on('console', (message) => {
@@ -687,13 +692,14 @@ export async function allTokensSearch(browser, base, path) {
   if (start.hidden.length) issues.push(`all-tokens: ${start.hidden.length} rows are hidden before the reader searches`);
   await page.evaluate(listenToLiveRegions);
 
-  // A word of a description that its own row's name does not hold, and that few rows hold
+  // A word of the text a row prints, which its name does not hold and few other rows do
   const rowsOf = allTokenRows(REFERENCE_TOKENS);
   const described = tokenLeaves(REFERENCE_TOKENS).find((leaf) => leaf.path === 'opacity.disabled');
   const describedName = described.css ?? described.path;
-  const words = described.description.toLowerCase().match(/[a-z]{5,}/g).filter((w) => !describedName.toLowerCase().includes(w));
-  const allText = tokenLeaves(REFERENCE_TOKENS).map((leaf) => `${leaf.css ?? leaf.path} ${leaf.description ?? ''}`.toLowerCase());
-  const word = words.sort((a, b) => allText.filter((t) => t.includes(a)).length - allText.filter((t) => t.includes(b)).length)[0];
+  const printed = (start.shownText[start.shown.indexOf(describedName)] ?? '').replace(describedName.toLowerCase(), ' ');
+  const words = (printed.match(/[a-z]{5,}/g) ?? []).filter((w) => !describedName.toLowerCase().includes(w));
+  const word = words.sort((a, b) => start.shownText.filter((t) => t.includes(a)).length - start.shownText.filter((t) => t.includes(b)).length)[0];
+  if (!word) issues.push(`all-tokens: ${describedName} has no text that says what it is for`);
   // A step of the neutral ramp is found by its custom property (a tuned one, --color-neutral-475, where it exists).
   const ramp = tokenLeaves(REFERENCE_TOKENS).filter((leaf) => leaf.path.startsWith('palette.'));
   const rampStep = ramp.find((leaf) => leaf.path === 'palette.neutral.475') ?? ramp[0];
@@ -701,7 +707,7 @@ export async function allTokensSearch(browser, base, path) {
     { by: 'name', q: 'duration-slow', rows: ['--transition-duration-slow'], groups: [] },
     { by: 'name', q: rampStep.css, rows: [rampStep.css], groups: [] },
     { by: 'value', q: tokenColor('light', '--color-chart-1', REFERENCE_TOKENS).hex, rows: ['--color-chart-1'], groups: [] },
-    { by: 'description', q: word, rows: [describedName], groups: [] },
+    ...(word ? [{ by: 'description', q: word, rows: [describedName], groups: [] }] : []),
     ...ALL_TOKENS_SYNONYMS.map((s) => ({ by: 'word for what it does', ...s })),
   ];
   for (const { by, q, rows: want, groups: near } of queries) {
@@ -1787,6 +1793,375 @@ export async function zoomDrawing(browser, base, path, { move = 1500, hold = 260
   return issues;
 }
 
+/** A main-content button that copies, as the reader hears it: "Copy", "Copy link", "import { Button } from …, copy" */
+const COPIES = /^copy\b|, copy$/i;
+/** Copy buttons of different names a check presses on one page */
+const COPY_KINDS = 4;
+
+/** The first copy button of each name on the page */
+async function copyButtons(page) {
+  const kinds = new Map();
+  // A gallery thumbnail is inert, a picture of a block and not a control
+  for (const button of await page.locator('main button:not([inert] *)').all()) {
+    const { name, visible } = await button.evaluate((el) => ({
+      name: (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' '),
+      visible: el.checkVisibility({ visibilityProperty: true }),
+    }));
+    if (visible && COPIES.test(name) && !kinds.has(name)) kinds.set(name, button);
+    if (kinds.size >= COPY_KINDS) break;
+  }
+  return kinds;
+}
+
+/** Runs before the page: the browser refuses every copy, as when the reader denies the permission */
+function refuseClipboard() {
+  const refuse = () => Promise.reject(new DOMException('Write permission denied.', 'NotAllowedError'));
+  Object.assign(Clipboard.prototype, { writeText: refuse, write: refuse });
+}
+
+/** A copy the browser refuses is said in a live region, is not called "Copied", and throws nothing */
+export async function refusedCopy(browser, base, path) {
+  const problems = [];
+  const page = await open(browser, base, path, { init: refuseClipboard, problems });
+  const issues = [];
+  await page.evaluate(listenToLiveRegions);
+  for (const [name, button] of await copyButtons(page)) {
+    const where = `copy-refused: "${name.slice(0, 40)}"`;
+    await untilHydrated(button);
+    const thrown = problems.length;
+    await page.evaluate(() => { window.__said = []; });
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await within(page, REACTS_WITHIN, () => window.__said.length > 0);
+    const said = await page.evaluate(() => window.__said.map(({ text }) => text));
+    if (problems.slice(thrown).some((problem) => problem.startsWith('the page throws'))) issues.push(`${where} throws when the browser refuses the copy`);
+    if (!said.length) issues.push(`${where} says nothing when the browser refuses the copy`);
+    else if (said.some((text) => /\bcopied\b/i.test(text) && !/\b(not|nothing|no|failed)\b|n't/i.test(text))) issues.push(`${where} says "${said[0].slice(0, 40)}" though the browser refused the copy`);
+  }
+  await page.context().close();
+  return issues;
+}
+
+/** Runs before the page: every copy works at once, without a permission or a press */
+function acceptClipboard() {
+  Clipboard.prototype.writeText = () => Promise.resolve();
+}
+
+/** Runs in the page: how long the button says "Copied" after one press, and after a second one pressed meanwhile (ms) */
+async function pressTwice(el) {
+  const pause = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+  const says = () => /\bcopied\b/i.test([el.textContent, el.getAttribute('aria-label'), el.title].join(' '));
+  const until = async (want) => {
+    for (const end = performance.now() + 8_000; says() !== want;) {
+      if (performance.now() > end) return false;
+      await pause(20);
+    }
+    return true;
+  };
+  el.click();
+  if (!(await until(true))) return null;
+  const start = performance.now();
+  if (!(await until(false))) return null;
+  const once = performance.now() - start;
+  el.click();
+  await until(true);
+  await pause(once / 2);
+  el.click();
+  const second = performance.now();
+  let last = second;
+  while (performance.now() - second < once * 1.5) {
+    if (says()) last = performance.now();
+    await pause(20);
+  }
+  return { once: Math.round(once), again: Math.round(last - second) };
+}
+
+/** A second copy while the button still says "Copied" keeps it saying so for its whole time */
+export async function secondCopy(browser, base, path) {
+  const page = await open(browser, base, path, { init: acceptClipboard });
+  const issues = [];
+  for (const [name, button] of await copyButtons(page)) {
+    await untilHydrated(button);
+    const said = await button.evaluate(pressTwice);
+    if (said && said.again < said.once * 0.7) {
+      issues.push(`copy-again: "${name.slice(0, 40)}" pressed again says "Copied" for ${said.again}ms, not the ${said.once}ms of one press`);
+    }
+  }
+  await page.context().close();
+  return issues;
+}
+
+/** Runs in the page: the links whose click with a key held down is kept from the browser, by that key */
+function keptClicks() {
+  const kept = { Ctrl: [], Cmd: [], Shift: [], Alt: [] };
+  const key = { Ctrl: 'ctrlKey', Cmd: 'metaKey', Shift: 'shiftKey', Alt: 'altKey' };
+  let prevented;
+  // Last in line: it reads what the page did, then keeps the browser from leaving it
+  const read = (event) => {
+    prevented = event.defaultPrevented;
+    event.preventDefault();
+  };
+  window.addEventListener('click', read);
+  for (const link of document.querySelectorAll('a[href]')) {
+    if (!link.checkVisibility({ visibilityProperty: true })) continue;
+    for (const held of Object.keys(kept)) {
+      prevented = false;
+      link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, [key[held]]: true }));
+      if (prevented) kept[held].push(link.textContent.trim().replace(/\s+/g, ' ').slice(0, 40) || link.getAttribute('aria-label') || link.getAttribute('href'));
+    }
+  }
+  window.removeEventListener('click', read);
+  return kept;
+}
+
+/** Ctrl, Cmd, Shift and Alt on a link are the browser's: a new tab, a new window, a download */
+export async function newTabClicks(browser, base, path) {
+  const page = await open(browser, base, path);
+  await rest(page, 500);
+  const kept = await page.evaluate(keptClicks);
+  await page.context().close();
+  const held = Object.entries(kept).filter(([, links]) => links.length);
+  if (!held.length) return [];
+  const [, links] = held.sort(([, a], [, b]) => b.length - a.length)[0];
+  return [`new-tab: ${held.map(([name]) => name).join(', ')} held down on "${links[0]}"${links.length > 1 ? ` and ${links.length - 1} more links` : ''} does not open it as the browser would`];
+}
+
+/** Says that something could not be loaded, in words a page may choose */
+const LOAD_FAILED = /could not|couldn.t|cannot|can.t|unable|failed|not load|error|offline/i;
+
+/** A search that cannot load says so on the screen and in a live region */
+export async function searchFails(browser, base, path) {
+  const page = await open(browser, base, path, { refuse: /\/search-index\.json(\?|$)/ });
+  const button = page.locator('header button[aria-haspopup=dialog]').filter({ hasText: /search/i }).first();
+  if (!(await button.count())) { await page.context().close(); return []; }
+  await untilHydrated(button);
+  await button.click();
+  const shows = await within(page, 15_000, (failed) => {
+    const dialog = document.querySelector('[role=dialog]');
+    return Boolean(dialog) && new RegExp(failed, 'i').test(dialog.innerText);
+  }, LOAD_FAILED.source);
+  const said = await page.evaluate(() => [...document.querySelectorAll('[role=dialog] :is([role=status], [role=alert], [aria-live=polite], [aria-live=assertive])')]
+    .map((el) => el.textContent.trim()).filter(Boolean));
+  await page.context().close();
+  if (!shows) return ['search-offline: the search dialog does not say that its index could not be loaded'];
+  if (!said.some((text) => LOAD_FAILED.test(text))) return [`search-offline: the search dialog shows that its index could not be loaded, and its status line ${said.length ? `says "${said[0].slice(0, 40)}"` : 'is empty'}`];
+  return [];
+}
+
+/** The text field of an editor page: a plain one, or a code editor */
+const editorField = (page) => page.locator('main textarea, main [contenteditable=true][role=textbox]').first();
+const fieldText = (field) => field.evaluate((el) => (el.isContentEditable ? el.innerText.replace(/\n$/, '') : el.value));
+
+/** Replaces the whole text as a reader does: select all, then type or delete */
+async function replaceText(page, field, text) {
+  await field.focus();
+  await page.keyboard.press('ControlOrMeta+a');
+  if (text) await page.keyboard.insertText(text);
+  else await page.keyboard.press('Delete');
+}
+
+/** Longer than any editor waits before it keeps the draft (ms) */
+const SAVED_WITHIN = 1_500;
+
+/** An editor that brings back a draft after a reload brings back an emptied one too, not its sample */
+export async function emptiedDraft(browser, base, path) {
+  const page = await open(browser, base, path);
+  const field = editorField(page);
+  if (!(await field.count())) { await page.context().close(); return []; }
+  const afterReload = async (text) => {
+    await replaceText(page, field, text);
+    await rest(page, SAVED_WITHIN);
+    await page.reload({ waitUntil: 'load', timeout: 60_000 });
+    await field.waitFor({ timeout: 15_000 });
+    await rest(page, SAVED_WITHIN);
+    return fieldText(field);
+  };
+  await rest(page, 500);
+  const draft = 'My own draft';
+  const kept = (await afterReload(draft)) === draft;
+  const left = kept ? await afterReload('') : '';
+  await page.context().close();
+  return left.trim() ? [`draft: an emptied editor comes back after a reload with ${left.length} characters it did not hold ("${left.trim().replace(/\s+/g, ' ').slice(0, 30)}…")`] : [];
+}
+
+/** Snippets that fail while they render, or right after, with and without a message to show */
+export const FAILING_SNIPPETS = [
+  'throw new Error("boom");',
+  'throw new Error();',
+  "throw '';",
+  'throw null;',
+  'React.useEffect(() => { throw new Error(); }, []); return <p>x</p>;',
+];
+
+/** A live editor whose snippet fails says so, and keeps its editor and its way back, also on the next visit */
+export async function failingSnippet(browser, base, path, snippets = FAILING_SNIPPETS) {
+  const issues = [];
+  for (const snippet of snippets) {
+    const page = await open(browser, base, path);
+    const editor = page.locator('main [contenteditable=true][role=textbox]').first();
+    // The first one: a snippet may draw a Reset of its own
+    const reset = page.getByRole('main').getByRole('button', { name: /^reset$/i }).first();
+    if (!(await editor.count()) || !(await reset.count())) { await page.context().close(); return issues; }
+    await untilHydrated(reset);
+    const start = await fieldText(editor);
+    const state = async (when) => {
+      const told = await within(page, REACTS_WITHIN, () => {
+        const main = document.querySelector('main');
+        if (!main) return false;
+        const outside = [...main.querySelectorAll('*')].filter((el) => !el.closest('[contenteditable=true]') && !el.children.length);
+        return outside.some((el) => /\berror\b/i.test(el.textContent) && el.checkVisibility({ visibilityProperty: true }));
+      });
+      const stays = await editor.count() > 0;
+      if (!stays) issues.push(`snippet: ${when}, \`${snippet}\` takes the editor away${(await page.locator('main').count()) ? '' : ' with the whole page'}`);
+      else if (!told) issues.push(`snippet: ${when}, nothing says that \`${snippet}\` failed`);
+      return stays;
+    };
+    await replaceText(page, editor, snippet);
+    if (await state('while typing')) {
+      await rest(page, SAVED_WITHIN);
+      await page.reload({ waitUntil: 'load', timeout: 60_000 });
+      await rest(page, SAVED_WITHIN);
+      if ((await reset.count()) && (await editor.count())) {
+        await reset.click();
+        if (!(await within(page, REACTS_WITHIN, (text) => document.querySelector('main [contenteditable=true]')?.innerText.replace(/\n$/, '') === text, start))) {
+          issues.push(`snippet: after a reload with \`${snippet}\` Reset does not bring the first snippet back`);
+        }
+      } else issues.push(`snippet: after a reload with \`${snippet}\` the editor is gone, and Reset with it`);
+    }
+    await page.context().close();
+  }
+  return issues;
+}
+
+/** Runs before the page: the reader is on a Mac */
+function onMac() {
+  Object.defineProperty(Navigator.prototype, 'platform', { get: () => 'MacIntel' });
+  Object.defineProperty(Navigator.prototype, 'userAgent', { get: () => 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/143.0.0.0 Safari/537.36' });
+}
+
+/** On a Mac a text editor names Cmd in its shortcuts, takes Cmd and leaves Ctrl to the text field */
+export async function macShortcuts(browser, base, path) {
+  const page = await open(browser, base, path, { init: onMac });
+  const field = page.locator('main textarea').first();
+  const names = () => page.evaluate(() => [...document.querySelectorAll('main button')].flatMap((el) => [el.getAttribute('aria-label'), el.title]).filter(Boolean));
+  const shortcut = /\(.*(?:ctrl|control|cmd|command|⌘|⌃).*\)/i;
+  await rest(page, 500);
+  const named = (await names()).filter((name) => shortcut.test(name));
+  if (!(await field.count()) || !named.length) { await page.context().close(); return []; }
+  const issues = [];
+  const wrong = [...new Set(named.filter((name) => /ctrl|control|⌃/i.test(name)))];
+  if (wrong.length) issues.push(`mac-keys: on a Mac the editor's buttons name Ctrl: ${wrong.slice(0, 3).join(', ')}`);
+
+  const press = async (keys) => {
+    await field.fill('one word');
+    await field.focus();
+    await field.evaluate((el) => el.setSelectionRange(4, 8));
+    await page.keyboard.press(keys);
+    await settle(page, 200);
+    return fieldText(field);
+  };
+  const ctrl = await press('Control+k');
+  if (ctrl !== 'one word') issues.push(`mac-keys: on a Mac Ctrl+K, which belongs to the text field, turns "one word" into "${ctrl.slice(0, 40)}"`);
+  if (!(await press('Meta+k')).includes('[word]')) issues.push('mac-keys: on a Mac Cmd+K makes no link of the selected word');
+  const dialogs = page.locator('[role=dialog]').filter({ visible: true });
+  if (await dialogs.count()) issues.push('mac-keys: on a Mac Cmd+K in the editor also opens the site search');
+
+  // Whatever the page asks before it replaces the draft tells how to undo it, too
+  const samples = page.getByText('Start from', { exact: true }).locator('..').getByRole('button');
+  if (await samples.count() && !(await dialogs.count())) {
+    await samples.last().click();
+    const asked = await dialogs.first().innerText({ timeout: REACTS_WITHIN }).catch(() => '');
+    if (/ctrl/i.test(asked)) issues.push('mac-keys: on a Mac the dialog before the draft is replaced names Ctrl+Z');
+  }
+  await page.context().close();
+  return issues;
+}
+
+/** Text whose marks, or whose tag values, nest deeper than a call stack holds */
+export const DEEP_TEXTS = {
+  'emphasis marks': `${'*'.repeat(5_000)}a${'*'.repeat(5_000)}`,
+  'tag values': `{% note a=${'['.repeat(5_000)}${']'.repeat(5_000)} /%}`,
+};
+
+/** Text nested thousands of levels deep keeps the page: each output shows what it can or says why not */
+export async function deepText(browser, base, path) {
+  const issues = [];
+  for (const [what, text] of Object.entries(DEEP_TEXTS)) {
+    const problems = [];
+    const page = await open(browser, base, path, { problems });
+    const field = page.locator('main textarea').first();
+    const outputs = page.locator('main').getByRole('group', { name: 'Output', exact: true }).getByRole('button');
+    if (!(await field.count()) || !(await outputs.count())) { await page.context().close(); return issues; }
+    await untilHydrated(field);
+    const threw = () => problems.some((problem) => problem.startsWith('the page throws'));
+    await field.fill(text);
+    await settle(page, 300);
+    for (const label of await outputs.allTextContents()) {
+      const button = outputs.filter({ hasText: new RegExp(`^${label.trim().replace(/[.*+?^${}()|[\]\\<>]/g, '\\$&')}$`) }).first();
+      await button.click();
+      await settle(page, 500);
+      if (!(await field.count()) || threw()) {
+        issues.push(`deep-text: 5,000 nested ${what} on the ${label.trim()} output ${(await field.count()) ? 'throw' : 'take the whole editor away'}`);
+        break;
+      }
+    }
+    const downloads = page.locator('main').getByRole('button', { name: /download/i });
+    for (let i = 0; i < await downloads.count(); i++) {
+      const name = (await downloads.nth(i).textContent()).trim();
+      const thrown = problems.length;
+      await downloads.nth(i).click();
+      await settle(page, 300);
+      if (problems.slice(thrown).some((problem) => problem.startsWith('the page throws'))) issues.push(`deep-text: "${name}" throws for 5,000 nested ${what}`);
+    }
+    await page.context().close();
+  }
+  return issues;
+}
+
+/** A form sent inside a block's preview leaves the block there, and its width can still be changed */
+export async function previewForm(browser, base, path) {
+  if (!isBlockPage(path)) return [];
+  const page = await open(browser, base, path);
+  const element = page.locator('main iframe[title*="preview" i]').first();
+  if (!(await element.count())) { await page.context().close(); return []; }
+  await element.scrollIntoViewIfNeeded();
+  const frame = await (await element.elementHandle()).contentFrame();
+  await frame.waitForLoadState('load');
+  const form = frame.locator('form').first();
+  if (!(await form.count())) { await page.context().close(); return []; }
+  const issues = [];
+  const there = () => frame.evaluate(() => location.pathname + location.search).catch(() => 'nowhere');
+  const before = await there();
+  await frame.waitForFunction(() => document.readyState === 'complete');
+  await form.evaluate((el) => {
+    el.noValidate = true;
+    el.requestSubmit();
+  });
+  await page.waitForTimeout(500);
+  await frame.waitForLoadState('load');
+  const after = await there();
+  if (after !== before) issues.push(`preview-form: sending the block's form loads ${after.slice(0, 60)} into its preview`);
+
+  const widths = page.locator('main').getByRole('group', { name: 'Preview width' }).getByRole('button', { name: /\d+px$/ });
+  const wide = await element.evaluate((el) => el.clientWidth);
+  for (const button of await widths.all()) {
+    const width = Number((await button.getAttribute('aria-label')).match(/(\d+)px$/)[1]);
+    if (Math.abs(width - wide) < 100) continue;
+    await untilHydrated(button);
+    await button.click();
+    // The frame is as tall as its page at the new width
+    const fits = await within(page, REACTS_WITHIN, (want) => {
+      const el = document.querySelector('main iframe[title*="preview" i]');
+      const doc = el.contentDocument.documentElement;
+      return Math.abs(el.clientWidth - want) <= 2 && el.clientHeight >= doc.scrollHeight - 1;
+    }, width);
+    if (!fits) issues.push(`preview-form: after the block's form is sent, the ${width}px width no longer fits the preview to the block`);
+    break;
+  }
+  await page.context().close();
+  return issues;
+}
+
 /** A wait that never ends must not hold the CI job open. The longest checks take half a minute on a usual machine. */
 export const CHECK_TIMEOUT = 300_000;
 
@@ -1814,6 +2189,27 @@ export async function runCheck(browser, name, fn, timeout = CHECK_TIMEOUT) {
   }
 }
 
+/** A link to a heading further down shows the whole heading, below the bars that stick to the top */
+export async function linkedHeading(browser, base, path) {
+  const issues = [];
+  for (const width of [1280, 375]) {
+    const page = await open(browser, base, path, { width });
+    const id = await page.evaluate(() => [...document.querySelectorAll('main :is(h2, h3) a[id]')].find((a) => a.getBoundingClientRect().top > 2 * innerHeight)?.id);
+    if (id) {
+      await page.evaluate((hash) => { location.hash = hash; }, id);
+      await settle(page, 200);
+      const cover = await page.evaluate((target) => {
+        const heading = document.getElementById(target).closest('h2, h3'), box = heading.getBoundingClientRect();
+        const top = document.elementFromPoint(box.left + 2, box.top + 1);
+        return top && (heading.contains(top) || top.contains(heading)) ? null : `${top?.tagName.toLowerCase() ?? 'nothing'} "${(top?.textContent ?? '').trim().slice(0, 30)}"`;
+      }, id);
+      if (cover) issues.push(`toc: ${width}px: a link to #${id} leaves the heading under ${cover}`);
+    }
+    await page.context().close();
+  }
+  return issues;
+}
+
 /** All checks for one page; each returns nothing on a page without the thing it checks */
 export async function auditInteractions(browser, base, path) {
   const issues = [];
@@ -1827,16 +2223,26 @@ export async function auditInteractions(browser, base, path) {
   await run('keyboard', () => walk(browser, base, path, { width: 375, backward: true }));
   if (path.startsWith('/docs/')) await run('toc', () => toc(browser, base, path));
   if (path.startsWith('/docs/')) await run('toc-order', () => tocOrder(browser, base, path));
+  if (path.startsWith('/docs/')) await run('linked-heading', () => linkedHeading(browser, base, path));
   await run('copy', () => copy(browser, base, path));
+  await run('copy-refused', () => refusedCopy(browser, base, path));
+  await run('copy-again', () => secondCopy(browser, base, path));
   await run('token-copy', () => tokenCopy(browser, base, path));
   await run('appearance-choice', () => appearanceChoice(browser, base, path));
   await run('all-tokens', () => allTokensSearch(browser, base, path));
   await run('motion-play', () => motionPlay(browser, base, path));
   await run('theme-toggle', () => themeToggle(browser, base, path));
+  await run('new-tab', () => newTabClicks(browser, base, path));
+  await run('search-offline', () => searchFails(browser, base, path));
   await run('editor', () => editor(browser, base, path));
+  await run('draft', () => emptiedDraft(browser, base, path));
+  await run('snippet', () => failingSnippet(browser, base, path));
+  await run('mac-keys', () => macShortcuts(browser, base, path));
+  await run('deep-text', () => deepText(browser, base, path));
   await run('phone-menu', () => phoneMenu(browser, base, path));
   if (path.startsWith('/docs/')) await run('sidebar', () => sidebar(browser, base, path));
   if (path.startsWith('/blocks')) await run('gallery-filter', () => galleryFilter(browser, base, path));
+  await run('preview-form', () => previewForm(browser, base, path));
   await run('code', () => longCode(browser, base, path));
   await run('no-js', () => noScript(browser, base, path));
   await run('zoom', () => zoomDrawing(browser, base, path));

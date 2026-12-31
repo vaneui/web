@@ -4,7 +4,7 @@ import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  Modal, ModalBody, ModalFooter, ModalCloseButton, Row, Col, Input, Kbd, Text, NavLink, Mark, Spinner,
+  Modal, ModalBody, ModalFooter, ModalCloseButton, Row, Col, Icon, Input, Kbd, Text, NavLink, Mark, Spinner,
 } from '@vaneui/ui';
 import { CornerDownLeft, FileText, Hash, Search } from 'lucide-react';
 import '../../landing/landing.css';
@@ -114,7 +114,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
            className="lp-site max-h-[min(40rem,80dvh)] max-mobile:max-h-[calc(100dvh-1rem)]">
       {/* Search field: the input owns focus; arrows move the selection through the list below */}
       <Row noShrink borderB className="pl-4 pr-14 py-1">
-        <Search aria-hidden="true" className="size-4 shrink-0 opacity-60"/>
+        <Icon sm secondary><Search/></Icon>
         {/* The field fills the bar, so the bar itself is the focused control: no ring or outline of its own */}
         <Input ref={inputRef} md paddingY transparent noInsetRing noFocusVisible className="outline-none"
                placeholder="Search docs" enterKeyHint="go" autoComplete="off" spellCheck={false}
@@ -128,9 +128,9 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
       </Row>
 
       <ModalBody className="styled-scrollbar">
-        {!index && !failed && <Row justifyCenter className="py-6"><Spinner secondary aria-label="Loading the search index"/></Row>}
+        {!index && !failed && <Row lg justifyCenter paddingY><Spinner secondary aria-label="Loading the search index"/></Row>}
         {status && hits.length === 0 && (
-          <Text sm secondary textCenter wFull className="py-6">{status}</Text>
+          <Col lg paddingY><Text sm secondary textCenter wFull>{status}</Text></Col>
         )}
         <Col lg role="listbox" id={listId} aria-label="Search results" hidden={hits.length === 0}>
           {groups.map((group) => (
@@ -153,8 +153,8 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                                go(hit.entry.url);
                              }}>
                       {isPage
-                        ? <FileText aria-hidden="true" className="mt-0.5 opacity-50"/>
-                        : <Hash aria-hidden="true" className="mt-0.5 opacity-50"/>}
+                        ? <Icon sm secondary className="mt-0.5"><FileText/></Icon>
+                        : <Icon sm secondary className="mt-0.5"><Hash/></Icon>}
                       <Col xs flex1 minW0>
                         <Text sm fontMedium truncate wFull>
                           {!isPage && <Text as="span" inheritSize tertiary>{trail} › </Text>}
@@ -164,7 +164,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                           <Text xs secondary lineClamp2><Highlighted segments={hit.snippet}/></Text>
                         )}
                       </Col>
-                      <CornerDownLeft aria-hidden="true" className={`mt-0.5 ${isSelected ? 'opacity-50' : 'invisible'}`}/>
+                      <Icon sm secondary className={isSelected ? 'mt-0.5' : 'invisible mt-0.5'}><CornerDownLeft/></Icon>
                     </NavLink>
                   );
                 })}
@@ -172,8 +172,8 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             </Col>
           ))}
         </Col>
-        {/* Announces the result count to screen readers as the query changes */}
-        <span role="status" className="sr-only">{index ? status : ''}</span>
+        {/* The result count as the query changes, or that the index did not load */}
+        <Text as="span" srOnly role="status">{index || failed ? status : ''}</Text>
       </ModalBody>
 
       <ModalFooter justifyBetween borderT mobileHide>

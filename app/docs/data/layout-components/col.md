@@ -1,15 +1,14 @@
 ---
 componentKey: col
 importPath: 'import { Col } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/col/Col.tsx
 since: 1.0.0
 ---
 
-Col stacks content inside a surface that already supplies spacing, such as a Card or a Section, and forms the columns of a [Row](/docs/layout-components/row). It is a vertical flex column with a gap between its children and no padding or border. When the column needs padding of its own, use [Stack](/docs/layout-components/stack). For cells that should all share one column width, a [Grid](/docs/layout-components/grid) component such as Grid3 lays them out without a Col around each one.
+A Col places its children from top to bottom with a gap between them. It adds no padding or border, so use it inside a box that already has padding, such as a Card or a Section. It also makes the columns of a [Row](/docs/layout-components/row). When a column needs padding of its own, use [Stack](/docs/layout-components/stack).
 
 ## Basic usage
 
-`Col` defaults to `column`, `flex`, `gap`, `md`, `noPadding`, `noBorder`, `noInsetRing`, `outline`, and `sharp`: you don't need to pass any of these. Pass `href` to render `Col` as `<a>` instead of `<div>`. A focus-visible outline auto-enables when `href` is set.
+The children of a Col stretch to its width. With `href` the Col becomes a [link](#as-link).
 
 ```tsx demo
 <Col>
@@ -25,7 +24,7 @@ Col stacks content inside a surface that already supplies spacing, such as a Car
 
 ## Col, Stack or List: choosing a vertical layout
 
-Col stacks its children with a gap between them and adds no padding, border or background, so it fits inside a surface that already pads, such as a Card, a Section or a Modal. Reach for another component when the job is different:
+A Col also has no background, so it fits inside a Card, a Section or a Modal. Use another component when the job is different:
 
 - A column that needs its own padding: [Stack](/docs/layout-components/stack).
 - Cells of equal width across several columns: [Grid](/docs/layout-components/grid), with no Col around each cell.
@@ -34,7 +33,9 @@ Col stacks its children with a gap between them and adds no padding, border or b
 
 ## Spacing
 
-Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to control the gap, or `noGap` to disable.
+The size sets the gap: `<Col lg>`. To change only the gap, use `gapXs` to `gapXl`, or `noGap` for none.
+
+Some examples on this page use classes such as `min-w-40` and `h-48`, which need [your own Tailwind build](/docs/getting-started/installation#css-setup).
 
 ```tsx demo
 <Row itemsStart flexWrap>
@@ -79,7 +80,7 @@ Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to control the gap, or `noGap` to 
 
 ## Items (cross axis)
 
-Col has no `items` default, so children stretch to fill the width. Use `itemsStart`, `itemsCenter`, `itemsEnd`, `itemsBaseline`, or `itemsStretch` to override.
+The cross axis of a Col runs from left to right. Children stretch to the full width unless you add `itemsStart`, `itemsCenter`, `itemsEnd` or `itemsBaseline`. `itemsStretch` stretches them again.
 
 ```tsx demo
 <Row itemsStart flexWrap>
@@ -108,7 +109,7 @@ Col has no `items` default, so children stretch to fill the width. Use `itemsSta
 
 ## Justify (main axis)
 
-Control vertical distribution with `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, or `justifyEvenly`. The Col needs a fixed height for these to have any effect.
+The main axis of a Col runs from top to bottom. Place the children along it with `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround` or `justifyEvenly`. These work only when the Col is taller than its content.
 
 ```tsx demo
 <Row itemsStart flexWrap>
@@ -159,7 +160,7 @@ Use `columnReverse` to reverse the visual order of children.
 
 ## Variants
 
-Use `filled` with an appearance prop for a filled background. Col defaults to `sharp`: pair with `rounded` or `pill` for curved corners, and add `padding` so the background has breathing room.
+Add an appearance and `filled` for a solid background, or `border` for a visible outline. Add `padding` too, so the content does not touch the edge. A Col has square corners by default: add `rounded` or `pill` to round them.
 
 ```tsx demo
 <Row itemsStart flexWrap>
@@ -252,7 +253,7 @@ A Col inside a Card lays out a vertical group: labelled fields, key/value pairs,
 
 ## As a navigation column
 
-Col is a natural container for a vertical stack of `NavLink`s in a sidebar. Give it `noGap`, since each NavLink carries its own padding, and `as="nav"` with an `aria-label`, which makes the column a navigation landmark.
+Col is a natural container for a vertical stack of `NavLink`s in a sidebar. Give it `noGap`, since each NavLink carries its own padding, and `as="nav"` with an `aria-label`, so screen reader users can jump to it.
 
 ```tsx demo
 <Col as="nav" aria-label="Workspace" noGap border padding className="w-56 max-w-full">
@@ -266,7 +267,7 @@ Col is a natural container for a vertical stack of `NavLink`s in a sidebar. Give
 
 ## Lines between children with divided
 
-`divided` draws a 1px line in the divider color above every child after the first, in place of the gap. The children bring their own padding, so give each row `paddingY`. `tabularNums` lines up the figures. Needs `@vaneui/ui` 1.9.0 or later, and `Row`, `Stack` and the Grids take `divided` too.
+`divided` puts a thin line between the children, in place of the gap. The children then need padding of their own, so give each row `paddingY`. `tabularNums` lines up the figures.
 
 ```tsx demo
 <Card>
@@ -291,11 +292,11 @@ Col is a natural container for a vertical stack of `NavLink`s in a sidebar. Give
 </Card>
 ```
 
-The line goes on every child after the first in the markup, so a hidden first child leaves a line at the top.
+Do not hide the first child on a phone, because a stray line then shows at the top.
 
 ## Shrinking inside a Row with minW0
 
-A Col that holds a long name, inside a [Row](/docs/layout-components/row), does not shrink below its content and pushes the row wider. `minW0` lets it shrink, and a `truncate` Text inside it ends in an ellipsis. `flex1` gives the Col the free width, so the Button stays at the end. See the [Row example](/docs/layout-components/row#shrinking-a-flex-item-with-minw0). Needs `@vaneui/ui` 1.9.0 or later.
+A Col that holds a long name, inside a [Row](/docs/layout-components/row), does not shrink below its content and pushes the row wider. `minW0` lets it shrink, and a `truncate` Text inside it ends in an ellipsis. `flex1` gives the Col the free width, so the Button stays at the end. See the [Row example](/docs/layout-components/row#shrinking-a-flex-item-with-minw0).
 
 ```tsx demo
 <Card sm>
@@ -312,7 +313,7 @@ A Col that holds a long name, inside a [Row](/docs/layout-components/row), does 
 
 ## Sliding pill with glide
 
-`glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Col. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.8.6 or later, and `Row` takes it too.
+With `glide`, one highlight slides between the links of a list as you point at them or Tab to them. Then it goes back to the current link (`active`, or `aria-selected="true"`). Put the [NavLink](/docs/basic-components/navlink)s directly in the Col. With reduced motion the highlight moves at once. In an older browser each link shows its own highlight ([Browser support](/docs/reference/browser-support)). `Row` takes `glide` too.
 
 ```tsx demo
 <Col as="nav" aria-label="Settings" noGap glide className="w-56 max-w-full">
@@ -324,10 +325,10 @@ A Col that holds a long name, inside a [Row](/docs/layout-components/row), does 
 
 ## Shadow when the page scrolls
 
-`scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky sidebar or header Col. Give it a surface such as `primary`, so content does not show through. `--scroll-shadow` sets the shadow. It uses CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them draws no scroll shadow. Needs `@vaneui/ui` 1.8.6 or later.
+`scrollShadow` adds a drop shadow as the page starts to scroll, which suits a sticky sidebar or header. Give the Col an appearance such as `primary`, so content does not show through. The `--scroll-shadow` CSS variable changes the shadow. Where the browser cannot do the effect, no shadow shows.
 
 ```tsx demo
-<Col sticky primary scrollShadow padding className="z-10">
+<Col sticky primary scrollShadow padding style={{ zIndex: 10 }}>
   <Text fontSemibold>Sticky column</Text>
   <Text secondary>The shadow grows as the page scrolls.</Text>
 </Col>
@@ -335,24 +336,28 @@ A Col that holds a long name, inside a [Row](/docs/layout-components/row), does 
 
 ## Fading the edges of a scrolling column
 
-`scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). The Col needs a height and `overflowYAuto`. A Col that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.8.6 or later. A scroll box with no link or control inside takes `tabIndex={0}`, so a keyboard can scroll it, with `role="region"` and an `aria-label` that name it.
+`scrollFade` fades the edges of a scrolling column where more content is hidden. The Col needs a height and `overflowYAuto`. A Col that fits does not fade. The `--scroll-fade-size` CSS variable sets the length of the fade (1.5rem by default).
+
+If there is no link or button inside, add `tabIndex={0}`, `role="region"` and an `aria-label` yourself, so that people can scroll it with the keyboard.
 
 ```tsx demo
-<Col scrollFade overflowYAuto tabIndex={0} role="region" aria-label="Items" className="h-40 w-56 max-w-full">
-  <Text>Item 1</Text>
-  <Text>Item 2</Text>
-  <Text>Item 3</Text>
-  <Text>Item 4</Text>
-  <Text>Item 5</Text>
-  <Text>Item 6</Text>
-  <Text>Item 7</Text>
-  <Text>Item 8</Text>
-</Col>
+<Grid2>
+  <Col scrollFade overflowYAuto tabIndex={0} role="region" aria-label="Items" className="h-40">
+    <Text>Item 1</Text>
+    <Text>Item 2</Text>
+    <Text>Item 3</Text>
+    <Text>Item 4</Text>
+    <Text>Item 5</Text>
+    <Text>Item 6</Text>
+    <Text>Item 7</Text>
+    <Text>Item 8</Text>
+  </Col>
+</Grid2>
 ```
 
-## As Link
+## As link
 
-Add `href` to render the Col as an `<a>` tag, useful for clickable feature tiles. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`.
+Add `href` to make the whole Col a link, such as a feature tile. It renders as an `<a>` and shows a focus ring from the keyboard. `noFocusVisible` leaves the browser's own focus ring instead.
 
 ```tsx demo
 <Row itemsStart flexWrap>
@@ -388,11 +393,13 @@ import { Col, Title, Text } from '@vaneui/ui';
 </Col>
 ```
 
+In a Server Component, see [Client-side links with next/link](/docs/getting-started/nextjs#client-side-links-with-next-link).
+
 ## Col do and don't
 
 **Do:** use a Col inside a Card, which already pads its content.
 
-**Don't:** put a Stack inside a Card, because the two insets add up and the content sits twice as far from the edge ([Spacing and layout](/docs/foundations/spacing-and-layout#one-inset-per-surface)).
+**Don't:** put a Stack inside a Card, because the two paddings add up and the content sits twice as far from the edge ([Spacing and layout](/docs/foundations/spacing-and-layout#one-inset-per-surface)).
 
 **Do:** give a column of NavLinks `noGap`.
 
@@ -412,13 +419,13 @@ What you add:
 - `tabIndex={0}`, `role="region"` and an `aria-label` on a Col that scrolls with nothing focusable inside, as under [Fading the edges of a scrolling column](#fading-the-edges-of-a-scrolling-column).
 - A heading at the top of a column that a reader should find on its own, such as a sidebar section.
 
-See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 
 ### How do I make a Col scroll?
 
-Give it a height limit and `overflowYAuto`. The limit can be a class such as `max-h-96` or `style={{ maxHeight: 400 }}`; without one the Col grows with its content and there is nothing to scroll. When a column flex parent sets the height instead, such as a full-height sidebar, the Col also needs `min-h-0`, because a flex item does not shrink below its content otherwise.
+Give it a height limit and `overflowYAuto`. Without a limit the Col grows with its content and there is nothing to scroll. The limit can be a class such as `max-h-96` in your own Tailwind build, or `style={{ maxHeight: 400 }}`. In a full-height sidebar the sidebar sets the height, and `overflowYAuto` is enough.
 
 ### How do I keep a sidebar Col in view while the page scrolls?
 

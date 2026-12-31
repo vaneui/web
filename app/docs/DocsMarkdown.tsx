@@ -3,7 +3,7 @@
 import React from 'react';
 import { CodeBlock } from '../components/CodeBlock';
 import { Col, Title, SectionTitle, Text } from '@vaneui/ui';
-import { Md, MdTable, type MdTransform } from "@vaneui/md";
+import { composeTransforms, Md, MdTable, visit, type MdTransform } from "@vaneui/md";
 import { addHeadingIds } from '../utils/stringUtils';
 import { extractFences, type ExtractedFence, type ExtractedFences } from '../../lib/docs/extractFences';
 import { fenceKey } from '../../lib/docs/fenceBody.mjs';
@@ -33,13 +33,15 @@ const PROPS_COLUMNS = ['prop', 'default', 'description'];
 function DocsMdTable(props: React.ComponentProps<typeof MdTable>) {
   const [head] = React.Children.toArray(props.children);
   const words = textOf(head).toLowerCase().split(/\s+/);
-  if (!PROPS_COLUMNS.every((name) => words.includes(name))) return <MdTable {...props}/>;
+  // MdTable hands a class on to its Table, though its type names none
+  const table = <MdTable {...{ ...props, className: 'docs-table' }}/>;
+  if (!PROPS_COLUMNS.every((name) => words.includes(name))) return table;
   return (
     <Col noGap>
       <Text xs secondary mobileShow data-scroll-cue>
         Scroll the table sideways for the Default and Description columns.
       </Text>
-      <MdTable {...props}/>
+      {table}
     </Col>
   );
 }
@@ -222,6 +224,17 @@ function CodeFence({ content, language }: Required<MdFenceProps>) {
 /** One slugger per pass: shared, it counts a heading twice in Strict Mode. `headingAnchors` leaves out inline code. */
 const anchorHeadings: MdTransform = (tree) => addHeadingIds(tree);
 
+/** In a table, which scrolls, a name such as `--color-bg-primary` stays on one line. Code with spaces wraps at them. */
+const wholeNamesInTables: MdTransform = (tree) => {
+  visit(tree, 'MdTable', (table) => visit(table, 'MdCode', ({ attributes }) => {
+    // MdCode sets `whitespaceNormal` itself, and a Code takes one of the two
+    if (!/\s/.test(attributes.content)) Object.assign(attributes, { whitespaceNowrap: true, whitespaceNormal: false });
+  }));
+  return tree;
+};
+
+const docsTransform = composeTransforms([anchorHeadings, wholeNamesInTables]);
+
 export function DocsMarkdown({md, slug}: DocsMarkdownProps) {
   // New on every render, because rendering `<Md>` empties its queues.
   const lookup = buildFenceLookup(extractFences(md), slug);
@@ -232,7 +245,7 @@ export function DocsMarkdown({md, slug}: DocsMarkdownProps) {
         content={md}
         // Docs pages show Markdoc syntax and use none: includes are expanded before this point.
         tagSyntax={false}
-        transform={anchorHeadings}
+        transform={docsTransform}
         config={{
           components: {
             MdFence: FenceWithLivePreview,

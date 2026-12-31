@@ -1,15 +1,14 @@
 ---
 componentKey: link
 importPath: 'import { Link } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/typography/link/Link.tsx
 since: 1.0.0
 ---
 
-Use Link for inline links in running text, footers and help copy. When it opens a new tab through `external` or `target="_blank"`, it appends a visually hidden "(opens in new window)" note for screen readers, unless an `aria-label` is set. For navigation in a sidebar or header, use [NavLink](/docs/basic-components/navlink); for a call to action styled as a button, use [Button](/docs/basic-components/button), which also renders `<a>` when given `href`.
+Use Link for inline links in running text, footers and help copy. When it opens a new tab through `external` or `target="_blank"`, screen readers also hear "(opens in new window)". The note is not shown on screen, and an `aria-label` replaces it. For navigation in a sidebar or header, use [NavLink](/docs/basic-components/navlink). For a main action that looks like a button, use [Button](/docs/basic-components/button), which also renders `<a>` when given `href`.
 
 ## Basic usage
 
-Link renders a styled anchor element for navigation. Unlike other typography components which default to `inheritAppearance`, Link renders its blue link color by default (no explicit appearance) with `underline` (a 1px line 0.2em below the text, at 45% opacity until hover), and ships with `focusVisible` on for a keyboard focus outline.
+Link is blue and underlined by default. It renders an `<a>`, so give it an `href`. It shows a focus outline for keyboard users.
 
 ```tsx demo
 <Link href="/docs/getting-started/installation">Read the installation guide</Link>
@@ -24,9 +23,9 @@ A Link takes the reader to another page or another place on this one, from insid
 - The main call to action of a region is a `Button` with `href`, which keeps the button shape and still renders an `<a>`.
 - A whole card that opens a record is a [Card](/docs/layout-components/card) with `href`, so the card is one link instead of a link inside a box.
 
-## Size inherits from context
+## Link takes the size of its text
 
-Link defaults to `inheritSize: true` so a link inside a heading renders at the heading's font-size automatically. No `size` prop needed. The link keeps its own blue color.
+A Link takes the size of the text around it, in a paragraph or a heading, so it needs no size prop. It keeps its own blue color.
 
 ```tsx demo
 <Col>
@@ -49,7 +48,7 @@ Pass `noInheritSize` to render the Link at its own size instead of the parent's,
 
 ## Explicit sizes
 
-An explicit size, `xs`, `sm`, `md` (default), `lg` or `xl`, renders the Link at that size instead of the parent's. Pass `inheritSize` alongside it to keep following the parent.
+A size prop, `xs`, `sm`, `md`, `lg` or `xl`, sets the Link's own size instead of the parent's. Pass `inheritSize` alongside it to keep following the parent.
 
 ```tsx demo
 <Col>
@@ -77,19 +76,7 @@ Links render their blue link color by default. Set an explicit appearance to ove
 </Row>
 ```
 
-## Variants
-
-Link renders its own link color rather than an appearance by default. Link is background-less: `filled` paints no surface behind it, and with an explicit appearance the text color matches `outline`.
-
-```tsx demo
-<Row flexWrap>
-  <Link href="#">outline, the default</Link>
-  <Link filled info href="#">filled info</Link>
-  <Link filled success href="#">filled success</Link>
-</Row>
-```
-
-## Styling
+## Link weight, italic and underline
 
 Use `fontBold`, `fontSemibold`, or `italic` for emphasis, or `noUnderline` to remove the default underline.
 
@@ -104,7 +91,7 @@ Use `fontBold`, `fontSemibold`, or `italic` for emphasis, or `noUnderline` to re
 
 ## Hover state
 
-Links keep an underline at rest. With `noUnderline`, the underline appears on hover for affordance. Links also render a keyboard focus-visible outline by default for keyboard users (opt out with `noFocusVisible`).
+A Link is underlined all the time. With `noUnderline`, the underline appears only on hover, which shows that the text can be clicked. A Link also shows a focus outline when reached with the keyboard. `noFocusVisible` leaves the browser's own focus ring instead.
 
 ```tsx demo
 <Col>
@@ -131,7 +118,7 @@ Setting `target="_blank"` directly also auto-applies `rel="noopener noreferrer"`
 
 ## Inline in Text
 
-A Link inside `Text` takes the size of the Text around it.
+A Link inside `Text` takes the size of the Text around it. A Link is inline, so `marginT`, `marginB` and `marginY` do nothing. `marginX` adds space on its left and right.
 
 ```tsx demo
 <Text>
@@ -139,8 +126,6 @@ A Link inside `Text` takes the size of the Text around it.
   You can also visit the <Link href="#">GitHub repository</Link> for source code.
 </Text>
 ```
-
-Link is inline, so `marginT`, `marginB`, and `marginY` have no visual effect. Use `marginX` for inline-side spacing, or `className` for an exact value.
 
 Set the size on the Text, and the Link follows.
 
@@ -175,7 +160,7 @@ Put an icon and a Link together in a Row.
 
 ## Next.js Link integration
 
-Use the `as` prop to render the VaneUI Link as a Next.js `Link` for client-side navigation. Alias the Next.js import so it doesn't shadow `Link` from `@vaneui/ui`.
+Use the `as` prop to render the VaneUI Link as a Next.js `Link` for client-side navigation. Alias the Next.js import so it doesn't shadow `Link` from `@vaneui/ui`. In a Server Component, follow [Client-side links with `next/link`](/docs/getting-started/nextjs#client-side-links-with-next-link).
 
 ```tsx
 import NextLink from 'next/link';
@@ -225,7 +210,7 @@ What you add:
 - Text that names the destination. An `aria-label` should start with the visible text, so a voice-control user can say what they see, and it replaces the new-window note, so add that note to the label yourself.
 - An `aria-label` on a link that holds only an icon.
 
-The [Accessibility](/docs/foundations/accessibility) page lists the checks for every screen.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
@@ -233,7 +218,7 @@ Set app-wide Link defaults with `ThemeProvider`'s `themeDefaults`:
 
 ```tsx demo
 <ThemeProvider themeDefaults={{
-  link: { info: true, noUnderline: true },
+  link: { info: true },
 }}>
   <Link href="/docs">Browse the documentation</Link>
 </ThemeProvider>

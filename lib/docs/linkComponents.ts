@@ -27,6 +27,6 @@ export function linkAndFocusParagraph(): string {
     `${listNames(HREF_COMPONENTS)} render an \`<a>\` when given \`href\`; Link always does.`,
     `${listNames([...FOCUS_VISIBLE_COMPONENTS, 'the form controls'])} show a keyboard focus-visible outline by default.`,
     `${listNames(withHref)} add it when given \`href\`, and Chip also when it has \`onClick\` or \`as="button"\`.`,
-    '`noFocusVisible` opts out.',
+    'With `noFocusVisible`, which AccordionItem does not take, the browser draws its own focus ring instead.',
   ].join(' ');
 }

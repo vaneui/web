@@ -9,7 +9,7 @@ export default function ZLayers() {
   return (
     <div data-reference="z-layers" className="ref-block">
       <Col>
-        {Z_DESCRIPTION && <Text sm secondary>{Z_DESCRIPTION}</Text>}
+        <Text sm secondary>{Z_DESCRIPTION}</Text>
         <ol className="ref-layers" aria-label="Layers, the highest first">
           {highestFirst.map((z, i) => (
             <li key={z.name} className="ref-layer" data-token={z.css} data-value={z.value} style={{ '--ref-depth': i, zIndex: highestFirst.length - i } as React.CSSProperties}>

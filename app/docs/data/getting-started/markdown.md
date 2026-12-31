@@ -1,8 +1,10 @@
-`@vaneui/md` renders a Markdown string as VaneUI components: a heading becomes `Title`, a paragraph `Text`, a list `List`, a quote or a code block `Card`, inline code `Code`, a table `Table`, a link `Link` and an image `Img`. The source is parsed with Markdoc. Unlike MDX it holds no JSX and no imports, so a document is data and cannot run code.
+`@vaneui/md` shows a Markdown string as VaneUI components, so your text matches the rest of your app. Use it for blog posts, help pages or a model's answers.
+
+A heading becomes `Title`, a paragraph `Text`, a list `List`, and a quote or code block `Card`. Inline code, tables, links and images become `Code`, `Table`, `Link` and `Img`. A document cannot contain JSX or imports, so it cannot run code.
 
 ## Install the package and render a string
 
-`@vaneui/md` needs `@vaneui/ui` 1.5.0 or later, set up as on the [Installation](/docs/getting-started/installation) page:
+First set up `@vaneui/ui` as on the [Installation](/docs/getting-started/installation) page. Then add the package:
 
 ```bash
 npm install @vaneui/md
@@ -39,19 +41,22 @@ It holds spacing rules for the rendered document and nothing else.
 
 ## Server Components and the client entry
 
-`Md` from `@vaneui/md` uses no React context and no hooks, so it renders inside a React Server Component. Markdown known at build time is parsed on the server, and the parser stays out of the browser bundle:
+A Server Component is a React component that runs only on the server, the default in the Next.js `app` folder. `Md` from `@vaneui/md` works inside one. The Markdown is parsed on the server, so the parser adds nothing to the page's download:
 
 ```tsx
 // app/blog/[slug]/page.tsx: a Server Component
 import { Md } from '@vaneui/md';
 
 export default async function Post({ params }: { params: Promise<{ slug: string }> }) {
+  // loadPost: your own function that returns the Markdown text
   const content = await loadPost((await params).slug);
   return <Md content={content} />;
 }
 ```
 
-`@vaneui/md/client` is the client entry. It exports `MdStream` for text that grows while it is shown, such as a model's answer, and takes the same props as `Md`:
+For a complete blog page that reads files and passes `next build`, see [the blog route with frontmatter](/docs/guides/markdown-react-components#frontmatter-for-page-metadata).
+
+For Client Components (files that start with `'use client'`), import from `@vaneui/md/client`. It exports `MdStream`, for text that grows while it is shown, such as a model's answer. `MdStream` takes the same props as `Md`:
 
 ```tsx
 'use client';
@@ -63,11 +68,11 @@ export function Answer({ text }: { text: string }) {
 }
 ```
 
-On each update `MdStream` renders again only the blocks whose content changed, so finished paragraphs and code blocks keep their DOM nodes.
+As the text grows, `MdStream` renders again only the parts that changed. Finished paragraphs and code blocks stay as they are.
 
 ## Frontmatter values inside the document
 
-`Md` reads the YAML block at the top of a document when you pass a parser. `parseYamlFrontmatter` needs the `yaml` package (`npm install yaml`):
+Frontmatter is a block of settings, such as a title, between two `---` lines at the top of a document. It is written in YAML, and `Md` reads it when you pass a parser. `parseYamlFrontmatter` needs the `yaml` package (`npm install yaml`):
 
 ```tsx
 import { Md } from '@vaneui/md';
@@ -93,7 +98,7 @@ Data you already hold goes in the `frontmatter` prop, which wins over the parser
 
 ## VaneUI components inside Markdown with `vaneui` fences
 
-A code block with the language `vaneui` is read as YAML and rendered as a component tree at that spot. The key holds the component name and its boolean props. A string value becomes the children, a list becomes child components, and a map sets other props:
+A `vaneui` fence is a code block with the language `vaneui`. It lets an author place components in a document, written as YAML. Each line starts with the component name and its on/off props. Text after the colon becomes the content. A list adds child components, and key and value pairs set other props:
 
 ````md
 ```vaneui
@@ -123,11 +128,11 @@ import { defaultRegistry } from '@vaneui/md/registry';
 />
 ```
 
-`defaultRegistry` lists the presentational components and leaves out the ones that need callbacks, such as Modal, Menu and Input. A name that is not in the registry renders nothing. Pass your own map to add components or to narrow the set.
+`defaultRegistry` holds the display components. It leaves out those that need your code to respond to events, such as Modal, Menu and Input. A name that is not in the registry renders nothing. Pass your own map to add components or to narrow the set.
 
 ## Restyle one Markdown element with `rendererTheme`
 
-Each Markdown element has a slot in `rendererTheme` that takes VaneUI boolean props. A slot changes that element only, so quotes and code blocks can differ although both render a `Card`:
+`rendererTheme` has one entry for each Markdown element, and each entry takes VaneUI on/off props. An entry changes that element only, so quotes and code blocks can differ although both render a `Card`:
 
 ```tsx
 <Md
@@ -140,7 +145,7 @@ Each Markdown element has a slot in `rendererTheme` that takes VaneUI boolean pr
 />
 ```
 
-The slots are named after the element: `mdHeading`, `mdParagraph`, `mdLink`, `mdList`, `mdItem`, `mdBlockquote`, `mdCode` for inline code, `mdFence` for code blocks, `mdTable`, `mdImage` and `mdHr`. A change for every `Card` in the app, in Markdown and outside it, belongs in `themeDefaults` on [ThemeProvider](/docs/customization/using-theme-provider).
+The entries are named after the element: `mdHeading`, `mdParagraph`, `mdLink`, `mdList`, `mdItem`, `mdBlockquote`, `mdCode` for inline code, `mdFence` for code blocks, `mdTable`, `mdImage` and `mdHr`. A change for every `Card` in the app, in Markdown and outside it, belongs in `themeDefaults` on [ThemeProvider](/docs/customization/using-theme-provider).
 
 To replace an element's component, pass your own in `config.components`:
 
@@ -174,7 +179,7 @@ const highlight = prismHighlighter();
 
 ## Content shared between documents
 
-A partial is a named snippet that `Md` receives in `config.partials` and a document places with the `partial` tag. It can take variables:
+A partial is a named snippet that many documents can reuse. You give it to `Md` in `config.partials`, and a document places it with the `partial` tag. It can take variables:
 
 ```tsx
 const partials = {
@@ -207,7 +212,10 @@ An include must stay inside `root` and, by default, point at a `.md`, `.mdoc` or
 
 ## Markdown written by users or by a model
 
-Content from outside your team gets two settings. `untrustedPreset` limits `vaneui` fences to VaneUI's boolean props, text and a short list of attributes such as `href` and `alt`, with `http:`, `https:`, `mailto:`, `tel:` and relative URLs only. `tagSyntax={false}` leaves `{% ... %}` in the text as written, so the content cannot use tags, variables or partials:
+Use two settings for content you did not write:
+
+- `untrustedPreset` allows only safe props in `vaneui` fences: on/off props, text and a few attributes such as `href` and `alt`. Links must be web, email, phone or relative links.
+- `tagSyntax={false}` shows `{% ... %}` as plain text, so the content cannot use tags, variables or partials.
 
 ```tsx
 import { Md, untrustedPreset } from '@vaneui/md';

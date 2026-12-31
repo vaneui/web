@@ -1,171 +1,174 @@
-VaneUI components use a three-tier CSS variable system. Override these variables to change colors globally or for any subtree (the roles behind them are described on the [Design Tokens](/docs/foundations/design-tokens#color) page). This page explains the variable architecture and how to customize it.
+VaneUI takes its colors, sizes and corners from CSS variables. Set a variable in your stylesheet and every component that reads it changes, on the whole site or in one section.
 
-## Three-tier variable system
+| You want to | Set | Where |
+|-------------|-----|-------|
+| Use your brand color | `--seed-accent` | [Seed colors](#seed-colors) |
+| Change one color | A `--color-*` token | [Global override](#global-override-site-wide) |
+| Change colors in one section | The same tokens, under a class | [Scoped override](#scoped-override-specific-section) |
+| Make corners sharper or rounder | `--br-scale` | [Corner radius](#corner-radius-for-the-whole-library) |
+| Make the whole interface larger | `--spacing` | [Base variables](#base-variables) |
 
-### Tier 1: unit variables
-Set per-component in `rules.css` based on the `data-size` attribute. Each per-size block sets all the unit vars that scale with size (typically `--fs-unit`, `--py-unit`, and for Icon `--icon-size`) so font-size, padding, gap, and border-radius all change together:
+The [Design Tokens](/docs/foundations/design-tokens#color) page explains what each color is for.
+
+## Global override (site-wide)
+
+Put your values after the VaneUI stylesheet:
+
 ```css
-.vane-button[data-size="md"] {
-  --fs-unit: var(--fs-unit-md);   /* Font size unit (8 by default) */
-  --py-unit: 2;                   /* Padding Y unit */
+/* styles/globals.css, after the VaneUI stylesheet */
+:root {
+  /* Customize info colors for pages without data-theme */
+  --color-text-info: #6d28d9;
+  --color-bg-info: #f5f3ff;
+  --color-border-info: #c4b5fd;
 }
 
-/* --gap-unit and --br-unit (for layout) come from data-vane-type defaults */
-[data-vane-type="ui"][data-size="md"]     { --gap-unit: 2; }
-[data-vane-type="layout"][data-size="md"] { --br-unit: 3; --gap-unit: 4; --py-unit: 4; }
-```
-
-### Tier 2: computed variables
-Calculated from unit variables in `@layer base`:
-```css
-[data-size] {
-  --fs: calc(var(--fs-unit) * var(--fs-base));                       /* Font size */
-  --py: calc(var(--py-unit) * var(--spacing));                       /* Padding Y */
-  --px: calc(var(--aspect-ratio) * var(--py-unit) * var(--spacing)); /* Padding X */
-  --br: calc(var(--br-unit) * var(--br-base) * var(--br-scale));     /* Border radius (layout) */
-  --gap: calc(var(--gap-unit) * var(--spacing));                     /* Gap */
-}
-
-/* UI border-radius is a ratio of element height, not a flat multiplier: */
-[data-vane-type="ui"][data-size] {
-  --br: calc((var(--fs-unit) * 0.5 * var(--lh) + 2 * var(--py-unit))
-             * var(--br-unit) * var(--spacing) * var(--br-scale));
-}
-```
-
-### Tier 3: semantic color variables
-Set by `data-variant` + `data-appearance` attribute combinations:
-```css
-[data-variant="outline"][data-appearance="primary"] {
-  --text-color: var(--color-text-primary);
-  --bg-color: var(--color-bg-primary);
-  --border-color: var(--color-border-primary);
+:root[data-theme],
+[data-theme]:not(:root) {
+  /* The same colors as light-dark(light, dark) pairs */
+  --color-text-info: light-dark(#6d28d9, #c4b5fd);
+  --color-bg-info: light-dark(#f5f3ff, #2e1065);
+  --color-border-info: light-dark(#c4b5fd, #6d28d9);
 }
 ```
 
-### Icon sizing: decoupled from font size
-Components that render icons (`Button`, `IconButton`, `Icon`, `Badge`, `Chip`, `Menu`, `NavLink`, `Link`, `ListItem`) size icons via `--icon-size`, not `--fs`. `Icon` sets it per size as `calc(var(--spacing) * N)`. `Button`, `IconButton`, `NavLink`, `MenuItem` and `MenuLabel` give their icons a Button's sizes (14, 16, 16, 16 and 20px from `xs` to `xl`) whatever their text size. `Badge`, `Chip` and `ListItem` use `var(--fs)`, the element's own font-size, and `Link` uses `1em`. An `<Icon md>` is 5 × `--spacing` (20px) regardless of any inherited font-size:
+You need both rules if your app uses `data-theme`, the attribute that turns on [dark mode](/docs/customization/dark-mode). The library sets the tokens again on every `data-theme` element, so a value on `:root` alone does not reach them. With `@vaneui/ui/vars` (a Tailwind build), a `:root` value also does nothing on a dark or `system` page.
+
+## Scoped override (specific section)
+
+Set the tokens on a class to change only what is inside it:
 
 ```css
-.vane-icon[data-size="md"] { --icon-size: calc(var(--spacing) * 5); }
-.vane-icon[data-size="lg"] { --icon-size: calc(var(--spacing) * 6); }
+/* Only affects components inside .marketing, as pairs so it switches with the scheme */
+.marketing {
+  --color-text-primary: light-dark(#047857, #34d399);
+  --color-bg-primary: light-dark(#ecfdf5, #022c22);
+  --color-bg-raised: light-dark(#ecfdf5, #022c22);  /* cards and outline buttons in dark mode */
+  --color-border-primary: light-dark(#6ee7b7, #065f46);
+}
 ```
+
+`light-dark(light, dark)` picks the value for the current color scheme. It needs the `data-theme` attribute, so a page without one shows the light value.
+
+## Rules for choosing and placing variables
+
+- Use the names on this page. New names have no effect.
+- A component takes the closest value: inline style, then a parent, then `:root`.
+- Change a whole appearance (`primary`, `success`, `danger`) to keep the theme consistent.
+- [ThemeProvider](/docs/customization/using-theme-provider) has no `colors` field, so change colors with CSS.
 
 ## Appearance values
 
-Replace `{appearance}` in variable names with one of:
-- `primary`: neutral, the default (gray tones)
-- `secondary`: subtle (light gray)
-- `tertiary`: muted (gray, the quietest text)
-- `accent`: highlight color (blue, and the checked state of `Checkbox`, `Radio`, `Switch` and the `Progress` fill)
-- `success`: positive feedback (green)
-- `danger`: errors and destructive actions (red)
-- `warning`: caution (amber)
-- `info`: information (cyan)
-- `inheritAppearance`: inherits from the parent element
+Replace `{appearance}` in the variable names below with one of these:
 
-> The `inheritAppearance` appearance works differently from all other appearances. Instead of setting `data-appearance` and `data-variant` attributes, it omits them entirely. This allows the semantic color CSS variables (`--text-color`, `--bg-color`, `--border-color`) to [cascade from parent elements](/docs/customization/variant-inheritance) rather than being set explicitly on the component. Text, Title, SectionTitle, PageTitle, Blockquote, Label, List, Divider, and Spinner default to `inheritAppearance`.
+- `primary`: neutral gray, the default
+- `secondary`: light gray
+- `tertiary`: the quietest gray text
+- `accent`: blue, also used by a checked `Checkbox`, `Radio` or `Switch` and the `Progress` fill
+- `success`: green
+- `danger`: red
+- `warning`: amber
+- `info`: cyan
+
+The `inheritAppearance` prop is not a color. A component with it takes [the colors of its parent](/docs/customization/variant-inheritance).
 
 ## Color variable groups
 
 ### Text colors
-- `--color-text-{appearance}`: text color for the outline variant
-- `--color-text-filled-{appearance}`: text color for the filled variant
+
+- `--color-text-{appearance}`: text of outline components
+- `--color-text-filled-{appearance}`: text of filled components
 
 ### Background colors
-- `--color-bg-{appearance}`: background for the outline variant
-- `--color-bg-hover-{appearance}`: hover tint (see [where the hover and pressed tokens are painted](#where-the-hover-and-pressed-tokens-are-painted))
-- `--color-bg-active-{appearance}`: pressed tint
-- `--color-bg-form`: the fill of the outline `primary` `Input`, `Textarea` and `Select`, the `Checkbox` and `Radio` box and the outline or ghost `Switch` track: white in light, neutral-950 (the page color) in dark. It is separate from `--color-bg-primary`, so an app that recolors those fields sets `--color-bg-form`.
-- `--color-bg-filled-{appearance}`: background for the filled variant
-- `--color-bg-filled-hover-{appearance}`: filled hover tint
-- `--color-bg-filled-active-{appearance}`: filled pressed tint
-- `--color-bg-raised`: the [dark-scheme surface](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme) of a primary `Card`, `Modal`, `Popup`, Menu dropdown, open `Select` list and outline `Button`: neutral-900, one step above the neutral-950 page. It is set in the dark scheme only (`data-theme="dark"`, or `"system"` while the system prefers dark). Elsewhere these components take `--color-bg-primary`, so a light override of the page color still reaches them. Needs `@vaneui/ui` 1.8.2 or later.
-- `--color-bg-toggle`: the track of a filled `Switch` that is off: neutral 55.6% in light, 50.4% in dark, 3:1 against the page and a raised Card (the light value is darker from 1.18.0). Needs `@vaneui/ui` 1.13.0 or later.
-- `--color-bg-toggle-knob`: the knob of that Switch. Needs `@vaneui/ui` 1.13.0 or later.
+
+- `--color-bg-{appearance}`: background of outline components
+- `--color-bg-hover-{appearance}`: tint under the pointer
+- `--color-bg-active-{appearance}`: tint while pressed
+- `--color-bg-filled-{appearance}`: background of filled components
+- `--color-bg-filled-hover-{appearance}`: filled background under the pointer
+- `--color-bg-filled-active-{appearance}`: filled background while pressed
+- `--color-bg-form`: inside of outline fields, checkboxes, radios and an outline or ghost `Switch`. It is separate from `--color-bg-primary`, so set it to recolor fields.
+- `--color-bg-raised`: [cards and dialogs in dark mode](/docs/customization/dark-mode#raised-surfaces-in-the-dark-scheme), a little lighter than the page. It exists in dark only. In light, these surfaces use `--color-bg-primary`.
+- `--color-bg-toggle`: track of a filled `Switch` that is off
+- `--color-bg-toggle-knob`: knob of that `Switch`
 
 #### Where the hover and pressed tokens are painted
 
-In a browser with relative colors, most pressable parts take only the hue and direction from the four hover and pressed tokens. Under the pointer they move their own resting color one OKLCH lightness step (0.045 hovered and 0.08 pressed in the light scheme, 0.08 and 0.14 in the dark), and where a step would take the text under 4.5:1, the text moves away from it just enough. A few places paint the tokens as written:
+On hover and press, most components shift their own color a little. They take only the hue from the four hover and pressed tokens. If the shift would make the text hard to read, the text color adjusts too.
 
-- In the light scheme, an outline `Button`, `IconButton`, `Badge` or `Chip` in the accent or a status appearance rests on the hover token.
-- An outline `Mark` paints the pressed token under primary text, in both schemes.
-- A filled `NavLink` or `MenuItem` that is not current, selected or open paints the filled hover token under the pointer, and the filled pressed token or the fill itself when pressed. Inside any filled component (a filled `Card`, `Section`, `Alert`, `Row`, `Col`, `Modal` or Menu dropdown, for example) it paints that fill's own steps instead.
-- A browser without relative colors paints the hover token under the pointer and the pressed token when pressed. There the light outline controls of the first item hover on the pressed token and, pressed, paint it mixed with 6% of their text color.
+These parts use the tokens exactly as you set them:
 
-So keep every hover and pressed token at 4.5:1 against the text on it, and measure the light pressed token of the accent and status appearances on that 6% mix, which is darker than the token alone.
+- In light mode, an outline `Button`, `IconButton`, `Badge` or `Chip` in `accent` or a status color uses the hover token as its resting background.
+- An outline `Mark` uses the pressed token as its highlight.
+- A filled `NavLink` or `MenuItem` that is not current, selected or open uses the filled tokens. Inside a filled component, it uses that fill's own colors instead.
+- [Older browsers](/docs/reference/browser-support) use the tokens for every hover and press.
+
+So give each hover and pressed token a contrast of at least 4.5:1 with the text on it, the usual minimum for small text. Leave some margin on the light pressed tokens: older browsers darken them slightly on some outline controls.
 
 ### Border colors
-- `--color-border-{appearance}`: border color for the outline variant
-- `--color-border-form`: border color for text fields (`Input`, `Textarea`, `Select`): neutral 55.6% in light, 58% in dark, so an outline field's line reaches 3:1 against the page, a Card and its own background (the light value is darker from 1.18.0). Kept off the appearance system, so secondary or tertiary `Card`, `Button`, and `Chip` keep their lighter border. Before `@vaneui/ui` 1.15.0 it was neutral 89% in light and 32% in dark. The short line between two unselected segments of a `SegmentedControl` keeps its lighter shade in `--color-divider-segment`.
-- `--color-border-toggle`: the edge of an unchecked `Checkbox` or `Radio` and of a `Switch` that is off (and the knob of an outline or ghost Switch): neutral 55.6% in light and dark, 3:1 against the page and a raised Card (WCAG 1.4.11; the light value is darker from 1.18.0). Needs `@vaneui/ui` 1.13.0 or later; earlier releases drew these edges in `--color-border-form`.
+
+- `--color-border-{appearance}`: border of outline components
+- `--color-border-form`: border of outline `Input`, `Textarea` and `Select`. It is darker than a card border, so a field stands out.
+- `--color-border-toggle`: edge of an unchecked `Checkbox`, `Radio` or `Switch`
+- `--color-divider-segment`: line between two segments of a `SegmentedControl`
 
 ### Focus ring colors
-- `--color-focus-{appearance}`: focus-visible outline color (used by all variants). The neutral appearances draw it in blue from their own focus tokens, not from the accent.
+
+- `--color-focus-{appearance}`: the outline around a control focused by keyboard. The gray appearances use a blue of their own, separate from `accent`.
 
 ## Colors on a filled surface
 
-On any filled component, such as a `Card`, `Section` or `Alert`, the fill decides the color of whatever paints no surface of its own.
+On a filled `Card`, `Section` or `Alert`, parts with a background of their own keep their colors. Text, links, `ghost` buttons, focus rings and toggle edges take the fill's text color, so they stay readable.
 
-- **Keeps its own colors:** outline and filled `Button`, `IconButton`, `Badge` and its dot, `Chip`, `Code`, `Kbd`, `Mark`, `Avatar`, `SegmentedControl`, `Accordion` and fields. Also a filled `NavLink` or `MenuItem` while current, selected or open, an explicit `filled` `Text`, `Title`, `SectionTitle`, `PageTitle` or `Blockquote` (which paints its appearance's fill), a `filled` `ListItem` with an appearance of its own (which paints that fill too), an outline or filled `List` with `transparent={false}` (which paints its own background), the box or track of a checked toggle and the open list of a `Select`.
-- **Takes the fill's text color, whatever its appearance:** typography without `filled`, `Link`, `Label`, a `Field`'s messages, `Breadcrumb`, `MenuLabel`, a `Table` that is not filled and its `Caption`, and a `Spinner`. A `filled` `Label`, `List`, `MenuLabel`, `Caption` or `Spinner` paints no fill, so it takes the fill's text color too. The exception is a `List` with `transparent={false}`, listed above.
-- **Takes the fill's text, hover and pressed colors:** every `ghost` component but a `Checkbox`, `Radio` or `Switch`, and an outline `NavLink` or `MenuItem`.
-- **Rings and marks:** focus rings, `strongBorder`, toggle edges and the `Progress` value follow the fill's text color too.
-
-A surface that paints its own background inside the fill (an outline `Card` or `Alert`) starts over, and what sits in it keeps its own colors. That holds two levels deep. A third fill does not hand its text color on, so do not nest fills more than two deep inside outline surfaces. [Variant inheritance](/docs/customization/variant-inheritance) shows how the cascade behind this works.
+[Variant inheritance](/docs/customization/variant-inheritance#which-components-set-vs-inherit) lists which components do which.
 
 ## Role, elevation and motion tokens for your own elements
 
-From `@vaneui/ui` 1.15.0, both stylesheets declare tokens for a page's own elements to match the components. **No component reads them, so setting one restyles nothing of VaneUI's:** change the `--color-*` token it names instead. Each color resolves in the scheme around it (a dark subtree, a `"system"` region) and under `prefers-contrast: more`.
+Use these tokens to make your own HTML match the components. **No component reads them, so setting one does not restyle VaneUI.** To restyle components, change a `--color-*` token from the lists above. These tokens follow dark mode and the system's high contrast setting.
 
 | Token | What it is |
 |-------|-----------|
-| `--color-surface` | The page, a primary `Section` |
-| `--color-surface-raised`, `--color-surface-overlay` | A primary `Card`; a `Popup`, Menu dropdown or `Modal` (one step lighter than the page in dark mode) |
+| `--color-surface` | The page background |
+| `--color-surface-raised`, `--color-surface-overlay` | Card background; popup, menu and dialog background |
 | `--color-ink`, `--color-ink-secondary`, `--color-ink-tertiary` | Primary, secondary and tertiary text |
-| `--color-ink-placeholder` | The placeholder of an outline or read-only `primary` field (the default `Input`), and of a ghost one off a fill. Other fields mix their own text color a step toward their surface |
-| `--color-line`, `--color-line-strong` | A `Divider`; the 3:1 edge of an unchecked `Checkbox`, `Radio` or `Switch` |
-| `--color-selected`, `--color-on-selected` | A checked accent `Checkbox` and its mark |
-| `--color-chart-1` to `--color-chart-8` | A copy of the [series colors of `@vaneui/charts`](/docs/foundations/chart-colors), light and dark. A chart reads its own tokens, so setting one recolors no chart |
-| `--shadow-raised`, `--shadow-overlay`, `--shadow-dialog` | The shadows of a `<Card shadow>`, of a `Popup`, Menu dropdown, `Tooltip` or open `Select` list and of a `Modal`, with the alphas of the scheme around them |
+| `--color-ink-placeholder` | Placeholder text of a default `Input` |
+| `--color-line`, `--color-line-strong` | A `Divider`; the edge of an unchecked `Checkbox` |
+| `--color-selected`, `--color-on-selected` | A checked `Checkbox` and its mark |
+| `--color-chart-1` to `--color-chart-8` | A copy of the [chart colors](/docs/foundations/chart-colors). Setting one recolors no chart |
+| `--shadow-raised`, `--shadow-overlay`, `--shadow-dialog` | Shadows of a `<Card shadow>`, of popups and menus, and of a `Modal` |
 | `--transition-duration-fast`, `--transition-duration-slow` | 100ms, and 300ms for a panel or a sheet |
-| `--transition-timing-enter`, `--transition-timing-exit` | The components' ease-out, for something coming in, and an ease-in for something leaving |
+| `--transition-timing-enter`, `--transition-timing-exit` | Easing for something coming in and something leaving |
 
 In a Tailwind v4 build they are utilities too: `bg-surface-raised`, `text-ink-secondary`, `border-line`, `bg-chart-3`, `shadow-raised`.
 
-`--color-selected`, `--color-on-selected` and `--color-chart-1` follow a `--seed-accent` set on `:root` or on a `data-theme` element. A seed on a plain wrapper or on a component recolors the components inside it, not these tokens.
+`--color-selected`, `--color-on-selected` and `--color-chart-1` follow a `--seed-accent` set on `:root` or on a `data-theme` element. A seed on any other element does not change them.
 
-The components read `--transition-duration` (200ms) and `--transition-timing` (the ease-out), which are declared as they were before 1.15.0. A value of your own for them on `:root`, outside any layer and after the VaneUI stylesheet, times the components with either stylesheet. In a cascade layer or a Tailwind `@theme` it does not reach them under `@vaneui/ui/vars`, which declares them outside any layer.
+To change how fast components animate, set `--transition-duration` (200ms) or `--transition-timing` on `:root`. Do it after the VaneUI stylesheet, outside any `@layer` or `@theme` block. A Menu keeps its own 150ms. For a `Modal`, `Popup` or `Overlay`, set the `transitionDuration` prop to the same time.
 
 ### Your own value wins, at the root
 
-The library declares the role, chart, elevation and motion names above in the `theme` cascade layer with no specificity, so your declaration on `:root` applies when it is outside any layer, in the `theme` layer, in a layer after it, or in a Tailwind `@theme`. Two limits:
+Your `:root` value for a role, chart, elevation or motion token replaces the library's. Two limits apply:
 
-- A declaration in a layer that comes before `theme` loses. With the prebuilt stylesheet that is a layer you name before `@vaneui/ui/css` loads (`@layer app, theme;`). Declare the value outside any layer or in a layer after `theme`.
-- The library also declares the colors and shadows on every `data-theme` element, so inside a `data-theme` subtree its value applies, in the subtree's scheme, and your `:root` value does not reach there. To reach every subtree, declare it on `:root[data-theme], [data-theme]:not(:root)` too. The motion names are declared on the root only, so your root value of them reaches every subtree.
+- A value in a CSS layer that comes before the `theme` layer loses. Declare it outside any layer.
+- Colors and shadows are set again on every `data-theme` element. To reach those, declare your value on `:root[data-theme], [data-theme]:not(:root)` too. Motion tokens need only `:root`.
 
 ### Design tokens file
 
-`@vaneui/ui/tokens.json` holds the tokens in the Design Tokens (DTCG) format, for design tools and token pipelines. Its top-level groups:
+`@vaneui/ui/tokens.json` holds the tokens in the Design Tokens (DTCG) format, for design tools and token pipelines.
 
-- `light` and `dark`: `color.*` (every color token with the value the stylesheet gives it in that scheme, the role tokens as aliases of the colors they name) and `shadow.*`, with the shadow alphas.
-- `moreContrast`: `light.color.*` and `dark.color.*`, the colors that change under `prefers-contrast: more`.
-- `palette`: the neutral ramp, which the grays of both schemes are aliases of.
-- `transition` and `breakpoint` (`mobile`, `tablet` and `desktop`).
-- `typography`, `spacing`, `radius` and `controlHeight`: the type scale and font families (`typography.fontFamily.serif` among them), spacing, corners and control heights.
-- `surfacePadding` and `containerWidth`: the padding of surfaces and the widths of a `Container` by size.
-- `zIndex`, `opacity`, `borderWidth`, `focusRing` and `overlay`, whose `overlay.background.light` and `overlay.background.dark` are the scrim of each scheme.
-
-`palette`, `typography`, `spacing`, `radius`, `controlHeight`, `zIndex`, `opacity`, `borderWidth`, `focusRing` and `overlay` need `@vaneui/ui` 1.18.0 or later. These need 1.20.0 or later:
-
-- the `moreContrast`, `surfacePadding` and `containerWidth` groups
-- `typography.fontFamily.serif` and the font size steps in `typography.fontSizeUnit`
-- `shadow.color`, `shadow.alpha` and `shadow.alpha-soft` in `light` and `dark`
-- `overlay.background.light` and `overlay.background.dark`. Before 1.20.0, `overlay.background` is a single color, the scrim of the light scheme.
+| Group | What it holds |
+|-------|---------------|
+| `light`, `dark` | `color.*`, and `shadow.*` with the shadow color and alphas |
+| `moreContrast` | `light.color.*` and `dark.color.*`: the colors that change for high contrast |
+| `palette` | The grays both color schemes are built from |
+| `transition`, `breakpoint` | Animation timing; the `mobile`, `tablet` and `desktop` widths |
+| `typography`, `spacing`, `radius`, `controlHeight` | Fonts and type sizes, spacing, corners, control heights |
+| `surfacePadding`, `containerWidth` | Card padding and `Container` widths by size |
+| `zIndex`, `opacity`, `borderWidth`, `focusRing`, `overlay` | Stacking, disabled opacity, borders, focus rings, the backdrop behind dialogs |
 
 ## Seed colors
 
-`--seed-accent`, `--seed-success`, `--seed-danger`, `--seed-warning` and `--seed-info` derive the whole palette of their appearance, in light and dark, from one color. Set one on `:root`, on a wrapper or on a single component. No `data-theme` pair is needed, and the seed reaches every `accent`, `success`, `danger`, `warning` or `info` component under it. This needs `@vaneui/ui` 1.8.6 or later.
+A seed is one color that builds a full set of shades for an appearance, in light and dark. Set `--seed-accent`, `--seed-success`, `--seed-danger`, `--seed-warning` or `--seed-info` on `:root`, on a wrapper or on one component:
 
 ```css
 :root { --seed-accent: #7c3aed; }
@@ -191,114 +194,141 @@ The library declares the role, chart, elevation and motion names above in the `t
 </Row>
 ```
 
-The filled background is the seed itself. The text, the tints with their hover and pressed steps, the border and the focus ring are built from it in OKLCH, and the dark tints sit above a Card's raised surface.
+A filled background is your color itself. VaneUI builds the text, tints, border and focus ring from it. Text stays readable at rest, under the pointer and pressed, whatever color you pick. Text on a filled background is white or black, chosen for you.
 
-Text on the page and on the tints keeps its contrast: it is at most 0.5 OKLCH lightness and luminance 0.101 in light, and at least 0.78 lightness and luminance 0.45 in dark. Whatever the seed, value text keeps 4.5:1 at rest, under the pointer and pressed (from `@vaneui/ui` 1.15.0); a filled field's placeholder is mixed 20% toward the seed and follows it.
+With some colors, hover and press lighten the fill instead of darkening it. `--seed-danger` also colors invalid fields, and `--seed-accent` also colors the `NavLink` indicator.
 
-Filled text is white or black by `contrast-color()` (Chrome 147, Firefox 146, Safari 26), or by a luminance check that picks the same where it is missing, and the filled hover and pressed shades keep that text at 4.5:1; a filled seed under dark text that is close to its limit, and a near-black seed, lighten on hover and press instead of darkening. The invalid cue of a field follows `--seed-danger`, and the `NavLink` indicator follows `--seed-accent`.
-
-A seed wins over the appearance's `--color-*` tokens. Without a seed, or in a browser without relative color syntax, every color is the token it was. `primary`, `secondary` and `tertiary` are the neutral grays and take no seed: change their `--color-*` tokens instead. [Dark mode](/docs/customization/dark-mode#seed-colors-in-both-schemes) shows a seed in both schemes.
+A seed wins over the `--color-*` tokens of its appearance. [Older browsers](/docs/reference/browser-support) keep the standard colors. `primary`, `secondary` and `tertiary` are grays and take no seed: change their `--color-*` tokens. [Dark mode](/docs/customization/dark-mode#seed-colors-in-both-schemes) shows a seed in both schemes.
 
 ## Base variables
 
-VaneUI defines base variables in the `@theme` block (in `tokens.css`) that control the foundation of the sizing system:
+These variables drive sizes across the library:
 
 ```css
 @theme {
-  --fs-base: calc(var(--spacing) * 0.5);  /* Font size base (0.125rem at default spacing) */
-  --br-base: var(--spacing);               /* Border radius base */
+  --fs-base: calc(var(--spacing) * 0.5);  /* Font size step: 2px at default spacing */
+  --br-base: var(--spacing);               /* Corner step for cards and dialogs */
   --br-scale: 1;                           /* Multiplies every corner radius */
-  --lh-base: calc(20 / 14);                /* Line height base (20px on 14px text) */
-  --ls-base: 0em;                          /* Letter spacing base */
-  --squircle-scale: 2.4;                   /* Squircle corner = rounded radius × this */
+  --lh-base: calc(20 / 14);                /* Line height (20px on 14px text) */
+  --ls-base: 0em;                          /* Letter spacing */
+  --squircle-scale: 2.4;                   /* How soft a squircle corner is */
 }
 ```
 
-### Corner radius for the whole library
-
-Every corner radius in VaneUI is multiplied by `--br-scale`: the controls (Button, Input, Checkbox, Badge, Avatar and the others), whose corners follow their height, and the surfaces (Card, Modal, Img, Popup, Tooltip, Alert), whose corners follow `--br-base`. Set it once to make the whole library sharper or rounder. `pill` and `sharp` keep their shape at any value. The default shape `squircle` draws `corner-shape: squircle` at `--squircle-scale` (2.4) times the `rounded` radius where the browser supports it, and exactly the `rounded` radius elsewhere (Firefox, Safari before 27.3). Lower `--squircle-scale` for tighter squircles (1.8 reads as round as `rounded`). Before `@vaneui/ui` 1.10.0 the factor was a fixed 1.8.
+To scale the whole interface, text included, change the base unit, `--spacing`:
 
 ```css
 :root {
-  --br-scale: 0;    /* square corners everywhere */
-}
-
-[data-theme="playful"] {
-  --br-scale: 2;    /* twice as round, in one subtree */
+  /* Spacing, control heights and text all grow by 20% */
+  --spacing: 0.3rem;  /* Tailwind's default is 0.25rem */
 }
 ```
 
-At the default scale, surfaces run 8, 10, 12, 14 and 16px from `xs` to `xl`, so a `md` Card has about 1.5 times the corners of the `sm` Button inside it. `--br-base` still moves the surfaces alone. `--br-scale` and these surface corners need `@vaneui/ui` 1.8.0 or later; earlier releases had 12 to 28px surfaces. `Popup` and the Menu dropdown share the curve from 1.16.0. An `Alert` has tighter corners, 6, 7, 8, 10 and 12px, from 1.19.0.
+To change only the space between items, use the `gapXs` to `gapXl` props or a [default size](/docs/customization/theme-defaults).
 
-### Font size unit scale
-These variables define the font size multipliers for each size. At Tailwind's default `--spacing: 0.25rem`, `--fs-base` = 0.125rem:
+### Corner radius for the whole library
+
+`--br-scale` multiplies every corner radius. Below 1, every corner gets sharper. Above 1, cards, dialogs and popups get rounder. Buttons and fields in the default shape look the same, but `rounded` ones get rounder. `pill` and `sharp` components keep their shape at any value.
 
 ```css
---fs-unit-xs: 6;   /* xs = 6  × 0.125rem = 0.75rem  (12px) */
---fs-unit-sm: 7;   /* sm = 7  × 0.125rem = 0.875rem (14px) */
---fs-unit-md: 8;   /* md = 8  × 0.125rem = 1rem     (16px) */
---fs-unit-lg: 9;   /* lg = 9  × 0.125rem = 1.125rem (18px) */
---fs-unit-xl: 10;  /* xl = 10 × 0.125rem = 1.25rem  (20px) */
+:root {
+  --br-scale: 0;    /* square corners, except pills */
+}
+
+[data-theme="playful"] {
+  --br-scale: 2;    /* cards and dialogs twice as round */
+}
+```
+
+The default shape, `squircle`, is a soft corner. `--squircle-scale` sets how soft: lower it for a tighter corner, and at 1.8 it looks about as round as `rounded`. [Some browsers](/docs/reference/browser-support) draw it as `rounded`. The [Shape](/docs/foundations/design-tokens#shape) section lists the radius at each size.
+
+### Font size unit scale
+
+A font size is a unit number multiplied by `--fs-base`. `Text`, `Label` and `Table` read these variables. Controls such as `Button` set their own number per size.
+
+```css
+--fs-unit-xs: 6;   /* 12px */
+--fs-unit-sm: 7;   /* 14px */
+--fs-unit-md: 8;   /* 16px */
+--fs-unit-lg: 9;   /* 18px */
+--fs-unit-xl: 10;  /* 20px */
 ```
 
 ### Component-specific sizing
 
-Padding, gap, and radius values are set per-component (and per `data-vane-type`) in `rules.css`:
+Each component sets its own numbers for each `size` in the library's stylesheet, `rules.css`:
 
 ```css
-/* UI defaults (Button, Badge, Chip, Text, etc.) */
+/* UI defaults (Badge, Chip, Text, etc.) */
 [data-vane-type="ui"][data-size="md"] { --gap-unit: 2; }
 
 /* Layout defaults (Card, Row, Col, Stack, Section, Container, Grid*) */
 [data-vane-type="layout"][data-size="md"] { --br-unit: 3; --gap-unit: 4; --py-unit: 4; }
 
-/* Per-component overrides: Button sets its own --py-unit per size */
-.vane-button[data-size="md"] { --fs-unit: var(--fs-unit-md); --py-unit: 2; }
+/* Per-component values: a md Button */
+.vane-button[data-size="md"] {
+  --fs-unit: 7;   /* 7 × 2px = 14px text */
+  --py-unit: 2;   /* Padding above and below */
+}
 ```
 
-To customize sizing globally, override the computed variables in your CSS:
+## Three-tier variable system
+
+A size or color reaches a component in three steps.
+
+### Tier 1: unit variables
+
+Small numbers set by the `data-size` attribute, such as `--fs-unit` and `--py-unit` above. One size prop changes them together.
+
+### Tier 2: computed variables
+
+The stylesheet turns the numbers into lengths:
+
 ```css
-:root {
-  /* Make all spacing slightly larger */
-  --spacing: 0.3rem;  /* Tailwind's default is 0.25rem */
+[data-size] {
+  --fs: calc(var(--fs-unit) * var(--fs-base));                       /* Font size */
+  --py: calc(var(--py-unit) * var(--spacing));                       /* Padding Y */
+  --px: calc(var(--aspect-ratio) * var(--py-unit) * var(--spacing)); /* Padding X */
+  --br: calc(var(--br-unit) * var(--br-base) * var(--br-scale));     /* Corner radius (layout) */
+  --gap: calc(var(--gap-unit) * var(--spacing));                     /* Gap */
+}
+
+/* A control's corner radius is a share of its height */
+[data-vane-type="ui"][data-size] {
+  --br: calc(var(--min-h) * var(--br-unit) * var(--br-scale));
 }
 ```
 
-## Global override (site-wide)
+### Tier 3: semantic color variables
+
+The `data-appearance` attribute names a set of color tokens, and `data-variant` picks which of them to paint. In simplified form:
+
 ```css
-/* styles/globals.css, after the VaneUI stylesheet */
-:root {
-  /* Customize info colors for pages without data-theme */
-  --color-text-info: #6d28d9;
-  --color-bg-info: #f5f3ff;
-  --color-border-info: #c4b5fd;
+[data-appearance="danger"] {
+  --app-text: var(--color-text-danger);
+  --app-bg: var(--color-bg-danger);
+  --app-border: var(--color-border-danger);
 }
 
-:root[data-theme],
-[data-theme]:not(:root) {
-  /* The same colors as light-dark(light, dark) pairs */
-  --color-text-info: light-dark(#6d28d9, #c4b5fd);
-  --color-bg-info: light-dark(#f5f3ff, #2e1065);
-  --color-border-info: light-dark(#c4b5fd, #6d28d9);
+[data-variant="outline"] {
+  --text-color: var(--app-text);
+  --bg-color: var(--app-bg);
+  --border-color: var(--app-border);
 }
 ```
 
-A value on `:root` alone does not switch with the color scheme and does not reach `data-theme` subtrees, which declare the tokens again. With `@vaneui/ui/vars` (a Tailwind build) it does not apply on a dark or `system` page at all, because the library's unlayered rules win there. The pair rule covers every case, and `:root` keeps the light value for pages without the attribute. See [Dark Mode](/docs/customization/dark-mode) for the selectors.
+### Icon sizing: decoupled from font size
 
-## Scoped override (specific section)
+An icon's size comes from `--icon-size`, not from the font size.
+
+| Size | `xs` | `sm` | `md` | `lg` | `xl` |
+|------|------|------|------|------|------|
+| `Icon` | 12px | 16px | 20px | 24px | 32px |
+| Icon in `Button`, `IconButton`, `NavLink`, `MenuItem`, `MenuLabel` | 14px | 16px | 16px | 16px | 20px |
+
+In `Badge`, `Chip`, `ListItem` and `Link`, an icon is as large as the text.
+
 ```css
-/* Only affects components inside .marketing, as pairs so it switches with the scheme */
-.marketing {
-  --color-text-primary: light-dark(#047857, #34d399);
-  --color-bg-primary: light-dark(#ecfdf5, #022c22);
-  --color-border-primary: light-dark(#6ee7b7, #065f46);
-}
+.vane-icon[data-size="md"] { --icon-size: calc(var(--spacing) * 5); }
+.vane-icon[data-size="lg"] { --icon-size: calc(var(--spacing) * 6); }
 ```
-
-A scoped value needs a `light-dark()` pair to switch with the color scheme, and `light-dark()` needs `color-scheme`, which the `data-theme` attribute sets. A page without `data-theme` takes the light side.
-
-## Rules for choosing and placing variables
-- Use the variable names above; avoid inventing new ones.
-- Values cascade: a component takes the closest definition (inline, container, `:root`).
-- Override by appearance (`primary`, `success`, `danger`) to keep the theme consistent.
-- [ThemeProvider](/docs/customization/using-theme-provider) has no `colors` field, so change colors with these CSS variables.

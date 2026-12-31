@@ -1,15 +1,14 @@
 ---
 componentKey: divider
 importPath: 'import { Divider } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/divider/Divider.tsx
 since: 1.0.0
 ---
 
-Use Divider between items that share one surface, such as groups of controls or the rows of a card. It renders a `<div>` with `role="separator"` and an `aria-orientation` that follows the `vertical` prop, so assistive technology reads the line as a separator. Inside a [Menu](/docs/overlay-components/menu), a Divider takes its size and spacing from the menu; to split a page into bands with different backgrounds, use [Section](/docs/layout-components/section) instead.
+Use Divider for one line between two groups on the same surface, such as two groups of controls, or order items and their total. It renders a `<div>` with `role="separator"` and an `aria-orientation` that follows the `vertical` prop, so assistive technology reads the line as a separator. Inside a [Menu](/docs/overlay-components/menu), a Divider takes its size and spacing from the menu; to split a page into bands with different backgrounds, use [Section](/docs/layout-components/section) instead.
 
 ## Basic usage
 
-A 1px horizontal line between two groups, such as the items of an order and their total.
+A thin horizontal line between two groups, here the items of an order and their total.
 
 ```tsx demo
 <Col tabularNums>
@@ -39,7 +38,7 @@ A Divider is one line between two groups on one surface: the groups of a menu, t
 
 ## Sizes
 
-Sizes (`xs`, `sm`, `md`, `lg`, `xl`) drive the per-size vertical padding via `--py-unit`. The line itself stays one pixel; pass `padding` to make the surrounding spacing visible.
+A Divider is always 1px thick. To add space above and below it, pass `padding`. The size (`xs` to `xl`, `md` by default) sets how much: `<Divider lg padding />`.
 
 ```tsx demo
 <Col lg>
@@ -73,7 +72,7 @@ Sizes (`xs`, `sm`, `md`, `lg`, `xl`) drive the per-size vertical padding via `--
 
 ## Appearances
 
-Dividers use `inheritAppearance` by default. Pass an explicit appearance for a colored line.
+A Divider takes its color from the box around it (`inheritAppearance` is the default). Pass an appearance for a colored line.
 
 ```tsx demo
 <Col lg>
@@ -115,20 +114,20 @@ Dividers use `inheritAppearance` by default. Pass an explicit appearance for a c
 </Col>
 ```
 
-## Variants
+## Dividers on a filled Card or Section
 
-`filled` paints the line with a translucent light scrim (`--color-divider-filled`), the same for every appearance, so it reads on a filled surface.
+On a filled Card or Section, a Divider takes a line color that shows on the fill, so it needs no prop.
 
 ```tsx demo
 <Row flexWrap>
   <Card primary filled>
     <Text>Above</Text>
-    <Divider filled />
+    <Divider />
     <Text>Below</Text>
   </Card>
   <Card success filled>
     <Text>Above</Text>
-    <Divider filled />
+    <Divider />
     <Text>Below</Text>
   </Card>
 </Row>
@@ -136,50 +135,27 @@ Dividers use `inheritAppearance` by default. Pass an explicit appearance for a c
 
 ## Vertical divider
 
-Pass `vertical` to render a vertical separator. Useful for inline navigation or toolbars; place it inside a `Row` so it can stretch to the row's height.
+Pass `vertical` for a line between two groups in a toolbar. Put it in a `Row` with `itemsStretch`, and give the line `hAuto`, so it is as tall as the Row.
 
 ```tsx demo
-<Row className="h-10">
-  <Text>Home</Text>
-  <Divider vertical />
-  <Text>About</Text>
-  <Divider vertical />
-  <Text>Contact</Text>
+<Row itemsStretch flexWrap role="group" aria-label="Text tools">
+  <Button>Bold</Button>
+  <Button>Italic</Button>
+  <Divider vertical hAuto />
+  <Button>Undo</Button>
+  <Button>Redo</Button>
 </Row>
 ```
 
 ## A divider that fills a row
 
-`flex1` makes a horizontal Divider take the free room in a `Row`, for a line after a date heading or between a label and its value (from `@vaneui/ui` 1.12.1). Give the label `noShrink` so the line never squeezes it.
+`flex1` makes a horizontal Divider take the free room in a `Row`, for a line after a date heading or between a label and its value. Give the label `noShrink`, so the line never squeezes it.
 
 ```tsx demo
 <Row>
   <Text sm secondary noShrink>12 December</Text>
   <Divider flex1 />
 </Row>
-```
-
-## Separating list items
-
-Use `Divider` between items in a `Stack` or `Col` to group related rows. For a line between every row, `divided` on the `Stack` or `Col` draws the same lines with no element per line (see [Col](/docs/layout-components/col#lines-between-children-with-divided)).
-
-```tsx demo
-<Stack tabularNums>
-  <Row justifyBetween>
-    <Text fontSemibold>Plan</Text>
-    <Text>Pro</Text>
-  </Row>
-  <Divider />
-  <Row justifyBetween>
-    <Text fontSemibold>Seats</Text>
-    <Text>12</Text>
-  </Row>
-  <Divider />
-  <Row justifyBetween>
-    <Text fontSemibold>Renews</Text>
-    <Text>May 2026</Text>
-  </Row>
-</Stack>
 ```
 
 ## Separating content blocks
@@ -215,15 +191,17 @@ Dividers also work as section breaks between larger blocks of content.
 
 **Don't:** leave the separator role on a purely visual line between links, because a screen reader can read "separator" between every link.
 
-**Do:** use `filled` on a filled surface, and the inherited color elsewhere.
+**Do:** let the Divider take its color from the box around it.
 
 **Don't:** color a Divider with a status appearance for decoration, because a status color tells the reader something happened ([Color](/docs/foundations/color#pick-an-appearance-for-what-it-means)).
 
 ## Divider keyboard and screen reader support
 
-A Divider renders `<div role="separator">` with `aria-orientation="horizontal"`, or `"vertical"` when you pass `vertical`. It takes no focus and handles no keys: a separator that cannot be focused is a static boundary, which a screen reader announces as it reads past it. Props you pass win over these attributes, so `aria-hidden="true"` hides a decorative line from assistive technology.
+A Divider renders `<div role="separator">` with `aria-orientation="horizontal"`, or `"vertical"` when you pass `vertical`. It takes no focus and handles no keys. A screen reader announces it as it reads past. Props you pass win over these attributes, so `aria-hidden="true"` hides a decorative line from assistive technology.
 
-What you add: headings for structure a reader must find. A line marks where one group ends but names nothing, and screen reader users find the parts of a page by their headings. See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
+What you add: headings for structure a reader must find. A line marks where one group ends but names nothing, and screen reader users find the parts of a page by their headings.
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 
@@ -233,7 +211,7 @@ No. Set `divided` on the Col, Row or Stack that holds the rows. It draws the sam
 
 ### Why does my vertical Divider not show?
 
-A vertical Divider is as tall as its container, so it needs a parent with a height to fill. A Row centers its items by default and sizes itself to its content, which can leave the line with no height. Put the Divider in a Row and give that Row a height, as the toolbar example does.
+It needs a height from its Row. Add `itemsStretch` to the Row and `hAuto` to the Divider, as in the [toolbar example](#vertical-divider).
 
 ### How do I keep a decorative line away from screen readers?
 

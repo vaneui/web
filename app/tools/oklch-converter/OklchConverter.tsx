@@ -127,7 +127,7 @@ export function OklchConverter() {
             </Row>
             <Row noGap overflowHidden rounded>
               {STEPS.map(s => (
-                <Col key={s} xs flex1 itemsCenter minW0 className="py-3" style={{ background: toOklchString(scale[s]) }}>
+                <Col key={s} sm gapXs paddingY flex1 itemsCenter minW0 style={{ background: toOklchString(scale[s]) }}>
                   <Text xs fontMono style={{ color: scale[s].l > 0.6 ? '#111' : '#fff' }}>{s}</Text>
                 </Col>
               ))}

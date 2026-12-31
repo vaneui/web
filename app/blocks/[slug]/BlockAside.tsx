@@ -3,7 +3,7 @@
 // Client-side so `as={Link}` works from the server page
 import React from 'react';
 import NextLink from 'next/link';
-import { Card, Chip, Col, Grid2, Grid3, Grid4, Link, List, ListItem, Row, Stack, Text, Title } from '@vaneui/ui';
+import { Card, Chip, Col, Grid2, Grid3, Grid4, Icon, Link, List, ListItem, Row, Stack, Text, Title } from '@vaneui/ui';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { MCP_COMMAND } from '../../landing/content';
 import { Brackets, CopyButton } from '../../landing/frame';
@@ -26,7 +26,7 @@ const kindOf = (kind: BlockKind) => BLOCK_KINDS.find(k => k.kind === kind)!;
 export function BlocksBackLink({ kind }: { kind: BlockKind }) {
   return (
     <Link sm secondary noUnderline as={NextLink} href={blockKindHref(kind)}>
-      <ArrowLeft aria-hidden="true" className="inline size-3.5 align-[-0.125em]"/> All {kindOf(kind).plural.toLowerCase()}
+      <ArrowLeft aria-hidden="true"/> All {kindOf(kind).plural.toLowerCase()}
     </Link>
   );
 }
@@ -118,7 +118,7 @@ export function BlockPager({ prev, next }: { prev: BlockMeta; next: BlockMeta })
       <Stack xl flexNowrap primary relative as={NextLink} href={blockHref(prev.slug)}>
         <Brackets/>
         <Row xs>
-          <ArrowLeft aria-hidden="true" className="size-4 shrink-0 opacity-50"/>
+          <Icon sm secondary><ArrowLeft/></Icon>
           <Text xs fontMono uppercase trackingWider tertiary>Previous</Text>
         </Row>
         <Col noGap>
@@ -130,7 +130,7 @@ export function BlockPager({ prev, next }: { prev: BlockMeta; next: BlockMeta })
         <Brackets/>
         <Row xs>
           <Text xs fontMono uppercase trackingWider tertiary>Next</Text>
-          <ArrowRight aria-hidden="true" className="size-4 shrink-0 opacity-50"/>
+          <Icon sm secondary><ArrowRight/></Icon>
         </Row>
         <Col noGap itemsEnd>
           <Text fontMedium textRight>{next.name}</Text>

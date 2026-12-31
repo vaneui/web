@@ -43,15 +43,15 @@ An appearance is a color with a job. You pick one with a prop such as `success`,
 
 The first three are grays. Most of a screen should use them, with the other five saved for moments that need attention.
 
-## The whole palette
+## Ten colors behind each appearance
 
-Each appearance has ten colors: its text, a tint for outline surfaces, the hover and pressed steps on that tint, the filled background with its own hover and pressed steps, the text on the fill, a border and a focus ring. The chips are painted with the live tokens, light mode first and dark mode second, so they are exactly what the components paint. A text color shows as the letters "Aa" on the surface it is read on.
+Each appearance has ten colors. A text color, a tint (a very light background), a border and a focus ring make four. A filled background and the text on it make two more. The last four are the hover and pressed shades of the tint and the fill. The chips show the live tokens, light mode first and dark mode second. A text color shows as the letters "Aa" on the background it is read on. On hover and press, most components take only the hue from these tokens.
 
 ```reference
 color-palette
 ```
 
-The [Design Tokens](/docs/foundations/design-tokens#color) page lists each of these tokens with its hex value and contrast. To see the palette your own brand color makes, try a seed in the [Theme Generator](/tools/theme-generator).
+The [Design Tokens](/docs/foundations/design-tokens#color) page lists each of these tokens with its hex value and what uses it. To see the palette your own brand color makes, try a seed in the [Theme Generator](/tools/theme-generator).
 
 ## Pick an appearance for what it means
 
@@ -257,7 +257,7 @@ Keep to one accent color on a screen, and do not treat it as a second brand colo
 
 ## Dark mode needs no extra work
 
-Every appearance has a light and a dark version built in. Set `data-theme` to `"dark"` on the `<html>` element, or to `"system"` to follow the device setting, and no component needs a change. The default colors give text at least 4.5:1 contrast in both modes, at rest, under the pointer and when pressed.
+Every appearance has a light and a dark version built in. Set `data-theme` to `"dark"` on the `<html>` element, or to `"system"` to follow the device setting, and no component needs a change. With the default colors, text meets the WCAG AA contrast minimum in both modes, at rest, under the pointer and when pressed.
 
 ```tsx preview
 <Grid2>
@@ -288,9 +288,9 @@ Every appearance has a light and a dark version built in. Set `data-theme` to `"
 
 ## One seed turns your brand color into a palette
 
-Give VaneUI a single color, called a seed, and it builds the accent's fills, text, tints, borders and focus ring from it, for light and dark alike. The status colors can each take a seed too. The grays do not.
+Give VaneUI a single color, called a seed: set `--seed-accent` to your brand color. VaneUI builds the accent's fills, text, tints, borders and focus ring from it, for light and dark alike. The status colors can each take a seed too. The grays do not.
 
-The filled background is your color itself, shown below by an `accent filled` button, and the rest of the palette keeps its hue. Any seed stays readable: text keeps at least 4.5:1 at rest, under the pointer and when pressed, on the page and on a card, in light and dark mode. Links and the focus ring around gray controls stay blue until you change them as well, which the [Design Tokens](/docs/foundations/design-tokens#seed-colors-in-css) page explains.
+The filled background is your color itself, shown below by an `accent filled` button, and the rest of the palette keeps its hue. Any seed stays readable: text meets the contrast minimum at rest, under the pointer and when pressed, on the page and on a card, in light and dark mode. Links and the focus ring around gray controls stay blue until you change them as well, which the [Design Tokens](/docs/foundations/design-tokens#seed-colors-in-css) page explains.
 
 ```tsx preview
 <Grid3>

@@ -1,29 +1,30 @@
 ---
 componentKey: img
 importPath: 'import { Img } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/img/Img.tsx
 since: 1.0.0
 ---
 
-Img is for photos, screenshots, avatars and other content images. It renders a native `<img>` element and takes no children, so an image that needs a title or caption next to it goes in a [Card](/docs/layout-components/card) or a [Col](/docs/layout-components/col) together with its text. For an icon, use [Icon](/docs/basic-components/icon), which wraps an inline SVG in a `<span>` rather than loading an image file.
+Img shows a photo, a screenshot or another picture that is part of the content. For a person's picture, use [Avatar](/docs/basic-components/avatar). Img renders a native `<img>` element and takes no children. Put an image and its title or caption together in a [Card](/docs/layout-components/card) or a [Col](/docs/layout-components/col). For an icon, use [Icon](/docs/basic-components/icon), which wraps an inline SVG in a `<span>` rather than loading an image file.
 
 ```tsx setup
-const placeholderSrc = "https://placehold.co/300x200/e2e8f0/64748b?text=Image";
-const portraitSrc = "https://placehold.co/200x300/cbd5e1/475569?text=Portrait";
-const avatarSrc = "https://placehold.co/120x120/c7d2fe/4338ca?text=Avatar";
+const mugSrc = "/images/blocks/store/mug-moss.jpg";
+const vaseSrc = "/images/blocks/store/vase-moss.jpg";
+const jugSrc = "/images/blocks/store/jug-blush.jpg";
 ```
 
 ## Basic usage
 
-Pass the file in `src` and a description of it in `alt`.
+Pass the file in `src` and a description of it in `alt`. `wFull` makes the image as wide as the space around it, here one column of a Grid.
 
 ```tsx demo
-<Img src={placeholderSrc} alt="Sample landscape photo" />
+<Grid3>
+  <Img wFull src={mugSrc} alt="Dark glazed mug with a curved handle" />
+</Grid3>
 ```
 
 ## Img, Avatar or Icon: choosing an image component
 
-Img is a content image: a photo, a screenshot, a product shot, a diagram. It shows a file at the shape the props give it and nothing else. Reach for another component when the job is different:
+An Img shows one file, in the shape its props give it. Use another component when the job is different:
 
 - A person or a team: [Avatar](/docs/basic-components/avatar), which crops to a circle and falls back to initials when the file fails.
 - A symbol in the interface, such as a search or a close mark: [Icon](/docs/basic-components/icon).
@@ -35,72 +36,71 @@ Img is a content image: a photo, a screenshot, a product shot, a diagram. It sho
 Always pass a descriptive `alt` attribute. Use an empty `alt=""` for decorative images so assistive technology can skip them.
 
 ```tsx demo
-<Row flexWrap>
-  <Img src={placeholderSrc} alt="Team standing in front of the office building" />
-  <Img src={placeholderSrc} alt="" />
-</Row>
+<Grid3>
+  <Img wFull src={jugSrc} alt="Pale pink pitcher with a folded rim" />
+  <Img wFull src={jugSrc} alt="" />
+</Grid3>
 ```
 
 ## Sizes
 
-Images support five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size controls border-radius scaling.
+The size prop (`xs` to `xl`, `md` by default) changes only how round the corners are. To set how big an image is, put it in a `Col`, `Card` or Grid cell with `wFull`. Choose its shape with `aspectVideo` or `aspectSquare`.
 
 ```tsx demo
-<Row flexWrap itemsEnd>
+<Grid5>
   <Col itemsCenter>
-    <Img xs src={placeholderSrc} alt="xs image" />
+    <Img xs wFull src={mugSrc} alt="Mug, size xs" />
     <Text sm secondary>xs</Text>
   </Col>
   <Col itemsCenter>
-    <Img sm src={placeholderSrc} alt="sm image" />
+    <Img sm wFull src={mugSrc} alt="Mug, size sm" />
     <Text sm secondary>sm</Text>
   </Col>
   <Col itemsCenter>
-    <Img src={placeholderSrc} alt="md image" />
+    <Img wFull src={mugSrc} alt="Mug, size md" />
     <Text sm secondary>md (default)</Text>
   </Col>
   <Col itemsCenter>
-    <Img lg src={placeholderSrc} alt="lg image" />
+    <Img lg wFull src={mugSrc} alt="Mug, size lg" />
     <Text sm secondary>lg</Text>
   </Col>
   <Col itemsCenter>
-    <Img xl src={placeholderSrc} alt="xl image" />
+    <Img xl wFull src={mugSrc} alt="Mug, size xl" />
     <Text sm secondary>xl</Text>
   </Col>
-</Row>
+</Grid5>
 ```
 
 ## Appearances and variants
 
-Img paints no surface of its own, so an appearance only shows through the border it draws. `filled` gives it a background, which is visible behind a transparent PNG or while the image is still loading.
+An appearance adds a pale background, and with `filled` a strong one. Both show only behind a transparent PNG or while the image loads. With `border`, the border takes the appearance color.
 
 ```tsx demo
-<Row flexWrap>
-  <Img border success src="https://placehold.co/80x60/png" alt="Success border" />
-  <Img border danger src="https://placehold.co/80x60/png" alt="Danger border" />
-  <Img filled secondary className="w-20 h-15" alt="" />
-</Row>
+<Grid2>
+  <Img border success wFull src={mugSrc} alt="Mug with a success border" />
+  <Img border danger wFull src={mugSrc} alt="Mug with a danger border" />
+</Grid2>
 ```
 
 ## Shapes
 
-Control border radius with `squircle` (default), `rounded`, `pill`, and `sharp`.
+The corners are `squircle` by default, a soft and smooth curve. Use `rounded` for plain round corners, `pill` for fully round ones or `sharp` for none.
 
 ```tsx demo
-<Row flexWrap>
+<Grid3>
   <Col itemsCenter>
-    <Img src={placeholderSrc} alt="Squircle image" />
+    <Img wFull src={vaseSrc} alt="Vase with squircle corners" />
     <Text sm secondary>squircle (default)</Text>
   </Col>
   <Col itemsCenter>
-    <Img pill src={avatarSrc} alt="Avatar" />
+    <Img pill wFull aspectSquare src={vaseSrc} alt="Vase cropped to a circle" />
     <Text sm secondary>pill</Text>
   </Col>
   <Col itemsCenter>
-    <Img sharp src={placeholderSrc} alt="Sharp image" />
+    <Img sharp wFull src={vaseSrc} alt="Vase with square corners" />
     <Text sm secondary>sharp</Text>
   </Col>
-</Row>
+</Grid3>
 ```
 
 ## Border and shadow
@@ -108,101 +108,94 @@ Control border radius with `squircle` (default), `rounded`, `pill`, and `sharp`.
 `border` draws an edge around the image, and `shadow` adds a drop shadow.
 
 ```tsx demo
-<Row flexWrap>
+<Grid3>
   <Col itemsCenter>
-    <Img border src={placeholderSrc} alt="Bordered image" />
+    <Img border wFull src={jugSrc} alt="Pitcher with a border" />
     <Text sm secondary>border</Text>
   </Col>
   <Col itemsCenter>
-    <Img shadow src={placeholderSrc} alt="Image with shadow" />
+    <Img shadow wFull src={jugSrc} alt="Pitcher with a shadow" />
     <Text sm secondary>shadow</Text>
   </Col>
   <Col itemsCenter>
-    <Img border shadow src={placeholderSrc} alt="Bordered image with shadow" />
+    <Img border shadow wFull src={jugSrc} alt="Pitcher with a border and a shadow" />
     <Text sm secondary>border + shadow</Text>
   </Col>
-</Row>
+</Grid3>
 ```
 
 ## Object fit
 
-Control how an image fills a sized container with `objectCover` (default), `objectContain`, and `objectFill`. The examples below constrain the image to a fixed box so the difference is visible.
+These props decide what happens when the photo and its box have different shapes. `objectCover` (default) crops the photo, `objectContain` shows all of it and `objectFill` stretches it. Here square photos sit in 16:9 boxes.
 
 ```tsx demo
-<Row flexWrap>
+<Grid3>
   <Col itemsCenter>
-    <Img src={portraitSrc} alt="Cover crops to fill the box" className="w-[200px] h-[150px]" />
+    <Img wFull aspectVideo src={vaseSrc} alt="Cover crops the vase to fill the box" />
     <Text sm secondary>objectCover (default)</Text>
   </Col>
   <Col itemsCenter>
-    <Img objectContain src={portraitSrc} alt="Contain fits inside the box" className="w-[200px] h-[150px]" />
+    <Img objectContain wFull aspectVideo src={vaseSrc} alt="Contain fits the whole vase in the box" />
     <Text sm secondary>objectContain</Text>
   </Col>
   <Col itemsCenter>
-    <Img objectFill src={portraitSrc} alt="Fill stretches to the box" className="w-[200px] h-[150px]" />
+    <Img objectFill wFull aspectVideo src={vaseSrc} alt="Fill stretches the vase to the box" />
     <Text sm secondary>objectFill</Text>
   </Col>
-</Row>
+</Grid3>
 ```
 
 ## Aspect ratio
 
-`aspectSquare` and `aspectVideo` fix the shape of the image at 1:1 and 16:9: set the width, and the height follows. With `objectCover`, the default, the photo is cropped to fill that shape, so a gallery of photos of different sizes lines up. `aspectAuto` goes back to the photo's own shape. These props need `@vaneui/ui` 1.8.0 or later.
+`aspectSquare` makes the image square and `aspectVideo` makes it 16:9. Set the width, and the height follows. Photos of different sizes then line up in a gallery. `aspectAuto` goes back to the photo's own shape.
 
 ```tsx demo
-<Row flexWrap itemsStart>
-  <Img aspectSquare src={placeholderSrc} alt="Square crop" className="w-32" />
-  <Img aspectVideo src={portraitSrc} alt="16:9 crop of a portrait photo" className="w-56" />
-</Row>
+<Grid3 itemsStart>
+  <Img wFull aspectSquare src={mugSrc} alt="Square mug photo" />
+  <Img wFull aspectVideo src={vaseSrc} alt="Vase cropped to 16:9" />
+  <Img wFull aspectVideo src={jugSrc} alt="Pitcher cropped to 16:9" />
+</Grid3>
 ```
 
 ## Inside a Card
 
-For a media tile, put the `Img` first in a Card built from parts and the text in a `CardBody`. A Card of parts has no inset of its own, so the image sits on the Card's top edge: it takes the Card's corners there, less the border, and is square where it meets the body. Use `wFull` so the image spans the card width. An `Img` that closes the Card takes the bottom corners the same way.
+For a card with a photo on top, put the `Img` first and the text in a `CardBody`. Give the image `wFull`. It then reaches the edges of the card and follows its round corners. An `Img` at the bottom of a card does the same.
 
 ```tsx demo
-<Row flexWrap itemsStart>
-  <Card className="w-[240px]">
-    <Img wFull src={placeholderSrc} alt="Sunset over the harbor" className="h-[140px]" />
+<Grid2>
+  <Card>
+    <Img wFull aspectVideo src={vaseSrc} alt="" />
     <CardBody>
-      <Title sm>Harbor sunset</Title>
-      <Text sm secondary>Captured last weekend on a walk along the pier.</Text>
+      <Title sm>Moss vase</Title>
+      <Text sm secondary>Tall stoneware with a matte green glaze.</Text>
     </CardBody>
   </Card>
-  <Card className="w-[240px]">
-    <Img wFull src={placeholderSrc} alt="Forest trail at dawn" className="h-[140px]" />
+  <Card>
+    <Img wFull aspectVideo src={jugSrc} alt="" />
     <CardBody>
-      <Title sm>Forest trail</Title>
-      <Text sm secondary>Early morning hike through the pine forest.</Text>
+      <Title sm>Blush pitcher</Title>
+      <Text sm secondary>Porcelain with a soft folded rim.</Text>
     </CardBody>
   </Card>
-</Row>
+</Grid2>
 ```
 
-An `Img` inside a padded Card keeps its own corners on all four sides, as do a `sharp` or `pill` Img and one with a radius class of your own. The edge corners need `@vaneui/ui` 1.8.0 or later; on earlier releases, give the Card `noPadding` and `overflowHidden` and the Img `sharp`.
-
-## Keeping its size in a row with noShrink
-
-In a flex [Row](/docs/layout-components/row), an image is a flex item that can give up width when the row runs out of room. `noShrink` sets `flex-shrink: 0`, so a logo or an avatar keeps its size and the text beside it gives way instead. Here the row also takes `whitespaceNowrap` and `overflowHidden`, so the label stays on one line and clips at the row's edge. `noShrink` on Img needs `@vaneui/ui` 1.4.5 or later.
-
-```tsx demo
-<Row whitespaceNowrap overflowHidden className="max-w-80">
-  <Img noShrink pill src={avatarSrc} alt="" width={32} height={32}/>
-  <Text sm>A long label that stays on one line and clips at the edge of its row</Text>
-</Row>
-```
+In a padded Card, without `CardBody`, the image keeps its own corners on all four sides.
 
 ## Native HTML attributes
 
-`Img` forwards all standard `<img>` attributes including `loading`, `decoding`, `srcSet`, `sizes`, `referrerPolicy`, and `crossOrigin`. Use `loading="lazy"` for below-the-fold images.
+`Img` forwards all standard `<img>` attributes including `loading`, `decoding`, `srcSet`, `sizes`, `referrerPolicy`, and `crossOrigin`. Use `loading="lazy"` for images that start off the screen, lower on the page.
 
 ```tsx demo
-<Img
-  src={placeholderSrc}
-  alt="Lazy-loaded image"
-  loading="lazy"
-  decoding="async"
-/>
+<Grid3>
+  <Img
+    wFull
+    src={mugSrc}
+    alt="Dark glazed mug"
+    loading="lazy"
+    decoding="async"
+  />
+</Grid3>
 ```
 
 ## Img do and don't
@@ -229,13 +222,13 @@ What you add:
 - In a link, such as a Card with `href`, an `alt` that adds to the link's name, or `alt=""` when the title already names the destination. An image that is the only content of a link needs an `alt` that names where the link goes.
 - A caption that names the figure: see [How do I add a caption to an image?](#how-do-i-add-a-caption-to-an-image).
 
-See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 
 ### How do I make a round avatar?
 
-Use [Avatar](/docs/basic-components/avatar). It sizes the circle with the size prop, crops the photo to fill it, and falls back to the initials of `name` when the image is missing or fails to load. For a round Img of your own, add `pill` and `aspectSquare` and set a width, for example `<Img pill aspectSquare className="w-10" />`. `objectCover`, a default, crops a photo that is not square to fill the circle.
+Use [Avatar](/docs/basic-components/avatar). It sizes the circle with the size prop and crops the photo to fill it. When the image is missing or fails to load, it shows the initials of `name`. For a round Img of your own, add `pill` and `aspectSquare` and set a width: `<Img pill aspectSquare width={40} src="/logo.png" alt="Acme" />`. A photo that is not square is cropped to fill the circle.
 
 ### How do I add a caption to an image?
 

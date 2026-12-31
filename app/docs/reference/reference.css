@@ -95,6 +95,7 @@
   max-width: 1.75rem;
 }
 .ref-palette-name {
+  display: grid;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -112,6 +113,7 @@
 }
 /* A narrow panel (a phone) gives the chips the whole row: the appearance's name goes above them */
 @container ref-panel (width < 19rem) {
+  .ref-palette-grid { gap: 0.75rem; }
   .ref-palette-row { grid-template-columns: repeat(10, minmax(0, 1fr)); }
   .ref-palette-name { grid-column: 1 / -1; }
   .ref-palette-corner { display: none; }
@@ -119,11 +121,19 @@
 
 /* ---------- token rows: the name, then the light and the dark cell ---------- */
 
+.ref-name {
+  min-width: 0;
+}
+/* As tall as the xs copy button, so the button is level with the first line of a name that wraps */
+.ref-name-lines {
+  min-width: 0;
+  line-height: 1.5rem;
+}
 .ref-row {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
-  align-items: start;
+  align-items: center;
   padding-block: 0.875rem;
 }
 .ref-row-name {
@@ -499,7 +509,7 @@
   background: color-mix(in oklab, var(--color-bg-filled-accent) calc(10% + var(--ref-shade, 0) * 1%), transparent);
   color: var(--color-text-primary);
   font-size: 0.6875rem;
-  line-height: 1;
+  line-height: 1rem;
 }
 .ref-ruler-range[data-range="0"] { border-inline-start-color: transparent; --ref-shade: 0; }
 .ref-ruler-range[data-range="1"] { --ref-shade: 8; }
@@ -555,17 +565,11 @@
   display: grid;
   grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
   gap: 0.375rem 1.25rem;
-  align-items: start;
+  align-items: baseline;
   padding-block: 0.625rem;
 }
 @container ref-block (width < 36rem) {
   .ref-token-row { grid-template-columns: minmax(0, 1fr); }
-}
-.ref-token-name {
-  min-width: 0;
-}
-.ref-token-name .vane-code {
-  min-width: 0;
 }
 .ref-token-body {
   display: flex;
@@ -595,7 +599,9 @@
   color: var(--color-text-primary);
   box-shadow: inset 0 0 0 1px var(--color-border-primary);
 }
+/* The name of the row sits on the baseline of its first value: on the text, not on the bottom of the sample */
 .ref-token-value-text {
+  align-self: baseline;
   min-width: 0;
 }
 .ref-token-value .ref-chip {
@@ -605,7 +611,7 @@
   flex: none;
   width: 1.5rem;
   height: 1.5rem;
-  margin: 0.25rem;
+  margin-inline: 0.25rem;
   border-radius: calc(0.375rem * var(--br-scale, 1));
   background: var(--color-bg-raised, var(--color-bg-primary));
 }
@@ -646,5 +652,6 @@
 }
 .ref-sample-letters {
   flex: none;
+  align-self: baseline;
   color: var(--color-text-primary);
 }

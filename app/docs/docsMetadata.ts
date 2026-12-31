@@ -37,27 +37,6 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         mdPath: 'installation.md',
       },
       {
-        slug: 'core-concepts',
-        name: 'Core Concepts',
-        seoTitle: 'Core Concepts: Boolean Props for React Components | VaneUI',
-        description: "How VaneUI's boolean props API works in React: one prop per category, how props become Tailwind CSS classes and CSS variables, and where custom classes fit.",
-        mdPath: 'core-concepts.md',
-      },
-      {
-        slug: 'for-designers',
-        name: 'For Designers',
-        seoTitle: 'VaneUI for Designers: Tokens, Props and Design Handoff',
-        description: 'Design for VaneUI without code: size, appearance, variant and shape names, design tokens in DTCG format, tools for color and a handoff review checklist.',
-        mdPath: 'for-designers.md',
-      },
-      {
-        slug: 'usage-basics',
-        name: 'Usage Basics',
-        seoTitle: 'Usage Basics: Props and Layout for React Components | VaneUI',
-        description: 'Core VaneUI patterns in React: boolean size and appearance props, layout components, responsive visibility, typography, icons, images and overlays.',
-        mdPath: 'usage-basics.md',
-      },
-      {
         slug: 'nextjs',
         name: 'Next.js',
         seoTitle: 'Next.js App Router Setup for VaneUI and Tailwind CSS v4',
@@ -72,11 +51,18 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         mdPath: 'vite.md',
       },
       {
-        slug: 'ai-assistants',
-        name: 'AI Assistants',
-        seoTitle: 'Use VaneUI with AI Coding Assistants (MCP, llms.txt)',
-        description: 'Connect Claude Code, Cursor or VS Code to the VaneUI MCP server, or point any AI assistant at llms.txt and Markdown docs, so it writes correct React props.',
-        mdPath: 'ai-assistants.md',
+        slug: 'usage-basics',
+        name: 'Usage Basics',
+        seoTitle: 'Usage Basics: Props and Layout for React Components | VaneUI',
+        description: 'Core VaneUI patterns in React: boolean size and appearance props, layout components, responsive visibility, typography, icons, images and overlays.',
+        mdPath: 'usage-basics.md',
+      },
+      {
+        slug: 'core-concepts',
+        name: 'Core Concepts',
+        seoTitle: 'Core Concepts: Boolean Props for React Components | VaneUI',
+        description: "How VaneUI's boolean props API works in React: one prop per category, which prop wins, colors taken from around a component, custom classes and theming.",
+        mdPath: 'core-concepts.md',
       },
       {
         slug: 'markdown',
@@ -84,6 +70,20 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         seoTitle: 'Render Markdown with React Components | @vaneui/md',
         description: 'Render Markdown as VaneUI components with @vaneui/md: Md in server and client components, vaneui fences, a style per element, and untrusted content.',
         mdPath: 'markdown.md',
+      },
+      {
+        slug: 'ai-assistants',
+        name: 'AI Assistants',
+        seoTitle: 'Use VaneUI with AI Coding Assistants (MCP, llms.txt)',
+        description: 'Connect Claude Code, Cursor or VS Code to the VaneUI MCP server, or point any AI assistant at llms.txt and Markdown docs, so it writes correct React props.',
+        mdPath: 'ai-assistants.md',
+      },
+      {
+        slug: 'for-designers',
+        name: 'For Designers',
+        seoTitle: 'VaneUI for Designers: Tokens, Props and Design Handoff',
+        description: 'Design for VaneUI without code: size, appearance, variant and shape names, design tokens in DTCG format, tools for color and a handoff review checklist.',
+        mdPath: 'for-designers.md',
       },
     ]
   },
@@ -248,7 +248,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'icon',
         name: 'Icon',
-        description: 'A lightweight SVG wrapper that provides consistent sizing, color inheritance, and themed appearances for icons.',
+        description: 'Icon shows an SVG icon at one of five sizes, in the color of the text around it. Use it for an icon that stands on its own, as in an empty state.',
         componentKey: "icon",
       },
       {
@@ -260,7 +260,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'spinner',
         name: 'Spinner',
-        description: 'Spinner indicates that something is in progress. The ring is sized in em, so it scales with the size prop and lines up with text.',
+        description: 'Spinner is a turning ring for a short wait, such as a search that is still running. It comes in five sizes and lines up with text.',
         componentKey: "spinner",
       },
       {
@@ -304,7 +304,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'input',
         name: 'Input',
-        description: 'Input lets users enter text, numbers, and other data. A form element with support for various types, validation states, and styling options.',
+        description: 'Input takes one line of text, such as a name, an email or a search. It can show an icon or a unit inside and marks a wrong value.',
         componentKey: "input",
       },
       {
@@ -328,7 +328,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'textarea',
         name: 'Textarea',
-        description: 'Textarea captures multi-line input. It shares the Input size ramp and appearance props, resizes vertically, and never collapses below three lines.',
+        description: 'Textarea is for text of several lines, such as a comment. It takes the sizes and colors of Input, starts at three lines and can grow with the text.',
         componentKey: "textarea",
       },
       {
@@ -371,13 +371,13 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'page-title',
         name: 'PageTitle',
-        description: 'A specialized component for the primary heading of a page. It ensures consistent styling for top-level titles across your application.',
+        description: 'PageTitle is the h1 heading that names a screen, such as Settings or Projects. Use one per page.',
         componentKey: "pageTitle",
       },
       {
         slug: 'section-title',
         name: 'SectionTitle',
-        description: 'A component for rendering headings of major sections within a page. It helps to create a clear and accessible document structure.',
+        description: 'SectionTitle is the h2 heading that starts a part of a page, such as Billing on a settings screen.',
         componentKey: "sectionTitle",
       },
       {
@@ -395,7 +395,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'list',
         name: 'List',
-        description: 'A container for displaying a series of related items in an ordered or unordered fashion. Documents both List and its ListItem entries.',
+        description: 'List shows bulleted or numbered items, such as the features of a plan or the steps of a setup. Each item is a ListItem.',
         componentKey: "list",
         secondaryComponentKey: "listItem",
         secondaryComponentName: "ListItem",
@@ -403,7 +403,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'blockquote',
         name: 'Blockquote',
-        description: 'Displays quoted content with an accent border on the start side. Inherits appearance from the parent by default, so it blends into themed containers.',
+        description: 'Blockquote shows a quote with a line beside it. It takes its color from the Card or section around it.',
         componentKey: "blockquote",
       },
     ]
@@ -416,13 +416,13 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'container',
         name: 'Container',
-        description: 'Manages the main content area by centering it and applying a max-width. It ensures a consistent and readable layout across different screen sizes.',
+        description: 'Container centers the content of a page and limits its width. Size props from xs to xl set that maximum width.',
         componentKey: "container",
       },
       {
         slug: 'section',
         name: 'Section',
-        description: 'Groups related content and owns the outer padding and background of a page band. Renders as a plain wrapper by default; pass as="section" for a landmark.',
+        description: 'Section groups related content into one band of a page, with its own padding and background. Pass as="section" and name it to make it a landmark.',
         componentKey: "section",
       },
       {
@@ -440,13 +440,13 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'stack',
         name: 'Stack',
-        description: 'A padded, wrapping column or row with even gaps, set by boolean props. See when to use Col, Row or Card instead.',
+        description: 'Stack puts items under each other, with a gap between them and padding around them. For a column without padding, use Col.',
         componentKey: "stack",
       },
       {
         slug: 'card',
         name: 'Card',
-        description: 'Card is a container that groups related content with consistent styling. It can contain text, images, and other components.',
+        description: 'Card is a bordered box for one thing, such as a product, a profile or a group of settings.',
         componentKey: "card",
       },
       {
@@ -464,7 +464,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'divider',
         name: 'Divider',
-        description: 'Renders a thin line to separate content and create a clear visual hierarchy. Dividers can be used to group related items in lists and layouts.',
+        description: 'Divider draws one thin line between two groups on the same surface, such as order items and their total.',
         componentKey: "divider",
       },
       {
@@ -489,7 +489,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'overlay',
         name: 'Overlay',
-        description: 'A fullscreen backdrop overlay for creating modal backgrounds, loading screens, and lightbox effects. Renders via portal with click-to-close and optional blur.',
+        description: 'Overlay covers the page with a dimmed layer for a photo viewer, a drawer or a loading state. A click outside the content or Escape can close it.',
         componentKey: "overlay",
       },
       {
@@ -507,13 +507,13 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'menu',
         name: 'Menu',
-        description: 'A dropdown menu triggered by a button with full keyboard navigation. Contains MenuItem, Divider, and MenuLabel subcomponents.',
+        description: 'Menu opens a list of actions from a button. It works with the arrow keys and takes labels, dividers and submenus.',
         componentKey: "menu",
       },
       {
         slug: 'tooltip',
         name: 'Tooltip',
-        description: 'A short ink label that describes its trigger on hover and keyboard focus. Comes in sizes xs to xl and takes Popup props directly.',
+        description: 'Tooltip shows a few words about a button or link when the user points at it or reaches it with the keyboard.',
         componentKey: "tooltip",
       },
     ]
@@ -568,8 +568,8 @@ export const docsSectionsMeta: DocSectionMeta[] = [
       {
         slug: 'theme-and-override',
         name: 'Override a Theme',
-        seoTitle: 'ThemeProvider theme and themeOverride Props | VaneUI',
-        description: 'Customize themes using ThemeProvider\'s theme and themeOverride properties (applied to providers, not components).',
+        seoTitle: 'Override the Theme with themeOverride | VaneUI',
+        description: 'Use the themeOverride function of ThemeProvider to change base classes and defaults that themeDefaults and extraClasses cannot reach.',
         mdPath: 'theme-and-override.md',
       },
       {
@@ -597,7 +597,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         slug: 'dark-mode',
         name: 'Dark Mode',
         seoTitle: 'Dark Mode for React + Tailwind CSS Components | VaneUI',
-        description: 'Use data-theme="dark" on html or a wrapper for dark mode, data-theme="light" for light regions, and light-dark() for colors in both schemes.',
+        description: 'Dark mode with data-theme: "system" follows the device, "dark" is always dark, "light" makes a light region, and light-dark() sets both colors.',
         mdPath: 'dark-mode.md',
       },
       {
@@ -639,7 +639,7 @@ export const docsSectionsMeta: DocSectionMeta[] = [
         slug: 'color-contrast-light-dark',
         name: 'Checking Color Contrast in Light and Dark Mode',
         seoTitle: 'Color Contrast in Light and Dark Mode: WCAG 2.2 AA | VaneUI',
-        description: 'Check color contrast in light and dark mode against WCAG 2.2 AA: the luminance formula, testing light-dark() pairs, and choosing text for filled buttons.',
+        description: 'Check color contrast in light and dark mode against WCAG 2.2 AA: how to measure a pair, testing light-dark() pairs, and choosing text for filled buttons.',
         mdPath: 'color-contrast-light-dark.md',
       },
       {

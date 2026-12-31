@@ -11,7 +11,7 @@ A pill is for controls and labels, not for surfaces, so it is shown on a button 
   <Col itemsCenter>
     <Card noPadding itemsCenter justifyCenter style={{ width: '100%', maxWidth: '10rem', height: '6rem' }}>
       <Text fontSemibold>squircle</Text>
-      <Text xs secondary textCenter>28.8px squircle</Text>
+      <Text xs secondary textCenter>the default</Text>
     </Card>
     <Row flexWrap justifyCenter>
       <Button>Save</Button>
@@ -21,7 +21,7 @@ A pill is for controls and labels, not for surfaces, so it is shown on a button 
   <Col itemsCenter>
     <Card rounded noPadding itemsCenter justifyCenter style={{ width: '100%', maxWidth: '10rem', height: '6rem' }}>
       <Text fontSemibold>rounded</Text>
-      <Text xs secondary textCenter>12px radius</Text>
+      <Text xs secondary textCenter>plain curve</Text>
     </Card>
     <Row flexWrap justifyCenter>
       <Button rounded>Save</Button>
@@ -49,7 +49,7 @@ A pill is for controls and labels, not for surfaces, so it is shown on a button 
 </Grid2>
 ```
 
-You rarely need these props. Buttons, fields and cards are squircles. Badges, avatars, radios, switches and progress bars are pills. Rows, columns and sections, which only arrange content, are sharp. Some browsers, such as Firefox and older versions of Safari, draw a squircle the same as `rounded`, so check that your design works with either.
+You rarely need these props. Buttons, fields and cards are squircles. Badges, avatars, radios, switches and progress bars are pills. Rows, columns and sections, which only arrange content, are sharp. [Some browsers](/docs/reference/browser-support) draw a squircle the same as `rounded`, so check that your design works with either.
 
 ## One shape family per product
 
@@ -197,7 +197,7 @@ VaneUI handles this for you where it builds the nesting itself: segments in a `S
 
 ## Let the size set the radius
 
-Corners grow with the size prop, so a large button and a small one look equally round. A `Card`'s base radius is 10px at `sm`, 12px at `md` and 14px at `lg`. A radius you fix by hand breaks that balance, so change the size and let the corner follow.
+Corners grow with the size prop, so a large button and a small one look equally round. A larger `Card` has a larger radius too. A radius you fix by hand breaks that balance, so change the size and let the corner follow.
 
 ```tsx demo
 <Col>
@@ -224,7 +224,7 @@ Corners grow with the size prop, so a large button and a small one look equally 
 
 ## Sharpen or soften the whole library at once
 
-You can make corners sharper or rounder with one CSS variable, `--br-scale` (1 by default), without adding a prop anywhere. Use it when your brand calls for crisper or friendlier corners. Below 1 it sharpens every component. Above 1 only surfaces such as cards and dialogs get rounder, because a squircle control is already as round as it gets. Pills stay pills, and sharp boxes stay square.
+One CSS variable, `--br-scale` (1 by default), changes the corners of the whole library. Use it when your brand calls for crisper or friendlier corners. Below 1, every corner gets sharper. Above 1, cards and dialogs get rounder. Buttons and fields in the default shape are already as round as they get, but `rounded` ones get rounder. Pills stay pills, and sharp boxes stay square.
 
 ```css
 :root { --br-scale: 0.5; }
@@ -256,7 +256,7 @@ You can make corners sharper or rounder with one CSS variable, `--br-scale` (1 b
 </Grid3>
 ```
 
-Compare the corners of the cards. A button stops at half its height, so it looks the same at 1 and 2.
+Compare the corners of the cards. In most browsers the button looks the same at 1 and 2, because its corners already take up half its height.
 
 ## Shape tokens and code
 

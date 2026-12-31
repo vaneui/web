@@ -1,4 +1,4 @@
-// A ruler from 320 to 1440px with the breakpoints, the ranges the responsive props act in, and a table.
+// A ruler from 320 to 1600px with the breakpoints, the ranges the responsive props act in, and a table.
 import React from 'react';
 import { Code, Col, Row, Text } from '@vaneui/ui';
 import { BREAKPOINTS, RULER } from '../../../lib/reference/tokens';

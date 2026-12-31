@@ -34,6 +34,8 @@ const DATA_DIR = path.join(REPO_ROOT, 'app', 'docs', 'data');
 const OUT_DIR = path.join(REPO_ROOT, 'app', 'docs', '.generated', 'examples');
 // The chart tokens of the installed @vaneui/charts, for the chart-palette block (lib/reference/chartPalette.mjs)
 const CHART_PALETTE_FILE = path.join(REPO_ROOT, 'app', 'docs', '.generated', 'chart-palette.json');
+// The page color of the installed @vaneui/ui in each scheme, for the color tools (lib/color/theme.ts)
+const LIBRARY_PAGES_FILE = path.join(REPO_ROOT, 'app', 'docs', '.generated', 'library-pages.json');
 
 function safeSlug(s) {
   return String(s).replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '');
@@ -54,9 +56,28 @@ async function writeChartPalette() {
   await fs.writeFile(CHART_PALETTE_FILE, `${JSON.stringify(palette, null, 2)}\n`, 'utf8');
 }
 
+/** Writes the page color of both schemes with its name on the neutral ramp, so a tool need not load all tokens */
+async function writeLibraryPages() {
+  const require = createRequire(import.meta.url);
+  const tokens = JSON.parse(await fs.readFile(require.resolve('@vaneui/ui/tokens.json'), 'utf8'));
+  const page = (scheme) => {
+    let token = tokens[scheme].color['bg-primary'];
+    let name = 'white';
+    while (typeof token.$value === 'string') {
+      const keys = token.$value.slice(1, -1).split('.');
+      if (keys[0] === 'palette') name = keys.slice(1).join('-');
+      token = keys.reduce((node, key) => node[key], tokens);
+    }
+    const [l, c, h] = token.$value.components;
+    return { name, hex: token.$value.hex, oklch: { l, c, h: typeof h === 'number' ? h : 0 } };
+  };
+  await fs.writeFile(LIBRARY_PAGES_FILE, `${JSON.stringify({ light: page('light'), dark: page('dark') }, null, 2)}\n`, 'utf8');
+}
+
 async function main() {
   await resetOutDir();
   await writeChartPalette();
+  await writeLibraryPages();
 
   const symbolTables = loadSymbolTables();
   const mdFiles = await findPageFiles(DATA_DIR);

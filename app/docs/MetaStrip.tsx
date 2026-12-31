@@ -1,12 +1,14 @@
 'use client'
 
-import React, { useState } from 'react';
-import { Row, Button, Menu, MenuItem, Text } from '@vaneui/ui';
-import { Check, ChevronDown, CircleExclamationPoint, Copy, ExternalLink, MessageSquare, Pencil } from 'lucide-react';
+import React from 'react';
+import { Row, Button, Icon, Menu, MenuItem, Text } from '@vaneui/ui';
+import { ChevronDown, ExternalLink, MessageSquare, Pencil } from 'lucide-react';
+import { CopyIcon } from '../components/CopyIcon';
 import { GitHubMark } from '../landing/frame';
 import { DocPageFrontmatter } from './types';
 import { docsMarkdownPath, docsMarkdownUrl } from '../../lib/docs/markdownUrls';
 import { componentSourceUrl } from '../../lib/docs/sourceUrl';
+import { useCopy, type CopyState } from '../utils/useCopy';
 
 interface MetaStripProps {
   frontmatter: DocPageFrontmatter;
@@ -14,7 +16,9 @@ interface MetaStripProps {
   category: string;
 }
 
-type CopyStatus = 'idle' | 'copying' | 'copied' | 'error';
+const MARKDOWN_LABEL: Record<CopyState, string> = {
+  idle: 'Copy as Markdown', copying: 'Copying…', copied: 'Copied!', failed: 'Copy failed',
+};
 
 const WEB_REPO = 'https://github.com/vaneui/web/blob/main';
 
@@ -25,8 +29,8 @@ const CHAT_APPS = [
 ] as const;
 
 export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
-  const [importStatus, setImportStatus] = useState<CopyStatus>('idle');
-  const [mdStatus, setMdStatus] = useState<CopyStatus>('idle');
+  const importCopy = useCopy();
+  const markdownCopy = useCopy();
 
   const { importPath } = frontmatter;
   const sourceUrl = componentSourceUrl(frontmatter.componentKey);
@@ -36,51 +40,11 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
     `Read ${docsMarkdownUrl(category, slug)} and answer my questions about it.`,
   );
 
-  function handleCopyImport() {
-    if (!importPath) return;
-    setImportStatus('copying');
-    navigator.clipboard.writeText(importPath).then(
-      () => {
-        setImportStatus('copied');
-        setTimeout(() => setImportStatus('idle'), 1500);
-      },
-      () => {
-        setImportStatus('error');
-        setTimeout(() => setImportStatus('idle'), 2000);
-      },
-    );
-  }
-
-  async function handleCopyMarkdown() {
-    // Not `disabled` while it copies: a disabled button loses keyboard focus to the page
-    if (mdStatus === 'copying') return;
-    setMdStatus('copying');
-    try {
-      const res = await fetch(docsMarkdownPath(category, slug));
-      if (!res.ok) throw new Error(`Failed to fetch: ${res.status}`);
-      const md = await res.text();
-      await navigator.clipboard.writeText(md);
-      setMdStatus('copied');
-      setTimeout(() => setMdStatus('idle'), 1500);
-    } catch (err) {
-      console.error('Copy failed:', err);
-      setMdStatus('error');
-      setTimeout(() => setMdStatus('idle'), 2000);
-    }
-  }
-
-  function copyIcon(status: CopyStatus) {
-    if (status === 'copied') return <Check className="size-3.5 text-success" aria-hidden="true" />;
-    if (status === 'error') return <CircleExclamationPoint className="size-3.5" aria-hidden="true" />;
-    return <Copy className="size-3.5" aria-hidden="true" />;
-  }
-
-  function copyLabel(status: CopyStatus, idleLabel: string, copiedLabel: string) {
-    if (status === 'copying') return 'Copying…';
-    if (status === 'copied') return copiedLabel;
-    if (status === 'error') return 'Failed';
-    return idleLabel;
-  }
+  const loadMarkdown = async () => {
+    const res = await fetch(docsMarkdownPath(category, slug));
+    if (!res.ok) throw new Error(`Failed to fetch: ${res.status}`);
+    return res.text();
+  };
 
   return (
     <Row justifyBetween flexWrap>
@@ -88,24 +52,25 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
         // A long import (Table, Grid) wraps inside the button instead of running past a phone's edge
         <Button
           xs
-          secondary
+          secondary={importCopy.state !== 'copied'}
+          success={importCopy.state === 'copied'}
           noShadow
           fontMono
           whitespaceNormal
           textLeft
-          onClick={handleCopyImport}
-          title={importStatus === 'copied' ? 'Copied!' : `Click to copy: ${importPath}`}
+          onClick={() => importCopy.copy(importPath)}
+          title={importCopy.state === 'copied' ? 'Copied!' : `Click to copy: ${importPath}`}
           // The name starts with the code it shows, so a voice command that reads the button works
           aria-label={`${importPath}, copy`}
         >
-          {copyIcon(importStatus)}
+          <CopyIcon state={importCopy.state}/>
           {importPath}
         </Button>
       )}
       {/* The button's name stays the code it copies, so the status line tells a screen reader */}
       {importPath && (
         <Text srOnly as="span" role="status">
-          {importStatus === 'copied' ? 'Import copied' : importStatus === 'error' ? 'Copy failed' : ''}
+          {importCopy.state === 'copied' ? 'Import copied' : importCopy.state === 'failed' ? 'Copy failed' : ''}
         </Text>
       )}
 
@@ -121,9 +86,9 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
             rel="noopener noreferrer"
             aria-label="View source on GitHub"
           >
-            <GitHubMark className="size-3.5" />
+            <GitHubMark/>
             Source
-            <ExternalLink className="size-3 opacity-60" aria-hidden="true" />
+            <Icon xs secondary><ExternalLink/></Icon>
           </Button>
         )}
 
@@ -137,33 +102,35 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
           rel="noopener noreferrer"
           aria-label="Edit this page on GitHub"
         >
-          <Pencil className="size-3.5" aria-hidden="true" />
+          <Pencil aria-hidden="true"/>
           Edit this page
-          <ExternalLink className="size-3 opacity-60" aria-hidden="true" />
+          <Icon xs secondary><ExternalLink/></Icon>
         </Button>
 
         {/* The visible text is the name, so it reads "Copied!" too; the status line announces the copy. */}
         <Button
           xs
-          secondary
+          secondary={markdownCopy.state !== 'copied'}
+          success={markdownCopy.state === 'copied'}
           noShadow
-          onClick={handleCopyMarkdown}
-          aria-disabled={mdStatus === 'copying'}
+          // Not `disabled` while it copies: a disabled button loses keyboard focus to the page
+          onClick={() => { if (markdownCopy.state !== 'copying') markdownCopy.copy(loadMarkdown); }}
+          aria-disabled={markdownCopy.state === 'copying'}
         >
-          {copyIcon(mdStatus)}
-          {copyLabel(mdStatus, 'Copy as Markdown', 'Copied!')}
+          <CopyIcon state={markdownCopy.state}/>
+          {MARKDOWN_LABEL[markdownCopy.state]}
         </Button>
         <Text srOnly as="span" role="status">
-          {mdStatus === 'copied' ? 'Page copied as Markdown' : mdStatus === 'error' ? 'Copy failed' : ''}
+          {markdownCopy.state === 'copied' ? 'Page copied as Markdown' : markdownCopy.state === 'failed' ? 'Copy failed' : ''}
         </Text>
 
         {/* One menu for the chat apps keeps the strip to two rows; items are links, so Enter opens them too */}
         <Menu
           trigger={
             <Button xs secondary noShadow aria-label="Open in a chat app">
-              <MessageSquare className="size-3.5" aria-hidden="true" />
+              <MessageSquare aria-hidden="true"/>
               Open in
-              <ChevronDown className="size-3 opacity-60" aria-hidden="true" />
+              <Icon xs secondary><ChevronDown/></Icon>
             </Button>
           }
         >
@@ -176,7 +143,7 @@ export function MetaStrip({ frontmatter, slug, category }: MetaStripProps) {
               aria-label={`Open this page in ${app.name}`}
             >
               {app.name}
-              <ExternalLink className="size-3 opacity-60" aria-hidden="true" />
+              <Icon xs secondary><ExternalLink/></Icon>
             </MenuItem>
           ))}
         </Menu>

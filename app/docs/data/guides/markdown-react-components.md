@@ -1,8 +1,10 @@
-`@vaneui/md` renders Markdown as React components: every heading, paragraph, list and code block becomes a VaneUI component, so a blog post or a model's answer takes the same theme as the rest of the app. The [Markdown Rendering](/docs/getting-started/markdown) page covers installation and the main props. This guide goes further: how a string turns into components, which entry to import in Server and Client Components, a blog route with frontmatter metadata, components placed with `vaneui` fences, per-element styling, and Markdown from untrusted sources. To try any snippet below in the browser, paste it into the [Markdown editor](/tools/markdown-editor).
+`@vaneui/md` renders Markdown as React components. Headings, paragraphs, lists and code blocks become VaneUI components, so a blog post or a model's answer takes the same theme as your app.
+
+The [Markdown Rendering](/docs/getting-started/markdown) page covers installation and the main props. Read this guide to build a blog page, put components inside Markdown, restyle elements or show text you did not write. To try Markdown in the browser, use the [Markdown editor](/tools/markdown-editor).
 
 ## How a Markdown string becomes VaneUI components
 
-`<Md>` runs three steps on every render. Markdoc parses the string into a syntax tree. A transform applies the configuration: variables such as the frontmatter, tags, partials and your `transform` hook. Then each node renders through a renderer component that wraps one VaneUI component:
+`<Md>` runs three steps on every render. Markdoc, a Markdown parser, turns the string into a tree of nodes such as headings and lists. A transform applies the configuration: variables such as the frontmatter, tags, partials and your `transform` hook. Then each node renders through a renderer component that wraps one VaneUI component:
 
 | Markdown | Renderer | VaneUI component |
 |----------|----------|------------------|
@@ -20,7 +22,7 @@ Markdoc reads `{% ... %}` as tags and variables but has no JSX and no imports, s
 
 ## Server Components or the client entry
 
-The package has two entries for rendering. Pick by where the Markdown comes from:
+A Server Component is a React component that runs only on the server, the default in the Next.js `app` folder. A Client Component starts with `'use client'` and also runs in the browser. The package has an import for each. Pick by where the Markdown comes from:
 
 | Situation | Import |
 |-----------|--------|
@@ -28,7 +30,7 @@ The package has two entries for rendering. Pick by where the Markdown comes from
 | Text that grows while it shows, such as a model's answer | `MdStream` from `@vaneui/md/client` |
 | Custom renderers that read React context, or one theme provider above several documents | `Md` from `@vaneui/md/client` |
 
-`Md` from the main entry uses no context and no hooks. In a Server Component it parses on the server, and Markdoc stays out of the browser bundle; the VaneUI components it outputs still hydrate as client components. `@vaneui/md/client` is a `"use client"` module. A Server Component cannot pass it functions such as `highlight`, `transform` or `parseFrontmatter`, so render the client entry from a Client Component:
+In a Server Component, `Md` from `@vaneui/md` parses the Markdown on the server, so the parser adds nothing to the page's download. `@vaneui/md/client` is for Client Components. A Server Component cannot pass it functions such as `highlight`, `transform` or `parseFrontmatter`, so render it from a Client Component:
 
 ```tsx
 'use client';
@@ -44,15 +46,15 @@ export function Answer({ text }: { text: string }) {
 }
 ```
 
-`MdStream` parses the whole source on each update and renders again only the top-level blocks whose content changed. The client `Md` also reads a `RendererThemeContext.Provider` from the same entry, which the main `Md` ignores.
+As the text grows, `MdStream` renders again only the blocks that changed. The client `Md` also reads a `RendererThemeContext.Provider` from `@vaneui/md/client`, which the main `Md` ignores.
 
 ## Frontmatter for page metadata
 
-A blog route needs the frontmatter twice: once for `generateMetadata` and once inside the document, where `$markdoc.frontmatter` exposes it. Parse it once in a loader and pass the result as the `frontmatter` prop, which `<Md>` uses instead of parsing again:
+Frontmatter is the block of settings, such as `title`, between two `---` lines at the top of a Markdown file. A blog page uses it for the page's title and description, and inside the text as `$markdoc.frontmatter`. Parse it in one function, and pass the result to `<Md>` as the `frontmatter` prop:
 
 ```tsx
 // app/blog/[slug]/page.tsx: a Server Component
-import { readFile } from 'node:fs/promises';
+import { readdirSync, readFileSync } from 'node:fs';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Md } from '@vaneui/md';
@@ -61,10 +63,23 @@ import { defaultRegistry } from '@vaneui/md/registry';
 
 type Props = { params: Promise<{ slug: string }> };
 
+// Build one page for each file in content/blog
+export function generateStaticParams() {
+  return readdirSync('content/blog').map((file) => ({ slug: file.replace(/\.md$/, '') }));
+}
+
+function readPost(slug: string) {
+  try {
+    return readFileSync(`content/blog/${slug}.md`, 'utf8');
+  } catch {
+    notFound();
+  }
+}
+
 async function loadPost(slug: string) {
   // The slug becomes a file path: allow plain names only
   if (!/^[a-z0-9-]+$/.test(slug)) notFound();
-  const source = await readFile(`content/blog/${slug}.md`, 'utf8').catch(() => notFound());
+  const source = readPost(slug);
   const raw = /^---\r?\n([\s\S]*?)\r?\n---/.exec(source)?.[1] ?? '';
   return { source, data: parseYamlFrontmatter(raw) };
 }
@@ -87,11 +102,13 @@ export default async function Post({ params }: Props) {
 }
 ```
 
-`parseYamlFrontmatter` needs the `yaml` package, and `parseFrontmatter` stays on `<Md>` because `vaneui` fences use the same parser. Inside `<Md>`, malformed YAML renders an error card above the body and never throws; called directly, as in `loadPost`, the parser throws, so catch it there if authors can break the file. The raw text between the `---` lines is also available as `$markdoc.frontmatterRaw`.
+Add at least one file to `content/blog` before you build. If your project has Next.js Cache Components turned on (`cacheComponents: true`), you can also cache each post: add `'use cache';` as the first line of `loadPost`.
+
+`parseYamlFrontmatter` needs the `yaml` package. Keep `parseFrontmatter` on `<Md>`, because `vaneui` fences use the same parser. If the YAML is broken, `<Md>` shows an error card above the text. Your own call in `loadPost` throws instead, so catch the error there if authors can break the file. The text between the `---` lines is also available as `$markdoc.frontmatterRaw`.
 
 ## Components inside Markdown with vaneui fences
 
-A code block with the language `vaneui` is parsed as YAML and rendered as a component tree in its place. In the shorthand form, the key holds the component name and its boolean props, and the value's shape decides the rest:
+A `vaneui` fence is a code block with the language `vaneui`. You write components in it as YAML, and they render where the block is. Each line starts with the component name and its on/off props, such as `Card success`. What follows the colon decides the rest:
 
 | Value | Becomes |
 |-------|---------|
@@ -132,7 +149,7 @@ Button filled:
 ```
 ````
 
-A name must start with an uppercase letter; lowercase keys stay plain data. Names resolve through the `components` registry. `defaultRegistry` lists 36 presentational components and leaves out those that need callbacks, such as Modal, Menu and Input. Failures stay local:
+A component name starts with an uppercase letter. Lowercase keys stay plain data. The `components` prop, called the registry, lists which names are allowed. `defaultRegistry` holds the display components. It leaves out those that need your code to respond to events, such as Modal, Menu and Input. A mistake affects only its own block:
 
 | Condition | Result |
 |-----------|--------|
@@ -162,17 +179,17 @@ export const registry = { ...defaultRegistry, PlanCard };
 
 ## Restyle Markdown elements with rendererTheme
 
-`rendererTheme` holds one slot per renderer, and each slot takes VaneUI boolean props for that element only. Quotes and code blocks both render a [Card](/docs/layout-components/card), yet `mdBlockquote` and `mdFence` style them apart.
+`rendererTheme` has one entry for each Markdown element, and each entry takes VaneUI on/off props. Quotes and code blocks both render a [Card](/docs/layout-components/card), yet `mdBlockquote` and `mdFence` style them separately.
 
-The merge with the package defaults works per category. `mdBlockquote` defaults to `{ secondary: true, borderStart: true }` (from `@vaneui/md` 1.7.0; before it was `borderL`), so the bar sits at the start edge, on the right in a right-to-left document:
+Your props replace only the defaults of the same kind. A quote defaults to `{ secondary: true, borderStart: true }`: a gray card with a bar at the start edge (the right side in right-to-left text).
 
-| Your slot | Result |
+| Your entry | Result |
 |-----------|--------|
 | `{ primary: true }` | `primary`, `borderStart`: the appearance is replaced, the start bar stays |
 | `{ border: true }` | `secondary`, `border`: the border is replaced, the appearance stays |
 | `{ primary: true, border: true }` | both categories replaced |
 
-Heading size comes from the heading level and is applied after the slot, so `mdHeading` can change weight, font or appearance but not size. To share one theme across documents, also from Server Components, bake it into a component:
+A heading's size always comes from its level. `mdHeading` can change weight, font or color, but not size. To reuse one theme in many documents, Server Components included, make your own `Md` component:
 
 ```tsx
 import { createMd } from '@vaneui/md';
@@ -190,11 +207,14 @@ A change for every `Card` in the app, inside Markdown and outside it, belongs in
 
 ## Sanitize untrusted Markdown
 
-Markdown from users or a model needs limits beyond the default. Some checks always run on fence props: event handlers, `dangerouslySetInnerHTML`, `javascript:` URLs and a `tag` such as `script` or `iframe` are dropped at every level. Every other prop passes, including `className`, `style` and `id`, which is right for documents your team writes.
+Untrusted Markdown is text from users or a model. Sanitizing removes the parts of it that could harm your page. Some things are always removed from fence props: event handlers, `dangerouslySetInnerHTML`, `javascript:` URLs and a `tag` such as `script` or `iframe`. Every other prop passes, including `className`, `style` and `id`. That is fine for documents your team writes.
 
-`untrustedPreset` turns on an allow-list. Fences keep VaneUI's boolean props, `children`, `text`, `aria-*` and attributes such as `href`, `src` and `alt`, and URLs must be `http:`, `https:`, `mailto:`, `tel:` or relative. `tagSyntax={false}` leaves every `{% ... %}` in the text as written, so the content cannot read variables or call tags and partials.
+For untrusted text, add two settings:
 
-Two gaps remain. Boolean layout props such as `fixed` and `absolute` pass the allow-list, and props of your own registry components, such as `name` and `price` on `PlanCard`, are dropped unless you allow them. A preset built on `strictSanitizePolicy` handles both:
+- `untrustedPreset` allows only listed props in fences: on/off props, `children`, `text`, `aria-*` and attributes such as `href`, `src` and `alt`. Links must be `http:`, `https:`, `mailto:`, `tel:` or relative.
+- `tagSyntax={false}` shows every `{% ... %}` as plain text, so the content cannot use variables, tags or partials (reusable snippets).
+
+The preset still allows layout props such as `fixed` and `absolute`, which can cover your page. It also removes the props of your own components, such as `name` and `price` on `PlanCard`. Fix both with a preset built on `strictSanitizePolicy`:
 
 ```tsx
 import { createMd, strictSanitizePolicy, type MdPreset } from '@vaneui/md';
@@ -213,4 +233,4 @@ export const UserMd = createMd().use(userContent);
 
 A `sanitize` prop on `<Md>` replaces the preset's policy instead of merging with it, so start from the policy you mean to keep. To narrow the components as well, pass a smaller registry or list the allowed names in `allowComponents`.
 
-Paste a document into the [Markdown editor](/tools/markdown-editor) to see how fences, frontmatter and the renderer theme come out before you ship it, and turn to the Markdown Rendering page for syntax highlighting, partials and file includes.
+For syntax highlighting, shared snippets and file includes, see [Markdown Rendering](/docs/getting-started/markdown).

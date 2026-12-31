@@ -11,7 +11,9 @@ import { PathnameContext, SearchParamsContext } from 'next/dist/shared/lib/hooks
 import { CopyValue, Segmented } from '../../../app/tools/_components/controls';
 import { Inbox } from '../../../app/blocks/library/list-detail';
 import { BLOCKS } from '../../../app/blocks/blocks';
-import { draftNeedsConfirm, editText, takeShortcut, type EditableText, type ShortcutEvent } from '../../../app/tools/markdown-editor/editing';
+import {
+  draftNeedsConfirm, editText, insertBlock, prefixLines, takeShortcut, type EditableText, type ShortcutEvent,
+} from '../../../app/tools/markdown-editor/editing';
 import { SAMPLES } from '../../../app/tools/markdown-editor/samples';
 import { togglesSearch } from '../../../app/components/search/searchShortcut';
 
@@ -41,13 +43,19 @@ function attrs(html: string, tag: string, attr: string): string[] {
 
 const EDITOR_ACTIONS = [{ key: 'b' }, { key: 'i' }, { key: 'k' }, {}];
 
-test('Ctrl+K in the Markdown editor inserts a link and does not open the site search', () => {
-  for (const mods of [{ ctrlKey: true }, { metaKey: true }]) {
-    const e = keyEvent('k', mods);
-    assert.equal(takeShortcut(e, EDITOR_ACTIONS), EDITOR_ACTIONS[2]);
+test('Ctrl+K in the Markdown editor, Cmd+K on a Mac, inserts a link and does not open the site search', () => {
+  for (const apple of [false, true]) {
+    const e = keyEvent('k', apple ? { metaKey: true } : { ctrlKey: true });
+    assert.equal(takeShortcut(e, EDITOR_ACTIONS, apple), EDITOR_ACTIONS[2]);
     assert.ok(e.defaultPrevented && e.propagationStopped, 'the editor marks its shortcut handled');
     // The site search listens on window and sees the same event after the editor
-    assert.equal(togglesSearch(e, 'metaKey' in mods), false, 'a handled Ctrl+K must not toggle the search');
+    assert.equal(togglesSearch(e, apple), false, 'a handled Ctrl+K must not toggle the search');
+  }
+  // Ctrl+K on a Mac deletes to the end of the line and Ctrl+B moves the caret: the field keeps them
+  for (const [key, mods, apple] of [['k', { ctrlKey: true }, true], ['b', { ctrlKey: true }, true], ['k', { metaKey: true }, false]] as const) {
+    const e = keyEvent(key, mods);
+    assert.equal(takeShortcut(e, EDITOR_ACTIONS, apple), undefined, `${JSON.stringify(mods)} ${key}, ${apple ? 'a Mac' : 'not a Mac'}`);
+    assert.ok(!e.defaultPrevented && !e.propagationStopped);
   }
   // Outside the editor the shortcut still opens the search, on each platform's key
   assert.equal(togglesSearch(keyEvent('k', { ctrlKey: true }), false), true);
@@ -55,8 +63,42 @@ test('Ctrl+K in the Markdown editor inserts a link and does not open the site se
   assert.equal(togglesSearch(keyEvent('k', { metaKey: true }), false), false);
   // Keys the editor has no shortcut for stay with the browser
   const plain = keyEvent('x', { ctrlKey: true });
-  assert.equal(takeShortcut(plain, EDITOR_ACTIONS), undefined);
+  assert.equal(takeShortcut(plain, EDITOR_ACTIONS, false), undefined);
   assert.ok(!plain.defaultPrevented && !plain.propagationStopped);
+});
+
+const TABLE = '| Column | Column |\n|:--|:--|\n| Cell | Cell |';
+
+test('a table goes in at the caret as a block of its own: the text around it stays as it was', () => {
+  const insert = insertBlock(TABLE);
+  const cases: [string, string][] = [
+    ['', ''], ['One.\n\n', 'Second paragraph.'], ['One.\n\n', 'Second paragraph.\n\nThird.'], ['In the ', 'middle of it.'], ['One.\n', 'Two, a line on.'],
+    ['One.\n\n', '\nThree.'], ['One.\n\n', '\n\nThree.'], ['One.\n\n', '- a list'], ['One.\n\n', '| A | B |\n|--|--|\n| 1 | 2 |'], ['The end.', ''], ['One.', '\n\nTwo.'],
+  ];
+  for (const [before, after] of cases) {
+    const at = JSON.stringify(`${before}^${after}`);
+    const next = insert({ value: before + after, start: before.length, end: before.length });
+    assert.equal(next.value.slice(next.start, next.end), TABLE, `${at}: the table is selected`);
+    const [head, tail] = [next.value.slice(0, next.start), next.value.slice(next.end)];
+    assert.equal(head.trimEnd(), before.trimEnd(), at);
+    assert.equal(tail.trimStart(), after.trimStart(), at);
+    assert.ok(!before.trim() || /\n\n$/.test(head), `${at}: a blank line before the table`);
+    assert.ok(!after.trim() || /^\n\n/.test(tail), `${at}: a blank line after it, or its rows go on`);
+    // No more empty lines than the text had
+    const most = Math.max(2, ...[...(before + after).matchAll(/\n+/g)].map(m => m[0].length));
+    assert.ok([...next.value.matchAll(/\n+/g)].every(m => m[0].length <= most), `${at}: ${JSON.stringify(next.value)}`);
+  }
+});
+
+test('a heading, a list or a quote starts on the line of the caret, also on an empty first line', () => {
+  const heading = prefixLines(() => '## ');
+  const at = (value: string, start: number, end = start) => heading({ value, start, end }).value;
+  assert.equal(at('\nfoo', 0), '## \nfoo');
+  assert.equal(at('\n\nfoo', 1), '\n## \nfoo');
+  assert.equal(at('foo', 0), '## foo');
+  assert.equal(at('one\ntwo\nthree', 5), 'one\n## two\nthree');
+  assert.equal(at('one\ntwo', 3), '## one\ntwo');
+  assert.equal(prefixLines(i => `${i + 1}. `)({ value: '\nb\nc', start: 0, end: 2 }).value, '1. \n2. b\nc');
 });
 
 /** A textarea whose browser edits the text in place, as `insertText` and `delete` do */
@@ -121,7 +163,7 @@ test('the theme generator names a scale step\'s copy button after the step alone
   // The dot stays as decoration, and the step reads as "600, nearest your color"
   const row = renderToStaticMarkup(createElement(CopyValue, { label: '600', value: '#3a5bd9', dense: true, mark: 'nearest your color' }));
   assert.deepEqual(attrs(row, 'button', 'aria-label'), ['Copy 600']);
-  assert.match(row, /<span aria-hidden="true"> ●<\/span><span class="sr-only">, nearest your color<\/span>/);
+  assert.match(row, />600<span aria-hidden="true"> ●<\/span><span\b[^>]*\bclass="[^"]*\b(?:vane-)?sr-only\b[^"]*"[^>]*>, nearest your color<\/span>/);
 });
 
 test('the segmented control buttons keep the default button size, at least 24px tall', () => {
@@ -198,6 +240,17 @@ test('the Markdown editor page has one <h1>: a # heading in the preview renders 
   assert.deepEqual([...levels.matchAll(/<(h\d)\b[^>]*data-size="(\w+)"[^>]*>/g)].map((m) => `${m[1]} ${m[2]}`),
     ['h2 xl', 'h3 lg', 'h6 xs']);
   assert.doesNotMatch(levels, /mdcontext/i);
+});
+
+test('the preview of the Markdown editor, a tab stop with a name, has a role', async () => {
+  const { MarkdownEditor } = await import('../../../app/tools/markdown-editor/MarkdownEditor');
+  const html = renderToStaticMarkup(createElement(AppRouterContext.Provider, { value: router },
+    createElement(PathnameContext.Provider, { value: '/tools/markdown-editor' },
+      createElement(SearchParamsContext.Provider, { value: new URLSearchParams() as never }, createElement(MarkdownEditor)))));
+  // A generic element may not have a name, so a screen reader skips "Preview"
+  const [pane] = html.match(/<[^>]*\saria-label="Preview"[^>]*>/) ?? [''];
+  assert.match(pane, /\stabindex="0"/);
+  assert.match(pane, /\srole="region"/);
 });
 
 test('every token color of the code themes keeps 4.5:1 on the code background', async () => {

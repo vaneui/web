@@ -9,12 +9,8 @@ export interface DocPageFrontmatter {
   propsTables?: string;
   /** Suggested import line shown in the docs (e.g. `import { Button } from "@vaneui/ui"`). */
   importPath?: string;
-  /** Deep-link to the component source on GitHub. */
-  sourceUrl?: string;
   /** First version that shipped this component. */
   since?: string;
-  /** Stability tag — `stable` (default) or `beta`. */
-  tag?: 'stable' | 'beta';
 }
 
 export interface DocsPage {

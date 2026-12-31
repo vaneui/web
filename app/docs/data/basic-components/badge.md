@@ -1,7 +1,6 @@
 ---
 componentKey: badge
 importPath: 'import { Badge } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/badge/Badge.tsx
 since: 1.0.0
 ---
 
@@ -9,7 +8,7 @@ Badge adds a short label, such as an unread count, "Live" or "Pro", next to a ti
 
 ## Basic usage
 
-Badge defaults to `sm`, `secondary`, `outline`, `pill`, and `fontMedium` in normal case. A `secondary` outline Badge is ink text on a gray fill with no ring, and a status outline Badge is a tint with its text.
+By default a Badge is a small pill with dark text on light gray. With a status prop such as `success` it is green text on light green. The defaults are `sm`, `secondary`, `outline`, `pill` and `fontMedium`.
 
 ```tsx demo
 <Row>
@@ -29,7 +28,12 @@ Use Badge for a short status or count that the reader reads and does not act on:
 
 ## Sizes
 
-Badges come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. From `xs` to `xl`, the heights are 16, 20, 24, 28 and 32px, and the text is 11, 12, 14, 16 and 18px, the same as a Chip of each height. At every size the text is centered by the height of its capital letters. It sits in a `<span class="vane-text-run">`, which [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+Badges come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. A Badge is as tall as a Chip of the same size.
+
+| Size | `xs` | `sm` | `md` | `lg` | `xl` |
+|------|------|------|------|------|------|
+| Height | 16px | 20px | 24px | 28px | 32px |
+| Text | 11px | 12px | 14px | 16px | 18px |
 
 ```tsx demo
 <Row flexWrap>
@@ -43,7 +47,7 @@ Badges come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. From `xs` to 
 
 ## Appearances
 
-Each `appearance` prop maps to a semantic color from the active theme. `secondary` is the default.
+One prop sets the color, such as `<Badge danger>`. Without one, a Badge is `secondary`.
 
 ```tsx demo
 <Row flexWrap>
@@ -68,12 +72,12 @@ Badges can be styled as `filled`, `outline` (default), or `ghost`.
   <Row flexWrap>
     <Badge filled primary>primary</Badge>
     <Badge filled accent>accent</Badge>
-    <Badge filled secondary>secondary</Badge>
+    <Badge filled>secondary</Badge>
   </Row>
   <Row flexWrap>
-    <Badge outline primary>primary</Badge>
-    <Badge outline accent>accent</Badge>
-    <Badge outline secondary>secondary</Badge>
+    <Badge primary>primary</Badge>
+    <Badge accent>accent</Badge>
+    <Badge>secondary</Badge>
   </Row>
   <Row flexWrap>
     <Badge ghost primary>primary</Badge>
@@ -85,14 +89,14 @@ Badges can be styled as `filled`, `outline` (default), or `ghost`.
 
 ## Shapes
 
-Badge supports four shapes: `squircle`, `rounded`, `pill` (default), and `sharp`.
+Badge supports four shapes: `pill` (default), `squircle`, `rounded` and `sharp`.
 
 ```tsx demo
 <Row flexWrap>
-  <Badge pill>Pro</Badge>
-  <Badge sharp>Pro</Badge>
-  <Badge rounded>Pro</Badge>
-  <Badge squircle>Pro</Badge>
+  <Badge>Pill</Badge>
+  <Badge squircle>Squircle</Badge>
+  <Badge rounded>Rounded</Badge>
+  <Badge sharp>Sharp</Badge>
 </Row>
 ```
 
@@ -111,7 +115,7 @@ Badge supports four shapes: `squircle`, `rounded`, `pill` (default), and `sharp`
 
 ## Status dot
 
-`dot` draws a small dot before the text, in the text color, for a status such as online, away or failing. With no text, the badge itself becomes the dot: an outline or ghost dot takes the text color and a filled one keeps its fill. A dot without text gets `role="img"` when you give it an `aria-label`, so a screen reader reads the status, but on screen it still shows the status by color alone. Keep the word with the dot, as below. From `xs` to `xl` the dot is 6, 6, 7, 8 and 9px before the text, and 7, 8, 9, 10 and 11px on its own. `dot` needs `@vaneui/ui` 1.8.0 or later.
+`dot` puts a small dot before the text, for a status such as online or away. Keep the word: a dot alone shows the status by color only. A Badge with `dot` and no text is just the dot. If you must use one, give it an `aria-label`.
 
 ```tsx demo
 <Row flexWrap>
@@ -123,7 +127,7 @@ Badge supports four shapes: `squircle`, `rounded`, `pill` (default), and `sharp`
 
 ## Counts with tabularNums
 
-`tabularNums` gives every digit the same width, so a count badge that updates in place keeps its size from one number to the next. Needs `@vaneui/ui` 1.9.0 or later.
+`tabularNums` gives every digit the same width, so a count badge that updates in place keeps its size from one number to the next.
 
 ```tsx demo
 <Row flexWrap>
@@ -132,9 +136,9 @@ Badge supports four shapes: `squircle`, `rounded`, `pill` (default), and `sharp`
 </Row>
 ```
 
-## As Link
+## Link with href
 
-Pass `href` to render the badge as an `<a>`, useful for clickable status labels. When `href` is set, the badge gains a keyboard focus-visible outline by default (opt out with `noFocusVisible`).
+Pass `href` to render the badge as an `<a>`, such as a status label that opens its list. A linked badge shows a focus outline when reached with the keyboard. `noFocusVisible` leaves the browser's own focus ring instead.
 
 ```tsx demo
 <Row flexWrap>
@@ -191,10 +195,15 @@ A status Badge can sit at the end of a Card's title row.
 Badge renders a `<span>`, which has no role, takes no focus and handles no keys. A screen reader reads its text as part of the line around it and says nothing about its color, so the word carries the status.
 
 - The `dot` is drawn in CSS and is not read. A dot-only Badge with an `aria-label` or `aria-labelledby` gets `role="img"`; without one it says nothing.
-- With `href`, Badge renders an `<a>`: Tab reaches it, Enter follows it, and a focus ring shows on keyboard focus. At the default `sm` it is 20px tall, under the 24px target size, so keep space around it or use `md`.
+- With `href`, Badge renders an `<a>`: Tab reaches it, Enter follows it, and a focus ring shows on keyboard focus. At the default size it is small to tap, so keep space around it or use `md`.
 - With only `onClick`, it stays a `<span>` that the keyboard cannot reach, as [Can I make a Badge clickable?](#can-i-make-a-badge-clickable) explains.
 
-What you add: the status word; an `aria-label` on a dot-only Badge; and an announcement when a Badge changes while the reader is on the screen, such as a deploy that turns from "Building" to "Live". A Badge is not a live region, so say the change in a `polite` [Alert](/docs/basic-components/alert). The checklist for every component is on the [Accessibility](/docs/foundations/accessibility#accessibility-checklist-by-component) page.
+What you add:
+
+- The status word, and an `aria-label` on a dot-only Badge.
+- An announcement when a Badge changes while the reader is on the screen, such as "Building" turning into "Live". A Badge is not a live region, so say the change in a `polite` [Alert](/docs/basic-components/alert).
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
@@ -220,4 +229,4 @@ Give it an `href`, and it renders an `<a>` with a keyboard focus outline. A Badg
 
 ### Why doesn't a Badge take the color of the Card it sits in?
 
-Badge paints its own colors. It emits its appearance and variant, so a default Badge stays secondary outline inside a filled or colored Card. Set an appearance on the Badge itself, or pass `inheritAppearance` to take the colors of its parent. [Variant inheritance](/docs/customization/variant-inheritance#which-components-set-vs-inherit) lists which components paint their own colors and which inherit them.
+Badge paints its own colors, so a default Badge stays `secondary` and `outline` inside a filled or colored Card. Set an appearance on the Badge itself, or pass `inheritAppearance` to take the colors of its parent. [Variant inheritance](/docs/customization/variant-inheritance#which-components-set-vs-inherit) lists which components paint their own colors and which inherit them.

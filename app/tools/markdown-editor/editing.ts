@@ -11,9 +11,10 @@ export interface ShortcutEvent {
   stopPropagation(): void;
 }
 
-/** Marks the event handled, so Ctrl+K is Link here and does not open the site's search. */
-export function takeShortcut<A extends { key?: string }>(e: ShortcutEvent, actions: readonly A[]): A | undefined {
-  if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return undefined;
+/** Marks the event handled, so Ctrl+K (Cmd+K on Apple) is Link here and does not open the site's search. */
+export function takeShortcut<A extends { key?: string }>(e: ShortcutEvent, actions: readonly A[], apple: boolean): A | undefined {
+  // The other modifier belongs to the text field: Ctrl+K on a Mac deletes to the end of the line
+  if (!(apple ? e.metaKey : e.ctrlKey) || e.altKey || e.shiftKey) return undefined;
   const action = actions.find(a => a.key !== undefined && a.key === e.key.toLowerCase());
   if (action) {
     e.preventDefault();
@@ -49,3 +50,37 @@ export function editText(el: EditableText, next: string, doc: Pick<Document, 'ex
     return false;
   }
 }
+
+/** A text field's text and what is selected in it */
+export interface Selection { value: string; start: number; end: number }
+
+export type Edit = (s: Selection) => Selection;
+
+/** Wraps the selection in `before` and `after`, or inserts `placeholder` between them */
+export const wrap = (before: string, after: string, placeholder: string): Edit => ({ value, start, end }) => {
+  const picked = value.slice(start, end) || placeholder;
+  return {
+    value: value.slice(0, start) + before + picked + after + value.slice(end),
+    start: start + before.length,
+    end: start + before.length + picked.length,
+  };
+};
+
+/** Puts `prefix` before every line the selection touches */
+export const prefixLines = (prefix: (i: number) => string): Edit => ({ value, start, end }) => {
+  // `lastIndexOf` reads a negative place as 0, where an empty first line has its break
+  const from = start === 0 ? 0 : value.lastIndexOf('\n', start - 1) + 1;
+  const to = value.indexOf('\n', end) === -1 ? value.length : value.indexOf('\n', end);
+  const block = value.slice(from, to).split('\n').map((line, i) => prefix(i) + line).join('\n');
+  return { value: value.slice(0, from) + block + value.slice(to), start: from, end: from + block.length };
+};
+
+/** Inserts a block at the caret with a blank line before and after it, and selects it */
+export const insertBlock = (block: string): Edit => ({ value, start }) => {
+  const before = value.slice(0, start);
+  const after = value.slice(start);
+  const lead = before === '' || before.endsWith('\n\n') ? '' : before.endsWith('\n') ? '\n' : '\n\n';
+  const tail = after === '' ? '\n' : after.startsWith('\n\n') ? '' : after.startsWith('\n') ? '\n' : '\n\n';
+  const from = start + lead.length;
+  return { value: before + lead + block + tail + after, start: from, end: from + block.length };
+};

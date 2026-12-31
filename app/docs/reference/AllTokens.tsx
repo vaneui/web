@@ -1,15 +1,16 @@
 'use client';
 
 // Search (by row text, or a group's name and description) and group live in the URL; prerendered without them.
-import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { Check, Copy, Search } from 'lucide-react';
-import { Code, Col, IconButton, Input, Label, Row, Select, Text } from '@vaneui/ui';
+import React, { useSyncExternalStore } from 'react';
+import { Search } from 'lucide-react';
+import { Col, Input, Label, Row, Select, Text } from '@vaneui/ui';
 import {
-  ALL_TOKEN_GROUPS, GROUP_DESCRIPTIONS, allTokenGroups, groupLeads, plainText,
+  ALL_TOKEN_GROUPS, GROUP_DESCRIPTIONS, allTokenGroups, plainText, valueLabel,
   type RowValue, type TokenGroupId, type TokenRow,
 } from '../../../lib/reference/tokens';
 import { chipOf } from '../../../lib/reference/colorTokens';
-import { SCHEME_NAMES, TokenChip, UsedBy } from './parts';
+import type { CopyState } from '../../utils/useCopy';
+import { TokenChip, TokenName, UsedBy, useTokenCopy } from './parts';
 
 const GROUPS = allTokenGroups();
 const TOTAL = GROUPS.reduce((n, g) => n + g.rows.length, 0);
@@ -40,9 +41,6 @@ function setParam(name: 'q' | 'group', value: string) {
 
 const isGroup = (value: string | null): value is TokenGroupId => ALL_TOKEN_GROUPS.some((g) => g.id === value);
 
-/** The label a value carries in its row: the scheme of a light and dark pair */
-const valueLabel = (row: TokenRow, value: RowValue) => (row.values.length > 1 && value.scheme ? SCHEME_NAMES[value.scheme] : null);
-
 /** The strings the row renders, in the same order, so the search finds what the reader sees. */
 function rowText(row: TokenRow): string {
   const parts = [row.name];
@@ -51,8 +49,7 @@ function rowText(row: TokenRow): string {
     if (label) parts.push(label);
     parts.push(value.text);
   }
-  if (row.own) parts.push(row.own);
-  else if (row.note) parts.push(plainText(row.note));
+  if (row.note) parts.push(plainText(row.note));
   return parts.join(' ');
 }
 
@@ -69,7 +66,8 @@ function MiniCurve({ points }: { points: readonly number[] }) {
 /** A chip for a color, a tile for a shadow, a bar for a length, a curve for a timing, letters for a type size. */
 function Sample({ row, value }: { row: TokenRow; value: RowValue }) {
   if (row.kind === 'color' && value.color) {
-    if (row.name.startsWith('--color-') && value.scheme) {
+    // The live property holds what the reader's system asks for, so a value for more contrast paints itself
+    if (row.name.startsWith('--color-') && value.scheme && !value.moreContrast) {
       // A line on a fill is drawn as one, as in its token table; every other color as a square
       const chip = chipOf(row.name);
       return <TokenChip token={row.name} scheme={value.scheme} chip={chip?.kind === 'line' ? chip : { kind: 'fill' }}/>;
@@ -114,19 +112,14 @@ function Value({ row, value }: { row: TokenRow; value: RowValue }) {
 interface RowProps {
   row: TokenRow;
   shown: boolean;
-  copied: boolean;
-  onCopy: (row: TokenRow) => void;
+  copyState: CopyState;
+  onCopy: (text: string) => void;
 }
 
-function TokenListRow({ row, shown, copied, onCopy }: RowProps) {
+function TokenListRow({ row, shown, copyState, onCopy }: RowProps) {
   return (
     <li data-token-row={row.name} className="ref-token-row" hidden={!shown}>
-      <Row sm itemsStart className="ref-token-name">
-        <Code sm>{row.name}</Code>
-        <IconButton xs ghost secondary aria-label={`Copy ${row.copy}`} onClick={() => onCopy(row)}>
-          {copied ? <Check aria-hidden="true"/> : <Copy aria-hidden="true"/>}
-        </IconButton>
-      </Row>
+      <TokenName name={row.name} copies={row.copy} state={copyState} onCopy={onCopy}/>
       {' '}
       <div className="ref-token-body">
         <div className="ref-token-values">
@@ -137,9 +130,8 @@ function TokenListRow({ row, shown, copied, onCopy }: RowProps) {
             </React.Fragment>
           ))}
         </div>
-        {row.own || row.note ? ' ' : null}
-        {row.own && <Text sm secondary>{row.own}</Text>}
-        {!row.own && row.note && <Text sm secondary><UsedBy text={row.note}/></Text>}
+        {row.note ? ' ' : null}
+        {row.note && <Text sm secondary><UsedBy text={row.note}/></Text>}
       </div>
     </li>
   );
@@ -148,11 +140,7 @@ function TokenListRow({ row, shown, copied, onCopy }: RowProps) {
 const TEXTS = new Map(GROUPS.flatMap((g) => g.rows.map((row) => [row.name, rowText(row).toLowerCase()] as const)));
 
 /** A group's own text (name, description): a search it holds shows every row, so "padding" finds the spacing steps. */
-const GROUP_TEXTS = new Map(GROUPS.map((g) => [g.id, [
-  g.label,
-  GROUP_DESCRIPTIONS[g.id],
-  ...groupLeads(g.rows).map((lead) => `${lead.from}: ${lead.text}`),
-].join(' ').replace(/\s+/g, ' ').toLowerCase()] as const));
+const GROUP_TEXTS = new Map(GROUPS.map((g) => [g.id, `${g.label} ${GROUP_DESCRIPTIONS[g.id]}`.toLowerCase()] as const));
 
 export default function AllTokens() {
   const search = useSyncExternalStore(subscribe, currentSearch, noSearch);
@@ -161,21 +149,7 @@ export default function AllTokens() {
   const chosen = params.get('group');
   const group: TokenGroupId | typeof ALL = isGroup(chosen) ? chosen : ALL;
 
-  const [status, setStatus] = useState('');
-  const [copied, setCopied] = useState<string | null>(null);
-  const timer = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  const copy = (row: TokenRow) => {
-    // Emptied first, so copying the same token again is announced again
-    setStatus('');
-    navigator.clipboard.writeText(row.copy).then(() => {
-      setStatus(`Copied ${row.copy}`);
-      setCopied(row.name);
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(null), 1500);
-    }, () => setStatus(`Could not copy ${row.copy}`));
-  };
+  const { copyToken, stateOf, status } = useTokenCopy();
 
   const needle = query.toLowerCase();
   const found = (groupId: TokenGroupId, row: TokenRow) => !needle
@@ -218,13 +192,10 @@ export default function AllTokens() {
               <Col sm>
                 <Text fontSemibold>{g.label}</Text>
                 <Text sm secondary>{GROUP_DESCRIPTIONS[g.id]}</Text>
-                {groupLeads(g.rows).map((lead) => (
-                  <Text key={lead.from} sm secondary><Code xs>{lead.from}</Code>: {lead.text}</Text>
-                ))}
               </Col>
               <Col as="ul" role="list" aria-label={`${g.label} tokens`} noGap divided>
                 {g.rows.map((row) => (
-                  <TokenListRow key={row.name} row={row} shown={isShown(g.id, row)} copied={copied === row.name} onCopy={copy}/>
+                  <TokenListRow key={row.name} row={row} shown={isShown(g.id, row)} copyState={stateOf(row.copy)} onCopy={copyToken}/>
                 ))}
               </Col>
             </div>

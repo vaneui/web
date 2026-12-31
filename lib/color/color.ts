@@ -2,7 +2,7 @@
 
 /** sRGB channels, gamma-encoded, 0 to 1 */
 export interface Rgb { r: number; g: number; b: number }
-/** OKLCH: lightness 0 to 1, chroma from 0 (about 0.37 at most in sRGB), hue in degrees */
+/** OKLCH: lightness 0 to 1, chroma from 0 (about 0.32 at most in sRGB), hue in degrees */
 export interface Oklch { l: number; c: number; h: number }
 /** OKLab: lightness 0 to 1, a and b roughly -0.4 to 0.4 */
 export interface Oklab { l: number; a: number; b: number }
@@ -199,20 +199,24 @@ function alphaOf(token: string | null): number | null {
   return v == null ? null : clamp01(v);
 }
 
+/** A CSS number read whole, so a typo in it is no color */
+const NUMBER = String.raw`[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?`;
+const NUMBER_TOKEN = new RegExp(`^(${NUMBER})(%?)$`, 'i');
+const HUE_TOKEN = new RegExp(`^(${NUMBER})(deg|rad|grad|turn)?$`, 'i');
+
 /** A number, or a percentage scaled so that 100% is `full` */
 function num(token: string, full: number): number | null {
-  const pct = token.endsWith('%');
-  const v = parseFloat(pct ? token.slice(0, -1) : token);
-  if (!Number.isFinite(v)) return null;
-  return pct ? (v / 100) * full : v;
+  const m = NUMBER_TOKEN.exec(token);
+  if (!m) return null;
+  const v = Number(m[1]);
+  return m[2] ? (v / 100) * full : v;
 }
 
 /** A hue in degrees from `120`, `120deg`, `2rad` or `0.5turn` */
 function hue(token: string): number | null {
-  const m = /^(-?[\d.]+)(deg|rad|grad|turn)?$/i.exec(token);
+  const m = HUE_TOKEN.exec(token);
   if (!m) return null;
-  const v = parseFloat(m[1]);
-  if (!Number.isFinite(v)) return null;
+  const v = Number(m[1]);
   const unit = (m[2] ?? 'deg').toLowerCase();
   const deg = unit === 'rad' ? (v * 180) / Math.PI : unit === 'grad' ? v * 0.9 : unit === 'turn' ? v * 360 : v;
   return ((deg % 360) + 360) % 360;

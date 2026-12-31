@@ -116,9 +116,9 @@ export function BlocksGallery({ kind }: { kind?: BlockKind }) {
         })}
       </Row>
       {/* Screen readers hear the new count after a filter is chosen */}
-      <span role="status" className="sr-only">
+      <Text as="span" srOnly role="status">
         {filter === 'All' ? `All ${shown.length} ${noun}` : `${shown.length} ${filter} ${noun}`}
-      </span>
+      </Text>
       <Grid3 divided>
         {shown.map(block => <BlockCard key={block.slug} block={block}/>)}
       </Grid3>

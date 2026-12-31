@@ -1,11 +1,10 @@
 ---
 componentKey: icon
 importPath: 'import { Icon } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/icon/Icon.tsx
 since: 1.0.0
 ---
 
-Icon displays an SVG glyph that is not itself clickable; an icon the user clicks belongs in an [IconButton](/docs/basic-components/icon-button), or inside a [Button](/docs/basic-components/button) next to its label. It wraps the SVG in an inline-flex `<span>` that centers the glyph and keeps it from shrinking in a flex row. Without an accessible name the wrapper gets `aria-hidden`, so screen readers skip it; with `aria-label`, `aria-labelledby` or `title` it gets `role="img"` and is announced.
+Icon shows an SVG drawing that the user does not click. An icon the user clicks belongs in an [IconButton](/docs/basic-components/icon-button), or inside a [Button](/docs/basic-components/button) next to its label. Icon wraps the SVG in a `<span>` that centers it and keeps it from shrinking in a row. Screen readers skip an Icon that has no name. With `aria-label`, `aria-labelledby` or `title`, they announce it as an image.
 
 ## Basic usage
 
@@ -29,7 +28,11 @@ Icon is for a glyph the reader looks at but does not press: a mark beside a line
 
 ## Sizes
 
-Icons support five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. The glyph is 12, 16, 20, 24 and 32px, so the default sits next to body text. For a larger glyph, give the SVG a `size-*` class.
+Icons come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. The default suits body text. For a larger icon, give the SVG a `size-*` class.
+
+| Size | `xs` | `sm` | `md` | `lg` | `xl` |
+|------|------|------|------|------|------|
+| Icon | 12px | 16px | 20px | 24px | 32px |
 
 ```tsx demo
 <Row flexWrap itemsEnd>
@@ -58,7 +61,7 @@ Icons support five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. The glyph is 1
 
 ## Appearances
 
-By default, Icon inherits `currentColor` from the parent. Use appearance props to apply themed colors.
+By default, an Icon takes the text color around it. An appearance prop such as `success` colors it.
 
 ```tsx demo
 <Row flexWrap>
@@ -99,7 +102,7 @@ By default, Icon inherits `currentColor` from the parent. Use appearance props t
 
 ## Variants
 
-Icons support `outline` (default, text color only) and `filled` (background fill) variants.
+An `outline` icon (the default) is only colored. A `filled` one paints a background in its color, so give it a color prop, and add `padding` for room inside it.
 
 ```tsx demo
 <Row flexWrap>
@@ -108,7 +111,7 @@ Icons support `outline` (default, text color only) and `filled` (background fill
     <Text xs secondary>outline</Text>
   </Col>
   <Col itemsCenter>
-    <Icon primary filled><Star /></Icon>
+    <Icon padding primary filled><Star /></Icon>
     <Text xs secondary>filled</Text>
   </Col>
   <Col itemsCenter>
@@ -116,7 +119,7 @@ Icons support `outline` (default, text color only) and `filled` (background fill
     <Text xs secondary>outline</Text>
   </Col>
   <Col itemsCenter>
-    <Icon danger filled><CircleExclamationPoint /></Icon>
+    <Icon padding danger filled><CircleExclamationPoint /></Icon>
     <Text xs secondary>filled</Text>
   </Col>
 </Row>
@@ -124,13 +127,17 @@ Icons support `outline` (default, text color only) and `filled` (background fill
 
 ## Shapes
 
-Shape props apply once the icon enters container mode (any of `padding`, `border`, `insetRing`, `shadow`, `filled`). Without a container, the SVG has no visible box for the radius to act on.
+The shape props (`pill`, `rounded`, `squircle`, `sharp`) round the [box around an icon](#an-icon-in-a-box), so they do nothing on a plain icon.
 
 ```tsx demo
 <Row flexWrap>
   <Col itemsCenter>
     <Icon padding primary filled sharp><Star /></Icon>
     <Text xs secondary>sharp</Text>
+  </Col>
+  <Col itemsCenter>
+    <Icon padding primary filled rounded><Star /></Icon>
+    <Text xs secondary>rounded</Text>
   </Col>
   <Col itemsCenter>
     <Icon padding primary filled><Star /></Icon>
@@ -143,9 +150,9 @@ Shape props apply once the icon enters container mode (any of `padding`, `border
 </Row>
 ```
 
-## Container mode
+## An icon in a box
 
-Add `padding` to give the icon a sized box, then combine `filled`, `border`, `insetRing`, or `shadow` to style the container. Padding and radius scale with the size prop.
+To put an icon in a box, add `padding` and then `border`, `insetRing`, `shadow`, or `filled` with a color prop. Padding and corners grow with the size prop. `border` and `insetRing` do not show on a `filled` icon, so use them without it.
 
 ```tsx demo
 <Row flexWrap>
@@ -166,42 +173,15 @@ Add `padding` to give the icon a sized box, then combine `filled`, `border`, `in
     <Text xs secondary>filled + shadow</Text>
   </Col>
   <Col itemsCenter>
-    <Icon padding pill success filled insetRing><Check /></Icon>
-    <Text xs secondary>filled + ring</Text>
-  </Col>
-  <Col itemsCenter>
     <Icon lg padding pill danger filled><CircleExclamationPoint /></Icon>
     <Text xs secondary>lg</Text>
   </Col>
 </Row>
 ```
 
-## Transparent
+## Icons beside text and in buttons
 
-`transparent` drops the container's background and changes nothing else. It only has an effect on `filled`, since every other variant is already background-less.
-
-That leaves the glyph in the "on this fill" color with no fill of its own, so it belongs on a filled surface of the same appearance, where that color is the readable one. On a plain surface, use the default `outline` variant instead.
-
-```tsx demo
-<Row flexWrap>
-  <Col itemsCenter>
-    <Icon padding pill danger filled><CircleExclamationPoint /></Icon>
-    <Text xs secondary>filled: paints its own surface</Text>
-  </Col>
-  <Card danger filled wFit>
-    <Col itemsCenter>
-      <Icon padding pill danger filled transparent><CircleExclamationPoint /></Icon>
-      <Text xs>transparent: blends into a matching fill</Text>
-    </Col>
-  </Card>
-</Row>
-```
-
-Note that `border` and `insetRing` have nothing to show on a `filled` icon: the filled variant resolves both to transparent so the edge disappears into the fill. Pair them with `outline` instead.
-
-## In context
-
-Icons work naturally alongside text and inside buttons.
+Icons sit beside text, and a Button takes the SVG without an `Icon` around it.
 
 ```tsx demo
 <Col>
@@ -210,11 +190,11 @@ Icons work naturally alongside text and inside buttons.
     <Button success filled><Check /> Saved</Button>
     <Button danger><CircleExclamationPoint /> Delete</Button>
   </Row>
-  <Text><Icon xs info><Info /></Icon> Icon sizes are fixed per size prop; in body text use <Code>xs</Code> so the line keeps its height.</Text>
+  <Text><Icon sm info><Info /></Icon> Changes are saved as you type.</Text>
   <Row>
     <Icon padding pill primary filled><Star /></Icon>
     <Col>
-      <Text fontBold>Container-mode icons</Text>
+      <Text fontBold>Icons in a box</Text>
       <Text sm secondary>Pair a padded icon with adjacent text for compact summaries.</Text>
     </Col>
   </Row>
@@ -226,7 +206,7 @@ Icons work naturally alongside text and inside buttons.
 **Do:** give an icon that carries meaning on its own an `aria-label`, such as a check in a feature table, because an Icon with no name is hidden from screen readers.
 
 ```tsx demo
-<Table>
+<Table alignMiddle>
   <Thead><Tr><Th>Feature</Th><Th>Team plan</Th></Tr></Thead>
   <Tbody>
     <Tr><Td>Audit log</Td><Td><Icon success aria-label="Included"><Check /></Icon></Td></Tr>
@@ -257,13 +237,13 @@ Icon renders a `<span>` around the SVG. It takes no focus and handles no keys, s
 - **A name:** the span gets `role="img"` and is read as one image with that name.
 - **Your own `role` or `aria-hidden`** replaces both defaults.
 
-What you add: a name on any icon that carries meaning with no word beside it, and an [IconButton](/docs/basic-components/icon-button) instead of an `onClick` on Icon, which a keyboard cannot reach. See [Accessibility](/docs/foundations/accessibility).
+What you add: a name on any icon that carries meaning with no word beside it. Use an [IconButton](/docs/basic-components/icon-button) instead of an `onClick` on Icon, which a keyboard cannot reach. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 
 ### Do I need to wrap icons in Icon inside a Button?
 
-No. `Button`, `IconButton`, `NavLink` and `Alert` [size an SVG child from their own size prop](/docs/foundations/icons#controls-size-their-own-icons), so `<Button><Download/> Download</Button>` needs no wrapper. Use Icon for a glyph that stands on its own, such as an icon beside a line of `Text`: it sets the size, centers the glyph, keeps it from shrinking in a flex row and hides it from screen readers when it has no name.
+No. `Button`, `IconButton`, `NavLink` and `Alert` [size an SVG child from their own size prop](/docs/foundations/icons#controls-size-their-own-icons), so `<Button><Download/> Download</Button>` needs no wrapper. Use Icon for an icon that stands on its own, such as one beside a line of `Text`. It sets the size, centers the icon and keeps it from shrinking in a row. It also hides an icon with no name from screen readers.
 
 ### How do I make an icon larger than `xl`?
 

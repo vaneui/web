@@ -1,11 +1,10 @@
 ---
 componentKey: pageTitle
 importPath: 'import { PageTitle } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/typography/pageTitle/PageTitle.tsx
 since: 1.0.0
 ---
 
-PageTitle is the heading that names the whole screen, such as an article title, a dashboard name or a hero headline. Long titles wrap into lines of similar length (`text-wrap: balance`), and the font size steps down at tablet and mobile widths. Headings below it belong in [SectionTitle](/docs/typography-components/section-title), which renders `<h2>`, and [Title](/docs/typography-components/title), which renders `<h3>`.
+PageTitle is the heading that names the whole screen, such as an article title, a dashboard name or a hero headline. Long titles wrap into lines of similar length, and the text gets smaller on tablets and phones. To link a heading, put a Link inside it. `href` on the heading itself turns it into a plain link. Headings below it belong in [SectionTitle](/docs/typography-components/section-title), which renders `<h2>`, and [Title](/docs/typography-components/title), which renders `<h3>`.
 
 ## Basic usage
 
@@ -35,7 +34,15 @@ Use the three heading components together, so the document outline matches the v
 
 ## Sizes
 
-Page titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On desktop they run 20, 24, 30, 48 and 60px, so `md` is a 30px page heading and `lg` and `xl` are hero sizes.
+Page titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. `md` suits a normal page, and `lg` and `xl` are hero sizes.
+
+| Size | Desktop |
+|------|---------|
+| `xs` | 20px |
+| `sm` | 24px |
+| `md` (default) | 30px |
+| `lg` | 48px |
+| `xl` | 60px |
 
 ```tsx demo
 <Col>
@@ -49,7 +56,7 @@ Page titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On deskt
 
 ## Appearances
 
-By default, PageTitle uses the `inheritAppearance` appearance: it inherits color from its parent. Use explicit appearances like `primary`, `secondary`, `success`, `warning`, `danger`, `info` to override.
+A PageTitle takes the color of the text around it. Add a color prop such as `<PageTitle danger>` to change it.
 
 ```tsx demo
 <Col>
@@ -64,17 +71,13 @@ By default, PageTitle uses the `inheritAppearance` appearance: it inherits color
 
 ## Variants
 
-`outline`, the default, paints no background and draws the heading in the appearance's own color. An explicit `filled` paints the appearance's fill behind the heading and draws it in the "on this fill" color. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline heading takes the fill's text color, so it reads there with no extra prop.
+`filled` with a color prop, such as `info filled`, paints a block of color behind the heading. On a filled Card, leave it off: the heading takes the right color by itself.
 
 ```tsx demo
 <Col>
-  <PageTitle info>outline info, on the page surface</PageTitle>
-  <PageTitle danger>outline danger, on the page surface</PageTitle>
+  <PageTitle info filled>filled info, on the page</PageTitle>
   <Card info filled>
-    <PageTitle info filled>filled info, on a matching filled Card</PageTitle>
-  </Card>
-  <Card danger filled>
-    <PageTitle danger filled>filled danger, on a matching filled Card</PageTitle>
+    <PageTitle>no prop, in a filled info Card</PageTitle>
   </Card>
 </Col>
 ```
@@ -158,7 +161,7 @@ A Divider separates the header from the content.
   <PageTitle>Dashboard</PageTitle>
   <Text secondary>Welcome back. Here is an overview of your projects.</Text>
   <Divider />
-  <Text>Content goes here...</Text>
+  <Text>Three projects need your review.</Text>
 </Col>
 ```
 
@@ -179,7 +182,7 @@ Combine an `xl` PageTitle with a large subtitle and a call to action for a marke
 
 ## PageTitle do and don't
 
-**Do:** keep the PageTitle of an app screen at `md` (30px on desktop), with a line of `secondary` Text under it.
+**Do:** keep the PageTitle of an app screen at `md`, with a line of `secondary` Text under it.
 
 ```tsx demo
 <Col>
@@ -188,7 +191,7 @@ Combine an `xl` PageTitle with a large subtitle and a call to action for a marke
 </Col>
 ```
 
-**Don't:** use a 48px `lg` title on a screen people work in all day, because it pushes the controls down. Keep `lg` and `xl` for marketing pages, as [Typography](/docs/foundations/typography#product-screens-and-marketing-pages) explains.
+**Don't:** use an `lg` title on a screen people work in all day, because it pushes the controls down. Keep `lg` and `xl` for marketing pages, as [Typography](/docs/foundations/typography#product-screens-and-marketing-pages) explains.
 
 ```tsx
 <Col>
@@ -210,7 +213,7 @@ What you add:
 - One PageTitle per page, then SectionTitles and Titles in order.
 - On client-side navigation, keep the document `<title>` and the PageTitle in step: the Next.js route announcer reads the new page's `<title>`, and falls back to its `<h1>`.
 
-The [Accessibility](/docs/foundations/accessibility) page has the full heading rules.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 
@@ -224,4 +227,4 @@ No. PageTitle renders an `<h1>` in the page, and the document `<title>` comes fr
 
 ### How do I keep a PageTitle the same size on a phone?
 
-Pass `responsiveSizing={false}`. `responsiveSizing` is on by default for the headings, so a PageTitle steps its font size down below 1024px and again below 768px. Turned off, it keeps the size of its size prop at every width, so pick a size whose longest title still fits a narrow screen in a few lines.
+Pass `responsiveSizing={false}`. `responsiveSizing` is on by default for the headings, so a PageTitle gets smaller on a tablet and again on a phone. Turned off, it keeps the size of its size prop at every width, so pick a size whose longest title still fits a narrow screen in a few lines.

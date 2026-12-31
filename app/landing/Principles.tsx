@@ -9,7 +9,7 @@ import { ArrowRight, ChevronsLeftRight, Pause, Play } from 'lucide-react';
 import { CodeBlock } from '../components/CodeBlock';
 import { FEATURES, dog } from './content';
 import { Reveal, usePrefersReducedMotion } from './Reveal';
-import { FrameRow, SectionHead } from './frame';
+import { CellRow, FrameRow, SectionHead } from './frame';
 import { DEMO_PROPS, propsHref, toggleProp, type DemoProp } from '../../lib/playground/propsSnippet';
 
 type PropKey = DemoProp;
@@ -72,7 +72,7 @@ function PropDemo() {
         <Button {...buttonProps} relative>Save changes</Button>
       </Row>
       {/* The code that produces it */}
-      <Row borderT className="px-8 py-4 max-tablet:px-6 max-mobile:px-4">
+      <CellRow paddingY borderT>
         <Text sm fontMono aria-live={paused ? 'polite' : 'off'} whitespaceNowrap>
           <Text as="span" fontMono tertiary inheritSize>&lt;</Text>Button
           {current.props.map(p => (
@@ -85,9 +85,9 @@ function PropDemo() {
           ))}
           <Text as="span" fontMono tertiary inheritSize>&gt;</Text>
         </Text>
-      </Row>
+      </CellRow>
       {/* The props to toggle, lit while they are on */}
-      <Row xs flexWrap borderT role="group" aria-label="Button props" className="px-8 py-3 max-tablet:px-6 max-mobile:px-4">
+      <CellRow sm gapXs paddingY flexWrap borderT role="group" aria-label="Button props">
         {DEMO_PROPS.map(p => {
           const on = current.props.includes(p);
           return (
@@ -97,9 +97,9 @@ function PropDemo() {
             </Button>
           );
         })}
-      </Row>
+      </CellRow>
       {/* Timeline: progress, play or pause, and the same button in the playground */}
-      <Row borderT className="px-8 py-2 max-tablet:px-6 max-mobile:px-4">
+      <CellRow xs gapMd paddingY borderT>
         <div aria-hidden="true" className="lp-track">
           <div key={`${step}-${paused}`} className="lp-progress" data-paused={paused}
                style={{ '--lp-step': `${STEP_MS}ms` } as React.CSSProperties}/>
@@ -111,7 +111,7 @@ function PropDemo() {
         <Button xs ghost pill as={Link} href={propsHref(current.props)}>
           Open in playground <ArrowRight aria-hidden="true"/>
         </Button>
-      </Row>
+      </CellRow>
     </Col>
   );
 }
@@ -209,12 +209,12 @@ function DarkSplit() {
   const value = Math.round(split);
 
   return (
-    <Col sm itemsCenter wFull className="py-6">
+    <Col lg gapSm paddingY itemsCenter wFull>
       <Row justifyBetween aria-hidden="true" className="w-72">
         <Text xs fontMono tertiary>light</Text>
         <Text xs fontMono tertiary>dark</Text>
       </Row>
-      <div ref={ref} className="lp-split relative grid" data-dragging={dragging || undefined} data-hint={hint || undefined}
+      <Col ref={ref} noGap relative grid className="lp-split" data-dragging={dragging || undefined} data-hint={hint || undefined}
            style={{ '--lp-split-at': `${split}%` } as React.CSSProperties}
            onAnimationEnd={e => e.animationName === 'lp-split-hint' && setHint(false)}>
         <div data-theme="light" className="lp-split-layer lp-split-light">{light}</div>
@@ -229,7 +229,7 @@ function DarkSplit() {
             <ChevronsLeftRight size={16}/>
           </span>
         </div>
-      </div>
+      </Col>
     </Col>
   );
 }
