@@ -19,9 +19,8 @@ const WIDTHS = [[1280, 'desktop'], [1024, 'desktop'], [1023, 'tablet'], [768, 't
 
 /** The tokens module, loaded through tsx (a missing module fails the test, not the file) */
 async function tokensModule() {
-  const { tsImport } = await import('tsx/esm/api');
-  const mod = await tsImport(path.join(here, '../../lib/reference/tokens.ts'), import.meta.url);
-  return mod.SIZE_STEPS ? mod : mod.default;
+  const tsx = await import('tsx/cjs/api');
+  return tsx.require(path.join(here, '../../lib/reference/tokens.ts'), import.meta.url);
 }
 
 let browser;
