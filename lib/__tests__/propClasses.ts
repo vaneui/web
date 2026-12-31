@@ -41,13 +41,13 @@ const WIDTHS: Record<string, string> = { md: 'mobile', lg: 'tablet', xl: 'deskto
 export const atBreakpoints = (name: string) =>
   name.replace(/^(max-)?(md|lg|xl):/, (_, max = '', width: string) => `${max}${WIDTHS[width]}:`);
 
-/** Narrower than this in `ch`, a maximum width sets the line breaks of one text, not lines that read well */
-const PROSE_FROM = 60;
+/** `maxWProse` is 65ch: a width this close in `ch` looks the same */
+const PROSE = { from: 64, to: 66 };
 
 /** The prop for a maximum width: `max-w-md` is `maxWMd`, `max-w-[64ch]` is `maxWProse` */
 export function maxWidthProp(name: string): string | undefined {
   const [, characters] = /^max-w-\[([\d.]+)ch\]$/.exec(name) ?? [];
-  if (characters) return Number(characters) >= PROSE_FROM ? 'maxWProse' : undefined;
+  if (characters) return Number(characters) >= PROSE.from && Number(characters) <= PROSE.to ? 'maxWProse' : undefined;
   return keys.maxW.find(prop => camel(name) === prop);
 }
 

@@ -2673,7 +2673,7 @@ Wrap the words in a panel in `Text`, so they get the right line height and take 
 
 Keep paragraphs to about 45 to 80 characters a line. On a longer line, the eye struggles to find the start of the next one.
 
-`maxWProse` stops a line at about 80 characters. Set it on the `Text`, or on the `Col` that holds the whole article, because a `Container` is much wider. Tables, dashboards and toolbars can use the full width.
+`maxWProse` stops a line at about 80 characters in most fonts. Set it on the `Text`, or on the `Col` that holds the whole article, because a `Container` is much wider. Tables, dashboards and toolbars can use the full width.
 
 On a phone the column is already short, so the picture shows only the narrow paragraph there.
 
@@ -4899,7 +4899,7 @@ In a `Card`, `Modal`, `Popup` (not a `Tooltip`) or `Accordion` content, text is 
 - `truncate` ends a line in an ellipsis. In a flex row, the parent also needs `minW0`.
 - `breakAll` breaks a long word, such as a URL or a key, anywhere.
 - `tabularNums` gives every digit the same width, and the elements inside inherit it.
-- `maxWProse` keeps long text to about 80 characters a line.
+- `maxWProse` keeps long text to about 80 characters a line in most fonts.
 - [Text roles](/docs/typography-components/text#text-roles) (`lead`, `label`, `caption`, `metric`) stand for common prop sets.
 
 ### Changing the type scale
@@ -17480,7 +17480,7 @@ Each grid reduces its column count on smaller screens so cells never get too nar
 </Grid4>
 ```
 
-A phone shows no more columns than a tablet, unless a `mobileCols*` prop says so. So `<Grid3 tabletCols1>` has one column on both, and needs no `mobileCols1`.
+A phone shows no more columns than a tablet, unless a `mobileCols*` prop says so. So `<Grid3 tabletCols1>` has one column on both, and needs no `mobileCols1`. When the grid's own count for a phone is lower, the phone keeps it: `<Grid4 tabletCols3>` shows three columns on a tablet and two on a phone.
 
 ## Keep the columns on a phone with noCollapse
 
@@ -17715,7 +17715,7 @@ Set app-wide Grid defaults with `ThemeProvider`'s `themeDefaults`. Each column c
 
 ### How do I keep two columns on a phone?
 
-Add `noCollapse`: `<Grid2 noCollapse>` keeps two columns at every width. To change only the phone, use a `mobileCols*` prop: `<Grid3 mobileCols2>` shows two columns below 768px and keeps its own counts on wider screens. The `tabletCols*` props do the same below 1024px. See [Columns for a tablet or a phone](#columns-for-a-tablet-or-a-phone).
+Add `noCollapse`: `<Grid2 noCollapse>` keeps two columns at every width. To change only the phone, use a `mobileCols*` prop: `<Grid3 mobileCols2>` shows two columns below 768px and keeps its own counts on wider screens. The `tabletCols*` props set the count for a tablet, and a phone keeps the grid's own count when that is lower. See [Columns for a tablet or a phone](#columns-for-a-tablet-or-a-phone).
 
 ### How do I make one cell span two columns?
 
@@ -24276,9 +24276,9 @@ Outer spacing that follows the size prop, on layout components and block typogra
 | `maxWMd` | At most 448px wide (28rem) |
 | `maxWLg` | At most 512px wide (32rem) |
 | `maxWXl` | At most 576px wide (36rem) |
-| `maxWProse` | About 80 characters a line, for long text |
+| `maxWProse` | A readable line of long text, about 80 characters in most fonts |
 
-The width does not follow the size prop. Add `wFull` to fill the space up to that width, as this card does on a phone.
+`maxWXs` to `maxWXl` are the same on every size. `maxWProse` counts characters, so it is wider on larger text. Add `wFull` to fill the space up to that width, as this card does on a phone.
 
 ```tsx demo
 <Card as="form" wFull maxWMd onSubmit={(event) => event.preventDefault()}>
@@ -25111,7 +25111,7 @@ VaneUI's `mobile`, `tablet` and `desktop` breakpoints sit at 48rem, 64rem and 80
 | `max-xl:w-full` | `laptopWFull` |
 | `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3` | `Grid3`, with no prop |
 | `grid grid-cols-3` at every width | `Grid3 noCollapse` |
-| `max-lg:grid-cols-1` to `max-lg:grid-cols-4` | `tabletCols1` to `tabletCols4` on Grid2 to Grid6 |
+| `max-lg:grid-cols-1` to `max-lg:grid-cols-4` | `tabletCols1` to `tabletCols4` on Grid2 to Grid6; a phone keeps the grid's own count when that is lower |
 | `max-md:grid-cols-1` to `max-md:grid-cols-3` | `mobileCols1` to `mobileCols3` on Grid2 to Grid6 |
 | `grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]` | `Grid4 autoFit`, at most 4 columns; `--grid-min` sets the 12rem |
 | `p-4 md:p-6 lg:p-12 gap-4 md:gap-6 lg:gap-8` | `Section`, with no prop |

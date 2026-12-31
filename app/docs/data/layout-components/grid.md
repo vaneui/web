@@ -114,7 +114,7 @@ Each grid reduces its column count on smaller screens so cells never get too nar
 </Grid4>
 ```
 
-A phone shows no more columns than a tablet, unless a `mobileCols*` prop says so. So `<Grid3 tabletCols1>` has one column on both, and needs no `mobileCols1`.
+A phone shows no more columns than a tablet, unless a `mobileCols*` prop says so. So `<Grid3 tabletCols1>` has one column on both, and needs no `mobileCols1`. When the grid's own count for a phone is lower, the phone keeps it: `<Grid4 tabletCols3>` shows three columns on a tablet and two on a phone.
 
 ## Keep the columns on a phone with noCollapse
 
@@ -349,7 +349,7 @@ Set app-wide Grid defaults with `ThemeProvider`'s `themeDefaults`. Each column c
 
 ### How do I keep two columns on a phone?
 
-Add `noCollapse`: `<Grid2 noCollapse>` keeps two columns at every width. To change only the phone, use a `mobileCols*` prop: `<Grid3 mobileCols2>` shows two columns below 768px and keeps its own counts on wider screens. The `tabletCols*` props do the same below 1024px. See [Columns for a tablet or a phone](#columns-for-a-tablet-or-a-phone).
+Add `noCollapse`: `<Grid2 noCollapse>` keeps two columns at every width. To change only the phone, use a `mobileCols*` prop: `<Grid3 mobileCols2>` shows two columns below 768px and keeps its own counts on wider screens. The `tabletCols*` props set the count for a tablet, and a phone keeps the grid's own count when that is lower. See [Columns for a tablet or a phone](#columns-for-a-tablet-or-a-phone).
 
 ### How do I make one cell span two columns?
 

@@ -348,7 +348,7 @@ VaneUI's `mobile`, `tablet` and `desktop` breakpoints sit at 48rem, 64rem and 80
 | `max-xl:w-full` | `laptopWFull` |
 | `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3` | `Grid3`, with no prop |
 | `grid grid-cols-3` at every width | `Grid3 noCollapse` |
-| `max-lg:grid-cols-1` to `max-lg:grid-cols-4` | `tabletCols1` to `tabletCols4` on Grid2 to Grid6 |
+| `max-lg:grid-cols-1` to `max-lg:grid-cols-4` | `tabletCols1` to `tabletCols4` on Grid2 to Grid6; a phone keeps the grid's own count when that is lower |
 | `max-md:grid-cols-1` to `max-md:grid-cols-3` | `mobileCols1` to `mobileCols3` on Grid2 to Grid6 |
 | `grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]` | `Grid4 autoFit`, at most 4 columns; `--grid-min` sets the 12rem |
 | `p-4 md:p-6 lg:p-12 gap-4 md:gap-6 lg:gap-8` | `Section`, with no prop |

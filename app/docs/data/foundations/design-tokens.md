@@ -168,7 +168,7 @@ In a `Card`, `Modal`, `Popup` (not a `Tooltip`) or `Accordion` content, text is 
 - `truncate` ends a line in an ellipsis. In a flex row, the parent also needs `minW0`.
 - `breakAll` breaks a long word, such as a URL or a key, anywhere.
 - `tabularNums` gives every digit the same width, and the elements inside inherit it.
-- `maxWProse` keeps long text to about 80 characters a line.
+- `maxWProse` keeps long text to about 80 characters a line in most fonts.
 - [Text roles](/docs/typography-components/text#text-roles) (`lead`, `label`, `caption`, `metric`) stand for common prop sets.
 
 ### Changing the type scale

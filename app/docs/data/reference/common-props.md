@@ -77,9 +77,9 @@ Outer spacing that follows the size prop, on layout components and block typogra
 | `maxWMd` | At most 448px wide (28rem) |
 | `maxWLg` | At most 512px wide (32rem) |
 | `maxWXl` | At most 576px wide (36rem) |
-| `maxWProse` | About 80 characters a line, for long text |
+| `maxWProse` | A readable line of long text, about 80 characters in most fonts |
 
-The width does not follow the size prop. Add `wFull` to fill the space up to that width, as this card does on a phone.
+`maxWXs` to `maxWXl` are the same on every size. `maxWProse` counts characters, so it is wider on larger text. Add `wFull` to fill the space up to that width, as this card does on a phone.
 
 ```tsx demo
 <Card as="form" wFull maxWMd onSubmit={(event) => event.preventDefault()}>

@@ -239,13 +239,13 @@ test('a class a prop covers is found however it is written', () => {
     '<Card className="dark:border-gray-800"/>', '<Card className="rounded-lg"/>', '<Text className="text-sm"/>', '<Text className="mt-4"/>', '<details className="mt-4">{on}</details>',
     '<Row className="py-6"/>', '<Text className="py-6"/>', '<Row className="gap-3"/>', '<Stack className="p-10 max-mobile:p-4"/>',
     '<ArrowLeft className="size-4"/>', '<ArrowLeft className="opacity-50"/>', '<ArrowLeft className="text-success"/>', '<GitHubMark className="size-3.5"/>',
-    '<Card className="max-w-md"/>', '<Img className="max-w-xs"/>', '<div className="max-w-xl">{on}</div>', '<Text className="max-w-prose"/>', '<Text className="max-w-[60ch]"/>',
+    '<Card className="max-w-md"/>', '<Img className="max-w-xs"/>', '<div className="max-w-xl">{on}</div>', '<Text className="max-w-prose"/>', '<Text className="max-w-[65ch]"/>',
     '<Grid4 className="max-tablet:grid-cols-3"/>', '<Grid4 className="max-mobile:grid-cols-1"/>', '<Grid4 className="max-lg:grid-cols-4"/>', '<Grid2 className="max-mobile:grid-cols-1"/>',
     '<Own className="max-tablet:grid-cols-1"/>',
   ];
   assert.deepEqual(covered.filter(jsx => reported(jsx).length === 0), []);
   const own = [
-    '<Row className="w-10"/>', '<Text className="max-w-[46ch]"/>', '<Row className="lp-site"/>', '<Row className={FRAME}/>', '<Row className={className}/>',
+    '<Row className="w-10"/>', '<Text className="max-w-[46ch]"/>', '<Text className="max-w-[70ch]"/>', '<Row className="lp-site"/>', '<Row className={FRAME}/>', '<Row className={className}/>',
     '<Row className="top-0 z-40"/>', '<Row className="col-span-2 max-mobile:col-span-1"/>', '<Row className="pl-4"/>', '<Row className="px-4 py-2.5"/>',
     '<Stack className="py-10 max-mobile:py-8"/>', '<Row className="p-0.5"/>', '<Row className="-m-1.5"/>', '<NavLink className="px-3"/>',
     '<span className="size-2 rounded-full bg-green-500"/>', '<div className="absolute rounded border"><span className="block"/></div>', '<div className={`lp-x lp-x--${on}`}>1</div>',

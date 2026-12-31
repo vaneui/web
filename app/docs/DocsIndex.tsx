@@ -12,7 +12,7 @@ export default function DocsIndex() {
     <Col xl wFull>
       <Col>
         <PageTitle>Documentation</PageTitle>
-        <Text lg secondary maxWProse>
+        <Text lg secondary className="max-w-[60ch]">
           VaneUI is a React component library. You style components with on/off props such as primary and lg. It
           works with Tailwind CSS v4 or on its own. Browse 40+ components with live examples and props tables.
         </Text>

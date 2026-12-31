@@ -109,6 +109,7 @@ test('a deprecated prop has no row, and a renamed one is listed under its new na
   const found = paths.flatMap((path) => getPropTableRows(path).filter((r) => old.includes(r.prop) || /^Deprecated\b/.test(r.description))
     .map((r) => `${path}: ${r.prop}`));
   assert.deepEqual([...new Set(found.map((row) => row.split(': ')[1]))], [], `${found.length} rows document an old name`);
+  assert.ok(!propsOf('row').includes('justifyBaseline'), 'justifyBaseline does nothing');
   for (const path of paths) {
     const rows = getPropTableRows(path);
     const keys = resolveThemeNode(path).categories.flatMap((category) => ((ComponentKeys as Record<string, readonly string[]>)[category] ?? [])

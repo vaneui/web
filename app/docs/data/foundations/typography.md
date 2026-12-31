@@ -186,7 +186,7 @@ Wrap the words in a panel in `Text`, so they get the right line height and take 
 
 Keep paragraphs to about 45 to 80 characters a line. On a longer line, the eye struggles to find the start of the next one.
 
-`maxWProse` stops a line at about 80 characters. Set it on the `Text`, or on the `Col` that holds the whole article, because a `Container` is much wider. Tables, dashboards and toolbars can use the full width.
+`maxWProse` stops a line at about 80 characters in most fonts. Set it on the `Text`, or on the `Col` that holds the whole article, because a `Container` is much wider. Tables, dashboards and toolbars can use the full width.
 
 On a phone the column is already short, so the picture shows only the narrow paragraph there.
 
