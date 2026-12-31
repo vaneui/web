@@ -4,13 +4,13 @@ import { readFile } from 'fs/promises';
 import { join } from 'path';
 import { SHIFT } from '../blueprint/sheet';
 import { linesOf, type Parts } from '../landing/fig01';
-import { C, Eyebrow, Frame, HEADER_H, Hairline, MONO, OG_SIZE, RAIL_L, RAIL_R, SQUARE, Squares } from './og';
+import { C, Dots, Eyebrow, Frame, HEADER_H, Hairline, MONO, OG_SIZE, RAIL_L, RAIL_R } from './og';
 import { dog } from '../landing/data/dog';
 
 const STAGE_Y = 300;
 
-// The card, as large as on the landing. Its corner is a crossing: the rail is 11 squares to its left
-const CARD = { x: (OG_SIZE.width - 576) / 2, y: STAGE_Y + 3 * SQUARE, width: 576, height: 192 };
+// The card, as large as on the landing. Its edges lie midway between two dots, which start from the frame's lines
+const CARD = { x: (OG_SIZE.width - 576) / 2, y: STAGE_Y + 72, width: 576, height: 192 };
 const PAD = 16;
 /** Its border and the padding */
 const EDGE = 1 + PAD;
@@ -102,7 +102,7 @@ export function HomeCard({ image }: { image: string }) {
   const [line1, line2] = ['Deliver clean UI', 'without complex code'];
   return (
     <Frame>
-      <Squares left={RAIL_L + 1} top={STAGE_Y + 1} width={RAIL_R - RAIL_L - 1} height={OG_SIZE.height - STAGE_Y - 1}/>
+      <Dots left={RAIL_L + 1} top={STAGE_Y + 1} width={RAIL_R - RAIL_L - 1} height={OG_SIZE.height - STAGE_Y - 1}/>
 
       {/* headline */}
       <div style={{

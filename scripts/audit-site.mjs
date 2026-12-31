@@ -3214,19 +3214,25 @@ const FIGURE_CARD = { width: 576, height: 192, phone: 320 };
 const FIGURE_ROOM = 8;
 /** The narrowest screen in px with room for the full width of a phone's card */
 const FULL_FROM = 375;
-/** Its squares in px, for they are not enlarged with a component */
-const FIGURE_SQUARE = { wide: 24, phone: 16 };
+/** Its paper has the dots of the component tiles (`.lp-dots` in landing.css): in px how wide one is and how far to the next */
+const DOT = { size: 2, step: 16 };
+/** How much ink a dot takes in percent, where it does not fade */
+const DOTS_INK = 22;
+/** The fade of those tiles: how much of its ink a dot has at a place of the figure, both from 0 to 1 */
+const fadeAt = (across, down) => Math.min(1, Math.max(0, 1 - (Math.hypot((across - 0.5) / 0.65, (down - 0.45) / 0.7) - 0.35) / 0.65));
+/** How far the ink of a dot may be from that, of 1 */
+const FADE_SLACK = 0.12;
 /** Props are bold from this weight on */
 const BOLD = 600;
 /** How far a line may end from its label: the room between the edge of the patch and the words, and a little */
 const REACH = 6;
 /** Two colors this close, of 255 in each channel, are one: a browser may round a mixed one another way */
 const ALIKE = 3;
-/** The least step from the paper to a line of its squares, of 255. They take 13 to 18 in light and dark */
+/** The least step from the paper to a dot on it, of 255. They take about 54 in light and dark, and fade from there */
 const FAINTEST = 4;
 /** A halo between two px shares each with its line or the photo: this close to the paper, of 255, it is there */
 const NEARLY = 52;
-/** A thin line between two px has half its ink in each: over this contrast it is there, and no line of the squares */
+/** A thin line between two px has half its ink in each: over this contrast it is there */
 const SEEN = 1.6;
 /** The screens it is checked on besides those of the other pages, and those with the larger text of a reader */
 const FIGURE_WIDTHS = [1920, 1440, 1100, 360];
@@ -3240,7 +3246,7 @@ function findFigure() {
 }
 
 /** Runs in the page. Boxes and points are in px from the figure's upper left corner, which is on whole px. */
-function readFigure(findFigure, painter, squaresInk) {
+function readFigure(findFigure, painter, dotsInk) {
   const figure = findFigure();
   if (!figure) return null;
   const { over, ratio, opaque } = painter();
@@ -3319,8 +3325,8 @@ function readFigure(findFigure, painter, squaresInk) {
     clip: { x: x0, y: y0, width: Math.ceil(around.right + scrollX) - x0, height: Math.ceil(around.bottom + scrollY) - y0 },
     paper,
     ink,
-    // What a line of the squares is on this paper
-    faint: over(`color-mix(in oklab, rgb(${ink}) ${squaresInk}%, transparent)`, paper),
+    // What a dot is on this paper
+    dot: over(`color-mix(in oklab, rgb(${ink}) ${dotsInk}%, transparent)`, paper),
     // The grays of the page's other drawings
     grays: [...new Set(others)].map(opaque),
     family: familyOf(figure),
@@ -3403,7 +3409,7 @@ function freeOf({ width, height }, covers) {
 /** The color of the bare paper: the most common one of the free px */
 function paperOf({ rgb }, free) {
   const counts = new Map();
-  // Every seventh px: no size of a square, so not the lines of the squares alone
+  // Every seventh px is enough, and no step of the dots
   for (let i = 0; i < free.length; i += 7) {
     if (!free[i]) continue;
     const color = (rgb[3 * i] << 16) | (rgb[3 * i + 1] << 8) | rgb[3 * i + 2];
@@ -3413,58 +3419,83 @@ function paperOf({ rgb }, free) {
   return [color >> 16, (color >> 8) & 255, color & 255];
 }
 
-/** The squares as painted: their lines, side, color and faded edges. Null for a paper without squares. */
-function gridOf(picture, free) {
+const mostCommon = (all) => [...Map.groupBy(all, (one) => one)].toSorted(([, a], [, b]) => b.length - a.length)[0]?.[0] ?? NaN;
+
+/** The paper as painted: its dots, null for a paper without them, and the largest thing on it that is none */
+function dotsOf(picture, free, paper) {
   const { width, height, gray } = picture;
-  const sides = [
-    // the lines down, then those across: how many places there are for one, how long it is, and the px at a place of it
-    { count: width, length: height, px: (i, j) => j * width + i, beside: 1, ends: ['top', 'bottom'], outer: ['left', 'right'] },
-    { count: height, length: width, px: (i, j) => i * width + j, beside: width, ends: ['left', 'right'], outer: ['top', 'bottom'] },
-  ];
-  /** How much a px differs from the ones two px away on both sides, when it does from both the same way */
-  const inkAt = (at, beside) => {
-    const a = gray[at - 2 * beside] - gray[at];
-    const b = gray[at + 2 * beside] - gray[at];
-    return a * b > 0 ? Math.min(Math.abs(a), Math.abs(b)) : 0;
-  };
-  for (const side of sides) {
-    const { count, length, px, beside } = side;
-    const share = Array.from({ length: count }, (_, i) => {
-      if (i < 2 || i > count - 3) return 0;
-      let [seen, lined] = [0, 0];
-      for (let j = 0; j < length; j++) if (free[px(i, j)]) { seen += 1; lined += inkAt(px(i, j), beside) >= FAINTEST; }
-      return seen < 24 ? 0 : lined / seen;
-    });
-    side.lines = share.flatMap((n, i) => (n >= 0.6 && n > share[i - 1] && n >= share[i + 1] ? [i] : []));
-    side.size = middleOf(side.lines.slice(1).map((line, i) => line - side.lines[i])) ?? NaN;
+  const inkOf = (at) => Math.abs(gray[at] - (paper[0] + paper[1] + paper[2]) / 3);
+  const inked = free.map((open, at) => Number(open && inkOf(at) >= FAINTEST));
+  const spots = [];
+  for (let first = 0; first < inked.length; first++) {
+    if (!inked[first]) continue;
+    inked[first] = 0;
+    const spot = [first];
+    let [left, top, right, bottom] = [width, height, 0, 0];
+    // The px that touch, and those that touch them
+    for (const at of spot) {
+      const [x, y] = [at % width, Math.floor(at / width)];
+      [left, top, right, bottom] = [Math.min(left, x), Math.min(top, y), Math.max(right, x + 1), Math.max(bottom, y + 1)];
+      for (const [i, j] of [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]]) {
+        const next = at + j * width + i;
+        if (x + i < 0 || x + i >= width || !inked[next]) continue;
+        inked[next] = 0;
+        spot.push(next);
+      }
+    }
+    spots.push({ x: left, y: top, wide: right - left, high: bottom - top });
   }
-  const [down, across] = sides;
-  if (down.lines.length < 3 || across.lines.length < 3) return null;
-  const size = down.size;
-  const off = ({ lines }, edge) => Math.min(...lines.map((line) => Math.abs(line + 0.5 - edge)).map((far) => Math.min(far % size, size - (far % size))));
-  const inks = sides.map(({ lines, length, px, beside }) => lines.map((i) => Array.from({ length }, (_, j) => (free[px(i, j)] ? inkAt(px(i, j), beside) : null))));
-  const usual = middleOf(inks.flat(2).filter((ink) => ink >= FAINTEST));
-  // Between two px each of them has a part of the line, and the px beside it is not bare
-  const besideLine = sides.map(({ lines, length, px, beside }) => middleOf(lines.flatMap((i) => Array.from({ length }, (_, j) => px(i, j)).filter((at) => free[at]).map((at) => Math.max(...[-1, 1].map((way) => Math.abs(gray[at + way * beside] - gray[at + 2 * way * beside])))))));
-  const faded = new Set();
-  sides.forEach(({ lines, count, length, ends, outer }, k) => {
-    if (lines[0] > size + 2) faded.add(outer[0]);
-    if (lines.at(-1) < count - size - 2) faded.add(outer[1]);
-    ends.forEach((end, last) => {
-      const near = inks[k].flatMap((ink) => (last ? ink.slice(-Math.round(length / 8)) : ink.slice(0, Math.round(length / 8)))).filter((ink) => ink !== null);
-      if (near.length > 24 && shareOf(near, (ink) => ink > 0.6 * usual) < 0.6) faded.add(end);
-    });
-  });
-  const colors = down.lines.flatMap((x) => across.lines.slice(1).map((y) => y - Math.round(size / 2)).filter((y) => free[y * width + x]).map((y) => picture.at(x, y)));
+  /** The px of a box, and those around it by `by` */
+  const pxOf = ({ x, y, wide, high }, by = 0) => Array.from({ length: (wide + 2 * by) * (high + 2 * by) }, (_, i) => [x - by + (i % (wide + 2 * by)), y - by + Math.floor(i / (wide + 2 * by))]);
+  const isOpen = (box) => pxOf(box, 1).every(([x, y]) => x >= 0 && y >= 0 && x < width && y < height && free[y * width + x]);
+  const other = spots.filter(({ wide, high }) => Math.max(wide, high) >= DOT.step).toSorted((a, b) => b.wide * b.high - a.wide * a.high)[0] ?? null;
+  const small = spots.filter((spot) => Math.max(spot.wide, spot.high) < DOT.step / 2 && isOpen(spot));
+  if (small.length < 12) return { dots: null, other };
+  const [wide, high] = [mostCommon(small.map((spot) => spot.wide)), mostCommon(small.map((spot) => spot.high))];
+  // Where they fade out, a px of a dot may be left
+  const dots = small.filter((spot) => spot.wide === wide && spot.high === high);
+
+  const stepOf = (along, across) => mostCommon([...Map.groupBy(dots, (dot) => dot[across]).values()]
+    .flatMap((row) => row.map((dot) => dot[along]).toSorted((a, b) => a - b).flatMap((n, i, all) => (i ? [n - all[i - 1]] : []))));
+  const step = [stepOf('x', 'y'), stepOf('y', 'x')];
+  const start = [mostCommon(dots.map(({ x }) => x % step[0])), mostCommon(dots.map(({ y }) => y % step[1]))];
+  const places = [];
+  for (let y = start[1]; y < height; y += step[1]) for (let x = start[0]; x < width; x += step[0]) places.push({ x, y, wide, high });
+  const open = places.filter(isOpen).map((place) => ({
+    px: pxOf(place).map(([x, y]) => picture.at(x, y)),
+    ink: pxOf(place).reduce((sum, [x, y]) => sum + inkOf(y * width + x), 0) / (wide * high),
+    fade: fadeAt((place.x + wide / 2) / width, (place.y + high / 2) / height),
+  }));
+  const middle = open.filter(({ fade }) => fade > 0.95);
+  const full = middleOf(middle.map(({ ink }) => ink));
+  const past = (n, by) => ((n % by) + by) % by;
   return {
-    size,
-    even: Math.abs(down.size - across.size) < 1 && sides.every(({ lines }) => lines.every((line) => Math.abs((line - lines[0]) / size - Math.round((line - lines[0]) / size)) * size <= 1)),
-    sharp: besideLine.every((ink) => ink < usual / 3),
-    rgb: [0, 1, 2].map((i) => middleOf(colors.map((rgb) => rgb[i])) ?? 0),
-    faded: [...faded],
-    /** How far an edge of the card is from the middle of the nearest line: across, then down */
-    offAcross: (edge) => off(down, edge),
-    offDown: (edge) => off(across, edge),
+    other,
+    dots: {
+      size: [wide, high],
+      step,
+      even: shareOf(dots, ({ x, y }) => x % step[0] === start[0] && y % step[1] === start[1]) > 0.95,
+      rgb: [0, 1, 2].map((i) => middleOf(middle.flatMap(({ px }) => px.map((rgb) => rgb[i])))),
+      /** How much of its ink a dot has, and how much one of the tiles, on the way to the edges and near them */
+      fades: Object.entries({ 'on the way to the edges': [0.5, 0.95], 'near the edges': [0.1, 0.5] }).map(([where, [least, most]]) => {
+        const there = open.filter(({ fade }) => fade >= least && fade < most);
+        return { where, count: there.length, has: middleOf(there.map(({ ink }) => ink / full)), off: middleOf(there.map(({ ink, fade }) => ink / full - fade)) };
+      }),
+      /** How far it is from each edge of a box to the middle of the next dot outside of it */
+      around: ({ left, top, right, bottom }) => ({
+        left: past(left - start[0] - wide / 2, step[0]), right: past(start[0] + wide / 2 - right, step[0]),
+        top: past(top - start[1] - high / 2, step[1]), bottom: past(start[1] + high / 2 - bottom, step[1]),
+      }),
+      /** Whether they show on a box, where it has one color around them */
+      over: (box) => {
+        const inside = places.filter(({ x, y }) => holds(grown(box, -4), [x, y]) && holds(grown(box, -4), [x + wide, y + high]));
+        return inside.length > 0 && shareOf(inside, (place) => {
+          const [dot, all] = [pxOf(place), pxOf(place, 1)].map((px) => px.map(([x, y]) => gray[y * width + x]));
+          const ring = all.filter((_, i) => i < wide + 2 || i >= all.length - wide - 2 || i % (wide + 2) === 0 || i % (wide + 2) === wide + 1);
+          return Math.max(...ring) - Math.min(...ring) <= 1 && dot.every((shade) => Math.abs(shade - ring[0]) >= FAINTEST);
+        }) > 0.1;
+      },
+    },
   };
 }
 
@@ -3488,7 +3519,7 @@ function outlineOf(picture, card, paper) {
   };
 }
 
-/** Whether something under a box darkens the paper: a shadow, for the squares and lines there cover little of it */
+/** Whether something under a box darkens the paper: a shadow, for the dots and lines there cover little of it */
 function shadowUnder(picture, box, free, paper) {
   const places = [];
   for (let y = Math.round(box.bottom) + 3; y < Math.min(box.bottom + 12, picture.height); y += 2) {
@@ -3514,7 +3545,7 @@ const holds = (box, [x, y]) => x >= box.left && x <= box.right && y >= box.top &
 /** The open page's figure as facts: what it holds, and how a picture of it is painted. Null for a page without one */
 async function pictureFigure(page) {
   await page.evaluate(() => scrollTo({ top: 0, left: 0, behavior: 'instant' }));
-  const r = await page.evaluate(`(${readFigure})(${findFigure}, ${painter}, ${SQUARES_INK})`);
+  const r = await page.evaluate(`(${readFigure})(${findFigure}, ${painter}, ${DOTS_INK})`);
   if (!r) return null;
   // A picture of the whole page makes the screen narrow for a moment, which starts a drawing with motion again
   const fits = r.clip.y + r.clip.height <= page.viewportSize().height;
@@ -3524,7 +3555,7 @@ async function pictureFigure(page) {
   // The square before the caption stays blue
   const mark = { left: r.caption.left - 24, top: r.caption.top, right: r.caption.left - 2, bottom: r.caption.bottom };
   const covers = [card, r.panel, r.caption, mark, ...(r.control ? [r.control.box] : [])];
-  // Around a line of the figure, which may be as long as those of the squares
+  // Around a line of the figure, which runs through some of the dots
   const lined = r.leads.flatMap(({ lines }) => lines).flatMap(({ points }) => points.filter((_, i) => i % 3 === 0).map(([x, y]) => ({ left: x - 1, top: y - 1, right: x + 1, bottom: y + 1 })));
   const free = freeOf(picture, [...covers, ...r.labels.map(({ box }) => box), ...lined]);
   const paper = paperOf(picture, free);
@@ -3556,10 +3587,12 @@ async function pictureFigure(page) {
     });
     lead.halo = { line: beside.length ? shareOf(beside, Boolean) : 1, dot: around.length > 2 ? shareOf(around, Boolean) : 1 };
   }
+  const onPaper = dotsOf(picture, free, paper);
   return {
     ...r,
     laid: paper,
-    squares: gridOf(picture, free),
+    ...onPaper,
+    dotted: Object.entries({ 'the card': card, 'the code panel': r.panel }).filter(([, box]) => onPaper.dots?.over(box)).map(([name]) => name),
     outline: outlineOf(picture, card, paper),
     shadows: Object.entries({ 'the card': card, 'the code panel': r.panel }).filter(([, box]) => shadowUnder(picture, box, free, paper)).map(([name]) => name),
     blues: bluesOf(picture, [card, r.panel, mark]),
@@ -3577,30 +3610,42 @@ function propsInCode(code, component, text = '') {
   return tag ? tag[1].replace(/=(\{[^}]*\}|"[^"]*")/g, '').split(/[\s/]+/).filter(Boolean) : null;
 }
 
+/**
+ * What is wrong with the dots of a paper and with the place of the card between them.
+ * @param {any} dots as dotsOf has them
+ * @param {{ left: number, top: number, right: number, bottom: number }} card
+ * @param {{ ink: number[], alike?: number, lower?: boolean, large?: boolean }} options `ink`: a dot that does not fade. `lower`: the card is a whole number of steps high
+ * @returns {string[]}
+ */
+function dotIssues(dots, card, { ink, alike = ALIKE, lower = true, large = false }) {
+  if (!dots) return ['its paper has no dots'];
+  const { size, step, even, rgb, fades } = dots;
+  if (size.some((n) => n !== DOT.size)) return [`its dots are ${size.join(' by ')}px, not ${DOT.size} by ${DOT.size}px: too large, or blurred between two px`];
+  if (step.some((n) => n !== DOT.step)) return [`its dots are ${step[0]}px apart across and ${step[1]}px down, not ${DOT.step}px`];
+  if (!even) return ['its dots do not all lie in the same rows and columns'];
+  const issues = apartBy(rgb, ink) <= alike ? [] : [`its dots are ${rgb.join(' ')} around the card, not ${ink.join(' ')}`];
+  issues.push(...fades.filter(({ count, off }) => count > 8 && !(Math.abs(off) <= FADE_SLACK))
+    .map(({ where, has, off }) => `its dots have ${Math.round(100 * has)}% of their ink ${where}, those of the component tiles ${Math.round(100 * (has - off))}%`));
+  const far = dots.around(card);
+  const besides = Math.abs(far.left - far.right);
+  const sides = [...(large ? [] : ['left', 'right']), 'top', ...(lower && !large ? ['bottom'] : [])];
+  if (sides.some((side) => Math.abs(far[side] - DOT.step / 2) > ON_LINE)) issues.push(`the dots next to the card are ${sides.map((side) => `${round(far[side])}px from its ${side} edge`).join(', ')}, not ${DOT.step / 2}px`);
+  else if (Math.min(besides, DOT.step - besides) > 2 * ON_LINE) issues.push(`the dots next to the card are ${round(far.left)}px from its left edge and ${round(far.right)}px from its right one: it is not in the middle of them`);
+  return issues;
+}
+
 /** Points that hold at every width, with and without JavaScript, and printed. */
 function paperIssues(r, { width, large }) {
   const issues = [];
   const card = r.parts.find(({ part }) => part === 'card').box;
-  const phone = width < PHONE;
-  const [full, side] = phone ? [FIGURE_CARD.phone, FIGURE_SQUARE.phone] : [FIGURE_CARD.width, FIGURE_SQUARE.wide];
-  const { squares } = r;
   for (const [what, { left, right }] of Object.entries({ 'the card': card, 'the code panel': r.panel })) {
     const room = Math.min(left, r.clip.width - right);
     if (room < 0) issues.push(`${what} reaches ${round(-room)}px past the frame`);
     else if (room < FIGURE_ROOM) issues.push(`${what} has ${round(room)}px of paper between it and the frame, under ${FIGURE_ROOM}px`);
   }
-  if (!squares) return [...issues, 'its paper has no squares'];
-  if (!squares.even) return [...issues, 'its squares are not square, or not all of one size'];
-  if (!squares.sharp) return [...issues, 'its squares are not on whole px: each line is blurred over two'];
-  if (!large && Math.abs(squares.size - side) > 0.5) issues.push(`its squares are ${squares.size}px, not ${side}px`);
-  if (squares.faded.length) issues.push(`its squares fade out or end before the ${squares.faded.join(', the ')} of the figure`);
-  const [across, down] = [squares.offAcross(card.left), squares.offDown(card.top)];
-  if (Math.max(across, down) > ON_LINE) issues.push(`the upper left corner of the card is ${round(across)}px across and ${round(down)}px down from a crossing of the squares`);
-  else {
-    const [right, bottom] = [squares.offAcross(card.right), squares.offDown(card.bottom)];
-    if ((large || Math.abs(r.card.width - full) < 1) && right > ON_LINE) issues.push(`the right edge of the card is ${round(right)}px from a line of the squares: the card is ${round(r.card.width)}px wide, a square ${squares.size}px`);
-    if (!large && width >= SIDEBAR_WIDTH && bottom > ON_LINE) issues.push(`the lower edge of the card is ${round(bottom)}px from a line of the squares: the card is ${round(r.card.height)}px high, a square ${squares.size}px`);
-  }
+  issues.push(...dotIssues(r.dots, card, { ink: r.dot, lower: width >= SIDEBAR_WIDTH, large }));
+  issues.push(...r.dotted.map((what) => `its dots lie over ${what}`));
+  if (r.dots && r.other && !r.shadows.length) issues.push(`its paper has more on it than dots: something ${r.other.wide} by ${r.other.high}px at ${r.other.x}, ${r.other.y}px`);
   return issues;
 }
 
@@ -3610,7 +3655,6 @@ function drawnIssues(r) {
   const most = Math.max(chromaOf(r.ink), chromaOf(r.laid)) + GRAY_SLACK;
   const { rgb, square } = r.outline;
   const contrast = contrastOf(rgb, r.laid);
-  if (r.squares?.sharp && apartBy(r.squares.rgb, r.faint) > ALIKE) issues.push(`the lines of its squares are ${r.squares.rgb.join(' ')} on the paper, not ${r.faint.join(' ')}`);
   if (chromaOf(rgb) > most) issues.push(`the outline of the card is ${rgb.join(' ')}, no gray`);
   else if (contrast < MIN_LINE - 0.1) issues.push(`the outline of the card has a contrast of ${round(contrast)}:1 on the paper, under ${MIN_LINE}:1`);
   else if (r.grays.length && !r.grays.some((gray) => apartBy(gray, rgb) <= 2 * ALIKE)) issues.push(`the outline of the card is ${rgb.join(' ')}, not a gray of the other drawings`);
@@ -3695,7 +3739,7 @@ function labelIssues(r, label, part) {
   }
   if (label.opacity < 0.99) issues.push(`is not drawn: its opacity is ${round(label.opacity)}`);
   if (label.boxed) issues.push('has a box around its words, or a color behind them');
-  else if (label.bare < 0.98) issues.push('has no patch of paper behind it: lines run through it');
+  else if (label.bare < 0.98) issues.push('has no patch of paper behind it: lines or dots run through it');
   if (label.cut || label.box.bottom - label.box.top > 2.2 * Math.max(...label.words.map(({ size }) => size))) issues.push('is cut off or breaks into two lines');
   if (label.words.some(({ size }) => size < MIN_LABEL_FONT)) issues.push(`has letters under ${MIN_LABEL_FONT}px`);
   const what = part ? 'props' : 'number';
@@ -3806,7 +3850,7 @@ export async function auditFigureModes(page, usual, { width = 1280, timeout } = 
     issues.push(...inFigure((await settledFigure(page, (r) => {
       const contrast = contrastOf(r.outline.rgb, r.laid);
       return [
-        ...markedStill(r), ...(r.squares ? ['its paper still has squares'] : []), ...movedIssues(usual, r),
+        ...markedStill(r), ...(r.dots || r.other ? ['its paper still has dots or lines'] : []), ...movedIssues(usual, r),
         ...(contrast >= MIN_LINE - 0.1 ? ['the card still has the outline of the drawing'] : contrast < 1.05 ? ['the card has no border of its own'] : []),
       ];
     }, timeout)).issues, 'with the switch off '));
@@ -4000,6 +4044,8 @@ export async function auditFigureAlone(browser, url, usualByWidth, { timeout } =
 /** The part of the share image the figure is in, and its corner a site lays its address over. */
 const SHARED = { left: 49, top: 301, right: 1152, bottom: 630 };
 const ADDRESS = { left: 0, top: 540, right: 260, bottom: 630 };
+/** Its ink, a gray, in each channel */
+const SHARED_INK = 10;
 
 /**
  * It draws the same figure as the page. Its words are checked in lib/seo/__tests__/shareImage.test.ts.
@@ -4012,8 +4058,8 @@ export function shareImageIssues(png) {
   const picture = pictureFrom(png, SHARED);
   const { width, height, gray } = picture;
   const paper = paperOf(picture, freeOf(picture, []));
-  /** Whether a px is no paper, and darker than a line of the squares or the frame */
-  const drawn = (shade) => Math.abs(shade - (paper[0] + paper[1] + paper[2]) / 3) > 50;
+  /** Whether a px is no paper, and darker than a dot or the frame */
+  const drawn = (shade) => Math.abs(shade - (paper[0] + paper[1] + paper[2]) / 3) > 80;
   /** The longest run of drawn px along a line of the picture, over gaps of up to `gap` px */
   const longest = (count, px, gap = 0) => {
     let [best, start, last] = [0, 0, -Infinity];
@@ -4038,14 +4084,9 @@ export function shareImageIssues(png) {
   if (square) issues.push('the outline of its card has square corners, the card round ones');
   const free = freeOf(picture, [card]);
   if (shadowUnder(picture, card, free, paper)) issues.push('its card has a shadow');
-  const squares = gridOf(picture, free);
-  if (!squares) issues.push('its paper has no squares');
-  else {
-    if (!squares.even || Math.abs(squares.size - FIGURE_SQUARE.wide) > 0.5) issues.push(`its squares are ${squares.size}px, not ${FIGURE_SQUARE.wide}px`);
-    if (squares.faded.length) issues.push(`its squares fade out or end before the ${squares.faded.join(', the ')} of the figure`);
-    const off = [squares.offAcross(card.left), squares.offDown(card.top)];
-    if (Math.max(...off) > ON_LINE) issues.push(`the upper left corner of its card is ${round(off[0])}px across and ${round(off[1])}px down from a crossing of the squares`);
-  }
+  const ink = paper.map((c) => Math.round(c - ((c - SHARED_INK) * DOTS_INK) / 100));
+  // A circle drawn with soft edges leaves out a fifth of its four px
+  issues.push(...dotIssues(dotsOf(picture, free, paper).dots, card, { ink, alike: 16 }));
   // One small blue square, before "Fig. 01"
   const blues = bluesOf(picture, [card]);
   const [xs, ys] = [0, 1].map((i) => blues.map((place) => place[i]));

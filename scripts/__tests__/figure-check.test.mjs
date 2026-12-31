@@ -8,6 +8,11 @@ import { launchChromium, skipWithoutChromium } from './chromium.mjs';
 /** A photo without a white or gray place in it, light and dark */
 const PHOTO = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 190">${Array.from({ length: 361 }, (_, i) => `<path fill="hsl(${30 + (i % 5) * 4} 45% ${30 + ((i * 7) % 5) * 9}%)" d="M${(i % 19) * 10} ${Math.floor(i / 19) * 10}h10v10h-10z"/>`).join('')}</svg>`)}`;
 
+/** The fade of the dots, as the component tiles have it */
+const FADE = 'mask-image: radial-gradient(ellipse 65% 70% at 50% 45%, #000 35%, transparent 100%);';
+/** The paper of the other drawings */
+const SQUARES = 'linear-gradient(#0a0a0a12 1px, transparent 1px) 50% 0 / 24px 24px, linear-gradient(90deg, #0a0a0a12 1px, transparent 1px) 50% 0 / 24px 24px';
+
 /** Runs in the page: one after the other, when the switch is on and the screen has room. */
 function draw() {
   const [figure, card, code, control, marks] = ['.figure', '[data-anno=card]', '.panel', '[role=switch]', '.marks'].map((s) => document.querySelector(s));
@@ -54,11 +59,12 @@ const PAGE = `<!doctype html><html lang="en"><head><title>Fig. 01</title><meta n
   @media screen and (prefers-color-scheme: dark) { :root { --paper: #030712; --ink: #f9fafb; --mark: #2b7fff; --edge: #30343c; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DejaVu Sans", sans-serif; overflow-x: clip; }
-  .drawings { --grid: color-mix(in oklab, var(--ink) 7%, transparent); --line: color-mix(in oklab, var(--ink) 48%, var(--paper)); --word: color-mix(in oklab, var(--ink) 62%, var(--paper)); }
+  .drawings { --line: color-mix(in oklab, var(--ink) 48%, var(--paper)); --word: color-mix(in oklab, var(--ink) 62%, var(--paper)); }
   h1 { text-align: center; }
-  .figure { --side: 1.5rem; --top: 5rem; position: relative; isolation: isolate; max-width: 80rem; margin: 0 17px; padding: var(--top) 0 4rem; display: flex; flex-direction: column; align-items: center; gap: 3rem;
-    background: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: var(--side) var(--side); background-position: round(50% + var(--side) / 2, 1px) var(--top); }
-  .figure[data-plain] { background: none; }
+  .figure { position: relative; isolation: isolate; max-width: 80rem; margin: 0 17px; padding: 5rem 0 4rem; display: flex; flex-direction: column; align-items: center; gap: 3rem; }
+  .figure::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; padding: inherit; ${FADE}
+    background: radial-gradient(circle, color-mix(in oklab, var(--ink) 22%, transparent) 1px, transparent 1.2px) round(50% + 8px, 1px) 0 / 16px 16px content-box border-box; }
+  .figure[data-plain]::before { display: none; }
   .caption { position: absolute; inset: 1.5rem 2rem auto; display: flex; justify-content: space-between; font-size: 0.75rem; }
   .caption p { margin: 0; display: flex; align-items: center; gap: 0.5rem; }
   .caption i { width: 6px; height: 6px; background: var(--mark); }
@@ -86,7 +92,7 @@ const PAGE = `<!doctype html><html lang="en"><head><title>Fig. 01</title><meta n
   @keyframes show { from { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .marks g { animation: none; } }
   @media (max-width: 63.99rem) { .marks { display: none; } .caption label { display: none; } }
-  @media (max-width: 47.99rem) { .figure { --side: 1rem; --top: 3.5rem; } .card { width: min(20rem, round(down, 100% - 1rem, 2rem)); flex-direction: column; } .card img { width: 100%; height: auto; } .body { gap: 12px; } .caption { inset-inline: 1rem; } }
+  @media (max-width: 47.99rem) { .figure { padding-top: 3.5rem; } .card { width: min(20rem, round(down, 100% - 1rem, 2rem)); flex-direction: column; } .card img { width: 100%; height: auto; } .body { gap: 12px; } .caption { inset-inline: 1rem; } }
   @media print { .marks { display: none; } }
   @media (forced-colors: active) { .marks .halo { stroke: Canvas; } }
 </style></head><body><main class="drawings">
@@ -106,21 +112,23 @@ const PAGE = `<!doctype html><html lang="en"><head><title>Fig. 01</title><meta n
  * @type {Record<string, { change: [string | RegExp, string][], says: RegExp, width?: number, dark?: boolean }>}
  */
 const WRONG = {
-  'dots instead of squares': { change: [[/background: linear-gradient\(var\(--grid\).*?;/, 'background: radial-gradient(circle, var(--line) 1px, transparent 1.5px);']], says: /its paper has no squares/ },
-  'squares that fade out': { change: [['<div class="marks"', '<div style="position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 60%, transparent 40%, var(--paper))"></div><div class="marks"']], says: /its squares fade out or end before the .*(left|right|top|bottom)/ },
-  'squares only around the card': { change: [['background-position: round', 'background-clip: content-box; background-position: round']], says: /its squares fade out or end before the top, the bottom of the figure/ },
-  'squares of another size': { change: [['--side: 1.5rem', '--side: 1.25rem']], says: /its squares are 20px, not 24px/ },
-  'a phone with the squares of a wide screen': { change: [['--side: 1rem', '--side: 1.5rem']], says: /its squares are 24px, not 16px/, width: 375 },
-  'squares in a darker gray': { change: [['var(--ink) 7%', 'var(--ink) 20%']], says: /the lines of its squares are \d+ \d+ \d+ on the paper, not \d+ \d+ \d+/ },
-  'squares beside the card': { change: [['round(50% + var(--side) / 2, 1px) var(--top)', 'round(50% + 4px, 1px) calc(var(--top) + 5px)']], says: /the upper left corner of the card is 7\.5px across and 5\.\d+px down from a crossing of the squares/ },
-  'squares between two pixels': { change: [['round(50% + var(--side) / 2, 1px)', 'calc(50% + var(--side) / 2)']], says: /its squares are not on whole px: each line is blurred over two/, width: 375 },
-  'a card that no squares fit': { change: [['max-width: 100%; display: flex; overflow', 'max-width: 568px; display: flex; overflow']], says: /the card is 568 by 192px, not 576 by 192px/ },
+  'squares instead of dots': { change: [[/background: radial-gradient[^;]*;/, `background: ${SQUARES};`], [FADE, '']], says: /its paper has no dots/ },
+  'squares under the dots': { change: [['.figure { position', `.figure { background: ${SQUARES}; position`]], says: /its paper has more on it than dots: something 1246 by \d+px at 0, \dpx/ },
+  'dots that do not fade': { change: [[FADE, '']], says: /its dots have 100% of their ink near the edges, those of the component tiles 3\d%/ },
+  'dots only around the card': { change: [['ellipse 65% 70% at 50% 45%', 'ellipse 40% 45% at 50% 30%']], says: /its dots have 0% of their ink near the edges, those of the component tiles 3\d%/ },
+  'dots further apart': { change: [['16px 16px', '24px 24px']], says: /its dots are 24px apart across and 24px down, not 16px/ },
+  'dots in a darker gray': { change: [['var(--ink) 22%', 'var(--ink) 40%']], says: /its dots are \d+ \d+ \d+ around the card, not 20\d 20\d 20\d/ },
+  'larger dots': { change: [['1px, transparent 1.2px', '2px, transparent 2.2px']], says: /its dots are 4 by 4px, not 2 by 2px/ },
+  'dots beside the card': { change: [['round(50% + 8px, 1px) 0', 'round(50% + 4px, 1px) 5px']], says: /the dots next to the card are 12px from its left edge, 4px from its right edge, [\d.]+px from its top edge, 1\d[\d.]*px from its bottom edge, not 8px/ },
+  'dots between two pixels': { change: [['round(50% + 8px, 1px)', 'calc(50% + 8px)']], says: /its dots are 3 by 2px, not 2 by 2px: too large, or blurred between two px/, width: 375 },
+  'dots over the card': { change: [['inset: 0; z-index: -1', 'inset: 0; z-index: 1']], says: /its dots lie over the card/ },
+  'a card that no dots fit': { change: [['max-width: 100%; display: flex; overflow', 'max-width: 568px; display: flex; overflow']], says: /the card is 568 by 192px, not 576 by 192px/ },
   'a phone card as wide as before': { change: [['width: min(20rem, round(down, 100% - 1rem, 2rem))', 'width: 20rem; max-width: none']], says: /^Fig\. 01: the card reaches 17px past the frame$/, width: 320 },
   'a phone card from edge to edge': { change: [['width: min(20rem, round(down, 100% - 1rem, 2rem))', 'width: min(20rem, 100%)']], says: /^Fig\. 01: the card has 0px of paper between it and the frame, under 8px$/, width: 320 },
   'code from edge to edge': { change: [['max-width: calc(100% - 2rem)', 'max-width: 100%']], says: /^Fig\. 01: the code panel has 0px of paper between it and the frame, under 8px$/, width: 375 },
   'a phone card narrower than its room': { change: [['round(down, 100% - 1rem, 2rem)', 'round(down, 100% - 2rem, 2rem)']], says: /^Fig\. 01: the card is 288px wide, not 320px$/, width: 375 },
   "a tablet with a phone's card": { change: [['width: 36rem; max-width: 100%', 'width: 20rem; max-width: 100%']], says: /^Fig\. 01: the card is 320px wide, not 576px$/, width: 768 },
-  'a photo of the old height': { change: [['.card img { display: block; width: 190px; height: 190px', '.card img { display: block; width: 190px; height: 188px']], says: /the lower edge of the card is \d(\.\d+)?px from a line of the squares: the card is 190px high, a square 24px/ },
+  'a photo of the old height': { change: [['.card img { display: block; width: 190px; height: 190px', '.card img { display: block; width: 190px; height: 188px']], says: /the dots next to the card are .* 10[\d.]*px from its bottom edge, not 8px/ },
   'a code sample with the old photo': { change: [['width={190}', 'width={188}']], says: /the code sample says the photo is 188px wide: it is 190px/ },
   "a card with its own border instead of the drawing's": { change: [['border: 1px solid var(--line)', 'border: 1px solid var(--edge)']], says: /the outline of the card has a contrast of 1\.\d+:1 on the paper, under 3:1/ },
   'a phone without the outline': { change: [['border: 1px solid var(--line)', 'border: 1px solid var(--edge)']], says: /the outline of the card has a contrast of 1\.\d+:1 on the paper, under 3:1/, width: 375 },
@@ -154,7 +162,7 @@ const WRONG = {
   'a label in one style': { change: [['Card <b>sm row</b>', 'Card sm row']], says: /the label "Card sm row" does not set its props apart from its first word/ },
   'labels in boxes': { change: [['.marks span { ', '.marks span { border: 1px solid var(--edge); ']], says: /the label "Chip sm fontBold" has a box around its words/ },
   'labels on a tint': { change: [['.marks span { position: absolute; padding: 2px 5px; background: var(--paper)', '.marks span { position: absolute; padding: 2px 5px; background: #eef']], says: /the label "Chip sm fontBold" has a box around its words, or a color behind them/ },
-  'squares through the words': { change: [['padding: 2px 5px; background: var(--paper)', 'padding: 2px 5px']], says: /the label "Chip sm fontBold" has no patch of paper behind it: lines run through it/ },
+  'dots through the words': { change: [['padding: 2px 5px; background: var(--paper)', 'padding: 2px 5px']], says: /the label "Chip sm fontBold" has no patch of paper behind it: lines or dots run through it/ },
   'the component in ink': { change: [['background: var(--paper); color: var(--word); font-size: 0.875rem', 'background: var(--paper); color: var(--ink); font-size: 0.875rem']], says: /the label "Img sm sharp" has "Img" in 3 7 18, not in the word gray of the other drawings/ },
   'the component in mono': { change: [['font-size: 0.875rem; line-height: 1.25', 'font-size: 0.875rem; line-height: 1.25; font-family: "DejaVu Sans Mono"']], says: /the label "Img sm sharp" has "Img" in DejaVu Sans Mono 400, not in the page's DejaVu Sans/ },
   'props in gray': { change: [['.marks b { color: var(--ink)', '.marks b { color: var(--word)']], says: /the label "Img sm sharp" has its props in \d+ \d+ \d+, not in the ink of the page, 3 7 18/ },
@@ -173,14 +181,14 @@ const WRONG = {
 };
 /** The same for the checks of a page that is switched, printed, resized or opened in another way */
 const BROKEN = {
-  'keeps its squares': [['.figure[data-plain] { background: none; }', '']],
+  'keeps its dots': [['.figure[data-plain]::before { display: none; }', '']],
   'keeps its outline': [['[data-plain] .card { border-color: var(--edge); }', '']],
   'keeps its labels': [["marks.innerHTML = '';", '']],
   'loses its border': [['[data-plain] .card { border-color: var(--edge); }', '[data-plain] .card { border-color: transparent; }']],
   moves: [['[data-plain] .card { border-color: var(--edge); }', '[data-plain] .card { border-color: var(--edge); margin-top: 6px; }']],
   'comes back elsewhere': [["control.addEventListener('change', place);", "control.addEventListener('change', () => { if (control.checked) marks.style.top = '9px'; place(); });"]],
   'prints its marks': [['@media print { .marks { display: none; } }', '']],
-  'prints no squares': [['@media print {', '@media print { .figure { background: none; }']],
+  'prints no dots': [['@media print {', '@media print { .figure::before { display: none; }']],
   'prints from the dark theme with its letters': [['  * { box-sizing', '  @media print and (prefers-color-scheme: dark) { :root { --ink: #f9fafb; } }\n  * { box-sizing']],
   'prints with a dark part': [['<div class="marks"', '<p class="part">npm install <b>@vaneui/ui</b></p><div class="marks"'], ['  * { box-sizing', '  .part { margin: 0; padding: 4px; background: #030712; color: #f9fafb; } @media print { .part { background: none; } }\n  * { box-sizing']],
   'white labels': [['@media (forced-colors: active) {', '@media (forced-colors: active) { .marks { forced-color-adjust: none; } .marks b, .marks span { color: Canvas; }']],
@@ -188,8 +196,8 @@ const BROKEN = {
   'moves in forced colors': [['@media (forced-colors: active) {', '@media (forced-colors: active) { .marks span { margin-left: 7px; }']],
   'draws all at once': [['300ms var(--d) both', '300ms both']],
   'draws for a reader who asked for less motion': [['@media (prefers-reduced-motion: reduce) { .marks g { animation: none; } }', '']],
-  'squares by script': [['background-position: round(50% + var(--side) / 2, 1px) var(--top); }', '}'], ['const place = () => {', "const place = () => { figure.style.backgroundPosition = 'round(50% + var(--side) / 2, 1px) var(--top)';"]],
-  'squares in px': [['--side: 1.5rem', '--side: 24px'], ['1px) var(--top)', '1px) 80px']],
+  'dots by script': [['round(50% + 8px, 1px) 0', 'var(--at, 3px 3px)'], ['const place = () => {', "const place = () => { figure.style.setProperty('--at', 'round(50% + 8px, 1px) 0');"]],
+  'dots in px from the top': [['0 / 16px 16px content-box border-box', '80px / 16px 16px']],
   'labels that end beside their places': [['  @keyframes show', '  @media (prefers-reduced-motion: no-preference) { .marks span { animation: rise 300ms both; } } @keyframes rise { to { transform: none; } }\n  @keyframes show']],
   'too wide between two phones': [['  @media print { .marks', '  @media (width: 360px) { .card { width: 20rem !important; } }\n  @media print { .marks']],
   'labels in px from the edge': [['at: [left, c.top + 48]', 'at: [120, c.top + 48]']],
@@ -258,9 +266,9 @@ test('switched off the figure is the plain card where it was, and switched on ag
     assert.deepEqual(issues, [], `"${name}" is wrong before it is switched`);
     return auditFigureModes(page, reading, { timeout });
   });
-  const [right, squares, outline, labels, border, moves, back] = await Promise.all(['', 'keeps its squares', 'keeps its outline', 'keeps its labels', 'loses its border', 'moves', 'comes back elsewhere'].map(switched));
+  const [right, dots, outline, labels, border, moves, back] = await Promise.all(['', 'keeps its dots', 'keeps its outline', 'keeps its labels', 'loses its border', 'moves', 'comes back elsewhere'].map(switched));
   assert.deepEqual(right, []);
-  assert.deepEqual(squares, ['Fig. 01: with the switch off its paper still has squares']);
+  assert.deepEqual(dots, ['Fig. 01: with the switch off its paper still has dots or lines']);
   assert.deepEqual(outline, ['Fig. 01: with the switch off the card still has the outline of the drawing']);
   assert.deepEqual(labels.slice(0, 2), ['Fig. 01: with the switch off its lines still show', 'Fig. 01: with the switch off its labels still show']);
   assert.deepEqual(border, ['Fig. 01: with the switch off the card has no border of its own']);
@@ -268,7 +276,7 @@ test('switched off the figure is the plain card where it was, and switched on ag
   assert.ok(back.includes('Fig. 01: switched off and on again the label "chip" moves by 9px'), back.join('\n'));
 });
 
-test('printed from both themes it is the card on its squares, and all text of the page can be read', async (t) => {
+test('printed from both themes it is the card on its dots, and all text of the page can be read', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
   const printed = (name, dark = false) => opened(name, async (page) => {
     const found = await auditPrintedPage(page, { figure: true, timeout });
@@ -276,15 +284,15 @@ test('printed from both themes it is the card on its squares, and all text of th
     return found;
   }, { dark });
   assert.deepEqual(await Promise.all([printed(''), printed('', true)]), [[], []]);
-  const [marks, squares, part, light, dark] = await Promise.all([printed('prints its marks'), printed('prints no squares'), printed('prints with a dark part'), printed('prints from the dark theme with its letters'), printed('prints from the dark theme with its letters', true)]);
+  const [marks, dots, part, light, dark] = await Promise.all([printed('prints its marks'), printed('prints no dots'), printed('prints with a dark part'), printed('prints from the dark theme with its letters'), printed('prints from the dark theme with its letters', true)]);
   assert.deepEqual(marks, ['Fig. 01: in print its lines still show', 'Fig. 01: in print its labels still show']);
-  assert.deepEqual(squares, ['Fig. 01: in print its paper has no squares']);
+  assert.deepEqual(dots, ['Fig. 01: in print its paper has no dots']);
   assert.deepEqual(part, ['in print 2 texts have a contrast of 1.05:1, #f9fafb on #ffffff: "npm install", "@vaneui/ui"']);
   assert.deepEqual(light, []);
   // The headline, the caption, the words of the card, and white letters on a button as white
   assert.match(dark[0], /^in print \d+ texts have a contrast of 1\.05:1, #f9fafb on #ffffff: "Clean UI", "Fig\. 01: live render", "Blueprint" and more$/);
   assert.match(dark[1], /^in print 1 text has a contrast of 1\.05:1, #ffffff on #f9fafb: "Adopt"$/);
-  assert.ok(dark.includes('Fig. 01: in print its paper has no squares'), dark.join('\n'));
+  assert.ok(dark.includes('Fig. 01: in print its paper has no dots'), dark.join('\n'));
   assert.ok(dark.some((issue) => /^Fig\. 01: in print the outline of the card has a contrast of 1\.\d+:1 on the paper, under 3:1$/.test(issue)), dark.join('\n'));
 });
 
@@ -360,20 +368,20 @@ test('it holds on other screens, with larger text, and without JavaScript', asyn
     for (const width of [1280, 375]) usual.set(width, await opened(name, async (page) => (await auditFigure(page, { width, timeout })).reading, { width }));
     return auditFigureAlone(browser, url(name), usual, { timeout });
   };
-  const [right, script, px, edge, beside, phone] = await Promise.all(['', 'squares by script', 'squares in px', 'labels in px from the edge', 'labels that end beside their places', 'too wide between two phones'].map(alone));
+  const [right, script, px, edge, beside, phone] = await Promise.all(['', 'dots by script', 'dots in px from the top', 'labels in px from the edge', 'labels that end beside their places', 'too wide between two phones'].map(alone));
   assert.deepEqual(right, []);
   assert.deepEqual(phone, ['360px: Fig. 01: the card has 3px of paper between it and the frame, under 8px']);
-  assert.ok(script.some((issue) => /^1280px: Fig\. 01: without JavaScript the upper left corner of the card is [\d.]+px across and [\d.]+px down from a crossing of the squares$/.test(issue)), script.join('\n'));
-  assert.ok(px.some((issue) => /^\d+px: with 20px text Fig\. 01: the upper left corner of the card is/.test(issue)), px.join('\n'));
+  assert.ok(script.some((issue) => /^1280px: Fig\. 01: without JavaScript the dots next to the card are [\d.]+px from its left edge, /.test(issue)), script.join('\n'));
+  assert.ok(px.some((issue) => /^\d+px: with 20px text Fig\. 01: the dots next to the card are [\d.]+px from its top edge, not 8px$/.test(issue)), px.join('\n'));
   assert.ok(edge.some((issue) => /^1920px: Fig\. 01: the line of the part "img" does not reach its label "Img sm sharp"$/.test(issue)), edge.join('\n'));
   assert.ok(beside.includes('1440px: Fig. 01: the label "Card sm row" covers the card'), beside.join('\n'));
   assert.ok(beside.every((issue) => FIGURE_MOVES.test(issue)), beside.join('\n'));
 });
 
-/** The share image of the landing, 1200 by 630px: the card's corner at 312, 372, and squares from there */
+/** The share image of the landing, 1200 by 630px: the card's corner at 312, 372, and the dots 8px from its edges */
 const IMAGE = `<!doctype html><html><style>
   * { box-sizing: border-box; margin: 0; } body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #fff; font: 14px sans-serif; } div, b { position: absolute; }
-  .stage { left: 49px; top: 301px; width: 1103px; height: 329px; background: linear-gradient(#eeeff0 1px, transparent 1px) 23px 23px / 24px 24px, linear-gradient(90deg, #eeeff0 1px, transparent 1px) 23px 23px / 24px 24px; }
+  .stage { left: 49px; top: 301px; width: 1103px; height: 329px; background: radial-gradient(circle, rgb(10 10 10 / 22%) 1px, transparent 1.2px) 7px 7px / 16px 16px; ${FADE} }
   .card { left: 312px; top: 372px; width: 576px; height: 192px; border: 1px solid #83858a; border-radius: 16px; overflow: hidden; background: #fff url('${PHOTO}') 0 0 / 190px 190px no-repeat; }
   .line { height: 1px; background: #83858a; } .label { padding: 2px 5px; background: #fff; }
 </style><body>
@@ -391,10 +399,11 @@ const IMAGE = `<!doctype html><html><style>
 const WRONG_IMAGE = {
   'blue labels': { change: [['.label { ', '.label { color: #1447e6; ']], says: /^it has blue from \d+, \d+ to \d+, \d+px: only the square before "Fig\. 01" is blue$/ },
   'no blue square': { change: [['height: 7px; background: #155dfc', 'height: 7px; background: #030712']], says: 'the square before "Fig. 01" is no longer blue' },
-  'no squares': { change: [[/background: linear-gradient\(#eeeff0.*?;/, '']], says: 'its paper has no squares' },
-  'other squares': { change: [[/24px 24px/g, '16px 16px']], says: 'its squares are 16px, not 24px' },
-  'squares beside the card': { change: [[/23px 23px/g, '29px 30px']], says: 'the upper left corner of its card is 6.5px across and 7.5px down from a crossing of the squares' },
-  'squares that fade out': { change: [['<div class="card">', '<div class="stage" style="background: radial-gradient(60% 60%, transparent 40%, #fff)"></div><div class="card">']], says: /^its squares fade out or end before the / },
+  'squares instead of dots': { change: [[/background: radial-gradient\(circle[^;]*;/, `background: ${SQUARES};`], [FADE, '']], says: 'its paper has no dots' },
+  'dots further apart': { change: [['16px 16px', '24px 24px']], says: 'its dots are 24px apart across and 24px down, not 16px' },
+  'dots beside the card': { change: [['7px 7px', '13px 14px']], says: 'the dots next to the card are 2px from its left edge, 14px from its right edge, 1px from its top edge, 15px from its bottom edge, not 8px' },
+  'dots that do not fade': { change: [[FADE, '']], says: /^its dots have 100% of their ink near the edges, those of the component tiles 3\d%$/ },
+  'dots as faint as squares': { change: [['22%', '7%']], says: /^its dots are 23\d 23\d 23\d around the card, not 201 201 201$/ },
   'a small card': { change: [['width: 576px; height: 192px; border', 'width: 510px; height: 188px; border']], says: 'its card is 510 by 188px, not 576 by 192px' },
   'a card with a shadow': { change: [['.card { ', '.card { box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.2); ']], says: 'its card has a shadow' },
   'a square frame': { change: [['border-radius: 16px; overflow', 'overflow']], says: 'the outline of its card has square corners, the card round ones' },
