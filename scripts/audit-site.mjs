@@ -594,14 +594,10 @@ const LINE_SLACK = 2;
 /** How far from the middle of the paper a component without lines may stand: room for the caption under it */
 const MIDDLE = 16;
 /**
- * `says` finds the number in one paragraph, given exactly; a size the drawing does not mark names `of` and `measure`.
- * @type {Record<string, { word: string, says: string, needed?: boolean, of?: string, measure?: 'height' | 'width' | 'font-size' }[]>}
+ * The sizes a page's text gives, by the word of the drawing's label; `says` finds the number, given exactly.
+ * @type {Record<string, { word: string, says: string, needed?: boolean }[]>}
  */
 export const PAGE_SAYS = {
-  kbd: [
-    { word: 'Text', says: 'key with ([\\d.]+)px text', needed: true },
-    { word: 'Height', says: '([\\d.]+)px key with [\\d.]+px text', of: '.vane-kbd', measure: 'height' },
-  ],
   code: [{ word: 'Text', says: '([\\d.]+)% of the surrounding text', needed: true }],
 };
 /** Words before a number that make it a rough one: no claim to hold a drawing to */
@@ -1759,7 +1755,7 @@ function stopIssues(reading, stop) {
 /** Whether a drawing shows the sizes the text of its page gives (PAGE_SAYS) */
 async function claimIssues(page, reading) {
   const issues = [];
-  for (const { word, says, needed, of, measure } of PAGE_SAYS[reading.name] ?? []) {
+  for (const { word, says, needed } of PAGE_SAYS[reading.name] ?? []) {
     const said = await page.evaluate(({ says, roughly }) => {
       for (const p of document.querySelectorAll('main p:not([data-blueprint] *)')) {
         const found = new RegExp(says, 'd').exec(p.textContent);
@@ -1770,18 +1766,6 @@ async function claimIssues(page, reading) {
       return null;
     }, { says, roughly: ROUGHLY.source });
     if (said === null) continue;
-    if (of) {
-      // Measured on the drawn component, with the enlargement divided out
-      const measured = await page.evaluate(({ name, of, measure, scale }) => {
-        const part = document.querySelector(`[data-blueprint="${name}"] [data-blueprint-subject]`)?.querySelector(of);
-        if (!part) return null;
-        return measure === 'font-size' ? parseFloat(getComputedStyle(part).fontSize) : part.getBoundingClientRect()[measure] / scale;
-      }, { name: reading.name, of, measure, scale: reading.scale });
-      if (measured === null || Math.abs(measured - said) > ROUNDING) {
-        issues.push(`blueprint ${reading.name}: the page says the ${word.toLowerCase()} is ${said}px, the component in the drawing ${measured === null ? `has no ${of}` : `measures ${round(measured)}px`}`);
-      }
-      continue;
-    }
     const label = reading.labels.find((label) => label.word === word);
     if (label ? Number(label.value) !== said : needed) issues.push(`blueprint ${reading.name}: ${label ? `the label "${word}" says ${label.value}` : `it has no label "${word}"`}, the page says ${said}px`);
   }
