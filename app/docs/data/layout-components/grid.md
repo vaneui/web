@@ -85,6 +85,37 @@ Each grid reduces its column count on smaller screens so cells never get too nar
 | `Grid5`   | 5       | 3      | 2      |
 | `Grid6`   | 6       | 4      | 2      |
 
+## Columns for a tablet or a phone
+
+`tabletCols1` to `tabletCols4` set the count below 1024px, and `mobileCols1` to `mobileCols3` set it below 768px. Use them when the usual count does not suit the content. A `Grid4` shows two columns on a phone, and with `mobileCols1` each of these cards gets the full width.
+
+```tsx demo
+<Grid4 mobileCols1>
+  <Card sm>
+    <Text label>Revenue</Text>
+    <Text metric>$48,210</Text>
+    <Text caption>Up 12% on last month</Text>
+  </Card>
+  <Card sm>
+    <Text label>New customers</Text>
+    <Text metric>312</Text>
+    <Text caption>28 more than last month</Text>
+  </Card>
+  <Card sm>
+    <Text label>Open invoices</Text>
+    <Text metric>17</Text>
+    <Text caption>3 are overdue</Text>
+  </Card>
+  <Card sm>
+    <Text label>Refunds</Text>
+    <Text metric>4</Text>
+    <Text caption>Same as last month</Text>
+  </Card>
+</Grid4>
+```
+
+A phone shows no more columns than a tablet, unless a `mobileCols*` prop says so. So `<Grid3 tabletCols1>` has one column on both, and needs no `mobileCols1`.
+
 ## Keep the columns on a phone with noCollapse
 
 `noCollapse` keeps the grid's column count at every width. Use it for cells that stay readable when narrow: a strip of short figures, color swatches, a row of thumbnails or of small checkboxes.
@@ -119,7 +150,7 @@ Each grid reduces its column count on smaller screens so cells never get too nar
 </Grid4>
 ```
 
-With either prop the grid ignores the tablet and mobile column counts in the table above. A `grid-cols-*` class for the same screen width still wins over both.
+With either prop the grid ignores the tablet and mobile column counts in the table above. A `tabletCols*` or `mobileCols*` prop still wins on its screens: `<Grid4 noCollapse mobileCols2>` keeps four columns on a tablet and shows two on a phone.
 
 ## Sizes
 
@@ -275,7 +306,7 @@ With `divided`, the gap props and the size change nothing between the cells. The
 
 ## Grid do and don't
 
-**Do:** pick the count for desktop and let the Grid drop columns on smaller screens, or use `autoFit` in a sidebar or a dialog.
+**Do:** pick the count for desktop and let the Grid drop columns on smaller screens. Add `mobileCols1` when two columns are too narrow for the text on a phone, and use `autoFit` in a sidebar or a dialog.
 
 **Don't:** put `noCollapse` on a grid of cards with text, because on a small phone three columns are too narrow to read.
 
@@ -318,7 +349,7 @@ Set app-wide Grid defaults with `ThemeProvider`'s `themeDefaults`. Each column c
 
 ### How do I keep two columns on a phone?
 
-Add `noCollapse`: `<Grid2 noCollapse>` keeps two columns at every width. For another count at one width, pass it as a class with that breakpoint: `<Grid3 className="max-tablet:grid-cols-1">` drops to one column below 1024px. A class with the same breakpoint replaces the grid's own, while a class without one, such as `grid-cols-2`, does not reach the smaller widths. A class that VaneUI does not use itself needs your own Tailwind build with the `@vaneui/ui/tokens` import, which defines `max-mobile` and `max-tablet`.
+Add `noCollapse`: `<Grid2 noCollapse>` keeps two columns at every width. To change only the phone, use a `mobileCols*` prop: `<Grid3 mobileCols2>` shows two columns below 768px and keeps its own counts on wider screens. The `tabletCols*` props do the same below 1024px. See [Columns for a tablet or a phone](#columns-for-a-tablet-or-a-phone).
 
 ### How do I make one cell span two columns?
 

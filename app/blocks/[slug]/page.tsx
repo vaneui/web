@@ -89,7 +89,7 @@ export default async function BlockPage({ params }: BlockPageProps) {
           <BlocksBackLink kind={block.kind}/>
           <Eyebrow index={String(index + 1).padStart(2, '0')}>{kind.label} · {block.category}</Eyebrow>
           <PageTitle>{block.name}</PageTitle>
-          <Text secondary className="max-w-[70ch]">{block.description}</Text>
+          <Text secondary maxWProse>{block.description}</Text>
         </Col>
 
         <BlockPreview slug={block.slug} name={block.name} kind={block.kind} cardWidth={block.cardWidth}/>

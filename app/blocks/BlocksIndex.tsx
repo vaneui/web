@@ -64,7 +64,7 @@ export function BlocksIndex({ kind }: { kind?: BlockKind }) {
       <Col xl wFull>
         <Col>
           <PageTitle>{copy.heading}</PageTitle>
-          <Text lg secondary className="max-w-[60ch]">{copy.intro}</Text>
+          <Text lg secondary maxWProse>{copy.intro}</Text>
         </Col>
         <BlocksGallery kind={kind}/>
       </Col>

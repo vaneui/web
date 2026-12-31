@@ -48,6 +48,11 @@ function propDescription(text: string): string {
   return text.replace(DEFAULT_NOTE, '');
 }
 
+/** A prop the library keeps for old code only, such as one that does nothing */
+function isDeprecated(prop: string, description: string): boolean {
+  return Object.hasOwn(DeprecatedKeys, prop) || description.startsWith('Deprecated');
+}
+
 export interface PropRow {
   prop: string;
   categoryKey: string;
@@ -57,20 +62,21 @@ export interface PropRow {
   isCommon: boolean;
 }
 
-/** Defaults and categories come from the theme node of the element that takes the props. A renamed prop has one row. */
+/** Defaults and categories come from the theme node of the element that takes the props. Deprecated props have no row. */
 export function getPropTableRows(node: string): PropRow[] {
   const { defaults, categories } = resolveThemeNode(node);
   return categories.flatMap((catKey) => {
-    const propKeys = ((ComponentKeys as Record<string, readonly string[]>)[catKey] ?? [])
-      .filter((prop) => !Object.hasOwn(DeprecatedKeys, prop));
     const categoryName = getCategoryName(catKey as ComponentCategoryKey) ?? catKey;
     const categoryDescriptions = PropDescriptions[catKey as ComponentCategoryKey]?.props ?? {};
+    const describe = (prop: string) => categoryDescriptions[prop]?.description ?? '';
+    const propKeys = ((ComponentKeys as Record<string, readonly string[]>)[catKey] ?? [])
+      .filter((prop) => !isDeprecated(prop, describe(prop)));
     return propKeys.map((prop) => ({
       prop,
       categoryKey: catKey,
       category: categoryName,
       isDefault: defaults[prop] === true,
-      description: propDescription(categoryDescriptions[prop]?.description ?? ''),
+      description: propDescription(describe(prop)),
       isCommon: COMMON_DOC_CATEGORIES.has(catKey as ComponentCategoryKey),
     }));
   });

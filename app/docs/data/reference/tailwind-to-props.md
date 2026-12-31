@@ -81,7 +81,6 @@ Row is a flex row by default, and Col, Stack, Card and Section are flex columns,
 | `justify-around` | `justifyAround` |
 | `justify-evenly` | `justifyEvenly` |
 | `justify-stretch` | `justifyStretch` |
-| `justify-baseline` | `justifyBaseline` |
 | `self-auto` | `alignSelfAuto` |
 | `self-start` | `alignSelfStart` |
 | `self-end` | `alignSelfEnd` |
@@ -149,6 +148,12 @@ Section, Card and Stack set their own padding and gap for each size. The padding
 | `w-fit` | `wFit` |
 | `w-auto` | `wAuto` |
 | `w-screen max-w-none` | `wScreen` |
+| `max-w-xs` | `maxWXs` |
+| `max-w-sm` | `maxWSm` |
+| `max-w-md` | `maxWMd` |
+| `max-w-lg` | `maxWLg` |
+| `max-w-xl` | `maxWXl` |
+| `max-w-prose` | `maxWProse` |
 | `h-full` | `hFull` |
 | `h-fit` | `hFit` |
 | `h-auto` | `hAuto` |
@@ -157,7 +162,7 @@ Section, Card and Stack set their own padding and gap for each size. The padding
 | `min-w-0` | `minW0` |
 | `min-h-dvh` | `minHDvh` |
 
-Button, Badge and Text are `wFit` by default. Input, NavLink, Section and Container are `wFull`.
+Button, Badge and Text are `wFit` by default. Input, NavLink, Section and Container are `wFull`. [Maximum width](/docs/reference/common-props#maximum-width) lists the components that take the `maxW*` props.
 
 On a phone, the browser's bars cover part of a `hScreen` box; `hDvh` and `minHDvh` fit the part you can see. `minHDvh` and `minW0` are on Row, Col, Stack, Card, Section, Container and the Grids, and `minW0` is on Code too.
 
@@ -343,6 +348,8 @@ VaneUI's `mobile`, `tablet` and `desktop` breakpoints sit at 48rem, 64rem and 80
 | `max-xl:w-full` | `laptopWFull` |
 | `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3` | `Grid3`, with no prop |
 | `grid grid-cols-3` at every width | `Grid3 noCollapse` |
+| `max-lg:grid-cols-1` to `max-lg:grid-cols-4` | `tabletCols1` to `tabletCols4` on Grid2 to Grid6 |
+| `max-md:grid-cols-1` to `max-md:grid-cols-3` | `mobileCols1` to `mobileCols3` on Grid2 to Grid6 |
 | `grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]` | `Grid4 autoFit`, at most 4 columns; `--grid-min` sets the 12rem |
 | `p-4 md:p-6 lg:p-12 gap-4 md:gap-6 lg:gap-8` | `Section`, with no prop |
 
@@ -400,7 +407,7 @@ On a Checkbox, Radio or Switch, `srOnly` hides the whole control, which can stil
 
 These stay in `className`:
 
-- Widths and heights other than full, fit, auto, screen and the dynamic viewport: `w-64`, `max-w-3xl`, `min-h-96`, `size-8`.
+- Widths and heights that are not in the [table above](#width-and-height): `w-64`, `max-w-3xl`, `min-h-96`, `size-8`.
 - Offsets and stacking order: `top-4`, `inset-0`, `z-10`.
 - Grid placement: `col-span-2`, `grid-cols-[200px_1fr]`.
 - Margins on the inline sides, or an exact amount: `ml-4`, `me-2`, `mt-[13px]`.

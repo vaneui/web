@@ -119,10 +119,10 @@ When the current page is not the last item, for example in a trail that ends wit
 
 ## Long trails on narrow screens
 
-A long trail wraps onto more lines, and so does a long page name, so the trail fits a phone screen. Each separator stays with the item after it. To keep one item on a single line, add `whitespaceNowrap` to it. Classes such as `max-w-xs` in the example need your own Tailwind build (see [Installation](/docs/getting-started/installation)).
+A long trail wraps onto more lines, and so does a long page name, so the trail fits a phone screen. Each separator stays with the item after it. To keep one item on a single line, add `whitespaceNowrap` to it.
 
 ```tsx demo
-<Card className="max-w-xs">
+<Card maxWXs>
   <Breadcrumb>
     <BreadcrumbItem href="#long-trails-on-narrow-screens">Home</BreadcrumbItem>
     <BreadcrumbItem href="#long-trails-on-narrow-screens">Documentation</BreadcrumbItem>

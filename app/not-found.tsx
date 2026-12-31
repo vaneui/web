@@ -41,7 +41,7 @@ export default function NotFound() {
             <Col xl itemsCenter>
               <PageTitle xl fontMono secondary fontBold>404</PageTitle>
               <SectionTitle>Page Not Found</SectionTitle>
-              <Text textCenter secondary className="max-w-sm">
+              <Text textCenter secondary maxWSm>
                 {description}
               </Text>
               <NotFoundActions />

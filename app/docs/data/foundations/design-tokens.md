@@ -168,7 +168,7 @@ In a `Card`, `Modal`, `Popup` (not a `Tooltip`) or `Accordion` content, text is 
 - `truncate` ends a line in an ellipsis. In a flex row, the parent also needs `minW0`.
 - `breakAll` breaks a long word, such as a URL or a key, anywhere.
 - `tabularNums` gives every digit the same width, and the elements inside inherit it.
-- Reading width has no prop: give the prose a `maxWidth` of about `34rem`.
+- `maxWProse` keeps long text to about 80 characters a line.
 - [Text roles](/docs/typography-components/text#text-roles) (`lead`, `label`, `caption`, `metric`) stand for common prop sets.
 
 ### Changing the type scale
@@ -244,7 +244,7 @@ breakpoints
 | `Grid5` | 5 | 3 | 2 |
 | `Grid6` | 6 | 4 | 2 |
 
-`noCollapse` keeps the count at every width. `autoFit` fits as many columns as the grid's own width allows, each at least `--grid-min` (12rem).
+`tabletCols1` to `tabletCols4` and `mobileCols1` to `mobileCols3` set another count below 1024px and 768px. `noCollapse` keeps the count at every width. `autoFit` fits as many columns as the grid's own width allows, each at least `--grid-min` (12rem).
 
 ```tsx
 <Grid4 autoFit style={{ '--grid-min': '16rem' } as React.CSSProperties}>

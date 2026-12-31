@@ -39,7 +39,7 @@ export function ToolShell({ slug, actions, children }: {
   const tool = getTool(slug);
   return (
     <ToolsFrame>
-      <Col sm className="max-w-[64ch]">
+      <Col sm maxWProse>
         <Row xs as="nav" aria-label="Breadcrumb">
           <Link sm secondary noUnderline as={NextLink} href="/tools">Free tools</Link>
           <Text sm tertiary aria-hidden="true">/</Text>

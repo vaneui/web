@@ -184,18 +184,18 @@ Wrap the words in a panel in `Text`, so they get the right line height and take 
 
 ## Line length for reading text
 
-Keep paragraphs to about 45 to 75 characters a line. On a longer line, the eye struggles to find the start of the next one.
+Keep paragraphs to about 45 to 80 characters a line. On a longer line, the eye struggles to find the start of the next one.
 
-VaneUI has no prop for a reading width, and a `Container` is much wider than a comfortable line. Set the width on the element that holds the prose. Tables, dashboards and toolbars can use the full width.
+`maxWProse` stops a line at about 80 characters. Set it on the `Text`, or on the `Col` that holds the whole article, because a `Container` is much wider. Tables, dashboards and toolbars can use the full width.
 
 On a phone the column is already short, so the picture shows only the narrow paragraph there.
 
 ```tsx preview
 <Col>
-  <Text sm style={{ maxWidth: '26rem' }}>Your new invoice is ready to review. Check the seats and storage on it before the payment date, and give yourself time to compare each charge with the matching one from May.</Text>
+  <Text sm maxWMd>Your new invoice is ready to review. Check the seats and storage on it before the payment date, and give yourself time to compare each charge with the matching one from May.</Text>
   <Row itemsStart>
     <Badge success>Do</Badge>
-    <Text sm>Hold a paragraph to about 60 characters a line.</Text>
+    <Text sm>Hold a paragraph to about 65 characters a line.</Text>
   </Row>
   <Col mobileHide>
     <Divider />

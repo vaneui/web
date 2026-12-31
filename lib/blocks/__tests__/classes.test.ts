@@ -6,6 +6,7 @@ import { readdirSync, readFileSync } from 'fs';
 import { join, resolve } from 'path';
 import ts from 'typescript';
 import { parse } from '../../__tests__/lucideIcons';
+import { columnsProp, maxWidthProp } from '../../__tests__/propClasses';
 
 const LIBRARY = resolve(__dirname, '../../../app/blocks/library');
 
@@ -80,7 +81,11 @@ function classesOf(source: ts.SourceFile): string[] {
 /** `max-tablet:ps-8!` is `ps-8`; a colon inside brackets belongs to the class itself. */
 const bare = (name: string) => name.startsWith('{') ? name : name.replace(/^(?:(?:[^:[\]()]|\[[^\]]*\])+:)+/, '').replace(/^!|!$/g, '');
 
-const covered = (written: string) => !WITH_VARIANT.test(written) && !NO_PROP.some(kind => kind.test(bare(written)));
+/** These have a prop, though a width or a column count of another kind has none */
+const hasProp = (name: string) => Boolean(maxWidthProp(name) ?? columnsProp(name));
+
+const covered = (written: string) => hasProp(written.replace(/^!|!$/g, ''))
+  || (!WITH_VARIANT.test(written) && !NO_PROP.some(kind => kind.test(bare(written))));
 
 test('a class in a block is for what no VaneUI prop covers', () => {
   const unexpected: string[] = [];
@@ -102,8 +107,9 @@ test('a class a prop covers is found however it is written', () => {
   const reported = [
     '"h-7"', '"max-mobile:h-6"', '"size-9"', '"min-w-0"', '"min-w-0!"', '"!w-full"', '"w-[100%]"', '"max-w-full"', '"hidden"',
     '{"w-10 " + tall}', '{`h-${n}`}', '{`tablet:w-${n} h-7`}', '{cn("w-10", tall)}', '{on ? "w-10" : tall}', '{on ? "h-7" : undefined}', '{tall}',
+    '"max-w-md"', '"max-w-xl!"', '"max-w-prose"', '"max-w-[70ch]"', '"max-tablet:grid-cols-1"', '"max-mobile:grid-cols-2"', '"max-md:grid-cols-1"',
   ];
   assert.deepEqual(reported.filter(className => report(className).length === 0), []);
-  const left = ['"w-10"', '"max-tablet:grid-cols-1"', '"min-w-[min(20rem,100%)]"', '"-bottom-4"', '"dark:hidden"', '{on ? "col-span-2" : undefined}'];
+  const left = ['"w-10"', '"max-w-2xl"', '"max-w-64"', '"max-tablet:max-w-sm"', '"grid-cols-[1fr_2fr]"', '"min-w-[min(20rem,100%)]"', '"-bottom-4"', '"dark:hidden"', '{on ? "col-span-2" : undefined}'];
   assert.deepEqual(left.filter(className => report(className).length > 0), []);
 });

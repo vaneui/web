@@ -24,14 +24,14 @@ export function StatCards() {
           </SegmentedControl>
         </Row>
 
-        <Grid4 className="max-mobile:grid-cols-1">
+        <Grid4 mobileCols1>
           <StatTrendCard />
           <StatGoalCard />
           <StatBarsCard />
           <StatComparisonCard />
         </Grid4>
 
-        <Grid3 className="max-tablet:grid-cols-1">
+        <Grid3 tabletCols1>
           <StatSplitCard />
           <StatGaugeCard />
           <StatMoversCard />

@@ -35,7 +35,7 @@ export function Theming() {
         use any values, and a nested provider gives one section its own look.
       </SectionHead>
 
-      <Grid2 divided borderT className="grid-cols-[minmax(0,5fr)_minmax(0,7fr)] max-tablet:grid-cols-1">
+      <Grid2 divided borderT tabletCols1 className="grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {/* Controls and code */}
         <Stack xl flexNowrap primary relative>
           <Reveal>
@@ -79,7 +79,7 @@ export function Theming() {
           <Reveal delay={120} className="relative">
             <ThemeProvider themeDefaults={theme.defaults}>
               <div style={theme.cssVars}>
-                <Card row mobileStack overflowHidden className="max-w-xl max-mobile:max-w-80">
+                <Card row mobileStack overflowHidden maxWXl className="max-mobile:max-w-80">
                   <Img as={Image} src={dog.image} alt="" width={200} height={200} noShrink mobileWFull/>
                   <Col sm>
                     <Row justifyBetween>

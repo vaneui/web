@@ -52,7 +52,7 @@ export function SignIn() {
           <Text lg fontSemibold>Fieldnote</Text>
         </Row>
 
-        <Col as="form" lg wFull className="max-w-sm mx-auto" onSubmit={(e) => e.preventDefault()}>
+        <Col as="form" lg wFull maxWSm className="mx-auto" onSubmit={(e) => e.preventDefault()}>
           <Col xs>
             <Title as="h1" xl>Welcome back</Title>
             <Text secondary>Sign in to see this week&apos;s revenue.</Text>
@@ -92,7 +92,7 @@ export function SignIn() {
 
       {/* The product side, from 1024px: a customer quote over the dashboard, cut off by the edges */}
       <Col secondary flex1 tabletHide overflowHidden justifyBetween xl className="pt-16 pl-16">
-        <Col lg className="max-w-lg pr-16">
+        <Col lg maxWLg className="pr-16">
           <Stars />
           <Text xl fontMedium primary>
             &ldquo;Fieldnote replaced three spreadsheets and our Monday numbers meeting. A churn question now takes a minute, not a week.&rdquo;

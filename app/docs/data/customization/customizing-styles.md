@@ -11,7 +11,7 @@ const finalClasses = twMerge(...themeGeneratedClasses, className);
 
 The losing class is removed from the list before the page renders. You need no `!important` or specificity tricks.
 
-Classes such as `max-w-md` need your own Tailwind build: see [Installation](/docs/getting-started/installation).
+Classes such as `w-64` need your own Tailwind build: see [Installation](/docs/getting-started/installation).
 
 A class you add wins at every screen width, so `<Section className="py-8">` keeps `py-8` on a phone. Use classes for all sides at once, such as `py-*`, `px-*`, `p-*`, `gap-*` or a font size. A one-sided class such as `pt-*` or `gap-x-*` applies only from 1024px up. Below that, the component's own value wins.
 
@@ -159,6 +159,7 @@ Use a [boolean prop](/docs/getting-started/core-concepts) [when one exists](/doc
 | `className="flex items-center"` | `flex itemsCenter` |
 | `className="cursor-pointer"` | `cursorPointer` |
 | `className="gap-4"` | `gapXs` to `gapXl`, or a size prop |
+| `className="max-w-md"` | `maxWMd` |
 | `className="bg-red-500"` | `danger filled` |
 
 ## className is for things VaneUI props don't cover
@@ -166,8 +167,8 @@ Use a [boolean prop](/docs/getting-started/core-concepts) [when one exists](/doc
 Good uses of `className`:
 
 ```tsx
-{/* Custom width/height */}
-<Card wFull className="max-w-md">Fixed-width card</Card>
+{/* A fixed width (maxWXs to maxWXl set a maximum) */}
+<Col noShrink className="w-64">Sidebar</Col>
 
 {/* Stacking order: the sticky prop already pins the row to the top edge */}
 <Row sticky primary className="z-10">Sticky header</Row>

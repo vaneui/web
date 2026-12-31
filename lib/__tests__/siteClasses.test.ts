@@ -6,7 +6,7 @@ import { readdirSync, readFileSync } from 'fs';
 import { dirname, join, relative, resolve, sep } from 'path';
 import ts from 'typescript';
 import { currentName, parse } from './lucideIcons';
-import { propClasses } from './propClasses';
+import { atBreakpoints, columnsProp, maxWidthProp, propClasses } from './propClasses';
 
 const APP = resolve(__dirname, '../../app');
 
@@ -122,18 +122,14 @@ const COLOR = new RegExp(`^(bg|text|border|border-[tblrxyse])-(${[
   'gray|slate|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose',
   'white|black|primary|accent|secondary|tertiary|success|danger|warning|info',
 ].join('|')})(-\\d+)?(\\/\\d+)?$`);
-/** Tailwind's own names for the widths of the library's breakpoints */
-const WIDTHS: Record<string, string> = { md: 'mobile', lg: 'tablet', xl: 'desktop' };
-
 const isPadding = (name: string) => /^(?:[\w-]+:)*p[xytrblse]?-/.test(name);
 
 /** The prop that covers a class of a component, or undefined; `all` are the classes of the same element */
 function propFor(component: string, written: string, all: string[]): string | undefined {
   const known = propClasses(component);
   if (!known) return undefined;
-  const name = written.replace(/^!|!$/g, '').replace(/\[100%\]$/, 'full')
-    .replace(/^(max-)?(md|lg|xl):/, (_, max = '', width: string) => `${max}${WIDTHS[width]}:`);
-  const exact = known.classes.get(name);
+  const name = atBreakpoints(written.replace(/^!|!$/g, '').replace(/\[100%\]$/, 'full'));
+  const exact = known.classes.get(name) ?? (known.categories.has('maxW') ? maxWidthProp(name) : undefined) ?? columnsProp(name);
   if (exact) return exact;
   if (name === 'size-full' && known.classes.has('h-full')) return 'wFull hFull';
   if (name === 'min-h-screen' && known.categories.has('minH')) return 'minHDvh';
@@ -222,7 +218,7 @@ test('a padding with a value for each width is written once, in a component of i
 /** The classes a prop covers in a file with this JSX, as if it stood in app/landing */
 function reported(jsx: string): string[] {
   const file = 'landing/sample.tsx';
-  sources.set(file, parse(file, `import { Card, Col, Icon, NavLink, Row, Stack, Td, Text } from '@vaneui/ui';
+  sources.set(file, parse(file, `import { Card, Col, Container, Grid2, Grid4, Icon, Img, NavLink, Row, Stack, Td, Text } from '@vaneui/ui';
     import { ArrowLeft } from 'lucide-react';
     import { FRAME, GitHubMark } from './frame';
     const classes = 'sr-only lp-note';
@@ -243,14 +239,19 @@ test('a class a prop covers is found however it is written', () => {
     '<Card className="dark:border-gray-800"/>', '<Card className="rounded-lg"/>', '<Text className="text-sm"/>', '<Text className="mt-4"/>', '<details className="mt-4">{on}</details>',
     '<Row className="py-6"/>', '<Text className="py-6"/>', '<Row className="gap-3"/>', '<Stack className="p-10 max-mobile:p-4"/>',
     '<ArrowLeft className="size-4"/>', '<ArrowLeft className="opacity-50"/>', '<ArrowLeft className="text-success"/>', '<GitHubMark className="size-3.5"/>',
+    '<Card className="max-w-md"/>', '<Img className="max-w-xs"/>', '<div className="max-w-xl">{on}</div>', '<Text className="max-w-prose"/>', '<Text className="max-w-[60ch]"/>',
+    '<Grid4 className="max-tablet:grid-cols-3"/>', '<Grid4 className="max-mobile:grid-cols-1"/>', '<Grid4 className="max-lg:grid-cols-4"/>', '<Grid2 className="max-mobile:grid-cols-1"/>',
+    '<Own className="max-tablet:grid-cols-1"/>',
   ];
   assert.deepEqual(covered.filter(jsx => reported(jsx).length === 0), []);
   const own = [
-    '<Row className="w-10"/>', '<Row className="max-w-[60ch]"/>', '<Row className="lp-site"/>', '<Row className={FRAME}/>', '<Row className={className}/>',
+    '<Row className="w-10"/>', '<Text className="max-w-[46ch]"/>', '<Row className="lp-site"/>', '<Row className={FRAME}/>', '<Row className={className}/>',
     '<Row className="top-0 z-40"/>', '<Row className="col-span-2 max-mobile:col-span-1"/>', '<Row className="pl-4"/>', '<Row className="px-4 py-2.5"/>',
     '<Stack className="py-10 max-mobile:py-8"/>', '<Row className="p-0.5"/>', '<Row className="-m-1.5"/>', '<NavLink className="px-3"/>',
     '<span className="size-2 rounded-full bg-green-500"/>', '<div className="absolute rounded border"><span className="block"/></div>', '<div className={`lp-x lp-x--${on}`}>1</div>',
     '<Col className="noscript:hidden print:hidden"/>', '<ArrowLeft className="lp-nudge mt-0.5"/>', '<iframe className="absolute w-full"/>', '<Col className="font-[monospace]"/>',
+    '<Card className="max-w-2xl"/>', '<Card className="max-w-80"/>', '<Card className="max-mobile:max-w-sm"/>', '<Container className="max-w-xl"/>',
+    '<Grid2 className="grid-cols-[1fr_2fr]"/>',
   ];
   assert.deepEqual(own.map(jsx => [jsx, reported(jsx)]).filter(([, names]) => names.length > 0), []);
 });

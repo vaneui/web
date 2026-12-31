@@ -15,7 +15,7 @@ export function Agents() {
         tables, so it writes valid VaneUI props instead of guessing.
       </SectionHead>
 
-      <Grid2 divided borderT className="max-tablet:grid-cols-1">
+      <Grid2 divided borderT tabletCols1>
         {/* Terminal */}
         <Stack xl flexNowrap justifyBetween primary relative>
           <Reveal>

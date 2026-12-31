@@ -2,7 +2,7 @@ These props work on many components. Each one is a boolean, such as `<Row itemsS
 
 Find the group you need:
 
-- **[Size and spacing](#size-and-spacing):** [gap](#gap), [margin](#margin), [width](#width), [height](#height), [aspect ratio](#aspect-ratio)
+- **[Size and spacing](#size-and-spacing):** [gap](#gap), [margin](#margin), [width](#width), [maximum width](#maximum-width), [height](#height), [aspect ratio](#aspect-ratio)
 - **[Layout](#layout):** [display](#display), [position](#position), [alignment](#items), [flex](#flex), [overflow](#overflow), [dividers](#divided)
 - **[Text](#text):** [whitespace](#whitespace), [numbers](#numbers), [text wrap](#text-wrap), [screen reader only](#screen-reader-only)
 - **[Look](#look):** [shape](#shape), [border](#border), [shadow](#shadow), [ring](#ring)
@@ -67,6 +67,30 @@ Outer spacing that follows the size prop, on layout components and block typogra
 | `wFit` | As wide as the content |
 | `wAuto` | Automatic width |
 | `wScreen` | As wide as the screen (100vw), with no maximum width |
+
+### Maximum width
+
+| Prop | Description |
+|------|-------------|
+| `maxWXs` | At most 320px wide (20rem) |
+| `maxWSm` | At most 384px wide (24rem) |
+| `maxWMd` | At most 448px wide (28rem) |
+| `maxWLg` | At most 512px wide (32rem) |
+| `maxWXl` | At most 576px wide (36rem) |
+| `maxWProse` | About 80 characters a line, for long text |
+
+The width does not follow the size prop. Add `wFull` to fill the space up to that width, as this card does on a phone.
+
+```tsx demo
+<Card as="form" wFull maxWMd onSubmit={(event) => event.preventDefault()}>
+  <Title>Sign in</Title>
+  <Field label="Email" type="email" autoComplete="email" />
+  <Field label="Password" type="password" autoComplete="current-password" />
+  <Button type="submit" filled wFull>Sign in</Button>
+</Card>
+```
+
+On `Card`, `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Section`, `Text`, `Title`, `SectionTitle`, `PageTitle`, `Blockquote`, `List`, `Button`, `Input`, `Textarea`, `Select`, `RadioGroup`, `Field`, `Alert`, `Accordion`, `Img`, `Skeleton` and `Progress`. The size of a [Container](/docs/layout-components/container#sizes) or a [Modal](/docs/overlay-components/modal#sizes) sets how wide it can get.
 
 ### Min width
 
@@ -174,8 +198,7 @@ How children spread along the direction of the container (`justify-content`).
 | `justifyBetween` | Space between them |
 | `justifyAround` | Space around each one |
 | `justifyEvenly` | Equal space around each one |
-| `justifyStretch` | Stretched to fill the space |
-| `justifyBaseline` | On their baseline |
+| `justifyStretch` | In a grid, stretches the auto-sized columns. Elsewhere the same as `justifyStart` |
 
 ### Align self
 

@@ -27,7 +27,7 @@ export function PageIntro({
               <BreadcrumbItem>{page}</BreadcrumbItem>
             </Breadcrumb>
             <Col>
-              <PageTitle lg textBalance>{title}</PageTitle>
+              <PageTitle lg>{title}</PageTitle>
               <Text lg secondary textBalance>{text}</Text>
             </Col>
           </Col>

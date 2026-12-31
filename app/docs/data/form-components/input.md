@@ -8,7 +8,7 @@ Input takes a single-line value, such as a name, an email address or a search qu
 
 ## Basic usage
 
-An Input fills the width of its container. To make it narrower, use [`autosize`](#growing-with-the-text), put it in a narrower layout such as a `Grid2`, or give it a width. A class such as `w-64` needs your own Tailwind build (see [Installation](/docs/getting-started/installation)).
+An Input fills the width of its container. To make it narrower, give it a [maximum width](/docs/reference/common-props#maximum-width) such as `maxWXs`, use [`autosize`](#growing-with-the-text), or put it in a narrower layout such as a `Grid2`.
 
 By default an Input is `sm`, `primary`, `outline` and `squircle`. `noFocusVisible` turns the colored focus border and halo off and leaves the browser's own focus ring.
 

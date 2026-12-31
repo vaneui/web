@@ -263,7 +263,7 @@ export function Principles() {
 
       <Grid3 divided borderT>
         {/* Wide: props, with the running demo. Its inner line lands on the column line below. */}
-        <Grid2 divided className="col-span-2 max-tablet:grid-cols-1 max-mobile:col-span-1">
+        <Grid2 divided tabletCols1 className="col-span-2 max-mobile:col-span-1">
           <Stack xl flexNowrap justifyBetween primary relative>
             <Reveal>
               <Col>

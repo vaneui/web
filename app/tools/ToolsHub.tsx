@@ -28,7 +28,7 @@ function ToolCard({ href, name, category, summary }: { href: string; name: strin
 export function ToolsHub() {
   return (
     <ToolsFrame>
-      <Col sm className="max-w-[64ch]">
+      <Col sm maxWProse>
         <PageTitle>Free Tools</PageTitle>
         <Text lg secondary>
           Color and Markdown tools for building interfaces. They run in your browser, need no sign-up, and
@@ -43,7 +43,7 @@ export function ToolsHub() {
       <Grid2>
         {MORE.map(t => <ToolCard key={t.href} {...t}/>)}
       </Grid2>
-      <Text sm secondary className="max-w-[64ch]">
+      <Text sm secondary maxWProse>
         Every tool is built with VaneUI, the React component library this site documents. Its previews use
         the same components you get from <Link as={NextLink} href="/docs/getting-started/installation">npm install @vaneui/ui</Link>.
       </Text>
