@@ -23,7 +23,7 @@ Pass the choices as `<option>` and `<optgroup>` children. Select is a real `<sel
 </Field>
 ```
 
-At the same size, a Select is as tall as an `Input` or a `Button`. The selected value stays on one line and never runs under the arrow. In a `Row`, a Select takes the free room. Add `wFit` to make it as wide as its longest option.
+At the same size, a Select is as tall as an `Input` or a `Button`. The selected value stays on one line and never runs under the arrow. In a `Row`, a Select takes the free room. Add [`autosize`](#fitting-the-selected-option) to make it as wide as the selected option.
 
 ## Select, Radio or Menu: picking from a list
 

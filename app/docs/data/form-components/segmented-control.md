@@ -106,7 +106,7 @@ The control is `sm` by default, as are Button and Input, and at every size it is
 
 ## Appearances and variants of the selected segment
 
-The appearance and the variant color the selected segment. `outline` (default) shows it as a box in the page color with a thin border. `filled` fills it with the appearance color. `ghost` removes the gray background behind the segments and gives the selected one a pale background. A segment that is not selected changes its background under the pointer and when pressed.
+The appearance and the variant color the selected segment. `outline` (default) shows it as a raised box with a thin border. With a color such as `accent`, the box and the border take a tint of it. `filled` fills it with the appearance color. `ghost` removes the gray background behind the segments and gives the selected one a pale background. A segment that is not selected changes its background under the pointer and when pressed.
 
 ```tsx demo
 <Col>

@@ -10962,7 +10962,7 @@ Three details differ from passing the control as a child.
 
 ## Checkbox and switch
 
-With `checkbox` or `switch`, the label sits beside the control, and the help and error text go below. Add `column` to stack them like other fields.
+With `checkbox` or `switch`, the label sits beside the control, and the help and error text go below. With `checkbox`, add `column` to stack them like other fields.
 
 ```tsx demo
 <Col>
@@ -11500,7 +11500,7 @@ Pass the choices as `<option>` and `<optgroup>` children. Select is a real `<sel
 </Field>
 ```
 
-At the same size, a Select is as tall as an `Input` or a `Button`. The selected value stays on one line and never runs under the arrow. In a `Row`, a Select takes the free room. Add `wFit` to make it as wide as its longest option.
+At the same size, a Select is as tall as an `Input` or a `Button`. The selected value stays on one line and never runs under the arrow. In a `Row`, a Select takes the free room. Add [`autosize`](#fitting-the-selected-option) to make it as wide as the selected option.
 
 ## Select, Radio or Menu: picking from a list
 
@@ -12223,7 +12223,7 @@ The control is `sm` by default, as are Button and Input, and at every size it is
 
 ## Appearances and variants of the selected segment
 
-The appearance and the variant color the selected segment. `outline` (default) shows it as a box in the page color with a thin border. `filled` fills it with the appearance color. `ghost` removes the gray background behind the segments and gives the selected one a pale background. A segment that is not selected changes its background under the pointer and when pressed.
+The appearance and the variant color the selected segment. `outline` (default) shows it as a raised box with a thin border. With a color such as `accent`, the box and the border take a tint of it. `filled` fills it with the appearance color. `ghost` removes the gray background behind the segments and gives the selected one a pale background. A segment that is not selected changes its background under the pointer and when pressed.
 
 ```tsx demo
 <Col>

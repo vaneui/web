@@ -73,7 +73,7 @@ Three details differ from passing the control as a child.
 
 ## Checkbox and switch
 
-With `checkbox` or `switch`, the label sits beside the control, and the help and error text go below. Add `column` to stack them like other fields.
+With `checkbox` or `switch`, the label sits beside the control, and the help and error text go below. With `checkbox`, add `column` to stack them like other fields.
 
 ```tsx demo
 <Col>
