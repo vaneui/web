@@ -33,7 +33,6 @@ Example pattern (from `app/docs/data/basic-components/badge.md`):
 ---
 componentKey: badge
 importPath: 'import { Badge } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/badge/Badge.tsx
 since: 0.9.0
 ---
 
@@ -101,7 +100,7 @@ When writing example JSX that demonstrates VaneUI components:
 
 ## Output format
 - Full markdown content ready for use
-- Frontmatter with metadata (componentKey, importPath, sourceUrl, since) on component pages
+- Frontmatter with metadata (componentKey, importPath, since) on component pages
 - Notes or alternatives at the end, not inline
 
 ## Effort scaling

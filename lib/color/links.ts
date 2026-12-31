@@ -17,7 +17,7 @@ export function colorParams(c: Oklch): URLSearchParams {
   return new URLSearchParams({ oklch: [round(c.l * 100, 8), round(c.c, 10), round(c.h, 8)].join(',') });
 }
 
-/** The color `colorParams` wrote (also `c=` with any CSS color), or `fallback` */
+/** The color `colorParams` wrote (also `c=` with any color `parseColor` reads), or `fallback` */
 export function readColorParams(params: URLSearchParams, fallback: Oklch): Oklch {
   const raw = params.get('oklch');
   if (raw) {

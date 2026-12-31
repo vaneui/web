@@ -1,7 +1,6 @@
 ---
 componentKey: container
 importPath: 'import { Container } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/container/Container.tsx
 since: 1.0.0
 ---
 

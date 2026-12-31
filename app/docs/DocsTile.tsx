@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from "next/link";
-import { Row, Stack, Text } from '@vaneui/ui';
+import { Icon, Row, Stack, Text } from '@vaneui/ui';
 import { ArrowUpRight } from 'lucide-react';
 import { Brackets } from "../landing/frame";
 
@@ -13,7 +13,7 @@ export function DocsTile({ href, name, description }: { href: string; name: stri
       <Brackets/>
       <Row justifyBetween itemsStart>
         <Text fontMedium>{name}</Text>
-        <ArrowUpRight aria-hidden="true" className="lp-nudge size-4 shrink-0 opacity-50"/>
+        <Icon sm secondary className="lp-nudge"><ArrowUpRight/></Icon>
       </Row>
       {description && <Text sm tertiary>{description}</Text>}
     </Stack>

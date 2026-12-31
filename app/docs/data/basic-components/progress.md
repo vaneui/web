@@ -1,7 +1,6 @@
 ---
 componentKey: progress
 importPath: 'import { Progress } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/progress/Progress.tsx
 since: 1.4.5
 ---
 

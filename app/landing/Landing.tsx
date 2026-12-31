@@ -18,7 +18,7 @@ import { Band } from './frame';
 /** The landing page: a blueprint frame with rails, hairline cells, mono index labels and one blue accent */
 export function Landing() {
   return (
-    <Col noGap primary className="landing lp-motion min-h-screen">
+    <Col noGap primary minHDvh className="landing lp-motion">
       <LandingHeader/>
       {/* The skip link's target: focusable from script only, and no ring around the whole region */}
       <Col noGap as="main" id={MAIN_CONTENT_ID} tabIndex={-1} className="outline-none">

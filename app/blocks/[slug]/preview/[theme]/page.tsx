@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Col } from '@vaneui/ui';
+import { Col, Stack } from '@vaneui/ui';
 import { BLOCK_THEMES, BLOCKS, blockHref, findBlock, isBlockTheme } from '../../../blocks';
 import { BlockRender } from '../../../BlockRender';
 
@@ -29,13 +29,14 @@ export async function generateMetadata({ params }: PreviewPageProps): Promise<Me
   };
 }
 
-/** Runs while the page parses. <html> takes the theme for menus in a portal, and links do not navigate. */
+/** Runs while the page parses. <html> takes the theme for menus in a portal; links and forms do not navigate. */
 const previewScript = (theme: string) => `
 document.documentElement.dataset.theme = ${JSON.stringify(theme)};
 document.addEventListener('click', function (event) {
   var link = event.target instanceof Element && event.target.closest('a[href]');
   if (link && link.getAttribute('href').charAt(0) !== '#') event.preventDefault();
-}, true);`;
+}, true);
+document.addEventListener('submit', function (event) { event.preventDefault(); }, true);`;
 
 /** In a frame a dialog waits until someone is in the frame, so the page around it keeps its focus and scroll. */
 const dialogScript = `
@@ -62,12 +63,11 @@ export default async function BlockPreviewPage({ params }: PreviewPageProps) {
         </Col>
       ) : block.kind === 'card' ? (
         // A slot as wide as the preview's chosen width (--block-slot), which shrinks with a narrower screen.
-        <Col noGap secondary itemsCenter data-theme={theme}>
-          <div data-block-root className="w-full p-10 max-mobile:p-4"
-               style={{ maxWidth: `calc(var(--block-slot, ${block.cardWidth ?? 400}px) + 5rem)` }}>
+        <Stack xl noGap flexNowrap secondary itemsCenter data-theme={theme}>
+          <Col noGap block wFull data-block-root style={{ maxWidth: `var(--block-slot, ${block.cardWidth ?? 400}px)` }}>
             <BlockRender slug={block.slug}/>
-          </div>
-        </Col>
+          </Col>
+        </Stack>
       ) : (
         <Col noGap primary data-theme={theme} data-block-root minHDvh>
           <BlockRender slug={block.slug}/>

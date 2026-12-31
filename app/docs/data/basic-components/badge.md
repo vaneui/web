@@ -1,7 +1,6 @@
 ---
 componentKey: badge
 importPath: 'import { Badge } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/badge/Badge.tsx
 since: 1.0.0
 ---
 

@@ -30,8 +30,9 @@ export function Theming() {
   return (
     <FrameRow id="theming" label="Theming">
       <SectionHead index="04" eyebrow="Theming" title="Restyle every component from one place">
-        ThemeProvider sets default props and CSS variables for every component inside it. The themes below are
-        three examples: yours can use any values, and a nested provider gives one section its own look.
+        ThemeProvider sets the default props of every component inside it. Colors, borders and corners are CSS
+        variables, which your own CSS sets on any element around them. The themes below are three examples: yours can
+        use any values, and a nested provider gives one section its own look.
       </SectionHead>
 
       <Grid2 divided borderT className="grid-cols-[minmax(0,5fr)_minmax(0,7fr)] max-tablet:grid-cols-1">
@@ -76,23 +77,24 @@ export function Theming() {
         <Stack xl flexNowrap row itemsCenter justifyCenter primary relative className="min-h-[32rem] max-mobile:min-h-0 max-mobile:py-10">
           <div aria-hidden="true" className="lp-dots"/>
           <Reveal delay={120} className="relative">
-            <ThemeProvider theme={theme.config} themeDefaults={theme.defaults}>
-              <Card row mobileStack overflowHidden
-                    className={`max-w-xl max-mobile:max-w-80 ${theme.cssVars}`}>
-                <Img as={Image} src={dog.image} alt="" width={200} height={200} noShrink mobileWFull/>
-                <Col sm>
-                  <Row justifyBetween>
-                    <Title as="p">{dog.name}</Title>
-                    <Chip sm>{dog.gender}</Chip>
-                  </Row>
-                  <Divider/>
-                  <Text sm>{dog.description}</Text>
-                  <Row mobileStack justifyEnd>
-                    <Button success filled mobileWFull>Adopt</Button>
-                    <Button secondary mobileWFull>Learn more</Button>
-                  </Row>
-                </Col>
-              </Card>
+            <ThemeProvider themeDefaults={theme.defaults}>
+              <div style={theme.cssVars}>
+                <Card row mobileStack overflowHidden className="max-w-xl max-mobile:max-w-80">
+                  <Img as={Image} src={dog.image} alt="" width={200} height={200} noShrink mobileWFull/>
+                  <Col sm>
+                    <Row justifyBetween>
+                      <Title as="p">{dog.name}</Title>
+                      <Chip sm>{dog.gender}</Chip>
+                    </Row>
+                    <Divider/>
+                    <Text sm>{dog.description}</Text>
+                    <Row mobileStack justifyEnd>
+                      <Button success filled mobileWFull>Adopt</Button>
+                      <Button secondary mobileWFull>Learn more</Button>
+                    </Row>
+                  </Col>
+                </Card>
+              </div>
             </ThemeProvider>
           </Reveal>
         </Stack>

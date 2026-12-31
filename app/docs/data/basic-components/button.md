@@ -1,7 +1,6 @@
 ---
 componentKey: button
 importPath: 'import { Button } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/button/Button.tsx
 since: 1.0.0
 ---
 

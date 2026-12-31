@@ -1,7 +1,6 @@
 ---
 componentKey: table
 importPath: 'import { Table, Thead, Tbody, Tfoot, Tr, Th, Td, Caption } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/table/Table.tsx
 since: 1.0.0
 propsTables: Table=table.main, Thead=table.thead, Tbody=table.tbody, Tfoot=table.tfoot, Tr=table.tr, Th=table.th, Td=table.td, Caption=table.caption
 ---

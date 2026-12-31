@@ -268,7 +268,7 @@ A library file addresses a picture as `/images/...`, so the previews load it fro
 ### Adding a New Component Example Page
 
 1. Create `app/docs/data/{category}/{component}.md`
-2. Add frontmatter (`componentKey`, `importPath`, `sourceUrl`, `since`) and `tsx demo` fences with examples
+2. Add frontmatter (`componentKey`, `importPath`, `since`) and `tsx demo` fences with examples
 3. Register in `docsMetadata.ts` with `slug`, `name`, `description`, and `componentKey`
 
 ### Adding a New Markdown Guide

@@ -1,7 +1,6 @@
 ---
 componentKey: navLink
 importPath: 'import { NavLink } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/navLink/NavLink.tsx
 since: 1.0.0
 ---
 

@@ -1,7 +1,6 @@
 ---
 componentKey: list
 importPath: 'import { List, ListItem } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/typography/list/List.tsx
 since: 1.0.0
 ---
 

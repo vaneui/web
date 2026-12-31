@@ -1,7 +1,6 @@
 ---
 componentKey: switch
 importPath: 'import { Switch } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/switch/Switch.tsx
 since: 1.1.0
 ---
 

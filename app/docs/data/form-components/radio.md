@@ -1,7 +1,6 @@
 ---
 componentKey: radio
 importPath: 'import { Radio, RadioGroup } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/radio/Radio.tsx
 since: 1.1.0
 propsTables: Radio=radio.input, RadioGroup=radioGroup
 ---

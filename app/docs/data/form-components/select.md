@@ -1,7 +1,6 @@
 ---
 componentKey: select
 importPath: 'import { Select } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/select/Select.tsx
 since: 1.1.0
 ---
 

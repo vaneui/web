@@ -12,7 +12,7 @@ import { LabelAt, LabelLayer, penOf } from '../blueprint/sheet';
 import { ANNOUNCEMENT, CARD_CODE, INSTALL, PRODUCT, dog } from './content';
 import { linesOf, PARTS, type Line, type Parts } from './fig01';
 import { Reveal } from './Reveal';
-import { FrameRow, InstallBox } from './frame';
+import { CellRow, FrameRow, InstallBox } from './frame';
 
 /** One after the other: 450ms after the page came, then every 260ms. */
 function Blueprint({ lines, font }: { lines: Line[]; font: number }) {
@@ -113,7 +113,7 @@ export function Hero() {
       <FrameRow label="Live example: a card and the code that builds it">
         <Stack ref={stage} xl flexNowrap itemsCenter relative
                className={`isolate pt-20 pb-16 max-tablet:pt-16 max-mobile:pt-14 max-mobile:pb-12 ${blueprint || !drawing ? 'bp-live' : ''}`}>
-          <Row justifyBetween absolute className="inset-x-0 top-0 px-8 pt-6 max-tablet:px-6 max-mobile:px-4">
+          <CellRow justifyBetween absolute className="inset-x-0 top-0 pt-6">
             <Row xs>
               <span aria-hidden="true" className="lp-sq"/>
               <Text xs fontMono uppercase trackingWidest tertiary>Fig. 01: live render</Text>
@@ -122,7 +122,7 @@ export function Hero() {
               <Switch primary checked={blueprint} onChange={e => setBlueprint(e.target.checked)}/>
               <Text as="span" fontMono inheritSize>Blueprint</Text>
             </Label>
-          </Row>
+          </CellRow>
           <div className="lp-figcard">
             <ThemeProvider mergeStrategy="replace">
               {card}

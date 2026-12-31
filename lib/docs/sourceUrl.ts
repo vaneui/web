@@ -7,7 +7,7 @@ const TYPOGRAPHY_KEYS = new Set([
   'pageTitle', 'sectionTitle', 'text', 'title',
 ]);
 
-/** Not from the frontmatter's `sourceUrl`, whose paths do not match the repository. */
+/** The file of a component in the VaneUI repository, by its theme key */
 export function componentSourceUrl(componentKey: string | undefined): string | undefined {
   if (!componentKey) return undefined;
   const pascal = componentKey.charAt(0).toUpperCase() + componentKey.slice(1);

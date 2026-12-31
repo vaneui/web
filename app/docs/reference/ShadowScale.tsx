@@ -37,7 +37,7 @@ function Panel({ scheme }: { scheme: Scheme }) {
       <div className="ref-shadow-grid" data-tiles="large">
         {elevation.map((s) => <Tile key={s.name} shadow={s} scheme={scheme} large/>)}
       </div>
-      <Text xs secondary>The steps a <Code xs>shadow</Code> prop casts at each size: <Code xs>ui-*</Code> on a control, <Code xs>layout-*</Code> on a surface.</Text>
+      <Text xs secondary>What the <Code>shadow</Code> prop draws at each size: a <Code>ui</Code> shadow on a control such as a Button, a <Code>layout</Code> shadow on a surface such as a Card.</Text>
       <div className="ref-shadow-grid" data-tiles="small">
         {steps.map((s) => <Tile key={s.name} shadow={s} scheme={scheme} large={false}/>)}
       </div>

@@ -1,4 +1,4 @@
-// A screen reader reads it as a table. Plain spans in the 160 cells keep it light to hydrate.
+// A screen reader reads it as a table.
 import React from 'react';
 import { Col, Text } from '@vaneui/ui';
 import { APPEARANCE_ROLES, SAME_AS_PAGE, SCHEMES, hexText, paletteRows } from '../../../lib/reference/colorTokens';
@@ -27,7 +27,7 @@ export default function ColorPalette() {
                   {row.cells.map((cell) => (
                     <span key={cell.token} role="cell" className="ref-palette-cell">
                       <TokenChip token={cell.token} scheme={scheme} chip={cell.chip}/>
-                      <span className="sr-only">{hexText(cell, scheme) ?? SAME_AS_PAGE}</span>
+                      <Text as="span" srOnly>{hexText(cell, scheme) ?? SAME_AS_PAGE}</Text>
                     </span>
                   ))}
                 </div>

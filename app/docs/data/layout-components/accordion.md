@@ -2,7 +2,6 @@
 componentKey: accordion
 propsTables: Accordion=accordion.main, AccordionItem=accordion.item
 importPath: 'import { Accordion, AccordionItem } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/accordion/Accordion.tsx
 since: 1.8.6
 ---
 

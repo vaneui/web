@@ -6,6 +6,8 @@ const SITE_URL = 'https://vaneui.com';
 const DOCS_PAGE = '/docs/:category([a-z0-9-]+)/:slug([a-z0-9-]+)';
 // Rendered by app/api/docs/[category]/[slug]/route.ts, once per page at build time
 const DOCS_MARKDOWN = '/api/docs/:category/:slug';
+// A list that names it later prefers another type, HTML most of all
+const MARKDOWN_FIRST = { type: 'header', key: 'accept', value: 'text/markdown(.*)' };
 // Advertises llms.txt on every response (llmstxt.org)
 const LLMS_LINK = '</llms.txt>; rel="describedby"';
 
@@ -31,14 +33,14 @@ const nextConfig = {
       { source: '/docs/layout-components/grid6', destination: '/docs/layout-components/grid', permanent: true },
     ];
   },
-  // Clients that ask for Markdown first (`Accept: text/markdown`) get it at the page's URL too. Browsers never do.
+  // Clients that ask for Markdown first (`Accept: text/markdown`) get it at the page's URL too.
   async rewrites() {
     return {
       beforeFiles: [
         { source: `${DOCS_PAGE}.md`, destination: DOCS_MARKDOWN },
         {
           source: DOCS_PAGE,
-          has: [{ type: 'header', key: 'accept', value: '(.*)text/markdown(.*)' }],
+          has: [MARKDOWN_FIRST],
           destination: DOCS_MARKDOWN,
         },
       ],
@@ -62,7 +64,7 @@ const nextConfig = {
       // Headers match the requested URL, not the rewrite's target, so this answer needs its own canonical link.
       {
         source: DOCS_PAGE,
-        has: [{ type: 'header', key: 'accept', value: '(.*)text/markdown(.*)' }],
+        has: [MARKDOWN_FIRST],
         headers: [{ key: 'Link', value: canonicalPage }],
       },
       // The Markdown copies point search engines at the HTML page instead of being noindexed

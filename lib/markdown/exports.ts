@@ -1,6 +1,7 @@
 // Both read Markdoc's syntax tree, so the JSX names the components and props that `<Md>` renders.
 import Markdoc, { type Node } from '@markdoc/markdoc';
 import { expandShorthand } from '@vaneui/md';
+import { defaultRegistry } from '@vaneui/md/registry';
 import { DeprecatedKeys } from '@vaneui/ui';
 import { parseMarkdown } from './parse';
 
@@ -156,17 +157,21 @@ function templateLiteral(text: string): string {
   return `\`${text.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${')}\``;
 }
 
-interface SpecNode { component: string; text?: string; children?: SpecNode[] | string; [prop: string]: unknown }
+interface SpecNode { component: string; text?: unknown; children?: unknown; [prop: string]: unknown }
 
+/** Text, a number or a flag as the text it shows; a list and a component are no text */
+const specText = (value: unknown): string | null =>
+  typeof value === 'string' || typeof value === 'boolean' || Number.isFinite(value) ? String(value) : null;
+
+/** The spec as JSX, with only the components the preview draws: its registry holds no other */
 function specToJsx(spec: unknown, depth: number, w: Writer): void {
   const pad = INDENT.repeat(depth);
-  if (typeof spec === 'string') {
-    w.lines.push(pad + jsxText(spec));
-    return;
-  }
+  const content = specText(spec);
+  if (content) w.lines.push(pad + jsxText(content));
+  if (Array.isArray(spec)) spec.forEach(s => specToJsx(s, depth, w));
   if (!spec || typeof spec !== 'object' || typeof (spec as SpecNode).component !== 'string') return;
   const { component, text, children, id, ...rest } = spec as SpecNode;
-  if (!/^[A-Z][A-Za-z0-9]*$/.test(component)) return;
+  if (!Object.hasOwn(defaultRegistry, component)) return;
   void id;
   // An old name is left out when the new one is given too, as in the library
   const props = Object.entries(rest)
@@ -175,15 +180,19 @@ function specToJsx(spec: unknown, depth: number, w: Writer): void {
     .map(([, now, v]) => attr(now, v)).filter(Boolean).join(' ');
   const name = w.use(component);
   const kids = children ?? text;
-  if (kids == null || kids === '') {
-    w.lines.push(pad + open(name, props, true));
-  } else if (typeof kids === 'string') {
-    w.lines.push(`${pad}${open(name, props)}${jsxText(kids)}</${name}>`);
-  } else {
-    w.lines.push(pad + open(name, props));
-    for (const child of kids) specToJsx(child, depth + 1, w);
-    w.lines.push(`${pad}</${name}>`);
+  const label = specText(kids);
+  if (label) {
+    w.lines.push(`${pad}${open(name, props)}${jsxText(label)}</${name}>`);
+    return;
   }
+  const start = w.lines.length;
+  specToJsx(kids, depth + 1, w);
+  if (w.lines.length === start) {
+    w.lines.push(pad + open(name, props, true));
+    return;
+  }
+  w.lines.splice(start, 0, pad + open(name, props));
+  w.lines.push(`${pad}</${name}>`);
 }
 
 function fence(n: Node, depth: number, w: Writer, parseYaml?: YamlParser): void {
@@ -192,9 +201,10 @@ function fence(n: Node, depth: number, w: Writer, parseYaml?: YamlParser): void 
   const language = n.attributes.language as string | undefined;
   if (language === 'vaneui' && parseYaml) {
     try {
-      const expanded = expandShorthand(parseYaml(content));
-      const specs = Array.isArray(expanded) ? expanded : [expanded];
-      for (const s of specs) specToJsx(s, depth, w);
+      const drawn = new Writer(w.variables);
+      specToJsx(expandShorthand(parseYaml(content)), depth, drawn);
+      w.lines.push(...drawn.lines);
+      drawn.used.forEach(name => w.use(name));
       return;
     } catch {
       // A spec that does not parse is exported as the code block `<Md>` falls back to
@@ -314,7 +324,8 @@ export function markdownToHtml(source: string, options: { parseYaml?: YamlParser
     .replace(/^<article>|<\/article>$/g, '')
     .replace(BLOCK_END, '$1\n')
     .replace(/(<(?:ul|ol|table|thead|tbody|tr|blockquote)(?: [^>]*)?>)/g, '$1\n')
-    .replace(/\n{2,}/g, '\n')
+    // The blank lines of code are part of it, so only those between blocks go
+    .replace(/(<pre[\s>][^]*?<\/pre>)|\n{2,}/g, (_, code?: string) => code ?? '\n')
     .trim()}\n`;
 }
 

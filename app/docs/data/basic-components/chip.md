@@ -1,7 +1,6 @@
 ---
 componentKey: chip
 importPath: 'import { Chip } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/chip/Chip.tsx
 since: 1.0.0
 ---
 

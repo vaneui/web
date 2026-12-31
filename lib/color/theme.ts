@@ -1,13 +1,15 @@
 // Brand color to an 11-step OKLCH scale and VaneUI's accent tokens for light and dark.
 import {
-  contrastRatio, oklchToRgb, toGamut, toHex, toOklchString, WCAG,
+  contrastRatio, linearRgbToOklab, oklabToOklch, oklchToRgb, relativeLuminance, srgbToLinear, toGamut,
+  toHex, toOklchString, WCAG,
   type Oklch,
 } from './color';
+import libraryPages from '../../app/docs/.generated/library-pages.json';
 
 export const STEPS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'] as const;
 export type Step = typeof STEPS[number];
 
-/** Lightness of each step: fixed targets, so every hue lands on the same contrast against white and gray-950 */
+/** Lightness of each step: fixed targets, so every hue lands on the same contrast against both pages */
 const LIGHTNESS: Record<Step, number> = {
   '50': 0.975, '100': 0.945, '200': 0.89, '300': 0.81, '400': 0.71, '500': 0.62,
   '600': 0.54, '700': 0.47, '800': 0.40, '900': 0.34, '950': 0.27,
@@ -43,24 +45,21 @@ export const ROLES = [
 ] as const;
 export type Role = typeof ROLES[number];
 
-/** Which step each role takes in light and in dark: VaneUI's own accent step table */
-export const ROLE_STEPS: Record<Exclude<Role, 'text-filled-accent'>, [Step, Step]> = {
+/** The step each role takes in light and in dark, two steps for the color halfway: VaneUI's own accent table */
+export const ROLE_STEPS: Record<Exclude<Role, 'text-filled-accent'>, [light: Step, dark: Step | [Step, Step]]> = {
   'text-accent': ['700', '400'],
   'bg-accent': ['50', '950'],
-  'bg-hover-accent': ['100', '900'],
-  'bg-active-accent': ['200', '950'],
-  'bg-filled-accent': ['600', '700'],
-  'bg-filled-hover-accent': ['700', '800'],
-  'bg-filled-active-accent': ['800', '900'],
+  'bg-hover-accent': ['100', ['900', '950']],
+  'bg-active-accent': ['200', '900'],
+  'bg-filled-accent': ['600', '600'],
+  'bg-filled-hover-accent': ['700', '700'],
+  'bg-filled-active-accent': ['800', '800'],
   'border-accent': ['300', '700'],
   'focus-accent': ['600', '400'],
 };
 
-/** VaneUI's page surfaces: white, and gray-950 in dark */
-export const PAGE: Record<Scheme, Oklch> = {
-  light: { l: 1, c: 0, h: 0 },
-  dark: { l: 0.13, c: 0.028, h: 261.692 },
-};
+/** The page of the installed VaneUI in each scheme: its color, and its name for a label */
+export const PAGE: Record<Scheme, { name: string; hex: string; oklch: Oklch }> = libraryPages;
 
 export type Scheme = 'light' | 'dark';
 export type Mode = 'accessible' | 'exact';
@@ -92,11 +91,41 @@ function textOnFill(fill: Oklch, scale: Scale): Oklch {
 /** The same color, darker by `dl` in OKLCH lightness */
 const darker = (c: Oklch, dl: number): Oklch => toGamut({ ...c, l: Math.max(0, c.l - dl) });
 
+/** How far the lightness of a hovered component moves from its color at rest, as in the library's stylesheet */
+const HOVER_STEP: Record<Scheme, number> = { light: 0.045, dark: 0.08 };
+
+/** The fill a hovered button paints: a step toward the hover token's lightness, in that token's hue */
+function hoveredFill(rest: Oklch, tint: Oklch, scheme: Scheme): Oklch {
+  const l = rest.l + HOVER_STEP[scheme] * Math.sign(tint.l - rest.l);
+  const share = Math.min(1, Math.max(0.05, Math.min(l / tint.l, (1 - l) / (1 - tint.l))));
+  return toGamut({ l, c: tint.c * share, h: tint.h });
+}
+
+/** The ratio a hovered component keeps its text at, a little over the minimum */
+const HOVERED_TEXT_RATIO = 4.55;
+
+/** The text on a hovered button: moved toward white or black just enough to stay readable, as the library does */
+function hoveredText(text: Oklch, fill: Oklch): Oklch {
+  const rgb = oklchToRgb(text);
+  const y = relativeLuminance(rgb);
+  const under = relativeLuminance(oklchToRgb(fill));
+  const lighter = y >= under;
+  const target = lighter ? HOVERED_TEXT_RATIO * (under + 0.05) - 0.05 : (under + 0.05) / HOVERED_TEXT_RATIO - 0.05;
+  if (lighter ? y >= target : y <= target) return text;
+  const share = Math.min(1, lighter ? (target - y) / (1 - y) : (y - target) / y);
+  const [r, g, b] = [rgb.r, rgb.g, rgb.b].map(v => srgbToLinear(v) + share * ((lighter ? 1 : 0) - srgbToLinear(v)));
+  return oklabToOklch(linearRgbToOklab(r, g, b));
+}
+
+/** The color halfway between two steps of one scale, which share their hue */
+const halfway = (a: Oklch, b: Oklch): Oklch => toGamut({ l: (a.l + b.l) / 2, c: (a.c + b.c) / 2, h: a.h });
+
 function rolesFor(scheme: Scheme, scale: Scale, brand: Oklch, mode: Mode): RoleValues {
   const i = scheme === 'light' ? 0 : 1;
   const out = {} as RoleValues;
   for (const role of Object.keys(ROLE_STEPS) as (keyof typeof ROLE_STEPS)[]) {
-    out[role] = scale[ROLE_STEPS[role][i]];
+    const step = ROLE_STEPS[role][i];
+    out[role] = typeof step === 'string' ? scale[step] : halfway(scale[step[0]], scale[step[1]]);
   }
   if (mode === 'exact') {
     // The brand itself is the fill in both schemes; hover and press go darker from it
@@ -125,12 +154,13 @@ function check(label: string, fg: Oklch, bg: Oklch, min: number): ContrastCheck 
 }
 
 function checksFor(scheme: Scheme, r: RoleValues): ContrastCheck[] {
-  const page = PAGE[scheme];
+  const page = PAGE[scheme].oklch;
+  const hovered = hoveredFill(r['bg-filled-accent'], r['bg-filled-hover-accent'], scheme);
   return [
     check('Accent text on the page', r['text-accent'], page, WCAG.text),
     check('Accent text on the accent tint', r['text-accent'], r['bg-accent'], WCAG.text),
     check('Text on the filled button', r['text-filled-accent'], r['bg-filled-accent'], WCAG.text),
-    check('Text on the hovered button', r['text-filled-accent'], r['bg-filled-hover-accent'], WCAG.text),
+    check('Text on the hovered button', hoveredText(r['text-filled-accent'], hovered), hovered, WCAG.text),
     check('Focus ring on the page', r['focus-accent'], page, WCAG.large),
   ];
 }

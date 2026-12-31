@@ -1,7 +1,6 @@
 ---
 componentKey: field
 importPath: 'import { Field } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/field/Field.tsx
 since: 1.1.0
 propsTables: Field=field.main
 ---

@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 // With the header and footer the skip link has its target and the message a <main>.
 export default function NotFound() {
   return (
-    <Col noGap primary className="lp-site min-h-screen">
+    <Col noGap primary minHDvh className="lp-site">
       <LandingHeader/>
       <Row noGap justifyCenter itemsStretch flex1>
         {/* The skip link's target: focusable from script only, and no ring around the whole region */}

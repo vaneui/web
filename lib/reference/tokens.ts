@@ -91,10 +91,17 @@ export const SPACING_STEPS: ReadonlyArray<{ step: number; px: number; path: stri
   .filter((key) => /^\d+$/.test(key))
   .map((key) => ({ step: Number(key), px: lengthAt(`spacing.${key}`), path: `spacing.${key}` }));
 
-/** What the spacing group says of itself */
-export const SPACING_DESCRIPTION = descriptionAt('spacing');
+/** How the scale is used, for the picture and the table of it (Markdown inline code for names) */
+export const SPACING_USE = `Most paddings and gaps are a step of \`${SPACING_BASE.css}\`, which is ${SPACING_BASE.px}px: step 4 is four times it, ${4 * SPACING_BASE.px}px. The side padding of a control follows the control's height instead.`;
 
 /* ---------- corners ---------- */
+
+/** What each corner variable changes, in plain words (Markdown inline code for names) */
+const RADIUS_USES = {
+  base: 'The base of the corners of a `Card`, `Accordion`, `Alert`, `Modal` and `Popup`. A control such as a `Button` does not follow it.',
+  scale: 'Below 1 corners are sharper (0 is square), above 1 a `Card`, `Modal` and `Popup` are rounder. A `pill` keeps its shape.',
+  squircleScale: 'The radius of the default `squircle` shape as a multiple of the `rounded` one, in browsers that draw squircles',
+};
 
 const radiusSteps = (group: 'surface' | 'control') => SIZES.map((size) => ({ size, px: lengthAt(`radius.${group}.${size}`), path: `radius.${group}.${size}` }));
 
@@ -103,17 +110,16 @@ export const RADII = {
   surface: radiusSteps('surface'),
   /** A control (Button, IconButton, the fields) at the rounded shape */
   control: radiusSteps('control'),
-  surfaceDescription: descriptionAt('radius.surface'),
-  controlDescription: descriptionAt('radius.control'),
   base: { px: lengthAt('radius.base'), css: requireCss('radius.base') },
-  /** `--br-scale`: multiplies every corner; its description says where a control stops changing */
-  scale: { value: numberAt('radius.scale'), css: requireCss('radius.scale'), description: descriptionAt('radius.scale') ?? '' },
+  /** `--br-scale`: multiplies every corner */
+  scale: { value: numberAt('radius.scale'), css: requireCss('radius.scale'), description: RADIUS_USES.scale },
   /** `--squircle-scale`: a squircle's radius as a multiple of the rounded one */
-  squircleScale: { value: numberAt('radius.squircleScale'), css: requireCss('radius.squircleScale'), description: descriptionAt('radius.squircleScale') },
+  squircleScale: { value: numberAt('radius.squircleScale'), css: requireCss('radius.squircleScale'), description: RADIUS_USES.squircleScale },
 };
+export const RADIUS_BASE_USE = RADIUS_USES.base;
 
 /** Where the default squircle and `rounded` look the same (Markdown inline code for names) */
-export const SQUIRCLE_SUPPORT = 'The default shape, `squircle`, draws `corner-shape: squircle` at 2.4 times the radius. Browsers without `corner-shape` (Firefox, and Safari before 27.3) draw a squircle exactly like `rounded`.';
+export const SQUIRCLE_SUPPORT = 'The default shape, `squircle`, is a softer curve that begins further from the corner. Firefox and older versions of Safari draw it like `rounded`.';
 
 /** The corner scales the radius block draws a Card and a Button at */
 export const CORNER_SCALES: readonly number[] = [0, 0.5, 1, 2];
@@ -125,7 +131,8 @@ export const CONTROL_HEIGHTS: ReadonlyArray<{ size: Size; px: number; path: stri
   px: lengthAt(`controlHeight.${size}`),
   path: `controlHeight.${size}`,
 }));
-export const CONTROL_HEIGHTS_DESCRIPTION = descriptionAt('controlHeight');
+/** Which components stand level in a row (Markdown inline code for names) */
+export const CONTROL_HEIGHTS_DESCRIPTION = 'Controls of one size are the same height: a `Button`, an `IconButton`, a field, a `NavLink`, a `MenuItem` and an `Avatar`.';
 /** Button, IconButton, Input, Textarea and Select default to sm */
 export const DEFAULT_CONTROL_SIZE: Size = 'sm';
 
@@ -199,9 +206,9 @@ const DURATION_USES: Record<string, string> = {
   'duration-slow': 'A panel or a sheet that crosses the screen, for your own animation',
 };
 const TIMING_USES: Record<string, string> = {
-  timing: 'The ease-out curve every transition of the components runs on',
+  timing: 'Every transition of the components: it starts fast and slows down',
   'timing-enter': 'Something coming in, for your own animation: the same curve as `--transition-timing`',
-  'timing-exit': 'Something leaving, for your own animation: an ease-in',
+  'timing-exit': 'Something leaving, for your own animation: it starts slowly and speeds up',
 };
 
 export const DURATIONS: ReadonlyArray<{ name: string; css: string; ms: number; description: string | null }> = ['duration-fast', 'duration', 'duration-slow'].map((name) => {
@@ -227,14 +234,13 @@ const Z_USES: Record<string, string> = {
   popup: 'A `Popup`, the Menu dropdown and a `Tooltip`',
 };
 
-export const Z_LAYERS: ReadonlyArray<{ name: string; css: string; value: number; description: string | null; usedBy: string | null }> = keysOf(FILE.zIndex).map((name) => ({
+export const Z_LAYERS: ReadonlyArray<{ name: string; css: string; value: number; usedBy: string | null }> = keysOf(FILE.zIndex).map((name) => ({
   name,
   css: requireCss(`zIndex.${name}`),
   value: numberAt(`zIndex.${name}`),
-  description: descriptionAt(`zIndex.${name}`),
   usedBy: Z_USES[name] ?? null,
 }));
-export const Z_DESCRIPTION = descriptionAt('zIndex');
+export const Z_DESCRIPTION = 'A layer with a higher number covers one with a lower number. Of two open overlays, the one opened last is on top.';
 
 /** The props that act below each breakpoint */
 export const BREAKPOINT_PROPS: Record<string, string[]> = {
@@ -243,11 +249,10 @@ export const BREAKPOINT_PROPS: Record<string, string[]> = {
   desktop: ['laptopStack', 'laptopHide', 'laptopShow', 'laptopWFull'],
 };
 
-export const BREAKPOINTS: ReadonlyArray<{ name: string; css: string; px: number; description: string | null; props: string[] }> = ['mobile', 'tablet', 'desktop'].map((name) => ({
+export const BREAKPOINTS: ReadonlyArray<{ name: string; css: string; px: number; props: string[] }> = ['mobile', 'tablet', 'desktop'].map((name) => ({
   name,
   css: `--breakpoint-${name}`,
   px: lengthAt(`breakpoint.${name}`),
-  description: descriptionAt(`breakpoint.${name}`),
   props: BREAKPOINT_PROPS[name],
 }));
 
@@ -278,7 +283,7 @@ export const SIZE_STEPS: ReadonlyArray<{
   {
     what: 'Padding of a Card or Modal', components: ['Card', 'Modal'], draw: 'Card', measure: 'padding-block',
     values: steps({ xs: [12, 12, 8], sm: [16, 16, 12], md: [24, 20, 16], lg: [32, 24, 20], xl: [40, 32, 24] }),
-    note: 'The parts of a Card or Modal pad on the same curve, and an Accordion row takes its inline padding.',
+    note: 'The parts of a Card or Modal have the same padding, and a row of an Accordion has the same side padding.',
   },
   {
     what: 'Padding of a Popup or Alert', components: ['Popup', 'Alert'], draw: 'Alert', measure: 'padding-block',
@@ -291,7 +296,7 @@ export const SIZE_STEPS: ReadonlyArray<{
   {
     what: 'Padding of a Section', components: ['Section'], draw: 'Section', measure: 'padding-block',
     values: steps({ xs: [24, 12, 8], sm: [36, 18, 12], md: [48, 24, 16], lg: [72, 36, 24], xl: [96, 48, 32] }),
-    note: 'The top and bottom padding. At lg and xl the side padding stops at 32px below 1024px and 16px below 768px.',
+    note: 'At lg and xl the side padding is at most 32px on a tablet and 16px on a phone.',
   },
   {
     what: 'Gap in a Section', components: ['Section'], draw: 'Section', measure: 'gap',
@@ -322,7 +327,7 @@ export type TokenGroupId = 'color' | 'typography' | 'spacing' | 'radius' | 'heig
 
 /** What each group's tokens are for, in a reader's words: shown under its name, and searched ("padding" finds spacing) */
 export const GROUP_DESCRIPTIONS: Record<TokenGroupId, string> = {
-  color: 'The text, background, border and focus colors of each appearance in light and dark, the role and chart colors for your own elements, and the ramp of neutral grays. To change a gray of the components, change the token that uses it, not the ramp.',
+  color: 'The text, background, border and focus colors of each appearance in light and dark, the role and chart colors for your own elements, and the ramp of neutral grays. To change a gray of the components, change the token that uses it, not the ramp. The values for a system set to higher contrast have their own label.',
   typography: 'The font families and weights, and the font size, line height and letter spacing of Text and the titles at each size and screen width. In a Card, a Modal or a Popup, a Text without a size is 14px.',
   spacing: 'The steps that most paddings and gaps of the components are taken from. A step is named by how many times the base it is.',
   radius: 'The corner radius of a surface (a Card, a Modal, a Popup) and of a control (a Button, a field) at each size in the rounded shape, and the scales that make corners rounder or sharper.',
@@ -331,12 +336,12 @@ export const GROUP_DESCRIPTIONS: Record<TokenGroupId, string> = {
   motion: 'How long the components take to change, and the curves they change along.',
   'z-index': 'The stacking order of overlays, modals and popups.',
   breakpoint: 'The screen widths the responsive props act below.',
-  other: 'The colors for readers who ask their system for more contrast, the widths of a Container and a Modal, the padding of a Card, the focus ring, the border width, the backdrop of an overlay and the opacity of a disabled control.',
+  other: 'The widths of a Container and a Modal, the padding of a Card, the focus ring, the border width, the backdrop of an overlay and the opacity of a disabled control.',
 };
 
 /** The group of a token by its path: colors and shadows of both schemes, then the file's own groups */
 export function groupOf(path: string): TokenGroupId {
-  const [top, second] = path.split('.');
+  const [top, second] = path.replace(/^moreContrast\./, '').split('.');
   if (top === 'palette' || ((top === 'light' || top === 'dark') && second === 'color')) return 'color';
   if ((top === 'light' || top === 'dark') && second === 'shadow') return 'shadow';
   const byTop: Record<string, TokenGroupId> = { typography: 'typography', spacing: 'spacing', radius: 'radius', controlHeight: 'height', transition: 'motion', zIndex: 'z-index', breakpoint: 'breakpoint' };
@@ -349,8 +354,10 @@ export type SampleKind = 'color' | 'shadow' | 'length' | 'duration' | 'curve' | 
 /** One value of a row: a token at one path, as text and as what its sample draws */
 export interface RowValue {
   path: string;
-  /** The scheme of a scheme color or shadow */
+  /** The scheme of a scheme color or shadow, and of the overlay's backdrop */
   scheme: Scheme | null;
+  /** What a color becomes when the system asks for more contrast */
+  moreContrast: boolean;
   text: string;
   /** A color: its hex and alpha */
   color?: { hex: string; alpha: number };
@@ -369,7 +376,7 @@ export interface TokenRow {
   group: TokenGroupId;
   /** The CSS name the stylesheet declares, else the token's tokens.json path */
   name: string;
-  /** The tokens.json paths it shows: a light and a dark one for a scheme color or shadow */
+  /** The tokens.json paths it shows: a light and a dark one for a scheme color or shadow, then those of more contrast */
   paths: string[];
   values: RowValue[];
   /** What the token is for, in the site's words; null for one the site does not know yet */
@@ -405,7 +412,7 @@ export function cssNameOf(path: string, node: Json | undefined = nodeAt(path)): 
   if (typeof named === 'string') return named;
   const step = /^palette\.([\w-]+)\.([\w-]+)$/.exec(path);
   if (step) return `--color-${step[1]}-${step[2]}`;
-  const m = /^(?:(?:light|dark)\.(color|shadow)|(transition|breakpoint))\.([\w-]+)$/.exec(path);
+  const m = /^(?:(?:moreContrast\.)?(?:light|dark)\.(color|shadow)|(transition|breakpoint))\.([\w-]+)$/.exec(path);
   return m ? `--${m[1] ?? m[2]}-${m[3]}` : null;
 }
 
@@ -415,8 +422,8 @@ const round = (n: number, places = 2) => Math.round(n * 10 ** places) / 10 ** pl
 
 /** A token's value at a path, as text and as what a sample draws */
 function rowValue(leaf: Leaf, file: Json): { value: RowValue; kind: SampleKind } {
-  const scheme = /^(light|dark)\./.exec(leaf.path)?.[1] as Scheme | undefined ?? null;
-  const base = { path: leaf.path, scheme };
+  const schemed = /^(moreContrast\.)?(light|dark)\.|^overlay\.background\.(light|dark)$/.exec(leaf.path);
+  const base = { path: leaf.path, scheme: (schemed?.[2] ?? schemed?.[3] ?? null) as Scheme | null, moreContrast: Boolean(schemed?.[1]) };
   const raw = resolve(leaf.node.$value, file);
   if (raw && typeof raw === 'object' && !Array.isArray(raw) && typeof (raw as RawColor).hex === 'string') {
     const color = { hex: (raw as RawColor).hex.toLowerCase(), alpha: (raw as RawColor).alpha ?? 1 };
@@ -491,9 +498,7 @@ const TOKEN_USES: Record<string, string> = {
   'typography.letterSpacing.base': 'The letter spacing of body text, links and a `Title`',
   'typography.letterSpacing.display': 'The letter spacing of a `SectionTitle`',
   'spacing.base': 'The base that every spacing step multiplies',
-  'radius.base': 'The base of the corners of a `Card`, `Accordion`, `Alert`, `Modal` and `Popup`. A control such as a `Button` does not follow it.',
-  'radius.scale': 'Below 1 corners are sharper (0 is square), above 1 a `Card`, `Modal` and `Popup` are rounder. A `pill` keeps its shape.',
-  'radius.squircleScale': 'The radius of the default `squircle` shape as a multiple of the `rounded` one, in browsers that draw squircles',
+  ...Object.fromEntries(Object.entries(RADIUS_USES).map(([name, use]) => [`radius.${name}`, use])),
   'opacity.disabled': 'How faint a disabled control looks',
   'borderWidth.default': 'The border of a `Card`, a field and an outline control',
   'focusRing.width': 'How thick the ring around a focused `Button`, `Checkbox` or `Link` is',
@@ -509,9 +514,8 @@ const SCREENS: Record<string, string> = { base: 'screens from 1024px up', tablet
 /** The tokens of one family, whose name says the size, the mode or the screen */
 const FAMILY_USES: ReadonlyArray<[RegExp, (...parts: string[]) => string | null | undefined]> = [
   [/^palette\.neutral\.(\d+)$/, (step) => NEUTRAL_USES[step]],
-  [/^(?:light|dark)\.color\.(.+)$/, (name) => COLOR_USES.get(`--color-${name}`)],
+  [/^(?:moreContrast\.)?(?:light|dark)\.color\.(.+)$/, (name) => COLOR_USES.get(`--color-${name}`)],
   [/^(?:light|dark)\.shadow\.(.+)$/, (name) => SHADOW_USES[name]],
-  [/^moreContrast\.(light|dark)\.color\.(.+)$/, (scheme, name) => `Replaces \`--color-${name}\` in ${scheme} mode when the system asks for more contrast`],
   [/^typography\.fontWeight\.(\w)(\w+)$/, (first, rest) => `Text with \`font${first.toUpperCase()}${rest}\``],
   [/^typography\.fontSizeUnit\.(\w+)$/, (size) => `The font size of \`Text\`, a \`Link\`, a \`List\` and a \`Table\` at \`${size}\`${size === DEFAULT_CONTROL_SIZE ? ', and by default of a `Label`, a `NavLink` and a `MenuItem`' : ''}, as a multiple of 2px`],
   [/^typography\.[\w-]+\.\w+\.(base|tablet|mobile)$/, (screen) => `On ${SCREENS[screen]}`],
@@ -541,7 +545,13 @@ function noteOf(path: string): string | null {
 /** A note as the page shows it: its inline code marks dropped */
 export const plainText = (text: string) => text.replace(/`([^`]+)`/g, '$1');
 
-/** In the file's order. A scheme color or shadow is one row for its light and its dark token. */
+/** What a value of a row with several is for: `Light`, or `Dark, more contrast`; null for the only value of a row */
+export function valueLabel(row: TokenRow, { scheme, moreContrast }: RowValue): string | null {
+  if (!scheme || (row.values.length === 1 && !moreContrast)) return null;
+  return `${scheme === 'light' ? 'Light' : 'Dark'}${moreContrast ? ', more contrast' : ''}`;
+}
+
+/** In the file's order. The tokens of one CSS name are one row: light, dark and what more contrast makes of them. */
 export function allTokenRows(file: unknown = FILE): TokenRow[] {
   const json = file as Json;
   const rows = new Map<string, { leaves: Leaf[]; values: RowValue[]; kind: SampleKind }>();

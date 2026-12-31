@@ -1,7 +1,6 @@
 ---
 componentKey: tooltip
 importPath: 'import { Tooltip } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/tooltip/Tooltip.tsx
 since: 1.1.0
 ---
 

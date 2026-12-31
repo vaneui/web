@@ -1,7 +1,6 @@
 ---
 componentKey: text
 importPath: 'import { Text } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/typography/text/Text.tsx
 since: 1.0.0
 ---
 

@@ -2,14 +2,16 @@
 
 import React, { useId, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Button, Col, Row, Stack, Text } from '@vaneui/ui';
+import { Button, Col, Icon, Row, Stack, Text } from '@vaneui/ui';
 import Image from "next/image";
-import { Check, ChevronDown, ChevronUp, Copy, Terminal } from "lucide-react";
+import { ChevronDown, ChevronUp, Terminal } from "lucide-react";
 import { Highlight, Language } from 'prism-react-renderer';
 import { darkTheme, lightTheme } from './themes';
 import './prismJsx';
 import './prismLanguages';
+import { useCopy } from '../utils/useCopy';
 import { useIsDark } from '../utils/useIsDark';
+import { CopyIcon } from './CopyIcon';
 
 /** With `collapseLong`, code of more lines than this starts collapsed */
 export const COLLAPSE_OVER_LINES = 40;
@@ -37,15 +39,14 @@ interface CodeBlockProps {
 }
 
 // Decorative: empty alt, so screen readers skip it instead of announcing "react-icon, image" before each block
-function getLanguageIcon(language: string) {
-  const imgClasses = "w-5 h-5 greyscale";
+function LanguageIcon({ language }: { language: string }) {
   switch (language) {
     case 'tsx':
-      return <Image src="/logo/react-icon.svg" width={20} height={20} className={imgClasses} alt=""/>
+      return <Image src="/logo/react-icon.svg" width={20} height={20} alt=""/>
     case 'css':
-      return <Image src="/logo/css.svg" width={20} height={20} className={imgClasses} alt=""/>
+      return <Image src="/logo/css.svg" width={20} height={20} alt=""/>
     default:
-      return <Terminal className={imgClasses} aria-hidden="true"/>
+      return <Terminal/>
   }
 }
 
@@ -61,7 +62,8 @@ export function CodeBlock({
                             attached = false,
                             collapseLong = false,
                           }: CodeBlockProps) {
-  const [copied, setCopied] = useState(false);
+  const { state, copy } = useCopy();
+  const copied = state === 'copied';
   const isDark = useIsDark();
 
   const lineCount = code.trim().split('\n').length;
@@ -105,14 +107,6 @@ export function CodeBlock({
     </>
   ) : lines;
 
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(code).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1000);
-    });
-  };
-
-  const Icon = getLanguageIcon(language);
   const currentTheme = theme === 'dark' || isDark ? darkTheme : lightTheme;
 
   return (
@@ -122,17 +116,15 @@ export function CodeBlock({
          className={collapsible ? `${className} print:block` : className}>
       <Stack primary xs row justifyBetween hidden={!showHeader} borderB>
         <Row xs>
-          <span className="w-5 h-5 grayscale">
-            {Icon}
-          </span>
+          <Icon className="grayscale"><LanguageIcon language={language}/></Icon>
           {fileName && <Text sm fontMono secondary>{fileName}</Text>}
         </Row>
-        <Button xs onClick={copyToClipboard} primary={!copied} success={copied}>
-          {copied ? <Check className="size-4" aria-hidden="true"/> : <Copy className="size-4" aria-hidden="true"/>}
-          {copied ? "Copied!" : "Copy"}
+        <Button xs onClick={() => copy(code)} primary={!copied} success={copied}>
+          <CopyIcon state={state}/>
+          {copied ? 'Copied!' : state === 'failed' ? 'Copy failed' : 'Copy'}
         </Button>
         {/* Screen readers do not announce a focused button's new name, so the status line says it */}
-        <Text srOnly as="span" role="status">{copied ? 'Code copied' : ''}</Text>
+        <Text srOnly as="span" role="status">{copied ? 'Code copied' : state === 'failed' ? 'Copy failed' : ''}</Text>
       </Stack>
       <Stack xs primary noPadding overflowXAuto hFull className={collapsible ? 'print:h-auto' : undefined}>
         <Highlight
@@ -229,7 +221,7 @@ export function CodeBlock({
       {collapsible && (
         <Stack primary xs row justifyCenter borderT sticky={open} className="bottom-0 noscript:hidden print:hidden">
           <Button xs ghost secondary aria-expanded={open} aria-controls={restId} onClick={toggle}>
-            {open ? <ChevronUp className="size-4" aria-hidden="true"/> : <ChevronDown className="size-4" aria-hidden="true"/>}
+            {open ? <ChevronUp aria-hidden="true"/> : <ChevronDown aria-hidden="true"/>}
             {open ? 'Show less' : `Show all ${lineCount} lines`}
           </Button>
         </Stack>

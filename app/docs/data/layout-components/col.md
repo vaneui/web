@@ -1,7 +1,6 @@
 ---
 componentKey: col
 importPath: 'import { Col } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/col/Col.tsx
 since: 1.0.0
 ---
 

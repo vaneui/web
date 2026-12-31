@@ -13,7 +13,7 @@ import {
 } from '../../../lib/color/color';
 import { colorParams, readColorParams } from '../../../lib/color/links';
 import {
-  STEPS, generateTheme, plainCss, roleStyle, tailwindTheme, tokensJson, vaneuiCss,
+  PAGE, STEPS, generateTheme, plainCss, roleStyle, tailwindTheme, tokensJson, vaneuiCss,
   type ColorFormat, type GeneratedTheme, type Mode, type Scheme,
 } from '../../../lib/color/theme';
 
@@ -71,7 +71,7 @@ function Sheet({ theme, scheme }: { theme: GeneratedTheme; scheme: Scheme }) {
     <Card data-theme={scheme} style={roleStyle(theme, scheme) as React.CSSProperties} minW0 flex1>
       <Row justifyBetween itemsBaseline>
         <Text sm fontSemibold>{scheme === 'light' ? 'Light' : 'Dark'}</Text>
-        <Text xs tertiary fontMono>{scheme === 'light' ? 'on white' : 'on gray-950'}</Text>
+        <Text xs tertiary fontMono>on {PAGE[scheme].name}</Text>
       </Row>
       <Row sm flexWrap>
         <Button accent filled>Save changes</Button>
@@ -160,7 +160,7 @@ export function ThemeGenerator() {
           <Card>
             <Title sm as="h2">Brand color</Title>
             <ColorField label="Color" value={brand} onChange={setBrand}
-                        description="Any CSS color: hex, rgb(), hsl() or oklch()."/>
+                        description="A hex, rgb(), hsl() or oklch() color."/>
             <Row xs flexWrap role="group" aria-label="Presets">
               {PRESETS.map(p => (
                 <Chip key={p.name} sm as="button" type="button" onClick={() => setBrand(parseColor(p.hex)!.oklch)}>

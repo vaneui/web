@@ -2,7 +2,6 @@
 componentKey: skeleton
 propsTables: Skeleton=skeleton
 importPath: 'import { Skeleton } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/skeleton/Skeleton.tsx
 since: 1.8.0
 ---
 

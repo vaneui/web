@@ -1,7 +1,6 @@
 ---
 componentKey: spinner
 importPath: 'import { Spinner } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/spinner/Spinner.tsx
 since: 1.1.0
 ---
 

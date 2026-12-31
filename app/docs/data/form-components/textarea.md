@@ -1,7 +1,6 @@
 ---
 componentKey: textarea
 importPath: 'import { Textarea } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/textarea/Textarea.tsx
 since: 1.1.0
 ---
 

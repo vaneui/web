@@ -1,7 +1,6 @@
 ---
 componentKey: row
 importPath: 'import { Row } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/row/Row.tsx
 since: 1.0.0
 ---
 

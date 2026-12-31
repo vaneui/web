@@ -76,6 +76,10 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+/** The chosen theme, else the system's. Only the read is caught: a browser that blocks storage still has a system. */
+const THEME_SCRIPT = `var t;try{t=localStorage.getItem('theme')}catch(e){}
+document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')`;
+
 export default function RootLayout({children}: {
   children: React.ReactNode;
 }) {
@@ -83,7 +87,7 @@ export default function RootLayout({children}: {
     <html lang="en" suppressHydrationWarning>
     <head>
       {/* sets data-theme before first paint so dark visitors never see a light flash */}
-      <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}` }}/>
+      <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }}/>
       <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96"/>
       <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
       <link rel="shortcut icon" href="/favicon.ico"/>

@@ -62,17 +62,18 @@ export function BlockThumb({ block }: { block: BlockMeta }) {
             style={{ width: fit.width, height: fit.height, transform: `scale(${fit.scale})` }}/>
   ) : fit !== null && near && (
     // A block that fills the viewport (min-h-dvh) fills the box instead, so a centered card stays in view
-    <div inert className="pointer-events-none absolute top-0 left-0 origin-top-left select-none [&_.min-h-dvh]:min-h-full"
+    <Col noGap block inert pointerEventsNone absolute
+         className="top-0 left-0 origin-top-left select-none [&_.min-h-dvh]:min-h-full"
          style={{ width: fit.width, height: fit.height, transform: `scale(${fit.scale})` }}>
       {isCard ? (
         // Auto margins centre the card while it fits and keep its top in view when it is taller than the stage
-        <Col noGap itemsCenter paddingY className="size-full">
+        <Col noGap itemsCenter paddingY wFull hFull>
           <div className="my-auto" style={{ width: cardWidth }}><BlockRender slug={block.slug}/></div>
         </Col>
       ) : (
         <BlockRender slug={block.slug}/>
       )}
-    </div>
+    </Col>
   );
 
   return (
@@ -83,10 +84,10 @@ export function BlockThumb({ block }: { block: BlockMeta }) {
           {[0, 1, 2].map(i => <span key={i} className="size-1.5 rounded-full bg-current opacity-20"/>)}
         </Row>
       )}
-      <div ref={boxRef} className="relative min-h-0 w-full flex-1 overflow-hidden">
+      <Col ref={boxRef} noGap relative wFull flex1 overflowHidden className="min-h-0">
         {isCard && <div className="lp-dots lp-dots--soft"/>}
         {scaled}
-      </div>
+      </Col>
     </Col>
   );
 }

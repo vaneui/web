@@ -26,7 +26,7 @@ Every appearance reads ten tokens: text, tint, hover and pressed steps, the fill
 color-palette
 ```
 
-Pick an appearance to see its tokens with hex values, what paints them and their contrast. The copy button puts the `var()` on the clipboard.
+Pick an appearance to see its tokens with their hex values and the parts that use them. The copy button puts the `var()` on the clipboard.
 
 ```reference
 color-appearances

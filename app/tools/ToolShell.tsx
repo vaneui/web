@@ -13,7 +13,7 @@ import { TOOLS, getTool, toolHref } from './tools';
 /** The site header, the railed 80rem column and the site footer, around the tools and their hub */
 export function ToolsFrame({ children }: { children: React.ReactNode }) {
   return (
-    <Col noGap primary className="lp-site min-h-screen">
+    <Col noGap primary minHDvh className="lp-site">
       <LandingHeader/>
       <Row noGap justifyCenter itemsStretch flex1>
         {/* The skip link's target: focusable from script only, and no ring around the whole region */}

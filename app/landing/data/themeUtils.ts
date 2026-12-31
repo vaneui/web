@@ -30,52 +30,10 @@ export function serializeDefaults(defaults: ThemeDefaults): string {
   return lines.join('\n');
 }
 
-export function serializeCssVars(cssVars: string): string {
-  const rootVars: string[] = [];
-  const nestedRules: string[] = [];
+/** CSS variables, by name */
+export type CssVars = Record<`--${string}`, string>;
 
-  cssVars
-    .trim()
-    .split('\n')
-    .map(line => line.trim())
-    .filter(line => line.length > 0)
-    .forEach(line => {
-      // Check for nested selector pattern: [&_.selector]:[--var:value]
-      const nestedMatch = line.match(/^\[&_\.([^\]]+)\]:\[([^\]]+)\]$/);
-      if (nestedMatch) {
-        const selector = nestedMatch[1];
-        const varPart = nestedMatch[2];
-        const colonIdx = varPart.indexOf(':');
-        if (colonIdx !== -1) {
-          const varName = varPart.slice(0, colonIdx);
-          const value = varPart.slice(colonIdx + 1);
-          nestedRules.push(`  .${selector} { ${varName}: ${value}; }`);
-        }
-        return;
-      }
-
-      // Simple var pattern: [--var:value]
-      if (line.startsWith('[') && line.endsWith(']')) {
-        const inner = line.slice(1, -1);
-        const colonIndex = inner.indexOf(':');
-        if (colonIndex !== -1) {
-          const varName = inner.slice(0, colonIndex);
-          const value = inner.slice(colonIndex + 1);
-          rootVars.push(`  ${varName}: ${value};`);
-        }
-      }
-    });
-
-  if (rootVars.length === 0 && nestedRules.length === 0) return '';
-
-  let result = '.theme-wrapper {\n';
-  if (rootVars.length > 0) {
-    result += rootVars.join('\n') + '\n';
-  }
-  if (nestedRules.length > 0) {
-    result += '\n' + nestedRules.join('\n') + '\n';
-  }
-  result += '}';
-
-  return result;
+/** The CSS a reader copies: the variables on an element around the components */
+export function serializeCssVars(cssVars: CssVars): string {
+  return ['.theme-wrapper {', ...Object.entries(cssVars).map(([name, value]) => `  ${name}: ${value};`), '}'].join('\n');
 }

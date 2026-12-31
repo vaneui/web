@@ -1,14 +1,12 @@
 'use client';
 
-import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button, Kbd, Row, Text } from '@vaneui/ui';
 import { Search } from 'lucide-react';
 import { SearchDialog } from './SearchDialog';
 import { loadSearchIndex } from './loadSearchIndex';
 import { togglesSearch } from './searchShortcut';
-
-const noSubscribe = () => () => {};
-const isApple = () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+import { isApple, useApple } from '../../utils/useApple';
 
 /** Typing in a field (or the playground editor) keeps `/` for itself */
 function isTyping(target: EventTarget | null): boolean {
@@ -20,7 +18,7 @@ function isTyping(target: EventTarget | null): boolean {
 export function DocsSearch({ className }: { className?: string }) {
   const [open, setOpen] = useState(false);
   // The shortcut hint names the platform's key; nothing renders until the client knows it
-  const apple = useSyncExternalStore(noSubscribe, isApple, () => null);
+  const apple = useApple();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -47,7 +45,7 @@ export function DocsSearch({ className }: { className?: string }) {
               aria-haspopup="dialog" aria-keyshortcuts={apple ? 'Meta+K /' : 'Control+K /'}
               onClick={() => setOpen(true)} onPointerEnter={preload} onFocus={preload}>
         <Row xs>
-          <Search aria-hidden="true" className="size-3.5"/>
+          <Search aria-hidden="true"/>
           {/* The visible label names the button; on a phone it stays for screen readers only */}
           <Text as="span" inheritSize className="max-mobile:sr-only">Search docs</Text>
         </Row>

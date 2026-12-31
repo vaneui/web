@@ -1,7 +1,6 @@
 ---
 componentKey: divider
 importPath: 'import { Divider } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/divider/Divider.tsx
 since: 1.0.0
 ---
 

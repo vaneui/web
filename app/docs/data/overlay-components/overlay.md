@@ -1,7 +1,6 @@
 ---
 componentKey: overlay
 importPath: 'import { Overlay } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/overlay/Overlay.tsx
 since: 1.0.0
 ---
 

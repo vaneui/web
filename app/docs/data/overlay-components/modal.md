@@ -1,7 +1,6 @@
 ---
 componentKey: modal
 importPath: 'import { Modal, ModalHeader, ModalBody, ModalFooter, ModalCloseButton } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/modal/Modal.tsx
 since: 1.0.0
 propsTables: Modal=modal.content, ModalHeader=modal.header, ModalBody=modal.body, ModalFooter=modal.footer, ModalCloseButton=modal.closeButton
 ---

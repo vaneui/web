@@ -1,7 +1,6 @@
 ---
 componentKey: stack
 importPath: 'import { Stack } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/stack/Stack.tsx
 since: 1.0.0
 ---
 

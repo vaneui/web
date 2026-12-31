@@ -51,7 +51,7 @@ Each appearance has ten colors. A text color, a tint (a very light background), 
 color-palette
 ```
 
-The [Design Tokens](/docs/foundations/design-tokens#color) page lists each of these tokens with its hex value and contrast. To see the palette your own brand color makes, try a seed in the [Theme Generator](/tools/theme-generator).
+The [Design Tokens](/docs/foundations/design-tokens#color) page lists each of these tokens with its hex value and what uses it. To see the palette your own brand color makes, try a seed in the [Theme Generator](/tools/theme-generator).
 
 ## Pick an appearance for what it means
 

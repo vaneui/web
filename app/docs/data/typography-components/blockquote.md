@@ -1,7 +1,6 @@
 ---
 componentKey: blockquote
 importPath: 'import { Blockquote } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/typography/blockquote/Blockquote.tsx
 since: 1.0.0
 ---
 

@@ -1,24 +1,21 @@
-import { PartialTheme, ThemeDefaults } from '@vaneui/ui';
+import type { ThemeDefaults } from '@vaneui/ui';
+import type { CssVars } from './themeUtils';
 
-export const strictTheme: PartialTheme = {};
-
-// CSS variable overrides for strict theme - applied via wrapper className
-export const strictCssVars = `
-  [--color-bg-layout-primary:var(--color-gray-100)]
-  [--color-border-primary:var(--color-gray-900)]
-  [--color-text-primary:black]
-  [--color-bg-filled-success:var(--color-gray-900)]
-  [--color-bg-filled-hover-success:black]
-  [--color-bg-filled-active-success:var(--color-gray-700)]
-  [--color-border-filled-success:black]
-  [--color-border-secondary:black]
-  [--color-text-secondary:var(--color-gray-900)]
-  [--color-bg-primary:white]
-  [--color-bg-secondary:white]
-  [--bw:2px]
-  [--rw:2px]
-  [&_.vane-button]:[--aspect-ratio:3]
-`;
+export const strictCssVars: CssVars = {
+  '--bw': '2px',
+  '--rw': '2px',
+  '--color-bg-primary': '#ffffff',
+  '--color-bg-raised': '#ffffff',
+  '--color-bg-secondary': '#ffffff',
+  '--color-bg-tertiary': '#f3f4f6',
+  '--color-border-primary': '#111827',
+  '--color-border-secondary': '#000000',
+  '--color-text-primary': '#000000',
+  '--color-text-secondary': '#111827',
+  '--color-bg-filled-success': '#111827',
+  '--color-bg-filled-hover-success': '#000000',
+  '--color-bg-filled-active-success': '#374151',
+};
 
 export const strictDefaults: ThemeDefaults = {
   title: {

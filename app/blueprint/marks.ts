@@ -16,9 +16,6 @@ export type Size =
 /** No size of its own: `covers` says `of` covers `to` inside its border, `centers` that `of` holds `to` in its middle. */
 export type Doing = 'covers' | 'centers';
 
-export type Measure = Size | Doing;
-
-
 interface Marked {
   /** The plain word on the label */
   word: string;

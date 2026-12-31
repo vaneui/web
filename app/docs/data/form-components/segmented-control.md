@@ -2,7 +2,6 @@
 componentKey: segmentedControl
 propsTables: SegmentedControl=segmentedControl.main, SegmentedControlItem=segmentedControl.item
 importPath: 'import { SegmentedControl, SegmentedControlItem } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/segmentedControl/SegmentedControl.tsx
 since: 1.8.0
 ---
 

@@ -1,7 +1,6 @@
 ---
 componentKey: grid3
 importPath: 'import { Grid2, Grid3, Grid4, Grid5, Grid6 } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/grid/Grid3.tsx
 since: 1.0.0
 propsTables: Grid2 to Grid6=grid3
 ---

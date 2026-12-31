@@ -2,7 +2,6 @@
 componentKey: avatar
 propsTables: Avatar=avatar, AvatarGroup=avatarGroup
 importPath: 'import { Avatar, AvatarGroup } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/avatar/Avatar.tsx
 since: 1.8.0
 ---
 

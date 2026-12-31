@@ -1,7 +1,6 @@
 ---
 componentKey: code
 importPath: 'import { Code } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/code/Code.tsx
 since: 1.0.0
 ---
 

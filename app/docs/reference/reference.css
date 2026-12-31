@@ -113,6 +113,7 @@
 }
 /* A narrow panel (a phone) gives the chips the whole row: the appearance's name goes above them */
 @container ref-panel (width < 19rem) {
+  .ref-palette-grid { gap: 0.75rem; }
   .ref-palette-row { grid-template-columns: repeat(10, minmax(0, 1fr)); }
   .ref-palette-name { grid-column: 1 / -1; }
   .ref-palette-corner { display: none; }

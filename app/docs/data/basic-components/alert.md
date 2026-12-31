@@ -1,7 +1,6 @@
 ---
 componentKey: alert
 importPath: 'import { Alert } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/alert/Alert.tsx
 since: 1.1.0
 ---
 

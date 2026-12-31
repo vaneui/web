@@ -2,7 +2,6 @@
 componentKey: breadcrumb
 propsTables: Breadcrumb=breadcrumb.main, BreadcrumbItem=breadcrumb.item
 importPath: 'import { Breadcrumb, BreadcrumbItem } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/breadcrumb/Breadcrumb.tsx
 since: 1.8.0
 ---
 

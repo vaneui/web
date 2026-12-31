@@ -1,7 +1,6 @@
 ---
 componentKey: sectionTitle
 importPath: 'import { SectionTitle } from "@vaneui/ui"'
-sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/typography/sectionTitle/SectionTitle.tsx
 since: 1.0.0
 ---
 
