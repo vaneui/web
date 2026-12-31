@@ -2413,6 +2413,92 @@ export function propsTableIssues(tables) {
     .map((t) => `the props table${t.label ? ` "${t.label}"` : ''} shows ${t.outside.map((c) => COLUMN_NAMES[c]).join(', ')} past the screen's edge, and nothing says more columns follow`);
 }
 
+/**
+ * A table of a docs page. `sight`: px of its wordiest column (`text`) that show, `whenWrapped`: with names broken
+ * @typedef {{ name: string, words: { text: string, lines: number }[], stuck: string[], text: string | null, sight: number, whenWrapped: number }} CodeTable
+ */
+
+/** Runs in the page: the tables of a docs page. @returns {CodeTable[]} */
+export function readTableCode() {
+  const shown = (el) => el.checkVisibility({ visibilityProperty: true }) && el.getBoundingClientRect().width > 0;
+  const plain = (text) => text.replace(/\s+/g, ' ').trim();
+  const rectsOf = (node) => {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    return [...range.getClientRects()].filter((r) => r.width > 0.5 && r.height > 0.5);
+  };
+  const linesOf = (el) => {
+    const lines = [];
+    for (const { top, bottom } of rectsOf(el)) if (!lines.some((l) => Math.min(l.bottom, bottom) - Math.max(l.top, top) > (bottom - top) / 2)) lines.push({ top, bottom });
+    return lines.length;
+  };
+  const out = [];
+  for (const table of document.querySelectorAll('table')) {
+    if (!shown(table)) continue;
+    const code = [...table.querySelectorAll('td code, th code')].filter((el) => el.closest('table') === table && shown(el) && plain(el.textContent));
+    const spaced = (el) => plain(el.textContent).includes(' ');
+    const rows = [...table.rows];
+    const heads = [...(rows[0]?.cells ?? [])];
+    const proseOf = (cell) => {
+      const copy = cell.cloneNode(true);
+      for (const el of copy.querySelectorAll('code')) el.remove();
+      return plain(copy.textContent).split(' ').filter((word) => /\w/.test(word)).length;
+    };
+    const prose = heads.map((_, at) => rows.slice(1).reduce((sum, row) => sum + (row.cells[at] ? proseOf(row.cells[at]) : 0), 0));
+    const at = prose.indexOf(Math.max(...prose));
+
+    const scrollers = [];
+    for (let p = table.parentElement; p; p = p.parentElement) if (p.scrollLeft && /auto|scroll/.test(getComputedStyle(p).overflowX)) scrollers.push([p, p.scrollLeft]);
+    for (const [p] of scrollers) p.scrollLeft = 0;
+    /** From where the words of the column start to the edge of what shows */
+    const sight = () => {
+      let edge = document.documentElement.clientWidth;
+      for (let p = table.parentElement; p; p = p.parentElement) if (getComputedStyle(p).overflowX !== 'visible') edge = Math.min(edge, p.getBoundingClientRect().right);
+      const starts = rows.slice(1).flatMap((row) => (row.cells[at] ? rectsOf(row.cells[at]) : [])).map((r) => r.left);
+      return starts.length ? Math.max(0, Math.round(edge - Math.min(...starts))) : 0;
+    };
+    const first = code.filter((el) => el.closest('td, th').cellIndex === 0);
+    const usual = sight();
+    const styles = first.map((el) => el.getAttribute('style'));
+    first.forEach((el, i) => el.setAttribute('style', `${styles[i] ?? ''}; white-space: normal !important; word-break: normal !important; display: inline !important`));
+    const whenWrapped = sight();
+    first.forEach((el, i) => (styles[i] === null ? el.removeAttribute('style') : el.setAttribute('style', styles[i])));
+    for (const [p, left] of scrollers) p.scrollLeft = left;
+
+    out.push({
+      name: heads.map((cell) => plain(cell.textContent)).join(', '),
+      words: code.filter((el) => !spaced(el)).map((el) => ({ text: plain(el.textContent), lines: linesOf(el) })),
+      // The generated props tables keep every code of a description whole on purpose
+      stuck: code.filter((el) => spaced(el) && el.closest('.vaneui-md') && /^(nowrap|pre)$/.test(getComputedStyle(el).whiteSpace)).map((el) => plain(el.textContent)),
+      text: at > 0 ? plain(heads[at].textContent) : null,
+      sight: usual,
+      whenWrapped,
+    });
+  }
+  return out;
+}
+
+/** The least of a table's words in px that tells a reader there is a column of them: about four letters */
+const WORDS_IN_SIGHT = 32;
+/**
+ * The tables of a docs page with a name broken over lines, a code phrase that cannot wrap, or names that hide the words.
+ * @param {CodeTable[]} tables
+ * @param {{ width?: number }} [options] below 375px the words may start past the edge
+ */
+export function tableCodeIssues(tables, { width = 375 } = {}) {
+  const issues = [];
+  const more = (list) => (list.length > 1 ? ` (and ${list.length - 1} more in this table)` : '');
+  for (const { name, words, stuck, text, sight, whenWrapped } of tables) {
+    const broken = words.filter((word) => word.lines > 1).sort((a, b) => b.lines - a.lines);
+    if (broken.length) issues.push(`the table "${name}" breaks the code word "${broken[0].text}" over ${broken[0].lines} lines${more(broken)}`);
+    if (stuck.length) issues.push(`the table "${name}" keeps the code "${stuck[0]}" from wrapping at its spaces${more(stuck)}`);
+    if (width >= 375 && text !== null && sight < WORDS_IN_SIGHT && whenWrapped >= WORDS_IN_SIGHT) {
+      issues.push(`the table "${name}" opens with ${sight}px of the words of "${text}" in sight, for the names in its first column take the room (${whenWrapped}px when they wrap)`);
+    }
+  }
+  return issues;
+}
+
 /** The named parts an `anatomy` fence draws, by its key */
 export const ANATOMY_PARTS = {
   card: ['CardHeader', 'CardBody', 'CardFooter'],
@@ -2907,6 +2993,28 @@ export function readReference({ colors = [] } = {}) {
   };
   const FOCUSABLE = 'a[href], button, input, select, textarea, summary, iframe, [contenteditable=""], [contenteditable=true], [tabindex]';
 
+  /** The texts that the edge of a box cuts off, on any side. The samples of the type scale have their own check. */
+  const cutLabels = (root) => [...root.querySelectorAll('*')].filter((el) => {
+    const own = [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+    if (!own.length || !shown(el) || el.closest('[data-specimen], select, textarea')) return false;
+    const rects = own.flatMap((node) => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return [...range.getClientRects()].filter((r) => r.width > 0);
+    });
+    let cut = false;
+    for (let p = el; p !== root.parentElement; p = p.parentElement) {
+      const s = getComputedStyle(p);
+      const box = p.getBoundingClientRect();
+      // Words for screen readers alone sit in a box of a pixel
+      if (box.width <= 2 && s.overflowX !== 'visible') return false;
+      const clips = (overflow) => s.display !== 'inline' && /hidden|clip/.test(overflow);
+      cut ||= clips(s.overflowX) && rects.some((r) => r.right > box.right + 1 || r.left < box.left - 1);
+      cut ||= clips(s.overflowY) && rects.some((r) => Math.max(r.bottom - box.bottom, box.top - r.top) > r.height / 4);
+    }
+    return cut;
+  }).map((el) => el.textContent.replace(/\s+/g, ' ').trim().slice(0, 40));
+
   const blocks = [...document.querySelectorAll('[data-reference]')].map((root) => {
     const r = root.getBoundingClientRect();
     const sideways = [];
@@ -2928,7 +3036,7 @@ export function readReference({ colors = [] } = {}) {
     const stops = [...root.querySelectorAll(FOCUSABLE)].filter((el) => shown(el) && el.tabIndex >= 0 && !el.disabled && !el.closest('[inert]')).map(describe);
     const screen = document.documentElement.clientWidth;
     const offScreen = r.width > 0 && (r.right > screen + 1 || r.left < -1) ? Math.round(Math.max(r.right - screen, -r.left)) : 0;
-    return { name: root.dataset.reference, shown: shown(root), sideways, past, spills, stops, offScreen };
+    return { name: root.dataset.reference, shown: shown(root), sideways, past, spills, cut: cutLabels(root), stops, offScreen };
   });
 
   // A chip names its token and paints it; an item with a value or a measure is a measured item below
@@ -3222,6 +3330,7 @@ export function referenceIssues(reading, { expected = [], scripted = true, token
     for (const what of block.sideways.slice(0, 3)) issues.push(`${where}: scrolls sideways: ${what}`);
     for (const what of block.past.slice(0, 3)) issues.push(`${where}: runs past the block's edge: ${what}`);
     for (const what of block.spills.slice(0, 3)) issues.push(`${where}: text spills out of its box: ${what}`);
+    for (const what of (block.cut ?? []).slice(0, 3)) issues.push(`${where}: the label "${what}" is cut`);
     if (block.name === 'color-palette') for (const what of block.stops.slice(0, 3)) issues.push(`${where}: a tab stop in the palette, which is a picture: ${what}`);
 
     const chipsHere = reading.chips.filter((c) => c.block === block.name);
@@ -4498,6 +4607,7 @@ async function auditTarget(browser, base, target, theme, widths, first) {
       }
       if (since) for (const issue of sinceIssues(await page.evaluate(readPageHead), since)) issues.push(`${width}px: ${issue}`);
       if (width < 768) for (const issue of propsTableIssues(await page.evaluate(readPropsTables))) issues.push(`${width}px: ${issue}`);
+      if (DOCS_PAGE.test(path)) for (const issue of tableCodeIssues(await page.evaluate(readTableCode), { width })) issues.push(`${width}px: ${issue}`);
       if (anatomyExpected.length || (await page.locator('[data-anatomy]').count()) > 0) {
         for (const issue of anatomyIssues(await page.evaluate(readAnatomy, ANATOMY_PARTS), i === 0 ? anatomyExpected : [])) issues.push(`${width}px: ${issue}`);
       }

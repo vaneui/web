@@ -91,6 +91,32 @@ test('control heights without a Select, and a shadow tile that casts another sha
   reports(await check('/scales?wrong=shadow', { widths: [1280] }), /measure --shadow-raised \(dark\): casts .*, not .* \(dark\.shadow\.raised\)/);
 });
 
+test('a label of a picture that its box cuts is reported, on whichever side, and one that shows whole is not', async (t) => {
+  if (skipWithoutChromium(t, unavailable)) return;
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const cutIn = async (picture) => {
+    await page.setContent(`<!doctype html><title>Ruler</title><style>.box { width: 40px; overflow: hidden; white-space: nowrap; font: 11px/16px monospace }</style><div data-reference="breakpoints"><div aria-hidden="true">${picture}</div></div>`);
+    return referenceIssues(await page.evaluate(readReference)).filter((issue) => /is cut/.test(issue));
+  };
+  const CUT = ['reference breakpoints: the label "Desktop" is cut'];
+  for (const [how, picture] of [
+    ['with an ellipsis', '<div class="box" style="text-overflow: ellipsis">Desktop</div>'],
+    ['by a box around it', '<div class="box"><div style="width: 80px"><span>Desktop</span></div></div>'],
+    ['at its start', '<div class="box" style="display: flex; justify-content: flex-end"><span>Desktop</span></div>'],
+    ['on both sides', '<div class="box" style="display: flex; justify-content: center"><span>Desktop</span></div>'],
+    ['below', '<div class="box" style="width: 80px; height: 8px">Desktop</div>'],
+  ]) assert.deepEqual(await cutIn(picture), CUT, `cut ${how}`);
+  for (const [how, picture] of [
+    ['with room for it', '<div class="box" style="width: 60px">Desktop</div>'],
+    ['past a box that does not cut', '<div class="box" style="overflow: visible">Desktop</div>'],
+    ['on two lines', '<div class="box" style="white-space: normal">Desk top</div>'],
+    ['for screen readers alone', '<div style="position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap">Desktop</div>'],
+    ['hidden', '<div class="box" style="visibility: hidden">Desktop</div>'],
+  ]) assert.deepEqual(await cutIn(picture), [], how);
+  await context.close();
+});
+
 test('a duration or a curve that is not the token\'s is reported, the duration only where motion runs', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
   reports(await check('/motion?wrong=duration', { reducedMotion: 'no-preference', widths: [1280] }), /measure --transition-duration-fast: renders 200ms for its duration, not its 100ms/);

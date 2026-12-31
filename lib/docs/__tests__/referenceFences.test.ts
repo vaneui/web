@@ -152,9 +152,10 @@ test('color-appearances: the tables of all eight appearances, without a page scr
   }
 });
 
-test('color-appearances: says in words that every text color is easy to read, and each one is', () => {
+test('color-appearances: says in words that every text color is readable, and each one is', () => {
   const block = sectionOf(md, 'Appearances');
-  assert.match(block, /every text color here is easy to read/i);
+  const says = block.split('\n').find((line) => /^every text color/i.test(line));
+  assert.equal(says, 'Every text color here is readable on the backgrounds it is used on, in light and in dark mode.');
   assert.doesNotMatch(block, /\d:1\b/, 'a contrast ratio means nothing to a reader');
   for (const appearance of APPEARANCES) {
     for (const scheme of ['light', 'dark'] as const) {
@@ -166,6 +167,11 @@ test('color-appearances: says in words that every text color is easy to read, an
       ]) assert.ok(ratioOf(text, background) >= 4.5, `${appearance}, ${scheme}: ${text} on ${background}`);
     }
   }
+});
+
+test('no reference block prints a word the style rules of the docs ban', () => {
+  const banned = /\b(powerful|robust|blazing fast|easy|simple|intuitive|beautiful|elegant|seamless|effortless)\b/i;
+  assert.deepEqual([...new Set(md.split('\n').filter((line) => banned.test(line)))], []);
 });
 
 test('type-specimen: every component and size with its font size and line height at desktop, tablet and phone', async () => {
