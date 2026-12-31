@@ -298,7 +298,7 @@ These are Tailwind classes, so they need your own Tailwind build. The prebuilt s
 
 ### Why do my Button theme defaults have no effect?
 
-Button's theme is split into parts, so its defaults sit one level down, under `main`: write `themeDefaults={{ button: { main: { filled: true } } }}`, not `{ button: { filled: true } }`. The flat form matches no theme node and does nothing, and a development build logs a console warning about it. `IconButton` has a theme node of its own, `iconButton`, so set both when the two should match.
+Button's theme is split into parts, so its defaults sit one level down, under `main`. Write `themeDefaults={{ button: { main: { filled: true } } }}`, not `{ button: { filled: true } }`. The flat form matches no theme node and does nothing, and a development build logs a console warning about it. `IconButton` has a theme node of its own, `iconButton`, so set both when the two should match.
 
 ### How do I make a Button full width?
 

@@ -202,7 +202,7 @@ export const SHADOWS: ReadonlyArray<{ name: string; css: string; light: ShadowLa
 
 const DURATION_USES: Record<string, string> = {
   'duration-fast': 'A hover, a toggle or a tooltip, for your own animation',
-  duration: 'Every transition of the components: overlays opening and closing, the Accordion, the `SegmentedControl` slide',
+  duration: 'Most transitions of the components, such as the Accordion and the `SegmentedControl` slide. A Menu keeps its own 150ms. For a `Modal`, `Popup` or `Overlay`, set the `transitionDuration` prop to the same time.',
   'duration-slow': 'A panel or a sheet that crosses the screen, for your own animation',
 };
 const TIMING_USES: Record<string, string> = {

@@ -102,7 +102,6 @@ Inside one `ThemeProvider`, the [`themeOverride`](/docs/customization/theme-and-
   themeOverride={(theme) => {
     theme.button.main.defaults = {
       ...theme.button.main.defaults,
-      primary: false,
       danger: true,
     };
     return theme;

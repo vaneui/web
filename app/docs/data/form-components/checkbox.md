@@ -127,7 +127,7 @@ An appearance prop colors the checked box. A checked Checkbox is blue (`accent`)
 
 ## Variants
 
-Checkbox is `filled` by default: the box fills with the appearance color (blue, `accent`, by default) when checked. `outline` and `ghost` keep the box unfilled and draw its border and the mark in the appearance color.
+Checkbox is `filled` by default: the box fills with the appearance color (blue, `accent`, by default) when checked. `outline` and `ghost` give the checked box only a pale background, and draw its border and mark in the appearance color.
 
 ```tsx demo
 <Row flexWrap>
@@ -313,7 +313,13 @@ Checkbox renders a native `<input type="checkbox">` under a styled box, and `ref
 
 The box shows a focus ring from the keyboard. `readOnly` cancels the click, so Space and a pointer leave the box as it is, and adds `aria-readonly`; `invalid`, or a Field's `error`, adds `aria-invalid`. A small box still takes clicks in an area at least 24px wide and tall.
 
-What you add: the text inside a Label, or an `aria-label` when no text shows; a group name for a set; and `required` on a box the form cannot do without. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+What you add:
+
+- The text inside a Label, or an `aria-label` when no text shows.
+- A group name for a set.
+- `required` on a box the form cannot do without.
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 

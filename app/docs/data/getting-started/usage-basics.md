@@ -204,7 +204,7 @@ Wrap any SVG with the [Icon](/docs/basic-components/icon) component to inherit t
 
 ### Icon container mode
 
-By default `Icon` is only the drawing, in the color of the text around it. Adding any of `padding`, `border`, `insetRing`, `shadow`, or `filled` switches it into *container mode*: the icon gains a sized box that shape props (`squircle`, `rounded`, `pill`, `sharp`) can act on:
+By default `Icon` is only the drawing, in the color of the text around it. Add `padding`, `border`, `insetRing`, `shadow`, or `filled` with a color prop, and it switches to *container mode*. The icon then has a sized box that shape props (`squircle`, `rounded`, `pill`, `sharp`) can act on:
 
 ```tsx demo
 <Row>

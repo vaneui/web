@@ -322,13 +322,13 @@ Set the color once on the `Table`: it reaches every row and cell. `outline` (the
 <Col>
   <Table success>
     <Thead><Tr><Th scope="col">Check</Th><Th scope="col" textRight>Result</Th></Tr></Thead>
-    <Tbody><Tr><Td>outline success</Td><Td textRight>borders take the color</Td></Tr></Tbody>
+    <Tbody><Tr><Td>Checkout</Td><Td textRight>Passed</Td></Tr></Tbody>
   </Table>
   <Table filled secondary>
     <Thead><Tr><Th scope="col">Check</Th><Th scope="col" textRight>Result</Th></Tr></Thead>
     <Tbody>
-      <Tr><Td>filled secondary</Td><Td textRight>surface takes the color</Td></Tr>
-      <Tr><Td>row lines</Td><Td textRight>visible on the fill</Td></Tr>
+      <Tr><Td>Sign-in</Td><Td textRight>Passed</Td></Tr>
+      <Tr><Td>Search</Td><Td textRight>Slow</Td></Tr>
     </Tbody>
   </Table>
 </Col>

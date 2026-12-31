@@ -16,7 +16,7 @@ Props are grouped into **categories**. These are the ones you use most:
 
 - **size**: `xs`, `sm`, `md`, `lg`, `xl`
 - **appearance** (the color): `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
-- **variant** (how the color is painted): `filled`, `outline`, `ghost`. `ghost` has no background or border until you point at it
+- **variant** (how the color is painted): `filled`, `outline`, `ghost`. `ghost` has no border, and a light background only while you point at it
 - **shape** (the corners): `squircle` (soft corners), `rounded`, `pill`, `sharp`
 - **font family**: `fontSans`, `fontSerif`, `fontMono`
 - **font weight**: `fontMedium`, `fontSemibold`, `fontBold`
@@ -57,7 +57,7 @@ Props from different categories work together:
 
 Text and titles take the color of the box they sit in. A `Text` in a filled red `Card` is readable without a color prop. Give a `Text` its own color, such as `danger`, to change it. [Variant Inheritance](/docs/customization/variant-inheritance) lists which components do this.
 
-`Link`, `Mark`, `Code` and `Kbd` follow the size of the text around them, so they fit inside a sentence. The `inheritSize`, `inheritColor`, `inheritBg` and `inheritBorder` props switch this on elsewhere.
+`Link`, `Mark`, `Code` and `Kbd` follow the size of the text around them, so they fit inside a sentence. The `inheritSize` prop switches this on elsewhere.
 
 Behind the scenes, props become data attributes and CSS classes. You can use the library without knowing this. [CSS variables](/docs/customization/css-variables) explains it.
 

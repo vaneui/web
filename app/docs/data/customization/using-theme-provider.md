@@ -156,7 +156,7 @@ function FilterTag({ children }: { children: React.ReactNode }) {
   const theme = useTheme();
 
   // Components with parts keep them by name, such as button.main
-  return <Chip pill={theme.button.main.defaults.pill}>{children}</Chip>;
+  return <Chip pill={theme?.button.main.defaults.pill}>{children}</Chip>;
 }
 ```
 
@@ -177,6 +177,7 @@ VaneUI uses CSS variables for colors. Set them for the whole page or for one sec
 [data-theme]:not(:root) {
   --color-text-primary: light-dark(#6d28d9, #c4b5fd);
   --color-bg-primary: light-dark(#f5f3ff, #2e1065);
+  --color-bg-raised: light-dark(#f5f3ff, #2e1065);
   --color-border-primary: light-dark(#c4b5fd, #6d28d9);
 }
 
@@ -189,10 +190,11 @@ VaneUI uses CSS variables for colors. Set them for the whole page or for one sec
 
 To make a scoped color work in light and dark, give it two values with `light-dark()`. The page needs a `data-theme` attribute for this. Without one, you get the light value.
 
-Two more tokens often need setting:
+Some other tokens often need setting too:
 
 - Hover and pressed colors take their hue from `--color-bg-hover-info` and `--color-bg-active-info`. In light mode an outline info `Button` also uses the hover color at rest. Set them too if they should match.
 - The default fields, `Checkbox` and `Radio` paint `--color-bg-form`, not `--color-bg-primary`.
+- In dark mode, a `Card`, a dialog and an outline `Button` paint `--color-bg-raised`, not `--color-bg-primary`.
 
 ```tsx
 function App() {

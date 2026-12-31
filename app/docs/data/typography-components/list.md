@@ -80,7 +80,7 @@ A List takes the color of the text around it. Add a color prop such as `<List su
 
 ## Variants
 
-A List has no background. For a colored block, put it in a filled Card: the text takes the right color by itself. To paint the List itself, pass `transparent={false}`: it gets a light tint of its color, or the full color with `filled`.
+A List has no background. For a colored block, put it in a filled Card: the text takes the right color by itself. To paint the List itself, pass a color prop and `transparent={false}`: it gets a pale background of that color, or the full color with `filled`.
 
 ```tsx demo
 <Card danger filled>
@@ -93,7 +93,7 @@ A List has no background. For a colored block, put it in a filled Card: the text
 
 ## List style types
 
-List supports six marker types: `listDisc` (default for unordered), `listDecimal` (default for ordered), `listCircle`, `listSquare`, `listLowerAlpha`, and `listLowerRoman`. Setting `listDecimal`, `listLowerAlpha`, or `listLowerRoman` switches the element from `<ul>` to `<ol>`.
+List supports six marker types: `listDisc` (default), `listDecimal`, `listCircle`, `listSquare`, `listLowerAlpha`, and `listLowerRoman`. Setting `listDecimal`, `listLowerAlpha`, or `listLowerRoman` switches the element from `<ul>` to `<ol>`.
 
 ```tsx demo
 <Col>
@@ -167,7 +167,7 @@ With `listOutside` (the default), the marker hangs beside the text, and wrapped 
 
 ## Nested lists: automatic marker progression
 
-A nested List picks its marker from its depth. Bullets go `listDisc`, `listCircle`, `listSquare`. Numbers go `listDecimal`, `listLowerAlpha`, `listLowerRoman`. Nest a numbered list as `<List as="ol">` to keep this order. A marker prop on the nested List, such as `listSquare`, wins over the depth.
+A nested List picks its marker from its depth. Bullets go from disc to circle to square. Numbers go from decimal to letters to roman numerals. This holds with `listDisc` and `listDecimal` too. Start a numbered list with `listDecimal`, and nest the next one as `<List as="ol">`.
 
 ```tsx demo
 <Col>

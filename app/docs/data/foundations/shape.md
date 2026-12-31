@@ -224,7 +224,7 @@ Corners grow with the size prop, so a large button and a small one look equally 
 
 ## Sharpen or soften the whole library at once
 
-One CSS variable, `--br-scale` (1 by default), changes the corners of the whole library. Use it when your brand calls for crisper or friendlier corners. Below 1, every corner gets sharper. Above 1 only surfaces get rounder, such as cards and dialogs. Buttons and fields are already as round as they get. Pills stay pills, and sharp boxes stay square.
+One CSS variable, `--br-scale` (1 by default), changes the corners of the whole library. Use it when your brand calls for crisper or friendlier corners. Below 1, every corner gets sharper. Above 1, cards and dialogs get rounder. Buttons and fields in the default shape are already as round as they get, but `rounded` ones get rounder. Pills stay pills, and sharp boxes stay square.
 
 ```css
 :root { --br-scale: 0.5; }
@@ -256,7 +256,7 @@ One CSS variable, `--br-scale` (1 by default), changes the corners of the whole 
 </Grid3>
 ```
 
-Compare the corners of the cards. A button stops at half its height, so it looks the same at 1 and 2.
+Compare the corners of the cards. In most browsers the button looks the same at 1 and 2, because its corners already take up half its height.
 
 ## Shape tokens and code
 

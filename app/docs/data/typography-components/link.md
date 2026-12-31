@@ -91,7 +91,7 @@ Use `fontBold`, `fontSemibold`, or `italic` for emphasis, or `noUnderline` to re
 
 ## Hover state
 
-A Link is underlined all the time. With `noUnderline`, the underline appears only on hover, which shows that the text can be clicked. A Link also shows a focus outline when reached with the keyboard. `noFocusVisible` removes it.
+A Link is underlined all the time. With `noUnderline`, the underline appears only on hover, which shows that the text can be clicked. A Link also shows a focus outline when reached with the keyboard. `noFocusVisible` leaves the browser's own focus ring instead.
 
 ```tsx demo
 <Col>

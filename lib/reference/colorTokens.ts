@@ -102,7 +102,7 @@ function entry(token: string, usedBy: string, chip: ChipStyle, readOn: ReadOn[] 
 
 /** How well a text color reads, by its WCAG contrast */
 const READS = [
-  { from: WCAG.text, words: 'easy to read on' },
+  { from: WCAG.text, words: 'readable on' },
   { from: WCAG.large, words: 'for large text only on' },
   { from: 0, words: 'too faint for text on' },
 ] as const;
@@ -121,7 +121,7 @@ function readsOf(e: TokenEntry, scheme: Scheme): Array<{ label: string; reads: R
 
 const sentenceCase = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-/** How a text color reads, in one line ("Easy to read on the page and on its tint"); null for a color that is no text */
+/** How a text color reads, in one line ("Readable on the page and on its tint"); null for a color that is no text */
 export function readability(e: TokenEntry, scheme: Scheme): string | null {
   const surfaces = readsOf(e, scheme);
   const parts = READS.flatMap(({ words }) => {

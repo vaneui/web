@@ -142,4 +142,4 @@ Use the `skeleton` prop when the layout of the coming content is known, such as 
 
 ### Why does my Spinner lose its color on a filled surface?
 
-A Spinner paints no surface of its own, so on a filled Card, Section or Alert it takes the fill's text color whatever its appearance. That keeps the ring visible on the fill. To show the appearance color, place the Spinner on a surface that is not filled.
+On a filled Card, Section or Alert a Spinner takes the text color, whatever its appearance. That keeps the ring visible. To show the appearance color, place the Spinner on a surface that is not filled.

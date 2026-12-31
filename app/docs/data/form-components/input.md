@@ -10,7 +10,7 @@ Input takes a single-line value, such as a name, an email address or a search qu
 
 An Input fills the width of its container. To make it narrower, use [`autosize`](#growing-with-the-text), put it in a narrower layout such as a `Grid2`, or give it a width. A class such as `w-64` needs your own Tailwind build (see [Installation](/docs/getting-started/installation)).
 
-By default an Input is `sm`, `primary`, `outline` and `squircle`. `noFocusVisible` removes the focus highlight, for a field that blends into its container, such as a search bar.
+By default an Input is `sm`, `primary`, `outline` and `squircle`. `noFocusVisible` turns the colored focus border and halo off and leaves the browser's own focus ring.
 
 The examples on this page give each Input a visible label with a [Field](/docs/form-components/field).
 
@@ -237,11 +237,17 @@ What VaneUI does for you:
 - A Field points its label at the Input with `htmlFor`, so a click on the label focuses the field.
 - `prefix` and `suffix` render plain text or your elements next to the `<input>`. A button in a section is a tab stop of its own, in the order it is written.
 
-What you add: a visible label (Field or Label), or an `aria-label` where the design leaves no room for one, such as a search field with a search icon; `type="button"` and an `aria-label` on an icon button in a section; and `autoComplete` on personal data and sign-in fields. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+What you add:
+
+- A visible label (Field or Label), or an `aria-label` where there is no room for one, such as a search field with a search icon.
+- `type="button"` and an `aria-label` on an icon button in a section.
+- `autoComplete` on personal data and sign-in fields.
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
-To change the background of the default field, set `--color-bg-form`. `Textarea`, `Select`, `Checkbox`, `Radio` and `Switch` use it too. `--color-bg-primary` does not recolor them.
+To change the background of the default field, set `--color-bg-form`. `Textarea`, `Select`, `Checkbox` and `Radio` use it too, and so does a `Switch` with `outline` or `ghost`. `--color-bg-primary` does not recolor them.
 
 Set app-wide Input defaults with `ThemeProvider`'s `themeDefaults` and set the focus color (the border and halo of a focused field) with `extraClasses`:
 

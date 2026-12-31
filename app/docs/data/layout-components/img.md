@@ -4,7 +4,7 @@ importPath: 'import { Img } from "@vaneui/ui"'
 since: 1.0.0
 ---
 
-Img shows a photo, a screenshot or another picture that is part of the content. For a person's picture, use [Avatar](/docs/basic-components/avatar). Img renders a native `<img>` element and takes no children, so an image that needs a title or caption next to it goes in a [Card](/docs/layout-components/card) or a [Col](/docs/layout-components/col) together with its text. For an icon, use [Icon](/docs/basic-components/icon), which wraps an inline SVG in a `<span>` rather than loading an image file.
+Img shows a photo, a screenshot or another picture that is part of the content. For a person's picture, use [Avatar](/docs/basic-components/avatar). Img renders a native `<img>` element and takes no children. Put an image and its title or caption together in a [Card](/docs/layout-components/card) or a [Col](/docs/layout-components/col). For an icon, use [Icon](/docs/basic-components/icon), which wraps an inline SVG in a `<span>` rather than loading an image file.
 
 ```tsx setup
 const mugSrc = "/images/blocks/store/mug-moss.jpg";
@@ -73,14 +73,13 @@ The size prop (`xs` to `xl`, `md` by default) changes only how round the corners
 
 ## Appearances and variants
 
-An appearance alone does not change an Img. With `border`, the border takes the appearance color. `filled` adds a background, which shows behind a transparent PNG or while the image loads.
+An appearance adds a pale background, and with `filled` a strong one. Both show only behind a transparent PNG or while the image loads. With `border`, the border takes the appearance color.
 
 ```tsx demo
-<Grid3>
+<Grid2>
   <Img border success wFull src={mugSrc} alt="Mug with a success border" />
   <Img border danger wFull src={mugSrc} alt="Mug with a danger border" />
-  <Img filled secondary wFull aspectSquare alt="" />
-</Grid3>
+</Grid2>
 ```
 
 ## Shapes
@@ -183,19 +182,6 @@ For a card with a photo on top, put the `Img` first and the text in a `CardBody`
 
 In a padded Card, without `CardBody`, the image keeps its own corners on all four sides.
 
-## Keeping its size in a row with noShrink
-
-In a [Row](/docs/layout-components/row) that runs out of room, an image can get squeezed. `noShrink` keeps a logo or a thumbnail at its size, so the text beside it gives way instead. Here `whitespaceNowrap` and `overflowHidden` keep the label on one line and cut it at the edge.
-
-```tsx demo
-<Grid2>
-  <Row whitespaceNowrap overflowHidden>
-    <Img noShrink pill src={mugSrc} alt="" width={32} height={32}/>
-    <Text sm>A long label that stays on one line and clips at the edge of its row</Text>
-  </Row>
-</Grid2>
-```
-
 ## Native HTML attributes
 
 `Img` forwards all standard `<img>` attributes including `loading`, `decoding`, `srcSet`, `sizes`, `referrerPolicy`, and `crossOrigin`. Use `loading="lazy"` for images that start off the screen, lower on the page.
@@ -242,7 +228,7 @@ The [Accessibility](/docs/foundations/accessibility) page has the checklist for 
 
 ### How do I make a round avatar?
 
-Use [Avatar](/docs/basic-components/avatar). It sizes the circle with the size prop, crops the photo to fill it, and falls back to the initials of `name` when the image is missing or fails to load. For a round Img of your own, add `pill` and `aspectSquare` and set a width: `<Img pill aspectSquare width={40} src="/logo.png" alt="Acme" />`. A photo that is not square is cropped to fill the circle.
+Use [Avatar](/docs/basic-components/avatar). It sizes the circle with the size prop and crops the photo to fill it. When the image is missing or fails to load, it shows the initials of `name`. For a round Img of your own, add `pill` and `aspectSquare` and set a width: `<Img pill aspectSquare width={40} src="/logo.png" alt="Acme" />`. A photo that is not square is cropped to fill the circle.
 
 ### How do I add a caption to an image?
 

@@ -32,7 +32,7 @@ field
 Field is for one control with a label and help text, an error message or both, and for a group of radios or segments that needs one name. For other cases, use another component:
 
 - A control that needs a visible name and nothing else: [Label](/docs/form-components/label).
-- Several controls under one question, such as a set of checkboxes: a [Label](/docs/form-components/label#how-do-i-label-a-group-of-checkboxes) around each Checkbox and a `<fieldset>` with a `<legend>` around the set, since a Field serves one control.
+- Several controls under one question, such as a set of checkboxes: a [Label](/docs/form-components/label#how-do-i-label-a-group-of-checkboxes) around each Checkbox and a `<fieldset>` with a `<legend>` around the set. A Field serves one control.
 - A message about the whole form, such as a failed save: an [Alert](/docs/basic-components/alert) above the form, with `invalid` on the Fields it concerns.
 
 ## Rendering the control
@@ -73,7 +73,7 @@ Three details differ from passing the control as a child.
 
 ## Checkbox and switch
 
-With `checkbox` or `switch`, the label sits beside the control, and the help and error text go below. A direction prop (`row`, `column`, `rowReverse` or `columnReverse`) stacks them like other fields instead.
+With `checkbox` or `switch`, the label sits beside the control, and the help and error text go below. Add `column` to stack them like other fields.
 
 ```tsx demo
 <Col>
@@ -173,7 +173,7 @@ When sizes are set in several places, the first of these wins:
 
 ## Appearances, variants and shapes
 
-With a control passed as a child, Field takes the same look props as `Col`. It has no background or border by default, so an appearance shows only with `filled` or `border`. Use this to mark a field that needs attention without changing the control.
+With a control passed as a child, Field takes the same look props as `Col`. It has no background or border by default. An appearance gives it a pale background, and with `filled` a strong one. With `border`, the border takes the appearance color. Use this to mark a field that needs attention without changing the control.
 
 ```tsx demo
 <Col>
@@ -315,7 +315,14 @@ What Field does for you:
 - It links the help text and the error to the control with `aria-describedby`, in that order, so a screen reader reads the label, the control, then both messages.
 - An `error` or `invalid` sets `aria-invalid="true"` on the control, and `disabled`, `required` and `readOnly` reach it.
 
-The error is not a live region, so a screen reader reads it when focus is on the control: after a failed submit, move focus to the first invalid control, as [Why isn't the error message read out when it appears?](#why-isn-t-the-error-message-read-out-when-it-appears) shows. What you add: a `label` on every Field, and `useFieldControlProps` on a control VaneUI does not ship. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+A screen reader does not announce the error when it appears. It reads it when focus is on the control. After a failed submit, move focus to the first invalid control, as [Why isn't the error message read out when it appears?](#why-isn-t-the-error-message-read-out-when-it-appears) shows.
+
+What you add:
+
+- A `label` on every Field.
+- `useFieldControlProps` on a control VaneUI does not ship.
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 

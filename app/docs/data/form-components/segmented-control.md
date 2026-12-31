@@ -19,7 +19,7 @@ Give each `SegmentedControlItem` a `value`, and the control an `aria-label` or a
 </SegmentedControl>
 ```
 
-The control renders `role="radiogroup"` on a neutral gray track. The selected segment stands out from the track with its own background and a shadow, and a thin line separates two segments that are not selected.
+The control renders `role="radiogroup"`, and its segments sit on a gray background, the track. The selected segment stands out with a background of its own and a shadow. A thin line separates two segments that are not selected.
 
 ## SegmentedControl, Radio or NavLink: choosing for a few options
 
@@ -106,7 +106,7 @@ The control is `sm` by default, as are Button and Input, and at every size it is
 
 ## Appearances and variants of the selected segment
 
-The appearance and the variant color the selected segment, and the track stays neutral. `outline`, the default, raises a segment in the page color with a border in the appearance color; `filled` fills it with the appearance color; `ghost` drops the track and tints the selected segment. A segment that is not selected changes its background under the pointer and when pressed.
+The appearance and the variant color the selected segment. `outline` (default) shows it as a box in the page color with a thin border. `filled` fills it with the appearance color. `ghost` removes the gray background behind the segments and gives the selected one a pale background. A segment that is not selected changes its background under the pointer and when pressed.
 
 ```tsx demo
 <Col>
@@ -293,7 +293,13 @@ The focus ring is drawn on the segment itself, inside the track. The control set
 
 A segment's `className` and `style` go to its `<label>`, so they change how the segment looks. `ref`, `aria-label`, `id` and the other attributes go to its radio.
 
-What you add: a name for the control (`aria-label`, or a Field label), an `aria-label` on each segment that shows only an icon, and a `name` in a form that is submitted. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+What you add:
+
+- A name for the control (`aria-label`, or a Field label).
+- An `aria-label` on each segment that shows only an icon.
+- A `name` in a form that is submitted.
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 

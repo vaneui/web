@@ -138,7 +138,7 @@ Badge supports four shapes: `pill` (default), `squircle`, `rounded` and `sharp`.
 
 ## Link with href
 
-Pass `href` to render the badge as an `<a>`, such as a status label that opens its list. A linked badge shows a focus outline when reached with the keyboard. `noFocusVisible` removes it.
+Pass `href` to render the badge as an `<a>`, such as a status label that opens its list. A linked badge shows a focus outline when reached with the keyboard. `noFocusVisible` leaves the browser's own focus ring instead.
 
 ```tsx demo
 <Row flexWrap>

@@ -102,7 +102,7 @@ By default, an Icon takes the text color around it. An appearance prop such as `
 
 ## Variants
 
-An `outline` icon (the default) is only colored. A `filled` one paints a background, so add `padding` to give the icon room inside it.
+An `outline` icon (the default) is only colored. A `filled` one paints a background in its color, so give it a color prop, and add `padding` for room inside it.
 
 ```tsx demo
 <Row flexWrap>
@@ -152,7 +152,7 @@ The shape props (`pill`, `rounded`, `squircle`, `sharp`) round the [box around a
 
 ## An icon in a box
 
-To put an icon in a box, add `padding` and then `filled`, `border`, `insetRing` or `shadow`. Padding and corners grow with the size prop. `border` and `insetRing` do not show on a `filled` icon, so use them without it.
+To put an icon in a box, add `padding` and then `border`, `insetRing`, `shadow`, or `filled` with a color prop. Padding and corners grow with the size prop. `border` and `insetRing` do not show on a `filled` icon, so use them without it.
 
 ```tsx demo
 <Row flexWrap>

@@ -211,7 +211,15 @@ Avatar renders a `<span>` and AvatarGroup a `<div role="group">`. Neither takes 
 | Anything, with `alt=""` | Nothing: the avatar is decorative |
 | The person icon, with no `name` or `alt` | Nothing |
 
-The "+N" avatar that `max` or `total` adds is named "N more" in English, and no prop changes it (see [Writing UI text](/docs/foundations/writing-ui-text#changing-text-defaults-for-a-product)). What you add: a `name` or `alt` on each avatar, an `aria-label` on each AvatarGroup, and a button or link around an avatar the user clicks (see [How do I make an avatar a link or a button?](#how-do-i-make-an-avatar-a-link-or-a-button)). The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+The "+N" avatar that `max` or `total` adds is named "N more" in English, and no prop changes it (see [Writing UI text](/docs/foundations/writing-ui-text#changing-text-defaults-for-a-product)).
+
+What you add:
+
+- A `name` or `alt` on each avatar.
+- An `aria-label` on each AvatarGroup.
+- A button or link around an avatar the user clicks (see [How do I make an avatar a link or a button?](#how-do-i-make-an-avatar-a-link-or-a-button)).
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 

@@ -139,7 +139,7 @@ On Row, Col and Grid the size prop lands on Tailwind's spacing scale, so a gap c
 | `gap-6` (24px) | `lg` |
 | `gap-8` (32px) | `xl` |
 
-Section, Card, Stack and Container set their own padding and gap for each size and step them down on tablets and phones. A `gap-4` or `p-6` class in `className` overrides the size-driven value at every width, which also turns that step-down off.
+Section, Card and Stack set their own padding and gap for each size. The padding gets smaller on tablets and phones, and so does the gap of a Section. A `gap-4` or `p-6` class in `className` replaces the value at every width.
 
 ## Width and height
 
@@ -284,7 +284,7 @@ The letter spacing and text wrap props are on Text, the title components, Link a
 | `rounded-full` | `pill` | |
 | `rounded-none` | `sharp` | |
 
-Side props combine: `borderT borderB` draws both lines, and `noBorder` removes every side. A border color class has no prop; `strongBorder` switches to the stronger border color of the component's appearance.
+Side props combine: `borderT borderB` draws both lines, and `noBorder` removes every side. A border color class has no prop. `strongBorder` draws a strong border: blue by default and on `secondary` or `tertiary`, and a stronger shade of the color on the other appearances.
 
 ## Shadows, rings and focus outlines
 
@@ -296,7 +296,7 @@ Side props combine: `borderT borderB` draws both lines, and `noBorder` removes e
 | `ring-1 ring-inset` | `insetRing` | Width from the `--rw` variable |
 | `ring-0` | `noInsetRing` | |
 | `focus-visible:outline-2 focus-visible:outline-offset-2` | `focusVisible` | Default on Button, Input, Link and the other controls |
-| none | `noFocusVisible` | Leaves out the outline classes of `focusVisible` |
+| none | `noFocusVisible` | Leaves out the outline classes of `focusVisible`, so the browser's own focus ring shows |
 
 ## Colors and appearance
 

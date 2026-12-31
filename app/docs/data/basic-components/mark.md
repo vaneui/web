@@ -24,7 +24,7 @@ Use Mark for the words that matter to what the reader is doing right now: the ma
 
 ## Sizes
 
-A Mark takes the size of the text around it, in body copy, a subheading, a section heading or a page title. The size props (`xs` to `xl`) do not change the text: they only set how round the corners of a `rounded` Mark are. `noInheritSize` stops a Mark from taking the size around it.
+A Mark takes the size of the text around it, in body copy, a subheading, a section heading or a page title. The size props (`xs` to `xl`) do not change the text: they only set how round the corners of a `rounded` Mark are.
 
 ```tsx demo
 <Col>

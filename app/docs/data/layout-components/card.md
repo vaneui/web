@@ -143,7 +143,7 @@ The appearance prop sets the color: `primary` (default), `accent`, `secondary`, 
 
 ## Strong border for a selected card
 
-`strongBorder` draws the border in a stronger shade of the card's color. Use it to mark the selected option or the highlighted plan in a set of cards. It also shows on a `filled` Card.
+`strongBorder` draws a strong border: blue on a default, `secondary` or `tertiary` Card, and a stronger shade of the card's color on the others. Use it to mark the selected option or the highlighted plan in a set of cards. It also shows on a `filled` Card.
 
 ```tsx demo
 <Grid2>
@@ -272,7 +272,7 @@ A `Row` or `Col` of cards inside a Card keeps the same gap as on the page. See [
 
 ## As link
 
-Add `href` to make the whole card a link. It renders as an `<a>`, changes color on hover and shows a focus ring from the keyboard. `noFocusVisible` removes the ring.
+Add `href` to make the whole card a link. It renders as an `<a>`, changes color on hover and shows a focus ring from the keyboard. `noFocusVisible` leaves the browser's own focus ring instead.
 
 Do not put a `Button`, `Link` or field inside a link card: one click would trigger both. For a card with its own actions, leave out `href`, put a `Link` in the title and place the `Button` beside it.
 
@@ -394,4 +394,4 @@ Build each card from `CardBody` and `CardFooter`, and put the cards in a Grid. T
 
 ### Why does a Button in a filled Card keep its own colors?
 
-A Button paints its own colors on any surface, while `Text` and `Title` take the colors of the Card. Give the Button an appearance and variant that read well on the fill, such as `<Button secondary filled>` on a `filled` Card. [Which components set vs. inherit](/docs/customization/variant-inheritance#which-components-set-vs-inherit) lists both groups.
+An outline or `filled` Button keeps its own colors on any Card, while `Text`, `Title` and a `ghost` Button take the text color of the Card. Give the Button an appearance and variant that read well on the fill, such as `<Button secondary filled>` on a `filled` Card. [Which components set vs. inherit](/docs/customization/variant-inheritance#which-components-set-vs-inherit) lists both groups.

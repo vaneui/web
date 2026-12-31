@@ -74,7 +74,7 @@ The appearance colors the track when the switch is on, and the focus ring. A Swi
 
 ## Variants
 
-Switch is `filled` by default: the track fills with the appearance color when on. `outline` and `ghost` look the same here: both keep the track unfilled and draw its border and the knob in the appearance color when on.
+Switch is `filled` by default: the track fills with the appearance color when on. `outline` and `ghost` look the same here: when on, both give the track only a pale background, and draw its border and knob in the appearance color.
 
 ```tsx demo
 <Col>
@@ -135,7 +135,12 @@ Switch renders a native `<input type="checkbox">` with `role="switch"`, under a 
 
 A Switch shows a focus ring from the keyboard. `readOnly` cancels the click, so Space and a pointer leave it as it is, and adds `aria-readonly`; `invalid` adds `aria-invalid`. A small Switch still takes clicks in an area at least 24px wide and tall.
 
-What you add: the setting name as text inside a Label, or an `aria-label` (see the questions below), and a visible message when the change does something elsewhere on the screen. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+What you add:
+
+- The setting name as text inside a Label, or an `aria-label` (see the questions below).
+- A visible message when the change does something elsewhere on the screen.
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 

@@ -139,7 +139,7 @@ When there is no room on the side you asked for, the popup opens on another side
 
 A popup taller than the room on both sides of its button opens on the side with more room and scrolls inside itself. Popups centered beside their button (`placeLeft`, `placeRight`) are the exception.
 
-Add `scrollFade` to fade the edges where more content is scrolled away. In browsers without scroll-driven animations there is no fade.
+Add `scrollFade` to fade the edges where more content is scrolled away. Some browsers show no fade.
 
 ```tsx
 <Popup scrollFade open={open} onClose={onClose} anchorRef={anchorRef} aria-label="Release notes">
@@ -319,7 +319,7 @@ A Popup is a `<div>` with `role="dialog"`, or the `role` you pass, placed at the
 - **Focus in.** A click `PopupTrigger` moves focus to the first control inside, or to the popup itself. Hover and focus modes leave focus on the trigger, and the popup stays open while focus moves from the trigger into it. A `Popup` on its own moves focus only with `autoFocus` or `modal`.
 - **Focus back.** When a `PopupTrigger` popup closes with focus inside it, focus returns to the button. A `Popup` on its own does this only with `modal`.
 - **What VaneUI adds.** A button or link gets `aria-haspopup`, `aria-expanded` and, while open, `aria-controls`. A text field, textarea or select gets only `aria-controls`, and the popup takes the field's label as its name. An `Input` with `role="combobox"` gets `aria-expanded` too.
-- **What you add.** A name for a `Popup` on its own, `role="combobox"` on an `Input` with suggestions to pick from, and a close button when you turn off both ways to dismiss.
+- **What you add.** A name for a `Popup` on its own, and `role="combobox"` on an `Input` with suggestions to pick from. Also a close button when you turn off both ways to dismiss.
 
 The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 

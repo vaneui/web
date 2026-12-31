@@ -1,4 +1,4 @@
-Color contrast tells you how easy text is to read on its background. It is written as a ratio: `1:1` means the two colors are the same, and `21:1` is black on white. A higher number is easier to read. The web accessibility standard, WCAG, sets a minimum for text and controls.
+Color contrast tells you how well text can be read on its background. It is written as a ratio: `1:1` means the two colors are the same, and `21:1` is black on white. A higher number reads better. The web accessibility standard, WCAG, sets a minimum for text and controls.
 
 With dark mode, your app has two sets of colors, so you check everything twice. This guide shows what to aim for, how to measure it, and how to pick text colors for buttons.
 
@@ -138,6 +138,6 @@ What each part does:
 
 - The first rule sets the button color, and the colors for hover and press. VaneUI keeps the text readable as the [Button](/docs/basic-components/button) changes color. [Some browsers](/docs/reference/browser-support) paint your hover and pressed colors exactly as written, so measure those too.
 - `--color-text-filled-accent` is the text on the button. It is the same in both themes, so one `:root` rule is enough.
-- `--color-focus-accent` is the focus ring. Yellow is too faint for a ring on a white page, so light mode uses a darker gold. On the dark page, the yellow itself is easy to see.
+- `--color-focus-accent` is the focus ring. Yellow is too faint for a ring on a white page, so light mode uses a darker gold. On the dark page, the yellow itself stands out.
 
 Last, paste each pair into the [contrast checker](/tools/contrast-checker), which shows both themes at once. If one fails, make that color lighter or darker until both pass. For what each color is used for, see [Design Tokens](/docs/foundations/design-tokens#color) and [Accessibility](/docs/foundations/accessibility).

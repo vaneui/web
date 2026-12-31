@@ -175,7 +175,7 @@ A `disabled` item cannot be chosen. The arrow keys skip it, and a screen reader 
 
 ## Items as links
 
-Pass `href` to make a `MenuItem` a link. For client-side navigation in a Next.js app, also pass `as={Link}`.
+Pass `href` to make a `MenuItem` a link. For client-side navigation in a Next.js app, also pass `as={Link}`. In a Server Component, pass the link from a small client file, as [client-side links with next/link](/docs/getting-started/nextjs#client-side-links-with-next-link) shows.
 
 ```tsx demo
 <Menu trigger={<Button>Navigate</Button>}>
@@ -248,7 +248,7 @@ return (
 
 ## Tooltip on the trigger
 
-To name an icon-only button, wrap it in a [Tooltip](/docs/overlay-components/tooltip) and pass the Tooltip as the `trigger`. A click opens the menu, and hover or focus shows the tooltip.
+To show the name of an icon-only button, wrap it in a [Tooltip](/docs/overlay-components/tooltip) and pass the Tooltip as the `trigger`. Keep the `aria-label` on the button. A click opens the menu, and hover or focus shows the tooltip.
 
 ```tsx demo
 <Menu trigger={
@@ -305,7 +305,7 @@ An open menu sits above everything on the page, so a sticky header does not cove
 | `href` |   | Make the item a link |
 | `disabled` | `false` | Keep the item from being chosen |
 | `focusVisible` | `true` | Show an outline on keyboard focus |
-| `noFocusVisible` |   | Turn that outline off |
+| `noFocusVisible` |   | Leave the browser's own focus ring instead |
 
 ## Menu do and don't
 
