@@ -41,7 +41,7 @@ function PropsTable({ rows, label }: { rows: PropRow[]; label: string }) {
       </Text>
       {/* A tab stop, so a keyboard can scroll it. `relative` clips the hidden "yes" spans, which widened the page. */}
       <Col noGap relative overflowXAuto wFull tabIndex={0} role="region" aria-label={label}>
-        <Table>
+        <Table className="docs-table">
           <Thead>
             <Tr>
               {HEADINGS.map((heading) => <Th key={heading} scope="col">{heading}</Th>)}

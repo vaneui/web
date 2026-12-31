@@ -2,6 +2,7 @@
 import Markdoc, { type Node } from '@markdoc/markdoc';
 import { expandShorthand } from '@vaneui/md';
 import { defaultRegistry } from '@vaneui/md/registry';
+import { sanitizeSpecProps } from '@vaneui/md/spec';
 import { DeprecatedKeys } from '@vaneui/ui';
 import { parseMarkdown } from './parse';
 
@@ -14,8 +15,8 @@ const HEADING: Record<number, string> = {
   1: 'xl as="h1"', 2: 'lg as="h2"', 3: '', 4: 'sm as="h4"', 5: 'xs as="h5"', 6: 'xs as="h6"',
 };
 
-/** Props that never make sense in exported source: handlers, refs and raw HTML */
-const DROPPED_PROP = /^(on[A-Z].*|ref|key|dangerouslySetInnerHTML)$/;
+/** The names a tag can hold: any other text in their place is JSX syntax, which could run code */
+const PROP_NAME = /^[A-Za-z_][\w-]*$/;
 
 /** Renamed props, old name to new: `DeprecatedKeys` holds the on/off ones only */
 const NEW_NAMES = new Map<string, string>([
@@ -43,7 +44,7 @@ function jsxText(text: string): string {
 }
 
 function attr(name: string, value: unknown): string | null {
-  if (DROPPED_PROP.test(name) || value == null) return null;
+  if (!PROP_NAME.test(name) || name === 'key' || value == null) return null;
   if (value === true) return name;
   // A JSX attribute string has no backslash escapes and decodes `&`, so such a value becomes an expression.
   if (typeof value === 'string') return /["\\&\u0000-\u001f]/.test(value) ? `${name}={${JSON.stringify(value)}}` : `${name}="${value}"`;
@@ -67,7 +68,8 @@ function textContent(content: unknown, variables: Record<string, unknown>): stri
       value = value && typeof value === 'object' && Object.hasOwn(value, key) ? (value as Record<string, unknown>)[key] : undefined;
     }
     if (typeof value === 'string' || typeof value === 'number') return jsxText(String(value));
-    return `{/* $${path.join('.')} */}`;
+    // A name with `*/` in it would close the comment, and its rest would be code
+    return `{/* $${path.join('.').replaceAll('*/', '* /')} */}`;
   }
   return '';
 }
@@ -173,10 +175,12 @@ function specToJsx(spec: unknown, depth: number, w: Writer): void {
   const { component, text, children, id, ...rest } = spec as SpecNode;
   if (!Object.hasOwn(defaultRegistry, component)) return;
   void id;
+  // The preview draws only these: no prop that runs code or loads a page
+  const safe = sanitizeSpecProps(rest);
   // An old name is left out when the new one is given too, as in the library
-  const props = Object.entries(rest)
+  const props = Object.entries(safe)
     .map(([k, v]) => [k, newName(component, k), v] as const)
-    .filter(([k, now]) => k === now || !Object.hasOwn(rest, now))
+    .filter(([k, now]) => k === now || !Object.hasOwn(safe, now))
     .map(([, now, v]) => attr(now, v)).filter(Boolean).join(' ');
   const name = w.use(component);
   const kids = children ?? text;

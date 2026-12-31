@@ -257,7 +257,7 @@ export const BREAKPOINTS: ReadonlyArray<{ name: string; css: string; px: number;
 }));
 
 /** The ruler of the breakpoints block runs from a small phone to a wide desktop */
-export const RULER = { from: 320, to: 1440 };
+export const RULER = { from: 320, to: 1600 };
 
 /* ---------- the size steps of the components ---------- */
 

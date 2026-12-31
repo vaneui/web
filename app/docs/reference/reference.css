@@ -509,7 +509,7 @@
   background: color-mix(in oklab, var(--color-bg-filled-accent) calc(10% + var(--ref-shade, 0) * 1%), transparent);
   color: var(--color-text-primary);
   font-size: 0.6875rem;
-  line-height: 1;
+  line-height: 1rem;
 }
 .ref-ruler-range[data-range="0"] { border-inline-start-color: transparent; --ref-shade: 0; }
 .ref-ruler-range[data-range="1"] { --ref-shade: 8; }

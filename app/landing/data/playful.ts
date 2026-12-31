@@ -18,10 +18,11 @@ export const playfulCssVars: CssVars = {
   '--color-bg-filled-secondary': '#60a5fa',
   '--color-bg-filled-hover-secondary': '#3b82f6',
   '--color-bg-filled-active-secondary': '#2563eb',
-  '--color-text-filled-secondary': '#ffffff',
-  '--color-bg-filled-success': '#ec4899',
+  '--color-text-filled-secondary': '#1f2937',
+  '--color-bg-filled-success': '#f472b6',
   '--color-bg-filled-hover-success': '#db2777',
   '--color-bg-filled-active-success': '#be185d',
+  '--color-text-filled-success': '#1f2937',
 };
 
 export const playfulDefaults: ThemeDefaults = {
