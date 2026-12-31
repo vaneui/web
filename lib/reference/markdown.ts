@@ -112,7 +112,7 @@ function radiusScale(): string {
     `\`${size}\``, `${RADII.surface[i].px}px`, `${RADII.control[i].px}px`,
   ]));
   const scales = table(['Token', 'Value', 'What it does'], [
-    [`\`${RADII.base.css}\``, `${RADII.base.px}px`, 'The unit a radius multiplies.'],
+    [`\`${RADII.base.css}\``, `${RADII.base.px}px`, 'The unit the corner of a surface multiplies.'],
     [`\`${RADII.scale.css}\``, String(RADII.scale.value), RADII.scale.description],
     [`\`${RADII.squircleScale.css}\``, String(RADII.squircleScale.value), RADII.squircleScale.description ?? ''],
   ]);

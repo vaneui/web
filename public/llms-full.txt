@@ -2362,14 +2362,14 @@ For a legend chip or a status dot outside a chart, `@vaneui/ui` has copies of th
 
 | Token | Light | Dark | Used by |
 | --- | --- | --- | --- |
-| `--color-chart-1` | #155dfc | #2b7fff | Series 1, for your own elements; follows `--seed-accent` |
-| `--color-chart-2` | #f54900 | #f54900 | Series 2, for your own elements |
-| `--color-chart-3` | #009689 | #00bba7 | Series 3, for your own elements |
-| `--color-chart-4` | #bb4d00 | #fe9a00 | Series 4, for your own elements |
-| `--color-chart-5` | #f6339a | #f6339a | Series 5, for your own elements |
-| `--color-chart-6` | #00a63e | #00a63e | Series 6, for your own elements |
-| `--color-chart-7` | #7f22fe | #8e51ff | Series 7, for your own elements |
-| `--color-chart-8` | #e7000b | #fb2c36 | Series 8, for your own elements |
+| `--color-chart-1` | #155dfc | #2b7fff | The color of chart series 1, for your own elements; changes with `--seed-accent` |
+| `--color-chart-2` | #f54900 | #f54900 | The color of chart series 2, for your own elements |
+| `--color-chart-3` | #009689 | #00bba7 | The color of chart series 3, for your own elements |
+| `--color-chart-4` | #bb4d00 | #fe9a00 | The color of chart series 4, for your own elements |
+| `--color-chart-5` | #f6339a | #f6339a | The color of chart series 5, for your own elements |
+| `--color-chart-6` | #00a63e | #00a63e | The color of chart series 6, for your own elements |
+| `--color-chart-7` | #7f22fe | #8e51ff | The color of chart series 7, for your own elements |
+| `--color-chart-8` | #e7000b | #fb2c36 | The color of chart series 8, for your own elements |
 
 ```tsx
 <Row
@@ -4526,45 +4526,45 @@ Pick an appearance to see its tokens with hex values, what paints them and their
 
 | Token | Light | Dark | Used by |
 | --- | --- | --- | --- |
-| `--color-text-primary` | #0a0a0a (19.79:1 on page, 19.79:1 on tint) | #fafafa (18.96:1 on page, 18.96:1 on tint) | Text and icons of an outline or ghost component |
-| `--color-bg-primary` | #ffffff | #0a0a0a | The background of an outline surface, such as a `Card` |
-| `--color-bg-hover-primary` | #f5f5f5 | #262626 | Hover background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-active-primary` | #ededed | #333333 | Pressed background for your own outline or ghost elements; most components take only its hue |
+| `--color-text-primary` | #0a0a0a (19.79:1 on page, 19.79:1 on tint) | #fafafa (18.96:1 on page, 18.96:1 on tint) | The default color of text and icons, such as a `Title`, a `Text`, the label of a `Button` and the value of an `Input` |
+| `--color-bg-primary` | #ffffff | #0a0a0a | The page in light and dark mode, and a primary `Section`. In light mode also a primary `Card`, `Modal`, `Popup` and outline `Button`, which use `--color-bg-raised` in dark mode. |
+| `--color-bg-hover-primary` | #f5f5f5 | #262626 | Hover background for your own outline or ghost elements. VaneUI's components shade their own background instead. |
+| `--color-bg-active-primary` | #ededed | #333333 | Pressed background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of a `Mark` with `primary`. |
 | `--color-bg-filled-primary` | #171717 | #e5e5e5 | The background of a filled component |
-| `--color-bg-filled-hover-primary` | #262626 | #d4d4d4 | Hover background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-active-primary` | #333333 | #bebebe | Pressed background for your own filled elements; most components take only its hue |
+| `--color-bg-filled-hover-primary` | #262626 | #d4d4d4 | Hover background for your own filled elements. VaneUI's components shade their own background instead. A filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-active-primary` | #333333 | #bebebe | Pressed background for your own filled elements. VaneUI's components shade their own background instead. |
 | `--color-text-filled-primary` | #fafafa (17.17:1 on fill) | #171717 (14.23:1 on fill) | Text and icons on the filled background |
-| `--color-border-primary` | #e5e5e5 | #262626 | The edge of an outline surface or control |
+| `--color-border-primary` | #e5e5e5 | #262626 | The edge of a `Card`, a `Popup` and an outline `Button`, and the line of a `Divider` or a `Table` |
 | `--color-focus-primary` | #155dfc | #51a2ff | The focus ring around a control |
 
 **secondary**: help text and quiet actions
 
 | Token | Light | Dark | Used by |
 | --- | --- | --- | --- |
-| `--color-text-secondary` | #525252 (7.81:1 on page, 7.48:1 on tint) | #bebebe (10.65:1 on page, 9.64:1 on tint) | Text and icons of an outline or ghost component |
+| `--color-text-secondary` | #525252 (7.81:1 on page, 7.48:1 on tint) | #bebebe (10.65:1 on page, 9.64:1 on tint) | Quieter text, such as the help text of a `Field`, a placeholder, the links of a `Breadcrumb` and a `MenuLabel` |
 | `--color-bg-secondary` | #fafafa | #171717 | The background of an outline surface, such as a `Card` |
-| `--color-bg-hover-secondary` | #ededed | #2c2c2c | Hover background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-active-secondary` | #e5e5e5 | #404040 | Pressed background for your own outline or ghost elements; most components take only its hue |
+| `--color-bg-hover-secondary` | #ededed | #2c2c2c | Hover background for your own outline or ghost elements. VaneUI's components shade their own background instead. |
+| `--color-bg-active-secondary` | #e5e5e5 | #404040 | Pressed background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of a `Mark` with `secondary`. |
 | `--color-bg-filled-secondary` | #525252 | #646464 | The background of a filled component |
-| `--color-bg-filled-hover-secondary` | #404040 | #404040 | Hover background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-active-secondary` | #333333 | #333333 | Pressed background for your own filled elements; most components take only its hue |
+| `--color-bg-filled-hover-secondary` | #404040 | #404040 | Hover background for your own filled elements. VaneUI's components shade their own background instead. A filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-active-secondary` | #333333 | #333333 | Pressed background for your own filled elements. VaneUI's components shade their own background instead. In light mode a filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
 | `--color-text-filled-secondary` | #fafafa (7.48:1 on fill) | #fafafa (5.66:1 on fill) | Text and icons on the filled background |
-| `--color-border-secondary` | #e5e5e5 | #262626 | The edge of an outline surface or control |
+| `--color-border-secondary` | #e5e5e5 | #262626 | The edge of an outline surface, such as a `Card`, and the line of a `Divider` or a `Table` |
 | `--color-focus-secondary` | #155dfc | #51a2ff | The focus ring around a control |
 
 **tertiary**: quieter gray surfaces
 
 | Token | Light | Dark | Used by |
 | --- | --- | --- | --- |
-| `--color-text-tertiary` | #646464 (5.91:1 on page, 5.42:1 on tint) | #a1a1a1 (7.66:1 on page, 5.85:1 on tint) | Text and icons of an outline or ghost component |
-| `--color-bg-tertiary` | #f5f5f5 | #262626 | The background of an outline surface, such as a `Card` |
-| `--color-bg-hover-tertiary` | #ededed | #2c2c2c | Hover background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-active-tertiary` | #e5e5e5 | #333333 | Pressed background for your own outline or ghost elements; most components take only its hue |
+| `--color-text-tertiary` | #646464 (5.91:1 on page, 5.42:1 on tint) | #a1a1a1 (7.66:1 on page, 5.85:1 on tint) | The quietest text, for a timestamp or a footnote. Also the source under a `Blockquote` and the chevrons of a `Breadcrumb`. |
+| `--color-bg-tertiary` | #f5f5f5 | #262626 | The gray background of a `Badge`, `Chip`, `Code`, `Kbd`, `Avatar` and `Alert` |
+| `--color-bg-hover-tertiary` | #ededed | #2c2c2c | Hover background for your own outline or ghost elements. VaneUI's components shade their own background instead. |
+| `--color-bg-active-tertiary` | #e5e5e5 | #333333 | Pressed background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of a `Mark` with `tertiary`. |
 | `--color-bg-filled-tertiary` | #737373 | #737373 | The background of a filled component |
-| `--color-bg-filled-hover-tertiary` | #646464 | #646464 | Hover background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-active-tertiary` | #525252 | #525252 | Pressed background for your own filled elements; most components take only its hue |
+| `--color-bg-filled-hover-tertiary` | #646464 | #646464 | Hover background for your own filled elements. VaneUI's components shade their own background instead. A filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-active-tertiary` | #525252 | #525252 | Pressed background for your own filled elements. VaneUI's components shade their own background instead. In light mode a filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
 | `--color-text-filled-tertiary` | #fafafa (4.54:1 on fill) | #fafafa (4.54:1 on fill) | Text and icons on the filled background |
-| `--color-border-tertiary` | #e5e5e5 | #262626 | The edge of an outline surface or control |
+| `--color-border-tertiary` | #e5e5e5 | #262626 | The edge of an outline surface, such as a `Card`, and the line of a `Divider` or a `Table` |
 | `--color-focus-tertiary` | #155dfc | #51a2ff | The focus ring around a control |
 
 **accent**: checked, on, current
@@ -4573,14 +4573,14 @@ Pick an appearance to see its tokens with hex values, what paints them and their
 | --- | --- | --- | --- |
 | `--color-text-accent` | #1143e2 (7.17:1 on page, 6.59:1 on tint) | #51a2ff (7.5:1 on page, 5.6:1 on tint) | Text and icons of an outline or ghost component |
 | `--color-bg-accent` | #eff6ff | #162456 | The background of an outline surface, such as a `Card` |
-| `--color-bg-hover-accent` | #dbeafe | #192c6b | Hover background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-active-accent` | #bedbff | #1a3077 | Pressed background for your own outline or ghost elements; most components take only its hue |
+| `--color-bg-hover-accent` | #dbeafe | #192c6b | Hover background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of an outline `accent` `Button`, `IconButton`, `Badge` and `Chip` in light mode. |
+| `--color-bg-active-accent` | #bedbff | #1a3077 | Pressed background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of a `Mark` with `accent`. |
 | `--color-bg-filled-accent` | #155dfc | #155dfc | The background of a filled component |
-| `--color-bg-filled-hover-accent` | #1447e6 | #1447e6 | Hover background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-active-accent` | #193cb8 | #193cb8 | Pressed background for your own filled elements; most components take only its hue |
+| `--color-bg-filled-hover-accent` | #1447e6 | #1447e6 | Hover background for your own filled elements. VaneUI's components shade their own background instead. A filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-active-accent` | #193cb8 | #193cb8 | Pressed background for your own filled elements. VaneUI's components shade their own background instead. In light mode a filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
 | `--color-text-filled-accent` | #ffffff (5.24:1 on fill) | #ffffff (5.24:1 on fill) | Text and icons on the filled background |
-| `--color-border-accent` | #8ec5ff | #1447e6 | The edge of an outline surface or control |
-| `--color-focus-accent` | #155dfc | #51a2ff | The focus ring around a control |
+| `--color-border-accent` | #8ec5ff | #1447e6 | The edge of an outline surface, such as a `Card`, and the line of a `Divider` or a `Table` |
+| `--color-focus-accent` | #155dfc | #51a2ff | The focus ring around a control, and the line of an outline `Input`, `Textarea` or `Select` |
 
 **success**: done, paid, healthy
 
@@ -4588,14 +4588,14 @@ Pick an appearance to see its tokens with hex values, what paints them and their
 | --- | --- | --- | --- |
 | `--color-text-success` | #006c48 (6.48:1 on page, 6.15:1 on tint) | #00d492 (10.21:1 on page, 7.83:1 on tint) | Text and icons of an outline or ghost component |
 | `--color-bg-success` | #ecfdf5 | #002c22 | The background of an outline surface, such as a `Card` |
-| `--color-bg-hover-success` | #d0fae5 | #004f3b | Hover background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-active-success` | #a4f4cf | #00543e | Pressed background for your own outline or ghost elements; most components take only its hue |
+| `--color-bg-hover-success` | #d0fae5 | #004f3b | Hover background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of an outline `success` `Button`, `IconButton`, `Badge` and `Chip` in light mode. |
+| `--color-bg-active-success` | #a4f4cf | #00543e | Pressed background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of a `Mark` with `success`. |
 | `--color-bg-filled-success` | #007a55 | #007a55 | The background of a filled component |
-| `--color-bg-filled-hover-success` | #006045 | #006045 | Hover background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-active-success` | #004f3b | #004f3b | Pressed background for your own filled elements; most components take only its hue |
+| `--color-bg-filled-hover-success` | #006045 | #006045 | Hover background for your own filled elements. VaneUI's components shade their own background instead. A filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-active-success` | #004f3b | #004f3b | Pressed background for your own filled elements. VaneUI's components shade their own background instead. In light mode a filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
 | `--color-text-filled-success` | #d0fae5 (4.72:1 on fill) | #d0fae5 (4.72:1 on fill) | Text and icons on the filled background |
-| `--color-border-success` | #5ee9b5 | #007a55 | The edge of an outline surface or control |
-| `--color-focus-success` | #009966 | #00d492 | The focus ring around a control |
+| `--color-border-success` | #5ee9b5 | #007a55 | The edge of an outline surface, such as a `Card`, and the line of a `Divider` or a `Table` |
+| `--color-focus-success` | #009966 | #00d492 | The focus ring around a control, and the line of an outline `Input`, `Textarea` or `Select` |
 
 **danger**: errors, overdue, delete
 
@@ -4603,14 +4603,14 @@ Pick an appearance to see its tokens with hex values, what paints them and their
 | --- | --- | --- | --- |
 | `--color-text-danger` | #b10000 (7.31:1 on page, 6.43:1 on tint) | #ff6467 (6.85:1 on page, 5.59:1 on tint) | Text and icons of an outline or ghost component |
 | `--color-bg-danger` | #ffecec | #460809 | The background of an outline surface, such as a `Card` |
-| `--color-bg-hover-danger` | #ffe2e2 | #580c0e | Hover background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-active-danger` | #ffc9c9 | #600f10 | Pressed background for your own outline or ghost elements; most components take only its hue |
+| `--color-bg-hover-danger` | #ffe2e2 | #580c0e | Hover background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of an outline `danger` `Button`, `IconButton`, `Badge` and `Chip` in light mode. |
+| `--color-bg-active-danger` | #ffc9c9 | #600f10 | Pressed background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of a `Mark` with `danger`. |
 | `--color-bg-filled-danger` | #e7000b | #e7000b | The background of a filled component |
-| `--color-bg-filled-hover-danger` | #c10007 | #c10007 | Hover background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-active-danger` | #9f0712 | #9f0712 | Pressed background for your own filled elements; most components take only its hue |
+| `--color-bg-filled-hover-danger` | #c10007 | #c10007 | Hover background for your own filled elements. VaneUI's components shade their own background instead. A filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-active-danger` | #9f0712 | #9f0712 | Pressed background for your own filled elements. VaneUI's components shade their own background instead. In light mode a filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
 | `--color-text-filled-danger` | #ffffff (4.76:1 on fill) | #ffffff (4.76:1 on fill) | Text and icons on the filled background |
-| `--color-border-danger` | #ffa2a2 | #c10007 | The edge of an outline surface or control |
-| `--color-focus-danger` | #e7000b | #ff6467 | The focus ring around a control |
+| `--color-border-danger` | #ffa2a2 | #c10007 | The edge of an outline surface, such as a `Card`, and the line of a `Divider` or a `Table` |
+| `--color-focus-danger` | #e7000b | #ff6467 | The focus ring around a control, and the line of an outline `Input`, `Textarea` or `Select` |
 
 **warning**: needs attention soon
 
@@ -4618,14 +4618,14 @@ Pick an appearance to see its tokens with hex values, what paints them and their
 | --- | --- | --- | --- |
 | `--color-text-warning` | #844600 (7.34:1 on page, 7.08:1 on tint) | #ffb900 (11.49:1 on page, 8.42:1 on tint) | Text and icons of an outline or ghost component |
 | `--color-bg-warning` | #fffbeb | #432004 | The background of an outline surface, such as a `Card` |
-| `--color-bg-hover-warning` | #fef3c6 | #733e0a | Hover background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-active-warning` | #fee685 | #7c430d | Pressed background for your own outline or ghost elements; most components take only its hue |
+| `--color-bg-hover-warning` | #fef3c6 | #733e0a | Hover background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of an outline `warning` `Button`, `IconButton`, `Badge` and `Chip` in light mode. |
+| `--color-bg-active-warning` | #fee685 | #7c430d | Pressed background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of a `Mark`, which is `warning` by default. |
 | `--color-bg-filled-warning` | #ffd230 | #ffd230 | The background of a filled component |
-| `--color-bg-filled-hover-warning` | #ffb900 | #ffb900 | Hover background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-active-warning` | #fe9a00 | #fe9a00 | Pressed background for your own filled elements; most components take only its hue |
+| `--color-bg-filled-hover-warning` | #ffb900 | #ffb900 | Hover background for your own filled elements. VaneUI's components shade their own background instead. A filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-active-warning` | #fe9a00 | #fe9a00 | Pressed background for your own filled elements. VaneUI's components shade their own background instead. In light mode a filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
 | `--color-text-filled-warning` | #461901 (10.36:1 on fill) | #461901 (10.36:1 on fill) | Text and icons on the filled background |
-| `--color-border-warning` | #ffd230 | #a65f00 | The edge of an outline surface or control |
-| `--color-focus-warning` | #a65f00 | #ffb900 | The focus ring around a control |
+| `--color-border-warning` | #ffd230 | #a65f00 | The edge of an outline surface, such as a `Card`, and the line of a `Divider` or a `Table` |
+| `--color-focus-warning` | #a65f00 | #ffb900 | The focus ring around a control, and the line of an outline `Input`, `Textarea` or `Select` |
 
 **info**: tips and work in progress
 
@@ -4633,14 +4633,14 @@ Pick an appearance to see its tokens with hex values, what paints them and their
 | --- | --- | --- | --- |
 | `--color-text-info` | #006888 (6.29:1 on page, 6.05:1 on tint) | #00d3f2 (10.93:1 on page, 7.4:1 on tint) | Text and icons of an outline or ghost component |
 | `--color-bg-info` | #ecfeff | #053345 | The background of an outline surface, such as a `Card` |
-| `--color-bg-hover-info` | #cefafe | #104e64 | Hover background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-active-info` | #a2f4fd | #0c546b | Pressed background for your own outline or ghost elements; most components take only its hue |
+| `--color-bg-hover-info` | #cefafe | #104e64 | Hover background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of an outline `info` `Button`, `IconButton`, `Badge` and `Chip` in light mode. |
+| `--color-bg-active-info` | #a2f4fd | #0c546b | Pressed background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of a `Mark` with `info`. |
 | `--color-bg-filled-info` | #007595 | #007595 | The background of a filled component |
-| `--color-bg-filled-hover-info` | #005f78 | #005f78 | Hover background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-active-info` | #104e64 | #104e64 | Pressed background for your own filled elements; most components take only its hue |
+| `--color-bg-filled-hover-info` | #005f78 | #005f78 | Hover background for your own filled elements. VaneUI's components shade their own background instead. A filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-active-info` | #104e64 | #104e64 | Pressed background for your own filled elements. VaneUI's components shade their own background instead. In light mode a filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
 | `--color-text-filled-info` | #cefafe (4.7:1 on fill) | #cefafe (4.7:1 on fill) | Text and icons on the filled background |
-| `--color-border-info` | #53eafd | #007595 | The edge of an outline surface or control |
-| `--color-focus-info` | #0092b8 | #00d3f2 | The focus ring around a control |
+| `--color-border-info` | #53eafd | #007595 | The edge of an outline surface, such as a `Card`, and the line of a `Divider` or a `Table` |
+| `--color-focus-info` | #0092b8 | #00d3f2 | The focus ring around a control, and the line of an outline `Input`, `Textarea` or `Select` |
 
 Most pressable parts step from their own resting color and take only the hue from the hover and pressed tokens ([where those tokens are painted](/docs/customization/css-variables#where-the-hover-and-pressed-tokens-are-painted)). The outline `primary` fields, `Checkbox`, `Radio` and `Switch` paint `--color-bg-form`, so set it along with `--color-bg-primary` to recolor them.
 
@@ -4650,16 +4650,16 @@ Links, fields, toggles, dividers and the raised surface of dark mode have tokens
 
 | Token | Light | Dark | Used by |
 | --- | --- | --- | --- |
-| `--color-text-link` | #155dfc (5.24:1 on page) | #51a2ff (7.5:1 on page) | The text of a `Link`, apart from the accent |
-| `--color-text-filled-link` | #dbeafe | #eff6ff | Link text on a filled surface, for your own elements: a `Link` on a fill takes the fill's text color |
-| `--color-bg-raised` | #ffffff | #171717 | A primary `Card`, `Modal`, `Popup`, the open `Select` list and an outline `Button` in dark mode; in light mode they take the page color |
-| `--color-bg-form` | #ffffff | #0a0a0a | An outline `primary` `Input`, `Textarea` and `Select`, the box of a `Checkbox` or `Radio` and the track of an outline or ghost `Switch` |
-| `--color-border-form` | #737373 | #7a7a7a | The line of an outline `Input`, `Textarea` or `Select` in a neutral appearance |
-| `--color-border-toggle` | #737373 | #737373 | The edge of an unchecked `Checkbox`, `Radio` or `Switch`, and the knob of an outline `Switch` |
+| `--color-text-link` | #155dfc (5.24:1 on page) | #51a2ff (7.5:1 on page) | The text of a `Link`; the accent color does not change it |
+| `--color-text-filled-link` | #dbeafe | #eff6ff | A link on a filled surface, for your own elements; a `Link` there takes the text color of the surface |
+| `--color-bg-raised` | #ffffff | #171717 | A primary `Card`, `Accordion`, `Modal`, `Popup`, the open `Select` list and an outline `Button` in dark mode; in light mode they take the page color |
+| `--color-bg-form` | #ffffff | #0a0a0a | An outline `primary` `Input`, `Textarea` and `Select`, the box of an unchecked `Checkbox` or `Radio` and the track of an outline or ghost `Switch` |
+| `--color-border-form` | #737373 | #7a7a7a | The line of an outline `Input`, `Textarea` or `Select` that is `primary` (the default), `secondary` or `tertiary` |
+| `--color-border-toggle` | #737373 | #737373 | The edge of an unchecked `Checkbox` or `Radio`, and the edge and the knob of an outline `Switch` while it is off |
 | `--color-bg-toggle` | #737373 | #646464 | The track of a filled `Switch` (the default) while it is off |
-| `--color-bg-toggle-knob` | #ffffff | #d4d4d4 | The knob of a filled `Switch` |
+| `--color-bg-toggle-knob` | #ffffff | #d4d4d4 | The knob of a filled `Switch` (the default) while it is off |
 | `--color-divider-segment` | #d4d4d4 | #333333 | The divider between the segments of a `SegmentedControl` |
-| `--color-divider-filled` | #ffffff at 15% | #a1a1a1 at 35% | Dividers and table row rules on a filled surface |
+| `--color-divider-filled` | #ffffff at 15% | #a1a1a1 at 35% | Dividers and the lines between table rows on a filled surface |
 
 `Link` takes `--color-text-link`, separate from the accent. Keep its underline in running text.
 
@@ -4669,30 +4669,30 @@ Your own elements can read the colors the components paint by what they are, suc
 
 | Token | Light | Dark | Used by |
 | --- | --- | --- | --- |
-| `--color-surface` | #ffffff | #0a0a0a | The page, a primary `Section` |
-| `--color-surface-raised` | #ffffff | #171717 | A primary `Card`, one step lighter than the page in dark mode |
-| `--color-surface-overlay` | #ffffff | #171717 | A `Popup`, Menu dropdown or `Modal`, one step lighter than the page in dark mode |
-| `--color-ink` | #0a0a0a (19.79:1 on surface) | #fafafa (18.96:1 on surface) | Primary text |
-| `--color-ink-secondary` | #525252 (7.81:1 on surface) | #bebebe (10.65:1 on surface) | Secondary text |
-| `--color-ink-tertiary` | #646464 (5.91:1 on surface) | #a1a1a1 (7.66:1 on surface) | Tertiary text |
-| `--color-ink-placeholder` | #525252 (7.81:1 on surface) | #bebebe (10.65:1 on surface) | The placeholder of an outline or read-only `primary` field (the default `Input`) |
-| `--color-line` | #e5e5e5 | #262626 | The line of a `Divider` and the edge of a primary `Card` |
-| `--color-line-strong` | #737373 | #737373 | The edge of an unchecked `Checkbox`, `Radio` or `Switch` |
-| `--color-selected` | #155dfc | #155dfc | A checked accent `Checkbox` |
-| `--color-on-selected` | #ffffff (5.24:1 on selected) | #ffffff (5.24:1 on selected) | The mark of a checked accent `Checkbox` |
+| `--color-surface` | #ffffff | #0a0a0a | The color of the page and of a primary `Section`, for your own elements |
+| `--color-surface-raised` | #ffffff | #171717 | The color of a primary `Card`, for your own elements; one step lighter than the page in dark mode |
+| `--color-surface-overlay` | #ffffff | #171717 | The color of a `Popup`, a Menu dropdown and a `Modal`, for your own elements; one step lighter than the page in dark mode |
+| `--color-ink` | #0a0a0a (19.79:1 on surface) | #fafafa (18.96:1 on surface) | The color of primary text, for your own elements |
+| `--color-ink-secondary` | #525252 (7.81:1 on surface) | #bebebe (10.65:1 on surface) | The color of secondary text, for your own elements |
+| `--color-ink-tertiary` | #646464 (5.91:1 on surface) | #a1a1a1 (7.66:1 on surface) | The color of tertiary text, for your own elements |
+| `--color-ink-placeholder` | #525252 (7.81:1 on surface) | #bebebe (10.65:1 on surface) | The color of the placeholder in a default `Input`, for your own elements |
+| `--color-line` | #e5e5e5 | #262626 | The color of a `Divider` and of the edge of a primary `Card`, for your own elements |
+| `--color-line-strong` | #737373 | #737373 | The color of the edge of an unchecked `Checkbox` or `Radio`, for your own elements |
+| `--color-selected` | #155dfc | #155dfc | The color of a checked `Checkbox`, for your own elements; changes with `--seed-accent` |
+| `--color-on-selected` | #ffffff (5.24:1 on selected) | #ffffff (5.24:1 on selected) | The color of the mark in a checked `Checkbox`, for your own elements |
 
 `--color-chart-1` to `--color-chart-8` are a copy of the [series colors of `@vaneui/charts`](/docs/foundations/chart-colors), for your own elements.
 
 | Token | Light | Dark | Used by |
 | --- | --- | --- | --- |
-| `--color-chart-1` | #155dfc | #2b7fff | Series 1, for your own elements; follows `--seed-accent` |
-| `--color-chart-2` | #f54900 | #f54900 | Series 2, for your own elements |
-| `--color-chart-3` | #009689 | #00bba7 | Series 3, for your own elements |
-| `--color-chart-4` | #bb4d00 | #fe9a00 | Series 4, for your own elements |
-| `--color-chart-5` | #f6339a | #f6339a | Series 5, for your own elements |
-| `--color-chart-6` | #00a63e | #00a63e | Series 6, for your own elements |
-| `--color-chart-7` | #7f22fe | #8e51ff | Series 7, for your own elements |
-| `--color-chart-8` | #e7000b | #fb2c36 | Series 8, for your own elements |
+| `--color-chart-1` | #155dfc | #2b7fff | The color of chart series 1, for your own elements; changes with `--seed-accent` |
+| `--color-chart-2` | #f54900 | #f54900 | The color of chart series 2, for your own elements |
+| `--color-chart-3` | #009689 | #00bba7 | The color of chart series 3, for your own elements |
+| `--color-chart-4` | #bb4d00 | #fe9a00 | The color of chart series 4, for your own elements |
+| `--color-chart-5` | #f6339a | #f6339a | The color of chart series 5, for your own elements |
+| `--color-chart-6` | #00a63e | #00a63e | The color of chart series 6, for your own elements |
+| `--color-chart-7` | #7f22fe | #8e51ff | The color of chart series 7, for your own elements |
+| `--color-chart-8` | #e7000b | #fb2c36 | The color of chart series 8, for your own elements |
 
 In a Tailwind v4 build they are utilities too: `bg-surface-raised`, `text-ink-secondary`, `border-line`, `bg-chart-3`.
 
@@ -5000,7 +5000,7 @@ The default shape, `squircle`, draws `corner-shape: squircle` at 2.4 times the r
 
 | Token | Value | What it does |
 | --- | --- | --- |
-| `--br-base` | 4px | The unit a radius multiplies. |
+| `--br-base` | 4px | The unit the corner of a surface multiplies. |
 | `--br-scale` | 1 | Multiplies every corner radius; pill and sharp keep their shape. A control's squircle already reaches half its height at 1, so above about 0.84 the scale changes no control: above 1 it rounds the surfaces only (2 makes them twice as round), below 1 it sharpens everything (0 is square). |
 | `--squircle-scale` | 2.4 | A squircle corner's radius as a multiple of the rounded one, where corner-shape is supported. |
 
@@ -5058,19 +5058,19 @@ A floating layer casts the shadow of its layer at every size: a `Popup`, Menu dr
 
 | Token | Light | Dark | Used by |
 | --- | --- | --- | --- |
-| `--shadow-raised` | 0px 6px 12px -3px #000000 at 10%, 0px 2px 4px -1px #000000 at 6% | 0px 6px 12px -3px #000000 at 40%, 0px 2px 4px -1px #000000 at 25% | A `<Card shadow>` at `md`; for your own raised elements |
-| `--shadow-overlay` | 0px 12px 24px -6px #000000 at 10%, 0px 4px 8px -2px #000000 at 6% | 0px 12px 24px -6px #000000 at 40%, 0px 4px 8px -2px #000000 at 25% | A `Popup`, the Menu dropdown, a `Tooltip` and the open `Select` list; for your own floating elements |
-| `--shadow-dialog` | 0px 24px 48px -12px #000000 at 10%, 0px 8px 16px -4px #000000 at 6% | 0px 24px 48px -12px #000000 at 40%, 0px 8px 16px -4px #000000 at 25% | A `Modal`; for your own dialogs |
-| `--shadow-ui-xs` | 0px 1px 2px 0px #000000 at 10% | 0px 1px 2px 0px #000000 at 40% | A control at `xs` with `shadow` (`Button`, `Badge`, `Input`) |
-| `--shadow-ui-sm` | 0px 1px 3px 0px #000000 at 10% | 0px 1px 3px 0px #000000 at 40% | A control at `sm` with `shadow` |
-| `--shadow-ui-md` | 0px 2px 4px -1px #000000 at 10%, 0px 1px 2px 0px #000000 at 6% | 0px 2px 4px -1px #000000 at 40%, 0px 1px 2px 0px #000000 at 25% | A control at `md` with `shadow` |
-| `--shadow-ui-lg` | 0px 3px 6px -1px #000000 at 10%, 0px 1px 2px -1px #000000 at 6% | 0px 3px 6px -1px #000000 at 40%, 0px 1px 2px -1px #000000 at 25% | A control at `lg` with `shadow` |
-| `--shadow-ui-xl` | 0px 4px 8px -2px #000000 at 10%, 0px 2px 3px -1px #000000 at 6% | 0px 4px 8px -2px #000000 at 40%, 0px 2px 3px -1px #000000 at 25% | A control at `xl` with `shadow` |
-| `--shadow-layout-xs` | 0px 2px 4px -1px #000000 at 10%, 0px 1px 2px 0px #000000 at 6% | 0px 2px 4px -1px #000000 at 40%, 0px 1px 2px 0px #000000 at 25% | A surface at `xs` with `shadow` (`Card`, `Modal`, `Popup`) |
-| `--shadow-layout-sm` | 0px 4px 8px -2px #000000 at 10%, 0px 1px 3px -1px #000000 at 6% | 0px 4px 8px -2px #000000 at 40%, 0px 1px 3px -1px #000000 at 25% | A surface at `sm` with `shadow` |
-| `--shadow-layout-md` | 0px 6px 12px -3px #000000 at 10%, 0px 2px 4px -1px #000000 at 6% | 0px 6px 12px -3px #000000 at 40%, 0px 2px 4px -1px #000000 at 25% | A surface at `md` with `shadow` |
-| `--shadow-layout-lg` | 0px 10px 20px -5px #000000 at 10%, 0px 2px 6px -2px #000000 at 6% | 0px 10px 20px -5px #000000 at 40%, 0px 2px 6px -2px #000000 at 25% | A surface at `lg` with `shadow` |
-| `--shadow-layout-xl` | 0px 16px 32px -6px #000000 at 10%, 0px 3px 8px -2px #000000 at 6% | 0px 16px 32px -6px #000000 at 40%, 0px 3px 8px -2px #000000 at 25% | A surface at `xl` with `shadow` |
+| `--shadow-raised` | 0px 6px 12px -3px #000000 at 10%, 0px 2px 4px -1px #000000 at 6% | 0px 6px 12px -3px #000000 at 40%, 0px 2px 4px -1px #000000 at 25% | The shadow of a `<Card shadow>` at `md`, for your own raised elements |
+| `--shadow-overlay` | 0px 12px 24px -6px #000000 at 10%, 0px 4px 8px -2px #000000 at 6% | 0px 12px 24px -6px #000000 at 40%, 0px 4px 8px -2px #000000 at 25% | The shadow of a `Popup`, the Menu dropdown, a `Tooltip` and the open `Select` list, for your own floating elements |
+| `--shadow-dialog` | 0px 24px 48px -12px #000000 at 10%, 0px 8px 16px -4px #000000 at 6% | 0px 24px 48px -12px #000000 at 40%, 0px 8px 16px -4px #000000 at 25% | The shadow of a `Modal`, for your own dialogs |
+| `--shadow-ui-xs` | 0px 1px 2px 0px #000000 at 10% | 0px 1px 2px 0px #000000 at 40% | A `Button`, `Badge` or `Input` at `xs` with `shadow`, and the selected part of a `SegmentedControl` |
+| `--shadow-ui-sm` | 0px 1px 3px 0px #000000 at 10% | 0px 1px 3px 0px #000000 at 40% | A `Button`, `Badge` or `Input` at `sm` with `shadow`, and the selected part of a `SegmentedControl` |
+| `--shadow-ui-md` | 0px 2px 4px -1px #000000 at 10%, 0px 1px 2px 0px #000000 at 6% | 0px 2px 4px -1px #000000 at 40%, 0px 1px 2px 0px #000000 at 25% | A `Button`, `Badge` or `Input` at `md` with `shadow`, and the selected part of a `SegmentedControl` |
+| `--shadow-ui-lg` | 0px 3px 6px -1px #000000 at 10%, 0px 1px 2px -1px #000000 at 6% | 0px 3px 6px -1px #000000 at 40%, 0px 1px 2px -1px #000000 at 25% | A `Button`, `Badge` or `Input` at `lg` with `shadow`, and the selected part of a `SegmentedControl` |
+| `--shadow-ui-xl` | 0px 4px 8px -2px #000000 at 10%, 0px 2px 3px -1px #000000 at 6% | 0px 4px 8px -2px #000000 at 40%, 0px 2px 3px -1px #000000 at 25% | A `Button`, `Badge` or `Input` at `xl` with `shadow`, and the selected part of a `SegmentedControl` |
+| `--shadow-layout-xs` | 0px 2px 4px -1px #000000 at 10%, 0px 1px 2px 0px #000000 at 6% | 0px 2px 4px -1px #000000 at 40%, 0px 1px 2px 0px #000000 at 25% | A `Card`, `Accordion`, `Alert` or `Section` at `xs` with `shadow` |
+| `--shadow-layout-sm` | 0px 4px 8px -2px #000000 at 10%, 0px 1px 3px -1px #000000 at 6% | 0px 4px 8px -2px #000000 at 40%, 0px 1px 3px -1px #000000 at 25% | A `Card`, `Accordion`, `Alert` or `Section` at `sm` with `shadow` |
+| `--shadow-layout-md` | 0px 6px 12px -3px #000000 at 10%, 0px 2px 4px -1px #000000 at 6% | 0px 6px 12px -3px #000000 at 40%, 0px 2px 4px -1px #000000 at 25% | A `Card`, `Accordion`, `Alert` or `Section` at `md` with `shadow` |
+| `--shadow-layout-lg` | 0px 10px 20px -5px #000000 at 10%, 0px 2px 6px -2px #000000 at 6% | 0px 10px 20px -5px #000000 at 40%, 0px 2px 6px -2px #000000 at 25% | A `Card`, `Accordion`, `Alert` or `Section` at `lg` with `shadow` |
+| `--shadow-layout-xl` | 0px 16px 32px -6px #000000 at 10%, 0px 3px 8px -2px #000000 at 6% | 0px 16px 32px -6px #000000 at 40%, 0px 3px 8px -2px #000000 at 25% | A `Card`, `Accordion`, `Alert` or `Section` at `xl` with `shadow` |
 
 In a Tailwind v4 build the `raised`, `overlay` and `dialog` tokens are utilities too (`shadow-raised`). No component reads them, so setting one restyles nothing of VaneUI's.
 
@@ -5096,7 +5096,7 @@ The base of each overlay layer; script stacks open overlays from it.
 
 | Token | Value | Layer |
 | --- | --- | --- |
-| `--z-overlay` | 200 | An `Overlay` scrim |
+| `--z-overlay` | 200 | An `Overlay`, the backdrop over the page |
 | `--z-modal` | 200 | A `Modal` |
 | `--z-popup` | 300 | A `Popup`, the Menu dropdown and a `Tooltip` |
 
@@ -5240,31 +5240,31 @@ For design tools and token pipelines, the same data is in `@vaneui/ui/tokens.jso
 
 **Color**
 
-The text, background, border and focus colors of each appearance in light and dark, the role and chart colors for your own elements, and the ramp of neutral grays.
+The text, background, border and focus colors of each appearance in light and dark, the role and chart colors for your own elements, and the ramp of neutral grays. To change a gray of the components, change the token that uses it, not the ramp.
 
 | Token | Value | Description |
 | --- | --- | --- |
 | `--color-neutral-50` | #fafafa | Primary text in dark mode, and the secondary background in light mode |
 | `--color-neutral-100` | #f5f5f5 | Tertiary background in light mode |
-| `--color-neutral-150` | #ededed | Hover background of the secondary and tertiary grays in light mode |
+| `--color-neutral-150` | #ededed | The secondary and tertiary hover background in light mode, for your own elements |
 | `--color-neutral-200` | #e5e5e5 | Borders in light mode, and the filled primary background in dark mode |
-| `--color-neutral-300` | #d4d4d4 | The divider of a `SegmentedControl` in light mode, and the knob of a `Switch` in dark mode |
+| `--color-neutral-300` | #d4d4d4 | The divider of a `SegmentedControl` in light mode, and in dark mode the knob of a `Switch` that is off |
 | `--color-neutral-325` | #bebebe | Secondary text in dark mode |
 | `--color-neutral-400` | #a1a1a1 | Tertiary text in dark mode |
 | `--color-neutral-475` | #7a7a7a | The line of an outline field in dark mode |
-| `--color-neutral-500` | #737373 | The line of an outline field in light mode, and the edge of a `Checkbox` in light and dark mode |
+| `--color-neutral-500` | #737373 | The line of an outline field in light mode, and the edge of an unchecked `Checkbox` in light and dark mode |
 | `--color-neutral-550` | #646464 | Tertiary text in light mode, and the filled secondary background in dark mode |
 | `--color-neutral-600` | #525252 | Secondary text and the filled secondary background in light mode |
-| `--color-neutral-700` | #404040 | Pressed background of the secondary gray in dark mode |
-| `--color-neutral-750` | #333333 | Pressed background of the primary and tertiary grays in dark mode |
-| `--color-neutral-775` | #2c2c2c | Hover background of the secondary and tertiary grays in dark mode |
+| `--color-neutral-700` | #404040 | The secondary pressed background in dark mode, for your own elements |
+| `--color-neutral-750` | #333333 | The divider of a `SegmentedControl` in dark mode, and the primary and tertiary pressed background there for your own elements |
+| `--color-neutral-775` | #2c2c2c | The secondary and tertiary hover background in dark mode, for your own elements |
 | `--color-neutral-800` | #262626 | Borders and the tertiary background in dark mode |
 | `--color-neutral-900` | #171717 | The filled primary background in light mode, and a `Card` in dark mode |
 | `--color-neutral-950` | #0a0a0a | Primary text in light mode, and the page in dark mode |
-| `--color-text-primary` | light #0a0a0a · dark #fafafa | Text and icons of an outline or ghost component |
-| `--color-text-secondary` | light #525252 · dark #bebebe | Text and icons of an outline or ghost component |
-| `--color-text-tertiary` | light #646464 · dark #a1a1a1 | Text and icons of an outline or ghost component |
-| `--color-text-link` | light #155dfc · dark #51a2ff | The text of a `Link`, apart from the accent |
+| `--color-text-primary` | light #0a0a0a · dark #fafafa | The default color of text and icons, such as a `Title`, a `Text`, the label of a `Button` and the value of an `Input` |
+| `--color-text-secondary` | light #525252 · dark #bebebe | Quieter text, such as the help text of a `Field`, a placeholder, the links of a `Breadcrumb` and a `MenuLabel` |
+| `--color-text-tertiary` | light #646464 · dark #a1a1a1 | The quietest text, for a timestamp or a footnote. Also the source under a `Blockquote` and the chevrons of a `Breadcrumb`. |
+| `--color-text-link` | light #155dfc · dark #51a2ff | The text of a `Link`; the accent color does not change it |
 | `--color-text-accent` | light #1143e2 · dark #51a2ff | Text and icons of an outline or ghost component |
 | `--color-text-success` | light #006c48 · dark #00d492 | Text and icons of an outline or ghost component |
 | `--color-text-danger` | light #b10000 · dark #ff6467 | Text and icons of an outline or ghost component |
@@ -5273,39 +5273,39 @@ The text, background, border and focus colors of each appearance in light and da
 | `--color-text-filled-primary` | light #fafafa · dark #171717 | Text and icons on the filled background |
 | `--color-text-filled-secondary` | light #fafafa · dark #fafafa | Text and icons on the filled background |
 | `--color-text-filled-tertiary` | light #fafafa · dark #fafafa | Text and icons on the filled background |
-| `--color-text-filled-link` | light #dbeafe · dark #eff6ff | Link text on a filled surface, for your own elements: a `Link` on a fill takes the fill's text color |
+| `--color-text-filled-link` | light #dbeafe · dark #eff6ff | A link on a filled surface, for your own elements; a `Link` there takes the text color of the surface |
 | `--color-text-filled-accent` | light #ffffff · dark #ffffff | Text and icons on the filled background |
 | `--color-text-filled-success` | light #d0fae5 · dark #d0fae5 | Text and icons on the filled background |
 | `--color-text-filled-danger` | light #ffffff · dark #ffffff | Text and icons on the filled background |
 | `--color-text-filled-warning` | light #461901 · dark #461901 | Text and icons on the filled background |
 | `--color-text-filled-info` | light #cefafe · dark #cefafe | Text and icons on the filled background |
-| `--color-bg-primary` | light #ffffff · dark #0a0a0a | The background of an outline surface, such as a `Card` |
+| `--color-bg-primary` | light #ffffff · dark #0a0a0a | The page in light and dark mode, and a primary `Section`. In light mode also a primary `Card`, `Modal`, `Popup` and outline `Button`, which use `--color-bg-raised` in dark mode. |
 | `--color-bg-secondary` | light #fafafa · dark #171717 | The background of an outline surface, such as a `Card` |
-| `--color-bg-tertiary` | light #f5f5f5 · dark #262626 | The background of an outline surface, such as a `Card` |
+| `--color-bg-tertiary` | light #f5f5f5 · dark #262626 | The gray background of a `Badge`, `Chip`, `Code`, `Kbd`, `Avatar` and `Alert` |
 | `--color-bg-accent` | light #eff6ff · dark #162456 | The background of an outline surface, such as a `Card` |
 | `--color-bg-success` | light #ecfdf5 · dark #002c22 | The background of an outline surface, such as a `Card` |
 | `--color-bg-danger` | light #ffecec · dark #460809 | The background of an outline surface, such as a `Card` |
 | `--color-bg-warning` | light #fffbeb · dark #432004 | The background of an outline surface, such as a `Card` |
 | `--color-bg-info` | light #ecfeff · dark #053345 | The background of an outline surface, such as a `Card` |
-| `--color-bg-form` | light #ffffff · dark #0a0a0a | An outline `primary` `Input`, `Textarea` and `Select`, the box of a `Checkbox` or `Radio` and the track of an outline or ghost `Switch` |
+| `--color-bg-form` | light #ffffff · dark #0a0a0a | An outline `primary` `Input`, `Textarea` and `Select`, the box of an unchecked `Checkbox` or `Radio` and the track of an outline or ghost `Switch` |
 | `--color-bg-toggle` | light #737373 · dark #646464 | The track of a filled `Switch` (the default) while it is off |
-| `--color-bg-toggle-knob` | light #ffffff · dark #d4d4d4 | The knob of a filled `Switch` |
-| `--color-bg-hover-primary` | light #f5f5f5 · dark #262626 | Hover background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-hover-secondary` | light #ededed · dark #2c2c2c | Hover background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-hover-tertiary` | light #ededed · dark #2c2c2c | Hover background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-hover-accent` | light #dbeafe · dark #192c6b | Hover background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-hover-success` | light #d0fae5 · dark #004f3b | Hover background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-hover-danger` | light #ffe2e2 · dark #580c0e | Hover background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-hover-warning` | light #fef3c6 · dark #733e0a | Hover background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-hover-info` | light #cefafe · dark #104e64 | Hover background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-active-primary` | light #ededed · dark #333333 | Pressed background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-active-secondary` | light #e5e5e5 · dark #404040 | Pressed background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-active-tertiary` | light #e5e5e5 · dark #333333 | Pressed background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-active-accent` | light #bedbff · dark #1a3077 | Pressed background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-active-success` | light #a4f4cf · dark #00543e | Pressed background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-active-danger` | light #ffc9c9 · dark #600f10 | Pressed background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-active-warning` | light #fee685 · dark #7c430d | Pressed background for your own outline or ghost elements; most components take only its hue |
-| `--color-bg-active-info` | light #a2f4fd · dark #0c546b | Pressed background for your own outline or ghost elements; most components take only its hue |
+| `--color-bg-toggle-knob` | light #ffffff · dark #d4d4d4 | The knob of a filled `Switch` (the default) while it is off |
+| `--color-bg-hover-primary` | light #f5f5f5 · dark #262626 | Hover background for your own outline or ghost elements. VaneUI's components shade their own background instead. |
+| `--color-bg-hover-secondary` | light #ededed · dark #2c2c2c | Hover background for your own outline or ghost elements. VaneUI's components shade their own background instead. |
+| `--color-bg-hover-tertiary` | light #ededed · dark #2c2c2c | Hover background for your own outline or ghost elements. VaneUI's components shade their own background instead. |
+| `--color-bg-hover-accent` | light #dbeafe · dark #192c6b | Hover background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of an outline `accent` `Button`, `IconButton`, `Badge` and `Chip` in light mode. |
+| `--color-bg-hover-success` | light #d0fae5 · dark #004f3b | Hover background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of an outline `success` `Button`, `IconButton`, `Badge` and `Chip` in light mode. |
+| `--color-bg-hover-danger` | light #ffe2e2 · dark #580c0e | Hover background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of an outline `danger` `Button`, `IconButton`, `Badge` and `Chip` in light mode. |
+| `--color-bg-hover-warning` | light #fef3c6 · dark #733e0a | Hover background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of an outline `warning` `Button`, `IconButton`, `Badge` and `Chip` in light mode. |
+| `--color-bg-hover-info` | light #cefafe · dark #104e64 | Hover background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of an outline `info` `Button`, `IconButton`, `Badge` and `Chip` in light mode. |
+| `--color-bg-active-primary` | light #ededed · dark #333333 | Pressed background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of a `Mark` with `primary`. |
+| `--color-bg-active-secondary` | light #e5e5e5 · dark #404040 | Pressed background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of a `Mark` with `secondary`. |
+| `--color-bg-active-tertiary` | light #e5e5e5 · dark #333333 | Pressed background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of a `Mark` with `tertiary`. |
+| `--color-bg-active-accent` | light #bedbff · dark #1a3077 | Pressed background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of a `Mark` with `accent`. |
+| `--color-bg-active-success` | light #a4f4cf · dark #00543e | Pressed background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of a `Mark` with `success`. |
+| `--color-bg-active-danger` | light #ffc9c9 · dark #600f10 | Pressed background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of a `Mark` with `danger`. |
+| `--color-bg-active-warning` | light #fee685 · dark #7c430d | Pressed background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of a `Mark`, which is `warning` by default. |
+| `--color-bg-active-info` | light #a2f4fd · dark #0c546b | Pressed background for your own outline or ghost elements. VaneUI's components shade their own background instead. It is also the background of a `Mark` with `info`. |
 | `--color-bg-filled-primary` | light #171717 · dark #e5e5e5 | The background of a filled component |
 | `--color-bg-filled-secondary` | light #525252 · dark #646464 | The background of a filled component |
 | `--color-bg-filled-tertiary` | light #737373 · dark #737373 | The background of a filled component |
@@ -5314,70 +5314,70 @@ The text, background, border and focus colors of each appearance in light and da
 | `--color-bg-filled-danger` | light #e7000b · dark #e7000b | The background of a filled component |
 | `--color-bg-filled-warning` | light #ffd230 · dark #ffd230 | The background of a filled component |
 | `--color-bg-filled-info` | light #007595 · dark #007595 | The background of a filled component |
-| `--color-bg-filled-hover-primary` | light #262626 · dark #d4d4d4 | Hover background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-hover-secondary` | light #404040 · dark #404040 | Hover background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-hover-tertiary` | light #646464 · dark #646464 | Hover background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-hover-accent` | light #1447e6 · dark #1447e6 | Hover background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-hover-success` | light #006045 · dark #006045 | Hover background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-hover-danger` | light #c10007 · dark #c10007 | Hover background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-hover-warning` | light #ffb900 · dark #ffb900 | Hover background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-hover-info` | light #005f78 · dark #005f78 | Hover background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-active-primary` | light #333333 · dark #bebebe | Pressed background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-active-secondary` | light #333333 · dark #333333 | Pressed background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-active-tertiary` | light #525252 · dark #525252 | Pressed background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-active-accent` | light #193cb8 · dark #193cb8 | Pressed background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-active-success` | light #004f3b · dark #004f3b | Pressed background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-active-danger` | light #9f0712 · dark #9f0712 | Pressed background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-active-warning` | light #fe9a00 · dark #fe9a00 | Pressed background for your own filled elements; most components take only its hue |
-| `--color-bg-filled-active-info` | light #104e64 · dark #104e64 | Pressed background for your own filled elements; most components take only its hue |
-| `--color-border-primary` | light #e5e5e5 · dark #262626 | The edge of an outline surface or control |
-| `--color-border-secondary` | light #e5e5e5 · dark #262626 | The edge of an outline surface or control |
-| `--color-border-tertiary` | light #e5e5e5 · dark #262626 | The edge of an outline surface or control |
-| `--color-border-form` | light #737373 · dark #7a7a7a | The line of an outline `Input`, `Textarea` or `Select` in a neutral appearance |
+| `--color-bg-filled-hover-primary` | light #262626 · dark #d4d4d4 | Hover background for your own filled elements. VaneUI's components shade their own background instead. A filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-hover-secondary` | light #404040 · dark #404040 | Hover background for your own filled elements. VaneUI's components shade their own background instead. A filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-hover-tertiary` | light #646464 · dark #646464 | Hover background for your own filled elements. VaneUI's components shade their own background instead. A filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-hover-accent` | light #1447e6 · dark #1447e6 | Hover background for your own filled elements. VaneUI's components shade their own background instead. A filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-hover-success` | light #006045 · dark #006045 | Hover background for your own filled elements. VaneUI's components shade their own background instead. A filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-hover-danger` | light #c10007 · dark #c10007 | Hover background for your own filled elements. VaneUI's components shade their own background instead. A filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-hover-warning` | light #ffb900 · dark #ffb900 | Hover background for your own filled elements. VaneUI's components shade their own background instead. A filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-hover-info` | light #005f78 · dark #005f78 | Hover background for your own filled elements. VaneUI's components shade their own background instead. A filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-active-primary` | light #333333 · dark #bebebe | Pressed background for your own filled elements. VaneUI's components shade their own background instead. |
+| `--color-bg-filled-active-secondary` | light #333333 · dark #333333 | Pressed background for your own filled elements. VaneUI's components shade their own background instead. In light mode a filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-active-tertiary` | light #525252 · dark #525252 | Pressed background for your own filled elements. VaneUI's components shade their own background instead. In light mode a filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-active-accent` | light #193cb8 · dark #193cb8 | Pressed background for your own filled elements. VaneUI's components shade their own background instead. In light mode a filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-active-success` | light #004f3b · dark #004f3b | Pressed background for your own filled elements. VaneUI's components shade their own background instead. In light mode a filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-active-danger` | light #9f0712 · dark #9f0712 | Pressed background for your own filled elements. VaneUI's components shade their own background instead. In light mode a filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-active-warning` | light #fe9a00 · dark #fe9a00 | Pressed background for your own filled elements. VaneUI's components shade their own background instead. In light mode a filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-bg-filled-active-info` | light #104e64 · dark #104e64 | Pressed background for your own filled elements. VaneUI's components shade their own background instead. In light mode a filled `NavLink` or `MenuItem` takes this color unless it is the current one. |
+| `--color-border-primary` | light #e5e5e5 · dark #262626 | The edge of a `Card`, a `Popup` and an outline `Button`, and the line of a `Divider` or a `Table` |
+| `--color-border-secondary` | light #e5e5e5 · dark #262626 | The edge of an outline surface, such as a `Card`, and the line of a `Divider` or a `Table` |
+| `--color-border-tertiary` | light #e5e5e5 · dark #262626 | The edge of an outline surface, such as a `Card`, and the line of a `Divider` or a `Table` |
+| `--color-border-form` | light #737373 · dark #7a7a7a | The line of an outline `Input`, `Textarea` or `Select` that is `primary` (the default), `secondary` or `tertiary` |
 | `--color-divider-segment` | light #d4d4d4 · dark #333333 | The divider between the segments of a `SegmentedControl` |
-| `--color-border-toggle` | light #737373 · dark #737373 | The edge of an unchecked `Checkbox`, `Radio` or `Switch`, and the knob of an outline `Switch` |
-| `--color-border-accent` | light #8ec5ff · dark #1447e6 | The edge of an outline surface or control |
-| `--color-border-success` | light #5ee9b5 · dark #007a55 | The edge of an outline surface or control |
-| `--color-border-danger` | light #ffa2a2 · dark #c10007 | The edge of an outline surface or control |
-| `--color-border-warning` | light #ffd230 · dark #a65f00 | The edge of an outline surface or control |
-| `--color-border-info` | light #53eafd · dark #007595 | The edge of an outline surface or control |
-| `--color-divider-filled` | light #ffffff at 15% · dark #a1a1a1 at 35% | Dividers and table row rules on a filled surface |
+| `--color-border-toggle` | light #737373 · dark #737373 | The edge of an unchecked `Checkbox` or `Radio`, and the edge and the knob of an outline `Switch` while it is off |
+| `--color-border-accent` | light #8ec5ff · dark #1447e6 | The edge of an outline surface, such as a `Card`, and the line of a `Divider` or a `Table` |
+| `--color-border-success` | light #5ee9b5 · dark #007a55 | The edge of an outline surface, such as a `Card`, and the line of a `Divider` or a `Table` |
+| `--color-border-danger` | light #ffa2a2 · dark #c10007 | The edge of an outline surface, such as a `Card`, and the line of a `Divider` or a `Table` |
+| `--color-border-warning` | light #ffd230 · dark #a65f00 | The edge of an outline surface, such as a `Card`, and the line of a `Divider` or a `Table` |
+| `--color-border-info` | light #53eafd · dark #007595 | The edge of an outline surface, such as a `Card`, and the line of a `Divider` or a `Table` |
+| `--color-divider-filled` | light #ffffff at 15% · dark #a1a1a1 at 35% | Dividers and the lines between table rows on a filled surface |
 | `--color-focus-primary` | light #155dfc · dark #51a2ff | The focus ring around a control |
 | `--color-focus-secondary` | light #155dfc · dark #51a2ff | The focus ring around a control |
 | `--color-focus-tertiary` | light #155dfc · dark #51a2ff | The focus ring around a control |
-| `--color-focus-accent` | light #155dfc · dark #51a2ff | The focus ring around a control |
-| `--color-focus-success` | light #009966 · dark #00d492 | The focus ring around a control |
-| `--color-focus-danger` | light #e7000b · dark #ff6467 | The focus ring around a control |
-| `--color-focus-warning` | light #a65f00 · dark #ffb900 | The focus ring around a control |
-| `--color-focus-info` | light #0092b8 · dark #00d3f2 | The focus ring around a control |
-| `--color-surface` | light #ffffff · dark #0a0a0a | The page, a primary `Section` |
-| `--color-surface-raised` | light #ffffff · dark #171717 | A primary `Card`, one step lighter than the page in dark mode |
-| `--color-surface-overlay` | light #ffffff · dark #171717 | A `Popup`, Menu dropdown or `Modal`, one step lighter than the page in dark mode |
-| `--color-ink` | light #0a0a0a · dark #fafafa | Primary text |
-| `--color-ink-secondary` | light #525252 · dark #bebebe | Secondary text |
-| `--color-ink-tertiary` | light #646464 · dark #a1a1a1 | Tertiary text |
-| `--color-ink-placeholder` | light #525252 · dark #bebebe | The placeholder of an outline or read-only `primary` field (the default `Input`) |
-| `--color-line` | light #e5e5e5 · dark #262626 | The line of a `Divider` and the edge of a primary `Card` |
-| `--color-line-strong` | light #737373 · dark #737373 | The edge of an unchecked `Checkbox`, `Radio` or `Switch` |
-| `--color-selected` | light #155dfc · dark #155dfc | A checked accent `Checkbox` |
-| `--color-on-selected` | light #ffffff · dark #ffffff | The mark of a checked accent `Checkbox` |
-| `--color-chart-1` | light #155dfc · dark #2b7fff | Series 1, for your own elements; follows `--seed-accent` |
-| `--color-chart-2` | light #f54900 · dark #f54900 | Series 2, for your own elements |
-| `--color-chart-3` | light #009689 · dark #00bba7 | Series 3, for your own elements |
-| `--color-chart-4` | light #bb4d00 · dark #fe9a00 | Series 4, for your own elements |
-| `--color-chart-5` | light #f6339a · dark #f6339a | Series 5, for your own elements |
-| `--color-chart-6` | light #00a63e · dark #00a63e | Series 6, for your own elements |
-| `--color-chart-7` | light #7f22fe · dark #8e51ff | Series 7, for your own elements |
-| `--color-chart-8` | light #e7000b · dark #fb2c36 | Series 8, for your own elements |
-| `--color-bg-raised` | light #ffffff · dark #171717 | A primary `Card`, `Modal`, `Popup`, the open `Select` list and an outline `Button` in dark mode; in light mode they take the page color |
+| `--color-focus-accent` | light #155dfc · dark #51a2ff | The focus ring around a control, and the line of an outline `Input`, `Textarea` or `Select` |
+| `--color-focus-success` | light #009966 · dark #00d492 | The focus ring around a control, and the line of an outline `Input`, `Textarea` or `Select` |
+| `--color-focus-danger` | light #e7000b · dark #ff6467 | The focus ring around a control, and the line of an outline `Input`, `Textarea` or `Select` |
+| `--color-focus-warning` | light #a65f00 · dark #ffb900 | The focus ring around a control, and the line of an outline `Input`, `Textarea` or `Select` |
+| `--color-focus-info` | light #0092b8 · dark #00d3f2 | The focus ring around a control, and the line of an outline `Input`, `Textarea` or `Select` |
+| `--color-surface` | light #ffffff · dark #0a0a0a | The color of the page and of a primary `Section`, for your own elements |
+| `--color-surface-raised` | light #ffffff · dark #171717 | The color of a primary `Card`, for your own elements; one step lighter than the page in dark mode |
+| `--color-surface-overlay` | light #ffffff · dark #171717 | The color of a `Popup`, a Menu dropdown and a `Modal`, for your own elements; one step lighter than the page in dark mode |
+| `--color-ink` | light #0a0a0a · dark #fafafa | The color of primary text, for your own elements |
+| `--color-ink-secondary` | light #525252 · dark #bebebe | The color of secondary text, for your own elements |
+| `--color-ink-tertiary` | light #646464 · dark #a1a1a1 | The color of tertiary text, for your own elements |
+| `--color-ink-placeholder` | light #525252 · dark #bebebe | The color of the placeholder in a default `Input`, for your own elements |
+| `--color-line` | light #e5e5e5 · dark #262626 | The color of a `Divider` and of the edge of a primary `Card`, for your own elements |
+| `--color-line-strong` | light #737373 · dark #737373 | The color of the edge of an unchecked `Checkbox` or `Radio`, for your own elements |
+| `--color-selected` | light #155dfc · dark #155dfc | The color of a checked `Checkbox`, for your own elements; changes with `--seed-accent` |
+| `--color-on-selected` | light #ffffff · dark #ffffff | The color of the mark in a checked `Checkbox`, for your own elements |
+| `--color-chart-1` | light #155dfc · dark #2b7fff | The color of chart series 1, for your own elements; changes with `--seed-accent` |
+| `--color-chart-2` | light #f54900 · dark #f54900 | The color of chart series 2, for your own elements |
+| `--color-chart-3` | light #009689 · dark #00bba7 | The color of chart series 3, for your own elements |
+| `--color-chart-4` | light #bb4d00 · dark #fe9a00 | The color of chart series 4, for your own elements |
+| `--color-chart-5` | light #f6339a · dark #f6339a | The color of chart series 5, for your own elements |
+| `--color-chart-6` | light #00a63e · dark #00a63e | The color of chart series 6, for your own elements |
+| `--color-chart-7` | light #7f22fe · dark #8e51ff | The color of chart series 7, for your own elements |
+| `--color-chart-8` | light #e7000b · dark #fb2c36 | The color of chart series 8, for your own elements |
+| `--color-bg-raised` | light #ffffff · dark #171717 | A primary `Card`, `Accordion`, `Modal`, `Popup`, the open `Select` list and an outline `Button` in dark mode; in light mode they take the page color |
 
 **Typography**
 
-The font families and weights, and the font size, line height and letter spacing of Text and the titles at each size and screen width. In a Card, a Modal or a Popup, a Title and an unsized Text are a step smaller.
+The font families and weights, and the font size, line height and letter spacing of Text and the titles at each size and screen width. In a Card, a Modal or a Popup, a Text without a size is 14px.
 
 | Token | Value | Description |
 | --- | --- | --- |
-| `--font-sans` | ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji | Text, buttons and fields |
+| `--font-sans` | ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji | Text, buttons and fields, and the titles too until you set `--font-heading` |
 | `--font-serif` | ui-serif, Georgia, Cambria, Times New Roman, Times, serif | Text with `fontSerif` |
 | `--font-heading` | ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji | A `Title`, `SectionTitle` and `PageTitle` |
 | `--font-mono` | ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace | `Code`, and text with `fontMono` |
@@ -5390,14 +5390,14 @@ The font families and weights, and the font size, line height and letter spacing
 | `typography.fontWeight.bold` | 700 | Text with `fontBold` |
 | `typography.fontWeight.extrabold` | 800 | Text with `fontExtrabold` |
 | `typography.fontWeight.black` | 900 | Text with `fontBlack` |
-| `--fs-unit-xs` | 6 | The font size of `Text`, a `Link` and a `List` at `xs`, in steps of 2px |
-| `--fs-unit-sm` | 7 | The font size of `Text`, a `Link` and a `List` at `sm`, in steps of 2px |
-| `--fs-unit-md` | 8 | The font size of `Text`, a `Link` and a `List` at `md`, in steps of 2px |
-| `--fs-unit-lg` | 9 | The font size of `Text`, a `Link` and a `List` at `lg`, in steps of 2px |
-| `--fs-unit-xl` | 10 | The font size of `Text`, a `Link` and a `List` at `xl`, in steps of 2px |
-| `--lh-base` | 1.4286 | The line height of a `Link`, a `Label`, a `NavLink`, a `MenuItem` and a `Table` |
-| `--ls-base` | 0 | The letter spacing of body text, links and a `Title` |
-| `--ls-display` | -0.022 | The letter spacing of a `SectionTitle` |
+| `--fs-unit-xs` | 6 | The font size of `Text`, a `Link`, a `List` and a `Table` at `xs`, as a multiple of 2px |
+| `--fs-unit-sm` | 7 | The font size of `Text`, a `Link`, a `List` and a `Table` at `sm`, and by default of a `Label`, a `NavLink` and a `MenuItem`, as a multiple of 2px |
+| `--fs-unit-md` | 8 | The font size of `Text`, a `Link`, a `List` and a `Table` at `md`, as a multiple of 2px |
+| `--fs-unit-lg` | 9 | The font size of `Text`, a `Link`, a `List` and a `Table` at `lg`, as a multiple of 2px |
+| `--fs-unit-xl` | 10 | The font size of `Text`, a `Link`, a `List` and a `Table` at `xl`, as a multiple of 2px |
+| `--lh-base` | 1.4286 | The line height of a `Link` that has a size, such as `<Link sm>` |
+| `--ls-base` | 0em | The letter spacing of body text, links and a `Title` |
+| `--ls-display` | -0.022em | The letter spacing of a `SectionTitle` |
 | `typography.text.xs.base` | 12/16px, weight 400 | On screens from 1024px up |
 | `typography.text.xs.tablet` | 12/16px, weight 400 | On screens from 768 to 1023px |
 | `typography.text.xs.mobile` | 12/16px, weight 400 | On screens below 768px |
@@ -5481,23 +5481,23 @@ The steps that most paddings and gaps of the components are taken from. A step i
 
 **Radius**
 
-The corner radius of a surface (a Card, a Modal, a Popup) and of a control (a Button, a field) at each size, and the scales that make every corner rounder or sharper.
+The corner radius of a surface (a Card, a Modal, a Popup) and of a control (a Button, a field) at each size in the rounded shape, and the scales that make corners rounder or sharper.
 
 | Token | Value | Description |
 | --- | --- | --- |
-| `radius.surface.xs` | 8px | A `Card`, `Modal`, `Popup` and `Accordion` at `xs` |
-| `radius.surface.sm` | 10px | A `Card`, `Modal`, `Popup` and `Accordion` at `sm` |
-| `radius.surface.md` | 12px | A `Card`, `Modal`, `Popup` and `Accordion` at `md` |
-| `radius.surface.lg` | 14px | A `Card`, `Modal`, `Popup` and `Accordion` at `lg` |
-| `radius.surface.xl` | 16px | A `Card`, `Modal`, `Popup` and `Accordion` at `xl` |
-| `radius.control.xs` | 6px | A `Button`, `IconButton` and field at `xs` |
-| `radius.control.sm` | 8px | A `Button`, `IconButton` and field at `sm`, the default size |
-| `radius.control.md` | 9px | A `Button`, `IconButton` and field at `md` |
-| `radius.control.lg` | 10px | A `Button`, `IconButton` and field at `lg` |
-| `radius.control.xl` | 12px | A `Button`, `IconButton` and field at `xl` |
-| `--br-base` | 4px (0.25rem) | The base that every corner radius multiplies |
-| `--br-scale` | 1 | Below 1 every corner is sharper (0 is square), above 1 a `Card`, `Modal` and `Popup` are rounder |
-| `--squircle-scale` | 2.4 | How much larger the radius of the default `squircle` shape is than that of `rounded` |
+| `radius.surface.xs` | 8px | The `rounded` corner of a `Card`, `Modal`, `Popup` and `Accordion` at `xs` |
+| `radius.surface.sm` | 10px | The `rounded` corner of a `Card`, `Modal`, `Popup` and `Accordion` at `sm` |
+| `radius.surface.md` | 12px | The `rounded` corner of a `Card`, `Modal`, `Popup` and `Accordion` at `md` |
+| `radius.surface.lg` | 14px | The `rounded` corner of a `Card`, `Modal`, `Popup` and `Accordion` at `lg` |
+| `radius.surface.xl` | 16px | The `rounded` corner of a `Card`, `Modal`, `Popup` and `Accordion` at `xl` |
+| `radius.control.xs` | 6px | The `rounded` corner of a `Button`, `IconButton` and field at `xs` |
+| `radius.control.sm` | 8px | The `rounded` corner of a `Button`, `IconButton` and field at `sm`, the default size |
+| `radius.control.md` | 9px | The `rounded` corner of a `Button`, `IconButton` and field at `md` |
+| `radius.control.lg` | 10px | The `rounded` corner of a `Button`, `IconButton` and field at `lg` |
+| `radius.control.xl` | 12px | The `rounded` corner of a `Button`, `IconButton` and field at `xl` |
+| `--br-base` | 4px (0.25rem) | The base of the corners of a `Card`, `Accordion`, `Alert`, `Modal` and `Popup`. A control such as a `Button` does not follow it. |
+| `--br-scale` | 1 | Below 1 corners are sharper (0 is square), above 1 a `Card`, `Modal` and `Popup` are rounder. A `pill` keeps its shape. |
+| `--squircle-scale` | 2.4 | The radius of the default `squircle` shape as a multiple of the `rounded` one, in browsers that draw squircles |
 
 **Control height**
 
@@ -5505,11 +5505,11 @@ The height of a Button, an IconButton, a field, a NavLink, a MenuItem and an Ava
 
 | Token | Value | Description |
 | --- | --- | --- |
-| `controlHeight.xs` | 24px | A `Button`, `IconButton` and field at `xs` |
-| `controlHeight.sm` | 32px | A `Button`, `IconButton` and field at `sm`, the default size |
-| `controlHeight.md` | 36px | A `Button`, `IconButton` and field at `md` |
-| `controlHeight.lg` | 40px | A `Button`, `IconButton` and field at `lg` |
-| `controlHeight.xl` | 48px | A `Button`, `IconButton` and field at `xl` |
+| `controlHeight.xs` | 24px | The height of a `Button`, `IconButton` and field at `xs` |
+| `controlHeight.sm` | 32px | The height of a `Button`, `IconButton` and field at `sm`, the default size |
+| `controlHeight.md` | 36px | The height of a `Button`, `IconButton` and field at `md` |
+| `controlHeight.lg` | 40px | The height of a `Button`, `IconButton` and field at `lg` |
+| `controlHeight.xl` | 48px | The height of a `Button`, `IconButton` and field at `xl` |
 
 **Shadow**
 
@@ -5517,24 +5517,24 @@ The shadows of the components at each size, and the three levels of elevation: a
 
 | Token | Value | Description |
 | --- | --- | --- |
-| `--shadow-color` | light #000000 · dark #000000 | The color of every shadow |
-| `--shadow-alpha` | light 0.1 · dark 0.4 | How strong a shadow is |
-| `--shadow-alpha-soft` | light 0.06 · dark 0.25 | How strong the soft outer part of a shadow is |
-| `--shadow-ui-xs` | light 0px 1px 2px 0px #000000 at 10% · dark 0px 1px 2px 0px #000000 at 40% | A control at `xs` with `shadow` (`Button`, `Badge`, `Input`) |
-| `--shadow-ui-sm` | light 0px 1px 3px 0px #000000 at 10% · dark 0px 1px 3px 0px #000000 at 40% | A control at `sm` with `shadow` |
-| `--shadow-ui-md` | light 0px 2px 4px -1px #000000 at 10%, 0px 1px 2px 0px #000000 at 6% · dark 0px 2px 4px -1px #000000 at 40%, 0px 1px 2px 0px #000000 at 25% | A control at `md` with `shadow` |
-| `--shadow-ui-lg` | light 0px 3px 6px -1px #000000 at 10%, 0px 1px 2px -1px #000000 at 6% · dark 0px 3px 6px -1px #000000 at 40%, 0px 1px 2px -1px #000000 at 25% | A control at `lg` with `shadow` |
-| `--shadow-ui-xl` | light 0px 4px 8px -2px #000000 at 10%, 0px 2px 3px -1px #000000 at 6% · dark 0px 4px 8px -2px #000000 at 40%, 0px 2px 3px -1px #000000 at 25% | A control at `xl` with `shadow` |
-| `--shadow-layout-xs` | light 0px 2px 4px -1px #000000 at 10%, 0px 1px 2px 0px #000000 at 6% · dark 0px 2px 4px -1px #000000 at 40%, 0px 1px 2px 0px #000000 at 25% | A surface at `xs` with `shadow` (`Card`, `Modal`, `Popup`) |
-| `--shadow-layout-sm` | light 0px 4px 8px -2px #000000 at 10%, 0px 1px 3px -1px #000000 at 6% · dark 0px 4px 8px -2px #000000 at 40%, 0px 1px 3px -1px #000000 at 25% | A surface at `sm` with `shadow` |
-| `--shadow-layout-md` | light 0px 6px 12px -3px #000000 at 10%, 0px 2px 4px -1px #000000 at 6% · dark 0px 6px 12px -3px #000000 at 40%, 0px 2px 4px -1px #000000 at 25% | A surface at `md` with `shadow` |
-| `--shadow-layout-lg` | light 0px 10px 20px -5px #000000 at 10%, 0px 2px 6px -2px #000000 at 6% · dark 0px 10px 20px -5px #000000 at 40%, 0px 2px 6px -2px #000000 at 25% | A surface at `lg` with `shadow` |
-| `--shadow-layout-xl` | light 0px 16px 32px -6px #000000 at 10%, 0px 3px 8px -2px #000000 at 6% · dark 0px 16px 32px -6px #000000 at 40%, 0px 3px 8px -2px #000000 at 25% | A surface at `xl` with `shadow` |
+| `--shadow-color` | light #000000 · dark #000000 | The color of every shadow, set as its red, green and blue numbers (0 0 0 is black) |
+| `--shadow-alpha` | light 0.1 · dark 0.4 | How strong the first layer of a shadow is |
+| `--shadow-alpha-soft` | light 0.06 · dark 0.25 | How strong the second, smaller layer of a shadow is |
+| `--shadow-ui-xs` | light 0px 1px 2px 0px #000000 at 10% · dark 0px 1px 2px 0px #000000 at 40% | A `Button`, `Badge` or `Input` at `xs` with `shadow`, and the selected part of a `SegmentedControl` |
+| `--shadow-ui-sm` | light 0px 1px 3px 0px #000000 at 10% · dark 0px 1px 3px 0px #000000 at 40% | A `Button`, `Badge` or `Input` at `sm` with `shadow`, and the selected part of a `SegmentedControl` |
+| `--shadow-ui-md` | light 0px 2px 4px -1px #000000 at 10%, 0px 1px 2px 0px #000000 at 6% · dark 0px 2px 4px -1px #000000 at 40%, 0px 1px 2px 0px #000000 at 25% | A `Button`, `Badge` or `Input` at `md` with `shadow`, and the selected part of a `SegmentedControl` |
+| `--shadow-ui-lg` | light 0px 3px 6px -1px #000000 at 10%, 0px 1px 2px -1px #000000 at 6% · dark 0px 3px 6px -1px #000000 at 40%, 0px 1px 2px -1px #000000 at 25% | A `Button`, `Badge` or `Input` at `lg` with `shadow`, and the selected part of a `SegmentedControl` |
+| `--shadow-ui-xl` | light 0px 4px 8px -2px #000000 at 10%, 0px 2px 3px -1px #000000 at 6% · dark 0px 4px 8px -2px #000000 at 40%, 0px 2px 3px -1px #000000 at 25% | A `Button`, `Badge` or `Input` at `xl` with `shadow`, and the selected part of a `SegmentedControl` |
+| `--shadow-layout-xs` | light 0px 2px 4px -1px #000000 at 10%, 0px 1px 2px 0px #000000 at 6% · dark 0px 2px 4px -1px #000000 at 40%, 0px 1px 2px 0px #000000 at 25% | A `Card`, `Accordion`, `Alert` or `Section` at `xs` with `shadow` |
+| `--shadow-layout-sm` | light 0px 4px 8px -2px #000000 at 10%, 0px 1px 3px -1px #000000 at 6% · dark 0px 4px 8px -2px #000000 at 40%, 0px 1px 3px -1px #000000 at 25% | A `Card`, `Accordion`, `Alert` or `Section` at `sm` with `shadow` |
+| `--shadow-layout-md` | light 0px 6px 12px -3px #000000 at 10%, 0px 2px 4px -1px #000000 at 6% · dark 0px 6px 12px -3px #000000 at 40%, 0px 2px 4px -1px #000000 at 25% | A `Card`, `Accordion`, `Alert` or `Section` at `md` with `shadow` |
+| `--shadow-layout-lg` | light 0px 10px 20px -5px #000000 at 10%, 0px 2px 6px -2px #000000 at 6% · dark 0px 10px 20px -5px #000000 at 40%, 0px 2px 6px -2px #000000 at 25% | A `Card`, `Accordion`, `Alert` or `Section` at `lg` with `shadow` |
+| `--shadow-layout-xl` | light 0px 16px 32px -6px #000000 at 10%, 0px 3px 8px -2px #000000 at 6% · dark 0px 16px 32px -6px #000000 at 40%, 0px 3px 8px -2px #000000 at 25% | A `Card`, `Accordion`, `Alert` or `Section` at `xl` with `shadow` |
 | `--shadow-popup` | light 0px 12px 24px -6px #000000 at 10%, 0px 4px 8px -2px #000000 at 6% · dark 0px 12px 24px -6px #000000 at 40%, 0px 4px 8px -2px #000000 at 25% | A `Popup`, the Menu dropdown, a `Tooltip` and the open `Select` list; for your own elements use `--shadow-overlay` |
 | `--shadow-modal` | light 0px 24px 48px -12px #000000 at 10%, 0px 8px 16px -4px #000000 at 6% · dark 0px 24px 48px -12px #000000 at 40%, 0px 8px 16px -4px #000000 at 25% | A `Modal`; for your own dialogs use `--shadow-dialog` |
-| `--shadow-raised` | light 0px 6px 12px -3px #000000 at 10%, 0px 2px 4px -1px #000000 at 6% · dark 0px 6px 12px -3px #000000 at 40%, 0px 2px 4px -1px #000000 at 25% | A `<Card shadow>` at `md`; for your own raised elements |
-| `--shadow-overlay` | light 0px 12px 24px -6px #000000 at 10%, 0px 4px 8px -2px #000000 at 6% · dark 0px 12px 24px -6px #000000 at 40%, 0px 4px 8px -2px #000000 at 25% | A `Popup`, the Menu dropdown, a `Tooltip` and the open `Select` list; for your own floating elements |
-| `--shadow-dialog` | light 0px 24px 48px -12px #000000 at 10%, 0px 8px 16px -4px #000000 at 6% · dark 0px 24px 48px -12px #000000 at 40%, 0px 8px 16px -4px #000000 at 25% | A `Modal`; for your own dialogs |
+| `--shadow-raised` | light 0px 6px 12px -3px #000000 at 10%, 0px 2px 4px -1px #000000 at 6% · dark 0px 6px 12px -3px #000000 at 40%, 0px 2px 4px -1px #000000 at 25% | The shadow of a `<Card shadow>` at `md`, for your own raised elements |
+| `--shadow-overlay` | light 0px 12px 24px -6px #000000 at 10%, 0px 4px 8px -2px #000000 at 6% · dark 0px 12px 24px -6px #000000 at 40%, 0px 4px 8px -2px #000000 at 25% | The shadow of a `Popup`, the Menu dropdown, a `Tooltip` and the open `Select` list, for your own floating elements |
+| `--shadow-dialog` | light 0px 24px 48px -12px #000000 at 10%, 0px 8px 16px -4px #000000 at 6% · dark 0px 24px 48px -12px #000000 at 40%, 0px 8px 16px -4px #000000 at 25% | The shadow of a `Modal`, for your own dialogs |
 
 **Motion**
 
@@ -5555,7 +5555,7 @@ The stacking order of overlays, modals and popups.
 
 | Token | Value | Description |
 | --- | --- | --- |
-| `--z-overlay` | 200 | An `Overlay` scrim |
+| `--z-overlay` | 200 | An `Overlay`, the backdrop over the page |
 | `--z-modal` | 200 | A `Modal` |
 | `--z-popup` | 300 | A `Popup`, the Menu dropdown and a `Tooltip` |
 
@@ -5625,16 +5625,16 @@ The colors for readers who ask their system for more contrast, the widths of a C
 | `surfacePadding.xl.mobile` | 24px | The padding of a `Card` and a `Modal` at `xl`, on screens below 768px |
 | `--disabled-opacity` | 0.5 | How faint a disabled control looks |
 | `borderWidth.default` | 1px | The border of a `Card`, a field and an outline control |
-| `focusRing.width` | 2px | How thick the ring around a focused control is |
-| `focusRing.offset` | 2px | The space between a control and its focus ring |
+| `focusRing.width` | 2px | How thick the ring around a focused `Button`, `Checkbox` or `Link` is |
+| `focusRing.offset` | 2px | The space between a focused `Button`, `Checkbox` or `Link` and its ring |
 | `--overlay-bg` | #000000 at 50% · #000000 at 70% | The backdrop behind a `Modal` or an `Overlay` |
-| `--overlay-blur` | 4px | How much an `Overlay` with `blur` blurs the page behind it |
+| `--overlay-blur` | 4px | How much an `Overlay` with `backdropBlur` blurs the page behind it |
 | `--modal-width-xs` | 320px (20rem) | A `Modal` at `xs` |
 | `--modal-width-sm` | 384px (24rem) | A `Modal` at `sm` |
 | `--modal-width-md` | 448px (28rem) | A `Modal` at `md` |
 | `--modal-width-lg` | 512px (32rem) | A `Modal` at `lg` |
 | `--modal-width-xl` | 576px (36rem) | A `Modal` at `xl` |
-| `--modal-width` | 448px (28rem) | A `Modal` with no size set |
+| `--modal-width` | 448px (28rem) | The width of a `Modal` at `md`, for your own dialogs. A `Modal` reads the width of its own size. |
 
 # Button
 

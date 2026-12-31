@@ -165,7 +165,7 @@ export interface AppearanceRole {
   token: (appearance: Appearance) => string;
   /** The token's name with the appearance left open: `--color-text-<appearance>` */
   pattern: string;
-  usedBy: string;
+  usedBy: (appearance: Appearance) => string;
   chip: (appearance: Appearance) => ChipStyle;
   readOn: (appearance: Appearance) => ReadOn[];
 }
@@ -174,30 +174,51 @@ const role = (
   key: string,
   label: string,
   prefix: string,
-  usedBy: string,
+  note: string | ((a: Appearance) => string),
   chip: (a: Appearance) => ChipStyle,
   readOn: (a: Appearance) => ReadOn[] = () => [],
-): AppearanceRole => ({ key, label, token: (a) => `--color-${prefix}-${a}`, pattern: `--color-${prefix}-<appearance>`, usedBy, chip, readOn });
+): AppearanceRole => ({ key, label, token: (a) => `--color-${prefix}-${a}`, pattern: `--color-${prefix}-<appearance>`, usedBy: (a) => OWN_USES[`${prefix}-${a}`] ?? (typeof note === 'string' ? note : note(a)), chip, readOn });
+
+const STATUSES: readonly Appearance[] = ['accent', 'success', 'danger', 'warning', 'info'];
+
+/** The tokens the components use for more than the rest of their role */
+const OWN_USES: Record<string, string> = {
+  'text-primary': 'The default color of text and icons, such as a `Title`, a `Text`, the label of a `Button` and the value of an `Input`',
+  'text-secondary': 'Quieter text, such as the help text of a `Field`, a placeholder, the links of a `Breadcrumb` and a `MenuLabel`',
+  'text-tertiary': 'The quietest text, for a timestamp or a footnote. Also the source under a `Blockquote` and the chevrons of a `Breadcrumb`.',
+  'bg-primary': 'The page in light and dark mode, and a primary `Section`. In light mode also a primary `Card`, `Modal`, `Popup` and outline `Button`, which use `--color-bg-raised` in dark mode.',
+  'bg-tertiary': 'The gray background of a `Badge`, `Chip`, `Code`, `Kbd`, `Avatar` and `Alert`',
+  'border-primary': 'The edge of a `Card`, a `Popup` and an outline `Button`, and the line of a `Divider` or a `Table`',
+  ...Object.fromEntries(STATUSES.map((a) => [`focus-${a}`, 'The focus ring around a control, and the line of an outline `Input`, `Textarea` or `Select`'])),
+};
+
+/** The note of a hover or pressed background, with the components that take the color all the same */
+const stateNote = (state: 'Hover' | 'Pressed', elements: string, taken: (a: Appearance) => string) => (a: Appearance): string =>
+  `${state} background for your own ${elements} elements. VaneUI's components shade their own background instead. ${taken(a)}`.trim();
 
 /** The ten roles of an appearance, in the palette's order */
 export const APPEARANCE_ROLES: readonly AppearanceRole[] = [
   role('text', 'Text', 'text', 'Text and icons of an outline or ghost component', () => ({ kind: 'text' }),
     (a) => [{ token: 'bg-primary', label: 'page' }, { token: `bg-${a}`, label: 'tint' }]),
   role('tint', 'Tint', 'bg', 'The background of an outline surface, such as a `Card`', () => ({ kind: 'fill' })),
-  role('hover', 'Hover', 'bg-hover', 'Hover background for your own outline or ghost elements; most components take only its hue', () => ({ kind: 'fill' })),
-  role('pressed', 'Pressed', 'bg-active', 'Pressed background for your own outline or ghost elements; most components take only its hue', () => ({ kind: 'fill' })),
+  role('hover', 'Hover', 'bg-hover', stateNote('Hover', 'outline or ghost',
+    (a) => (STATUSES.includes(a) ? `It is also the background of an outline \`${a}\` \`Button\`, \`IconButton\`, \`Badge\` and \`Chip\` in light mode.` : '')), () => ({ kind: 'fill' })),
+  role('pressed', 'Pressed', 'bg-active', stateNote('Pressed', 'outline or ghost',
+    (a) => `It is also the background of a \`Mark\`${a === 'warning' ? ', which is `warning` by default' : ` with \`${a}\``}.`), () => ({ kind: 'fill' })),
   role('filled', 'Filled', 'bg-filled', 'The background of a filled component', () => ({ kind: 'fill' })),
-  role('filled-hover', 'Filled hover', 'bg-filled-hover', 'Hover background for your own filled elements; most components take only its hue', () => ({ kind: 'fill' })),
-  role('filled-pressed', 'Filled pressed', 'bg-filled-active', 'Pressed background for your own filled elements; most components take only its hue', () => ({ kind: 'fill' })),
+  role('filled-hover', 'Filled hover', 'bg-filled-hover', stateNote('Hover', 'filled',
+    () => 'A filled `NavLink` or `MenuItem` takes this color unless it is the current one.'), () => ({ kind: 'fill' })),
+  role('filled-pressed', 'Filled pressed', 'bg-filled-active', stateNote('Pressed', 'filled',
+    (a) => (a === 'primary' ? '' : 'In light mode a filled `NavLink` or `MenuItem` takes this color unless it is the current one.')), () => ({ kind: 'fill' })),
   role('text-filled', 'Text on filled', 'text-filled', 'Text and icons on the filled background', (a) => ({ kind: 'text', on: `--color-bg-filled-${a}` }),
     (a) => [{ token: `bg-filled-${a}`, label: 'fill' }]),
-  role('border', 'Border', 'border', 'The edge of an outline surface or control', () => ({ kind: 'ring' })),
+  role('border', 'Border', 'border', 'The edge of an outline surface, such as a `Card`, and the line of a `Divider` or a `Table`', () => ({ kind: 'ring' })),
   role('focus', 'Focus', 'focus', 'The focus ring around a control', () => ({ kind: 'focus' })),
 ];
 
 /** The ten tokens of an appearance, as its table shows them */
 export function appearanceTokens(appearance: Appearance): TokenEntry[] {
-  return APPEARANCE_ROLES.map((r) => entry(r.token(appearance), r.usedBy, r.chip(appearance), r.readOn(appearance)));
+  return APPEARANCE_ROLES.map((r) => entry(r.token(appearance), r.usedBy(appearance), r.chip(appearance), r.readOn(appearance)));
 }
 
 /** One row per appearance, one cell per role, in the palette's order */
@@ -215,38 +236,38 @@ const onSurface: ReadOn[] = [{ token: 'surface', label: 'surface' }];
 
 /** The role tokens for a page's own elements: no component reads them */
 export const ROLE_TOKENS: readonly TokenEntry[] = [
-  entry('surface', 'The page, a primary `Section`', { kind: 'fill' }),
-  entry('surface-raised', 'A primary `Card`, one step lighter than the page in dark mode', { kind: 'fill' }),
-  entry('surface-overlay', 'A `Popup`, Menu dropdown or `Modal`, one step lighter than the page in dark mode', { kind: 'fill' }),
-  entry('ink', 'Primary text', { kind: 'text' }, onSurface),
-  entry('ink-secondary', 'Secondary text', { kind: 'text' }, onSurface),
-  entry('ink-tertiary', 'Tertiary text', { kind: 'text' }, onSurface),
-  entry('ink-placeholder', 'The placeholder of an outline or read-only `primary` field (the default `Input`)', { kind: 'text' }, onSurface),
-  entry('line', 'The line of a `Divider` and the edge of a primary `Card`', { kind: 'ring' }),
-  entry('line-strong', 'The edge of an unchecked `Checkbox`, `Radio` or `Switch`', { kind: 'ring' }),
-  entry('selected', 'A checked accent `Checkbox`', { kind: 'fill' }),
-  entry('on-selected', 'The mark of a checked accent `Checkbox`', { kind: 'text', on: '--color-selected' }, [{ token: 'selected', label: 'selected' }]),
+  entry('surface', 'The color of the page and of a primary `Section`, for your own elements', { kind: 'fill' }),
+  entry('surface-raised', 'The color of a primary `Card`, for your own elements; one step lighter than the page in dark mode', { kind: 'fill' }),
+  entry('surface-overlay', 'The color of a `Popup`, a Menu dropdown and a `Modal`, for your own elements; one step lighter than the page in dark mode', { kind: 'fill' }),
+  entry('ink', 'The color of primary text, for your own elements', { kind: 'text' }, onSurface),
+  entry('ink-secondary', 'The color of secondary text, for your own elements', { kind: 'text' }, onSurface),
+  entry('ink-tertiary', 'The color of tertiary text, for your own elements', { kind: 'text' }, onSurface),
+  entry('ink-placeholder', 'The color of the placeholder in a default `Input`, for your own elements', { kind: 'text' }, onSurface),
+  entry('line', 'The color of a `Divider` and of the edge of a primary `Card`, for your own elements', { kind: 'ring' }),
+  entry('line-strong', 'The color of the edge of an unchecked `Checkbox` or `Radio`, for your own elements', { kind: 'ring' }),
+  entry('selected', 'The color of a checked `Checkbox`, for your own elements; changes with `--seed-accent`', { kind: 'fill' }),
+  entry('on-selected', 'The color of the mark in a checked `Checkbox`, for your own elements', { kind: 'text', on: '--color-selected' }, [{ token: 'selected', label: 'selected' }]),
 ];
 
 /** The chart series: a copy of the palette of `@vaneui/charts`, for a page's own elements */
 export const CHART_TOKENS: readonly TokenEntry[] = Array.from({ length: 8 }, (_, i) => entry(
   `chart-${i + 1}`,
-  i === 0 ? 'Series 1, for your own elements; follows `--seed-accent`' : `Series ${i + 1}, for your own elements`,
+  `The color of chart series ${i + 1}, for your own elements${i === 0 ? '; changes with `--seed-accent`' : ''}`,
   { kind: 'fill' },
 ));
 
 /** Every other color: links, fields and toggles, dividers and the raised background */
 export const OTHER_TOKENS: readonly TokenEntry[] = [
-  entry('text-link', 'The text of a `Link`, apart from the accent', { kind: 'text' }, onPage),
-  entry('text-filled-link', 'Link text on a filled surface, for your own elements: a `Link` on a fill takes the fill\'s text color', { kind: 'fill' }),
-  entry('bg-raised', 'A primary `Card`, `Modal`, `Popup`, the open `Select` list and an outline `Button` in dark mode; in light mode they take the page color', { kind: 'fill' }),
-  entry('bg-form', 'An outline `primary` `Input`, `Textarea` and `Select`, the box of a `Checkbox` or `Radio` and the track of an outline or ghost `Switch`', { kind: 'fill' }),
-  entry('border-form', 'The line of an outline `Input`, `Textarea` or `Select` in a neutral appearance', { kind: 'ring' }),
-  entry('border-toggle', 'The edge of an unchecked `Checkbox`, `Radio` or `Switch`, and the knob of an outline `Switch`', { kind: 'ring' }),
+  entry('text-link', 'The text of a `Link`; the accent color does not change it', { kind: 'text' }, onPage),
+  entry('text-filled-link', 'A link on a filled surface, for your own elements; a `Link` there takes the text color of the surface', { kind: 'fill' }),
+  entry('bg-raised', 'A primary `Card`, `Accordion`, `Modal`, `Popup`, the open `Select` list and an outline `Button` in dark mode; in light mode they take the page color', { kind: 'fill' }),
+  entry('bg-form', 'An outline `primary` `Input`, `Textarea` and `Select`, the box of an unchecked `Checkbox` or `Radio` and the track of an outline or ghost `Switch`', { kind: 'fill' }),
+  entry('border-form', 'The line of an outline `Input`, `Textarea` or `Select` that is `primary` (the default), `secondary` or `tertiary`', { kind: 'ring' }),
+  entry('border-toggle', 'The edge of an unchecked `Checkbox` or `Radio`, and the edge and the knob of an outline `Switch` while it is off', { kind: 'ring' }),
   entry('bg-toggle', 'The track of a filled `Switch` (the default) while it is off', { kind: 'fill' }),
-  entry('bg-toggle-knob', 'The knob of a filled `Switch`', { kind: 'fill' }),
+  entry('bg-toggle-knob', 'The knob of a filled `Switch` (the default) while it is off', { kind: 'fill' }),
   entry('divider-segment', 'The divider between the segments of a `SegmentedControl`', { kind: 'ring' }),
-  entry('divider-filled', 'Dividers and table row rules on a filled surface', { kind: 'line', on: '--color-bg-filled-accent' }),
+  entry('divider-filled', 'Dividers and the lines between table rows on a filled surface', { kind: 'line', on: '--color-bg-filled-accent' }),
 ];
 
 /** What paints each color of the schemes, by its custom property */

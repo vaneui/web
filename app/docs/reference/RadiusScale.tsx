@@ -93,7 +93,7 @@ export default function RadiusScale() {
             </div>
             <Text sm secondary>{RADII.scale.description}</Text>
             <Text sm secondary>
-              <Code sm>{RADII.base.css}</Code> is {RADII.base.px}px, the unit a corner multiplies, and <Code sm>{RADII.squircleScale.css}</Code> is {RADII.squircleScale.value}, {lowerFirst(RADII.squircleScale.description ?? '')}
+              <Code sm>{RADII.base.css}</Code> is {RADII.base.px}px, the unit the corner of a surface multiplies, and <Code sm>{RADII.squircleScale.css}</Code> is {RADII.squircleScale.value}, {lowerFirst(RADII.squircleScale.description ?? '')}
             </Text>
           </Col>
         </Col>

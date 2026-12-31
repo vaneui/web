@@ -166,22 +166,16 @@ export function shadowText(layers: readonly ShadowLayer[]): string {
 
 /** What casts each shadow, in plain words (Markdown inline code for names) */
 const SHADOW_USES: Record<string, string> = {
-  color: 'The color of every shadow',
-  alpha: 'How strong a shadow is',
-  'alpha-soft': 'How strong the soft outer part of a shadow is',
-  raised: 'A `<Card shadow>` at `md`; for your own raised elements',
-  overlay: 'A `Popup`, the Menu dropdown, a `Tooltip` and the open `Select` list; for your own floating elements',
-  dialog: 'A `Modal`; for your own dialogs',
-  'ui-xs': 'A control at `xs` with `shadow` (`Button`, `Badge`, `Input`)',
-  'ui-sm': 'A control at `sm` with `shadow`',
-  'ui-md': 'A control at `md` with `shadow`',
-  'ui-lg': 'A control at `lg` with `shadow`',
-  'ui-xl': 'A control at `xl` with `shadow`',
-  'layout-xs': 'A surface at `xs` with `shadow` (`Card`, `Modal`, `Popup`)',
-  'layout-sm': 'A surface at `sm` with `shadow`',
-  'layout-md': 'A surface at `md` with `shadow`',
-  'layout-lg': 'A surface at `lg` with `shadow`',
-  'layout-xl': 'A surface at `xl` with `shadow`',
+  color: 'The color of every shadow, set as its red, green and blue numbers (0 0 0 is black)',
+  alpha: 'How strong the first layer of a shadow is',
+  'alpha-soft': 'How strong the second, smaller layer of a shadow is',
+  raised: 'The shadow of a `<Card shadow>` at `md`, for your own raised elements',
+  overlay: 'The shadow of a `Popup`, the Menu dropdown, a `Tooltip` and the open `Select` list, for your own floating elements',
+  dialog: 'The shadow of a `Modal`, for your own dialogs',
+  ...Object.fromEntries(SIZES.flatMap((size) => [
+    [`ui-${size}`, `A \`Button\`, \`Badge\` or \`Input\` at \`${size}\` with \`shadow\`, and the selected part of a \`SegmentedControl\``],
+    [`layout-${size}`, `A \`Card\`, \`Accordion\`, \`Alert\` or \`Section\` at \`${size}\` with \`shadow\``],
+  ])),
   popup: 'A `Popup`, the Menu dropdown, a `Tooltip` and the open `Select` list; for your own elements use `--shadow-overlay`',
   modal: 'A `Modal`; for your own dialogs use `--shadow-dialog`',
 };
@@ -228,7 +222,7 @@ export const curveText = (points: readonly number[]) => `cubic-bezier(${points.j
 /* ---------- z-index and breakpoints ---------- */
 
 const Z_USES: Record<string, string> = {
-  overlay: 'An `Overlay` scrim',
+  overlay: 'An `Overlay`, the backdrop over the page',
   modal: 'A `Modal`',
   popup: 'A `Popup`, the Menu dropdown and a `Tooltip`',
 };
@@ -328,10 +322,10 @@ export type TokenGroupId = 'color' | 'typography' | 'spacing' | 'radius' | 'heig
 
 /** What each group's tokens are for, in a reader's words: shown under its name, and searched ("padding" finds spacing) */
 export const GROUP_DESCRIPTIONS: Record<TokenGroupId, string> = {
-  color: 'The text, background, border and focus colors of each appearance in light and dark, the role and chart colors for your own elements, and the ramp of neutral grays.',
-  typography: 'The font families and weights, and the font size, line height and letter spacing of Text and the titles at each size and screen width. In a Card, a Modal or a Popup, a Title and an unsized Text are a step smaller.',
+  color: 'The text, background, border and focus colors of each appearance in light and dark, the role and chart colors for your own elements, and the ramp of neutral grays. To change a gray of the components, change the token that uses it, not the ramp.',
+  typography: 'The font families and weights, and the font size, line height and letter spacing of Text and the titles at each size and screen width. In a Card, a Modal or a Popup, a Text without a size is 14px.',
   spacing: 'The steps that most paddings and gaps of the components are taken from. A step is named by how many times the base it is.',
-  radius: 'The corner radius of a surface (a Card, a Modal, a Popup) and of a control (a Button, a field) at each size, and the scales that make every corner rounder or sharper.',
+  radius: 'The corner radius of a surface (a Card, a Modal, a Popup) and of a control (a Button, a field) at each size in the rounded shape, and the scales that make corners rounder or sharper.',
   height: 'The height of a Button, an IconButton, a field, a NavLink, a MenuItem and an Avatar at each size.',
   shadow: 'The shadows of the components at each size, and the three levels of elevation: a raised Card, a Popup or Menu dropdown, and a Modal.',
   motion: 'How long the components take to change, and the curves they change along.',
@@ -458,6 +452,8 @@ function rowValue(leaf: Leaf, file: Json): { value: RowValue; kind: SampleKind }
     if (px === null) return { value: { ...base, text: `${d.value}${d.unit}` }, kind: 'none' };
     return { value: { ...base, text: d.unit === 'px' ? `${px}px` : `${px}px (${d.value}${d.unit})`, amount: px }, kind: 'length' };
   }
+  // tokens.json gives a letter spacing as a number; the stylesheet declares it in em
+  if (typeof raw === 'number' && leaf.path.startsWith('typography.letterSpacing.')) return { value: { ...base, text: `${raw}em` }, kind: 'none' };
   if (typeof raw === 'number' || typeof raw === 'string' || typeof raw === 'boolean') {
     return { value: { ...base, text: String(raw) }, kind: 'none' };
   }
@@ -468,18 +464,18 @@ function rowValue(leaf: Leaf, file: Json): { value: RowValue; kind: SampleKind }
 const NEUTRAL_USES: Record<string, string> = {
   50: 'Primary text in dark mode, and the secondary background in light mode',
   100: 'Tertiary background in light mode',
-  150: 'Hover background of the secondary and tertiary grays in light mode',
+  150: 'The secondary and tertiary hover background in light mode, for your own elements',
   200: 'Borders in light mode, and the filled primary background in dark mode',
-  300: 'The divider of a `SegmentedControl` in light mode, and the knob of a `Switch` in dark mode',
+  300: 'The divider of a `SegmentedControl` in light mode, and in dark mode the knob of a `Switch` that is off',
   325: 'Secondary text in dark mode',
   400: 'Tertiary text in dark mode',
   475: 'The line of an outline field in dark mode',
-  500: 'The line of an outline field in light mode, and the edge of a `Checkbox` in light and dark mode',
+  500: 'The line of an outline field in light mode, and the edge of an unchecked `Checkbox` in light and dark mode',
   550: 'Tertiary text in light mode, and the filled secondary background in dark mode',
   600: 'Secondary text and the filled secondary background in light mode',
-  700: 'Pressed background of the secondary gray in dark mode',
-  750: 'Pressed background of the primary and tertiary grays in dark mode',
-  775: 'Hover background of the secondary and tertiary grays in dark mode',
+  700: 'The secondary pressed background in dark mode, for your own elements',
+  750: 'The divider of a `SegmentedControl` in dark mode, and the primary and tertiary pressed background there for your own elements',
+  775: 'The secondary and tertiary hover background in dark mode, for your own elements',
   800: 'Borders and the tertiary background in dark mode',
   900: 'The filled primary background in light mode, and a `Card` in dark mode',
   950: 'Primary text in light mode, and the page in dark mode',
@@ -487,25 +483,25 @@ const NEUTRAL_USES: Record<string, string> = {
 
 /** The tokens that no block of the Design Tokens page describes, by their tokens.json path */
 const TOKEN_USES: Record<string, string> = {
-  'typography.fontFamily.sans': 'Text, buttons and fields',
+  'typography.fontFamily.sans': 'Text, buttons and fields, and the titles too until you set `--font-heading`',
   'typography.fontFamily.serif': 'Text with `fontSerif`',
   'typography.fontFamily.heading': 'A `Title`, `SectionTitle` and `PageTitle`',
   'typography.fontFamily.mono': '`Code`, and text with `fontMono`',
-  'typography.lineHeight.base': 'The line height of a `Link`, a `Label`, a `NavLink`, a `MenuItem` and a `Table`',
+  'typography.lineHeight.base': 'The line height of a `Link` that has a size, such as `<Link sm>`',
   'typography.letterSpacing.base': 'The letter spacing of body text, links and a `Title`',
   'typography.letterSpacing.display': 'The letter spacing of a `SectionTitle`',
   'spacing.base': 'The base that every spacing step multiplies',
-  'radius.base': 'The base that every corner radius multiplies',
-  'radius.scale': 'Below 1 every corner is sharper (0 is square), above 1 a `Card`, `Modal` and `Popup` are rounder',
-  'radius.squircleScale': 'How much larger the radius of the default `squircle` shape is than that of `rounded`',
+  'radius.base': 'The base of the corners of a `Card`, `Accordion`, `Alert`, `Modal` and `Popup`. A control such as a `Button` does not follow it.',
+  'radius.scale': 'Below 1 corners are sharper (0 is square), above 1 a `Card`, `Modal` and `Popup` are rounder. A `pill` keeps its shape.',
+  'radius.squircleScale': 'The radius of the default `squircle` shape as a multiple of the `rounded` one, in browsers that draw squircles',
   'opacity.disabled': 'How faint a disabled control looks',
   'borderWidth.default': 'The border of a `Card`, a field and an outline control',
-  'focusRing.width': 'How thick the ring around a focused control is',
-  'focusRing.offset': 'The space between a control and its focus ring',
+  'focusRing.width': 'How thick the ring around a focused `Button`, `Checkbox` or `Link` is',
+  'focusRing.offset': 'The space between a focused `Button`, `Checkbox` or `Link` and its ring',
   'overlay.background.light': 'The backdrop behind a `Modal` or an `Overlay`',
   'overlay.background.dark': 'The backdrop behind a `Modal` or an `Overlay`',
-  'overlay.blur': 'How much an `Overlay` with `blur` blurs the page behind it',
-  'overlay.modalWidth.default': 'A `Modal` with no size set',
+  'overlay.blur': 'How much an `Overlay` with `backdropBlur` blurs the page behind it',
+  'overlay.modalWidth.default': 'The width of a `Modal` at `md`, for your own dialogs. A `Modal` reads the width of its own size.',
 };
 
 const SCREENS: Record<string, string> = { base: 'screens from 1024px up', tablet: 'screens from 768 to 1023px', mobile: 'screens below 768px' };
@@ -517,10 +513,10 @@ const FAMILY_USES: ReadonlyArray<[RegExp, (...parts: string[]) => string | null 
   [/^(?:light|dark)\.shadow\.(.+)$/, (name) => SHADOW_USES[name]],
   [/^moreContrast\.(light|dark)\.color\.(.+)$/, (scheme, name) => `Replaces \`--color-${name}\` in ${scheme} mode when the system asks for more contrast`],
   [/^typography\.fontWeight\.(\w)(\w+)$/, (first, rest) => `Text with \`font${first.toUpperCase()}${rest}\``],
-  [/^typography\.fontSizeUnit\.(\w+)$/, (size) => `The font size of \`Text\`, a \`Link\` and a \`List\` at \`${size}\`, in steps of 2px`],
+  [/^typography\.fontSizeUnit\.(\w+)$/, (size) => `The font size of \`Text\`, a \`Link\`, a \`List\` and a \`Table\` at \`${size}\`${size === DEFAULT_CONTROL_SIZE ? ', and by default of a `Label`, a `NavLink` and a `MenuItem`' : ''}, as a multiple of 2px`],
   [/^typography\.[\w-]+\.\w+\.(base|tablet|mobile)$/, (screen) => `On ${SCREENS[screen]}`],
-  [/^radius\.surface\.(\w+)$/, (size) => `A \`Card\`, \`Modal\`, \`Popup\` and \`Accordion\` at \`${size}\``],
-  [/^(?:radius\.control|controlHeight)\.(\w+)$/, (size) => `A \`Button\`, \`IconButton\` and field at \`${size}\`${size === DEFAULT_CONTROL_SIZE ? ', the default size' : ''}`],
+  [/^radius\.surface\.(\w+)$/, (size) => `The \`rounded\` corner of a \`Card\`, \`Modal\`, \`Popup\` and \`Accordion\` at \`${size}\``],
+  [/^(radius\.control|controlHeight)\.(\w+)$/, (group, size) => `The ${group === 'controlHeight' ? 'height' : '`rounded` corner'} of a \`Button\`, \`IconButton\` and field at \`${size}\`${size === DEFAULT_CONTROL_SIZE ? ', the default size' : ''}`],
   [/^transition\.(.+)$/, (name) => DURATION_USES[name] ?? TIMING_USES[name]],
   [/^zIndex\.(.+)$/, (name) => Z_USES[name]],
   [/^breakpoint\.(.+)$/, (name) => {
