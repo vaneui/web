@@ -10,7 +10,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 type Width = 'desktop' | 'tablet' | 'phone';
 interface Layer { offsetX: number; offsetY: number; blur: number; spread: number; color: { hex: string; alpha: number } }
-interface Row { group: string; name: string; paths: string[]; values: Array<{ path: string; text: string }>; description: string | null; own: string | null; note: string | null; copy: string }
+interface Row { group: string; name: string; paths: string[]; values: Array<{ path: string; text: string }>; copy: string }
 /** What lib/reference/tokens.ts exports, as the blocks, the Markdown printer and these tests read it */
 interface TokensModule {
   SPACING_BASE: { px: number; css: string };
@@ -34,7 +34,6 @@ interface TokensModule {
   GROUP_DESCRIPTIONS: Record<string, string>;
   allTokenRows: (file?: unknown) => Row[];
   allTokenGroups: (file?: unknown) => Array<{ id: string; label: string; rows: Row[] }>;
-  groupLeads: (rows: readonly Row[]) => Array<{ from: string; text: string }>;
 }
 
 const MODULE: string = '../tokens';
@@ -107,8 +106,8 @@ test('RADII: surface and control corners at xs to xl, the base, the scale and th
   assert.deepEqual(RADII.base, { px: px(valueAt('radius.base')), css: cssOf('radius.base') });
   assert.equal(RADII.scale.value, valueAt('radius.scale'));
   assert.equal(RADII.scale.css, cssOf('radius.scale'));
-  assert.equal(RADII.scale.description, nodeAt('radius.scale')?.$description, 'the scale says where a control stops changing');
-  assert.match(RADII.scale.description, /0\.84/);
+  assert.match(RADII.scale.description, /sharper.*rounder/s, 'the scale says what a value below and above 1 does');
+  for (const text of [RADII.scale.description, RADII.squircleScale.description]) assert.doesNotMatch(text ?? '', /\d\.\d|\btuned\b/, 'in words a reader can use');
   assert.equal(RADII.squircleScale.value, valueAt('radius.squircleScale'));
   assert.equal(RADII.squircleScale.css, cssOf('radius.squircleScale'));
 });
@@ -226,8 +225,8 @@ test('allTokenRows: every token of tokens.json in exactly one row, named by its 
     assert.ok(CSS.includes(`${name}:`), `the stylesheet declares ${name}`);
     assert.equal(row?.name, name, `${path} is named ${name}, not by its path`);
     assert.equal(row?.copy, `var(${name})`, `${path} copies var(${name}), which is CSS`);
-    // The list's search reads a row's name, values and description, as the reader sees them
-    const found = rows.filter((r) => [r.name, ...r.values.map((v) => v.text), r.description ?? ''].join(' ').toLowerCase().includes(name));
+    // The list's search reads a row's name and values, as the reader sees them
+    const found = rows.filter((r) => [r.name, ...r.values.map((v) => v.text)].join(' ').toLowerCase().includes(name));
     assert.ok(found.some((r) => r.paths.includes(path)), `searching ${name} finds ${path} (found ${found.map((r) => r.name).join(', ') || 'nothing'})`);
   }
   // The groups, as the file groups its tokens
@@ -242,9 +241,9 @@ test('allTokenRows: every token of tokens.json in exactly one row, named by its 
   for (const row of rows) assert.equal(row.group, groupOf(row.paths[0]), `${row.name} is in ${groupOf(row.paths[0])}`);
 });
 
-test('allTokenRows: each row prints its value as tokens.json gives it, and its description', async () => {
+// What the page says of a token is in the site's own words: allTokensWording.test.ts
+test('allTokenRows: each row prints its value as tokens.json gives it', async () => {
   const { allTokenRows } = await load();
-  const byPath = new Map(leaves().map(([path, own, group]) => [path, { own, group }]));
   for (const row of allTokenRows()) {
     assert.deepEqual(row.values.map((v) => v.path), row.paths, `${row.name}: one value per path`);
     for (const { path, text } of row.values) {
@@ -274,11 +273,6 @@ test('allTokenRows: each row prints its value as tokens.json gives it, and its d
       } else if (typeof value === 'number') {
         assert.ok(prints(text, value, 0.00005), `${where} gives no ${value}`);
       }
-    }
-    for (const path of row.paths) {
-      const { own, group } = byPath.get(path)!;
-      const want = own ?? group;
-      if (want) assert.ok(row.description?.includes(want), `${row.name}: the description of ${path} ("${want.slice(0, 50)}") is missing`);
     }
   }
 });
@@ -341,8 +335,8 @@ test('a row with several values says of each whether it is for light or dark, an
   assert.deepEqual(wrong, []);
 });
 
-test('the text of a group names what is in it, and describes each group of the file once, under its own path', async () => {
-  const { GROUP_DESCRIPTIONS, allTokenGroups, groupLeads } = await load();
+test('the lead of the last group names what is in it', async () => {
+  const { GROUP_DESCRIPTIONS, allTokenGroups } = await load();
   /** How a reader names a group of the file, where its key read as words is not it */
   const words: Record<string, RegExp[]> = { focusRing: [/focus ring/i], containerWidth: [/container/i, /width/i], surfacePadding: [/padding/i], overlay: [/scrim|overlay/i] };
   const other = allTokenGroups().find((g) => g.id === 'other')!;
@@ -351,11 +345,4 @@ test('the text of a group names what is in it, and describes each group of the f
     return !names.every((name) => name.test(GROUP_DESCRIPTIONS.other));
   });
   assert.deepEqual(unnamed, [], `"${GROUP_DESCRIPTIONS.other}" names every group of the file under it`);
-  // A lead may join a pair of paths ("light.color dark.color"), but says of each path one thing, once
-  for (const { id, rows } of allTokenGroups()) {
-    const leads = groupLeads(rows);
-    for (const { from, text } of leads) assert.equal([...new Set(from.split(' ').map((path) => nodeAt(path)?.$description))].join(' '), text, `${id}: the lead under "${from}"`);
-    const paths = leads.flatMap(({ from }) => from.split(' '));
-    assert.deepEqual(paths.filter((path, i) => paths.indexOf(path) !== i), [], `${id}: paths described twice`);
-  }
 });

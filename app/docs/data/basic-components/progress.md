@@ -5,11 +5,11 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/progress
 since: 1.4.5
 ---
 
-Progress shows how much of a task is done, such as a file upload, an import or step 3 of 8 in a setup flow. It renders a `role="progressbar"` track with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, and a fill that grows with `value`. When the length of the task is unknown, `indeterminate` slides a fill across the track instead. It takes no children, so a label or a percentage goes beside it. Progress needs `@vaneui/ui` 1.4.5 or later.
+Progress shows how much of a task is done, such as a file upload, an import or step 3 of 8 in a setup flow. It renders a `role="progressbar"` track with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, and a fill that grows with `value`. When the length of the task is unknown, `indeterminate` slides a fill across the track instead. It takes no children, so a label or a percentage goes beside it.
 
 ## Basic usage
 
-`value` fills the bar against `max`, which is 100 by default, and is required unless the bar is `indeterminate`. Give the bar a name, since the track itself carries no text: `aria-labelledby` points at a label on the page, and `aria-label` names a bar that has none.
+`value` fills the bar against `max`, which is 100 by default. Give the bar a name, since the track itself carries no text: `aria-labelledby` points at a label on the page, and `aria-label` names a bar that has none.
 
 ```tsx demo
 <Col>
@@ -21,7 +21,7 @@ Progress shows how much of a task is done, such as a file upload, an import or s
 </Col>
 ```
 
-`md`, `pill`, `transition` and `wFull` are defaults, so a bare `<Progress value={40}/>` is a 6px pill bar across the full width of its parent, with a blue (`accent`) fill.
+`md`, `pill`, `transition` and `wFull` are defaults, so a bare `<Progress value={40}/>` is a thin, rounded blue bar as wide as its parent.
 
 ## Progress, Spinner or skeleton: showing how far a task has gone
 
@@ -29,32 +29,36 @@ Progress is for a task the user waits on whose end is known, or will be: an uplo
 
 - **A short wait with no count**, such as a panel that refreshes, or a small busy mark next to text: [Spinner](/docs/basic-components/spinner).
 - **Content loading into a known layout:** the `skeleton` prop ([Skeleton](/docs/basic-components/skeleton)).
-- **A level that is not a task**, such as storage used or the strength of a password: Progress can draw it, but pass `role="meter"`, since a `progressbar` tells a screen reader that work is under way. Your `role` replaces the default.
+- **A level that is not a task**, such as storage used or password strength: Progress can draw it, but pass `role="meter"`. Without it, a screen reader says that work is under way.
 
 ## Sizes
 
-Size sets the bar height: 2, 4, 6, 8 and 12px from `xs` to `xl`, with `md` (6px) as the default. In a [Row](/docs/layout-components/row), `flex1` lets the bar take the space its label leaves.
+Size sets the height of the bar, and `md` is the default. In a [Row](/docs/layout-components/row), `flex1` lets the bar take the space its label leaves.
+
+| Size | `xs` | `sm` | `md` | `lg` | `xl` |
+|------|------|------|------|------|------|
+| Height | 2px | 4px | 6px | 8px | 12px |
 
 ```tsx demo
 <Col>
   <Row>
-    <Text sm secondary className="w-8">xs</Text>
+    <Text sm secondary fontMono>xs</Text>
     <Progress xs flex1 value={60} aria-label="Progress xs"/>
   </Row>
   <Row>
-    <Text sm secondary className="w-8">sm</Text>
+    <Text sm secondary fontMono>sm</Text>
     <Progress sm flex1 value={60} aria-label="Progress sm"/>
   </Row>
   <Row>
-    <Text sm secondary className="w-8">md</Text>
+    <Text sm secondary fontMono>md</Text>
     <Progress flex1 value={60} aria-label="Progress md"/>
   </Row>
   <Row>
-    <Text sm secondary className="w-8">lg</Text>
+    <Text sm secondary fontMono>lg</Text>
     <Progress lg flex1 value={60} aria-label="Progress lg"/>
   </Row>
   <Row>
-    <Text sm secondary className="w-8">xl</Text>
+    <Text sm secondary fontMono>xl</Text>
     <Progress xl flex1 value={60} aria-label="Progress xl"/>
   </Row>
 </Col>
@@ -62,11 +66,11 @@ Size sets the bar height: 2, 4, 6, 8 and 12px from `xs` to `xl`, with `md` (6px)
 
 ## Appearances
 
-The fill is a filled bar in the appearance color, and the track stays neutral whatever the appearance. Without an appearance, the fill is the blue `accent`. Set `primary` for the near-black ink fill in light mode (near-white in dark mode). Under more contrast (`prefers-contrast: more`) the track is gray with a 1px edge. This makes the track stand out from its surface, and the value from the track.
+The bar is blue (`accent`) by default. Add a color prop to change it: `success` for green, or `primary` for black (white in dark mode). The track stays gray.
 
 ```tsx demo
 <Col>
-  <Progress value={70} aria-label="Primary"/>
+  <Progress primary value={70} aria-label="Primary"/>
   <Progress accent value={70} aria-label="Accent"/>
   <Progress secondary value={70} aria-label="Secondary"/>
   <Progress tertiary value={70} aria-label="Tertiary"/>
@@ -83,8 +87,13 @@ The fill is a filled bar in the appearance color, and the track stays neutral wh
 
 ```tsx demo
 <Col>
+  <Text sm secondary>pill (default)</Text>
   <Progress lg value={45} aria-label="Pill progress"/>
+  <Text sm secondary>squircle</Text>
+  <Progress lg squircle value={45} aria-label="Squircle progress"/>
+  <Text sm secondary>rounded</Text>
   <Progress lg rounded value={45} aria-label="Rounded progress"/>
+  <Text sm secondary>sharp</Text>
   <Progress lg sharp value={45} aria-label="Sharp progress"/>
 </Col>
 ```
@@ -102,7 +111,7 @@ Set `max` when the value counts something other than percent, such as steps or m
 
 ## Unknown length with indeterminate
 
-`indeterminate` is for work whose length is not known yet, such as a request waiting on a server or a sync that has not counted its files. A fill 40% of the track wide slides across it, the other way in a right-to-left layout, and stands still in the middle for users who ask for reduced motion. The bar leaves out `aria-valuenow`, so assistive technology reports it as busy rather than at a value. Switch to a `value` as soon as the total is known. `indeterminate` needs `@vaneui/ui` 1.8.0 or later.
+`indeterminate` is for work whose length is not known yet, such as a request waiting on a server or a sync that has not counted its files. A short fill slides across the track, the other way in a right-to-left layout. It stands still in the middle for users who ask for reduced motion. The bar leaves out `aria-valuenow`, so assistive technology reports it as busy rather than at a value. Switch to a `value` as soon as the total is known.
 
 ```tsx demo
 <Col>
@@ -113,7 +122,7 @@ Set `max` when the value counts something other than percent, such as steps or m
 
 ## Page scroll position with scrollProgress
 
-`scrollProgress` fills the bar with the scroll position of the page, empty at the top and full at the bottom, and needs no `value`. The bar is decoration: it renders `aria-hidden` with no role or value, and a browser without scroll-driven animations (before Chrome 115, Safari 26 and Firefox 159) does not show it. `scrollProgress` needs `@vaneui/ui` 1.8.6 or later.
+`scrollProgress` fills the bar with the scroll position of the page, empty at the top and full at the bottom, and needs no `value`. The bar is decoration: it renders `aria-hidden` with no role or value. A browser that cannot run scroll effects does not show it ([Browser support](/docs/reference/browser-support)).
 
 ```tsx demo
 <Progress scrollProgress/>
@@ -135,7 +144,7 @@ const [sent, setSent] = useState(2);
 const done = sent >= total;
 
 return (
-  <Card sm className="max-w-md">
+  <Card sm>
     <Row justifyBetween>
       <Text sm fontSemibold>quarterly-report.pdf</Text>
       <Text sm secondary noShrink tabularNums>{sent} of {total}MB</Text>
@@ -200,7 +209,7 @@ Progress renders a `<div role="progressbar">` with `aria-valuemin="0"`, `aria-va
 - **`scrollProgress`:** the bar is `aria-hidden`, with no role and no value.
 - **Updates:** VaneUI adds no live region, so do not count on a screen reader announcing each new value. Announce the end of the task yourself, for example with `<Alert success polite>`.
 
-What you add: a name through `aria-label` or `aria-labelledby`, and `aria-valuetext` when the value is a count (see [Visible labels and value text](#visible-labels-and-value-text)). See [Accessibility](/docs/foundations/accessibility).
+What you add: a name through `aria-label` or `aria-labelledby`, and `aria-valuetext` when the value is a count (see [Visible labels and value text](#visible-labels-and-value-text)). The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 

@@ -110,15 +110,17 @@ return (
 
 Three details in this example carry over to any form:
 
-- `error` stays `undefined` while the field is valid. Field treats every other value except `null` and `false` as an error, an empty string included.
+- `error` stays `undefined` while the field is valid. `null`, `false` and an empty string also mean "no error".
 - The input is controlled, so the value is in state when the check runs.
 - After a failed submit, the effect moves focus to the invalid control, so a keyboard or screen reader user lands on it and hears the message. With several fields, focus the first one that failed.
 
-A server error goes into `error` the same way, from the response. When the message is shown somewhere else, such as an Alert above the form, `invalid` on the Field marks the control without rendering text. That prop needs `@vaneui/ui` 1.5.0 or later.
+A server error goes into `error` the same way, from the response. When the message is shown somewhere else, such as an Alert above the form, `invalid` on the Field marks the control without rendering text.
 
 ## Danger look for fields the user left invalid
 
-With native validation, a field the user has left invalid takes the danger border and ring through `:user-invalid`, without the `invalid` prop: a `required` field emptied, a value of the wrong `type`, or any invalid field after a submit attempt. An untouched field keeps its look. It applies to Input, Textarea, Select, Checkbox, Radio and Switch, and needs `@vaneui/ui` 1.8.6 or later. Type in the field below, then clear it and press Tab.
+With native validation, a field turns red when the user leaves it with a value the browser rejects. You do not pass `invalid`. Examples are an emptied `required` field or a wrong email address. After a submit attempt, every invalid field turns red. An untouched field keeps its look.
+
+This works for Input, Textarea, Select, Checkbox, Radio and Switch. Type in the field below, then clear it and press Tab.
 
 ```tsx demo
 <Field label="Name" description="Required." required>
@@ -230,7 +232,9 @@ return (
 
 ## Disabled and read-only controls
 
-[`disabled`](/docs/foundations/interaction-states#disabled) takes a control out of the form: it cannot be focused, its value is left out of `FormData`, and validation skips it. `readOnly` keeps the control in the form: it can be focused and its value is submitted, but the user cannot change it. `Checkbox`, `Radio` and `Switch` have no native read-only state, so VaneUI cancels the click, and `Checkbox` and `Switch` also carry `aria-readonly`. A read-only toggle does not call `onChange` (`@vaneui/ui` 1.6.0 or later; earlier versions called it with the flipped value). A Field passes `disabled` and `readOnly` to the control inside it, and a disabled Field also dims its label.
+[`disabled`](/docs/foundations/interaction-states#disabled) takes a control out of the form: it cannot be focused, its value is left out of `FormData`, and validation skips it. `readOnly` keeps the control in the form: it can be focused and its value is submitted, but the user cannot change it. `readOnly` works on `Checkbox`, `Radio` and `Switch` too: a click changes nothing and `onChange` does not run.
+
+A Field passes `disabled` and `readOnly` to the control inside it, and a disabled Field also dims its label.
 
 ```tsx demo
 const [entries, setEntries] = useState('');
@@ -393,6 +397,6 @@ Put the Fields in `<Row itemsStart mobileStack>`. Each Field is full width, so t
 
 Give the `<form>` an `id`, and give the button `type="submit"` and `form` set to that id. The native `form` attribute ties a button to a form anywhere in the document, so a Save button in a `ModalFooter` submits a form that sits in the `ModalBody`. Native validation runs and `onSubmit` fires the same way as for a button inside the form.
 
-### Why don't fields that fail browser validation turn red?
+### Why does a screen reader not announce a field that turned red?
 
-Before `@vaneui/ui` 1.8.6, VaneUI drew the invalid state only from the `invalid` prop and a Field's `error`, so a control the browser rejected kept its usual border. From 1.8.6 a field the user has left invalid turns red through `:user-invalid`, but it carries no `aria-invalid` and no message of your own. For announced errors and messages of your own, add `noValidate` to the form and pass each message to `error`, as in [Showing errors with the Field `error` prop](#showing-errors-with-the-field-error-prop).
+The browser's check colors the field, but no message is linked to it. Add `noValidate` to the form and pass your own text to `error`, as in [Showing errors with the Field `error` prop](#showing-errors-with-the-field-error-prop).

@@ -1,4 +1,4 @@
-This guide sets up VaneUI in a Next.js project that uses the App Router and Tailwind CSS v4. It covers four pieces: the CSS entry, the root layout, an optional client wrapper for theme functions, and an inline dark-mode script.
+This guide sets up VaneUI in a Next.js project that uses the App Router and Tailwind CSS v4. You add the styles, the root layout and a first page, then dark mode and links.
 
 ## Create a Next.js app with Tailwind CSS
 
@@ -49,24 +49,35 @@ export default function RootLayout({
 }
 ```
 
-`themeDefaults` and `extraClasses` take plain objects, so the layout can pass them too. `themeOverride` takes a function, and a Server Component can't pass a function to a client component. Put it in a client wrapper, then render `AppThemeProvider` in the layout instead of `ThemeProvider`:
+You can set app-wide defaults here, for example `<ThemeProvider themeDefaults={{ button: { main: { pill: true } } }}>`. Only `themeOverride` needs [its own file](#theme-override-in-a-client-file), because it takes a function.
+
+## Show a first page
+
+Replace `app/page.tsx`:
 
 ```tsx
-// app/theme-provider.tsx
-'use client';
+// app/page.tsx
+import { Button, Card, Container, Row, Section, Text, Title } from '@vaneui/ui';
 
-import { ThemeProvider, type ThemeProps } from '@vaneui/ui';
-
-const override = (theme: ThemeProps) => theme;
-
-export function AppThemeProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return <ThemeProvider themeOverride={override}>{children}</ThemeProvider>;
+export default function Home() {
+  return (
+    <Container>
+      <Section>
+        <Card>
+          <Title>VaneUI on Next.js</Title>
+          <Text>Boolean props set the size, color and layout.</Text>
+          <Row>
+            <Button filled>Save</Button>
+            <Button secondary>Cancel</Button>
+          </Row>
+        </Card>
+      </Section>
+    </Container>
+  );
 }
 ```
+
+`npm run dev` shows a bordered card with two buttons.
 
 ## Dark mode without a flash
 
@@ -88,11 +99,53 @@ When visitors can also pick a theme, set the attribute before the page paints wi
 
 ## Client-side links with `next/link`
 
-Button, Card, NavLink and Badge render an `<a>` when you pass `href`. Pass `as={Link}` to route them through Next.js:
+`Button`, `Card`, `NavLink` and `Badge` render an `<a>` when you pass `href`. Pass `as={Link}` to route them through Next.js.
+
+A Server Component cannot pass `next/link` to a VaneUI component directly: the build fails. Add this file once:
 
 ```tsx
-import Link from 'next/link';
-import { Button } from '@vaneui/ui';
+// app/next-link.tsx
+'use client';
 
-<Button href="/docs" as={Link}>Documentation</Button>
+import Link from 'next/link';
+
+export default Link;
 ```
+
+In a Server Component, such as `app/page.tsx`, import `Link` from this file. In a file with `'use client'`, import it from `next/link`.
+
+```tsx
+// app/page.tsx
+import { Button } from '@vaneui/ui';
+import Link from './next-link';
+
+export default function Home() {
+  return <Button href="/docs" as={Link}>Documentation</Button>;
+}
+```
+
+## Theme override in a client file
+
+`themeOverride` takes a function, and a Server Component can't pass a function to a client component. Put it in a client file:
+
+```tsx
+// app/theme-provider.tsx
+'use client';
+
+import { ThemeProvider, type ThemeProps } from '@vaneui/ui';
+
+const override = (theme: ThemeProps) => {
+  theme.button.main.base += ' uppercase';
+  return theme;
+};
+
+export function AppThemeProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return <ThemeProvider themeOverride={override}>{children}</ThemeProvider>;
+}
+```
+
+Then render `AppThemeProvider` in the layout instead of `ThemeProvider`. [Override a Theme](/docs/customization/theme-and-override) explains what the function can change.

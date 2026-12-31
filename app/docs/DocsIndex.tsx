@@ -13,8 +13,8 @@ export default function DocsIndex() {
       <Col>
         <PageTitle>Documentation</PageTitle>
         <Text lg secondary className="max-w-[60ch]">
-          VaneUI is a React component library for Tailwind CSS v4. Install it, learn the boolean props API, and
-          browse 40+ components with live examples and props tables.
+          VaneUI is a React component library. You style components with on/off props such as primary and lg. It
+          works with Tailwind CSS v4 or on its own. Browse 40+ components with live examples and props tables.
         </Text>
       </Col>
       {docsSections.map((section, i) => (

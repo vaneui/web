@@ -2,14 +2,14 @@
 
 // Search (by row text, or a group's name and description) and group live in the URL; prerendered without them.
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { Check, Copy, Search } from 'lucide-react';
-import { Code, Col, IconButton, Input, Label, Row, Select, Text } from '@vaneui/ui';
+import { Search } from 'lucide-react';
+import { Col, Input, Label, Row, Select, Text } from '@vaneui/ui';
 import {
-  ALL_TOKEN_GROUPS, GROUP_DESCRIPTIONS, allTokenGroups, groupLeads, plainText,
+  ALL_TOKEN_GROUPS, GROUP_DESCRIPTIONS, allTokenGroups, plainText,
   type RowValue, type TokenGroupId, type TokenRow,
 } from '../../../lib/reference/tokens';
 import { chipOf } from '../../../lib/reference/colorTokens';
-import { SCHEME_NAMES, TokenChip, UsedBy } from './parts';
+import { SCHEME_NAMES, TokenChip, TokenName, UsedBy } from './parts';
 
 const GROUPS = allTokenGroups();
 const TOTAL = GROUPS.reduce((n, g) => n + g.rows.length, 0);
@@ -51,8 +51,7 @@ function rowText(row: TokenRow): string {
     if (label) parts.push(label);
     parts.push(value.text);
   }
-  if (row.own) parts.push(row.own);
-  else if (row.note) parts.push(plainText(row.note));
+  if (row.note) parts.push(plainText(row.note));
   return parts.join(' ');
 }
 
@@ -121,12 +120,7 @@ interface RowProps {
 function TokenListRow({ row, shown, copied, onCopy }: RowProps) {
   return (
     <li data-token-row={row.name} className="ref-token-row" hidden={!shown}>
-      <Row sm itemsStart className="ref-token-name">
-        <Code sm>{row.name}</Code>
-        <IconButton xs ghost secondary aria-label={`Copy ${row.copy}`} onClick={() => onCopy(row)}>
-          {copied ? <Check aria-hidden="true"/> : <Copy aria-hidden="true"/>}
-        </IconButton>
-      </Row>
+      <TokenName name={row.name} copies={row.copy} copied={copied} onCopy={() => onCopy(row)}/>
       {' '}
       <div className="ref-token-body">
         <div className="ref-token-values">
@@ -137,9 +131,8 @@ function TokenListRow({ row, shown, copied, onCopy }: RowProps) {
             </React.Fragment>
           ))}
         </div>
-        {row.own || row.note ? ' ' : null}
-        {row.own && <Text sm secondary>{row.own}</Text>}
-        {!row.own && row.note && <Text sm secondary><UsedBy text={row.note}/></Text>}
+        {row.note ? ' ' : null}
+        {row.note && <Text sm secondary><UsedBy text={row.note}/></Text>}
       </div>
     </li>
   );
@@ -148,11 +141,7 @@ function TokenListRow({ row, shown, copied, onCopy }: RowProps) {
 const TEXTS = new Map(GROUPS.flatMap((g) => g.rows.map((row) => [row.name, rowText(row).toLowerCase()] as const)));
 
 /** A group's own text (name, description): a search it holds shows every row, so "padding" finds the spacing steps. */
-const GROUP_TEXTS = new Map(GROUPS.map((g) => [g.id, [
-  g.label,
-  GROUP_DESCRIPTIONS[g.id],
-  ...groupLeads(g.rows).map((lead) => `${lead.from}: ${lead.text}`),
-].join(' ').replace(/\s+/g, ' ').toLowerCase()] as const));
+const GROUP_TEXTS = new Map(GROUPS.map((g) => [g.id, `${g.label} ${GROUP_DESCRIPTIONS[g.id]}`.toLowerCase()] as const));
 
 export default function AllTokens() {
   const search = useSyncExternalStore(subscribe, currentSearch, noSearch);
@@ -218,9 +207,6 @@ export default function AllTokens() {
               <Col sm>
                 <Text fontSemibold>{g.label}</Text>
                 <Text sm secondary>{GROUP_DESCRIPTIONS[g.id]}</Text>
-                {groupLeads(g.rows).map((lead) => (
-                  <Text key={lead.from} sm secondary><Code xs>{lead.from}</Code>: {lead.text}</Text>
-                ))}
               </Col>
               <Col as="ul" role="list" aria-label={`${g.label} tokens`} noGap divided>
                 {g.rows.map((row) => (

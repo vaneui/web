@@ -6,11 +6,11 @@ since: 1.0.0
 propsTables: Grid2 to Grid6=grid3
 ---
 
-Use a Grid component when cards or tiles should line up in columns. Each one renders a `<div>` with CSS grid display, so the cells in a row all get the same width whatever their content. For flex items that keep their content width, use [Row](/docs/layout-components/row); for data compared across rows and columns, use [Table](/docs/layout-components/table).
+A Grid places its children in columns of equal width. Use it when cards or tiles should line up. `Grid2` to `Grid6` give two to six columns. For items that keep their own width, use [Row](/docs/layout-components/row). For data compared across rows and columns, use [Table](/docs/layout-components/table).
 
 ## Basic usage
 
-The Grid family renders equal-width column layouts: `Grid2` through `Grid6` for two to six columns. Children flow left to right and wrap to the next row. `md`, `gap`, `noPadding`, `outline`, and `sharp` are defaults, so none of them need to be specified.
+Children fill a row from the start and then continue on the next one, with a gap between cells. The grid itself has no padding or border.
 
 ```tsx demo
 <Grid3>
@@ -31,7 +31,7 @@ The Grid family renders equal-width column layouts: `Grid2` through `Grid6` for 
 
 ## Grid, Row or Table: choosing a column layout
 
-A Grid gives every cell the same width and every cell in a row the same height, so a set of cards, a feature list or a strip of figures lines up, and it drops columns by itself on smaller screens. Reach for another component when the job is different:
+The cells in a row also get the same height, so a set of cards or a strip of figures lines up. A Grid shows fewer columns on smaller screens by itself. Use another component when the job is different:
 
 - Items that keep their own width on one line, such as a toolbar: [Row](/docs/layout-components/row).
 - Values compared across rows and down columns, with headers: [Table](/docs/layout-components/table), which a screen reader can read cell by cell.
@@ -76,7 +76,7 @@ Pick the component for the number of columns you need, from `Grid2` to `Grid6`. 
 
 ## Responsive columns
 
-Each grid reduces its column count on smaller screens so cells never get too narrow. The breakpoints are tablet (below 1024px) and mobile (below 768px). Resize the window to see the reflow.
+Each grid reduces its column count on smaller screens so cells never get too narrow. The breakpoints are tablet (below 1024px) and mobile (below 768px). Make the window narrower to see the columns change.
 
 | Component | Desktop | Tablet | Mobile |
 |-----------|---------|--------|--------|
@@ -85,8 +85,6 @@ Each grid reduces its column count on smaller screens so cells never get too nar
 | `Grid4`   | 4       | 2      | 2      |
 | `Grid5`   | 5       | 3      | 2      |
 | `Grid6`   | 6       | 4      | 2      |
-
-Before `@vaneui/ui` 1.12.0 a `Grid4` showed three columns below 1024px, which left one cell alone on the second row of a four-card grid. To keep that layout, give it `className="max-tablet:grid-cols-3"`.
 
 ## Keep the columns on a phone with noCollapse
 
@@ -122,11 +120,11 @@ Before `@vaneui/ui` 1.12.0 a `Grid4` showed three columns below 1024px, which le
 </Grid4>
 ```
 
-`noCollapse` and `autoFit` need `@vaneui/ui` 1.12.0 or later. With either prop the grid ignores the tablet and mobile column counts in the table above, and a `grid-cols-*` class with the same breakpoint still wins over both.
+With either prop the grid ignores the tablet and mobile column counts in the table above. A `grid-cols-*` class for the same screen width still wins over both.
 
 ## Sizes
 
-Sizes (`xs`, `sm`, `md`, `lg`, `xl`) scale the grid's `gap` and `border-radius`.
+The size (`xs` to `xl`, `md` by default) sets the gap and the corner rounding.
 
 ```tsx demo
 <Col>
@@ -207,7 +205,7 @@ Grid supports color appearances. Pair with `filled` or `border` to make the surf
 
 ```tsx demo
 <Col>
-  <Grid3 filled secondary sharp padding>
+  <Grid3 filled secondary padding>
     <Card><Text>Sharp (default)</Text></Card>
     <Card><Text>Item 2</Text></Card>
     <Card><Text>Item 3</Text></Card>
@@ -220,9 +218,9 @@ Grid supports color appearances. Pair with `filled` or `border` to make the surf
 </Col>
 ```
 
-## With gap
+## Gap between cells
 
-`gap` is on by default. Use `noGap` to remove spacing between cells.
+The size sets the gap: `<Grid3 lg>`. To change only the gap, use `gapXs` to `gapXl`, or `noGap` for none.
 
 ```tsx demo
 <Col>
@@ -243,7 +241,7 @@ Grid supports color appearances. Pair with `filled` or `border` to make the surf
 
 ## Divided grid with 1px lines
 
-`divided` replaces the gap with 1px lines in the divider color, between the cells and around the outside, for a feature list or a strip of stats that reads as one ruled block. Each cell draws its line as an outline, so give the cells their own padding: a `Stack` per cell works, since it pads by default and its corners are `sharp`. `divided` is on `Grid2` to `Grid6` from `@vaneui/ui` 1.4.5, and the column count still reduces on smaller screens.
+`divided` puts a thin line between the cells and around the grid, in place of the gap. The cells then need padding of their own, so use a `Stack` for each cell. It suits a feature list or a strip of figures that reads as one block. The grid still drops columns on smaller screens.
 
 ```tsx demo
 <Grid3 divided>
@@ -274,13 +272,13 @@ Grid supports color appearances. Pair with `filled` or `border` to make the surf
 </Grid3>
 ```
 
-A divided grid owns its 1px gap, so `gap`, `noGap` and the size props no longer change the spacing between cells. The lines take the grid's divider color, which follows its appearance. `Row`, `Col` and `Stack` take `divided` from `@vaneui/ui` 1.9.0, as a line between the children only. From the same release the Grids also take `tabularNums` (equal-width digits, inherited by the cells) and `minW0` (a grid inside a flex row can shrink below its content).
+With `divided`, the gap props and the size change nothing between the cells. The lines follow the color of the grid. `Row`, `Col` and `Stack` take `divided` too, with lines between the children only. The Grids also take `tabularNums` (equal-width digits in every cell) and `minW0` (a grid in a flex row can shrink below its content).
 
 ## Grid do and don't
 
 **Do:** pick the count for desktop and let the Grid drop columns on smaller screens, or use `autoFit` in a sidebar or a dialog.
 
-**Don't:** put `noCollapse` on a grid of cards with text, because at 320px a three-column grid leaves each card under 100px wide.
+**Don't:** put `noCollapse` on a grid of cards with text, because on a small phone three columns are too narrow to read.
 
 **Do:** use `divided` and `tabularNums` for a strip of figures that reads as one block.
 
@@ -299,7 +297,7 @@ What you add:
 - A heading in each card cell, so screen reader users can move from cell to cell by heading.
 - List semantics for a set of items the reader counts, such as products or plans: `as="ul"` and `role="list"` on the Grid and `as="li"` on each cell, so a screen reader announces how many there are. The `role` keeps the list in Safari, which drops it from a list without bullets.
 
-See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 

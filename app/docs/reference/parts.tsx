@@ -42,6 +42,26 @@ export function UsedBy({ text }: { text: string }) {
   );
 }
 
+interface TokenNameProps {
+  name: string;
+  /** What the button puts on the clipboard */
+  copies: string;
+  copied: boolean;
+  onCopy: () => void;
+}
+
+/** A token's name and its copy button, which stays on the first line of a name that wraps */
+export function TokenName({ name, copies, copied, onCopy }: TokenNameProps) {
+  return (
+    <Row sm itemsStart className="ref-name">
+      <Text as="span" xs className="ref-name-lines"><Code sm>{name}</Code></Text>
+      <IconButton xs ghost secondary aria-label={`Copy ${copies}`} onClick={onCopy}>
+        {copied ? <Check aria-hidden="true"/> : <Copy aria-hidden="true"/>}
+      </IconButton>
+    </Row>
+  );
+}
+
 /** A token in one scheme: its chip and hex from tokens.json, and its contrast where it is text */
 function SchemeCell({ entry, scheme }: { entry: TokenEntry; scheme: Scheme }) {
   const contrast = contrastOf(entry).flatMap((line) => {
@@ -97,12 +117,7 @@ export function TokenRows({ entries, label }: TokenRowsProps) {
         {entries.map((entry) => (
           <li key={entry.token} data-token-row={entry.token} className="ref-row">
             <Col sm className="ref-row-name">
-              <Row sm itemsStart>
-                <Code sm>{entry.token}</Code>
-                <IconButton xs ghost secondary aria-label={`Copy var(${entry.token})`} onClick={() => copy(entry.token)}>
-                  {copied === entry.token ? <Check aria-hidden="true"/> : <Copy aria-hidden="true"/>}
-                </IconButton>
-              </Row>
+              <TokenName name={entry.token} copies={`var(${entry.token})`} copied={copied === entry.token} onCopy={() => copy(entry.token)}/>
               <Text sm secondary><UsedBy text={entry.usedBy}/></Text>
             </Col>
             {SCHEMES.map((scheme) => <SchemeCell key={scheme} entry={entry} scheme={scheme}/>)}

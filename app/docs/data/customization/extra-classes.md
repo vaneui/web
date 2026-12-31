@@ -1,18 +1,18 @@
-The `extraClasses` property in VaneUI's [ThemeProvider](/docs/customization/using-theme-provider) allows you to add additional CSS classes to components based on which boolean props are active. This enables custom styling, animations, and effects while maintaining VaneUI's [theming architecture](/docs/customization/theming-overview).
+The `extraClasses` prop of [ThemeProvider](/docs/customization/using-theme-provider) adds your own CSS classes to components when a given prop is on. Use it to give every `danger` button, or every large one, the same extra style.
 
-## Understanding extraClasses
+## How extraClasses keys are written
 
 ### extraClasses?: ThemeExtraClasses
 
-The `extraClasses` property accepts an object where keys are component names and values map boolean prop names to CSS class strings. When a prop is active, its associated classes are added. The classes need CSS from your own Tailwind build or stylesheet. The prebuilt `@vaneui/ui/css` holds only the utilities VaneUI's components use (see [Installation](/docs/getting-started/installation#css-setup)).
+Name the component, then the prop, then the classes: `badge: { success: 'ring-2' }`. Button, Card and other components with parts take one more level: `button: { main: { primary: '…' } }`. The [themeDefaults guide](/docs/customization/using-theme-provider#setting-default-props) lists them.
 
-Most components are keyed directly. **Components with sub-themes** (`button`, `card`, `checkbox`, `field`, `radio`, `switch`, `modal`, `menu`, `navLink`, `table`, `progress`, `breadcrumb`, `segmentedControl`, `accordion`) are nested by sub-theme name (`main`, `content`, `input`, `item`, `root`, etc.). The shape mirrors `themeDefaults`. For example, `Checkbox` keys its box classes under `input`: `extraClasses={{ checkbox: { input: { success: 'ring-2 ring-green-200' } } }}`.
+The classes need CSS from your own Tailwind build or stylesheet. The prebuilt `@vaneui/ui/css` holds only the classes that VaneUI's own components use. See [Installation](/docs/getting-started/installation#css-setup).
 
 ## Basic usage
 
 ### Adding classes based on props
 
-Apply extra classes when specific boolean props are active:
+The classes apply whenever the prop is on, also when it is a default such as `primary` on Button:
 
 ```tsx
 import { ThemeProvider, Button, Badge } from '@vaneui/ui';
@@ -22,16 +22,16 @@ function App() {
     <ThemeProvider extraClasses={{
       button: {
         main: {
-          primary: 'shadow-lg hover:shadow-xl transition-shadow',
-          danger: 'motion-safe:animate-pulse',
+          primary: 'shadow-lg hover:shadow-xl',
+          danger: 'ring-2 ring-red-300',
         },
       },
       badge: {
         success: 'ring-2 ring-green-200',
       },
     }}>
-      <Button primary>Button with shadow</Button>
-      <Button danger>Pulsing danger button</Button>
+      <Button>Button with shadow</Button>
+      <Button danger>Danger button with a ring</Button>
       <Badge success>Badge with ring</Badge>
     </ThemeProvider>
   );
@@ -40,7 +40,7 @@ function App() {
 
 ### Size-based classes
 
-Add classes based on size props:
+Add classes to one size:
 
 ```tsx demo
 <ThemeProvider extraClasses={{
@@ -59,14 +59,13 @@ Add classes based on size props:
 
 ### Hover and transition effects
 
-Create engaging interactions with animation classes:
+Add hover and press effects. A Button already animates its shadow and transforms such as scaling, so add only the effect:
 
 ```tsx demo
 <ThemeProvider extraClasses={{
   button: {
     main: {
-      primary: 'hover:scale-105 active:scale-95 transition-transform duration-150',
-      success: 'hover:brightness-110 transition-all',
+      primary: 'hover:scale-105 active:scale-95',
     },
   },
   card: {
@@ -75,35 +74,31 @@ Create engaging interactions with animation classes:
     },
   },
 }}>
-  <Button primary>Scalable Button</Button>
-  <Card primary>Hoverable Card</Card>
+  <Button>Scalable Button</Button>
+  <Card>Hoverable Card</Card>
 </ThemeProvider>
 ```
 
 ### Attention-grabbing effects
 
-Draw attention to important elements. The `motion-safe:` variant runs an endless animation only for visitors who have not asked their system for reduced motion:
+To make destructive actions stand out, give every `danger` button a ring. Avoid effects that loop forever, as the [motion guide](/docs/foundations/motion) explains.
 
 ```tsx demo
 <ThemeProvider extraClasses={{
   button: {
     main: {
-      danger: 'motion-safe:animate-pulse',
-      warning: 'motion-safe:animate-bounce',
+      danger: 'ring-2 ring-red-300',
     },
   },
-  badge: {
-    danger: 'motion-safe:animate-ping',
-  },
 }}>
-  <Button danger>Pulsing Alert</Button>
-  <Badge danger>New</Badge>
+  <Button danger>Delete project</Button>
+  <Button danger filled>Delete account</Button>
 </ThemeProvider>
 ```
 
 ## Combining multiple props
 
-When multiple props are active, all their associated classes are combined:
+When several props are on, all their classes are added:
 
 ```tsx demo
 <ThemeProvider extraClasses={{
@@ -116,7 +111,7 @@ When multiple props are active, all their associated classes are combined:
   },
 }}>
   {/* Gets all three: shadow-lg + font-bold + border-2 */}
-  <Button primary lg filled>Combined Styles</Button>
+  <Button lg filled>Combined Styles</Button>
 </ThemeProvider>
 ```
 
@@ -124,40 +119,33 @@ When multiple props are active, all their associated classes are combined:
 
 ### Dynamic class application
 
-Apply classes based on application state:
+Change the classes with your app's state. This example rings the buttons in a preview mode:
 
 ```tsx
 import { useState } from 'react';
 import { ThemeProvider, Button, type ThemeExtraClasses } from '@vaneui/ui';
 
-function DynamicExtraClasses() {
-  const [isHighContrast, setIsHighContrast] = useState(false);
+function PreviewMode() {
+  const [isPreview, setIsPreview] = useState(false);
 
-  const extraClasses: ThemeExtraClasses = isHighContrast
+  const extraClasses: ThemeExtraClasses = isPreview
     ? {
         button: {
           main: {
-            primary: 'border-4 border-black font-black',
-            danger: 'border-4 border-red-900 font-black',
+            primary: 'ring-2 ring-blue-500',
+            danger: 'ring-2 ring-blue-500',
           },
         },
       }
-    : {
-        button: {
-          main: {
-            primary: 'shadow-sm',
-            danger: 'shadow-sm',
-          },
-        },
-      };
+    : {};
 
   return (
     <ThemeProvider extraClasses={extraClasses}>
-      <Button onClick={() => setIsHighContrast(!isHighContrast)}>
-        Toggle High Contrast
+      <Button aria-pressed={isPreview} onClick={() => setIsPreview(!isPreview)}>
+        Preview mode
       </Button>
-      <Button primary>Primary Button</Button>
-      <Button danger>Danger Button</Button>
+      <Button>Save</Button>
+      <Button danger>Delete</Button>
     </ThemeProvider>
   );
 }
@@ -165,31 +153,9 @@ function DynamicExtraClasses() {
 
 ## Patterns that keep extraClasses predictable
 
-### Consistent naming
-
-Use consistent class patterns:
-
-```tsx
-const extraClasses = {
-  button: {
-    main: {
-      // Hover effects
-      primary: 'hover:shadow-lg',
-      secondary: 'hover:shadow-md',
-
-      // Active states
-      danger: 'active:scale-95',
-
-      // Transitions
-      success: 'transition-all duration-200',
-    },
-  },
-};
-```
-
 ### Avoid conflicting classes
 
-Be careful not to add classes that conflict with VaneUI's [size-driven system](/docs/customization/css-variables) (padding, gap, font-size, border-radius scale via the size prop):
+Padding, gap, font size and corners follow the size prop, set through [CSS variables](/docs/customization/css-variables). Do not override them with classes:
 
 ```tsx
 // Avoid: fights the size system; padding is set by --py-unit per size
@@ -202,5 +168,3 @@ extraClasses: {
   button: { main: { primary: 'hover:brightness-110' } }
 }
 ```
-
-The `extraClasses` system lets you extend VaneUI components with prop-conditional classes and integrate with any CSS framework while keeping the theming system intact.

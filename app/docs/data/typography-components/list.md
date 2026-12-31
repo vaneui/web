@@ -1,6 +1,6 @@
 ---
 componentKey: list
-importPath: 'import { List } from "@vaneui/ui"'
+importPath: 'import { List, ListItem } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/typography/list/List.tsx
 since: 1.0.0
 ---
@@ -9,7 +9,7 @@ Use List for sibling items that read as one group, such as a feature list, the s
 
 ## Basic usage
 
-List renders an unordered list with bullet points by default. Each entry is a `ListItem`, which renders an `<li>` and carries the core typography props (appearance, size, weight, alignment) minus the margin, letter-spacing, and cursor props that `Text` has. Always render `ListItem` inside a `List`, which supplies the marker style and size.
+A List has bullets by default. Each entry is a `ListItem`, which renders an `<li>` and takes color, size, weight and alignment props. Always put a ListItem inside a List, which gives it its bullet or number and its size.
 
 ```tsx demo
 <List>
@@ -29,7 +29,7 @@ A List groups items of the same kind that the reader takes in one after another:
 
 ## Sizes
 
-Lists come in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Font size, line height, padding, and the gap between items all scale together via the CSS-variable pipeline. `ListItem` has no size default of its own. It inherits from the parent `List`, so `<List xl>` propagates to every item without repeating the prop.
+Lists come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. A size on the List sets the text and the space between items for all of them.
 
 ```tsx demo
 <Col>
@@ -54,7 +54,7 @@ Lists come in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Font size
 
 ## Appearances
 
-Lists use `inheritAppearance` appearance by default: they inherit color from their parent and stay `transparent` with no background of their own. Use explicit appearances like `primary`, `success`, `danger` to override the text color. Because a List has no background of its own, place it inside a filled container like `Card` when you want a surface behind it.
+A List takes the color of the text around it. Add a color prop such as `<List success>` to change it.
 
 ```tsx demo
 <Col>
@@ -81,27 +81,15 @@ Lists use `inheritAppearance` appearance by default: they inherit color from the
 
 ## Variants
 
-List is `outline` and transparent by default, so an appearance colors the text and the list paints nothing behind it. By default a `filled` list paints no surface either: it has the color an `outline` one has, which is the appearance's text color on the page and the fill's text color on a fill. With `transparent={false}`, a `filled` list paints its appearance's fill behind the whole list and keeps the fill's text color, and an outline list paints its tint and keeps its own colors, also on a fill. For a surface behind the whole list, put it in a filled `Card`. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) a transparent outline list takes the fill's text color, so it reads there with no extra prop.
+A List has no background. For a colored block, put it in a filled Card: the text takes the right color by itself. To paint the List itself, pass `transparent={false}`: it gets a light tint of its color, or the full color with `filled`.
 
 ```tsx demo
-<Col>
-  <List info>
-    <ListItem>outline info, on the page surface</ListItem>
+<Card danger filled>
+  <List>
+    <ListItem>A filled Card gives the list its background</ListItem>
+    <ListItem>The text needs no color prop</ListItem>
   </List>
-  <Card danger filled>
-    <List>
-      <ListItem>a filled Card gives the list its surface</ListItem>
-    </List>
-  </Card>
-  <List danger filled transparent={false}>
-    <ListItem>filled danger, with the surface switched on</ListItem>
-  </List>
-  <Card info filled>
-    <List info filled>
-      <ListItem>filled info, on a matching filled Card</ListItem>
-    </List>
-  </Card>
-</Col>
+</Card>
 ```
 
 ## List style types
@@ -157,7 +145,7 @@ List supports six marker types: `listDisc` (default for unordered), `listDecimal
 
 ## Marker position (inside vs outside)
 
-Use `listOutside` (the default) to hang markers outside the content box so multi-line items align under the first character. Use `listInside` to place markers inline with text, which is more compact, but wrapped lines flow under the marker.
+With `listOutside` (the default), the marker hangs beside the text, and wrapped lines line up under the first word. Use `listInside` to put the marker in the line of text. Wrapped lines then start under the marker. Classes such as `w-64` on this page need your own Tailwind build (see [Installation](/docs/getting-started/installation)).
 
 ```tsx demo
 <Col>
@@ -180,7 +168,7 @@ Use `listOutside` (the default) to hang markers outside the content box so multi
 
 ## Nested lists: automatic marker progression
 
-Nested unordered lists automatically progress `listDisc` → `listCircle` → `listSquare`. Nested ordered lists progress `listDecimal` → `listLowerAlpha` → `listLowerRoman`. Override a specific nested list by forcing the marker with an important utility like `list-[square]!`. The parent's descendant selector outranks a plain child utility on specificity, so the trailing `!` is what makes the override win.
+A nested List picks its marker from its depth. Bullets go `listDisc`, `listCircle`, `listSquare`. Numbers go `listDecimal`, `listLowerAlpha`, `listLowerRoman`. Nest a numbered list as `<List as="ol">` to keep this order. A marker prop on the nested List, such as `listSquare`, wins over the depth.
 
 ```tsx demo
 <Col>
@@ -208,11 +196,11 @@ Nested unordered lists automatically progress `listDisc` → `listCircle` → `l
       <ListItem>Level 0: decimal</ListItem>
       <ListItem>
         Parent
-        <List listDecimal>
+        <List as="ol">
           <ListItem>Level 1: lowerAlpha</ListItem>
           <ListItem>
             Parent
-            <List listDecimal>
+            <List as="ol">
               <ListItem>Level 2: lowerRoman</ListItem>
             </List>
           </ListItem>
@@ -225,7 +213,7 @@ Nested unordered lists automatically progress `listDisc` → `listCircle` → `l
 
 ## Item spacing (gap vs noGap)
 
-Lists apply a size-driven `gap` by default: a sibling margin between items that scales with the list's size prop. Use `noGap` to remove it entirely for a compact layout (useful for checklists or dense content).
+A List leaves a little space between items, more at larger sizes. `noGap` removes it, for a checklist or dense content.
 
 ```tsx demo
 <Col>
@@ -250,7 +238,7 @@ Lists apply a size-driven `gap` by default: a sibling margin between items that 
 
 ## Custom item icons
 
-Pass an `icon` node to a `ListItem` to replace the native marker on that item only. The icon wrapper is sized to match the text font size (1em) and scales with the list size, so checkmarks, arrows, or any custom SVG align cleanly with the text. The icon sits in the marker gutter, so icon items and plain items share one text column. The wrapper has `aria-hidden="true"`, so screen readers skip the icon: put any meaning it carries in the item's text.
+Pass an `icon` to a `ListItem` to replace the bullet on that item only, with a checkmark, an arrow or your own SVG. The icon is as large as the text, and icon items line up with plain ones. Screen readers skip the icon, so put its meaning in the item's text.
 
 ```tsx demo
 <List>
@@ -263,7 +251,7 @@ Pass an `icon` node to a `ListItem` to replace the native marker on that item on
 
 ## Overriding size and color per item
 
-`ListItem` has no size or appearance default of its own, so both cascade from the parent `List`: `<List xl success>` propagates to every item. Set an explicit size or appearance on one item to opt out of just that row while its siblings keep the inherited values.
+Items take their size and color from the List. Set a size or color prop on one item to change only that row.
 
 ```tsx demo
 <List xl success>
@@ -273,9 +261,9 @@ Pass an `icon` node to a `ListItem` to replace the native marker on that item on
 </List>
 ```
 
-## Styling
+## Weight and italic on list items
 
-Combine font properties like `fontBold`, `italic`, `fontMono` with lists.
+`fontBold`, `fontSemibold` and `italic` on a List reach every item.
 
 ```tsx demo
 <Col>
@@ -283,14 +271,10 @@ Combine font properties like `fontBold`, `italic`, `fontMono` with lists.
     <ListItem>Bold list items</ListItem>
     <ListItem>Another bold item</ListItem>
   </List>
-  <List fontMono>
-    <ListItem>code --install extension</ListItem>
-    <ListItem>npm run build</ListItem>
-  </List>
 </Col>
 ```
 
-The same toggles apply per item, so one entry can stand out without affecting the rest of the list.
+The same props work on one item, so it can stand out. To use another font, such as `fontMono`, set it on each ListItem.
 
 ```tsx demo
 <List>
@@ -303,7 +287,7 @@ The same toggles apply per item, so one entry can stand out without affecting th
 
 ## Truncating long items
 
-Use `truncate` for a single clipped line, or `lineClamp2` through `lineClamp5` to cap an item at a fixed number of lines. The item keeps its bullet or number (and its `icon`): the text is cut in an inner `span.vane-list-item-text`. Before `@vaneui/ui` 1.13.0 `truncate` clipped the marker and `lineClamp2` to `lineClamp5` removed it.
+`truncate` cuts an item to one line with an ellipsis, and `lineClamp2` to `lineClamp5` cut it to that many lines. The item keeps its bullet, number or icon.
 
 ```tsx demo
 <List className="w-72 max-w-full">
@@ -351,14 +335,14 @@ Use `truncate` for a single clipped line, or `lineClamp2` through `lineClamp5` t
 
 List renders a `<ul>`, or an `<ol>` with `listDecimal`, `listLowerAlpha` or `listLowerRoman`, and each ListItem renders an `<li>`. Lists are not focusable and handle no keys. Screen readers announce the list and its number of items, and let the reader skip past it; a nested List is announced as a list of its own inside the item.
 
-VaneUI hides the `icon` of a ListItem from screen readers (its wrapper has `aria-hidden="true"`), and a `truncate` or `lineClamp2` item keeps its marker and its whole text for screen readers while it cuts the text on screen.
+VaneUI hides the `icon` of a ListItem from screen readers. A cut item keeps its whole text for screen readers.
 
 What you add:
 
 - ListItems as the direct children of a List. Put a Link or a Button inside a ListItem rather than in place of it.
 - The full text of a truncated item somewhere a sighted reader can reach it, such as the page it links to.
 
-The [Accessibility](/docs/foundations/accessibility) page lists the checks for every screen.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 
@@ -372,4 +356,4 @@ Pass an `icon` node to each ListItem that needs one. The icon takes the place of
 
 ### Can one item use a different size or color from the list?
 
-Yes. ListItem has no size or appearance default, so both come from the parent List. Set the prop on a single item to override it for that row only. Use this sparingly: a row in another color reads as a status, so give it words that say what the status is.
+Yes. Set the size or color prop on that ListItem, and the other rows keep the List's. Use this sparingly: a row in another color reads as a status, so give it words that say what the status is.

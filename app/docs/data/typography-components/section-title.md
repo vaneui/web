@@ -5,7 +5,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/typograp
 since: 1.0.0
 ---
 
-SectionTitle opens each major part of a page, such as features, pricing or FAQ. Like the other heading components, its font size steps down at tablet and mobile widths, and passing `href` renders an `<a>` in place of the `<h2>`. Keep [PageTitle](/docs/typography-components/page-title) for the `<h1>` that names the page, and use [Title](/docs/typography-components/title) for headings inside a section, such as card titles.
+SectionTitle opens each major part of a page, such as features, pricing or FAQ. Its text gets smaller on tablets and phones. To link a heading, put a Link inside it. `href` on the heading itself turns it into a plain link. Keep [PageTitle](/docs/typography-components/page-title) for the `<h1>` that names the page, and use [Title](/docs/typography-components/title) for headings inside a section, such as card titles.
 
 ## Basic usage
 
@@ -35,7 +35,15 @@ The three heading components map to three levels of the outline.
 
 ## Sizes
 
-Section titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On desktop they run 16, 18, 20, 30 and 36px, so `md` is 20px and `lg` and `xl` are hero sizes.
+Section titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. `lg` and `xl` are much larger, for marketing pages.
+
+| Size | Desktop |
+|------|---------|
+| `xs` | 16px |
+| `sm` | 18px |
+| `md` (default) | 20px |
+| `lg` | 30px |
+| `xl` | 36px |
 
 ```tsx demo
 <Col>
@@ -49,7 +57,7 @@ Section titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On de
 
 ## Appearances
 
-By default, SectionTitle uses the `inheritAppearance` appearance: it inherits color from its parent. Use explicit appearances like `primary`, `secondary`, `success`, `warning`, `danger`, `info` to override.
+A SectionTitle takes the color of the text around it. Add a color prop such as `<SectionTitle danger>` to change it.
 
 ```tsx demo
 <Col>
@@ -64,17 +72,13 @@ By default, SectionTitle uses the `inheritAppearance` appearance: it inherits co
 
 ## Variants
 
-`outline`, the default, paints no background and draws the heading in the appearance's own color. An explicit `filled` paints the appearance's fill behind the heading and draws it in the "on this fill" color. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline heading takes the fill's text color, so it reads there with no extra prop.
+`filled` paints a block of color behind the heading. On a filled Card, leave it off: the heading takes the right color by itself.
 
 ```tsx demo
 <Col>
-  <SectionTitle info>outline info, on the page surface</SectionTitle>
-  <SectionTitle danger>outline danger, on the page surface</SectionTitle>
+  <SectionTitle info filled>filled info, on the page</SectionTitle>
   <Card info filled>
-    <SectionTitle info filled>filled info, on a matching filled Card</SectionTitle>
-  </Card>
-  <Card danger filled>
-    <SectionTitle danger filled>filled danger, on a matching filled Card</SectionTitle>
+    <SectionTitle>no prop, in a filled info Card</SectionTitle>
   </Card>
 </Col>
 ```
@@ -112,14 +116,6 @@ Use the `italic` prop for italic emphasis.
 
 ```tsx demo
 <SectionTitle italic>Italic section title</SectionTitle>
-```
-
-## Uppercase
-
-Use the `uppercase` prop to render the title in all caps. Capitals are slower to read, so keep `uppercase` for a short eyebrow above a heading and type the text itself in sentence case, as [Writing UI text](/docs/foundations/writing-ui-text) describes.
-
-```tsx demo
-<SectionTitle uppercase>Uppercase section title</SectionTitle>
 ```
 
 ## Text alignment
@@ -163,7 +159,7 @@ Override the rendered tag with the `as` prop when the visual style of SectionTit
 </Col>
 ```
 
-## SectionTitle in context
+## SectionTitle at the top of a Card
 
 A SectionTitle can open a Card that stands for a whole part of the page. The headings inside it are Titles, one level below.
 
@@ -201,7 +197,7 @@ Combine SectionTitle with Divider and content for a structured section.
 
 **Do:** keep SectionTitle at `md` on app screens and use `lg` or `xl` on marketing pages, where a heading opens a band of content.
 
-**Don't:** give a dense app screen a 30px SectionTitle, because it pushes the controls down and competes with the PageTitle. See [Typography](/docs/foundations/typography#product-screens-and-marketing-pages).
+**Don't:** give a dense app screen an `lg` SectionTitle, because it pushes the controls down and competes with the PageTitle. See [Typography](/docs/foundations/typography#product-screens-and-marketing-pages).
 
 **Do:** use a Title for the headings inside a section, such as card titles.
 
@@ -216,7 +212,7 @@ What you add:
 - One PageTitle above the SectionTitles, and Titles below them, with no level skipped.
 - For an anchor link, nest a [Link](/docs/typography-components/link) in the heading, as the [FAQ](#how-do-i-add-an-anchor-link-to-a-sectiontitle) shows, so the heading stays in the outline.
 
-The [Accessibility](/docs/foundations/accessibility) page has the full heading rules.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 

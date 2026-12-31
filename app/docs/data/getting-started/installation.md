@@ -1,4 +1,8 @@
-Install VaneUI, a React component library built with TypeScript and Tailwind CSS, using your preferred package manager:
+Using Next.js or Vite? Follow the [Next.js](/docs/getting-started/nextjs) or [Vite](/docs/getting-started/vite) page instead: each has every step.
+
+VaneUI is a React component library. You need React 18 or 19. Tailwind CSS is optional: with it, use version 4.
+
+Install the package with your package manager:
 
 ```bash
 npm install @vaneui/ui
@@ -14,11 +18,11 @@ pnpm add @vaneui/ui
 
 ## CSS setup
 
-There are two CSS setups, depending on whether your project uses Tailwind CSS. Use one of them, not both: `@vaneui/ui/css` (Option 2) already contains everything in `@vaneui/ui/vars` (Option 1), so a project that imports both ships the variables and component rules twice.
+There are two CSS setups, depending on whether your project uses Tailwind CSS. Use one of them, never both.
 
 ### Option 1: with Tailwind CSS (recommended)
 
-If your project uses Tailwind CSS v4, VaneUI plugs in directly. Tailwind scans VaneUI components and generates only the CSS classes you use.
+If your project uses Tailwind CSS v4, VaneUI plugs in directly. Tailwind scans the library and generates the classes its components use, together with your own.
 
 Tailwind CSS v4 runs as a plugin of your build tool, so a project needs the `tailwindcss` package plus one of two plugins. Skip this step if Tailwind already builds your CSS.
 
@@ -67,37 +71,25 @@ With the plugin in place, add the following to your main CSS file:
 @source "../node_modules/@vaneui/ui";
 ```
 
-This setup:
-- Imports Tailwind CSS base styles
-- Imports VaneUI theme tokens (registers custom breakpoints and design tokens with Tailwind)
-- Imports VaneUI CSS variables and component rules
-- Tells Tailwind to scan VaneUI components for class generation
+The four lines load Tailwind, the VaneUI design tokens and component styles, and tell Tailwind to scan the library.
 
-The `@source` path is relative to the CSS file that contains it, not to the project root. `../node_modules/@vaneui/ui` fits a stylesheet one folder below the root, such as `app/globals.css` or `src/index.css`. From `src/app/globals.css`, write `../../node_modules/@vaneui/ui`. A wrong path does not fail the build: Tailwind finds no VaneUI files and does not generate the utility classes the components use, so they render without their layout, spacing and colors.
+The `@source` path is relative to the CSS file, not to the project root. `../node_modules/@vaneui/ui` fits a file one folder below the root, such as `app/globals.css` or `src/index.css`. From `src/app/globals.css`, write `../../node_modules/@vaneui/ui`. A wrong path does not fail the build, but components render without their layout, spacing and colors.
 
-> The `@vaneui/ui/tokens` import is required for responsive props like `mobileStack`, `tabletHide`, and responsive typography to work. It registers VaneUI's custom breakpoints (`mobile`, `tablet`, `desktop`) with your project's Tailwind CSS instance.
+> Keep the `@vaneui/ui/tokens` import. It registers the `mobile`, `tablet` and `desktop` breakpoints. Without it, responsive props such as `mobileStack` and `tabletHide` do nothing.
 
 ### Option 2: without Tailwind CSS
 
-If your project doesn't use Tailwind CSS, you can import VaneUI's pre-built CSS bundle which includes all component styles.
-
-Add the following to your main CSS file:
+Without Tailwind CSS, add the prebuilt stylesheet to your main CSS file. It needs no configuration:
 
 ```css
 @import "@vaneui/ui/css";
 ```
 
-This setup:
-- Imports the complete pre-built VaneUI stylesheet (component styles and CSS variables in one file)
-- Works without any Tailwind configuration
-
-Do not add `@import "@vaneui/ui/vars"` next to it. The pre-built file already contains the variables and component rules.
-
-The pre-built stylesheet is compiled for VaneUI's own components. It does not contain Tailwind's full utility set. A Tailwind class passed through `className` or `extraClasses` has no effect unless a component uses the same class, and most (`max-w-md`, `p-6`, `size-8`, `ms-auto`, `z-40`) are not. In this stylesheet, a bare `transition` class runs on the components' `--transition-duration` and `--transition-timing`. For arbitrary utilities, use Option 1 or the `style` prop.
+This prebuilt stylesheet holds only the classes VaneUI uses itself, so Tailwind classes in an example, such as `max-w-xs` or `h-40`, need your own Tailwind build (option 1). Without one, use a component prop or the `style` prop.
 
 ## ThemeProvider setup
 
-Wrap your application in `ThemeProvider`. Without it, each component falls back to its own built-in default theme, but `themeDefaults`, `extraClasses`, and `themeOverride` only apply inside a provider. Place it once at the root, above every VaneUI component.
+Wrap your application in `ThemeProvider` once, at the root. Components render without it, but your own theme settings only apply inside it.
 
 ```tsx
 import { ThemeProvider } from '@vaneui/ui';
@@ -111,13 +103,11 @@ function Root() {
 }
 ```
 
-`ThemeProvider` needs no props to apply the built-in defaults. To set application-wide defaults, extra classes, or theme overrides, see [Using ThemeProvider](/docs/customization/using-theme-provider).
-
-For a Next.js App Router project, see [Next.js](/docs/getting-started/nextjs), and for a Vite project, see [Vite](/docs/getting-started/vite). To render Markdown with VaneUI components, see [Markdown Rendering](/docs/getting-started/markdown). To connect an AI coding assistant through the MCP server, llms.txt or the Markdown copy of each page, see [AI Assistants](/docs/getting-started/ai-assistants). To design screens for VaneUI without code, see [For Designers](/docs/getting-started/for-designers).
+It needs no props for the built-in look. To set app-wide defaults, extra classes or theme overrides, see [Using ThemeProvider](/docs/customization/using-theme-provider).
 
 ## Usage
 
-Start using VaneUI components in your React application:
+Import components from `@vaneui/ui`:
 
 ```tsx
 import { Button, Stack } from '@vaneui/ui';
@@ -125,15 +115,17 @@ import { Button, Stack } from '@vaneui/ui';
 function App() {
   return (
     <Stack>
-      <Button primary>Get Started</Button>
+      <Button filled>Get started</Button>
     </Stack>
   );
 }
 ```
 
+For more, see [Markdown Rendering](/docs/getting-started/markdown), [AI Assistants](/docs/getting-started/ai-assistants) to connect a coding assistant, and [For Designers](/docs/getting-started/for-designers).
+
 ## Browser support
 
-The components work in every evergreen browser: current Chrome, Edge, Firefox and Safari. A few newer browser features, such as squircle corners and sliding highlights, refine the look, and a browser without them shows a plainer version. [Browser Support](/docs/reference/browser-support) lists each feature, the versions that have it and what the others get.
+The components work in current Chrome, Edge, Firefox and Safari. A few newer browser features, such as squircle corners and sliding highlights, refine the look. A browser without them shows a plainer version. [Browser Support](/docs/reference/browser-support) lists each feature.
 
 ## Per-component imports
 
@@ -145,8 +137,6 @@ import { Card } from '@vaneui/ui/card';
 import { useTheme } from '@vaneui/ui/theme';
 ```
 
-This is optional, and importing from `@vaneui/ui` works the same way. If your bundler does not remove all unused exports and you use only a few components, per-component imports can make the bundle smaller.
+This is optional. If your bundler does not remove all unused exports and you use only a few components, it can make the bundle smaller.
 
-Available subpath imports include: `@vaneui/ui/button`, `@vaneui/ui/iconButton`, `@vaneui/ui/icon`, `@vaneui/ui/badge`, `@vaneui/ui/card`, `@vaneui/ui/checkbox`, `@vaneui/ui/chip`, `@vaneui/ui/code`, `@vaneui/ui/divider`, `@vaneui/ui/img`, `@vaneui/ui/input`, `@vaneui/ui/kbd`, `@vaneui/ui/label`, `@vaneui/ui/mark`, `@vaneui/ui/menu`, `@vaneui/ui/modal`, `@vaneui/ui/navLink`, `@vaneui/ui/overlay`, `@vaneui/ui/popup`, `@vaneui/ui/section`, `@vaneui/ui/container`, `@vaneui/ui/row`, `@vaneui/ui/col`, `@vaneui/ui/stack`, `@vaneui/ui/grid`, `@vaneui/ui/typography`, `@vaneui/ui/layout`, `@vaneui/ui/theme`, `@vaneui/ui/props`.
-
-`@vaneui/ui` 1.6.0 adds `@vaneui/ui/alert`, `@vaneui/ui/field`, `@vaneui/ui/progress`, `@vaneui/ui/radio`, `@vaneui/ui/select`, `@vaneui/ui/spinner`, `@vaneui/ui/switch`, `@vaneui/ui/textarea` and `@vaneui/ui/tooltip`.
+The path is the component's name in camelCase, such as `@vaneui/ui/navLink` or `@vaneui/ui/segmentedControl`. Most parts share the path of their component: `CardHeader` is in `@vaneui/ui/card`. `Grid2` to `Grid6` are in `@vaneui/ui/grid`.

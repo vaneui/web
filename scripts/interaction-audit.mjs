@@ -692,13 +692,14 @@ export async function allTokensSearch(browser, base, path) {
   if (start.hidden.length) issues.push(`all-tokens: ${start.hidden.length} rows are hidden before the reader searches`);
   await page.evaluate(listenToLiveRegions);
 
-  // A word of a description that its own row's name does not hold, and that few rows hold
+  // A word of the text a row prints, which its name does not hold and few other rows do
   const rowsOf = allTokenRows(REFERENCE_TOKENS);
   const described = tokenLeaves(REFERENCE_TOKENS).find((leaf) => leaf.path === 'opacity.disabled');
   const describedName = described.css ?? described.path;
-  const words = described.description.toLowerCase().match(/[a-z]{5,}/g).filter((w) => !describedName.toLowerCase().includes(w));
-  const allText = tokenLeaves(REFERENCE_TOKENS).map((leaf) => `${leaf.css ?? leaf.path} ${leaf.description ?? ''}`.toLowerCase());
-  const word = words.sort((a, b) => allText.filter((t) => t.includes(a)).length - allText.filter((t) => t.includes(b)).length)[0];
+  const printed = (start.shownText[start.shown.indexOf(describedName)] ?? '').replace(describedName.toLowerCase(), ' ');
+  const words = (printed.match(/[a-z]{5,}/g) ?? []).filter((w) => !describedName.toLowerCase().includes(w));
+  const word = words.sort((a, b) => start.shownText.filter((t) => t.includes(a)).length - start.shownText.filter((t) => t.includes(b)).length)[0];
+  if (!word) issues.push(`all-tokens: ${describedName} has no text that says what it is for`);
   // A step of the neutral ramp is found by its custom property (a tuned one, --color-neutral-475, where it exists).
   const ramp = tokenLeaves(REFERENCE_TOKENS).filter((leaf) => leaf.path.startsWith('palette.'));
   const rampStep = ramp.find((leaf) => leaf.path === 'palette.neutral.475') ?? ramp[0];
@@ -706,7 +707,7 @@ export async function allTokensSearch(browser, base, path) {
     { by: 'name', q: 'duration-slow', rows: ['--transition-duration-slow'], groups: [] },
     { by: 'name', q: rampStep.css, rows: [rampStep.css], groups: [] },
     { by: 'value', q: tokenColor('light', '--color-chart-1', REFERENCE_TOKENS).hex, rows: ['--color-chart-1'], groups: [] },
-    { by: 'description', q: word, rows: [describedName], groups: [] },
+    ...(word ? [{ by: 'description', q: word, rows: [describedName], groups: [] }] : []),
     ...ALL_TOKENS_SYNONYMS.map((s) => ({ by: 'word for what it does', ...s })),
   ];
   for (const { by, q, rows: want, groups: near } of queries) {

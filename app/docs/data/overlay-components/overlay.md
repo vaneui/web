@@ -5,11 +5,11 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/overlay/
 since: 1.0.0
 ---
 
-Use Overlay for a dimmed or transparent backdrop that needs no dialog role. It renders a plain `<div>` with the layout defaults `fixed`, `flex`, `itemsCenter` and `justifyCenter`. For a dialog, use [Modal](/docs/overlay-components/modal), which provides its own backdrop with the same layout defaults; for a panel attached to a trigger, use a [Popup](/docs/overlay-components/popup).
+Use Overlay for a dimmed or clear layer over the page, such as behind an enlarged photo. It covers the window and centers its content. It is not a dialog. For a dialog, use [Modal](/docs/overlay-components/modal), which has its own backdrop; for a panel attached to a button, use a [Popup](/docs/overlay-components/popup).
 
 ## Basic usage
 
-A fullscreen semi-transparent backdrop. Click the background or press `Escape` to close it.
+Pass `open` and `onClose`. A click on the dimmed area or `Escape` closes the Overlay.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
@@ -26,27 +26,27 @@ return (
 
 ## Overlay, Modal or Popup: choosing the right one
 
-Overlay is the scrim under a layer you build yourself: a lightbox, the backdrop of a drawer, a shade over one card while it saves. It adds no role and does not move focus, so the content you put on it brings its own semantics. Use another component when:
+Overlay is the dimmed layer under something you build yourself: a full-size photo, the backdrop of a side drawer, a shade over one card while it saves. It adds no role and does not move focus. Use another component when:
 
 - The layer asks the user to read, answer or fill something in: a [Modal](/docs/overlay-components/modal), which is a named dialog that holds focus and makes the page behind it inert.
-- The content belongs to a trigger and the page stays usable: a [Popup](/docs/overlay-components/popup), which closes on an outside click without a scrim.
-- One area is loading: the `skeleton` prop or a [Spinner](/docs/basic-components/spinner) in place, which leaves the rest of the page usable instead of covering it.
+- The content belongs to a button and the page stays usable: a [Popup](/docs/overlay-components/popup), which closes on an outside click without dimming the page.
+- One area is loading: the `skeleton` prop or a [Spinner](/docs/basic-components/spinner) in place, which leaves the rest of the page usable.
 
 ## Overlay with content
 
-Place content inside the overlay. Click handlers on the overlay only fire when the event target is the overlay itself, so children receive their own clicks without dismissing the overlay.
+A click on the content does not close the Overlay; only a click on the dimmed area around it does. Give a close button `autoFocus`, so a keyboard user lands on it.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Show overlay</Button>
+    <Button onClick={() => setOpen(true)}>Enlarge photo</Button>
     <Overlay open={open} onClose={() => setOpen(false)}>
-      <Card>
-        <Text>Overlay content here</Text>
-        <Button onClick={() => setOpen(false)}>Close</Button>
-      </Card>
+      <Col itemsCenter>
+        <Img src="/puppy.webp" alt="A puppy on the grass" />
+        <Button autoFocus onClick={() => setOpen(false)}>Close photo</Button>
+      </Col>
     </Overlay>
   </>
 );
@@ -54,18 +54,16 @@ return (
 
 ## Blur effect
 
-Add `backdropBlur` for a backdrop-filter blur behind the overlay. Blur intensity follows the `--overlay-blur` CSS variable.
+`backdropBlur` blurs the page behind the Overlay. The `--overlay-blur` CSS variable sets how strong the blur is.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Show blurred overlay</Button>
+    <Button onClick={() => setOpen(true)}>View photo over a blur</Button>
     <Overlay open={open} onClose={() => setOpen(false)} backdropBlur>
-      <Card>
-        <Text>Blurred background</Text>
-      </Card>
+      <Img src="/puppy.webp" alt="A puppy on the grass" />
     </Overlay>
   </>
 );
@@ -73,7 +71,7 @@ return (
 
 ## Custom backdrop color
 
-The backdrop paints the `--overlay-bg` scrim by default. Pass a `className` with a background utility to override it, or `transparent` to drop the scrim entirely.
+Set the `--overlay-bg` variable for another color. In your own Tailwind build a class such as `bg-red-500/40` works too. `transparent` removes the color altogether.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
@@ -81,16 +79,18 @@ const [open, setOpen] = useState(false);
 return (
   <>
     <Button onClick={() => setOpen(true)}>Show tinted overlay</Button>
-    <Overlay open={open} onClose={() => setOpen(false)} className="bg-red-500/40">
-      <Card>
-        <Text>Tinted overlay</Text>
-      </Card>
+    <Overlay
+      open={open}
+      onClose={() => setOpen(false)}
+      style={{ '--overlay-bg': 'rgb(220 38 38 / 40%)' } as React.CSSProperties}
+    >
+      <Img src="/puppy.webp" alt="A puppy on the grass" />
     </Overlay>
   </>
 );
 ```
 
-Use `className` for gradients or backgrounds the appearance system doesn't cover:
+A gradient goes in `background`:
 
 ```tsx demo
 const [open, setOpen] = useState(false);
@@ -101,117 +101,94 @@ return (
     <Overlay
       open={open}
       onClose={() => setOpen(false)}
-      className="bg-gradient-to-br from-black/80 to-transparent"
+      style={{ background: 'linear-gradient(to bottom right, rgb(0 0 0 / 80%), transparent)' }}
     >
+      <Img src="/puppy.webp" alt="A puppy on the grass" />
+    </Overlay>
+  </>
+);
+```
+
+## Loading shade that cannot be closed
+
+Leave out `onClose`: the Overlay then ignores clicks and `Escape` and still covers the page. That stops a second click on Save while the first one runs. Name the wait with a `Spinner` that has an `aria-label`.
+
+```tsx demo
+const [saving, setSaving] = useState(false);
+
+useEffect(() => {
+  if (!saving) return;
+  const timer = setTimeout(() => setSaving(false), 2000);
+  return () => clearTimeout(timer);
+}, [saving]);
+
+return (
+  <>
+    <Button onClick={() => setSaving(true)}>Save report</Button>
+    <Overlay open={saving}>
       <Card>
-        <Text>Custom gradient backdrop</Text>
+        <Spinner aria-label="Saving report" />
       </Card>
     </Overlay>
   </>
 );
 ```
 
-## Non-dismissible Overlay
-
-Use `pointerEventsNone` for loading states where the overlay should pass clicks through and never close on its own. Useful for full-screen spinners that sit above the page.
-
-```tsx demo
-const [loading, setLoading] = useState(false);
-
-return (
-  <>
-    <Button onClick={() => setLoading(!loading)}>Toggle loading</Button>
-    <Overlay open={loading} pointerEventsNone>
-      <Text>Loading...</Text>
-    </Overlay>
-  </>
-);
-```
+`pointerEventsNone` does the opposite: clicks reach the page behind.
 
 ## Transparent Overlay
 
-Use `transparent` to create an invisible backdrop that still captures clicks. Useful for click-away dismissal without visually dimming the page.
+`transparent` removes the dimming. The Overlay still covers the page, and a click beside the content still closes it.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Show transparent overlay</Button>
+    <Button onClick={() => setOpen(true)}>View photo without dimming</Button>
     <Overlay open={open} onClose={() => setOpen(false)} transparent>
-      <Card>
-        <Text>Content on a transparent overlay</Text>
-        <Button onClick={() => setOpen(false)}>Close</Button>
-      </Card>
+      <Img src="/puppy.webp" alt="A puppy on the grass" />
     </Overlay>
   </>
 );
 ```
 
-## Foundation for Modal
+## Covering one card instead of the window
 
-`Modal` layers a dialog surface over its own portal-rendered backdrop, which handles portaling, backdrop click, and stacking (the same mechanics as `Overlay`). For accessible dialogs with focus trap, scroll lock, and ARIA wiring, prefer `Modal`. Reach for `Overlay` directly when you need a custom backdrop layer (lightbox, loading shade, drawer scrim) without dialog semantics.
-
-```tsx
-{/* High-level: use Modal for dialogs */}
-<Modal open={open} onClose={() => setOpen(false)} aria-label="Details">
-  <Text>Accessible dialog with focus trap</Text>
-</Modal>
-
-{/* Low-level: use Overlay for custom backdrops */}
-<Overlay open={open} onClose={() => setOpen(false)} backdropBlur>
-  <Img src="/photo.jpg" className="max-h-[90vh]" />
-</Overlay>
-```
-
-## Portal target
-
-Overlay renders into `document.body` by default via React portal. Set `portal={false}` to render in-place, useful when the overlay must be scoped to a positioned ancestor (e.g., scrim over a single card instead of the whole viewport).
+Overlay renders at the end of `<body>`. To cover one card instead, set `portal={false}` and `absolute`, and put `relative` on the card.
 
 ```tsx demo
-const [open, setOpen] = useState(false);
+const [saving, setSaving] = useState(false);
+
+useEffect(() => {
+  if (!saving) return;
+  const timer = setTimeout(() => setSaving(false), 2000);
+  return () => clearTimeout(timer);
+}, [saving]);
 
 return (
-  <Card relative overflowHidden className="h-64">
-    <Text>Parent card</Text>
-    <Button onClick={() => setOpen(true)}>Show scoped overlay</Button>
-    <Overlay open={open} onClose={() => setOpen(false)} portal={false} absolute>
-      <Text>Scoped to this card</Text>
+  <Card relative overflowHidden>
+    <Title>Monthly report</Title>
+    <Text>Revenue, costs and open invoices.</Text>
+    <Button onClick={() => setSaving(true)}>Save changes</Button>
+    <Overlay open={saving} portal={false} absolute>
+      <Card>
+        <Spinner aria-label="Saving changes" />
+      </Card>
     </Overlay>
   </Card>
 );
 ```
 
-When `portal={false}` and `absolute` are set, the overlay covers its nearest positioned ancestor (`relative` or `absolute`) instead of the screen. It stays in the page rather than the top layer, keeps its `z-index`, and still closes on `Escape` and on a click on the scrim. `overflowHidden` on the Card keeps the square scrim inside the Card's rounded corners. This needs `@vaneui/ui` 1.13.0 or later: from 1.8.6 to 1.12.1 such an overlay went into the top layer and covered the top of the page instead.
+`overflowHidden` on the Card keeps the square shade inside its rounded corners. With `onClose`, such an Overlay also closes on `Escape` and on a click on the shade.
 
 ## Top layer and z-index
 
-From `@vaneui/ui` 1.8.6, an open Overlay sits in the browser's top layer, as a manual popover, so no `z-index` on the page covers it, and an ancestor with `overflow: hidden` or a `transform` does not clip a fixed one rendered in place (`portal={false}`). An overlay rendered in place that is `absolute` stays in the page (see [Portal target](#portal-target)). The latest overlay opened is on top. An element of your own that must show above an Overlay takes `data-vane-overlay` or `useOverlayRegistration()`, as described under [Top layer and stacking](/docs/overlay-components/modal#top-layer-and-stacking) on the Modal page.
-
-In browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17), Overlay reads its `z-index` from a managed stacking context (`--z-index`), so multiple overlays stack in mount order. There, override per instance with an inline `style={{ zIndex: 9999 }}` to layer above a specific element (toasts, page chrome). A class that sets `--z-index` loses to the managed inline value. The demo below sets that style, which has no effect on stacking where the top layer is available.
-
-```tsx demo
-const [open, setOpen] = useState(false);
-
-return (
-  <>
-    <Button onClick={() => setOpen(true)}>Show overlay</Button>
-    <Overlay
-      open={open}
-      onClose={() => setOpen(false)}
-      style={{ zIndex: 9999 }}
-    >
-      <Card>
-        <Text>Above everything</Text>
-      </Card>
-    </Overlay>
-  </>
-);
-```
+You need no `z-index`: an open Overlay is above the whole page, and the last overlay opened is on top. The exception is the `absolute` one rendered in place, which stays in its card (see [Covering one card](#covering-one-card-instead-of-the-window)). An element of your own that must show above an Overlay takes `data-vane-overlay` or `useOverlayRegistration()`, as described under [Top layer and stacking](/docs/overlay-components/modal#top-layer-and-stacking). Some older browsers stack by `z-index` instead: see [Browser support](/docs/reference/browser-support).
 
 ## Custom animation duration
 
-Control how the overlay transitions in and out. Use `transitionDuration` to set a custom duration in milliseconds (default `200`), or `noAnimation` to disable transitions entirely for an instant open/close.
+`transitionDuration` sets how long the fade takes, in milliseconds (`200` by default). `noAnimation` opens and closes at once.
 
 ```tsx demo
 const [openSlow, setOpenSlow] = useState(false);
@@ -219,43 +196,43 @@ const [openInstant, setOpenInstant] = useState(false);
 
 return (
   <>
-    <Row>
+    <Row flexWrap>
       <Button onClick={() => setOpenSlow(true)}>Slow fade (500ms)</Button>
       <Button onClick={() => setOpenInstant(true)}>Instant</Button>
     </Row>
 
     {/* Slow fade - 500ms */}
     <Overlay open={openSlow} onClose={() => setOpenSlow(false)} transitionDuration={500}>
-      <Card>Slow transition content</Card>
+      <Img src="/puppy.webp" alt="A puppy on the grass" />
     </Overlay>
 
     {/* Instant - no animation */}
     <Overlay open={openInstant} onClose={() => setOpenInstant(false)} noAnimation>
-      <Card>Instant content</Card>
+      <Img src="/puppy.webp" alt="A puppy on the grass" />
     </Overlay>
   </>
 );
 ```
 
-## Lifecycle and mounting
+## Other props
 
 | Prop | Default | Description |
 |------|---------|-------------|
 | `open` | `true` | Whether the overlay is visible |
-| `onClose` | - | Called when the overlay is dismissed (backdrop click or `Escape`) |
-| `portal` | `true` | Render into `document.body` via React portal |
-| `keepMounted` | `false` | Keep DOM mounted when closed (useful for transition state preservation) |
-| `noAnimation` | `false` | Disable enter/exit transitions |
-| `transitionDuration` | `200` | Animation duration in ms |
-| `onEnterComplete` | - | Called when enter transition completes |
-| `onExitComplete` | - | Called when exit transition completes |
+| `onClose` |   | Called on a click on the dimmed area or `Escape` |
+| `portal` | `true` | Render at the end of `<body>` |
+| `keepMounted` | `false` | Keep the content in the page while closed, so it keeps its state |
+| `noAnimation` | `false` | Turn off the open and close animation |
+| `transitionDuration` | `200` | Animation length in ms |
+| `onEnterComplete` |   | Called when the open animation ends |
+| `onExitComplete` |   | Called when the close animation ends |
 
 ```tsx demo
 const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Show overlay</Button>
+    <Button onClick={() => setOpen(true)}>View kept photo</Button>
     <Overlay
       open={open}
       onClose={() => setOpen(false)}
@@ -263,7 +240,7 @@ return (
       transitionDuration={300}
       onExitComplete={() => console.log('overlay closed')}
     >
-      <Card>Persistent DOM, custom timing</Card>
+      <Img src="/puppy.webp" alt="A puppy on the grass" />
     </Overlay>
   </>
 );
@@ -277,41 +254,41 @@ return (
 
 **Do:** name the wait on a loading shade with a [Spinner](/docs/basic-components/spinner) and an `aria-label` such as "Saving report", which has `role="status"`.
 
-**Don't:** cover the page with a scrim and an animation alone, because a screen reader user is not told that anything is happening.
+**Don't:** cover the page with a shade and an animation alone, because a screen reader user is not told that anything is happening.
 
-**Do:** use a [Popup](/docs/overlay-components/popup) for a dropdown or a panel tied to a trigger: it closes on an outside click and on Escape without a backdrop.
+**Do:** use a [Popup](/docs/overlay-components/popup) for a dropdown or a panel tied to a button: it closes on an outside click and on `Escape` without a backdrop.
 
 **Don't:** put a `transparent` Overlay under your own dropdown to catch outside clicks, because the first click outside then closes it and never reaches what the user clicked.
 
 ## Overlay keyboard and screen reader support
 
-Overlay renders a `<div>` with no role, portaled to the end of `<body>` and shown in the top layer. Its only key:
+Overlay is a `<div>` with no role, placed at the end of `<body>`. Its only key:
 
 | Key | Action |
 |-----|--------|
-| `Escape` | Calls `onClose` when it is set, on the topmost layer only. A portaled Overlay without `onClose` takes the key and stays open, so a dialog beneath it does not close instead |
+| `Escape` | Calls `onClose` when it is set, on the topmost layer only. An Overlay at the end of `<body>` without `onClose` stays open, and a dialog beneath it does not close instead |
 
-It does not move or trap focus, make the page inert or lock scrolling. VaneUI keeps a portaled Overlay usable while a Modal is open, and hides a closed one that stays mounted (`keepMounted`) with `aria-hidden`.
+It does not move or trap focus, make the page inert or lock scrolling. It stays usable while a Modal is open. A closed one that stays mounted (`keepMounted`) is hidden from screen readers.
 
 What you add:
 
-- Semantics for the content: an `alt` on the image of a lightbox, a heading or a label on a panel.
-- A way to reach and close it from the keyboard. The content sits at the end of `<body>`, so Tab from the trigger reaches it last: give its close Button `autoFocus`, or use a Modal, which moves focus for you.
+- Semantics for the content: an `alt` on an enlarged photo, a heading or a label on a panel.
+- A way to reach and close it from the keyboard. The content sits at the end of `<body>`, so `Tab` from the button reaches it last: give its close Button `autoFocus`, or use a Modal, which moves focus for you.
 
-The [Accessibility](/docs/foundations/accessibility) page lists the checks for every screen.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
-Set app-wide Overlay defaults with `ThemeProvider`'s `themeDefaults`. Overlay has one flat `overlay` node. The backdrop of a Modal is themed through `modal.overlay` instead.
+Set app-wide Overlay defaults with `ThemeProvider`'s `themeDefaults`, under `overlay`. The backdrop of a Modal is themed through `modal.overlay` instead.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
 
 return (
   <ThemeProvider themeDefaults={{ overlay: { backdropBlur: true } }}>
-    <Button onClick={() => setOpen(true)}>Show overlay</Button>
+    <Button onClick={() => setOpen(true)}>View photo</Button>
     <Overlay open={open} onClose={() => setOpen(false)}>
-      <Card>Every Overlay in this provider blurs the page</Card>
+      <Img src="/puppy.webp" alt="A puppy on the grass" />
     </Overlay>
   </ThemeProvider>
 );
@@ -325,8 +302,8 @@ No. Overlay closes on `Escape` and on a backdrop click when it has an `onClose`,
 
 ### How do I show a backdrop that blocks clicks but never closes?
 
-Leave out `onClose`. Without it the Overlay ignores backdrop clicks and `Escape`, while still covering the page, so a click cannot reach the content behind it. `pointerEventsNone`, used under [Non-dismissible Overlay](#non-dismissible-overlay), does the opposite: clicks pass through to the page. Keyboard focus can still reach the page in both cases, since Overlay makes nothing inert.
+Leave out `onClose`, as in the [loading shade](#loading-shade-that-cannot-be-closed). The Overlay then ignores clicks and `Escape` and still covers the page, so a click cannot reach the content behind it. Keyboard focus can still reach the page, since Overlay makes nothing inert.
 
 ### Why is my Overlay missing from the server-rendered HTML?
 
-A portaled Overlay renders nothing on the server and while the page hydrates, because `document.body` does not exist on the server, and it appears right after hydration. This keeps the server and client markup the same, so React reports no hydration mismatch. An Overlay with `portal={false}` renders in place, so it is part of the server HTML.
+An Overlay at the end of `<body>` renders nothing on the server, because there is no `document.body` there. It appears right after the page loads, and React reports no hydration mismatch. An Overlay with `portal={false}` renders in place, so it is part of the server HTML.

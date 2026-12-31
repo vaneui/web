@@ -32,7 +32,9 @@ Pick an appearance to see its tokens with hex values, what paints them and their
 color-appearances
 ```
 
-Most pressable parts step from their own resting color and take only the hue from the hover and pressed tokens ([where those tokens are painted](/docs/customization/css-variables#where-the-hover-and-pressed-tokens-are-painted)). The outline `primary` fields, `Checkbox`, `Radio` and `Switch` paint `--color-bg-form`, so set it along with `--color-bg-primary` to recolor them.
+The hover and pressed tokens give only the hue: most components work out their own hover shade ([where the tokens are painted](/docs/customization/css-variables#where-the-hover-and-pressed-tokens-are-painted)).
+
+To recolor the page and the default fields, set both `--color-bg-primary` and `--color-bg-form`. The outline `primary` fields and the box of a `Checkbox` or `Radio` paint `--color-bg-form`. The off track of a `Switch` paints `--color-bg-toggle`.
 
 ### Link, field and toggle tokens
 
@@ -74,18 +76,18 @@ Each scheme token is a `light-dark()` pair on every `data-theme` element. Set `"
 <html data-theme="system">
 ```
 
-See [Dark mode](/docs/customization/dark-mode) for server rendering, a theme switch and subtrees.
+See [Dark mode](/docs/customization/dark-mode) for server rendering and subtrees.
 
 ### Seed colors in CSS
 
-One seed derives the whole palette of an appearance in both schemes.
+A seed is one color you set. VaneUI works out every color of that appearance from it, for light and dark.
 
 ```css
 :root { --seed-accent: #7c3aed; }
 .billing { --seed-success: teal; }
 ```
 
-The seeds are `--seed-accent`, `--seed-success`, `--seed-danger`, `--seed-warning` and `--seed-info`. Text keeps 4.5:1 whatever the seed. Check that a filled button still stands out from the page. The [full seed rules](/docs/customization/css-variables#seed-colors) are on CSS variables.
+The seeds are `--seed-accent`, `--seed-success`, `--seed-danger`, `--seed-warning` and `--seed-info`. Text stays readable whatever the seed. Check that a filled button still stands out from the page. The [full seed rules](/docs/customization/css-variables#seed-colors) are on CSS variables.
 
 The neutral focus ring and the link color do not follow a seed. Set them to your hue as well, after the VaneUI stylesheet:
 
@@ -103,16 +105,16 @@ A page without `data-theme` needs the same four on `:root`, with one value each.
 
 ### Color on a filled surface
 
-On a filled `Card`, `Section` or `Alert`, whatever paints no surface of its own, such as `Text`, `Link` and `ghost` buttons, takes colors that read on the fill. Outline and filled components keep their own. See [the rules for filled surfaces](/docs/customization/css-variables#colors-on-a-filled-surface).
+On a filled `Card`, `Section` or `Alert`, whatever has no background of its own, such as `Text`, `Link` and `ghost` buttons, takes colors that read on the fill. Outline and filled components keep their own. See [the rules for filled surfaces](/docs/customization/css-variables#colors-on-a-filled-surface).
 
 ### What the default colors guarantee for contrast
 
-The ratios are WCAG 2 ratios.
+The default colors meet the WCAG AA contrast minimums.
 
-- **Value text** (field values, labels, body text) reaches 4.5:1 in every appearance and variant, at rest, hovered and pressed, in light and dark, and with any seed.
-- **Placeholders** are lighter on purpose, and some fall under 4.5:1 ([details](/docs/form-components/input#variants)). Give every field a visible label.
-- **Edges and focus** reach 3:1: toggle edges, the line of an outline field, the focus ring against the page and the halo of a focused field. A `ghost` field paints no edge, so use it for inline editing only.
-- **`prefers-contrast: more`** strengthens secondary and tertiary text, borders and the track of a `Switch` that is off. A `Progress` track also turns gray with a 1px edge, so its value stands out.
+- **Value text** (field values, labels, body text) is readable in every appearance and variant, at rest, hovered and pressed, in light and dark, and with any seed.
+- **Placeholders** are lighter on purpose, and some are below the minimum for text ([details](/docs/form-components/input#variants)). Give every field a visible label.
+- **Edges and focus** are clear against the page: toggle edges, the line of an outline field, the focus ring and the halo of a focused field. A `ghost` field paints no edge, so use it for inline editing only.
+- **`prefers-contrast: more`** strengthens secondary and tertiary text, borders and the track of a `Switch` that is off. A `Progress` track also turns gray with a thin edge, so its value stands out.
 
 Check your own pairs with the [contrast checker](/tools/contrast-checker).
 
@@ -164,7 +166,8 @@ In a `Card`, `Modal`, `Popup` (not a `Tooltip`) or `Accordion` content, text is 
 ### Long text and numbers
 
 - `truncate` ends a line in an ellipsis. In a flex row, the parent also needs `minW0`.
-- `breakAll` breaks a long token anywhere, and `tabularNums` is inherited.
+- `breakAll` breaks a long word, such as a URL or a key, anywhere.
+- `tabularNums` gives every digit the same width, and the elements inside inherit it.
 - Reading width has no prop: give the prose a `maxWidth` of about `34rem`.
 - [Text roles](/docs/typography-components/text#text-roles) (`lead`, `label`, `caption`, `metric`) stand for common prop sets.
 
@@ -192,7 +195,7 @@ To change the default size of a component across the app, use `themeDefaults`:
 
 ### The base unit
 
-`--spacing` is 0.25rem (4px). A size prop picks a factor of it for gap, padding, margin and radius. Side padding of a control follows its height, so a `md` `Button` pads 14px.
+`--spacing` is 0.25rem (4px). A size prop picks a factor of it for gap, padding, margin and radius. The side padding of a control follows its height.
 
 ### Steps by size
 
@@ -202,7 +205,9 @@ Padded surfaces step down on tablets and phones without a prop.
 spacing-scale
 ```
 
-`gapXs` to `gapXl` fix a gap step whatever the size: 8, 12, 16, 24 and 32px on layout components. In a panel, a `Row` at `md` has an 8px gap and a `Col` 12px. A class such as `p-4` sets one number and, on a `Card`, `Stack` or `Section`, replaces the tablet and mobile steps too.
+`gapXs` to `gapXl` pick one of these steps for the gap, whatever the size of the component.
+
+Inside a card or dialog, the default gaps are smaller than on the page. A class such as `p-4` sets one number and, on a `Card`, `Stack` or `Section`, replaces the tablet and mobile steps too.
 
 ### Control heights
 
@@ -294,18 +299,24 @@ A layout component that paints a surface, such as `<Section primary filled>`, st
 radius-scale
 ```
 
-An `Alert` has tighter corners, 6, 7, 8, 10 and 12px from `xs` to `xl`, and a `Tooltip` 5, 6, 8, 9 and 11px. A control's radius is a quarter of its height. Nested parts that VaneUI builds, such as a menu item or a segment, get a concentric radius.
+An `Alert` and a `Tooltip` have tighter corners than a `Card`. The corners of a control grow with its height. Parts that sit inside another, such as a menu item or a segment, get a smaller radius that follows the outer corner.
 
 ### Corner scale and squircle scale
 
-A corner scale multiplies every radius, and a squircle scale sets how soft a squircle corner is. [CSS variables](/docs/customization/css-variables#corner-radius-for-the-whole-library) documents both. `pill` and `sharp` ignore the scale, and browsers without `corner-shape` (Firefox, and Safari before 27.3) draw a squircle like `rounded`.
+A corner scale multiplies every radius, and a squircle scale sets how soft a squircle corner is. [CSS variables](/docs/customization/css-variables#corner-radius-for-the-whole-library) documents both. Above 1 only surfaces get rounder, such as cards and dialogs; buttons and fields stay the same. `pill` and `sharp` ignore the corner scale. Some browsers draw a squircle like `rounded` ([Browser support](/docs/reference/browser-support)).
 
 ### Change the shape
 
 For one instance, use a shape prop such as `<Button pill>`. For one component everywhere, set its default:
 
 ```tsx
-<ThemeProvider themeDefaults={{ button: { main: { pill: true } }, chip: { pill: true } }}>
+<ThemeProvider themeDefaults={{
+  button: { main: { pill: true } },
+  iconButton: { pill: true },
+  input: { pill: true },
+  select: { pill: true },
+  chip: { pill: true },
+}}>
   <App />
 </ThemeProvider>
 ```
@@ -326,6 +337,8 @@ The code behind [Elevation](/docs/foundations/elevation).
 A sticky header stays in the page layer. A `Tooltip` is filled with ink instead of a raised surface.
 
 ### Surface and scrim tokens
+
+The scrim is the dimmed layer behind a dialog.
 
 | Token | Light | Dark | Used by |
 |-------|-------|------|---------|
@@ -360,7 +373,7 @@ In a Tailwind v4 build the `raised`, `overlay` and `dialog` tokens are utilities
 </Row>
 ```
 
-`--sticky-top` clears a fixed bar above the header, and `--scroll-shadow` sets the shadow that fades in over the first 32px of page scroll. It needs CSS scroll timelines (Chrome 115, Safari 26, Firefox 159). Keep the header from covering a focused control:
+`--sticky-top` clears a fixed bar above the header, and `--scroll-shadow` sets the shadow that fades in as the page starts to scroll. Some older browsers show no shadow. Keep the header from covering a focused control:
 
 ```css
 html { scroll-padding-top: 4rem; } /* the sticky header's height */
@@ -368,7 +381,7 @@ html { scroll-padding-top: 4rem; } /* the sticky header's height */
 
 ### Top layer and z-index
 
-An open `Modal`, `Overlay` or `Popup` sits in the browser's top layer, and the one opened last is on top. Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack by `z-index`:
+An open `Modal`, `Overlay` or `Popup` sits in the browser's top layer, and the one opened last is on top. Older browsers without a top layer stack them by `z-index`:
 
 ```reference
 z-layers
@@ -432,22 +445,22 @@ The components read `--transition-duration` and `--transition-timing` for transi
 
 ### What moves by default
 
-The `transition` prop eases colors, borders, shadows and transforms, and `noTransition` turns it off. The focus color shows at once. Controls, fields, `NavLink`, `MenuItem`, `Chip`, `Badge` and `Progress` have it on. `Card`, `Row`, `Col` and `Icon` do not.
+The `transition` prop eases colors, borders, shadows and transforms, and `noTransition` turns it off. The focus color shows at once. Buttons, fields, `Switch`, `NavLink`, `MenuItem`, `Chip`, `Badge` and `Progress` have it on. `Checkbox`, `Radio`, `Card`, `Row`, `Col` and `Icon` do not.
 
 | Effect | Motion | Under reduced motion |
 |--------|--------|----------------------|
 | `transition` | Eases colors | At once |
-| Pressed `Button` or `IconButton` | Moves 1px down | No motion |
-| `Modal`, `Popup`, `Overlay` | Fade, and a scale from 95% for the first two | Appear at once |
+| Pressed `Button` or `IconButton` | Moves down slightly | No motion |
+| `Modal`, `Popup`, `Overlay` | Fade, and the first two also grow slightly | Appear at once |
 | `glide` and `SegmentedControl` | The selected surface slides | Moves at once |
 | Accordion | The height animates | Opens at once |
 | `Spinner`, `skeleton`, `Progress indeterminate` | A loop | Holds still |
 
-`glide` and the `SegmentedControl` slide need CSS anchor positioning, and the accordion height needs Chrome 131. Elsewhere the change happens at once.
+Some browsers do not slide `glide` or the `SegmentedControl`, and do not animate the accordion height. There the change happens at once.
 
 ### Scroll effects
 
-These are CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159): `scrollHighlight` on `Mark`, `scrollProgress` on `Progress`, and `scrollShadow` and `scrollFade` on layout boxes. Without support the highlight shows in full, the progress bar is hidden and the others do nothing.
+These effects follow the scroll position: `scrollHighlight` on `Mark`, `scrollProgress` on `Progress`, and `scrollShadow` and `scrollFade` on layout boxes. Where the browser cannot do this, the highlight shows in full, the progress bar is hidden and the others do nothing.
 
 ### Timing and code for your own animation
 
@@ -484,7 +497,7 @@ Ease out on enter and ease in on exit, and make the exit 50 to 100ms shorter. Pu
 
 ### Changing the motion tokens
 
-Set `--transition-duration` and `--transition-timing` on `:root`, outside any cascade layer and after the VaneUI stylesheet. [CSS variables](/docs/customization/css-variables#role-elevation-and-motion-tokens-for-your-own-elements) covers layers and subtrees.
+Set `--transition-duration` and `--transition-timing` on `:root`, outside any cascade layer (`@layer`) and after the VaneUI stylesheet. [CSS variables](/docs/customization/css-variables#role-elevation-and-motion-tokens-for-your-own-elements) covers layers and subtrees.
 
 ```css
 :root {

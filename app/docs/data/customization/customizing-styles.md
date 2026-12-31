@@ -1,21 +1,23 @@
-VaneUI components are styled through boolean props and [CSS variables](/docs/customization/css-variables), but you can override any visual property using standard Tailwind CSS classes via the `className` prop. This page explains how overrides work, when to use each approach, and common pitfalls.
+VaneUI components take their style from boolean props and [CSS variables](/docs/customization/css-variables). To change something a prop does not cover, add Tailwind CSS classes with `className`. This page shows how your classes win, which method to pick and what to avoid.
 
 ## How className overrides work
 
-VaneUI uses [`tailwind-merge`](https://github.com/dcastil/tailwind-merge) to combine theme-generated classes with your `className`. When a conflict exists, **your class always wins** because `className` is passed last:
+VaneUI uses [`tailwind-merge`](https://github.com/dcastil/tailwind-merge) to combine its classes with your `className`. Your classes come last, so **your class always wins** a conflict:
 
 ```tsx
 // Internally, VaneUI does:
 const finalClasses = twMerge(...themeGeneratedClasses, className);
 ```
 
-This means the conflict is resolved at the **JavaScript level**: the losing class is removed from the string entirely before the DOM renders. There are no CSS specificity wars or `!important` hacks.
+The losing class is removed from the list before the page renders. You need no `!important` or specificity tricks.
 
-An override holds at every width. A responsive component (`Section`, `Card`, `Stack`, `Container`, `Alert`, `Modal`, `Popup` and the titles) repeats its padding, gap and font size for tablet and mobile, and a class that overrides one of those values replaces all three, so `<Section className="py-8">` keeps `py-8` on a phone. This covers `py-*`, `px-*`, `p-*`, `gap-*` and font-size classes. A one-sided class such as `pt-*` or `gap-x-*` still gives way to the component's own value below 1024px. Before `@vaneui/ui` 1.6.0, a class replaced the desktop value only.
+Classes such as `max-w-md` need your own Tailwind build: see [Installation](/docs/getting-started/installation).
+
+A class you add wins at every screen width, so `<Section className="py-8">` keeps `py-8` on a phone. Use classes for all sides at once, such as `py-*`, `px-*`, `p-*`, `gap-*` or a font size. A one-sided class such as `pt-*` or `gap-x-*` applies only from 1024px up. Below that, the component's own value wins.
 
 ## Properties className can override
 
-VaneUI components use CSS variable consumer classes like `border-(--border-color)`, `text-(--text-color)`, and `bg-(--bg-color)`. These compile to standard CSS (`border-color: var(--border-color)`). Any Tailwind utility that targets the same CSS property will override them.
+VaneUI's classes read CSS variables, such as `border-(--border-color)`, `text-(--text-color)` and `bg-(--bg-color)`. Any Tailwind utility for the same CSS property replaces them.
 
 ### Border color
 
@@ -48,13 +50,13 @@ VaneUI components use CSS variable consumer classes like `border-(--border-color
 
 ### Hover, active, and focus states
 
-State-specific overrides work too. Each state variant is resolved independently:
+You can override each state on its own:
 
 ```tsx
 // Override hover background
 <Button className="hover:bg-blue-700">Custom hover</Button>
 
-// Override the focus color (a field draws its border in it, with a 3px halo)
+// Override the focus color (a field draws its focus line and halo in it)
 <Input className="[--focus-color:purple]" placeholder="Custom focus" />
 
 // Override active state
@@ -65,12 +67,11 @@ State-specific overrides work too. Each state variant is resolved independently:
 
 ```tsx
 <Card className="shadow-2xl">Extra large shadow</Card>
-<Card className="shadow-none">No shadow</Card>
 ```
 
 ### Non-conflicting properties are preserved
 
-`twMerge` only removes classes that target the **same CSS property**. Different properties coexist:
+`twMerge` removes only classes that set the **same CSS property**. Others stay:
 
 ```tsx
 // border-width and border-color are separate properties
@@ -86,14 +87,14 @@ From lowest to highest priority:
 
 | Level | Mechanism | Scope | Use When |
 |-------|-----------|-------|----------|
-| 1 | Component defaults | Library-wide | You're the library author |
+| 1 | Component defaults | Library-wide | Built in: nothing to write |
 | 2 | `themeOverride` | Provider subtree | Modify theme internals programmatically |
 | 3 | `themeDefaults` | Provider subtree | Change defaults for all components in a section |
 | 4 | `extraClasses` | Provider subtree | Add classes based on active props |
-| 5 | **`className`** | Single instance | One-off style adjustments |
+| 5 | `className` | Single instance | One-off style adjustments |
 | 6 | `style` | Single instance | Runtime-computed values that can't be a class |
 
-Inside one `ThemeProvider`, the [`themeOverride`](/docs/customization/theme-and-override) function runs first, and `themeDefaults` and `extraClasses` are applied to the theme it returns. A default set in `themeDefaults` therefore wins over a default that `themeOverride` set in the same category:
+Inside one `ThemeProvider`, the [`themeOverride`](/docs/customization/theme-and-override) function runs first. Then `themeDefaults` and `extraClasses` apply to the theme it returns. So `themeDefaults` wins over a default of the same kind set in `themeOverride`:
 
 ```tsx demo
 <ThemeProvider
@@ -111,26 +112,26 @@ Inside one `ThemeProvider`, the [`themeOverride`](/docs/customization/theme-and-
 </ThemeProvider>
 ```
 
-For most use cases, `className` (level 5) is the right tool. Use `themeDefaults` or `extraClasses` when you need the override to apply across many components.
+For one element, use a prop when there is one and `className` when there is not. For many elements, use `themeDefaults` or `extraClasses`.
 
 ## CSS variable approach
 
-Instead of replacing the consumer class with a utility like `border-red-300`, set the underlying CSS variable with an arbitrary-property class. This keeps VaneUI's consumer class active but changes the value it reads:
+Instead of replacing VaneUI's class with a utility like `border-red-300`, you can change the variable it reads:
 
 ```tsx
-// Set the variable with an arbitrary-property class: the component's own
-// border-(--border-color) still fires, but reads your custom value instead of the theme's
+// A class in square brackets sets the variable. The component's own
+// border-(--border-color) class stays and reads your value
 <Card className="[--border-color:var(--color-red-300)]">
   Theme-aware border override
 </Card>
 ```
 
-**Replacing the utility vs setting the variable:**
+The two ways differ:
 
-- **`className="border-red-300"`**: static override, ignores the theme entirely. The component's `border-(--border-color)` class is removed by twMerge.
-- **`className="[--border-color:...]"`**: theme-aware override. The component still uses its consumer class, but the variable value is different. Descendants that set no colors of their own inherit the new value.
+- **`className="border-red-300"`** is a fixed color that ignores the theme. VaneUI's `border-(--border-color)` class is removed.
+- **`className="[--border-color:...]"`** keeps VaneUI's class and changes its value. [Children inherit](/docs/customization/variant-inheritance) the new value if they set no colors of their own.
 
-The CSS variable approach fits when you want [descendants to inherit](/docs/customization/variant-inheritance) your override. The value reaches every descendant that does not set the variable again. A `Row` or `Col` with `border` and the accent border of a `Blockquote` have no appearance of their own, so they take the Card's red. Components with their own appearance, such as `Input`, `Button` and `Badge`, set the color variables on their own element and keep their colors. `Divider` draws its line from `--divider-color`, a separate variable, so it stays unchanged too:
+In the demo below, the bordered `Row` and the `Blockquote` have no appearance of their own, so they take the Card's red. `Input`, `Button` and `Badge` set their own color variables and keep their colors. `Divider` uses a separate variable, `--divider-color`, so it does not change either.
 
 ```tsx demo
 <Card className="[--border-color:red]">
@@ -144,11 +145,11 @@ The CSS variable approach fits when you want [descendants to inherit](/docs/cust
 </Card>
 ```
 
-To recolor a component that has its own appearance, set the variable on that component, as the second Input does (a text field draws its outline as a ring, from `--ring-color`), or give it an appearance prop such as `danger`.
+To recolor a component that has its own appearance, set the variable on that component, as the second Input does. A text field draws its outline from `--ring-color`. You can also give the component an appearance prop such as `danger`.
 
 ## When to use VaneUI props instead
 
-VaneUI provides [boolean props](/docs/getting-started/core-concepts) for most common styling needs. Always prefer props over Tailwind classes [when a prop exists](/docs/reference/tailwind-to-props). This ensures the styling integrates with the size system, responds to theme changes, and works with `ThemeProvider` overrides.
+Use a [boolean prop](/docs/getting-started/core-concepts) [when one exists](/docs/reference/tailwind-to-props). Props follow the size system, theme changes and `ThemeProvider` overrides.
 
 | Instead of Tailwind | Use VaneUI Prop |
 |---------------------|-----------------|
@@ -158,7 +159,7 @@ VaneUI provides [boolean props](/docs/getting-started/core-concepts) for most co
 | `className="rounded-full"` | `pill` |
 | `className="flex items-center"` | `flex itemsCenter` |
 | `className="cursor-pointer"` | `cursorPointer` |
-| `className="gap-4"` | Use size props (`xs` through `xl`) |
+| `className="gap-4"` | `gapXs` to `gapXl`, or a size prop |
 | `className="bg-red-500"` | `danger filled` |
 
 ## className is for things VaneUI props don't cover
@@ -170,14 +171,14 @@ Good uses of `className`:
 <Card wFull className="max-w-md">Fixed-width card</Card>
 
 {/* Stacking order: the sticky prop already pins the row to the top edge */}
-<Row sticky className="z-10">Sticky header</Row>
+<Row sticky primary className="z-10">Sticky header</Row>
 
 {/* Animations */}
 <Badge className="motion-safe:animate-pulse">Live</Badge>
 
-{/* Gradients */}
-<Card className="bg-gradient-to-br from-indigo-500 to-purple-600">
-  Gradient card
+{/* Gradients: give the text a color that reads on them */}
+<Card className="bg-gradient-to-br from-indigo-600 to-purple-700">
+  <Text className="text-white">Gradient card</Text>
 </Card>
 
 {/* An aspect ratio with no prop (aspectSquare and aspectVideo cover 1:1 and 16:9) */}
@@ -188,20 +189,22 @@ Good uses of `className`:
 
 ### Don't override gap with Tailwind classes
 
-Gap is controlled by VaneUI's size system. Use size props instead:
+The size prop controls the gap. For a fixed gap, use `gapXs` to `gapXl`:
 
 ```tsx
 // Wrong: fights the size system
 <Row className="gap-10">Content</Row>
 
-// Right: gap scales with size
+// Right: a fixed gap
+<Row gapXl>Content</Row>
+
+// Right: gap, text and padding scale with size
 <Row lg>Content</Row>
-<Row xs>Tight content</Row>
 ```
 
 ### Don't override padding with Tailwind classes
 
-Padding is also size-driven and scales proportionally:
+Padding also follows the size prop:
 
 ```tsx
 // Wrong
@@ -223,7 +226,7 @@ Padding is also size-driven and scales proportionally:
 
 ### Beware of className on typography components
 
-Typography components have built-in letter spacing, line height, and font size that scale with the size prop. Overriding these with Tailwind classes breaks the proportional scaling:
+Text and titles set their letter spacing, line height and font size by the size prop. Tailwind classes break that balance:
 
 ```tsx
 // Wrong: breaks size scaling

@@ -6,7 +6,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/avatar/A
 since: 1.8.0
 ---
 
-Avatar is a small picture of a person, a team or a workspace: in a comment thread, a member list, a header or next to an assignee. It renders a `<span>` of a fixed size that shows the image from `src`, the initials of `name` when there is no image or it fails to load, or a person icon when there is neither. AvatarGroup shows several avatars as one overlapping row. Avatar needs `@vaneui/ui` 1.8.0 or later.
+Avatar is a small picture of a person, a team or a workspace: in a comment thread, a member list, a header or next to an assignee. It shows the image from `src`. Without an image, or when it fails to load, it shows the initials of `name`, or a person icon when there is no name. AvatarGroup shows several avatars as one overlapping row.
 
 ```tsx setup
 const photo = "/puppy.webp";
@@ -51,7 +51,15 @@ Initials get `role="img"` and the name as their `aria-label`, so the letters are
 
 ## Sizes
 
-Size sets the box, the corner radius and the initials together: 24, 32, 36, 40 and 48px from `xs` to `xl`, with `md` (36px) as the default. An Avatar is as tall as a `Button` of its size.
+A size prop sets the box, the corners and the initials together. An Avatar is as tall as a `Button` of the same size.
+
+| Size | Width and height |
+|------|------------------|
+| `xs` | 24px |
+| `sm` | 32px |
+| `md` (default) | 36px |
+| `lg` | 40px |
+| `xl` | 48px |
 
 ```tsx demo
 <Row>
@@ -65,7 +73,7 @@ Size sets the box, the corner radius and the initials together: 24, 32, 36, 40 a
 
 ## Appearances and variants
 
-The default is a flat gray `secondary` `outline` circle with no border. A `primary` outline avatar is the page color with a hairline around it, like a primary outline Button; the other appearances tint the circle (from `@vaneui/ui` 1.13.0). An appearance colors the initials and the icon, and `filled` paints the circle in the appearance color.
+An avatar is gray by default. `accent`, `success` and the other color props give the circle a light shade of that color, and color the initials or icon. `filled` paints the circle in the full color. `primary` gives a circle in the page color with a thin line around it.
 
 ```tsx demo
 <Col>
@@ -88,7 +96,7 @@ The default is a flat gray `secondary` `outline` circle with no border. A `prima
 
 ## Shapes
 
-`pill` (a circle) is the default. `squircle` and `rounded` give a square with corners a quarter of the size (`squircle` is the smoother curve where the browser supports `corner-shape`), which suits a team, a workspace or a company logo. `sharp` drops the corners.
+`pill` (a circle) is the default. `rounded` and `squircle` give a square with soft corners, which suits a team, a workspace or a company logo. `squircle` has the smoother curve, and [some browsers](/docs/reference/browser-support) draw it like `rounded`. `sharp` drops the corners.
 
 ```tsx demo
 <Row>
@@ -112,7 +120,7 @@ Children take the place of the initials, so an Avatar can hold an icon or an emo
 
 ## Overlapping avatars with AvatarGroup
 
-AvatarGroup lays avatars out in one row, each overlapping the one before it by a quarter of its size, with a ring in the surface color between them. A size on the group reaches every avatar in it, and an avatar with its own size keeps it. Give the group an `aria-label`, since it renders `role="group"`.
+AvatarGroup lays avatars out in one row. Each one overlaps the one before it, with a thin ring between them. A size on the group reaches every avatar in it, and an avatar with its own size keeps it. Give the group an `aria-label` that says who is in it.
 
 ```tsx demo
 <AvatarGroup aria-label="Editors">
@@ -204,7 +212,7 @@ Avatar renders a `<span>` and AvatarGroup a `<div role="group">`. Neither takes 
 | Anything, with `alt=""` | Nothing: the avatar is decorative |
 | The person icon, with no `name` or `alt` | Nothing |
 
-The "+N" avatar that `max` or `total` adds is named "N more" in English, and no prop changes it (see [Writing UI text](/docs/foundations/writing-ui-text#changing-text-defaults-for-a-product)). What you add: a `name` or `alt` on each avatar, an `aria-label` on each AvatarGroup, and a button or link around an avatar the user clicks (see [How do I make an avatar a link or a button?](#how-do-i-make-an-avatar-a-link-or-a-button)). See [Accessibility](/docs/foundations/accessibility).
+The "+N" avatar that `max` or `total` adds is named "N more" in English, and no prop changes it (see [Writing UI text](/docs/foundations/writing-ui-text#changing-text-defaults-for-a-product)). What you add: a `name` or `alt` on each avatar, an `aria-label` on each AvatarGroup, and a button or link around an avatar the user clicks (see [How do I make an avatar a link or a button?](#how-do-i-make-an-avatar-a-link-or-a-button)). The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
@@ -234,4 +242,4 @@ Pass `name`. It gives the initials, and it is also the text alternative of the i
 
 ### How do I make an avatar a link or a button?
 
-Wrap it in a [Link](/docs/typography-components/link) or a [Button](/docs/basic-components/button) with an accessible name, or pass `as` to render another element. Avatar itself has no `href` and no button semantics, so an `onClick` on it is not reachable from the keyboard.
+Put it in an [IconButton](/docs/basic-components/icon-button) with an `aria-label`: `<IconButton aria-label="Account"><Avatar name="Ada Lovelace" alt=""/></IconButton>`. Add `href` to the IconButton for a link. Avatar itself takes no focus, so a keyboard cannot reach an `onClick` on it.

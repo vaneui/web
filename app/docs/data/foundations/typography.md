@@ -4,7 +4,7 @@ VaneUI typography rests on one type scale: three heading components and `Text`, 
 
 `PageTitle` names the screen, `SectionTitle` starts a part of it and `Title` heads a card or a small group. `Text` carries everything else.
 
-Each row below is one step of the scale, set with the real component at the size it renders for your screen. Next to it (under it on a phone) are the components and sizes that share the step, then the size and line height in pixels on a desktop, a tablet and a phone, with your screen's width marked. The weight and the letter spacing come last.
+Each row shows one text size at its real size on your screen. Beside it (under it on a phone) are the components that use it. Then come its size and line height on a desktop, a tablet and a phone, with your screen marked, and its weight and letter spacing.
 
 ```reference
 type-specimen

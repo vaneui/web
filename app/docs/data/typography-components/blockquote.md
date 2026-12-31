@@ -9,13 +9,10 @@ Blockquote is for pull quotes, testimonials and excerpts from another source. A 
 
 ## Basic usage
 
-Blockquote displays quoted content, shown here with an attribution line. The element renders as `<blockquote>` and inherits color from its surroundings.
+Put the quoted words in a Blockquote, and pass `cite` to show who said them. It renders a `<blockquote>` with a line at its start.
 
 ```tsx demo
-<Blockquote>
-  <Text italic>The only way to do great work is to love what you do.</Text>
-  <Text sm secondary> - Steve Jobs</Text>
-</Blockquote>
+<Blockquote cite="Steve Jobs">The only way to do great work is to love what you do.</Blockquote>
 ```
 
 ## Blockquote, Alert or a Card: choosing the right one
@@ -42,7 +39,7 @@ Blockquote supports five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
 
 ## Appearances
 
-Apply appearance props to color the blockquote. The default is `inheritAppearance`, which picks up the parent color.
+A Blockquote takes the color of the text around it. A color prop such as `<Blockquote info>` colors the line and the text.
 
 ```tsx demo
 <Col>
@@ -58,19 +55,16 @@ Apply appearance props to color the blockquote. The default is `inheritAppearanc
 
 ## Variants
 
-Blockquote is `outline` by default: an accent border in the appearance's color, and no background of its own. An explicit `filled` paints the appearance's fill behind the quote, draws the text in the "on this fill" color and drops the accent border. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) the text of an outline quote takes the fill's text color, so it reads there with no extra prop.
+`filled` paints a block of color behind the quote, in place of the line. On a filled Card, leave it off: the text takes the right color by itself.
 
 ```tsx demo
 <Col>
-  <Blockquote info>outline info, on the page surface</Blockquote>
-  <Blockquote danger>outline danger, on the page surface</Blockquote>
+  <Blockquote info filled>filled info, on the page</Blockquote>
   <Card info filled>
-    <Blockquote info filled>filled info, on a matching filled Card</Blockquote>
+    <Blockquote>no prop, in a filled info Card</Blockquote>
   </Card>
 </Col>
 ```
-
-For a padded surface with room around the quote, nest the Blockquote in a filled `Card`.
 
 ## Italic
 
@@ -85,7 +79,7 @@ Italic is not a default. Opt in with the `italic` prop for traditional quotation
 
 ## Source attribution
 
-Pass `cite` to set the native `<blockquote cite>` attribute and render a visible source line below the quote. The default `outline` quote has the reading-direction-start accent border and no background, so wrap it in a `Card` or `Section` to place it on a colored surface.
+Pass `cite` to show who said it, in a line below the quote. To put the quote on a colored background, wrap it in a `Card` or `Section`.
 
 ```tsx demo
 <Col>
@@ -100,7 +94,7 @@ Pass `cite` to set the native `<blockquote cite>` attribute and render a visible
 
 ## Inside a Card
 
-Blockquote inherits the parent appearance, so it blends into themed containers.
+Without a color prop, a Blockquote takes its color from the Card around it.
 
 ```tsx demo
 <Row flexWrap>
@@ -116,33 +110,31 @@ Blockquote inherits the parent appearance, so it blends into themed containers.
 </Row>
 ```
 
-## With rich content
+## Paragraphs inside a Blockquote
 
-Blockquotes can contain multiple paragraphs and nested components.
+A Blockquote can hold several paragraphs and other components.
 
 ```tsx demo
-<Blockquote primary>
-  <Text fontBold>Steve Jobs</Text>
-  <Text>Innovation distinguishes between a leader and a follower. Stay hungry, stay foolish.</Text>
+<Blockquote primary cite="Maya Okafor, finance lead at Halcyon Labs">
+  <Text>Closing the month used to take us a week of copying numbers between sheets.</Text>
+  <Text>Now the totals are there when we open the page.</Text>
 </Blockquote>
 ```
 
 ## Testimonial pattern
 
-Use blockquotes with attribution for testimonials and customer quotes.
+For a customer quote, name the person and their company in `cite`, and put the quote in a Card.
 
 ```tsx demo
 <Col>
   <Card info>
-    <Blockquote>
-      <Text italic>VaneUI cut our migration time in half. The boolean props API is concise and the theming covers our cases.</Text>
-      <Text sm fontBold> - Sarah Chen, Lead Engineer</Text>
+    <Blockquote cite="Jonas Weber, operations lead at Fernpost">
+      New staff can send their first invoice on day one.
     </Blockquote>
   </Card>
   <Card success>
-    <Blockquote>
-      <Text italic>We shipped our new dashboard in half the time thanks to VaneUI components.</Text>
-      <Text sm fontBold> - Alex Rivera, Product Manager</Text>
+    <Blockquote cite="Ana Diaz, founder of Brightdesk">
+      We stopped chasing late payments by hand.
     </Blockquote>
   </Card>
 </Col>
@@ -174,24 +166,24 @@ Use blockquotes with attribution for testimonials and customer quotes.
 
 Blockquote renders a `<blockquote>`. It is not focusable and handles no keys. Some screen readers announce where the quotation starts and ends; others read it as plain text, so the words and the source line carry the meaning on their own.
 
-VaneUI draws the accent border on the start edge, so it moves to the right under `dir="rtl"`, and `cite` renders a `<cite>` line inside the quote, read after the quoted words, and sets the native `cite` attribute.
+The line sits at the start of the quote, so it moves to the right in right-to-left text. `cite` adds a `<cite>` line inside the quote, read after the quoted words.
 
 What you add:
 
 - Quotation marks, if the design wants them: Blockquote adds none (see the [FAQ](#does-blockquote-add-quotation-marks)).
 - The source, through `cite` or a line of Text, as above.
 
-The [Accessibility](/docs/foundations/accessibility) page lists the checks for every screen.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 
 ### Does Blockquote add quotation marks?
 
-No. Blockquote renders the text as you pass it, with an accent border on the start edge, and adds no quotation marks before or after it. When the design calls for marks, type them into the quoted text. Screen readers announce the `<blockquote>` element as a quote, so the marks are visual only.
+No. Blockquote shows the text as you pass it. When the design calls for marks, type them into the quoted text. Some screen readers announce the quote, so the marks are mostly visual.
 
-### How do I remove the accent border?
+### How do I remove the line beside a quote?
 
-Pass `noBorder`. The accent border is the `borderStart` default, a border on the start edge that moves to the right under `dir="rtl"`, and `noBorder` resets every side. Without a border, the quote has nothing to set it apart from the text around it, so give it another cue, such as `italic`, a larger size prop or a filled `Card` around it.
+Pass `noBorder`. Without the line, nothing sets the quote apart from the text around it. Give it another cue, such as `italic`, a larger size or a filled `Card` around it.
 
 ### How do I link a quote to its source?
 

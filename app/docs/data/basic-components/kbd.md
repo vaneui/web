@@ -5,11 +5,11 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/kbd/Kbd.
 since: 1.0.0
 ---
 
-Kbd shows a key the reader presses, on its own or as part of a shortcut. It renders the native `<kbd>` element, with a font slightly smaller than Code at the same size. It is a flat gray key with no border.
+Kbd shows a key the reader presses, on its own or in a shortcut. It is a flat gray key and renders `<kbd>`.
 
 ## Basic usage
 
-Wrap each key in a `Kbd` of its own, inside the sentence that names the shortcut. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. `border` adds an edge and `fontMono` the monospace font. At `md` the text is 6/7 of the surrounding size: in 14px UI text it is an 18.4px key with 12px text.
+Wrap each key in a `Kbd` of its own, inside the sentence that names the shortcut. The key is a little smaller than the text around it. `border` adds an edge, and `fontMono` switches to the monospace font.
 
 ```tsx demo
 <Text>Press <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> to search.</Text>
@@ -24,7 +24,7 @@ Use Kbd for each key the reader presses, in an instruction ("Press Esc to close"
 
 ## Sizes
 
-Kbd comes in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
+Kbd comes in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. To match a design: at `md` in 14px text it is an 18.4px key with 12px text.
 
 ```tsx demo
 <Row flexWrap itemsEnd>
@@ -118,7 +118,7 @@ A Kbd sits inline in a sentence.
 
 ## Kbd in headings
 
-Kbd sets its font size, padding and corner radius in `em`, so they scale with the surrounding text. The same `<Kbd>` keeps its look at body, subheading, section heading, and page title sizes.
+A Kbd grows with the text around it, so the same `<Kbd>` fits body text, headings and page titles.
 
 ```tsx demo
 <Col>
@@ -166,7 +166,7 @@ What you add belongs on the control the shortcut runs, not on the Kbd:
 - `aria-keyshortcuts` on that control (`aria-keyshortcuts="Control+K"`), so assistive technology can tell the user about the shortcut.
 - A way to turn off or change a shortcut that is a single letter, number or symbol key with no modifier, or to limit it to when its control has focus. WCAG 2.1.4 requires one of the three, so that speech input does not set it off by accident.
 
-The checklist for every component is on the [Accessibility](/docs/foundations/accessibility) page.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 

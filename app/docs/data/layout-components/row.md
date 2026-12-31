@@ -5,11 +5,11 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/row/Row.
 since: 1.0.0
 ---
 
-Row suits content that sits side by side at its natural width: a toolbar, a set of tags, an icon beside its label. When the children should share equal column widths instead, a [Grid](/docs/layout-components/grid) component such as Grid3 sizes them. For a vertical group, use [Col](/docs/layout-components/col), or [Stack](/docs/layout-components/stack) when the group also needs its own padding.
+A Row puts its children side by side, each at its own width. Use it for a toolbar, a set of tags or an icon beside its label. For columns of equal width, use a [Grid](/docs/layout-components/grid). For a vertical group, use [Col](/docs/layout-components/col), or [Stack](/docs/layout-components/stack) when the group needs padding.
 
 ## Basic usage
 
-A horizontal flex container. `Row` defaults to `gap`, `itemsCenter`, `noPadding`, `noBorder`, `noInsetRing`, `outline`, and `sharp`: you don't need to pass these explicitly. Pass `href` to render `Row` as `<a>` instead of `<div>`. A focus-visible outline auto-enables when `href` is set.
+A Row centers its children vertically and leaves a gap between them. It has no padding or border. With `href` it becomes a [link](#as-link).
 
 ```tsx demo
 <Row>
@@ -24,7 +24,7 @@ A horizontal flex container. `Row` defaults to `gap`, `itemsCenter`, `noPadding`
 
 ## Row, Grid or Table: choosing a horizontal layout
 
-Row puts its children side by side at their own width and centers them on the cross axis: a toolbar, a title with its actions, a set of Badges, an icon beside its label. Reach for another component when the job is different:
+A Row also suits a title with its actions or a set of Badges. Use another component when the job is different:
 
 - Cells that should share equal widths, such as a set of cards: [Grid](/docs/layout-components/grid).
 - Values compared across rows and down columns, with headers: [Table](/docs/layout-components/table).
@@ -33,7 +33,7 @@ Row puts its children side by side at their own width and centers them on the cr
 
 ## Spacing
 
-Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to control the gap amount, or `noGap` to disable. `gapXs` to `gapXl` fix the gap at one step for every size and screen width: `<Row gapSm>` always has a 12px gap. [Common Props](/docs/reference/common-props) lists each step.
+The size sets the gap: `<Row lg>`. To change only the gap, use `gapXs` to `gapXl`, or `noGap` for none. [Common Props](/docs/reference/common-props) lists each step.
 
 ```tsx demo
 <Col>
@@ -78,7 +78,7 @@ Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to control the gap amount, or `noG
 
 ## Justify (main axis)
 
-Control horizontal distribution with `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, or `justifyEvenly`.
+The main axis of a Row runs from left to right. Place the children along it with `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround` or `justifyEvenly`.
 
 ```tsx demo
 <Col>
@@ -123,38 +123,38 @@ Control horizontal distribution with `justifyStart`, `justifyEnd`, `justifyCente
 
 ## Items (cross axis)
 
-Control vertical alignment with `itemsStart`, `itemsEnd`, `itemsCenter` (default), `itemsBaseline`, or `itemsStretch`. A clamped Text (`lineClamp2` to `lineClamp5`) has no baseline, so with `itemsBaseline` it lines up by its bottom edge (from `@vaneui/ui` 1.20.0).
+The cross axis of a Row runs from top to bottom. Align the children on it with `itemsStart`, `itemsEnd`, `itemsCenter` (default), `itemsBaseline` or `itemsStretch`. A clamped Text (`lineClamp2` to `lineClamp5`) has no baseline, so with `itemsBaseline` it lines up by its bottom edge.
 
 ```tsx demo
 <Col>
   <Text fontSemibold>itemsStart</Text>
-  <Row itemsStart border padding className="h-28">
+  <Row itemsStart border padding>
     <Card xs>Small</Card>
-    <Card>Tall</Card>
+    <Card><Text>Tall</Text><Text>Two lines</Text></Card>
     <Card xs>Small</Card>
   </Row>
   <Text fontSemibold>itemsEnd</Text>
-  <Row itemsEnd border padding className="h-28">
+  <Row itemsEnd border padding>
     <Card xs>Small</Card>
-    <Card>Tall</Card>
+    <Card><Text>Tall</Text><Text>Two lines</Text></Card>
     <Card xs>Small</Card>
   </Row>
   <Text fontSemibold>itemsCenter (default)</Text>
-  <Row border padding className="h-28">
+  <Row border padding>
     <Card xs>Small</Card>
-    <Card>Tall</Card>
+    <Card><Text>Tall</Text><Text>Two lines</Text></Card>
     <Card xs>Small</Card>
   </Row>
   <Text fontSemibold>itemsBaseline</Text>
-  <Row itemsBaseline border padding className="h-28">
+  <Row itemsBaseline border padding>
     <Text sm>Small text</Text>
     <Text xl>Large text</Text>
     <Text>Default</Text>
   </Row>
   <Text fontSemibold>itemsStretch</Text>
-  <Row itemsStretch border padding className="h-28">
+  <Row itemsStretch border padding>
     <Card xs>A</Card>
-    <Card xs>B</Card>
+    <Card xs><Text>B</Text><Text>Two lines</Text></Card>
     <Card xs>C</Card>
   </Row>
 </Col>
@@ -165,13 +165,15 @@ Control vertical alignment with `itemsStart`, `itemsEnd`, `itemsCenter` (default
 Use `flexWrap` to allow items to wrap to the next line when they overflow.
 
 ```tsx demo
-<Row flexWrap border padding className="max-w-md">
-  <Card sm>Item 1</Card>
-  <Card sm>Item 2</Card>
-  <Card sm>Item 3</Card>
-  <Card sm>Item 4</Card>
-  <Card sm>Item 5</Card>
-</Row>
+<Grid2>
+  <Row flexWrap border padding>
+    <Card sm>Item 1</Card>
+    <Card sm>Item 2</Card>
+    <Card sm>Item 3</Card>
+    <Card sm>Item 4</Card>
+    <Card sm>Item 5</Card>
+  </Row>
+</Grid2>
 ```
 
 ## Reverse order
@@ -217,13 +219,13 @@ Use `mobileStack` to stack on mobile, or `tabletStack` to stack on tablet and be
 </Col>
 ```
 
-Breakpoints are desktop-first and exclusive: `mobileStack` collapses to a column below 768px, `tabletStack` below 1024px, `laptopStack` below 1280px. The boundary pixel itself stays in the row layout. Combining several stack props resolves to the widest, so `mobileStack tabletStack` stacks below 1024px. `*Stack` only affects row-direction components: it emits `flex-col`, so it is a no-op on `Col`, `Stack`, `Container`, and `Section`, which are already columns.
+`mobileStack` stacks a Row below 768px, `tabletStack` below 1024px and `laptopStack` below 1280px. If you combine them, the widest one applies. They change only a row: a `Col` or a `Stack` is a column already.
 
-A stacked `Row` keeps its default `itemsCenter`, so stacked children shrink to content width. Add `itemsStretch` for full-width stacked cards.
+A stacked `Row` still centers its children, so they are only as wide as their content. Add `itemsStretch` for full-width stacked cards.
 
 ## Variants
 
-Use `filled` or `outline` with appearance props for styled rows. Row uses `sharp` (no border-radius) by default: pair with `rounded` or `pill` for curved corners.
+Add an appearance and `filled` for a solid background, or `border` for a visible outline. A Row has square corners by default: add `rounded` or `pill` to round them.
 
 ```tsx demo
 <Col>
@@ -276,7 +278,7 @@ A Row inside a Card lays out header actions, button groups or any horizontal gro
 
 ## Lines between children with divided
 
-`divided` draws a 1px line in the divider color between the children, on the inline start of every child after the first, in place of the gap. The children bring their own padding. With `mobileStack`, `tabletStack` or `laptopStack` the lines turn horizontal below that width. The line goes on every child after the first in the markup, so a hidden first child leaves a line at the top, and a wrapping Row draws one at the start of each new line. `tabularNums` keeps the figures the same width. Needs `@vaneui/ui` 1.9.0 or later, and `Col`, `Stack` and the Grids take `divided` too.
+`divided` puts a thin line between the children, in place of the gap. The children then need padding of their own. With `mobileStack`, `tabletStack` or `laptopStack` the lines turn horizontal when the Row stacks. Do not combine `divided` with `flexWrap` or with a first child that hides on a phone: both leave a stray line.
 
 ```tsx demo
 <Row divided mobileStack itemsStretch tabularNums>
@@ -297,7 +299,7 @@ A Row inside a Card lays out header actions, button groups or any horizontal gro
 
 ## Shrinking a flex item with minW0
 
-A flex item does not shrink below its content's width, so a `Col` holding a long line in a Row pushes the row wider. `minW0` lets the Col shrink, and a `truncate` Text inside it ends in an ellipsis. In this message row, `flex1` also gives the Col the free width, so the time stays at the end. `Col`, `Stack`, `Card`, the Grids, `Section` and `Container` take `minW0` too. Needs `@vaneui/ui` 1.9.0 or later.
+A `Col` with a long line of text can push its Row wider than the screen. `minW0` lets the Col shrink, and a `truncate` Text inside it then ends in an ellipsis. Here `flex1` also gives the Col the free width, so the time stays at the end. `Col`, `Stack`, `Card`, the Grids, `Section` and `Container` take `minW0` too.
 
 ```tsx demo
 <Card sm>
@@ -314,7 +316,7 @@ A flex item does not shrink below its content's width, so a `Col` holding a long
 
 ## Sliding pill with glide
 
-`glide` draws one pill for the [NavLink](/docs/basic-components/navlink)s that are direct children of the Row. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.8.6 or later, and `Col` takes it too.
+With `glide`, one highlight slides between the links as you point at them or Tab to them. Then it goes back to the current link (`active`, or `aria-selected="true"`). Put the [NavLink](/docs/basic-components/navlink)s directly in the Row. With reduced motion the highlight moves at once. In an older browser each link shows its own highlight ([Browser support](/docs/reference/browser-support)). `Col` takes `glide` too.
 
 ```tsx demo
 <Row as="nav" aria-label="Sections" glide flexWrap>
@@ -326,10 +328,10 @@ A flex item does not shrink below its content's width, so a `Col` holding a long
 
 ## Shadow when the page scrolls
 
-`scrollShadow` fades a drop shadow in over the first 32px of page scroll, so a sticky header lifts off the content under it. Give the header a surface such as `primary`, so content does not show through. `--scroll-shadow` sets the shadow. It uses CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them draws no scroll shadow. Needs `@vaneui/ui` 1.8.6 or later.
+`scrollShadow` adds a drop shadow as the page starts to scroll, so a sticky header stands out from the content under it. Give the header an appearance such as `primary`, so content does not show through. The `--scroll-shadow` CSS variable changes the shadow. Where the browser cannot do the effect, no shadow shows.
 
 ```tsx demo
-<Row sticky primary scrollShadow padding justifyBetween className="z-10">
+<Row sticky primary scrollShadow padding justifyBetween style={{ zIndex: 10 }}>
   <Text fontSemibold>Header</Text>
   <Button>Action</Button>
 </Row>
@@ -337,23 +339,29 @@ A flex item does not shrink below its content's width, so a `Col` holding a long
 
 ## Fading the edges of a scrolling row
 
-`scrollFade` masks the edges of a scroll box where more content is scrolled away, over `--scroll-fade-size` (1.5rem). A Row fades along the inline axis, so it needs a width limit and `overflowXAuto`. A Row that does not overflow does not fade, and a browser without scroll-driven animations shows no fade. Needs `@vaneui/ui` 1.8.6 or later. A scroll box with no link or control inside takes `tabIndex={0}`, so a keyboard can scroll it, with `role="region"` and an `aria-label` that name it.
+`scrollFade` fades the edges of a scrolling row where more content is hidden. The Row needs `overflowXAuto` and less width than its content. A Row that fits does not fade. The `--scroll-fade-size` CSS variable sets the length of the fade (1.5rem by default).
+
+If there is no link or button inside, add `tabIndex={0}`, `role="region"` and an `aria-label` yourself, so that people can scroll it with the keyboard.
 
 ```tsx demo
-<Row scrollFade overflowXAuto tabIndex={0} role="region" aria-label="Teams" className="max-w-sm">
-  <Badge noShrink>Design</Badge>
-  <Badge noShrink>Engineering</Badge>
-  <Badge noShrink>Marketing</Badge>
-  <Badge noShrink>Support</Badge>
-  <Badge noShrink>Finance</Badge>
-  <Badge noShrink>Legal</Badge>
-  <Badge noShrink>Operations</Badge>
-</Row>
+<Grid2>
+  <Card>
+    <Row scrollFade overflowXAuto tabIndex={0} role="region" aria-label="Teams">
+      <Badge noShrink>Design</Badge>
+      <Badge noShrink>Engineering</Badge>
+      <Badge noShrink>Marketing</Badge>
+      <Badge noShrink>Support</Badge>
+      <Badge noShrink>Finance</Badge>
+      <Badge noShrink>Legal</Badge>
+      <Badge noShrink>Operations</Badge>
+    </Row>
+  </Card>
+</Grid2>
 ```
 
-## As Link
+## As link
 
-Add `href` to render the Row as an `<a>` tag, useful for clickable list rows. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`.
+Add `href` to make the whole Row a link, such as a row in a list. It renders as an `<a>` and shows a focus ring from the keyboard. `noFocusVisible` removes the ring.
 
 ```tsx demo
 <Col tabularNums>
@@ -386,6 +394,8 @@ import { Row, Text, Badge } from '@vaneui/ui';
 </Row>
 ```
 
+In a Server Component, see [Client-side links with next/link](/docs/getting-started/nextjs#client-side-links-with-next-link).
+
 ## Row do and don't
 
 **Do:** add `flexWrap` or `mobileStack` to a Row whose children can need more width than a phone has.
@@ -410,7 +420,7 @@ What you add:
 - Short text in a link Row: a label and one value, with no Button or field inside, so the link's name stays short.
 - `tabIndex={0}`, `role="region"` and an `aria-label` on a Row that scrolls sideways with nothing focusable inside, as under [Fading the edges of a scrolling row](#fading-the-edges-of-a-scrolling-row).
 
-See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 
@@ -424,4 +434,4 @@ Give the item before it `flex1`, so that item takes the free width and everythin
 
 ### Why do the items in my Row overflow on a phone?
 
-A Row keeps its children on one line, so when they need more width than the screen has, they run past its edge. Add `flexWrap` to let them wrap onto a new line, or `mobileStack` to stack them below 768px. A long token in a child `Text` (an email, a URL) wraps inside the row in browsers with `calc-size()` (Chrome 129, from `@vaneui/ui` 1.13.0); elsewhere add `breakAll` to that `Text`.
+A Row keeps its children on one line, so when they need more width than the screen has, they run past its edge. Add `flexWrap` to let them wrap onto a new line, or `mobileStack` to stack them below 768px. Some browsers do not wrap a long email or URL inside the Row: add `breakAll` to that `Text`.

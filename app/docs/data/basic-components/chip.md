@@ -31,7 +31,7 @@ Use Chip for a set of values. A Chip can be a link to everything with that value
 
 ## Sizes
 
-Chips come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. A Chip is as tall as a `Badge` of its size: 16, 20, 24, 28 and 32px from `xs` to `xl`. At every size the text is centered by the height of its capital letters. It sits in a `<span class="vane-text-run">`, which [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+Chips come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. The size sets the text, the padding and the corners together. A Chip is as tall as a `Badge` of the same size, so the two line up in a row.
 
 ```tsx demo
 <Row flexWrap>
@@ -45,7 +45,7 @@ Chips come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size drives fo
 
 ## Appearances
 
-Each `appearance` prop maps to a semantic color from the active theme. `secondary` is the default.
+One prop sets the color, such as `<Chip info>`. Without one, a Chip is `secondary`.
 
 ```tsx demo
 <Row flexWrap>
@@ -100,7 +100,7 @@ Chips support four shapes: `squircle` (default), `rounded`, `pill`, and `sharp`.
 
 ## Font family
 
-Chips default to `fontSans` at weight 500 (`fontMedium`). Override the family with `fontMono` for code-adjacent tokens or `fontSerif` when the surrounding copy calls for it.
+Chip text is sans-serif (`fontSans`) and medium weight (`fontMedium`). Change the family with `fontMono` for code-adjacent tokens or `fontSerif` when the surrounding copy calls for it.
 
 ```tsx demo
 <Row flexWrap>
@@ -124,7 +124,7 @@ Put an icon directly inside the chip. `gap` is on by default, so spacing is auto
 
 ## Tag lists
 
-A tag list is a wrapping row of Chips that label or categorize content. Chip is presentational, so give a clickable tag an `href` (see [As Link](#as-link)) or an `onClick` (see [Clickable chips](#clickable-chips)).
+A tag list is a wrapping row of Chips that label or categorize content. A Chip does nothing when clicked unless you add an action. Give a clickable tag an `href` (see [Link with href](#link-with-href)) or an `onClick` (see [Clickable chips](#clickable-chips)).
 
 ```tsx demo
 <Card>
@@ -141,7 +141,7 @@ A tag list is a wrapping row of Chips that label or categorize content. Chip is 
 
 ## Removable chips
 
-Chip is presentational, so wire removal yourself: compose an `IconButton` as the close control and drop the tag from your own state. The trailing `IconButton` owns the click target and carries an accessible label, and adds no height to the chip.
+A Chip has no remove button of its own. Put an `IconButton` with an `aria-label` at the end of it, and take the tag out of your own state when it is clicked. The button adds no height to the Chip.
 
 ```tsx demo
 const [tags, setTags] = React.useState(['typescript', 'react', 'tailwind']);
@@ -160,9 +160,9 @@ return (
 );
 ```
 
-## As Link
+## Link with href
 
-Pass `href` to render the chip as an `<a>`, useful for clickable tag listings. When `href` is set, the chip gains a keyboard focus-visible outline by default, and so does a chip with `onClick` or `as="button"`. Opt out with `noFocusVisible`. A linked chip tints on hover.
+Pass `href` to render the chip as an `<a>`, such as a tag that opens its list. A linked chip gets a light background under the pointer. It shows a focus outline from the keyboard, and so does a chip with `onClick` or `as="button"`. `noFocusVisible` removes the outline.
 
 ```tsx demo
 <Row flexWrap>
@@ -174,7 +174,7 @@ Pass `href` to render the chip as an `<a>`, useful for clickable tag listings. W
 
 ## Clickable chips
 
-A Chip with `onClick` and no `href` stays a `<span>` but gets `role="button"`, a tab stop, and activation with Enter and Space. A `disabled` one stays focusable with `aria-disabled` and does nothing when activated. A `role` or `tabIndex` you pass wins. This needs `@vaneui/ui` 1.5.0 or later.
+A Chip with `onClick` and no `href` stays a `<span>` but gets `role="button"`, a tab stop, and activation with Enter and Space. A `disabled` one stays focusable with `aria-disabled` and does nothing when activated. A `role` or `tabIndex` you pass wins.
 
 ```tsx demo
 const [selected, setSelected] = useState(['react']);
@@ -227,9 +227,9 @@ What you add:
 - `aria-pressed` on a Chip that toggles a filter, as the [clickable chips](#clickable-chips) demo does. VaneUI does not set it.
 - A name for a row of filter chips, so a screen reader says what they filter: `<Row role="group" aria-label="Filter by topic">`.
 - `type="button"` on a Chip with `as="button"`, and on a remove IconButton, inside a `<form>` (see [Why does removing a Chip submit my form?](#why-does-removing-a-chip-submit-my-form)).
-- Space around a linked or clickable Chip: at `xs` and `sm` it is 16 and 20px tall, under the 24px target size. The default `md` is 24px tall.
+- Space around a linked or clickable `xs` or `sm` Chip. Both are shorter than the 24px minimum for a touch target. The default `md` meets it.
 
-See [Accessibility](/docs/foundations/accessibility) for the checks every screen needs.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
@@ -243,16 +243,15 @@ Set app-wide Chip defaults with `ThemeProvider`'s `themeDefaults`:
 </ThemeProvider>
 ```
 
-Add prop-conditional classes with `extraClasses`, applied whenever the matching boolean prop is active:
+`extraClasses` adds a class to every Chip that has a given prop. Here every `success` Chip gets a small shadow. These are Tailwind classes, so they need your own Tailwind build.
 
 ```tsx demo
 <ThemeProvider extraClasses={{
   chip: {
-    danger: 'motion-safe:animate-pulse',
     success: 'shadow-sm',
   },
 }}>
-  <Chip danger>blocked</Chip>
+  <Chip success>Verified</Chip>
 </ThemeProvider>
 ```
 

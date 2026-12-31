@@ -41,7 +41,7 @@ VaneUI describes a component with words, and the developer types the same words 
 </Card>
 ```
 
-A size sets the text, padding, gap and corners together, so one word replaces several measurements. Defaults differ by component: a `Button` starts at `sm` and a `Card` at `md`.
+A size sets the text, padding, gap and corners together, so one word replaces several measurements. A `Button` keeps 14px text from `sm` to `lg`: only its height, padding and corners grow. Defaults differ by component: a `Button` starts at `sm` and a `Card` at `md`.
 
 ## Import the tokens
 
@@ -58,7 +58,7 @@ VaneUI has no design file library and no Figma kit. You bring its values into yo
 | `light.shadow`, `dark.shadow` | Effect styles | `raised` for a card with a shadow, `overlay` for menus and popups, `dialog` for a `Modal` |
 | `radius`, `spacing`, `controlHeight` | Number variables | Corners, the spacing base and the height of buttons and fields. `spacing` is in rem, where 1rem is 16px |
 
-**Squircle corners.** The `radius` values are for plain round corners. Buttons, fields and cards are squircles by default, which browsers draw at 2.4 times that radius with a smoother curve. To come close, multiply by 2.4 and turn on corner smoothing if your tool has it. A control stops at half its height. Firefox and older Safari show the plain radius, so that is a fair drawing too.
+**Squircle corners.** Buttons, fields and cards have softer corners than a plain radius. If your tool has corner smoothing, turn it on and use 2.4 times the `radius` from the file. A button or field corner never goes past half its height. If your tool has no smoothing, draw the plain radius: [some browsers](/docs/reference/browser-support) show exactly that.
 
 **The panel scale.** Inside a `Card`, a `Modal`, a `Popup` or an open `Accordion`, text is smaller than on the page. At the default size, a `Title` there is 18px on every screen, and body text is 14px in place of 16px. Use the `sm` text style for body text in your panels. A `Tooltip` is not a panel and has its own sizes.
 

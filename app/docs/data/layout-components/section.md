@@ -5,11 +5,11 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/section/
 since: 1.0.0
 ---
 
-Use one Section for each band of a page, such as a hero, a feature list or a footer. A [Container](/docs/layout-components/container) nested inside a Section keeps its content at a readable width. For a bordered panel that sits within the content instead of spanning the page, use [Card](/docs/layout-components/card).
+A Section is one horizontal band of a page, such as the opening block, a feature list or a footer. Use one for each band. Put a [Container](/docs/layout-components/container) inside it to keep the content at page width. For a bordered box within the page, use [Card](/docs/layout-components/card).
 
 ## Basic usage
 
-`md`, `wFull`, `flex`, `column`, `itemsStart`, `gap`, `padding`, `outline`, `sharp`, and `responsiveSizing` are defaults. Padding and gap automatically scale at tablet and mobile breakpoints because `responsiveSizing` is on. An appearance such as `secondary` paints a background, and a Section without one paints nothing.
+A Section is a full-width column with padding around its content and a gap between its children. Both get smaller on tablets and phones. An appearance such as `secondary` paints a background, and a Section without one paints nothing.
 
 ```tsx demo
 <Section secondary>
@@ -21,7 +21,7 @@ Use one Section for each band of a page, such as a hero, a feature list or a foo
 
 ## Section, Container or Card: building a page band
 
-Section is one horizontal band of a page, such as a hero, a feature list, a pricing table or a footer. It owns the band's padding, its background and the space between bands, and it reaches the full width of its parent. Reach for another component when the job is different:
+The Section sets the band's padding and background. Its padding also makes the space between one band and the next. Use another component when the job is different:
 
 - Content that needs a maximum width inside the band: put a [Container](/docs/layout-components/container) in the Section.
 - One item in its own bordered panel within the band: [Card](/docs/layout-components/card).
@@ -30,7 +30,7 @@ Section is one horizontal band of a page, such as a hero, a feature list, a pric
 
 ## Sizes
 
-Sizes (`xs`, `sm`, `md` default, `lg`, `xl`) control padding and gap.
+The size (`xs` to `xl`, `md` by default) sets the padding and the gap: `<Section lg>`. To change only the gap, use `gapXs` to `gapXl`, or `noGap` for none.
 
 ```tsx demo
 <Col>
@@ -59,7 +59,7 @@ Sizes (`xs`, `sm`, `md` default, `lg`, `xl`) control padding and gap.
 
 ## Appearances
 
-Sections support color appearances: `primary`, `secondary`, `success`, `danger`, etc. Use `secondary` filled bands to create visual rhythm between regular sections.
+Sections support color appearances: `primary`, `secondary`, `success`, `danger`, etc. Use a `secondary filled` band to set one band apart from the next.
 
 ```tsx demo
 <Col>
@@ -69,7 +69,7 @@ Sections support color appearances: `primary`, `secondary`, `success`, `danger`,
   </Section>
   <Section primary>
     <Text fontSemibold>Primary section</Text>
-    <Text>Highlighted content area</Text>
+    <Text>Same color as the page, for a sticky header</Text>
   </Section>
   <Section success>
     <Text fontSemibold>Success section</Text>
@@ -89,8 +89,8 @@ Use `filled` for solid backgrounds (`outline` is the default). `shadow` adds a d
 ```tsx demo
 <Col>
   <Section filled primary>
-    <Title filled primary>Filled section</Title>
-    <Text filled primary>Solid background with primary color</Text>
+    <Title>Filled section</Title>
+    <Text>Solid background with primary color</Text>
   </Section>
   <Section secondary border>
     <Title secondary>Outline section (default)</Title>
@@ -105,7 +105,7 @@ Use `filled` for solid backgrounds (`outline` is the default). `shadow` adds a d
 
 ## Shapes
 
-Section is `sharp` by default, since a full-bleed band should meet the viewport edge without a radius. `rounded` suits a section used as an inset panel.
+A Section has square corners (`sharp`) by default, because a full-width band meets the edges of the screen. `rounded` suits a Section used as a panel inside the page.
 
 ```tsx demo
 <Col>
@@ -136,7 +136,7 @@ Use `row` for horizontal layout. `gap` is already on by default; pair with `noPa
 
 ## Full-height pages with minHDvh
 
-`minHDvh` makes the Section at least as tall as the visible viewport (`min-height: 100dvh`) and lets it grow with its content, for a sign-in or error page that centers its card with `itemsCenter justifyCenter`. `hDvh` makes it exactly that tall, for an app shell whose panes scroll on their own. Both follow a phone's browser bars, where `hScreen` (`100vh`) runs under them. Row, Col, Stack, Card, Container and the Grids take them too (from `@vaneui/ui` 1.12.1).
+For a page that is one centered card, such as sign-in, use `<Section minHDvh itemsCenter justifyCenter>`. It fills the screen and grows if the content is taller. Use `hDvh` for an app whose panels scroll on their own. Both allow for the browser bars on a phone, while `hScreen` can put content under them. Row, Col, Stack, Card, Container and the Grids take these props too.
 
 ```tsx
 <Section minHDvh itemsCenter justifyCenter>
@@ -163,7 +163,7 @@ Use `mobileStack` or `tabletStack` to switch from row to column layout on smalle
 
 ## Responsive sizing
 
-`responsiveSizing` (default) scales padding and gap at tablet and mobile breakpoints using `--py-tablet`, `--gap-mobile`, etc. Pass `responsiveSizing={false}` to lock a single size across all viewports.
+A Section has less padding and a smaller gap on tablets and phones. Pass `responsiveSizing={false}` to keep the desktop sizes on every screen.
 
 ```tsx demo
 <Col>
@@ -180,12 +180,12 @@ Use `mobileStack` or `tabletStack` to switch from row to column layout on smalle
 
 ## Semantic tag
 
-Section renders as `<div>` by default. Pass `as="section"` for a semantic `<section>` element, or `as="header"` / `as="footer"` / `as="aside"` for other landmarks.
+Section renders a `<div>`. Pass `as="header"`, `as="footer"` or `as="aside"` for a landmark, a region screen reader users can jump to. `as="section"` is one only when `aria-labelledby` names it.
 
 ```tsx demo
 <Col>
-  <Section as="section" border>
-    <Title>Semantic section</Title>
+  <Section as="section" aria-labelledby="semantic-section-title" border>
+    <Title id="semantic-section-title">Semantic section</Title>
     <Text>Renders as &lt;section&gt; in the DOM.</Text>
   </Section>
   <Section as="header" secondary filled>
@@ -197,30 +197,30 @@ Section renders as `<div>` by default. Pass `as="section"` for a semantic `<sect
 
 ## Page layout pattern
 
-The canonical full-bleed page band: a Section owns the outer padding and background, with a nested `Container` capping the inner reading width.
+Most page bands are a `Container` in a Section. The Section draws the full-width background and adds padding, and the Container limits the content width.
 
 ```tsx demo
 <Section secondary filled>
   <Container>
     <PageTitle>Getting started</PageTitle>
-    <Text>The Section handles the full-bleed background and outer padding. The Container constrains the inner content to a comfortable reading width.</Text>
+    <Text>The Section handles the full-bleed background and outer padding. The Container keeps the inner content at page width.</Text>
   </Container>
 </Section>
 ```
 
 ## Shadow when the page scrolls
 
-`scrollShadow` fades a drop shadow in over the first 32px of page scroll, so a sticky Section lifts off the content under it. Give the Section an appearance such as `primary`, so content does not show through. `--scroll-shadow` sets the shadow; at the top of the page the Section keeps its own box-shadow. It uses CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them draws no scroll shadow. Needs `@vaneui/ui` 1.8.6 or later.
+`scrollShadow` adds a drop shadow as the page starts to scroll, so a sticky Section stands out from the content under it. Give the Section an appearance such as `primary`, so content does not show through. The `--scroll-shadow` CSS variable changes the shadow. Where the browser cannot do the effect, no shadow shows ([Browser support](/docs/reference/browser-support)).
 
 ```tsx demo
-<Section sticky primary scrollShadow className="z-10">
+<Section sticky primary scrollShadow style={{ zIndex: 10 }}>
   <Text fontSemibold>Sticky band</Text>
 </Section>
 ```
 
 ## Numbers and narrow sections
 
-`tabularNums` gives every digit the same width in the text inside the Section (the setting is inherited), and `minW0` lets a Section in a flex row shrink below its content. Both need `@vaneui/ui` 1.9.0 or later.
+`tabularNums` gives every digit inside the Section the same width. `minW0` lets a Section in a flex row shrink below its content.
 
 ## Section do and don't
 
@@ -252,17 +252,17 @@ What you add:
 </Section>
 ```
 
-See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 
 ### Why doesn't my Section paint a background?
 
-A Section has no appearance by default, so it paints nothing and shows whatever is behind it. Give it one: `<Section primary>` paints the page surface, which a `data-theme="dark"` wrapper needs, `<Section secondary>` paints a faint gray band like the [first example](#basic-usage), and `<Section secondary filled>` a strong gray one like the band under [Appearances](#appearances). Add `border` when the band also needs a line around it.
+A Section has no appearance by default, so it paints nothing and shows whatever is behind it. Give it one: `<Section primary>` paints the page's background color, so a `data-theme="dark"` wrapper needs it. `<Section secondary>` paints a faint gray band like the [first example](#basic-usage), and `<Section secondary filled>` a strong gray one like the band under [Appearances](#appearances). Add `border` when the band also needs a line around it.
 
 ### How do I change a Section's padding with a class?
 
-Pass a class that sets the whole value, such as `py-16`, `px-8` or `p-12`. The theme repeats its padding for tablet and mobile, and a class like these replaces it at every width, phones included. A one-sided class such as `pt-16` wins only on desktop and gives way to the theme's padding below 1024px. A size prop such as `lg` keeps the scaling for smaller screens.
+With your own Tailwind build, pass a class that sets the whole value, such as `py-16`, `px-8` or `p-12`. The theme repeats its padding for tablet and mobile, and a class like these replaces it at every width, phones included. A one-sided class such as `pt-16` wins only on desktop and gives way to the theme's padding below 1024px. A size prop such as `lg` keeps the scaling for smaller screens.
 
 ### Should a Section render as a `<section>` element?
 

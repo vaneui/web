@@ -5,11 +5,11 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/select/S
 since: 1.1.0
 ---
 
-Use Select to pick a value such as a country or a currency from a long list, with the options passed as `<option>` and `<optgroup>` children. A handful of options that should all stay visible reads better as a [Radio](/docs/form-components/radio) group, and commands belong in a [Menu](/docs/overlay-components/menu). Inside a [Field](/docs/form-components/field) set to `readOnly`, Select stays read-only even though a native select has no such attribute: opening and keyboard changes are blocked, while Tab still moves focus.
+Use Select to pick one value from a long list, such as a country or a currency. If a few options should all stay visible, use a [Radio](/docs/form-components/radio) group. For commands, use a [Menu](/docs/overlay-components/menu).
 
 ## Basic usage
 
-Select renders a real `<select>`, so keyboard support, screen-reader semantics, form submission and constraint validation all come from the platform rather than from re-implemented JavaScript.
+Pass the choices as `<option>` and `<optgroup>` children. Select is a real `<select>`, so the keyboard, screen readers and forms work as they do in plain HTML.
 
 ```tsx demo
 <Field label="Country">
@@ -24,141 +24,160 @@ Select renders a real `<select>`, so keyboard support, screen-reader semantics, 
 </Field>
 ```
 
-The native arrow is replaced with a themed chevron that scales with the size prop. The field reserves room for it, so a long option never runs underneath. The selected value stays on one line, and at the same size a Select is as tall as an `Input` or a `Button`. In a `Row`, `noShrink` keeps the Select at its natural width.
+At the same size, a Select is as tall as an `Input` or a `Button`. The selected value stays on one line and never runs under the arrow. In a `Row`, `noShrink` keeps the Select at its natural width.
 
 ## Select, Radio or Menu: picking from a list
 
-Select is for one value from a list too long to show in full, such as a country, a currency or a time zone. For other choices, use another control:
+Select suits a list too long to show in full, such as countries or time zones. For other choices, use another control:
 
 - Two to about five options that should stay visible: a [Radio](/docs/form-components/radio) group, or [SegmentedControl](/docs/form-components/segmented-control) for short options side by side.
 - Commands such as "Duplicate" or "Delete": a [Menu](/docs/overlay-components/menu), since an option is a value, not an action.
-- Several values from a list: a group of [Checkbox](/docs/form-components/checkbox) controls, which shows every choice, instead of `multiple`, which needs Ctrl or Cmd to pick a second option.
+- Several values from a list: a group of [Checkbox](/docs/form-components/checkbox) controls. With `multiple`, a user has to hold Ctrl or Cmd to pick a second option.
 
 ## The dropdown list
 
-A native `<select>` hands its option list to the operating system, which draws a flat, square, unpadded menu. Page CSS reaches only the text and background color of an option, because the options get no layout box.
+In Chrome and Edge the open list looks like a VaneUI [Menu](/docs/overlay-components/menu) and takes the colors of the field. Other browsers, Safari and Firefox included, show the system's own list. You set nothing for this. See [Browser support](/docs/reference/browser-support).
 
-On engines that support both `appearance: base-select` and `overflow-clip-margin` (Chrome and Edge; Safari has the first but not the second, so it keeps the OS picker) the list becomes real DOM instead, and VaneUI styles it to match a `Menu`: themed surface, border, radius, shadow, padded rows, a hover state, and a checkmark on the selected option. Everywhere else the OS picker still appears, with `option` and `optgroup` carrying the field's surface and text colors so the list at least stays on your palette in both light and dark mode.
-
-The list opens below the field when all of it fits there, or at least 12rem of a long list, and above it otherwise (`@vaneui/ui` 1.13.0; before, a field near the bottom of the window opened a list one option tall below it). Browsers default to whichever side has more room, which sends the list upward for any field past the middle of the window even when there is space below it, so VaneUI keeps below first. From 1.13.0, `Escape` on an open list in a Modal closes the list only, and the next `Escape` closes the dialog.
-
-Options are children of the field, so they inherit its colors: the list follows the appearance and variant you set rather than staying pinned to the light surface. A disabled option, typically a placeholder, fades toward the list's own background instead of a fixed gray, so it stays readable on a filled list too.
-
-You do not opt in: the styled list sits behind an `@supports` rule, and the control is the same `<select>` either way.
+The list opens below the field when there is enough room, and above it otherwise.
 
 ## Sizes
 
-Selects come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The chevron and the room reserved for it scale with the field.
+Selects come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The arrow grows with the text.
 
 ```tsx demo
 <Col>
-  <Select aria-label="Size" xs defaultValue="sm">
-    <option value="xs">Extra small</option>
-    <option value="sm">Small</option>
-    <option value="md">Medium</option>
-    <option value="lg">Large</option>
-  </Select>
-  <Select aria-label="Size" defaultValue="sm">
-    <option value="xs">Extra small</option>
-    <option value="sm">Small</option>
-    <option value="md">Medium</option>
-    <option value="lg">Large</option>
-  </Select>
-  <Select aria-label="Size" md defaultValue="sm">
-    <option value="xs">Extra small</option>
-    <option value="sm">Small</option>
-    <option value="md">Medium</option>
-    <option value="lg">Large</option>
-  </Select>
-  <Select aria-label="Size" lg defaultValue="sm">
-    <option value="xs">Extra small</option>
-    <option value="sm">Small</option>
-    <option value="md">Medium</option>
-    <option value="lg">Large</option>
-  </Select>
-  <Select aria-label="Size" xl defaultValue="sm">
-    <option value="xs">Extra small</option>
-    <option value="sm">Small</option>
-    <option value="md">Medium</option>
-    <option value="lg">Large</option>
-  </Select>
+  <Field label="Extra small">
+    <Select xs>
+      <option>Austria</option>
+      <option>Cyprus</option>
+      <option>Estonia</option>
+    </Select>
+  </Field>
+  <Field label="Small (default)">
+    <Select>
+      <option>Austria</option>
+      <option>Cyprus</option>
+      <option>Estonia</option>
+    </Select>
+  </Field>
+  <Field label="Medium">
+    <Select md>
+      <option>Austria</option>
+      <option>Cyprus</option>
+      <option>Estonia</option>
+    </Select>
+  </Field>
+  <Field label="Large">
+    <Select lg>
+      <option>Austria</option>
+      <option>Cyprus</option>
+      <option>Estonia</option>
+    </Select>
+  </Field>
+  <Field label="Extra large">
+    <Select xl>
+      <option>Austria</option>
+      <option>Cyprus</option>
+      <option>Estonia</option>
+    </Select>
+  </Field>
 </Col>
 ```
 
 ## Appearances
 
-Selects are `primary` by default and take the same appearance props as `Input`.
+Selects are `primary` by default and take the same appearance props as [Input](/docs/form-components/input).
 
 ```tsx demo
-<Row flexWrap>
-  <Select aria-label="Currency" className="w-40" defaultValue="eur">
-    <option value="eur">Primary</option>
-    <option value="usd">US dollar</option>
-  </Select>
-  <Select aria-label="Currency" success className="w-40" defaultValue="eur">
-    <option value="eur">Success</option>
-    <option value="usd">US dollar</option>
-  </Select>
-  <Select aria-label="Currency" warning className="w-40" defaultValue="eur">
-    <option value="eur">Warning</option>
-    <option value="usd">US dollar</option>
-  </Select>
-  <Select aria-label="Currency" danger className="w-40" defaultValue="eur">
-    <option value="eur">Danger</option>
-    <option value="usd">US dollar</option>
-  </Select>
-</Row>
+<Grid4>
+  <Field label="Primary (default)">
+    <Select defaultValue="eur">
+      <option value="eur">Euro</option>
+      <option value="usd">US dollar</option>
+    </Select>
+  </Field>
+  <Field label="Success">
+    <Select success defaultValue="eur">
+      <option value="eur">Euro</option>
+      <option value="usd">US dollar</option>
+    </Select>
+  </Field>
+  <Field label="Warning">
+    <Select warning defaultValue="eur">
+      <option value="eur">Euro</option>
+      <option value="usd">US dollar</option>
+    </Select>
+  </Field>
+  <Field label="Danger">
+    <Select danger defaultValue="eur">
+      <option value="eur">Euro</option>
+      <option value="usd">US dollar</option>
+    </Select>
+  </Field>
+</Grid4>
 ```
 
 ## Variants
 
-`outline` is the default. The dropdown list takes its colors from the field, so a `filled` Select opens a filled list rather than a light one on a dark control. `ghost` drops the field's own surface but keeps the list opaque, since a see-through popup would render the options unreadable.
+`outline` is the default. A `filled` Select opens a filled list to match. `ghost` removes the field's background, and its list stays solid so the options are readable.
 
 ```tsx demo
-<Row flexWrap>
-  <Select aria-label="Currency" className="w-40" defaultValue="eur">
-    <option value="eur">Outline</option>
-    <option value="usd">US dollar</option>
-  </Select>
-  <Select aria-label="Currency" filled className="w-40" defaultValue="eur">
-    <option value="eur">Filled</option>
-    <option value="usd">US dollar</option>
-  </Select>
-  <Select aria-label="Currency" ghost className="w-40" defaultValue="eur">
-    <option value="eur">Ghost</option>
-    <option value="usd">US dollar</option>
-  </Select>
-</Row>
+<Grid3>
+  <Field label="Outline (default)">
+    <Select defaultValue="eur">
+      <option value="eur">Euro</option>
+      <option value="usd">US dollar</option>
+    </Select>
+  </Field>
+  <Field label="Filled">
+    <Select filled defaultValue="eur">
+      <option value="eur">Euro</option>
+      <option value="usd">US dollar</option>
+    </Select>
+  </Field>
+  <Field label="Ghost">
+    <Select ghost defaultValue="eur">
+      <option value="eur">Euro</option>
+      <option value="usd">US dollar</option>
+    </Select>
+  </Field>
+</Grid3>
 ```
 
 ## Shapes
 
-`squircle` is the default (`rounded` draws plain round corners), and the shape carries through to the dropdown: a `sharp` Select opens a sharp list rather than a rounded one on a square field.
-
-`pill` is the exception. It reshapes the field only, because a pill radius is effectively infinite and a tall list box given that radius swallows its own first and last rows.
+`squircle` is the default, and `rounded` draws plain round corners. The open list follows the shape of the field. `pill` is the exception: it rounds the field only.
 
 ```tsx demo
-<Row flexWrap>
-  <Select aria-label="Currency" rounded className="w-40" defaultValue="eur">
-    <option value="eur">Rounded</option>
-    <option value="usd">US dollar</option>
-  </Select>
-  <Select aria-label="Currency" pill className="w-40" defaultValue="eur">
-    <option value="eur">Pill</option>
-    <option value="usd">US dollar</option>
-  </Select>
-  <Select aria-label="Currency" sharp className="w-40" defaultValue="eur">
-    <option value="eur">Sharp</option>
-    <option value="usd">US dollar</option>
-  </Select>
-</Row>
+<Grid3>
+  <Field label="Rounded">
+    <Select rounded defaultValue="eur">
+      <option value="eur">Euro</option>
+      <option value="usd">US dollar</option>
+    </Select>
+  </Field>
+  <Field label="Pill">
+    <Select pill defaultValue="eur">
+      <option value="eur">Euro</option>
+      <option value="usd">US dollar</option>
+    </Select>
+  </Field>
+  <Field label="Sharp">
+    <Select sharp defaultValue="eur">
+      <option value="eur">Euro</option>
+      <option value="usd">US dollar</option>
+    </Select>
+  </Field>
+</Grid3>
 ```
 
 ## States
 
-`invalid` adds a danger border and ring, turns the chevron danger, and emits `aria-invalid`. Pair it with `Field` to attach the message.
+`invalid` adds a danger border and ring and sets `aria-invalid`. Put the Select in a [Field](/docs/form-components/field) to show a message with it.
 
-A Select the user has left invalid (a `required` field with no choice) takes the danger border, ring and chevron through `:user-invalid` without the `invalid` prop, from `@vaneui/ui` 1.8.6. It sets no `aria-invalid`, so pass `invalid` or a Field `error` to announce it.
+A `required` Select that the user leaves empty also turns red on its own. That sets no `aria-invalid`, so pass `invalid` or a Field `error` to tell screen readers.
+
+`readOnly`, on the Select or on a Field around it, stops the list from opening and the value from changing. Tab still moves focus.
 
 ```tsx demo
 <Col>
@@ -182,7 +201,7 @@ A Select the user has left invalid (a `required` field with no choice) takes the
 
 ## Placeholder
 
-`placeholder` adds a muted first option that prompts for a choice. It is disabled and hidden from the list, so it can't be picked again, and an uncontrolled Select starts on it; with `required`, the empty value fails validation. `multiple` ignores it, and `<Field select placeholder="...">` passes it through. The prop needs `@vaneui/ui` 1.5.0 or later.
+`placeholder` shows a prompt until the user picks an option. The user cannot pick the prompt again, and with `required` an untouched Select fails validation. `<Field select placeholder="...">` passes it through, and a `multiple` Select ignores it.
 
 ```tsx demo
 <Col>
@@ -201,7 +220,7 @@ A Select the user has left invalid (a `required` field with no choice) takes the
 
 ## Option groups
 
-An `optgroup` labels a run of related options, and the placeholder stays above the groups.
+An `optgroup` puts a heading over related options. The placeholder stays above the groups.
 
 ```tsx demo
 <Field label="Region" description="Sets your default currency.">
@@ -219,10 +238,10 @@ An `optgroup` labels a run of related options, and the placeholder stays above t
 
 ## Icon or prefix at the start
 
-`prefix` puts an icon or a short text in a section inside the field, before the selected option. The field reserves the measured width of the section, and the section takes the field's size. The end of a Select holds its chevron, so it takes no `suffix`. `prefix` needs `@vaneui/ui` 1.17.0 or later.
+`prefix` puts an icon or a short text inside the field, before the selected option. A Select has no `suffix`, because the arrow sits at its end.
 
 ```tsx demo
-<Select aria-label="Region" className="max-w-xs" prefix={<Globe/>}>
+<Select aria-label="Region" prefix={<Globe/>}>
   <option>Europe</option>
   <option>North America</option>
   <option>Asia Pacific</option>
@@ -231,7 +250,7 @@ An `optgroup` labels a run of related options, and the placeholder stays above t
 
 ## Fitting the selected option
 
-`autosize` makes the Select as wide as its selected option instead of filling the line, which suits a control inside a sentence. Browsers without `field-sizing` (before Safari 26.2 and Firefox 152) keep the field at full width. `autosize` needs `@vaneui/ui` 1.8.6 or later.
+`autosize` makes the Select as wide as its selected option, which suits a control inside a sentence. A browser that cannot do this keeps the field at full width. See [Browser support](/docs/reference/browser-support).
 
 ```tsx demo
 <Row>
@@ -260,7 +279,7 @@ An `optgroup` labels a run of related options, and the placeholder stays above t
 
 ## Select keyboard and screen reader support
 
-Select renders a native `<select>` in a wrapper that draws the chevron, which is decoration (`aria-hidden`). A screen reader reads the label, "combo box" or "pop-up button" depending on the platform, and the selected option.
+Select renders a native `<select>`, and its arrow is decoration (`aria-hidden`). A screen reader reads the label, "combo box" or "pop-up button" depending on the platform, and the selected option.
 
 | Key | Action |
 |-----|--------|
@@ -269,9 +288,9 @@ Select renders a native `<select>` in a wrapper that draws the chevron, which is
 | A letter | Jumps to the next option that starts with it |
 | Escape | Closes the open list; inside a Modal it closes the list only, and the next Escape closes the dialog |
 
-Which key opens the list (Space, Enter or Alt+Down Arrow) depends on the platform. A Select shows a focus ring from the keyboard. `readOnly`, on the Select or a Field around it, blocks opening and every key but Tab. The `placeholder` option is disabled and hidden from the list, and `invalid` or a Field's `error` sets `aria-invalid`.
+Which key opens the list (Space, Enter or Alt+Down Arrow) depends on the platform. A Select shows a focus ring from the keyboard.
 
-What you add: a visible label (Field or Label; several examples on this page use `aria-label` only to stay short), and `required` when a choice is needed. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
+What you add: a visible label (Field or Label; some examples on this page use `aria-label` only to stay short), and `required` when a choice is needed. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
@@ -290,12 +309,12 @@ Set app-wide Select defaults with `ThemeProvider`'s `themeDefaults`. Select has 
 
 ### Can a Select filter its options as the user types?
 
-No. Select is a native `<select>`: typing jumps to the first option that starts with those letters, but nothing is filtered. VaneUI ships no combobox, and the [Roadmap](/docs/reference/roadmap#planned-components) lists one as planned. A searchable list needs one built from an `Input`, a `Popup` and options with `role="option"`, such as NavLinks with `aria-selected` as in [Selected options in a listbox](/docs/basic-components/navlink#selected-options-in-a-listbox), plus the keyboard handling of the combobox pattern.
+No. Typing jumps to the first option that starts with those letters, but nothing is filtered. VaneUI has no combobox yet, and the [Roadmap](/docs/reference/roadmap#planned-components) lists one as planned. To build a searchable list, combine an `Input`, a `Popup` and options with `role="option"`, such as NavLinks with `aria-selected` as in [Selected options in a listbox](/docs/basic-components/navlink#selected-options-in-a-listbox). Add the keyboard handling of the combobox pattern.
 
 ### How do I make a Select narrower?
 
-Pass the width in `className`, for example `className="w-48"`. Select is `wFull` by default, and `className` and the width props go to the wrapper that holds the field and its chevron, so the chevron stays at the field's edge. Since `@vaneui/ui` 1.8.0 the sizing part of `style` (width, margin, flex) goes to that wrapper too, so `style={{ width: 200 }}` narrows the field and keeps the chevron with it. Since 1.11.0 the flex props (`flex1`, `flexAuto`, `flexNone`) go to the wrapper as well, so `<Select flex1>` grows in a `Row` like an Input next to it, and since 1.12.1 `alignSelfCenter` and the other `alignSelf*` props go there too. The rest of `style` stays on the `<select>`.
+A Select fills the width of its container. To make it as wide as its value, use `autosize`. To give it a fixed width, put it in a narrower layout, or use a class such as `w-48`, which needs your own Tailwind build (see [Installation](/docs/getting-started/installation)). The width, `className` and the flex props such as `flex1` apply to the whole field, arrow included.
 
 ### How do I clear a Select back to its placeholder?
 
-Set its `value` to an empty string. The `placeholder` renders as a first option with an empty value, so a controlled Select with `value=""` shows the prompt again, and with `required` it fails validation until the user picks an option. A Select without a `placeholder` needs its own `<option value="">` to return to. In an uncontrolled form, a reset button restores `defaultValue`.
+Set its `value` to an empty string. With `required`, the Select then fails validation until the user picks an option. A Select without a `placeholder` needs its own `<option value="">` to return to. In an uncontrolled form, a reset button restores `defaultValue`.

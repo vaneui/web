@@ -6,11 +6,11 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/accordio
 since: 1.8.6
 ---
 
-Accordion shows a group of titled rows that expand to reveal their content, such as an FAQ or a set of settings. Each `AccordionItem` is a native `<details>` element, so the browser owns the open state, the Enter and Space keys on the row, and find-in-page. For a panel that stays fully visible, use a [Card](/docs/layout-components/card). Accordion and AccordionItem need `@vaneui/ui` 1.8.6 or later.
+Accordion shows a group of titled rows that expand to reveal their content, such as an FAQ or a set of settings. Each `AccordionItem` is a native `<details>` element, so the browser handles opening and closing, the Enter and Space keys and find-in-page. For a panel that stays fully visible, use a [Card](/docs/layout-components/card).
 
-## One item open at a time
+## Basic usage
 
-The items of an Accordion share a generated `name`, so opening one closes the other. Give an item a `title` for its row and put the content inside it. Wrap the content in `Text` or other components: the item adds the padding.
+One item is open at a time: opening one closes the other, because the items share a generated `name`. Give an item a `title` for its row and put the content inside it. Wrap the content in `Text` or other components: the item adds the padding.
 
 ```tsx demo
 <Accordion>
@@ -84,9 +84,9 @@ return (
 
 ## Sizes
 
-Accordion comes in `xs`, `sm`, `md` (default), `lg` and `xl`. The items follow the size of the Accordion, so you set it once. Text in an item runs on the [panel scale](/docs/foundations/typography#panel-scale-inside-cards-dialogs-and-popups): an unsized `Text` is 14px.
+Accordion comes in `xs`, `sm`, `md` (default), `lg` and `xl`. The items follow the size of the Accordion, so you set it once. Text in an item is smaller than on the page, as in a Card: a `Text` with no size is 14px ([panel type sizes](/docs/foundations/typography#panel-scale-inside-cards-dialogs-and-popups)).
 
-From `@vaneui/ui` 1.16.0, a row and its content take the inline padding of a `Card` of the same size: 12, 16, 24, 32 and 40px from `xs` to `xl`, stepping down to 12, 16, 20, 24 and 32px below 1024px and 8, 12, 16, 20 and 24px below 768px. To keep the desktop value at every width, turn `responsiveSizing` off on both parts:
+The rows have the same side padding as a `Card` of the same size, and less of it on a tablet and a phone. To keep the desktop padding on every screen, turn `responsiveSizing` off on both parts:
 
 ```tsx
 <ThemeProvider themeDefaults={{ accordion: { summary: { responsiveSizing: false }, content: { responsiveSizing: false } } }}>
@@ -125,7 +125,7 @@ Accordion takes the appearance props (`accent`, `success`, `danger` and the rest
 
 ## Variants
 
-The variant goes on the Accordion. `outline` (default) draws the border and the dividers, `ghost` keeps the dividers only, and `filled` tints the group.
+The variant goes on the Accordion. `outline` (default) draws the border and the dividers, `ghost` keeps the dividers only, and `filled` gives the group a solid background.
 
 ```tsx demo
 <Col>
@@ -138,7 +138,7 @@ The variant goes on the Accordion. `outline` (default) draws the border and the 
     <AccordionItem title="Second row"><Text>More content.</Text></AccordionItem>
   </Accordion>
   <Accordion filled>
-    <AccordionItem title="Filled" defaultOpen><Text>A tinted group.</Text></AccordionItem>
+    <AccordionItem title="Filled" defaultOpen><Text>A solid background.</Text></AccordionItem>
     <AccordionItem title="Second row"><Text>More content.</Text></AccordionItem>
   </Accordion>
 </Col>
@@ -146,7 +146,7 @@ The variant goes on the Accordion. `outline` (default) draws the border and the 
 
 ## Shapes
 
-`squircle` is the default. `rounded`, `pill` and `sharp` change the corners of the group, as on [Card](/docs/layout-components/card).
+`squircle`, a soft and smooth corner, is the default. `rounded`, `pill` and `sharp` change the corners of the group, as on [Card](/docs/layout-components/card).
 
 ```tsx demo
 <Accordion sharp>
@@ -163,7 +163,7 @@ The variant goes on the Accordion. `outline` (default) draws the border and the 
 
 ### Disabled items
 
-`disabled` on an item keeps it closed and out of reach of the keyboard. The row keeps the pointer and shows `not-allowed` (from `@vaneui/ui` 1.15.0), and a click does nothing.
+`disabled` on an item keeps it closed and out of reach of the keyboard. The pointer shows `not-allowed` over its row, and a click does nothing.
 
 ```tsx demo
 <Accordion>
@@ -178,7 +178,7 @@ The variant goes on the Accordion. `outline` (default) draws the border and the 
 
 ## Height animation and find-in-page
 
-Where the browser supports both `::details-content` and `interpolate-size` (Chrome 131 and later), the item animates its height as it opens and closes. Elsewhere (Safari and Firefox today), and with reduced motion, it opens at once. Because the content is real DOM inside a `<details>`, find-in-page opens a closed item that contains the match.
+The item animates its height as it opens and closes. In Safari and Firefox, and with reduced motion, it opens at once ([Browser support](/docs/reference/browser-support)). The content of a closed item is still on the page, so find-in-page can open the item that holds a match.
 
 ## Keep controls out of the title
 
@@ -198,7 +198,7 @@ The whole row is the toggle, so a button or link inside `title` would trigger bo
 
 ## Other props
 
-`AccordionItem` and `Accordion` take these besides the boolean props.
+Besides the on/off props such as `lg` or `ghost`, `AccordionItem` and `Accordion` take these.
 
 | Prop | Default | Description |
 |------|---------|-------------|
@@ -206,7 +206,7 @@ The whole row is the toggle, so a button or link inside `title` would trigger bo
 | `defaultOpen` | `false` | Opens the item at first, for an uncontrolled item |
 | `open` |  | Open state of a controlled item. Pair it with `onOpenChange` |
 | `onOpenChange` |  | Called with the new state when the user opens or closes the item |
-| `disabled` | `false` | Keeps the item as it is and takes its row out of the Tab order |
+| `disabled` | `false` | Keeps the item closed and takes its row out of the Tab order |
 | `multiple` | `false` | On `Accordion`: lets several items be open at once |
 | `name` | generated | On `Accordion`: group name the items share. Ignored with `multiple` |
 
@@ -233,14 +233,14 @@ Each `AccordionItem` renders a native `<details>` element with a `<summary>` row
 | Tab, Shift+Tab | Move to the next or previous row, or to a link or control in an open item |
 | Enter, Space | Open or close the focused row |
 
-The arrow keys do not move between rows. A row shows a focus ring from the keyboard and none on a click; the ring reaches 3:1 in light, in dark and on a fill (from `@vaneui/ui` 1.15.0). Screen readers announce the row by its title, with its expanded or collapsed state; the chevron is hidden from them (`aria-hidden`). A `disabled` item gets `aria-disabled="true"` on its row and leaves the Tab order, and neither a click nor a key opens it.
+The arrow keys do not move between rows. A row shows a focus ring from the keyboard and none on a click. Screen readers announce the row by its title, with its expanded or collapsed state; the chevron is hidden from them (`aria-hidden`). A `disabled` item gets `aria-disabled="true"` on its row and leaves the Tab order, and neither a click nor a key opens it.
 
 What you add:
 
 - A heading above the Accordion (`SectionTitle` or `Title`). The rows are not headings, so a screen reader's list of headings skips them.
 - Content wrapped in `Text` and other components, with buttons and links in the content, never in `title` (see [Keep controls out of the title](#keep-controls-out-of-the-title)).
 
-See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 

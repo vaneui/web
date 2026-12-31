@@ -31,7 +31,11 @@ Put an SVG inside a control and it takes that control's icon size, with no prop 
 
 ## The Icon component has a larger scale
 
-For an icon that stands on its own, such as in an empty state or a feature list, wrap it in [`Icon`](/docs/basic-components/icon). Its sizes are 12, 16, 20, 24 and 32px, and `md` (20px) is the default.
+For an icon that stands on its own, such as in an empty state or a feature list, wrap it in [`Icon`](/docs/basic-components/icon). `md` is the default.
+
+| Size | `xs` | `sm` | `md` | `lg` | `xl` |
+|------|------|------|------|------|------|
+| `Icon` | 12px | 16px | 20px | 24px | 32px |
 
 ```tsx preview
 <Row flexWrap itemsEnd>
@@ -170,7 +174,7 @@ One CSS rule mirrors every icon you mark with a class, such as `<ArrowRight clas
 }
 ```
 
-The [Accessibility](/docs/foundations/accessibility) page lists the names and labels each screen needs.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Icon tokens and code
 

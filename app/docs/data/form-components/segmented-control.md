@@ -6,7 +6,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/segmente
 since: 1.8.0
 ---
 
-SegmentedControl picks one option out of a few short ones that sit side by side, such as a status filter, a list or grid view, or a billing period. Each segment is a native radio inside a `<label>`, so a click anywhere on it selects it, the arrow keys move the selection and a form submits the value. For a long list of options, use a [Select](/docs/form-components/select); for options that need a line of description each, use a [Radio](/docs/form-components/radio) group; to move between pages, use [NavLink](/docs/basic-components/navlink) with `indicatorBottom`. SegmentedControl needs `@vaneui/ui` 1.8.0 or later.
+SegmentedControl picks one option out of a few short ones that sit side by side, such as a status filter, a list or grid view, or a billing period. The control is a row of segments, one per option. Each segment is a native radio inside a `<label>`, so a click anywhere on it selects it. The arrow keys move the selection, and a form submits the value.
 
 ## Basic usage
 
@@ -20,7 +20,7 @@ Give each `SegmentedControlItem` a `value`, and the control an `aria-label` or a
 </SegmentedControl>
 ```
 
-The control renders `role="radiogroup"` on a neutral track. The selected segment is raised as a surface with a shadow, and a thin line separates two segments that are not selected.
+The control renders `role="radiogroup"` on a neutral gray track. The selected segment stands out from the track with its own background and a shadow, and a thin line separates two segments that are not selected.
 
 ## SegmentedControl, Radio or NavLink: choosing for a few options
 
@@ -62,22 +62,52 @@ The control is `sm` by default, as are Button and Input, and at every size it is
 
 ```tsx demo
 <Col>
-  {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(size => (
-    <Row key={size} flexWrap>
-      <SegmentedControl {...{ [size]: true }} aria-label={`Period, ${size}`} defaultValue="week">
-        <SegmentedControlItem value="day">Day</SegmentedControlItem>
-        <SegmentedControlItem value="week">Week</SegmentedControlItem>
-        <SegmentedControlItem value="month">Month</SegmentedControlItem>
-      </SegmentedControl>
-      <Button {...{ [size]: true }}>Apply</Button>
-    </Row>
-  ))}
+  <Row flexWrap>
+    <SegmentedControl xs aria-label="Period, xs" defaultValue="week">
+      <SegmentedControlItem value="day">Day</SegmentedControlItem>
+      <SegmentedControlItem value="week">Week</SegmentedControlItem>
+      <SegmentedControlItem value="month">Month</SegmentedControlItem>
+    </SegmentedControl>
+    <Button xs>Apply</Button>
+  </Row>
+  <Row flexWrap>
+    <SegmentedControl aria-label="Period, sm" defaultValue="week">
+      <SegmentedControlItem value="day">Day</SegmentedControlItem>
+      <SegmentedControlItem value="week">Week</SegmentedControlItem>
+      <SegmentedControlItem value="month">Month</SegmentedControlItem>
+    </SegmentedControl>
+    <Button>Apply</Button>
+  </Row>
+  <Row flexWrap>
+    <SegmentedControl md aria-label="Period, md" defaultValue="week">
+      <SegmentedControlItem value="day">Day</SegmentedControlItem>
+      <SegmentedControlItem value="week">Week</SegmentedControlItem>
+      <SegmentedControlItem value="month">Month</SegmentedControlItem>
+    </SegmentedControl>
+    <Button md>Apply</Button>
+  </Row>
+  <Row flexWrap>
+    <SegmentedControl lg aria-label="Period, lg" defaultValue="week">
+      <SegmentedControlItem value="day">Day</SegmentedControlItem>
+      <SegmentedControlItem value="week">Week</SegmentedControlItem>
+      <SegmentedControlItem value="month">Month</SegmentedControlItem>
+    </SegmentedControl>
+    <Button lg>Apply</Button>
+  </Row>
+  <Row flexWrap>
+    <SegmentedControl xl aria-label="Period, xl" defaultValue="week">
+      <SegmentedControlItem value="day">Day</SegmentedControlItem>
+      <SegmentedControlItem value="week">Week</SegmentedControlItem>
+      <SegmentedControlItem value="month">Month</SegmentedControlItem>
+    </SegmentedControl>
+    <Button xl>Apply</Button>
+  </Row>
 </Col>
 ```
 
 ## Appearances and variants of the selected segment
 
-The appearance and the variant color the selected segment, and the track stays neutral. `outline`, the default, raises a segment in the page color with a border in the appearance color; `filled` fills it with the appearance color; `ghost` drops the track and tints the selected segment. From `@vaneui/ui` 1.16.0, a segment that is not selected tints its background under the pointer and when pressed.
+The appearance and the variant color the selected segment, and the track stays neutral. `outline`, the default, raises a segment in the page color with a border in the appearance color; `filled` fills it with the appearance color; `ghost` drops the track and tints the selected segment. A segment that is not selected changes its background under the pointer and when pressed.
 
 ```tsx demo
 <Col>
@@ -149,7 +179,7 @@ A segment with its own appearance or variant keeps it, which suits a choice wher
 
 ## Sliding selection
 
-Where the browser supports CSS anchor positioning (Safari 26, Firefox 147 and Chrome), the selected surface slides to the segment picked next, and moves at once with reduced motion. The control draws that surface once, and the selected segment's own background turns transparent. A segment with its own appearance, size, variant or shape, or a disabled one, paints its surface itself. Other browsers show the selected segment's own surface. The sliding surface needs `@vaneui/ui` 1.8.6 or later.
+The highlight slides to the segment you pick. With reduced motion, or in an older browser, it moves at once. It also moves at once to a disabled segment, or to one with its own appearance, size, variant or shape. See [Browser support](/docs/reference/browser-support).
 
 ```tsx demo
 <SegmentedControl aria-label="Period" defaultValue="week">
@@ -179,7 +209,7 @@ An icon takes the size of the segment's text. A segment with only an icon needs 
 
 ## Fill the width
 
-The control is as wide as its segments, also in a Card, a `Col` or a Field, which stretch their other children. In a container narrower than its segments (a phone's Card) the control stops at the container's width, the segments shrink and a label without room ends in an ellipsis. Before `@vaneui/ui` 1.13.0 it ran past the container's edge. `wFull` stretches the control to the width of its container and shares it out between the segments. Before `@vaneui/ui` 1.8.4 the control filled the width of a Card, `Col`, `Stack` or Field without `wFull`.
+The control is as wide as its segments, also in a Card, a `Col` or a Field, which stretch their other children. In a narrow container, such as a Card on a phone, the segments shrink and a long label ends in an ellipsis. `wFull` stretches the control across its container and shares the width between the segments.
 
 ```tsx demo
 <SegmentedControl wFull aria-label="Billing" defaultValue="year">
@@ -192,7 +222,7 @@ The control is as wide as its segments, also in a Card, a `Col` or a Field, whic
 
 Inside a [Field](/docs/form-components/field), the control is labelled by the Field's label and described by its help text, and it takes the Field's `disabled`, `required` and `readOnly`, and its `error` as a danger ring. `name` is the key the form submits; without one the control generates a name, so its segments still act as one group.
 
-`readOnly` and `invalid` on the control do the same without a Field, and win over the Field's: `readOnly` keeps the selection (a click or an arrow key changes nothing), and `invalid` draws the danger ring and sets `aria-invalid`. They need `@vaneui/ui` 1.8.4 or later.
+You can also set `readOnly` and `invalid` on the control itself, where they win over the Field's. `readOnly` keeps the selection: a click or an arrow key changes nothing. `invalid` draws the danger ring and sets `aria-invalid`.
 
 ```tsx demo
 <form onSubmit={event => event.preventDefault()}>
@@ -264,7 +294,7 @@ The focus ring is drawn on the segment itself, inside the track. The control set
 
 A segment's `className` and `style` go to its `<label>`, so they change how the segment looks. `ref`, `aria-label`, `id` and the other attributes go to its radio.
 
-What you add: a name for the control (`aria-label`, or a Field label), an `aria-label` on each segment that shows only an icon, and a `name` in a form that is submitted. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
+What you add: a name for the control (`aria-label`, or a Field label), an `aria-label` on each segment that shows only an icon, and a `name` in a form that is submitted. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
