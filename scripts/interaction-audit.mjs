@@ -2189,6 +2189,27 @@ export async function runCheck(browser, name, fn, timeout = CHECK_TIMEOUT) {
   }
 }
 
+/** A link to a heading further down shows the whole heading, below the bars that stick to the top */
+export async function linkedHeading(browser, base, path) {
+  const issues = [];
+  for (const width of [1280, 375]) {
+    const page = await open(browser, base, path, { width });
+    const id = await page.evaluate(() => [...document.querySelectorAll('main :is(h2, h3) a[id]')].find((a) => a.getBoundingClientRect().top > 2 * innerHeight)?.id);
+    if (id) {
+      await page.evaluate((hash) => { location.hash = hash; }, id);
+      await settle(page, 200);
+      const cover = await page.evaluate((target) => {
+        const heading = document.getElementById(target).closest('h2, h3'), box = heading.getBoundingClientRect();
+        const top = document.elementFromPoint(box.left + 2, box.top + 1);
+        return top && (heading.contains(top) || top.contains(heading)) ? null : `${top?.tagName.toLowerCase() ?? 'nothing'} "${(top?.textContent ?? '').trim().slice(0, 30)}"`;
+      }, id);
+      if (cover) issues.push(`toc: ${width}px: a link to #${id} leaves the heading under ${cover}`);
+    }
+    await page.context().close();
+  }
+  return issues;
+}
+
 /** All checks for one page; each returns nothing on a page without the thing it checks */
 export async function auditInteractions(browser, base, path) {
   const issues = [];
@@ -2202,6 +2223,7 @@ export async function auditInteractions(browser, base, path) {
   await run('keyboard', () => walk(browser, base, path, { width: 375, backward: true }));
   if (path.startsWith('/docs/')) await run('toc', () => toc(browser, base, path));
   if (path.startsWith('/docs/')) await run('toc-order', () => tocOrder(browser, base, path));
+  if (path.startsWith('/docs/')) await run('linked-heading', () => linkedHeading(browser, base, path));
   await run('copy', () => copy(browser, base, path));
   await run('copy-refused', () => refusedCopy(browser, base, path));
   await run('copy-again', () => secondCopy(browser, base, path));

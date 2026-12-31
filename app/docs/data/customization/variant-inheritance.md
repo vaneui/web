@@ -7,11 +7,11 @@ This page shows which is which, and how to change it. The colors travel through 
 A component with an appearance, such as `primary` or `danger`, sets color variables for itself and everything inside it. A component without one reads the variables of its nearest ancestor. With no ancestor, it reads the page's colors.
 
 ```text
-:root                           → --text-color: dark, --bg-color: white
-  <Card filled primary>         → --text-color: white, --bg-color: dark  (sets its own)
-    <Button>                    → --text-color: dark, --bg-color: white  (sets its own)
-    <Text>                      → white text from the Card               (borrows)
-    <Mark>                      → --bg-color: amber, --text-color: dark  (sets its own)
+:root                    dark text on white
+  <Card filled primary>  sets its own: white text on dark
+    <Button>             sets its own: dark text on white
+    <Text>               borrows the white text of the Card
+    <Mark>               sets its own: dark text on amber
 ```
 
 ## Which components set vs. inherit
