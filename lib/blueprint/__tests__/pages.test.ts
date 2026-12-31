@@ -115,6 +115,35 @@ test('no drawing marks a size its example sets', async () => {
   assert.deepEqual(marked, []);
 });
 
+/** The components with a corner of their own: the ends of a pill are half its height, no size to mark */
+const CORNERED = [
+  'button', 'icon-button', 'navlink', 'chip', 'code', 'kbd', 'alert', 'skeleton',
+  'input', 'checkbox', 'field', 'textarea', 'select', 'segmented-control',
+  'card', 'accordion', 'img', 'modal', 'popup', 'menu', 'tooltip',
+];
+
+test('every component with a corner of its own has it marked, and no pill has', async () => {
+  const { blueprintPages } = await import('../../../app/blueprint/pages');
+  const corners = Object.entries(blueprintPages).flatMap(([slug, { marks }]) => marks.filter((mark) => mark.measure === 'radius').map((mark) => ({ slug, at: mark.corner ?? 'top-left' })));
+  assert.deepEqual(corners.map(({ slug }) => slug).toSorted(), CORNERED.toSorted());
+  const small = ['chip', 'code', 'kbd', 'tooltip'];
+  assert.deepEqual(corners.filter(({ slug, at }) => small.includes(slug) && at !== 'top-left'), []);
+});
+
+test('a marked corner is a corner of the outline that is drawn', async () => {
+  const { blueprintPages } = await import('../../../app/blueprint/pages');
+  const elsewhere = Object.entries(blueprintPages).flatMap(([slug, { marks, edges = '' }]) => marks
+    .filter((mark) => mark.measure === 'radius' && !edges.split(/,\s*/).includes(mark.of))
+    .map((mark) => `${slug}: the corner of ${mark.of}, and the outline of ${edges || 'nothing'}`));
+  assert.deepEqual(elsewhere, []);
+});
+
+test('the padding of a surface is hatched on all its sides, and that of a part inside it on the side that is measured', async () => {
+  const { blueprintPages } = await import('../../../app/blueprint/pages');
+  const around = Object.entries(blueprintPages).filter(([, { marks }]) => marks.some((mark) => mark.around)).map(([slug]) => slug);
+  assert.deepEqual(around.toSorted(), ['alert', 'card', 'popup', 'section', 'stack']);
+});
+
 test('the pages still give the sizes the audit holds their drawings to', async () => {
   const { PAGE_SAYS } = await import('../../../scripts/audit-site.mjs');
   const missing = Object.entries(PAGE_SAYS).flatMap(([slug, claims]) => {

@@ -81,7 +81,7 @@
 /* ---------- canvases ---------- */
 
 /* 1px dots every 16px, fading out radially */
-.lp-dots {
+.lp-dots, .bp-live::before {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -96,9 +96,22 @@
   mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 20%, transparent 90%);
 }
 
-/* ---------- hero: Fig. 01, the live card on blueprint paper (.bp-live) ---------- */
+/* ---------- hero: Fig. 01, the live card on a dotted canvas (.bp-live) ---------- */
 
-/* A whole number of squares on each side of its middle, on a narrow phone fewer, so it stays on the paper */
+/* From the middle and the top of the card, so that its edges lie midway between two dots */
+.bp-live::before {
+  content: '';
+  z-index: -1;
+  padding: inherit;
+  background-origin: content-box;
+  background-position: calc(50% + 8px) 0;
+}
+/* On whole px: between two of them each dot is blurred over both */
+@supports (width: round(1px, 1px)) {
+  .bp-live::before { background-position: round(50% + 8px, 1px) 0; }
+}
+
+/* On a narrow phone it loses 2rem at a time, one step of the dots on each side, so it stays evenly between them */
 .lp-figcard { width: 36rem; }
 @media (width < 48rem) {
   .lp-figcard {

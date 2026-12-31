@@ -128,7 +128,7 @@ export function Hero() {
               {card}
             </ThemeProvider>
           </div>
-          {/* lg:mt-4 widens the gap below the card to 48px, two squares, for the line of the Adopt button between them */}
+          {/* lg:mt-4 widens the gap below the card to 48px, for the line of the Adopt button between them */}
           <CodeBlock className="lp-code w-[42rem] max-w-full lg:mt-4"
                      fileName="DogCard.tsx" language="tsx" code={CARD_CODE}/>
           {drawing && blueprint && <Blueprint {...drawing}/>}

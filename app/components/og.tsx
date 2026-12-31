@@ -13,8 +13,8 @@ export const C = {
   white: '#ffffff',
   cross: 'rgba(10, 10, 10, 0.4)', // --lp-cross
   mark: '#155dfc',       // blue-600, --lp-mark
-  square: 'rgba(10, 10, 10, 0.07)', // --bp-grid, the squares of a blueprint
-  lead: '#7d7d7d',       // --bp-line, its lines
+  dot: 'rgba(10, 10, 10, 0.22)', // --lp-dot, the dots of a canvas
+  lead: '#7d7d7d',       // --bp-line, the lines of a blueprint
   word: '#5b5b5b',       // --bp-word, its words
 };
 
@@ -84,19 +84,26 @@ export function Hairline({ y }: { y: number }) {
   );
 }
 
-/** The side of a square of the blueprint paper, as on a wide screen */
-export const SQUARE = 24;
+/** How far apart the dots of a canvas are */
+const STEP = 16;
 
-/** Blueprint paper: squares from the lines of the frame above and to the left of it on */
-export function Squares({ left, top, width, height }: { left: number; top: number; width: number; height: number }) {
+/** The canvas of the landing (`.lp-dots` in landing.css): dots a step from the frame's lines on, with the same fade */
+export function Dots({ left, top, width, height }: { left: number; top: number; width: number; height: number }) {
   return (
     <svg width={width} height={height} style={{ position: 'absolute', left, top }}>
       <defs>
-        <pattern id="squares" x={-1} y={-1} width={SQUARE} height={SQUARE} patternUnits="userSpaceOnUse">
-          <path d={`M0 .5H${SQUARE}M.5 0V${SQUARE}`} stroke={C.square}/>
+        <pattern id="dots" x={STEP / 2 - 1} y={STEP / 2 - 1} width={STEP} height={STEP} patternUnits="userSpaceOnUse">
+          <circle cx={STEP / 2} cy={STEP / 2} r={1} fill={C.dot}/>
         </pattern>
+        <radialGradient id="fade" cx={0} cy={0} r={1} gradientTransform="translate(0.5 0.45) scale(0.65 0.7)">
+          <stop offset={0.35} stopColor={C.white}/>
+          <stop offset={1} stopColor={C.white} stopOpacity={0}/>
+        </radialGradient>
+        <mask id="canvas">
+          <rect width={width} height={height} fill="url(#fade)"/>
+        </mask>
       </defs>
-      <rect width={width} height={height} fill="url(#squares)"/>
+      <rect width={width} height={height} fill="url(#dots)" mask="url(#canvas)"/>
     </svg>
   );
 }

@@ -72,6 +72,7 @@ const pages = {
     marks: [
       { ...HEIGHT, of: '.vane-chip' },
       { ...PADDING, of: '.vane-chip' },
+      { ...CORNER, of: '.vane-chip' },
       { ...TEXT, of: '.vane-text-run', along: 0.3 },
       { ...LINE, of: '.vane-text-run' },
     ],
@@ -80,14 +81,16 @@ const pages = {
     edges: '.vane-code',
     marks: [
       { ...HEIGHT, of: '.vane-code' },
+      { ...CORNER, of: '.vane-code' },
       { ...TEXT, of: '.vane-code', along: 0.4 },
     ],
   },
-  // In 14px text, where its letters are 12px; its padding, corner and height are no whole numbers there
+  // In 14px text, where its letters are 12px; its padding and height are no whole numbers there
   kbd: {
     text: 0.875,
     edges: '.vane-kbd',
     marks: [
+      { ...CORNER, of: '.vane-kbd' },
       { ...TEXT, of: '.vane-kbd' },
       { ...LINE, of: '.vane-kbd' },
     ],
@@ -121,7 +124,6 @@ const pages = {
     edges: '.vane-progress',
     marks: [
       { ...HEIGHT, of: '.vane-progress' },
-      { ...CORNER, corner: 'top-right', of: '.vane-progress' },
     ],
   },
   avatar: {
@@ -386,7 +388,7 @@ const pages = {
     height: [30, 22.5],
     edges: '.vane-section',
     marks: [
-      { word: 'Padding', measure: 'padding-left', of: '.vane-section', side: 'bottom' },
+      { word: 'Padding', measure: 'padding-left', of: '.vane-section', side: 'bottom', around: true },
       { word: 'Gap', measure: 'gap', of: '.vane-title', to: '.vane-text', side: 'left' },
       { word: 'Title', measure: 'font-size', of: '.vane-title', side: 'right' },
       { ...TEXT, of: '.vane-text', side: 'right' },
@@ -435,11 +437,10 @@ const pages = {
       { ...TEXT, of: '.vane-text', side: 'right' },
     ],
   },
-  // An item stands on the squares: the frame's border and padding put the dropdown between their lines
   menu: {
-    width: [9.875, 9.875],
+    width: [9, 9],
     height: [26.25, 18.75],
-    edges: '.vane-menu-item',
+    edges: '.vane-popup',
     marks: [
       { word: 'Row', measure: 'height', of: '.vane-menu-item', side: 'left' },
       { word: 'Padding', measure: 'padding-left', of: '.vane-menu-item', side: 'bottom' },
@@ -447,12 +448,13 @@ const pages = {
       { ...TEXT, of: '.vane-menu-item .vane-text-run', side: 'right' },
     ],
   },
-  // The padding is marked above the text, clear of the scroll box; the corner is not, as gray does not show on the fill.
+  // The padding is marked above the text, clear of the scroll box
   tooltip: {
     height: [25, 17.5],
     edges: '.vane-popup',
     marks: [
       { ...HEIGHT, of: '.vane-popup' },
+      { ...CORNER, of: '.vane-popup' },
       { word: 'Padding', measure: 'padding-top', of: '.vane-popup', side: 'right' },
       { ...TEXT, of: '.vane-popup .vane-text-run', side: 'top' },
     ],
