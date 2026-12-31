@@ -9,7 +9,9 @@ Input takes a single-line value, such as a name, an email address or a search qu
 
 ## Basic usage
 
-Input renders a styled text field for entering text, numbers, and other data. It defaults to `sm`, `primary`, `outline`, and `squircle`, with `insetRing` and `focusVisible`. A focused Input draws its border in the focus color with a 3px halo; `noFocusVisible` turns both off for a field that blends into its container, such as a search bar (since 1.10.2). Input is `wFull` by default, so it spans its container. Constrain the width with a sized parent or `className="w-64"`.
+An Input fills the width of its container. To make it narrower, use [`autosize`](#growing-with-the-text), put it in a narrower layout such as a `Grid2`, or give it a width. A class such as `w-64` needs your own Tailwind build (see [Installation](/docs/getting-started/installation)).
+
+By default an Input is `sm`, `primary`, `outline` and `squircle`. `noFocusVisible` removes the focus highlight, for a field that blends into its container, such as a search bar.
 
 The examples on this page give each Input a visible label with a [Field](/docs/form-components/field).
 
@@ -29,7 +31,7 @@ Input takes one line of text that the user types: a name, an email address, a nu
 
 ## Sizes
 
-Input comes in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. At the same size an Input is as tall as a `Button` (24, 32, 36, 40 and 48px from `xs` to `xl`) and has the same corner radius. Both default to `sm`, so a field and a button with no size prop line up. When you size one, give the other the same prop.
+Input comes in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. At the same size an Input is as tall as a `Button` and has the same corners. Both default to `sm`, so a field and a button with no size prop line up. When you size one, give the other the same prop.
 
 ```tsx demo
 <Row itemsEnd>
@@ -77,23 +79,24 @@ Inputs are `outline` by default. Use `filled` for solid backgrounds.
 </Grid3>
 ```
 
-A filled field's placeholder is lighter than a value (from `@vaneui/ui` 1.13.0). On the primary and secondary fills it is the text color mixed 35% and 15% toward the fill, which reaches 4.5:1. A status or tertiary fill other than `warning` has text of 4.5 to 5.24:1, so its placeholder is the text color mixed 20% toward the fill, about 3.5 to 4:1. The light amber `warning` fill takes dark text, which has more contrast. A seeded fill (a `--seed-*` color) is the seed with white or black text and the same 20% placeholder, so its ratio follows the seed (`#7c3aed`: text 5.69:1, placeholder 4.28:1). From `@vaneui/ui` 1.15.1, an outline or ghost field of an appearance other than `primary` shows its placeholder in a tone of its own text color, and a read-only field's placeholder reaches 4.5:1 on the read-only gray. The label tells the user what the field asks for. Prefer `outline` fields where an empty field should look empty.
+Placeholder text is fainter than the field's text, and in some colors it is too faint to read well. Do not put information the user needs in a placeholder. A filled field with a placeholder can also look filled in, so use `outline` where an empty field should look empty.
 
 ## Shapes
 
-Input supports four shapes: `squircle` (default), `rounded`, `pill`, and `sharp`.
+The default shape is `squircle`; `rounded`, `pill` and `sharp` change it.
 
 ```tsx demo
-<Grid3>
+<Grid4>
   <Field label="Squircle (default)"><Input placeholder="name@company.com" /></Field>
+  <Field label="Rounded"><Input rounded placeholder="name@company.com" /></Field>
   <Field label="Pill"><Input pill placeholder="name@company.com" /></Field>
   <Field label="Sharp"><Input sharp placeholder="name@company.com" /></Field>
-</Grid3>
+</Grid4>
 ```
 
 ## States
 
-Use appearance props (`success`, `danger`) for visual feedback, or the `invalid` validity prop for form validation state. `invalid` layers a danger border and ring over the current appearance.
+Use appearance props (`success`, `danger`) for visual feedback, or the `invalid` prop when the value is wrong. `invalid` adds a danger border and ring over the current appearance.
 
 ```tsx demo
 <Col>
@@ -105,7 +108,7 @@ Use appearance props (`success`, `danger`) for visual feedback, or the `invalid`
 </Col>
 ```
 
-Input renders a wrapper `<span>` around the `<input>`. While the input is valid and has no section, the wrapper is `display: contents`, so it adds no box, and `ref`, `className` and `style` go to the `<input>`. The `<input>` stays the same node when `invalid` changes, so the field keeps focus and its text while it is validated as the user types. Before `@vaneui/ui` 1.6.0 the wrapper was rendered only while the input was invalid. A selector that expects the `<input>` as a direct child of its parent, such as `.form > input`, does not match.
+The field keeps focus and its text when `invalid` changes, so you can validate as the user types.
 
 ## Types
 
@@ -140,11 +143,13 @@ A Label around an Input names it. When the `Input` is nested inside a `Label`, i
 
 ## Danger look after the user leaves a bad value
 
-Without the `invalid` prop, an Input the user has left invalid takes the same danger border and ring through `:user-invalid`: a `required` field emptied, a value of the wrong `type`, or any invalid field after a submit attempt. An untouched field keeps its look. The stylesheet adds no `aria-invalid` and no error icon, so pass `invalid`, or an `error` to a [Field](/docs/form-components/field), to announce the error. Textarea, Select, Checkbox, Radio and Switch behave the same way. This needs `@vaneui/ui` 1.8.6 or later; see [Forms](/docs/form-components/forms#danger-look-for-fields-the-user-left-invalid) for a full example.
+An Input turns red without the `invalid` prop when the user leaves it with a value the browser rejects. Examples are an emptied `required` field or a wrong email address. After a submit attempt, every invalid field turns red. An untouched field keeps its look.
+
+This adds no `aria-invalid` and no error icon. To tell screen readers, pass `invalid`, or an `error` to a [Field](/docs/form-components/field). Textarea, Select, Checkbox, Radio and Switch behave the same way; see [Forms](/docs/form-components/forms#danger-look-for-fields-the-user-left-invalid).
 
 ## Growing with the text
 
-`autosize` makes the Input as wide as its text instead of filling the line: from 4 characters inside its padding (or its placeholder) up to the width of its container, sections included. Browsers without `field-sizing` (before Safari 26.2 and Firefox 152) keep the field at full width. `autosize` needs `@vaneui/ui` 1.8.6 or later.
+`autosize` makes the Input as wide as its text instead of filling the line. It is never narrower than a few characters or its placeholder, and never wider than its container. A browser that cannot do this keeps the field at full width. See [Browser support](/docs/reference/browser-support).
 
 ```tsx demo
 <Row>
@@ -155,14 +160,14 @@ Without the `invalid` prop, an Input the user has left invalid takes the same da
 
 ## Icons, prefixes and units inside the field
 
-`prefix` and `suffix` put content inside the field, in a section at its start and at its end: a search icon, a text such as `https://`, a unit, a keyboard hint or a button. The field reserves the measured width of each section, so a long prefix pushes the text as far as it needs, and the section takes the field's size. `prefix` and `suffix` need `@vaneui/ui` 1.17.0 or later.
+`prefix` and `suffix` put content inside the field, in a section at its start and at its end: a search icon, a text such as `https://`, a unit, a keyboard hint or a button. The text makes room for each section, however long, and the section takes the field's size.
 
 ```tsx demo
-<Col className="max-w-sm">
-  <Input aria-label="Search" placeholder="Search docs" prefix={<Search/>}/>
-  <Input aria-label="Website" prefix="https://" placeholder="vaneui.com"/>
-  <Input aria-label="Weight" type="number" defaultValue="72" suffix="kg"/>
-  <Input lg aria-label="Command" placeholder="Run a command" suffix={<Kbd>⌘K</Kbd>}/>
+<Col>
+  <Field label="Search"><Input placeholder="Search docs" prefix={<Search/>}/></Field>
+  <Field label="Website"><Input prefix="https://" placeholder="vaneui.com"/></Field>
+  <Field label="Weight in kg"><Input type="number" defaultValue="72" suffix="kg"/></Field>
+  <Field label="Command"><Input lg placeholder="Run a command" suffix={<Kbd>⌘K</Kbd>}/></Field>
 </Col>
 ```
 
@@ -191,7 +196,9 @@ return (
 );
 ```
 
-The `<input>` stays the same node when a section appears or goes away, so the field keeps focus and its text. A button that removes itself, like Clear here, takes the focus with it, so its click handler moves focus back to the field. With a section, the wrapper becomes the box the sections sit in: `className`, `wFit` and the other width props, the flex props (`flex1`, `flexAuto`, `flexNone`, `noShrink`), the `alignSelf*` props (since 1.12.1), and the sizing part of `style` (width, margin, flex) go to the wrapper, and `ref` and the other attributes stay on the `<input>`. So `<Input flex1 prefix={...}>` in a `Row` grows like a plain field; before `@vaneui/ui` 1.11.0 the flex props stayed on the `<input>` and the field kept its width. An invalid field shows the alert icon just inside a suffix. [Field](/docs/form-components/field) passes `prefix` and `suffix` to the Input it renders.
+The field keeps focus and its text when a section appears or goes away. A button that removes itself, like Clear here, would take the focus with it. So its click handler moves focus back to the field.
+
+With a section, `className`, the width, flex and `alignSelf*` props, and the width or margin in `style` apply to the whole field. So `<Input flex1 prefix={...}>` in a `Row` grows like a plain field. `ref` and the other attributes stay on the `<input>`. An invalid field shows the alert icon next to a suffix. [Field](/docs/form-components/field) passes `prefix` and `suffix` to the Input it renders.
 
 ## Input do and don't
 
@@ -223,7 +230,7 @@ The `<input>` stays the same node when a section appears or goes away, so the fi
 
 ## Input keyboard and screen reader support
 
-Input renders a native `<input>`, so typing, selection, autofill and the Tab order are the browser's own, and Enter in the field submits its form. VaneUI adds no keys. A focused Input draws its border in the focus color with a 3px halo, on a click as well as from the keyboard.
+Input renders a native `<input>`, so typing, selection, autofill and the Tab order are the browser's own, and Enter in the field submits its form. VaneUI adds no keys. A focused Input shows a colored border and halo, on a click as well as from the keyboard.
 
 What VaneUI does for you:
 
@@ -231,11 +238,11 @@ What VaneUI does for you:
 - A Field points its label at the Input with `htmlFor`, so a click on the label focuses the field.
 - `prefix` and `suffix` render plain text or your elements next to the `<input>`. A button in a section is a tab stop of its own, in the order it is written.
 
-What you add: a visible label (Field or Label), or an `aria-label` where the design leaves no room for one, such as a search field with a search icon; `type="button"` and an `aria-label` on an icon button in a section; and `autoComplete` on personal data and sign-in fields. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
+What you add: a visible label (Field or Label), or an `aria-label` where the design leaves no room for one, such as a search field with a search icon; `type="button"` and an `aria-label` on an icon button in a section; and `autoComplete` on personal data and sign-in fields. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
-The default outline `primary` field paints `--color-bg-form`, as `Textarea`, `Select` and the toggles do. From `@vaneui/ui` 1.16.0, `--color-bg-primary` does not recolor it, so set `--color-bg-form`.
+To change the background of the default field, set `--color-bg-form`. `Textarea`, `Select`, `Checkbox`, `Radio` and `Switch` use it too. `--color-bg-primary` does not recolor them.
 
 Set app-wide Input defaults with `ThemeProvider`'s `themeDefaults` and set the focus color (the border and halo of a focused field) with `extraClasses`:
 
@@ -263,4 +270,8 @@ Each control has its own theme node. `themeDefaults={{ input: { md: true } }}` s
 
 ### How do I put an icon or a button inside an Input?
 
-Pass it in `prefix` or `suffix`, as [Icons, prefixes and units inside the field](#icons-prefixes-and-units-inside-the-field) shows. The field reserves room for it, and an invalid field puts the alert icon next to a suffix. Give a button there `type="button"` so it does not submit the form, and an `aria-label` when it has no text. With `@vaneui/ui` 1.8.0 to 1.16.1, use the [old names](/docs/reference/common-props#old-prop-names-and-their-new-names) of these props. Before 1.8.0, place the icon or an [IconButton](/docs/basic-components/icon-button) next to the Input in a `Row` instead.
+Pass it in `prefix` or `suffix`, as [Icons, prefixes and units inside the field](#icons-prefixes-and-units-inside-the-field) shows. The field reserves room for it, and an invalid field puts the alert icon next to a suffix. Give a button there `type="button"` so it does not submit the form, and an `aria-label` when it has no text.
+
+### Why does `.form > input` not match an Input?
+
+Input puts a `<span>` around the `<input>`, so the `<input>` is not a direct child of your form. The `<span>` adds no box unless the field has a section or is invalid. Select the field with `.form input` instead.

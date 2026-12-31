@@ -6,11 +6,11 @@ since: 1.0.0
 propsTables: Card=card.main, CardHeader=card.header, CardBody=card.body, CardFooter=card.footer
 ---
 
-Use a Card for one self-contained unit of content, such as a product, a profile or a group of settings, that should read as its own panel. A set of cards usually goes in a [Grid](/docs/layout-components/grid), so each card gets the same column width. When the content needs padding and spacing but no border, use [Stack](/docs/layout-components/stack); for a full-width band with its own background, use [Section](/docs/layout-components/section).
+A Card is a bordered box for one thing, such as a product, a profile or a group of settings. Put a set of cards in a [Grid](/docs/layout-components/grid), so they all get the same width. For padding and spacing without a border, use [Stack](/docs/layout-components/stack). For a band across the whole page, use [Section](/docs/layout-components/section).
 
 ## Basic usage
 
-`md`, `primary`, `outline`, `squircle`, `border`, `padding`, `gap`, `flex`, and `column` are all defaults, so a bare Card needs none of them. A `md` Card has a 16px gap between its children.
+A Card already has a border, rounded corners, padding and a gap between its children. Put a title, text and actions straight inside it.
 
 ```tsx demo
 <Card>
@@ -22,24 +22,27 @@ Use a Card for one self-contained unit of content, such as a product, a profile 
 
 ## Anatomy
 
-A Card built from parts stacks a header, a body and a footer on one bordered surface.
+There are two ways to build a Card:
+
+- Put the content straight inside it, as above. The Card adds the padding and the gap. Use this for most cards.
+- Split it into `CardHeader`, `CardBody` and `CardFooter`. Use this for a line under the title, a photo on top, or footers that line up across cards. Each part brings its own padding (see [Card with sub-components](#card-with-sub-components)).
 
 ```anatomy
 card
 ```
 
-## Card, Alert or Accordion: when content needs its own surface
+## Card, Alert or Accordion: when content needs its own box
 
-A Card is a surface for one object the reader treats as a unit: a product, a profile, a plan, a group of settings. Its border and padding set it apart from the page, and a Grid of Cards lines several up. Reach for another component when the job is different:
+Use a Card for one object the reader sees as a unit. Use another component when the job is different:
 
-- Rows inside one card that need separating: `divided` on a [Col](/docs/layout-components/col), or a [Divider](/docs/layout-components/divider), not a Card around each row (see [Cards inside a Card](#cards-inside-a-card-app-frames-and-option-cards)).
-- A message about the page or a task, such as an error or a saved state: [Alert](/docs/basic-components/alert), which is a live region a screen reader announces.
+- Rows inside one card that need a line between them: `divided` on a [Col](/docs/layout-components/col), or a [Divider](/docs/layout-components/divider). Do not put a Card around each row (see [Cards inside a Card](#cards-inside-a-card-app-frames-and-option-cards)).
+- A message such as an error or a saved state: [Alert](/docs/basic-components/alert), which screen readers announce.
 - Content the reader opens on demand: [Accordion](/docs/layout-components/accordion).
-- A task that must be finished or dismissed before the page goes on: [Modal](/docs/overlay-components/modal).
+- A task the reader must finish or dismiss before going on: [Modal](/docs/overlay-components/modal).
 
 ## Sizes
 
-Cards come in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size also scales padding, gap, and border-radius. From `xs` to `xl` a Card pads 12, 16, 24, 32 and 40px on a desktop, 12, 16, 20, 24 and 32px below 1024px and 8, 12, 16, 20 and 24px below 768px, and its corners are 8, 10, 12, 14 and 16px at the rounded radius. A `Modal` and the parts of both (`CardHeader`, `CardBody`, `CardFooter` and the Modal versions) pad on the same curve.
+Card has five sizes: `xs`, `sm`, `md` (default), `lg` and `xl`. The size sets the padding, the gap and the corners together. On tablets and phones the padding gets smaller by itself. To change only the gap, use `gapXs` to `gapXl`, or `noGap` for none.
 
 ```tsx demo
 <Row flexWrap itemsStart>
@@ -68,16 +71,18 @@ Cards come in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size also
 
 ### Type sizes inside a Card
 
-A card reads one step smaller than the page (a `Modal`, a `Popup` and an `Accordion`'s content use the same scale). A `Title` placed in the Card, in one of its parts or in a `Col`, `Stack`, `Row` or `Grid` wrapper there, at any depth, runs 14, 16, 18, 20 and 24px from `xs` to `xl`, 18px by default, at every screen width. An unsized `Text`, `List` or `Blockquote` there is 14px, the size of `<Text sm>`. One with `xs`, `sm`, `lg` or `xl` keeps its size, so give a figure that should stand out a larger size (`<Title xl>` for a 24px stat). Text placed straight in the Card, without a `Text`, is 14px too, since 1.10 (it kept the page size before). Before `@vaneui/ui` 1.8.3 a Title in a Card was 24px and a Text 16px, the sizes of page headings and page copy. Before 1.8.6 the sizes reached only four wrappers deep, and a browser without `@scope` (before Safari 17.4 and Firefox 146) shows the page sizes inside wrappers.
+Text in a card is one step smaller than on the page: a `Title` is 18px and a `Text` is 14px. To make a number stand out, give it a size, such as `<Title xl>`. A `Modal`, a `Popup` and the content of an `Accordion` use the same sizes.
 
 | Element in a Card | `xs` | `sm` | `md` (default) | `lg` | `xl` |
 |---|---|---|---|---|---|
 | `Title` | 14px | 16px | 18px | 20px | 24px |
 | `Text`, `List`, `Blockquote` | 12px | 14px | 14px | 18px | 20px |
 
+The smaller sizes also apply inside a `Col`, `Row`, `Stack` or `Grid` in the card. Some older browsers show page sizes there instead ([Browser support](/docs/reference/browser-support)).
+
 ## Appearances
 
-Cards support color appearances: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`.
+The appearance prop sets the color: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning` or `info`.
 
 ```tsx demo
 <Row flexWrap>
@@ -118,7 +123,7 @@ Cards support color appearances: `primary` (default), `accent`, `secondary`, `te
 
 ## Variants
 
-`outline` is the default. Use `filled` for solid backgrounds. `shadow` adds a drop shadow, which belongs on a card that floats or sticks above the page, such as one being dragged. A card in the page flow stays flat and keeps its border ([Elevation](/docs/foundations/elevation#keep-content-in-the-flow-flat)).
+`outline` is the default. `filled` gives a solid background. `shadow` adds a drop shadow. Keep it for a card that floats or sticks above the page, such as one being dragged ([Elevation](/docs/foundations/elevation#keep-content-in-the-flow-flat)).
 
 ```tsx demo
 <Row flexWrap>
@@ -127,8 +132,8 @@ Cards support color appearances: `primary` (default), `accent`, `secondary`, `te
     <Text>Default: border only</Text>
   </Card>
   <Card filled>
-    <Title filled>Filled</Title>
-    <Text filled>Solid background</Text>
+    <Title>Filled</Title>
+    <Text>Solid background</Text>
   </Card>
   <Card shadow>
     <Title>Shadow</Title>
@@ -139,7 +144,7 @@ Cards support color appearances: `primary` (default), `accent`, `secondary`, `te
 
 ## Strong border for a selected card
 
-`strongBorder` paints the border in the appearance's strong color, the one its focus ring uses, instead of the soft border tint. Use it to mark a selected option or a highlighted plan in a set of cards. A `filled` Card, whose border is otherwise transparent, shows the strong border too.
+`strongBorder` draws the border in a stronger shade of the card's color. Use it to mark the selected option or the highlighted plan in a set of cards. It also shows on a `filled` Card.
 
 ```tsx demo
 <Grid2>
@@ -156,17 +161,17 @@ Cards support color appearances: `primary` (default), `accent`, `secondary`, `te
     <Text secondary>accent strongBorder</Text>
   </Card>
   <Card info filled strongBorder>
-    <Title filled>Enterprise</Title>
-    <Text filled>info filled strongBorder</Text>
+    <Title>Enterprise</Title>
+    <Text>info filled strongBorder</Text>
   </Card>
 </Grid2>
 ```
 
-`strongBorder` changes the color only, so it shows wherever the component already draws a border. The same prop works on `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container` and `Section`, which draw no border until you add `border` or a side prop such as `borderB`. It needs `@vaneui/ui` 1.4.5 or later.
+The prop changes only the border color. `Row`, `Col`, `Stack`, the Grids, `Container` and `Section` take it too. They have no border until you add `border` or a side prop such as `borderB`.
 
 ## Shadow sizes
 
-`shadow` follows the card's size, so an `lg` Card casts a larger shadow than an `sm` one. `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg` and `shadowXl` fix the shadow size whatever the card's size. Card uses the deeper layout shadow ramp; UI components such as Button take the same props on their compact ramp.
+`shadow` grows with the card's size. To pick the shadow yourself, use `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg` or `shadowXl`. Set only one shadow prop at a time. A Card casts a deeper shadow than a Button with the same prop.
 
 ```tsx demo
 <Row flexWrap>
@@ -178,11 +183,9 @@ Cards support color appearances: `primary` (default), `accent`, `secondary`, `te
 </Row>
 ```
 
-The shadow props share one category with `shadow` and `noShadow`, so set one of them at a time. The fixed sizes need `@vaneui/ui` 1.4.5 or later.
-
 ## Shapes
 
-`squircle` is the default. Use `rounded` for plain round corners, `pill` for fully rounded corners or `sharp` for none.
+`squircle`, a soft and smooth corner, is the default. Use `rounded` for plain round corners, `pill` for fully rounded corners or `sharp` for none.
 
 ```tsx demo
 <Row flexWrap>
@@ -203,7 +206,7 @@ The shadow props share one category with `shadow` and `noShadow`, so set one of 
 
 ## Card with sub-components
 
-Use `CardHeader`, `CardBody`, and `CardFooter` to give a card explicit structural regions. When any sub-component is present the parent Card switches to compound mode and the sub-components own padding. The parts meet one inset apart: the body keeps its padding, the header drops its bottom padding, the footer drops its top padding, and the Card puts no gap between them. For a divider, add `borderB` to the header or `borderT` to the footer. A part with a line, and a `filled` part, keeps its padding on that side.
+Use `CardHeader`, `CardBody` and `CardFooter` to split a card into regions. With one of these parts inside, the Card has no padding of its own: each part brings it. For a dividing line, add `borderB` to the header or `borderT` to the footer.
 
 ```tsx demo
 <Card>
@@ -221,11 +224,11 @@ Use `CardHeader`, `CardBody`, and `CardFooter` to give a card explicit structura
 </Card>
 ```
 
-A part counts when it renders as the Card's direct child: written in the Card's JSX, inside a fragment, behind `memo()`, returned by your own component or rendered from a Server Component. A part nested inside another element does not count, and the Card keeps its own padding. An explicit `padding`, `paddingX` or `paddingY` on the Card keeps its inset next to the parts. Before `@vaneui/ui` 1.6.0, only a part written directly in the Card's JSX switched the Card to compound mode.
+The parts must be direct children of the Card. A fragment or your own component that returns a part is fine. A part inside another element does not count, and the Card keeps its padding. `padding`, `paddingX` or `paddingY` set on the Card also keeps it.
 
 ## Responsive layout
 
-Use `row` for horizontal layout and `mobileStack` or `tabletStack` to switch to column on smaller screens.
+A Card is a column. Add `row` to place its content side by side, and `tabletStack` or `mobileStack` to stack it again on smaller screens.
 
 ```tsx demo
 <Card row tabletStack>
@@ -242,7 +245,7 @@ Use `row` for horizontal layout and `mobileStack` or `tabletStack` to switch to 
 
 ## Cards inside a Card: app frames and option cards
 
-Do not put a bordered Card inside a Card to group rows. Each level adds a border, padding and a corner, and the inner card claims a layer of its own that the reader does not need. Separate the rows of one card with `divided` on a `Col`, a [Divider](/docs/layout-components/divider) or a heading:
+Do not wrap each row of a card in another Card. Each level adds a border and padding the reader does not need. Separate the rows with `divided` on a `Col`, a [Divider](/docs/layout-components/divider) or a heading:
 
 ```tsx demo
 <Card>
@@ -261,23 +264,28 @@ Do not put a bordered Card inside a Card to group rows. Each level adds a border
 </Card>
 ```
 
-A Card may hold Cards in two cases. The first is the app frame: a `<Card as="main">` that holds the page's cards. The second is a set of objects the reader picks or opens, such as option cards or a quoted message, where each inner Card is a thing of its own (the plans under [Strong border for a selected card](#strong-border-for-a-selected-card) show such a set). Inside a Card, a `Row` or `Col` that holds Cards keeps the page gap, so the cards of a frame sit as far apart as on a page. See [Spacing and layout](/docs/foundations/spacing-and-layout#grouping-without-nesting-cards).
+Cards inside a Card make sense in two cases:
 
-## As Link
+- An app frame: one outer `<Card as="main">` that holds all the cards of the screen.
+- A set of things the reader picks or opens, such as the plans under [Strong border for a selected card](#strong-border-for-a-selected-card).
 
-Add `href` to make the card a clickable link. The card automatically renders as an `<a>` tag when `href` is provided, ensuring valid HTML. When `href` is set, the card gains a keyboard focus-visible outline in its appearance's focus color and tints on hover. Opt out of the outline with `noFocusVisible`.
+A `Row` or `Col` of cards inside a Card keeps the same gap as on the page. See [Spacing and layout](/docs/foundations/spacing-and-layout#grouping-without-nesting-cards).
 
-The whole card becomes one link, so don't put a `Button`, `Link` or field inside it: one click would trigger both, and the link's accessible name would swallow the card's text (a development build warns). For a card with its own actions, render the card without `href`, put a `Link` in its title, and keep the `Button` beside it.
+## As link
+
+Add `href` to make the whole card a link. It renders as an `<a>`, changes color on hover and shows a focus ring from the keyboard. `noFocusVisible` removes the ring.
+
+Do not put a `Button`, `Link` or field inside a link card: one click would trigger both. For a card with its own actions, leave out `href`, put a `Link` in the title and place the `Button` beside it.
 
 ```tsx demo
 <Row flexWrap>
   <Card href="#as-link" filled>
-    <Title filled>Services</Title>
-    <Text filled>What the team builds for clients</Text>
+    <Title>Services</Title>
+    <Text>What the team builds for clients</Text>
   </Card>
   <Card href="#as-link" secondary filled>
-    <Title secondary filled>Pricing</Title>
-    <Text secondary filled>View our plans</Text>
+    <Title>Pricing</Title>
+    <Text>View our plans</Text>
   </Card>
   <Card href="https://github.com" target="_blank" rel="noopener noreferrer">
     <Title>Source on GitHub</Title>
@@ -300,26 +308,32 @@ import { Card, Title, Text } from '@vaneui/ui';
 </Card>
 ```
 
+In a Server Component, see [Client-side links with next/link](/docs/getting-started/nextjs#client-side-links-with-next-link).
+
 ## Scroll shadow and edge fade
 
-`scrollShadow` fades a drop shadow in over the first 32px of page scroll, so a sticky Card lifts off the content under it; the Card keeps its own shadow at the top. `scrollFade` masks the edges of a scrolling Card where more content is scrolled away, and the Card needs a height and `overflowYAuto`. The fade masks the surface too, so the page shows through at a faded edge, while the border, shadow and focus outline stay. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Card as without the props. Both need `@vaneui/ui` 1.8.6 or later. A scroll box with no link or control inside takes `tabIndex={0}`, so a keyboard can scroll it, with `role="region"` and an `aria-label` that name it.
+`scrollShadow` adds a drop shadow as the page starts to scroll, so a sticky Card stands out from the content under it. `scrollFade` fades the edge of a scrolling Card where more content is hidden. It needs a height and `overflowYAuto`. Where the browser cannot do these effects, the Card looks as it does without them ([Browser support](/docs/reference/browser-support)).
+
+If there is no link or button inside a scrolling Card, add `tabIndex={0}`, `role="region"` and an `aria-label` yourself, so that people can scroll it with the keyboard. The `h-40` class below needs [your own Tailwind build](/docs/getting-started/installation#css-setup).
 
 ```tsx demo
-<Card scrollFade overflowYAuto tabIndex={0} role="region" aria-label="Lines" className="h-40 w-64 max-w-full">
-  <Text>Line 1</Text>
-  <Text>Line 2</Text>
-  <Text>Line 3</Text>
-  <Text>Line 4</Text>
-  <Text>Line 5</Text>
-  <Text>Line 6</Text>
-  <Text>Line 7</Text>
-  <Text>Line 8</Text>
-</Card>
+<Grid2>
+  <Card scrollFade overflowYAuto tabIndex={0} role="region" aria-label="Lines" className="h-40">
+    <Text>Line 1</Text>
+    <Text>Line 2</Text>
+    <Text>Line 3</Text>
+    <Text>Line 4</Text>
+    <Text>Line 5</Text>
+    <Text>Line 6</Text>
+    <Text>Line 7</Text>
+    <Text>Line 8</Text>
+  </Card>
+</Grid2>
 ```
 
 ## Equal-width digits and narrow cards
 
-`tabularNums` gives every digit the same width, and the setting is inherited, so `<Card tabularNums>` keeps the figures inside it aligned and a counter that updates in place does not shift. `minW0` lets a Card in a flex row shrink below its content instead of pushing the row wider. Both need `@vaneui/ui` 1.9.0 or later.
+`tabularNums` gives every digit in the card the same width, so figures line up and a live counter does not shift. `minW0` lets a Card in a flex row shrink below its content instead of pushing the row wider.
 
 ```tsx demo
 <Card tabularNums>
@@ -330,30 +344,32 @@ import { Card, Title, Text } from '@vaneui/ui';
 
 ## Card do and don't
 
-**Do:** pass `href` when the whole card goes to one place, so it renders an `<a>`.
+**Do:** pass `href` when the whole card goes to one place.
 
-**Don't:** put `onClick` on a Card to navigate, because a `<div>` takes no keyboard focus, does nothing on Enter and is not announced as a link.
+**Don't:** put `onClick` on a Card to navigate. A `<div>` takes no keyboard focus, does nothing on Enter and is not announced as a link.
 
-**Do:** keep cards in the page flow flat, set apart by their border and the gap.
+**Do:** keep cards on the page flat, set apart by their border and the gap.
 
-**Don't:** add `shadow` to every card in a grid, because a shadow says the card floats, and nothing is left to mean "above".
+**Don't:** add `shadow` to every card in a grid. A shadow says that a card floats above the others.
 
-**Do:** use a `Col` around content inside a Card, and one `filled` Button per Card, since the Card is one region.
+**Do:** use a `Col` to group content inside a Card, and at most one `filled` Button per Card.
 
-**Don't:** put a `Stack` in a Card, which doubles the inset, or two `filled` Buttons in one card footer, which gives the reader two starting points ([Principles](/docs/foundations/principles#one-focal-point-per-region)).
+**Don't:** put a `Stack` in a Card, which doubles the padding. Don't put two `filled` Buttons in one footer ([Principles](/docs/foundations/principles#one-focal-point-per-region)).
 
 ## Card keyboard and screen reader support
 
-A Card renders a `<div>` with no role and handles no keys, so Tab moves through the links and controls inside it in markup order. With `href` it renders an `<a>`: Tab reaches it, Enter follows it, a focus ring shows from the keyboard, and a screen reader reads all the text inside as the link's name. In a development build, VaneUI warns when a Card with `href` holds a button, a link, a field or another focusable element.
+A Card renders a `<div>` with no role and handles no keys. Tab moves through the links and controls inside it in markup order.
+
+With `href` it renders an `<a>`: Tab reaches it, Enter follows it, and a screen reader reads all the text inside as the link's name. In development, VaneUI warns when a link card holds a button, a link or a field.
 
 What you add:
 
-- A heading in each Card (`Title`), so screen reader users can move from card to card by heading.
-- A short link card: a title and one line, since every word in it becomes part of the link's name.
-- `as="article"` for a card that stands on its own, such as a post or a comment, and `as="main"` for an app frame card.
+- A heading in each Card (`Title`), so screen reader users can move from card to card.
+- Short text in a link card: a title and one line, since every word becomes part of the link's name.
+- `as="article"` for a card that stands on its own, such as a post, and `as="main"` for an app frame card.
 - `tabIndex={0}`, `role="region"` and an `aria-label` on a Card that scrolls with nothing focusable inside, as under [Scroll shadow and edge fade](#scroll-shadow-and-edge-fade).
 
-See [Accessibility](/docs/foundations/accessibility) for what every screen needs.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
@@ -371,12 +387,12 @@ Set app-wide Card defaults with `ThemeProvider`'s `themeDefaults`:
 
 ### Why are the cards in my Row different heights?
 
-A Row centers its children on the cross axis (`itemsCenter` is a default), so each Card is as tall as its own content. Put the cards in a [Grid](/docs/layout-components/grid) such as `Grid3`, whose cells stretch to the height of the tallest one in their row, or add `itemsStretch` to the Row. A Grid also gives every card the same width.
+A Row centers its children vertically, so each Card is as tall as its own content. Put the cards in a [Grid](/docs/layout-components/grid) such as `Grid3`, which makes the cards in a row the same height and width. Or add `itemsStretch` to the Row.
 
 ### How do I line up the footers of cards with different content?
 
-Build each card from `CardBody` and `CardFooter`, and put the cards in a Grid. The Grid stretches every card in a row to the same height, and `CardBody` grows to fill the height the card has left, so each `CardFooter` sits at the bottom edge whatever the length of the text above it. The parts are described under [Card with sub-components](#card-with-sub-components).
+Build each card from `CardBody` and `CardFooter`, and put the cards in a Grid. The Grid makes the cards in a row equally tall, and `CardBody` grows to fill the spare height. Each footer then sits at the bottom edge. See [Card with sub-components](#card-with-sub-components).
 
 ### Why does a Button in a filled Card keep its own colors?
 
-Button paints its own colors: its default `primary` `outline` palette stays the same on any surface, while `Text` and `Title` take the colors of the Card. Give the Button an appearance and variant that read on the fill, for example `<Button secondary filled>` on a `filled primary` Card. [Which components set vs. inherit](/docs/customization/variant-inheritance#which-components-set-vs-inherit) lists both groups.
+A Button paints its own colors on any surface, while `Text` and `Title` take the colors of the Card. Give the Button an appearance and variant that read well on the fill, such as `<Button secondary filled>` on a `filled` Card. [Which components set vs. inherit](/docs/customization/variant-inheritance#which-components-set-vs-inherit) lists both groups.

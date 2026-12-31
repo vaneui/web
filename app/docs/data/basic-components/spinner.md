@@ -5,11 +5,11 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/spinner/
 since: 1.1.0
 ---
 
-Spinner stands in for content that is not there yet, while data loads or a job runs. It renders an inline-block `<span>` and takes no padding, border or shape props.
+Spinner stands in for content that is not there yet, while data loads or a job runs. It renders a `<span>` that sits in a line of text, and takes no padding, border or shape props.
 
 ## Basic usage
 
-Spinner indicates that something is in progress. Give it an `aria-label` so the busy state has a name, since the ring itself carries no text.
+Give the Spinner an `aria-label`, since the ring itself carries no text.
 
 ```tsx demo
 <Row>
@@ -18,7 +18,7 @@ Spinner indicates that something is in progress. Give it an `aria-label` so the 
 </Row>
 ```
 
-It renders `role="status"` with the `aria-label` as its name. [Spinner keyboard and screen reader support](#spinner-keyboard-and-screen-reader-support) explains when a screen reader reads it.
+It renders `role="status"` with the `aria-label` as its name. [Spinner keyboard and screen reader support](#spinner-keyboard-and-screen-reader-support) explains when a screen reader reads it. The ring stops turning for users who ask for reduced motion.
 
 ## Spinner, Progress or skeleton: picking a loading cue
 
@@ -31,7 +31,7 @@ Spinner is for a short wait of unknown length in a small space: a panel that ref
 
 ## Sizes
 
-The ring is 12, 14, 16, 20 and 24px from `xs` to `xl`, with `md` the default.
+Spinner comes in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
 
 ```tsx demo
 <Row flexWrap>
@@ -60,35 +60,26 @@ The ring is drawn in the current text color, so on a plain surface an appearance
 </Row>
 ```
 
-## Variants
+## On a filled surface
 
-Spinner takes `outline` (the default), `filled` and `ghost`, but it paints no surface of its own, so no variant draws a background behind the ring. A `filled` Spinner paints no fill, so its ring has the color an `outline` one has, as with a `filled` [Label](/docs/form-components/label).
-
-On a filled surface (a filled Card, Section or Alert), a Spinner of any appearance takes the fill's text color, as text does.
-
-```tsx demo
-<Col>
-  <Row flexWrap>
-    <Spinner danger aria-label="Loading"/>
-    <Spinner success aria-label="Loading"/>
-    <Spinner info aria-label="Loading"/>
-  </Row>
-  <Row flexWrap>
-    <Card danger filled wFit><Spinner danger aria-label="Loading"/></Card>
-    <Card success filled wFit><Spinner success aria-label="Loading"/></Card>
-    <Card secondary filled wFit><Spinner secondary aria-label="Loading"/></Card>
-  </Row>
-</Col>
-```
-
-Most of the time you need neither an appearance nor a variant. With no appearance prop the Spinner inherits the color of whatever it sits in, which is what makes it readable inside a filled Badge, Card or Button without being told anything.
+A Spinner paints no background, so `filled` and `ghost` add none. On a filled Card, Section or Alert the ring takes the text color of that surface, whatever its appearance.
 
 ```tsx demo
 <Row flexWrap>
-  <Badge info filled><Spinner xs aria-label="Loading"/> Syncing</Badge>
+  <Card danger filled wFit><Spinner danger aria-label="Loading"/></Card>
+  <Card success filled wFit><Spinner success aria-label="Loading"/></Card>
+  <Card secondary filled wFit><Spinner secondary aria-label="Loading"/></Card>
+</Row>
+```
+
+Without a color prop, the ring takes the color of the text around it, so it is readable inside a filled Badge or Button too.
+
+```tsx demo
+<Row flexWrap>
+  <Badge info filled><Spinner xs aria-label="Syncing"/> Syncing</Badge>
   <Card sm filled secondary wFit>
     <Row>
-      <Spinner sm aria-label="Loading"/>
+      <Spinner sm aria-label="Rebuilding index"/>
       <Text sm>Rebuilding index</Text>
     </Row>
   </Card>
@@ -97,15 +88,13 @@ Most of the time you need neither an appearance nor a variant. With no appearanc
 
 `Button` and `IconButton` render this same component for their `loading` prop, so there is one spinner in the library and restyling `theme.spinner` restyles both. That state is documented where it is used, on [Button](/docs/basic-components/button) and [IconButton](/docs/basic-components/icon-button).
 
-Spinner honors `prefers-reduced-motion`: the animation stops for users who ask for less motion.
-
 ## Inline with text
 
-Give the Spinner the same size prop as the text beside it, so the ring stays in proportion with the line. In a Card, where a Text without a size prop is 14px, give the Spinner `sm`.
+Give the Spinner the same size prop as the text beside it, so the ring stays in proportion with the line. In a Card, where a Text without a size prop is as small as `sm`, give the Spinner `sm`.
 
 ```tsx demo
 <Row>
-  <Spinner sm aria-label="Loading"/>
+  <Spinner sm aria-label="Checking availability"/>
   <Text sm secondary>Checking availability…</Text>
 </Row>
 ```
@@ -138,9 +127,9 @@ Spinner renders a `<span role="status">` with no text of its own. It takes no fo
 
 - **Name:** the `aria-label` is the status's name. Without it, a screen reader that reaches the Spinner finds a status with nothing to read.
 - **Announcement:** a live region announces changes to its text, and a Spinner has none, so a screen reader may say nothing when one appears. For a wait the user must hear about, keep a `role="status"` text on the page and change its words, as on the [Skeleton](/docs/basic-components/skeleton#skeleton-keyboard-and-screen-reader-support) page.
-- **In a Button:** with `loading`, the Button renders the Spinner with no role and hidden from assistive technology, and sets `aria-busy="true"` and `disabled` on itself, so the button keeps its own label as its name.
+- **In a Button:** with `loading`, the Button hides the Spinner from assistive technology. It sets `aria-busy="true"` and `disabled` on itself and keeps its own label as its name.
 
-See [Accessibility](/docs/foundations/accessibility).
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 

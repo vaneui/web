@@ -107,7 +107,8 @@ test('every outside script, request and image in the site code is allowed by the
   const clientCode = code.filter((file) => /^['"]use client['"]/m.test(readFileSync(file, 'utf8')));
   const requests = urlsIn(clientCode, /\bfetch\(\s*["'`](https?:\/\/[^"'`]+)/g);
   // Images in components and in the docs demos: img-src
-  const images = urlsIn([...code, ...docs], /\bsrc[=:]\s*\{?["'`](https?:\/\/[^"'`]+)/g)
+  const imageSource = /\bsrc[=:]\s*\{?["'`](https?:\/\/[^"'`]+)/g;
+  const images = urlsIn([...code, ...docs], imageSource)
     .filter(([, url]) => !scripts.some(([, script]) => script === url));
   const blocked = [
     ...scripts.filter(([, url]) => !allows(csp['script-src'], url)).map(([at, url]) => `script-src ${url} (${at})`),
@@ -117,5 +118,6 @@ test('every outside script, request and image in the site code is allowed by the
   assert.deepEqual(blocked, []);
   // The scan sees the analytics script, so a new outside script cannot slip past it
   assert.ok(scripts.some(([, url]) => url.startsWith('https://analytics.ahrefs.com/')), 'the scan found no analytics script');
-  assert.ok(images.some(([, url]) => url.startsWith('https://')), 'the scan found no outside image');
+  // No page shows an outside image today, so the pattern is tried on a line of its own
+  assert.equal('<Img src="https://images.example.com/a.png" />'.replace(imageSource, ''), '<Img " />', 'the scan misses an outside image');
 });

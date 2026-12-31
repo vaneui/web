@@ -9,7 +9,7 @@ Label gives a form control its visible name and renders a native `<label>` eleme
 
 ## Basic usage
 
-Put the control inside the `Label`: the text names it, and a click on the text focuses it. No `htmlFor` or `id` is needed. A `Label` defaults to `sm` size and `inheritAppearance` appearance, so it picks up text color from its surroundings.
+Put the control inside the `Label`: the text names it, and a click on the text focuses it. No `htmlFor` or `id` is needed. A `Label` is `sm` by default and takes the text color of its surroundings.
 
 ```tsx demo
 <Label>
@@ -28,7 +28,7 @@ Label gives one control its visible name: the text above a field, or beside a Ch
 
 ## Sizes
 
-Labels come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The text is the size of a control's text: 12px at `xs`, 14px from `sm` to `lg` and 16px at `xl`, so a label matches the field it names while a larger field grows taller. Nested `Input` and `Checkbox` controls inherit the size.
+Labels come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. The control inside a Label takes the Label's size. Give the control its own size to change it alone. The label text matches the control's text, which is the same size at `sm`, `md` and `lg`.
 
 ```tsx demo
 <Col>
@@ -60,7 +60,7 @@ Labels default to `inheritAppearance`: they take their color from the surroundin
 
 ## Variants
 
-Label never paints a surface. `outline`, the default, uses the appearance's own color. `filled` paints no fill either, so a `filled` label has the same color as an `outline` one. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline label takes the fill's text color, so it reads there with no extra prop. For a filled pill beside a field, reach for `Badge` or `Chip` instead.
+A Label has no background, so `filled` and `outline` look the same. Inside a filled component, such as a filled Card, the label changes color to stay readable. For a colored pill beside a field, use a `Badge` or `Chip`.
 
 ```tsx demo
 <Col>
@@ -98,7 +98,7 @@ The dimming applies once: a disabled control inside a dimmed Label is not faded 
 
 ## With Checkbox
 
-Place a `Checkbox` inside a `Label` so the label text expands the toggle's hit area. `Label` defaults to a stacked column layout, so add `row itemsCenter` to sit the checkbox inline with its text.
+Put a [Checkbox](/docs/form-components/checkbox) inside a `Label`, so a click on the text also checks it. `Label` defaults to a stacked column layout, so add `row itemsCenter` to sit the checkbox inline with its text.
 
 ```tsx demo
 <Label row itemsCenter>
@@ -150,7 +150,7 @@ The default weight is `fontMedium`. Override with any weight prop from `fontThin
 
 ## Size propagation
 
-When an `Input` or `Checkbox` is nested inside a `Label`, it automatically picks up the label's size. Set it once and everything scales together. Pass a size on the child to opt out for that one element. Text with inline `Code`, `Kbd`, `Mark`, `Link` or emphasis in a Label stays one sentence next to its control (from `@vaneui/ui` 1.13.0).
+In the second example the Checkbox has its own `xs` size, so it ignores the `lg` of its Label. Text with inline `Code`, `Kbd`, `Mark`, `Link` or emphasis stays one sentence next to its control.
 
 ```tsx demo
 <Col>
@@ -165,19 +165,15 @@ When an `Input` or `Checkbox` is nested inside a `Label`, it automatically picks
 </Col>
 ```
 
-## Required and status
+## Required fields
 
-Use appearances to indicate field status: `danger` for errors, `success` for valid, `secondary` for hints.
+Put `required` on the control and an asterisk in the label, hidden from screen readers. For an error or a hint, use [Field](/docs/form-components/field).
 
 ```tsx demo
 <Col>
   <Field label={<>Username <Text as="span" danger inheritSize aria-hidden>*</Text></>}>
     <Input placeholder="Choose a username" required />
   </Field>
-  <Label success fontSemibold>
-    Email verified
-    <Input placeholder="verified@example.com" />
-  </Label>
   <Text sm secondary>All fields marked with * are required.</Text>
 </Col>
 ```
@@ -192,7 +188,7 @@ Use appearances to indicate field status: `danger` for errors, `success` for val
 
 **Don't:** write Title Case ("Email Address"), or a whole instruction ("Please enter the email you use at work"), which a screen reader reads in full on every visit to the field.
 
-**Do:** mark a required field with `required` on the control, and an asterisk hidden from screen readers that the form explains once, as in [Required and status](#required-and-status).
+**Do:** mark a required field with `required` on the control, and an asterisk hidden from screen readers that the form explains once, as in [Required fields](#required-fields).
 
 **Don't:** show that a field is required only by coloring its Label `danger`, which a reader with color vision loss does not see.
 
@@ -202,13 +198,20 @@ Label renders a native `<label>`. It takes no focus and handles no keys. A click
 
 `srOnly` on a Label that wraps its control hides only the text, so the control stays in view and keeps its name. `disabled` dims the text, and a Label around a disabled control dims with it. A Label links no help text or error: a screen reader hears those only through a [Field](/docs/form-components/field).
 
-What you add: the association (the control inside the Label, or `htmlFor` and `id`), and text a user would recognize out of context. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
+What you add: the association (the control inside the Label, or `htmlFor` and `id`), and text a user would recognize out of context. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 
 ### Which controls take their size from a Label?
 
-`Input`, `Textarea`, `Select`, `Checkbox`, `Radio` and `Switch` inside a Label take the Label's size, which is `sm` unless you set another. From `@vaneui/ui` 1.14.0 the order is, strongest first: the control's own size prop, a size chosen on the Label (its prop, or a ThemeProvider default for the Label), the ThemeProvider default for the control, the Label's built-in `sm`, and the control's built-in size. So `themeDefaults={{ checkbox: { input: { lg: true } } }}` makes a Checkbox in a plain Label large, and `<Label xs>` still makes it small. Other children, such as a `Text` hint or a `Button`, keep their own sizes. A [Field](/docs/form-components/field#sizes) passes its size to the control inside it in the same way.
+`Input`, `Textarea`, `Select`, `Checkbox`, `Radio` and `Switch`. When sizes are set in several places, the first of these wins:
+
+1. The control's own size prop.
+2. The Label's size prop, or a `ThemeProvider` default for Label.
+3. A `ThemeProvider` default for the control.
+4. The built-in `sm` of Label.
+
+So `themeDefaults={{ checkbox: { input: { lg: true } } }}` makes a Checkbox in a plain Label large, and `<Label xs>` still makes it small. Other children, such as a `Text` hint or a `Button`, keep their own sizes. A [Field](/docs/form-components/field#sizes) passes its size to the control inside it in the same way.
 
 ### How do I label a group of checkboxes?
 

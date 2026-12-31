@@ -16,8 +16,9 @@ The `@vaneui/ui` roadmap lists what is planned, in rough order and with no dates
 
 ## Recently shipped
 
-- **Tinted [Alert](/docs/basic-components/alert),** so a message no longer looks like one more Card: [1.19.0](/docs/reference/changelog#id-1-19-0).
-- **Amber warning and layered [elevation](/docs/foundations/elevation),** with one gray ramp and more in `tokens.json`: [1.18.0](/docs/reference/changelog/1-18#id-1-18-0).
+- **Focus rings that show at once** and filled headings and text that paint their background: [1.20.0](/docs/reference/changelog#id-1-20-0).
+- **Tinted [Alert](/docs/basic-components/alert),** so a message no longer looks like one more Card: [1.19.0](/docs/reference/changelog/1-19#id-1-19-0).
+- **Amber warning and layered [elevation](/docs/foundations/elevation),** with one scale of grays and more in `tokens.json`: [1.18.0](/docs/reference/changelog/1-18#id-1-18-0).
 - **Clearer prop names** such as `as`, `prefix` and `suffix`, with the old names still working: [1.17.0](/docs/reference/changelog/1-17#id-1-17-0).
 - **One scale** for padding, corners, control sizes and hover colors: [1.16.0](/docs/reference/changelog/1-16#id-1-16-0).
 - **Color tokens for your own elements, `data-theme="system"` and `tokens.json`:** [1.15.0](/docs/reference/changelog/1-15#id-1-15-0).

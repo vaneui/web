@@ -1,4 +1,6 @@
-Responsive page sections in VaneUI need no breakpoint classes in your markup. Layout changes are boolean props such as `tabletStack` or `mobileHide`, and the padding, gaps and heading sizes of padded surfaces step down for tablets and phones without any prop. This guide covers the desktop-first props (the spacing rules behind them are in [Spacing and layout](/docs/foundations/spacing-and-layout)), the spacing that scales by itself, the CSS import the props depend on, and a pricing section built with both. The [blocks gallery](/blocks) has more complete sections written the same way.
+Responsive page sections in VaneUI need no breakpoint classes in your markup. You change the layout with on/off props such as `tabletStack` or `mobileHide`. Padding, gaps and heading sizes get smaller on tablets and phones by themselves.
+
+This guide covers those props, the automatic spacing, the CSS import they need and a pricing section. The reasons behind the spacing are in [Spacing and layout](/docs/foundations/spacing-and-layout).
 
 ## Desktop-first breakpoints
 
@@ -10,7 +12,7 @@ VaneUI styles the desktop layout first and adapts it below three widths. Each re
 | `tablet` | 1024px (64rem) | `tabletHide` | `max-tablet:hidden` |
 | `desktop` | 1280px (80rem) | `laptopWFull` | `max-desktop:w-full` |
 
-At exactly 768, 1024 or 1280px the larger tier applies. The props of the 1280px step are named `laptop*`, after the widest screen they reach, while the breakpoint is named `desktop`, after the screens that start there. The widths match Tailwind's `md`, `lg` and `xl`, so `<Row mobileStack>` behaves like `flex flex-col md:flex-row`, written from the other end.
+At exactly 768, 1024 or 1280px, the prop no longer applies. For widths below 1280px, the props are called `laptop*` and the Tailwind class starts with `max-desktop:`. Both mean the same width. The three widths match Tailwind's `md`, `lg` and `xl`, so `<Row mobileStack>` behaves like `flex flex-col md:flex-row`.
 
 ## Stack a Row below a width
 
@@ -25,7 +27,7 @@ A stacked Row keeps its default `itemsCenter`, so each child shrinks to its cont
 </Row>
 ```
 
-Grids collapse without a prop: Grid3 shows three columns, two below 1024px and one below 768px. `noCollapse` keeps the columns at every width, and `autoFit` fits them to the grid's own width instead of the screen's, for a grid in a sidebar or a card (both from `@vaneui/ui` 1.12.0). Pick a Row with `tabletStack` when every item must stay in one line or one column, and a Grid when the items can wrap into rows. The [Grid](/docs/layout-components/grid) page lists the column counts for each width.
+Grids collapse without a prop: Grid3 shows three columns, two below 1024px and one below 768px. `noCollapse` keeps the columns at every width, and `autoFit` fits them to the grid's own width instead of the screen's, for a grid in a sidebar or a card. Pick a Row with `tabletStack` when every item must stay in one line or one column, and a Grid when the items can wrap into rows. The [Grid](/docs/layout-components/grid) page lists the column counts for each width.
 
 ## Hide and show by width
 
@@ -44,7 +46,7 @@ Button and IconButton are `wFit`: as wide as their label. `mobileWFull` makes on
 
 ## Padding that steps down with the viewport
 
-Section, Card, Stack, Container, Modal and Popup are padded surfaces with `responsiveSizing` on by default. Each repeats its padding and gap for tablet and mobile, so a Card inside a Section inside a phone screen keeps room for its content. At the default `md` size:
+Section, Card, Stack, Modal and Popup have padding, and it gets smaller on tablets and phones (the `responsiveSizing` prop, on by default). So a Card inside a Section still has room for its content on a phone. At the default `md` size:
 
 | Component | Padding from 1024px | Below 1024px | Below 768px |
 |-----------|---------------------|--------------|-------------|
@@ -52,9 +54,9 @@ Section, Card, Stack, Container, Modal and Popup are padded surfaces with `respo
 | Card | 24px | 20px | 16px |
 | Stack | 16px | 12px | 8px |
 
-Section's gap follows the same curve, 32px, then 24px, then 16px. The headings scale too: a SectionTitle at `md` is 20px on desktop and below 1024px, and 18px below 768px (`lg` is 30px, 28px and 24px). Row, Col and Grid default to `noPadding` and add no inset, so they never double the padding of the surface around them.
+Section's gap and large headings such as SectionTitle get smaller too. Row, Col, Grid and Container default to `noPadding`, so they never double the padding of the surface around them.
 
-The size prop moves the whole curve: `<Section lg>` pads 72px on desktop and 36px top and bottom below 1024px, while its side padding stops at 32px there and at 16px on phones.
+A bigger size prop, such as `<Section lg>`, means more padding at every width.
 
 A `className` that sets the whole value, such as `py-8` or `gap-4`, holds at every width, because it replaces the desktop, tablet and mobile values together. A one-sided class such as `pt-8` gives way to the theme's tablet and mobile padding below 1024px.
 
@@ -115,10 +117,10 @@ The section below combines these props. Resize the window below 1024px and 768px
 
 What each part does:
 
-- `Section secondary` paints a gray band, and its padding and gap step down from 48px and 32px on desktop to 16px each on phones. `itemsStretch` lets the heading block and the plan row span the section, since Section aligns its children to the start by default.
+- `Section secondary` paints a gray band, and its padding and gap get smaller on tablets and phones. `itemsStretch` lets the heading block and the plan row span the section, since Section aligns its children to the start by default.
 - `itemsCenter` centers the title and the subtitle in their column. Text and SectionTitle align their lines left by default, so each one also takes `textCenter` for when it wraps. `mobileHide` and `mobileShow` swap the long subtitle for a short one below 768px.
 - `Row tabletStack itemsStretch` lays the plans out side by side from 1024px, with equal heights, and stacks them at full width below it. `flex1` gives the two cards equal widths in the row.
-- In each Card, a `Col flex1` takes the height that the shorter plan leaves free, so both buttons sit at the bottom edge in the row. The Card's padding steps from 24px to 20px and then 16px.
+- In each Card, a `Col flex1` takes the height that the shorter plan leaves free, so both buttons sit at the bottom edge in the row. The Card's padding gets smaller on narrower screens.
 - `mobileWFull` turns each Button into a full-width target on phones and leaves it at its label width on larger screens.
 
 No class in the section names a breakpoint, and the same markup serves every width. More sections built from these props, from headers to feature grids, are in the [blocks gallery](/blocks).

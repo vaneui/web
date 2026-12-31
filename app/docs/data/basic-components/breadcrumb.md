@@ -6,7 +6,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/breadcru
 since: 1.8.0
 ---
 
-Breadcrumb shows where the current page sits in the site's hierarchy, as a trail of links from the top level down to the page itself. It renders a `<nav>` landmark labelled "Breadcrumb" around an ordered list, one `<li>` per BreadcrumbItem, with a chevron between items that assistive technology skips. Breadcrumb needs `@vaneui/ui` 1.8.0 or later.
+Breadcrumb shows where the current page sits in the site's hierarchy, as a trail of links from the top level down to the page itself. It renders a `<nav>` labelled "Breadcrumb" around an ordered list, with one `<li>` per BreadcrumbItem. A `<nav>` is a landmark: a region that screen reader users can jump to. Screen readers skip the arrows between items.
 
 ## Basic usage
 
@@ -21,7 +21,7 @@ Each BreadcrumbItem with `href` renders a link. An item without `href` renders t
 </Breadcrumb>
 ```
 
-`sm`, `secondary` and `outline` are defaults, so a bare Breadcrumb has 14px text in the secondary text color, one step below body text. From `@vaneui/ui` 1.16.0, a linked item also tints its background under the pointer and when pressed.
+`sm` and `secondary` are defaults, so a bare Breadcrumb has small gray text, one step below body text. A linked item gets a light background under the pointer and when pressed.
 
 ## Breadcrumb, NavLink or a back link: showing where a page sits
 
@@ -33,7 +33,8 @@ Breadcrumb is for a page two or more levels deep in a hierarchy, such as the set
 
 ## Sizes
 
-The size prop on Breadcrumb sets the text, the separator and the gap between items for the whole trail. The text runs 12, 14, 16, 18 and 20px from `xs` to `xl`, and the default `sm` is 14px, the text size of a default Button. Before `@vaneui/ui` 1.8.3 the text stayed at 16px at every size.
+A size prop on Breadcrumb sets the text, the separators and the gaps for the whole trail. The default, `sm`, has the text size of a default Button.
+
 ```tsx demo
 <Col>
   <Breadcrumb xs>
@@ -119,7 +120,7 @@ When the current page is not the last item, for example in a trail that ends wit
 
 ## Long trails on narrow screens
 
-The list wraps between items first, and the separator stays with the item that follows it. An item too long for the line, such as a long page title, wraps onto more lines, so the trail stays inside a phone screen. The separator before it stays on its first line (from `@vaneui/ui` 1.13.0; before, it sat between the item's lines). `whitespaceNowrap` on an item keeps it on one line. Before `@vaneui/ui` 1.8.4 every item kept to one line, and a long one ran past the edge of the screen.
+A long trail wraps onto more lines, and so does a long page name, so the trail fits a phone screen. Each separator stays with the item after it. To keep one item on a single line, add `whitespaceNowrap` to it. Classes such as `max-w-xs` in the example need your own Tailwind build (see [Installation](/docs/getting-started/installation)).
 
 ```tsx demo
 <Card className="max-w-xs">
@@ -149,7 +150,7 @@ Put the Breadcrumb above the page title, so the trail reads first and the title 
 
 ## Next.js Link integration
 
-Pass the router's link component through `as`, as on [Button](/docs/basic-components/button) and [NavLink](/docs/basic-components/navlink). The item keeps its styles and `aria-current`, and the router handles the click:
+Pass the router's link component through `as`, as on [Button](/docs/basic-components/button) and [NavLink](/docs/basic-components/navlink). The item keeps its styles and `aria-current`, and the router handles the click. In a Server Component, follow [Client-side links with `next/link`](/docs/getting-started/nextjs#client-side-links-with-next-link).
 
 ```tsx
 import Link from "next/link";
@@ -205,7 +206,7 @@ Breadcrumb renders a `<nav>` landmark with `aria-label="Breadcrumb"` around an `
 - **Current page:** the last item, or the one with `current`, gets `aria-current="page"`, which a screen reader reads with the item.
 - **Separators:** the chevron, or your `separator`, is `aria-hidden`, so a "/" is never read out.
 
-What you add: an `aria-label` in your product's language, and a label of its own on each `<nav>` when a page has two (see [How do I translate the "Breadcrumb" label?](#how-do-i-translate-the-breadcrumb-label)). See [Accessibility](/docs/foundations/accessibility).
+What you add: an `aria-label` in your product's language, and a label of its own on each `<nav>` when a page has two (see [How do I translate the "Breadcrumb" label?](#how-do-i-translate-the-breadcrumb-label)). The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 

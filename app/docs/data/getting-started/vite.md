@@ -81,9 +81,9 @@ export default function App() {
         <Card>
           <Title>VaneUI on Vite</Title>
           <Text>Boolean props set the size, color and layout.</Text>
-          <Row mobileStack>
-            <Button filled>Save</Button>
-            <Button secondary>Cancel</Button>
+          <Row mobileStack itemsStretch>
+            <Button filled mobileWFull>Save</Button>
+            <Button secondary mobileWFull>Cancel</Button>
           </Row>
         </Card>
       </Section>
@@ -112,7 +112,23 @@ To switch themes, a toggle sets `document.documentElement.dataset.theme` to `dar
 
 ## Client-side links with React Router
 
-Button, Card and NavLink render an `<a>` when you pass `href`, and the `as` prop swaps that element for a router link. React Router's `Link` takes `to` where VaneUI passes `href`, so wrap it once after `npm install react-router`:
+Button, Card and NavLink render an `<a>` when you pass `href`, and the `as` prop swaps that element for a router link. Set up the router first:
+
+1. Run `npm install react-router`.
+2. In `src/main.tsx`, import `BrowserRouter` from `react-router` and put it around `<App />`, inside `ThemeProvider`:
+
+```tsx
+import { BrowserRouter } from 'react-router'
+
+// inside createRoot(...).render()
+<ThemeProvider>
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+</ThemeProvider>
+```
+
+React Router's `Link` takes `to` where VaneUI passes `href`, so add this small wrapper:
 
 ```tsx
 // src/RouterLink.tsx

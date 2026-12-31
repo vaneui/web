@@ -1,64 +1,22 @@
-Dark mode tokens are color variables that hold two values, one per color scheme. CSS can now store both values in one declaration with `light-dark()`, and VaneUI ships its dark theme that way: every scheme color is a `light-dark()` pair, and the `data-theme` attribute picks the side. This guide covers how the function resolves, where VaneUI declares its pairs, and how to override a token so it changes in both schemes. The [theme generator](/tools/theme-generator) builds token CSS from one brand color; the sections below explain what that CSS does and where it goes.
+A color token is a CSS variable that holds a color, such as `--color-text-accent`. For dark mode, a token needs two colors: one for the light theme and one for the dark theme. CSS can hold both in one line with `light-dark()`, and VaneUI's dark theme is built that way. The `data-theme` attribute picks which color shows.
 
-## How light-dark() picks a value from color-scheme
+This guide shows how to turn dark mode on, change a color in both themes and keep Tailwind CSS in step. The last sections explain what happens underneath.
 
-`light-dark(a, b)` returns `a` when the element's used color scheme is light and `b` when it is dark. The used color scheme comes from the `color-scheme` property, which is inherited:
+## Step 1: pick the theme with data-theme
 
-| `color-scheme` | `light-dark(a, b)` returns |
-|----------------|----------------------------|
-| `light` | `a` |
-| `dark` | `b` |
-| `light dark` | `a` or `b`, following the operating system preference |
-| `normal` (the initial value) | `a`, unless a `<meta name="color-scheme">` tag sets dark |
-
-```css
-.note {
-  color-scheme: dark;
-  background: light-dark(#ffffff, #030712);
-  color: light-dark(#101828, #f9fafb);
-}
-```
-
-`color-scheme` also switches the browser's own surfaces: scrollbars, form controls and the default canvas follow it. The function accepts colors only, so lengths, shadows and images still need a separate rule per scheme.
-
-Inside a custom property, the browser keeps `light-dark(a, b)` as written and resolves it on the element that reads the variable. A token declared on `:root` therefore resolves against the `color-scheme` of each element that uses it, which matters for the bundler section below.
-
-## How VaneUI declares its pairs on data-theme elements
-
-`@vaneui/ui/tokens` declares the tokens in three parts. The `@theme` block sets the light values on `:root`, for pages without `data-theme`:
-
-```css
-@theme {
-  --color-bg-primary: var(--color-white);
-}
-```
-
-Three rules set the scheme. `data-theme="dark"` sets `color-scheme: dark` and raises the shadow alphas; `data-theme="light"` on an element below `<html>` sets `color-scheme: light` and resets them; `data-theme="system"` (from `@vaneui/ui` 1.15.0) sets `color-scheme: light dark`, and the same alphas follow `prefers-color-scheme: dark`. A fourth rule declares every scheme color as a pair on the same elements, `system` included, so a `system` page resolves its pairs to the dark side under a dark operating system preference (shortened here; the shipped rule also lists `:root[data-theme="system"]` and the `:host()` forms for shadow DOM):
-
-```css
-:root[data-theme="dark"],
-[data-theme="dark"],
-[data-theme="light"]:not(:root),
-[data-theme="system"] {
-  --color-bg-primary: light-dark(#fff, oklch(14.5% 0 0)); /* white / neutral-950 */
-}
-```
-
-Each value is a literal color, not a `var()` reference to a palette step, so a build that drops unused palette variables cannot leave a pair empty. Tokens that keep one value in both schemes are not in the list. Most of them are filled text colors: `--color-text-filled-accent` stays white on the accent fill in both schemes.
-
-The result for a page:
+Set `data-theme` on `<html>` for the whole page, or on any element for one area:
 
 | Markup | Colors |
 |--------|--------|
-| no `data-theme` | the `@theme` light values |
-| `<html data-theme="dark">` | every pair resolves to its dark side, portals included |
-| `<div data-theme="dark">` | the wrapper's subtree turns dark |
-| `<div data-theme="light">` inside a dark page | that subtree turns light again |
-| `<html data-theme="system">` | `color-scheme: light dark`: every pair follows the operating system preference |
+| no `data-theme` | light |
+| `<html data-theme="dark">` | the whole page is dark, dialogs and menus included |
+| `<html data-theme="system">` | follows the operating system setting, with no script |
+| `<div data-theme="dark">` | only this area is dark |
+| `<div data-theme="light">` inside a dark page | only this area is light |
 
-The [Dark Mode](/docs/customization/dark-mode) page covers whole-page and subtree theming in detail. To follow the operating system preference, set `data-theme="system"` (from `@vaneui/ui` 1.15.0); it needs no script. A theme toggle sets `dark`, `light` or `system` from a `<head>` script, as the [Next.js setup](/docs/getting-started/nextjs) does.
+For a theme toggle, a small script in `<head>` sets `dark`, `light` or `system` before the page paints. The [Next.js setup](/docs/getting-started/nextjs) shows one, and [Dark Mode](/docs/customization/dark-mode) covers pages and areas in detail.
 
-The default `info` surface in each scheme, with a light and a dark wrapper:
+The same `info` card in a light area and in a dark one:
 
 ```tsx demo
 <Grid2>
@@ -75,9 +33,34 @@ The default `info` surface in each scheme, with a light and a dark wrapper:
 </Grid2>
 ```
 
-## Point the Tailwind CSS dark variant at data-theme
+## Step 2: override a dark mode token in both themes
 
-Tailwind CSS v4's `dark:` variant follows `prefers-color-scheme` by default, so a `dark:` utility next to a VaneUI component can disagree with the tokens around it. Point the variant at the same attribute in your CSS entry:
+Changing a token on `:root` only is not enough. VaneUI declares each color again on the `data-theme` elements that switch themes, so your color would not show there. Write two rules: the light color on `:root`, and both colors on the `data-theme` elements.
+
+This example makes accent text purple:
+
+```css
+/* after @import "@vaneui/ui/vars", or after the prebuilt @vaneui/ui/css */
+:root {
+  --color-text-accent: #6d28d9;
+}
+
+:root[data-theme],
+[data-theme]:not(:root) {
+  --color-text-accent: light-dark(#6d28d9, #c4b5fd); /* light color, dark color */
+}
+```
+
+Two things matter here:
+
+- Put these rules after the VaneUI stylesheet. The later rule wins.
+- Copy both selectors as written. A bare `[data-theme]` loses inside a light area of a dark page.
+
+Then check both colors for [contrast](/docs/guides/color-contrast-light-dark). The [theme generator](/tools/theme-generator) writes this CSS for a whole set of colors from one brand color.
+
+## Step 3: point the Tailwind CSS dark variant at data-theme
+
+Tailwind CSS v4's `dark:` classes follow the operating system by default. VaneUI follows `data-theme`, so the two can disagree. Add this to your main CSS file:
 
 ```css
 @custom-variant dark {
@@ -92,40 +75,66 @@ Tailwind CSS v4's `dark:` variant follows `prefers-color-scheme` by default, so 
 }
 ```
 
-The second block covers `data-theme="system"`: on a dark operating system the VaneUI tokens turn dark there, so a variant that only matched `data-theme="dark"` would leave `dark:` utilities light. A `dark:bg-*` class on your own markup then switches together with the VaneUI tokens. A `data-theme="light"` region inside a dark page still matches the `dark` selector, and so does a `data-theme="system"` region, which is light under a light operating system preference. `dark:` utilities turn dark in both, so a page with such regions adds a `:not()` that excludes them.
+The first block covers `dark`. The second covers `system` when the operating system is dark.
 
-## Override a dark mode token in both schemes
+This variant is for one theme on the whole page. It does not handle an area with its own theme: a light area inside a dark page still gets your `dark:` styles. If you have such areas, color your own elements with VaneUI's tokens instead, such as `bg-surface-raised` and `text-ink-secondary`. They follow the theme of the area they are in. See [Design Tokens](/docs/foundations/design-tokens#color).
 
-A token re-declared on `:root` alone reaches pages without `data-theme`. On a dark page and on a `system` page (in light and dark alike) the pair rule declares the token again on the `data-theme` element, so in this Tailwind build the change does not show there. To change a color in both schemes, keep the light value on `:root` and declare the pair on the `data-theme` elements:
+## Step 4: check dialogs, menus and tooltips
+
+[Modal](/docs/overlay-components/modal), Popup, Overlay, Menu and Tooltip are added at the end of `<body>`, outside the area that opened them. They still copy that area's `data-theme`. A dialog opened from a dark area is dark.
+
+They copy the text direction, language, seed colors, corner settings and fonts too. They do not copy other tokens you set under your own class name. Set those on a `data-theme` selector or on `:root`, or keep the dialog in place with `portal={false}`.
+
+## How light-dark() picks a value from color-scheme
+
+`light-dark(a, b)` returns `a` in a light color scheme and `b` in a dark one. The CSS `color-scheme` property decides which, and child elements inherit it:
+
+| `color-scheme` | `light-dark(a, b)` returns |
+|----------------|----------------------------|
+| `light` | `a` |
+| `dark` | `b` |
+| `light dark` | `a` or `b`, following the operating system setting |
+| `normal` (the default) | `a`, unless a `<meta name="color-scheme">` tag sets dark |
 
 ```css
-/* after @import "@vaneui/ui/vars", or after the prebuilt @vaneui/ui/css */
-:root {
-  --color-text-accent: oklch(47.8% 0.243 264.376); /* the 1.15.0 default, a little darker than blue-700 */
-}
-
-:root[data-theme],
-[data-theme]:not(:root) {
-  --color-text-accent: light-dark(oklch(47.8% 0.243 264.376), oklch(70.7% 0.165 254.624)); /* 1.15.0 default / blue-400 */
+.note {
+  color-scheme: dark;
+  background: light-dark(#ffffff, #030712);
+  color: light-dark(#101828, #f9fafb);
 }
 ```
 
-The selectors are chosen for specificity. `:root[data-theme]` and `[data-theme]:not(:root)` both weigh one pseudo-class and one attribute, the same as the built-in `[data-theme="light"]:not(:root)` and `:root[data-theme="dark"]`. With equal weight, the rule that comes later wins, so the override must follow the VaneUI stylesheet. A bare `[data-theme]` weighs less and loses inside a light region of a dark page.
+`color-scheme` also changes scrollbars, form controls and the browser's default page color. `light-dark()` works for colors only, so sizes, shadows and images need their own rule per theme.
 
-The pair covers both schemes, so `<html data-theme="light">` reads it too: VaneUI sets no `color-scheme` on the root for the light theme, and `normal` resolves to the light side.
+VaneUI's `data-theme` values set `color-scheme`, which is why the attribute switches all the colors. On `<html data-theme="light">` nothing needs setting, because the default already means light. If you support older browsers, see [Browser support](/docs/reference/browser-support).
+
+## How VaneUI declares its pairs on data-theme elements
+
+`@vaneui/ui/tokens` does two things. It sets the light values on `:root`, for pages without `data-theme`:
+
+```css
+@theme {
+  --color-bg-primary: var(--color-white);
+}
+```
+
+It also declares each color as a pair on elements with `data-theme` (shortened here):
+
+```css
+:root[data-theme="dark"],
+[data-theme="dark"],
+[data-theme="light"]:not(:root),
+[data-theme="system"] {
+  --color-bg-primary: light-dark(#fff, oklch(14.5% 0 0)); /* white / neutral-950 */
+}
+```
+
+A few tokens have one color for both themes, so they are not in the pair rule. Most of them are filled backgrounds and the text on them.
 
 ## Why the pairs stay off a :root-only rule
 
-Uncompiled, a pair declared once on `:root` would switch in every `data-theme` subtree: the browser resolves it where the variable is read, and each subtree sets its own `color-scheme`. Bundlers that compile `light-dark()` for older browsers change that. Next.js does so by default. The compiled form replaces each pair with two fallbacks that helper variables switch on and off, and the `color-scheme` declarations set those helpers. Custom properties substitute other variables where they are declared, so a token compiled on `:root` keeps the root's result, and a `data-theme="dark"` wrapper further down inherits the light value.
+Bundlers can rewrite `light-dark()` for older browsers, and Next.js does this by default. After the rewrite, a variable keeps the value it got on the element where you declared it. A pair declared only on `:root` then stays light inside a `data-theme="dark"` area.
 
-Declaring the pair on every `data-theme` element gives each scheme root its own declaration, and the compiled form resolves again there. Write your own pairs the same way: the light value on `:root`, the pair on `:root[data-theme], [data-theme]:not(:root)`.
+Declaring the pair on every `data-theme` element avoids this. Write your own pairs the same way, as in step 2.
 
-## Portals take the theme of where they open
-
-[Modal](/docs/overlay-components/modal), Popup and Overlay render through a portal at the end of `<body>`, and so do Menu and Tooltip, which float in a Popup. From `@vaneui/ui` 1.14.0, when they open they take from the place they were opened from what differs from `<body>`: the direction, `lang`, `data-theme`, the seed colors, the corner scales and the font stacks. A dialog opened from inside a `data-theme="dark"` wrapper is dark. Other tokens re-declared on a wrapper under a class of your own stay behind: declare them on a `data-theme` selector or on `:root`, or render the overlay in place with `portal={false}`. Before 1.14.0, put the attribute on `<html>` so overlays match the page.
-
-## Browser support for light-dark()
-
-Uncompiled, `light-dark()` needs Chrome 123, Firefox 120 or Safari 17.5, and Edge follows Chrome. A compiled build supports older browsers through its fallbacks. A page without `data-theme` never reads a pair, so it renders the `@theme` values in every browser, with or without support for the function.
-
-To produce the pairs for a brand color, including the filled, hover, border and focus tokens, use the [theme generator](/tools/theme-generator), and place its CSS after the VaneUI stylesheet as described above. How the steps of a scale map to those roles is covered in [OKLCH Color Scales for UI Themes](/docs/guides/oklch-color-scales).
+To build a full set of shades for your brand color, continue with [OKLCH Color Scales for UI Themes](/docs/guides/oklch-color-scales).

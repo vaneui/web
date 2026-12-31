@@ -1,18 +1,16 @@
 ---
 componentKey: menu
 propsTables: Menu=menu.popup, MenuItem=menu.item, MenuLabel=menu.label
-importPath: 'import { Menu } from "@vaneui/ui"'
+importPath: 'import { Menu, MenuItem, MenuLabel, Divider } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/menu/Menu.tsx
 since: 1.0.0
 ---
 
-Menu holds actions that apply to one object or view, such as edit, duplicate or share. The dropdown is a Popup with `role="menu"`, each MenuItem is a `<button>` with `role="menuitem"` by default, and the trigger gets `aria-haspopup="menu"` and `aria-expanded`. To pick a value that a form submits, use [Select](/docs/form-components/select); for navigation that stays visible in a sidebar or header, use [NavLink](/docs/basic-components/navlink).
+Menu holds actions that apply to one object or view, such as edit, duplicate or share. A button opens a dropdown of `MenuItem`s. To pick a value that a form submits, use [Select](/docs/form-components/select); for navigation that stays visible in a sidebar or header, use [NavLink](/docs/basic-components/navlink).
 
 ## Basic usage
 
-Pass the trigger as a React element in the `trigger` prop; the children are the menu's contents. The menu works from the keyboard, as listed under [keyboard support](#menu-keyboard-and-screen-reader-support).
-
-The trigger should be a button: a `Button`, an `IconButton`, a `NavLink` without `href`, or a `MenuItem` for a submenu. ARIA allows `aria-haspopup` and `aria-expanded` on none of a `Badge`, an `Avatar`, a `Card` or a text field, so a trigger that renders one of those gets only `aria-controls`, and a development warning names it. A keyboard cannot reach such a trigger either: put the `Avatar` or `Badge` inside an `IconButton` or a `Button`. This needs `@vaneui/ui` 1.13.2 or later; before it, every trigger got both attributes.
+Pass the button as the `trigger` prop; the children are the menu's contents. Use a `Button` or an `IconButton`, so a keyboard can open the menu. To open it from an `Avatar`, put the Avatar inside an `IconButton`. The menu works from the keyboard, as listed under [keyboard support](#menu-keyboard-and-screen-reader-support).
 
 ```tsx demo
 <Menu trigger={<Button>Actions</Button>}>
@@ -41,7 +39,7 @@ menu
 
 ## Sizes
 
-Set a size on `Menu` (e.g. `<Menu lg>`) and the dropdown popup, every `MenuItem`, `MenuLabel`, and nested `Divider` scale together automatically. No need to repeat the size on every child. A `MenuItem` is as tall as a `Button` of its size (24, 32, 36, 40 and 48px from `xs` to `xl`) with the same text size, a `MenuLabel` takes the same text size, the popup frame adjusts its inner padding, and dividers match. Individual children can still override with their own size prop. At every size the text of a `MenuItem` and a `MenuLabel` is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](/docs/basic-components/button#how-button-centers-its-label) explains.
+A Menu's items are `sm` by default, as tall as a Button. Set a size on `Menu` (`<Menu lg>`) to change the frame, the items, the labels and the dividers together. A size on one item wins for that item. `<Menu md>` is therefore not the same as `<Menu>`: its items are taller.
 
 ```tsx demo
 <Row flexWrap>
@@ -51,7 +49,7 @@ Set a size on `Menu` (e.g. `<Menu lg>`) and the dropdown popup, every `MenuItem`
     <Divider />
     <MenuItem danger>Delete</MenuItem>
   </Menu>
-  <Menu sm trigger={<Button sm>sm</Button>}>
+  <Menu sm trigger={<Button>sm</Button>}>
     <MenuLabel>Actions</MenuLabel>
     <MenuItem>Edit</MenuItem>
     <Divider />
@@ -80,7 +78,7 @@ Set a size on `Menu` (e.g. `<Menu lg>`) and the dropdown popup, every `MenuItem`
 
 ## Appearances, variants and shapes
 
-The props you set on `Menu` reach the dropdown frame, so the popup takes the shape, variant and appearance rather than the trigger.
+Shape, variant and appearance props on `Menu` style the dropdown, not the button.
 
 ```tsx demo
 <Row flexWrap>
@@ -96,7 +94,7 @@ The props you set on `Menu` reach the dropdown frame, so the popup takes the sha
     <MenuItem>Edit</MenuItem>
     <MenuItem>Duplicate</MenuItem>
   </Menu>
-  <Menu border info trigger={<Button>info border</Button>}>
+  <Menu info trigger={<Button>info</Button>}>
     <MenuItem>Edit</MenuItem>
     <MenuItem>Duplicate</MenuItem>
   </Menu>
@@ -105,7 +103,7 @@ The props you set on `Menu` reach the dropdown frame, so the popup takes the sha
 
 ## Labels and dividers
 
-Use `MenuLabel` for section headings and `Divider` for visual separators between groups. `Divider` automatically picks up the Menu's size via the menu-divider sub-theme.
+Use `MenuLabel` as a heading for a group and `Divider` to separate groups.
 
 ```tsx demo
 <Menu trigger={<Button>Account</Button>}>
@@ -123,20 +121,20 @@ Use `MenuLabel` for section headings and `Divider` for visual separators between
 
 ## Items with icons
 
-Place SVG icons directly inside `MenuItem`. They are automatically flex-aligned and pointer-events-disabled so clicks pass through to the item.
+Put an icon before the text of a `MenuItem`. An icon takes the size of the item.
 
 ```tsx demo
 <Menu trigger={<Button>File</Button>}>
-  <MenuItem><Pencil size={14} /> Edit</MenuItem>
-  <MenuItem><Copy size={14} /> Duplicate</MenuItem>
+  <MenuItem><Pencil /> Edit</MenuItem>
+  <MenuItem><Copy /> Duplicate</MenuItem>
   <Divider />
-  <MenuItem danger><Trash size={14} /> Delete</MenuItem>
+  <MenuItem danger><Trash /> Delete</MenuItem>
 </Menu>
 ```
 
 ## Destructive item
 
-Use the `danger` appearance prop on a `MenuItem` to flag a destructive action. Combine with a `Divider` to visually separate it from safe actions.
+Mark a destructive action with `danger`, and separate it from safe actions with a `Divider`.
 
 ```tsx demo
 <Menu trigger={<Button>Manage</Button>}>
@@ -149,7 +147,7 @@ Use the `danger` appearance prop on a `MenuItem` to flag a destructive action. C
 
 ## Item appearances
 
-Any appearance prop works on `MenuItem` for semantic coloring of individual actions.
+An appearance prop on a `MenuItem` colors that one action.
 
 ```tsx demo
 <Menu trigger={<Button>Review</Button>}>
@@ -163,7 +161,7 @@ Any appearance prop works on `MenuItem` for semantic coloring of individual acti
 
 ### Disabled items
 
-Set `disabled` on a `MenuItem` to prevent interaction. Disabled items are skipped during keyboard navigation and announced via `aria-disabled`.
+A `disabled` item cannot be chosen. The arrow keys skip it, and a screen reader reports it as disabled.
 
 ```tsx demo
 <Menu trigger={<Button>Edit</Button>}>
@@ -178,7 +176,7 @@ Set `disabled` on a `MenuItem` to prevent interaction. Disabled items are skippe
 
 ## Items as links
 
-Pass `href` to render a `MenuItem` as an anchor tag. For client-side navigation in a Next.js app, also pass `as={Link}`.
+Pass `href` to make a `MenuItem` a link. For client-side navigation in a Next.js app, also pass `as={Link}`.
 
 ```tsx demo
 <Menu trigger={<Button>Navigate</Button>}>
@@ -191,7 +189,7 @@ Pass `href` to render a `MenuItem` as an anchor tag. For client-side navigation 
 
 ## The current page in a navigation menu
 
-A navigation menu, such as the links a phone header folds into a menu button, marks the page it is on with `aria-current="page"` on its `MenuItem`. The item takes the tint and the semibold weight of an active `NavLink`, and assistive technology announces it as the current page. The look needs `@vaneui/ui` 1.13.0 or later.
+A navigation menu, such as the links a phone header folds into a menu button, marks the current page with `aria-current="page"`. The item is highlighted like an active `NavLink`, and a screen reader announces it as the current page.
 
 ```tsx demo
 <Menu trigger={<Button>Menu</Button>}>
@@ -202,18 +200,16 @@ A navigation menu, such as the links a phone header folds into a menu button, ma
 
 ## Selected items
 
-A `MenuItem` with `aria-selected="true"` takes the hover fill, the same rule NavLink follows, so an item stays highlighted while the pointer and focus are elsewhere. The rule needs `@vaneui/ui` 1.4.5 or later.
-
-MenuItem renders `role="menuitem"` by default, and ARIA defines no selected state for a menu item, so assistive technology may ignore `aria-selected` there. Treat the fill as a visual highlight only. For a list of options with one selected, such as search results under a search box, use NavLink with `role="option"` inside a `role="listbox"` container, where `aria-selected` is announced.
+A `MenuItem` with `aria-selected="true"` stays highlighted while the pointer and focus are elsewhere. Treat this as a visual highlight only: screen readers may ignore `aria-selected` on a menu item. For a list of options with one selected, such as search results, use [NavLink](/docs/basic-components/navlink#selected-options-in-a-listbox) with `role="option"` inside a `role="listbox"` container, where screen readers announce the selection.
 
 ## Checkable items
 
-A `MenuItem` keeps a `role` you pass, so `role="menuitemcheckbox"` or `role="menuitemradio"` with `aria-checked` makes a checkable item, and assistive technology announces the checked state. Keep your own state, show the mark yourself, and set `closeMenuOnClick={false}` to keep the menu open while the user toggles. This needs `@vaneui/ui` 1.5.0 or later.
+Give a `MenuItem` `role="menuitemcheckbox"` or `role="menuitemradio"` with `aria-checked`, and a screen reader announces whether it is checked. Keep the state yourself, show the mark yourself, and set `closeMenuOnClick={false}` so the menu stays open.
 
 ```tsx demo
 const [grid, setGrid] = useState(true);
 const [density, setDensity] = useState('comfortable');
-const mark = (on: boolean) => <Check size={14} style={{ visibility: on ? 'visible' : 'hidden' }} />;
+const mark = (on: boolean) => <Check style={{ visibility: on ? 'visible' : 'hidden' }} />;
 
 return (
   <Menu trigger={<Button>View</Button>}>
@@ -233,7 +229,7 @@ return (
 
 ## Controlled state
 
-Pass `open` and `onOpenChange` to drive the menu from outside state. Useful when you need to open the menu programmatically or react to its state.
+Pass `open` and `onOpenChange` to open or close the menu from your code, or to react when it changes.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
@@ -253,7 +249,7 @@ return (
 
 ## Tooltip on the trigger
 
-To label an icon-only trigger, wrap it in a [Tooltip](/docs/overlay-components/tooltip) and pass the Tooltip as the `trigger`. The menu's ref, click handler and `aria-haspopup` and `aria-expanded` attributes go to the button inside, so the menu opens on click and anchors to it, while the tooltip shows on hover and focus. This needs `@vaneui/ui` 1.5.0 or later. A Tooltip wrapped around the whole `Menu` works the same way: it moves onto the trigger (1.13.2 or later; before, it landed on the dropdown and never showed).
+To name an icon-only button, wrap it in a [Tooltip](/docs/overlay-components/tooltip) and pass the Tooltip as the `trigger`. A click opens the menu, and hover or focus shows the tooltip.
 
 ```tsx demo
 <Menu trigger={
@@ -270,11 +266,9 @@ To label an icon-only trigger, wrap it in a [Tooltip](/docs/overlay-components/t
 
 ## Menus with more items than fit on screen
 
-A menu that is taller than the space on screen scrolls inside its popup. Add `clampHeight` to cap the scrolling area at a maximum height that follows the menu's size. Scrolling needs `@vaneui/ui` 1.6.0 or later: before that, the last items ran off the screen.
+A menu taller than the room on both sides of its button opens on the side with more room and scrolls inside itself. Its edges fade where more items are scrolled away. Add `clampHeight` to give a long menu a lower maximum height, which grows with the menu's size.
 
-From 1.8.6 a menu taller than the room on both sides of its trigger takes the roomier side and scrolls inside itself, placed by the browser, the same as any [Popup](/docs/overlay-components/popup#popups-taller-than-the-room). The `--popup-scroll-max-height` variable earlier releases wrote is gone. Browsers without anchor positioning (before Safari 26 and Firefox 147) get a small script that places the menu on open, on scroll and resize, and when it changes size. Menu dropdowns fade their scrolling edges by default (`scrollFade`, 1.8.6 or later, in browsers with scroll-driven animations).
-
-From `@vaneui/ui` 1.13.0 a Menu keeps the width of its longest item, up to half the screen, and opens past the other edge of its trigger, or above it, when the room on its own side is narrower or shorter. That needs `calc-size()` (Chrome 129); in other browsers the menu keeps at least the size's minimum width (`--popup-min-w`, 8rem at `md`) and opens past the other edge of its trigger when its own side is narrower.
+A menu is as wide as its longest item. When there is no room below or beside its button, it opens on the other side. [Browser support](/docs/reference/browser-support) lists what older browsers do differently.
 
 ```tsx demo
 <Menu clampHeight trigger={<Button>City</Button>}>
@@ -286,32 +280,33 @@ From `@vaneui/ui` 1.13.0 a Menu keeps the width of its longest item, up to half 
 
 ## Top layer
 
-From `@vaneui/ui` 1.8.6, an open Menu dropdown sits in the browser's top layer, as a manual popover, so a sticky header or a widget with a higher `z-index` no longer covers it. A menu opened from a dialog sits above the dialog. Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack by `z-index`. See [Top layer and stacking](/docs/overlay-components/modal#top-layer-and-stacking).
+An open menu sits above everything on the page, so a sticky header does not cover it. A menu opened from a dialog sits above the dialog. See [Top layer and stacking](/docs/overlay-components/modal#top-layer-and-stacking).
 
-## Advanced props
+## Other props
 
-Menu supports additional configuration for fine-tuning behavior:
+`Menu` takes these besides the on/off props:
 
 | Prop | Default | Description |
 |------|---------|-------------|
-| `open` |   | Controlled open state |
-| `defaultOpen` | `false` | Initial open state (uncontrolled) |
-| `onOpenChange` |   | Called when open state changes |
+| `trigger` |   | The button that opens the menu. Required |
+| `open` |   | Whether the menu is open |
+| `defaultOpen` | `false` | Open at first, when you do not pass `open` |
+| `onOpenChange` |   | Called with the new open state |
 | `onClose` |   | Called when the menu closes |
-| `closeOnItemClick` | `true` | Close menu when any item is clicked |
-| `loop` | `true` | Loop keyboard navigation from last to first |
-| `disabled` | `false` | Prevent menu from opening |
-| `transitionDuration` | `150` | Animation duration in ms |
+| `closeOnItemClick` | `true` | Close the menu when an item is clicked |
+| `loop` | `true` | Arrow keys go from the last item back to the first |
+| `disabled` | `false` | Keep the menu from opening |
+| `transitionDuration` | `150` | Animation length in ms |
 
-`MenuItem` also accepts:
+`MenuItem` also takes:
 
 | Prop | Default | Description |
 |------|---------|-------------|
-| `closeMenuOnClick` | inherits | Override the menu-level `closeOnItemClick` for this item |
-| `href` |   | Render as anchor tag |
-| `disabled` | `false` | Prevent interaction |
-| `focusVisible` | `true` | Render a keyboard focus-visible outline |
-| `noFocusVisible` |   | Disable the keyboard focus-visible outline |
+| `closeMenuOnClick` | the menu's `closeOnItemClick` | Whether this item closes the menu |
+| `href` |   | Make the item a link |
+| `disabled` | `false` | Keep the item from being chosen |
+| `focusVisible` | `true` | Show an outline on keyboard focus |
+| `noFocusVisible` |   | Turn that outline off |
 
 ## Menu do and don't
 
@@ -342,7 +337,7 @@ Menu supports additional configuration for fine-tuning behavior:
 
 ## Menu keyboard and screen reader support
 
-The dropdown is a Popup with `role="menu"` and `aria-orientation="vertical"`, named after its trigger. Each `MenuItem` is a `<button>` (an `<a>` with `href`) with `role="menuitem"`, and `MenuLabel` has `role="presentation"`. Only one item is a tab stop at a time.
+The dropdown has `role="menu"` and takes its name from its button. Each `MenuItem` is a `<button>` (an `<a>` with `href`) with `role="menuitem"`, and `MenuLabel` has `role="presentation"`. Only one item is a tab stop at a time.
 
 | Key | Action |
 |-----|--------|
@@ -356,23 +351,22 @@ The dropdown is a Popup with `role="menu"` and `aria-orientation="vertical"`, na
 | `Escape` | Closes the topmost level and returns focus to its trigger |
 | `Tab` | Closes the menu |
 
-- **Focus.** Opening the menu focuses an item, and hovering an item focuses it. Each item shows an outline on keyboard focus, and the item focused last is the menu's one tab stop. When the menu closes while focus was inside it or lost, focus goes back to the trigger. It stays where it is if it has moved to another control (a press outside, or an item's action that focuses a field).
-- **Closing levels.** `Tab` and `Shift+Tab` move focus to the control after the trigger (or the one before it), from a submenu too. `Escape` closes a submenu before its parent menu, and a menu inside a `Modal` before the dialog. Moving the pointer to another item closes an open submenu.
-- **Name.** The popup takes its accessible name from the trigger through `aria-labelledby`, and a trigger without an `id` gets a generated one. An `aria-label` or `aria-labelledby` you set on the menu is kept. Naming from the trigger, the single tab stop and focus on hover need `@vaneui/ui` 1.6.0 or later.
-- **What VaneUI adds.** `aria-haspopup="menu"`, `aria-expanded` and `aria-controls` on a button trigger, and `aria-disabled` on a disabled item, which the arrow keys and typeahead skip.
+- **Focus.** Opening the menu focuses an item, and so does hovering one. When the menu closes, focus returns to the button, unless it has already moved to another control.
+- **Closing levels.** `Tab` and `Shift+Tab` move on to the control after or before the button, from a submenu too. `Escape` closes a submenu before its parent menu, and a menu inside a `Modal` before the dialog. Moving the pointer to another item closes an open submenu.
+- **What VaneUI adds.** `aria-haspopup="menu"`, `aria-expanded` and `aria-controls` on a button trigger, and `aria-disabled` on a disabled item. ARIA does not allow the first two on a `Badge`, `Avatar`, `Card` or text field. A trigger of that kind gets only `aria-controls`, and a development warning names it. An `aria-label` you set on the menu replaces the name from the button.
 - **What you add.** A name for an icon-only trigger, `aria-current="page"` on the current item of a navigation menu, and `role="menuitemcheckbox"` or `role="menuitemradio"` with `aria-checked` for a checkable item.
 
-[Accessibility](/docs/foundations/accessibility) covers focus and triggers across the library.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 
 ### How do I add a submenu?
 
-Nest a `Menu` inside a Menu and give it a `MenuItem` as its `trigger`, as in `<Menu trigger={<MenuItem>Share</MenuItem>}>`. The submenu opens on hover, on click and with `ArrowRight`, and `ArrowLeft` or `Escape` closes only that level. It opens on the inline end of its item (the right) and flips when there is no room. On a right-to-left page, from `@vaneui/ui` 1.14.0, it opens on the left, `ArrowLeft` opens it and `ArrowRight` closes it. A `place*` prop on the submenu still wins. Picking an item in it closes every level.
+Put a `Menu` inside a Menu and give it a `MenuItem` as its `trigger`, as in `<Menu trigger={<MenuItem>Share</MenuItem>}>`. The submenu opens on hover, on click and with `ArrowRight`; `ArrowLeft` or `Escape` closes only that level. It opens to the right of its item, or on the other side when there is no room. On a right-to-left page the sides and arrow keys are mirrored. A `place*` prop on the submenu still wins.
 
 ### Why doesn't my own trigger component open the Menu?
 
-Menu clones the `trigger` element and passes it a `ref`, `onClick`, `onKeyDown`, `aria-haspopup`, `aria-expanded` and `aria-controls`. A component that does not hand the ref to its DOM element and spread the other props onto it drops them, so the click never reaches the Menu and the popup has nothing to anchor to. Forward the ref and spread the rest of the props onto the button.
+Menu passes its `trigger` a `ref`, `onClick`, `onKeyDown`, `aria-haspopup`, `aria-expanded` and `aria-controls`. A component that drops them never receives the click, and the dropdown has nothing to sit beside. Forward the ref and spread the rest of the props onto the button.
 
 ### Why do my Menu theme defaults have no effect?
 

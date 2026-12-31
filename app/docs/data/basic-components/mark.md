@@ -5,7 +5,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/mark/Mar
 since: 1.0.0
 ---
 
-Mark picks out a search match or a changed value in running text. It renders the native `<mark>` element with no padding and `sharp` corners, so the tint sits flush around the glyphs. In the default `outline` variant, the text keeps the body text color whatever the appearance.
+Mark picks out a search match or a changed value in running text. It renders the native `<mark>` element with no padding and `sharp` corners, so the highlight fits tightly around the letters. In the default `outline` variant, the text keeps the body text color whatever the appearance.
 
 ## Basic usage
 
@@ -25,9 +25,7 @@ Use Mark for the words that matter to what the reader is doing right now: the ma
 
 ## Sizes
 
-A Mark takes the size of the text around it, in body copy, a subheading, a section heading or a page title. The size props (`xs` to `xl`) do not change the text: they only set how round the corners of a `rounded` Mark are.
-
-`noInheritSize` stops a Mark from taking the surrounding font size. The text then follows the nearest size unit set around it, and is 16px where none is set, as in a `PageTitle`, a `SectionTitle` or a `Title` outside a Card. Inside `<Text lg>`, which sets the unit, it is still 18px, so the prop does not give one fixed size everywhere. A size prop does not change that.
+A Mark takes the size of the text around it, in body copy, a subheading, a section heading or a page title. The size props (`xs` to `xl`) do not change the text: they only set how round the corners of a `rounded` Mark are. `noInheritSize` stops a Mark from taking the size around it.
 
 ```tsx demo
 <Col>
@@ -90,15 +88,15 @@ A Mark sits inline in a sentence and keeps the text size of the line.
 
 ```tsx demo
 <Col>
-  <Text>VaneUI uses a <Mark>boolean props API</Mark> for styling components.</Text>
-  <Text>Always wrap your app in <Mark primary>ThemeProvider</Mark> for theming to work.</Text>
-  <Text>Components marked with <Mark danger>danger</Mark> indicate destructive actions.</Text>
+  <Text>The meeting moved to <Mark>14:30</Mark>.</Text>
+  <Text>Your plan now allows <Mark>25 seats</Mark>, up from 10.</Text>
+  <Text>The newest file that mentions <Mark>invoice</Mark> is from May.</Text>
 </Col>
 ```
 
 ## Sweeping the highlight in on scroll
 
-`scrollHighlight` draws the highlight from the start of the line as the mark scrolls into view, in the mark's own color, and from the right under `dir="rtl"`. It runs as a CSS scroll-driven animation with no script, in Chrome 115, Safari 26 and Firefox 159. In a browser without support, and with reduced motion, the highlight shows in full. `scrollHighlight` needs `@vaneui/ui` 1.8.6 or later.
+`scrollHighlight` draws the highlight in as the mark scrolls into view, from the start of the line. It needs no script. With reduced motion, the highlight shows in full from the start. It does the same in a browser without scroll effects (see [Browser support](/docs/reference/browser-support)).
 
 ```tsx demo
 <Text>
@@ -127,9 +125,9 @@ Wrap each search match in a Mark, and name the search term above the results.
 
 **Do:** say in text what the highlight means, as the line above the results in the [search highlight pattern](#search-highlight-pattern) does.
 
-**Don't:** rely on the highlight alone to show what matched or changed. Most screen readers do not announce a `<mark>`, and a reader who cannot see the tint misses it.
+**Don't:** rely on the highlight alone to show what matched or changed. Most screen readers do not announce a `<mark>`, and a reader who cannot see the color misses it.
 
-**Do:** keep the default `warning` tint for a highlight. It is the convention for a highlight, and the [Color](/docs/foundations/color#pick-an-appearance-for-what-it-means) page exempts it from the rule that status colors mark a status only.
+**Do:** keep the default `warning` color for a highlight. It is the convention for a highlight, and the [Color](/docs/foundations/color#pick-an-appearance-for-what-it-means) page exempts it from the rule that status colors mark a status only.
 
 **Don't:** color a passage `danger` or `success` to say it is wrong or right. The color then carries a status with no word to say it.
 
@@ -142,7 +140,7 @@ What you add:
 - The meaning in words: a result count above search results, or "changed" next to a value in a comparison.
 - A `role="status"` line for a count that updates as the reader types, such as `<Text role="status">3 results for "React"</Text>`, so a screen reader announces it.
 
-`scrollHighlight` needs nothing from you: with reduced motion, or in a browser without scroll-driven animations, the highlight shows in full. The checklist for every component is on the [Accessibility](/docs/foundations/accessibility) page.
+`scrollHighlight` needs nothing from you: with reduced motion, or in a browser without scroll effects, the highlight shows in full. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 
@@ -152,7 +150,7 @@ No. A Mark takes the size of the text around it, so a size prop changes only the
 
 ### Should search results use the default warning appearance?
 
-Yes, in most interfaces. The amber tint is the usual convention for a match, and the words keep the body text color in the default `outline` variant. Keep one appearance for every match in a result list, and say in text what was searched, such as a line with the result count.
+Yes, in most interfaces. The amber highlight is the usual convention for a match, and the words keep the body text color in the default `outline` variant. Keep one appearance for every match in a result list, and say in text what was searched, such as a line with the result count.
 
 ### Does a screen reader announce highlighted text?
 

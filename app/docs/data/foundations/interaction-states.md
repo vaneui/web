@@ -20,7 +20,7 @@ Point at these controls, then hold the mouse button down. On a phone, touch and 
 </Card>
 ```
 
-The background moves one step in lightness on hover and a further step when pressed. It goes darker or lighter depending on the color and the scheme, and the text keeps a contrast of at least 4.5:1 in both states. An outline field does not tint on hover.
+The background changes a little on hover and more when pressed. It goes darker or lighter depending on the color and on light or dark mode, and the text stays readable. An outline field does not tint on hover.
 
 Hover is never the only sign that something can be clicked. A phone has no hover, so a button or link has to look like one at rest.
 
@@ -43,7 +43,7 @@ Press `Tab` to move through the controls below. Focus marks where the keyboard i
 </Card>
 ```
 
-A button or link draws a ring around itself, at a contrast of at least 3:1 against what is behind it. A field draws a line along its edge and a halo around it, both in its focus color. From `@vaneui/ui` 1.20.0, the halo of a valid field is drawn at full strength, so it reaches 3:1 too. Rings and field focus also show at once instead of fading in.
+A focused button or link shows a ring around it. A focused field shows a colored line along its edge and a halo around it. Both appear at once and stand out in light and dark mode.
 
 Keep the ring. If you style a control yourself, never remove its outline without putting an equally clear one in its place.
 

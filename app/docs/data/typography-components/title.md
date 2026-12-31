@@ -5,7 +5,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/typograp
 since: 1.0.0
 ---
 
-Title is the third level of the heading set, used for card headings, dialog titles and subsection headings. A [Modal](/docs/overlay-components/modal) given a plain-text `title` renders it as a Title. Passing `href` swaps the `<h3>` for an `<a>` and drops the heading semantics, so to link a heading, nest a Link inside it instead. The levels above are [SectionTitle](/docs/typography-components/section-title) (`<h2>`) and [PageTitle](/docs/typography-components/page-title) (`<h1>`).
+Title is the third level of the heading set, used for card headings, dialog titles and subsection headings. A [Modal](/docs/overlay-components/modal) given a plain-text `title` renders it as a Title. To link a heading, put a Link inside it. `href` on the heading itself turns it into a plain link. The levels above are [SectionTitle](/docs/typography-components/section-title) (`<h2>`) and [PageTitle](/docs/typography-components/page-title) (`<h1>`).
 
 ## Basic usage
 
@@ -38,7 +38,17 @@ Use the three heading components together, so the document outline matches the v
 
 ## Sizes
 
-Titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On the page they run 14, 16, 18, 20 and 24px on desktop (18px at `md`). Below 768px they run 14, 15, 16, 18 and 20px, so every size from `sm` up steps down, and below 1024px `xl` is 22px. Inside a Card, a Modal, a Popup or an Accordion's content a Title runs 14, 16, 18, 20 and 24px at every width (see [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card)).
+Titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Most get smaller on a phone.
+
+| Size | Desktop | Phone |
+|------|---------|-------|
+| `xs` | 14px | 14px |
+| `sm` | 16px | 15px |
+| `md` (default) | 18px | 16px |
+| `lg` | 20px | 18px |
+| `xl` | 24px | 20px |
+
+Inside a Card, a Modal, a Popup or an Accordion, a Title keeps its desktop size on every screen (see [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card)).
 
 ```tsx demo
 <Col>
@@ -52,7 +62,7 @@ Titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. On the page t
 
 ## Appearances
 
-By default, Title uses the `inheritAppearance` appearance: it inherits color from its parent. Use explicit appearances like `primary`, `secondary`, `success`, `danger`, `warning`, `info` to override.
+A Title takes the color of the text around it. Add a color prop such as `<Title danger>` to change it.
 
 ```tsx demo
 <Col>
@@ -67,17 +77,13 @@ By default, Title uses the `inheritAppearance` appearance: it inherits color fro
 
 ## Variants
 
-`outline`, the default, paints no background and draws the heading in the appearance's own color. An explicit `filled` paints the appearance's fill behind the heading and draws it in the "on this fill" color. From `@vaneui/ui` 1.14.0, inside any filled component (a filled Card, Section, Alert, Row, Col or any other) an outline heading takes the fill's text color, so it reads there with no extra prop.
+`filled` paints a block of color behind the heading. On a filled Card, leave it off: the heading takes the right color by itself.
 
 ```tsx demo
 <Col>
-  <Title info>outline info, on the page surface</Title>
-  <Title danger>outline danger, on the page surface</Title>
+  <Title info filled>filled info, on the page</Title>
   <Card info filled>
-    <Title info filled>filled info, on a matching filled Card</Title>
-  </Card>
-  <Card danger filled>
-    <Title danger filled>filled danger, on a matching filled Card</Title>
+    <Title>no prop, in a filled info Card</Title>
   </Card>
 </Col>
 ```
@@ -117,14 +123,6 @@ Use the `italic` prop for italic emphasis.
 <Title italic>Italic title</Title>
 ```
 
-## Uppercase
-
-Use the `uppercase` prop to render the title in all caps. Capitals are slower to read, so keep `uppercase` for a short eyebrow above a heading and type the text itself in sentence case, as [Writing UI text](/docs/foundations/writing-ui-text) describes.
-
-```tsx demo
-<Title uppercase>Uppercase title</Title>
-```
-
 ## Text alignment
 
 Title starts at the reading start (`textStart`) by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
@@ -149,7 +147,7 @@ Override the rendered tag with the `as` prop when the visual style of Title is w
 </Col>
 ```
 
-## Title with Badge context
+## Title with a Badge
 
 Put a Title and a Badge or Chip in a Row.
 
@@ -166,9 +164,9 @@ Put a Title and a Badge or Chip in a Row.
 </Col>
 ```
 
-## Title in context
+## Titles inside a Card
 
-Titles work well with other typography components in cards and sections.
+A Card can open with one large Title and hold smaller ones below it.
 
 ```tsx demo
 <Card>
@@ -221,7 +219,7 @@ VaneUI renders a real heading element, and a Modal names its dialog after the Ti
 - Keep the levels in order under one PageTitle, as above.
 - To link a heading, nest a [Link](/docs/typography-components/link) in the Title instead of passing `href`, so the heading stays in the outline.
 
-The [Accessibility](/docs/foundations/accessibility) page has the full heading rules.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 

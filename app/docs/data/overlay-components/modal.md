@@ -1,18 +1,16 @@
 ---
 componentKey: modal
-importPath: 'import { Modal } from "@vaneui/ui"'
+importPath: 'import { Modal, ModalHeader, ModalBody, ModalFooter, ModalCloseButton } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/modal/Modal.tsx
 since: 1.0.0
 propsTables: Modal=modal.content, ModalHeader=modal.header, ModalBody=modal.body, ModalFooter=modal.footer, ModalCloseButton=modal.closeButton
 ---
 
-Use Modal when the user has to finish or dismiss a task before returning to the page, such as a confirmation, a short form or a detail view. While it is open, the rest of the page gets `inert` and `aria-hidden`. A panel that leaves the page usable belongs in a [Popup](/docs/overlay-components/popup), and a message that needs no response in an [Alert](/docs/basic-components/alert).
+Use Modal when the user has to finish or dismiss a task before returning to the page, such as a confirmation, a short form or a detail view. While it is open, the rest of the page cannot be used. Start with the `title` and `footer` props, and build from parts when you need your own header. A panel that leaves the page usable belongs in a [Popup](/docs/overlay-components/popup), and a message that needs no response in an [Alert](/docs/basic-components/alert).
 
 ## Basic usage
 
-A controlled modal opened by a Button. The Modal portals to `document.body`, traps focus inside the dialog while open, locks body scroll, and closes on overlay click or `Escape`. The `title` is also its accessible name, and a Modal without a title needs an `aria-label`.
-
-Modal content defaults: `md`, `primary`, `outline`, `squircle`, `shadow`, `flex column`, `gap`, `wFull`, `overflowAuto`, `relative`, `noPadding` (sub-components own their own padding).
+Keep the open state in your component and pass it as `open`, with `onClose` to turn it off. The Modal traps focus, stops the page from scrolling, and closes on a click outside or `Escape`. The `title` also names the dialog for screen readers, so a Modal without a title needs an `aria-label`.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
@@ -54,22 +52,13 @@ A Modal is for a short task the user must finish or cancel before going on: conf
 - A long form or a task of several steps is a page of its own: a dialog cannot be bookmarked, and a reader who closes it by accident loses the work.
 - An action that can be undone needs no confirmation. Run it, and offer Undo in an [Alert](/docs/basic-components/alert) with `polite`.
 
-## Compound Modal
+## Title, footer and close button as props
 
-Use `ModalHeader`, `ModalBody`, `ModalFooter`, and `ModalCloseButton` for full control over layout. When a `ModalHeader`, `ModalBody`, or `ModalFooter` is a direct child, Modal renders the children as-is without auto-wrapping. Each sub-component carries its own layout defaults:
+`title` fills the header, `footer` fills the footer and the children become the body. A plain-text `title` renders as a `Title`. A close button (×) shows by default, and `withCloseButton={false}` removes it. With a title it sits in the header; without one it sits in a row of its own at the top. The [first example](#basic-usage) uses `title` and `footer`.
 
-- `ModalHeader`: `flex row`, `itemsCenter`, `justifyBetween`, `gap`, `padding`
-- `ModalBody`: `flex column`, `gap`, `padding`, `overflowAuto`
-- `ModalFooter`: `flex row`, `itemsCenter`, `justifyEnd`, `gap`, `padding`
-- `ModalCloseButton`: `secondary`, `outline`, `transparent`, `noShadow`, `noInsetRing`, at a size one step below the Modal's
+## Build the dialog from parts
 
-The parts meet one inset apart: `ModalBody` keeps its padding, `ModalHeader` drops its bottom padding, `ModalFooter` drops its top padding, and the Modal puts no gap between them. A header with `borderB`, a footer with `borderT` and a `filled` part keep their padding on that side.
-
-A long body scrolls inside the Modal. Add `scrollFade` to `ModalBody` to fade the edges where more content is scrolled away (`@vaneui/ui` 1.8.6 or later, in browsers with scroll-driven animations: Chrome 115, Safari 26, Firefox 159):
-
-```tsx
-<ModalBody scrollFade>{longContent}</ModalBody>
-```
+Use `ModalHeader`, `ModalBody`, `ModalFooter` and `ModalCloseButton` when you need your own layout.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
@@ -101,11 +90,17 @@ return (
 );
 ```
 
+The header puts the title and close button at opposite ends. The footer lines its buttons up at the end. When a header, body or footer is a direct child, the Modal adds no wrappers of its own, and the parts bring the padding. Add `borderB` to the header or `borderT` to the footer for a divider line.
+
+A long body scrolls inside the Modal. Add `scrollFade` to `ModalBody` to fade the edges where more content is scrolled away. In browsers without scroll-driven animations there is no fade.
+
+```tsx
+<ModalBody scrollFade>{longContent}</ModalBody>
+```
+
 ## Customizing the close button
 
-`ModalCloseButton` takes the props of [Button](/docs/basic-components/button) except `href`, `as` and `loading`. A prop you pass wins over its defaults, so `<ModalCloseButton lg />` or `<ModalCloseButton danger />` changes the × button. With children it renders a labelled button with Button's own look, such as a Cancel button in the footer. This needs `@vaneui/ui` 1.5.0 or later.
-
-From `@vaneui/ui` 1.16.0, the × button takes its size from the Modal, one step down: `xs` in an `xs` or `sm` Modal, `sm` in `md`, `md` in `lg` and `lg` in `xl`. Its own size prop wins. A size chosen for the Modal (its prop, or a ThemeProvider default for `modal.content`) also wins over a ThemeProvider default for `modal.closeButton`, which in turn wins over the Modal's built-in `md`. A close button with a label keeps a Button's size.
+The × button is one size smaller than the Modal. To change it, give it a size: `<ModalCloseButton lg />`. It takes the props of [Button](/docs/basic-components/button) except `href`, `as` and `loading`. With children it becomes a labelled button that looks like a Button, such as Cancel in the footer.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
@@ -132,7 +127,7 @@ return (
 );
 ```
 
-A passed `onClick` runs before the modal closes, and `event.preventDefault()` in it keeps the modal open:
+Your `onClick` runs before the Modal closes. Call `event.preventDefault()` in it to keep the Modal open.
 
 ```tsx
 <ModalCloseButton
@@ -142,13 +137,9 @@ A passed `onClick` runs before the modal closes, and `event.preventDefault()` in
 />
 ```
 
-## Convenience props
-
-Use the `title`, `footer`, and `withCloseButton` shorthand props to compose a structured modal without writing sub-components. A close button is shown by default regardless of `title` (toggle with `withCloseButton`): with a title it sits in the header, without one it floats top-right. A plain-text `title` renders as a `Title`. Children become the body. The [first example](#basic-usage) uses `title` and `footer`.
-
 ## Confirmation dialog
 
-A common pattern is a destructive action that requires explicit confirmation. Disable `closeOnOverlayClick` so users can't dismiss accidentally by clicking outside. The title and the confirm button name the same action, and `initialFocus` puts focus on the safe choice, so a stray Enter keeps the account.
+Ask for confirmation before a destructive action. Set `closeOnOverlayClick={false}`, so a stray click outside does not dismiss the question. The title and the confirm button name the same action. `initialFocus` puts focus on the safe choice, so a stray `Enter` keeps the account.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
@@ -178,36 +169,41 @@ return (
 
 ## Form Modal
 
-Modals can host forms. Focus trapping keeps `Tab` / `Shift+Tab` navigation inside the modal, and pressing `Escape` closes it (unless disabled). A key pressed inside an iframe never reaches the page, so two invisible focus guards sit before and after the dialog and send focus that leaves an iframe at either end back into the dialog (from `@vaneui/ui` 1.8.4). Use `initialFocus` to direct keyboard focus to a specific field on open.
+Put a real `<form>` in the body, so `Enter` sends it and the browser checks the fields. The buttons sit in the footer, outside the form. Link the submit button to the form with its `form` attribute, and give Cancel `type="button"`. `initialFocus` focuses the first field on open.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
-const nameRef = useRef(null);
+const emailRef = useRef<HTMLInputElement>(null);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Edit profile</Button>
+    <Button onClick={() => setOpen(true)}>Invite teammate</Button>
     <Modal
       open={open}
       onClose={() => setOpen(false)}
-      initialFocus={nameRef}
-      title="Edit profile"
+      initialFocus={emailRef}
+      title="Invite a teammate"
       footer={
         <Row justifyEnd>
-          <Button secondary onClick={() => setOpen(false)}>Cancel</Button>
-          <Button filled onClick={() => setOpen(false)}>Save profile</Button>
+          <Button type="button" secondary onClick={() => setOpen(false)}>Cancel</Button>
+          <Button type="submit" form="invite" filled>Send invite</Button>
         </Row>
       }
     >
-      <Stack>
-        <Field label="Name">
-          <Input ref={nameRef} />
-        </Field>
-        <Field label="Email">
-          <Input type="email" placeholder="you@example.com" />
-        </Field>
-        <Label row><Checkbox />Send me email updates</Label>
-      </Stack>
+      <form
+        id="invite"
+        onSubmit={(event) => {
+          event.preventDefault();
+          setOpen(false);
+        }}
+      >
+        <Col>
+          <Field label="Email">
+            <Input ref={emailRef} type="email" name="email" required placeholder="name@example.com" />
+          </Field>
+          <Label row><Checkbox name="admin" />Make them an admin</Label>
+        </Col>
+      </form>
     </Modal>
   </>
 );
@@ -215,7 +211,17 @@ return (
 
 ## Sizes
 
-Size props control modal content width via `--modal-width`. Padding, gap, and border-radius scale with it: the parts pad on the [Card curve](/docs/layout-components/card#sizes), 12, 16, 24, 32 and 40px from `xs` to `xl` on a desktop, with 8, 10, 12, 14 and 16px corners. The text inside follows the [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card): a `Title` in the `ModalHeader` is 18px and an unsized `Text` in the `ModalBody` 14px, at every Modal size. That holds inside `Col`, `Stack`, `Row` and `Grid` wrappers at any depth from `@vaneui/ui` 1.8.6 (earlier releases stopped at four wrappers). A browser without `@scope` (before Safari 17.4 and Firefox 146) shows the page sizes there.
+The size sets how wide the Modal is. It is never wider than the screen.
+
+| Size | Width |
+|------|-------|
+| `xs` | 320px |
+| `sm` | 384px |
+| `md` (default) | 448px |
+| `lg` | 512px |
+| `xl` | 576px |
+
+Padding and corners grow with the size. Text inside keeps the [type sizes inside a Card](/docs/layout-components/card#type-sizes-inside-a-card) at every Modal size.
 
 ```tsx demo
 const [size, setSize] = useState('');
@@ -230,8 +236,8 @@ return (
   <>
     <Row flexWrap>
       <Button xs onClick={() => setSize('xs')}>xs</Button>
-      <Button sm onClick={() => setSize('sm')}>sm</Button>
-      <Button onClick={() => setSize('md')}>md</Button>
+      <Button onClick={() => setSize('sm')}>sm</Button>
+      <Button md onClick={() => setSize('md')}>md</Button>
       <Button lg onClick={() => setSize('lg')}>lg</Button>
       <Button xl onClick={() => setSize('xl')}>xl</Button>
     </Row>
@@ -261,7 +267,7 @@ return (
 
 ## Appearances
 
-Apply appearance and variant props to style the content surface (border, text, background).
+Appearance and variant props color the dialog's background, border and text.
 
 ```tsx demo
 const [openPrimary, setOpenPrimary] = useState(false);
@@ -270,26 +276,25 @@ const [openDanger, setOpenDanger] = useState(false);
 return (
   <>
     <Row flexWrap>
-      <Button primary filled onClick={() => setOpenPrimary(true)}>Primary modal</Button>
-      <Button danger filled onClick={() => setOpenDanger(true)}>Danger modal</Button>
+      <Button filled onClick={() => setOpenPrimary(true)}>primary filled</Button>
+      <Button danger filled onClick={() => setOpenDanger(true)}>danger filled</Button>
     </Row>
     <Modal
       open={openPrimary}
       onClose={() => setOpenPrimary(false)}
-      aria-label="Primary appearance"
-      primary
+      aria-label="New editor"
       filled
     >
-      Primary modal
+      <Text>The new editor saves your work as you type.</Text>
     </Modal>
     <Modal
       open={openDanger}
       onClose={() => setOpenDanger(false)}
-      aria-label="Danger appearance"
+      aria-label="Trial ended"
       danger
       filled
     >
-      Danger modal
+      <Text>Your trial ended. Add a card to keep your projects.</Text>
     </Modal>
   </>
 );
@@ -297,7 +302,7 @@ return (
 
 ## Variants and shapes
 
-These apply to the modal panel, not the backdrop. Modal is `outline` and `squircle` by default.
+These apply to the dialog panel, not the backdrop. Modal is `outline` and `squircle` by default.
 
 ```tsx demo
 const [shape, setShape] = useState('');
@@ -341,21 +346,21 @@ return (
 
 ## Blur overlay
 
-Pass `overlayProps={{ backdropBlur: true }}` to add a backdrop-filter blur behind the modal.
+Pass `overlayProps={{ backdropBlur: true }}` to blur the page behind the Modal.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Open modal</Button>
+    <Button onClick={() => setOpen(true)}>Show saved message</Button>
     <Modal
       open={open}
       onClose={() => setOpen(false)}
-      aria-label="Blur overlay example"
+      aria-label="Changes saved"
       overlayProps={{ backdropBlur: true }}
     >
-      <Text>Blurred background</Text>
+      <Text>Your changes are saved. You can close this window.</Text>
     </Modal>
   </>
 );
@@ -363,23 +368,29 @@ return (
 
 ## Non-dismissible Modal
 
-Disable `closeOnOverlayClick` and `closeOnEscape` to force the user to take an explicit action (typically a button in the footer) before the modal can close.
+Use this only when the user must choose before going on. Set `closeOnOverlayClick={false}`, `closeOnEscape={false}` and `withCloseButton={false}`, and put the choices in the footer.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Open modal</Button>
+    <Button onClick={() => setOpen(true)}>Review terms</Button>
     <Modal
       open={open}
       onClose={() => setOpen(false)}
-      aria-label="Action required"
+      title="Accept the new terms"
       closeOnOverlayClick={false}
       closeOnEscape={false}
+      withCloseButton={false}
+      footer={
+        <Row justifyEnd>
+          <Button secondary onClick={() => setOpen(false)}>Decline</Button>
+          <Button filled onClick={() => setOpen(false)}>Accept</Button>
+        </Row>
+      }
     >
-      <Text>Must click a button to close</Text>
-      <Button onClick={() => setOpen(false)}>Close</Button>
+      <Text>We updated our terms of service. Accept them to keep using your account.</Text>
     </Modal>
   </>
 );
@@ -387,7 +398,7 @@ return (
 
 ## Full-screen Modal
 
-Set `fullScreen` to make the modal fill the entire viewport. Full-screen modals have no border-radius (`sharp` is applied automatically) and use a transparent overlay, useful for immersive experiences or mobile-optimized views.
+`fullScreen` makes the Modal fill the window, with square corners and no dimmed backdrop. It suits a focused view, or a task on a phone.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
@@ -410,11 +421,11 @@ return (
 
 ## Content outside the dialog that stays usable
 
-An open Modal makes everything else under `<body>` inert. VaneUI's own overlays stay usable: a `Popup`, `Menu`, `Tooltip` or `Overlay` opened while the dialog is open, and a second `Modal` on top. An element VaneUI did not render, such as a toast region or a container another library portals to `<body>`, becomes inert with the rest of the page. Three things keep it usable:
+An open Modal makes everything else under `<body>` inert: it cannot be clicked or focused. VaneUI's own `Popup`, `Menu`, `Tooltip`, `Overlay` and a second `Modal` stay usable. An element VaneUI did not render, such as a toast region, becomes inert with the page. Three things keep it usable:
 
 - `data-vane-overlay` on a child of `<body>` spares that element.
-- The ref from `useOverlayRegistration()` registers an element as an overlay while it is mounted, and the Modal spares the child of `<body>` that holds it.
-- `inertBackground={false}` turns the inert pass off for one Modal.
+- The ref from `useOverlayRegistration()` registers an element as an overlay while it is mounted. The Modal spares the child of `<body>` that holds it.
+- `inertBackground={false}` leaves the whole page active for one Modal.
 
 ```tsx
 import { createPortal } from 'react-dom';
@@ -429,31 +440,40 @@ function Toasts({ message }: { message: string }) {
 }
 ```
 
-All three need `@vaneui/ui` 1.6.0 or later.
-
 ## Top layer and stacking
 
-From `@vaneui/ui` 1.8.6, an open Modal, [Overlay](/docs/overlay-components/overlay) or [Popup](/docs/overlay-components/popup) (with the [Menu](/docs/overlay-components/menu) and [Tooltip](/docs/overlay-components/tooltip) built on it) sits in the browser's top layer, as a manual popover. No `z-index` on the page covers it, so a sticky header or a widget with a high `z-index` stays under an open dialog. An ancestor with `overflow: hidden` or a `transform` does not clip a popup rendered in place (`portal={false}`). An Overlay rendered in place with `absolute` is the exception: from `@vaneui/ui` 1.13.0 it stays in the page and covers its positioned ancestor. The latest overlay opened is on top, so a Menu opened from a dialog sits above it. Focus, the inert background, `Escape` and outside clicks work as before.
+An open Modal, [Overlay](/docs/overlay-components/overlay), [Popup](/docs/overlay-components/popup), [Menu](/docs/overlay-components/menu) or [Tooltip](/docs/overlay-components/tooltip) sits above everything on the page. A sticky header or a widget with a high `z-index` stays underneath, and a parent with `overflow: hidden` or a `transform` does not clip a popup rendered in place (`portal={false}`). The latest overlay opened is on top, so a Menu opened from a dialog sits above it. An `absolute` Overlay rendered in place is the exception: it covers only its parent.
 
-Because everything outside the top layer paints under an open overlay, an element of your own that must show above a Modal, such as a toast region, needs the `data-vane-overlay` attribute or `useOverlayRegistration()` from the section above. While a VaneUI overlay is open, that element is lifted into the top layer above it, and it goes back when the last overlay closes. A popover from another library (an element with its own `popover` attribute) is left alone.
+An element of your own that must show above a Modal, such as a toast region, needs `data-vane-overlay` or `useOverlayRegistration()` from the section above. VaneUI then lifts it above the open overlay, and puts it back when the last one closes. A popover from another library (an element with its own `popover` attribute) is left alone.
 
-Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack the overlays by `z-index`, as earlier releases did. The `--z-index` stacking variable and the `zIndex` style an overlay accepts still apply there.
+Some older browsers stack overlays by `z-index` instead. See [Browser support](/docs/reference/browser-support).
 
 ## Other props
 
-These props control focus, the page behind the dialog, mounting and animation.
+These props control the content, closing, focus, mounting and animation.
 
 | Prop | Default | Description |
 |------|---------|-------------|
-| `scrollLock` | `true` | Lock body scroll when modal is open |
-| `focusTrap` | `true` | Trap `Tab` / `Shift+Tab` focus inside the modal |
-| `inertBackground` | `true` | Make the rest of the page inert while the modal is open |
-| `returnFocus` | `true` | Return focus to the trigger element on close |
-| `initialFocus` |   | Ref to the element that should receive focus on open |
-| `portal` | `true` | Render via portal into `document.body` |
-| `keepMounted` | `false` | Keep DOM node mounted when closed |
-| `noAnimation` | `false` | Disable enter/exit transitions |
-| `transitionDuration` | `200` | Animation duration in ms |
+| `open` |   | Whether the Modal is open |
+| `onClose` |   | Called on `Escape`, a click outside or the close button |
+| `title` |   | Title shown in the header; names the dialog |
+| `footer` |   | Content of the footer |
+| `withCloseButton` | `true` | Show the × button |
+| `closeOnOverlayClick` | `true` | Close on a click outside the dialog |
+| `closeOnEscape` | `true` | Close on `Escape` |
+| `fullScreen` | `false` | Fill the window |
+| `overlayProps` |   | Props for the backdrop |
+| `defaultOpen` | `false` | Open at first, when you do not pass `open` |
+| `onOpenChange` |   | Called with the new open state |
+| `scrollLock` | `true` | Stop the page from scrolling while open |
+| `focusTrap` | `true` | Keep `Tab` and `Shift+Tab` inside the Modal |
+| `inertBackground` | `true` | Make the rest of the page inert while open |
+| `returnFocus` | `true` | Return focus to the trigger on close |
+| `initialFocus` |   | Ref to the element that gets focus on open |
+| `portal` | `true` | Render at the end of `<body>` |
+| `keepMounted` | `false` | Keep the Modal in the page while closed |
+| `noAnimation` | `false` | Turn off the open and close animation |
+| `transitionDuration` | `200` | Animation length in ms |
 
 ```tsx
 {/* Custom focus target */}
@@ -461,9 +481,9 @@ These props control focus, the page behind the dialog, mounting and animation.
   <Input ref={inputRef} aria-label="Search projects" />
 </Modal>
 
-{/* Keep mounted for animation or state preservation */}
-<Modal open={open} onClose={onClose} aria-label="Details" keepMounted transitionDuration={300}>
-  <Text>Stays in DOM when closed</Text>
+{/* Keep mounted to keep what the user typed */}
+<Modal open={open} onClose={onClose} aria-label="Notes" keepMounted transitionDuration={300}>
+  <Textarea aria-label="Notes" />
 </Modal>
 ```
 
@@ -483,7 +503,7 @@ These props control focus, the page behind the dialog, mounting and animation.
 
 ## Modal keyboard and screen reader support
 
-Modal renders a scrim `<div>` and, inside it, the dialog: a `<div>` with `role="dialog"` and `aria-modal="true"`, portaled to the end of `<body>` and shown in the top layer. `aria-labelledby` points at the title in a `ModalHeader`, and `aria-describedby` at the `ModalBody`, so a screen reader announces the title and the body when the dialog opens.
+The dialog is a `<div>` with `role="dialog"` and `aria-modal="true"`, placed at the end of `<body>`. A screen reader announces its title and body when it opens.
 
 | Key | Action |
 |-----|--------|
@@ -491,14 +511,14 @@ Modal renders a scrim `<div>` and, inside it, the dialog: a `<div>` with `role="
 | `Escape` | Closes the topmost layer: a Menu or Popup open in the dialog first, then the dialog (`closeOnEscape`) |
 | `Enter`, `Space` | Press the focused button, as the browser does for any `<button>` |
 
-On open, focus goes to the `initialFocus` element, else to a field that set `autoFocus`, else to the first control (the close button of a Modal with a `title`), else to the dialog itself. On close it returns to the element that opened the dialog (`returnFocus`), or to the menu's trigger when that was a MenuItem. While the dialog is open, the rest of the page gets `inert` and `aria-hidden` and stops scrolling; [Content outside the dialog that stays usable](#content-outside-the-dialog-that-stays-usable) covers the exceptions.
+On open, focus goes to the `initialFocus` element, else to a field with `autoFocus`, else to the first control, else to the dialog itself. In a Modal with a `title`, the first control is the close button. On close, focus returns to the element that opened the dialog (`returnFocus`), or to the menu's button when that was a MenuItem. Focus stays in the dialog when you `Tab` out of an iframe inside it.
 
 What you add:
 
-- A name. A `ModalHeader` with title content provides it, and so does the `title` prop on a Modal without sub-components. A compound Modal does not render `title`, so put the title in its `ModalHeader`. A Modal with no visible title, like the bare examples on this page, takes `aria-label` or `aria-labelledby`. A development build logs a console warning when a Modal opens with none of these.
+- A name. The `title` prop or a title in `ModalHeader` provides it. A Modal built from parts ignores the `title` prop, so put the title in its `ModalHeader`. A Modal with no visible title takes `aria-label` or `aria-labelledby`. A development build logs a warning when a Modal opens with none of these.
 - `initialFocus` on the safe choice of a destructive confirmation, a visible label on every field (`Field`), and `type="button"` on the buttons of a form that do not submit (see the [FAQ](#why-does-the-cancel-button-in-my-form-modal-submit-the-form)).
 
-The [Accessibility](/docs/foundations/accessibility) page lists the checks for every screen.
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
@@ -512,8 +532,8 @@ return (
     modal: { content: { lg: true, border: true } },
   }}>
     <Button onClick={() => setOpen(true)}>Open modal</Button>
-    <Modal open={open} onClose={() => setOpen(false)} aria-label="Themed modal">
-      Content
+    <Modal open={open} onClose={() => setOpen(false)} aria-label="Export ready">
+      <Text>Your export is ready. We also sent it to your email.</Text>
     </Modal>
   </ThemeProvider>
 );
@@ -523,11 +543,11 @@ return (
 
 ### Why does my Modal not pick up a token I set on a wrapper?
 
-Modal renders through a portal at the end of `<body>`, outside the wrapper. From `@vaneui/ui` 1.14.0 it takes the direction, `lang`, `data-theme`, seed colors, corner scales and font stacks of the place it was rendered in, as described under [Overlays take the theme of where they open](/docs/customization/dark-mode#overlays-take-the-theme-of-where-they-open). Other tokens re-declared under a class of your own stay behind: declare them on a `data-theme` selector or on `:root`, or use `portal={false}`. Before 1.14.0, put `data-theme="dark"` on `<html>`. The same holds for `Popup`, `Menu` and `Tooltip`, which render through a portal too.
+The Modal is placed at the end of `<body>`, outside your wrapper. It keeps the direction, `lang`, `data-theme`, seed colors, corner scales and fonts of the place it was rendered in, as described under [Overlays take the theme of where they open](/docs/customization/dark-mode#overlays-take-the-theme-of-where-they-open). Other tokens set under a class of your own stay behind. Set them on a `data-theme` selector or on `:root`, or use `portal={false}`. The same holds for `Popup`, `Menu` and `Tooltip`.
 
 ### How do I make a Modal wider than `xl`?
 
-Re-declare the width token of a size in your own stylesheet, for example `:root { --modal-width-xl: 48rem; }`, and use `<Modal xl>`. Every `xl` Modal then takes the new width. The size still caps the dialog at the viewport width minus 2rem, so it keeps a margin on a phone. For a dialog that fills the whole viewport, use `fullScreen` instead.
+Set the width token of a size in your own stylesheet, for example `:root { --modal-width-xl: 48rem; }`, and use `<Modal xl>`. Every `xl` Modal then takes the new width. It still keeps a small margin on a phone. For a dialog that fills the window, use `fullScreen` instead.
 
 ### Why does the Cancel button in my form Modal submit the form?
 

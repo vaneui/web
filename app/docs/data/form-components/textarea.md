@@ -9,7 +9,7 @@ Textarea is for comments, descriptions and other free-form text; a name, an emai
 
 ## Basic usage
 
-Textarea is an Input that wraps lines. It shares the Input size ramp and appearance props, and renders a real `<textarea>`, so every native attribute works.
+Textarea is like an Input with several lines. It takes the same size and appearance props, and renders a real `<textarea>`, so every native attribute works.
 
 ```tsx demo
 <Field label="Comment">
@@ -17,7 +17,7 @@ Textarea is an Input that wraps lines. It shares the Input size ramp and appeara
 </Field>
 ```
 
-It resizes vertically by default and has a minimum height of three lines, so an empty textarea never collapses to a single row.
+It is three lines tall unless you set `rows`, and the user can drag it taller.
 
 A Field adds help text under the box.
 
@@ -74,13 +74,16 @@ Textarea is `outline` by default. Use `filled` for a solid background.
 </Grid3>
 ```
 
-A filled field's placeholder is lighter than a value (from `@vaneui/ui` 1.13.0). On the primary and secondary fills it is the text color mixed 35% and 15% toward the fill, which reaches 4.5:1. A status or tertiary fill has text of 4.51 to 5.24:1, so its placeholder is the text color mixed 20% toward the fill, about 3.5 to 4:1; the dark danger fill is the exception, with text at 6.42:1 and a placeholder at 4.70:1. A seeded fill (a `--seed-*` color) is the seed with white or black text and the same 20% placeholder, so its ratio follows the seed (`#7c3aed`: text 5.69:1, placeholder 4.28:1). From `@vaneui/ui` 1.15.1, an outline or ghost field of an appearance other than `primary` shows its placeholder in a tone of its own text color, and a read-only field's placeholder reaches 4.5:1 on the read-only gray. The label tells the user what the field asks for. Prefer `outline` fields where an empty field should look empty.
+Placeholder text is fainter than the field's text, and in some colors it is too faint to read well. Do not put information the user needs in a placeholder. A filled field with a placeholder can also look filled in, so use `outline` where an empty field should look empty.
 
 ## Shapes
+
+The default shape is `squircle`; `rounded`, `pill` and `sharp` change it.
 
 ```tsx demo
 <Col>
   <Field label="Squircle, the default"><Textarea rows={2}/></Field>
+  <Field label="Rounded"><Textarea rounded rows={2}/></Field>
   <Field label="Sharp"><Textarea sharp rows={2}/></Field>
   <Field label="Pill"><Textarea pill rows={2}/></Field>
 </Col>
@@ -88,9 +91,7 @@ A filled field's placeholder is lighter than a value (from `@vaneui/ui` 1.13.0).
 
 ## States
 
-`invalid` paints a danger border and ring and emits `aria-invalid="true"`. Unlike `Input`, a Textarea shows no overlaid alert icon: a single-line field has one obvious place to put one, a box that grows does not. The border is therefore the only *visual* cue on its own, so pair `invalid` with a `Field` and let the `error` message carry the reason. It renders in danger text below the box and is linked with `aria-describedby`.
-
-The value itself never turns red: coloring what the user typed hurts readability and says nothing about what is wrong.
+`invalid` adds a danger border and ring and sets `aria-invalid="true"`. Unlike `Input`, a Textarea shows no alert icon, so the border color is the only visible sign. Put it in a `Field` and pass an `error` message that says what is wrong. The typed text keeps its normal color.
 
 ```tsx demo
 <Col>
@@ -105,7 +106,7 @@ The value itself never turns red: coloring what the user typed hurts readability
 
 ## Growing with the text
 
-`autosize` makes the box grow as the user types, from its minimum height (three lines, or `rows`) up, and drops the resize handle. Browsers with `field-sizing: content` size it in CSS. In the others (before Safari 26.2 and Firefox 152), the box keeps its rows and its resize handle: since `@vaneui/ui` 1.8.6 no script fits the height to the text there. Set a `max-h-*` class to stop the growth, and the box scrolls from there. `autosize` needs `@vaneui/ui` 1.8.0 or later.
+`autosize` makes the box grow as the user types and removes the resize handle. It starts at three lines, or at `rows`. To stop the growth, set a maximum height, such as a `max-h-*` class in your own Tailwind build; the box then scrolls. A browser that cannot do this keeps the rows and the resize handle. See [Browser support](/docs/reference/browser-support).
 
 ```tsx demo
 <Field label="Comment" description="Type a few lines: the box grows with them.">
@@ -115,7 +116,7 @@ The value itself never turns red: coloring what the user typed hurts readability
 
 ## Resize handle
 
-The default `resizeY` lets the user drag the box taller. `resizeNone` removes the handle, `resizeX` resizes the width and `resize` both. These props need `@vaneui/ui` 1.8.0 or later.
+The default `resizeY` lets the user drag the box taller. `resizeNone` removes the handle, `resizeX` resizes the width and `resize` both.
 
 ```tsx demo
 <Col>
@@ -150,11 +151,11 @@ The default `resizeY` lets the user drag the box taller. `resizeNone` removes th
 
 ## Textarea keyboard and screen reader support
 
-Textarea renders a native `<textarea>`. VaneUI adds no keys: Enter starts a new line and never submits the form, and Tab moves focus to the next control instead of typing a tab character. A focused Textarea draws its border in the focus color with a 3px halo, as an Input does.
+Textarea renders a native `<textarea>`. VaneUI adds no keys: Enter starts a new line and never submits the form, and Tab moves focus to the next control instead of typing a tab character. A focused Textarea shows a colored border and halo, as an Input does.
 
 `invalid`, or an `error` on the Field around it, sets `aria-invalid="true"`. A Textarea shows no alert icon, so the message in the Field's `error` is the reason a user sees and hears; the Field links it, and the help text, with `aria-describedby`. A screen reader reads the help text when the field takes focus, so a character count placed there is heard too.
 
-What you add: a visible label (Field or Label), help text for a limit or a format, and `maxLength` when the limit is strict. See the [accessibility foundations](/docs/foundations/accessibility) for the checks on a whole screen.
+What you add: a visible label (Field or Label), help text for a limit or a format, and `maxLength` when the limit is strict. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
@@ -170,11 +171,11 @@ Set app-wide Textarea defaults with `ThemeProvider`'s `themeDefaults`. Textarea 
 
 ### How do I set the height of a Textarea?
 
-Pass `rows`. Without `rows`, a Textarea is at least three lines tall; with `rows` set, that minimum no longer applies, so `rows={2}` gives a two-line box and `rows={8}` a taller one. The text size and padding follow the size prop, so the same `rows` gives a taller box at `xl` than at `sm` (from `sm` to `lg` the text stays 14px and only the padding grows). The user can still drag the bottom edge to resize it, unless you pass `resizeNone`.
+Pass `rows`: `rows={2}` gives a two-line box and `rows={8}` a taller one. Without `rows`, a Textarea is three lines tall. A larger size adds padding, so the same `rows` gives a taller box. The user can still drag the bottom edge, unless you pass `resizeNone`.
 
 ### Can a Textarea grow with its content?
 
-Yes, with `autosize`, as [Growing with the text](#growing-with-the-text) shows. It uses `field-sizing: content` where the browser has it. Where it does not (before Safari 26.2 and Firefox 152), the box keeps its rows and its resize handle. To turn off manual resizing without the growth, pass `resizeNone`. Before `@vaneui/ui` 1.8.0, set `field-sizing: content` in a class of your own and `style={{ resize: 'none' }}`.
+Yes, with `autosize`, as [Growing with the text](#growing-with-the-text) shows: the field starts at its `rows` and gets taller with each new line. To turn off manual resizing without the growth, pass `resizeNone`.
 
 ### How do I show a character count?
 

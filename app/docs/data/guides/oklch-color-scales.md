@@ -1,14 +1,22 @@
-An OKLCH color scale is a ramp of 11 steps, 50 to 950, built in a color space whose lightness axis follows human perception. One table of lightness targets then works for every hue, and each step can map to a fixed role in a UI theme: text, tinted background, border, fill or focus ring. This guide builds such a ramp from one brand color, keeps it inside the sRGB gamut, and maps it onto VaneUI's accent tokens. The [OKLCH converter](/tools/oklch-converter) runs the conversions below on any color you paste. How each role is used on a screen is on the [Color](/docs/foundations/color) page.
+A color scale is one color in 11 shades, from very light (step 50) to very dark (step 950). A theme takes its text, background, border and button colors from those shades. This guide builds a scale from your brand color and plugs it into VaneUI's accent colors.
+
+If you only want your brand color on the components, you do not need a scale. Set one [seed color](/docs/customization/css-variables#seed-colors), and VaneUI works out the accent colors for light and dark:
+
+```css
+:root { --seed-accent: #2563eb; }
+```
+
+Follow the steps below when you want to choose each shade yourself. The [theme generator](/tools/theme-generator) does the same work in the browser.
 
 ## Why OKLCH lightness matches what people see
 
-HSL calls `hsl(60 100% 50%)` (pure yellow) and `hsl(240 100% 50%)` (pure blue) equally light, yet the yellow is close to white and the blue close to navy. OKLCH measures them at 96.8% and 45.2% lightness. Its three components are:
+OKLCH is a way to write a color in CSS with three numbers:
 
-| Component | Range | Meaning |
-|-----------|-------|---------|
-| `L` | 0 to 100% | perceived lightness |
-| `C` | 0 to about 0.37 for screen colors | chroma, the distance from gray |
-| `h` | 0 to 360 | hue angle |
+| Part | Range | What it changes |
+|------|-------|-----------------|
+| `L` (lightness) | 0 to 100% | how light the color looks |
+| `C` (chroma) | 0 to about 0.37 on screens | how colorful it is; 0 is gray |
+| `h` (hue) | 0 to 360 | which color: red, green, blue and so on |
 
 ```css
 .brand {
@@ -16,37 +24,55 @@ HSL calls `hsl(60 100% 50%)` (pure yellow) and `hsl(240 100% 50%)` (pure blue) e
 }
 ```
 
-Because equal `L` reads as equal lightness across hues, a blue, a teal and an amber ramp can share the same lightness table, and their steps line up visually. `oklch()` works in Chrome 111, Firefox 113 and Safari 15.4 and later.
+The useful part is `L`. Two colors with the same `L` look about equally light, whatever their hue. So one list of lightness values works for a blue, a teal or an amber scale. Older formats such as HSL do not do this: they call pure yellow and pure blue equally light.
 
-## Lightness targets for an 11-step ramp
+## Step 1: convert a hex brand color to OKLCH
 
-Each step gets a fixed lightness and a share of the brand color's chroma:
+Paste your color into the [OKLCH converter](/tools/oklch-converter), or use this function. It expects a six-digit `#rrggbb` value:
 
-| Step | Lightness | Chroma share | Typical role |
-|------|-----------|--------------|--------------|
-| 50 | 97% | 0.12 | tinted surface |
-| 100 | 93% | 0.25 | hover tint |
-| 200 | 87% | 0.45 | light border, tint near the pressed step |
+```ts
+function hexToOklch(hex: string): [l: number, c: number, h: number] {
+  const toLinear = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  const [r, g, b] = [1, 3, 5].map((i) => toLinear(parseInt(hex.slice(i, i + 2), 16) / 255));
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
+  const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+  const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+  return [L, Math.hypot(A, B), (Math.atan2(B, A) * 180 / Math.PI + 360) % 360];
+}
+```
+
+For the blue `#2563eb`, the result is `oklch(54.6% 0.215 262.9)`.
+
+## Step 2: give each shade a lightness and a strength
+
+Keep your color's hue. Give each step a fixed lightness, and a share of your color's chroma:
+
+| Step | Lightness | Chroma share | Typical use |
+|------|-----------|--------------|-------------|
+| 50 | 97% | 0.12 | tinted background |
+| 100 | 93% | 0.25 | hover background |
+| 200 | 87% | 0.45 | light border |
 | 300 | 80% | 0.70 | border |
-| 400 | 71% | 0.90 | text on dark surfaces |
+| 400 | 71% | 0.90 | text on dark backgrounds |
 | 500 | 63% | 1.00 | accents, icons |
-| 600 | 56% | 1.00 | fill under white text |
-| 700 | 49% | 0.90 | text on light surfaces |
-| 800 | 43% | 0.78 | pressed fill |
-| 900 | 37% | 0.65 | deep tint (dark hover and pressed steps sit between 950 and 900) |
-| 950 | 27% | 0.50 | dark tinted surface |
+| 600 | 56% | 1.00 | button with white text |
+| 700 | 49% | 0.90 | text on light backgrounds |
+| 800 | 43% | 0.78 | pressed button |
+| 900 | 37% | 0.65 | dark mode hover and pressed (near this step) |
+| 950 | 27% | 0.50 | dark tinted background |
 
-The light end moves in smaller lightness steps than the middle: near white, a few points of lightness already separate two tints. Chroma peaks at 500 and 600 and tapers toward both ends: a tint with full chroma looks neon, and a dark step with full chroma glows against a dark page.
+The lightest and darkest shades get less chroma. At full strength, a pale tint looks neon and a dark shade glows on a dark page.
 
-The targets sit close to the palette VaneUI's default accent uses. Its blue steps run 97, 93.2, 88.2, 80.9, 70.7, 62.3, 54.6, 48.8, 42.4, 37.9 and 28.2% lightness.
+Yellows and oranges are an exception to "keep the hue". Their dark shades turn brown. Move the hue a little toward orange in the dark steps, as VaneUI's warning colors do.
 
-Keep the hue fixed for most colors. Yellows and oranges are the exception: sRGB holds less chroma for them at every step below about 80% lightness, so their dark steps turn brown. Rotating the hue toward orange at the dark end helps. VaneUI's warning tokens use an amber ramp that does this, from hue 95.3 at step 50 to 45.6 at step 950.
+## Step 3: keep every shade inside the sRGB gamut
 
-## Keep every step inside the sRGB gamut
+A standard screen shows a limited range of colors, called the sRGB gamut. OKLCH can describe colors outside it. The browser then changes such a color, so you see something other than what you wrote. To fix that, lower the chroma until the color fits, and leave lightness and hue alone.
 
-OKLCH can describe colors a standard screen cannot show. How much chroma fits depends on both lightness and hue: at hue 262.9 (blue), sRGB holds a chroma of 0.014 at 97% lightness and 0.242 at 56%. A color past that limit is mapped by the browser, and an exported hex value clips it, so the shown color and the stored token disagree. Wide-gamut values appear in shipped palettes too: a vivid rose-600 at `oklch(58.6% 0.253 17.585)` sits outside sRGB, whose limit at that lightness and hue is a chroma of 0.235.
-
-Lowering chroma at fixed lightness and hue keeps the step's place in the ramp. A binary search finds the highest chroma that fits, the same direction CSS Color 4 gamut mapping takes:
+This code does that and builds the whole scale. It uses `hexToOklch` from step 1:
 
 ```ts
 function oklchToLinearSrgb(L: number, C: number, h: number): number[] {
@@ -82,7 +108,7 @@ const LIGHTNESS = [0.97, 0.93, 0.87, 0.8, 0.71, 0.63, 0.56, 0.49, 0.43, 0.37, 0.
 const CHROMA_SHARE = [0.12, 0.25, 0.45, 0.7, 0.9, 1, 1, 0.9, 0.78, 0.65, 0.5];
 
 function buildRamp(brandHex: string): Record<number, string> {
-  const [, brandChroma, hue] = hexToOklch(brandHex); // see the last section
+  const [, brandChroma, hue] = hexToOklch(brandHex);
   return Object.fromEntries(STEPS.map((step, i) => {
     const L = LIGHTNESS[i];
     const C = Math.min(brandChroma * CHROMA_SHARE[i], maxChroma(L, hue));
@@ -92,44 +118,42 @@ function buildRamp(brandHex: string): Record<number, string> {
 }
 ```
 
-`buildRamp('#2563eb')` returns this ramp. Steps 50 to 500 hit the gamut limit; from 600 down, the chroma share decides:
+`buildRamp('#2563eb')` returns this scale:
 
-| Step | Chroma wanted | sRGB limit | Result | Hex |
-|------|---------------|------------|--------|-----|
-| 50 | 0.026 | 0.014 | `oklch(97% 0.014 262.9)` | `#f0f5ff` |
-| 100 | 0.054 | 0.033 | `oklch(93% 0.033 262.9)` | `#dce8ff` |
-| 200 | 0.097 | 0.063 | `oklch(87% 0.063 262.9)` | `#bfd5ff` |
-| 300 | 0.151 | 0.100 | `oklch(80% 0.100 262.9)` | `#9cbeff` |
-| 400 | 0.194 | 0.151 | `oklch(71% 0.150 262.9)` | `#6f9fff` |
-| 500 | 0.215 | 0.198 | `oklch(63% 0.198 262.9)` | `#4581ff` |
-| 600 | 0.215 | 0.242 | `oklch(56% 0.215 262.9)` | `#2968f0` |
-| 700 | 0.194 | 0.245 | `oklch(49% 0.193 262.9)` | `#1f55cb` |
-| 800 | 0.168 | 0.215 | `oklch(43% 0.167 262.9)` | `#1946a9` |
-| 900 | 0.140 | 0.185 | `oklch(37% 0.139 262.9)` | `#143888` |
-| 950 | 0.108 | 0.135 | `oklch(27% 0.107 262.9)` | `#072159` |
+| Step | Color | Hex |
+|------|-------|-----|
+| 50 | `oklch(97% 0.014 262.9)` | `#f0f5ff` |
+| 100 | `oklch(93% 0.033 262.9)` | `#dce8ff` |
+| 200 | `oklch(87% 0.063 262.9)` | `#bfd5ff` |
+| 300 | `oklch(80% 0.100 262.9)` | `#9cbeff` |
+| 400 | `oklch(71% 0.150 262.9)` | `#6f9fff` |
+| 500 | `oklch(63% 0.198 262.9)` | `#4581ff` |
+| 600 | `oklch(56% 0.215 262.9)` | `#2968f0` |
+| 700 | `oklch(49% 0.193 262.9)` | `#1f55cb` |
+| 800 | `oklch(43% 0.167 262.9)` | `#1946a9` |
+| 900 | `oklch(37% 0.139 262.9)` | `#143888` |
+| 950 | `oklch(27% 0.107 262.9)` | `#072159` |
 
-## Map ramp steps to roles: VaneUI's accent tokens
+## Step 4: map the shades to VaneUI's accent tokens
 
-A theme does not use steps directly. It assigns each role a step per color scheme, and each assignment is a `light-dark()` pair. VaneUI's accent appearance assigns these:
+A theme does not use shades directly. Each job, such as text or border, has a token, and each token gets one shade for light and one for dark. VaneUI's default accent does it like this:
 
-| Role | Token | Light | Dark |
-|------|-------|-------|------|
-| Text | `--color-text-accent` | just past 700 (47.8% lightness) | 400 |
+| Job | Token | Light | Dark |
+|-----|-------|-------|------|
+| Text | `--color-text-accent` | a little darker than 700 | 400 |
 | Background | `--color-bg-accent` | 50 | 950 |
-| Hover background | `--color-bg-hover-accent` | 100 | below 900 (32% lightness) |
-| Pressed background | `--color-bg-active-accent` | 200 | 34% lightness |
-| Filled background | `--color-bg-filled-accent` | 600 | 600 (no dark pair) |
-| Filled hover | `--color-bg-filled-hover-accent` | 700 | 700 (no dark pair) |
-| Filled pressed | `--color-bg-filled-active-accent` | 800 | 800 (no dark pair) |
+| Hover background | `--color-bg-hover-accent` | 100 | between 950 and 900 |
+| Pressed background | `--color-bg-active-accent` | 200 | between 950 and 900, lighter than hover |
+| Button background | `--color-bg-filled-accent` | 600 | 600 |
+| Button hover | `--color-bg-filled-hover-accent` | 700 | 700 |
+| Button pressed | `--color-bg-filled-active-accent` | 800 | 800 |
 | Border | `--color-border-accent` | 300 | 700 |
 | Focus ring | `--color-focus-accent` | 600 | 400 |
-| Text on the fill | `--color-text-filled-accent` | white | white |
+| Text on the button | `--color-text-filled-accent` | white | white |
 
-From `@vaneui/ui` 1.16.0, the four hover and pressed tokens (the tints and the filled ones) set the hue and direction of most components' hover and pressed colors, which step from their own resting color. A few components still paint them as written ([where the hover and pressed tokens are painted](/docs/customization/css-variables#where-the-hover-and-pressed-tokens-are-painted)), so they still need 4.5:1 against the text on them.
+The hover and pressed tokens tell VaneUI which way to shift a color. A few components [paint them exactly as written](/docs/customization/css-variables#where-the-hover-and-pressed-tokens-are-painted), so keep text readable on them.
 
-The dark column mirrors the light one around the middle of the ramp, with adjustments for contrast. Three cells are off-ramp values. The light accent text is `oklch(47.8% 0.243 264.376)`, a little darker than step 700 (48.8% lightness). The dark hover and pressed tokens are blue at 32% and 34% lightness. The filled tokens stay the same in both schemes, and white text keeps 4.5:1 on all three. Every pressed color goes on from the hover color in the same direction, at least 1.06:1 from it, because a press that went back toward the resting tint showed nothing. Where a step would take the text under 4.5:1, the text moves away from the background just enough. [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) covers how to measure each pair.
-
-VaneUI's default accent with both schemes side by side:
+The default accent in both themes:
 
 ```tsx demo
 <Grid2>
@@ -154,9 +178,9 @@ VaneUI's default accent with both schemes side by side:
 </Grid2>
 ```
 
-From `@vaneui/ui` 1.8.6, a single `--seed-accent` color builds an equivalent set of roles in OKLCH for both schemes, which suits a brand color that needs no hand-tuned ramp; see [seed colors](/docs/customization/css-variables#seed-colors). The ramp below stays the route when you want to choose each step.
+## Step 5: paste the scale into your CSS
 
-To apply the generated blue ramp, write the light steps on `:root` and the pairs on the `data-theme` elements, after the VaneUI stylesheet. The filled tokens have no dark pair, so the `:root` rule covers them. [Dark Mode Tokens with light-dark() and Tailwind CSS v4](/docs/guides/light-dark-tailwind-v4) explains the selectors:
+Put this after the VaneUI stylesheet. The first rule holds the light colors. The second holds light and dark together. The button colors are the same in both themes, so they are only in the first rule. [Dark Mode Tokens with light-dark() and Tailwind CSS v4](/docs/guides/light-dark-tailwind-v4) explains the selectors.
 
 ```css
 :root {
@@ -182,26 +206,8 @@ To apply the generated blue ramp, write the light steps on `:root` and the pairs
 }
 ```
 
-In the dark pairs the tint tokens rise from 27% (rest) to 32% (hover) and 34% (pressed), so the pressed step goes on in the same direction as the hover step. The light pressed step is 91% lightness, a little lighter than step 200, because a pressed outline Button in a browser without relative colors paints the pressed token mixed with 6% of its text color, and the ratio is measured on that paint, not on the token alone. At 91% the accent text measures 4.61:1 on that paint; step 200 (87%) would give 4.09:1. With this ramp, accent text measures 6.52:1 on white and 7.61:1 on VaneUI's neutral-950 dark page, and white text measures 4.84:1 on the fill in both schemes. Measure again after changing the lightness table: equal OKLCH lightness does not give equal WCAG contrast across hues, and the 600 step of a teal ramp built from `#14b8a6` measures 4.42:1 against white, under the 4.5:1 minimum.
+The light pressed background is not step 200. That shade is too dark for the accent text on it in [some browsers](/docs/reference/browser-support), so the CSS uses a lighter one.
 
-## Convert a hex brand color to OKLCH
+With this blue, accent text is readable on white and on the dark page, and white text is readable on the button. Check your own color before you ship it. Another hue at the same lightness can fail. In a scale built from the teal `#14b8a6`, white text on step 600 is just short of the minimum. That minimum is a contrast ratio of 4.5:1, a measure of how far apart the text and background are in brightness. [Checking Color Contrast in Light and Dark Mode](/docs/guides/color-contrast-light-dark) shows how to measure each pair.
 
-A hex color is sRGB, so its OKLCH form is always inside the gamut. The conversion has four steps: read each channel as a number from 0 to 1, undo the sRGB transfer curve to get linear light, multiply by the OKLab matrix into a cone-response space and take cube roots, then multiply again into OKLab and turn `a` and `b` into chroma and hue:
-
-```ts
-function hexToOklch(hex: string): [l: number, c: number, h: number] {
-  const toLinear = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-  const [r, g, b] = [1, 3, 5].map((i) => toLinear(parseInt(hex.slice(i, i + 2), 16) / 255));
-  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
-  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
-  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
-  const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
-  const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
-  const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
-  return [L, Math.hypot(A, B), (Math.atan2(B, A) * 180 / Math.PI + 360) % 360];
-}
-```
-
-`hexToOklch('#2563eb')` returns a lightness of 0.546, a chroma of 0.215 and a hue of 262.9, written as `oklch(54.6% 0.215 262.9)`. The function expects a six-digit `#rrggbb` value. The way back to hex runs `oklchToLinearSrgb`, applies the sRGB curve to each channel and scales to 0 to 255; check the gamut first, or the channels clip.
-
-The [OKLCH converter](/tools/oklch-converter) converts in both directions and shows when a color falls outside sRGB. To turn a brand hex into the full set of accent tokens for both schemes, continue in the [theme generator](/tools/theme-generator), and see [CSS Variables](/docs/customization/css-variables) for the other color groups VaneUI reads.
+For the other color groups VaneUI reads, see [CSS Variables](/docs/customization/css-variables). For how each color job is used on a screen, see [Color](/docs/foundations/color).

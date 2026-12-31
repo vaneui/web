@@ -1,5 +1,14 @@
 The charts of [`@vaneui/charts`](https://www.npmjs.com/package/@vaneui/charts) draw their series in eight colors and use the status colors for good and bad. This page shows where those colors come from and how to pick them, in light mode and dark.
 
+```bash
+npm install @vaneui/charts
+```
+
+```tsx
+import { BarChart } from '@vaneui/charts';
+import '@vaneui/charts/css';
+```
+
 ```tsx setup
 const visits = [
   { month: "Jan", web: 42, store: 28, phone: 14 },
@@ -24,7 +33,7 @@ The chart palette is eight CSS variables, `--chart-1` to `--chart-8`, declared o
 chart-palette
 ```
 
-A chart takes these colors by itself. To change one series, give it a `color`: an appearance name like `"danger"`, a slot from 1 to 8 or any CSS color, as in `{ key: "store", color: 3 }`.
+A chart takes these colors by itself. To change one series, give it a `color`: an appearance name like `"danger"`, the number of a palette color (1 to 8) or any CSS color, as in `{ key: "store", color: 3 }`.
 
 ## One series takes one color
 
@@ -121,7 +130,7 @@ Series and parts take the palette in order. After the eighth the colors repeat, 
 
 ## Highlight the one value that matters
 
-To point at one bar, pass its index to `highlight`. The others take a muted step of the same color and stay at 3:1 against the card, so they can still be read. A new color would read as a new kind of thing. Bar, combo and sparkline charts take this prop.
+To point at one bar, pass its index to `highlight`. The others turn a muted shade of the same color that still stands out on the card. A new color would read as a new kind of thing. Bar, combo and sparkline charts take this prop.
 
 ```tsx preview
 <Grid2>
@@ -223,7 +232,7 @@ Use `success`, `warning` and `danger` only for a good, doubtful or bad state, an
 
 ## Several series belong on an outline surface
 
-On a `filled` card or section, each series and status color takes a quarter of its hue over the surface's text color. The marks stay at 3:1, but series are harder to tell apart by color. Put a chart with many series on an outline surface.
+On a `filled` card or section, the series and status colors turn into shades that are hard to tell apart. Put a chart with several series on an outline surface.
 
 ```tsx preview
 <Grid2>
@@ -250,7 +259,7 @@ On a `filled` card or section, each series and status color takes a quarter of i
 
 ## Seed colors reach the charts
 
-The first slot follows the [`--seed-accent` seed color](/docs/customization/css-variables#seed-colors), so your brand color is the first series color. The status colors follow `--seed-success`, `--seed-danger`, `--seed-warning` and `--seed-info`. A seed too light or too dark for the card is drawn darker or lighter in browsers with relative colors, keeping its hue.
+The first palette color follows the [`--seed-accent` seed color](/docs/customization/css-variables#seed-colors), so your brand color is the first series color. The status colors follow `--seed-success`, `--seed-danger`, `--seed-warning` and `--seed-info`. A seed too light or too dark for the card is drawn darker or lighter, keeping its hue. Some older browsers cannot do this ([Browser Support](/docs/reference/browser-support)).
 
 ```tsx preview
 <Grid2>
@@ -267,26 +276,13 @@ The first slot follows the [`--seed-accent` seed color](/docs/customization/css-
 
 ## The same colors for your own elements
 
-For a legend chip or a status dot outside a chart, `@vaneui/ui` has copies of the palette, `--color-chart-1` to `--color-chart-8`.
+Charts draw their own legend. For your own elements outside a chart, such as a status dot, `@vaneui/ui` has copies of the palette, `--color-chart-1` to `--color-chart-8`.
 
 ```reference
 color-chart
 ```
 
-```tsx
-<Row
-  rounded
-  noShrink
-  aria-hidden="true"
-  style={{
-    background: 'var(--color-chart-2)',
-    width: '0.75rem',
-    height: '0.75rem',
-  }}
-/>
-```
-
-A chart reads its own `--chart-*` tokens, so setting a `--color-chart-*` token recolors no chart.
+Read one as `var(--color-chart-2)`, or as the class `bg-chart-2` in your own Tailwind build. A chart reads its own `--chart-*` tokens, so setting a `--color-chart-*` token recolors no chart.
 
 ## Chart color tokens and code
 

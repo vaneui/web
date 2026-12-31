@@ -3,14 +3,14 @@ componentKey: field
 importPath: 'import { Field } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/field/Field.tsx
 since: 1.1.0
-propsTables: Field=field.main, Label=field.label, Col=field.controlRow, Text=field.description
+propsTables: Field=field.main
 ---
 
-Use Field when a control has help text or an error message. A bare [Label](/docs/form-components/label) associates text with a control but links neither message to it, so a screen reader announces that the control is invalid and never says why. For a control that needs a visible name and nothing else, a Label is enough. Field renders a `<div>` that holds a `<label>`, the control, and the help and error text as `<p>` elements. For a whole form built from Fields, with validation, values and submit, see [Forms](/docs/form-components/forms).
+Use Field when a control has help text or an error message. It connects both to the control, so a screen reader reads them with it. A bare [Label](/docs/form-components/label) does not. For a control that needs only a visible name, a Label is enough. For a whole form with validation and submit, see [Forms](/docs/form-components/forms).
 
 ## Basic usage
 
-Field wires a control to its label, help text and error message. It generates one id, points the label at the control with `htmlFor`, and links the description and error with `aria-describedby`. Pass any control as the child. `disabled`, `required` and `readOnly` set on the Field reach the child control (and every `Radio` of a child `RadioGroup`); a prop set on the child itself wins. A disabled Field, or a disabled child control, also dims the label.
+Pass the control as the child, and the text in `label`, `description` and `error`. Field creates the ids and links them for you. `disabled`, `required` and `readOnly` on the Field reach the control, and a prop on the control itself wins. A disabled Field or control also dims the label.
 
 ```tsx demo
 <Field label="Email" description="We will never share it.">
@@ -26,19 +26,19 @@ A Field stacks a label, the control, the help text and the error message.
 field
 ```
 
-`Field` is the only component exported here. Its parts are set through the `field` theme node, as under [Customizing](#customizing). In the props tables, Label is the `field.label` part, Col is `field.controlRow` and Text is `field.description`. `field.error` takes the same props as the Text table, and is `danger` by default where the help text is `secondary`.
+`Field` is one component. You set its parts through the theme, as under [Customizing](#customizing).
 
 ## Field, Label or Alert: where a field's text goes
 
 Field is for one control with a label and help text, an error message or both, and for a group of radios or segments that needs one name. For other cases, use another component:
 
 - A control that needs a visible name and nothing else: [Label](/docs/form-components/label).
-- Several controls under one question, such as a set of checkboxes: a [Label](/docs/form-components/label#how-do-i-label-a-group-of-checkboxes) around each Checkbox and a `<fieldset>` with a `<legend>` around the set, since a Field publishes one id for one control.
+- Several controls under one question, such as a set of checkboxes: a [Label](/docs/form-components/label#how-do-i-label-a-group-of-checkboxes) around each Checkbox and a `<fieldset>` with a `<legend>` around the set, since a Field serves one control.
 - A message about the whole form, such as a failed save: an [Alert](/docs/basic-components/alert) above the form, with `invalid` on the Fields it concerns.
 
 ## Rendering the control
 
-Field can render the control itself instead of wrapping one passed as a child. Pass `type` (a control kind such as `select`, or a native input type such as `email` or `date`) or one of six booleans: `textInput`, `textarea`, `select`, `checkbox`, `switch`, `radioGroup`. Naming none of them keeps the children mode above unchanged.
+Field can also render the control, so you do not write a child. Pass `type`, either a control such as `select` or an input type such as `email` or `date`. Or pass one of these booleans: `textInput`, `textarea`, `select`, `checkbox`, `switch`, `radioGroup`.
 
 ```tsx demo
 <Col>
@@ -51,30 +51,30 @@ Field can render the control itself instead of wrapping one passed as a child. P
 </Col>
 ```
 
-Children still reach the rendered control, so an `<option>` works with `select` and a `<Radio>` works with `radioGroup`, the same way they do when passed to a standalone `Select` or `RadioGroup`.
+Children go to that control: `<option>` elements to a `select`, `<Radio>` elements to a `radioGroup`.
 
-In this self-rendering mode, surface props (`appearance`, `variant`, `shape`, `border`, `ring`, `shadow`, `transparent`) route to the control rather than the wrapper, and native attributes such as `placeholder` or `defaultValue` go to the control too. Layout props and `className` stay on the wrapper, and `ref` points at the control. Field's own size still becomes the control's default, the same as in children mode.
+When Field renders the control, color, variant and shape props (`success`, `filled`, `pill`) style the control, not the Field. So do `border`, `shadow` and `transparent`. Attributes such as `placeholder` or `defaultValue` go to the control too. Layout props and `className` stay on the Field. The Field's size still sets the control's size.
 
 ```tsx demo
-<Field type="text" filled secondary label="Name" description="Filled and secondary route to the input, not the wrapper."/>
+<Field type="text" filled secondary label="Name" description="Filled and secondary style the input, not the Field."/>
 ```
 
 Three details differ from passing the control as a child.
 
-`onChange` is typed for whichever control Field might render, so its event target is the union of an input, a select and a textarea. Reading a property that only one of them has needs a cast:
+`onChange` is typed for every control Field can render. To read a property that only one of them has, cast the event target:
 
 ```tsx
 <Field checkbox label="Subscribe"
   onChange={(e) => setSubscribed((e.target as HTMLInputElement).checked)}/>
 ```
 
-`ref` points at the rendered control for every kind. Before `@vaneui/ui` 1.6.0, the ref of a `checkbox` kind landed on the element wrapping the box, where a form library that reads `.checked` off the ref did not find it.
+`ref` points at the control, so a form library can read its value.
 
-`className` stays on the wrapper, but `style` goes to the control, since only `className` and `as` are treated as wrapper props. Use `className` to size or place the whole field block.
+`style` goes to the control. To size or place the whole field, use `className`.
 
 ## Checkbox and switch
 
-`checkbox` and `switch` lay out inline: the control first, the label beside it, with the description and error below the row. Any explicit direction prop (`row`, `column`, `rowReverse` or `columnReverse`) drops the inline row and falls back to the plain stacked layout used by every other control.
+With `checkbox` or `switch`, the label sits beside the control, and the help and error text go below. A direction prop (`row`, `column`, `rowReverse` or `columnReverse`) stacks them like other fields instead.
 
 ```tsx demo
 <Col>
@@ -85,7 +85,7 @@ Three details differ from passing the control as a child.
 
 ## Any control
 
-Every form control reads the Field it sits in: `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` and `Switch`.
+Every form control reads the Field around it: `Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `Switch`, `RadioGroup` and `SegmentedControl`.
 
 ```tsx demo
 <Col>
@@ -103,7 +103,7 @@ Every form control reads the Field it sits in: `Input`, `Textarea`, `Select`, `C
 </Col>
 ```
 
-A control VaneUI does not ship, such as a plain `<input>`, a masked input or a date picker, joins a Field through `useFieldControlProps`. Spread its result on the control: it adds the Field's `id`, `aria-describedby`, `aria-invalid`, `required`, `disabled` and `readOnly`. The control's own props win, and outside a Field the props come back unchanged. The hook needs `@vaneui/ui` 1.6.0 or later.
+To connect your own control, such as a plain `<input>` or a date picker, use `useFieldControlProps`. Spread its result on the control. It adds the Field's `id`, `aria-describedby`, `aria-invalid`, `required`, `disabled` and `readOnly`. The control's own props win, and outside a Field the props come back unchanged.
 
 ```tsx
 import { Field, useFieldControlProps } from '@vaneui/ui';
@@ -119,7 +119,7 @@ function DateInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
 
 ## Radio groups
 
-An element with `role="radiogroup"` is not a labelable element, so Field labels it by reference with `aria-labelledby` instead of `htmlFor`, and leaves the individual radios alone.
+Around a `RadioGroup`, the Field's `label` names the whole group. Each radio keeps its own Label.
 
 ```tsx demo
 <Field label="Billing period" description="Change it any time.">
@@ -130,7 +130,7 @@ An element with `role="radiogroup"` is not a labelable element, so Field labels 
 </Field>
 ```
 
-State set on the Field reaches every radio in the group, whether the group is a child or rendered with `radioGroup`: `disabled`, `readOnly` and `required` pass through, and an `error` or `invalid` marks each radio invalid. `RadioGroup` takes the same props itself (see [Radio](/docs/form-components/radio)).
+`disabled`, `readOnly` and `required` on the Field reach every radio. An `error` or `invalid` marks each radio invalid. `RadioGroup` takes the same props itself (see [Radio](/docs/form-components/radio)).
 
 ```tsx demo
 <Field disabled label="Billing period" description="Locked by your plan.">
@@ -143,7 +143,14 @@ State set on the Field reaches every radio in the group, whether the group is a 
 
 ## Sizes
 
-Field's size sets the whole block: the label and the control both take it, and the label, help and error text match the control's text at every size (12px at `xs`, 14px from `sm` to `lg`, 16px at `xl`), so a larger Field grows taller, not louder. The help and error text are in the secondary color, with 6px between the label and the control at the default `sm`, the same gap as a `Label`. You set it once. From `@vaneui/ui` 1.14.0 the order is, strongest first: the control's own size prop, a size chosen on the Field (its prop, or a ThemeProvider default for the Field), the ThemeProvider default for the control, the Field's built-in `sm`, and the control's built-in size.
+Set the size once, on the Field: the label, the control and the messages follow it. The default is `sm`. The text is the same size at `sm`, `md` and `lg`, so those differ mostly in height and spacing.
+
+When sizes are set in several places, the first of these wins:
+
+1. The control's own size prop.
+2. The Field's size prop, or a `ThemeProvider` default for Field.
+3. A `ThemeProvider` default for the control.
+4. The built-in `sm` of Field.
 
 ```tsx demo
 <Col>
@@ -167,25 +174,25 @@ Field's size sets the whole block: the label and the control both take it, and t
 
 ## Appearances, variants and shapes
 
-Field is a layout wrapper, so it takes the same surface props as `Col`: it paints nothing by default (`sharp`, `outline`, no padding), and an appearance only shows once you give it a surface with `filled` or `border`. A surface can mark a field block that needs attention without changing the control inside it.
+With a control passed as a child, Field takes the same look props as `Col`. It has no background or border by default, so an appearance shows only with `filled` or `border`. Use this to mark a field that needs attention without changing the control.
 
 ```tsx demo
 <Col>
-  <Field label="Default" description="No surface of its own.">
+  <Field label="Default" description="No background or border of its own.">
     <Input placeholder="you@company.com"/>
   </Field>
   <Field rounded border danger padding label="Bordered danger" description="A border plus an appearance.">
     <Input placeholder="you@company.com"/>
   </Field>
-  <Field rounded filled secondary padding label="Filled secondary" description="A surface plus an appearance.">
+  <Field rounded filled secondary padding label="Filled secondary" description="A background plus an appearance.">
     <Input placeholder="you@company.com"/>
   </Field>
 </Col>
 ```
 
-### On a dark surface
+### Inside a filled Card or Row
 
-A field's label, help text and error read off the surface they sit on, so putting the block on a filled `Card` or `Row` carries all three with it instead of leaving them in the colors they pin for a light page. `filled` on a self-rendering Field routes to the control, as every surface prop does.
+On a filled `Card` or `Row`, the label, help text and error change color to stay readable. When Field renders the control, `filled` on the Field fills the control.
 
 ```tsx demo
 <Card filled>
@@ -196,7 +203,7 @@ A field's label, help text and error read off the surface they sit on, so puttin
 </Card>
 ```
 
-The control keeps its danger line and, on an `Input`, its alert icon, so the error is still marked where it happened. The line reaches 3:1 against the field's own background on every surface. Where the plain danger red would fall short, the field draws another tone, such as a lighter one for an outline field on a filled surface in the dark scheme.
+The control keeps its danger border and, on an `Input`, its alert icon. The border stays visible on every background.
 
 ## States
 
@@ -222,15 +229,15 @@ Passing `error` renders the message and marks the control invalid, so the danger
 
 When both `description` and `error` are present, the control is described by both, in that order.
 
-An empty string for `error` or `description` means no message, so `error={errors.email ?? ''}` leaves the field valid. This needs `@vaneui/ui` 1.6.0 or later: before that, `error=""` marked the control invalid.
+An empty string for `error` or `description` means no message, so `error={errors.email ?? ''}` leaves the field valid.
 
-An invalid control gets a danger border and ring plus `aria-invalid="true"`, and on `Input` a trailing alert icon, so the state is never signalled by color alone.
+An invalid control gets a red border and ring and `aria-invalid="true"`. An `Input` also gets an alert icon. Pass a message as `error`, so the state does not depend on color alone.
 
-A control the user has left invalid takes the danger border and ring on its own through `:user-invalid`, without `error` or `invalid`: an emptied `required` field, a wrong `type`, or any invalid field after a submit attempt. An untouched field keeps its look. This applies to Input, Textarea, Select, Checkbox, Radio and Switch from `@vaneui/ui` 1.8.6. The stylesheet adds no `aria-invalid` and no error icon, so a screen reader hears nothing until you pass an `error` or `invalid`. [Forms](/docs/form-components/forms#danger-look-for-fields-the-user-left-invalid) shows an example.
+A control also turns red on its own when the user leaves it with a value the browser rejects, such as an empty `required` field. That adds no `aria-invalid`, so screen readers hear nothing until you pass `error` or `invalid`. [Forms](/docs/form-components/forms#danger-look-for-fields-the-user-left-invalid) shows an example.
 
 ### Invalid without a message
 
-Set `invalid` on the Field when the control is invalid but the reason is reported elsewhere, such as a cross-field check or a server error shown in a banner. The control gets the same danger cue and `aria-invalid` as with an `error`, and no message element is rendered. `error={true}` does the same. The `invalid` prop needs `@vaneui/ui` 1.5.0 or later.
+Set `invalid` on the Field when the control is invalid but the reason is reported elsewhere, such as a cross-field check or a server error shown in a banner. The control gets the same danger cue and `aria-invalid` as with an `error`, and no message element is rendered. `error={true}` does the same.
 
 ```tsx demo
 <Col>
@@ -258,7 +265,7 @@ If the control already carries an `id`, Field adopts it rather than generating o
 
 ## Other props
 
-Field takes these besides the boolean props. A self-rendering Field also passes native attributes, such as `placeholder`, to its control.
+Field takes these besides the styling props. When Field renders the control, native attributes such as `placeholder` go to it too.
 
 | Prop | Default | Description |
 |------|---------|-------------|
@@ -268,6 +275,10 @@ Field takes these besides the boolean props. A self-rendering Field also passes 
 | `type` |  | Control the Field renders: `select`, `textarea`, `checkbox`, `switch`, `radioGroup`, or a native input type such as `email` or `date`. Leave it out to pass the control as a child |
 | `prefix` |  | Content before the text of a rendered `Input` or `Select` |
 | `suffix` |  | Content after the text of a rendered `Input` |
+| `invalid` | `false` | Marks the control invalid without a message |
+| `disabled` | `false` | Goes to the control inside, and dims the label |
+| `required` | `false` | Goes to the control inside |
+| `readOnly` | `false` | Goes to the control inside |
 
 ## Field do and don't
 
@@ -305,11 +316,17 @@ What Field does for you:
 - It links the help text and the error to the control with `aria-describedby`, in that order, so a screen reader reads the label, the control, then both messages.
 - An `error` or `invalid` sets `aria-invalid="true"` on the control, and `disabled`, `required` and `readOnly` reach it.
 
-The error is not a live region, so a screen reader reads it when focus is on the control: after a failed submit, move focus to the first invalid control, as [Why isn't the error message read out when it appears?](#why-isn-t-the-error-message-read-out-when-it-appears) shows. What you add: a `label` on every Field, and `useFieldControlProps` on a control VaneUI does not ship. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
+The error is not a live region, so a screen reader reads it when focus is on the control: after a failed submit, move focus to the first invalid control, as [Why isn't the error message read out when it appears?](#why-isn-t-the-error-message-read-out-when-it-appears) shows. What you add: a `label` on every Field, and `useFieldControlProps` on a control VaneUI does not ship. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
-Set app-wide Field defaults with `ThemeProvider`'s `themeDefaults`. The `field` node has a slot for each part: `main`, `label`, `controlRow`, `description` and `error`. A size on `main` reaches the label, the control and the messages.
+Set app-wide Field defaults with `ThemeProvider`'s `themeDefaults`. The `field` node has a slot for each part:
+
+- `main`: the Field itself. A size here reaches the label, the control and the messages.
+- `label`: the label.
+- `controlRow`: the row that holds a checkbox or switch and its label.
+- `description`: the help text, `secondary` by default.
+- `error`: the error message, `danger` by default.
 
 ```tsx demo
 <ThemeProvider themeDefaults={{
@@ -325,11 +342,11 @@ Set app-wide Field defaults with `ThemeProvider`'s `themeDefaults`. The `field` 
 
 ### How do I mark a field as required with an asterisk?
 
-Field draws no required marker of its own; one is [planned on the Roadmap](/docs/reference/roadmap#planned-additions-to-current-components). Put the asterisk in the `label`, for example `label={<>Email <Text as="span" danger inheritSize aria-hidden>*</Text></>}`, as on the [Label](/docs/form-components/label#required-and-status) page. `aria-hidden` keeps screen readers from reading the symbol, since `required` on the Field already makes the control announce itself as required.
+Field draws no required marker of its own; one is [planned on the Roadmap](/docs/reference/roadmap#planned-additions-to-current-components). Put the asterisk in the `label`, for example `label={<>Email <Text as="span" danger inheritSize aria-hidden>*</Text></>}`, as on the [Label](/docs/form-components/label#required-fields) page. `aria-hidden` keeps screen readers from reading the symbol, since `required` on the Field already makes the control announce itself as required.
 
 ### Can one Field hold two controls?
 
-No. A Field publishes one id, and every VaneUI control inside it takes that id, so two inputs would share it and the label would point at the first one only. Give each control its own Field, or use a [RadioGroup](/docs/form-components/radio) for a set of options. A Button next to the control, such as a password toggle, is fine: buttons do not read the Field.
+No. Every VaneUI control inside a Field takes the same id, so the label would point at the first one only. Give each control its own Field, or use a [RadioGroup](/docs/form-components/radio) for a set of options. A Button next to the control, such as a password toggle, is fine: buttons do not read the Field.
 
 ### Why isn't the error message read out when it appears?
 

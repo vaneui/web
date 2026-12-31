@@ -5,11 +5,11 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/switch/S
 since: 1.1.0
 ---
 
-Switch takes the same `checked`, `defaultChecked`, `onChange`, `name` and `readOnly` props as [Checkbox](/docs/form-components/checkbox), so choosing between the two comes down to when the change applies. Its knob is decorative markup marked `aria-hidden`. Pass `switch` to a [Field](/docs/form-components/field) to render a Switch with its label beside it.
+A Switch turns one setting on or off, and the change applies at once. For a choice that waits for a Save button, use a [Checkbox](/docs/form-components/checkbox). The two take the same `checked`, `defaultChecked`, `onChange`, `name` and `readOnly` props. Pass `switch` to a [Field](/docs/form-components/field) to get a Switch with its label beside it.
 
 ## Basic usage
 
-Switch toggles a setting that takes effect immediately. It renders a real checkbox input with `role="switch"`, so it is operable with the keyboard and announced correctly.
+Put a Switch inside a Label, so a click on the text toggles it. It is a real checkbox with `role="switch"`, so it works with the keyboard and screen readers.
 
 ```tsx demo
 <Label row itemsCenter>
@@ -28,12 +28,16 @@ Switch turns one setting on or off, and the setting takes effect the moment it f
 
 ## Sizes
 
-A Switch inside a Label inherits the Label's size, so set it once.
+A Switch takes the size of the Label around it, `sm` by default. On its own it is `md`.
+
+| Size | `xs` | `sm` | `md` | `lg` | `xl` |
+|------|------|------|------|------|------|
+| Track height | 14px | 16px | 18px | 22px | 26px |
 
 ```tsx demo
 <Col>
   <Label row itemsCenter xs><Switch defaultChecked/> Extra small</Label>
-  <Label row itemsCenter><Switch defaultChecked/> Small (default)</Label>
+  <Label row itemsCenter><Switch defaultChecked/> Small (the Label's default)</Label>
   <Label row itemsCenter md><Switch defaultChecked/> Medium</Label>
   <Label row itemsCenter lg><Switch defaultChecked/> Large</Label>
   <Label row itemsCenter xl><Switch defaultChecked/> Extra large</Label>
@@ -54,7 +58,7 @@ The Switch takes its own size prop, which wins over the size inherited from the 
 
 ## Appearances
 
-The appearance colors the track when the switch is on, and the focus ring. A Switch is blue (`accent`) by default. A filled Switch that is off is a gray track with a white knob, and the track is 32x18px on its own (`md`) and about 28x16px inside a `Label` (`sm`).
+The appearance colors the track when the switch is on, and the focus ring. A Switch is blue (`accent`) by default. A filled Switch that is off is a gray track with a white knob.
 
 ```tsx demo
 <Row flexWrap>
@@ -83,7 +87,7 @@ Switch is `filled` by default: the track fills with the appearance color when on
 
 ## Shapes
 
-Switch is `pill` by default. The shape applies to the track and the knob together: the knob's corner radius insets from the track's by the track padding, so the two stay concentric instead of a round knob sitting in a square track.
+Switch is `pill` by default. The shape changes the track and the knob together.
 
 ```tsx demo
 <Col>
@@ -95,7 +99,7 @@ Switch is `pill` by default. The shape applies to the track and the knob togethe
 
 ## States
 
-A `readOnly` switch keeps its value when clicked and keeps its colors, with the default cursor; `Checkbox` and `Radio` behave the same way. Before `@vaneui/ui` 1.14.0 they faded like a read-only text field, which now turns gray instead.
+A `readOnly` Switch does not change when clicked. It keeps its colors and shows the default cursor. `Checkbox` and `Radio` behave the same way.
 
 ```tsx demo
 <Col>
@@ -130,9 +134,9 @@ Switch renders a native `<input type="checkbox">` with `role="switch"`, under a 
 | Tab | Moves focus to the Switch, and on to the next control |
 | Space | Turns it on or off |
 
-A Switch shows a focus ring from the keyboard. `readOnly` cancels the click, so Space and a pointer leave it as it is, and adds `aria-readonly`; `invalid` adds `aria-invalid`. A Switch smaller than 24px takes the pointer in an invisible area around the track, up to 24px.
+A Switch shows a focus ring from the keyboard. `readOnly` cancels the click, so Space and a pointer leave it as it is, and adds `aria-readonly`; `invalid` adds `aria-invalid`. A small Switch still takes clicks in an area at least 24px wide and tall.
 
-What you add: the setting name as text inside a Label, or an `aria-label` (see the questions below), and a visible message when the change does something elsewhere on the screen. The [accessibility foundations](/docs/foundations/accessibility) list the checks for a whole screen.
+What you add: the setting name as text inside a Label, or an `aria-label` (see the questions below), and a visible message when the change does something elsewhere on the screen. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
