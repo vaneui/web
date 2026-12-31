@@ -89,7 +89,7 @@ function SignUpForm() {
 |-------|-------|
 | Size | `xs`, `sm`, `md`, `lg`, `xl` |
 | Appearance | `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` |
-| Variant | `filled`, `outline`, `ghost` (no background or border until hover) |
+| Variant | `filled`, `outline`, `ghost` (no background or border; a light background on hover) |
 | Shape | `squircle`, `rounded`, `pill`, `sharp` |
 | Font | `fontSans`, `fontSerif`, `fontMono`, `fontHeading`, `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack` |
 | Text style | `italic`, `underline`, `lineThrough`, `noUnderline`, `uppercase`, `lowercase`, `capitalize` |
@@ -103,7 +103,7 @@ function SignUpForm() {
 | Cursor | `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait` |
 | Position | `relative`, `absolute`, `fixed`, `sticky`, `static` |
 | Responsive | `mobileStack`, `tabletStack`, `laptopStack`, `mobileHide`, `tabletHide`, `laptopHide`, `mobileShow`, `tabletShow`, `laptopShow`, `mobileWFull`, `tabletWFull`, `laptopWFull`, `responsiveSizing` |
-| Other | `transition`, `noTransition`, `focusVisible`, `noFocusVisible`, `inheritSize`, `inheritColor`, `inheritBg`, `inheritBorder`, `horizontal`, `vertical`, `listDisc`, `listDecimal` |
+| Other | `transition`, `noTransition`, `focusVisible`, `noFocusVisible`, `inheritSize`, `inheritColor`, `horizontal`, `vertical`, `listDisc`, `listDecimal` |
 
 A component ignores a prop it does not support. Its own page lists the props it takes. The table holds the common ones. [Common Props](/docs/reference/common-props) lists more, such as alignment of text, margin and overflow.
 
@@ -301,7 +301,7 @@ Set only the defaults that differ from the built-in ones.
 - **Modal** content: `md`, `wFull`, `flex`, `column`, `squircle`, `shadow`, `primary`, `outline`
 - **Popup**: `md`, `flex`, `column`, `padding`, `gap`, `squircle`, `shadow`, `border`, `primary`, `outline`
 
-`Badge`, `Card`, `Chip`, `Code`, `Row`, `Col` and `Stack` render a link when given `href`. They then show a focus ring, which `noFocusVisible` turns off.
+`Badge`, `Card`, `Chip`, `Code`, `Row`, `Col` and `Stack` render a link when given `href`. They then show a focus ring. `noFocusVisible` leaves the browser's own focus ring instead.
 
 ```tsx
 // Unnecessary - these are already the defaults
@@ -320,14 +320,14 @@ Set only the defaults that differ from the built-in ones.
 
 ### Bring back round corners, bolder labels or dark checkboxes
 
-To replace a built-in default, set the old one to `false` and the new one to `true`:
+Add the prop you want. It replaces the built-in one of the same kind:
 
 | You want | Add to `themeDefaults` |
 |----------|------------------------|
-| Plain round corners on buttons | `button: { main: { squircle: false, rounded: true } }` |
-| Semibold button labels | `button: { main: { fontMedium: false, fontSemibold: true } }` |
-| Semibold badge labels | `badge: { fontMedium: false, fontSemibold: true }` |
-| Black (white in dark mode) instead of blue checkboxes | `checkbox: { input: { accent: false, primary: true }, wrapper: { accent: false, primary: true } }` |
+| Plain round corners on buttons | `button: { main: { rounded: true } }` |
+| Semibold button labels | `button: { main: { fontSemibold: true } }` |
+| Semibold badge labels | `badge: { fontSemibold: true }` |
+| Black (white in dark mode) instead of blue checkboxes | `checkbox: { input: { primary: true }, wrapper: { primary: true } }` |
 
 The last row works for `radio` and `switch` too. To change the accent color itself, such as to rose, set [`--seed-accent`](/docs/customization/css-variables#seed-colors) in your CSS: `--seed-accent: #f43f5e` on `:root`.
 

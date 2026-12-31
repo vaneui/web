@@ -1,4 +1,4 @@
-Responsive page sections in VaneUI need no breakpoint classes in your markup. You change the layout with on/off props such as `tabletStack` or `mobileHide`. Padding, gaps and heading sizes get smaller on tablets and phones by themselves.
+Responsive page sections in VaneUI need no breakpoint classes in your markup. You change the layout with on/off props such as `tabletStack` or `mobileHide`. Padding, heading sizes and the gap of a `Section` get smaller on tablets and phones by themselves.
 
 This guide covers those props, the automatic spacing, the CSS import they need and a pricing section. The reasons behind the spacing are in [Spacing and layout](/docs/foundations/spacing-and-layout).
 

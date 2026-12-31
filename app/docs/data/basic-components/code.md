@@ -159,7 +159,7 @@ In a Server Component, pass the link from a small client file, as [client-side l
 
 Code renders the native `<code>` element, which takes no focus and handles no keys. A screen reader reads its text as part of the sentence, usually without saying it is code and, at its default settings, without some of the punctuation.
 
-With `href`, Code renders an `<a>`: Tab reaches it, Enter follows it, and a focus ring shows on keyboard focus (`noFocusVisible` removes it). A linked Code does not add the hidden "(opens in new window)" note that [Link](/docs/typography-components/link) adds for `target="_blank"`, so say it in the sentence when the link opens a new tab.
+With `href`, Code renders an `<a>`: Tab reaches it, Enter follows it, and a focus ring shows on keyboard focus. `noFocusVisible` leaves the browser's own focus ring instead. A linked Code does not add the hidden "(opens in new window)" note that [Link](/docs/typography-components/link) adds for `target="_blank"`. Say it in the sentence when the link opens a new tab.
 
 What you add: a sentence that reads well aloud, and link text that names the destination, as for any link (see [Writing UI text](/docs/foundations/writing-ui-text#link-text-names-the-destination)). The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
@@ -175,4 +175,4 @@ Code wraps like the text around it, and a long key breaks to fit. Pass `whitespa
 
 ### Why is inline code gray when I set no appearance?
 
-Code defaults to the `secondary` appearance, a neutral tint. Pass another appearance, such as `info` or `success`, on a snippet that should stand out, as in [Appearances](#appearances). To change the default for an app, set `themeDefaults={{ code: { info: true } }}` on a `ThemeProvider`; Code has a flat theme node.
+Code defaults to the `secondary` appearance, a light gray background. Pass another appearance, such as `info` or `success`, on a snippet that should stand out, as in [Appearances](#appearances). To change the default for an app, set `themeDefaults={{ code: { info: true } }}` on a `ThemeProvider`; Code has a flat theme node.

@@ -43,6 +43,7 @@ Set the tokens on a class to change only what is inside it:
 .marketing {
   --color-text-primary: light-dark(#047857, #34d399);
   --color-bg-primary: light-dark(#ecfdf5, #022c22);
+  --color-bg-raised: light-dark(#ecfdf5, #022c22);  /* cards and outline buttons in dark mode */
   --color-border-primary: light-dark(#6ee7b7, #065f46);
 }
 ```
@@ -107,7 +108,7 @@ So give each hover and pressed token a contrast of at least 4.5:1 with the text 
 ### Border colors
 
 - `--color-border-{appearance}`: border of outline components
-- `--color-border-form`: border of outline `Input`, `Textarea` and `Select`. It is darker than a card border, so a field is easy to find.
+- `--color-border-form`: border of outline `Input`, `Textarea` and `Select`. It is darker than a card border, so a field stands out.
 - `--color-border-toggle`: edge of an unchecked `Checkbox`, `Radio` or `Switch`
 - `--color-divider-segment`: line between two segments of a `SegmentedControl`
 
@@ -142,7 +143,7 @@ In a Tailwind v4 build they are utilities too: `bg-surface-raised`, `text-ink-se
 
 `--color-selected`, `--color-on-selected` and `--color-chart-1` follow a `--seed-accent` set on `:root` or on a `data-theme` element. A seed on any other element does not change them.
 
-To change how fast components animate, set `--transition-duration` (200ms) or `--transition-timing` on `:root`. Do it after the VaneUI stylesheet, outside any `@layer` or `@theme` block.
+To change how fast components animate, set `--transition-duration` (200ms) or `--transition-timing` on `:root`. Do it after the VaneUI stylesheet, outside any `@layer` or `@theme` block. A Menu keeps its own 150ms. For a `Modal`, `Popup` or `Overlay`, set the `transitionDuration` prop to the same time.
 
 ### Your own value wins, at the root
 
@@ -227,7 +228,7 @@ To change only the space between items, use the `gapXs` to `gapXl` props or a [d
 
 ### Corner radius for the whole library
 
-`--br-scale` multiplies every corner radius. Below 1, every corner gets sharper. Above 1, cards, dialogs and popups get rounder, while buttons and fields stay the same. `pill` and `sharp` components keep their shape at any value.
+`--br-scale` multiplies every corner radius. Below 1, every corner gets sharper. Above 1, cards, dialogs and popups get rounder. Buttons and fields in the default shape look the same, but `rounded` ones get rounder. `pill` and `sharp` components keep their shape at any value.
 
 ```css
 :root {
@@ -235,7 +236,7 @@ To change only the space between items, use the `gapXs` to `gapXl` props or a [d
 }
 
 [data-theme="playful"] {
-  --br-scale: 2;    /* cards and dialogs twice as round; buttons and fields stay the same */
+  --br-scale: 2;    /* cards and dialogs twice as round */
 }
 ```
 

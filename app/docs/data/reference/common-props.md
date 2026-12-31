@@ -44,7 +44,7 @@ Spacing between flex or grid items.
 | `gapLg` | Fixed large gap: 24px on layout components, 10px on the others |
 | `gapXl` | Fixed extra-large gap: 32px on layout components, 12px on the others |
 
-A fixed gap stays the same at every size and screen width. `gap` grows with the size prop and, with `responsiveSizing`, shrinks on tablets and phones. `<Row lg gapSm>` keeps the large text and padding of `lg` with a small gap.
+A fixed gap stays the same at every size and screen width. `gap` grows with the size prop. The gap of a `Section` also gets smaller on tablets and phones. `<Row lg gapSm>` keeps the large text and padding of `lg` with a small gap.
 
 ### Margin
 
@@ -76,7 +76,7 @@ Outer spacing that follows the size prop, on layout components and block typogra
 
 A flex item does not shrink below its content. So a `Col` with a long name makes its `Row` wider. With `minW0` it shrinks, and a `truncate` Text inside it ends in an ellipsis. See [Row](/docs/layout-components/row#shrinking-a-flex-item-with-minw0).
 
-On `Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`, `Section` and `Container`.
+On `Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`, `Section`, `Container` and `Code`.
 
 ### Height
 
@@ -218,7 +218,7 @@ You can combine this with `flex1` or `flexAuto`.
 
 | Prop | Description |
 |------|-------------|
-| `noShrink` | The item does not shrink below its content, as for a fixed sidebar |
+| `noShrink` | The item keeps its full width when the row runs out of room, as for a fixed sidebar |
 
 ### Overflow
 
@@ -285,7 +285,7 @@ How text wraps and how spaces are kept.
 | `whitespacePreLine` | Keeps line breaks, joins spaces and wraps |
 | `whitespaceBreakSpaces` | Keeps spaces, also at line ends, and wraps |
 
-On typography, on controls such as `Button`, `Badge`, `Code` and `Input`, and on `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card` and `Section`. The setting is inherited, so `<Row whitespaceNowrap>` keeps every line of text in the row from wrapping. See the [Img noShrink example](/docs/layout-components/img#keeping-its-size-in-a-row-with-noshrink).
+On typography, on controls such as `Button`, `Badge`, `Code` and `Input`, and on `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card` and `Section`. The setting is inherited, so `<Row whitespaceNowrap>` keeps every line of text in the row from wrapping.
 
 ### Numbers
 
@@ -345,7 +345,7 @@ Side props combine: `borderT borderL` applies both. `noBorder` wins over all.
 | `borderEnd` | Border on the side where text ends (flips under `dir="rtl"`) |
 | `noBorder` | No borders |
 
-`strongBorder` paints the borders in the stronger color of the appearance, the color of its focus ring. It works on `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card`, `Section` and `Accordion`, also on a `filled` Card. See the [strong border example](/docs/layout-components/card#strong-border-for-a-selected-card) on a row of plans.
+`strongBorder` draws strong borders: blue by default and on `secondary` or `tertiary`, and a stronger shade of the color on the other appearances. It works on `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card`, `Section` and `Accordion`, also on a `filled` Card. See the [strong border example](/docs/layout-components/card#strong-border-for-a-selected-card) on a row of plans.
 
 ### Shadow
 
@@ -439,7 +439,7 @@ Full width below the breakpoint, and the usual width above it.
 
 | Prop | Description |
 |------|-------------|
-| `responsiveSizing` | Font size, padding and gap change with the screen width |
+| `responsiveSizing` | Padding, title sizes and the gap of a `Section` change with the screen width |
 
 ## Interaction and state
 
@@ -450,7 +450,7 @@ The outline that keyboard users see.
 | Prop | Description |
 |------|-------------|
 | `focusVisible` | Show the outline on keyboard focus |
-| `noFocusVisible` | No outline |
+| `noFocusVisible` | Leave the browser's own focus ring instead |
 
 It is on by default for `Button`, `IconButton`, `Link`, `NavLink`, `MenuItem`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` and `Switch`. It is also on when `Badge`, `Card`, `Chip`, `Code`, `Row`, `Col` or `Stack` renders a link with `href`.
 

@@ -75,7 +75,7 @@ Container takes the appearance props, such as `primary`, `secondary`, `success` 
 
 ## Variants
 
-Use `filled` for solid backgrounds. `outline` is the default. `shadow` adds a drop shadow, which belongs on a Container that sticks or floats above the page, not on one in the page flow (see [Elevation](/docs/foundations/elevation)).
+`outline` is the default. Add an appearance and `filled` for a solid background, such as `info filled`. `shadow` adds a drop shadow, which belongs on a Container that sticks or floats above the page, not on one in the page flow (see [Elevation](/docs/foundations/elevation)).
 
 ```tsx demo
 <Col>

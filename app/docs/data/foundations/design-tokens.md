@@ -34,7 +34,7 @@ color-appearances
 
 The hover and pressed tokens give only the hue: most components work out their own hover shade ([where the tokens are painted](/docs/customization/css-variables#where-the-hover-and-pressed-tokens-are-painted)).
 
-To recolor the page and the default fields, set both `--color-bg-primary` and `--color-bg-form`. The outline `primary` fields and the box of a `Checkbox` or `Radio` paint `--color-bg-form`. The off track of a `Switch` paints `--color-bg-toggle`.
+To recolor the page and the default fields, set both `--color-bg-primary` and `--color-bg-form`. The outline `primary` fields and the box of a `Checkbox` or `Radio` paint `--color-bg-form`. The off track of a `Switch` paints `--color-bg-toggle`. In dark mode, cards, dialogs and outline buttons paint `--color-bg-raised`.
 
 ### Link, field and toggle tokens
 
@@ -303,7 +303,7 @@ An `Alert` and a `Tooltip` have tighter corners than a `Card`. The corners of a 
 
 ### Corner scale and squircle scale
 
-A corner scale multiplies every radius, and a squircle scale sets how soft a squircle corner is. [CSS variables](/docs/customization/css-variables#corner-radius-for-the-whole-library) documents both. Above 1 only surfaces get rounder, such as cards and dialogs; buttons and fields stay the same. `pill` and `sharp` ignore the corner scale. Some browsers draw a squircle like `rounded` ([Browser support](/docs/reference/browser-support)).
+A corner scale multiplies every radius, and a squircle scale sets how soft a squircle corner is. [CSS variables](/docs/customization/css-variables#corner-radius-for-the-whole-library) documents both. Above 1, cards and dialogs get rounder; buttons and fields in the default shape look the same. `pill` and `sharp` ignore the corner scale. Some browsers draw a squircle like `rounded` ([Browser support](/docs/reference/browser-support)).
 
 ### Change the shape
 
@@ -441,7 +441,7 @@ The code behind [Motion](/docs/foundations/motion).
 motion-tokens
 ```
 
-The components read `--transition-duration` and `--transition-timing` for transitions, overlays, the accordion and sliding selections. The other four tokens are for your own animation.
+The components read `--transition-duration` and `--transition-timing` for transitions, overlays, the accordion and sliding selections. A Menu keeps its own 150ms. For a `Modal`, `Popup` or `Overlay`, set the `transitionDuration` prop to the same time. The other four tokens are for your own animation.
 
 ### What moves by default
 

@@ -88,7 +88,7 @@ A Text takes the color of the text around it. Add a color prop to change it: `pr
 
 ## Variants
 
-`filled` paints a block of color behind the text. On a filled Card, leave it off: the text takes the right color by itself.
+`filled` with a color prop, such as `info filled`, paints a block of color behind the text. On a filled Card, leave it off: the text takes the right color by itself.
 
 ```tsx demo
 <Col>

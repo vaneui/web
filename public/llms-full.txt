@@ -715,7 +715,7 @@ Wrap any SVG with the [Icon](/docs/basic-components/icon) component to inherit t
 
 ### Icon container mode
 
-By default `Icon` is only the drawing, in the color of the text around it. Adding any of `padding`, `border`, `insetRing`, `shadow`, or `filled` switches it into *container mode*: the icon gains a sized box that shape props (`squircle`, `rounded`, `pill`, `sharp`) can act on:
+By default `Icon` is only the drawing, in the color of the text around it. Add `padding`, `border`, `insetRing`, `shadow`, or `filled` with a color prop, and it switches to *container mode*. The icon then has a sized box that shape props (`squircle`, `rounded`, `pill`, `sharp`) can act on:
 
 ```tsx demo
 <Row>
@@ -936,7 +936,7 @@ Props are grouped into **categories**. These are the ones you use most:
 
 - **size**: `xs`, `sm`, `md`, `lg`, `xl`
 - **appearance** (the color): `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
-- **variant** (how the color is painted): `filled`, `outline`, `ghost`. `ghost` has no background or border until you point at it
+- **variant** (how the color is painted): `filled`, `outline`, `ghost`. `ghost` has no border, and a light background only while you point at it
 - **shape** (the corners): `squircle` (soft corners), `rounded`, `pill`, `sharp`
 - **font family**: `fontSans`, `fontSerif`, `fontMono`
 - **font weight**: `fontMedium`, `fontSemibold`, `fontBold`
@@ -977,7 +977,7 @@ Props from different categories work together:
 
 Text and titles take the color of the box they sit in. A `Text` in a filled red `Card` is readable without a color prop. Give a `Text` its own color, such as `danger`, to change it. [Variant Inheritance](/docs/customization/variant-inheritance) lists which components do this.
 
-`Link`, `Mark`, `Code` and `Kbd` follow the size of the text around them, so they fit inside a sentence. The `inheritSize`, `inheritColor`, `inheritBg` and `inheritBorder` props switch this on elsewhere.
+`Link`, `Mark`, `Code` and `Kbd` follow the size of the text around them, so they fit inside a sentence. The `inheritSize` prop switches this on elsewhere.
 
 Behind the scenes, props become data attributes and CSS classes. You can use the library without knowing this. [CSS variables](/docs/customization/css-variables) explains it.
 
@@ -3302,7 +3302,7 @@ Corners grow with the size prop, so a large button and a small one look equally 
 
 ## Sharpen or soften the whole library at once
 
-One CSS variable, `--br-scale` (1 by default), changes the corners of the whole library. Use it when your brand calls for crisper or friendlier corners. Below 1, every corner gets sharper. Above 1 only surfaces get rounder, such as cards and dialogs. Buttons and fields are already as round as they get. Pills stay pills, and sharp boxes stay square.
+One CSS variable, `--br-scale` (1 by default), changes the corners of the whole library. Use it when your brand calls for crisper or friendlier corners. Below 1, every corner gets sharper. Above 1, cards and dialogs get rounder. Buttons and fields in the default shape are already as round as they get, but `rounded` ones get rounder. Pills stay pills, and sharp boxes stay square.
 
 ```css
 :root { --br-scale: 0.5; }
@@ -3334,7 +3334,7 @@ One CSS variable, `--br-scale` (1 by default), changes the corners of the whole 
 </Grid3>
 ```
 
-Compare the corners of the cards. A button stops at half its height, so it looks the same at 1 and 2.
+Compare the corners of the cards. In most browsers the button looks the same at 1 and 2, because its corners already take up half its height.
 
 ## Shape tokens and code
 
@@ -3707,7 +3707,7 @@ There is only one raised step. A menu over a card has the same color as the card
 
 ## Give a sticky header a surface and a scroll shadow
 
-A header that stays at the top needs its own background, or the content shows through. Add `scrollShadow` and it stays flat at the top of the page, then gains a shadow as content scrolls under it. Browsers without scroll-driven animations show no scroll shadow.
+A header that stays at the top needs its own background, or the content shows through. Add `scrollShadow` and it stays flat at the top of the page, then gains a shadow as content scrolls under it. Some browsers show no scroll shadow ([Browser support](/docs/reference/browser-support)).
 
 `scrollShadow` follows the page scroll, so the picture draws the two states with `shadow` off and on.
 
@@ -4592,7 +4592,7 @@ Each cell is the token its column names for the row's appearance: text `--color-
 
 Pick an appearance to see its tokens with their hex values and the parts that use them. The copy button puts the `var()` on the clipboard.
 
-Every text color here is easy to read on the backgrounds it is used on, in light and in dark mode.
+Every text color here is readable on the backgrounds it is used on, in light and in dark mode.
 
 **primary**: everyday ink and main actions
 
@@ -4716,7 +4716,7 @@ Every text color here is easy to read on the backgrounds it is used on, in light
 
 The hover and pressed tokens give only the hue: most components work out their own hover shade ([where the tokens are painted](/docs/customization/css-variables#where-the-hover-and-pressed-tokens-are-painted)).
 
-To recolor the page and the default fields, set both `--color-bg-primary` and `--color-bg-form`. The outline `primary` fields and the box of a `Checkbox` or `Radio` paint `--color-bg-form`. The off track of a `Switch` paints `--color-bg-toggle`.
+To recolor the page and the default fields, set both `--color-bg-primary` and `--color-bg-form`. The outline `primary` fields and the box of a `Checkbox` or `Radio` paint `--color-bg-form`. The off track of a `Switch` paints `--color-bg-toggle`. In dark mode, cards, dialogs and outline buttons paint `--color-bg-raised`.
 
 ### Link, field and toggle tokens
 
@@ -4724,7 +4724,7 @@ Links, fields, toggles, dividers and the raised surface of dark mode have tokens
 
 | Token | Light | Dark | Used by |
 | --- | --- | --- | --- |
-| `--color-text-link` | #155dfc (easy to read on the page) | #51a2ff (easy to read on the page) | The text of a `Link`; the accent color does not change it |
+| `--color-text-link` | #155dfc (readable on the page) | #51a2ff (readable on the page) | The text of a `Link`; the accent color does not change it |
 | `--color-text-filled-link` | #dbeafe | #eff6ff | A link on a filled surface, for your own elements; a `Link` there takes the text color of the surface |
 | `--color-bg-raised` | #ffffff | #171717 | A primary `Card`, `Accordion`, `Modal`, `Popup`, the open `Select` list and an outline `Button` in dark mode; in light mode they take the page color |
 | `--color-bg-form` | #ffffff | #0a0a0a | An outline `primary` `Input`, `Textarea` and `Select`, the box of an unchecked `Checkbox` or `Radio` and the track of an outline or ghost `Switch` |
@@ -4741,7 +4741,7 @@ Links, fields, toggles, dividers and the raised surface of dark mode have tokens
 
 Your own elements can read the colors the components paint by what they are, such as a surface, ink or a line.
 
-Every text color here is easy to read on the backgrounds it is used on, in light and in dark mode.
+Every text color here is readable on the backgrounds it is used on, in light and in dark mode.
 
 | Token | Light | Dark | Used by |
 | --- | --- | --- | --- |
@@ -5087,7 +5087,7 @@ An `Alert` and a `Tooltip` have tighter corners than a `Card`. The corners of a 
 
 ### Corner scale and squircle scale
 
-A corner scale multiplies every radius, and a squircle scale sets how soft a squircle corner is. [CSS variables](/docs/customization/css-variables#corner-radius-for-the-whole-library) documents both. Above 1 only surfaces get rounder, such as cards and dialogs; buttons and fields stay the same. `pill` and `sharp` ignore the corner scale. Some browsers draw a squircle like `rounded` ([Browser support](/docs/reference/browser-support)).
+A corner scale multiplies every radius, and a squircle scale sets how soft a squircle corner is. [CSS variables](/docs/customization/css-variables#corner-radius-for-the-whole-library) documents both. Above 1, cards and dialogs get rounder; buttons and fields in the default shape look the same. `pill` and `sharp` ignore the corner scale. Some browsers draw a squircle like `rounded` ([Browser support](/docs/reference/browser-support)).
 
 ### Change the shape
 
@@ -5240,7 +5240,7 @@ The code behind [Motion](/docs/foundations/motion).
 | Token | Duration | Used for |
 | --- | --- | --- |
 | `--transition-duration-fast` | 100ms | A hover, a toggle or a tooltip, for your own animation |
-| `--transition-duration` | 200ms | Every transition of the components: overlays opening and closing, the Accordion, the `SegmentedControl` slide |
+| `--transition-duration` | 200ms | Most transitions of the components, such as the Accordion and the `SegmentedControl` slide. A Menu keeps its own 150ms. For a `Modal`, `Popup` or `Overlay`, set the `transitionDuration` prop to the same time. |
 | `--transition-duration-slow` | 300ms | A panel or a sheet that crosses the screen, for your own animation |
 
 | Token | Points of its `cubic-bezier()` curve | Used for |
@@ -5249,7 +5249,7 @@ The code behind [Motion](/docs/foundations/motion).
 | `--transition-timing-enter` | 0.215, 0.61, 0.355, 1 | Something coming in, for your own animation: the same curve as `--transition-timing` |
 | `--transition-timing-exit` | 0.4, 0, 1, 1 | Something leaving, for your own animation: it starts slowly and speeds up |
 
-The components read `--transition-duration` and `--transition-timing` for transitions, overlays, the accordion and sliding selections. The other four tokens are for your own animation.
+The components read `--transition-duration` and `--transition-timing` for transitions, overlays, the accordion and sliding selections. A Menu keeps its own 150ms. For a `Modal`, `Popup` or `Overlay`, set the `transitionDuration` prop to the same time. The other four tokens are for your own animation.
 
 ### What moves by default
 
@@ -5629,7 +5629,7 @@ How long the components take to change, and the curves they change along.
 
 | Token | Value | Description |
 | --- | --- | --- |
-| `--transition-duration` | 200ms | Every transition of the components: overlays opening and closing, the Accordion, the `SegmentedControl` slide |
+| `--transition-duration` | 200ms | Most transitions of the components, such as the Accordion and the `SegmentedControl` slide. A Menu keeps its own 150ms. For a `Modal`, `Popup` or `Overlay`, set the `transitionDuration` prop to the same time. |
 | `--transition-duration-fast` | 100ms | A hover, a toggle or a tooltip, for your own animation |
 | `--transition-duration-slow` | 300ms | A panel or a sheet that crosses the screen, for your own animation |
 | `--transition-timing` | cubic-bezier(0.215, 0.61, 0.355, 1) | Every transition of the components: it starts fast and slows down |
@@ -5997,7 +5997,7 @@ These are Tailwind classes, so they need your own Tailwind build. The prebuilt s
 
 ### Why do my Button theme defaults have no effect?
 
-Button's theme is split into parts, so its defaults sit one level down, under `main`: write `themeDefaults={{ button: { main: { filled: true } } }}`, not `{ button: { filled: true } }`. The flat form matches no theme node and does nothing, and a development build logs a console warning about it. `IconButton` has a theme node of its own, `iconButton`, so set both when the two should match.
+Button's theme is split into parts, so its defaults sit one level down, under `main`. Write `themeDefaults={{ button: { main: { filled: true } } }}`, not `{ button: { filled: true } }`. The flat form matches no theme node and does nothing, and a development build logs a console warning about it. `IconButton` has a theme node of its own, `iconButton`, so set both when the two should match.
 
 ### How do I make a Button full width?
 
@@ -6373,7 +6373,7 @@ Put an icon before the text. The icon takes the size of the NavLink. Anything af
 
 ## Appearances and variants
 
-NavLinks default to `primary outline`. Use `filled` for solid backgrounds. Active state works with all appearances.
+NavLinks default to `primary outline`. Add `filled` to give the active link a solid background. Active state works with all appearances.
 
 ```tsx demo
 <Row flexWrap>
@@ -6506,7 +6506,7 @@ Neither indicator changes the size of the link, so the text does not move when t
 
 ## Selected options in a listbox
 
-A NavLink with `aria-selected="true"` takes the hover fill, so the highlighted option in a listbox, such as a search result picked with the arrow keys, stays visible while the pointer is elsewhere. Give the container `role="listbox"` and each NavLink `role="option"`. With `indicatorStart`, the selected option also gets the accent mark.
+A NavLink with `aria-selected="true"` takes the background it has under the pointer. So the highlighted option in a listbox, such as a search result picked with the arrow keys, stays visible while the pointer is elsewhere. Give the container `role="listbox"` and each NavLink `role="option"`. With `indicatorStart`, the selected option also gets the accent mark.
 
 ```tsx demo
 <Col noGap role="listbox" aria-label="Search results" wFit>
@@ -6516,22 +6516,31 @@ A NavLink with `aria-selected="true"` takes the hover fill, so the highlighted o
 </Col>
 ```
 
-In a search box built as a combobox, keyboard focus stays in the input, and `aria-activedescendant` on the input names the selected option's `id`. `MenuItem` takes the same fill for `aria-selected="true"`, but its default `role="menuitem"` has no selected state, so use NavLink for options.
+In a search box built as a combobox, keyboard focus stays in the input, and `aria-activedescendant` on the input names the selected option's `id`. `MenuItem` takes the same background for `aria-selected="true"`, but its default `role="menuitem"` has no selected state, so use NavLink for options.
 
 ## Next.js Link integration
 
-Use the `as` prop to render NavLink as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render NavLink as a Next.js `Link` for client-side navigation. `usePathname` gives the path of the current page. It works only in a client file, so the file starts with `'use client'`.
 
 ```tsx
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { NavLink } from '@vaneui/ui';
 
-<NavLink href="/docs" as={Link} active={pathname === '/docs'}>
-  Documentation
-</NavLink>
+export function DocsLink() {
+  const pathname = usePathname();
+
+  return (
+    <NavLink href="/docs" as={Link} active={pathname === '/docs'}>
+      Documentation
+    </NavLink>
+  );
+}
 ```
 
-In a Server Component, pass the link from a small client file, as [client-side links with next/link](/docs/getting-started/nextjs#client-side-links-with-next-link) shows.
+A Server Component can render `DocsLink`. For a NavLink written in the Server Component itself, see [client-side links with next/link](/docs/getting-started/nextjs#client-side-links-with-next-link).
 
 ## NavLink do and don't
 
@@ -6575,7 +6584,7 @@ NavLink renders an `<a>` with `href` and a `<button type="button">` without it, 
 What VaneUI does for you:
 
 - The button form is `type="button"`, so a click inside a `<form>` does not submit it.
-- A focus ring shows on keyboard focus. `noFocusVisible` removes it; keep it unless you draw your own.
+- A focus ring shows on keyboard focus. `noFocusVisible` leaves the browser's own focus ring instead.
 - `active` adds `aria-current="page"` to the link form only, so an action in the button form is not announced as the current page. An `aria-current` you pass wins, such as `"location"` for an entry in a table of contents.
 - A disabled link stays in the tab order with `aria-disabled="true"`, as [Disabled state](#disabled-state) shows. A disabled button form sets the native attribute and leaves the tab order.
 
@@ -6784,7 +6793,7 @@ Badge supports four shapes: `pill` (default), `squircle`, `rounded` and `sharp`.
 
 ## Link with href
 
-Pass `href` to render the badge as an `<a>`, such as a status label that opens its list. A linked badge shows a focus outline when reached with the keyboard. `noFocusVisible` removes it.
+Pass `href` to render the badge as an `<a>`, such as a status label that opens its list. A linked badge shows a focus outline when reached with the keyboard. `noFocusVisible` leaves the browser's own focus ring instead.
 
 ```tsx demo
 <Row flexWrap>
@@ -7066,7 +7075,7 @@ return (
 
 ## Link with href
 
-Pass `href` to render the chip as an `<a>`, such as a tag that opens its list. A linked chip gets a light background under the pointer. It shows a focus outline from the keyboard, and so does a chip with `onClick` or `as="button"`. `noFocusVisible` removes the outline.
+Pass `href` to render the chip as an `<a>`, such as a tag that opens its list. A linked chip gets a light background under the pointer. It shows a focus outline from the keyboard, and so does a chip with `onClick` or `as="button"`. `noFocusVisible` leaves the browser's own focus ring instead.
 
 ```tsx demo
 <Row flexWrap>
@@ -7163,7 +7172,7 @@ Set app-wide Chip defaults with `ThemeProvider`'s `themeDefaults`:
 
 ### Why is a Chip gray instead of primary?
 
-Chip defaults to the `secondary` appearance, while Button, Card and the form controls default to `primary`. A bare Chip is a neutral token, and an appearance prop such as `primary`, `info` or `success` colors the ones that should stand out. To change the default for a whole app, set it once on `ThemeProvider`, as [Customizing](#customizing) shows: `themeDefaults={{ chip: { primary: true } }}`.
+Chip defaults to the `secondary` appearance, while Button, Card and the form controls default to `primary`. A bare Chip is plain gray, and an appearance prop such as `primary`, `info` or `success` colors the ones that should stand out. To change the default for a whole app, set it once on `ThemeProvider`, as [Customizing](#customizing) shows: `themeDefaults={{ chip: { primary: true } }}`.
 
 ### Why does removing a Chip submit my form?
 
@@ -7358,7 +7367,7 @@ In a Server Component, pass the link from a small client file, as [client-side l
 
 Code renders the native `<code>` element, which takes no focus and handles no keys. A screen reader reads its text as part of the sentence, usually without saying it is code and, at its default settings, without some of the punctuation.
 
-With `href`, Code renders an `<a>`: Tab reaches it, Enter follows it, and a focus ring shows on keyboard focus (`noFocusVisible` removes it). A linked Code does not add the hidden "(opens in new window)" note that [Link](/docs/typography-components/link) adds for `target="_blank"`, so say it in the sentence when the link opens a new tab.
+With `href`, Code renders an `<a>`: Tab reaches it, Enter follows it, and a focus ring shows on keyboard focus. `noFocusVisible` leaves the browser's own focus ring instead. A linked Code does not add the hidden "(opens in new window)" note that [Link](/docs/typography-components/link) adds for `target="_blank"`. Say it in the sentence when the link opens a new tab.
 
 What you add: a sentence that reads well aloud, and link text that names the destination, as for any link (see [Writing UI text](/docs/foundations/writing-ui-text#link-text-names-the-destination)). The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
@@ -7374,7 +7383,7 @@ Code wraps like the text around it, and a long key breaks to fit. Pass `whitespa
 
 ### Why is inline code gray when I set no appearance?
 
-Code defaults to the `secondary` appearance, a neutral tint. Pass another appearance, such as `info` or `success`, on a snippet that should stand out, as in [Appearances](#appearances). To change the default for an app, set `themeDefaults={{ code: { info: true } }}` on a `ThemeProvider`; Code has a flat theme node.
+Code defaults to the `secondary` appearance, a light gray background. Pass another appearance, such as `info` or `success`, on a snippet that should stand out, as in [Appearances](#appearances). To change the default for an app, set `themeDefaults={{ code: { info: true } }}` on a `ThemeProvider`; Code has a flat theme node.
 
 ## Props
 
@@ -7427,7 +7436,7 @@ Use Kbd for each key the reader presses, in an instruction ("Press Esc to close"
 
 ## Sizes
 
-Kbd comes in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. To match a design: at `md` in 14px text it is an 18.4px key with 12px text.
+Kbd comes in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
 
 ```tsx demo
 <Row flexWrap itemsEnd>
@@ -7635,7 +7644,7 @@ Use Mark for the words that matter to what the reader is doing right now: the ma
 
 ## Sizes
 
-A Mark takes the size of the text around it, in body copy, a subheading, a section heading or a page title. The size props (`xs` to `xl`) do not change the text: they only set how round the corners of a `rounded` Mark are. `noInheritSize` stops a Mark from taking the size around it.
+A Mark takes the size of the text around it, in body copy, a subheading, a section heading or a page title. The size props (`xs` to `xl`) do not change the text: they only set how round the corners of a `rounded` Mark are.
 
 ```tsx demo
 <Col>
@@ -7895,7 +7904,7 @@ By default, an Icon takes the text color around it. An appearance prop such as `
 
 ## Variants
 
-An `outline` icon (the default) is only colored. A `filled` one paints a background, so add `padding` to give the icon room inside it.
+An `outline` icon (the default) is only colored. A `filled` one paints a background in its color, so give it a color prop, and add `padding` for room inside it.
 
 ```tsx demo
 <Row flexWrap>
@@ -7945,7 +7954,7 @@ The shape props (`pill`, `rounded`, `squircle`, `sharp`) round the [box around a
 
 ## An icon in a box
 
-To put an icon in a box, add `padding` and then `filled`, `border`, `insetRing` or `shadow`. Padding and corners grow with the size prop. `border` and `insetRing` do not show on a `filled` icon, so use them without it.
+To put an icon in a box, add `padding` and then `border`, `insetRing`, `shadow`, or `filled` with a color prop. Padding and corners grow with the size prop. `border` and `insetRing` do not show on a `filled` icon, so use them without it.
 
 ```tsx demo
 <Row flexWrap>
@@ -8445,7 +8454,7 @@ Use the `skeleton` prop when the layout of the coming content is known, such as 
 
 ### Why does my Spinner lose its color on a filled surface?
 
-A Spinner paints no surface of its own, so on a filled Card, Section or Alert it takes the fill's text color whatever its appearance. That keeps the ring visible on the fill. To show the appearance color, place the Spinner on a surface that is not filled.
+On a filled Card, Section or Alert a Spinner takes the text color, whatever its appearance. That keeps the ring visible. To show the appearance color, place the Spinner on a surface that is not filled.
 
 ## Props
 
@@ -8923,7 +8932,15 @@ Avatar renders a `<span>` and AvatarGroup a `<div role="group">`. Neither takes 
 | Anything, with `alt=""` | Nothing: the avatar is decorative |
 | The person icon, with no `name` or `alt` | Nothing |
 
-The "+N" avatar that `max` or `total` adds is named "N more" in English, and no prop changes it (see [Writing UI text](/docs/foundations/writing-ui-text#changing-text-defaults-for-a-product)). What you add: a `name` or `alt` on each avatar, an `aria-label` on each AvatarGroup, and a button or link around an avatar the user clicks (see [How do I make an avatar a link or a button?](#how-do-i-make-an-avatar-a-link-or-a-button)). The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+The "+N" avatar that `max` or `total` adds is named "N more" in English, and no prop changes it (see [Writing UI text](/docs/foundations/writing-ui-text#changing-text-defaults-for-a-product)).
+
+What you add:
+
+- A `name` or `alt` on each avatar.
+- An `aria-label` on each AvatarGroup.
+- A button or link around an avatar the user clicks (see [How do I make an avatar a link or a button?](#how-do-i-make-an-avatar-a-link-or-a-button)).
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
@@ -9184,7 +9201,12 @@ Breadcrumb renders a `<nav>` landmark with `aria-label="Breadcrumb"` around an `
 - **Current page:** the last item, or the one with `current`, gets `aria-current="page"`, which a screen reader reads with the item.
 - **Separators:** the chevron, or your `separator`, is `aria-hidden`, so a "/" is never read out.
 
-What you add: an `aria-label` in your product's language, and a label of its own on each `<nav>` when a page has two (see [How do I translate the "Breadcrumb" label?](#how-do-i-translate-the-breadcrumb-label)). The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+What you add:
+
+- An `aria-label` in your product's language (see [How do I translate the "Breadcrumb" label?](#how-do-i-translate-the-breadcrumb-label)).
+- A label of its own on each `<nav>` when a page has two.
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
@@ -9954,7 +9976,7 @@ Input takes a single-line value, such as a name, an email address or a search qu
 
 An Input fills the width of its container. To make it narrower, use [`autosize`](#growing-with-the-text), put it in a narrower layout such as a `Grid2`, or give it a width. A class such as `w-64` needs your own Tailwind build (see [Installation](/docs/getting-started/installation)).
 
-By default an Input is `sm`, `primary`, `outline` and `squircle`. `noFocusVisible` removes the focus highlight, for a field that blends into its container, such as a search bar.
+By default an Input is `sm`, `primary`, `outline` and `squircle`. `noFocusVisible` turns the colored focus border and halo off and leaves the browser's own focus ring.
 
 The examples on this page give each Input a visible label with a [Field](/docs/form-components/field).
 
@@ -10181,11 +10203,17 @@ What VaneUI does for you:
 - A Field points its label at the Input with `htmlFor`, so a click on the label focuses the field.
 - `prefix` and `suffix` render plain text or your elements next to the `<input>`. A button in a section is a tab stop of its own, in the order it is written.
 
-What you add: a visible label (Field or Label), or an `aria-label` where the design leaves no room for one, such as a search field with a search icon; `type="button"` and an `aria-label` on an icon button in a section; and `autoComplete` on personal data and sign-in fields. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+What you add:
+
+- A visible label (Field or Label), or an `aria-label` where there is no room for one, such as a search field with a search icon.
+- `type="button"` and an `aria-label` on an icon button in a section.
+- `autoComplete` on personal data and sign-in fields.
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
-To change the background of the default field, set `--color-bg-form`. `Textarea`, `Select`, `Checkbox`, `Radio` and `Switch` use it too. `--color-bg-primary` does not recolor them.
+To change the background of the default field, set `--color-bg-form`. `Textarea`, `Select`, `Checkbox` and `Radio` use it too, and so does a `Switch` with `outline` or `ghost`. `--color-bg-primary` does not recolor them.
 
 Set app-wide Input defaults with `ThemeProvider`'s `themeDefaults` and set the focus color (the border and halo of a focused field) with `extraClasses`:
 
@@ -10374,7 +10402,7 @@ An appearance prop colors the checked box. A checked Checkbox is blue (`accent`)
 
 ## Variants
 
-Checkbox is `filled` by default: the box fills with the appearance color (blue, `accent`, by default) when checked. `outline` and `ghost` keep the box unfilled and draw its border and the mark in the appearance color.
+Checkbox is `filled` by default: the box fills with the appearance color (blue, `accent`, by default) when checked. `outline` and `ghost` give the checked box only a pale background, and draw its border and mark in the appearance color.
 
 ```tsx demo
 <Row flexWrap>
@@ -10560,7 +10588,13 @@ Checkbox renders a native `<input type="checkbox">` under a styled box, and `ref
 
 The box shows a focus ring from the keyboard. `readOnly` cancels the click, so Space and a pointer leave the box as it is, and adds `aria-readonly`; `invalid`, or a Field's `error`, adds `aria-invalid`. A small box still takes clicks in an area at least 24px wide and tall.
 
-What you add: the text inside a Label, or an `aria-label` when no text shows; a group name for a set; and `required` on a box the form cannot do without. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+What you add:
+
+- The text inside a Label, or an `aria-label` when no text shows.
+- A group name for a set.
+- `required` on a box the form cannot do without.
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
@@ -10887,7 +10921,7 @@ The parts of a Field:
 Field is for one control with a label and help text, an error message or both, and for a group of radios or segments that needs one name. For other cases, use another component:
 
 - A control that needs a visible name and nothing else: [Label](/docs/form-components/label).
-- Several controls under one question, such as a set of checkboxes: a [Label](/docs/form-components/label#how-do-i-label-a-group-of-checkboxes) around each Checkbox and a `<fieldset>` with a `<legend>` around the set, since a Field serves one control.
+- Several controls under one question, such as a set of checkboxes: a [Label](/docs/form-components/label#how-do-i-label-a-group-of-checkboxes) around each Checkbox and a `<fieldset>` with a `<legend>` around the set. A Field serves one control.
 - A message about the whole form, such as a failed save: an [Alert](/docs/basic-components/alert) above the form, with `invalid` on the Fields it concerns.
 
 ## Rendering the control
@@ -10928,7 +10962,7 @@ Three details differ from passing the control as a child.
 
 ## Checkbox and switch
 
-With `checkbox` or `switch`, the label sits beside the control, and the help and error text go below. A direction prop (`row`, `column`, `rowReverse` or `columnReverse`) stacks them like other fields instead.
+With `checkbox` or `switch`, the label sits beside the control, and the help and error text go below. Add `column` to stack them like other fields.
 
 ```tsx demo
 <Col>
@@ -11028,7 +11062,7 @@ When sizes are set in several places, the first of these wins:
 
 ## Appearances, variants and shapes
 
-With a control passed as a child, Field takes the same look props as `Col`. It has no background or border by default, so an appearance shows only with `filled` or `border`. Use this to mark a field that needs attention without changing the control.
+With a control passed as a child, Field takes the same look props as `Col`. It has no background or border by default. An appearance gives it a pale background, and with `filled` a strong one. With `border`, the border takes the appearance color. Use this to mark a field that needs attention without changing the control.
 
 ```tsx demo
 <Col>
@@ -11170,7 +11204,14 @@ What Field does for you:
 - It links the help text and the error to the control with `aria-describedby`, in that order, so a screen reader reads the label, the control, then both messages.
 - An `error` or `invalid` sets `aria-invalid="true"` on the control, and `disabled`, `required` and `readOnly` reach it.
 
-The error is not a live region, so a screen reader reads it when focus is on the control: after a failed submit, move focus to the first invalid control, as [Why isn't the error message read out when it appears?](#why-isn-t-the-error-message-read-out-when-it-appears) shows. What you add: a `label` on every Field, and `useFieldControlProps` on a control VaneUI does not ship. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+A screen reader does not announce the error when it appears. It reads it when focus is on the control. After a failed submit, move focus to the first invalid control, as [Why isn't the error message read out when it appears?](#why-isn-t-the-error-message-read-out-when-it-appears) shows.
+
+What you add:
+
+- A `label` on every Field.
+- `useFieldControlProps` on a control VaneUI does not ship.
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
@@ -11459,7 +11500,7 @@ Pass the choices as `<option>` and `<optgroup>` children. Select is a real `<sel
 </Field>
 ```
 
-At the same size, a Select is as tall as an `Input` or a `Button`. The selected value stays on one line and never runs under the arrow. In a `Row`, `noShrink` keeps the Select at its natural width.
+At the same size, a Select is as tall as an `Input` or a `Button`. The selected value stays on one line and never runs under the arrow. In a `Row`, a Select takes the free room. Add `wFit` to make it as wide as its longest option.
 
 ## Select, Radio or Menu: picking from a list
 
@@ -11872,7 +11913,7 @@ Radio takes the same appearance props as Checkbox: the appearance colors the cir
 
 ## Variants
 
-Radio is `filled` by default: the circle fills with the appearance color (`accent` by default) when selected. `outline` and `ghost` look the same here. Both keep the circle unfilled and draw its border and dot in the appearance color.
+Radio is `filled` by default: the circle fills with the appearance color (`accent` by default) when selected. `outline` and `ghost` look the same here. Both give the selected circle only a pale background, and draw its border and dot in the appearance color.
 
 ```tsx demo
 <Row flexWrap>
@@ -11992,7 +12033,13 @@ Each Radio is a native `<input type="radio">` under a styled circle, and the dot
 
 A Radio shows a focus ring from the keyboard. `readOnly` cancels the click that a pointer or an arrow key sends, so the selection stays. A small Radio still takes clicks in an area at least 24px wide and tall.
 
-What you add: a group name (a Field label, or `aria-label` or `aria-labelledby` on the RadioGroup), a text inside each option's Label, and a `name` in a form that is submitted. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+What you add:
+
+- A group name: a Field label, or `aria-label` or `aria-labelledby` on the RadioGroup.
+- A text inside each option's Label.
+- A `name` in a form that is submitted.
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
@@ -12089,7 +12136,7 @@ Give each `SegmentedControlItem` a `value`, and the control an `aria-label` or a
 </SegmentedControl>
 ```
 
-The control renders `role="radiogroup"` on a neutral gray track. The selected segment stands out from the track with its own background and a shadow, and a thin line separates two segments that are not selected.
+The control renders `role="radiogroup"`, and its segments sit on a gray background, the track. The selected segment stands out with a background of its own and a shadow. A thin line separates two segments that are not selected.
 
 ## SegmentedControl, Radio or NavLink: choosing for a few options
 
@@ -12176,7 +12223,7 @@ The control is `sm` by default, as are Button and Input, and at every size it is
 
 ## Appearances and variants of the selected segment
 
-The appearance and the variant color the selected segment, and the track stays neutral. `outline`, the default, raises a segment in the page color with a border in the appearance color; `filled` fills it with the appearance color; `ghost` drops the track and tints the selected segment. A segment that is not selected changes its background under the pointer and when pressed.
+The appearance and the variant color the selected segment. `outline` (default) shows it as a box in the page color with a thin border. `filled` fills it with the appearance color. `ghost` removes the gray background behind the segments and gives the selected one a pale background. A segment that is not selected changes its background under the pointer and when pressed.
 
 ```tsx demo
 <Col>
@@ -12363,7 +12410,13 @@ The focus ring is drawn on the segment itself, inside the track. The control set
 
 A segment's `className` and `style` go to its `<label>`, so they change how the segment looks. `ref`, `aria-label`, `id` and the other attributes go to its radio.
 
-What you add: a name for the control (`aria-label`, or a Field label), an `aria-label` on each segment that shows only an icon, and a `name` in a form that is submitted. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+What you add:
+
+- A name for the control (`aria-label`, or a Field label).
+- An `aria-label` on each segment that shows only an icon.
+- A `name` in a form that is submitted.
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
@@ -12500,7 +12553,7 @@ The appearance colors the track when the switch is on, and the focus ring. A Swi
 
 ## Variants
 
-Switch is `filled` by default: the track fills with the appearance color when on. `outline` and `ghost` look the same here: both keep the track unfilled and draw its border and the knob in the appearance color when on.
+Switch is `filled` by default: the track fills with the appearance color when on. `outline` and `ghost` look the same here: when on, both give the track only a pale background, and draw its border and knob in the appearance color.
 
 ```tsx demo
 <Col>
@@ -12561,7 +12614,12 @@ Switch renders a native `<input type="checkbox">` with `role="switch"`, under a 
 
 A Switch shows a focus ring from the keyboard. `readOnly` cancels the click, so Space and a pointer leave it as it is, and adds `aria-readonly`; `invalid` adds `aria-invalid`. A small Switch still takes clicks in an area at least 24px wide and tall.
 
-What you add: the setting name as text inside a Label, or an `aria-label` (see the questions below), and a visible message when the change does something elsewhere on the screen. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+What you add:
+
+- The setting name as text inside a Label, or an `aria-label` (see the questions below).
+- A visible message when the change does something elsewhere on the screen.
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
@@ -12696,7 +12754,7 @@ A Text takes the color of the text around it. Add a color prop to change it: `pr
 
 ## Variants
 
-`filled` paints a block of color behind the text. On a filled Card, leave it off: the text takes the right color by itself.
+`filled` with a color prop, such as `info filled`, paints a block of color behind the text. On a filled Card, leave it off: the text takes the right color by itself.
 
 ```tsx demo
 <Col>
@@ -13066,7 +13124,7 @@ A PageTitle takes the color of the text around it. Add a color prop such as `<Pa
 
 ## Variants
 
-`filled` paints a block of color behind the heading. On a filled Card, leave it off: the heading takes the right color by itself.
+`filled` with a color prop, such as `info filled`, paints a block of color behind the heading. On a filled Card, leave it off: the heading takes the right color by itself.
 
 ```tsx demo
 <Col>
@@ -13325,7 +13383,7 @@ A SectionTitle takes the color of the text around it. Add a color prop such as `
 
 ## Variants
 
-`filled` paints a block of color behind the heading. On a filled Card, leave it off: the heading takes the right color by itself.
+`filled` with a color prop, such as `info filled`, paints a block of color behind the heading. On a filled Card, leave it off: the heading takes the right color by itself.
 
 ```tsx demo
 <Col>
@@ -13587,7 +13645,7 @@ A Title takes the color of the text around it. Add a color prop such as `<Title 
 
 ## Variants
 
-`filled` paints a block of color behind the heading. On a filled Card, leave it off: the heading takes the right color by itself.
+`filled` with a color prop, such as `info filled`, paints a block of color behind the heading. On a filled Card, leave it off: the heading takes the right color by itself.
 
 ```tsx demo
 <Col>
@@ -13866,7 +13924,7 @@ Use `fontBold`, `fontSemibold`, or `italic` for emphasis, or `noUnderline` to re
 
 ## Hover state
 
-A Link is underlined all the time. With `noUnderline`, the underline appears only on hover, which shows that the text can be clicked. A Link also shows a focus outline when reached with the keyboard. `noFocusVisible` removes it.
+A Link is underlined all the time. With `noUnderline`, the underline appears only on hover, which shows that the text can be clicked. A Link also shows a focus outline when reached with the keyboard. `noFocusVisible` leaves the browser's own focus ring instead.
 
 ```tsx demo
 <Col>
@@ -14124,7 +14182,7 @@ A List takes the color of the text around it. Add a color prop such as `<List su
 
 ## Variants
 
-A List has no background. For a colored block, put it in a filled Card: the text takes the right color by itself. To paint the List itself, pass `transparent={false}`: it gets a light tint of its color, or the full color with `filled`.
+A List has no background. For a colored block, put it in a filled Card: the text takes the right color by itself. To paint the List itself, pass a color prop and `transparent={false}`: it gets a pale background of that color, or the full color with `filled`.
 
 ```tsx demo
 <Card danger filled>
@@ -14137,7 +14195,7 @@ A List has no background. For a colored block, put it in a filled Card: the text
 
 ## List style types
 
-List supports six marker types: `listDisc` (default for unordered), `listDecimal` (default for ordered), `listCircle`, `listSquare`, `listLowerAlpha`, and `listLowerRoman`. Setting `listDecimal`, `listLowerAlpha`, or `listLowerRoman` switches the element from `<ul>` to `<ol>`.
+List supports six marker types: `listDisc` (default), `listDecimal`, `listCircle`, `listSquare`, `listLowerAlpha`, and `listLowerRoman`. Setting `listDecimal`, `listLowerAlpha`, or `listLowerRoman` switches the element from `<ul>` to `<ol>`.
 
 ```tsx demo
 <Col>
@@ -14211,7 +14269,7 @@ With `listOutside` (the default), the marker hangs beside the text, and wrapped 
 
 ## Nested lists: automatic marker progression
 
-A nested List picks its marker from its depth. Bullets go `listDisc`, `listCircle`, `listSquare`. Numbers go `listDecimal`, `listLowerAlpha`, `listLowerRoman`. Nest a numbered list as `<List as="ol">` to keep this order. A marker prop on the nested List, such as `listSquare`, wins over the depth.
+A nested List picks its marker from its depth. Bullets go from disc to circle to square. Numbers go from decimal to letters to roman numerals. This holds with `listDisc` and `listDecimal` too. Start a numbered list with `listDecimal`, and nest the next one as `<List as="ol">`.
 
 ```tsx demo
 <Col>
@@ -14507,7 +14565,7 @@ A Blockquote takes the color of the text around it. A color prop such as `<Block
 
 ## Variants
 
-`filled` paints a block of color behind the quote, in place of the line. On a filled Card, leave it off: the text takes the right color by itself.
+`filled` with a color prop, such as `info filled`, paints a block of color behind the quote, in place of the line. On a filled Card, leave it off: the text takes the right color by itself.
 
 ```tsx demo
 <Col>
@@ -14746,7 +14804,7 @@ Container takes the appearance props, such as `primary`, `secondary`, `success` 
 
 ## Variants
 
-Use `filled` for solid backgrounds. `outline` is the default. `shadow` adds a drop shadow, which belongs on a Container that sticks or floats above the page, not on one in the page flow (see [Elevation](/docs/foundations/elevation)).
+`outline` is the default. Add an appearance and `filled` for a solid background, such as `info filled`. `shadow` adds a drop shadow, which belongs on a Container that sticks or floats above the page, not on one in the page flow (see [Elevation](/docs/foundations/elevation)).
 
 ```tsx demo
 <Col>
@@ -14968,7 +15026,7 @@ Sections support color appearances: `primary`, `secondary`, `success`, `danger`,
 
 ## Variants
 
-Use `filled` for solid backgrounds (`outline` is the default). `shadow` adds a drop shadow, which belongs on a band that sticks above the page, not on one in the page flow (see [Elevation](/docs/foundations/elevation)).
+`outline` is the default. Add an appearance and `filled` for a solid background, such as `info filled`. `shadow` adds a drop shadow, which belongs on a band that sticks above the page, not on one in the page flow (see [Elevation](/docs/foundations/elevation)).
 
 ```tsx demo
 <Col>
@@ -15537,7 +15595,7 @@ If there is no link or button inside, add `tabIndex={0}`, `role="region"` and an
 
 ## As link
 
-Add `href` to make the whole Row a link, such as a row in a list. It renders as an `<a>` and shows a focus ring from the keyboard. `noFocusVisible` removes the ring.
+Add `href` to make the whole Row a link, such as a row in a list. It renders as an `<a>` and shows a focus ring from the keyboard. `noFocusVisible` leaves the browser's own focus ring instead.
 
 ```tsx demo
 <Col tabularNums>
@@ -15998,7 +16056,7 @@ If there is no link or button inside, add `tabIndex={0}`, `role="region"` and an
 
 ## As link
 
-Add `href` to make the whole Col a link, such as a feature tile. It renders as an `<a>` and shows a focus ring from the keyboard. `noFocusVisible` removes the ring.
+Add `href` to make the whole Col a link, such as a feature tile. It renders as an `<a>` and shows a focus ring from the keyboard. `noFocusVisible` leaves the browser's own focus ring instead.
 
 ```tsx demo
 <Row itemsStart flexWrap>
@@ -16335,11 +16393,11 @@ With `row`, items that do not fit go to the next line. To keep them on one line 
     </Stack>
     <Text fontSemibold>flexNowrap: items stay on one line</Text>
     <Stack row flexNowrap overflowXAuto tabIndex={0} role="region" aria-label="Items on one line" border>
-      <Card xs>Item 1</Card>
-      <Card xs>Item 2</Card>
-      <Card xs>Item 3</Card>
-      <Card xs>Item 4</Card>
-      <Card xs>Item 5</Card>
+      <Card xs noShrink>Item 1</Card>
+      <Card xs noShrink>Item 2</Card>
+      <Card xs noShrink>Item 3</Card>
+      <Card xs noShrink>Item 4</Card>
+      <Card xs noShrink>Item 5</Card>
     </Stack>
   </Col>
 </Grid2>
@@ -16427,7 +16485,7 @@ A Stack with `as="form"` spaces and pads a form with no extra wrapper. Enter in 
 
 ## As link
 
-Add `href` to make the whole Stack a link. It renders as an `<a>` and shows a focus ring from the keyboard. `noFocusVisible` removes the ring. Keep the content to a title and a line, with no button or link inside.
+Add `href` to make the whole Stack a link. It renders as an `<a>` and shows a focus ring from the keyboard. `noFocusVisible` leaves the browser's own focus ring instead. Keep the content to a title and a line, with no button or link inside.
 
 ```tsx demo
 <Stack href="/docs/getting-started/installation" border rounded>
@@ -16706,7 +16764,7 @@ The appearance prop sets the color: `primary` (default), `accent`, `secondary`, 
 
 ## Strong border for a selected card
 
-`strongBorder` draws the border in a stronger shade of the card's color. Use it to mark the selected option or the highlighted plan in a set of cards. It also shows on a `filled` Card.
+`strongBorder` draws a strong border: blue on a default, `secondary` or `tertiary` Card, and a stronger shade of the card's color on the others. Use it to mark the selected option or the highlighted plan in a set of cards. It also shows on a `filled` Card.
 
 ```tsx demo
 <Grid2>
@@ -16835,7 +16893,7 @@ A `Row` or `Col` of cards inside a Card keeps the same gap as on the page. See [
 
 ## As link
 
-Add `href` to make the whole card a link. It renders as an `<a>`, changes color on hover and shows a focus ring from the keyboard. `noFocusVisible` removes the ring.
+Add `href` to make the whole card a link. It renders as an `<a>`, changes color on hover and shows a focus ring from the keyboard. `noFocusVisible` leaves the browser's own focus ring instead.
 
 Do not put a `Button`, `Link` or field inside a link card: one click would trigger both. For a card with its own actions, leave out `href`, put a `Link` in the title and place the `Button` beside it.
 
@@ -16957,7 +17015,7 @@ Build each card from `CardBody` and `CardFooter`, and put the cards in a Grid. T
 
 ### Why does a Button in a filled Card keep its own colors?
 
-A Button paints its own colors on any surface, while `Text` and `Title` take the colors of the Card. Give the Button an appearance and variant that read well on the fill, such as `<Button secondary filled>` on a `filled` Card. [Which components set vs. inherit](/docs/customization/variant-inheritance#which-components-set-vs-inherit) lists both groups.
+An outline or `filled` Button keeps its own colors on any Card, while `Text`, `Title` and a `ghost` Button take the text color of the Card. Give the Button an appearance and variant that read well on the fill, such as `<Button secondary filled>` on a `filled` Card. [Which components set vs. inherit](/docs/customization/variant-inheritance#which-components-set-vs-inherit) lists both groups.
 
 ## Props
 
@@ -17468,7 +17526,7 @@ The size (`xs` to `xl`, `md` by default) sets the gap and the corner rounding.
 
 ## Appearances
 
-Grid supports color appearances. Pair with `filled` or `border` to make the surface visible.
+An appearance gives the grid a pale background, and with `filled` a strong one. With `border`, the border takes the appearance color.
 
 ```tsx demo
 <Col>
@@ -17487,7 +17545,7 @@ Grid supports color appearances. Pair with `filled` or `border` to make the surf
 
 ## Variants
 
-`outline` is the default. Use `filled` for a solid background, or add `border` for a visible outline.
+`outline` is the default. Add an appearance and `filled` for a solid background, or `border` for a visible outline.
 
 ```tsx demo
 <Col>
@@ -17506,7 +17564,7 @@ Grid supports color appearances. Pair with `filled` or `border` to make the surf
 
 ## Shapes
 
-`sharp` is the default. Use `rounded` for soft corners or `pill` for fully rounded edges. Shape applies to the grid container itself, so pair with `filled` or `border` to see it.
+`sharp` is the default. Use `rounded` for soft corners or `pill` for fully rounded edges. Shape applies to the grid container itself, so it shows only with a background or a `border`.
 
 ```tsx demo
 <Col>
@@ -17893,9 +17951,9 @@ Layout and utility props (Display, Height, Hide, Items, Justify, Orientation, Ov
 
 Source: https://vaneui.com/docs/layout-components/img
 
-Import: `import { Img, Card, CardBody, Col, Grid2, Grid3, Grid5, Row, Text, Title } from "@vaneui/ui"`
+Import: `import { Img, Card, CardBody, Col, Grid2, Grid3, Grid5, Text, Title } from "@vaneui/ui"`
 
-Img shows a photo, a screenshot or another picture that is part of the content. For a person's picture, use [Avatar](/docs/basic-components/avatar). Img renders a native `<img>` element and takes no children, so an image that needs a title or caption next to it goes in a [Card](/docs/layout-components/card) or a [Col](/docs/layout-components/col) together with its text. For an icon, use [Icon](/docs/basic-components/icon), which wraps an inline SVG in a `<span>` rather than loading an image file.
+Img shows a photo, a screenshot or another picture that is part of the content. For a person's picture, use [Avatar](/docs/basic-components/avatar). Img renders a native `<img>` element and takes no children. Put an image and its title or caption together in a [Card](/docs/layout-components/card) or a [Col](/docs/layout-components/col). For an icon, use [Icon](/docs/basic-components/icon), which wraps an inline SVG in a `<span>` rather than loading an image file.
 
 ```tsx setup
 const mugSrc = "/images/blocks/store/mug-moss.jpg";
@@ -17964,14 +18022,13 @@ The size prop (`xs` to `xl`, `md` by default) changes only how round the corners
 
 ## Appearances and variants
 
-An appearance alone does not change an Img. With `border`, the border takes the appearance color. `filled` adds a background, which shows behind a transparent PNG or while the image loads.
+An appearance adds a pale background, and with `filled` a strong one. Both show only behind a transparent PNG or while the image loads. With `border`, the border takes the appearance color.
 
 ```tsx demo
-<Grid3>
+<Grid2>
   <Img border success wFull src={mugSrc} alt="Mug with a success border" />
   <Img border danger wFull src={mugSrc} alt="Mug with a danger border" />
-  <Img filled secondary wFull aspectSquare alt="" />
-</Grid3>
+</Grid2>
 ```
 
 ## Shapes
@@ -18074,19 +18131,6 @@ For a card with a photo on top, put the `Img` first and the text in a `CardBody`
 
 In a padded Card, without `CardBody`, the image keeps its own corners on all four sides.
 
-## Keeping its size in a row with noShrink
-
-In a [Row](/docs/layout-components/row) that runs out of room, an image can get squeezed. `noShrink` keeps a logo or a thumbnail at its size, so the text beside it gives way instead. Here `whitespaceNowrap` and `overflowHidden` keep the label on one line and cut it at the edge.
-
-```tsx demo
-<Grid2>
-  <Row whitespaceNowrap overflowHidden>
-    <Img noShrink pill src={mugSrc} alt="" width={32} height={32}/>
-    <Text sm>A long label that stays on one line and clips at the edge of its row</Text>
-  </Row>
-</Grid2>
-```
-
 ## Native HTML attributes
 
 `Img` forwards all standard `<img>` attributes including `loading`, `decoding`, `srcSet`, `sizes`, `referrerPolicy`, and `crossOrigin`. Use `loading="lazy"` for images that start off the screen, lower on the page.
@@ -18133,7 +18177,7 @@ The [Accessibility](/docs/foundations/accessibility) page has the checklist for 
 
 ### How do I make a round avatar?
 
-Use [Avatar](/docs/basic-components/avatar). It sizes the circle with the size prop, crops the photo to fill it, and falls back to the initials of `name` when the image is missing or fails to load. For a round Img of your own, add `pill` and `aspectSquare` and set a width: `<Img pill aspectSquare width={40} src="/logo.png" alt="Acme" />`. A photo that is not square is cropped to fill the circle.
+Use [Avatar](/docs/basic-components/avatar). It sizes the circle with the size prop and crops the photo to fill it. When the image is missing or fails to load, it shows the initials of `name`. For a round Img of your own, add `pill` and `aspectSquare` and set a width: `<Img pill aspectSquare width={40} src="/logo.png" alt="Acme" />`. A photo that is not square is cropped to fill the circle.
 
 ### How do I add a caption to an image?
 
@@ -18486,13 +18530,13 @@ Set the color once on the `Table`: it reaches every row and cell. `outline` (the
 <Col>
   <Table success>
     <Thead><Tr><Th scope="col">Check</Th><Th scope="col" textRight>Result</Th></Tr></Thead>
-    <Tbody><Tr><Td>outline success</Td><Td textRight>borders take the color</Td></Tr></Tbody>
+    <Tbody><Tr><Td>Checkout</Td><Td textRight>Passed</Td></Tr></Tbody>
   </Table>
   <Table filled secondary>
     <Thead><Tr><Th scope="col">Check</Th><Th scope="col" textRight>Result</Th></Tr></Thead>
     <Tbody>
-      <Tr><Td>filled secondary</Td><Td textRight>surface takes the color</Td></Tr>
-      <Tr><Td>row lines</Td><Td textRight>visible on the fill</Td></Tr>
+      <Tr><Td>Sign-in</Td><Td textRight>Passed</Td></Tr>
+      <Tr><Td>Search</Td><Td textRight>Slow</Td></Tr>
     </Tbody>
   </Table>
 </Col>
@@ -19063,7 +19107,7 @@ return (
 
 The header puts the title and close button at opposite ends. The footer lines its buttons up at the end. When a header, body or footer is a direct child, the Modal adds no wrappers of its own, and the parts bring the padding. Add `borderB` to the header or `borderT` to the footer for a divider line.
 
-A long body scrolls inside the Modal. Add `scrollFade` to `ModalBody` to fade the edges where more content is scrolled away. In browsers without scroll-driven animations there is no fade.
+A long body scrolls inside the Modal. Add `scrollFade` to `ModalBody` to fade the edges where more content is scrolled away. Some browsers show no fade ([Browser support](/docs/reference/browser-support)).
 
 ```tsx
 <ModalBody scrollFade>{longContent}</ModalBody>
@@ -19250,22 +19294,23 @@ return (
       <Button filled onClick={() => setOpenPrimary(true)}>primary filled</Button>
       <Button danger filled onClick={() => setOpenDanger(true)}>danger filled</Button>
     </Row>
-    <Modal
-      open={openPrimary}
-      onClose={() => setOpenPrimary(false)}
-      aria-label="New editor"
-      filled
-    >
-      <Text>The new editor saves your work as you type.</Text>
+    <Modal filled open={openPrimary} onClose={() => setOpenPrimary(false)}>
+      <ModalHeader>
+        <Title>New editor</Title>
+        <ModalCloseButton ghost />
+      </ModalHeader>
+      <ModalBody>
+        <Text>The new editor saves your work as you type.</Text>
+      </ModalBody>
     </Modal>
-    <Modal
-      open={openDanger}
-      onClose={() => setOpenDanger(false)}
-      aria-label="Trial ended"
-      danger
-      filled
-    >
-      <Text>Your trial ended. Add a card to keep your projects.</Text>
+    <Modal danger filled open={openDanger} onClose={() => setOpenDanger(false)}>
+      <ModalHeader>
+        <Title>Your trial ended</Title>
+        <ModalCloseButton ghost />
+      </ModalHeader>
+      <ModalBody>
+        <Text>Add a card to keep your projects.</Text>
+      </ModalBody>
     </Modal>
   </>
 );
@@ -19417,7 +19462,7 @@ An open Modal, [Overlay](/docs/overlay-components/overlay), [Popup](/docs/overla
 
 An element of your own that must show above a Modal, such as a toast region, needs `data-vane-overlay` or `useOverlayRegistration()` from the section above. VaneUI then lifts it above the open overlay, and puts it back when the last one closes. A popover from another library (an element with its own `popover` attribute) is left alone.
 
-Some older browsers stack overlays by `z-index` instead. See [Browser support](/docs/reference/browser-support).
+Some older browsers stack overlays by `z-index` instead.
 
 ## Other props
 
@@ -19737,7 +19782,7 @@ When there is no room on the side you asked for, the popup opens on another side
 
 A popup taller than the room on both sides of its button opens on the side with more room and scrolls inside itself. Popups centered beside their button (`placeLeft`, `placeRight`) are the exception.
 
-Add `scrollFade` to fade the edges where more content is scrolled away. In browsers without scroll-driven animations there is no fade.
+Add `scrollFade` to fade the edges where more content is scrolled away. Some browsers show no fade.
 
 ```tsx
 <Popup scrollFade open={open} onClose={onClose} anchorRef={anchorRef} aria-label="Release notes">
@@ -19917,7 +19962,7 @@ A Popup is a `<div>` with `role="dialog"`, or the `role` you pass, placed at the
 - **Focus in.** A click `PopupTrigger` moves focus to the first control inside, or to the popup itself. Hover and focus modes leave focus on the trigger, and the popup stays open while focus moves from the trigger into it. A `Popup` on its own moves focus only with `autoFocus` or `modal`.
 - **Focus back.** When a `PopupTrigger` popup closes with focus inside it, focus returns to the button. A `Popup` on its own does this only with `modal`.
 - **What VaneUI adds.** A button or link gets `aria-haspopup`, `aria-expanded` and, while open, `aria-controls`. A text field, textarea or select gets only `aria-controls`, and the popup takes the field's label as its name. An `Input` with `role="combobox"` gets `aria-expanded` too.
-- **What you add.** A name for a `Popup` on its own, `role="combobox"` on an `Input` with suggestions to pick from, and a close button when you turn off both ways to dismiss.
+- **What you add.** A name for a `Popup` on its own, and `role="combobox"` on an `Input` with suggestions to pick from. Also a close button when you turn off both ways to dismiss.
 
 The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
@@ -20154,7 +20199,7 @@ A `disabled` item cannot be chosen. The arrow keys skip it, and a screen reader 
 
 ## Items as links
 
-Pass `href` to make a `MenuItem` a link. For client-side navigation in a Next.js app, also pass `as={Link}`.
+Pass `href` to make a `MenuItem` a link. For client-side navigation in a Next.js app, also pass `as={Link}`. In a Server Component, pass the link from a small client file, as [client-side links with next/link](/docs/getting-started/nextjs#client-side-links-with-next-link) shows.
 
 ```tsx demo
 <Menu trigger={<Button>Navigate</Button>}>
@@ -20227,7 +20272,7 @@ return (
 
 ## Tooltip on the trigger
 
-To name an icon-only button, wrap it in a [Tooltip](/docs/overlay-components/tooltip) and pass the Tooltip as the `trigger`. A click opens the menu, and hover or focus shows the tooltip.
+To show the name of an icon-only button, wrap it in a [Tooltip](/docs/overlay-components/tooltip) and pass the Tooltip as the `trigger`. Keep the `aria-label` on the button. A click opens the menu, and hover or focus shows the tooltip.
 
 ```tsx demo
 <Menu trigger={
@@ -20284,7 +20329,7 @@ An open menu sits above everything on the page, so a sticky header does not cove
 | `href` |   | Make the item a link |
 | `disabled` | `false` | Keep the item from being chosen |
 | `focusVisible` | `true` | Show an outline on keyboard focus |
-| `noFocusVisible` |   | Turn that outline off |
+| `noFocusVisible` |   | Leave the browser's own focus ring instead |
 
 ## Menu do and don't
 
@@ -20665,13 +20710,18 @@ With a pointer, the tooltip opens after `openDelay` and closes `closeDelay` afte
 
 While it is open, the trigger carries `aria-describedby` pointing at it, so a screen reader reads the hint after the trigger's name. It never gets `aria-haspopup` or `aria-expanded`, because a tooltip is a description, not something the control opens.
 
-What you add: an `aria-label` on an icon-only trigger, since the tooltip describes the control but does not name it, and short content that nobody needs to finish a task. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+What you add:
+
+- An `aria-label` on an icon-only trigger, since the tooltip describes the control but does not name it.
+- Short content that nobody needs to finish a task.
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 
 ### Should I use Tooltip or a PopupTrigger with the tooltip role?
 
-Use Tooltip. It is a `PopupTrigger` already set up as a hint: it opens on focus as well as hover, waits a moment before opening, describes its trigger to screen readers and looks like a small label. Keep a hover `PopupTrigger` for floating content that is not a description of its trigger.
+Use Tooltip. It is a `PopupTrigger` already set up as a hint. It opens on focus as well as hover, and waits a moment before opening. It describes its trigger to screen readers and looks like a small label. Keep a hover `PopupTrigger` for floating content that is not a description of its trigger.
 
 ### How do I use my own component as a Tooltip trigger?
 
@@ -21128,7 +21178,7 @@ function FilterTag({ children }: { children: React.ReactNode }) {
   const theme = useTheme();
 
   // Components with parts keep them by name, such as button.main
-  return <Chip pill={theme.button.main.defaults.pill}>{children}</Chip>;
+  return <Chip pill={theme?.button.main.defaults.pill}>{children}</Chip>;
 }
 ```
 
@@ -21440,7 +21490,7 @@ function FilterTag({ children }: { children: React.ReactNode }) {
   const theme = useTheme();
 
   // Components with parts keep them by name, such as button.main
-  return <Chip pill={theme.button.main.defaults.pill}>{children}</Chip>;
+  return <Chip pill={theme?.button.main.defaults.pill}>{children}</Chip>;
 }
 ```
 
@@ -21461,6 +21511,7 @@ VaneUI uses CSS variables for colors. Set them for the whole page or for one sec
 [data-theme]:not(:root) {
   --color-text-primary: light-dark(#6d28d9, #c4b5fd);
   --color-bg-primary: light-dark(#f5f3ff, #2e1065);
+  --color-bg-raised: light-dark(#f5f3ff, #2e1065);
   --color-border-primary: light-dark(#c4b5fd, #6d28d9);
 }
 
@@ -21473,10 +21524,11 @@ VaneUI uses CSS variables for colors. Set them for the whole page or for one sec
 
 To make a scoped color work in light and dark, give it two values with `light-dark()`. The page needs a `data-theme` attribute for this. Without one, you get the light value.
 
-Two more tokens often need setting:
+Some other tokens often need setting too:
 
 - Hover and pressed colors take their hue from `--color-bg-hover-info` and `--color-bg-active-info`. In light mode an outline info `Button` also uses the hover color at rest. Set them too if they should match.
 - The default fields, `Checkbox` and `Radio` paint `--color-bg-form`, not `--color-bg-primary`.
+- In dark mode, a `Card`, a dialog and an outline `Button` paint `--color-bg-raised`, not `--color-bg-primary`.
 
 ```tsx
 function App() {
@@ -21768,7 +21820,7 @@ function SignUpForm() {
 |-------|-------|
 | Size | `xs`, `sm`, `md`, `lg`, `xl` |
 | Appearance | `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` |
-| Variant | `filled`, `outline`, `ghost` (no background or border until hover) |
+| Variant | `filled`, `outline`, `ghost` (no background or border; a light background on hover) |
 | Shape | `squircle`, `rounded`, `pill`, `sharp` |
 | Font | `fontSans`, `fontSerif`, `fontMono`, `fontHeading`, `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack` |
 | Text style | `italic`, `underline`, `lineThrough`, `noUnderline`, `uppercase`, `lowercase`, `capitalize` |
@@ -21782,7 +21834,7 @@ function SignUpForm() {
 | Cursor | `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait` |
 | Position | `relative`, `absolute`, `fixed`, `sticky`, `static` |
 | Responsive | `mobileStack`, `tabletStack`, `laptopStack`, `mobileHide`, `tabletHide`, `laptopHide`, `mobileShow`, `tabletShow`, `laptopShow`, `mobileWFull`, `tabletWFull`, `laptopWFull`, `responsiveSizing` |
-| Other | `transition`, `noTransition`, `focusVisible`, `noFocusVisible`, `inheritSize`, `inheritColor`, `inheritBg`, `inheritBorder`, `horizontal`, `vertical`, `listDisc`, `listDecimal` |
+| Other | `transition`, `noTransition`, `focusVisible`, `noFocusVisible`, `inheritSize`, `inheritColor`, `horizontal`, `vertical`, `listDisc`, `listDecimal` |
 
 A component ignores a prop it does not support. Its own page lists the props it takes. The table holds the common ones. [Common Props](/docs/reference/common-props) lists more, such as alignment of text, margin and overflow.
 
@@ -21980,7 +22032,7 @@ Set only the defaults that differ from the built-in ones.
 - **Modal** content: `md`, `wFull`, `flex`, `column`, `squircle`, `shadow`, `primary`, `outline`
 - **Popup**: `md`, `flex`, `column`, `padding`, `gap`, `squircle`, `shadow`, `border`, `primary`, `outline`
 
-`Badge`, `Card`, `Chip`, `Code`, `Row`, `Col` and `Stack` render a link when given `href`. They then show a focus ring, which `noFocusVisible` turns off.
+`Badge`, `Card`, `Chip`, `Code`, `Row`, `Col` and `Stack` render a link when given `href`. They then show a focus ring. `noFocusVisible` leaves the browser's own focus ring instead.
 
 ```tsx
 // Unnecessary - these are already the defaults
@@ -21999,14 +22051,14 @@ Set only the defaults that differ from the built-in ones.
 
 ### Bring back round corners, bolder labels or dark checkboxes
 
-To replace a built-in default, set the old one to `false` and the new one to `true`:
+Add the prop you want. It replaces the built-in one of the same kind:
 
 | You want | Add to `themeDefaults` |
 |----------|------------------------|
-| Plain round corners on buttons | `button: { main: { squircle: false, rounded: true } }` |
-| Semibold button labels | `button: { main: { fontMedium: false, fontSemibold: true } }` |
-| Semibold badge labels | `badge: { fontMedium: false, fontSemibold: true }` |
-| Black (white in dark mode) instead of blue checkboxes | `checkbox: { input: { accent: false, primary: true }, wrapper: { accent: false, primary: true } }` |
+| Plain round corners on buttons | `button: { main: { rounded: true } }` |
+| Semibold button labels | `button: { main: { fontSemibold: true } }` |
+| Semibold badge labels | `badge: { fontSemibold: true }` |
+| Black (white in dark mode) instead of blue checkboxes | `checkbox: { input: { primary: true }, wrapper: { primary: true } }` |
 
 The last row works for `radio` and `switch` too. To change the accent color itself, such as to rose, set [`--seed-accent`](/docs/customization/css-variables#seed-colors) in your CSS: `--seed-accent: #f43f5e` on `:root`.
 
@@ -22297,6 +22349,7 @@ Set the tokens on a class to change only what is inside it:
 .marketing {
   --color-text-primary: light-dark(#047857, #34d399);
   --color-bg-primary: light-dark(#ecfdf5, #022c22);
+  --color-bg-raised: light-dark(#ecfdf5, #022c22);  /* cards and outline buttons in dark mode */
   --color-border-primary: light-dark(#6ee7b7, #065f46);
 }
 ```
@@ -22361,7 +22414,7 @@ So give each hover and pressed token a contrast of at least 4.5:1 with the text 
 ### Border colors
 
 - `--color-border-{appearance}`: border of outline components
-- `--color-border-form`: border of outline `Input`, `Textarea` and `Select`. It is darker than a card border, so a field is easy to find.
+- `--color-border-form`: border of outline `Input`, `Textarea` and `Select`. It is darker than a card border, so a field stands out.
 - `--color-border-toggle`: edge of an unchecked `Checkbox`, `Radio` or `Switch`
 - `--color-divider-segment`: line between two segments of a `SegmentedControl`
 
@@ -22396,7 +22449,7 @@ In a Tailwind v4 build they are utilities too: `bg-surface-raised`, `text-ink-se
 
 `--color-selected`, `--color-on-selected` and `--color-chart-1` follow a `--seed-accent` set on `:root` or on a `data-theme` element. A seed on any other element does not change them.
 
-To change how fast components animate, set `--transition-duration` (200ms) or `--transition-timing` on `:root`. Do it after the VaneUI stylesheet, outside any `@layer` or `@theme` block.
+To change how fast components animate, set `--transition-duration` (200ms) or `--transition-timing` on `:root`. Do it after the VaneUI stylesheet, outside any `@layer` or `@theme` block. A Menu keeps its own 150ms. For a `Modal`, `Popup` or `Overlay`, set the `transitionDuration` prop to the same time.
 
 ### Your own value wins, at the root
 
@@ -22481,7 +22534,7 @@ To change only the space between items, use the `gapXs` to `gapXl` props or a [d
 
 ### Corner radius for the whole library
 
-`--br-scale` multiplies every corner radius. Below 1, every corner gets sharper. Above 1, cards, dialogs and popups get rounder, while buttons and fields stay the same. `pill` and `sharp` components keep their shape at any value.
+`--br-scale` multiplies every corner radius. Below 1, every corner gets sharper. Above 1, cards, dialogs and popups get rounder. Buttons and fields in the default shape look the same, but `rounded` ones get rounder. `pill` and `sharp` components keep their shape at any value.
 
 ```css
 :root {
@@ -22489,7 +22542,7 @@ To change only the space between items, use the `gapXs` to `gapXl` props or a [d
 }
 
 [data-theme="playful"] {
-  --br-scale: 2;    /* cards and dialogs twice as round; buttons and fields stay the same */
+  --br-scale: 2;    /* cards and dialogs twice as round */
 }
 ```
 
@@ -22880,7 +22933,6 @@ Inside one `ThemeProvider`, the [`themeOverride`](/docs/customization/theme-and-
   themeOverride={(theme) => {
     theme.button.main.defaults = {
       ...theme.button.main.defaults,
-      primary: false,
       danger: true,
     };
     return theme;
@@ -23044,7 +23096,7 @@ A component with an appearance, such as `primary` or `danger`, sets color variab
 
 `Button`, `IconButton`, `Card`, `Badge`, `Chip`, `Code`, `Kbd`, `Mark`, `Avatar`, `Input` and the other fields, and `SegmentedControl` come with their own colors. To change them, set an appearance or a variant on the component: `<Button danger filled>`.
 
-A filled component, such as `<Card filled>`, `<Section filled>` or `<Alert filled>`, changes one thing. Parts with a background of their own keep their colors. Text and `ghost` buttons take the fill's text color, so they stay readable.
+A filled component, such as `<Card filled>`, `<Section primary filled>` or `<Alert filled>`, has a solid background, called its fill. Parts with a background of their own keep their colors on it. Text and `ghost` buttons take the fill's text color, so they stay readable.
 
 | Inside a filled `Card` | What happens | Examples |
 |------------------------|--------------|----------|
@@ -23062,7 +23114,7 @@ These set no colors by default:
 - `Icon` has no appearance by default, so it uses the text color around it.
 - `ListItem` has none either and uses the colors of its `List`.
 
-## Explicit props win off a fill
+## A color you set wins outside a filled component
 
 On the page, or on a card that is not `filled` (such as the light blue `<Card info>`), an appearance you set on a component always shows:
 
@@ -23071,7 +23123,7 @@ On the page, or on a card that is not `filled` (such as the light blue `<Card in
   {/* Inherits from Card: the info text color on its tint */}
   <Text>I'm cyan, like the Card</Text>
 
-  {/* Explicit appearance: own CSS rule fires, ignoring this tinted Card */}
+  {/* A color you set replaces the Card's */}
   <Text warning>I'm amber</Text>
   <Text success>I'm green</Text>
 </Card>
@@ -23089,7 +23141,7 @@ A component takes its colors from the **nearest** ancestor that sets them, not t
 
   <Stack outline primary>
     {/* Stack sets its own: --text-color = dark, --bg-color = white */}
-    {/* (explicit outline primary → own CSS rule fires) */}
+    {/* (outline primary, so it paints its own background) */}
 
     <Text>I'm dark (inherits from Stack, not Card)</Text>
   </Stack>
@@ -23130,23 +23182,12 @@ A component with its own colors writes two attributes on its element, `data-appe
 
 ## Granular inheritance props
 
-`inheritAppearance` borrows the text color, background and border, but not the size. Four props let you choose each one:
+`inheritAppearance` borrows the colors around it, but not the size. Two props let you choose each one:
 
 | Prop | What it takes from the parent | Opposite |
 |------|-------------------------------|----------|
 | `inheritSize` | Font size and line height | `noInheritSize` |
 | `inheritColor` | Text color | `noInheritColor` |
-| `inheritBg` | Background color | `noInheritBg` |
-| `inheritBorder` | Border color | `noInheritBorder` |
-
-### How `inheritAppearance` expands
-
-```text
-<Text inheritAppearance>
-  ↓ expands to:
-  inheritColor + inheritBg + inheritBorder
-  (not inheritSize, so <Text sm> stays small)
-```
 
 Add `inheritSize` when the text should also match the size around it:
 
@@ -23196,7 +23237,7 @@ Use `noInheritSize` to stop a `Link` or `Mark` from matching its parent:
 </Title>
 ```
 
-The `Link` stays at its `md` size inside the large `Title`. A `Mark` has no size of its own, so with `noInheritSize` it takes the nearest size set around it. For `Code` and `Kbd`, change the size prop instead.
+The `Link` stays at its `md` size inside the large `Title`. With `noInheritSize`, a `Mark` in a title is 16px. In a `Text` it keeps the text's size. For `Code` and `Kbd`, change the size prop instead.
 
 ### Responsive overrides `inheritSize`
 
@@ -23590,7 +23631,7 @@ Source: https://vaneui.com/docs/guides/color-contrast-light-dark
 
 Import: `import { Button, Card, Grid2, Row } from "@vaneui/ui"`
 
-Color contrast tells you how easy text is to read on its background. It is written as a ratio: `1:1` means the two colors are the same, and `21:1` is black on white. A higher number is easier to read. The web accessibility standard, WCAG, sets a minimum for text and controls.
+Color contrast tells you how well text can be read on its background. It is written as a ratio: `1:1` means the two colors are the same, and `21:1` is black on white. A higher number reads better. The web accessibility standard, WCAG, sets a minimum for text and controls.
 
 With dark mode, your app has two sets of colors, so you check everything twice. This guide shows what to aim for, how to measure it, and how to pick text colors for buttons.
 
@@ -23730,7 +23771,7 @@ What each part does:
 
 - The first rule sets the button color, and the colors for hover and press. VaneUI keeps the text readable as the [Button](/docs/basic-components/button) changes color. [Some browsers](/docs/reference/browser-support) paint your hover and pressed colors exactly as written, so measure those too.
 - `--color-text-filled-accent` is the text on the button. It is the same in both themes, so one `:root` rule is enough.
-- `--color-focus-accent` is the focus ring. Yellow is too faint for a ring on a white page, so light mode uses a darker gold. On the dark page, the yellow itself is easy to see.
+- `--color-focus-accent` is the focus ring. Yellow is too faint for a ring on a white page, so light mode uses a darker gold. On the dark page, the yellow itself stands out.
 
 Last, paste each pair into the [contrast checker](/tools/contrast-checker), which shows both themes at once. If one fails, make that color lighter or darker until both pass. For what each color is used for, see [Design Tokens](/docs/foundations/design-tokens#color) and [Accessibility](/docs/foundations/accessibility).
 
@@ -23985,7 +24026,7 @@ Source: https://vaneui.com/docs/guides/responsive-sections
 
 Import: `import { Badge, Button, Card, Col, List, ListItem, Row, Section, SectionTitle, Text, Title } from "@vaneui/ui"`
 
-Responsive page sections in VaneUI need no breakpoint classes in your markup. You change the layout with on/off props such as `tabletStack` or `mobileHide`. Padding, gaps and heading sizes get smaller on tablets and phones by themselves.
+Responsive page sections in VaneUI need no breakpoint classes in your markup. You change the layout with on/off props such as `tabletStack` or `mobileHide`. Padding, heading sizes and the gap of a `Section` get smaller on tablets and phones by themselves.
 
 This guide covers those props, the automatic spacing, the CSS import they need and a pricing section. The reasons behind the spacing are in [Spacing and layout](/docs/foundations/spacing-and-layout).
 
@@ -24164,7 +24205,7 @@ Spacing between flex or grid items.
 | `gapLg` | Fixed large gap: 24px on layout components, 10px on the others |
 | `gapXl` | Fixed extra-large gap: 32px on layout components, 12px on the others |
 
-A fixed gap stays the same at every size and screen width. `gap` grows with the size prop and, with `responsiveSizing`, shrinks on tablets and phones. `<Row lg gapSm>` keeps the large text and padding of `lg` with a small gap.
+A fixed gap stays the same at every size and screen width. `gap` grows with the size prop. The gap of a `Section` also gets smaller on tablets and phones. `<Row lg gapSm>` keeps the large text and padding of `lg` with a small gap.
 
 ### Margin
 
@@ -24196,7 +24237,7 @@ Outer spacing that follows the size prop, on layout components and block typogra
 
 A flex item does not shrink below its content. So a `Col` with a long name makes its `Row` wider. With `minW0` it shrinks, and a `truncate` Text inside it ends in an ellipsis. See [Row](/docs/layout-components/row#shrinking-a-flex-item-with-minw0).
 
-On `Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`, `Section` and `Container`.
+On `Row`, `Col`, `Stack`, `Card`, `Grid2` to `Grid6`, `Section`, `Container` and `Code`.
 
 ### Height
 
@@ -24338,7 +24379,7 @@ You can combine this with `flex1` or `flexAuto`.
 
 | Prop | Description |
 |------|-------------|
-| `noShrink` | The item does not shrink below its content, as for a fixed sidebar |
+| `noShrink` | The item keeps its full width when the row runs out of room, as for a fixed sidebar |
 
 ### Overflow
 
@@ -24405,7 +24446,7 @@ How text wraps and how spaces are kept.
 | `whitespacePreLine` | Keeps line breaks, joins spaces and wraps |
 | `whitespaceBreakSpaces` | Keeps spaces, also at line ends, and wraps |
 
-On typography, on controls such as `Button`, `Badge`, `Code` and `Input`, and on `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card` and `Section`. The setting is inherited, so `<Row whitespaceNowrap>` keeps every line of text in the row from wrapping. See the [Img noShrink example](/docs/layout-components/img#keeping-its-size-in-a-row-with-noshrink).
+On typography, on controls such as `Button`, `Badge`, `Code` and `Input`, and on `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card` and `Section`. The setting is inherited, so `<Row whitespaceNowrap>` keeps every line of text in the row from wrapping.
 
 ### Numbers
 
@@ -24465,7 +24506,7 @@ Side props combine: `borderT borderL` applies both. `noBorder` wins over all.
 | `borderEnd` | Border on the side where text ends (flips under `dir="rtl"`) |
 | `noBorder` | No borders |
 
-`strongBorder` paints the borders in the stronger color of the appearance, the color of its focus ring. It works on `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card`, `Section` and `Accordion`, also on a `filled` Card. See the [strong border example](/docs/layout-components/card#strong-border-for-a-selected-card) on a row of plans.
+`strongBorder` draws strong borders: blue by default and on `secondary` or `tertiary`, and a stronger shade of the color on the other appearances. It works on `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card`, `Section` and `Accordion`, also on a `filled` Card. See the [strong border example](/docs/layout-components/card#strong-border-for-a-selected-card) on a row of plans.
 
 ### Shadow
 
@@ -24559,7 +24600,7 @@ Full width below the breakpoint, and the usual width above it.
 
 | Prop | Description |
 |------|-------------|
-| `responsiveSizing` | Font size, padding and gap change with the screen width |
+| `responsiveSizing` | Padding, title sizes and the gap of a `Section` change with the screen width |
 
 ## Interaction and state
 
@@ -24570,7 +24611,7 @@ The outline that keyboard users see.
 | Prop | Description |
 |------|-------------|
 | `focusVisible` | Show the outline on keyboard focus |
-| `noFocusVisible` | No outline |
+| `noFocusVisible` | Leave the browser's own focus ring instead |
 
 It is on by default for `Button`, `IconButton`, `Link`, `NavLink`, `MenuItem`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` and `Switch`. It is also on when `Badge`, `Card`, `Chip`, `Code`, `Row`, `Col` or `Stack` renders a link with `href`.
 
@@ -24800,7 +24841,7 @@ On Row, Col and Grid the size prop lands on Tailwind's spacing scale, so a gap c
 | `gap-6` (24px) | `lg` |
 | `gap-8` (32px) | `xl` |
 
-Section, Card, Stack and Container set their own padding and gap for each size and step them down on tablets and phones. A `gap-4` or `p-6` class in `className` overrides the size-driven value at every width, which also turns that step-down off.
+Section, Card and Stack set their own padding and gap for each size. The padding gets smaller on tablets and phones, and so does the gap of a Section. A `gap-4` or `p-6` class in `className` replaces the value at every width.
 
 ## Width and height
 
@@ -24945,7 +24986,7 @@ The letter spacing and text wrap props are on Text, the title components, Link a
 | `rounded-full` | `pill` | |
 | `rounded-none` | `sharp` | |
 
-Side props combine: `borderT borderB` draws both lines, and `noBorder` removes every side. A border color class has no prop; `strongBorder` switches to the stronger border color of the component's appearance.
+Side props combine: `borderT borderB` draws both lines, and `noBorder` removes every side. A border color class has no prop. `strongBorder` draws a strong border: blue by default and on `secondary` or `tertiary`, and a stronger shade of the color on the other appearances.
 
 ## Shadows, rings and focus outlines
 
@@ -24957,7 +24998,7 @@ Side props combine: `borderT borderB` draws both lines, and `noBorder` removes e
 | `ring-1 ring-inset` | `insetRing` | Width from the `--rw` variable |
 | `ring-0` | `noInsetRing` | |
 | `focus-visible:outline-2 focus-visible:outline-offset-2` | `focusVisible` | Default on Button, Input, Link and the other controls |
-| none | `noFocusVisible` | Leaves out the outline classes of `focusVisible` |
+| none | `noFocusVisible` | Leaves out the outline classes of `focusVisible`, so the browser's own focus ring shows |
 
 ## Colors and appearance
 

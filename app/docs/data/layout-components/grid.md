@@ -162,7 +162,7 @@ The size (`xs` to `xl`, `md` by default) sets the gap and the corner rounding.
 
 ## Appearances
 
-Grid supports color appearances. Pair with `filled` or `border` to make the surface visible.
+An appearance gives the grid a pale background, and with `filled` a strong one. With `border`, the border takes the appearance color.
 
 ```tsx demo
 <Col>
@@ -181,7 +181,7 @@ Grid supports color appearances. Pair with `filled` or `border` to make the surf
 
 ## Variants
 
-`outline` is the default. Use `filled` for a solid background, or add `border` for a visible outline.
+`outline` is the default. Add an appearance and `filled` for a solid background, or `border` for a visible outline.
 
 ```tsx demo
 <Col>
@@ -200,7 +200,7 @@ Grid supports color appearances. Pair with `filled` or `border` to make the surf
 
 ## Shapes
 
-`sharp` is the default. Use `rounded` for soft corners or `pill` for fully rounded edges. Shape applies to the grid container itself, so pair with `filled` or `border` to see it.
+`sharp` is the default. Use `rounded` for soft corners or `pill` for fully rounded edges. Shape applies to the grid container itself, so it shows only with a background or a `border`.
 
 ```tsx demo
 <Col>

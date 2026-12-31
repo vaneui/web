@@ -230,11 +230,11 @@ With `row`, items that do not fit go to the next line. To keep them on one line 
     </Stack>
     <Text fontSemibold>flexNowrap: items stay on one line</Text>
     <Stack row flexNowrap overflowXAuto tabIndex={0} role="region" aria-label="Items on one line" border>
-      <Card xs>Item 1</Card>
-      <Card xs>Item 2</Card>
-      <Card xs>Item 3</Card>
-      <Card xs>Item 4</Card>
-      <Card xs>Item 5</Card>
+      <Card xs noShrink>Item 1</Card>
+      <Card xs noShrink>Item 2</Card>
+      <Card xs noShrink>Item 3</Card>
+      <Card xs noShrink>Item 4</Card>
+      <Card xs noShrink>Item 5</Card>
     </Stack>
   </Col>
 </Grid2>
@@ -322,7 +322,7 @@ A Stack with `as="form"` spaces and pads a form with no extra wrapper. Enter in 
 
 ## As link
 
-Add `href` to make the whole Stack a link. It renders as an `<a>` and shows a focus ring from the keyboard. `noFocusVisible` removes the ring. Keep the content to a title and a line, with no button or link inside.
+Add `href` to make the whole Stack a link. It renders as an `<a>` and shows a focus ring from the keyboard. `noFocusVisible` leaves the browser's own focus ring instead. Keep the content to a title and a line, with no button or link inside.
 
 ```tsx demo
 <Stack href="/docs/getting-started/installation" border rounded>

@@ -91,7 +91,7 @@ return (
 
 The header puts the title and close button at opposite ends. The footer lines its buttons up at the end. When a header, body or footer is a direct child, the Modal adds no wrappers of its own, and the parts bring the padding. Add `borderB` to the header or `borderT` to the footer for a divider line.
 
-A long body scrolls inside the Modal. Add `scrollFade` to `ModalBody` to fade the edges where more content is scrolled away. In browsers without scroll-driven animations there is no fade.
+A long body scrolls inside the Modal. Add `scrollFade` to `ModalBody` to fade the edges where more content is scrolled away. Some browsers show no fade ([Browser support](/docs/reference/browser-support)).
 
 ```tsx
 <ModalBody scrollFade>{longContent}</ModalBody>
@@ -278,22 +278,23 @@ return (
       <Button filled onClick={() => setOpenPrimary(true)}>primary filled</Button>
       <Button danger filled onClick={() => setOpenDanger(true)}>danger filled</Button>
     </Row>
-    <Modal
-      open={openPrimary}
-      onClose={() => setOpenPrimary(false)}
-      aria-label="New editor"
-      filled
-    >
-      <Text>The new editor saves your work as you type.</Text>
+    <Modal filled open={openPrimary} onClose={() => setOpenPrimary(false)}>
+      <ModalHeader>
+        <Title>New editor</Title>
+        <ModalCloseButton ghost />
+      </ModalHeader>
+      <ModalBody>
+        <Text>The new editor saves your work as you type.</Text>
+      </ModalBody>
     </Modal>
-    <Modal
-      open={openDanger}
-      onClose={() => setOpenDanger(false)}
-      aria-label="Trial ended"
-      danger
-      filled
-    >
-      <Text>Your trial ended. Add a card to keep your projects.</Text>
+    <Modal danger filled open={openDanger} onClose={() => setOpenDanger(false)}>
+      <ModalHeader>
+        <Title>Your trial ended</Title>
+        <ModalCloseButton ghost />
+      </ModalHeader>
+      <ModalBody>
+        <Text>Add a card to keep your projects.</Text>
+      </ModalBody>
     </Modal>
   </>
 );
@@ -445,7 +446,7 @@ An open Modal, [Overlay](/docs/overlay-components/overlay), [Popup](/docs/overla
 
 An element of your own that must show above a Modal, such as a toast region, needs `data-vane-overlay` or `useOverlayRegistration()` from the section above. VaneUI then lifts it above the open overlay, and puts it back when the last one closes. A popover from another library (an element with its own `popover` attribute) is left alone.
 
-Some older browsers stack overlays by `z-index` instead. See [Browser support](/docs/reference/browser-support).
+Some older browsers stack overlays by `z-index` instead.
 
 ## Other props
 

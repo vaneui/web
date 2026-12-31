@@ -360,7 +360,7 @@ If there is no link or button inside, add `tabIndex={0}`, `role="region"` and an
 
 ## As link
 
-Add `href` to make the whole Row a link, such as a row in a list. It renders as an `<a>` and shows a focus ring from the keyboard. `noFocusVisible` removes the ring.
+Add `href` to make the whole Row a link, such as a row in a list. It renders as an `<a>` and shows a focus ring from the keyboard. `noFocusVisible` leaves the browser's own focus ring instead.
 
 ```tsx demo
 <Col tabularNums>

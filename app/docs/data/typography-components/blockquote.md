@@ -54,7 +54,7 @@ A Blockquote takes the color of the text around it. A color prop such as `<Block
 
 ## Variants
 
-`filled` paints a block of color behind the quote, in place of the line. On a filled Card, leave it off: the text takes the right color by itself.
+`filled` with a color prop, such as `info filled`, paints a block of color behind the quote, in place of the line. On a filled Card, leave it off: the text takes the right color by itself.
 
 ```tsx demo
 <Col>

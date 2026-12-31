@@ -161,7 +161,7 @@ return (
 
 ## Link with href
 
-Pass `href` to render the chip as an `<a>`, such as a tag that opens its list. A linked chip gets a light background under the pointer. It shows a focus outline from the keyboard, and so does a chip with `onClick` or `as="button"`. `noFocusVisible` removes the outline.
+Pass `href` to render the chip as an `<a>`, such as a tag that opens its list. A linked chip gets a light background under the pointer. It shows a focus outline from the keyboard, and so does a chip with `onClick` or `as="button"`. `noFocusVisible` leaves the browser's own focus ring instead.
 
 ```tsx demo
 <Row flexWrap>
@@ -258,7 +258,7 @@ Set app-wide Chip defaults with `ThemeProvider`'s `themeDefaults`:
 
 ### Why is a Chip gray instead of primary?
 
-Chip defaults to the `secondary` appearance, while Button, Card and the form controls default to `primary`. A bare Chip is a neutral token, and an appearance prop such as `primary`, `info` or `success` colors the ones that should stand out. To change the default for a whole app, set it once on `ThemeProvider`, as [Customizing](#customizing) shows: `themeDefaults={{ chip: { primary: true } }}`.
+Chip defaults to the `secondary` appearance, while Button, Card and the form controls default to `primary`. A bare Chip is plain gray, and an appearance prop such as `primary`, `info` or `success` colors the ones that should stand out. To change the default for a whole app, set it once on `ThemeProvider`, as [Customizing](#customizing) shows: `themeDefaults={{ chip: { primary: true } }}`.
 
 ### Why does removing a Chip submit my form?
 

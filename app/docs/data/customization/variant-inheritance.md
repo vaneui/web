@@ -20,7 +20,7 @@ A component with an appearance, such as `primary` or `danger`, sets color variab
 
 `Button`, `IconButton`, `Card`, `Badge`, `Chip`, `Code`, `Kbd`, `Mark`, `Avatar`, `Input` and the other fields, and `SegmentedControl` come with their own colors. To change them, set an appearance or a variant on the component: `<Button danger filled>`.
 
-A filled component, such as `<Card filled>`, `<Section filled>` or `<Alert filled>`, changes one thing. Parts with a background of their own keep their colors. Text and `ghost` buttons take the fill's text color, so they stay readable.
+A filled component, such as `<Card filled>`, `<Section primary filled>` or `<Alert filled>`, has a solid background, called its fill. Parts with a background of their own keep their colors on it. Text and `ghost` buttons take the fill's text color, so they stay readable.
 
 | Inside a filled `Card` | What happens | Examples |
 |------------------------|--------------|----------|
@@ -38,7 +38,7 @@ These set no colors by default:
 - `Icon` has no appearance by default, so it uses the text color around it.
 - `ListItem` has none either and uses the colors of its `List`.
 
-## Explicit props win off a fill
+## A color you set wins outside a filled component
 
 On the page, or on a card that is not `filled` (such as the light blue `<Card info>`), an appearance you set on a component always shows:
 
@@ -47,7 +47,7 @@ On the page, or on a card that is not `filled` (such as the light blue `<Card in
   {/* Inherits from Card: the info text color on its tint */}
   <Text>I'm cyan, like the Card</Text>
 
-  {/* Explicit appearance: own CSS rule fires, ignoring this tinted Card */}
+  {/* A color you set replaces the Card's */}
   <Text warning>I'm amber</Text>
   <Text success>I'm green</Text>
 </Card>
@@ -65,7 +65,7 @@ A component takes its colors from the **nearest** ancestor that sets them, not t
 
   <Stack outline primary>
     {/* Stack sets its own: --text-color = dark, --bg-color = white */}
-    {/* (explicit outline primary → own CSS rule fires) */}
+    {/* (outline primary, so it paints its own background) */}
 
     <Text>I'm dark (inherits from Stack, not Card)</Text>
   </Stack>
@@ -106,23 +106,12 @@ A component with its own colors writes two attributes on its element, `data-appe
 
 ## Granular inheritance props
 
-`inheritAppearance` borrows the text color, background and border, but not the size. Four props let you choose each one:
+`inheritAppearance` borrows the colors around it, but not the size. Two props let you choose each one:
 
 | Prop | What it takes from the parent | Opposite |
 |------|-------------------------------|----------|
 | `inheritSize` | Font size and line height | `noInheritSize` |
 | `inheritColor` | Text color | `noInheritColor` |
-| `inheritBg` | Background color | `noInheritBg` |
-| `inheritBorder` | Border color | `noInheritBorder` |
-
-### How `inheritAppearance` expands
-
-```text
-<Text inheritAppearance>
-  ↓ expands to:
-  inheritColor + inheritBg + inheritBorder
-  (not inheritSize, so <Text sm> stays small)
-```
 
 Add `inheritSize` when the text should also match the size around it:
 
@@ -172,7 +161,7 @@ Use `noInheritSize` to stop a `Link` or `Mark` from matching its parent:
 </Title>
 ```
 
-The `Link` stays at its `md` size inside the large `Title`. A `Mark` has no size of its own, so with `noInheritSize` it takes the nearest size set around it. For `Code` and `Kbd`, change the size prop instead.
+The `Link` stays at its `md` size inside the large `Title`. With `noInheritSize`, a `Mark` in a title is 16px. In a `Text` it keeps the text's size. For `Code` and `Kbd`, change the size prop instead.
 
 ### Responsive overrides `inheritSize`
 

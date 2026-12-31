@@ -121,7 +121,7 @@ function FilterTag({ children }: { children: React.ReactNode }) {
   const theme = useTheme();
 
   // Components with parts keep them by name, such as button.main
-  return <Chip pill={theme.button.main.defaults.pill}>{children}</Chip>;
+  return <Chip pill={theme?.button.main.defaults.pill}>{children}</Chip>;
 }
 ```
 

@@ -91,7 +91,7 @@ Radio takes the same appearance props as Checkbox: the appearance colors the cir
 
 ## Variants
 
-Radio is `filled` by default: the circle fills with the appearance color (`accent` by default) when selected. `outline` and `ghost` look the same here. Both keep the circle unfilled and draw its border and dot in the appearance color.
+Radio is `filled` by default: the circle fills with the appearance color (`accent` by default) when selected. `outline` and `ghost` look the same here. Both give the selected circle only a pale background, and draw its border and dot in the appearance color.
 
 ```tsx demo
 <Row flexWrap>
@@ -211,7 +211,13 @@ Each Radio is a native `<input type="radio">` under a styled circle, and the dot
 
 A Radio shows a focus ring from the keyboard. `readOnly` cancels the click that a pointer or an arrow key sends, so the selection stays. A small Radio still takes clicks in an area at least 24px wide and tall.
 
-What you add: a group name (a Field label, or `aria-label` or `aria-labelledby` on the RadioGroup), a text inside each option's Label, and a `name` in a form that is submitted. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+What you add:
+
+- A group name: a Field label, or `aria-label` or `aria-labelledby` on the RadioGroup.
+- A text inside each option's Label.
+- A `name` in a form that is submitted.
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 

@@ -56,7 +56,7 @@ Put an icon before the text. The icon takes the size of the NavLink. Anything af
 
 ## Appearances and variants
 
-NavLinks default to `primary outline`. Use `filled` for solid backgrounds. Active state works with all appearances.
+NavLinks default to `primary outline`. Add `filled` to give the active link a solid background. Active state works with all appearances.
 
 ```tsx demo
 <Row flexWrap>
@@ -189,7 +189,7 @@ Neither indicator changes the size of the link, so the text does not move when t
 
 ## Selected options in a listbox
 
-A NavLink with `aria-selected="true"` takes the hover fill, so the highlighted option in a listbox, such as a search result picked with the arrow keys, stays visible while the pointer is elsewhere. Give the container `role="listbox"` and each NavLink `role="option"`. With `indicatorStart`, the selected option also gets the accent mark.
+A NavLink with `aria-selected="true"` takes the background it has under the pointer. So the highlighted option in a listbox, such as a search result picked with the arrow keys, stays visible while the pointer is elsewhere. Give the container `role="listbox"` and each NavLink `role="option"`. With `indicatorStart`, the selected option also gets the accent mark.
 
 ```tsx demo
 <Col noGap role="listbox" aria-label="Search results" wFit>
@@ -199,22 +199,31 @@ A NavLink with `aria-selected="true"` takes the hover fill, so the highlighted o
 </Col>
 ```
 
-In a search box built as a combobox, keyboard focus stays in the input, and `aria-activedescendant` on the input names the selected option's `id`. `MenuItem` takes the same fill for `aria-selected="true"`, but its default `role="menuitem"` has no selected state, so use NavLink for options.
+In a search box built as a combobox, keyboard focus stays in the input, and `aria-activedescendant` on the input names the selected option's `id`. `MenuItem` takes the same background for `aria-selected="true"`, but its default `role="menuitem"` has no selected state, so use NavLink for options.
 
 ## Next.js Link integration
 
-Use the `as` prop to render NavLink as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render NavLink as a Next.js `Link` for client-side navigation. `usePathname` gives the path of the current page. It works only in a client file, so the file starts with `'use client'`.
 
 ```tsx
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { NavLink } from '@vaneui/ui';
 
-<NavLink href="/docs" as={Link} active={pathname === '/docs'}>
-  Documentation
-</NavLink>
+export function DocsLink() {
+  const pathname = usePathname();
+
+  return (
+    <NavLink href="/docs" as={Link} active={pathname === '/docs'}>
+      Documentation
+    </NavLink>
+  );
+}
 ```
 
-In a Server Component, pass the link from a small client file, as [client-side links with next/link](/docs/getting-started/nextjs#client-side-links-with-next-link) shows.
+A Server Component can render `DocsLink`. For a NavLink written in the Server Component itself, see [client-side links with next/link](/docs/getting-started/nextjs#client-side-links-with-next-link).
 
 ## NavLink do and don't
 
@@ -258,7 +267,7 @@ NavLink renders an `<a>` with `href` and a `<button type="button">` without it, 
 What VaneUI does for you:
 
 - The button form is `type="button"`, so a click inside a `<form>` does not submit it.
-- A focus ring shows on keyboard focus. `noFocusVisible` removes it; keep it unless you draw your own.
+- A focus ring shows on keyboard focus. `noFocusVisible` leaves the browser's own focus ring instead.
 - `active` adds `aria-current="page"` to the link form only, so an action in the button form is not announced as the current page. An `aria-current` you pass wins, such as `"location"` for an entry in a table of contents.
 - A disabled link stays in the tab order with `aria-disabled="true"`, as [Disabled state](#disabled-state) shows. A disabled button form sets the native attribute and leaves the tab order.
 

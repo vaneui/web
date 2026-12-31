@@ -23,7 +23,7 @@ Use Kbd for each key the reader presses, in an instruction ("Press Esc to close"
 
 ## Sizes
 
-Kbd comes in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. To match a design: at `md` in 14px text it is an 18.4px key with 12px text.
+Kbd comes in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
 
 ```tsx demo
 <Row flexWrap itemsEnd>

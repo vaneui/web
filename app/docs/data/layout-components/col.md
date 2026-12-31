@@ -357,7 +357,7 @@ If there is no link or button inside, add `tabIndex={0}`, `role="region"` and an
 
 ## As link
 
-Add `href` to make the whole Col a link, such as a feature tile. It renders as an `<a>` and shows a focus ring from the keyboard. `noFocusVisible` removes the ring.
+Add `href` to make the whole Col a link, such as a feature tile. It renders as an `<a>` and shows a focus ring from the keyboard. `noFocusVisible` leaves the browser's own focus ring instead.
 
 ```tsx demo
 <Row itemsStart flexWrap>

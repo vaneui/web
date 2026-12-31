@@ -245,13 +245,18 @@ With a pointer, the tooltip opens after `openDelay` and closes `closeDelay` afte
 
 While it is open, the trigger carries `aria-describedby` pointing at it, so a screen reader reads the hint after the trigger's name. It never gets `aria-haspopup` or `aria-expanded`, because a tooltip is a description, not something the control opens.
 
-What you add: an `aria-label` on an icon-only trigger, since the tooltip describes the control but does not name it, and short content that nobody needs to finish a task. The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+What you add:
+
+- An `aria-label` on an icon-only trigger, since the tooltip describes the control but does not name it.
+- Short content that nobody needs to finish a task.
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Frequently asked questions
 
 ### Should I use Tooltip or a PopupTrigger with the tooltip role?
 
-Use Tooltip. It is a `PopupTrigger` already set up as a hint: it opens on focus as well as hover, waits a moment before opening, describes its trigger to screen readers and looks like a small label. Keep a hover `PopupTrigger` for floating content that is not a description of its trigger.
+Use Tooltip. It is a `PopupTrigger` already set up as a hint. It opens on focus as well as hover, and waits a moment before opening. It describes its trigger to screen readers and looks like a small label. Keep a hover `PopupTrigger` for floating content that is not a description of its trigger.
 
 ### How do I use my own component as a Tooltip trigger?
 

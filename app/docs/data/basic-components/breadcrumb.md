@@ -205,7 +205,12 @@ Breadcrumb renders a `<nav>` landmark with `aria-label="Breadcrumb"` around an `
 - **Current page:** the last item, or the one with `current`, gets `aria-current="page"`, which a screen reader reads with the item.
 - **Separators:** the chevron, or your `separator`, is `aria-hidden`, so a "/" is never read out.
 
-What you add: an `aria-label` in your product's language, and a label of its own on each `<nav>` when a page has two (see [How do I translate the "Breadcrumb" label?](#how-do-i-translate-the-breadcrumb-label)). The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
+What you add:
+
+- An `aria-label` in your product's language (see [How do I translate the "Breadcrumb" label?](#how-do-i-translate-the-breadcrumb-label)).
+- A label of its own on each `<nav>` when a page has two.
+
+The [Accessibility](/docs/foundations/accessibility) page has the checklist for a whole screen.
 
 ## Customizing
 
