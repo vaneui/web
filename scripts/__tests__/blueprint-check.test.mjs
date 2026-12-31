@@ -399,72 +399,49 @@ test('a drawing at the size of the component says so, and never "1 times"', asyn
   assert.deepEqual(await small('Button sm 1×, drawn at its real size. Height 32px.'), ['blueprint button: its caption says "1×" for no enlargement']);
 });
 
-/** A component at 4 times its size, and after it a paragraph that `says` its sizes. A label at null is left out. */
-function drawnOnPage({ name, title, html, family, says, Text = 12, Height = 20, size = 16, width = 28, box = 20 }) {
-  const text = Text ?? 12;
-  const height = Height ?? box;
+// The sentence of the Code page, and the same size given roughly
+const CODE_SAYS = 'At the default size it is 87.5% of the surrounding text.';
+const CODE_ROUGHLY = 'At the default size it is about 87.5% of the surrounding text.';
+/** A Code at 4 times its size, and after it a paragraph in `size`px that `says` its sizes. A Text at null has no label. */
+function codePage({ says = CODE_SAYS, Text = 14, size = 16 } = {}) {
   const labels = [
-    Text !== null && [label('Text', Text, 'left: 300px; top: 10px', `data-measure="font-size" data-of=".vane-${name}"`), `Text ${Text}px`],
-    Height !== null && [label('Height', Height, 'left: 20px; top: 138px', `data-measure="height" data-of=".vane-${name}"`), `Height ${Height}px`],
-  ].filter(Boolean);
-  return pageOf(`<figure data-blueprint="${name}" data-drawn>
-    <div data-blueprint-subject inert style="transform: translate(140px, 86px) scale(4)">${html}</div>
-    <style>.vane-${name} { display: block; width: ${width}px; font: ${text}px/${height}px ${family}; }</style>
-    <svg class="lines"><path d="M130 86v${height * 4}"/></svg>
+    ...(Text === null ? [] : [[label('Text', Text, 'left: 300px; top: 10px', 'data-measure="font-size" data-of=".vane-code"'), `Text ${Text}px`]]),
+    [label('Height', 20, 'left: 20px; top: 138px', 'data-measure="height" data-of=".vane-code"'), 'Height 20px'],
+  ];
+  // Wide enough for "npm" in 21px monospace too
+  return pageOf(`<figure data-blueprint="code" data-drawn>
+    <div data-blueprint-subject inert style="transform: translate(140px, 86px) scale(4)"><code class="vane-code" data-size="md">npm</code></div>
+    <style>.vane-code { display: block; width: 40px; font: ${Text ?? 14}px/20px monospace; }</style>
+    <svg class="lines"><path d="M130 86v80"/></svg>
     <div class="labels" aria-hidden="true">${labels.map(([shown]) => shown).join('')}</div>
-    <figcaption class="sr-only">${title} md, drawn at 4 times its size. ${labels.map(([, said]) => said).join(', ')}.</figcaption></figure><p style="font-size: ${size}px">${says}</p>`, { title });
+    <figcaption class="sr-only">Code md, drawn at 4 times its size. ${labels.map(([, said]) => said).join(', ')}.</figcaption></figure><p style="font-size: ${size}px">${says}</p>`, { title: 'Code' });
 }
-// The sentences of the two pages, as they give the sizes: the Kbd's height and text exactly; the height roughly, as it was
-const KBD_SAYS = 'In 14px UI text it is an 18.4px key with 12px text.';
-const KBD_ROUGHLY = 'In 14px UI text it is about an 18px key with 12px text.';
-const CODE_SAYS = "At the default md size it renders at ~87.5% of the surrounding text's font-size.";
-// The key as the page gives it: 18.4px high, which its drawing does not mark (no whole number for a label)
-const kbdPage = (sizes = {}) => drawnOnPage({ name: 'kbd', title: 'Kbd', html: '<kbd class="vane-kbd" data-size="md">Ctrl</kbd>', family: 'sans-serif', says: KBD_SAYS, Height: null, box: 18.4, ...sizes });
-// Wide enough for "npm" in 21px monospace too
-const codePage = (sizes = {}) => drawnOnPage({ name: 'code', title: 'Code', html: '<code class="vane-code" data-size="md">npm</code>', family: 'monospace', says: CODE_SAYS, Text: 14, width: 40, ...sizes });
 /** Every size of PAGE_SAYS as `<page> <word>`: the size its page gives, and another one. */
 const CLAIMED = {
-  // The only label of the Kbd's drawing here: without it the drawing marks no size at all
-  'kbd Text': { page: kbdPage, gives: 12, wrong: 14, alone: true },
   'code Text': { page: codePage, gives: 14, wrong: 12 },
-};
-/** Every size PAGE_SAYS holds a drawn component to that its drawing does not mark: the size it has, and another */
-const MEASURED = {
-  'kbd Height': { page: kbdPage, gives: 18.4, sizes: (box) => ({ box }), wrong: 20 },
 };
 
 test('a drawing shows the sizes its page gives, for every size the audit holds a page to', async (t) => {
   // A claim added to PAGE_SAYS, or taken from it, changes what the audit holds the drawings to: it gets its case here
-  assert.deepEqual(Object.entries(PAGE_SAYS).flatMap(([name, claims]) => claims.map(({ word }) => `${name} ${word}`)).sort(), [...Object.keys(CLAIMED), ...Object.keys(MEASURED)].sort());
-  assert.deepEqual(Object.entries(PAGE_SAYS).flatMap(([name, claims]) => claims.filter(({ of }) => of).map(({ word }) => `${name} ${word}`)).sort(), Object.keys(MEASURED).sort());
+  assert.deepEqual(Object.entries(PAGE_SAYS).flatMap(([name, claims]) => claims.map(({ word }) => `${name} ${word}`)).sort(), Object.keys(CLAIMED).sort());
   if (skipWithoutChromium(t, unavailable)) return;
   for (const [name, claims] of Object.entries(PAGE_SAYS)) {
-    for (const { word, needed, of } of claims) {
-      if (of) {
-        const { page, gives, sizes, wrong } = MEASURED[`${name} ${word}`];
-        assert.deepEqual(await audit(page(sizes(gives))), [], `${name} ${word}: the component is as the page says`);
-        assert.deepEqual(await audit(page(sizes(wrong))), [`blueprint ${name}: the page says the ${word.toLowerCase()} is ${gives}px, the component in the drawing measures ${wrong}px`], `${name} ${word}: the component is not`);
-        assert.deepEqual(await audit(page({ ...sizes(wrong), says: 'A key.' })), [], `${name} ${word}: the page gives no size`);
-        continue;
-      }
-      const { page, gives, wrong, alone } = CLAIMED[`${name} ${word}`];
+    for (const { word, needed } of claims) {
+      const { page, gives, wrong } = CLAIMED[`${name} ${word}`];
       assert.deepEqual(await audit(page({ [word]: gives })), [], `${name} ${word}: the label agrees with the page`);
       assert.deepEqual(await audit(page({ [word]: wrong })), [`blueprint ${name}: the label "${word}" says ${wrong}, the page says ${gives}px`], `${name} ${word}: the label disagrees with the page`);
-      assert.deepEqual(await audit(page({ [word]: wrong, says: 'A key.' })), [], `${name} ${word}: the page gives no size`);
-      assert.deepEqual(await audit(page({ [word]: null })), [
-        ...(alone ? [`blueprint ${name}: no label shows a size`] : []),
-        ...(needed ? [`blueprint ${name}: it has no label "${word}", the page says ${gives}px`] : []),
-      ], `${name} ${word}: the drawing has no label of the size`);
+      assert.deepEqual(await audit(page({ [word]: wrong, says: 'No size.' })), [], `${name} ${word}: the page gives no size`);
+      assert.deepEqual(await audit(page({ [word]: null })), needed ? [`blueprint ${name}: it has no label "${word}", the page says ${gives}px`] : [], `${name} ${word}: the drawing has no label of the size`);
     }
   }
 });
 
 test('a size a page gives only roughly holds its drawing to nothing, and a percentage is of the paragraph that gives it', async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
-  // "about an 18px key": the key's height is no claim, whatever it is and whatever a label says; the Text label still is
-  assert.deepEqual(await audit(kbdPage({ says: KBD_ROUGHLY, box: 21 })), []);
-  assert.deepEqual(await audit(kbdPage({ says: KBD_ROUGHLY, Height: 21 })), []);
-  assert.deepEqual(await audit(kbdPage({ says: KBD_ROUGHLY, Text: 14, Height: 21 })), ['blueprint kbd: the label "Text" says 14, the page says 12px']);
+  assert.deepEqual(await audit(codePage({ says: CODE_ROUGHLY, Text: 12 })), []);
+  assert.deepEqual(await audit(codePage({ says: CODE_ROUGHLY, Text: null })), []);
+  // Another number of the paragraph given roughly does not make this one rough
+  assert.deepEqual(await audit(codePage({ says: `In about 16px text: ${CODE_SAYS}`, Text: 12 })), ['blueprint code: the label "Text" says 12, the page says 14px']);
   // 87.5% of a paragraph in 24px text is 21px
   assert.deepEqual(await audit(codePage({ size: 24 })), ['blueprint code: the label "Text" says 14, the page says 21px']);
   assert.deepEqual(await audit(codePage({ Text: 21, size: 24 })), []);

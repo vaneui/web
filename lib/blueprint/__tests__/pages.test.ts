@@ -124,39 +124,24 @@ test('the pages still give the sizes the audit holds their drawings to', async (
   assert.deepEqual(missing, []);
 });
 
-test('the audit holds a drawing only to a size it marks or measures, and its page gives exactly', async () => {
+test('the audit holds a drawing only to a size it marks, and its page gives exactly', async () => {
   const { PAGE_SAYS, ROUGHLY } = await import('../../../scripts/audit-site.mjs');
   const { blueprintPages } = await import('../../../app/blueprint/pages');
-  type Claim = { word: string; says: string; of?: string; measure?: string };
-  const claimsOf = Object.entries(PAGE_SAYS as Record<string, Claim[]>);
-  // The audit reads a claim from the label of its word, or from the part it names (`of`): else it is checked nowhere.
-  const unmarked = claimsOf.flatMap(([slug, claims]) => claims
-    .filter(({ word, of, measure }) => !(of && measure) && !blueprintPages[slug].marks.some((mark) => mark.word === word))
+  // The audit reads a claim from the label of its word: without one it is checked nowhere
+  const unmarked = Object.entries(PAGE_SAYS).flatMap(([slug, claims]) => claims
+    .filter(({ word }) => !blueprintPages[slug].marks.some((mark) => mark.word === word))
     .map(({ word }) => `${slug}: "${word}", which its drawing does not mark`));
   // A label gives the size to the tenth and the audit compares it as a number, so "about 18px" holds it to nothing
-  const rough = claimsOf.flatMap(([slug, claims]) => {
+  const rough = Object.entries(PAGE_SAYS).flatMap(([slug, claims]) => {
     const text = fs.readFileSync(path.join(__dirname, `../../../app/docs/data/basic-components/${slug}.md`), 'utf8');
     return claims.flatMap(({ word, says }) => {
       const found = new RegExp(says, 'd').exec(text);
       if (!found?.indices?.[1]) return [];
       const before = text.slice(0, found.indices[1][0]);
-      return (ROUGHLY as RegExp).test(before) ? [`${slug}: "${word}" is a size the page gives only roughly ("${before.slice(-20)}${found[1]}")`] : [];
+      return ROUGHLY.test(before) ? [`${slug}: "${word}" is a size the page gives only roughly ("${before.slice(-20)}${found[1]}")`] : [];
     });
   });
   assert.deepEqual([...unmarked, ...rough], []);
-});
-
-test('the Kbd page gives the height and text size of the key it draws, in pixels', async () => {
-  const { PAGE_SAYS } = await import('../../../scripts/audit-site.mjs');
-  const kbd = (PAGE_SAYS as Record<string, { word: string; says: string; of?: string; measure?: string }[]>).kbd;
-  // One sentence gives both, and the audit measures the key the drawing shows against it (18.4px in 14px text)
-  assert.deepEqual(kbd.map(({ word, of, measure }) => ({ word, of, measure })), [
-    { word: 'Text', of: undefined, measure: undefined },
-    { word: 'Height', of: '.vane-kbd', measure: 'height' },
-  ]);
-  const text = fs.readFileSync(path.join(__dirname, '../../../app/docs/data/basic-components/kbd.md'), 'utf8');
-  const said = kbd.map(({ says }) => new RegExp(says).exec(text)?.[1]);
-  assert.ok(said.every(Boolean), 'kbd.md gives no sentence like "it is an 18.4px key with 12px text"');
 });
 
 test('the audit expects a drawing on the same pages, and on the landing', async () => {
