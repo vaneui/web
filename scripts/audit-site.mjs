@@ -125,7 +125,7 @@ export function blockStepIssues({ heading, steps, code }, expected) {
     .map(([, from]) => from.split('/').slice(0, from.startsWith('@') ? 2 : 1).join('/')).filter((name) => !/^(react|react-dom|next)$/.test(name));
   const styles = [['@vaneui/charts', '@vaneui/charts/css'], ['@vaneui/md', '@vaneui/md/styles']].filter(([name]) => packages.includes(name)).map(([, style]) => style);
 
-  const order = ['install', ...(styles.length ? ['styles'] : []), 'tailwind', 'code'];
+  const order = ['install', 'tailwind', ...(styles.length ? ['styles'] : []), 'code'];
   const shown = steps.filter((each) => each.drawn).sort((a, b) => a.top - b.top);
   if (shown.map(({ name }) => name).join() !== order.join()) return [`the steps to use the code are ${shown.map(({ name }) => name).join(', ') || 'missing'}, not ${order.join(', ')}`];
   if (heading === null || heading > shown[0].top) issues.push('the steps to use the code do not stand under "Copy the code"');

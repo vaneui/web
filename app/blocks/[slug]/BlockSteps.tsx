@@ -23,16 +23,6 @@ export function BlockSteps({ slug, source }: { slug: string; source: string }) {
       title: 'Install',
       content: <InstallBox command={`npm install ${packages.join(' ')}`}/>,
     },
-    ...(styles.length ? [{
-      name: 'styles',
-      title: 'Add the styles',
-      content: (
-        <>
-          <Text sm tertiary>Put {styles.length > 1 ? 'these lines' : 'this line'} in your main CSS file, right after the VaneUI imports.</Text>
-          <CodeBlock code={styles.map(name => `@import "${name}";`).join('\n')} language="css"/>
-        </>
-      ),
-    }] : []),
     {
       name: 'tailwind',
       title: 'Check your setup',
@@ -48,6 +38,16 @@ export function BlockSteps({ slug, source }: { slug: string; source: string }) {
         </Text>
       ),
     },
+    ...(styles.length ? [{
+      name: 'styles',
+      title: 'Add the styles',
+      content: (
+        <>
+          <Text sm tertiary>Put {styles.length > 1 ? 'these lines' : 'this line'} in your main CSS file, right after the VaneUI imports.</Text>
+          <CodeBlock code={styles.map(name => `@import "${name}";`).join('\n')} language="css"/>
+        </>
+      ),
+    }] : []),
     {
       name: 'code',
       title: 'Paste the code',

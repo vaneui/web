@@ -35,7 +35,7 @@ const MAX_BUILDS = 12;
 /**
  * @typedef {{ path: string, files: Record<string, string> }} Page its route, and its files by their path in the app
  * @typedef {{ page: string, mode: string, error: string }} Finding
- * @typedef {{ status: number | null, pageErrors: string[], console: { type: string, text: string, url: string }[], overlay: string | null }} Opened
+ * @typedef {{ status: number | null, pageErrors: string[], console: { type: string, text: string, url: string }[], overlay: string | null, unstyled?: boolean }} Opened
  */
 
 /* ---------- Arguments ---------- */
@@ -183,7 +183,7 @@ const HYDRATION = /hydrat|did(?:n't| not) match|Minified React error #(418|419|4
  * @param {Opened} opened
  * @returns {Finding[]}
  */
-export function pageFindings(page, mode, { status, pageErrors, console: messages, overlay }) {
+export function pageFindings(page, mode, { status, pageErrors, console: messages, overlay, unstyled }) {
   const kind = (what, text) => `${HYDRATION.test(text) ? 'hydration' : what} error: ${text}`;
   const errors = [
     ...(status === 200 ? [] : [status === null ? 'no answer from the server' : `HTTP status ${status}`]),
@@ -191,6 +191,7 @@ export function pageFindings(page, mode, { status, pageErrors, console: messages
     ...messages.filter(({ type, text, url }) => type === 'error' && !(MISSING.test(text) && URL.parse(url)?.pathname === MISSING_ON_PURPOSE))
       .map(({ text, url }) => kind('console', MISSING.test(text) ? `${text} ${url}` : text)),
     ...(overlay === null ? [] : [`error overlay: ${overlay}`]),
+    ...(unstyled ? ['no styles: a button has no padding, so the CSS lines of the guide do not work'] : []),
   ];
   return errors.map((error) => ({ page, mode, error }));
 }
@@ -280,7 +281,9 @@ async function prepareApp(dir, styles) {
   const { css, layout } = readGuide(fs.readFileSync(GUIDE, 'utf8'));
   fs.writeFileSync(path.join(dir, 'app/globals.css'), appCss(css, styles));
   fs.writeFileSync(path.join(dir, 'app/layout.tsx'), layout);
-  fs.cpSync(PUBLIC, path.join(dir, 'public'), { recursive: true });
+  // Tailwind would read class names in the docs text, and hide that the guide's `@source` line does not work
+  const isDocsText = (file) => /^llms.*\.txt$/.test(path.basename(file));
+  fs.cpSync(PUBLIC, path.join(dir, 'public'), { recursive: true, filter: (file) => !isDocsText(file) });
   // Next.js refuses a page and a public file at one address
   if (fs.existsSync(path.join(dir, 'app/favicon.ico'))) fs.rmSync(path.join(dir, 'public/favicon.ico'), { force: true });
 }
@@ -334,11 +337,17 @@ function readOverlay() {
   return texts.join(': ') || dialog.textContent.trim();
 }
 
+/** Runs in the page: whether a button of the library has no padding, as with no stylesheet or a wrong `@source` path */
+function readUnstyled() {
+  const button = document.querySelector('button.vane-button:not(.vane-icon-button)');
+  return !!button && getComputedStyle(button).paddingInlineStart === '0px';
+}
+
 /** @returns {Promise<Opened>} */
 async function openPage(browser, url) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   /** @type {Opened} */
-  const opened = { status: null, pageErrors: [], console: [], overlay: null };
+  const opened = { status: null, pageErrors: [], console: [], overlay: null, unstyled: false };
   try {
     // The copied code names pictures on the site: this checkout's own, so a new one need not be online yet
     await context.route(`${SITE}/**`, (route) => {
@@ -354,6 +363,7 @@ async function openPage(browser, url) {
     // React reports a failed hydration, and `next dev` opens its overlay, after the page has loaded
     await page.waitForTimeout(400);
     opened.overlay = await page.evaluate(readOverlay);
+    opened.unstyled = await page.evaluate(readUnstyled);
   } catch (error) {
     opened.pageErrors.push(`the page did not open: ${error.message.split('\n')[0]}`);
   } finally {

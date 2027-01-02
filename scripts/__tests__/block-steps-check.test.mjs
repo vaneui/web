@@ -36,7 +36,7 @@ function blockPage(all, wrong) {
   if (wrong.has('no-link')) note = 'This block needs the Tailwind CSS setup.';
   const tailwind = `<p data-block-step="tailwind"${wrong.has('script-only') ? ' hidden' : ''}>${note}</p>`;
   const file = `<div data-block-step="code">${copyButton('Copy', `${code.join('\n')}\n`)}${sample(code)}</div>`;
-  const steps = wrong.has('order') ? [file, install, styles, tailwind] : [install, styles, tailwind, file];
+  const steps = wrong.has('order') ? [file, install, tailwind, styles] : [install, tailwind, styles, file];
   return `<main><h1>Block</h1><h2>Copy the code</h2>${steps.join('')}</main>`;
 }
 
@@ -90,8 +90,8 @@ test('a page with every step and a page with only the command and the note pass'
 test('each wrong step is reported', { timeout: 180_000 }, async (t) => {
   if (skipWithoutChromium(t, unavailable)) return;
   for (const [wrong, pattern] of [
-    ['order', /^1280px: the steps to use the code are code, install, styles, tailwind, not install, styles, tailwind, code$/],
-    ['no-styles', /the steps to use the code are install, tailwind, code, not install, styles, tailwind, code/],
+    ['order', /^1280px: the steps to use the code are code, install, tailwind, styles, not install, tailwind, styles, code$/],
+    ['no-styles', /the steps to use the code are install, tailwind, code, not install, tailwind, styles, code/],
     ['script-only', /without JavaScript, the steps to use the code are install, styles, code, not/],
     ['package-missing', /the install command leaves out lucide-react/],
     ['package-extra', /the install command names @vaneui\/md, which the code does not import/],

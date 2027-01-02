@@ -67,7 +67,7 @@ test('every block page: the steps stand under "Copy the code" in the order a per
   for (const { slug } of BLOCKS) {
     const markup = await html(slug);
     const steps = stepsOf(markup);
-    const expected = ['install', ...(blockNeeds(source(slug), PREBUILT).styles.length ? ['styles'] : []), 'tailwind', 'code'];
+    const expected = ['install', 'tailwind', ...(blockNeeds(source(slug), PREBUILT).styles.length ? ['styles'] : []), 'code'];
     const heading = [...markup.matchAll(/<h2\b[^>]*>(.*?)<\/h2>/gs)].find(match => prose(match[1]) === 'Copy the code');
     if (steps.map(({ name }) => name).join() !== expected.join()) wrong.push(`${slug}: ${steps.map(({ name }) => name).join() || 'no steps'}, not ${expected.join()}`);
     else if (!heading || heading.index > steps[0].at) wrong.push(`${slug}: the steps do not stand under "Copy the code"`);

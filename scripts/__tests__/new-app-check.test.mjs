@@ -245,6 +245,7 @@ test('each kind of error is a finding with its page and its mode', () => {
     ['a console error', { console: [{ type: 'error', text: 'Each child in a list should have a unique "key" prop.', url: '' }] }, /unique "key" prop/],
     ['a file that is missing', { console: [{ type: 'error', text: 'Failed to load resource: the server responded with a status of 404 (Not Found)', url: 'http://localhost:3000/images/a.png' }] }, /404.*\/images\/a\.png|\/images\/a\.png.*404/],
     ['the overlay', { overlay: 'Event handlers cannot be passed to Client Component props.' }, /overlay.*Event handlers cannot be passed/is],
+    ['a page without the styles', { unstyled: true }, /no styles/],
     ['a hydration warning in dev', { console: [{ type: 'error', text: "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties.", url: '' }] }, /hydration/i],
     ['a hydration error of a build', { pageErrors: ['Minified React error #418; visit https://react.dev/errors/418 for the full message'] }, /hydration/i],
   ]) {

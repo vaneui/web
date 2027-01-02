@@ -29,7 +29,7 @@ The `@source` line lets Tailwind find the classes VaneUI components use. Its pat
 @source "../../node_modules/@vaneui/ui";
 ```
 
-A wrong path gives no error. Parts of the look go missing instead, such as the layouts for phones. To check yours, make the browser window narrow: a `Row` with `mobileStack` should turn into a column.
+A wrong path gives no error, but components show without their layout, spacing and colors. The card on the first page below should have a border, padding and two buttons side by side.
 
 See [Installation](/docs/getting-started/installation) for the prebuilt stylesheet if you don't use Tailwind CSS.
 
