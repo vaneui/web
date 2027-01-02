@@ -29,6 +29,7 @@ A Mark takes the size of the text around it, in body copy, a subheading, a secti
 ```tsx demo
 <Col>
   <Text>Body text with a <Mark>highlighted phrase</Mark> inline.</Text>
+  <Text>Body text with a <Mark lg>larger highlight</Mark>.</Text>
   <Title>Subheading with <Mark>highlighted text</Mark> inside.</Title>
   <SectionTitle>Section heading with <Mark>a highlight</Mark>.</SectionTitle>
   <PageTitle>Page title <Mark>highlight</Mark></PageTitle>

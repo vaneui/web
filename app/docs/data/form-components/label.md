@@ -57,20 +57,17 @@ Labels default to `inheritAppearance`: they take their color from the surroundin
 </Row>
 ```
 
-## Variants
+## On a filled surface
 
-A Label has no background, so `filled` and `outline` look the same. Inside a filled component, such as a filled Card, the label changes color to stay readable. For a colored pill beside a field, use a `Badge` or `Chip`.
+A Label has no background, so it has no variants. Inside a filled component, such as a filled Card, it changes color to stay readable. For a colored pill beside a field, use a `Badge` or `Chip`.
 
 ```tsx demo
-<Col>
-  <Row flexWrap>
-    <Label success>outline success</Label>
-    <Label danger>outline danger</Label>
-  </Row>
+<Row flexWrap>
+  <Label success>success, on the page</Label>
   <Card success filled wFit>
-    <Label success filled>filled success, on a matching filled Card</Label>
+    <Label success>success, on a filled Card</Label>
   </Card>
-</Col>
+</Row>
 ```
 
 ## States

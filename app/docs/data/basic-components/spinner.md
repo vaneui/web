@@ -61,7 +61,7 @@ The ring is drawn in the current text color, so on a plain surface an appearance
 
 ## On a filled surface
 
-A Spinner paints no background, so `filled` and `ghost` add none. On a filled Card, Section or Alert the ring takes the text color of that surface, whatever its appearance.
+A Spinner paints no background, so it has no variants. On a filled Card, Section or Alert the ring takes the text color of that surface, whatever its appearance.
 
 ```tsx demo
 <Row flexWrap>

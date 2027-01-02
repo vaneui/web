@@ -344,7 +344,7 @@ How text wraps and how spaces are kept.
 | `whitespacePreLine` | Keeps line breaks, joins spaces and wraps |
 | `whitespaceBreakSpaces` | Keeps spaces, also at line ends, and wraps |
 
-On typography, on controls such as `Button`, `Badge`, `Code` and `Input`, and on `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card` and `Section`. The setting is inherited, so `<Row whitespaceNowrap>` keeps every line of text in the row from wrapping.
+On typography, on controls such as `Button`, `Badge`, `Code` and `Textarea`, and on `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card` and `Section`. The setting is inherited, so `<Row whitespaceNowrap>` keeps every line of text in the row from wrapping.
 
 ### Numbers
 

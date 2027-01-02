@@ -83,7 +83,7 @@ Sections support color appearances: `primary`, `secondary`, `success`, `danger`,
 
 ## Variants
 
-`outline` is the default. Add an appearance and `filled` for a solid background, such as `info filled`. `filled` alone is a `primary` one. `shadow` adds a drop shadow, which belongs on a band that sticks above the page, not on one in the page flow (see [Elevation](/docs/foundations/elevation)).
+`outline` is the default. Add an appearance and `filled` for a solid background, such as `info filled`. Without an appearance, `filled` takes the color around it, which is `primary` on the page. `shadow` adds a drop shadow, which belongs on a band that sticks above the page, not on one in the page flow (see [Elevation](/docs/foundations/elevation)).
 
 ```tsx demo
 <Col>
