@@ -27,7 +27,7 @@ function OverlaysDemo() {
       </Tooltip>
       <Button filled onClick={() => setOpen(true)}>Open dialog</Button>
       <ThemeProvider themeDefaults={CLOSE_ON_PHOTO}>
-        <Modal open={open} onClose={() => setOpen(false)} noGap overflowHidden aria-labelledby="visit-title">
+        <Modal open={open} onClose={() => setOpen(false)} overflowHidden aria-labelledby="visit-title">
           {/* Close button pinned to the dialog's top corner, over the photo; its look comes from CLOSE_ON_PHOTO */}
           <ModalCloseButton aria-label="Close" className="absolute top-3 right-3 z-10"/>
           <Img src="/puppy-full.webp" alt="Oliver, a brown puppy, sitting in dry grass" width={480} height={256}

@@ -24,7 +24,7 @@ Use Mark for the words that matter to what the reader is doing right now: the ma
 
 ## Sizes
 
-A Mark takes the size of the text around it, in body copy, a subheading, a section heading or a page title. The size props (`xs` to `xl`) do not change the text: they only set how round the corners of a `rounded` Mark are.
+A Mark takes the size of the text around it, in body copy, a subheading, a section heading or a page title. A size (`xs` to `xl`) sets its text to the size of a `Text` of that name: `<Mark lg>`.
 
 ```tsx demo
 <Col>
@@ -145,7 +145,7 @@ What you add:
 
 ### Can a Mark be smaller or larger than the sentence around it?
 
-No. A Mark takes the size of the text around it, so a size prop changes only the corner radius of a `rounded` Mark. To make the highlighted words larger, size the Text or heading that holds them. For a separate, smaller label beside the text, use a Badge instead of a Mark.
+Yes, with a size prop: `<Mark lg>` has the text size of `<Text lg>`. Without one it takes the size of the text around it, which suits a highlight inside a sentence. For a separate, smaller label beside the text, use a Badge instead of a Mark.
 
 ### Should search results use the default warning appearance?
 

@@ -38,33 +38,33 @@ A Divider is one line between two groups on one surface: the groups of a menu, t
 
 ## Sizes
 
-A Divider is always 1px thick. To add space above and below it, pass `padding`. The size (`xs` to `xl`, `md` by default) sets how much: `<Divider lg padding />`.
+A Divider is always 1px thick. Without a size it has no space of its own: the gap of the `Col` around it places it. A size (`xs` to `xl`) adds space above and below it, or on both sides of a `vertical` one: `<Divider lg />`. For the `md` space, write `<Divider md />`.
 
 ```tsx demo
 <Col lg>
   <div>
     <Text fontSemibold>Divider xs</Text>
-    <Divider xs padding />
+    <Divider xs />
     <Text>Content after xs divider</Text>
   </div>
   <div>
     <Text fontSemibold>Divider sm</Text>
-    <Divider sm padding />
+    <Divider sm />
     <Text>Content after sm divider</Text>
   </div>
   <div>
-    <Text fontSemibold>Divider md (default)</Text>
-    <Divider padding />
+    <Text fontSemibold>Divider md</Text>
+    <Divider md />
     <Text>Content after md divider</Text>
   </div>
   <div>
     <Text fontSemibold>Divider lg</Text>
-    <Divider lg padding />
+    <Divider lg />
     <Text>Content after lg divider</Text>
   </div>
   <div>
     <Text fontSemibold>Divider xl</Text>
-    <Divider xl padding />
+    <Divider xl />
     <Text>Content after xl divider</Text>
   </div>
 </Col>

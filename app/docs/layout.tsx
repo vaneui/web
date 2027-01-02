@@ -80,7 +80,7 @@ export default function DocsLayout({children}: DocsLayoutProps) {
              aria-label="Documentation menu"
              // The body is the whole nav: as a description, screen readers would read every link on open
              aria-describedby={undefined}
-             sharp noShadow noGap hFull noAnimation overlayProps={{transparent: true}}
+             sharp noShadow hFull noAnimation overlayProps={{transparent: true}}
              className="lp-site max-w-none max-h-none">
         <Row noGap borderB justifyBetween noShrink className="h-14 pl-4">
           {/* Closing first returns focus to the menu button before the docs layout unmounts */}

@@ -109,7 +109,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
   return (
     // `sm` keeps the padding compact; the width token is widened so results have room
     <Modal sm open={open} onClose={onClose} onExitComplete={onExitComplete} initialFocus={inputRef}
-           aria-label="Search documentation" sharp noGap style={{ '--modal-width-sm': '40rem' } as React.CSSProperties}
+           aria-label="Search documentation" sharp style={{ '--modal-width-sm': '40rem' } as React.CSSProperties}
            overlayProps={{ itemsStart: true, className: 'px-4 pt-[12vh] max-mobile:px-2 max-mobile:pt-2' }}
            className="lp-site max-h-[min(40rem,80dvh)] max-mobile:max-h-[calc(100dvh-1rem)]">
       {/* Search field: the input owns focus; arrows move the selection through the list below */}
