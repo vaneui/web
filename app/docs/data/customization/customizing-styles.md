@@ -24,7 +24,7 @@ VaneUI's classes read CSS variables, such as `border-(--border-color)`, `text-(-
 ```tsx
 // VaneUI generates: border-(--border-color)
 // Your class:       border-red-300
-// Result:           border-red-300 (VaneUI class removed)
+// Result:           border-red-300 applies
 <Card className="border-red-300">Custom border</Card>
 ```
 
@@ -71,7 +71,7 @@ You can override each state on its own:
 
 ### Non-conflicting properties are preserved
 
-`twMerge` removes only classes that set the **same CSS property**. Others stay:
+`twMerge` replaces only classes that set the **same CSS property**. Others stay:
 
 ```tsx
 // border-width and border-color are separate properties
@@ -127,7 +127,7 @@ Instead of replacing VaneUI's class with a utility like `border-red-300`, you ca
 
 The two ways differ:
 
-- **`className="border-red-300"`** is a fixed color that ignores the theme. VaneUI's `border-(--border-color)` class is removed.
+- **`className="border-red-300"`** is a fixed color that ignores the theme. VaneUI's `border-(--border-color)` class no longer applies.
 - **`className="[--border-color:...]"`** keeps VaneUI's class and changes its value. [Children inherit](/docs/customization/variant-inheritance) the new value if they set no colors of their own.
 
 In the demo below, the bordered `Row` and the `Blockquote` have no appearance of their own, so they take the Card's red. `Input`, `Button` and `Badge` set their own color variables and keep their colors. `Divider` uses a separate variable, `--divider-color`, so it does not change either.
