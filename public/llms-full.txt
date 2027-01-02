@@ -1,13 +1,13 @@
 # VaneUI Documentation
 
-> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.21.0),
+> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.22.0),
 > every doc page concatenated into one file. Each page starts with `# <page name>`, its URL and
 > one import line for the `@vaneui/ui` exports its examples use. Component pages end with
 > their props, grouped by category with defaults marked, generated from the installed package.
 
 - Repository: https://github.com/vaneui/vaneui
 - Documentation: https://vaneui.com
-- Package: `@vaneui/ui` 1.21.0
+- Package: `@vaneui/ui` 1.22.0
 - Index: https://vaneui.com/llms.txt
 - Contact: hello@vaneui.com
 
@@ -6031,7 +6031,7 @@ No. A `<button>` inside an `<a>` nests two interactive elements, which HTML does
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # IconButton
 
@@ -6312,7 +6312,7 @@ Yes. IconButton takes the same three variants as Button: `outline` (the default)
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # NavLink
 
@@ -6650,7 +6650,7 @@ NavLink's theme has two parts, `root` for the link and `label` for its text span
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Badge
 
@@ -6909,7 +6909,7 @@ Badge paints its own colors, so a default Badge stays `secondary` and `outline` 
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Chip
 
@@ -7203,7 +7203,7 @@ Pass `whitespaceNormal`. Chip defaults to `whitespaceNowrap`, so its label stays
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Code
 
@@ -7408,7 +7408,7 @@ Code defaults to the `secondary` appearance, a light gray background. Pass anoth
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Kbd
 
@@ -7615,7 +7615,7 @@ No. Kbd only displays a key: it handles no events and takes no focus. Add the ke
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Mark
 
@@ -7645,11 +7645,12 @@ Use Mark for the words that matter to what the reader is doing right now: the ma
 
 ## Sizes
 
-A Mark takes the size of the text around it, in body copy, a subheading, a section heading or a page title. The size props (`xs` to `xl`) do not change the text: they only set how round the corners of a `rounded` Mark are.
+A Mark takes the size of the text around it, in body copy, a subheading, a section heading or a page title. A size (`xs` to `xl`) sets its text to the size of a `Text` of that name: `<Mark lg>`.
 
 ```tsx demo
 <Col>
   <Text>Body text with a <Mark>highlighted phrase</Mark> inline.</Text>
+  <Text>Body text with a <Mark lg>larger highlight</Mark>.</Text>
   <Title>Subheading with <Mark>highlighted text</Mark> inside.</Title>
   <SectionTitle>Section heading with <Mark>a highlight</Mark>.</SectionTitle>
   <PageTitle>Page title <Mark>highlight</Mark></PageTitle>
@@ -7766,7 +7767,7 @@ What you add:
 
 ### Can a Mark be smaller or larger than the sentence around it?
 
-No. A Mark takes the size of the text around it, so a size prop changes only the corner radius of a `rounded` Mark. To make the highlighted words larger, size the Text or heading that holds them. For a separate, smaller label beside the text, use a Badge instead of a Mark.
+Yes, with a size prop: `<Mark lg>` has the text size of `<Text lg>`. Without one it takes the size of the text around it, which suits a highlight inside a sentence. For a separate, smaller label beside the text, use a Badge instead of a Mark.
 
 ### Should search results use the default warning appearance?
 
@@ -8374,7 +8375,7 @@ The ring is drawn in the current text color, so on a plain surface an appearance
 
 ## On a filled surface
 
-A Spinner paints no background, so `filled` and `ghost` add none. On a filled Card, Section or Alert the ring takes the text color of that surface, whatever its appearance.
+A Spinner paints no background, so it has no variants. On a filled Card, Section or Alert the ring takes the text color of that surface, whatever its appearance.
 
 ```tsx demo
 <Row flexWrap>
@@ -8463,7 +8464,6 @@ On a filled Card, Section or Alert a Spinner takes the text color, whatever its 
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin` (default)
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
-- Variant: `filled`, `outline` (default), `ghost`
 
 Layout and utility props (Display, Hide, Show) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
@@ -9550,7 +9550,7 @@ It adds `data-skeleton`, `aria-busy="true"` and `inert` to the element that carr
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton` (default)
 
-Layout and utility props (Display, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Width, Show, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Display, Height, Hide, Max W, Overflow, Position, Responsive Width, Show, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Forms
 
@@ -10270,7 +10270,7 @@ Input puts a `<span>` around the `<input>`, so the `<input>` is not a direct chi
 - Validity: `invalid`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Align Self, Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Align Self, Border, Cursor, Display, Focus Visible, Height, Hide, Max W, Position, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Checkbox
 
@@ -10638,7 +10638,7 @@ A checked Checkbox adds its `value` to the form data, or `"on"` when it has no `
 - Validity: `invalid`
 - Variant: `filled` (default), `outline`, `ghost`
 
-Layout and utility props (Align Self, Border, Cursor, Display, Focus Visible, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Align Self, Border, Cursor, Display, Focus Visible, Height, Hide, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Label
 
@@ -10701,20 +10701,17 @@ Labels default to `inheritAppearance`: they take their color from the surroundin
 </Row>
 ```
 
-## Variants
+## On a filled surface
 
-A Label has no background, so `filled` and `outline` look the same. Inside a filled component, such as a filled Card, the label changes color to stay readable. For a colored pill beside a field, use a `Badge` or `Chip`.
+A Label has no background, so it has no variants. Inside a filled component, such as a filled Card, it changes color to stay readable. For a colored pill beside a field, use a `Badge` or `Chip`.
 
 ```tsx demo
-<Col>
-  <Row flexWrap>
-    <Label success>outline success</Label>
-    <Label danger>outline danger</Label>
-  </Row>
+<Row flexWrap>
+  <Label success>success, on the page</Label>
   <Card success filled wFit>
-    <Label success filled>filled success, on a matching filled Card</Label>
+    <Label success>success, on a filled Card</Label>
   </Card>
-</Col>
+</Row>
 ```
 
 ## States
@@ -10880,9 +10877,8 @@ A `<label>` passes its clicks and its text only to labelable native elements, su
 - Text Decoration: `underline`, `lineThrough`, `noUnderline`, `overline`
 - Text Transform: `uppercase`, `lowercase`, `capitalize`, `normalCase`
 - Truncate: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
-- Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Width, Ring, Shadow, Show, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Field
 
@@ -11263,7 +11259,7 @@ The message is a `<p>` linked to the control with `aria-describedby`, not a live
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transparent, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Textarea
 
@@ -11471,8 +11467,9 @@ Make the Textarea controlled, set `maxLength`, and put the count in the `descrip
 - Truncate: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
 - Validity: `invalid`
 - Variant: `filled`, `outline` (default), `ghost`
+- Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Align Self, Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Align Self, Border, Cursor, Display, Focus Visible, Height, Hide, Max W, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Select
 
@@ -11818,7 +11815,7 @@ Set its `value` to an empty string. With `required`, the Select then fails valid
 - Validity: `invalid`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Align Self, Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Align Self, Border, Cursor, Display, Focus Visible, Height, Hide, Max W, Position, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Radio
 
@@ -12088,7 +12085,7 @@ Yes. Radios that share a `name` exclude each other in the browser. You then hand
 - Validity: `invalid`
 - Variant: `filled` (default), `outline`, `ghost`
 
-Layout and utility props (Align Self, Border, Cursor, Display, Focus Visible, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Align Self, Border, Cursor, Display, Focus Visible, Height, Hide, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 ## RadioGroup props
 
@@ -12113,7 +12110,7 @@ Layout and utility props (Align Self, Border, Cursor, Display, Focus Visible, He
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Pointer Events, Position, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # SegmentedControl
 
@@ -12457,7 +12454,7 @@ Pass `value` and `onChange` when something else on the screen reads the choice, 
 - Skeleton: `skeleton`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Display, Hide, Items, Justify, Overflow, Position, Responsive Width, Show, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Display, Hide, Items, Overflow, Position, Responsive Width, Show, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 ## SegmentedControlItem props
 
@@ -12661,7 +12658,7 @@ The same as a Checkbox: its `value`, or `"on"` without one, when it is on, and n
 - Validity: `invalid`
 - Variant: `filled` (default), `outline`, `ghost`
 
-Layout and utility props (Align Self, Border, Cursor, Display, Focus Visible, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Align Self, Border, Cursor, Display, Focus Visible, Height, Hide, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Text
 
@@ -13050,7 +13047,7 @@ Use [Link](/docs/typography-components/link). Text with `href` renders an `<a>` 
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Cursor, Display, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Cursor, Display, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # PageTitle
 
@@ -14096,7 +14093,6 @@ Link is `fontSans` by default, so inside a `Text` with `fontSerif` or `fontMono`
 - Text Transform: `uppercase`, `lowercase`, `capitalize`, `normalCase`
 - Text Wrap: `textBalance`, `textPretty`
 - Truncate: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
-- Variant: `filled`, `outline`, `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
 Layout and utility props (Cursor, Display, Focus Visible, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
@@ -14483,7 +14479,7 @@ Yes. Set the size or color prop on that ListItem, and the other rows keep the Li
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Display, Gap, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Show, Transparent, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Display, Gap, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Width, Show, Transparent, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 ## ListItem props
 
@@ -14507,7 +14503,7 @@ Layout and utility props (Display, Gap, Height, Hide, Items, Justify, Max W, Ove
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Display, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Display, Height, Hide, Items, Justify, Overflow, Position, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Blockquote
 
@@ -14725,7 +14721,7 @@ Pass `noBorder`. Without the line, nothing sets the quote apart from the text ar
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Border, Cursor, Display, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Container
 
@@ -15028,7 +15024,7 @@ Sections support color appearances: `primary`, `secondary`, `success`, `danger`,
 
 ## Variants
 
-`outline` is the default. Add an appearance and `filled` for a solid background, such as `info filled`. `shadow` adds a drop shadow, which belongs on a band that sticks above the page, not on one in the page flow (see [Elevation](/docs/foundations/elevation)).
+`outline` is the default. Add an appearance and `filled` for a solid background, such as `info filled`. Without an appearance, `filled` takes the color around it, which is `primary` on the page. `shadow` adds a drop shadow, which belongs on a band that sticks above the page, not on one in the page flow (see [Elevation](/docs/foundations/elevation)).
 
 ```tsx demo
 <Col>
@@ -15695,7 +15691,7 @@ A Row keeps its children on one line, so when they need more width than the scre
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Pointer Events, Position, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Col
 
@@ -16159,7 +16155,7 @@ A Col is already a column, and `mobileStack` only turns a row into a column, so 
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Pointer Events, Position, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Stack
 
@@ -17745,7 +17741,7 @@ Grid cells stretch to the height of the tallest cell in their row, which is what
 - Tablet Cols: `tabletCols1`, `tabletCols2`, `tabletCols3`, `tabletCols4`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Max W, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Max W, Overflow, Pointer Events, Position, Responsive Width, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Divider
 
@@ -17789,33 +17785,33 @@ A Divider is one line between two groups on one surface: the groups of a menu, t
 
 ## Sizes
 
-A Divider is always 1px thick. To add space above and below it, pass `padding`. The size (`xs` to `xl`, `md` by default) sets how much: `<Divider lg padding />`.
+A Divider is always 1px thick. Without a size it has no space of its own: the gap of the `Col` around it places it. A size (`xs` to `xl`) adds space above and below it, or on both sides of a `vertical` one: `<Divider lg />`. For the `md` space, write `<Divider md />`.
 
 ```tsx demo
 <Col lg>
   <div>
     <Text fontSemibold>Divider xs</Text>
-    <Divider xs padding />
+    <Divider xs />
     <Text>Content after xs divider</Text>
   </div>
   <div>
     <Text fontSemibold>Divider sm</Text>
-    <Divider sm padding />
+    <Divider sm />
     <Text>Content after sm divider</Text>
   </div>
   <div>
-    <Text fontSemibold>Divider md (default)</Text>
-    <Divider padding />
+    <Text fontSemibold>Divider md</Text>
+    <Divider md />
     <Text>Content after md divider</Text>
   </div>
   <div>
     <Text fontSemibold>Divider lg</Text>
-    <Divider lg padding />
+    <Divider lg />
     <Text>Content after lg divider</Text>
   </div>
   <div>
     <Text fontSemibold>Divider xl</Text>
-    <Divider xl padding />
+    <Divider xl />
     <Text>Content after xl divider</Text>
   </div>
 </Col>
@@ -17976,9 +17972,8 @@ Add `aria-hidden="true"` to the Divider. By default it renders `role="separator"
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
-- Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Align Self, Display, Height, Hide, Items, Justify, Orientation, Overflow, Position, Responsive Sizing, Responsive Width, Show, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Align Self, Display, Height, Hide, Orientation, Overflow, Position, Responsive Width, Show, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Img
 
@@ -18232,7 +18227,7 @@ Yes: pass it to `as`, for example `<Img as={Image} src="/team.jpg" alt="The team
 - Skeleton: `skeleton`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Display, Focus Visible, Height, Hide, Items, Justify, Max W, Object Fit, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Display, Focus Visible, Height, Hide, Max W, Object Fit, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Table
 
@@ -18647,11 +18642,10 @@ Give the `Tr` an appearance and a variant, such as `<Tr filled info>` or `<Tr da
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
 - Striped: `striped`
-- Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
 - Vertical Align: `alignTop`, `alignMiddle`, `alignBottom`, `alignBaseline`
 
-Layout and utility props (Border, Hide, Responsive Sizing, Responsive Width, Show, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Hide, Responsive Width, Show, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 ## Thead props
 
@@ -18661,7 +18655,7 @@ Layout and utility props (Border, Hide, Responsive Sizing, Responsive Width, Sho
 - Variant: `filled`, `outline`, `ghost`
 - Vertical Align: `alignTop`, `alignMiddle`, `alignBottom`, `alignBaseline`
 
-Layout and utility props (Hide, Responsive Sizing, Show, Transparent) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Hide, Show, Transparent) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 ## Tbody props
 
@@ -18671,7 +18665,7 @@ Layout and utility props (Hide, Responsive Sizing, Show, Transparent) are listed
 - Variant: `filled`, `outline`, `ghost`
 - Vertical Align: `alignTop`, `alignMiddle`, `alignBottom`, `alignBaseline`
 
-Layout and utility props (Hide, Responsive Sizing, Show, Transparent) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Hide, Show, Transparent) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 ## Tfoot props
 
@@ -18681,7 +18675,7 @@ Layout and utility props (Hide, Responsive Sizing, Show, Transparent) are listed
 - Variant: `filled`, `outline`, `ghost`
 - Vertical Align: `alignTop`, `alignMiddle`, `alignBottom`, `alignBaseline`
 
-Layout and utility props (Hide, Responsive Sizing, Show, Transparent) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Hide, Show, Transparent) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 ## Tr props
 
@@ -18691,7 +18685,7 @@ Layout and utility props (Hide, Responsive Sizing, Show, Transparent) are listed
 - Variant: `filled`, `outline`, `ghost`
 - Vertical Align: `alignTop`, `alignMiddle`, `alignBottom`, `alignBaseline`
 
-Layout and utility props (Hide, Responsive Sizing, Show, Transparent) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Hide, Show, Transparent) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 ## Th props
 
@@ -18716,16 +18710,13 @@ Layout and utility props (Border, Height, Responsive Sizing, Responsive Width, W
 - Variant: `filled`, `outline` (default), `ghost`
 - Vertical Align: `alignTop`, `alignMiddle`, `alignBottom`, `alignBaseline`
 
-Layout and utility props (Border, Height, Responsive Sizing, Responsive Width, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Height, Responsive Width, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 ## Caption props
 
 - Appearance: `primary`, `accent`, `secondary` (default), `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Size: `xs`, `sm`, `md`, `lg`, `xl`
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
-- Variant: `filled`, `outline` (default), `ghost`
-
-Layout and utility props (Responsive Sizing) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Overlay
 
@@ -19040,10 +19031,9 @@ An Overlay at the end of `<body>` renders nothing on the server, because there i
 
 ## Props
 
-- Size: `xs`, `sm`, `md`, `lg`, `xl`
 - Skeleton: `skeleton`
 
-Layout and utility props (Blur, Display, Height, Hide, Items, Justify, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Show, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Blur, Display, Height, Hide, Items, Justify, Overflow, Pointer Events, Position, Responsive Width, Show, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Modal
 
@@ -19611,7 +19601,6 @@ Inside a `<form>`, a Button without a `type` is a submit button, Cancel included
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
-- Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
@@ -19620,7 +19609,7 @@ Inside a `<form>`, a Button without a `type` is a submit button, Cancel included
 - Truncate: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Display, Flex Direction, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 ## ModalHeader props
 
@@ -19670,7 +19659,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Cursor, Focus Visible, Responsive Sizing, Ring, Shadow, Transparent) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Focus Visible, Ring, Shadow, Transparent) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Popup
 
@@ -20032,7 +20021,6 @@ Popup works in every current browser. Where CSS anchor positioning is missing, a
 ## Props
 
 - Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
-- Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
@@ -20040,7 +20028,6 @@ Popup works in every current browser. Where CSS anchor positioning is missing, a
 - Placement: `placeTop`, `placeTopStart`, `placeTopEnd`, `placeBottom` (default), `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
 - Scroll Fade: `scrollFade`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
-- Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
@@ -20049,7 +20036,7 @@ Popup works in every current browser. Where CSS anchor positioning is missing, a
 - Truncate: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Align Self, Border, Clamp Height, Constrain Width, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Justify Self, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Align Self, Border, Clamp Height, Constrain Width, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Justify Self, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Menu
 
@@ -20431,7 +20418,6 @@ Menu has a theme node for each part: `menu.popup` for the dropdown, `menu.item` 
 ## Props
 
 - Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
-- Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
@@ -20439,7 +20425,6 @@ Menu has a theme node for each part: `menu.popup` for the dropdown, `menu.item` 
 - Placement: `placeTop`, `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart` (default), `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
 - Scroll Fade: `scrollFade` (default)
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
-- Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
@@ -20448,7 +20433,7 @@ Menu has a theme node for each part: `menu.popup` for the dropdown, `menu.item` 
 - Truncate: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Align Self, Border, Clamp Height, Constrain Width, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Justify Self, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Align Self, Border, Clamp Height, Constrain Width, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Justify Self, Overflow, Pointer Events, Position, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 ## MenuItem props
 
@@ -20470,7 +20455,7 @@ Layout and utility props (Align Self, Border, Clamp Height, Constrain Width, Dis
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 ## MenuLabel props
 
@@ -20489,10 +20474,9 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
 - Text Decoration: `underline`, `lineThrough`, `noUnderline`, `overline`
 - Text Transform: `uppercase`, `lowercase`, `capitalize`, `normalCase`
-- Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transition, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Tooltip
 
@@ -20767,7 +20751,6 @@ Avoid it. A screen reader reads the hint's text as the description of the trigge
 ## Props
 
 - Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
-- Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
@@ -20775,7 +20758,6 @@ Avoid it. A screen reader reads the hint's text as the description of the trigge
 - Placement: `placeTop` (default), `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
 - Scroll Fade: `scrollFade`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
-- Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
@@ -20784,7 +20766,7 @@ Avoid it. A screen reader reads the hint's text as the description of the trigge
 - Truncate: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
 - Variant: `filled` (default), `outline`, `ghost`
 
-Layout and utility props (Align Self, Border, Clamp Height, Constrain Width, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Justify Self, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Align Self, Border, Clamp Height, Constrain Width, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Justify Self, Overflow, Pointer Events, Position, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Empty States
 
@@ -24541,7 +24523,7 @@ How text wraps and how spaces are kept.
 | `whitespacePreLine` | Keeps line breaks, joins spaces and wraps |
 | `whitespaceBreakSpaces` | Keeps spaces, also at line ends, and wraps |
 
-On typography, on controls such as `Button`, `Badge`, `Code` and `Input`, and on `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card` and `Section`. The setting is inherited, so `<Row whitespaceNowrap>` keeps every line of text in the row from wrapping.
+On typography, on controls such as `Button`, `Badge`, `Code` and `Textarea`, and on `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container`, `Card` and `Section`. The setting is inherited, so `<Row whitespaceNowrap>` keeps every line of text in the row from wrapping.
 
 ### Numbers
 
