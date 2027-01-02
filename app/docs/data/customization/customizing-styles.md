@@ -9,9 +9,9 @@ VaneUI uses [`tailwind-merge`](https://github.com/dcastil/tailwind-merge) to com
 const finalClasses = twMerge(...themeGeneratedClasses, className);
 ```
 
-The losing class is removed from the list before the page renders. You need no `!important` or specificity tricks.
+The losing class no longer applies. You need no `!important` or specificity tricks.
 
-Classes such as `w-64` need your own Tailwind build: see [Installation](/docs/getting-started/installation).
+Classes such as `w-64` need your own Tailwind build: see [Installation](/docs/getting-started/installation). Without one they change nothing, and the component keeps its own padding, size, colors and corners.
 
 A class you add wins at every screen width, so `<Section className="py-8">` keeps `py-8` on a phone. Use classes for all sides at once, such as `py-*`, `px-*`, `p-*`, `gap-*` or a font size. A one-sided class such as `pt-*` or `gap-x-*` applies only from 1024px up. Below that, the component's own value wins. To pad only some sides, use props: `<Section paddingT>` has padding on top and none on the other sides ([Padding](/docs/reference/common-props#padding)).
 
