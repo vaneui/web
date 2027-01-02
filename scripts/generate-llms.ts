@@ -47,8 +47,9 @@ const COMPACT_INTRO = `# VaneUI
 > VaneUI is a React component library built on Tailwind CSS v4 with a boolean props API: write \`<Button primary lg filled>\` instead of variant strings.
 > Current release: \`${PACKAGE_NAME}\` ${pkg.version}.
 
-Props are grouped into mutually exclusive categories (size, appearance, variant, shape,
-padding and more), and only one value per category is active at a time. \`ThemeProvider\`
+Props are grouped into mutually exclusive categories (size, appearance, variant, shape
+and more), and only one value per category is active at a time. The side props of padding,
+margin and border add up: \`paddingT paddingStart\` applies both. \`ThemeProvider\`
 sets application-wide defaults, extra classes and theme overrides.
 
 - Package: \`${PACKAGE_NAME}\` ${pkg.version} (\`npm install ${PACKAGE_NAME}\`)

@@ -31,9 +31,6 @@ const STAYS: Record<string, string> = {
   'cohort-heatmap.tsx border-separate': 'the gaps between the cells of a heatmap',
   'cohort-heatmap.tsx border-spacing-1': 'the gaps between the cells of a heatmap',
   'cohort-heatmap.tsx rounded-md': 'a cell takes no shape prop',
-  'cta-band.tsx pt-12': 'the picture runs off the end and the bottom, so only two sides have room',
-  'cta-band.tsx ps-12': 'the picture runs off the end and the bottom, so only two sides have room',
-  'cta-band.tsx ps-8': 'the picture runs off the end and the bottom, so only two sides have room',
   'cta-band.tsx rounded-tl-xl': 'the one corner of that picture that shows',
   'dashboard.tsx m-2': 'room around the pane on every side but the sidebar\'s',
   'dashboard.tsx ml-0': 'room around the pane on every side but the sidebar\'s',
@@ -49,9 +46,6 @@ const STAYS: Record<string, string> = {
   'profile-card.tsx -mt-12': 'the avatar lies half over the cover',
   'record-header.tsx -mx-2.5': 'puts the text of the first tab, not its edge, in line with the title',
   'sign-in.tsx mx-auto': 'the form is narrow in the middle, its logo and small print are not',
-  'sign-in.tsx pl-16': 'the picture runs off the end and the bottom, so only two sides have room',
-  'sign-in.tsx pr-16': 'the picture runs off the end and the bottom, so only two sides have room',
-  'sign-in.tsx pt-16': 'the picture runs off the end and the bottom, so only two sides have room',
   'two-factor.tsx min-w-0': 'a field takes no `minW0` prop',
 };
 

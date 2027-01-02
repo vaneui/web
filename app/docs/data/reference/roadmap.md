@@ -16,7 +16,7 @@ The `@vaneui/ui` roadmap lists what is planned, in rough order and with no dates
 
 ## Recently shipped
 
-- **[Maximum width props](/docs/reference/common-props#maximum-width)** and [Grid columns for a tablet or a phone](/docs/layout-components/grid#columns-for-a-tablet-or-a-phone): [1.21.0](/docs/reference/changelog#id-1-21-0).
+- **[Maximum width props](/docs/reference/common-props#maximum-width),** [padding on one side](/docs/reference/common-props#padding) and [Grid columns for a tablet or a phone](/docs/layout-components/grid#columns-for-a-tablet-or-a-phone): [1.21.0](/docs/reference/changelog#id-1-21-0).
 - **Focus rings that show at once** and filled headings and text that paint their background: [1.20.0](/docs/reference/changelog#id-1-20-0).
 - **Tinted [Alert](/docs/basic-components/alert),** so a message no longer looks like one more Card: [1.19.0](/docs/reference/changelog/1-19#id-1-19-0).
 - **Amber warning and layered [elevation](/docs/foundations/elevation),** with one scale of grays and more in `tokens.json`: [1.18.0](/docs/reference/changelog/1-18#id-1-18-0).

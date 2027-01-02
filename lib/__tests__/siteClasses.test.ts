@@ -148,7 +148,7 @@ function propFor(component: string, written: string, all: string[]): string | un
   // A control's padding belongs to its size, and only a box takes a margin
   if (!prop || !box.scales.has('mt')) return undefined;
   if (!isPadding(name)) return `${prop} and a size`;
-  // A prop gives one room to an axis: two values (`px-4 py-2`), one side or a value per width are the site's own
+  // Checked for both sides of an axis: two values (`px-4 py-2`), one side or a value per width are the site's own
   const alone = all.filter(isPadding).length === 1 || (utility === 'p' && all.filter(isPadding).every(other => /(^|:)p-/.test(other)));
   if (!alone || Number(value) < Math.min(...PADDING_STEPS)) return undefined;
   return utility === 'p' || PADDING_STEPS.includes(Number(value)) ? `${prop} and a size${isText ? ' on the box around it' : ''}` : undefined;

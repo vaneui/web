@@ -28,7 +28,7 @@ export function CtaBand() {
               </Row>
             </Col>
             {/* The product peeks in from the bottom right; on a phone it hides */}
-            <Col flex1 minW0 justifyEnd mobileHide className="pt-12 ps-12 max-tablet:ps-8">
+            <Col xl flex1 minW0 justifyEnd mobileHide paddingT paddingStart>
               <Img src="/images/blocks/fieldnote-dashboard-dark.webp" width={1920} height={1200} border sharp
                    alt="The Fieldnote revenue dashboard" className="w-[1040px] max-w-none rounded-tl-xl" />
             </Col>

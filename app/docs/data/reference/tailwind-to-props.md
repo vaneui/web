@@ -120,6 +120,10 @@ On other components, such as a Card or Col, use the class `self-*` in `className
 | `p-*` | `padding` | Size-driven |
 | `px-*` | `paddingX` | Size-driven |
 | `py-*` | `paddingY` | Size-driven |
+| `pt-*` | `paddingT` | Size-driven |
+| `pb-*` | `paddingB` | Size-driven |
+| `ps-*` | `paddingStart` | Size-driven, follows the reading direction |
+| `pe-*` | `paddingEnd` | Size-driven, follows the reading direction |
 | `p-0` | `noPadding` | Default on Row, Col, Grid and Container |
 | `m-*` | `margin` | Size-driven, equal to the component's gap |
 | `mx-*` | `marginX` | Size-driven |

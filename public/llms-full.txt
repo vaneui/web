@@ -955,7 +955,7 @@ Every component has defaults. A `Button` is already `sm`, `primary` and `outline
 
 To switch a default off, pass `false`, as in `<Card border={false}>`.
 
-Pass one prop per category. If you pass two, VaneUI picks by a fixed order, not by the order you typed them, and warns in development: `<Button lg sm>` is `sm`.
+Pass one prop per category. If you pass two, VaneUI picks by a fixed order, not by the order you typed them, and warns in development: `<Button lg sm>` is `sm`. Side props are different, because they add up: `<Card paddingT paddingStart>` has padding on both sides, and the sides of `margin` and `border` work the same way.
 
 ## Combining props
 
@@ -6020,7 +6020,7 @@ No. A `<button>` inside an `<a>` nests two interactive elements, which HTML does
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
@@ -6301,7 +6301,7 @@ Yes. IconButton takes the same three variants as Button: `outline` (the default)
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
@@ -6639,7 +6639,7 @@ NavLink's theme has two parts, `root` for the link and `label` for its text span
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Indicator: `indicatorStart`, `indicatorBottom`
 - Inherit Size: `inheritSize`, `noInheritSize`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
@@ -6898,7 +6898,7 @@ Badge paints its own colors, so a default Badge stays `secondary` and `outline` 
 - Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill` (default), `sharp`, `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
@@ -7192,7 +7192,7 @@ Pass `whitespaceNormal`. Chip defaults to `whitespaceNowrap`, so its label stays
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
@@ -7396,7 +7396,7 @@ Code defaults to the `secondary` appearance, a light gray background. Pass anoth
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Min W: `minW0`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
@@ -7604,7 +7604,7 @@ No. Kbd only displays a key: it handles no events and takes no focus. Add the ke
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
@@ -7785,7 +7785,7 @@ Most screen readers read the words as part of the sentence and, at their default
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize` (default), `noInheritSize`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Scroll Highlight: `scrollHighlight`
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
@@ -8059,7 +8059,7 @@ Yes, as long as the icon renders an inline `<svg>`. Icon wraps whatever SVG elem
 ## Props
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink` (default)
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
@@ -8299,7 +8299,7 @@ Alert is an inline message: it renders in the page flow where you place it, and 
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
@@ -10257,7 +10257,7 @@ Input puts a `<span>` around the `<input>`, so the `<input>` is not a direct chi
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Read Only: `readOnly`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
@@ -11255,7 +11255,7 @@ The message is a `<p>` linked to the control with `aria-describedby`, not a live
 - Control: `textInput`, `textarea`, `select`, `checkbox`, `switch`, `radioGroup`
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
@@ -11458,7 +11458,7 @@ Make the Textarea controlled, set `maxLength`, and put the count in the `descrip
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Read Only: `readOnly`
 - Resize: `resizeY` (default), `resizeX`, `resize`, `resizeNone`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
@@ -11805,7 +11805,7 @@ Set its `value` to an empty string. With `required`, the Select then fails valid
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Read Only: `readOnly`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
@@ -12102,7 +12102,7 @@ Layout and utility props (Align Self, Border, Cursor, Display, Focus Visible, He
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Min H: `minHDvh`
 - Min W: `minW0`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Scroll Fade: `scrollFade`
 - Scroll Shadow: `scrollShadow`
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
@@ -12451,7 +12451,7 @@ Pass `value` and `onChange` when something else on the screen reads the choice, 
 
 - Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -12466,7 +12466,7 @@ Layout and utility props (Display, Hide, Items, Justify, Overflow, Position, Res
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -14473,7 +14473,7 @@ Yes. Set the size or color prop on that ListItem, and the other rows keep the Li
 - Inherit Size: `inheritSize`, `noInheritSize`
 - List Position: `listInside`, `listOutside` (default)
 - List Style: `listDisc` (default), `listDecimal`, `listCircle`, `listSquare`, `listLowerAlpha`, `listLowerRoman`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
@@ -14929,7 +14929,7 @@ Pass your own max-width class, such as `className="max-w-[68rem]"`: it replaces 
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Min H: `minHDvh`
 - Min W: `minW0`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Scroll Shadow: `scrollShadow`
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
@@ -15174,7 +15174,7 @@ Most page bands are a `Container` in a Section. The Section draws the full-width
 
 **Do:** change a band's padding with a size prop (`<Section lg>`), which keeps the steps for tablet and phone.
 
-**Don't:** set one side with a class such as `pt-16`, because below 1024px the theme's padding returns on that side ([padding with a class](#how-do-i-change-a-section-s-padding-with-a-class)).
+**Don't:** set one side with a class such as `pt-16`, because below 1024px the theme's padding returns on that side. Use a prop such as `paddingT` ([padding on one side](/docs/reference/common-props#padding)).
 
 **Do:** open each band with a heading (`SectionTitle`), in order under the page's one `PageTitle`.
 
@@ -15206,7 +15206,7 @@ A Section has no appearance by default, so it paints nothing and shows whatever 
 
 ### How do I change a Section's padding with a class?
 
-With your own Tailwind build, pass a class that sets the whole value, such as `py-16`, `px-8` or `p-12`. The theme repeats its padding for tablet and mobile, and a class like these replaces it at every width, phones included. A one-sided class such as `pt-16` wins only on desktop and gives way to the theme's padding below 1024px. A size prop such as `lg` keeps the scaling for smaller screens.
+With your own Tailwind build, pass a class that sets the whole value, such as `py-16`, `px-8` or `p-12`. The theme repeats its padding for tablet and mobile, and a class like these replaces it at every width, phones included. A one-sided class such as `pt-16` wins only on desktop and gives way to the theme's padding below 1024px. For padding on one side at every width, use `paddingT`, `paddingB`, `paddingStart` or `paddingEnd`. A size prop such as `lg` keeps the scaling for smaller screens.
 
 ### Should a Section render as a `<section>` element?
 
@@ -15221,7 +15221,7 @@ Use `as="section"` when the band has its own heading, and point `aria-labelledby
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Min H: `minHDvh`
 - Min W: `minW0`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Scroll Shadow: `scrollShadow`
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
@@ -15684,7 +15684,7 @@ A Row keeps its children on one line, so when they need more width than the scre
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Min H: `minHDvh`
 - Min W: `minW0`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Scroll Fade: `scrollFade`
 - Scroll Shadow: `scrollShadow`
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
@@ -16148,7 +16148,7 @@ A Col is already a column, and `mobileStack` only turns a row into a column, so 
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Min H: `minHDvh`
 - Min W: `minW0`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Scroll Fade: `scrollFade`
 - Scroll Shadow: `scrollShadow`
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
@@ -16592,7 +16592,7 @@ The [Accessibility](/docs/foundations/accessibility) page has the checklist for 
 
 ### How do I pad only the sides or only the top and bottom of a Stack?
 
-Use `paddingX` for the left and right sides or `paddingY` for the top and bottom; both scale with the size prop like `padding`. For a single side, a class such as `pt-6` from your own Tailwind build works on desktop only: below 1024px the theme's padding returns on that side. `noPadding` removes all of it.
+Use `paddingX` for the left and right sides or `paddingY` for the top and bottom. For a single side, use `paddingT`, `paddingB`, `paddingStart` or `paddingEnd`, and combine them for two: `<Stack paddingT paddingStart>`. All of them follow the size prop and get smaller on tablets and phones, like `padding`. `noPadding` removes all of it.
 
 ## Props
 
@@ -16605,7 +16605,7 @@ Use `paddingX` for the left and right sides or `paddingY` for the top and bottom
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Min H: `minHDvh`
 - Min W: `minW0`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Scroll Fade: `scrollFade`
 - Scroll Shadow: `scrollShadow`
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
@@ -16846,7 +16846,7 @@ Use `CardHeader`, `CardBody` and `CardFooter` to split a card into regions. With
 </Card>
 ```
 
-The parts must be direct children of the Card. A fragment or your own component that returns a part is fine. A part inside another element does not count, and the Card keeps its padding. `padding`, `paddingX` or `paddingY` set on the Card also keeps it.
+The parts must be direct children of the Card. A fragment or your own component that returns a part is fine. A part inside another element does not count, and the Card keeps its padding. A padding prop set on the Card, such as `paddingY`, also gives it padding of its own.
 
 ## Responsive layout
 
@@ -17029,7 +17029,7 @@ An outline or `filled` Button keeps its own colors on any Card, while `Text`, `T
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Min H: `minHDvh`
 - Min W: `minW0`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Scroll Fade: `scrollFade`
 - Scroll Shadow: `scrollShadow`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
@@ -17046,7 +17046,7 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Flex: `flex1`, `flexAuto`, `flexNone`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md`, `lg`, `xl`
@@ -17059,7 +17059,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Flex: `flex1`, `flexAuto`, `flexNone`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md`, `lg`, `xl`
@@ -17072,7 +17072,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Flex: `flex1`, `flexAuto`, `flexNone`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md`, `lg`, `xl`
@@ -17736,7 +17736,7 @@ Grid cells stretch to the height of the tallest cell in their row, which is what
 - Min H: `minHDvh`
 - Min W: `minW0`
 - Mobile Cols: `mobileCols1`, `mobileCols2`, `mobileCols3`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
@@ -17972,7 +17972,7 @@ Add `aria-hidden="true"` to the Divider. By default it renders `role="separator"
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` (default)
 - Flex: `flex1`, `flexAuto`, `flexNone`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
@@ -18698,7 +18698,7 @@ Layout and utility props (Hide, Responsive Sizing, Show, Transparent) are listed
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` (default)
 - Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Size: `xs`, `sm`, `md`, `lg`, `xl`
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
@@ -18710,7 +18710,7 @@ Layout and utility props (Border, Height, Responsive Sizing, Responsive Width, W
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` (default)
 - Font Variant Numeric: `tabularNums`, `proportionalNums`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Size: `xs`, `sm`, `md`, `lg`, `xl`
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
@@ -19611,7 +19611,7 @@ Inside a `<form>`, a Button without a `type` is a submit button, Cancel included
 - Font Family: `fontSans`, `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
@@ -19628,7 +19628,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Flex: `flex1`, `flexAuto`, `flexNone`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md`, `lg`, `xl`
@@ -19641,7 +19641,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Flex: `flex1`, `flexAuto`, `flexNone`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Scroll Fade: `scrollFade`
 - Shape: `pill`, `sharp`, `rounded`, `squircle`
 - Shrink: `noShrink`
@@ -19655,7 +19655,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Flex: `flex1`, `flexAuto`, `flexNone`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md`, `lg`, `xl`
@@ -19667,7 +19667,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 ## ModalCloseButton props
 
 - Appearance: `primary`, `accent`, `secondary` (default), `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Variant: `filled`, `outline` (default), `ghost`
@@ -20038,7 +20038,7 @@ Popup works in every current browser. Where CSS anchor positioning is missing, a
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Placement: `placeTop`, `placeTopStart`, `placeTopEnd`, `placeBottom` (default), `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
 - Scroll Fade: `scrollFade`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
@@ -20437,7 +20437,7 @@ Menu has a theme node for each part: `menu.popup` for the dropdown, `menu.item` 
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Placement: `placeTop`, `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart` (default), `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
 - Scroll Fade: `scrollFade` (default)
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
@@ -20461,7 +20461,7 @@ Layout and utility props (Align Self, Border, Clamp Height, Constrain Width, Dis
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
@@ -20483,7 +20483,7 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
@@ -20773,7 +20773,7 @@ Avoid it. A screen reader reads the hint's text as the description of the trigge
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Placement: `placeTop` (default), `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
 - Scroll Fade: `scrollFade`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
@@ -22879,7 +22879,7 @@ The losing class is removed from the list before the page renders. You need no `
 
 Classes such as `w-64` need your own Tailwind build: see [Installation](/docs/getting-started/installation).
 
-A class you add wins at every screen width, so `<Section className="py-8">` keeps `py-8` on a phone. Use classes for all sides at once, such as `py-*`, `px-*`, `p-*`, `gap-*` or a font size. A one-sided class such as `pt-*` or `gap-x-*` applies only from 1024px up. Below that, the component's own value wins.
+A class you add wins at every screen width, so `<Section className="py-8">` keeps `py-8` on a phone. Use classes for all sides at once, such as `py-*`, `px-*`, `p-*`, `gap-*` or a font size. A one-sided class such as `pt-*` or `gap-x-*` applies only from 1024px up. Below that, the component's own value wins. For padding on one side, use a prop such as `paddingT` ([Padding](/docs/reference/common-props#padding)).
 
 ## Properties className can override
 
@@ -24122,7 +24122,7 @@ Section's gap and large headings such as SectionTitle get smaller too. Row, Col,
 
 A bigger size prop, such as `<Section lg>`, means more padding at every width.
 
-A `className` that sets the whole value, such as `py-8` or `gap-4`, holds at every width, because it replaces the desktop, tablet and mobile values together. A one-sided class such as `pt-8` gives way to the theme's tablet and mobile padding below 1024px.
+A `className` that sets the whole value, such as `py-8` or `gap-4`, holds at every width, because it replaces the desktop, tablet and mobile values together. A one-sided class such as `pt-8` gives way to the theme's tablet and mobile padding below 1024px. For padding on one side, use a prop such as `paddingT`, which gets smaller on tablets and phones too.
 
 ## The tokens import in a Tailwind CSS v4 build
 
@@ -24195,13 +24195,13 @@ No class in the section names a breakpoint, and the same markup serves every wid
 
 Source: https://vaneui.com/docs/reference/common-props
 
-Import: `import { Button, Card, Field, Title } from "@vaneui/ui"`
+Import: `import { Button, Card, Col, Field, Text, Title } from "@vaneui/ui"`
 
 These props work on many components. Each one is a boolean, such as `<Row itemsStart>`. Props in the same table usually exclude each other, so pass one. Each component page links here from "Layout & utility props" under its props table.
 
 Find the group you need:
 
-- **[Size and spacing](#size-and-spacing):** [gap](#gap), [margin](#margin), [width](#width), [maximum width](#maximum-width), [height](#height), [aspect ratio](#aspect-ratio)
+- **[Size and spacing](#size-and-spacing):** [gap](#gap), [padding](#padding), [margin](#margin), [width](#width), [maximum width](#maximum-width), [height](#height), [aspect ratio](#aspect-ratio)
 - **[Layout](#layout):** [display](#display), [position](#position), [alignment](#items), [flex](#flex), [overflow](#overflow), [dividers](#divided)
 - **[Text](#text):** [whitespace](#whitespace), [numbers](#numbers), [text wrap](#text-wrap), [screen reader only](#screen-reader-only)
 - **[Look](#look):** [shape](#shape), [border](#border), [shadow](#shadow), [ring](#ring)
@@ -24218,7 +24218,7 @@ The defaults of these props differ by component, so each component page lists it
 | Appearance (color) | `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` |
 | Variant | `filled`, `outline` (default), `ghost` |
 | Shape | `pill`, `rounded`, `sharp`, `squircle` (default on most components) |
-| Padding | `padding`, `paddingX`, `paddingY`, `noPadding` |
+| Padding | `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` |
 | Font weight and text alignment | `fontThin` to `fontBlack`; `textStart`, `textCenter`, `textEnd` and others |
 
 The default size is `md`. These components default to `sm`: `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Field`, `Label`, `NavLink`, `MenuItem`, `MenuLabel`, `Tooltip`, `Badge`, `Table`, `Breadcrumb` and `SegmentedControl`.
@@ -24244,6 +24244,42 @@ Spacing between flex or grid items.
 | `gapXl` | Fixed extra-large gap: 32px on layout components, 12px on the others |
 
 A fixed gap stays the same at every size and screen width. `gap` grows with the size prop. The gap of a `Section` also gets smaller on tablets and phones. `<Row lg gapSm>` keeps the large text and padding of `lg` with a small gap.
+
+### Padding
+
+Room inside the edges that follows the size prop. Side props combine: `paddingT paddingStart` applies both. `noPadding` wins over all. A side prop replaces the default, so `<Card paddingT>` has padding at the top only.
+
+| Prop | Description |
+|------|-------------|
+| `padding` | Padding on all sides |
+| `paddingX` | Padding on left and right |
+| `paddingY` | Padding on top and bottom |
+| `paddingT` | Padding on top |
+| `paddingB` | Padding on bottom |
+| `paddingStart` | Padding on the side where text starts (flips under `dir="rtl"`) |
+| `paddingEnd` | Padding on the side where text ends (flips under `dir="rtl"`) |
+| `noPadding` | No padding |
+
+Here `paddingStart` sets the replies in from the message above them, and `borderStart` draws the line beside them.
+
+```tsx demo
+<Card wFull maxWLg>
+  <Col xs>
+    <Text fontSemibold>Ana Diaz</Text>
+    <Text>Can the new invoice page go live on Friday?</Text>
+  </Col>
+  <Col paddingStart borderStart>
+    <Col xs>
+      <Text fontSemibold>Sam Lee</Text>
+      <Text>Yes. The last test passed this morning.</Text>
+    </Col>
+    <Col xs>
+      <Text fontSemibold>Maya Okafor</Text>
+      <Text>I will tell the support team.</Text>
+    </Col>
+  </Col>
+</Card>
+```
 
 ### Margin
 
@@ -24883,6 +24919,10 @@ On other components, such as a Card or Col, use the class `self-*` in `className
 | `p-*` | `padding` | Size-driven |
 | `px-*` | `paddingX` | Size-driven |
 | `py-*` | `paddingY` | Size-driven |
+| `pt-*` | `paddingT` | Size-driven |
+| `pb-*` | `paddingB` | Size-driven |
+| `ps-*` | `paddingStart` | Size-driven, follows the reading direction |
+| `pe-*` | `paddingEnd` | Size-driven, follows the reading direction |
 | `p-0` | `noPadding` | Default on Row, Col, Grid and Container |
 | `m-*` | `margin` | Size-driven, equal to the component's gap |
 | `mx-*` | `marginX` | Size-driven |
@@ -25365,7 +25405,7 @@ The `@vaneui/ui` roadmap lists what is planned, in rough order and with no dates
 
 ## Recently shipped
 
-- **[Maximum width props](/docs/reference/common-props#maximum-width)** and [Grid columns for a tablet or a phone](/docs/layout-components/grid#columns-for-a-tablet-or-a-phone): [1.21.0](/docs/reference/changelog#id-1-21-0).
+- **[Maximum width props](/docs/reference/common-props#maximum-width),** [padding on one side](/docs/reference/common-props#padding) and [Grid columns for a tablet or a phone](/docs/layout-components/grid#columns-for-a-tablet-or-a-phone): [1.21.0](/docs/reference/changelog#id-1-21-0).
 - **Focus rings that show at once** and filled headings and text that paint their background: [1.20.0](/docs/reference/changelog#id-1-20-0).
 - **Tinted [Alert](/docs/basic-components/alert),** so a message no longer looks like one more Card: [1.19.0](/docs/reference/changelog/1-19#id-1-19-0).
 - **Amber warning and layered [elevation](/docs/foundations/elevation),** with one scale of grays and more in `tokens.json`: [1.18.0](/docs/reference/changelog/1-18#id-1-18-0).

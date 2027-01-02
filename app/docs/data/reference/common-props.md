@@ -2,7 +2,7 @@ These props work on many components. Each one is a boolean, such as `<Row itemsS
 
 Find the group you need:
 
-- **[Size and spacing](#size-and-spacing):** [gap](#gap), [margin](#margin), [width](#width), [maximum width](#maximum-width), [height](#height), [aspect ratio](#aspect-ratio)
+- **[Size and spacing](#size-and-spacing):** [gap](#gap), [padding](#padding), [margin](#margin), [width](#width), [maximum width](#maximum-width), [height](#height), [aspect ratio](#aspect-ratio)
 - **[Layout](#layout):** [display](#display), [position](#position), [alignment](#items), [flex](#flex), [overflow](#overflow), [dividers](#divided)
 - **[Text](#text):** [whitespace](#whitespace), [numbers](#numbers), [text wrap](#text-wrap), [screen reader only](#screen-reader-only)
 - **[Look](#look):** [shape](#shape), [border](#border), [shadow](#shadow), [ring](#ring)
@@ -19,7 +19,7 @@ The defaults of these props differ by component, so each component page lists it
 | Appearance (color) | `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` |
 | Variant | `filled`, `outline` (default), `ghost` |
 | Shape | `pill`, `rounded`, `sharp`, `squircle` (default on most components) |
-| Padding | `padding`, `paddingX`, `paddingY`, `noPadding` |
+| Padding | `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` |
 | Font weight and text alignment | `fontThin` to `fontBlack`; `textStart`, `textCenter`, `textEnd` and others |
 
 The default size is `md`. These components default to `sm`: `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Field`, `Label`, `NavLink`, `MenuItem`, `MenuLabel`, `Tooltip`, `Badge`, `Table`, `Breadcrumb` and `SegmentedControl`.
@@ -45,6 +45,42 @@ Spacing between flex or grid items.
 | `gapXl` | Fixed extra-large gap: 32px on layout components, 12px on the others |
 
 A fixed gap stays the same at every size and screen width. `gap` grows with the size prop. The gap of a `Section` also gets smaller on tablets and phones. `<Row lg gapSm>` keeps the large text and padding of `lg` with a small gap.
+
+### Padding
+
+Room inside the edges that follows the size prop. Side props combine: `paddingT paddingStart` applies both. `noPadding` wins over all. A side prop replaces the default, so `<Card paddingT>` has padding at the top only.
+
+| Prop | Description |
+|------|-------------|
+| `padding` | Padding on all sides |
+| `paddingX` | Padding on left and right |
+| `paddingY` | Padding on top and bottom |
+| `paddingT` | Padding on top |
+| `paddingB` | Padding on bottom |
+| `paddingStart` | Padding on the side where text starts (flips under `dir="rtl"`) |
+| `paddingEnd` | Padding on the side where text ends (flips under `dir="rtl"`) |
+| `noPadding` | No padding |
+
+Here `paddingStart` sets the replies in from the message above them, and `borderStart` draws the line beside them.
+
+```tsx demo
+<Card wFull maxWLg>
+  <Col xs>
+    <Text fontSemibold>Ana Diaz</Text>
+    <Text>Can the new invoice page go live on Friday?</Text>
+  </Col>
+  <Col paddingStart borderStart>
+    <Col xs>
+      <Text fontSemibold>Sam Lee</Text>
+      <Text>Yes. The last test passed this morning.</Text>
+    </Col>
+    <Col xs>
+      <Text fontSemibold>Maya Okafor</Text>
+      <Text>I will tell the support team.</Text>
+    </Col>
+  </Col>
+</Card>
+```
 
 ### Margin
 

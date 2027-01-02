@@ -13,7 +13,7 @@ The losing class is removed from the list before the page renders. You need no `
 
 Classes such as `w-64` need your own Tailwind build: see [Installation](/docs/getting-started/installation).
 
-A class you add wins at every screen width, so `<Section className="py-8">` keeps `py-8` on a phone. Use classes for all sides at once, such as `py-*`, `px-*`, `p-*`, `gap-*` or a font size. A one-sided class such as `pt-*` or `gap-x-*` applies only from 1024px up. Below that, the component's own value wins.
+A class you add wins at every screen width, so `<Section className="py-8">` keeps `py-8` on a phone. Use classes for all sides at once, such as `py-*`, `px-*`, `p-*`, `gap-*` or a font size. A one-sided class such as `pt-*` or `gap-x-*` applies only from 1024px up. Below that, the component's own value wins. For padding on one side, use a prop such as `paddingT` ([Padding](/docs/reference/common-props#padding)).
 
 ## Properties className can override
 
