@@ -97,7 +97,7 @@ function SignUpForm() {
 | Truncation | `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate` |
 | Display and direction | `flex`, `inlineFlex`, `block`, `inline`, `grid`, `hidden`, `row`, `column`, `rowReverse`, `columnReverse`, `flexWrap`, `flexNowrap` |
 | Alignment | `itemsStart`, `itemsCenter`, `itemsEnd`, `itemsStretch`, `itemsBaseline`, `justifyStart`, `justifyCenter`, `justifyEnd`, `justifyBetween`, `justifyAround`, `justifyEvenly` |
-| Spacing | `gap`, `noGap`, `padding`, `noPadding` |
+| Spacing | `gap`, `noGap`, `padding`, `noPadding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd` |
 | Borders and effects | `border`, `noBorder`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `insetRing`, `noInsetRing`, `shadow`, `noShadow`, `transparent` |
 | Width and height | `wFull`, `wFit`, `wAuto`, `wScreen`, `hFull`, `hFit`, `hAuto`, `hScreen` |
 | Cursor | `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait` |

@@ -229,7 +229,7 @@ Most page bands are a `Container` in a Section. The Section draws the full-width
 
 **Do:** change a band's padding with a size prop (`<Section lg>`), which keeps the steps for tablet and phone.
 
-**Don't:** set one side with a class such as `pt-16`, because below 1024px the theme's padding returns on that side. Use a prop such as `paddingT` ([padding on one side](/docs/reference/common-props#padding)).
+**Don't:** set one side with a class such as `pt-16`, because below 1024px the theme's padding returns on that side. Name the sides to pad with props instead: `paddingX paddingB` leaves out the top ([Padding](/docs/reference/common-props#padding)).
 
 **Do:** open each band with a heading (`SectionTitle`), in order under the page's one `PageTitle`.
 
@@ -261,7 +261,7 @@ A Section has no appearance by default, so it paints nothing and shows whatever 
 
 ### How do I change a Section's padding with a class?
 
-With your own Tailwind build, pass a class that sets the whole value, such as `py-16`, `px-8` or `p-12`. The theme repeats its padding for tablet and mobile, and a class like these replaces it at every width, phones included. A one-sided class such as `pt-16` wins only on desktop and gives way to the theme's padding below 1024px. For padding on one side at every width, use `paddingT`, `paddingB`, `paddingStart` or `paddingEnd`. A size prop such as `lg` keeps the scaling for smaller screens.
+With your own Tailwind build, pass a class that sets the whole value, such as `py-16`, `px-8` or `p-12`. The theme repeats its padding for tablet and mobile, and a class like these replaces it at every width, phones included. A one-sided class such as `pt-16` wins only on desktop and gives way to the theme's padding below 1024px. `paddingT`, `paddingB`, `paddingStart` and `paddingEnd` pad only the sides you name, at every width, and the other sides have no padding. A size prop such as `lg` keeps the scaling for smaller screens.
 
 ### Should a Section render as a `<section>` element?
 

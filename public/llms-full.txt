@@ -1,13 +1,13 @@
 # VaneUI Documentation
 
-> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.20.3),
+> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.21.0),
 > every doc page concatenated into one file. Each page starts with `# <page name>`, its URL and
 > one import line for the `@vaneui/ui` exports its examples use. Component pages end with
 > their props, grouped by category with defaults marked, generated from the installed package.
 
 - Repository: https://github.com/vaneui/vaneui
 - Documentation: https://vaneui.com
-- Package: `@vaneui/ui` 1.20.3
+- Package: `@vaneui/ui` 1.21.0
 - Index: https://vaneui.com/llms.txt
 - Contact: hello@vaneui.com
 
@@ -15174,7 +15174,7 @@ Most page bands are a `Container` in a Section. The Section draws the full-width
 
 **Do:** change a band's padding with a size prop (`<Section lg>`), which keeps the steps for tablet and phone.
 
-**Don't:** set one side with a class such as `pt-16`, because below 1024px the theme's padding returns on that side. Use a prop such as `paddingT` ([padding on one side](/docs/reference/common-props#padding)).
+**Don't:** set one side with a class such as `pt-16`, because below 1024px the theme's padding returns on that side. Name the sides to pad with props instead: `paddingX paddingB` leaves out the top ([Padding](/docs/reference/common-props#padding)).
 
 **Do:** open each band with a heading (`SectionTitle`), in order under the page's one `PageTitle`.
 
@@ -15206,7 +15206,7 @@ A Section has no appearance by default, so it paints nothing and shows whatever 
 
 ### How do I change a Section's padding with a class?
 
-With your own Tailwind build, pass a class that sets the whole value, such as `py-16`, `px-8` or `p-12`. The theme repeats its padding for tablet and mobile, and a class like these replaces it at every width, phones included. A one-sided class such as `pt-16` wins only on desktop and gives way to the theme's padding below 1024px. For padding on one side at every width, use `paddingT`, `paddingB`, `paddingStart` or `paddingEnd`. A size prop such as `lg` keeps the scaling for smaller screens.
+With your own Tailwind build, pass a class that sets the whole value, such as `py-16`, `px-8` or `p-12`. The theme repeats its padding for tablet and mobile, and a class like these replaces it at every width, phones included. A one-sided class such as `pt-16` wins only on desktop and gives way to the theme's padding below 1024px. `paddingT`, `paddingB`, `paddingStart` and `paddingEnd` pad only the sides you name, at every width, and the other sides have no padding. A size prop such as `lg` keeps the scaling for smaller screens.
 
 ### Should a Section render as a `<section>` element?
 
@@ -16846,7 +16846,7 @@ Use `CardHeader`, `CardBody` and `CardFooter` to split a card into regions. With
 </Card>
 ```
 
-The parts must be direct children of the Card. A fragment or your own component that returns a part is fine. A part inside another element does not count, and the Card keeps its padding. A padding prop set on the Card, such as `paddingY`, also gives it padding of its own.
+The parts must be direct children of the Card. A fragment or your own component that returns a part is fine. A part inside another element does not count, and the Card keeps its padding. `padding`, or a side such as `paddingY` or `paddingT`, set on the Card also gives it padding of its own.
 
 ## Responsive layout
 
@@ -21863,7 +21863,7 @@ function SignUpForm() {
 | Truncation | `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate` |
 | Display and direction | `flex`, `inlineFlex`, `block`, `inline`, `grid`, `hidden`, `row`, `column`, `rowReverse`, `columnReverse`, `flexWrap`, `flexNowrap` |
 | Alignment | `itemsStart`, `itemsCenter`, `itemsEnd`, `itemsStretch`, `itemsBaseline`, `justifyStart`, `justifyCenter`, `justifyEnd`, `justifyBetween`, `justifyAround`, `justifyEvenly` |
-| Spacing | `gap`, `noGap`, `padding`, `noPadding` |
+| Spacing | `gap`, `noGap`, `padding`, `noPadding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd` |
 | Borders and effects | `border`, `noBorder`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `insetRing`, `noInsetRing`, `shadow`, `noShadow`, `transparent` |
 | Width and height | `wFull`, `wFit`, `wAuto`, `wScreen`, `hFull`, `hFit`, `hAuto`, `hScreen` |
 | Cursor | `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait` |
@@ -22879,7 +22879,7 @@ The losing class is removed from the list before the page renders. You need no `
 
 Classes such as `w-64` need your own Tailwind build: see [Installation](/docs/getting-started/installation).
 
-A class you add wins at every screen width, so `<Section className="py-8">` keeps `py-8` on a phone. Use classes for all sides at once, such as `py-*`, `px-*`, `p-*`, `gap-*` or a font size. A one-sided class such as `pt-*` or `gap-x-*` applies only from 1024px up. Below that, the component's own value wins. For padding on one side, use a prop such as `paddingT` ([Padding](/docs/reference/common-props#padding)).
+A class you add wins at every screen width, so `<Section className="py-8">` keeps `py-8` on a phone. Use classes for all sides at once, such as `py-*`, `px-*`, `p-*`, `gap-*` or a font size. A one-sided class such as `pt-*` or `gap-x-*` applies only from 1024px up. Below that, the component's own value wins. To pad only some sides, use props: `<Section paddingT>` has padding on top and none on the other sides ([Padding](/docs/reference/common-props#padding)).
 
 ## Properties className can override
 
@@ -24122,7 +24122,7 @@ Section's gap and large headings such as SectionTitle get smaller too. Row, Col,
 
 A bigger size prop, such as `<Section lg>`, means more padding at every width.
 
-A `className` that sets the whole value, such as `py-8` or `gap-4`, holds at every width, because it replaces the desktop, tablet and mobile values together. A one-sided class such as `pt-8` gives way to the theme's tablet and mobile padding below 1024px. For padding on one side, use a prop such as `paddingT`, which gets smaller on tablets and phones too.
+A `className` that sets the whole value, such as `py-8` or `gap-4`, holds at every width, because it replaces the desktop, tablet and mobile values together. A one-sided class such as `pt-8` gives way to the theme's tablet and mobile padding below 1024px. To pad only some sides, use props: `<Section paddingT>` has padding on top, which gets smaller on tablets and phones, and none on the other sides.
 
 ## The tokens import in a Tailwind CSS v4 build
 
@@ -24919,10 +24919,10 @@ On other components, such as a Card or Col, use the class `self-*` in `className
 | `p-*` | `padding` | Size-driven |
 | `px-*` | `paddingX` | Size-driven |
 | `py-*` | `paddingY` | Size-driven |
-| `pt-*` | `paddingT` | Size-driven |
-| `pb-*` | `paddingB` | Size-driven |
-| `ps-*` | `paddingStart` | Size-driven, follows the reading direction |
-| `pe-*` | `paddingEnd` | Size-driven, follows the reading direction |
+| `pt-*` | `paddingT` | Size-driven, other sides none |
+| `pb-*` | `paddingB` | Size-driven, other sides none |
+| `ps-*` | `paddingStart` | Like `paddingT`, follows the reading direction |
+| `pe-*` | `paddingEnd` | Like `paddingT`, follows the reading direction |
 | `p-0` | `noPadding` | Default on Row, Col, Grid and Container |
 | `m-*` | `margin` | Size-driven, equal to the component's gap |
 | `mx-*` | `marginX` | Size-driven |
