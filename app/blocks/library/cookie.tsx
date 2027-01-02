@@ -12,7 +12,7 @@ export function CookieConsent() {
 
   return (
     <Section fixed pointerEventsNone className="bottom-0 z-40">
-      <Card as="section" aria-labelledby="cookie-title" lg shadow wFull pointerEventsAuto className="max-w-md">
+      <Card as="section" aria-labelledby="cookie-title" lg shadow wFull maxWMd pointerEventsAuto>
         <Row itemsStart>
           <Avatar lg accent alt=""><Cookie /></Avatar>
           <Col xs>

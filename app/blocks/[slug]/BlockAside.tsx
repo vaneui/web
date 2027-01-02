@@ -40,7 +40,7 @@ export function BlockRelations({ title, note, blocks }: { title: string; note: s
         <Title xl as="h2">{title}</Title>
         <Text sm tertiary>{note}</Text>
       </Col>
-      <Grid divided as="ul" className="max-mobile:grid-cols-1">
+      <Grid divided as="ul" mobileCols1>
         {blocks.map(b => (
           <Stack key={b.slug} lg flexNowrap primary relative as="li">
             <Brackets/>
@@ -61,7 +61,7 @@ export function BlockRelations({ title, note, blocks }: { title: string; note: s
 /** Components, how the block adapts, and the MCP command, as three hairline cells */
 export function BlockFacts({ components, adapts }: { components: ComponentLink[]; adapts: string[] }) {
   return (
-    <Grid3 divided className="max-tablet:grid-cols-1">
+    <Grid3 divided tabletCols1>
       <Stack xl flexNowrap primary>
         <Title lg as="h2">Components in this block</Title>
         <Row xs flexWrap as="ul">

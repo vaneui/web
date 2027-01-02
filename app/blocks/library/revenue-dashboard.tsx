@@ -74,7 +74,7 @@ export function RevenueDashboard({ current = "/dashboard" }: { current?: string 
             </Row>
           </Row>
 
-          <Grid4 tabularNums className="max-mobile:grid-cols-1">
+          <Grid4 tabularNums mobileCols1>
             {kpis.map((k) => <StatSparkCard key={k.label} kpi={k} />)}
           </Grid4>
 

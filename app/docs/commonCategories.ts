@@ -22,6 +22,7 @@ export const COMMON_DOC_CATEGORIES = new Set<ComponentCategoryKey>([
   'transition',
   'whitespace',
   'width',
+  'maxW',
   'responsiveWidth',
   'height',
   'transparent',

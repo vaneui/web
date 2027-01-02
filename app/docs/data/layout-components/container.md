@@ -25,7 +25,7 @@ A Container goes inside a page band and has no background by default. Use anothe
 - A band with a full-width background, padding or a border: wrap the Container in a [Section](/docs/layout-components/section), which owns those.
 - One piece of content in its own bordered panel: [Card](/docs/layout-components/card).
 - A padded group with no width cap: [Stack](/docs/layout-components/stack).
-- Long text to read: a default Container is too wide for it. Keep lines to 45 to 75 characters ([line length](/docs/foundations/typography#line-length-for-reading-text)).
+- Long text to read: a default Container is too wide for it. Give the text `maxWProse`, so its lines stay short ([line length](/docs/foundations/typography#line-length-for-reading-text)).
 
 ## Sizes
 
@@ -187,4 +187,4 @@ Container has no padding by default: it only limits the width. Put it in a [Sect
 
 ### How do I set a max-width between two sizes?
 
-Pass your own max-width class, such as `className="max-w-[68rem]"`: it replaces the `max-w-*` class of the size, because a class you pass wins over the theme's. The prebuilt `@vaneui/ui/css` has no arbitrary utilities, so with it use `style={{ maxWidth: '68rem' }}` instead. The size prop still sets the gap between the children.
+Pass your own max-width class, such as `className="max-w-[68rem]"`: it replaces the `max-w-*` class of the size, because a class you pass wins over the theme's. The prebuilt `@vaneui/ui/css` has no arbitrary utilities, so with it use `style={{ maxWidth: '68rem' }}` instead. The size prop still sets the gap between the children. To narrow one child instead, such as a sign-in card, give it a [maximum width prop](/docs/reference/common-props#maximum-width): `<Card wFull maxWMd>`.

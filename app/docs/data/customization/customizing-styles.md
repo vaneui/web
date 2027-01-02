@@ -9,11 +9,11 @@ VaneUI uses [`tailwind-merge`](https://github.com/dcastil/tailwind-merge) to com
 const finalClasses = twMerge(...themeGeneratedClasses, className);
 ```
 
-The losing class is removed from the list before the page renders. You need no `!important` or specificity tricks.
+The losing class no longer applies. You need no `!important` or specificity tricks.
 
-Classes such as `max-w-md` need your own Tailwind build: see [Installation](/docs/getting-started/installation).
+Classes such as `w-64` need your own Tailwind build: see [Installation](/docs/getting-started/installation). Without one they change nothing, and the component keeps its own padding, size, colors and corners.
 
-A class you add wins at every screen width, so `<Section className="py-8">` keeps `py-8` on a phone. Use classes for all sides at once, such as `py-*`, `px-*`, `p-*`, `gap-*` or a font size. A one-sided class such as `pt-*` or `gap-x-*` applies only from 1024px up. Below that, the component's own value wins.
+A class you add wins at every screen width, so `<Section className="py-8">` keeps `py-8` on a phone. Use classes for all sides at once, such as `py-*`, `px-*`, `p-*`, `gap-*` or a font size. A one-sided class such as `pt-*` or `gap-x-*` applies only from 1024px up. Below that, the component's own value wins. To pad only some sides, use props: `<Section paddingT>` has padding on top and none on the other sides ([Padding](/docs/reference/common-props#padding)).
 
 ## Properties className can override
 
@@ -24,7 +24,7 @@ VaneUI's classes read CSS variables, such as `border-(--border-color)`, `text-(-
 ```tsx
 // VaneUI generates: border-(--border-color)
 // Your class:       border-red-300
-// Result:           border-red-300 (VaneUI class removed)
+// Result:           border-red-300 applies
 <Card className="border-red-300">Custom border</Card>
 ```
 
@@ -71,7 +71,7 @@ You can override each state on its own:
 
 ### Non-conflicting properties are preserved
 
-`twMerge` removes only classes that set the **same CSS property**. Others stay:
+`twMerge` replaces only classes that set the **same CSS property**. Others stay:
 
 ```tsx
 // border-width and border-color are separate properties
@@ -127,7 +127,7 @@ Instead of replacing VaneUI's class with a utility like `border-red-300`, you ca
 
 The two ways differ:
 
-- **`className="border-red-300"`** is a fixed color that ignores the theme. VaneUI's `border-(--border-color)` class is removed.
+- **`className="border-red-300"`** is a fixed color that ignores the theme. VaneUI's `border-(--border-color)` class no longer applies.
 - **`className="[--border-color:...]"`** keeps VaneUI's class and changes its value. [Children inherit](/docs/customization/variant-inheritance) the new value if they set no colors of their own.
 
 In the demo below, the bordered `Row` and the `Blockquote` have no appearance of their own, so they take the Card's red. `Input`, `Button` and `Badge` set their own color variables and keep their colors. `Divider` uses a separate variable, `--divider-color`, so it does not change either.
@@ -159,6 +159,7 @@ Use a [boolean prop](/docs/getting-started/core-concepts) [when one exists](/doc
 | `className="flex items-center"` | `flex itemsCenter` |
 | `className="cursor-pointer"` | `cursorPointer` |
 | `className="gap-4"` | `gapXs` to `gapXl`, or a size prop |
+| `className="max-w-md"` | `maxWMd` |
 | `className="bg-red-500"` | `danger filled` |
 
 ## className is for things VaneUI props don't cover
@@ -166,8 +167,8 @@ Use a [boolean prop](/docs/getting-started/core-concepts) [when one exists](/doc
 Good uses of `className`:
 
 ```tsx
-{/* Custom width/height */}
-<Card wFull className="max-w-md">Fixed-width card</Card>
+{/* A fixed width (maxWXs to maxWXl set a maximum) */}
+<Col noShrink className="w-64">Sidebar</Col>
 
 {/* Stacking order: the sticky prop already pins the row to the top edge */}
 <Row sticky primary className="z-10">Sticky header</Row>

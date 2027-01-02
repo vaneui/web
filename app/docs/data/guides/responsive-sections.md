@@ -27,7 +27,7 @@ A stacked Row keeps its default `itemsCenter`, so each child shrinks to its cont
 </Row>
 ```
 
-Grids collapse without a prop: Grid3 shows three columns, two below 1024px and one below 768px. `noCollapse` keeps the columns at every width, and `autoFit` fits them to the grid's own width instead of the screen's, for a grid in a sidebar or a card. Pick a Row with `tabletStack` when every item must stay in one line or one column, and a Grid when the items can wrap into rows. The [Grid](/docs/layout-components/grid) page lists the column counts for each width.
+Grids collapse without a prop: Grid3 shows three columns, two below 1024px and one below 768px. `tabletCols1` to `tabletCols4` and `mobileCols1` to `mobileCols3` set another count for one of those widths. `noCollapse` keeps the columns at every width, and `autoFit` fits them to the grid's own width instead of the screen's, for a grid in a sidebar or a card. Pick a Row with `tabletStack` when every item must stay in one line or one column, and a Grid when the items can wrap into rows. The [Grid](/docs/layout-components/grid) page lists the column counts for each width.
 
 ## Hide and show by width
 
@@ -58,7 +58,7 @@ Section's gap and large headings such as SectionTitle get smaller too. Row, Col,
 
 A bigger size prop, such as `<Section lg>`, means more padding at every width.
 
-A `className` that sets the whole value, such as `py-8` or `gap-4`, holds at every width, because it replaces the desktop, tablet and mobile values together. A one-sided class such as `pt-8` gives way to the theme's tablet and mobile padding below 1024px.
+A `className` that sets the whole value, such as `py-8` or `gap-4`, holds at every width, because it replaces the desktop, tablet and mobile values together. A one-sided class such as `pt-8` gives way to the theme's tablet and mobile padding below 1024px. To pad only some sides, use props: `<Section paddingT>` has padding on top, which gets smaller on tablets and phones, and none on the other sides.
 
 ## The tokens import in a Tailwind CSS v4 build
 

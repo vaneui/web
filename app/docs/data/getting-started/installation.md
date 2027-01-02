@@ -85,7 +85,7 @@ Without Tailwind CSS, add the prebuilt stylesheet to your main CSS file. It need
 @import "@vaneui/ui/css";
 ```
 
-This prebuilt stylesheet holds only the classes VaneUI uses itself, so Tailwind classes in an example, such as `max-w-xs` or `h-40`, need your own Tailwind build (option 1). Without one, use a component prop or the `style` prop.
+This prebuilt stylesheet holds only the classes VaneUI uses itself, so Tailwind classes in an example, such as `w-48` or `h-40`, need your own Tailwind build (option 1). Without one such a class changes nothing, and the component keeps its own look: use a component prop or the `style` prop.
 
 ## ThemeProvider setup
 

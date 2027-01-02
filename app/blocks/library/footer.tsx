@@ -49,7 +49,7 @@ export function Footer() {
               </form>
             </Col>
 
-            <Grid4 flex1 wFull className="max-tablet:grid-cols-4 max-mobile:grid-cols-2">
+            <Grid4 flex1 wFull tabletCols4>
               {columns.map((c) => (
                 <Col key={c.title} as="nav" aria-label={c.title}>
                   <Text sm fontMedium>{c.title}</Text>

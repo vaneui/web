@@ -51,7 +51,7 @@ function Bubble({ m }: { m: Message }) {
           {m.kind === "team" ? <Badge xs>Fieldnote</Badge> : null}
           <Text xs tertiary>{m.time}</Text>
         </Row>
-        <Card sm warning={m.kind === "note"} accent={m.kind === "team"} className="max-w-xl">
+        <Card sm warning={m.kind === "note"} accent={m.kind === "team"} maxWXl>
           <Text sm primary>{m.text}</Text>
         </Card>
         {"file" in m && m.file ? <Attachment file={m.file} /> : null}
