@@ -110,7 +110,7 @@ Without Tailwind CSS, add the prebuilt stylesheet to your main CSS file. It need
 @import "@vaneui/ui/css";
 ```
 
-This prebuilt stylesheet holds only the classes VaneUI uses itself, so Tailwind classes in an example, such as `w-48` or `h-40`, need your own Tailwind build (option 1). Without one, use a component prop or the `style` prop.
+This prebuilt stylesheet holds only the classes VaneUI uses itself, so Tailwind classes in an example, such as `w-48` or `h-40`, need your own Tailwind build (option 1). Without one such a class changes nothing, and the component keeps its own look: use a component prop or the `style` prop.
 
 ## ThemeProvider setup
 
@@ -19219,11 +19219,10 @@ return (
 
 ## Form Modal
 
-Put a real `<form>` in the body, so `Enter` sends it and the browser checks the fields. The buttons sit in the footer, outside the form. Link the submit button to the form with its `form` attribute, and give Cancel `type="button"`. `initialFocus` focuses the first field on open.
+Put a real `<form>` in the body, so `Enter` sends it and the browser checks the fields. The buttons sit in the footer, outside the form. Link the submit button to the form with its `form` attribute, and give Cancel `type="button"`. The Modal opens with the focus in the first field.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
-const emailRef = useRef<HTMLInputElement>(null);
 
 return (
   <>
@@ -19231,7 +19230,6 @@ return (
     <Modal
       open={open}
       onClose={() => setOpen(false)}
-      initialFocus={emailRef}
       title="Invite a teammate"
       footer={
         <Row justifyEnd>
@@ -19249,7 +19247,7 @@ return (
       >
         <Col>
           <Field label="Email">
-            <Input ref={emailRef} type="email" name="email" required placeholder="name@example.com" />
+            <Input type="email" name="email" required placeholder="name@example.com" />
           </Field>
           <Label row><Checkbox name="admin" />Make them an admin</Label>
         </Col>
@@ -19562,7 +19560,7 @@ The dialog is a `<div>` with `role="dialog"` and `aria-modal="true"`, placed at 
 | `Escape` | Closes the topmost layer: a Menu or Popup open in the dialog first, then the dialog (`closeOnEscape`) |
 | `Enter`, `Space` | Press the focused button, as the browser does for any `<button>` |
 
-On open, focus goes to the `initialFocus` element, else to a field with `autoFocus`, else to the first control, else to the dialog itself. In a Modal with a `title`, the first control is the close button. On close, focus returns to the element that opened the dialog (`returnFocus`), or to the menu's button when that was a MenuItem. Focus stays in the dialog when you `Tab` out of an iframe inside it.
+On open, focus goes to the `initialFocus` element, else to a field with `autoFocus`, else to the first field of a form, else to the first control, else to the dialog itself. A field that is out of view when the dialog opens is skipped. In a Modal with a `title` and no field, the first control is the close button. On close, focus returns to the element that opened the dialog (`returnFocus`), or to the menu's button when that was a MenuItem. Focus stays in the dialog when you `Tab` out of an iframe inside it.
 
 What you add:
 
@@ -22875,9 +22873,9 @@ VaneUI uses [`tailwind-merge`](https://github.com/dcastil/tailwind-merge) to com
 const finalClasses = twMerge(...themeGeneratedClasses, className);
 ```
 
-The losing class is removed from the list before the page renders. You need no `!important` or specificity tricks.
+The losing class no longer applies. You need no `!important` or specificity tricks.
 
-Classes such as `w-64` need your own Tailwind build: see [Installation](/docs/getting-started/installation).
+Classes such as `w-64` need your own Tailwind build: see [Installation](/docs/getting-started/installation). Without one they change nothing, and the component keeps its own padding, size, colors and corners.
 
 A class you add wins at every screen width, so `<Section className="py-8">` keeps `py-8` on a phone. Use classes for all sides at once, such as `py-*`, `px-*`, `p-*`, `gap-*` or a font size. A one-sided class such as `pt-*` or `gap-x-*` applies only from 1024px up. Below that, the component's own value wins. To pad only some sides, use props: `<Section paddingT>` has padding on top and none on the other sides ([Padding](/docs/reference/common-props#padding)).
 
