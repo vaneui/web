@@ -312,7 +312,7 @@ No. Typing jumps to the first option that starts with those letters, but nothing
 
 ### How do I make a Select narrower?
 
-A Select fills the width of its container. To make it as wide as its value, use `autosize`. To give it a fixed width, put it in a narrower layout, or use a class such as `w-48`, which needs your own Tailwind build (see [Installation](/docs/getting-started/installation)). The width, `className` and the flex props such as `flex1` apply to the whole field, arrow included.
+A Select fills the width of its container. To make it as wide as its value, use `autosize`. To limit its width, use a [maximum width](/docs/reference/common-props#maximum-width) such as `maxWXs`, or put it in a narrower layout. The width, `className` and the flex props such as `flex1` apply to the whole field, arrow included.
 
 ### How do I clear a Select back to its placeholder?
 

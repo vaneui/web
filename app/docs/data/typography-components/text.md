@@ -201,18 +201,20 @@ Text lines up at the reading start (`textStart`): the left, or the right under `
 
 ## Even line lengths with textBalance
 
-`textBalance` gives a heading or a short centered text lines of even length. `textPretty` keeps a single word off the last line of a paragraph. A browser that cannot do this wraps the text as usual. The titles, Link, Blockquote and ListItem take both props too. Classes such as `max-w-sm` on this page need your own Tailwind build (see [Installation](/docs/getting-started/installation)).
+`textBalance` gives a heading or a short centered text lines of even length. `textPretty` keeps a single word off the last line of a paragraph. A browser that cannot do this wraps the text as usual. The titles, Link, Blockquote and ListItem take both props too.
 
 ```tsx demo
-<Col className="max-w-sm">
+<Col maxWSm>
   <Text textCenter>Connect a data source and the first report is ready in a few minutes.</Text>
   <Text textCenter textBalance>Connect a data source and the first report is ready in a few minutes.</Text>
 </Col>
 ```
 
+For long text, `maxWProse` keeps the lines short enough to read with comfort ([line length](/docs/foundations/typography#line-length-for-reading-text)).
+
 ## Word break
 
-Text already wraps a long URL or key inside its box, so you need no prop. `breakNormal` turns that off, and `breakAll` breaks anywhere to fill each line. `breakKeep` stops line breaks inside Chinese, Japanese and Korean words.
+Text already wraps a long URL or key inside its box, so you need no prop. `breakNormal` turns that off, and `breakAll` breaks anywhere to fill each line. `breakKeep` stops line breaks inside Chinese, Japanese and Korean words. The `w-48` class in the example needs your own Tailwind build (see [Installation](/docs/getting-started/installation)).
 
 ```tsx demo
 <Col>

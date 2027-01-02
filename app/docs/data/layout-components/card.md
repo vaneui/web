@@ -223,7 +223,7 @@ Use `CardHeader`, `CardBody` and `CardFooter` to split a card into regions. With
 </Card>
 ```
 
-The parts must be direct children of the Card. A fragment or your own component that returns a part is fine. A part inside another element does not count, and the Card keeps its padding. `padding`, `paddingX` or `paddingY` set on the Card also keeps it.
+The parts must be direct children of the Card. A fragment or your own component that returns a part is fine. A part inside another element does not count, and the Card keeps its padding. `padding`, or a side such as `paddingY` or `paddingT`, set on the Card also gives it padding of its own.
 
 ## Responsive layout
 

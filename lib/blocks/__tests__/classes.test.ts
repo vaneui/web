@@ -6,6 +6,7 @@ import { readdirSync, readFileSync } from 'fs';
 import { join, resolve } from 'path';
 import ts from 'typescript';
 import { parse } from '../../__tests__/lucideIcons';
+import { columnsProp, maxWidthProp } from '../../__tests__/propClasses';
 
 const LIBRARY = resolve(__dirname, '../../../app/blocks/library');
 
@@ -30,9 +31,6 @@ const STAYS: Record<string, string> = {
   'cohort-heatmap.tsx border-separate': 'the gaps between the cells of a heatmap',
   'cohort-heatmap.tsx border-spacing-1': 'the gaps between the cells of a heatmap',
   'cohort-heatmap.tsx rounded-md': 'a cell takes no shape prop',
-  'cta-band.tsx pt-12': 'the picture runs off the end and the bottom, so only two sides have room',
-  'cta-band.tsx ps-12': 'the picture runs off the end and the bottom, so only two sides have room',
-  'cta-band.tsx ps-8': 'the picture runs off the end and the bottom, so only two sides have room',
   'cta-band.tsx rounded-tl-xl': 'the one corner of that picture that shows',
   'dashboard.tsx m-2': 'room around the pane on every side but the sidebar\'s',
   'dashboard.tsx ml-0': 'room around the pane on every side but the sidebar\'s',
@@ -48,9 +46,6 @@ const STAYS: Record<string, string> = {
   'profile-card.tsx -mt-12': 'the avatar lies half over the cover',
   'record-header.tsx -mx-2.5': 'puts the text of the first tab, not its edge, in line with the title',
   'sign-in.tsx mx-auto': 'the form is narrow in the middle, its logo and small print are not',
-  'sign-in.tsx pl-16': 'the picture runs off the end and the bottom, so only two sides have room',
-  'sign-in.tsx pr-16': 'the picture runs off the end and the bottom, so only two sides have room',
-  'sign-in.tsx pt-16': 'the picture runs off the end and the bottom, so only two sides have room',
   'two-factor.tsx min-w-0': 'a field takes no `minW0` prop',
 };
 
@@ -80,7 +75,11 @@ function classesOf(source: ts.SourceFile): string[] {
 /** `max-tablet:ps-8!` is `ps-8`; a colon inside brackets belongs to the class itself. */
 const bare = (name: string) => name.startsWith('{') ? name : name.replace(/^(?:(?:[^:[\]()]|\[[^\]]*\])+:)+/, '').replace(/^!|!$/g, '');
 
-const covered = (written: string) => !WITH_VARIANT.test(written) && !NO_PROP.some(kind => kind.test(bare(written)));
+/** These have a prop, though a width or a column count of another kind has none */
+const hasProp = (name: string) => Boolean(maxWidthProp(name) ?? columnsProp(name));
+
+const covered = (written: string) => hasProp(written.replace(/^!|!$/g, ''))
+  || (!WITH_VARIANT.test(written) && !NO_PROP.some(kind => kind.test(bare(written))));
 
 test('a class in a block is for what no VaneUI prop covers', () => {
   const unexpected: string[] = [];
@@ -102,8 +101,9 @@ test('a class a prop covers is found however it is written', () => {
   const reported = [
     '"h-7"', '"max-mobile:h-6"', '"size-9"', '"min-w-0"', '"min-w-0!"', '"!w-full"', '"w-[100%]"', '"max-w-full"', '"hidden"',
     '{"w-10 " + tall}', '{`h-${n}`}', '{`tablet:w-${n} h-7`}', '{cn("w-10", tall)}', '{on ? "w-10" : tall}', '{on ? "h-7" : undefined}', '{tall}',
+    '"max-w-md"', '"max-w-xl!"', '"max-w-prose"', '"max-w-[64ch]"', '"max-tablet:grid-cols-1"', '"max-mobile:grid-cols-2"', '"max-md:grid-cols-1"',
   ];
   assert.deepEqual(reported.filter(className => report(className).length === 0), []);
-  const left = ['"w-10"', '"max-tablet:grid-cols-1"', '"min-w-[min(20rem,100%)]"', '"-bottom-4"', '"dark:hidden"', '{on ? "col-span-2" : undefined}'];
+  const left = ['"w-10"', '"max-w-2xl"', '"max-w-64"', '"max-tablet:max-w-sm"', '"grid-cols-[1fr_2fr]"', '"min-w-[min(20rem,100%)]"', '"-bottom-4"', '"dark:hidden"', '{on ? "col-span-2" : undefined}'];
   assert.deepEqual(left.filter(className => report(className).length > 0), []);
 });

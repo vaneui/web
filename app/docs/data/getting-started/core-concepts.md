@@ -35,7 +35,7 @@ Every component has defaults. A `Button` is already `sm`, `primary` and `outline
 
 To switch a default off, pass `false`, as in `<Card border={false}>`.
 
-Pass one prop per category. If you pass two, VaneUI picks by a fixed order, not by the order you typed them, and warns in development: `<Button lg sm>` is `sm`.
+Pass one prop per category. If you pass two, VaneUI picks by a fixed order, not by the order you typed them, and warns in development: `<Button lg sm>` is `sm`. Side props are different, because they add up: `<Card paddingT paddingStart>` has padding on both sides, and the sides of `margin` and `border` work the same way.
 
 ## Combining props
 

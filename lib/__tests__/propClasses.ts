@@ -34,6 +34,27 @@ function nodeOf(component: string): ThemeNode | undefined {
   ].find(isNode);
 }
 
+/** Tailwind's own names for the widths of the library's breakpoints */
+const WIDTHS: Record<string, string> = { md: 'mobile', lg: 'tablet', xl: 'desktop' };
+
+/** A class with its screen width under the library's name: `max-md:hidden` is `max-mobile:hidden` */
+export const atBreakpoints = (name: string) =>
+  name.replace(/^(max-)?(md|lg|xl):/, (_, max = '', width: string) => `${max}${WIDTHS[width]}:`);
+
+/** `maxWProse` is 65ch: a width this close in `ch` looks the same */
+const PROSE = { from: 64, to: 66 };
+
+/** The prop for a maximum width: `max-w-md` is `maxWMd`, `max-w-[64ch]` is `maxWProse` */
+export function maxWidthProp(name: string): string | undefined {
+  const [, characters] = /^max-w-\[([\d.]+)ch\]$/.exec(name) ?? [];
+  if (characters) return Number(characters) >= PROSE.from && Number(characters) <= PROSE.to ? 'maxWProse' : undefined;
+  return keys.maxW.find(prop => camel(name) === prop);
+}
+
+/** The prop of a Grid for a column count on smaller screens: `max-tablet:grid-cols-1` is `tabletCols1` */
+export const columnsProp = (name: string): string | undefined =>
+  [...keys.tabletCols, ...keys.mobileCols].find(prop => atBreakpoints(name) === `max-${prop.replace('Cols', ':grid-cols-')}`);
+
 export interface PropClasses {
   /** A class to the prop that emits it: `w-full` to `wFull`, `max-mobile:hidden` to `mobileHide` */
   classes: Map<string, string>;

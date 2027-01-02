@@ -1,13 +1,13 @@
 # VaneUI Documentation
 
-> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.20.3),
+> Complete documentation for the VaneUI React component library (`@vaneui/ui` 1.21.0),
 > every doc page concatenated into one file. Each page starts with `# <page name>`, its URL and
 > one import line for the `@vaneui/ui` exports its examples use. Component pages end with
 > their props, grouped by category with defaults marked, generated from the installed package.
 
 - Repository: https://github.com/vaneui/vaneui
 - Documentation: https://vaneui.com
-- Package: `@vaneui/ui` 1.20.3
+- Package: `@vaneui/ui` 1.21.0
 - Index: https://vaneui.com/llms.txt
 - Contact: hello@vaneui.com
 
@@ -110,7 +110,7 @@ Without Tailwind CSS, add the prebuilt stylesheet to your main CSS file. It need
 @import "@vaneui/ui/css";
 ```
 
-This prebuilt stylesheet holds only the classes VaneUI uses itself, so Tailwind classes in an example, such as `max-w-xs` or `h-40`, need your own Tailwind build (option 1). Without one, use a component prop or the `style` prop.
+This prebuilt stylesheet holds only the classes VaneUI uses itself, so Tailwind classes in an example, such as `w-48` or `h-40`, need your own Tailwind build (option 1). Without one such a class changes nothing, and the component keeps its own look: use a component prop or the `style` prop.
 
 ## ThemeProvider setup
 
@@ -955,7 +955,7 @@ Every component has defaults. A `Button` is already `sm`, `primary` and `outline
 
 To switch a default off, pass `false`, as in `<Card border={false}>`.
 
-Pass one prop per category. If you pass two, VaneUI picks by a fixed order, not by the order you typed them, and warns in development: `<Button lg sm>` is `sm`.
+Pass one prop per category. If you pass two, VaneUI picks by a fixed order, not by the order you typed them, and warns in development: `<Button lg sm>` is `sm`. Side props are different, because they add up: `<Card paddingT paddingStart>` has padding on both sides, and the sides of `margin` and `border` work the same way.
 
 ## Combining props
 
@@ -2671,18 +2671,18 @@ Wrap the words in a panel in `Text`, so they get the right line height and take 
 
 ## Line length for reading text
 
-Keep paragraphs to about 45 to 75 characters a line. On a longer line, the eye struggles to find the start of the next one.
+Keep paragraphs to about 45 to 80 characters a line. On a longer line, the eye struggles to find the start of the next one.
 
-VaneUI has no prop for a reading width, and a `Container` is much wider than a comfortable line. Set the width on the element that holds the prose. Tables, dashboards and toolbars can use the full width.
+`maxWProse` stops a line at about 80 characters in most fonts. Set it on the `Text`, or on the `Col` that holds the whole article, because a `Container` is much wider. Tables, dashboards and toolbars can use the full width.
 
 On a phone the column is already short, so the picture shows only the narrow paragraph there.
 
 ```tsx preview
 <Col>
-  <Text sm style={{ maxWidth: '26rem' }}>Your new invoice is ready to review. Check the seats and storage on it before the payment date, and give yourself time to compare each charge with the matching one from May.</Text>
+  <Text sm maxWMd>Your new invoice is ready to review. Check the seats and storage on it before the payment date, and give yourself time to compare each charge with the matching one from May.</Text>
   <Row itemsStart>
     <Badge success>Do</Badge>
-    <Text sm>Hold a paragraph to about 60 characters a line.</Text>
+    <Text sm>Hold a paragraph to about 65 characters a line.</Text>
   </Row>
   <Col mobileHide>
     <Divider />
@@ -3043,7 +3043,7 @@ The [responsive sections guide](/docs/guides/responsive-sections) builds a full 
 </Row>
 ```
 
-Short figures can stay side by side on every screen with `noCollapse`. In a sidebar or other narrow area, `autoFit` picks the column count from the width of the grid itself.
+To show another number of columns on a tablet or a phone, use a prop such as `tabletCols1` or `mobileCols1`. Short figures can stay side by side on every screen with `noCollapse`. In a sidebar or other narrow area, `autoFit` picks the column count from the width of the grid itself.
 
 ```tsx preview
 <Grid3 sm noCollapse divided>
@@ -3062,7 +3062,7 @@ Short figures can stay side by side on every screen with `noCollapse`. In a side
 </Grid3>
 ```
 
-For the page itself, `Container` centers content at a maximum width and adds no padding. Wrap it in a `Section` for the space around it, and give paragraphs a [shorter line](/docs/foundations/typography#line-length-for-reading-text).
+For the page itself, `Container` centers content at a maximum width and adds no padding. Wrap it in a `Section` for the space around it, and give paragraphs `maxWProse` for a [shorter line](/docs/foundations/typography#line-length-for-reading-text).
 
 ## Spacing and layout tokens and code
 
@@ -4899,7 +4899,7 @@ In a `Card`, `Modal`, `Popup` (not a `Tooltip`) or `Accordion` content, text is 
 - `truncate` ends a line in an ellipsis. In a flex row, the parent also needs `minW0`.
 - `breakAll` breaks a long word, such as a URL or a key, anywhere.
 - `tabularNums` gives every digit the same width, and the elements inside inherit it.
-- Reading width has no prop: give the prose a `maxWidth` of about `34rem`.
+- `maxWProse` keeps long text to about 80 characters a line in most fonts.
 - [Text roles](/docs/typography-components/text#text-roles) (`lead`, `label`, `caption`, `metric`) stand for common prop sets.
 
 ### Changing the type scale
@@ -5014,7 +5014,7 @@ The props act below their breakpoint: `mobileStack` stacks a row on a screen nar
 | `Grid5` | 5 | 3 | 2 |
 | `Grid6` | 6 | 4 | 2 |
 
-`noCollapse` keeps the count at every width. `autoFit` fits as many columns as the grid's own width allows, each at least `--grid-min` (12rem).
+`tabletCols1` to `tabletCols4` and `mobileCols1` to `mobileCols3` set another count below 1024px and 768px. `noCollapse` keeps the count at every width. `autoFit` fits as many columns as the grid's own width allows, each at least `--grid-min` (12rem).
 
 ```tsx
 <Grid4 autoFit style={{ '--grid-min': '16rem' } as React.CSSProperties}>
@@ -6020,7 +6020,7 @@ No. A `<button>` inside an `<a>` nests two interactive elements, which HTML does
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
@@ -6031,7 +6031,7 @@ No. A `<button>` inside an `<a>` nests two interactive elements, which HTML does
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # IconButton
 
@@ -6294,13 +6294,14 @@ Yes. IconButton takes the same three variants as Button: `outline` (the default)
 ## Props
 
 - Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- Aspect: `aspectSquare` (default), `aspectVideo`, `aspectAuto`
 - Disabled: `disabled`
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Family: `fontSans`, `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
@@ -6638,7 +6639,7 @@ NavLink's theme has two parts, `root` for the link and `label` for its text span
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Indicator: `indicatorStart`, `indicatorBottom`
 - Inherit Size: `inheritSize`, `noInheritSize`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
@@ -6897,7 +6898,7 @@ Badge paints its own colors, so a default Badge stays `secondary` and `outline` 
 - Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill` (default), `sharp`, `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
@@ -7191,7 +7192,7 @@ Pass `whitespaceNormal`. Chip defaults to `whitespaceNowrap`, so its label stays
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
@@ -7395,7 +7396,7 @@ Code defaults to the `secondary` appearance, a light gray background. Pass anoth
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - Min W: `minW0`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
@@ -7603,7 +7604,7 @@ No. Kbd only displays a key: it handles no events and takes no focus. Add the ke
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
@@ -7784,7 +7785,7 @@ Most screen readers read the words as part of the sentence and, at their default
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize` (default), `noInheritSize`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Scroll Highlight: `scrollHighlight`
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
@@ -8058,7 +8059,7 @@ Yes, as long as the icon renders an inline `<svg>`. Icon wraps whatever SVG elem
 ## Props
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink` (default)
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
@@ -8298,7 +8299,7 @@ Alert is an inline message: it renders in the page flow where you place it, and 
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
@@ -8306,7 +8307,7 @@ Alert is an inline message: it renders in the page flow where you place it, and 
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Spinner
 
@@ -8716,7 +8717,7 @@ The bar has no live region, so a change of `value` is not announced on its own. 
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 
-Layout and utility props (Hide, Overflow, Responsive Width, Show, Transition, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Hide, Max W, Overflow, Responsive Width, Show, Transition, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Avatar
 
@@ -9115,10 +9116,10 @@ When the current page is not the last item, for example in a trail that ends wit
 
 ## Long trails on narrow screens
 
-A long trail wraps onto more lines, and so does a long page name, so the trail fits a phone screen. Each separator stays with the item after it. To keep one item on a single line, add `whitespaceNowrap` to it. Classes such as `max-w-xs` in the example need your own Tailwind build (see [Installation](/docs/getting-started/installation)).
+A long trail wraps onto more lines, and so does a long page name, so the trail fits a phone screen. Each separator stays with the item after it. To keep one item on a single line, add `whitespaceNowrap` to it.
 
 ```tsx demo
-<Card className="max-w-xs">
+<Card maxWXs>
   <Breadcrumb>
     <BreadcrumbItem href="#long-trails-on-narrow-screens">Home</BreadcrumbItem>
     <BreadcrumbItem href="#long-trails-on-narrow-screens">Documentation</BreadcrumbItem>
@@ -9549,7 +9550,7 @@ It adds `data-skeleton`, `aria-busy="true"` and `inert` to the element that carr
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton` (default)
 
-Layout and utility props (Display, Height, Hide, Items, Justify, Overflow, Position, Responsive Width, Show, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Display, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Width, Show, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Forms
 
@@ -9974,7 +9975,7 @@ Input takes a single-line value, such as a name, an email address or a search qu
 
 ## Basic usage
 
-An Input fills the width of its container. To make it narrower, use [`autosize`](#growing-with-the-text), put it in a narrower layout such as a `Grid2`, or give it a width. A class such as `w-64` needs your own Tailwind build (see [Installation](/docs/getting-started/installation)).
+An Input fills the width of its container. To make it narrower, give it a [maximum width](/docs/reference/common-props#maximum-width) such as `maxWXs`, use [`autosize`](#growing-with-the-text), or put it in a narrower layout such as a `Grid2`.
 
 By default an Input is `sm`, `primary`, `outline` and `squircle`. `noFocusVisible` turns the colored focus border and halo off and leaves the browser's own focus ring.
 
@@ -10256,7 +10257,7 @@ Input puts a `<span>` around the `<input>`, so the `<input>` is not a direct chi
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Read Only: `readOnly`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
@@ -10269,7 +10270,7 @@ Input puts a `<span>` around the `<input>`, so the `<input>` is not a direct chi
 - Validity: `invalid`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Align Self, Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Align Self, Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Checkbox
 
@@ -11254,7 +11255,7 @@ The message is a `<p>` linked to the control with `aria-describedby`, not a live
 - Control: `textInput`, `textarea`, `select`, `checkbox`, `switch`, `radioGroup`
 - Flex: `flex1`, `flexAuto`, `flexNone`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
@@ -11262,7 +11263,7 @@ The message is a `<p>` linked to the control with `aria-describedby`, not a live
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Textarea
 
@@ -11457,7 +11458,7 @@ Make the Textarea controlled, set `maxLength`, and put the count in the `descrip
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Read Only: `readOnly`
 - Resize: `resizeY` (default), `resizeX`, `resize`, `resizeNone`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
@@ -11471,7 +11472,7 @@ Make the Textarea controlled, set `maxLength`, and put the count in the `descrip
 - Validity: `invalid`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Align Self, Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Align Self, Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Select
 
@@ -11789,7 +11790,7 @@ No. Typing jumps to the first option that starts with those letters, but nothing
 
 ### How do I make a Select narrower?
 
-A Select fills the width of its container. To make it as wide as its value, use `autosize`. To give it a fixed width, put it in a narrower layout, or use a class such as `w-48`, which needs your own Tailwind build (see [Installation](/docs/getting-started/installation)). The width, `className` and the flex props such as `flex1` apply to the whole field, arrow included.
+A Select fills the width of its container. To make it as wide as its value, use `autosize`. To limit its width, use a [maximum width](/docs/reference/common-props#maximum-width) such as `maxWXs`, or put it in a narrower layout. The width, `className` and the flex props such as `flex1` apply to the whole field, arrow included.
 
 ### How do I clear a Select back to its placeholder?
 
@@ -11804,7 +11805,7 @@ Set its `value` to an empty string. With `required`, the Select then fails valid
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Read Only: `readOnly`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
@@ -11817,7 +11818,7 @@ Set its `value` to an empty string. With `required`, the Select then fails valid
 - Validity: `invalid`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Align Self, Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Align Self, Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transition, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Radio
 
@@ -12101,7 +12102,7 @@ Layout and utility props (Align Self, Border, Cursor, Display, Focus Visible, He
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Min H: `minHDvh`
 - Min W: `minW0`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Scroll Fade: `scrollFade`
 - Scroll Shadow: `scrollShadow`
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
@@ -12112,7 +12113,7 @@ Layout and utility props (Align Self, Border, Cursor, Display, Focus Visible, He
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # SegmentedControl
 
@@ -12450,7 +12451,7 @@ Pass `value` and `onChange` when something else on the screen reads the choice, 
 
 - Appearance: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -12465,7 +12466,7 @@ Layout and utility props (Display, Hide, Items, Justify, Overflow, Position, Res
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Skeleton: `skeleton`
@@ -12867,18 +12868,20 @@ Text lines up at the reading start (`textStart`): the left, or the right under `
 
 ## Even line lengths with textBalance
 
-`textBalance` gives a heading or a short centered text lines of even length. `textPretty` keeps a single word off the last line of a paragraph. A browser that cannot do this wraps the text as usual. The titles, Link, Blockquote and ListItem take both props too. Classes such as `max-w-sm` on this page need your own Tailwind build (see [Installation](/docs/getting-started/installation)).
+`textBalance` gives a heading or a short centered text lines of even length. `textPretty` keeps a single word off the last line of a paragraph. A browser that cannot do this wraps the text as usual. The titles, Link, Blockquote and ListItem take both props too.
 
 ```tsx demo
-<Col className="max-w-sm">
+<Col maxWSm>
   <Text textCenter>Connect a data source and the first report is ready in a few minutes.</Text>
   <Text textCenter textBalance>Connect a data source and the first report is ready in a few minutes.</Text>
 </Col>
 ```
 
+For long text, `maxWProse` keeps the lines short enough to read with comfort ([line length](/docs/foundations/typography#line-length-for-reading-text)).
+
 ## Word break
 
-Text already wraps a long URL or key inside its box, so you need no prop. `breakNormal` turns that off, and `breakAll` breaks anywhere to fill each line. `breakKeep` stops line breaks inside Chinese, Japanese and Korean words.
+Text already wraps a long URL or key inside its box, so you need no prop. `breakNormal` turns that off, and `breakAll` breaks anywhere to fill each line. `breakKeep` stops line breaks inside Chinese, Japanese and Korean words. The `w-48` class in the example needs your own Tailwind build (see [Installation](/docs/getting-started/installation)).
 
 ```tsx demo
 <Col>
@@ -13047,7 +13050,7 @@ Use [Link](/docs/typography-components/link). Text with `href` renders an `<a>` 
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Cursor, Display, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Cursor, Display, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # PageTitle
 
@@ -13301,12 +13304,12 @@ Pass `responsiveSizing={false}`. `responsiveSizing` is on by default for the hea
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
 - Text Decoration: `underline`, `lineThrough`, `noUnderline`, `overline`
 - Text Transform: `uppercase`, `lowercase`, `capitalize`, `normalCase`
-- Text Wrap: `textBalance`, `textPretty`
+- Text Wrap: `textBalance` (default), `textPretty`
 - Truncate: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Cursor, Display, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Cursor, Display, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # SectionTitle
 
@@ -13558,12 +13561,12 @@ Put both in `<Row justifyBetween>`: the SectionTitle keeps its fit width, and th
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
 - Text Decoration: `underline`, `lineThrough`, `noUnderline`, `overline`
 - Text Transform: `uppercase`, `lowercase`, `capitalize`, `normalCase`
-- Text Wrap: `textBalance`, `textPretty`
+- Text Wrap: `textBalance` (default), `textPretty`
 - Truncate: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Cursor, Display, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Cursor, Display, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Title
 
@@ -13822,12 +13825,12 @@ Set the defaults on the flat `title` node, for example `themeDefaults={{ title: 
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
 - Text Decoration: `underline`, `lineThrough`, `noUnderline`, `overline`
 - Text Transform: `uppercase`, `lowercase`, `capitalize`, `normalCase`
-- Text Wrap: `textBalance`, `textPretty`
+- Text Wrap: `textBalance` (default), `textPretty`
 - Truncate: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Cursor, Display, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Cursor, Display, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Link
 
@@ -14466,12 +14469,11 @@ Yes. Set the size or color prop on that ListItem, and the other rows keep the Li
 - Font Style: `italic`, `notItalic`
 - Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal` (default), `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Inherit Bg: `inheritBg`, `noInheritBg`
 - Inherit Color: `inheritColor`, `noInheritColor`
 - Inherit Size: `inheritSize`, `noInheritSize`
 - List Position: `listInside`, `listOutside` (default)
 - List Style: `listDisc` (default), `listDecimal`, `listCircle`, `listSquare`, `listLowerAlpha`, `listLowerRoman`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
@@ -14481,7 +14483,7 @@ Yes. Set the size or color prop on that ListItem, and the other rows keep the Li
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Display, Gap, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Show, Transparent, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Display, Gap, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Show, Transparent, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 ## ListItem props
 
@@ -14723,7 +14725,7 @@ Pass `noBorder`. Without the line, nothing sets the quote apart from the text ar
 - Variant: `filled`, `outline` (default), `ghost`
 - Word Break: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 
-Layout and utility props (Border, Cursor, Display, Height, Hide, Items, Justify, Overflow, Position, Responsive Sizing, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Sizing, Responsive Width, Show, Whitespace, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Container
 
@@ -14754,7 +14756,7 @@ A Container goes inside a page band and has no background by default. Use anothe
 - A band with a full-width background, padding or a border: wrap the Container in a [Section](/docs/layout-components/section), which owns those.
 - One piece of content in its own bordered panel: [Card](/docs/layout-components/card).
 - A padded group with no width cap: [Stack](/docs/layout-components/stack).
-- Long text to read: a default Container is too wide for it. Keep lines to 45 to 75 characters ([line length](/docs/foundations/typography#line-length-for-reading-text)).
+- Long text to read: a default Container is too wide for it. Give the text `maxWProse`, so its lines stay short ([line length](/docs/foundations/typography#line-length-for-reading-text)).
 
 ## Sizes
 
@@ -14916,7 +14918,7 @@ Container has no padding by default: it only limits the width. Put it in a [Sect
 
 ### How do I set a max-width between two sizes?
 
-Pass your own max-width class, such as `className="max-w-[68rem]"`: it replaces the `max-w-*` class of the size, because a class you pass wins over the theme's. The prebuilt `@vaneui/ui/css` has no arbitrary utilities, so with it use `style={{ maxWidth: '68rem' }}` instead. The size prop still sets the gap between the children.
+Pass your own max-width class, such as `className="max-w-[68rem]"`: it replaces the `max-w-*` class of the size, because a class you pass wins over the theme's. The prebuilt `@vaneui/ui/css` has no arbitrary utilities, so with it use `style={{ maxWidth: '68rem' }}` instead. The size prop still sets the gap between the children. To narrow one child instead, such as a sign-in card, give it a [maximum width prop](/docs/reference/common-props#maximum-width): `<Card wFull maxWMd>`.
 
 ## Props
 
@@ -14927,7 +14929,7 @@ Pass your own max-width class, such as `className="max-w-[68rem]"`: it replaces 
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Min H: `minHDvh`
 - Min W: `minW0`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Scroll Shadow: `scrollShadow`
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
@@ -15172,7 +15174,7 @@ Most page bands are a `Container` in a Section. The Section draws the full-width
 
 **Do:** change a band's padding with a size prop (`<Section lg>`), which keeps the steps for tablet and phone.
 
-**Don't:** set one side with a class such as `pt-16`, because below 1024px the theme's padding returns on that side ([padding with a class](#how-do-i-change-a-section-s-padding-with-a-class)).
+**Don't:** set one side with a class such as `pt-16`, because below 1024px the theme's padding returns on that side. Name the sides to pad with props instead: `paddingX paddingB` leaves out the top ([Padding](/docs/reference/common-props#padding)).
 
 **Do:** open each band with a heading (`SectionTitle`), in order under the page's one `PageTitle`.
 
@@ -15204,7 +15206,7 @@ A Section has no appearance by default, so it paints nothing and shows whatever 
 
 ### How do I change a Section's padding with a class?
 
-With your own Tailwind build, pass a class that sets the whole value, such as `py-16`, `px-8` or `p-12`. The theme repeats its padding for tablet and mobile, and a class like these replaces it at every width, phones included. A one-sided class such as `pt-16` wins only on desktop and gives way to the theme's padding below 1024px. A size prop such as `lg` keeps the scaling for smaller screens.
+With your own Tailwind build, pass a class that sets the whole value, such as `py-16`, `px-8` or `p-12`. The theme repeats its padding for tablet and mobile, and a class like these replaces it at every width, phones included. A one-sided class such as `pt-16` wins only on desktop and gives way to the theme's padding below 1024px. `paddingT`, `paddingB`, `paddingStart` and `paddingEnd` pad only the sides you name, at every width, and the other sides have no padding. A size prop such as `lg` keeps the scaling for smaller screens.
 
 ### Should a Section render as a `<section>` element?
 
@@ -15219,7 +15221,7 @@ Use `as="section"` when the band has its own heading, and point `aria-labelledby
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Min H: `minHDvh`
 - Min W: `minW0`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Scroll Shadow: `scrollShadow`
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
@@ -15229,7 +15231,7 @@ Use `as="section"` when the band has its own heading, and point `aria-labelledby
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Max W, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Row
 
@@ -15682,7 +15684,7 @@ A Row keeps its children on one line, so when they need more width than the scre
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Min H: `minHDvh`
 - Min W: `minW0`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Scroll Fade: `scrollFade`
 - Scroll Shadow: `scrollShadow`
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
@@ -15693,7 +15695,7 @@ A Row keeps its children on one line, so when they need more width than the scre
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Col
 
@@ -16146,7 +16148,7 @@ A Col is already a column, and `mobileStack` only turns a row into a column, so 
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Min H: `minHDvh`
 - Min W: `minW0`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Scroll Fade: `scrollFade`
 - Scroll Shadow: `scrollShadow`
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
@@ -16157,7 +16159,7 @@ A Col is already a column, and `mobileStack` only turns a row into a column, so 
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Stack
 
@@ -16590,7 +16592,7 @@ The [Accessibility](/docs/foundations/accessibility) page has the checklist for 
 
 ### How do I pad only the sides or only the top and bottom of a Stack?
 
-Use `paddingX` for the left and right sides or `paddingY` for the top and bottom; both scale with the size prop like `padding`. For a single side, a class such as `pt-6` from your own Tailwind build works on desktop only: below 1024px the theme's padding returns on that side. `noPadding` removes all of it.
+Use `paddingX` for the left and right sides or `paddingY` for the top and bottom. For a single side, use `paddingT`, `paddingB`, `paddingStart` or `paddingEnd`, and combine them for two: `<Stack paddingT paddingStart>`. All of them follow the size prop and get smaller on tablets and phones, like `padding`. `noPadding` removes all of it.
 
 ## Props
 
@@ -16603,7 +16605,7 @@ Use `paddingX` for the left and right sides or `paddingY` for the top and bottom
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Min H: `minHDvh`
 - Min W: `minW0`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Scroll Fade: `scrollFade`
 - Scroll Shadow: `scrollShadow`
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
@@ -16614,7 +16616,7 @@ Use `paddingX` for the left and right sides or `paddingY` for the top and bottom
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Card
 
@@ -16844,7 +16846,7 @@ Use `CardHeader`, `CardBody` and `CardFooter` to split a card into regions. With
 </Card>
 ```
 
-The parts must be direct children of the Card. A fragment or your own component that returns a part is fine. A part inside another element does not count, and the Card keeps its padding. `padding`, `paddingX` or `paddingY` set on the Card also keeps it.
+The parts must be direct children of the Card. A fragment or your own component that returns a part is fine. A part inside another element does not count, and the Card keeps its padding. `padding`, or a side such as `paddingY` or `paddingT`, set on the Card also gives it padding of its own.
 
 ## Responsive layout
 
@@ -17027,7 +17029,7 @@ An outline or `filled` Button keeps its own colors on any Card, while `Text`, `T
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Min H: `minHDvh`
 - Min W: `minW0`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Scroll Fade: `scrollFade`
 - Scroll Shadow: `scrollShadow`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
@@ -17038,13 +17040,13 @@ An outline or `filled` Button keeps its own colors on any Card, while `Text`, `T
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible, Gap, Height, Hide, Items, Justify, Max W, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 ## CardHeader props
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Flex: `flex1`, `flexAuto`, `flexNone`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md`, `lg`, `xl`
@@ -17057,7 +17059,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Flex: `flex1`, `flexAuto`, `flexNone`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md`, `lg`, `xl`
@@ -17070,7 +17072,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Flex: `flex1`, `flexAuto`, `flexNone`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md`, `lg`, `xl`
@@ -17351,7 +17353,7 @@ No. The content stays in the DOM inside a native `<details>` element, so search 
 - Strong Border: `strongBorder`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Display, Flex Direction, Height, Hide, Items, Justify, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Display, Flex Direction, Height, Hide, Items, Justify, Max W, Overflow, Position, Responsive Width, Ring, Shadow, Show, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 ## AccordionItem props
 
@@ -17449,6 +17451,37 @@ Each grid reduces its column count on smaller screens so cells never get too nar
 | `Grid5`   | 5       | 3      | 2      |
 | `Grid6`   | 6       | 4      | 2      |
 
+## Columns for a tablet or a phone
+
+`tabletCols1` to `tabletCols4` set the count below 1024px, and `mobileCols1` to `mobileCols3` set it below 768px. Use them when the usual count does not suit the content. A `Grid4` shows two columns on a phone, and with `mobileCols1` each of these cards gets the full width.
+
+```tsx demo
+<Grid4 mobileCols1>
+  <Card sm>
+    <Text label>Revenue</Text>
+    <Text metric>$48,210</Text>
+    <Text caption>Up 12% on last month</Text>
+  </Card>
+  <Card sm>
+    <Text label>New customers</Text>
+    <Text metric>312</Text>
+    <Text caption>28 more than last month</Text>
+  </Card>
+  <Card sm>
+    <Text label>Open invoices</Text>
+    <Text metric>17</Text>
+    <Text caption>3 are overdue</Text>
+  </Card>
+  <Card sm>
+    <Text label>Refunds</Text>
+    <Text metric>4</Text>
+    <Text caption>Same as last month</Text>
+  </Card>
+</Grid4>
+```
+
+A phone shows no more columns than a tablet, unless a `mobileCols*` prop says so. So `<Grid3 tabletCols1>` has one column on both, and needs no `mobileCols1`. When the grid's own count for a phone is lower, the phone keeps it: `<Grid4 tabletCols3>` shows three columns on a tablet and two on a phone.
+
 ## Keep the columns on a phone with noCollapse
 
 `noCollapse` keeps the grid's column count at every width. Use it for cells that stay readable when narrow: a strip of short figures, color swatches, a row of thumbnails or of small checkboxes.
@@ -17483,7 +17516,7 @@ Each grid reduces its column count on smaller screens so cells never get too nar
 </Grid4>
 ```
 
-With either prop the grid ignores the tablet and mobile column counts in the table above. A `grid-cols-*` class for the same screen width still wins over both.
+With either prop the grid ignores the tablet and mobile column counts in the table above. A `tabletCols*` or `mobileCols*` prop still wins on its screens: `<Grid4 noCollapse mobileCols2>` keeps four columns on a tablet and shows two on a phone.
 
 ## Sizes
 
@@ -17639,7 +17672,7 @@ With `divided`, the gap props and the size change nothing between the cells. The
 
 ## Grid do and don't
 
-**Do:** pick the count for desktop and let the Grid drop columns on smaller screens, or use `autoFit` in a sidebar or a dialog.
+**Do:** pick the count for desktop and let the Grid drop columns on smaller screens. Add `mobileCols1` when two columns are too narrow for the text on a phone, and use `autoFit` in a sidebar or a dialog.
 
 **Don't:** put `noCollapse` on a grid of cards with text, because on a small phone three columns are too narrow to read.
 
@@ -17682,7 +17715,7 @@ Set app-wide Grid defaults with `ThemeProvider`'s `themeDefaults`. Each column c
 
 ### How do I keep two columns on a phone?
 
-Add `noCollapse`: `<Grid2 noCollapse>` keeps two columns at every width. For another count at one width, pass it as a class with that breakpoint: `<Grid3 className="max-tablet:grid-cols-1">` drops to one column below 1024px. A class with the same breakpoint replaces the grid's own, while a class without one, such as `grid-cols-2`, does not reach the smaller widths. A class that VaneUI does not use itself needs your own Tailwind build with the `@vaneui/ui/tokens` import, which defines `max-mobile` and `max-tablet`.
+Add `noCollapse`: `<Grid2 noCollapse>` keeps two columns at every width. To change only the phone, use a `mobileCols*` prop: `<Grid3 mobileCols2>` shows two columns below 768px and keeps its own counts on wider screens. The `tabletCols*` props set the count for a tablet, and a phone keeps the grid's own count when that is lower. See [Columns for a tablet or a phone](#columns-for-a-tablet-or-a-phone).
 
 ### How do I make one cell span two columns?
 
@@ -17702,15 +17735,17 @@ Grid cells stretch to the height of the tallest cell in their row, which is what
 - Margin: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - Min H: `minHDvh`
 - Min W: `minW0`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Mobile Cols: `mobileCols1`, `mobileCols2`, `mobileCols3`
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Shape: `pill`, `sharp` (default), `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 - Strong Border: `strongBorder`
+- Tablet Cols: `tabletCols1`, `tabletCols2`, `tabletCols3`, `tabletCols4`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, Items, Justify, Max W, Overflow, Pointer Events, Position, Responsive Sizing, Responsive Width, Show, Transparent, Whitespace, Width, Wrap) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Divider
 
@@ -17937,13 +17972,13 @@ Add `aria-hidden="true"` to the Divider. By default it renders `role="separator"
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` (default)
 - Flex: `flex1`, `flexAuto`, `flexNone`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
 - Skeleton: `skeleton`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Display, Height, Hide, Items, Justify, Orientation, Overflow, Position, Responsive Sizing, Responsive Width, Show, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Align Self, Display, Height, Hide, Items, Justify, Orientation, Overflow, Position, Responsive Sizing, Responsive Width, Show, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Img
 
@@ -18197,7 +18232,7 @@ Yes: pass it to `as`, for example `<Img as={Image} src="/team.jpg" alt="The team
 - Skeleton: `skeleton`
 - Variant: `filled`, `outline` (default), `ghost`
 
-Layout and utility props (Border, Display, Focus Visible, Height, Hide, Items, Justify, Object Fit, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
+Layout and utility props (Border, Display, Focus Visible, Height, Hide, Items, Justify, Max W, Object Fit, Overflow, Position, Responsive Sizing, Responsive Width, Ring, Shadow, Show, Transparent, Width) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
 # Table
 
@@ -18663,7 +18698,7 @@ Layout and utility props (Hide, Responsive Sizing, Show, Transparent) are listed
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` (default)
 - Font Variant Numeric: `tabularNums`, `proportionalNums`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Size: `xs`, `sm`, `md`, `lg`, `xl`
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
@@ -18675,7 +18710,7 @@ Layout and utility props (Border, Height, Responsive Sizing, Responsive Width, W
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` (default)
 - Font Variant Numeric: `tabularNums`, `proportionalNums`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Size: `xs`, `sm`, `md`, `lg`, `xl`
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
 - Variant: `filled`, `outline` (default), `ghost`
@@ -18688,7 +18723,7 @@ Layout and utility props (Border, Height, Responsive Sizing, Responsive Width, W
 - Appearance: `primary`, `accent`, `secondary` (default), `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Size: `xs`, `sm`, `md`, `lg`, `xl`
 - Text Align: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart` (default), `textEnd`
-- Variant: `filled`, `outline`, `ghost`
+- Variant: `filled`, `outline` (default), `ghost`
 
 Layout and utility props (Responsive Sizing) are listed on [Common Props](https://vaneui.com/docs/reference/common-props.md).
 
@@ -19184,11 +19219,10 @@ return (
 
 ## Form Modal
 
-Put a real `<form>` in the body, so `Enter` sends it and the browser checks the fields. The buttons sit in the footer, outside the form. Link the submit button to the form with its `form` attribute, and give Cancel `type="button"`. `initialFocus` focuses the first field on open.
+Put a real `<form>` in the body, so `Enter` sends it and the browser checks the fields. The buttons sit in the footer, outside the form. Link the submit button to the form with its `form` attribute, and give Cancel `type="button"`. The Modal opens with the focus in the first field.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
-const emailRef = useRef<HTMLInputElement>(null);
 
 return (
   <>
@@ -19196,7 +19230,6 @@ return (
     <Modal
       open={open}
       onClose={() => setOpen(false)}
-      initialFocus={emailRef}
       title="Invite a teammate"
       footer={
         <Row justifyEnd>
@@ -19214,7 +19247,7 @@ return (
       >
         <Col>
           <Field label="Email">
-            <Input ref={emailRef} type="email" name="email" required placeholder="name@example.com" />
+            <Input type="email" name="email" required placeholder="name@example.com" />
           </Field>
           <Label row><Checkbox name="admin" />Make them an admin</Label>
         </Col>
@@ -19527,7 +19560,7 @@ The dialog is a `<div>` with `role="dialog"` and `aria-modal="true"`, placed at 
 | `Escape` | Closes the topmost layer: a Menu or Popup open in the dialog first, then the dialog (`closeOnEscape`) |
 | `Enter`, `Space` | Press the focused button, as the browser does for any `<button>` |
 
-On open, focus goes to the `initialFocus` element, else to a field with `autoFocus`, else to the first control, else to the dialog itself. In a Modal with a `title`, the first control is the close button. On close, focus returns to the element that opened the dialog (`returnFocus`), or to the menu's button when that was a MenuItem. Focus stays in the dialog when you `Tab` out of an iframe inside it.
+On open, focus goes to the `initialFocus` element, else to a field with `autoFocus`, else to the first field of a form, else to the first control, else to the dialog itself. A field that is out of view when the dialog opens is skipped. In a Modal with a `title` and no field, the first control is the close button. On close, focus returns to the element that opened the dialog (`returnFocus`), or to the menu's button when that was a MenuItem. Focus stays in the dialog when you `Tab` out of an iframe inside it.
 
 What you add:
 
@@ -19576,7 +19609,7 @@ Inside a `<form>`, a Button without a `type` is a submit button, Cancel included
 - Font Family: `fontSans`, `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding` (default)
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` (default)
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md` (default), `lg`, `xl`
@@ -19593,7 +19626,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Flex: `flex1`, `flexAuto`, `flexNone`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md`, `lg`, `xl`
@@ -19606,7 +19639,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Flex: `flex1`, `flexAuto`, `flexNone`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Scroll Fade: `scrollFade`
 - Shape: `pill`, `sharp`, `rounded`, `squircle`
 - Shrink: `noShrink`
@@ -19620,7 +19653,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 
 - Appearance: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - Flex: `flex1`, `flexAuto`, `flexNone`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle`
 - Shrink: `noShrink`
 - Size: `xs`, `sm`, `md`, `lg`, `xl`
@@ -19632,7 +19665,7 @@ Layout and utility props (Border, Display, Flex Direction, Gap, Height, Hide, It
 ## ModalCloseButton props
 
 - Appearance: `primary`, `accent`, `secondary` (default), `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
 - Variant: `filled`, `outline` (default), `ghost`
@@ -20003,7 +20036,7 @@ Popup works in every current browser. Where CSS anchor positioning is missing, a
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Placement: `placeTop`, `placeTopStart`, `placeTopEnd`, `placeBottom` (default), `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
 - Scroll Fade: `scrollFade`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
@@ -20402,7 +20435,7 @@ Menu has a theme node for each part: `menu.popup` for the dropdown, `menu.item` 
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Placement: `placeTop`, `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart` (default), `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
 - Scroll Fade: `scrollFade` (default)
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
@@ -20426,7 +20459,7 @@ Layout and utility props (Align Self, Border, Clamp Height, Constrain Width, Dis
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
@@ -20448,7 +20481,7 @@ Layout and utility props (Border, Cursor, Display, Flex Direction, Focus Visible
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium` (default), `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - Inherit Size: `inheritSize`, `noInheritSize`
-- Padding: `padding` (default), `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding` (default), `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
 - Shrink: `noShrink`
 - Size: `xs`, `sm` (default), `md`, `lg`, `xl`
@@ -20738,7 +20771,7 @@ Avoid it. A screen reader reads the hint's text as the description of the trigge
 - Font Family: `fontSans` (default), `fontSerif`, `fontMono`, `fontHeading`
 - Font Style: `italic`, `notItalic`
 - Font Weight: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
-- Padding: `padding`, `paddingX`, `paddingY`, `noPadding`
+- Padding: `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding`
 - Placement: `placeTop` (default), `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
 - Scroll Fade: `scrollFade`
 - Shape: `pill`, `sharp`, `rounded`, `squircle` (default)
@@ -21828,7 +21861,7 @@ function SignUpForm() {
 | Truncation | `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate` |
 | Display and direction | `flex`, `inlineFlex`, `block`, `inline`, `grid`, `hidden`, `row`, `column`, `rowReverse`, `columnReverse`, `flexWrap`, `flexNowrap` |
 | Alignment | `itemsStart`, `itemsCenter`, `itemsEnd`, `itemsStretch`, `itemsBaseline`, `justifyStart`, `justifyCenter`, `justifyEnd`, `justifyBetween`, `justifyAround`, `justifyEvenly` |
-| Spacing | `gap`, `noGap`, `padding`, `noPadding` |
+| Spacing | `gap`, `noGap`, `padding`, `noPadding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd` |
 | Borders and effects | `border`, `noBorder`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `insetRing`, `noInsetRing`, `shadow`, `noShadow`, `transparent` |
 | Width and height | `wFull`, `wFit`, `wAuto`, `wScreen`, `hFull`, `hFit`, `hAuto`, `hScreen` |
 | Cursor | `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait` |
@@ -22827,7 +22860,7 @@ The dark theme also uses deeper shadows, and a light region resets them. [Elevat
 
 Source: https://vaneui.com/docs/customization/customizing-styles
 
-Import: `import { Badge, Blockquote, Button, Card, Divider, Img, Input, Row, Text, ThemeProvider } from "@vaneui/ui"`
+Import: `import { Badge, Blockquote, Button, Card, Col, Divider, Img, Input, Row, Text, ThemeProvider } from "@vaneui/ui"`
 
 VaneUI components take their style from boolean props and [CSS variables](/docs/customization/css-variables). To change something a prop does not cover, add Tailwind CSS classes with `className`. This page shows how your classes win, which method to pick and what to avoid.
 
@@ -22840,11 +22873,11 @@ VaneUI uses [`tailwind-merge`](https://github.com/dcastil/tailwind-merge) to com
 const finalClasses = twMerge(...themeGeneratedClasses, className);
 ```
 
-The losing class is removed from the list before the page renders. You need no `!important` or specificity tricks.
+The losing class no longer applies. You need no `!important` or specificity tricks.
 
-Classes such as `max-w-md` need your own Tailwind build: see [Installation](/docs/getting-started/installation).
+Classes such as `w-64` need your own Tailwind build: see [Installation](/docs/getting-started/installation). Without one they change nothing, and the component keeps its own padding, size, colors and corners.
 
-A class you add wins at every screen width, so `<Section className="py-8">` keeps `py-8` on a phone. Use classes for all sides at once, such as `py-*`, `px-*`, `p-*`, `gap-*` or a font size. A one-sided class such as `pt-*` or `gap-x-*` applies only from 1024px up. Below that, the component's own value wins.
+A class you add wins at every screen width, so `<Section className="py-8">` keeps `py-8` on a phone. Use classes for all sides at once, such as `py-*`, `px-*`, `p-*`, `gap-*` or a font size. A one-sided class such as `pt-*` or `gap-x-*` applies only from 1024px up. Below that, the component's own value wins. To pad only some sides, use props: `<Section paddingT>` has padding on top and none on the other sides ([Padding](/docs/reference/common-props#padding)).
 
 ## Properties className can override
 
@@ -22855,7 +22888,7 @@ VaneUI's classes read CSS variables, such as `border-(--border-color)`, `text-(-
 ```tsx
 // VaneUI generates: border-(--border-color)
 // Your class:       border-red-300
-// Result:           border-red-300 (VaneUI class removed)
+// Result:           border-red-300 applies
 <Card className="border-red-300">Custom border</Card>
 ```
 
@@ -22902,7 +22935,7 @@ You can override each state on its own:
 
 ### Non-conflicting properties are preserved
 
-`twMerge` removes only classes that set the **same CSS property**. Others stay:
+`twMerge` replaces only classes that set the **same CSS property**. Others stay:
 
 ```tsx
 // border-width and border-color are separate properties
@@ -22958,7 +22991,7 @@ Instead of replacing VaneUI's class with a utility like `border-red-300`, you ca
 
 The two ways differ:
 
-- **`className="border-red-300"`** is a fixed color that ignores the theme. VaneUI's `border-(--border-color)` class is removed.
+- **`className="border-red-300"`** is a fixed color that ignores the theme. VaneUI's `border-(--border-color)` class no longer applies.
 - **`className="[--border-color:...]"`** keeps VaneUI's class and changes its value. [Children inherit](/docs/customization/variant-inheritance) the new value if they set no colors of their own.
 
 In the demo below, the bordered `Row` and the `Blockquote` have no appearance of their own, so they take the Card's red. `Input`, `Button` and `Badge` set their own color variables and keep their colors. `Divider` uses a separate variable, `--divider-color`, so it does not change either.
@@ -22990,6 +23023,7 @@ Use a [boolean prop](/docs/getting-started/core-concepts) [when one exists](/doc
 | `className="flex items-center"` | `flex itemsCenter` |
 | `className="cursor-pointer"` | `cursorPointer` |
 | `className="gap-4"` | `gapXs` to `gapXl`, or a size prop |
+| `className="max-w-md"` | `maxWMd` |
 | `className="bg-red-500"` | `danger filled` |
 
 ## className is for things VaneUI props don't cover
@@ -22997,8 +23031,8 @@ Use a [boolean prop](/docs/getting-started/core-concepts) [when one exists](/doc
 Good uses of `className`:
 
 ```tsx
-{/* Custom width/height */}
-<Card wFull className="max-w-md">Fixed-width card</Card>
+{/* A fixed width (maxWXs to maxWXl set a maximum) */}
+<Col noShrink className="w-64">Sidebar</Col>
 
 {/* Stacking order: the sticky prop already pins the row to the top edge */}
 <Row sticky primary className="z-10">Sticky header</Row>
@@ -24055,7 +24089,7 @@ A stacked Row keeps its default `itemsCenter`, so each child shrinks to its cont
 </Row>
 ```
 
-Grids collapse without a prop: Grid3 shows three columns, two below 1024px and one below 768px. `noCollapse` keeps the columns at every width, and `autoFit` fits them to the grid's own width instead of the screen's, for a grid in a sidebar or a card. Pick a Row with `tabletStack` when every item must stay in one line or one column, and a Grid when the items can wrap into rows. The [Grid](/docs/layout-components/grid) page lists the column counts for each width.
+Grids collapse without a prop: Grid3 shows three columns, two below 1024px and one below 768px. `tabletCols1` to `tabletCols4` and `mobileCols1` to `mobileCols3` set another count for one of those widths. `noCollapse` keeps the columns at every width, and `autoFit` fits them to the grid's own width instead of the screen's, for a grid in a sidebar or a card. Pick a Row with `tabletStack` when every item must stay in one line or one column, and a Grid when the items can wrap into rows. The [Grid](/docs/layout-components/grid) page lists the column counts for each width.
 
 ## Hide and show by width
 
@@ -24086,7 +24120,7 @@ Section's gap and large headings such as SectionTitle get smaller too. Row, Col,
 
 A bigger size prop, such as `<Section lg>`, means more padding at every width.
 
-A `className` that sets the whole value, such as `py-8` or `gap-4`, holds at every width, because it replaces the desktop, tablet and mobile values together. A one-sided class such as `pt-8` gives way to the theme's tablet and mobile padding below 1024px.
+A `className` that sets the whole value, such as `py-8` or `gap-4`, holds at every width, because it replaces the desktop, tablet and mobile values together. A one-sided class such as `pt-8` gives way to the theme's tablet and mobile padding below 1024px. To pad only some sides, use props: `<Section paddingT>` has padding on top, which gets smaller on tablets and phones, and none on the other sides.
 
 ## The tokens import in a Tailwind CSS v4 build
 
@@ -24159,11 +24193,13 @@ No class in the section names a breakpoint, and the same markup serves every wid
 
 Source: https://vaneui.com/docs/reference/common-props
 
+Import: `import { Button, Card, Col, Field, Text, Title } from "@vaneui/ui"`
+
 These props work on many components. Each one is a boolean, such as `<Row itemsStart>`. Props in the same table usually exclude each other, so pass one. Each component page links here from "Layout & utility props" under its props table.
 
 Find the group you need:
 
-- **[Size and spacing](#size-and-spacing):** [gap](#gap), [margin](#margin), [width](#width), [height](#height), [aspect ratio](#aspect-ratio)
+- **[Size and spacing](#size-and-spacing):** [gap](#gap), [padding](#padding), [margin](#margin), [width](#width), [maximum width](#maximum-width), [height](#height), [aspect ratio](#aspect-ratio)
 - **[Layout](#layout):** [display](#display), [position](#position), [alignment](#items), [flex](#flex), [overflow](#overflow), [dividers](#divided)
 - **[Text](#text):** [whitespace](#whitespace), [numbers](#numbers), [text wrap](#text-wrap), [screen reader only](#screen-reader-only)
 - **[Look](#look):** [shape](#shape), [border](#border), [shadow](#shadow), [ring](#ring)
@@ -24180,7 +24216,7 @@ The defaults of these props differ by component, so each component page lists it
 | Appearance (color) | `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` |
 | Variant | `filled`, `outline` (default), `ghost` |
 | Shape | `pill`, `rounded`, `sharp`, `squircle` (default on most components) |
-| Padding | `padding`, `paddingX`, `paddingY`, `noPadding` |
+| Padding | `padding`, `paddingX`, `paddingY`, `paddingT`, `paddingB`, `paddingStart`, `paddingEnd`, `noPadding` |
 | Font weight and text alignment | `fontThin` to `fontBlack`; `textStart`, `textCenter`, `textEnd` and others |
 
 The default size is `md`. These components default to `sm`: `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Field`, `Label`, `NavLink`, `MenuItem`, `MenuLabel`, `Tooltip`, `Badge`, `Table`, `Breadcrumb` and `SegmentedControl`.
@@ -24207,6 +24243,42 @@ Spacing between flex or grid items.
 
 A fixed gap stays the same at every size and screen width. `gap` grows with the size prop. The gap of a `Section` also gets smaller on tablets and phones. `<Row lg gapSm>` keeps the large text and padding of `lg` with a small gap.
 
+### Padding
+
+Room inside the edges that follows the size prop. Side props combine: `paddingT paddingStart` applies both. `noPadding` wins over all. A side prop replaces the default, so `<Card paddingT>` has padding at the top only.
+
+| Prop | Description |
+|------|-------------|
+| `padding` | Padding on all sides |
+| `paddingX` | Padding on left and right |
+| `paddingY` | Padding on top and bottom |
+| `paddingT` | Padding on top |
+| `paddingB` | Padding on bottom |
+| `paddingStart` | Padding on the side where text starts (flips under `dir="rtl"`) |
+| `paddingEnd` | Padding on the side where text ends (flips under `dir="rtl"`) |
+| `noPadding` | No padding |
+
+Here `paddingStart` sets the replies in from the message above them, and `borderStart` draws the line beside them.
+
+```tsx demo
+<Card wFull maxWLg>
+  <Col xs>
+    <Text fontSemibold>Ana Diaz</Text>
+    <Text>Can the new invoice page go live on Friday?</Text>
+  </Col>
+  <Col paddingStart borderStart>
+    <Col xs>
+      <Text fontSemibold>Sam Lee</Text>
+      <Text>Yes. The last test passed this morning.</Text>
+    </Col>
+    <Col xs>
+      <Text fontSemibold>Maya Okafor</Text>
+      <Text>I will tell the support team.</Text>
+    </Col>
+  </Col>
+</Card>
+```
+
 ### Margin
 
 Outer spacing that follows the size prop, on layout components and block typography. Side props combine: `marginT marginB` applies both. `noMargin` wins over all. Block typography starts with `noMargin`.
@@ -24228,6 +24300,30 @@ Outer spacing that follows the size prop, on layout components and block typogra
 | `wFit` | As wide as the content |
 | `wAuto` | Automatic width |
 | `wScreen` | As wide as the screen (100vw), with no maximum width |
+
+### Maximum width
+
+| Prop | Description |
+|------|-------------|
+| `maxWXs` | At most 320px wide (20rem) |
+| `maxWSm` | At most 384px wide (24rem) |
+| `maxWMd` | At most 448px wide (28rem) |
+| `maxWLg` | At most 512px wide (32rem) |
+| `maxWXl` | At most 576px wide (36rem) |
+| `maxWProse` | A readable line of long text, about 80 characters in most fonts |
+
+`maxWXs` to `maxWXl` are the same on every size. `maxWProse` counts characters, so it is wider on larger text. Add `wFull` to fill the space up to that width, as this card does on a phone.
+
+```tsx demo
+<Card as="form" wFull maxWMd onSubmit={(event) => event.preventDefault()}>
+  <Title>Sign in</Title>
+  <Field label="Email" type="email" autoComplete="email" />
+  <Field label="Password" type="password" autoComplete="current-password" />
+  <Button type="submit" filled wFull>Sign in</Button>
+</Card>
+```
+
+On `Card`, `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Section`, `Text`, `Title`, `SectionTitle`, `PageTitle`, `Blockquote`, `List`, `Button`, `Input`, `Textarea`, `Select`, `RadioGroup`, `Field`, `Alert`, `Accordion`, `Img`, `Skeleton` and `Progress`. The size of a [Container](/docs/layout-components/container#sizes) or a [Modal](/docs/overlay-components/modal#sizes) sets how wide it can get.
 
 ### Min width
 
@@ -24335,8 +24431,7 @@ How children spread along the direction of the container (`justify-content`).
 | `justifyBetween` | Space between them |
 | `justifyAround` | Space around each one |
 | `justifyEvenly` | Equal space around each one |
-| `justifyStretch` | Stretched to fill the space |
-| `justifyBaseline` | On their baseline |
+| `justifyStretch` | In a grid, stretches the auto-sized columns. Elsewhere the same as `justifyStart` |
 
 ### Align self
 
@@ -24783,7 +24878,6 @@ Row is a flex row by default, and Col, Stack, Card and Section are flex columns,
 | `justify-around` | `justifyAround` |
 | `justify-evenly` | `justifyEvenly` |
 | `justify-stretch` | `justifyStretch` |
-| `justify-baseline` | `justifyBaseline` |
 | `self-auto` | `alignSelfAuto` |
 | `self-start` | `alignSelfStart` |
 | `self-end` | `alignSelfEnd` |
@@ -24823,6 +24917,10 @@ On other components, such as a Card or Col, use the class `self-*` in `className
 | `p-*` | `padding` | Size-driven |
 | `px-*` | `paddingX` | Size-driven |
 | `py-*` | `paddingY` | Size-driven |
+| `pt-*` | `paddingT` | Size-driven, other sides none |
+| `pb-*` | `paddingB` | Size-driven, other sides none |
+| `ps-*` | `paddingStart` | Like `paddingT`, follows the reading direction |
+| `pe-*` | `paddingEnd` | Like `paddingT`, follows the reading direction |
 | `p-0` | `noPadding` | Default on Row, Col, Grid and Container |
 | `m-*` | `margin` | Size-driven, equal to the component's gap |
 | `mx-*` | `marginX` | Size-driven |
@@ -24851,6 +24949,12 @@ Section, Card and Stack set their own padding and gap for each size. The padding
 | `w-fit` | `wFit` |
 | `w-auto` | `wAuto` |
 | `w-screen max-w-none` | `wScreen` |
+| `max-w-xs` | `maxWXs` |
+| `max-w-sm` | `maxWSm` |
+| `max-w-md` | `maxWMd` |
+| `max-w-lg` | `maxWLg` |
+| `max-w-xl` | `maxWXl` |
+| `max-w-prose` | `maxWProse` |
 | `h-full` | `hFull` |
 | `h-fit` | `hFit` |
 | `h-auto` | `hAuto` |
@@ -24859,7 +24963,7 @@ Section, Card and Stack set their own padding and gap for each size. The padding
 | `min-w-0` | `minW0` |
 | `min-h-dvh` | `minHDvh` |
 
-Button, Badge and Text are `wFit` by default. Input, NavLink, Section and Container are `wFull`.
+Button, Badge and Text are `wFit` by default. Input, NavLink, Section and Container are `wFull`. [Maximum width](/docs/reference/common-props#maximum-width) lists the components that take the `maxW*` props.
 
 On a phone, the browser's bars cover part of a `hScreen` box; `hDvh` and `minHDvh` fit the part you can see. `minHDvh` and `minW0` are on Row, Col, Stack, Card, Section, Container and the Grids, and `minW0` is on Code too.
 
@@ -25045,6 +25149,8 @@ VaneUI's `mobile`, `tablet` and `desktop` breakpoints sit at 48rem, 64rem and 80
 | `max-xl:w-full` | `laptopWFull` |
 | `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3` | `Grid3`, with no prop |
 | `grid grid-cols-3` at every width | `Grid3 noCollapse` |
+| `max-lg:grid-cols-1` to `max-lg:grid-cols-4` | `tabletCols1` to `tabletCols4` on Grid2 to Grid6; a phone keeps the grid's own count when that is lower |
+| `max-md:grid-cols-1` to `max-md:grid-cols-3` | `mobileCols1` to `mobileCols3` on Grid2 to Grid6 |
 | `grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]` | `Grid4 autoFit`, at most 4 columns; `--grid-min` sets the 12rem |
 | `p-4 md:p-6 lg:p-12 gap-4 md:gap-6 lg:gap-8` | `Section`, with no prop |
 
@@ -25102,7 +25208,7 @@ On a Checkbox, Radio or Switch, `srOnly` hides the whole control, which can stil
 
 These stay in `className`:
 
-- Widths and heights other than full, fit, auto, screen and the dynamic viewport: `w-64`, `max-w-3xl`, `min-h-96`, `size-8`.
+- Widths and heights that are not in the [table above](#width-and-height): `w-64`, `max-w-3xl`, `min-h-96`, `size-8`.
 - Offsets and stacking order: `top-4`, `inset-0`, `z-10`.
 - Grid placement: `col-span-2`, `grid-cols-[200px_1fr]`.
 - Margins on the inline sides, or an exact amount: `ml-4`, `me-2`, `mt-[13px]`.
@@ -25297,6 +25403,7 @@ The `@vaneui/ui` roadmap lists what is planned, in rough order and with no dates
 
 ## Recently shipped
 
+- **[Maximum width props](/docs/reference/common-props#maximum-width),** [padding on one side](/docs/reference/common-props#padding) and [Grid columns for a tablet or a phone](/docs/layout-components/grid#columns-for-a-tablet-or-a-phone): [1.21.0](/docs/reference/changelog#id-1-21-0).
 - **Focus rings that show at once** and filled headings and text that paint their background: [1.20.0](/docs/reference/changelog#id-1-20-0).
 - **Tinted [Alert](/docs/basic-components/alert),** so a message no longer looks like one more Card: [1.19.0](/docs/reference/changelog/1-19#id-1-19-0).
 - **Amber warning and layered [elevation](/docs/foundations/elevation),** with one scale of grays and more in `tokens.json`: [1.18.0](/docs/reference/changelog/1-18#id-1-18-0).

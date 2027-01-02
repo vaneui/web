@@ -18,7 +18,7 @@ export function TeamGrid() {
             </Text>
           </Col>
 
-          <Grid4 className="max-mobile:grid-cols-1">
+          <Grid4 mobileCols1>
             {team.map((m) => <TeamMember key={m.name} member={m} />)}
           </Grid4>
 

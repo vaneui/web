@@ -291,7 +291,7 @@ The [responsive sections guide](/docs/guides/responsive-sections) builds a full 
 </Row>
 ```
 
-Short figures can stay side by side on every screen with `noCollapse`. In a sidebar or other narrow area, `autoFit` picks the column count from the width of the grid itself.
+To show another number of columns on a tablet or a phone, use a prop such as `tabletCols1` or `mobileCols1`. Short figures can stay side by side on every screen with `noCollapse`. In a sidebar or other narrow area, `autoFit` picks the column count from the width of the grid itself.
 
 ```tsx preview
 <Grid3 sm noCollapse divided>
@@ -310,7 +310,7 @@ Short figures can stay side by side on every screen with `noCollapse`. In a side
 </Grid3>
 ```
 
-For the page itself, `Container` centers content at a maximum width and adds no padding. Wrap it in a `Section` for the space around it, and give paragraphs a [shorter line](/docs/foundations/typography#line-length-for-reading-text).
+For the page itself, `Container` centers content at a maximum width and adds no padding. Wrap it in a `Section` for the space around it, and give paragraphs `maxWProse` for a [shorter line](/docs/foundations/typography#line-length-for-reading-text).
 
 ## Spacing and layout tokens and code
 

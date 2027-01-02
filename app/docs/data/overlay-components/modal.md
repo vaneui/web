@@ -168,11 +168,10 @@ return (
 
 ## Form Modal
 
-Put a real `<form>` in the body, so `Enter` sends it and the browser checks the fields. The buttons sit in the footer, outside the form. Link the submit button to the form with its `form` attribute, and give Cancel `type="button"`. `initialFocus` focuses the first field on open.
+Put a real `<form>` in the body, so `Enter` sends it and the browser checks the fields. The buttons sit in the footer, outside the form. Link the submit button to the form with its `form` attribute, and give Cancel `type="button"`. The Modal opens with the focus in the first field.
 
 ```tsx demo
 const [open, setOpen] = useState(false);
-const emailRef = useRef<HTMLInputElement>(null);
 
 return (
   <>
@@ -180,7 +179,6 @@ return (
     <Modal
       open={open}
       onClose={() => setOpen(false)}
-      initialFocus={emailRef}
       title="Invite a teammate"
       footer={
         <Row justifyEnd>
@@ -198,7 +196,7 @@ return (
       >
         <Col>
           <Field label="Email">
-            <Input ref={emailRef} type="email" name="email" required placeholder="name@example.com" />
+            <Input type="email" name="email" required placeholder="name@example.com" />
           </Field>
           <Label row><Checkbox name="admin" />Make them an admin</Label>
         </Col>
@@ -511,7 +509,7 @@ The dialog is a `<div>` with `role="dialog"` and `aria-modal="true"`, placed at 
 | `Escape` | Closes the topmost layer: a Menu or Popup open in the dialog first, then the dialog (`closeOnEscape`) |
 | `Enter`, `Space` | Press the focused button, as the browser does for any `<button>` |
 
-On open, focus goes to the `initialFocus` element, else to a field with `autoFocus`, else to the first control, else to the dialog itself. In a Modal with a `title`, the first control is the close button. On close, focus returns to the element that opened the dialog (`returnFocus`), or to the menu's button when that was a MenuItem. Focus stays in the dialog when you `Tab` out of an iframe inside it.
+On open, focus goes to the `initialFocus` element, else to a field with `autoFocus`, else to the first field of a form, else to the first control, else to the dialog itself. A field that is out of view when the dialog opens is skipped. In a Modal with a `title` and no field, the first control is the close button. On close, focus returns to the element that opened the dialog (`returnFocus`), or to the menu's button when that was a MenuItem. Focus stays in the dialog when you `Tab` out of an iframe inside it.
 
 What you add:
 

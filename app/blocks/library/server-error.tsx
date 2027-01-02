@@ -41,7 +41,7 @@ export function ServerError() {
         <Text lg fontSemibold>Fieldnote</Text>
       </Row>
 
-      <Col xl itemsCenter wFull className="max-w-lg">
+      <Col xl itemsCenter wFull maxWLg>
         <Col itemsCenter>
           <Text fontMono fontSemibold danger>Error 500</Text>
           <PageTitle textCenter>Something went wrong on our side</PageTitle>

@@ -2,9 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { ComponentCategories, ComponentKeys, defaultTheme, DeprecatedKeys } from '@vaneui/ui';
+import { PropDescriptions } from '@vaneui/ui/props';
 import { getPropTableRows, resolveThemeNode, type ThemeNode } from '../../../app/docs/propTableRows';
 
 const theme = defaultTheme as unknown as Record<string, Record<string, ThemeNode> & ThemeNode>;
+
+/** The library's own word on a prop kept for old code: renamed, or doing nothing */
+const isDeprecated = (category: string, prop: string) =>
+  /^Deprecated\b/.test((PropDescriptions as Record<string, { props?: Record<string, { description?: string }> }>)[category]?.props?.[prop]?.description ?? '');
 
 const propsOf = (node: string) => getPropTableRows(node).map((r) => r.prop);
 const defaultsOf = (node: string) => getPropTableRows(node).filter((r) => r.isDefault).map((r) => r.prop);
@@ -60,7 +65,7 @@ test('a table keeps every category the library lists for its component', () => {
     if (key === 'menu') continue;
     const listed = new Set(getPropTableRows(key).map((r) => r.categoryKey));
     for (const category of categories) {
-      const hasProps = ((ComponentKeys as Record<string, readonly string[]>)[category] ?? []).length > 0;
+      const hasProps = ((ComponentKeys as Record<string, readonly string[]>)[category] ?? []).some((prop) => !isDeprecated(category, prop));
       assert.ok(!hasProps || listed.has(category), `${key}: ${category}`);
     }
   }
@@ -80,7 +85,7 @@ test('a description names no default of its own: the table marks the node\'s def
   assert.equal(row('button', 'md')?.isDefault, false);
   assert.equal(row('button', 'md')?.description, 'Medium size');
   assert.equal(row('avatar', 'pill')?.isDefault, true);
-  assert.equal(row('avatar', 'rounded')?.description, 'Medium rounded corners');
+  assert.equal(row('avatar', 'rounded')?.description, 'Round corners at the plain radius of the size');
   for (const key of Object.keys(ComponentCategories)) {
     for (const r of getPropTableRows(key)) {
       assert.doesNotMatch(r.description, /\((the )?default\)/i, `${key}.${r.prop}: ${r.description}`);
@@ -96,7 +101,7 @@ function nodePaths(value: unknown = theme, path: string[] = []): string[] {
   return Object.entries(value).flatMap(([key, child]) => nodePaths(child, [...path, key]));
 }
 
-test('a renamed prop has one row, under its new name', () => {
+test('a deprecated prop has no row, and a renamed one is listed under its new name', () => {
   const old = Object.keys(DeprecatedKeys);
   const paths = nodePaths();
   assert.ok(paths.includes('field.main') || paths.includes('field'), paths.join(' '));
@@ -104,11 +109,13 @@ test('a renamed prop has one row, under its new name', () => {
   const found = paths.flatMap((path) => getPropTableRows(path).filter((r) => old.includes(r.prop) || /^Deprecated\b/.test(r.description))
     .map((r) => `${path}: ${r.prop}`));
   assert.deepEqual([...new Set(found.map((row) => row.split(': ')[1]))], [], `${found.length} rows document an old name`);
+  assert.ok(!propsOf('row').includes('justifyBaseline'), 'justifyBaseline does nothing');
   for (const path of paths) {
     const rows = getPropTableRows(path);
-    const keys = resolveThemeNode(path).categories.flatMap((category) => (ComponentKeys as Record<string, readonly string[]>)[category] ?? []);
+    const keys = resolveThemeNode(path).categories.flatMap((category) => ((ComponentKeys as Record<string, readonly string[]>)[category] ?? [])
+      .filter((prop) => !isDeprecated(category, prop)));
     // Every other prop of the node keeps its row, in the library's order, the new names among them
-    assert.deepEqual(rows.map((r) => r.prop), keys.filter((prop) => !old.includes(prop)), path);
+    assert.deepEqual(rows.map((r) => r.prop), keys, path);
   }
 });
 

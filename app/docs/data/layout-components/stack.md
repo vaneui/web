@@ -427,4 +427,4 @@ The [Accessibility](/docs/foundations/accessibility) page has the checklist for 
 
 ### How do I pad only the sides or only the top and bottom of a Stack?
 
-Use `paddingX` for the left and right sides or `paddingY` for the top and bottom; both scale with the size prop like `padding`. For a single side, a class such as `pt-6` from your own Tailwind build works on desktop only: below 1024px the theme's padding returns on that side. `noPadding` removes all of it.
+Use `paddingX` for the left and right sides or `paddingY` for the top and bottom. For a single side, use `paddingT`, `paddingB`, `paddingStart` or `paddingEnd`, and combine them for two: `<Stack paddingT paddingStart>`. All of them follow the size prop and get smaller on tablets and phones, like `padding`. `noPadding` removes all of it.
