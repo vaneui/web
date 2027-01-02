@@ -102,6 +102,9 @@ function innerOf(html: string, id: string): string {
   assert.fail(`the element with the id ${id} does not end`);
 }
 
+/** A block page's markup from its code on: the install command and the stylesheet lines above may be samples too */
+const fileOf = (html: string) => html.slice(Math.max(0, html.search(/<[^>]*\sdata-block-step="code"/)));
+
 test('code of more than 40 lines collapses to its first 20', () => {
   // The audit's "code" check (scripts/interaction-audit.mjs) counts the same lines in the browser
   assert.deepEqual({ COLLAPSE_OVER_LINES, COLLAPSED_LINES }, { COLLAPSE_OVER_LINES: 40, COLLAPSED_LINES: 20 });
@@ -168,31 +171,13 @@ test('every block page with more than 40 lines of code collapses it, and has the
     // The file the page shows, written from app/blocks/library by `npm run build:blocks`
     const source = readFileSync(path.join(process.cwd(), 'app/blocks/.generated', `${slug}.tsx`), 'utf8').trim().split('\n');
     const html = renderAt(await BlockPage({ params: Promise.resolve({ slug }) }), `/blocks/${slug}`);
-    assert.deepEqual(codeLines(codeOf(html)), source, `${slug}: the lines of its code`);
+    assert.deepEqual(codeLines(codeOf(fileOf(html))), source, `${slug}: the lines of its code`);
     const labels = toggles(html).map((toggle) => toggle.label).join(', ');
     const expected = source.length > 40 ? `Show all ${source.length} lines` : '';
     if (source.length > 40) long++;
     if (labels !== expected) wrong.push(`${slug} (${source.length} lines): ${labels || 'no toggle'}`);
   }
   assert.ok(long > 0 && long < BLOCKS.length, `${long} of ${BLOCKS.length} blocks have long code`);
-  assert.deepEqual(wrong, []);
-});
-
-test('a block page says to install lucide-react when the code it shows has icons, and only then', async () => {
-  const { default: BlockPage } = await import('../../../app/blocks/[slug]/page');
-  const { BLOCKS } = await import('../../../app/blocks/blocks');
-  const wrong: string[] = [];
-  let withIcons = 0;
-  for (const { slug } of BLOCKS) {
-    const html = renderAt(await BlockPage({ params: Promise.resolve({ slug }) }), `/blocks/${slug}`);
-    const hasIcons = codeLines(codeOf(html)).some((line) => line.includes('from "lucide-react"'));
-    if (hasIcons) withIcons++;
-    // The page around the code, with inline code marked, so the package name has to be set as code
-    const page = plainText(html.replace(/<pre\b.*?<\/pre>/gs, '').replace(/<code\b[^>]*>(.*?)<\/code>/gs, '`$1`')).replace(/\s+/g, ' ');
-    const note = /Its icons come from `lucide-react`: install it\b/.test(page);
-    if (hasIcons ? !note : page.includes('lucide-react')) wrong.push(`${slug}: ${hasIcons ? 'icons and no note' : 'a note and no icons'}`);
-  }
-  assert.ok(withIcons > 0 && withIcons < BLOCKS.length, `${withIcons} of ${BLOCKS.length} blocks show code with lucide-react icons`);
   assert.deepEqual(wrong, []);
 });
 

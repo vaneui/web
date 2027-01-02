@@ -1040,7 +1040,7 @@ async function galleryFilter(browser, base, path) {
 }
 
 /** Whether the path is the page of one block, not a list of blocks */
-const isBlockPage = (path) => /^\/blocks\/[a-z0-9-]+$/.test(path) && !/^\/blocks\/(pages|sections|cards|dialogs)$/.test(path);
+export const isBlockPage = (path) => /^\/blocks\/[a-z0-9-]+$/.test(path) && !/^\/blocks\/(pages|sections|cards|dialogs)$/.test(path);
 
 /** Code of more lines than this starts collapsed on a block page (app/components/CodeBlock.tsx) */
 const COLLAPSE_OVER_LINES = 40;
@@ -1058,7 +1058,7 @@ const TOGGLE_NAME = /^show (all\b.*\blines|less)$/i;
 /** Runs in the page: its code and the button that opens it, on the screen or as printed. null without a code sample. */
 function codeState() {
   const collapsedLines = 20; // COLLAPSED_LINES, which the page does not have
-  const code = document.querySelector('main pre code');
+  const code = document.querySelector(':is([data-block-step=code], main:not(:has([data-block-step=code]))) pre code');
   if (!code) return null;
   const lines = [...code.querySelectorAll('.token-line')];
   const rects = lines.map((line) => line.getBoundingClientRect());
@@ -1109,8 +1109,9 @@ function codeState() {
   return {
     text: lines.map((line) => line.textContent.replace(/\n$/, '')),
     total: lines.length, read, cut, toggle,
-    // Lines of code drawn outside the code box: a copy of the file, since a block page has one sample
-    elsewhere: [...document.querySelectorAll('main .token-line')].filter((line) => !code.contains(line) && isDrawn(line)).length,
+    // Lines of code drawn outside the code box: a copy of the file, since only the steps above it may hold a sample
+    elsewhere: [...document.querySelectorAll('main .token-line')]
+      .filter((line) => !code.contains(line) && !line.closest('[data-block-step]:not([data-block-step=code])') && isDrawn(line)).length,
     bar: bar && isDrawn(bar) ? Math.round(bar.getBoundingClientRect().height) : 0,
     firstTop: rects[0]?.top ?? 0,
     codeOnScreen: onScreen.length > 0,
@@ -1124,7 +1125,7 @@ async function codeStill(page) {
   let last = '';
   for (let same = 0; same < 3 && Date.now() < deadline;) {
     const now = await page.evaluate(() => {
-      const box = document.querySelector('main pre code').getBoundingClientRect();
+      const box = document.querySelector(':is([data-block-step=code], main:not(:has([data-block-step=code]))) pre code').getBoundingClientRect();
       return `${box.top} ${box.height} ${scrollY}`;
     });
     same = now === last ? same + 1 : 0;
@@ -1134,7 +1135,7 @@ async function codeStill(page) {
 }
 
 /** Puts line `number` of the code in the middle of the screen */
-const scrollToLine = (page, number) => page.evaluate((i) => document.querySelectorAll('main pre code .token-line')[i]
+const scrollToLine = (page, number) => page.evaluate((i) => document.querySelectorAll(':is([data-block-step=code], main:not(:has([data-block-step=code]))) pre code .token-line')[i]
   .scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }), number - 1);
 
 /** `ink`: the biggest difference in lightness along one row. `contrast`: the WCAG ratio of `color`. */
@@ -1178,7 +1179,7 @@ async function fadedLines(page, scratch, numbers) {
   const ink = async (number) => {
     await scrollToLine(page, number);
     const clip = await page.evaluate((i) => {
-      const lines = document.querySelectorAll('main pre code .token-line');
+      const lines = document.querySelectorAll(':is([data-block-step=code], main:not(:has([data-block-step=code]))) pre code .token-line');
       window.__auditLine = [...lines[i].childNodes];
       if (i > 0) lines[i].replaceChildren(...[...lines[0].childNodes].map((node) => node.cloneNode(true)));
       const r = lines[i].getBoundingClientRect();
@@ -1186,7 +1187,7 @@ async function fadedLines(page, scratch, numbers) {
       return { x: r.left, y: r.top, width: Math.min(r.right, box.right, innerWidth, r.left + 600) - r.left, height: r.height };
     }, number - 1);
     const picture = await page.screenshot({ clip, animations: 'disabled' });
-    await page.evaluate((i) => document.querySelectorAll('main pre code .token-line')[i].replaceChildren(...window.__auditLine), number - 1);
+    await page.evaluate((i) => document.querySelectorAll(':is([data-block-step=code], main:not(:has([data-block-step=code]))) pre code .token-line')[i].replaceChildren(...window.__auditLine), number - 1);
     return (await readPicture(scratch, picture)).ink;
   };
   const full = await ink(1);
@@ -1329,7 +1330,7 @@ async function exerciseLongCode(page, scratch, start) {
     if (how === 'click') await page.mouse.click(old.toggle.x, old.toggle.y);
     else await page.keyboard.press(how);
     const done = await page.waitForFunction(([open, lines]) => {
-      const shown = [...document.querySelectorAll('main pre code .token-line')].filter((line) => line.checkVisibility({ visibilityProperty: true })).length;
+      const shown = [...document.querySelectorAll(':is([data-block-step=code], main:not(:has([data-block-step=code]))) pre code .token-line')].filter((line) => line.checkVisibility({ visibilityProperty: true })).length;
       return open ? shown > lines : shown <= lines;
     }, [open, COLLAPSED_LINES], { timeout: REACTS_WITHIN }).then(() => true, () => false);
     if (!done) {
@@ -1366,7 +1367,7 @@ async function exerciseLongCode(page, scratch, start) {
   const checkSideways = async (when) => {
     await scrollToLine(page, COLLAPSED_LINES);
     const past = await page.evaluate(() => {
-      const code = document.querySelector('main pre code');
+      const code = document.querySelector(':is([data-block-step=code], main:not(:has([data-block-step=code]))) pre code');
       let box = code;
       while (box && !/^(auto|scroll)$/.test(getComputedStyle(box).overflowX)) box = box.parentElement;
       if (box) box.scrollLeft = 1e6;
@@ -1380,7 +1381,7 @@ async function exerciseLongCode(page, scratch, start) {
     if (past > 1) report(when, `the longest line ends ${Math.round(past)}px past the code box, scrolled all the way`);
     if (!(await state()).toggle?.onScreen) report(when, 'the button does not stay on the screen while the code scrolls sideways');
     await page.evaluate(() => {
-      for (let p = document.querySelector('main pre code'); p; p = p.parentElement) p.scrollLeft = 0;
+      for (let p = document.querySelector(':is([data-block-step=code], main:not(:has([data-block-step=code]))) pre code'); p; p = p.parentElement) p.scrollLeft = 0;
     });
   };
 
@@ -1404,10 +1405,10 @@ async function exerciseLongCode(page, scratch, start) {
   /** Ctrl+F and a text fragment use the same search of the browser. The word is one that only a hidden line has. */
   const checkSearch = async () => {
     const target = await page.evaluate((from) => {
-      const lines = [...document.querySelectorAll('main pre code .token-line')].map((line) => line.textContent);
+      const lines = [...document.querySelectorAll(':is([data-block-step=code], main:not(:has([data-block-step=code]))) pre code .token-line')].map((line) => line.textContent);
       const texts = [...lines];
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      while (walker.nextNode()) if (!walker.currentNode.parentElement.closest('main pre code, script, style, noscript')) texts.push(walker.currentNode.textContent);
+      while (walker.nextNode()) if (!walker.currentNode.parentElement.closest(':is([data-block-step=code], main:not(:has([data-block-step=code]))) pre code, script, style, noscript')) texts.push(walker.currentNode.textContent);
       const all = texts.join('\n').toLowerCase();
       for (let i = lines.length - 1; i >= from; i--) {
         const word = (lines[i].match(/(?<![\w$-])[A-Za-z]{5,}(?![\w$-])/g) ?? []).find((w) => all.split(w.toLowerCase()).length === 2);
@@ -1417,7 +1418,7 @@ async function exerciseLongCode(page, scratch, start) {
     }, COLLAPSED_LINES);
     if (!target) return; // every word of the hidden lines is somewhere else on the page too
     await page.evaluate((word) => { location.href = `#:~:text=${word}`; }, target.word);
-    await page.waitForFunction((i) => document.querySelectorAll('main pre code .token-line')[i].checkVisibility(), target.line, { timeout: REACTS_WITHIN }).catch(() => {});
+    await page.waitForFunction((i) => document.querySelectorAll(':is([data-block-step=code], main:not(:has([data-block-step=code]))) pre code .token-line')[i].checkVisibility(), target.line, { timeout: REACTS_WITHIN }).catch(() => {});
     await codeStill(page);
     const now = await state();
     if (!now.read.includes(target.line)) {
@@ -1427,7 +1428,7 @@ async function exerciseLongCode(page, scratch, start) {
     const when = "after the browser's search opens it";
     checkState(now, true, when);
     const inView = await page.evaluate((i) => {
-      const r = document.querySelectorAll('main pre code .token-line')[i].getBoundingClientRect();
+      const r = document.querySelectorAll(':is([data-block-step=code], main:not(:has([data-block-step=code]))) pre code .token-line')[i].getBoundingClientRect();
       return r.top >= 0 && r.bottom <= innerHeight;
     }, target.line);
     if (!inView) report(when, `line ${target.line + 1} with "${target.word}" is not on the screen`);
@@ -2142,10 +2143,10 @@ export async function previewForm(browser, base, path) {
   const after = await there();
   if (after !== before) issues.push(`preview-form: sending the block's form loads ${after.slice(0, 60)} into its preview`);
 
-  const widths = page.locator('main').getByRole('group', { name: 'Preview width' }).getByRole('button', { name: /\d+px$/ });
+  const widths = page.locator('main').getByRole('group', { name: 'Preview width' }).getByRole('button', { name: /\d+ ?px$/ });
   const wide = await element.evaluate((el) => el.clientWidth);
   for (const button of await widths.all()) {
-    const width = Number((await button.getAttribute('aria-label')).match(/(\d+)px$/)[1]);
+    const width = Number((await button.getAttribute('aria-label')).match(/(\d+) ?px$/)[1]);
     if (Math.abs(width - wide) < 100) continue;
     await untilHydrated(button);
     await button.click();
