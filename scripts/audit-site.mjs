@@ -7,7 +7,7 @@ import zlib from 'node:zlib';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
-import { ACCENT_CHROMA, INTERACTION_PAGES, ON_LINE, ZOOM_STOPS, auditInteractions, browserWith, chromaOf, offLine, onPageNavigation, rest, squaresOf, untilHydrated, within } from './interaction-audit.mjs';
+import { ACCENT_CHROMA, INTERACTION_PAGES, ON_LINE, ZOOM_STOPS, auditInteractions, browserWith, chromaOf, isBlockPage, offLine, onPageNavigation, rest, squaresOf, untilHydrated, within } from './interaction-audit.mjs';
 import { docsDataDir, readDocMarkdown } from '../lib/docs/includes.mjs';
 
 const { values: args } = parseArgs({
@@ -61,16 +61,142 @@ export const ALLOWED = [
   })),
 ];
 
-/** The sitemap's pages as paths, with each block page swapped for its preview (the block alone). */
+/**
+ * Blocks whose own page the layout pass opens too, with what it must say above the code: every step, or only the first.
+ * @type {Map<string, { client: boolean, styles: boolean, tailwind: boolean }>}
+ */
+export const BLOCK_PAGES = new Map([
+  ['/blocks/dashboard', { client: true, styles: true, tailwind: true }],
+  ['/blocks/stat-goal', { client: false, styles: false, tailwind: false }],
+]);
+
+const previewOf = (path) => ({ path: `${path}/preview/{theme}` });
+
+/** The sitemap's pages as paths, with each block page swapped for its preview (the block alone), but for BLOCK_PAGES. */
 export function targetsFromSitemap(xml) {
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
-  const targets = [];
-  for (const path of paths) {
-    const block = /^\/blocks\/([a-z0-9-]+)$/.exec(path);
-    const isKindIndex = block && ['pages', 'sections', 'cards', 'dialogs'].includes(block[1]);
-    targets.push(block && !isKindIndex ? { path: `/blocks/${block[1]}/preview/{theme}` } : { path });
+  return paths.flatMap((path) => (isBlockPage(path) ? [previewOf(path), ...(BLOCK_PAGES.has(path) ? [{ path }] : [])] : [{ path }]));
+}
+
+/** The pages `--only` names: a block by its preview and its own page */
+export const targetsFromOnly = (only) => only.split(',').flatMap((path) => (isBlockPage(path) ? [previewOf(path), { path }] : [{ path }]));
+
+/** Runs in the page: the steps above a block's code and the first lines of it, as a reader sees them */
+export function readBlockSteps() {
+  const drawn = (el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && el.getBoundingClientRect().height > 1;
+  const heading = [...document.querySelectorAll('main :is(h2, h3)')].find((el) => el.textContent.trim() === 'Copy the code');
+  const steps = [...document.querySelectorAll('main [data-block-step]')].map((step) => {
+    const walker = document.createTreeWalker(step, NodeFilter.SHOW_TEXT);
+    let text = '';
+    const cut = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (step.dataset.blockStep !== 'code' && !drawn(node.parentElement)) continue;
+      // A button's word is not part of the command before it
+      text += node.parentElement.closest('button, [role=status]') ? ' ' : node.data;
+      if (step.dataset.blockStep === 'code' || !node.data.trim() || node.parentElement.closest('[role=status]')) continue;
+      // Cut off by the screen or by a box around it, unless that box scrolls and a keyboard reaches it
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      let limit = document.documentElement.clientWidth;
+      for (let box = node.parentElement; box && box !== document.body; box = box.parentElement) {
+        const overflow = getComputedStyle(box).overflowX;
+        if (overflow === 'visible') continue;
+        if (/auto|scroll/.test(overflow) && (box.tabIndex >= 0 || box.querySelector('[tabindex="0"]'))) { limit = Infinity; break; }
+        limit = Math.min(limit, box.getBoundingClientRect().right);
+      }
+      if ([...range.getClientRects()].some((r) => r.right > limit + 1)) cut.push(node.data.trim().slice(0, 40));
+    }
+    return {
+      name: step.dataset.blockStep, drawn: drawn(step), top: Math.round(step.getBoundingClientRect().top), cut,
+      text: text.replace(/\s+/g, ' ').trim(),
+      links: [...step.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')),
+    };
+  });
+  const code = [...document.querySelectorAll('main [data-block-step=code] pre .token-line')].map((line) => line.textContent.replace(/\n$/, ''));
+  return { heading: heading ? Math.round(heading.getBoundingClientRect().top) : null, steps, code };
+}
+
+/** What is wrong with the steps of a block page; `expected` is its entry of BLOCK_PAGES, when it has one */
+export function blockStepIssues({ heading, steps, code }, expected) {
+  const issues = [];
+  const step = (name) => steps.find((each) => each.name === name);
+  const text = code.join('\n');
+  const packages = [...text.matchAll(/^(?:import|\}) ?[^"]* from "([^".][^"]*)";$/gm)]
+    .map(([, from]) => from.split('/').slice(0, from.startsWith('@') ? 2 : 1).join('/')).filter((name) => !/^(react|react-dom|next)$/.test(name));
+  const styles = [['@vaneui/charts', '@vaneui/charts/css'], ['@vaneui/md', '@vaneui/md/styles']].filter(([name]) => packages.includes(name)).map(([, style]) => style);
+
+  const order = ['install', 'tailwind', ...(styles.length ? ['styles'] : []), 'code'];
+  const shown = steps.filter((each) => each.drawn).sort((a, b) => a.top - b.top);
+  if (shown.map(({ name }) => name).join() !== order.join()) return [`the steps to use the code are ${shown.map(({ name }) => name).join(', ') || 'missing'}, not ${order.join(', ')}`];
+  if (heading === null || heading > shown[0].top) issues.push('the steps to use the code do not stand under "Copy the code"');
+  for (const { name, cut } of shown) for (const words of cut) issues.push(`the ${name} step is cut off: "${words}"`);
+
+  const command = /npm install ((?:@?[a-z][\w./-]*(?: |$))+)/.exec(step('install').text)?.[1].trim().split(' ') ?? [];
+  const missing = [...new Set(packages)].filter((name) => !command.includes(name));
+  const extra = command.filter((name) => !packages.includes(name));
+  if (missing.length) issues.push(`the install command leaves out ${missing.join(', ')}`);
+  if (extra.length) issues.push(`the install command names ${extra.join(', ')}, which the code does not import`);
+  for (const style of styles) if (!step('styles').text.includes(`@import "${style}";`)) issues.push(`no line to import ${style}`);
+
+  const note = step('tailwind');
+  const needs = /\bneeds?\b(?! no\b)[^.]*\bTailwind/i.test(note.text);
+  if (needs === /\b(either|both)\b[^.]*\bsetups?\b/i.test(note.text)) issues.push(`the setup note says neither that the block needs Tailwind nor that either setup works: "${note.text.slice(0, 80)}"`);
+  if (!note.links.some((href) => href.startsWith(needs ? '/docs/getting-started/installation#' : '/docs/getting-started/installation'))) issues.push('the setup note does not link to the setup in the installation guide');
+
+  const first = text.split('\n').find((line) => line.trim()) ?? '';
+  const client = first === '"use client";';
+  if (!client && /^\s*(?!\/\/).*\son[A-Z]\w*=\{|\buse[A-Z]\w*(<[^>]*>)?\(/m.test(text)) issues.push(`the code has a handler or a hook and starts with "${first.slice(0, 40)}", not "use client"`);
+  for (const [name, is] of Object.entries({ client, styles: styles.length > 0, tailwind: needs })) {
+    if (expected && expected[name] !== is) issues.push(`BLOCK_PAGES says ${name}: ${expected[name]}, the page ${is}`);
   }
-  return targets;
+  return issues;
+}
+
+/** The steps of a block page at a desktop's and a phone's width, without JavaScript, and what its two buttons copy */
+export async function auditBlockSteps(browser, base, path) {
+  const issues = [];
+  const opened = async (options) => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', ...options });
+    await context.route(/analytics\.ahrefs\.com|\/_vercel\//, (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+    const page = await context.newPage();
+    await page.goto(base + path, { waitUntil: 'load', timeout: 60_000 });
+    return { context, page };
+  };
+  for (const javaScriptEnabled of [true, false]) {
+    const { context, page } = await opened({ javaScriptEnabled });
+    for (const width of [1280, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const found = blockStepIssues(await page.evaluate(readBlockSteps), BLOCK_PAGES.get(path));
+      issues.push(...found.map((issue) => `${width}px: ${javaScriptEnabled ? '' : 'without JavaScript, '}${issue}`));
+    }
+    await context.close();
+  }
+
+  const { context, page } = await opened();
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base });
+  const { steps, code } = await page.evaluate(readBlockSteps);
+  const command = /npm install (?:@?[a-z][\w./-]*(?: |$))+/.exec(steps.find(({ name }) => name === 'install')?.text ?? '')?.[0].trim();
+  for (const [name, wanted] of command ? [['install', command], ['code', code.join('\n').trim()]] : []) {
+    const button = page.locator(`main [data-block-step=${name}]`).getByRole('button', { name: /\bcopy\b/i });
+    if ((await button.count()) !== 1) {
+      issues.push(`1280px: the ${name} step has ${await button.count()} copy buttons, not one`);
+      continue;
+    }
+    await untilHydrated(button);
+    await button.focus();
+    await page.keyboard.press('Enter');
+    const said = await within(page, 4_000, (step) => /copied/i.test(document.querySelector(`[data-block-step=${step}] [role=status]`)?.textContent), name);
+    if (!said) issues.push(`1280px: the copy button of the ${name} step does not announce the copy`);
+    const copied = (await page.evaluate(() => navigator.clipboard.readText())).trim();
+    if (copied !== wanted) issues.push(`1280px: the copy button of the ${name} step copies "${copied.slice(0, 60)}", not "${wanted.slice(0, 60)}"`);
+  }
+  for (const link of steps.find(({ name }) => name === 'tailwind')?.links ?? []) {
+    const { pathname, hash } = new URL(link, base);
+    const answer = await context.request.get(base + pathname);
+    if (!answer.ok() || (hash && !(await answer.text()).includes(` id="${hash.slice(1)}"`))) issues.push(`1280px: the setup note links to ${link}, which is not there`);
+  }
+  await context.close();
+  return issues;
 }
 
 /** Runs in the page: what reaches past the screen at the current width. */
@@ -4543,6 +4669,7 @@ export async function auditTarget(browser, base, target, theme, widths, first) {
         SCRIPTING_SAMPLE.includes(path) ? auditLostScripts(browser, url) : [],
         DOWNLOAD_SAMPLE.includes(path) ? auditDownloads(browser, url) : [],
         DOCS_PAGE.test(path) ? auditFirstPaint(browser, url) : [],
+        isBlockPage(path) ? auditBlockSteps(browser, base, path) : [],
         isLanding ? auditFigureAlone(browser, url, figureByWidth) : [],
         isLanding ? auditShareImage(base) : [],
       ])).flat());
@@ -4584,7 +4711,7 @@ async function main() {
     const started = Date.now();
 
     let targets = [];
-    if (args.only) targets = args.only.split(',').map((path) => ({ path: /^\/blocks\/[a-z0-9-]+$/.test(path) && !/^\/blocks\/(pages|sections|cards|dialogs)$/.test(path) ? `${path}/preview/{theme}` : path }));
+    if (args.only) targets = targetsFromOnly(args.only);
     else if (checks.has('layout') || checks.has('letters')) {
       const response = await fetch(`${base}/sitemap.xml`);
       if (!response.ok) throw new Error(`no sitemap at ${base}/sitemap.xml (HTTP ${response.status})`);

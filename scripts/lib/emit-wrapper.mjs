@@ -51,8 +51,9 @@ function isSingleJsxExpression(body) {
  * A name that several packages have goes to react, then VaneUI, the charts and lucide-react.
  * @param {string[]} identifiers
  * @param {SymbolTables} symbolTables
+ * @param {boolean} standalone
  */
-function bucketIdentifiers(identifiers, symbolTables) {
+function bucketIdentifiers(identifiers, symbolTables, standalone) {
   /** @type {{ react: string[], 'lucide-react': string[], '@vaneui/ui': string[], '@vaneui/charts': string[], demoHeadings: string[] }} */
   const buckets = { react: [], 'lucide-react': [], '@vaneui/ui': [], '@vaneui/charts': [], demoHeadings: [] };
   const charts = symbolTables['@vaneui/charts'];
@@ -63,7 +64,7 @@ function bucketIdentifiers(identifiers, symbolTables) {
       continue;
     }
     if (symbolTables['@vaneui/ui'].has(id)) {
-      buckets[DEMO_HEADINGS.names.has(id) ? 'demoHeadings' : '@vaneui/ui'].push(id);
+      buckets[DEMO_HEADINGS.names.has(id) && !standalone ? 'demoHeadings' : '@vaneui/ui'].push(id);
       continue;
     }
     if (charts?.has(id)) {
@@ -142,7 +143,8 @@ function importLine(names, pkg) {
  *   mdSourcePath: string,
  *   mdLine: number,
  *   setupBody?: string,
- * }} opts
+ *   standalone?: boolean,
+ * }} opts `standalone` is for an app of its own: the headings come from the package, and no "use client" is added
  * @returns {string}
  */
 export function emitWrapper(opts) {
@@ -153,13 +155,14 @@ export function emitWrapper(opts) {
     mdSourcePath,
     mdLine,
     setupBody,
+    standalone = false,
   } = opts;
 
-  const buckets = bucketIdentifiers(identifiers, symbolTables);
+  const buckets = bucketIdentifiers(identifiers, symbolTables, standalone);
   const singleJsx = isSingleJsxExpression(body);
 
   const header = `// @vane-source: ${mdSourcePath}:${mdLine}\n`;
-  const useClient = `'use client';\n`;
+  const useClient = standalone ? '' : `'use client';\n`;
   const reactNs = `import * as React from 'react';\n`;
 
   // Order: react, lucide-react, @vaneui/ui, @vaneui/charts, demo headings.

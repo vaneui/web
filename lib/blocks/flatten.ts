@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
 import { SITE_URL } from '../seo/structuredData';
+import { needsUseClient } from './needs';
 
 /** A module whose name starts with `_` holds helpers or data, not a block */
 const isSharedModule = (file: string) => path.basename(file).startsWith('_');
@@ -237,7 +238,8 @@ export function flattenBlock(entry: string): string {
   }
 
   const code = body.map((c, i) => (i === 0 ? '' : c.tight && body[i - 1].file === c.file ? '\n' : '\n\n') + c.text).join('');
-  return `${importLines.join('\n')}\n\n${code}\n`;
+  const file = `${importLines.join('\n')}\n\n${code}\n`;
+  return needsUseClient(file) ? `"use client";\n\n${file}` : file;
 }
 
 /** Comma-separated names in lines no longer than `width` */

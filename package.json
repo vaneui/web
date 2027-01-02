@@ -23,7 +23,8 @@
     "build:examples": "node scripts/build-examples.mjs",
     "build:blocks": "tsx scripts/build-blocks.ts",
     "check:examples": "node scripts/check-examples.mjs",
-    "audit": "node scripts/audit-site.mjs --start"
+    "audit": "node scripts/audit-site.mjs --start",
+    "check:new-app": "npm run build:blocks && node scripts/new-app-check.mjs"
   },
   "dependencies": {
     "@codemirror/lang-javascript": "^6.2.5",

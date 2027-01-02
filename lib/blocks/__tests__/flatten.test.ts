@@ -72,6 +72,29 @@ export function MyCard() {
   assert.doesNotMatch(out, /Row/);
 });
 
+test('the copy starts with "use client" when the block or a part of it needs it, and the library file stays as it is', () => {
+  const part = `import { Button } from "@vaneui/ui";
+import { tint } from "./_shared";
+
+const save = () => {};
+
+export function Part() {
+  return <Button onClick={save} style={{ background: tint(10) }}>Save</Button>;
+}
+`;
+  const dir = library({
+    '_shared.tsx': SHARED,
+    'part.tsx': part,
+    'page.tsx': `import { Card } from "@vaneui/ui";\nimport { Part } from "./part";\n\nexport function Page() {\n  return <Card><Part /></Card>;\n}\n`,
+    'plain.tsx': `import { Card } from "@vaneui/ui";\nimport { tint } from "./_shared";\n\nexport function Plain() {\n  return <Card style={{ background: tint(10) }}>onClick=</Card>;\n}\n`,
+  });
+  // The handler is in a part, below a shared helper: the line still comes before every import
+  assert.match(flattenBlock(join(dir, 'page.tsx')), /^"use client";\n\nimport \{ Button, Card \} from "@vaneui\/ui";\n/);
+  assert.match(flattenBlock(join(dir, 'part.tsx')), /^"use client";\n\nimport /);
+  assert.match(flattenBlock(join(dir, 'plain.tsx')), /^import \{ Card \} from "@vaneui\/ui";\n/);
+  assert.equal(readFileSync(join(dir, 'part.tsx'), 'utf8'), part);
+});
+
 const ICON_SHARED = `import { Row } from "@vaneui/ui";
 import { ArrowRight, LinkIcon, Mail } from "lucide-react";
 

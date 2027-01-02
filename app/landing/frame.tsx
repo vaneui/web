@@ -141,7 +141,7 @@ const COPY_SAID: Record<CopyState, string> = { idle: '', copying: '', copied: 'C
 export function InstallBox({ command }: { command: string }) {
   return (
     <Row xs pill insetRing primary justifyBetween className="pl-4">
-      <Text sm fontMono whitespaceNowrap>
+      <Text sm fontMono className="py-1.5">
         <Text as="span" fontMono tertiary inheritSize>{'$\u00a0'}</Text>{command}
       </Text>
       <CopyButton md value={command} label="Copy install command"/>
