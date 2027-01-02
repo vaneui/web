@@ -199,7 +199,15 @@ Replace the contents of `app/globals.css`:
 @source "../node_modules/@vaneui/ui";
 ```
 
-The `@source` line lets Tailwind find the classes VaneUI components use. See [Installation](/docs/getting-started/installation) for the prebuilt stylesheet if you don't use Tailwind CSS.
+The `@source` line lets Tailwind find the classes VaneUI components use. Its path is relative to the CSS file. If your app has a `src` folder, the file is `src/app/globals.css` and the line needs one more step up:
+
+```css
+@source "../../node_modules/@vaneui/ui";
+```
+
+A wrong path gives no error. Parts of the look go missing instead, such as the layouts for phones. To check yours, make the browser window narrow: a `Row` with `mobileStack` should turn into a column.
+
+See [Installation](/docs/getting-started/installation) for the prebuilt stylesheet if you don't use Tailwind CSS.
 
 ## Wrap the root layout in ThemeProvider
 

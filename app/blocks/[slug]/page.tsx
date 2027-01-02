@@ -3,17 +3,17 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { promises as fs } from 'fs';
 import path from 'path';
-import { Code, Col, PageTitle, Text, Title } from '@vaneui/ui';
+import { Col, PageTitle, Text, Title } from '@vaneui/ui';
 import { BASE_OPEN_GRAPH } from '../../constants';
 import { JsonLd } from '../../components/JsonLd';
-import { CodeBlock } from '../../components/CodeBlock';
 import { Eyebrow } from '../../landing/frame';
 import { BLOCK_KINDS, BLOCKS, blockHref, findBlock, partsOf, usedIn } from '../blocks';
 import { BlocksShell } from '../BlocksShell';
 import { componentDocsHref } from '../componentDocs';
 import { blockPageGraph } from '../structuredData';
-import { BlockFacts, BlockPager, BlockRelations, BlocksBackLink, InlineLink } from './BlockAside';
+import { BlockFacts, BlockPager, BlockRelations, BlocksBackLink } from './BlockAside';
 import { BlockPreview } from './BlockPreview';
+import { BlockSteps } from './BlockSteps';
 
 interface BlockPageProps {
   params: Promise<{ slug: string }>;
@@ -55,9 +55,6 @@ export async function generateMetadata({ params }: BlockPageProps): Promise<Meta
   };
 }
 
-// An event handler in the code means a server component cannot render it as it is
-const EVENT_HANDLER = /\son([A-Z]\w*)=\{/;
-
 export default async function BlockPage({ params }: BlockPageProps) {
   const { slug } = await params;
   const block = findBlock(slug);
@@ -65,10 +62,6 @@ export default async function BlockPage({ params }: BlockPageProps) {
 
   // Written by scripts/build-blocks.ts before the build, with the parts and helpers it imports inlined.
   const source = await fs.readFile(path.join(process.cwd(), 'app/blocks/.generated', `${block.slug}.tsx`), 'utf8');
-  const handler = source.match(EVENT_HANDLER)?.[0].trim().replace(/=\{$/, '');
-  const usesIcons = source.includes('from "lucide-react"');
-  const usesCharts = source.includes('from "@vaneui/charts"');
-  const usesMd = source.includes('from "@vaneui/md"');
 
   // Previous and next among the blocks of the same kind
   const sameKind = BLOCKS.filter(b => b.kind === block.kind);
@@ -106,19 +99,9 @@ export default async function BlockPage({ params }: BlockPageProps) {
               {parts.length > 0
                 ? <>One file with the {kindName}, the {parts.length} blocks it is built from and their sample data.</>
                 : <>One file with one component and its sample data.</>}
-              {' '}It needs <Code>@vaneui/ui</Code> and its stylesheet,
-              set up as in the <InlineLink href="/docs/getting-started/installation">installation guide</InlineLink>.
-              {usesIcons && <> Its icons come from <Code>lucide-react</Code>: install it next to{' '}
-                <Code>@vaneui/ui</Code>.</>}
-              {usesCharts && <> Its charts come from <Code>@vaneui/charts</Code>: install it and import{' '}
-                <Code>@vaneui/charts/css</Code> next to the VaneUI stylesheet.</>}
-              {usesMd && <> Its Markdown is rendered by <Code>@vaneui/md</Code>: install it and import{' '}
-                <Code>@vaneui/md/styles</Code> next to the VaneUI stylesheet.</>}
-              {handler && <> It passes an <Code>{handler}</Code> handler, so in the Next.js App Router add{' '}
-                <Code>&quot;use client&quot;</Code> at the top of its file.</>}
             </Text>
           </Col>
-          <CodeBlock code={source} language="tsx" fileName={`${block.slug}.tsx`} collapseLong/>
+          <BlockSteps slug={block.slug} source={source}/>
         </Col>
 
         {users.length > 0 && (
